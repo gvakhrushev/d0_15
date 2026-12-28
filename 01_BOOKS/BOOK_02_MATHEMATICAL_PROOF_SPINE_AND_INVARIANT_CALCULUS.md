@@ -17,7 +17,6 @@ implements the cut. See [the vocabulary](../02_REGISTRY/VOCABULARY.md).
 - For action and gravity carry the measured operation into [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md). The missing physical
   identification is specified in [§7 of the GR contract](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений).
 
-
 ## 02.0 Active mathematical spine
 
 Use the finite support of [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md). In this calculation `U_N` is unitary, `P_N` is an orthogonal projector and `Q_N = I − P_N`. The readout `D_N` can be a different map.
@@ -98,18 +97,18 @@ We record the inputs that another reader would need to reproduce an operator cal
 support -> operator or instrument -> response -> quotient or coupling -> invariant -> check
 ```
 
-**Description length [^b02-1].** Fix a coding language, data and prediction
+**Description length.** Fix a coding language, data and prediction
 task. A shorter joint code may favour one model. A list of constants may
 itself be compressible, and a short model may fit the data poorly. No
 comparison of code lengths here establishes M1 or selects a physical theory.
 
-**Verification (20.1.1) [^b02-2].** A reader must distinguish hypotheses, rules and conclusions. A theorem with a supplied
+**Verification (20.1.1).** A reader must distinguish hypotheses, rules and conclusions. A theorem with a supplied
 parameter is checkable when its dependence is stated. For instance, `F ≥ 0` below holds for any linear `U`. Its upper bound
 needs control of `U`. The [verification contract](../03_FORMALIZATION/D0/Foundation/VerifiabilityNecessity.lean) asks
 whether a verdict survives changes of an irrelevant catalogue.
 Parameters defining the task must be kept fixed in that test.
 
-**Refinement (20.1.2) [^b02-3].** Compute each response at a finite stage. A family
+**Refinement (20.1.2).** Compute each response at a finite stage. A family
 of compatible stages can be studied by its inverse limit (§01.4). Convergence
 of a response and interchange of a limit with a variation require separate estimates.
 This operational convention leaves foundational questions about infinity open.
@@ -147,7 +146,7 @@ In the feedback calculation, specifying the split and tick fixes the Gram operat
 F_N = (Q_N U_N P_N)^\dagger (Q_N U_N P_N) \in B(P_N\mathcal H).
 ```
 
-For a retained unit vector `x`, its expectation is `‖Q_N U_N x‖²`, the weight entering the complement in one tick. A physical return on a later tick would need an evolution from that subspace [^b02-4].
+For a retained unit vector `x`, its expectation is `‖Q_N U_N x‖²`, the weight entering the complement in one tick. A physical return on a later tick would need an evolution from that subspace.
 
 **Proof.** Write `P, Q, U` for the three maps. For every `x`,
 
@@ -155,7 +154,7 @@ For a retained unit vector `x`, its expectation is `‖Q_N U_N x‖²`, the weig
 - A contraction `U` gives `‖QUPx‖ ≤ ‖Px‖`, hence `F ≤ P`.
 - For an isometry on `im P`, Pythagoras gives `‖QUPx‖² + ‖PUPx‖² = ‖Px‖²`.
 
-The last identity yields the difference formula below. The log determinant is a choice of generating function for its spectral moments [^b02-5].
+The last identity yields the difference formula below. The log determinant is a choice of generating function for its spectral moments.
 ## 02.3a Active v15 proof spine
 
 For a gap-label application one needs these additional constructions.
@@ -335,7 +334,7 @@ Two calculations lead to the same positive root. Each has a distinct input.
 
 **Exact self-similarity.** Assume a positive additive size and require the ratio of successive sizes to remain constant.
 
-**Lemma 2.5.0.S1 [^b02-6].** Form `P=S⊕T`, then `Q=T⊕P`. Set
+**Lemma 2.5.0.S1.** Form `P=S⊕T`, then `Q=T⊕P`. Set
 
 ```math
 r:=\frac{F(T)}{F(S)},
@@ -351,7 +350,7 @@ r=\Phi(r).
 
 This is a restriction on the chosen solution, stronger than using the same recurrence at every stage.
 
-**Calculation [^b02-7].** For additive `F`,
+**Calculation.** For additive `F`,
 
 ```math
 \frac{F(P)}{F(S)}=1+\frac{F(T)}{F(S)}=1+r,
@@ -377,7 +376,7 @@ whose unique positive root (a scale is `>0`) is
 
 Substituting `p=1/r` gives the normalized-return equation. Agreement of the roots is an algebraic consistency check.
 
-**Conclusion 2.5.0.3 [^b02-8].** The positive stationary ratio of the additive recurrence is `φ`. To apply this to a detector, identify its sizes and show that its operation realizes this recurrence and the stationary ratio.
+**Conclusion 2.5.0.3.** The positive stationary ratio of the additive recurrence is `φ`. To apply this to a detector, identify its sizes and show that its operation realizes this recurrence and the stationary ratio.
 
 ### 02.5.1 The `φ`-ABCD operator-cycle theorem
 
@@ -506,7 +505,7 @@ the composite of its images.
 
 ### 02.5.2 Centered half-gap and dimension ladder
 
-**Normalized branches [^b02-10].** Given `x+y=1` and `x/y=φ`, division by `1+φ=φ²` gives a unique pair. The ratio comes from §02.5.0 under its stated assumptions. Other ratios such as `φ²` can also be written without a new constant.
+**Normalized branches.** Given `x+y=1` and `x/y=φ`, division by `1+φ=φ²` gives a unique pair. The ratio comes from §02.5.0 under its stated assumptions. Other ratios such as `φ²` can also be written without a new constant.
 
 From the normalized branches
 
@@ -538,7 +537,7 @@ and the full gap is twice the half-gap,
 Q(1)=p_+-p_-=2\delta_0.
 ```
 
-The factor of two [^b02-11] follows by subtraction. It depends on the definition of `δ₀` as half the difference.
+The factor of two follows by subtraction. It depends on the definition of `δ₀` as half the difference.
 
 If each increase of dimension multiplies the gap by `φ`, iteration gives
 
@@ -591,9 +590,9 @@ Book 01 specifies the assumptions selecting `K(9,11,13)`. The eight signed label
 
 ### 02.7A The Holographic Self-Reading Principle as single root
 
-The proposed common interpretation [^b02-13] is that a system generates its dynamics from its boundary record. To test it, distinguish what each calculation actually takes as input.
+The proposed common interpretation is that a system generates its dynamics from its boundary record. To test it, distinguish what each calculation actually takes as input.
 
-**02.7A.1 Quadratic response.** Within real phase quadratics, `QuarterTurnInvariant` forces equal diagonal coefficients and a zero mixed term. An area-preserving shear changes `x²+y²` from 2 to 5 at `(1,1)` (`BornAreaPreservationNoGo`, `D0-BORN-AREA-PRESERVATION-INSUFFICIENT-NOGO-001`). The argument presupposes a quadratic class and a specific symmetry [^b02-14].
+**02.7A.1 Quadratic response.** Within real phase quadratics, `QuarterTurnInvariant` forces equal diagonal coefficients and a zero mixed term. An area-preserving shear changes `x²+y²` from 2 to 5 at `(1,1)` (`BornAreaPreservationNoGo`, `D0-BORN-AREA-PRESERVATION-INSUFFICIENT-NOGO-001`). The argument presupposes a quadratic class and a specific symmetry.
 
 **02.7A.2 Fibonacci fusion.** The rule `τ⊗τ = 𝟙 ⊕ τ` yields `d_τ²=1+d_τ` for positive dimension. The normalized weights of §02.5 give the same number by inversion,
 
@@ -601,9 +600,9 @@ The proposed common interpretation [^b02-13] is that a system generates its dyna
 \varphi=\frac{1+\sqrt5}{2},\qquad p+p^{2}=1\ \Rightarrow\ p=\varphi^{-1}.
 ```
 
-The `n=5` Jones index equals `φ²` (Book 01 §01.21.3). The coincidence requires a chosen fusion rule or index slot. Realizing the detector as that system is a separate question [^b02-15].
+The `n=5` Jones index equals `φ²` (Book 01 §01.21.3). The coincidence requires a chosen fusion rule or index slot. Realizing the detector as that system is a separate question.
 
-**02.7A.3 Loop weights.** Choosing `Tr(F_N^m)/m` for loops of length `m` gives `−log det(I−zF_N)` by the expansion above [^b02-16]. Additivity on direct sums also holds for `Tr(F_N²)`, so additivity alone leaves the loop weights undetermined.
+**02.7A.3 Loop weights.** Choosing `Tr(F_N^m)/m` for loops of length `m` gives `−log det(I−zF_N)` by the expansion above. Additivity on direct sums also holds for `Tr(F_N²)`, so additivity alone leaves the loop weights undetermined.
 
 **02.7A.4 Action count.** The adjacency matrix of `K(9,11,13)` has rank three and nullity thirty. Under the unlocking and doubling conventions of §02.19.2, the action count is
 
@@ -611,7 +610,7 @@ The `n=5` Jones index equals `φ²` (Book 01 §01.21.3). The coincidence require
 N_{act}=2\,N_{unlock}=2(2\gamma-1)=38,\qquad \gamma=\frac{|V|-\operatorname{Rank}}{\operatorname{Rank}}=10.
 ```
 
-The ratio `γ` is a rank calculation. The rule `N_unlock=2γ−1` and the count of two passes are additional steps. Book 03 uses the resulting `Λ_act=38` [^b02-17].
+The ratio `γ` is a rank calculation. The rule `N_unlock=2γ−1` and the count of two passes are additional steps. Book 03 uses the resulting `Λ_act=38`.
 
 To derive all four conclusions from a single operation, one would need to recover each of these inputs from that operation.
 
@@ -680,7 +679,7 @@ The following finite example isolates a question needed for dynamics. Can the sa
 
 **Operators.** On four basis vectors let `J` send `e₀↦e₁↦e₂↦0` and `e₃↦0`. Let `Y` kill `e₀,e₁` and send both `e₂,e₃` to `e₃`. Thus `J³=0` and `Y²=Y`. This is an oblique projection.
 
-**Theorem 2.9A [^b02-19] [^b02-18].** For this pair,
+**Theorem 2.9A [^b02-18].** For this pair,
 
 ```math
 (JY-YJ)e_1=-e_3,\qquad [J,Y]\neq 0,
@@ -731,7 +730,7 @@ Fix the available tests. Operational equivalence means agreement on all of them.
 
 **Extensionality by test.** For ordinary sets, equality of the membership functions on a common domain implies equality of sets.
 
-Restricted tests may identify distinct underlying states [^b02-20]. A readout descends to this quotient precisely when it is constant on each equivalence class. For a dynamical replacement, check the required future tests too. Agreement on the present outcome alone may be insufficient.
+Restricted tests may identify distinct underlying states. A readout descends to this quotient precisely when it is constant on each equivalence class. For a dynamical replacement, check the required future tests too. Agreement on the present outcome alone may be insufficient.
 
 ### 02.10.1 Proof cell: finite φ-runtime and terminal quotient ideal
 
@@ -763,43 +762,15 @@ with response functional
 
 At level $n$ use $M_n=(n+2)^4$ labels. Project one step by reducing modulo $M_n$. A complete record is a sequence $x_n$ with $0\le x_n<M_n$ and $x_{n+1}\bmod M_n=x_n$. To forget several steps apply **each** reduction in order. For example $81\bmod81\bmod16=0$ while $81\bmod16=1$.
 
-**First difference.** Give two distinct sequences distance $\varphi^{-k}$ at their first disagreement $k$, and identical sequences distance zero. Common prefixes give the strong triangle inequality. A Cauchy sequence stabilizes at every level, so the stabilized entries give its unique limit [^b02-21]. Any base greater than one gives the same topology.
+**First difference.** Give two distinct sequences distance $\varphi^{-k}$ at their first disagreement $k$, and identical sequences distance zero. Common prefixes give the strong triangle inequality. A Cauchy sequence stabilizes at every level, so the stabilized entries give its unique limit. Any base greater than one gives the same topology.
 
 **Two descriptions.** [The archive homeomorphism](../03_FORMALIZATION/D0/Foundation/ContinuumAsInverseLimit.lean) identifies these threads with the categorical limit `archiveLightProfinite`. The map uses the actual projections. Adjacent compatibility implies compatibility for every composite. The continuous bijection has compact domain and Hausdorff target. Every finite label occurs in a complete thread (`D0-CONTINUUM-INVLIM-001`).
 
-**Operational meaning.** A measurement still needs a test and an error bound [^b02-22]. The [four-coordinate address limit](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0634-refinement-seam-as-archive-forgetting-boundary) has the same level sizes and different histories. See [§07.29](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0729-the-seam-in-one-and-four-dimensions) for the condition on responses when a record loses information.
+**Operational meaning.** A measurement still needs a test and an error bound. The [four-coordinate address limit](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0634-refinement-seam-as-archive-forgetting-boundary) has the same level sizes and different histories. See [§07.29](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0729-the-seam-in-one-and-four-dimensions) for the condition on responses when a record loses information.
 
-### 02.10.3 Runtime as navigation, not search: the global potential complexity cell
+### 02.10.3 Finite strict-selection note (millennium P vs NP framing archived)
 
-A finite predicate permits checking an answer. Additional information is needed to find one efficiently.
-
-**What is proved.** In [HeatTraceLyapunov](../03_FORMALIZATION/D0/Complexity/HeatTraceLyapunov.lean), `LyapunovNavigable` supplies a finite score, a solution and strict selection of that solution (`D0-PVSNP-LYAPUNOV-M1-001`, `ASSUMP-GLOBAL-LYAPUNOV-POTENTIAL`) [^b02-23].
-
-The solution is then unique for this score. Each other state fails the same selection criterion.
-
-This statement quantifies over competitors for one supplied selector. It gives no lower bound for algorithms that lack that selector [^b02-24].
-
-**Check of the proposed heat limit.** Extend accept/reject labels to a vector `b`. For the symmetric graph Laplacian the proposed expression is
-
-```math
-V:=\lim_{u\to\infty}e^{-uL}\,b,
-```
-
-With no boundary conditions, diagonalizing `L` shows that this is the orthogonal projection onto `ker L` [^b02-25]. On a connected graph it is the constant mean. In particular it cannot strictly separate two vertices.
-
-For example, start with labels `(1,0)` on a single edge. The difference vector has eigenvalue two. Its coefficient decays as `exp(−2u)` while the mean is unchanged.
-
-A harmonic extension with clamped boundary values solves a different problem. Even then one must prove that the resulting score selects the desired state [^b02-26].
-
-**Cost.** A tolerance alone gives no iteration bound without a convergence estimate. The cost of one step also depends on the representation of the graph [^b02-27].
-
-Bounds at a fixed finite level can depend on the entire level size. Relating that size to the length of an encoded instance is an additional obligation [^b02-28].
-
-The proposed regularized complexity inclusion remains unproved [^b02-29]. A bound on a spectral gap alone does not supply a uniform solver or address the classical P versus NP question.
-
-No dimension threshold separating easy and hard instances follows from the selector theorem [^b02-30].
-
-The reusable result here is uniqueness conditional on strict selection.
+> **Archived (`millennium_legacy`):** The historical P vs NP complexity discussion (`D0-PVSNP-LYAPUNOV-M1-001`, `ASSUMP-GLOBAL-LYAPUNOV-POTENTIAL`, [HeatTraceLyapunov](../03_FORMALIZATION/D0/Complexity/HeatTraceLyapunov.lean)) has been moved to [90_ARCHIVE/millennium_legacy/README.md](../90_ARCHIVE/millennium_legacy/README.md). Only the elementary finite uniqueness conditional on a supplied strict selector survives.
 ## 02.11 Matter, baryon, meson and hadron proof blocks
 
 Distinguish three types of matter calculation, detailed in [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md).
@@ -1076,7 +1047,7 @@ The proposed correction to the inverse coupling is
 
 Both editions give a standard uncertainty of `2.1×10⁻⁸`. The last column uses that uncertainty alone. The difference between editions is `9.3×10⁻⁸`. Any value strictly between them is automatically closer to each than this difference. `D0-ALPHA-MEASUREMENT-LIMIT-001` proposes a separate test for a future edition, an absolute distance strictly below `9.3×10⁻⁸` from the published rounded centre `137.035999151`. The historical bracket supplies neither that future result nor an error budget for D0.
 
-#### Consistency seam: the gluing anomaly `Δα` [^b02-31]
+#### Consistency seam: the gluing anomaly `Δα`
 
 Compare the topological expression with a second algebraic expression
 
@@ -1119,7 +1090,7 @@ Even without truncation, $|M_2|\le\|D\|M_1$. On the line graph a row for edge $i
 
 `D0-DELTA-ALPHA-MOMENT-001` and `vp_delta_alpha_pi0_moment.py` verify the polynomial. For a [trace theorem](https://arxiv.org/abs/1210.3423) supply the operator, its summability class and the residue normalization (`D0-DIXMIER-RESIDUE-OWNER-001`, `ASSUMP-DIXMIER-TRACE`).
 
-**Checks [^b02-32].** `D0-ALPHA-ALG-CLOSED-001` and `vp_alpha_alg_closed.py` evaluate the second expression. `D0-DELTA-ALPHA-EXACT-001`, `D0-DELTA-ALPHA-SEAM-CLOSED-001` and `vp_delta_alpha_seam_closed.py` concern the algebraic difference. Its square can enter a sterile-sector hypothesis. A mass needs an additional scale.
+**Checks.** `D0-ALPHA-ALG-CLOSED-001` and `vp_alpha_alg_closed.py` evaluate the second expression. `D0-DELTA-ALPHA-EXACT-001`, `D0-DELTA-ALPHA-SEAM-CLOSED-001` and `vp_delta_alpha_seam_closed.py` concern the algebraic difference. Its square can enter a sterile-sector hypothesis. A mass needs an additional scale.
 
 **Two residuals.** The identity $\xi_5=\varphi^5-11=\varphi^{-5}=5\varphi-8$ is exact (`D0-XI5-TORUS-DEFECT-001`). The distance from $\alpha_{top}^{-1}$ to the 2018 benchmark is about $3.71\times10^{-4}$. The algebraic gap is about $4.15\times10^{-4}$. The `D0-CVFT-F1` obstruction to a residue proportional to $1/\log\varphi$ uses `ASSUMP-LINDEMANN-LNPHI` (`D0.Spectral.delta_alpha_residue_route_blocked`).
 
@@ -1165,11 +1136,11 @@ A colour singlet must have zero triality. The necessary count is
 (n_q-n_{\bar q})\bmod3=0.
 ```
 
-#### Why `π_0` and not `π` in the runtime: the counter-term ban [^b02-33]
+#### Why `π_0` and not `π` in the runtime: the counter-term ban
 
 `π₀` is algebraic. `π` enters the comparison with the conventional angular normalization. Their ratio is dimensionless and differs from one. Replacing either by the other changes the proposal.
 
-**Reproducibility [^b02-34].** Suppose a correction uses
+**Reproducibility.** Suppose a correction uses
 
 ```math
 F_k^{new}=F_k+\sum_{n=1}^{N(k)}c_n\,G_{n,k},
@@ -1177,7 +1148,7 @@ F_k^{new}=F_k+\sum_{n=1}^{N(k)}c_n\,G_{n,k},
 
 If a reader must look up fitted `c_n` to reproduce the result, list them as inputs. A correction computed by a specified rule can be tested across levels. Exact compatibility `F_{k−1}∘π_{k→k−1}=F_k` and convergence with error are distinct requirements.
 
-**Error accounting [^b02-35].** Suppose
+**Error accounting.** Suppose
 
 ```math
 A_k=B+C_k+r_k,
@@ -1185,7 +1156,7 @@ A_k=B+C_k+r_k,
 
 where `B` is fixed, `C_k` is specified by the model and `|r_k|≤Kκ_k` with `κ_k→0`. Then `A_k−C_k→B`. For `A_k→B` one also needs `C_k→0`.
 
-**Uniqueness [^b02-36].** A convergent sequence of real values has one limit. To identify a continuum observable [^b02-37] one must supply the sequence and show that admissible refinements agree. The two fixed numbers `π₀` and `π` are insufficient for that step.
+**Uniqueness.** A convergent sequence of real values has one limit. To identify a continuum observable one must supply the sequence and show that admissible refinements agree. The two fixed numbers `π₀` and `π` are insufficient for that step.
 
 ### 02.13.6 Analytic proof cell for the electromagnetic residual exponent
 
@@ -1522,7 +1493,7 @@ These are distinct claims about the same formula.
 
 Book 01 §01.20 gives eight labels. To select a group law one can impose the following conditions.
 
-**Conditional classification [^b02-39].**
+**Conditional classification.**
 
 1. Require normality of cyclic subgroups. This is an additional symmetry assumption.
 2. Require a pair of noncommuting elements to retain their order.
@@ -1539,7 +1510,7 @@ This identifies three subgroups of the specified group. Interpreting the central
 
 The icosian construction and the finite Gram calculation use different inputs. Keep their conclusions separate.
 
-**External construction [^b02-40].** See [Wilson, §3.6](https://webspace.maths.qmul.ac.uk/r.a.wilson/pubs_files/E8notes2.pdf#page=10).
+**External construction (`D0-ICOSIAN-E8-CARRIER-001`).** See [Wilson, §3.6](https://webspace.maths.qmul.ac.uk/r.a.wilson/pubs_files/E8notes2.pdf#page=10).
 
 1. The binary icosahedral group `2I` consists of 120 unit quaternions with coordinates in `ℚ(√5)`.
 2. It contains the binary tetrahedral group `2T` and hence `Q₈`. Its quotient by `{±1}` is `A₅`.
@@ -1552,7 +1523,7 @@ None of the inclusions specifies which group or lattice describes the detector.
 
 `D0-ICOSIAN-E8-GRAM-001` uses `vp_icosian_e8_gram_finite.py` and [IcosianE8GramFinite](../03_FORMALIZATION/D0/Claims/IcosianE8GramFinite.lean). Symmetry and even diagonal give an even form. Determinant one gives full rank and unimodularity. The `A₈` matrix also has diagonal two but determinant nine.
 
-**External comparison [^b02-41].** [Wilson's construction of the Leech lattice](https://www.sciencedirect.com/science/article/pii/S0021869309001458) uses integral octonions. The two constructions can be displayed separately,
+**External comparison (`D0-ICOSIAN-LEECH-BRIDGE-001`).** [Wilson's construction of the Leech lattice](https://www.sciencedirect.com/science/article/pii/S0021869309001458) uses integral octonions. The two constructions can be displayed separately,
 ```math
 \text{icosians}\longrightarrow E_8,\qquad \text{integral octonions and additional constraints}\longrightarrow\Lambda_{24}.
 ```
@@ -1770,9 +1741,9 @@ These counts reproduce §02.13.6. The 12 parameters in §02.18.4 have a differen
 
 ### 02.19B Topological stratification of forces (the 0-1-2 skeleton)
 
-The clique complex of `K(9,11,13)` has vertices, edges and triangles [^b02-43]. It has no four-clique because two of any four vertices belong to the same zone.
+The clique complex of `K(9,11,13)` has vertices, edges and triangles (`D0-CORE-HOMOLOGICAL-FORCES-001`). It has no four-clique because two of any four vertices belong to the same zone.
 
-**Proposal 02.19B [^b02-44] [^b02-42].** To define three traces, first supply a graded operator or a separate map from each cochain space to the space on which the feedback operator acts.
+**Proposal 02.19B [^b02-42].** To define three traces, first supply a graded operator or a separate map from each cochain space to the space on which the feedback operator acts.
 
 1. The 33-dimensional vertex space can support a scalar density. Its trace alone gives no law relating the density to `G_N`.
 2. The 359-dimensional edge space supports transport. A phase assignment and its coupling to a probe require extra data.
@@ -1784,9 +1755,9 @@ To obtain a force law one must vary the actual action. Counts and traces on the 
 
 ### 02.19C Electroweak from quaternions and gravity from Hurwitz archive pressure
 
-Consider the following proposed interpretations of the finite labels and counts [^b02-45].
+Consider the following proposed interpretations of the finite labels and counts (`D0-CORE-ELECTROWEAK-QUATERNION-001`).
 
-**Electroweak candidates [^b02-46].** Two familiar groups arise under explicit assumptions.
+**Electroweak candidates.** Two familiar groups arise under explicit assumptions.
 
 - The group of all unit quaternions is `Sp(1)≅SU(2)`. The purely imaginary unit quaternions form a sphere and fail closure since `i²=−1`. The finite subgroup `Q₈` does not select a continuous action.
 - Unit complex phases form `U(1)`. A finite edge count alone specifies neither phases nor their holonomy.
@@ -1795,7 +1766,7 @@ If these actions commute and are independent, their direct product has Lie algeb
 
 Classifying division algebras requires a division law, a norm and the appropriate associativity hypotheses. A finite detector has not yet been shown to carry those structures or the required representations.
 
-**Gravity proposal [^b02-47].** The 24 Hurwitz units form a finite set. Its permutation group is finite, so counting those units cannot produce a fourteen-dimensional continuous automorphism group. The equality `38=24+14` supplies no variation of archive pressure. Derive that variation from the same operation as the price in Book 03.
+**Gravity proposal.** The 24 Hurwitz units form a finite set. Its permutation group is finite, so counting those units cannot produce a fourteen-dimensional continuous automorphism group. The equality `38=24+14` supplies no variation of archive pressure. Derive that variation from the same operation as the price in Book 03.
 
 Keep this proposal separate from the conditional counts in §02.19.2.
 ## 02.20 Convex-response coupling theorem
@@ -1986,7 +1957,7 @@ In `D0-GAUGE-MATTER-002` the four sums vanish for the charges and multiplicities
 
 Four different operations are involved.
 
-**Scale change [^b02-48].** For a family of graph observables at consecutive levels write
+**Scale change.** For a family of graph observables at consecutive levels write
 
 ```math
 g(k):=\pi_{k+1\to k}\big(g(k+1)\big)+r_k,
@@ -1994,11 +1965,11 @@ g(k):=\pi_{k+1\to k}\big(g(k+1)\big)+r_k,
 
 Derive or bound the error `r_k` and give the projection and starting data. Without those inputs the equation can define a residual for arbitrary couplings.
 
-**Local symmetry [^b02-49].** Permutations preserving every test form a subgroup of `S_N` on the `N` outgoing edges. Full symmetry requires invariance under every permutation. Passage to a continuous gauge action needs an explicit representation.
+**Local symmetry.** Permutations preserving every test form a subgroup of `S_N` on the `N` outgoing edges. Full symmetry requires invariance under every permutation. Passage to a continuous gauge action needs an explicit representation.
 
-**Ward identity [^b02-50].** Reindexing a sum over paths by a bijection preserves it for arbitrary weights. Deriving a conserved current requires additional structure, such as invariance of an action under a differentiable family of local variations, with its boundary terms specified.
+**Ward identity.** Reindexing a sum over paths by a bijection preserves it for arbitrary weights. Deriving a conserved current requires additional structure, such as invariance of an action under a differentiable family of local variations, with its boundary terms specified.
 
-**Complex representation [^b02-51].** In a group algebra of reversible paths write
+**Complex representation.** In a group algebra of reversible paths write
 
 ```math
 \Big(\textstyle\sum a_\gamma\,\gamma\Big)^{\dagger}:=\sum a_\gamma^{*}\,\gamma^{-1},
@@ -2012,19 +1983,9 @@ Let the scalar involution be compatible with complex conjugation under the chose
 
 This is an identity in the chosen representation. Using it for probabilities still requires a response law and normalization.
 
-### 02.27.1 Bounds at fixed resolution [^b02-52]
+### 02.27.1 Fixed-resolution matrix trace bound (Navier–Stokes framing archived)
 
-[LatticeHydroNoBlowup](../03_FORMALIZATION/D0/Dynamics/LatticeHydroNoBlowup.lean) proves the following bound for a finite matrix with entries bounded in magnitude by `B` and density at least `ρ_min>0` (`D0-HYDRO-NO-BLOWUP-KAPPA-001`).
-
-$$
-|\mathrm{spectralTracePower}(L,\rho,k)|
- \le |N|^{k+1}(B/\rho_{\min})^k,\qquad k\ge3.
-$$
-
-The second conclusion is nonemptiness of the inverse limit of the specified archive system. Neither conclusion provides a
-velocity trajectory satisfying fluid equations. The bound can grow with the number of lattice sites and the inverse density floor.
-
-Finite dimension alone permits finite-time divergence, as in `x′=x²` with `x(0)=1`. A fluid regularity argument needs evolution estimates that persist under refinement. No continuum regularity claim follows here.
+> **Archived (`millennium_legacy`):** The historical fluid-regularity framing (`D0-HYDRO-NO-BLOWUP-KAPPA-001`, [LatticeHydroNoBlowup](../03_FORMALIZATION/D0/Dynamics/LatticeHydroNoBlowup.lean)) has been moved to [90_ARCHIVE/millennium_legacy/README.md](../90_ARCHIVE/millennium_legacy/README.md). No continuum fluid regularity claim follows from a fixed-resolution matrix bound.
 ## 02.28 Born/EPR assumption split
 
 Finite normalization (§02.22.1) needs nonnegative responses with positive sum and the recovery equation $p_i\sum_j r_j=r_i$. Using a trace requires specified effects
@@ -2042,22 +2003,9 @@ The [finite check](../04_CERTIFICATES/vp_d0_composition_real_quotient.py) uses a
 
 **Commutation and independence.** On $(|00\rangle+|11\rangle)/\sqrt2$, the two local $Z$ observables commute. Both means are zero and the mean of the product is one. A Bell comparison must specify the preparation, source assumptions and local measurements.
 
-### A second example of a conditional result
+### Conditional two-label selector note (Hodge framing archived)
 
-The proposed finite analogue (D0-Hodge-class) uses compatible rational cohomology data. Its proposed realization uses rational combinations of subcomplexes respecting refinement [^b02-53].
-
-The [formal statement](../03_FORMALIZATION/D0/Topology/HodgeAlgebraicRealization.lean) has a smaller domain. It supplies a selector on two labels,
-
-1. `algebraic`
-2. `nonAlgebraicIndex`
-
-The field `algebraic_forced` supplies strict selection of the first label (`ASSUMP-HODGE-ALGEBRAIC-FORCING`). The uniqueness in `D0-HODGE-M1-REDUCTIO-001` follows from that field.
-The model does not construct cycles or show that a given cohomology class admits such a representative.
-
-In particular, stability under conjugation does not by itself determine Hodge type. A sum of conjugate classes of two different types can be fixed by conjugation.
-
-The classical conjecture lies outside this two-label selector [^b02-54]. The lesson for the detector
-calculation is the same. Identify which part of the result is already specified by the input.
+> **Archived (`millennium_legacy`):** The historical Hodge-analogy two-label selector (`D0-HODGE-M1-REDUCTIO-001`, `ASSUMP-HODGE-ALGEBRAIC-FORCING`, [HodgeAlgebraicRealization](../03_FORMALIZATION/D0/Topology/HodgeAlgebraicRealization.lean)) has been moved to [90_ARCHIVE/millennium_legacy/README.md](../90_ARCHIVE/millennium_legacy/README.md). Section `§02.28 Born/EPR assumption split` above is unaffected.
 ## 02.29 Phase-unfolding and residue-branch theorem
 
 For a tick `n↦n+1` and phase circumference `τ`, write `n=a+tq`. Relative to `a` the phase is `t(q−mτ)` modulo `τ`. Near a return this gives a slowly drifting branch for each residue class.
@@ -2078,22 +2026,9 @@ and, for the classical large-scale return `710≈113·2π`,
 
 The quotient `280/8=35` is an average. Interpreting it as a common count per signed sector requires a partition into equal fibres.
 
-### Reflection in a spectral parameter
+### Spectral reflection note (Riemann framing archived)
 
-A finite spectrum permits several encodings. One has to specify which, if any, has the proposed reflection symmetry.
-
-For example, on the nonzero spectrum of a finite self-adjoint `D` write `ζ_D(s)=Tr |D|^(−s)=Σ λ_n^(−s/2)` with `λ_n` the positive eigenvalues of `D²`.
-
-**Reflection [^b02-55].** The equation $\sigma=1-\sigma$ has the unique solution $\sigma=1/2$. This is the content of
-[CriticalAxisM1](../03_FORMALIZATION/D0/Spectral/CriticalAxisM1.lean) (`D0-RIEMANN-AXIS-M1-001`). The
-application of the reflection to a spectrum is an additional premise (`ASSUMP-PACKAGING-REFLECTION-SYMMETRY`).
-
-A spectral sum need not have this symmetry. For `D=[2]` the values at zero and one are 1 and 1/2. Even
-a reflection-symmetric function can have distinct
-zeros interchanged by reflection, as `s(1−s)` does.
-
-Consequently the fixed point of the chosen reflection establishes neither a functional equation
-nor the location of any zeros. The Riemann hypothesis is outside the finite calculation.
+> **Archived (`millennium_legacy`):** The historical reflection fixed-point note (`D0-RIEMANN-AXIS-M1-001`, `ASSUMP-PACKAGING-REFLECTION-SYMMETRY`, [CriticalAxisM1](../03_FORMALIZATION/D0/Spectral/CriticalAxisM1.lean)) has been moved to [90_ARCHIVE/millennium_legacy/README.md](../90_ARCHIVE/millennium_legacy/README.md). The Riemann hypothesis lies outside the finite calculation.
 ## 02.30 Phase-unfolding master chain
 
 For comparison across scales write the registration and phase as
@@ -2142,29 +2077,9 @@ $$
 
 Each use needs a return criterion, a visibility filter and the map from residues to the measured sectors.
 
-### Master-chain anchor: one $\kappa$-invariant, two passports
+### Scene adjacency nullity note (BSD framing archived)
 
-The general question is whether two readouts of a finite object measure the same invariant. A shared input is insufficient. An adjacency matrix, for example, has both a nullity and a trace.
-
-The historical analogy [^b02-56] concerns two proposed records of rank. The finite result actually available here concerns the adjacency matrix of the scene.
-
-[BSDRankNullityPassport](../03_FORMALIZATION/D0/Synthesis/BSDRankNullityPassport.lean) reuses the scene calculation
-(`D0-BSD-RANK-PASSPORT-001`, `D0-KERNEL-ZONE-SPLIT-001`). The theorem records the vertex and
-edge counts, three row patterns and a list of thirty within-zone differences in the kernel.
-
-The dimension count is transparent. In a zone of size `n`, choose one base vertex. Subtract its basis vector from
-each of the other `n−1` basis vectors. These differences are independent, and the three disjoint supports give
-
-$$
-(9-1)+(11-1)+(13-1)=30.
-$$
-
-The three constant-zone directions carry `A_W` of §02.18.4. Its determinant is `2·9·11·13`, so this block is invertible. Thus the scene adjacency has nullity thirty and rank three.
-
-The analogy with analytic rank [^b02-57] supplies no identification of the two measurements. No conclusion
-concerning the Birch–Swinnerton-Dyer conjecture or its further arithmetic factors [^b02-58] enters the derivation.
-
-For the phase calculation, the useful quantities remain the specified counts and the drift accumulated during the observation window.
+> **Archived (`millennium_legacy`):** The historical BSD-analogy framing (`D0-BSD-RANK-PASSPORT-001`, `D0-KERNEL-ZONE-SPLIT-001`, [BSDRankNullityPassport](../03_FORMALIZATION/D0/Synthesis/BSDRankNullityPassport.lean)) has been moved to [90_ARCHIVE/millennium_legacy/README.md](../90_ARCHIVE/millennium_legacy/README.md). The active finite fact is simply that the adjacency matrix of $K(9,11,13)$ has rank 3 and nullity $(9-1)+(11-1)+(13-1)=30$.
 ## 02.31 Φ as primitive positive-response capacity
 
 To apply §02.9 to an evolution, identify the one-use weight `p` and the two-use weight `p²` and show that these are the complete outcomes at the first stop. Normalization gives
@@ -2196,7 +2111,6 @@ Book 01 §01.21 treats the irrational turn fraction `p²=φ⁻²`. Irrationality
 ## 02.33 Forced return windows and non-post-hoc phase unfolding
 
 For the assigned capacities of Book 01 §01.22, `lcm(4,11)=44` and `2·5·71=710`. The corresponding candidates `44/7` and `710/113` are close to `2π`. The Euclidean circumference and the irrational turn fraction in §02.32 are different inputs. Compare the same phase, units and tolerance when testing a proposed return.
-
 
 ## 02.34 Master Evolution and φ-quasicrystal proof spine
 
@@ -2239,10 +2153,10 @@ operator only. A physical intertwiner remains open.
 
 The same two-valued arithmetic occurs in different constructions. To compare them, state the objects on which the signs act and the map that transports the action.
 
-**Elementary data [^b02-59].** Some signs record the parity of a step. Others label a central subgroup or the two embeddings of a field. An isomorphism of abstract groups of order two is unique. It does not automatically identify their actions on states.
+**Elementary data (`D0-Z2-SPINOR-COVER-001`, `D0-ZETA8-REGISTRY-001`, `vp_z2_spinor_cover.py`, `D0.Synthesis.Z2SpinorCover.z2_spinor_cover`).** Some signs record the parity of a step. Others label a central subgroup or the two embeddings of a field. An isomorphism of abstract groups of order two is unique. It does not automatically identify their actions on states.
 
 1. Field conjugation exchanges `φ` and `ψ`. It fixes their sum and product.
-2. The error `ε_n=φⁿ−L_n=−ψⁿ` has sign `(−1)^{n+1}` [^b02-60].
+2. The error `ε_n=φⁿ−L_n=−ψⁿ` has sign `(−1)^{n+1}`.
 3. The centre, commutator and Frattini subgroups of `Q₈` all equal `{±1}`.
 4. A spin double cover has a two-element kernel. A physical use requires specifying rotations and their lift.
 5. `Ω₈` includes a sign in its definition.
@@ -2604,7 +2518,6 @@ have separate scopes, as explained in §02.34.
   remaining physical assumptions see
   [the closure contract, §7](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений).
 
-
 ## 02.40 Master bootstrap and discrete volume derivative
 
 Define volume at stage `N` by the rank of the retained orthogonal projection,
@@ -2715,68 +2628,13 @@ The [accepted proof for one family](../02_REGISTRY/gr_assembly/reviews/one-histo
 
 ## Apparatus — sources & open obligations
 
-The GOLDEN references below identify the original formulations. Use the hypotheses in the revised sections and the [current evidence register](../02_REGISTRY/claims.csv) when citing a result.
+Historical manuscript provenance has been moved to [02_REGISTRY/LEGACY_CROSSWALK.md](../02_REGISTRY/LEGACY_CROSSWALK.md). Use the hypotheses in the revised sections and the [current evidence register](../02_REGISTRY/claims.csv) when citing a result.
 
-[^b02-1]: forcing: GOLDEN DEF 15.1.1 / REM 15.1.2, BOOK-II-MECHANISM
-[^b02-2]: forcing: GOLDEN THE 20.1.1, BOOK-V-MATHEMATICS; ⊥-proof
-[^b02-3]: forcing: GOLDEN COR 20.1.2, BOOK-V-MATHEMATICS
-[^b02-4]: forcing: GOLDEN DEF 2.1, Finite Holographic Self-Reading Principle
-[^b02-5]: forcing: GOLDEN DEF 2.1
-[^b02-6]: self-similarity of refinement; forcing: GOLDEN LEM 2.3.2.S1
-[^b02-7]: algebraic closure of S1; forcing: GOLDEN §2.3.2
-[^b02-8]: φ from additivity + homogeneity; forcing: GOLDEN THE 2.3.3
 [^b02-9]: Q8 hamiltonian minimality; forcing: D0-Q8-DEDEKIND-MINIMALITY-001, Dedekind 1897
-[^b02-10]: canonical unit split; forcing: GOLDEN THE 3.3.A
-[^b02-11]: necessity of the factor 2; forcing: GOLDEN THE 80.1
 [^b02-12]: forcing: D0-DIM-LADDER-COMPACT-001
-[^b02-13]: forcing: GOLDEN §02.7A, "Holographic Self-Reading Principle"
-[^b02-14]: forcing: GOLDEN §02.7A, item 1
-[^b02-15]: forcing: GOLDEN §02.7A, item 2
-[^b02-16]: forcing: GOLDEN §02.7A, item 3
-[^b02-17]: forcing: GOLDEN §02.7A, item 4
 [^b02-18]: The finite order witness is explicit. The physical capacity map remains open.
-[^b02-19]: forcing: GOLDEN THE 2.9A, BOOK-02-MATHEMATICAL-PROOF-SPINE-AND-INVARIANT-CALCULUS; ⊥-proof
-[^b02-20]: forcing: GOLDEN THE 10.1.8 / BOOK-IV; GOLDEN LEM 21.1.2 / BOOK-V
-[^b02-21]: forcing: GOLDEN REM 21.3.3.Baire / BOOK-V; uniqueness theorem GOLDEN THE 21.3.4
-[^b02-22]: forcing: GOLDEN THE 22.2.1 / BOOK-V
-[^b02-23]: forcing: GOLDEN DEF 24.1.1 / BOOK-V
-[^b02-24]: forcing: GOLDEN LEM 24.1.2 / BOOK-V
-[^b02-25]: forcing: GOLDEN LEM 24.1.3 / BOOK-V
-[^b02-26]: forcing: GOLDEN THE 24.2.1 / BOOK-V
-[^b02-27]: forcing: GOLDEN THE 24.2.2 / BOOK-V
-[^b02-28]: forcing: GOLDEN THE 24.3.1 / BOOK-V
-[^b02-29]: forcing: GOLDEN COR 24.3.2 / BOOK-V
-[^b02-30]: forcing: GOLDEN LEM 24.3.2 / BOOK-V
-[^b02-31]: forcing: GOLDEN §16.3, COR 16.3.5
-[^b02-32]: forcing: GOLDEN COR 16.3.5.
-[^b02-33]: forcing: GOLDEN LEM 21.4.2, THE 21.4.5
-[^b02-34]: forcing: GOLDEN LEM 21.4.2
-[^b02-35]: forcing: GOLDEN THE 21.4.5
-[^b02-36]: forcing: GOLDEN THE 21.3.4
-[^b02-37]: forcing: GOLDEN THE 21.4.3
 [^b02-38]: forcing: BOOK_02 §02.13
-[^b02-39]: claim_id: `D0-Q8-DEDEKIND-MINIMALITY-001`; forcing: GOLDEN THE I.3 / D0-THEORY-DOSSIER §I.3
-[^b02-40]: claim_id: `D0-ICOSIAN-E8-CARRIER-001`; forcing: GOLDEN THE II.1 / D0-THEORY-DOSSIER §II.1, cross-checked D0-CKM-INTERFACE-ITERATION-REPORT §28
-[^b02-41]: claim_id: `D0-ICOSIAN-LEECH-BRIDGE-001`; forcing: GOLDEN II.2
 [^b02-42]: The three physical identifications require separate maps from the cochain spaces.
-[^b02-43]: forcing: GOLDEN THE 02.19B, `D0-CORE-HOMOLOGICAL-FORCES-001`
-[^b02-44]: forcing: GOLDEN THE 02.19B, D0.Core; ⊥-proof
-[^b02-45]: forcing: GOLDEN THE 02.19C, `D0-CORE-ELECTROWEAK-QUATERNION-001`
-[^b02-46]: forcing: GOLDEN THE 02.19C, D0.Core; ⊥-proof
-[^b02-47]: forcing: GOLDEN THE 02.19C, gravity branch
-[^b02-48]: forcing: GOLDEN CHK II.3.APPX8.5.2A
-[^b02-49]: forcing: GOLDEN DEF II.3.APPX8.6.A
-[^b02-50]: forcing: GOLDEN THE II.3.APPX8.7.2
-[^b02-51]: forcing: GOLDEN THE II.3.APPX8.C3 + CHK II.CPLX
-[^b02-52]: forcing: GOLDEN THE 27.1.1
-[^b02-53]: forcing: GOLDEN THE 28.1.1, DEF 28.0.1–28.0.3, BOOK V Mathematics.
-[^b02-54]: forcing: GOLDEN THE 28.1.1, BOOK V Mathematics.
-[^b02-55]: GOLDEN THE 29.1.1. The formal conclusion is uniqueness for the supplied reflection.
-[^b02-56]: forcing: GOLDEN DEF 30.0.2, DEF 30.0.3
-[^b02-57]: forcing: GOLDEN THE 30.1.1
-[^b02-58]: forcing: GOLDEN BRIDGE 30.B
-[^b02-59]: GOLDEN `D0-ZETA8-REGISTRY-001` and THE 3.11.B motivate the comparison of two $\mathbb Z_2$ actions. The current finite calculation is in `vp_z2_spinor_cover.py` and `D0.Synthesis.Z2SpinorCover.z2_spinor_cover` (`D0-Z2-SPINOR-COVER-001`).
-[^b02-60]: forcing: GOLDEN THE 3.11.B
 
 ## 02.V16-CHANNEL-BALANCE — fixed-tick finite budget
 

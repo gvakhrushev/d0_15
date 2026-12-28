@@ -47,7 +47,7 @@ Read poles from the appropriate resolvent. A large feedback response alone does 
 
 ### A neutral leakage scale
 
-Book 02 defines a signed difference [^b04-7].
+Book 02 defines a signed difference.
 
 ```math
 \Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}
@@ -56,7 +56,7 @@ Book 02 defines a signed difference [^b04-7].
 
 The nonzero coefficient of the irrational $\varphi$ proves that the difference is nonzero. The exact bounds are $-\varphi^{-16}<\Delta_\alpha<0$ (`D0-DELTA-ALPHA-EXACT-001`, `D0-DELTA-ALPHA-SEAM-CLOSED-001`).
 
-For an isolated amplitude equal to this difference, a unit quadratic detector gives [^b04-4]
+For an isolated amplitude equal to this difference, a unit quadratic detector gives
 
 ```math
 P_{\rm sterile}:=\Delta_\alpha^2
@@ -66,24 +66,24 @@ P_{\rm sterile}:=\Delta_\alpha^2
 
 Use [exact coordinates](../04_CERTIFICATES/vp_neutrino_delta_alpha_norm_square.py) here. Direct floating-point subtraction of the two large terms loses precision. Sign blindness alone would also allow a fourth power. With a reference amplitude a linear interference term is possible.
 
-Multiplying by the electron rest energy of Book 03 gives a [one-mode comparison](../04_CERTIFICATES/vp_neutrino_mass_passport.py) of about $0.0881$ eV [^b04-5] [^b04-6]. This assignment (`D0-NEUTRINO-MASS-PASSPORT-001`) needs further maps to a beta-decay mass or a sum over eigenstates.
+Multiplying by the electron rest energy of Book 03 gives a [one-mode comparison](../04_CERTIFICATES/vp_neutrino_mass_passport.py) of about $0.0881$ eV. This assignment (`D0-NEUTRINO-MASS-PASSPORT-001`) needs further maps to a beta-decay mass or a sum over eigenstates.
 
 The coefficient calculation (`D0-DELTA-ALPHA-MOMENT-001`, `D0-ALPHA-MU2-FULL-LEDGER-001`), the inverse-log obstruction (`D0-CVFT-F1`) and conditional residue extraction (`D0-DIXMIER-RESIDUE-OWNER-001`) have different hypotheses. None selects a neutrino detector.
 
 ### Winding and charge
 
-Consider a connected graph as a one-dimensional complex. Set the phases on a spanning tree to one by a vertex gauge transformation. Each remaining edge carries an independent cycle phase. For $b_1=|E|-|V|+1$ the two coefficient choices give [^b04-8]
+Consider a connected graph as a one-dimensional complex. Set the phases on a spanning tree to one by a vertex gauge transformation. Each remaining edge carries an independent cycle phase. For $b_1=|E|-|V|+1$ the two coefficient choices give
 
 ```math
 H^1(G;U(1))\cong U(1)^{b_1},\qquad
 H^1(G;\mathbb Z)\cong\mathbb Z^{b_1}.
 ```
 
-On a single cycle the holonomy can be any $e^{i\theta}$. Integer winding instead counts turns of a continuous circle map. Likewise, a character $e^{i\theta}\mapsto e^{iq\theta}$ is single-valued only when $q$ is an integer in the chosen unit. One must specify which object represents physical charge [^b04-9]. Filling triangles would change the complex and the relevant cycles.
+On a single cycle the holonomy can be any $e^{i\theta}$. Integer winding instead counts turns of a continuous circle map. Likewise, a character $e^{i\theta}\mapsto e^{iq\theta}$ is single-valued only when $q$ is an integer in the chosen unit. One must specify which object represents physical charge. Filling triangles would change the complex and the relevant cycles.
 
 ### Which integer does a golden power determine?
 
-On $\mathbb Z[\varphi]$, one integer map is the sum over the two real embeddings [^b04-10] [^b04-11].
+On $\mathbb Z[\varphi]$, one integer map is the sum over the two real embeddings.
 
 ```math
 \operatorname{Tr}(\varphi^k)=L_k=\varphi^k+\psi^k,\qquad \psi=-1/\varphi.
@@ -91,7 +91,7 @@ On $\mathbb Z[\varphi]$, one integer map is the sum over the two real embeddings
 
 The recurrence $L_{k+2}=L_{k+1}+L_k$ with $L_0=2,L_1=1$ gives $1,3,4,7,11,18$ for $k=1,\ldots,6$. Its first prime entries are 3, 7 and 11. For the toral matrix of Book 03 the signed trace is $(-1)^k L_k$.
 
-To prove uniqueness, specify the class of maps. Conjugation-invariant additive maps to $\mathbb Z$ with $f(1)=2$ satisfy $2f(\varphi)=f(\varphi)+f(1-\varphi)=2$. Additivity then gives $f(a+b\varphi)=2a+b$, the trace. Without additivity the norm is another internal integer map [^b04-12]. Using primes from the sequence as mixing denominators is a further model choice.
+To prove uniqueness, specify the class of maps. Conjugation-invariant additive maps to $\mathbb Z$ with $f(1)=2$ satisfy $2f(\varphi)=f(\varphi)+f(1-\varphi)=2$. Additivity then gives $f(a+b\varphi)=2a+b$, the trace. Without additivity the norm is another internal integer map. Using primes from the sequence as mixing denominators is a further model choice.
 
 ### Supports and selectors
 
@@ -138,7 +138,7 @@ Use $F=PU^\dagger QUP$ for leakage, $R=D^\dagger D$ for readout and an effective
 
 ### 04.1.SPINE The rank-three split
 
-In $K(9,11,13)$ the adjacency $A$ maps every vector to one constant on each zone. Let $\mathcal R$ be the span of the three zone indicators [^b04-14]. In that basis its restriction has matrix
+In $K(9,11,13)$ the adjacency $A$ maps every vector to one constant on each zone. Let $\mathcal R$ be the span of the three zone indicators. In that basis its restriction has matrix
 
 ```math
 A|_{\mathcal R}=\begin{pmatrix}0&11&13\\9&0&13\\9&11&0\end{pmatrix},
@@ -147,13 +147,13 @@ A|_{\mathcal R}=\begin{pmatrix}0&11&13\\9&0&13\\9&11&0\end{pmatrix},
 
 Thus the image equals $\mathcal R$. The orthogonal complement is the direct sum of three zero-sum subspaces of dimensions 8, 10 and 12. Adjacency kills each, giving $\dim\ker A=30$.
 
-For transport $J(x)=Ax$ these 30 directions are invisible [^b04-15]. A spectral trace can still count them. For example, $\operatorname{Tr}e^{-tA^2}$ includes 30 terms equal to one. Calling them dark matter would require specifying which physical detectors and interactions continue to miss them.
+For transport $J(x)=Ax$ these 30 directions are invisible. A spectral trace can still count them. For example, $\operatorname{Tr}e^{-tA^2}$ includes 30 terms equal to one. Calling them dark matter would require specifying which physical detectors and interactions continue to miss them.
 
 ### 04.1.START The first shell and a counting assumption
 
-The shell model assigns separate addresses to four roles (Book 03 §03.23) and five operations [^b04-16] — code, canonization, test, history and access. With disjoint sets the sum is $4+5=9$. Taking the smallest positive step preserving orientation then gives $9,11,13$. Separating the operations requires five addresses under that encoding rule. It does not require the two sets to be disjoint.
+The shell model assigns separate addresses to four roles (Book 03 §03.23) and five operations — code, canonization, test, history and access. With disjoint sets the sum is $4+5=9$. Taking the smallest positive step preserving orientation then gives $9,11,13$. Separating the operations requires five addresses under that encoding rule. It does not require the two sets to be disjoint.
 
-For a different count, suppose each of the five coordinates independently has order $R$ choices and a positive fraction of tuples are allowed. Then $\#\Omega(R)\asymp R^5$ [^b04-17]. Merely naming five operations does not establish independence or explain a decay rate.
+For a different count, suppose each of the five coordinates independently has order $R$ choices and a positive fraction of tuples are allowed. Then $\#\Omega(R)\asymp R^5$. Merely naming five operations does not establish independence or explain a decay rate.
 
 ### 04.CVFT.F3 Which baryon poles?
 
@@ -203,25 +203,25 @@ Use these files to check the hypotheses of a result before applying it.
 
 ### The spectral operator the matter book reads from
 
-Let $n=(9,11,13)$ and $d_i=33-n_i$, so the zone degrees are $(24,22,20)$. Write $D$ for the diagonal degree matrix. We use [^b04-18]
+Let $n=(9,11,13)$ and $d_i=33-n_i$, so the zone degrees are $(24,22,20)$. Write $D$ for the diagonal degree matrix. We use
 
 ```math
 L_{\rm sym}=I-D^{-1/2}AD^{-1/2}
 =D^{1/2}(I-D^{-1}A)D^{-1/2}.
 ```
 
-The random-walk Laplacian has the same spectrum by similarity [^b04-19]. A symmetric eigensolver is valid on $L_{\rm sym}$. Applying it directly to the nonsymmetric matrix can change the answer.
+The random-walk Laplacian has the same spectrum by similarity. A symmetric eigensolver is valid on $L_{\rm sym}$. Applying it directly to the nonsymmetric matrix can change the answer.
 
-On the normalized zone indicators the matrix $S=I-L_{\rm sym}$ has zero diagonal and entries $\sqrt{n_i n_j/(d_i d_j)}$ off the diagonal [^b04-20]. Its determinant on that space is $2\prod_i n_i/d_i=39/160$ and its trace is zero. The normalized constant mode $D^{1/2}\mathbf1$ has $S$ eigenvalue 1. The other two eigenvalues of $L_{\rm sym}$ therefore have sum 3 and product $2+39/160=359/160$.
+On the normalized zone indicators the matrix $S=I-L_{\rm sym}$ has zero diagonal and entries $\sqrt{n_i n_j/(d_i d_j)}$ off the diagonal. Its determinant on that space is $2\prod_i n_i/d_i=39/160$ and its trace is zero. The normalized constant mode $D^{1/2}\mathbf1$ has $S$ eigenvalue 1. The other two eigenvalues of $L_{\rm sym}$ therefore have sum 3 and product $2+39/160=359/160$.
 
-The 30 within-zone differences give eigenvalue 1 for $L_{\rm sym}$. The complete spectrum with multiplicities is [^b04-21]
+The 30 within-zone differences give eigenvalue 1 for $L_{\rm sym}$. The complete spectrum with multiplicities is
 
 ```math
 0,\quad 1^{(30)},\quad
 \lambda_\pm=\frac32\pm\frac{\sqrt{10}}{40}.
 ```
 
-Thus $160\lambda_\pm^2-480\lambda_\pm+359=0$ (`D0-SCENE-ACTIVE-EIGENVALUES-001`, `vp_scene_active_eigenvalues_exact.py`). The proposed rescaling by $\varphi^{-1}$ gives $0.8781911$ and $0.9759109$ for the pair [^b04-22]. Neither a uniform population of the 30 modes nor a particle assignment follows from multiplicity.
+Thus $160\lambda_\pm^2-480\lambda_\pm+359=0$ (`D0-SCENE-ACTIVE-EIGENVALUES-001`, `vp_scene_active_eigenvalues_exact.py`). The proposed rescaling by $\varphi^{-1}$ gives $0.8781911$ and $0.9759109$ for the pair. Neither a uniform population of the 30 modes nor a particle assignment follows from multiplicity.
 
 ## 04.3 What a selector proves
 
@@ -237,7 +237,7 @@ The model treats a phason as a change in the internal position of a cut-and-proj
 
 [PhasonStrainGenerations](../03_FORMALIZATION/D0/Matter/PhasonStrainGenerations.lean) takes the three shell labels as modes. Their ordered triples number 27 and their sorted triples 10. [GenerationMultiplicity](../03_FORMALIZATION/D0/Matter/GenerationMultiplicity.lean) uses a three-element branch index and replicates charges over it (`D0-MATTER-REP-001`).
 
-**Does a budget give three independently?** The proposed ratio [^b04-28] is $I_n=L_n/(9n)$. The Lucas recurrence gives
+**Does a budget give three independently?** The proposed ratio is $I_n=L_n/(9n)$. The Lucas recurrence gives
 
 | $n$ | 9 | 10 | 13 | 14 | 15 | 16 | 17 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -268,9 +268,9 @@ U=\frac15\begin{pmatrix}3&4&0\\-4&3&0\\0&0&5\end{pmatrix}.
 
 Its rows are orthonormal and the first row of the squared response is $(9/25,16/25,0)$. This supplies a non-permutation example. The commutator alone does not select the angle.
 
-The three interfaces form a triangle with cycle rank $3-3+1=1$ [^b04-29]. Identifying this cycle with the phase in the [three-angle CKM convention](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-ckm-matrix.pdf) requires a map to a complex mixing matrix. The static ratio $M_{ij}={\rm shared}/\sqrt{{\rm cap}_i{\rm cap}_j}$ gives a proposed comparison. A poor fit would exclude that choice alone.
+The three interfaces form a triangle with cycle rank $3-3+1=1$. Identifying this cycle with the phase in the [three-angle CKM convention](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-ckm-matrix.pdf) requires a map to a complex mixing matrix. The static ratio $M_{ij}={\rm shared}/\sqrt{{\rm cap}_i{\rm cap}_j}$ gives a proposed comparison. A poor fit would exclude that choice alone.
 
-A fourth generation requires a fourth zone only under an additional assignment rule [^b04-30]. The exclusion of a new zone type remains `D0-TOWER-STOP-NOEXT-001`.
+A fourth generation requires a fourth zone only under an additional assignment rule. The exclusion of a new zone type remains `D0-TOWER-STOP-NOEXT-001`.
 
 ### 04.4.5 CKM K-class and oriented CP area
 
@@ -278,7 +278,7 @@ A fourth generation requires a fourth zone only under an additional assignment r
 
 ### 04.4.6 CKM↔PMNS hierarchy inversion from rank-nullity
 
-The nonzero adjacency eigenvalues are approximately $21.8374,-9.7583,-12.0791$. Their separations matter only in relation to a perturbation. A bound on subspace rotation requires a mismatch and an isolated spectral gap (`D0-CKM-DAVIS-KAHAN-GAP-BOUND-001`) [^b04-31].
+The nonzero adjacency eigenvalues are approximately $21.8374,-9.7583,-12.0791$. Their separations matter only in relation to a perturbation. A bound on subspace rotation requires a mismatch and an isolated spectral gap (`D0-CKM-DAVIS-KAHAN-GAP-BOUND-001`).
 
 A degenerate 30-dimensional kernel permits arbitrary orthonormal bases, including equal bases with zero mixing. Even with the $8+10+12$ split there is no selected PMNS pattern. The CKM basis ambiguity is explicit in `D0-CKM-OVERLAP-UNDERDETERMINATION-NOGO-001`.
 
@@ -292,7 +292,7 @@ A [centered window](../03_FORMALIZATION/D0/Physics/WindowOffsetChirality.lean) p
 
 ### 04.4.9 Neutrino as neutral bulk phason wave
 
-To apply §04.U to a neutrino, identify both its mode and the actual electromagnetic probe. A single-site probe distinguishes $e_0-e_1$ from zero even though the mode belongs to the kernel. The proposed mass ratio $m_\nu/m_e\sim\Delta_\alpha^2$ [^b04-32] needs a separate mechanism. A nonzero commutator on one space can vanish on another block. The four-state example of Book 03 does not identify a least positive eigenvalue on the 30-dimensional kernel.
+To apply §04.U to a neutrino, identify both its mode and the actual electromagnetic probe. A single-site probe distinguishes $e_0-e_1$ from zero even though the mode belongs to the kernel. The proposed mass ratio $m_\nu/m_e\sim\Delta_\alpha^2$ needs a separate mechanism. A nonzero commutator on one space can vanish on another block. The four-state example of Book 03 does not identify a least positive eigenvalue on the 30-dimensional kernel.
 
 ## 04.5 Terminal matter triad
 
@@ -318,17 +318,17 @@ These relations specify the model. To apply it, show how each role is implemente
 
 ### 04.5.1 What follows from the prime edge count?
 
-The scene has $9\cdot11+9\cdot13+11\cdot13=359$ edges. The number is prime. The suggested implication from primality to absence of continuous internal orbits [^b04-37] fails for a vector space on these edges. For example, rotating the plane spanned by two edge coordinates while fixing the others gives a continuous orthogonal action in dimension 359. To exclude it one must specify the structure that allowed transformations preserve.
+The scene has $9\cdot11+9\cdot13+11\cdot13=359$ edges. The number is prime. The suggested implication from primality to absence of continuous internal orbits fails for a vector space on these edges. For example, rotating the plane spanned by two edge coordinates while fixing the others gives a continuous orthogonal action in dimension 359. To exclude it one must specify the structure that allowed transformations preserve.
 
 The count alone does not even determine the graph (`D0-EDGE359-SCENE-SELECTION-NOGO-001`). The triple $(7,10,17)$ also gives 359.
 
 ### 04.5.2 Capacity of a single address
 
-If a channel must be recoverable from a single edge label, at most 359 labels can be distinguished [^b04-38]. Two successive labels allow more words. A quantum claim about decoherence requires a state, dynamics and an interference test. A collision of labels alone is a failure of that encoding.
+If a channel must be recoverable from a single edge label, at most 359 labels can be distinguished. Two successive labels allow more words. A quantum claim about decoherence requires a state, dynamics and an interference test. A collision of labels alone is a failure of that encoding.
 
 ### 04.5.3 The companion blocks
 
-In the proposed edge space take a direct sum of a 352-dimensional bulk and cyclic companion blocks $C_4(\lambda),R_3(\lambda)$. Each block shifts through a basis and multiplies by $\lambda$ on return. Its $n$th power is $\lambda I$ for $n=4,3$ respectively, and its characteristic polynomial is $z^n-\lambda$. Thus [^b04-39]
+In the proposed edge space take a direct sum of a 352-dimensional bulk and cyclic companion blocks $C_4(\lambda),R_3(\lambda)$. Each block shifts through a basis and multiplies by $\lambda$ on return. Its $n$th power is $\lambda I$ for $n=4,3$ respectively, and its characteristic polynomial is $z^n-\lambda$. Thus
 
 ```math
 D_E(z,\lambda)=D_{\rm bulk}(z)(z^4-\lambda)(z^3-\lambda).
@@ -338,7 +338,7 @@ The roots $\lambda^{1/n}\xi_n^j$ with $\xi_n=e^{2\pi i/n}$ give the two branch e
 
 ### 04.5.4 Fibonacci fusion and the index comparison
 
-For the rule $\tau\otimes\tau=1\oplus\tau$, a positive additive and multiplicative dimension satisfies $d^2=1+d$ and gives $d=\varphi$ [^b04-40]. Its square equals $(3+\sqrt5)/2$, also the $n=5$ index value in Book 01 §01.21.3. This numerical identity does not construct a subfactor or a braiding on the edges. Relating the exponents or a Higgs projector to that structure remains open.
+For the rule $\tau\otimes\tau=1\oplus\tau$, a positive additive and multiplicative dimension satisfies $d^2=1+d$ and gives $d=\varphi$. Its square equals $(3+\sqrt5)/2$, also the $n=5$ index value in Book 01 §01.21.3. This numerical identity does not construct a subfactor or a braiding on the edges. Relating the exponents or a Higgs projector to that structure remains open.
 
 ### 04.5.5 The units modulo 44 and the Cabibbo comparison
 
@@ -379,12 +379,12 @@ For $T>0$, the recovery equation $T P(i)=r_i$ uniquely gives $P(i)=r_i/T$. A pro
 
 ### 04.6.π The structural angle and its normalization
 
-The proposed angular step is $\delta\theta=\rho/(\pi_0\varphi)$ [^b04-53]. Two inputs determine the answer.
+The proposed angular step is $\delta\theta=\rho/(\pi_0\varphi)$. Two inputs determine the answer.
 
-1. Use $\rho=3/5$, the ratio of zone count to operational role count [^b04-54]. Counting alone does not specify which weights are appropriate.
-2. Require $\delta\theta=\delta_0=1/(2\varphi^3)$ [^b04-55]. A different internal rule, for example a step of $2\delta_0$, would also introduce no fitted constant.
+1. Use $\rho=3/5$, the ratio of zone count to operational role count. Counting alone does not specify which weights are appropriate.
+2. Require $\delta\theta=\delta_0=1/(2\varphi^3)$. A different internal rule, for example a step of $2\delta_0$, would also introduce no fitted constant.
 
-**04.6.π.4.** With these inputs the closure balance [^b04-57] [^b04-58] gives
+**04.6.π.4.** With these inputs the closure balance gives
 
 ```math
 \frac1{2\varphi^3}=\frac3{5\pi_0\varphi}
@@ -392,7 +392,7 @@ The proposed angular step is $\delta\theta=\rho/(\pi_0\varphi)$ [^b04-53]. Two i
 \pi_0=\frac65\varphi^2\approx3.1416407865.
 ```
 
-[The Lean implication](../03_FORMALIZATION/D0/Geometry/Pi0DiscreteAngle.lean) and `vp_pi0_discrete_angle.py` use the balance. The result belongs to $\mathbb Q(\varphi)$ [^b04-56]. Its difference from $\pi$ is about $4.81\times10^{-5}$. A curvature interpretation needs a geometry and an error law.
+[The Lean implication](../03_FORMALIZATION/D0/Geometry/Pi0DiscreteAngle.lean) and `vp_pi0_discrete_angle.py` use the balance. The result belongs to $\mathbb Q(\varphi)$. Its difference from $\pi$ is about $4.81\times10^{-5}$. A curvature interpretation needs a geometry and an error law.
 
 **04.6.π.5.** Define $m_0=2\pi_0$ and $t_0=1/m_0=(5/12)\varphi^{-2}$. Their dimensionless product is one (`D0-MASS-CHAIN-001`, `vp_mass_chain_alpha.py`). In the expression of Book 02 §02.13.4,
 
@@ -402,7 +402,7 @@ The proposed angular step is $\delta\theta=\rho/(\pi_0\varphi)$ [^b04-53]. Two i
 
 This is a rewriting of `D0-DELTA-ALPHA-MOMENT-001`. Counting all subsets gives $2^{11}$. Realizing that multiplicity in a feedback trace still needs an operator (`vp_feshbach_residue_amplitudes.py`, `D0-CVFT-F1`). A proposed mass $m_0 W$ requires an independently determined winding $W$ for each state (`D0-GEN-MASS-001`).
 
-**Frequency convention.** For a rest period $\tau$, ordinary frequency is $1/\tau$ and angular frequency is $2\pi/\tau$. With $c=\hbar=1$, assume $E=\gamma\omega_0$, $\mathbf p=\gamma\omega_0\mathbf v$ and $\gamma=(1-|\mathbf v|^2)^{-1/2}$. Then $E^2-|\mathbf p|^2=\omega_0^2$ [^b04-59]. This checks the relativistic assignment for a given rest frequency.
+**Frequency convention.** For a rest period $\tau$, ordinary frequency is $1/\tau$ and angular frequency is $2\pi/\tau$. With $c=\hbar=1$, assume $E=\gamma\omega_0$, $\mathbf p=\gamma\omega_0\mathbf v$ and $\gamma=(1-|\mathbf v|^2)^{-1/2}$. Then $E^2-|\mathbf p|^2=\omega_0^2$. This checks the relativistic assignment for a given rest frequency.
 
 ### 04.6B Quaternionic signs and spin
 
@@ -410,40 +410,40 @@ Left multiplication by $i$ satisfies $L_i^2=-I$ and $L_i^4=I$ [^b04-60]. $F_N=PU
 
 ### 04.6.PAULI Exchange, exclusion and a separate rate estimate
 
-Assume the canonical anticommutation relations over $\mathbb C$ [^b04-61].
+Assume the canonical anticommutation relations over $\mathbb C$.
 
 ```math
 \{a_i,a_j^\dagger\}=\delta_{ij}I,\qquad
 \{a_i,a_j\}=\{a_i^\dagger,a_j^\dagger\}=0.
 ```
 
-For $i=j$, $2(a_i^\dagger)^2=0$, so double creation in a mode vanishes [^b04-62]. This proves exclusion under the CAR assumption.
+For $i=j$, $2(a_i^\dagger)^2=0$, so double creation in a mode vanishes. This proves exclusion under the CAR assumption.
 
-For two indistinguishable separated points in $\mathbb R^3$, remove the centre and distance. The relative direction is a point of $\mathbb{RP}^2$, whose double cover is $S^2$. The two one-dimensional exchange characters are $+1$ and $-1$ [^b04-63]. Choosing the Fermi character takes the latter. A spin-statistics theorem would have to connect exchange to rotations.
+For two indistinguishable separated points in $\mathbb R^3$, remove the centre and distance. The relative direction is a point of $\mathbb{RP}^2$, whose double cover is $S^2$. The two one-dimensional exchange characters are $+1$ and $-1$. Choosing the Fermi character takes the latter. A spin-statistics theorem would have to connect exchange to rotations.
 
-The decay estimate [^b04-64] uses the separate count of §04.1.START. If $\#\Omega(R)\asymp R^5$ and the mean contribution per configuration stays bounded above and away from zero, the total rate has that order. The number of role names alone fixes no exponent.
+The decay estimate uses the separate count of §04.1.START. If $\#\Omega(R)\asymp R^5$ and the mean contribution per configuration stays bounded above and away from zero, the total rate has that order. The number of role names alone fixes no exponent.
 
 ### 04.6.M1 Which assumptions carry the other interpretations?
 
-**Orientation.** The Lucas error $L_n-\varphi^n=(-\varphi)^{-n}$ alternates. Two is the least positive step preserving its sign (Book 03 §03.23.6) [^b04-65].
+**Orientation.** The Lucas error $L_n-\varphi^n=(-\varphi)^{-n}$ alternates. Two is the least positive step preserving its sign (Book 03 §03.23.6).
 
-**Spatial dimension.** The knot interpretation starts with stable one-dimensional defects of codimension two [^b04-66]. That choice gives dimension three. One must still derive the defect type, its stability and a time variable.
+**Spatial dimension.** The knot interpretation starts with stable one-dimensional defects of codimension two. That choice gives dimension three. One must still derive the defect type, its stability and a time variable.
 
-**Gauge.** Port counts do not specify a representation of a braid group or its image [^b04-67]. Even the trivial representation exists for every valence. Section 04.11 separates finite decompositions from gauge dynamics.
+**Gauge.** Port counts do not specify a representation of a braid group or its image. Even the trivial representation exists for every valence. Section 04.11 separates finite decompositions from gauge dynamics.
 
-**Charge.** Projecting three equally spaced planar vectors onto the direction of one gives ratios $1,-1/2,-1/2$. Scaling the first to $2/3$ gives $2/3,-1/3,-1/3$ [^b04-68]. The scale and the physical projection are inputs, as in §04.4.7.
+**Charge.** Projecting three equally spaced planar vectors onto the direction of one gives ratios $1,-1/2,-1/2$. Scaling the first to $2/3$ gives $2/3,-1/3,-1/3$. The scale and the physical projection are inputs, as in §04.4.7.
 
-**Generations.** One can assign the point, cycle and shell to $e,\mu,\tau$ [^b04-69]. The assignment must explain the two-orbit obstruction and the open exhaustivity condition `D0-TOWER-STOP-NOEXT-001`.
+**Generations.** One can assign the point, cycle and shell to $e,\mu,\tau$. The assignment must explain the two-orbit obstruction and the open exhaustivity condition `D0-TOWER-STOP-NOEXT-001`.
 
-**Gravity.** Assuming strengths proportional to inverse partner counts and counts of orders $R^4$ and $R^2$ gives $F_{\rm grav}/F_{\rm local}\asymp R^{-2}$ [^b04-70]. This dimensional comparison cannot supply the source or field equations of Book 07.
+**Gravity.** Assuming strengths proportional to inverse partner counts and counts of orders $R^4$ and $R^2$ gives $F_{\rm grav}/F_{\rm local}\asymp R^{-2}$. This dimensional comparison cannot supply the source or field equations of Book 07.
 
-**Energy fraction.** The proposed expression $1/(1+\varphi^{-1})$ equals $\varphi^{-1}\simeq0.618034$ [^b04-71]. The earlier values 0.72 and 0.69 do not follow from it. Book 08 needs a separate calculation for a cosmological fraction.
+**Energy fraction.** The proposed expression $1/(1+\varphi^{-1})$ equals $\varphi^{-1}\simeq0.618034$. The earlier values 0.72 and 0.69 do not follow from it. Book 08 needs a separate calculation for a cosmological fraction.
 
-**Antimatter.** The scarcity argument [^b04-72] assigns an erasure cost to NOT. A bit flip is bijective, so logical erasure cannot justify this cost. [A physical implementation](https://arxiv.org/abs/2302.11908) can dissipate work, which depends on the protocol. One would need the production dynamics and both complete costs.
+**Antimatter.** The scarcity argument assigns an erasure cost to NOT. A bit flip is bijective, so logical erasure cannot justify this cost. [A physical implementation](https://arxiv.org/abs/2302.11908) can dissipate work, which depends on the protocol. One would need the production dynamics and both complete costs.
 
-**Scalar mass.** A square face has diagonal-to-edge ratio $\sqrt2$ [^b04-73]. The [frozen assignment](../04_CERTIFICATES/vp_higgs_cube_forcing.py) gives $\sqrt2\,m_Z=128.95874$ GeV for $m_Z=91.1876$ GeV. The comparison value 125.25 GeV is 2.876% lower. Neither the particle assignment nor a running correction follows from the square.
+**Scalar mass.** A square face has diagonal-to-edge ratio $\sqrt2$. The [frozen assignment](../04_CERTIFICATES/vp_higgs_cube_forcing.py) gives $\sqrt2\,m_Z=128.95874$ GeV for $m_Z=91.1876$ GeV. The comparison value 125.25 GeV is 2.876% lower. Neither the particle assignment nor a running correction follows from the square.
 
-**Time.** For fixed positive semidefinite $L$, $\partial_t\operatorname{Tr}e^{-tL}=-\operatorname{Tr}(Le^{-tL})\le0$. A varying generator or a reversible evolution with memory needs a new argument. Losing a local label can preserve the distinction in correlations [^b04-74].
+**Time.** For fixed positive semidefinite $L$, $\partial_t\operatorname{Tr}e^{-tL}=-\operatorname{Tr}(Le^{-tL})\le0$. A varying generator or a reversible evolution with memory needs a new argument. Losing a local label can preserve the distinction in correlations.
 
 ## 04.7 Electroweak radial depth as a concrete finite variational selector
 
@@ -473,9 +473,9 @@ The comparison in GeV requires the Book 03 calibration. The Higgs and Yukawa com
 
 ### 04.7.1 Electron reference and the two expressions for the index
 
-The calibration fixes $R_e=1$. Its finite selection proof is in §04.8. A separate proposal [^b04-76] identifies the electron with a shortest stable charged cycle. It needs a charged dynamics, a periodic mode and uniqueness up to equivalence. Under the inverse-period convention a shortest cycle actually has the **largest** mass index. Longer cycles would give lighter copies.
+The calibration fixes $R_e=1$. Its finite selection proof is in §04.8. A separate proposal identifies the electron with a shortest stable charged cycle. It needs a charged dynamics, a periodic mode and uniqueness up to equivalence. Under the inverse-period convention a shortest cycle actually has the **largest** mass index. Longer cycles would give lighter copies.
 
-The proposed normalization $m(e)\equiv\alpha^{-1}$ [^b04-77] uses the scene count $9\cdot11+11\cdot13+13\cdot9=359$ for one of two expressions. Book 02 compares them with the signed difference $\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$. A meaningful closeness test bounds $|\Delta_\alpha|$. The nonzero residual leaves the normalization an input. The raw inverse of an integer period is at most one, so a rescaling would be required even to express this index.
+The proposed normalization $m(e)\equiv\alpha^{-1}$ uses the scene count $9\cdot11+11\cdot13+13\cdot9=359$ for one of two expressions. Book 02 compares them with the signed difference $\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$. A meaningful closeness test bounds $|\Delta_\alpha|$. The nonzero residual leaves the normalization an input. The raw inverse of an integer period is at most one, so a rescaling would be required even to express this index.
 
 ## 04.8 Charged leptons as a concrete finite variational selector family
 
@@ -483,21 +483,21 @@ The proposed normalization $m(e)\equiv\alpha^{-1}$ [^b04-77] uses the scene coun
 
 ### What would count as a mass derivation?
 
-The M1 proposal [^b04-82] requires a rule for the ratios that can be fixed before comparison. Distinguish three mechanisms.
+The M1 proposal requires a rule for the ratios that can be fixed before comparison. Distinguish three mechanisms.
 
-1. **Period (04.8.M.1–3).** Supply a history update $\Pi$ and a reproducible equivalence $\sim$ [^b04-83] [^b04-84]. For a recurrent state with a finite exact return define
+1. **Period (04.8.M.1–3).** Supply a history update $\Pi$ and a reproducible equivalence $\sim$. For a recurrent state with a finite exact return define
 
    $$\tau(X)=\min\{n>0:\Pi^n(X)\sim X\},\qquad m_{\rm per}(X)=1/\tau(X).$$
 
-   With one counted return per primitive cycle, the long-run density is $1/\tau$ [^b04-85] [^b04-86]. An idempotent canonical representative map would give period one on its image. Verification alone does not supply the recurrent update.
-2. **Winding (04.8.M.rest).** The proposal $m_{\rm rest}=m_0 W$ [^b04-87] requires the charge, winding and clock of the internal loop. Zero address motion alone fixes none of these. With $W$ windings per period the frequency would be $W/\tau$.
-3. **Path length (04.8.L.1.B).** Concatenation at a common endpoint gives $Z(\gamma_1\circ\gamma_2)=Z(\gamma_1)+Z(\gamma_2)$ for edge count $Z$ [^b04-90]. A mass proportional to length and one proportional to inverse period give opposite orderings when each edge costs one tick.
+   With one counted return per primitive cycle, the long-run density is $1/\tau$. An idempotent canonical representative map would give period one on its image. Verification alone does not supply the recurrent update.
+2. **Winding (04.8.M.rest).** The proposal $m_{\rm rest}=m_0 W$ requires the charge, winding and clock of the internal loop. Zero address motion alone fixes none of these. With $W$ windings per period the frequency would be $W/\tau$.
+3. **Path length (04.8.L.1.B).** Concatenation at a common endpoint gives $Z(\gamma_1\circ\gamma_2)=Z(\gamma_1)+Z(\gamma_2)$ for edge count $Z$. A mass proportional to length and one proportional to inverse period give opposite orderings when each edge costs one tick.
 
 Any comparison needs a choice among these observables or a proof relating them on the same dynamics.
 
 ### Lucas counts and the three-family proposal
 
-For the transfer matrix of §04.0 the signed trace is $(-1)^n L_n$ [^b04-88]. Integrality by itself allows many other sequences. The threshold test in §04.4 does not derive a cutoff at 15. The independent algebraic question is whether an actual representation supplies three families.
+For the transfer matrix of §04.0 the signed trace is $(-1)^n L_n$. Integrality by itself allows many other sequences. The threshold test in §04.4 does not derive a cutoff at 15. The independent algebraic question is whether an actual representation supplies three families.
 
 **04.8.SEDENION.3.** The deprecated `D0-SEDENIONS-THREE-GENERATIONS-001` constructs three labels with permutations. The following statements specify the algebra that can be used instead.
 
@@ -524,7 +524,7 @@ The charged-scalar control `D0-MAJORANA-BL-SCALAR-COMPENSATION-NOGO-001` permits
 
 ### Muon ratio from the Lucas proposal
 
-For the memory and reference layers $11,4$ [^b04-89], $L_{11}=199$ and $L_4=7$. Assigning these counts to two required loops and adding their lengths gives 206. Each assignment needs justification. Charging an extra $\varphi^{-2}$ on entry and exit gives the candidate
+For the memory and reference layers $11,4$, $L_{11}=199$ and $L_4=7$. Assigning these counts to two required loops and adding their lengths gives 206. Each assignment needs justification. Charging an extra $\varphi^{-2}$ on entry and exit gives the candidate
 
 $$R_\mu^{\rm Lucas}=L_{11}+L_4+2\varphi^{-2}=209-\sqrt5.$$
 
@@ -595,27 +595,27 @@ Thus one measured splitting sets the scale. For example, a supplied $\Delta m_{3
 
 ### 04.9.1 Conditional beat law
 
-In the beat proposal [^b04-94] [^b04-95], suppose two coherent amplitudes reach the same detector with frequencies $f_1=f_c$ and $f_2=f_c(1+\Delta)$. Squaring their sum gives [^b04-98]
+In the beat proposal, suppose two coherent amplitudes reach the same detector with frequencies $f_1=f_c$ and $f_2=f_c(1+\Delta)$. Squaring their sum gives
 
 $$I(t)=|A_1|^2+|A_2|^2+2\operatorname{Re}(\overline{A_1}A_2 e^{2\pi i\Delta f_ct}).$$
 
-For nonzero amplitudes and $f_c>0$, the modulation frequency is $|\Delta|f_c$. Taking $\Delta=\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$ uses the **signed** Book 02 residual [^b04-96] [^b04-97]. Two expressions for a constant supply no evolution law. To establish a physical oscillation one must derive the two propagating modes, their detuning, phases as a function of energy and distance, and the flavour projections at source and detector.
+For nonzero amplitudes and $f_c>0$, the modulation frequency is $|\Delta|f_c$. Taking $\Delta=\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$ uses the **signed** Book 02 residual. Two expressions for a constant supply no evolution law. To establish a physical oscillation one must derive the two propagating modes, their detuning, phases as a function of energy and distance, and the flavour projections at source and detector.
 
 ### 04.9.2 Distinct inputs to the comparison
 
 - [The archive probe criterion](../03_FORMALIZATION/D0/Matter/NeutrinoPhasonWaves.lean) concerns a linear observable on a finite graph. A propagation model needs an additional law. The proposed attenuation in [Book 08 §08.45](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0845-icecube) is strictly below one for positive depth. Whether this changes a detector prediction depends on the source spectrum and response.
-- The one-mode proposal [^b04-99] uses $P_{\rm sterile}=\Delta_\alpha^2$ (`D0-DELTA-ALPHA-EXACT-001`). `D0-NEUTRINO-MASS-PASSPORT-001` records the comparison $m_\nu/m_e\sim P_{\rm sterile}$ (`vp_neutrino_mass_passport.py`, `D0-BRIDGE-COMPRESSION-001`). `PASSPORT-CLOSED` applies to the comparison procedure. No eigenstate assignment or matching to the splitting scale above follows. A beat rate and a mass law need separate derivations.
+- The one-mode proposal uses $P_{\rm sterile}=\Delta_\alpha^2$ (`D0-DELTA-ALPHA-EXACT-001`). `D0-NEUTRINO-MASS-PASSPORT-001` records the comparison $m_\nu/m_e\sim P_{\rm sterile}$ (`vp_neutrino_mass_passport.py`, `D0-BRIDGE-COMPRESSION-001`). `PASSPORT-CLOSED` applies to the comparison procedure. No eigenstate assignment or matching to the splitting scale above follows. A beat rate and a mass law need separate derivations.
 - The trace-class obstruction `D0-ALPHA-PROFINITE-TOWER-NOGO-001` concerns dimensionless internal structure. It supplies no mass scale or measured $\alpha$.
 
 ## 04.10 CKM basis selection and mixing
 
 ### Counting parameters
 
-The three interfaces $(9,11),(11,13),(9,13)$ give the triangle in §04.4.4 [^b04-100]. Its cycle rank one counts a graph cycle. The familiar CKM count uses further structure. A generic $3\times3$ unitary has nine real parameters. Rephasing three up and three down states removes five phase parameters because the common phase acts trivially. The four parameters left can be written as three angles and a CP phase. The number of generations requires its own assignment. `D0-TOWER-STOP-NOEXT-001` still needs the exhaustivity argument [^b04-101].
+The three interfaces $(9,11),(11,13),(9,13)$ give the triangle in §04.4.4. Its cycle rank one counts a graph cycle. The familiar CKM count uses further structure. A generic $3\times3$ unitary has nine real parameters. Rephasing three up and three down states removes five phase parameters because the common phase acts trivially. The four parameters left can be written as three angles and a CP phase. The number of generations requires its own assignment. `D0-TOWER-STOP-NOEXT-001` still needs the exhaustivity argument.
 
 ### What would imply a hierarchy?
 
-Rank and nullity leave the relative bases free [^b04-102]. The finite Davis–Kahan example `D0-CKM-DAVIS-KAHAN-GAP-BOUND-001` has $\|(I-P_d)P_u\|_{\rm HS}^2=1/5$, gap $4$ and $\|V\|_{\rm HS}^2=8$, so $16/5\le8$. Applying a gap bound to physical mixing requires the physical mismatch, projectors and separation. Degeneracy alone permits zero mixing too.
+Rank and nullity leave the relative bases free. The finite Davis–Kahan example `D0-CKM-DAVIS-KAHAN-GAP-BOUND-001` has $\|(I-P_d)P_u\|_{\rm HS}^2=1/5$, gap $4$ and $\|V\|_{\rm HS}^2=8$, so $16/5\le8$. Applying a gap bound to physical mixing requires the physical mismatch, projectors and separation. Degeneracy alone permits zero mixing too.
 
 ### The two-step finite object
 
@@ -1168,74 +1168,6 @@ At the common centre of the circle $|z|^2\to 2$ in either convention. For both s
 
 ## Apparatus — sources & open obligations
 
-GOLDEN and v17 entries below identify the source of each proposal. Current scope is specified in the corresponding section and in the [claim registry](../02_REGISTRY/claims.csv).
+Historical manuscript provenance has been moved to [02_REGISTRY/LEGACY_CROSSWALK.md](../02_REGISTRY/LEGACY_CROSSWALK.md). Current scope is specified in the corresponding section and in the [claim registry](../02_REGISTRY/claims.csv).
 
-[^b04-4]: GOLDEN DEF 16.5.1
-[^b04-5]: GOLDEN THE 16.3.7
-[^b04-6]: GOLDEN CHK 16.3.8/16.3.9
-[^b04-7]: GOLDEN REM 16.3.SE
-[^b04-8]: GOLDEN THE 9.1.2
-[^b04-9]: GOLDEN REM 9.1.2.R
-[^b04-10]: GOLDEN DEF 9.2.1
-[^b04-11]: GOLDEN THE 9.2.2
-[^b04-12]: GOLDEN LEM 9.2.2.T
-[^b04-14]: GOLDEN THE 17.1.1
-[^b04-15]: GOLDEN THE 17.1.5 and COR 17.1.5.A
-[^b04-16]: GOLDEN LEM 3.10.B
-[^b04-17]: GOLDEN COR 3.10.C
-[^b04-18]: GOLDEN DEF 17.2.1, BOOK-III-SPECTRUM
-[^b04-19]: GOLDEN REM 17.2.1.A
-[^b04-20]: GOLDEN LEM 17.2.1.B
-[^b04-21]: GOLDEN THE 17.2.2 + COR 17.2.1.C
-[^b04-22]: GOLDEN DEF 17.2.3
-[^b04-28]: GOLDEN BOOK-VI-EXTENSIONS THE 61.5
-[^b04-29]: GOLDEN D0-THEORY-DOSSIER THE IV.1, claim `D0-MIXING-HIERARCHY-INVERSION-001`
-[^b04-30]: GOLDEN D0-THEORY-DOSSIER THE IV.1. Proposed contradiction argument.
-[^b04-31]: GOLDEN D0-THEORY-DOSSIER THE IV.3, claim `D0-MIXING-HIERARCHY-INVERSION-001`
-[^b04-32]: GOLDEN BOOK-04 Thm 04.9B, the `[J,Y]` bulk carrier
-[^b04-37]: GOLDEN BOOK-04 §04.5 prime-edge anyon scaffold.
-[^b04-38]: GOLDEN THE 61.8 "359 Limit", CORE→BRIDGE.
-[^b04-39]: GOLDEN BOOK-04 §04.5A companion embedding, Def 4.4A / Thm 4.4B.
-[^b04-40]: GOLDEN BOOK-04 §04.5D Fibonacci fusion / Jones index.
-[^b04-53]: GOLDEN DEF 6.2.1, BOOK-III-SPECTRUM
-[^b04-54]: GOLDEN THE 6.2.A, BOOK-III-SPECTRUM. Proposed contradiction argument.
-[^b04-55]: GOLDEN LEM 6.2.2, BOOK-III-SPECTRUM. Proposed contradiction argument.
-[^b04-56]: GOLDEN THE 6.2.B, BOOK-III-SPECTRUM
-[^b04-57]: GOLDEN THE 6.2.C, BOOK-III-SPECTRUM
-[^b04-58]: GOLDEN THE 6.2.4, BOOK-III-SPECTRUM
-[^b04-59]: GOLDEN THE 6.2.D, BOOK-III-SPECTRUM
 [^b04-60]: v17 Thm 04.6B / D0.Core. Proposed contradiction argument.
-[^b04-61]: GOLDEN DEF 24.P.2, BOOK-V-MATHEMATICS
-[^b04-62]: GOLDEN THE 24.P.3, BOOK-V-MATHEMATICS
-[^b04-63]: GOLDEN DEF 24.S.1 / THE 24.S.2, BOOK-V-MATHEMATICS
-[^b04-64]: GOLDEN DEF 24.D.1 / THE 24.D.2, BOOK-V-MATHEMATICS
-[^b04-65]: GOLDEN THE IV.1.1, BOOK-IV-VERIFICATION. Proposed contradiction argument.
-[^b04-66]: GOLDEN THE IV.1.2, BOOK-IV-VERIFICATION. Proposed contradiction argument.
-[^b04-67]: GOLDEN THE IV.1.3, BOOK-IV-VERIFICATION. Proposed contradiction argument.
-[^b04-68]: GOLDEN THE IV.1.4, BOOK-IV-VERIFICATION. Proposed contradiction argument.
-[^b04-69]: GOLDEN THE IV.1.9, BOOK-IV-VERIFICATION. Proposed contradiction argument.
-[^b04-70]: GOLDEN THE IV.1.5, BOOK-IV-VERIFICATION. Proposed contradiction argument.
-[^b04-71]: GOLDEN THE IV.1.7, BOOK-IV-VERIFICATION
-[^b04-72]: GOLDEN THE IV.1.8, BOOK-IV-VERIFICATION
-[^b04-73]: GOLDEN THE IV.1.6, BOOK-IV-VERIFICATION
-[^b04-74]: GOLDEN THE IV.1.10, BOOK-IV-VERIFICATION. Proposed contradiction argument.
-[^b04-76]: GOLDEN BOOK-III-SPECTRUM CHK 11.E.3
-[^b04-77]: GOLDEN BOOK-III-SPECTRUM CHK 11.E.3
-[^b04-82]: GOLDEN BOOK-III-SPECTRUM §III.3 mass-spectrum contract
-[^b04-83]: GOLDEN DEF 11.M.1, BOOK-III-SPECTRUM
-[^b04-84]: GOLDEN DEF 11.M.2, BOOK-III-SPECTRUM
-[^b04-85]: GOLDEN DEF 11.M.3, BOOK-III-SPECTRUM
-[^b04-86]: GOLDEN LEM 11.M.5, BOOK-III-SPECTRUM
-[^b04-87]: GOLDEN THE 6.5.4, BOOK-III-SPECTRUM
-[^b04-88]: GOLDEN §III.3 structural derivation + THE 11.L.1, BOOK-III-SPECTRUM
-[^b04-89]: GOLDEN THE 11.L.1, BOOK-III-SPECTRUM
-[^b04-90]: GOLDEN THE 11.L.1.B, BOOK-III-SPECTRUM. Proposed contradiction argument.
-[^b04-94]: GOLDEN BOOK-VI-EXTENSIONS THE 61.7
-[^b04-95]: GOLDEN BOOK-VI-EXTENSIONS THE 61.7. Proposed contradiction argument.
-[^b04-96]: GOLDEN BOOK-VI-EXTENSIONS THE 61.7 with THE 61.10. Proposed contradiction argument.
-[^b04-97]: GOLDEN §16.3, COR 16.3.5
-[^b04-98]: GOLDEN BOOK-VI-EXTENSIONS BRIDGE-LEM 61.10.B. Bridge assumption.
-[^b04-99]: GOLDEN BOOK-04 Thm 04.9B
-[^b04-100]: GOLDEN THE 1
-[^b04-101]: GOLDEN THE 1
-[^b04-102]: GOLDEN THE 12

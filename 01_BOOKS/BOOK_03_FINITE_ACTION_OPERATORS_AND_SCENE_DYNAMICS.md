@@ -51,49 +51,49 @@ Book 01 constructs K(9,11,13). Its adjacency matrix has rank 3 and nullity 30. N
 
 ### 03.1.1 The finite spectral triple `X_D0 = (A, H, D)` (DEF 15.2.1)
 
-To use a finite spectral triple, specify the three data in the proposed construction [^b03-2].
+To use a finite spectral triple, specify the three data in the proposed construction.
 
 1. Begin with paths over $\mathbb Q(\varphi)$ and reversal as involution. A cycle has powers of arbitrary length. Obtain a finite algebra $A$ by specifying a quotient or a finite matrix image. Check which orders the quotient retains.
 2. Choose a faithful *-representation of that algebra on $H$ after extending scalars. Vertex functions act on $\ell^2(V)$, but two paths with the same endpoints may have identical matrix units there.
 3. Choose a self-adjoint $D$ and verify its commutators with the represented algebra. Different choices can give different distances.
 
-For two states $x,y$ on $A$, the spectral distance is [^b03-3]
+For two states $x,y$ on $A$, the spectral distance is
 
 ```math
 d(x,y)=\sup_{a=a^*\in A}\{\,|x(a)-y(a)|:\ \|[D,\pi(a)]\|\le1\,\}.
 ```
 
-If a commuting element separates the states, scaling it gives infinite distance. The representation and the position of the eigenspaces matter [^b03-4]. The separate solenoid test in Book 07 finds a finite wrap defect and checks a two-dimensional tensor projection. It supplies no map between these systems.
+If a commuting element separates the states, scaling it gives infinite distance. The representation and the position of the eigenspaces matter. The separate solenoid test in Book 07 finds a finite wrap defect and checks a two-dimensional tensor projection. It supplies no map between these systems.
 
 ### 03.1.2 Spectral-action reading of mass and `α`; the zeta-residue route (THE 15.4.2)
 
-One can choose $D^2=L_{\rm sym}$ or specify another Laplacian. Record the choice when comparing levels. For positive eigenvalues $\lambda_n$ of $D^2$, counted with multiplicity, omit the kernel [^b03-5].
+One can choose $D^2=L_{\rm sym}$ or specify another Laplacian. Record the choice when comparing levels. For positive eigenvalues $\lambda_n$ of $D^2$, counted with multiplicity, omit the kernel.
 
 ```math
 \zeta_D(s)=\operatorname{Tr}'|D|^{-s}=\sum_{\lambda_n>0}\lambda_n^{-s/2}.
 ```
 
-Every term is entire in $s$. The proposed dimension pole [^b03-6] therefore requires a separate limit and proof of continuation [^b03-1]. At zero this sum counts the rank. Assigning mass units to the levels or using the A0/A2 expansion of Book 08 needs additional hypotheses.
+Every term is entire in $s$. The proposed dimension pole therefore requires a separate limit and proof of continuation [^b03-1]. At zero this sum counts the rank. Assigning mass units to the levels or using the A0/A2 expansion of Book 08 needs additional hypotheses.
 
-The edge model uses $\zeta_E(s)=358(p^2)^{-s}+(p^2-p^5)^{-s}$. Thus $\zeta_E(0)=359$ and $\zeta_E(-1)=359p^2-p^5=\alpha_{\rm top}^{-1}$, by [the two integer moments](../03_FORMALIZATION/D0/Spectral/ZetaResidueAlpha.lean). The latter is a trace. The shift $p^5=\xi_5$ is already included. The difference $\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$ is a separate question in Book 02 [^b03-7].
+The edge model uses $\zeta_E(s)=358(p^2)^{-s}+(p^2-p^5)^{-s}$. Thus $\zeta_E(0)=359$ and $\zeta_E(-1)=359p^2-p^5=\alpha_{\rm top}^{-1}$, by [the two integer moments](../03_FORMALIZATION/D0/Spectral/ZetaResidueAlpha.lean). The latter is a trace. The shift $p^5=\xi_5$ is already included. The difference $\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$ is a separate question in Book 02.
 <a name="0313-why-the-wavefunction-is-an-algebraic-sum-of-path-memory-classes-the-412"></a>
 ### 03.1.3 Path memory and a wavefunction model (THE 4.1.2)
 
-Assign a class to each path in an admitted finite family. Concatenation must respect multiplication in the chosen memory quotient [^b03-8].
+Assign a class to each path in an admitted finite family. Concatenation must respect multiplication in the chosen memory quotient.
 
 ```math
 \mathrm{Hol}(\gamma)=q(\gamma)\in\mathcal Q .
 ```
 
-The group algebra can retain the entire histogram of classes ending at $x$ [^b03-9].
+The group algebra can retain the entire histogram of classes ending at $x$.
 
 ```math
 \Psi(x)=\sum_{\gamma:\,0\to x}[q(\gamma)]\in\mathbb Q(\varphi)[\mathcal Q].
 ```
 
-A single total probability loses which classes contributed. This matters exactly when a required future test separates them [^b03-10]. A labelled classical distribution can keep that distinction too. To show interference one must exhibit a coherent preparation, a transformation and a readout.
+A single total probability loses which classes contributed. This matters exactly when a required future test separates them. A labelled classical distribution can keep that distinction too. To show interference one must exhibit a coherent preparation, a transformation and a readout.
 
-A scalar character sends $ij$ and $ji$ to the same complex number. In $Q_8$ these products are $k$ and $-k$. Every scalar character loses the order sign [^b03-11].
+A scalar character sends $ij$ and $ji$ to the same complex number. In $Q_8$ these products are $k$ and $-k$. Every scalar character loses the order sign.
 
 Left multiplication on quaternion coordinates gives eight distinct orthogonal matrices $L_q$, with $L_qL_r=L_{qr}$ and $L_{q^{-1}}=L_q^\top$. A commuting quarter-turn $J^2=-I$ gives complex coordinates $(x_0+ix_1,x_2-ix_3)$. This realizes the group faithfully in complex dimension two, the least possible. The construction exhibits one compatible complex structure.
 
@@ -149,7 +149,7 @@ A second measured scale can test the model. Using it to set a sector parameter c
 <a name="0330-why-an-action-exists-at-all-the-statistical-sum-over-histories"></a>
 ### 03.3.0 Weights and the statistical sum over histories
 
-At level $k$ specify a finite set of admitted histories $\Gamma_D(k)$, a weight $w$ and a memory class $q$ [^b03-13]. Form
+At level $k$ specify a finite set of admitted histories $\Gamma_D(k)$, a weight $w$ and a memory class $q$. Form
 
 ```math
 Z_D(k):=\sum_{\gamma\in\Gamma_D(k)} w(\gamma)\,[q(\gamma)],
@@ -157,32 +157,32 @@ Z_D(k):=\sum_{\gamma\in\Gamma_D(k)} w(\gamma)\,[q(\gamma)],
 
 If a level allows arbitrarily many repetitions, bound the duration or supply a convergence theorem before using this sum.
 
-**When is the weight exponential?** Assume weights depend only on an additive score and decrease with it [^b03-14].
+**When is the weight exponential?** Assume weights depend only on an additive score and decrease with it.
 
 1. Normalize $w(0)=1$ and impose $w(s+t)=w(s)w(t)>0$ for independent concatenation.
 2. On integer scores, induction gives $w(n)=w(1)^n$. On real scores, positivity fixes the rational powers and monotonicity extends them by density.
 3. For a strictly decreasing weight, $w(s)=e^{-cs}$ with $c=-\log w(1)>0$. Rescaling the score rescales $c$.
 4. Set $w(1)=p$ when the unit is the golden branch with $p+p^2=1$. This additional calibration fixes $c=\log\varphi$.
 
-Then $w(\gamma)=\varphi^{-S(\gamma)}$ [^b03-15]. Probabilities need normalization. Replacing $S$ by $iS$ gives a phase and changes the interpretation.
+Then $w(\gamma)=\varphi^{-S(\gamma)}$. Probabilities need normalization. Replacing $S$ by $iS$ gives a phase and changes the interpretation.
 
-**Factorization.** For Cartesian histories with product weights and tensor-product classes, distributivity gives $Z=Z_1\otimes Z_2$ [^b03-16] [^b03-17]. Disconnected paths can still share a preparation or a global constraint.
+**Factorization.** For Cartesian histories with product weights and tensor-product classes, distributivity gives $Z=Z_1\otimes Z_2$. Disconnected paths can still share a preparation or a global constraint.
 <a name="0330a-action-is-assembly-cost-not-an-imported-functional"></a>
 ### 03.3.0a Work and information along a history
 
-The proposed physical score counts traversals and visits, including repetitions [^b03-18].
+The proposed physical score counts traversals and visits, including repetitions.
 
 ```math
 S(\gamma):=\sum_{e\in\gamma}\operatorname{Cost}(e)\;-\;\sum_{v\in\gamma}\operatorname{Info}(v).
 ```
 
-Use one clock for generation, retention, settings, failed attempts and comparison. A binary choice need not leave a readable bit. M1 allows comparison without a compulsory external catalogue [^b03-19] [^b03-20]. If $r$ flags the initial record, $3\mathbf1_{u\ne v}+r(v)-r(u)$ preserves every closed bill. Leaving costs 2 and returning at least 4 [even with two lines](../90_ARCHIVE/d0_strategy_2026_12_21/D0PaidReturn.lean#L95-L120). [Prepaid stock](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1711-L1734) allows bills $(3,1)$ for net purchases $(2,0)$ or $(3,-1)$.
+Use one clock for generation, retention, settings, failed attempts and comparison. A binary choice need not leave a readable bit. M1 allows comparison without a compulsory external catalogue. If $r$ flags the initial record, $3\mathbf1_{u\ne v}+r(v)-r(u)$ preserves every closed bill. Leaving costs 2 and returning at least 4 [even with two lines](../90_ARCHIVE/d0_strategy_2026_12_21/D0PaidReturn.lean#L95-L120). [Prepaid stock](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1711-L1734) allows bills $(3,1)$ for net purchases $(2,0)$ or $(3,-1)$.
 
 **Count each join once.** Write $k_i=2C_i-I_{i-1}-I_i$. Then $2S=\sum_i k_i-I_0-I_N$. On four paths indexed by two binary outcomes let $\Delta a=a_{00}+a_{11}-a_{01}-a_{10}$. Thus $\Delta S=0$ exactly when $\sum_i\Delta k_i=\Delta I_0+\Delta I_N$. In a [two-step return](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1841-L1861) both bills have difference $-1$ and the join information has difference $-2$. The endpoint differences vanish, so the [joined score](../90_ARCHIVE/d0_strategy_2026_12_21/D0PaidReturn.lean#L429-L441) separates. A common command charge remains invisible to this test.
 
-With equal prior weights a most probable individual history minimizes $S$ [^b03-21] [^b03-22]. A macrostate can win by multiplicity. With signed amplitudes, making a cost readable can destroy interference. In a [76-step test](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1666-L1709) keep all path amplitudes fixed and retain just the parity of $S$. On the specified prepared subspace the active fraction falls from about $0.8701$ to below $0.50037$. This rules out reusing the original response after that change. Actual selection and stationarity in all fields each need a separate argument.
+With equal prior weights a most probable individual history minimizes $S$. A macrostate can win by multiplicity. With signed amplitudes, making a cost readable can destroy interference. In a [76-step test](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1666-L1709) keep all path amplitudes fixed and retain just the parity of $S$. On the specified prepared subspace the active fraction falls from about $0.8701$ to below $0.50037$. This rules out reusing the original response after that change. Actual selection and stationarity in all fields each need a separate argument.
 
-One can group histories by topology and external legs [^b03-23] [^b03-24]. A loop then denotes a closed path. A physical diagram expansion would also need vertex weights, symmetry factors and control of repeated loops.
+One can group histories by topology and external legs. A loop then denotes a closed path. A physical diagram expansion would also need vertex weights, symmetry factors and control of repeated loops.
 
 **Unification of the three action functionals.** Under the M1 endogenous golden cost uniqueness of [Book 00 §00.3e](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#003e-popperian-bootstrap-falsifiability-forces-the-functional-tuple) ($C(A)=1$, $C(B)=2$ in units of $\hbar_{\rm D0}$, checked in exact $\mathbb Q(\varphi)$ and rational arithmetic in [vp_track3_endogenous_action_unification.py](../04_CERTIFICATES/vp_track3_endogenous_action_unification.py)), the three action layers of this book form one algebraically coupled chain:
 
@@ -192,14 +192,14 @@ One can group histories by topology and external legs [^b03-23] [^b03-24]. A loo
 
 ### 03.3.0b From a score to a smooth variational problem
 
-Suppose a family of finite problems has a smooth limit on a specified time interval [^b03-25]. To pass stationarity to the limit one needs control of variations as well as values.
+Suppose a family of finite problems has a smooth limit on a specified time interval. To pass stationarity to the limit one needs control of variations as well as values.
 
-The information-economy proposal [^b03-26] splits the score rate in two.
+The information-economy proposal splits the score rate in two.
 
 - $V(x)$ charges for position. A proposed dependence on local cycle density needs a rule that computes the rate at each $x$.
 - $T(v,m)$ credits predictable motion. Exact coasting alone cannot fix the dependence on speed. Assume $T=m|v|^2/2$ for constant $m>0$.
 
-Under these assumptions [^b03-27] the rate is
+Under these assumptions the rate is
 
 ```math
 L_{code}=\operatorname{Cost}_{pos}-\operatorname{Benefit}_{pred}=V-T,
@@ -211,11 +211,11 @@ Changing its sign preserves stationarity and exchanges minima with maxima. For f
 \delta\!\int (T-V)\,dt=0,
 ```
 
-Integration by parts gives $\int(-m\ddot x-\nabla V)\cdot\delta x\,dt=0$ for arbitrary interior variations, hence $m\ddot x=-\nabla V$ [^b03-28]. Deriving this limit from the execution still requires the rates, the admitted variations and the selection or limiting law. The weight of one history supplies none of these on its own.
+Integration by parts gives $\int(-m\ddot x-\nabla V)\cdot\delta x\,dt=0$ for arbitrary interior variations, hence $m\ddot x=-\nabla V$. Deriving this limit from the execution still requires the rates, the admitted variations and the selection or limiting law. The weight of one history supplies none of these on its own.
 
 ### 03.3.0c Refinement and the resolution residual
 
-Reject a fitted counterterm introduced to cancel a discrepancy [^b03-29]. A residual $r_k$ computed from the projection $\pi_{k+1\to k}$ needs a bound in the stated norm (Book 05) [^b03-30]. For a field equation control the full derivative after transport and the actual gain. Small values of $r_k$ alone do not imply small derivatives.
+Reject a fitted counterterm introduced to cancel a discrepancy. A residual $r_k$ computed from the projection $\pi_{k+1\to k}$ needs a bound in the stated norm (Book 05). For a field equation control the full derivative after transport and the actual gain. Small values of $r_k$ alone do not imply small derivatives.
 
 ### 03.3.1 A finite test of order dependence
 
@@ -225,11 +225,11 @@ In the [four-state example](../03_FORMALIZATION/D0/Evolution/JYNoncommutativeOrd
 [J,Y]e_1=JYe_1-YJe_1=0-e_3.
 ```
 
-Indeed $Je_0=e_1$, $Je_1=e_2$, $Je_2=Je_3=0$. The map $Y$ sends $e_2,e_3$ to $e_3$ and kills $e_0,e_1$. Thus $J^3=0$ and $Y^2=Y$. The archive coordinate distinguishes the orders on this input [^b03-31].
+Indeed $Je_0=e_1$, $Je_1=e_2$, $Je_2=Je_3=0$. The map $Y$ sends $e_2,e_3$ to $e_3$ and kills $e_0,e_1$. Thus $J^3=0$ and $Y^2=Y$. The archive coordinate distinguishes the orders on this input.
 
-The binary selector `orderRecoveryCost` assigns cost zero to ordered readout and one to commuting readout. M1 selects the former under that assignment [^b03-32]. If a task never asks for order, the argument for that assignment is missing.
+The binary selector `orderRecoveryCost` assigns cost zero to ordered readout and one to commuting readout. M1 selects the former under that assignment. If a task never asks for order, the argument for that assignment is missing.
 
-To use the example on a scene of histories $(\Gamma,\approx)$ with canonical representatives, establish the following correspondence [^b03-33].
+To use the example on a scene of histories $(\Gamma,\approx)$ with canonical representatives, establish the following correspondence.
 
 - Shell closure $Y$ merges histories that differ only in the outer zone 13 and chooses representatives under the coarser relation.
 - Localization $J$ marks a defect in zone 9 and chooses representatives under the old relation.
@@ -445,7 +445,7 @@ for normalized inputs, an isometry and a complete orthonormal output basis. With
 <a name="why-the-registry-is-finite-and-why-amplitudes-not-probabilities-populate-it"></a>
 ### Assumptions for a finite transition registry
 
-Distinguish the finite test alphabet, the set of histories, the rule for composing transitions and the final response [^b03-34]. Each needs a separate argument.
+Distinguish the finite test alphabet, the set of histories, the rule for composing transitions and the final response. Each needs a separate argument.
 
 **(a) Finiteness.** Let tests have codes over a finite alphabet $C$, length at most $L=\lfloor\kappa_k\rfloor$ with $\kappa_k=\varphi^k$, and finite answer sets $A_T$. For states identified by their answer profiles,
 
@@ -453,14 +453,14 @@ Distinguish the finite test alphabet, the set of histories, the rule for composi
 |\mathcal T_k|\le\sum_{j=0}^L |C|^j,\qquad |V_k|\le\prod_{T\in\mathcal T_k}|A_T|<\infty.
 ```
 
-This bounds the index set for the table [^b03-35]. Even one test with unbounded output could invalidate the conclusion. Finite indices also leave the number of possible matrices and the length of histories open.
+This bounds the index set for the table. Even one test with unbounded output could invalidate the conclusion. Finite indices also leave the number of possible matrices and the length of histories open.
 
 **(b) Arity.** A refinement is nontrivial when some class gains at least two children.
 - One child preserves that class without distinguishing anything new.
 - Three or more children can have an internal rule, for example equal weights $1/m$. M1 alone does not exclude them.
 - Two is the least nontrivial arity. With child weights $p,p^2$ as in Book 01 §01.6, normalization gives $p=\varphi^{-1}$.
 
-We use the binary model and this weight convention [^b03-36]. Factoring a general transition through these vertices requires a construction.
+We use the binary model and this weight convention. Factoring a general transition through these vertices requires a construction.
 
 **(c) Composition.** When a later comparison needs order, keep the relevant class of each path. Several paths may share a class. For oriented transitions one can store signed or phased coefficients in the class algebra, with the following positive-weight case.
 
@@ -468,7 +468,7 @@ We use the binary model and this weight convention [^b03-36]. Factoring a genera
 D_k(u\to v):=\sum_{\gamma\in\mathrm{Path}_k(u\to v)} W(\gamma)\,[\mathrm{Hol}(\gamma)],\qquad W(\gamma)=\prod_i\varphi^{-a_i}.
 ```
 
-Bound the number of executed steps separately [^b03-37]. A short program can generate a long walk. If a letter has squared weight $p^{k_i}$, its amplitude modulus is $p^{k_i/2}$. Verify the sign, product and endpoint conventions before identifying these coefficients with $S_{\rm finite}$.
+Bound the number of executed steps separately. A short program can generate a long walk. If a letter has squared weight $p^{k_i}$, its amplitude modulus is $p^{k_i/2}$. Verify the sign, product and endpoint conventions before identifying these coefficients with $S_{\rm finite}$.
 
 **(d) Conditioning.** For a classical distribution and an observed event $A_i$ of positive probability, retaining relative weights inside the event gives
 
@@ -476,9 +476,9 @@ Bound the number of executed steps separately [^b03-37]. A short program can gen
 \sigma_{new}(v)=\frac{\sigma_{old}(v)\,\mathbf 1[v\in A_i]}{\sum_{u\in A_i}\sigma_{old}(u)}.
 ```
 
-The denominator is the unique normalizer under that ratio requirement [^b03-38]. A physical instrument can also disturb the retained state. The conditional distribution alone gives no law for that disturbance.
+The denominator is the unique normalizer under that ratio requirement. A physical instrument can also disturb the retained state. The conditional distribution alone gives no law for that disturbance.
 
-**(e) Readout.** On a rational two-component channel assume $ax^2+bxy+cy^2$. Invariance under $(x,y)\mapsto(-y,x)$ forces $a=c$ and $b=0$ by the probes $(1,0),(1,1)$. Unit calibration fixes $a=1$ [^b03-39]. This is the [quadratic theorem](../03_FORMALIZATION/D0/Core/BornQuadraticResponse.lean). Section 03.1.3 explains why a scalar phase loses the $Q_8$ order sign.
+**(e) Readout.** On a rational two-component channel assume $ax^2+bxy+cy^2$. Invariance under $(x,y)\mapsto(-y,x)$ forces $a=c$ and $b=0$ by the probes $(1,0),(1,1)$. Unit calibration fixes $a=1$. This is the [quadratic theorem](../03_FORMALIZATION/D0/Core/BornQuadraticResponse.lean). Section 03.1.3 explains why a scalar phase loses the $Q_8$ order sign.
 
 **(f) Geometry.** With a specified finite family of graphs and decorations, consider
 
@@ -486,7 +486,7 @@ The denominator is the unique normalizer under that ratio requirement [^b03-38].
 \mathcal Z_k:=\sum_{(G,J)}\varphi^{-A(G,J)},
 ```
 
-where $A(G,J)$ scores assembly [^b03-40]. A fixed graph can also have a short internal construction. Deriving a sum over graphs needs an ensemble. Its identification with $\operatorname{Tr}(e^{-\beta\Delta})/\det(I-zF)$ requires proof.
+where $A(G,J)$ scores assembly. A fixed graph can also have a short internal construction. Deriving a sum over graphs needs an ensemble. Its identification with $\operatorname{Tr}(e^{-\beta\Delta})/\det(I-zF)$ requires proof.
 These hypotheses define one model for the comparisons in Book 04. A uniqueness
 claim must exclude other implementations with the same future tests.
 ## 03.11 Electroweak and photon channels as action layers
@@ -747,13 +747,7 @@ c_{D0}=\ell_0^{D0}/\tau_0^{D0}=1.
 
 With the [SI defining constants](https://www.bipm.org/en/measurement-units/si-defining-constants), $1\,{\rm MeV}=1.602176634\times10^{-13}\,{\rm J}$ and $h=6.62607015\times10^{-34}\,{\rm J\,s}$.
 
-```math
-\tau_0={h\over 38m_ec^2},
-\qquad
-\ell_0=c\tau_0={h\over 38m_ec},
-\qquad
-\Lambda_{act}={h\over\tau_0}=38m_ec^2.
-```
+Using the canonical single full-cycle section defined in §03.6 ($\tau_0 = h/(38 m_e c^2)$, $\ell_0 = c\tau_0$, $\Lambda_{\rm act} = 38 m_e c^2$):
 
 [The calibration check](../04_CERTIFICATES/vp_calibration_dag_and_lambda_section_rigidity_20260522.py) recomputes the following values up to rounding.
 
@@ -866,7 +860,6 @@ D0.Geometry.SpectralActionLadder.a2_is_eh_proxy
 D0.Geometry.SpectralActionLadder.higher_powers_floor_bounded
 ```
 
-
 **Logarithmic trace.** The proposed moments are $(0,1/3,12288/5)$ (`D0-DELTA-ALPHA-MOMENT-001`, `D0-ALPHA-MU2-FULL-LEDGER-001`). A summable sequence has bounded partial sums, so dividing by $\log(1+K)$ gives zero (`D0-ALPHA-PROFINITE-TOWER-NOGO-001`). Residue extraction uses `D0-DIXMIER-RESIDUE-OWNER-001` and `ASSUMP-DIXMIER-TRACE`. The application `D0-ALPHA-FESHBACH-DIXMIER-OWNER-001` remains open. See the [alpha frontier](../02_REGISTRY/frontier/alpha_dixmier_frontier.csv).
 
 **Growth assumption.** For level weights $\varphi^{-3N}$ and multiplicity growing as $\varphi^{aN}$, the block ratio is $\varphi^{a-3}$. For natural $a\le2$ the geometric sum converges. At $a=3$ the ratio equals one (`D0-ALPHA-PRESENT-CORE-MAXIMALITY-NOGO-001`). Applying the exclusion to a proposed carrier requires its growth bound.
@@ -952,7 +945,7 @@ would instead give $13/9$ for the aspect ratio.
 
 ### 03.23.1 Four roles and the ABCD label
 
-A four-role model [^b03-41] uses the
+A four-role model uses the
 following assignments from Books 01 and 02.
 
 | Role | Task |
@@ -980,7 +973,7 @@ and show how a step acts on the decoded role.
 
 ### 03.23.2 Storing a value and an access mode
 
-A winding number records a value [^b03-42]. If a read leaves $k$ unchanged and a
+A winding number records a value. If a read leaves $k$ unchanged and a
 write ends at $k$, that value alone does not identify the last operation. For the
 counters of [Book 01 §01.6.1c](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#L622-L663),
 $RW$ and $WR$ have the same final value and length.
@@ -999,7 +992,7 @@ no such map is injective (`winding_pair_no_additive_embedding`).
 
 ### 03.23.3 The least genus with two independent cycles
 
-Restrict to connected closed orientable surfaces [^b03-43].
+Restrict to connected closed orientable surfaces.
 The genus $g$ presentation has $2g$ generators and a single
 relation given by the product of their commutators.
 Abelianization makes that relation trivial. Hence
@@ -1018,7 +1011,7 @@ Excluding those surfaces requires the least-genus condition.
 ### 03.23.4 Retaining order on a punctured torus
 
 Suppose the record depends only on the based homotopy class
-of a loop and a future test distinguishes $ab$ from $ba$ [^b03-44].
+of a loop and a future test distinguishes $ab$ from $ba$.
 On the closed torus,
 ```math
 \pi_1(T^2)=\langle a,b\mid aba^{-1}b^{-1}=1\rangle.
@@ -1038,7 +1031,7 @@ Other internal records can retain the order directly.
 
 ### 03.23.5 Closing the outer region and choosing a ratio
 
-To model a surrounding boundary, assign role D to the outer zone [^b03-45].
+To model a surrounding boundary, assign role D to the outer zone.
 This introduces an interface whose boundary condition must be specified.
 An abstract surface with one puncture has no prescribed outer radius.
 
@@ -1101,12 +1094,12 @@ D_1=4+5=9,\qquad D_2=D_1+2=11,\qquad D_3=D_2+2=13.
 The difference of the outer and inner labels is four.
 The aspect ratio is a separate construction,
 $\varphi^5=11+\varphi^{-5}$.
-The parity argument of GOLDEN THE 3.11.B accounts for the step
+The parity argument (provenance in [LEGACY_CROSSWALK.md](../02_REGISTRY/LEGACY_CROSSWALK.md)) accounts for the step
 under minimality. It leaves the initial addresses and the assignment to zones as inputs.
 
 ### 03.23.7 What nests in the three zones
 
-The radial model orders the interfaces [^b03-46] by
+The radial model orders the interfaces by
 
 ```math
 R-r < R < R+r,\qquad r>0.
@@ -1246,7 +1239,6 @@ The two joint states from opposite basis inputs remain orthogonal.
 Each step uses a fresh blank and retains earlier records.
 The calculation assumes those resources and access to the joint test.
 
-
 ## 03.27 Applying the action to gravity
 
 The [application to one family](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) uses two previous questions. A holder must recover an earlier letter on the first return of its address. The next holder must also be able to repeat the old answer about the preparation. These requirements are set before choosing fields.
@@ -1275,7 +1267,7 @@ $$
  \frac{n^8 |P_{js}-Q_{js}|}{32qD_2(2T)^4}.
 $$
 
-The index runs over every copy, site and independent coordinate. A common change of several copies is a different comparison. Earlier issues, variable heat and any charge for reading a new name enter separately under the [work rule of GOLDEN II.3.APPX8.3.A](#0330a-work-and-information-along-a-history). Pairing equal totals after reading both lists does not explain how a match was available before disclosure.
+The index runs over every copy, site and independent coordinate. A common change of several copies is a different comparison. Earlier issues, variable heat and any charge for reading a new name enter separately under the [work rule of §03.3.0a](#0330a-work-and-information-along-a-history). Pairing equal totals after reading both lists does not explain how a match was available before disclosure.
 
 ### How the early receipt fixes the price
 
@@ -1906,51 +1898,7 @@ Four readings must all land on one role. To see $v$ one needs two occurrences of
 
 ## Apparatus — sources & open obligations
 
-The endnotes identify the historical GOLDEN sources. The hypotheses and limits stated in the text govern their use.
+Historical manuscript provenance has been moved to [02_REGISTRY/LEGACY_CROSSWALK.md](../02_REGISTRY/LEGACY_CROSSWALK.md). The hypotheses and limits stated in the text govern their use.
 
 [^b03-1]: Open question about a dimension pole on a limiting carrier.
-[^b03-2]: forcing: GOLDEN DEF 15.2.1, BOOK-II-MECHANISM
-[^b03-3]: forcing: GOLDEN FORMALISM 15.2.2, BOOK-II-MECHANISM
-[^b03-4]: forcing: GOLDEN DEF 15.2.1 + FORMALISM 15.2.2, BOOK-II-MECHANISM
-[^b03-5]: forcing: GOLDEN DEF 15.4.1, BOOK-II-MECHANISM
-[^b03-6]: forcing: GOLDEN THE 15.4.2, BOOK-II-MECHANISM
-[^b03-7]: forcing: GOLDEN THE 15.4.2, BOOK-II-MECHANISM
-[^b03-8]: forcing: GOLDEN DEF II.3.1, BOOK-II-MECHANISM
-[^b03-9]: forcing: GOLDEN THE 4.1.2, BOOK-II-MECHANISM
-[^b03-10]: forcing: GOLDEN THE 4.1.2, BOOK-II-MECHANISM; completeness ⊥-argument
-[^b03-11]: GOLDEN REM II.3.A.1. The correction for noncommutative memory and the finite checks are linked in §03.1.3.
 [^b03-12]: Open application of the order test to a physical scene.
-[^b03-13]: forcing: GOLDEN DEF II.3.APPX8.2.1, BOOK-II-MECHANISM
-[^b03-14]: forcing: GOLDEN THE II.3.APPX8.2.1a, BOOK-II-MECHANISM
-[^b03-15]: forcing: GOLDEN THE II.3.APPX8.2.1a, BOOK-II-MECHANISM; ⊥-proof, three-constraint closure
-[^b03-16]: forcing: GOLDEN LEM II.3.APPX8.2.2, BOOK-II-MECHANISM
-[^b03-17]: forcing: GOLDEN LEM II.3.APPX8.2.2, BOOK-II-MECHANISM
-[^b03-18]: forcing: GOLDEN DEF, BOOK-II-MECHANISM §II.3.APPX8.3.A
-[^b03-19]: forcing: GOLDEN THE, BOOK-II-MECHANISM §II.3.APPX8.3.2
-[^b03-20]: forcing: GOLDEN THE II.3.APPX8.3.2, BOOK-II-MECHANISM; ⊥M1 on the coupling prefactor
-[^b03-21]: forcing: GOLDEN COR II.3.APPX8.3.A.2, BOOK-II-MECHANISM
-[^b03-22]: forcing: GOLDEN COR II.3.APPX8.3.A.2, BOOK-II-MECHANISM; tautology, not postulate
-[^b03-23]: forcing: GOLDEN DEF, BOOK-II-MECHANISM §II.3.APPX8.4.1
-[^b03-24]: forcing: GOLDEN DEF II.3.APPX8.4.1, BOOK-II-MECHANISM
-[^b03-25]: forcing: GOLDEN BRIDGE 11.C, BOOK-III-SPECTRUM
-[^b03-26]: forcing: GOLDEN DEF 11.C.1, BOOK-III-SPECTRUM
-[^b03-27]: forcing: GOLDEN THE 11.C.2, BOOK-III-SPECTRUM
-[^b03-28]: forcing: GOLDEN THE 11.C.2, BOOK-III-SPECTRUM; least action from `P\sim\varphi^{-L_{code}}` survival
-[^b03-29]: forcing: GOLDEN REM II.D.RG.NOCT, BOOK-II-MECHANISM
-[^b03-30]: forcing: GOLDEN REM II.D.RG.NOCT + THE II.3.APPX8.5.2, BOOK-II-MECHANISM; counterterm ban + `\kappa`-residual as the unique admissible residual
-[^b03-31]: forcing: GOLDEN THE 51.4, BOOK-VI-EXTENSIONS
-[^b03-32]: forcing: GOLDEN THE 51.4, BOOK-VI-EXTENSIONS; ⊥M1 on an external ordering catalog
-[^b03-33]: forcing: GOLDEN LEM 51.4.A, BOOK-VI-EXTENSIONS
-[^b03-34]: forcing: GOLDEN Appendix II.C / APPX-4, THE II.3.APPX4.*
-[^b03-35]: forcing: GOLDEN THE II.3.APPX4.2.2a
-[^b03-36]: forcing: GOLDEN THE II.3.APPX4.0A.7
-[^b03-37]: forcing: GOLDEN THE II.3.APPX4.10A.6, DEF II.3.APPX4.13.1
-[^b03-38]: forcing: GOLDEN THE II.3.APPX4.9.3
-[^b03-39]: forcing: GOLDEN THE II.3.APPX4.B.2
-[^b03-40]: forcing: GOLDEN LEM II.3.APPX4.15.2, DEF II.3.APPX4.16.3
-[^b03-41]: forcing: GOLDEN THE 3.4.B
-[^b03-42]: forcing: GOLDEN THE 3.5.A
-[^b03-43]: forcing: GOLDEN THE 3.6.A
-[^b03-44]: forcing: GOLDEN THE 3.7.B
-[^b03-45]: forcing: GOLDEN THE 3.9.A
-[^b03-46]: forcing: GOLDEN THE 3.12.B

@@ -63,7 +63,7 @@ $$
 A_n=A_0\varphi^{-n},\quad B_n=A_0(1-\varphi^{-n}),\quad R_n=B_n/A_n=\varphi^n-1 .
 $$
 
-The forward increments of $B_n$ are positive and decrease, while $\Delta^2R_n=\varphi^n(\varphi-1)^2>0$. Thus a relative quantity can accelerate while the absolute amount saturates. With a fixed $c_R>0$, $\Delta(c_R\Delta R_n)>0$. This proves a sign for that assigned response.[^b08-2]
+The forward increments of $B_n$ are positive and decrease, while $\Delta^2R_n=\varphi^n(\varphi-1)^2>0$. Thus a relative quantity can accelerate while the absolute amount saturates. With a fixed $c_R>0$, $\Delta(c_R\Delta R_n)>0$. This proves a sign for that assigned response.
 
 M1 requires the distinctions needed by the specified independent tests to remain readable. An implementation may discard redundant addresses. The increase of $B_n$ requires the chosen partition. Even given monotone archive size and monotone $\Lambda$, one obtains nonnegative **increments**. Replacing $\Lambda$ by $\Lambda-C$ preserves every increment and can make the mean negative.
 
@@ -89,11 +89,11 @@ It multiplies **both** the heat and loop terms by $\beta^{-1}$. In [Book 03 §03
 
 ## 08.7 Counting visible modes
 
-The three zone indicators span the range of $A$. Vectors summing to zero in each zone span its kernel. Thus the ratio of dimensions is $30/3=10$ and the equally weighted shares are $1/11$ and $10/11$ (`D0-DARK-RATIO-TRANSFER-OWNER-001`).[^b08-5]
+The three zone indicators span the range of $A$. Vectors summing to zero in each zone span its kernel. Thus the ratio of dimensions is $30/3=10$ and the equally weighted shares are $1/11$ and $10/11$ (`D0-DARK-RATIO-TRANSFER-OWNER-001`).
 
 ### 08.7.0 What weighting changes
 
-With positive weights $a$ per active mode and $b$ per archive mode the active share is $3a/(3a+30b)$. Cross multiplication shows it is at most $1/11$ exactly when $a\le b$, with equality only at equal weights.[^b08-6] Doubling one weight gives $1/6$ or $1/21$. Spectral heat weights need not be uniform.
+With positive weights $a$ per active mode and $b$ per archive mode the active share is $3a/(3a+30b)$. Cross multiplication shows it is at most $1/11$ exactly when $a\le b$, with equality only at equal weights. Doubling one weight gives $1/6$ or $1/21$. Spectral heat weights need not be uniform.
 
 ### 08.7.1 A conditional attenuation kernel
 
@@ -635,7 +635,4 @@ Differentiation preserves $3H^2-3(u^2+v^2)/4-\lambda=0$. Hence the initial energ
 
 The compatibility entry `vp_cmb_ns_smoothing_undetermined_nogo.py` runs the shared check in §08.49. Count that result once. The [coordinate check](../04_CERTIFICATES/vp_phason_archive_capacity_redshift.py) tests the additional identity $\varphi z w=1+z$ and samples both ends of the domain.
 
-[^b08-2]: GOLDEN THE 61.3 and CHK 61.5 concern the sign for positive coupling. The derivative of the full functional also involves the heat term.
-[^b08-5]: GOLDEN THE 61.1, DarkRatio. The dimension ratio becomes a measure ratio only with specified weights.
-[^b08-6]: GOLDEN BRIDGE-LEM 61.1.B requires control of the weighting. The counterexamples here show where it enters.
 [^b08-8]: See `D0-QUASI007-MESON-PHASON-DOMAIN-WALLS-001` and `D0-QUASI009-CKM-PHASON-HOLONOMY-001` in Book 04, and the transfer matrix in §08.12.3. The three finite models do not compute the proposed topological labels.

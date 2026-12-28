@@ -443,7 +443,7 @@ For a minimality claim, fix the task, alternatives, cost and conditions for a ti
 ```text
 (A) assume an equivalent description of smaller complexity, or of other structure;
 (B) show it either violates M1 (introduces an obligatory selection super-structure / catalog)
-    or contradicts the canonization rule (DEF 0.5.x ordering, owner GOLDEN §0.5);
+    or contradicts the canonization rule (canonical ordering rule; historical reference in [LEGACY_CROSSWALK.md](../02_REGISTRY/LEGACY_CROSSWALK.md));
 (C) conclude the chosen description is minimal-canonical.
 ```
 

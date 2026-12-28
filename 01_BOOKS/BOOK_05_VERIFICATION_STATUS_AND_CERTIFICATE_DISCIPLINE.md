@@ -76,11 +76,11 @@ Books 00–04 and 06–09 develop the mathematical and physical proposals. Here 
 
 ### What “admissible” means before a claim enters this chain
 
-Fix a task and the distinctions it requires. Specify a finite record, or a family of records with maps between levels, and how an independent comparison gives its verdict [^b05-2]. Make any precision, basis, auxiliary catalogue or calibration explicit.
+Fix a task and the distinctions it requires. Specify a finite record, or a family of records with maps between levels, and how an independent comparison gives its verdict. Make any precision, basis, auxiliary catalogue or calibration explicit.
 
-The historical uniqueness argument [^b05-3] needs a restriction on alternatives. The same bit can be read from $x$ or from the first coordinate of $(x,x)$. Both rules are internal. To obtain uniqueness, prove equivalence on the required tests, or derive an ordering that separates every admissible alternative. Even a strictly cheaper encoding matters only if the process optimizes that cost.
+The historical uniqueness argument needs a restriction on alternatives. The same bit can be read from $x$ or from the first coordinate of $(x,x)$. Both rules are internal. To obtain uniqueness, prove equivalence on the required tests, or derive an ordering that separates every admissible alternative. Even a strictly cheaper encoding matters only if the process optimizes that cost.
 
-For a reformulation [^b05-4], use five steps.
+For a reformulation, use five steps.
 
 1. Define the original question and the proposed finite representation.
 2. Identify the inputs required to encode, test and compare states.
@@ -90,7 +90,7 @@ For a reformulation [^b05-4], use five steps.
 
 ### Finite versions of classical problems
 
-A fixed-precision decision procedure can settle a finite version of a classical question [^b05-5] [^b05-6]. Solving the original question also requires the implication from the finite theorem to the original quantifiers. For example, $x_n=1/n>0$ at every finite stage leaves $\inf_n x_n=0$. Even complete finite-stage positivity gives no uniform positive gap. An unbuilt test remains an obligation. A successful test on selected examples carries only those examples.
+A fixed-precision decision procedure can settle a finite version of a classical question. Solving the original question also requires the implication from the finite theorem to the original quantifiers. For example, $x_n=1/n>0$ at every finite stage leaves $\inf_n x_n=0$. Even complete finite-stage positivity gives no uniform positive gap. An unbuilt test remains an obligation. A successful test on selected examples carries only those examples.
 
 ## 05.2 Verification as finite measurement
 
@@ -162,15 +162,15 @@ A missing mathematical step is a `PROOF-TARGET`. In this protocol `INACTIVE-BRID
 
 ### 05.6.1 Which questions remain open?
 
-A finite list of questions [^b05-14] [^b05-21] gives no estimate of the distance to completion. Use the current registry and the consuming argument. In particular, the full gravity argument has its own ordered premises (§05.13). The following examples show how a finite result changes a question.
+A finite list of questions gives no estimate of the distance to completion. Use the current registry and the consuming argument. In particular, the full gravity argument has its own ordered premises (§05.13). The following examples show how a finite result changes a question.
 
 **Exhaustivity.** `D0.Tower.NoExtensionBoundary` excludes selecting one of several interchangeable copies by a relabelling-invariant criterion. For $p=\varphi^{-1}$, $p^3=2p-1$ expresses linear dependence, yet all powers of $p$ differ. `D0-TOWER-STOP-NOEXT-001` and `D0-P-DEGREE2-EXHAUSTION-001` still need to classify possible new roles. Equating roles with orbits, removing a cover or excluding class five needs its own map. Parity alone fails on 1 and 5 (`D0-CKM-CLASS5-PARITY-EXCLUSION-001`).
 
-**Phase and coding.** `D0-TORAL-INTEGRAL-CONJUGACY-OWNER-001` gives $CTC^{-1}=-M_\varphi$. The minus sign precludes reading this matrix directly as transition counts. A period-three seed (`D0-TORAL-LUCAS-PERIODIC-SEED-OWNER-001`) leaves the partition unspecified (`D0-TORAL-CANONICAL-MARKOV-PARTITION-NOGO-001`, `D0-TORAL-SEED-MARKOV-MAXIMALITY-NOGO-001`). `ASSUMP-ADLER-WEISS` concerns the geometric coding. Coincidence of finite words [^b05-20] does not identify a circle rotation with the entire hyperbolic toral automorphism. See the [toral questions](../02_REGISTRY/frontier/toral_markov_frontier.csv).
+**Phase and coding.** `D0-TORAL-INTEGRAL-CONJUGACY-OWNER-001` gives $CTC^{-1}=-M_\varphi$. The minus sign precludes reading this matrix directly as transition counts. A period-three seed (`D0-TORAL-LUCAS-PERIODIC-SEED-OWNER-001`) leaves the partition unspecified (`D0-TORAL-CANONICAL-MARKOV-PARTITION-NOGO-001`, `D0-TORAL-SEED-MARKOV-MAXIMALITY-NOGO-001`). `ASSUMP-ADLER-WEISS` concerns the geometric coding. Coincidence of finite words does not identify a circle rotation with the entire hyperbolic toral automorphism. See the [toral questions](../02_REGISTRY/frontier/toral_markov_frontier.csv).
 
 **Time.** [`StaticToDynamicsOwner.lean`](../03_FORMALIZATION/D0/Evolution/StaticToDynamicsOwner.lean) combines $JY\ne YJ$ for particular matrices, the archive count $k$ on the $k$th Neumann term and the one-step ratio $\varphi^{-1}$ in the specified sequence. The second theorem projects two of these statements (`D0-STATIC-TO-DYNAMICS-OWNER-001`, `D0-DYNAMICS-NOT-PRIMITIVE-CERT-CLOSED-001`, `vp_static_to_dynamics_owner.py`, `vp_dynamics_not_primitive.py`). A physical update and clock still need identification. The constrained Hamiltonian construction is a comparison framework (`D0-CONSTRAINED-HAMILTONIAN-EMBEDDING-PASSPORT-001`, `vp_constrained_hamiltonian_embedding_passport.py`).
 
-**Coefficient extraction.** The polynomial in §05.0 (`vp_delta_alpha_pi0_moment.py`) does not fix the reference used in a difference (`D0-ALPHA-RESIDUE-DELTA-NORMALIZATION-NOGO-001`). The proposed $1/\log\varphi$ residue lies outside $\mathbb Q(\varphi)$ under `ASSUMP-LINDEMANN-LNPHI` (`D0-CVFT-F1`). The tower with total weight bounded by $2^{11}/(1-\varphi^{-3})$ is trace class. Its logarithmically normalized sums tend to zero (`D0-ALPHA-PROFINITE-SPECTRAL-TOWER-OWNER-001`, `D0-ALPHA-PROFINITE-TOWER-NOGO-001`). The [scope of this obstruction](../02_REGISTRY/frontier/alpha_dixmier_frontier.csv) is specified by `D0-ALPHA-PRESENT-CORE-MAXIMALITY-NOGO-001`. The proposed physical realization [^b05-18] needs more than the external `ASSUMP-DIXMIER-TRACE` or the numerical comparison `D0-ALPHA-HOLONOMY-002`.
+**Coefficient extraction.** The polynomial in §05.0 (`vp_delta_alpha_pi0_moment.py`) does not fix the reference used in a difference (`D0-ALPHA-RESIDUE-DELTA-NORMALIZATION-NOGO-001`). The proposed $1/\log\varphi$ residue lies outside $\mathbb Q(\varphi)$ under `ASSUMP-LINDEMANN-LNPHI` (`D0-CVFT-F1`). The tower with total weight bounded by $2^{11}/(1-\varphi^{-3})$ is trace class. Its logarithmically normalized sums tend to zero (`D0-ALPHA-PROFINITE-SPECTRAL-TOWER-OWNER-001`, `D0-ALPHA-PROFINITE-TOWER-NOGO-001`). The [scope of this obstruction](../02_REGISTRY/frontier/alpha_dixmier_frontier.csv) is specified by `D0-ALPHA-PRESENT-CORE-MAXIMALITY-NOGO-001`. The proposed physical realization needs more than the external `ASSUMP-DIXMIER-TRACE` or the numerical comparison `D0-ALPHA-HOLONOMY-002`.
 
 **Matter.** The candidate counts in `D0-FIBONACCI-ANYON-UNIQUENESS-001` and `D0-ISING-ANYON-EXCLUSION-001` compare two available branches to two or three labels. They require an injective assignment to impose an exclusion. The following distinctions in Book 04 affect the [gauge and matter questions](../02_REGISTRY/frontier/gauge_matter_frontier.csv).
 
@@ -227,7 +227,7 @@ Start with the space and allowed operations. Establish the result, integrate it 
 
 ### 05.8a Classification principle (derived-not-fitted)
 
-A claim of necessity has to cover all alternatives it quantifies over. Classify them, prove uniqueness up to the required equivalence, or show that they agree on the observable [^b05-23]. Optimization can give a theorem if its objective, constraints and attainment are justified. Choosing the objective to recover a desired answer leaves the physical question open.
+A claim of necessity has to cover all alternatives it quantifies over. Classify them, prove uniqueness up to the required equivalence, or show that they agree on the observable. Optimization can give a theorem if its objective, constraints and attainment are justified. Choosing the objective to recover a desired answer leaves the physical question open.
 
 - In **Book 01**, $p+p^2=1$ fixes the positive root $\varphi^{-1}$. The branching assumptions leading to that equation need a separate argument. The rank and nullity of $K(9,11,13)$ apply once the three sizes are given.
 - In **Book 03**, a specified traversal has ten forward contributions and nine turns in each orientation. Its count is $2(10+9)=38$. A universal claim needs a reason why the process must execute this traversal.
@@ -360,21 +360,21 @@ A concrete transverse traceless calculation should test all ten basis tensors of
 
 ### 05.15.0 What would a failed check refute?
 
-A contradiction refutes the conjunction of premises used to derive a prediction. To identify the failing link, separate the mathematical claim, its realization and the measurement model. Even a formula with no adjustable constants can fail because its application is wrong [^b05-30]. A failed implementation should first be checked against the definition and an independent evaluation.
+A contradiction refutes the conjunction of premises used to derive a prediction. To identify the failing link, separate the mathematical claim, its realization and the measurement model. Even a formula with no adjustable constants can fail because its application is wrong. A failed implementation should first be checked against the definition and an independent evaluation.
 
-The historical proposal used $\varepsilon^2=\varphi^{-16}\approx4.531\times10^{-4}$ for several comparisons [^b05-31]. Specify whether the discrepancy is absolute or relative. This number alone supplies no statistical significance level. Use a declared statistical test where measurement uncertainty matters [^b05-32].
+The historical proposal used $\varepsilon^2=\varphi^{-16}\approx4.531\times10^{-4}$ for several comparisons. Specify whether the discrepancy is absolute or relative. This number alone supplies no statistical significance level. Use a declared statistical test where measurement uncertainty matters.
 
 ### 05.15.0.1 Proposed physical tests
 
-A fourth generation would test a model that proves an exhaustive correspondence between zones and generations. A decay observation tests a specified lifetime or stability law. A time variation of $\alpha$ tests a fixed prediction for a measured coupling under identified conditions [^b05-33]. Counts of zones, stability of an abstract node and a dimensionless algebraic number require these respective physical identifications before such conclusions follow.
+A fourth generation would test a model that proves an exhaustive correspondence between zones and generations. A decay observation tests a specified lifetime or stability law. A time variation of $\alpha$ tests a fixed prediction for a measured coupling under identified conditions. Counts of zones, stability of an abstract node and a dimensionless algebraic number require these respective physical identifications before such conclusions follow.
 
 ### 05.15.0.2 The verification lattice `S_L` and the choice `L = 129`
 
-$S_L$ is a periodic cubic lattice of side $L$ used to approximate a heat trace. The historical plateau diagnostic [^b05-36] compares medians of $d_{\rm space}(t)$ on windows in $[1,3000]$ scored by $-\mathrm{MAD}-|\mathrm{median}-3|+0.02\log(\mathrm{length})$. With reference size 321 it reports differences around $3.92\times10^{-3}$ at 101 and at most about $10^{-12}$ at 129. Reproducing those numbers needs the time grid, candidate windows, full size sweep and tie rule. Comparing two sizes cannot prove the least passing integer or an error bound against the infinite lattice. Treat 129 as a computation budget.
+$S_L$ is a periodic cubic lattice of side $L$ used to approximate a heat trace. The historical plateau diagnostic compares medians of $d_{\rm space}(t)$ on windows in $[1,3000]$ scored by $-\mathrm{MAD}-|\mathrm{median}-3|+0.02\log(\mathrm{length})$. With reference size 321 it reports differences around $3.92\times10^{-3}$ at 101 and at most about $10^{-12}$ at 129. Reproducing those numbers needs the time grid, candidate windows, full size sweep and tie rule. Comparing two sizes cannot prove the least passing integer or an error bound against the infinite lattice. Treat 129 as a computation budget.
 
 ### 05.15.0.3 Interpreting the historical test IDs
 
-These are questions for the relevant calculation, without an implied numerical verdict [^b05-38].
+These are questions for the relevant calculation, without an implied numerical verdict.
 
 | ID | Comparison | Scope of a discrepancy |
 |---|---|---|
@@ -387,7 +387,7 @@ These are questions for the relevant calculation, without an implied numerical v
 
 ### 05.15.0.4 Constructive selection
 
-A nonempty finite set with decidable membership and a fixed effective order admits a least-element algorithm [^b05-39]. Include its inputs and work. A bound on the cost of this algorithm requires a bound on the search. An abstract existence theorem, including one using choice, may be used in a mathematical proof. An implementation still needs a realizable selection rule at the required precision. This distinction is sufficient for the verification question.
+A nonempty finite set with decidable membership and a fixed effective order admits a least-element algorithm. Include its inputs and work. A bound on the cost of this algorithm requires a bound on the search. An abstract existence theorem, including one using choice, may be used in a mathematical proof. An implementation still needs a realizable selection rule at the required precision. This distinction is sufficient for the verification question.
 
 ### 05.15.1 PDG Strict Passport Protocol
 
@@ -415,7 +415,7 @@ Fix the internal prediction and observable map before applying §05.11. Include 
 
 ### 05.20.2 Status boundary
 
-A reproducible comparison can test an application [^b05-52]. Its data and thresholds remain part of the comparison. Preserve a failed prediction when adding a revised model.
+A reproducible comparison can test an application. Its data and thresholds remain part of the comparison. Preserve a failed prediction when adding a revised model.
 
 ## 05.21 Lepton magnetic-moment and precision bridge rule
 
@@ -531,22 +531,4 @@ The four Lean modules below remain in the build for import compatibility (`Final
 
 The references below locate the earlier proposals. The qualifications in the text specify which implications can be used.
 
-[^b05-2]: GOLDEN DEF 23.0.1.
-[^b05-3]: GOLDEN THE 23.0.2 and DEF 0.2.2, discussed in Book 00 §00.8.
-[^b05-4]: GOLDEN PROTOCOL 23.1.
-[^b05-5]: GOLDEN CHK V.4.0.
-[^b05-6]: GOLDEN PROTOCOL 24.K.
 [^b05-13]: D0-PHILOSOPHY-AND-METHOD §10.
-[^b05-14]: GOLDEN and D0-PHILOSOPHY-AND-METHOD §§10.1–10.3.
-[^b05-18]: GOLDEN and D0-PHILOSOPHY-AND-METHOD §10, proposed coefficient extraction.
-[^b05-20]: GOLDEN and D0-PHILOSOPHY-AND-METHOD §10, quasicrystal and time.
-[^b05-21]: GOLDEN and D0-PHILOSOPHY-AND-METHOD §10, inventory of problems.
-[^b05-23]: GOLDEN LEM 0.4.4, THE 0.4.5 and DEF 0.2.2.
-[^b05-30]: GOLDEN 19.K, bridge protocol.
-[^b05-31]: GOLDEN 19.K, reader panel.
-[^b05-32]: GOLDEN §19, statistical exclusion.
-[^b05-33]: GOLDEN 19.K.1, Book III §13 and §16.
-[^b05-36]: GOLDEN DEF 19.1.A.1 and LEM 19.1.A.0.
-[^b05-38]: GOLDEN REM IV.Fatal and 19.Fnu.
-[^b05-39]: GOLDEN THE 10.2.1 and REM/CHK 10.2.AC.
-[^b05-52]: GOLDEN CHK 19.P and APPX IV.C.1.
