@@ -69,6 +69,8 @@
 
 **Д13–17 после проверки на грубых данных.** [Второй вывод и отрицательные контроли](review_loop/RESULT_RU.md) используют новые записи STORED и JUMPS. При условиях ROUGH и TAIL на подходящих звёздах хватает $o(h)$ в усечённой норме $L^2$ трёх чтений, а $O(h)$ может пропустить ненулевой источник. Для Д17 при редких больших скачках получены девять полиномиальных проверок с отсечением по каждому ребру. У расширенного тарифа в этом классе относительная поправка $O(h^7)$ достаточна при остальных входах. Без них или с медленно растущим множителем вывод не обеспечен.
 
+**Д19 без поточечной степени.** Для слабого вывода B33 на фонах C2 и SIGN [достаточно одного шестого момента на сериях](wave_planes/FORM_SERIES_RU.md). Полная цена исключает скрытый источник до изменения координат. При переходе к гладкой записи карта и обратная липшицевы. Требование $C^1$ проверяется [по трём расстояниям](wave_planes/FORM_PEAK_RU.md) отдельно.
+
 **Д19 на сериях с шестым моментом.** В стационарной задаче B33 на фонах C2 и SIGN достаточно $\lvert\Delta Q\rvert\le C h^\alpha$ при любом $\alpha>0$ на позднем хвосте и ограниченного шестого момента $\Delta Q/\sqrt h$ хотя бы на сколь угодно поздних сериях $[J,J+\lfloor\lambda J\rfloor]$, $\lambda>0$. [Полная подстановка](wave_planes/FORM_SIX_RU.md) даёт все уравнения без отдельного условия на сдвиг времени или местные хвосты (3) SIX. [Запись на 148 сторонах](wave_planes/FORM_PACKET_RU.md) показывает, зачем при концентрации требуются [две проекции](wave_planes/FORM_FIXED_RU.md). Отдельно дан вариант с малым остатком четвёртой степени. Из общей непрерывности Q эти входы пока не выведены.
 
 **Д19 без оценки скорости сдвига.** На тех же стационарных фонах C2 и SIGN достаточно шага $Q_{ij}=g_{i3}g_{j3}-g_{33}g_{ij}$ до $O(\sqrt h)$. [Общая оценка энергии](wave_planes/FORM_CUBE_RU.md) выведена из прежней цены на 148 сторонах и старого хранения, без нового S. Проверка произвольных множеств узлов после оценки на кубах исключает и энергию на малых множествах. [Переход к уравнениям](wave_planes/FORM_LIMIT_RU.md) даёт в местных координатах класса $C^1$ гладкую метрику с $\operatorname{Ric}=3\sum_a d\Phi_a\otimes d\Phi_a$ и обе скалярные волны. Для исходного C1 остаются ограничение на Q и общее положение.
@@ -158,6 +160,9 @@ python3 -B wave_planes/check_form_packet.py | diff -u wave_planes/form_packet_ex
 python3 -B wave_planes/check_form_six.py | diff -u wave_planes/form_six_expected.txt -
 python3 -B loop/check_contracted.py | diff -u loop/contracted_expected.txt -
 python3 -B loop/check_distance.py | diff -u loop/distance_expected.txt -
+python3 -B wave_planes/check_form_six_energy.py | diff -u wave_planes/form_six_energy_expected.txt -
+python3 -B wave_planes/check_form_six_weak.py | diff -u wave_planes/form_six_weak_expected.txt -
+python3 -B wave_planes/check_form_regular.py | diff -u wave_planes/form_regular_expected.txt -
 python3 -B one_start/check.py | diff -u one_start/expected.txt -
 python3 -B role_contact/check.py | diff -u role_contact/expected.txt -
 python3 -B path_contact/check.py | diff -u path_contact/expected.txt -

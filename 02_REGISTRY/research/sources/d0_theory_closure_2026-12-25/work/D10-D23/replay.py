@@ -35,6 +35,9 @@ PINS = {
     "B46": B,
 }
 LOCAL = {
+    "form_six_energy": "wave_planes/check_form_six_energy.py",
+    "form_six_weak": "wave_planes/check_form_six_weak.py",
+    "form_regular": "wave_planes/check_form_regular.py",
     "distance": "loop/check_distance.py",
     "contracted": "loop/check_contracted.py",
     "form_six": "wave_planes/check_form_six.py",
@@ -307,6 +310,9 @@ def main():
                       "form_six": "form_six_expected.txt",
                       "contracted": "contracted_expected.txt",
                       "distance": "distance_expected.txt",
+                      "form_six_energy": "form_six_energy_expected.txt",
+                      "form_six_weak": "form_six_weak_expected.txt",
+                      "form_regular": "form_regular_expected.txt",
                       "scale": "scale_expected.txt",
                       "corners": "corners_expected.txt",
                       "ricci": "ricci_expected.txt",
