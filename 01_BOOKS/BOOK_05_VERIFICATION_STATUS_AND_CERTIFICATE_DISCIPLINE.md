@@ -1,6 +1,6 @@
 # BOOK 05 — Verification, Proof Ownership, and Certificate Discipline
 
-A reader checking a claim needs the exact statement, its assumptions, the evidence and the next use. The [claim registry](../02_REGISTRY/claims.csv) records release and Lean statuses separately. For gravity, [four counterexamples](#0530-four-ways-to-reject-a-gravity-interpretation) show how to test the scope of a claim.
+*Appendix A (Formalization, Proof Ownership, and Certificate Discipline).* This volume serves as the verification and governance appendix to the core monograph (`BOOK_00`–`BOOK_03`, `BOOK_06`–`BOOK_07`). A reader checking a claim needs the exact statement, its assumptions, the evidence and the next use. The [claim registry](../02_REGISTRY/claims.csv) records release and Lean statuses separately. For gravity, [four counterexamples](#0530-four-ways-to-reject-a-gravity-interpretation) show how to test the scope of a claim.
 
 **Standard-language guide.** A carrier is a state space. A selector ranks alternatives. A bridge specifies how to transfer a result between models. A passport specifies an external comparison. The [vocabulary](../02_REGISTRY/VOCABULARY.md) gives the mathematical definitions and the extra hypotheses behind physical interpretations.
 
@@ -311,7 +311,7 @@ Modify one assumption and identify the invariant that fails. For a useful exampl
 | [Conditional Lean theorem](../02_REGISTRY/gr_assembly/GRFinish.lean) | Composition from its supplied hypotheses. The physical and analytic substitutions are reviewed in prose. |
 | [Wave comparison](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0911-curvature-with-zero-price-response) | Exact finite vacuum zeros, and the distinction between a limiting solution and zero response at every mesh. |
 
-Both application decisions are internal AI reviews under a shared Git account. This is a scoped research result. It carries no automatic release of a CORE claim or experimental confirmation. The general status remains `GR_closed=false`. The [original response problem](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#5-исходный-raw-contract-остаётся-отдельным) and universal selection of the apparatus remain separate.
+Both application decisions are internal repository verifications; external peer review has not yet been performed. This is a scoped research result. It carries no automatic release of a CORE claim or experimental confirmation. The general status remains `GR_closed=false`. The [original response problem](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#5-исходный-raw-contract-остаётся-отдельным) and universal selection of the apparatus remain separate (see [Book 07 §07.0a](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#070a-core-to-gr-unification-from-φ-q_8-and-k91113-to-13-geometry-and-field-equations) for the Core-Carried GR Closure obligations).
 
 Keep the two failure tests at hand. [Continuity of discrete names](../02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md) misses a genuine one-step comparison. [Agreement of central prices](../02_REGISTRY/gr_assembly/reviews/central-bill-does-not-fix-matter-response.md) misses how the price changes. An [earlier exact solution family](../02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md) uses its own configured source.
 
