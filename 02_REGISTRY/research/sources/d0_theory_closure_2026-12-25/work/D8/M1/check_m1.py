@@ -1,0 +1,344 @@
+"""M1 / D8, #513. Exact checks on the original signed integer experiment.
+
+Run python3 -B check_m1.py from this directory or use the full path.
+No other worktree, floating point verdict, network or precomputed verdict table.
+"""
+
+from fractions import Fraction as F
+from functools import lru_cache
+from itertools import permutations, product
+from math import factorial, isqrt
+from pathlib import Path
+import sys
+
+import sympy as sp
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from check_record import axes, generators, identity, issued, original, unit as I, zero
+from check_blind import cayley, rotations as ROT
+from check_refusal import Register, examples, mul8
+
+if not __debug__:
+    raise RuntimeError("Assertions must be enabled")
+
+markers = original.late_marker_table()
+E = sp.Matrix([[2, 0, 0, 0], [-1, -2, 0, 0], [1, 0, 0, -2], [1, 0, -2, 0]]) / 2
+eta = sp.diag(1, -1, -1, -1)
+C = I[:, [0, 2, 3, 1]]
+corner = (2, 2, 0, 0)  # coordinates are in half steps
+words = [(i, s, j, t) for i, j in permutations(axes, 2) for s, t in product((-1, 1), repeat=2)]
+
+
+def regular_identity():
+    """Independently sum the edge rows, and compare time-containing loops before rounding."""
+    assert E**2 == I and E.det() == 1 and (E.T * eta * E).inv()[0, 0] == 1
+    assert all(R**4 == R and (R + I).det() == 4 for R in ROT)
+    level = dict(zip((-1, 0, 1), [sp.Symbol("l_minus"), 1, sp.Symbol("l_plus")]))
+    edge = {k: sp.zeros(4) for k in axes}
+    start = sp.zeros(4, 1)
+    loops = {}
+    for i, s, j, t in words:
+        H = s*t*E.T*(I[:, j]*I[:, i].T - I[:, i]*I[:, j].T)*E
+        A, v, z, hits = I, sp.zeros(4, 1), 0, []
+        for k, sign in ((i, s), (j, t), (i, -s), (j, -t)):
+            B, u = A * ROT[k]**sign, z + sign*(k == 0)
+            v += sign*(level[z]*A+level[u]*B)*E[:, k]/2
+            hits.append((k, sign, A if sign == 1 else B))
+            A, z = B, u
+        assert z == 0 and A == sp.diag(*A.diagonal())
+        loops[i, s, j, t] = A, v.expand()
+        start += H*v
+        for k, sign, prefix in hits:
+            edge[k] += sign*prefix.T*A*eta*H*prefix
+    assert start.expand() == sp.zeros(4, 1)
+    assert all(sp.trace(X*D) == 0 for D in edge.values() for X in generators)
+    for i, s, j, t in words:
+        if i == 0:
+            assert loops[i, s, j, t] == loops[j, t, i, s]
+    assert (E*ROT[0]*ROT[1]*E + E*ROT[1].T*ROT[0].T*E - 2*I)[:, 1] == -4*I[:, 1]
+    assert (I + ROT[1]-2*ROT[1]**2)*E[:, 1] == sp.Matrix([0, -1, 2, -1])
+    print("formal layers: 48 loops, all 24 edge and 4 origin rows, 12 time reversals")
+
+
+def root(x, m):
+    return isqrt(int(x*m*m))
+
+
+@lru_cache(None)
+def code(values):
+    return tuple(cayley(sp.Matrix(4, 4, values)))
+
+
+def register(n, arm, center=zero):
+    m = n**6
+
+    @lru_cache(None)
+    def read(raw):
+        x = tuple(c + u//2 for c, u in zip(center, raw))
+        if arm in ("straight", "hidden0", "hidden1"):
+            t = F(x[0], n) if arm == "hidden1" else F(0)
+            assert abs(t) <= 1
+            series = sum((t**k / factorial(k) for k in range(10)), F(0))
+            err = 3*abs(t)**10/factorial(10)
+            ell = ((series-err)*m)//1
+            assert ell == ((series+err)*m)//1
+            keys = [0]*24 if arm == "straight" else [a*m for R in ROT for a in code(tuple(R))]
+            return tuple([int(a*m) for a in E] + [0]*24 + keys + [m, ell] + [0]*8)
+        assert arm in ("curved1", "curved2/5")
+        f = 1 + F(x[0], 8*n)
+        U = C**(sum(x) % 3)
+        v = [int(a)*root(f, m) for a in U]
+        for second in (False, True):
+            for i in axes:
+                D = I.copy()
+                if second and i and (x[0]+x[i]+x[(i+1)%3+1]) % 3:
+                    D[i, i] = D[i%3+1, i%3+1] = -1
+                v += [a*m for a in code(tuple(U*D*(U*C).T))]
+        return tuple(v + [root(1/f, m), root(1/f if arm == "curved1" else f*f, m),
+                          -root(1/(16*f**3), m)] + 7*[0])
+    return read
+
+
+def change(read, site, col, delta):
+    def at(x):
+        if x != site:
+            return read(x)
+        v = list(read(x))
+        v[col] += delta
+        return tuple(v)
+    return at
+
+
+def sample(n, arm):
+    m, T = n**6, n**12*isqrt(n)
+    read = register(n, arm)
+    data = {}
+    rows = original.issued_differences(n, read, markers, widths=(m, T), separate=True, delivery=data)
+    rows = tuple(tuple(tuple(part) for part in pair) for pair in rows)
+    assert len(rows) == 74 and all(len(pair) == 2 for pair in rows)
+    slots = 16*192*3*(16*T)**3*(n//16)**4
+    assert all(abs(sum(part)) <= slots for pair in rows for part in pair)
+    assert all(part[1] == 0 for pair in rows[64:] for part in pair)
+    if arm != "straight":
+        assert any(part[1] for pair in rows for part in pair)
+    def transport(w):
+        i, s, j, t = w
+        a = sp.Matrix(data[1, i, s, j, t])
+        x = tuple(2*(s*(k == i)+t*(k == j)) for k in axes)
+        base = sp.Matrix(4, 4, read(zero)[:16])
+        end = sp.Matrix(4, 4, read(x)[:16])
+        return base.inv()*a[:4, :4]*end/a[-1, -1]
+    defect = transport((0, 1, 1, 1))+transport((1, -1, 0, -1))-2*I
+    if arm == "straight":
+        assert defect == sp.zeros(4)
+    elif arm.startswith("hidden"):
+        assert abs(defect[1, 1]) >= 3
+    print(arm, "148/148 pass, S(+0,+1)[1,1]", "zero" if not defect[1, 1] else "below -3")
+    if arm != "straight":
+        assert defect[1, 1] < -3
+    return rows, defect
+
+
+def mixed(n, arm, q):
+    # Change E_01 at the opposite vertex, then obtain BOTH old y readings at x.
+    read = register(n, arm)
+    prepared = change(read, corner, 1, q)
+    rows, slots, gain, _ = issued(n, markers, prepared)
+    rho = F(read(corner)[65], read(zero)[65])
+    m, T = n**6, n**12*isqrt(n)
+    v = F(T*q, 2*n*m*m)*rho
+    exact = F(n*n*m, 32*T)*abs(nearest(v)-nearest(-v))
+    assert all(F(abs(a), gain) == exact for a in rows[71])
+    return tuple(F(abs(x), slots) for x in rows[71])
+
+
+def infer(n, arm):
+    """Access only to refusal bits. Find the first failed q without knowing s."""
+    m, T = n**6, n**12*isqrt(n)
+    read = register(n, arm)
+    rho = F(read(corner)[65], read(zero)[65])
+
+    def bit(q):
+        v = F(T*q, 2*n*m*m)*rho
+        return abs(nearest(v)-nearest(-v)) > 36*n**4
+
+    lo, hi = 0, m//8
+    assert not bit(lo) and bit(hi)
+    while hi-lo > 1:
+        q = (lo+hi)//2
+        if bit(q):
+            hi = q
+        else:
+            lo = q
+    assert max(mixed(n, arm, lo)) <= 1 < min(mixed(n, arm, hi))
+    estimate = F(36*m, n*isqrt(n)*hi)
+    assert abs(estimate-rho) <= F(1, n**4)
+    return hi
+
+
+def mask(n):
+    for first, last in (("hidden0", "hidden1"), ("curved1", "curved2/5")):
+        rows, _ = sample(n, first)
+        rows2, defect = sample(n, last)
+        if last == "hidden1":
+            stability(n, defect)
+        assert rows == rows2
+        q = 36*n**6//(n*isqrt(n))
+        ratios = [mixed(n, arm, q) for arm in (first, last)]
+        print("equal by meter. Corner / capacity (both signs)", first, ratios[0][0], last, ratios[1][0])
+        assert infer(n, last) <= q < infer(n, first)
+        assert max(ratios[0]) <= 1 < min(ratios[1])
+        assert all(mixed(n, arm, 0) == (0, 0) for arm in (first, last))
+
+
+def group_bill(reg, blocks, n=64):
+    """One shared comparison. Exact signed numerator from all affected placements."""
+    m, T, D = n**6, n**12*isqrt(n), 3432
+    N, L = (n//16)**4, 16*T
+    P = len(reg.table())
+    assert D % len(blocks) == 0
+    cap = 2*192*D*N*L**3*P
+    norm = 32*D*(2*T)**4//n**8
+    jump = F(7*T, 4*n*isqrt(n)*n*m)
+    assert jump.denominator == 1
+    total = 0
+    for roles in blocks:
+        count = changed = 0
+        names = [reg.names[i] for i in (0, *roles)]
+        for meter, (i, j), a, b, flip in product(
+                (0, 1), permutations(axes, 2), (-1, 1), (-1, 1), (0, 1)):
+            count += 1
+            out, inp = (j, i) if flip else (i, j)
+            if meter or inp:
+                continue
+            changed += 1
+            sign = a*b*(-1 if flip else 1)
+            shift = a*b*(1 if i == 0 else -1)
+            order = [names[l ^ (out ^ 3)] for l in axes]
+            total -= sign*shift*reg.W(*order)*(2*T)**3*(2*jump)*(D//len(blocks))
+        assert (count, changed) == (192, 24)
+    assert F(cap, norm) == F(3*P, 64*isqrt(n))
+    W = [reg.W(*(reg.names[i] for i in (0, *roles))) for roles in blocks]
+    assert F(total, norm) == F(21*sum(W), 16*isqrt(n)*len(W))
+    assert (abs(total) > cap) == (28*abs(sum(W)) > len(W)*P)
+    return F(total, cap) if cap else F(0)
+
+
+def cyc(p):
+    return p[1:]+p[:1]
+
+
+def calibration():
+    p = (1, 2, 3)
+    base, dihedral = [r for r, _ in list(examples())[:2]]
+    other = Register("detached", lambda a, b: (mul8(a[0], b[0]), a[1] ^ b[1]),
+                     ((0, 0), 0), ((0, 0), 1), [((i, 0), 0) for i in axes])
+    for reg in (base, dihedral, other):
+        single = group_bill(reg, [p])
+        three = group_bill(reg, [p, cyc(p), cyc(cyc(p))])
+        pairs = [group_bill(reg, [q, cyc(q)]) for q in permutations(p)]
+        print(reg.name, "P", len(reg.table()), "one, thirds, worst half-pair / capacity:",
+              single, three, min(map(abs, pairs)))
+        assert abs(single) > 1
+        assert (abs(three) > 1) == (reg != dihedral)
+        assert all(abs(t) > 1 for t in pairs) == (reg == base)
+    # Superset of all possible signed tables. No group law or forced alternating
+    # sign is used in this enumeration, only the fourfold orbit bound.
+    survivors = []
+    for w in product((-1, 0, 1), repeat=6):
+        sums = [abs(w[i]+w[i-i%3+(i+1)%3]) for i in range(6)]
+        for P in range(4*sum(map(abs, w)), 29, 4):
+            if min(sums)*14 > P:
+                survivors.append((w, P))
+    assert set(survivors) == {((a,)*3 + (b,)*3, 24) for a, b in product((-1, 1), repeat=2)}
+    assert {w for w, _ in survivors if w[0] == -w[3]} == {
+        (1, 1, 1, -1, -1, -1), (-1, -1, -1, 1, 1, 1)}
+    print("729 signed cases: P=24, opposite cycles after reversal, global sign free")
+
+
+def nearest(x):
+    return (x + F(1, 2))//1
+
+
+def pulse(n, shift, bit=1):
+    """shift in physical register units, before the 66 comparison."""
+    m, fine = n**6, isqrt(n)
+    V = bit*7*m//(4*n*fine) + fine*nearest(shift*m/fine)
+    assert abs(F(V, m)) < F(1, 8) and V % fine == 0
+
+    def affine(x):
+        v = identity(m)
+        v[64] += x[0]*V//2
+        return tuple(v)
+    rows, slots, gain, _ = issued(n, markers, affine)
+    a, b = rows[66]
+    assert a == -b and F(abs(a), gain) == F(3*n*abs(V), 4*m)
+    return F(abs(a), slots)
+
+
+def stability(n, defect):
+    scale = F(1, n*isqrt(n))
+    assert pulse(n, F(0), 0) == 0
+    assert pulse(n, F(0), 1) == F(7, 6)
+    assert pulse(n, -scale/4) == 1
+    assert pulse(n, -scale/4 + F(isqrt(n), n**6)) > 1
+    assert pulse(n, -scale/4 - F(isqrt(n), n**6)) < 1
+    h = F(defect[1, 1])
+    assert h < -3
+    # Find the first dyadic attenuation that brings the perturbed register
+    # under the original threshold. This is an adversarial command, not a fit.
+    k = 0
+    while -h/2**k > 2*scale:
+        k += 1
+    assert scale < -h/2**k <= 2*scale
+    response = pulse(n, h/2**k)
+    assert response <= 1
+    # The receivers do not know whether a split was made. Both messages can pass.
+    assert pulse(n, F(0), 0) <= 1
+    assert pulse(n, h/2**(k+5), 0) <= 1 < pulse(n, h/2**(k+5), 1)
+    # Rounded displacement in units sqrt(n)/M. Exhaust all small thresholds
+    # and a full grid for n=4. Test both signs, including ties of the quantizer.
+    for scale_n in (4, 16, 64, n):
+        H = scale_n**4
+        shifts = set(range(4*H)) if scale_n == 4 else set()
+        shifts.update([0, H//4-1, H//4, H//4+1, 3*H//2, 7*H//4, 5*H])
+        for a in shifts:
+            for rem in (F(0), F(1, 2)):
+                offsets = [nearest(sign*(a+rem)) for sign in (1, -1)]
+                images = [{abs(bit*7*H//4+u) > 3*H//2 for u in [0]+offsets}
+                          for bit in (0, 1)]
+                # At an exact half-step only the negative side controls the tight margin.
+                assert images[0].isdisjoint(images[1]) == (a < H//4)
+
+    print("old 66 / capacity: zero 7/6, boundary 1, hidden1 k", k, "gives", response)
+
+
+def independent(records):
+    """Independent comparison lines over the same retained preparation."""
+    def line0(x, y, catalogue):
+        return x != y
+
+    def line1(x, y, catalogue):
+        return any(a != b for a, b in zip(x, y)) or len(x) != len(y)
+
+    # States here are actual retained words, not the unobserved labels of a generator.
+    for run in (line0, line1):
+        for x, y, c in product(records, records, (0, 1)):
+            assert run(x, y, c) == (x != y)
+    assert any((x != y) != ((x != y) ^ c) for x, y, c in product(records, records, (0, 1)))
+
+
+def replay():
+    regular_identity()
+    calibration()
+    n = 4096
+    records = [register(n, arm)(corner) for arm in ("straight", "hidden0", "hidden1")]
+    assert len(set(records)) == 3
+    independent(records)
+    print("two comparison lines on three different retained words, external flip detected")
+    sample(n, "straight")
+    mask(n)
+
+
+if __name__ == "__main__":
+    replay()

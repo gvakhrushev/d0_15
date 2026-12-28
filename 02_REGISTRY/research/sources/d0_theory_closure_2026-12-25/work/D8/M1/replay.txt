@@ -1,0 +1,14 @@
+formal layers: 48 loops, all 24 edge and 4 origin rows, 12 time reversals
+Q8 P 24 one, thirds, worst half-pair / capacity: 7/6 7/6 7/6
+D8 P 24 one, thirds, worst half-pair / capacity: 7/6 -7/18 0
+detached P 12 one, thirds, worst half-pair / capacity: 7/3 7/3 0
+729 signed cases: P=24, opposite cycles after reversal, global sign free
+two comparison lines on three different retained words, external flip detected
+straight 148/148 pass, S(+0,+1)[1,1] zero
+hidden0 148/148 pass, S(+0,+1)[1,1] below -3
+hidden1 148/148 pass, S(+0,+1)[1,1] below -3
+old 66 / capacity: zero 7/6, boundary 1, hidden1 k 20 gives 50331647/100663296
+equal by meter. Corner / capacity (both signs) hidden0 1 hidden1 5067786682380289/5066549580791808
+curved1 148/148 pass, S(+0,+1)[1,1] below -3
+curved2/5 148/148 pass, S(+0,+1)[1,1] below -3
+equal by meter. Corner / capacity (both signs) curved1 562941363683323/562949953421312 curved2/5 32769/32768
