@@ -990,3 +990,9 @@ gauge correction: all 4 displayed substitutions match
 4655-4656: pointwise powers -9/4, -5/4, -1/4; degree-2 phase alone gives +1/4 in this bound
 4636, 4662: shifted null ray; response rank 4; sum of two phase squares equals full squared norm
 4641, 4666: ring margins and 98 interval vertices; certified fraction in this test 1/375
+== exchange_excess.py ==
+4670-4674: two cells, all subsets; threshold 50067/23800 cost 14743678311/566440000 two-sided root bound verified
+4675-4676: equal speed averages, peak 4096 costs 16789501/16777216 and 16777216
+4691: 4410 scalar checks; 106 fail when the profile cross term is omitted
+4678, 4686-4687, 4704: 3/4-4nu, 16nu, kernel radial integral 3; L4/3 convolution gives L2
+4706-4707: 12 exact excess bounds with original L3 norm up to 10^20
