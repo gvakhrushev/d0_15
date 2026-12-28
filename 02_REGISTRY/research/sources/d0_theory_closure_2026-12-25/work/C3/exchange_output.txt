@@ -820,3 +820,9 @@ flat harmonic axes: linear and nonlinear gradient powers 0,0 acceleration square
 3464-3502: omega 4/3 cubic cost 1/3, quartic cost -1/3, individual mass error h^(7/2)
 3507-3509: outgoing price (a+1)^2/a^4, incoming (a-1)^2/a^4, spherical 1/r correction retained
 3510-3513: normal incidence cancels, outgoing factor -2*speed, variable-speed work residual 0
+== exchange_bandread.py ==
+tilted cone: positive minors 4 null-speed failure witnessed
+Cartesian jets: gauge 4 Ricci 16 radii [2, 3, 5, 7] radial coefficient -642/49
+extension jets 3 Hardy polynomials 7 resolvent entries 196
+single-node high budget: 11 exact scales, max E=1/rho
+two pulse signs with 1/r term, annular factor 11*(1+lambda/a)^2
