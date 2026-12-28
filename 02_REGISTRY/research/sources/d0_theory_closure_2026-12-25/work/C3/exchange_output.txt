@@ -984,3 +984,9 @@ gauge correction: all 4 displayed substitutions match
 4627/4631: 32 Freud components on shifted metrics, normal factor 5/4
 4612/4620/4622: feedback powers 10nu and 3/2+16nu, mass margins 12nu,7nu,17nu
 4613/4595: separated single-cell time spikes give max of means 1/n vs mean of maxima 1
+== exchange_beam.py ==
+4644: real transverse rank 2 at focus; complex rank 3, both conserved forms and Im(M) checked on 3 flows
+4643-4647: null symbol zero through degree 3, transport through 1; dropped term leaves b*(m + u)
+4655-4656: pointwise powers -9/4, -5/4, -1/4; degree-2 phase alone gives +1/4 in this bound
+4636, 4662: shifted null ray; response rank 4; sum of two phase squares equals full squared norm
+4641, 4666: ring margins and 98 interval vertices; certified fraction in this test 1/375
