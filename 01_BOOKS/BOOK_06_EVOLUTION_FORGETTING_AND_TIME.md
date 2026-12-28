@@ -1050,7 +1050,7 @@ $$
 d_S(t)=2t\frac{\sum_i \widehat\lambda_i\,e^{-t\widehat\lambda_i}}{\sum_i e^{-t\widehat\lambda_i}}.
 $$
 
-For a fixed finite spectrum $d_S(t)\to0$ as $t\downarrow0$. A four-dimensional Weyl law needs an actual family and a limit. [The old interface](../03_FORMALIZATION/D0/Geometry/ArchiveWeylDimensionVacuityNoGo.lean) accepts every tower because its fields store propositions, even `False`, without proofs (`D0-ARCHIVE-WEYL-DIMENSION-VACUITY-NOGO-001`, formerly `D0-ARCHIVE-WEYL-INTERFACE-VACUITY-NOGO-001`).
+For a fixed finite spectrum $d_S(t)\to0$ as $t\downarrow0$. A four-dimensional Weyl law needs an actual family and a limit. **Recorded `NO-GO` audit entry:** [ArchiveWeylDimensionVacuityNoGo](../03_FORMALIZATION/D0/Geometry/ArchiveWeylDimensionVacuityNoGo.lean) documents why the old interface was vacuous—its fields stored propositions, even `False`, without proofs (`D0-ARCHIVE-WEYL-DIMENSION-VACUITY-NOGO-001`, formerly `D0-ARCHIVE-WEYL-INTERFACE-VACUITY-NOGO-001`). It carries no active theorem role.
 
 **Reproducing the four thresholds** [^b06-35]. Take $L_{\rm norm}$ on $K(9,11,13)$ with eigenvalues $0$, $1$ repeated 30 times and $3/2\pm\sqrt{10}/40$ (`D0-SCENE-ACTIVE-EIGENVALUES-001`). Solve $D(\varepsilon^2 t)=\kappa$ by monotone bisection. The last column recovers the historical table.
 

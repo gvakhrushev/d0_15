@@ -431,8 +431,8 @@ energy unit in the same convention is
 \Lambda_{act}=\frac{h}{\tau_0}=38m_ec^2,
 ```
 
-In a different, general interface, [`SICalibrationClosure.lean`](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean)
-separates `DimensionlessCoreTraces` from `ExternalSICalibration`.
+In a separate **External Unit Convention Map** ([`SICalibrationClosure.lean`](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean), not a dynamical closure theorem),
+the interface separates `DimensionlessCoreTraces` from `ExternalSICalibration`.
 Its function `derive_physical_observables` copies
 $H_0,G_N,\Lambda$ from the supplied calibration
 and forms a weighted trace combination. Calling it cannot predict those three constants.
@@ -917,8 +917,8 @@ They leave choices. For a metric connection, adding $\Lambda g$ with constant $\
 divergence-free tensor preserves both properties. Multiplication by a constant also preserves them. A
 zero-background condition, derivative restrictions and a normalization can therefore carry essential information.
 
-The formal result [MacroEinsteinInterface](../03_FORMALIZATION/D0/Gravity/MacroEinsteinInterface.lean)
-combines properties of a supplied finite witness. Its output field `higherCurvatureCut`
+**Status: `INTERFACE-STUB` (excluded from `Proof Spine`).** [MacroEinsteinInterface](../03_FORMALIZATION/D0/Gravity/MacroEinsteinInterface.lean)
+merely repackages fields of a caller-supplied witness. Its output field `higherCurvatureCut`
 is set to `M.secondOrder`. The field `ttStressCoupling` is set to `M.finiteCutCompatible`.
 The names in the output record do not provide an estimate on $E_L$ or a physical coupling.
 
@@ -1603,7 +1603,7 @@ A transverse-traceless (TT) mode is a symmetric perturbation satisfying a specif
 
 ## 07.37 What the dynamics theorem takes as input
 
-[FiniteSpin2Dynamics](../03_FORMALIZATION/D0/Geometry/FiniteSpin2Dynamics.lean) includes a function from TT modes to TT modes. It also requires proofs of the propagation equation, unique coupling, the two-polarization interpretation and exclusion of scalar and vector ghosts. `finite_spin2_dynamics_closed` collects the four supplied proofs. To apply it one must state those predicates for a physical evolution and discharge them.
+**Status: `INTERFACE-STUB` (excluded from `Proof Spine`).** [FiniteSpin2Dynamics](../03_FORMALIZATION/D0/Geometry/FiniteSpin2Dynamics.lean) is a trivial interface bundling a caller-supplied map from TT modes to TT modes. It also requires proofs of the propagation equation, unique coupling, the two-polarization interpretation and exclusion of scalar and vector ghosts. `finite_spin2_dynamics_closed` collects the four supplied proofs. To apply it one must state those predicates for a physical evolution and discharge them.
 
 An identity map and a zero map both preserve a linear TT subspace. They have quite different predictions for a second observation. The image condition cannot select a propagation equation.
 
@@ -1809,7 +1809,7 @@ The formula beats both controls on the restricted sample. On all 324 complete re
 
 The [large-dimensional Einstein–massless-scalar analysis](https://arxiv.org/abs/2601.14358) constructs solutions periodic in logarithmic scale and studies restrictions on the profiles. A recurrence of readouts could be compared with such a period only after identifying a scale coordinate and a map to the readout. A null surface in the solution has no assigned D0 capacity.
 
-`D0-CRITICAL-COLLAPSE-001` checks a citation. [CriticalCollapseDSS](../03_FORMALIZATION/D0/Gravity/CriticalCollapseDSS.lean) constructs a record with period one and truth-valued fields set to `True`. It imposes no scalar field equation. The historical labels `D0-GRAV-DSS-001`, `D0-GRAV-DSS-002`, `D0-GRAV-DSS-003`, `D0-GRAV-DSS-004` and `D0-GRAV-DSS-NOGO-001` name the recurrence, horizon, filter, periodic interpretation and monotonicity questions. They do not establish a universal birth mechanism for black holes.
+**Status: `INTERFACE-STUB` (excluded from `Proof Spine`).** `D0-CRITICAL-COLLAPSE-001` checks a citation only. [CriticalCollapseDSS](../03_FORMALIZATION/D0/Gravity/CriticalCollapseDSS.lean) is a placeholder stub constructing a record with period one and truth-valued fields set to `True`. It imposes no scalar field equation. The historical labels `D0-GRAV-DSS-001`, `D0-GRAV-DSS-002`, `D0-GRAV-DSS-003`, `D0-GRAV-DSS-004` and `D0-GRAV-DSS-NOGO-001` name the recurrence, horizon, filter, periodic interpretation and monotonicity questions. They do not establish a universal birth mechanism for black holes.
 
 ## 07.50 Capacity, rank and unitarity
 

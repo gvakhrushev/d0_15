@@ -100,8 +100,8 @@ For a three-dimensional shell the tensor cube has dimension 27. Averaging permut
 | Question | Finite result |
 |---|---|
 | Why these window sizes? | [Combinatorial origins](../03_FORMALIZATION/D0/Matter/Book04CombinatorialSelectorOrigins.lean) gives centered spans 71, 613 and 39 for radii 35, 306 and 19. |
-| What is unique? | [Full support](../03_FORMALIZATION/D0/Matter/Book04FullSupportSelectors.lean) and [centered supports](../03_FORMALIZATION/D0/Matter/Book04CenteredSupportSelectors.lean) compare candidates under specified scores. |
-| What fixes an overlap matrix? | [CKM basis origin](../03_FORMALIZATION/D0/Matter/CKMBasisOrigin.lean) separates the selection of bases from the matrix at fixed bases. |
+| What is unique? | [Centered supports](../03_FORMALIZATION/D0/Matter/Book04CenteredSupportSelectors.lean) and the `TARGET-FIT-ONLY` encoding [Book04FullSupportSelectors](../03_FORMALIZATION/D0/Matter/Book04FullSupportSelectors.lean) only verify uniqueness relative to externally supplied scores (not physical theorem owners). |
+| What fixes an overlap matrix? | The `TARGET-FIT-ONLY` encoding [CKMBasisOrigin](../03_FORMALIZATION/D0/Matter/CKMBasisOrigin.lean) only checks matrix uniqueness once two bases and scores are supplied externally (excluded from `Theorem Owners`). |
 | What makes a mass comparison? | Sections 04.13–17 specify the required transfers, including the meson defect and scalar projector. |
 
 #### What remains free
@@ -195,7 +195,7 @@ Use these files to check the hypotheses of a result before applying it.
 | Question | Source |
 |---|---|
 | Which probabilities are fixed? | [Finite Born rule](../03_FORMALIZATION/D0/Core/BornFinite.lean) and [quadratic calibration](../03_FORMALIZATION/D0/Core/BornQuadraticResponse.lean) |
-| What makes a minimizer unique? | [StrictSelectorCertificate](../03_FORMALIZATION/D0/Matter/FiniteSelector.lean), [Book04SelectorClaim](../03_FORMALIZATION/D0/Matter/Book04Selectors.lean), [terminal examples](../03_FORMALIZATION/D0/Matter/Book04ConcreteSelectors.lean) |
+| What makes a minimizer unique? | [StrictSelectorCertificate](../03_FORMALIZATION/D0/Matter/FiniteSelector.lean) and [Book04SelectorClaim](../03_FORMALIZATION/D0/Matter/Book04Selectors.lean) (abstract finite-minimum logic; [Book04ConcreteSelectors](../03_FORMALIZATION/D0/Matter/Book04ConcreteSelectors.lean) is `TARGET-FIT-ONLY` and excluded from `Theorem Owners`) |
 | What follows from the choice of bases? | [CKM mismatch](../03_FORMALIZATION/D0/Matter/CKMBasisMismatch.lean), [generation selector](../03_FORMALIZATION/D0/Matter/GenerationSelectorOrigin.lean), [overlap response](../03_FORMALIZATION/D0/Matter/GenerationOverlapResponseOrigin.lean) |
 | What changes with the number of copies? | [Multiplicity](../03_FORMALIZATION/D0/Matter/GenerationMultiplicity.lean), [anomaly preservation](../03_FORMALIZATION/D0/Matter/GenerationAnomalyPreservation.lean), [stress coupling](../03_FORMALIZATION/D0/Matter/ArchiveStressCoupling.lean) |
 | Which data are missing for a mass? | [Operator boundaries](../03_FORMALIZATION/D0/Matter/Book04OperatorBoundary.lean), [meson transfer](../03_FORMALIZATION/D0/Matter/MesonDefectTransferOrigin.lean) |
@@ -451,8 +451,8 @@ Depth 35 appears in three different calculations in [the Lean matter modules](..
 
 | Module | Hypothesis | Result |
 |---|---|---|
-| `Book04ConcreteSelectors` | Scores $(1,0,1)$ on $\{34,35,36\}$ | Unique zero at 35 |
-| `Book04FullSupportSelectors` | Score $1_{d\ne35}$ on $0,\ldots,70$ | `electroweakDepth35FullSupportClaim` and `electroweak_depth35_full_support_no_free_alternative` |
+| `Book04ConcreteSelectors` (`TARGET-FIT-ONLY`) | Hand-supplied scores $(1,0,1)$ on $\{34,35,36\}$ | Unique zero at 35 (encoding stub, not a theorem owner) |
+| `Book04FullSupportSelectors` (`TARGET-FIT-ONLY`) | Indicator score $1_{d\ne35}$ on $0,\ldots,70$ | `electroweakDepth35FullSupportClaim` and `electroweak_depth35_full_support_no_free_alternative` (encoding stub, not a theorem owner) |
 | `Book04CombinatorialSelectorOrigins` | Centred support with radius `DEW` | `ew35` gives $\varphi_{\rm Euler}(710)/8=280/8=35$ |
 
 The third calculation supplies the radius from return data. A physical derivation must explain why this support and its centre control the weak sector. The model uses the dimensionless ratio
@@ -479,7 +479,7 @@ The proposed normalization $m(e)\equiv\alpha^{-1}$ [^b04-77] uses the scene coun
 
 ## 04.8 Charged leptons as a concrete finite variational selector family
 
-[`Book04ConcreteSelectors.lean`](../03_FORMALIZATION/D0/Matter/Book04ConcreteSelectors.lean) defines `chargedLeptonBranchFiniteSupport` with three branches and `chargedLeptonTerminalScore` with values $(0,1,1)$ for $(e,\mu,\tau)$. Thus `chargedLeptonElectronTerminalClaim` and `charged_lepton_terminal_no_free_alternative` prove uniqueness for this score. The numerical hierarchy still needs an independent derivation.
+**Status: `TARGET-FIT-ONLY` / `ENCODING-STUB` (excluded from `Theorem Owners`).** [`Book04ConcreteSelectors.lean`](../03_FORMALIZATION/D0/Matter/Book04ConcreteSelectors.lean) defines `chargedLeptonBranchFiniteSupport` with three branches and a hand-supplied `chargedLeptonTerminalScore` with values $(0,1,1)$ for $(e,\mu,\tau)$. Thus `chargedLeptonElectronTerminalClaim` and `charged_lepton_terminal_no_free_alternative` prove uniqueness for this score. The numerical hierarchy still needs an independent derivation.
 
 ### What would count as a mass derivation?
 
@@ -544,7 +544,7 @@ The proposed generation operator is
 M_\ell^{D0}=D_\ell^TG_R^+D_\ell+\kappa I.
 ```
 
-For $\mathcal G_\ell=\{e,\mu,\tau\}$, [`Book04CoefficientOrigin.lean`](../03_FORMALIZATION/D0/Matter/Book04CoefficientOrigin.lean) ranks the operator, depth-only and free-Yukawa rows by $(0,1,2)$. The selected row in `concreteChargedLeptonCoefficientOrigin` sets
+**Status: `TARGET-FIT-ONLY` / `ENCODING-STUB` (excluded from `Theorem Owners`).** For $\mathcal G_\ell=\{e,\mu,\tau\}$, [`Book04CoefficientOrigin.lean`](../03_FORMALIZATION/D0/Matter/Book04CoefficientOrigin.lean) ranks the operator, depth-only and free-Yukawa rows by hand-supplied scores $(0,1,2)$. The selected row in `concreteChargedLeptonCoefficientOrigin` sets
 
 $$r=(1,3.8814328681047283,10.3183483253993735),\quad p=(0,1/4,1/3),\quad B=(1,1,1).$$
 
@@ -645,7 +645,7 @@ U_{addr}=\operatorname{polar}(O_{cyc}G_R^+D_{PNO}).
 
 The rows of $O_{\rm cyc}$ sum to zero and a $2\times2$ minor is nonzero, so its rank is two. The product has rank at most two. A polar partial isometry is defined on the support, but an extension to a full unitary must specify its action on the kernel.
 
-[`CKMBasisOrigin.lean`](../03_FORMALIZATION/D0/Matter/CKMBasisOrigin.lean) proves `ckm_origin_candidate_matrix_unique` and `ckm_no_free_matrix_at_fixed_basis_origin` given strict basis selections. Its concrete carrier has canonical, cyclic and reversed orderings. Scores $(0,1,2)$ and $(1,0,2)$ pick the first two. Their coordinate mismatch is a permutation.
+**Status: `TARGET-FIT-ONLY` / `ENCODING-STUB` (excluded from `Theorem Owners`).** [`CKMBasisOrigin.lean`](../03_FORMALIZATION/D0/Matter/CKMBasisOrigin.lean) proves `ckm_origin_candidate_matrix_unique` and `ckm_no_free_matrix_at_fixed_basis_origin` given externally supplied strict basis selections. Its concrete carrier has canonical, cyclic and reversed orderings. Scores $(0,1,2)$ and $(1,0,2)$ pick the first two. Their coordinate mismatch is a permutation.
 
 The shell example uses a different pair of frames. `D0.Geometry.TorusCore13GeometryOrigin` gives $[A_{\rm radial},D_{\rm phase}]_{01}$ equal to the nonzero minor radius. `D0.Matter.GenerationOverlapResponseOrigin` tests $O_{ij}=|(U_{\rm up}^\dagger U_{\rm down})_{ij}|^2$ against full permutation witnesses. The rotation of §04.4.4 has a multi-support row. Positivity of $F_{\rm fl}^T F_{\rm fl}$ follows for any real $F_{\rm fl}$.
 
@@ -801,7 +801,7 @@ With the Book 03 electron calibration this yields $m_pc^2\simeq938.27105$ MeV, $
 
 ### 04.13.1 Full-support replacement of local finite variational selector windows
 
-[`Book04FullSupportSelectors.lean`](../03_FORMALIZATION/D0/Matter/Book04FullSupportSelectors.lean) minimizes the indicator of being different from a designated target.
+**Status: `TARGET-FIT-ONLY` / `ENCODING-STUB` (excluded from `Theorem Owners`).** [`Book04FullSupportSelectors.lean`](../03_FORMALIZATION/D0/Matter/Book04FullSupportSelectors.lean) minimizes the indicator $1_{d \ne d_*}$ of being different from an externally designated target.
 
 | Target | Support | Claim | Uniqueness at this score |
 |---|---|---|---|

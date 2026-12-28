@@ -320,8 +320,8 @@ Keep the two failure tests at hand. [Continuity of discrete names](../02_REGISTR
 | Module or check | Result for the stated inputs | What to check on reuse |
 |---|---|---|
 | [BornQuadraticOrigin](../03_FORMALIZATION/D0/Core/BornQuadraticOrigin.lean) and `D0.Core.BornFiniteEffects` | A quadratic form satisfies the parallelogram identity. Quarter-turn invariance and unit calibration reduce it to norm square. Finite normalization and compatible readouts are unique under the specified hypotheses. | Where is the quadratic model derived for this detector? |
-| `D0.Matter.Book04FullSupportSelectors`, `Book04CoefficientOrigin` | The midpoint of each declared symmetric support is unique under the stated score. The coefficient table is fixed at its stated origin. | What selects the support, score and coefficients? |
-| [CKMBasisOrigin](../03_FORMALIZATION/D0/Matter/CKMBasisOrigin.lean), `vp_generation_selector_origin.py` | Strict basis choices fix a matrix. An ordinal and adjacency pair supplies a finite overlap. | Map these choices to the physical bases, phase and scale. |
+| `D0.Matter.Book04FullSupportSelectors`, `Book04CoefficientOrigin` (`TARGET-FIT-ONLY`, excluded from `Theorem Owners`) | Indicator scores $1_{d\ne d_*}$ and hardcoded rational tables fix only their pre-supplied targets. | Open derivation problem: derive the support, physical score, and coefficients from the operator (§05.32). |
+| [CKMBasisOrigin](../03_FORMALIZATION/D0/Matter/CKMBasisOrigin.lean) (`TARGET-FIT-ONLY`, excluded from `Theorem Owners`), `vp_generation_selector_origin.py` | Hand-supplied strict basis scores fix a permutation matrix. | Open derivation problem: derive physical quark bases, phase, and scale (§05.32). |
 | `D0.Matter.BaryonS3Symmetrizer` | Symmetrizing 27 ordered triples on three labels leaves ten sorted representatives. | Distinguish this carrier from the spaces of dimensions 40 and 56 and the poles of a compression. |
 | [MesonDefectTransferOrigin](../03_FORMALIZATION/D0/Matter/MesonDefectTransferOrigin.lean) | A masked sum of positive edge and generation lifts is positive. With edge-only support, same-edge diagonal splitting requires a surviving edge and unequal flavour diagonals. | Derive the operator, window, spectral interpretation and scale. |
 | [HiggsScalarProjectorConstructive](../03_FORMALIZATION/D0/Matter/HiggsScalarProjectorConstructive.lean), [HiggsYukawaBlock](../03_FORMALIZATION/D0/Claims/HiggsYukawaBlock.lean) | On a single doublet, the nonzero idempotent commuting with $X,Z$ is $I_2$. Additional copies allow other projectors. | Derive the multiplicity, physical profile and Yukawa entries. |
@@ -499,6 +499,33 @@ The table below preserves the eight proposed physical benchmark readouts formerl
 | scalar amplitude | survey comparison protocol | `2.0553825512209827×10^-9` | CLASS/CAMB likelihood | no | `OPEN BRIDGE` / working hypothesis |
 | Newton coupling | Planck-shadow bridge | `G_N^{D0}` | CODATA stress test | no | `FALSIFIED-BRIDGE` (`-28.46σ` offset in Book 07 §07.7) |
 | Born probabilities | calibrated quadratic response | finite trace ratio | QM/QFT comparison | no | `CORE-FORMALIZED` (finite frame) / `OPEN` (physical detector) |
+
+## 05.32 Unified stiffness and selector open-problems ledger
+
+> **[UNPROVED ANSATZ / WORKING HYPOTHESIS]:** Every entry below is an open research problem rather than a proved derivation. None of these exponents or target-fit encodings may be cited as `CORE-FORMALIZED` or as a `Theorem Owner`.
+
+### A. Open stiffness exponents (`STIFFNESS-PROOF-CELL-MISSING`)
+
+Tracked from [Book 02 §02.4.4](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md):
+
+| Quantity | Candidate exponent / expression | Status | Missing derivation obligation |
+|---|---|---:|---|
+| Gravity length-depth | `99 = |V_9| · |V_11|` | `STIFFNESS-PROOF-CELL-MISSING` | Derive from the finite geometry / causal-interval operator rather than combinatorial product counting. |
+| Weak-unlock depth | `19 = 2γ − 1` (`γ = (|V|−Rank)/Rank = 10`) | `STIFFNESS-PROOF-CELL-MISSING` | Derive the depth-19 threshold from the charged-current / beta-decay operator. |
+| Action section count | `38 = 2(2γ − 1)` | `STIFFNESS-PROOF-CELL-MISSING` | Derive the 38-step charged full cycle dynamically without taking it as a calibration ansatz. |
+| Electroweak radial depth | `35 = |V| + Rank − 1 = 33 + 3 − 1` | `STIFFNESS-PROOF-CELL-MISSING` | Derive why the weak scale sits at radial depth 35 instead of another graph invariant. |
+| EM residual exponent | `5/8 + δ_0/384` (`384 = Ω_8 · ABCD · dim(g_light)`) | `STIFFNESS-PROOF-CELL-MISSING` | Derive the fine-structure residual term from an explicit gauge-sector operator trace. |
+
+### B. Excluded Book 04 selector encodings (`TARGET-FIT-ONLY` / `ENCODING-STUB`)
+
+The four Lean modules below remain in the build for import compatibility (`FinalBridgeIndex.lean`), but are excluded from `Theorem Owners` and `Proof Spine`:
+
+| Module | What it actually proves | Why excluded from Proof Spine |
+|---|---|---|
+| `D0.Matter.Book04ConcreteSelectors` | Minimality of a target under hand-supplied scores $(0,1,1)$ / $(1,0,1)$ | Score values are external inputs, not derived from dynamics. |
+| `D0.Matter.Book04FullSupportSelectors` | Minimality of $1_{d \ne d_*}$ on `Fin (2d_* + 1)` | Indicator score encodes the target $d_*$ directly. |
+| `D0.Matter.Book04CoefficientOrigin` | Uniqueness of a hardcoded rational table under scores $(0,1,2)$ | Rational lepton coefficients $r_g$ are literal external data. |
+| `D0.Matter.CKMBasisOrigin` | Uniqueness of a permutation matrix at fixed bases and scores $(0,1,2)$ / $(1,0,2)$ | Physical quark bases and mixing angles are not derived. |
 
 ## Historical sources
 

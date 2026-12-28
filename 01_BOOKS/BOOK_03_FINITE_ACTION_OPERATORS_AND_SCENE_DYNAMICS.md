@@ -111,7 +111,7 @@ the question is what changes under an allowed variation.
 |---|---|---|
 | $S(\gamma)$ | work less information along one history | §03.3.0a |
 | $\mathcal S_{\rm stack}$ | contributions included in a test | §03.3 |
-| $S_{\rm fb}$ | determinant term | §03.0 |
+| $S_{\rm fb}$ | **operator action** (determinant leakage functional, derived from unitarity) | §03.0 |
 | $H+J$ | heat plus feedback functional used in §03.25 (a subset of the six-term stack of §03.3) | §03.25 |
 | $\Lambda_{\rm act}$ | scale for dimensional comparisons | §§03.6, 03.16 |
 
@@ -124,13 +124,18 @@ differentiation on the actual independent variations.
 
 ## 03.3 Action as a finite admissible operator stack
 
-For a fixed complex, the following expression lists the contributions to check.
+**Separation of operator action from quadratic constraint penalties.** Book 03 strictly distinguishes two different kinds of functionals:
+
+1. **Dynamical / operator actions:** $S_{\rm fb} = -\log\det(I - z F_N)$ (§03.0, §03.4) and the history-cost / heat-feedback functionals (§03.3.0a, §03.25), which are built from finite operators $(P_N, U_N, F_N)$ and respond nontrivially to independent variations.
+2. **Quadratic constraint / calibration penalties (non-dynamical):** $S_{\rm gauge}^{D0}$ (§03.5), $S_\Lambda$ (§03.6), $S_\partial$ (§03.7), and the deprecated $J_{\rm scene}$ (Book 01 §01.8). Each of these is a sum of squared residuals whose unique zero merely restates an externally supplied target or unit convention; they do not derive dynamics.
+
+Historically, candidate contributions were grouped in a checklist expression:
 
 ```math
-\mathcal S_{\rm stack}=J_{\rm scene}+S_{\rm coeff}+S_\Lambda+S_\partial+S_{\rm heat}+S_{\rm terminal}.
+\mathcal S_{\rm stack}=S_{\rm coeff}+S_\Lambda+S_\partial+S_{\rm heat}+S_{\rm terminal}\quad(\text{with } J_{\rm scene} \text{ deprecated}).
 ```
 
-Identify the scene and coefficients, scale, boundary, heat depth and terminal readout. A common derivation must account for cross terms and show that no cost is counted twice.
+Do not conflate $S_{\rm fb}$ with the quadratic penalty terms $S_{\rm gauge}^{D0}, S_\Lambda, S_\partial$. Any genuine unified action must derive its coefficients and account for cross terms without double-counting.
 
 The single-scale convention requires
 
@@ -279,7 +284,7 @@ The normalized internal cell density is
 \rho_{cell}^{D0}=D_L^{-2}.
 ```
 
-The internal gauge block is
+**Status: `CONSTRAINT PENALTY` (separate from the operator action $S_{\rm fb}$).** The internal gauge consistency block is
 
 ```math
 S_{gauge}^{D0}(\lambda,\rho)=
@@ -299,7 +304,7 @@ This proves a unique global minimum for the stated functional. The prescribed de
 
 ## 03.6 Single full-cycle action section
 
-Adopt the traversal rule of [§03.18](#0318-counting-the-terminal-cycle) and the electron calibration. For the resulting charged full cycle of 38 steps, take
+**Status: `CALIBRATION / UNIT-SECTION PENALTY` (separate from the operator action $S_{\rm fb}$).** Adopt the traversal rule of [§03.18](#0318-counting-the-terminal-cycle) and the electron calibration. For the resulting charged full cycle of 38 steps, take
 
 ```math
 S_\Lambda(\tau,\Lambda)=
@@ -366,7 +371,7 @@ r_0=\frac{13}{8}\frac{1+\delta_0^3/38}{1+\delta_0/9},
 d_9=\deg(V_9)=24.
 ```
 
-The finite boundary action is
+**Status: `CONSTRAINT PENALTY` (separate from the operator action $S_{\rm fb}$).** The finite boundary residual penalty is
 
 ```math
 S_\partial(r,I)=
@@ -617,12 +622,12 @@ The last follows by substituting the two length formulas.
 =\frac{c^2h^2}{D_L^2\Lambda_{\rm act}^2}.
 ```
 
-The [SI comparison](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean)
-has a different purpose. `derive_physical_observables` accepts
-`DimensionlessCoreTraces` and `ExternalSICalibration`.
-It copies $H_0,G_N,\Lambda$ from the latter into
-`SIMacroscopicPhysics` and forms $c_0a_0+c_2a_2$.
-These external fields cannot count as predictions of the scale table.
+The **External Unit Convention Map** ([`SICalibrationClosure.lean`](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean))
+has a strictly book-keeping purpose (not a dynamical closure theorem). `derive_physical_observables` accepts
+`DimensionlessCoreTraces` and `ExternalSICalibration`,
+copies $H_0,G_N,\Lambda$ verbatim from the latter into
+`SIMacroscopicPhysics`, and forms $c_0a_0+c_2a_2$.
+These external fields are unit-convention inputs and cannot count as predictions of the scale table.
 
 ### 03.16.B Degrees of freedom left by units
 

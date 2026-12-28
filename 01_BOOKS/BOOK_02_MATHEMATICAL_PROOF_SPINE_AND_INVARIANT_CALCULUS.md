@@ -287,6 +287,8 @@ The proposed denominator counts terminal readouts in a full cycle. Dropping it c
 
 ### 02.4.4 Stiffness uniqueness protocol
 
+> **[UNPROVED ANSATZ / WORKING HYPOTHESIS]:** The exponent table below records candidate combinatorial counts (`STIFFNESS-PROOF-CELL-MISSING`) whose operator derivations remain open; see the unified ledger in [Book 05 §05.32](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0532-unified-stiffness-and-selector-open-problems-ledger).
+
 For sensitive powers of `φ` and `δ₀`, derive the exponent from the operator. One possible decomposition is
 
 ```math
@@ -305,7 +307,7 @@ These are the proposed counts to check against the relevant operator.
 | electroweak radial depth | `35=\|V\|+Rank-1=33+3-1` |
 | EM residual exponent | `5/8+δ_0/384`; `5/8=(ABCD+1)/Ω_8`; `384=Ω_8·ABCD·dim(g_light)` |
 
-A missing derivation leaves an open selection problem (`STIFFNESS-PROOF-CELL-MISSING`).
+A missing derivation leaves an open selection problem (`STIFFNESS-PROOF-CELL-MISSING`; tracked in [Book 05 §05.32](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0532-unified-stiffness-and-selector-open-problems-ledger)).
 <a name="025-the-theorem-chain-inherited-from-book-01"></a>
 ## 02.5 The theorem chain inherited from BOOK_01
 
@@ -585,7 +587,7 @@ S_{gate},\qquad J_{scene},\qquad \mathcal G_{spec},\qquad W_A.
 
 Book 01 specifies the assumptions selecting `K(9,11,13)`. The eight signed labels alone fix neither the three zone sizes nor their adjacency.
 
-[Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md) gives the action and its variation. Fix the data of `J_scene` before comparison with a measurement.
+[Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md) gives the operator action $S_{\rm fb}$ and its variation. (The former sum-of-squares consistency polynomial `J_scene` / `D0-SCENE-002` is `DEPRECATED` in Book 01 §01.8 and excluded from active derivation.)
 
 ### 02.7A The Holographic Self-Reading Principle as single root
 
@@ -1443,9 +1445,9 @@ The eigenvalues are derived in §02.18.4. The Gaussian shapes and the rules assi
 | `D0-FOUND-002` | Legacy · Minimal addressable record split | Use the half-gap, δ₀=φ⁻³/2. |
 | `D0-FOUND-003` | Legacy · Minimal continuum-measurement skeleton | State the allowed divisions and tests. |
 | `D0-SCENE-001` | K(9,11,13) counts | Check 33 vertices, 359 edges and 1287 triangles for the given sizes. |
-| `D0-SCENE-002` | Legacy · J_scene selects K(9,11,13) | Derive the carrier and all constraints before claiming selection. |
+| `D0-SCENE-002` | `DEPRECATED` · former `J_scene` polynomial (removed from active derivation) | Use the structural carrier bounds in Book 01 §§01.8.1–01.8.2 and §01.20 instead. |
 | `D0-MATH-001` | Legacy · Terminal quotient (formerly `D0-RESOLUTION-EXACT`) | Specify what the terminal threshold forgets. |
-| `D0-ACTION-001` | Legacy · S_gate/J_scene backbone | Use one gate and constraint for competing actions. |
+| `D0-ACTION-001` | Legacy · S_gate backbone (`J_scene` deprecated) | Separate operator action $S_{\rm fb}$ from quadratic constraint penalties (Book 03 §03.3). |
 | `D0-METRO-001` | Legacy · Single causal line/tick invariant | Specify the line and clock units. |
 | `D0-METRO-002` | calibration DAG and Lambda action-section rigidity | Trace every scale back to the stated calibration. |
 | `D0-BOUND-001` | Legacy · Boundary Residual Eigenvalue r_∂ and boundary curvature residual | Bound omitted residual terms. |
@@ -2527,26 +2529,13 @@ have separate scopes, as explained in §02.34.
 
 ## 02.36 Theorem spine for the matter, gauge, gravity and cosmology sectors
 
-[Concrete selectors](../03_FORMALIZATION/D0/Matter/Book04ConcreteSelectors.lean) include `chargedLeptonElectronTerminalClaim`,
-`electroweakDepth35Claim`, `protonReadout306Claim`,
-`neutronArchiveSiblingClaim` and `betaUnlockDepth19Claim`.
+> **Excluded from Proof Spine (`TARGET-FIT-ONLY` / `ENCODING-STUB`):** The four Book 04 selector-encoding modules (`Book04ConcreteSelectors`, `Book04FullSupportSelectors`, `Book04CoefficientOrigin`, `CKMBasisOrigin`) are removed from active `Theorem Owners` and `Proof Spine`. They certify only that a pre-supplied score or hardcoded rational table attains its minimum at its designated target; deriving those physical scores and coefficients remains an open problem (tracked in [Book 05 §05.32](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0532-unified-stiffness-and-selector-open-problems-ledger)).
 
-Each strict minimum is relative to a supplied score. A physical claim must derive the score as well.
+- **`TARGET-FIT-ONLY` — Concrete selector encodings.** [Book04ConcreteSelectors](../03_FORMALIZATION/D0/Matter/Book04ConcreteSelectors.lean) packages `chargedLeptonElectronTerminalClaim`, `electroweakDepth35Claim`, `protonReadout306Claim`, `neutronArchiveSiblingClaim` and `betaUnlockDepth19Claim` against hand-supplied scores. Not a theorem owner for physical selection.
 
-- [CKM finite basis origin](../03_FORMALIZATION/D0/Matter/CKMBasisOrigin.lean)
-  fixes two bases before testing uniqueness.
-  Changing the bases changes the problem.
-  - `ckm_origin_candidate_matrix_unique`
-  - `ckm_no_free_matrix_at_fixed_basis_origin`
-  - `ckm_no_free_matrix_at_fixed_bases`
-  - `D0.Matter.StrictSelectorCertificate`
-  - `D0.Matter.book04_selector_claim_no_free_alternative`
+- **`TARGET-FIT-ONLY` — CKM finite basis encoding.** [CKMBasisOrigin](../03_FORMALIZATION/D0/Matter/CKMBasisOrigin.lean) fixes two bases and scores `(0,1,2)` / `(1,0,2)` before testing uniqueness (`ckm_origin_candidate_matrix_unique`, `ckm_no_free_matrix_at_fixed_basis_origin`, `ckm_no_free_matrix_at_fixed_bases`, `D0.Matter.StrictSelectorCertificate`, `D0.Matter.book04_selector_claim_no_free_alternative`). Not a theorem owner for physical CKM mixing.
 
-- **02.36.3a Charged-lepton coefficients.** [Book04CoefficientOrigin](../03_FORMALIZATION/D0/Matter/Book04CoefficientOrigin.lean)
-  assigns scores `0,1,2` to three rows. `ChargedLeptonCoefficientOrigin`
-  fixes the table attached to the selected row.
-  - `charged_lepton_coefficient_table_forced`
-  - Retuning is excluded at that fixed table. Deriving its coefficients is a different question.
+- **`TARGET-FIT-ONLY` — 02.36.3a Charged-lepton coefficient table.** [Book04CoefficientOrigin](../03_FORMALIZATION/D0/Matter/Book04CoefficientOrigin.lean) assigns scores `0,1,2` to three rows and fixes the external rational table in `ChargedLeptonCoefficientOrigin` (`charged_lepton_coefficient_table_forced`). Not a theorem owner for deriving the lepton coefficients.
 
 - **02.36.3b Book 04 operator-boundary closure.**
   [Book04OperatorBoundary](../03_FORMALIZATION/D0/Matter/Book04OperatorBoundary.lean) records limits on three proposed transfers.
@@ -2585,9 +2574,8 @@ Each strict minimum is relative to a supplied score. A physical claim must deriv
   - `finite_lorentz_tick_gauge_no_euclidean_export`
   - `finite_lorentz_tick_rescaling_preserves_closure`
 
-- **02.39 Book 04 full-support selectors.** [Book04FullSupportSelectors](../03_FORMALIZATION/D0/Matter/Book04FullSupportSelectors.lean)
-  assigns zero exactly at the target, one elsewhere. The target
-  is an input even if every point in the interval is tested.
+- **`TARGET-FIT-ONLY` — 02.39 Book 04 full-support selector encodings.** [Book04FullSupportSelectors](../03_FORMALIZATION/D0/Matter/Book04FullSupportSelectors.lean)
+  minimizes the indicator function $1_{d \ne d_*}$ (zero at the supplied target, one elsewhere). Excluded from `Proof Spine` / `Theorem Owners` because the target itself is an external input.
 
 - [Higgs scalar projector](../03_FORMALIZATION/D0/Matter/HiggsScalarProjectorConstructive.lean) uses the designated gauge matrices.
   - `commutes_XZ_forces_scalar_matrix`
