@@ -22,6 +22,8 @@ def main():
         "check_one_side.py",
         "check_one_four.py",
         "check_six.py",
+        "check_one_mark.py",
+        "check_late_bit.py",
     ):
         print(f"--- {filename} ---", flush=True)
         subprocess.run([sys.executable, "-B", str(here / filename)], check=True)

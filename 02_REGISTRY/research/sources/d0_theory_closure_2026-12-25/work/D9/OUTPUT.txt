@@ -97,3 +97,16 @@ Impulse n=256, layer=1/4, C mass=0.5833343, inverse C mass in strip=0.5930166
 Impulse n=1024, layer=1/4, C mass=0.5834151, inverse C mass in strip=0.5878771
 Impulse n=4096, layer=1/4, C mass=0.5833945, inverse C mass in strip=0.5855185
 Impulse n=65536, layer=1/4, C mass=0.5833524, inverse C mass in strip=0.5838585
+--- check_one_mark.py ---
+Exact two-label rank/capacity comparisons: 7500
+Actual IMPULSE old counters n=64, J=H=0 on temporal line, n S/T = 0.29728900 / 0.29927691
+Actual IMPULSE old counters n=256, J=H=0 on temporal line, n S/T = 0.32285620 / 0.32482591
+Actual IMPULSE old counters n=1024, J=H=0 on temporal line, n S/T = 0.33341509 / 0.33554926
+Actual IMPULSE old counters n=4096, J=H=0 on temporal line, n S/T = 0.33339448 / 0.33640871
+Exact STORED projected first variation across complete periods to age 5: 32736
+--- check_late_bit.py ---
+Best late answers, 609 classical encoders; earlier masks need two labels
+Four noncommuting sequential effects, sum I; failure bounded on all density matrices
+Dimension two with prior memory: four exact names; eight names bias 17/50, joint success 93/400
+13 exponential coefficients, original bits H2(1/128) < 2/27 exactly
+256 exact Fibonacci deadlines, 1024 late-list bounds, 10 genuine grid scales
