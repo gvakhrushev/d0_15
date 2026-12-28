@@ -837,3 +837,10 @@ Holder split exponent 1/22, 11/10 moment admissible
 1854/1897: 16 Ricci variations zero, nonzero target change = +LZ
 2001/2166: -LZ, 2204/3284: +D^p Z, old residuals +2LZ and -2D^p LZ
 gauge correction: all 4 displayed substitutions match
+== exchange_moderay.py ==
+3594: 24 rotations, 9 basis matrices, scalar-only projection fails on diag(1,0,-1)
+3604: U,V=1,4 parallel=76, within 1/8=148, tested=48152
+3604: U,V=2,4 parallel=340, within 1/8=1516, tested=414848
+3607/3613: weighted count and transverse curvature 1/R-1/S exact
+3609: 7 sources and receivers, 3 frequencies, signed Gram sum matches direct power
+3616/3617: both phases, 3 spatial derivatives and div_a(n/r)=-ell/r^2 exact
