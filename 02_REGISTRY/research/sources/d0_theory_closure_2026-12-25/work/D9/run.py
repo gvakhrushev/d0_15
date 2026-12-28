@@ -35,6 +35,9 @@ def main():
         "check_alternating.py",
         "check_no_phi.py",
         "check_observed.py",
+        "check_open_loss.py",
+        "check_closed_cost.py",
+        "check_one_net.py",
     ):
         print(f"--- {filename} ---", flush=True)
         subprocess.run([sys.executable, "-B", str(here / filename)], check=True)

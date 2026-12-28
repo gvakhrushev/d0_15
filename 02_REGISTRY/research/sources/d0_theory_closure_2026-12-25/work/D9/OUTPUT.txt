@@ -179,3 +179,22 @@ Identity (5) for arbitrary symmetric G, weighted sum and right contraction.
 n 64 pass 888 sides < 1e-6 budget. Rejections (changed cosine, flipped beginning): [(24, 24), (8, 8)]
 n 256 pass 888 sides < 1e-6 budget. Rejections (changed cosine, flipped beginning): [(24, 24), (8, 8)]
 n 1024 pass 888 sides < 1e-6 budget. Rejections (changed cosine, flipped beginning): [(24, 24), (8, 8)]
+--- check_open_loss.py ---
+Exact rational frame, Cayley edge 1 and the two null rotations.
+All unrounded K derivatives exactly zero, both phases. All spatial displacements and phase-independent axial shifts exact.
+Ric_11=-2*kappa^2/(1+kappa^2*v^2)^2, sources zero.
+n 64 : 888 old integer sides, max/budget 9.872226453606143e-08 straight trace, endpoint, displacement and closed tests verified.
+n 256 : 888 old integer sides, max/budget 1.0348344403610099e-10 straight trace, endpoint, displacement and closed tests verified.
+n 1024 : 888 old integer sides, max/budget 6.467517879274156e-12 straight trace, endpoint, displacement and closed tests verified.
+--- check_closed_cost.py ---
+Raw y one-side subtraction, opposite returns and exact Lorentz trace identity.
+Six two-step probes yield the single signed sum without reading M.
+n 64 444 old scalar sides exactly zero. Null wave angular price over h^2 0.3124997615823304
+n 256 444 old scalar sides exactly zero. Null wave angular price over h^2 0.31249998509884236
+n 1024 444 old scalar sides exactly zero. Null wave angular price over h^2 0.3124999990686774
+--- check_one_net.py ---
+exact determinants of 10 forms and 4 shifts 2048 2 g00 ambiguity on six values 1 5/4
+Clipped jumps, pure second-difference averaging exact.
+n 64 888 genuine sides. max/budget 0.00018873844959625208 Both lifts: Q-I and offset of M < 4 h^2. Slow metric offset / sqrt(h) in [1,2).
+n 256 888 genuine sides. max/budget 8.427758787602822e-05 Both lifts: Q-I and offset of M < 4 h^2. Slow metric offset / sqrt(h) in [1,2).
+n 1024 888 genuine sides. max/budget 3.969572911400348e-05 Both lifts: Q-I and offset of M < 4 h^2. Slow metric offset / sqrt(h) in [1,2).
