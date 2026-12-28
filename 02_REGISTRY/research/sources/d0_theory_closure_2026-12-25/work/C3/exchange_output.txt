@@ -850,3 +850,9 @@ gauge correction: all 4 displayed substitutions match
 3644/3653: two moments, matrix filter exact, both positive endpoint terms required
 3652: full Jacobian gives -symgrad including factor 1/2, squared-error exponent gain >= 959/2000
 3657: radial wave commutator sign and vanishing initial pair exact
+== exchange_direction.py ==
+3670/3675: frequency majorant gap is a square, endpoint weight exact
+3665/3682: 6 centered gradients vanish, reversed sign gives 2, mixed transverse derivative -1/D
+3668: parallel/within 1/m at m=2,4,8,16 [(2, 14), (4, 28), (8, 56), (16, 116)]
+3683: scaled aligned arrivals at N=16,64,256,1024 [2.02148, 2.7146, 3.40775, 4.10089]
+3662/3684: 780 recursions exact, terminal orders 5,5,5 give >= h^(3/2) gain before logs
