@@ -15,6 +15,7 @@ column-finite solid operator ring `ColFinMat ZPhi`, and the explicit `light soli
 boundary), see:
 - `D0.Condensed.LightVerificationSheaf`
 - `D0.Condensed.ColumnFiniteSolidTower`
+- `D0.Condensed.LightSolidLiquidBridge`
 -/
 
 namespace D0.Condensed.SolidPhi

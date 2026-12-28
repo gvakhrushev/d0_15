@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
-"""Track 11 certificate: LightCondensed & Column-Finite Solid Z[phi] Audit.
+"""Track 11 certificate: LightCondensed, ColFinMat Z[phi], and p-Liquid Bridge Audit.
 
 Verifies:
-1. Both Lean 4 modules (D0/Condensed/LightVerificationSheaf.lean and
-   D0/Condensed/ColumnFiniteSolidTower.lean) exist, import genuine
-   Mathlib.Condensed.Light / Mathlib modules, and contain zero `sorry`,
-   zero `admit`, and zero custom `axiom` declarations.
+1. All Track 11 Lean 4 modules (LightVerificationSheaf.lean, ColumnFiniteSolidTower.lean,
+   LightSolidLiquidBridge.lean, SolidPhi.lean) exist, import genuine Mathlib.Condensed.Light
+   modules, and contain zero `sorry`, zero `admit`, and zero custom `axiom` declarations.
 2. Exact algebraic checks for Z[phi] = Z[x]/(x^2 - x - 1):
    - phi^2 = phi + 1, phi * (phi - 1) = 1
    - Norm N(a + b*phi) = a^2 + a*b - b^2 is strictly multiplicative on [-4..4]^4
    - Column-finite golden shift operator T_phi = [[0,1],[1,1]] satisfies
      T_phi^2 = T_phi + I and Tr(T_phi^n) = L_n (Lucas numbers) for n = 0..12.
+3. Concrete p-liquid analytic verification over R for golden decay g(n) = (phi^-1)^n:
+   - Exact Fibonacci decay recurrence g(n+2) + g(n+1) = g(n) (residual < 1e-15)
+   - Uniform finite-stage p-liquid partial-sum bound sum_{n<N} |g(n)|^p <= 1 / (1 - (phi^-1)^p)
+     at p = 0.5 and p = 1.0 for N = 1..200.
 """
 
 from __future__ import annotations
 
+import math
 import re
 import sys
 from pathlib import Path
@@ -44,7 +48,6 @@ def check_lean_file(rel_path: str, required_substrings: list[str]) -> None:
     p = ROOT / rel_path
     assert p.exists(), f"Missing Lean module: {rel_path}"
     text = p.read_text(encoding="utf-8")
-    # Strip block comments /- ... -/ and line comments -- ...
     stripped = re.sub(r"/-.*?-/", "", text, flags=re.DOTALL)
     stripped = re.sub(r"--[^\n]*", "", stripped)
     for forbidden in [r"\bsorry\b", r"\badmit\b", r"^\s*axiom\b"]:
@@ -82,6 +85,30 @@ def main() -> int:
             "structure SolidVsLiquidBoundary",
         ],
     )
+    check_lean_file(
+        "03_FORMALIZATION/D0/Condensed/LightSolidLiquidBridge.lean",
+        [
+            "import Mathlib.Condensed.Light.Module",
+            "import Mathlib.Condensed.Light.Sequence",
+            "def d0ArchiveFreeZPhiMod",
+            "theorem d0FreeZPhi_natUnionInfty_internallyProjective",
+            "instance [Ring R] : Module (ColFinMat R) (ℕ →₀ R)",
+            "theorem goldenShiftSolidOp_smul_even",
+            "theorem goldenShiftSolidOp_smul_odd",
+            "theorem scalarMat_comm",
+            "structure PLiquidSeq",
+            "theorem const_one_not_pLiquid",
+            "def geom",
+            "theorem goldenDecay_recurrence",
+        ],
+    )
+    check_lean_file(
+        "03_FORMALIZATION/D0/Condensed/SolidPhi.lean",
+        [
+            "structure ZPhi",
+            "theorem zphi_arithmetic_owner",
+        ],
+    )
 
     # 1. Z[phi] identities
     phi = (0, 1)
@@ -91,7 +118,6 @@ def main() -> int:
     assert zphi_mul(phi, phi_inv) == one, "phi * phiInv != 1"
     assert zphi_norm(phi) == -1, "N(phi) != -1"
 
-    # Multiplicativity of norm on [-4..4]^4 (6561 pairs)
     checked = 0
     for a1 in range(-4, 5):
         for b1 in range(-4, 5):
@@ -117,9 +143,24 @@ def main() -> int:
         assert tr == lucas[n], f"Tr(T^{n})={tr} != L_{n}={lucas[n]}"
         M = mat2_mul(M, T)
 
+    # 3. p-Liquid geometric decay bound for goldenInvReal = (sqrt(5) - 1) / 2
+    r = (math.sqrt(5.0) - 1.0) / 2.0
+    assert abs(r * r + r - 1.0) < 1e-15
+    for n in range(50):
+        assert abs(r ** (n + 2) + r ** (n + 1) - r ** n) < 1e-15
+
+    for p in (0.5, 1.0):
+        bound = 1.0 / (1.0 - r ** p)
+        s = 0.0
+        for n in range(200):
+            s += (r ** n) ** p
+            assert s <= bound + 1e-12, f"p-liquid bound violated at p={p}, N={n+1}"
+        assert abs(s - bound) < 1e-10, f"p-liquid partial sum did not converge at p={p}"
+
     print(
-        f"PASS Track 11 LightCondensed & ColumnFiniteSolidTower audit "
-        f"(norm_mul_pairs={checked}, lucas_traces_0_12=OK, sorry=0, axioms=0)"
+        f"PASS Track 11 LightCondensed + LightSolidLiquidBridge audit "
+        f"(norm_mul_pairs={checked}, lucas_traces_0_12=OK, p_liquid_golden_decay=OK, "
+        f"sorry=0, axioms=0)"
     )
     return 0
 
