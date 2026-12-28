@@ -979,3 +979,8 @@ gauge correction: all 4 displayed substitutions match
 4554: six terms required; changing the mixed time derivative fails
 4565/4580: outward monopole +Q, nonzero dipole work, lower-edge minus sign
 4479/4550-4552: positive margins; r^2/H^3=h^(13 nu), dipole price h^(29 nu/2) up to log
+== exchange_uniform.py ==
+4604: zero Neumann trace after removing the mean; squared norm ratio 2/45
+4627/4631: 32 Freud components on shifted metrics, normal factor 5/4
+4612/4620/4622: feedback powers 10nu and 3/2+16nu, mass margins 12nu,7nu,17nu
+4613/4595: separated single-cell time spikes give max of means 1/n vs mean of maxima 1
