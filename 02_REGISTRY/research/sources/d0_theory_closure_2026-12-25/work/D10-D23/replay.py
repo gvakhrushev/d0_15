@@ -24,10 +24,10 @@ C2 = "e9cc504e104f3378d4c4b54fc6c1c9fc94476bc1"
 B = "1b5b5dfc0032d43ff7114f2a28aa66ac1c7fe65d"
 PINS = {
     "C3": "17a858eb67e7c98f7d2f8dedb202549bf3653c53",
-    "B44-front": "c0d372c4b47ab9a1b0f4553ad9175692ff2ce20e",
+    "B44-front": "0fa0fc62625d925d48e00ab8b9a1c2f2728bc294",
     "D3": "9d7858e0997593715cc86c63da528af6a2daab3e",
     "D4": "c8004beaf2a423da3a8b0b93d3511faf42fe4e59",
-    "D8": "db4b7b9be8d8be1eab51bbbf5507a0a9d3974001",
+    "D8": "adc6a230e4130bbe3d68e541c40464ffe816ed66",
     "D9": "993bced6ab5f59c99d8a63ffb6ee06ac5aecd27b",
     "C8": "b009996418bd942fb4d9a719fb8e53e2a0d94033",
     "C12": "3fde3b4fa5fdbe8c818b40dfd8cf8c94d0e0146b",
@@ -35,6 +35,10 @@ PINS = {
     "B46": B,
 }
 LOCAL = {
+    "form_window": "wave_planes/check_form_window.py",
+    "form_nest": "wave_planes/check_form_nest.py",
+    "form_gauge": "wave_planes/check_form_gauge.py",
+    "form_limit": "wave_planes/check_form_limit.py",
     "few_sources": "roles/check_few_sources.py",
     "directions": "price/check_directions.py",
     "one_table": "roles/check_one_table.py",
@@ -123,14 +127,14 @@ LOCAL = {
 # Targeted replays only. D3/integration.py inspects another set of Git refs.
 CHOICES = {
     "C3": "angular inward rewave lags surface four exposure",
-    "B44-front": "dimension d3 d3b anti gain balance null_front s_bridge window mass readers dial corners readout lines twins curved_raw raw_twins raw_zero recovery units versions one_grid closed mean trace pairs",
+    "B44-front": "dimension d3 d3b anti gain balance null_front s_bridge window mass readers dial corners readout lines twins curved_raw raw_twins raw_zero recovery units versions one_grid closed mean trace pairs anchors",
     "D3": "audit calibration mark neutral nine pulses saturation single_pair slab zero line shell faces",
     "D4": "one_order mass_data mass_rows same_mass motion dust curl two_curls winding packets axial div transverse positive diagonal orbit cycles circle rest quotient levels one_div critical planes sign morrey orbit_step time_shift dini series six no_axis",
     "D8": "calibration static static_law words blind bianchi impulse_shear one_name "
           "charge signal rosen burnett stored_temporal stored_transfer stored_wave regular resonance critical "
           "addresses diagonal_counter longitudinal subcritical three golden trap "
           "direction average sharp orders pair after active one_question center refusal polar four_torus four_symbols four_singular four_rank four_recoding "
-          "pressure_id pressure negative_second negative_raw single response angular_response one_square drift trace same_price repeated_bit",
+          "pressure_id pressure negative_second negative_raw single response angular_response one_square drift trace same_price repeated_bit ray square_sum curlfree curlwave curlwave_raw first_slice",
     "D9": "metric tail_free tail_counter compact_threshold two_sides one_side one_four six one_mark late_bit sum three_grids rare levels "
           "smoothed old_pressure nostore current alternating no_phi observed open_loss closed_cost one_net flat_closed two_closed mean shear_archive secant slabs volume",
     "C8": "plane_repair dual_plane stored_curl mixed_curl period_three gauge_peaks ring cubic_faces raw_scale rate all_waves zero_rate",
@@ -269,6 +273,10 @@ def main():
                       "one_table": "one_table_expected.txt",
                       "few_sources": "few_sources_expected.txt",
                       "directions": "directions_expected.txt",
+                      "form_window": "form_window_expected.txt",
+                      "form_nest": "form_nest_expected.txt",
+                      "form_gauge": "form_gauge_expected.txt",
+                      "form_limit": "form_limit_expected.txt",
                       "scale": "scale_expected.txt",
                       "corners": "corners_expected.txt",
                       "ricci": "ricci_expected.txt",

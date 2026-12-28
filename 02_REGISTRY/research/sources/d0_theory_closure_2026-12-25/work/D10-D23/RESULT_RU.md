@@ -63,6 +63,8 @@
 
 **Д13–17 после проверки на грубых данных.** [Второй вывод и отрицательные контроли](review_loop/RESULT_RU.md) используют новые записи STORED и JUMPS. При условиях ROUGH и TAIL на подходящих звёздах хватает $o(h)$ в усечённой норме $L^2$ трёх чтений, а $O(h)$ может пропустить ненулевой источник. Для Д17 при редких больших скачках получены девять полиномиальных проверок с отсечением по каждому ребру. У расширенного тарифа в этом классе относительная поправка $O(h^7)$ достаточна при остальных входах. Без них или с медленно растущим множителем вывод не обеспечен.
 
+**Д19 без оценки скорости сдвига.** На тех же стационарных фонах C2 и SIGN достаточно шага $Q_{ij}=g_{i3}g_{j3}-g_{33}g_{ij}$ до $O(\sqrt h)$. [Общая оценка энергии](wave_planes/FORM_CUBE_RU.md) выведена из прежней цены на 148 сторонах и старого хранения, без нового S. Проверка произвольных множеств узлов после оценки на кубах исключает и энергию на малых множествах. [Переход к уравнениям](wave_planes/FORM_LIMIT_RU.md) даёт в местных координатах класса $C^1$ гладкую метрику с $\operatorname{Ric}=3\sum_a d\Phi_a\otimes d\Phi_a$ и обе скалярные волны. Для исходного C1 остаются ограничение на Q и общее положение.
+
 **Д19 о первом кубе.** По шагу Q до $O(h^{0{,}497})$ и сколь угодно малой положительной степени сдвига $\beta$ на общих стационарных фонах из §1 получена [оценка энергии](wave_planes/FIRST_CUBE_RU.md) при любой положительной степени физического допуска. [Выделение длинной части](wave_planes/ORBIT_SMALL_RU.md) с учётом 27 строк и передачи ротора завершает вывод при остальных указанных условиях. В промежуточном линейном обращении [достаточно трёх бустов и одного скаляра](wave_planes/THREE_ONE_RU.md) вместо шести преобразованных строк. Прямого перехода от одной непрерывности к оценке энергии пока нет.
 
 **Д19 на четырёх применениях тех же строк.** [Повторное улучшение оценки](wave_planes/ITERATE_RU.md) даёт все уравнения при $|\Delta e|\le Ch^{0{,}478}$ на фонах C2 и PLANES с физическим допуском $O(\sqrt h)$ по связи или положительной степенью по сырому углу. В [таблице C1–C3](CLOSURE_RU.md) выделен и другой класс Д4, где от репера не требуется никакой положительной степени, но шаг матрицы орбит имеет показатель $1/2$.
@@ -132,6 +134,10 @@ python3 -B roles/check_occupied.py | diff -u roles/occupied_expected.txt -
 python3 -B roles/check_one_table.py | diff -u roles/one_table_expected.txt -
 python3 -B roles/check_few_sources.py | diff -u roles/few_sources_expected.txt -
 python3 -B price/check_directions.py | diff -u price/directions_expected.txt -
+python3 -B wave_planes/check_form_window.py | diff -u wave_planes/form_window_expected.txt -
+python3 -B wave_planes/check_form_nest.py | diff -u wave_planes/form_nest_expected.txt -
+python3 -B wave_planes/check_form_gauge.py | diff -u wave_planes/form_gauge_expected.txt -
+python3 -B wave_planes/check_form_limit.py | diff -u wave_planes/form_limit_expected.txt -
 python3 -B one_start/check.py | diff -u one_start/expected.txt -
 python3 -B role_contact/check.py | diff -u role_contact/expected.txt -
 python3 -B path_contact/check.py | diff -u path_contact/expected.txt -
