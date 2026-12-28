@@ -925,3 +925,8 @@ gauge correction: all 4 displayed substitutions match
 4128/4132: exact shift identities at 9 ratios, wrong last shift and sign rejected
 4137: triple integral for C2 splice at zero, all 4 crossing patterns
 4131-4138: margins 1/250, 3/100, 1/50, 6/25; interior threshold 1/152
+== exchange_exposure.py ==
+4145-4147: two finite-difference multipliers, 4 oblique rays, wrong shift rejected
+4143-4149: 89 choices approaching 1/2, powers at 2^1000 are 1024 and 1/1024
+4155-4159: both half-intervals, causal recovery and shift commutation exact
+4160: 10 dyadic prefixes, empty coarse sample does not fix the continuous trace
