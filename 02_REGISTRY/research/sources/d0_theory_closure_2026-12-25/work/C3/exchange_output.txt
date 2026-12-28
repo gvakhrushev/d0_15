@@ -871,3 +871,9 @@ gauge correction: all 4 displayed substitutions match
 3743/3749: spatial change keeps g^00=-1, prepared derivative 0, time alone gives 2 psi^-5 grad psi
 3747/3748: product through order 3 bounded, Jacobian equals spatial determinant times Schur complement
 3753/3755: isotropic quadratic term 0, anisotropic control -1, h B^4 exponent >= 23/25
+== exchange_sinc.py ==
+3768/3777/3783: sine, cosine, radial delay and ball identities exact, missing endpoint fails
+3759: 18 sites, 3 frequencies, 1056 directions, relative discrepancy < 1e-11
+3764/3787: checked 30 exponent pairs, lattice gain at k=h^-2 is h^(5/4)
+3779/3780: static shell mismatch 0, delayed derivative per point pair in sqrt(a)/r units 1
+3791: radial total flux residual 0, omitting the inner commutator leaves a nonzero term
