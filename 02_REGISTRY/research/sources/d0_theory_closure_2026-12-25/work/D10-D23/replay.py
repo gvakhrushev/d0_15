@@ -23,11 +23,11 @@ ORIGINAL = SRC / "d0_gr_2026-11-18"
 C2 = "e9cc504e104f3378d4c4b54fc6c1c9fc94476bc1"
 B = "1b5b5dfc0032d43ff7114f2a28aa66ac1c7fe65d"
 PINS = {
-    "B44-front": "eba6bf8058b7420b26455c297833d60ae1569126",
+    "B44-front": "3ae171062a1edfa4c18c31b8958c2db3d1a86bbe",
     "D3": "9c9522a9cc16dbf322d78dab67cb7f1266a05bc3",
-    "D4": "8be9f7d07ec6700273a0aaa819cad403ab246eb1",
-    "D8": "5df99210a99a84b515dd10e314bf8f294a46d7f2",
-    "D9": "16242e2511d03907cfdd5e35ccb18ba51f697a29",
+    "D4": "e066d4eed5432d0b9be20dcb6eea686bf60f6fcb",
+    "D8": "5dd18190bdea1c25035d78c88fdae5c432b403e8",
+    "D9": "c0ddf2fe73599c992d013b111f121d34bba8757b",
     "C8": "b009996418bd942fb4d9a719fb8e53e2a0d94033",
     "C12": "3fde3b4fa5fdbe8c818b40dfd8cf8c94d0e0146b",
     "B54": B,
@@ -57,6 +57,7 @@ LOCAL = {
     "relative": "relative/check.py",
     "mixed": "mixed_identity/check.py",
     "passive_transfer": "mixed_identity/check_transfer.py",
+    "free": "mixed_identity/check_free.py",
     "passive_axes": "passive_axes/check.py",
     "stationary": "stationary/check_passive.py",
     "mass": "mass/check.py",
@@ -77,13 +78,13 @@ LOCAL = {
 }
 # Targeted replays only. D3/integration.py inspects another set of Git refs.
 CHOICES = {
-    "B44-front": "dimension d3 d3b anti gain balance null_front s_bridge window mass readers dial corners readout",
+    "B44-front": "dimension d3 d3b anti gain balance null_front s_bridge window mass readers dial corners readout lines twins",
     "D3": "audit calibration mark neutral nine pulses saturation single_pair slab zero line shell",
-    "D4": "one_order mass_data mass_rows same_mass motion dust curl two_curls winding packets axial div transverse positive",
+    "D4": "one_order mass_data mass_rows same_mass motion dust curl two_curls winding packets axial div transverse positive diagonal",
     "D8": "calibration static static_law words blind bianchi impulse_shear one_name "
           "charge signal rosen burnett stored_temporal stored_transfer stored_wave regular resonance critical "
-          "addresses diagonal_counter longitudinal subcritical three golden",
-    "D9": "metric tail_free tail_counter compact_threshold two_sides one_side one_four six",
+          "addresses diagonal_counter longitudinal subcritical three golden trap",
+    "D9": "metric tail_free tail_counter compact_threshold two_sides one_side one_four six one_mark late_bit",
     "C8": "plane_repair dual_plane stored_curl mixed_curl period_three gauge_peaks ring cubic_faces raw_scale",
     "C12": "check",
     "B54": "odd",
@@ -179,6 +180,7 @@ def main():
                       "independence": "independence_expected.txt",
                       "scale": "scale_expected.txt",
                       "edges": "edges_expected.txt",
+                      "free": "free_expected.txt",
                       "passive_transfer": "transfer_expected.txt",
                       "twenty_four": "twenty_four_expected.txt"}
             expected = script.with_name(report.get(name, "expected.txt"))

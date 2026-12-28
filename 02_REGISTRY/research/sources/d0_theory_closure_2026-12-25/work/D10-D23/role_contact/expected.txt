@@ -5,3 +5,5 @@ flip 1 Gram opposite = -c, all other pairs 0, collision edges 112 at 14 and 19
 8 classes: every one-pair classical support passes, original subgroup unchanged
 joint operator error in (0.096675063,0.096675064), basis error > 0.000584129
 classical I vs U1 error > 0.171748, even with rearrangement error > 0.000714
+one switched effect: error > 0.0247282498 (two names), > 0.0000238 (nine)
+whole-code bound passes the two mixed arrows, literal address bound fails

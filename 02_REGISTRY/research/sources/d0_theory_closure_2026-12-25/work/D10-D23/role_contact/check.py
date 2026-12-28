@@ -179,8 +179,42 @@ def bounds():
     print("classical I vs U1 error > 0.171748, even with rearrangement error > 0.000714")
 
 
+def switching():
+    # Формула (1) с проверкой двух наибольших весов.
+    from math import isqrt
+    n = 10**30
+    a = isqrt(5*n*n)
+    lo, hi = Q(a-n, 2*n), Q(a+1-n, 2*n)
+    assert 0 < lo**2+lo < 1 < hi**2+hi
+    def err(m):
+        return (1-m)/(1+14*m)
+    assert err(13*hi**6) > Q(247282498, 10**10)
+    assert err(13*lo**6) < Q(247282499, 10**10)
+    assert Q(189, 10**4)**2 / 15 > Q(238, 10**7)
+    v = psi()
+    assert add(mul(v[8],v[8]),mul(v[9],v[9])) == scale(13,power(P,6))
+    assert all(v[i] == scale(-1,v[i+1]) for i in (0,2,4,6))
+    assert 4*hi**7 < 4*lo**6
+    assert 3*lo**2 + lo**3 > 1
+    assert hi+2*hi**4+hi**8 < 1+lo**7
+    assert lo**4 > hi**7
+    for code in (("A","BAA","BB"), ("A",)):
+        assert all(not a.startswith(b) for a in code for b in code if a != b)
+    assert [len(w)+w.count("B") for w in ("A","BAA","BB","A")] == [1,4,4,1]
+    # U*U=I, credits d,d+7, relative gross lengths c-d.
+    cols = ((P,T), (scale(-1,T),P))
+    for i,x in enumerate(cols):
+        for j,y in enumerate(cols):
+            assert dot(x,y) == (ONE if i==j else ZERO)
+            cost = ((1,4),(4,8))[i][j]
+            assert mul(x[j],x[j]) == power(P,2*cost-7*i-7*j)
+    print("one switched effect: error > 0.0247282498 (two names), > 0.0000238 (nine)")
+    print("whole-code bound passes the two mixed arrows, literal address bound fails")
+
+
 if __name__ == "__main__":
     old(0)
     old(1)
     extra()
     bounds()
+    switching()
