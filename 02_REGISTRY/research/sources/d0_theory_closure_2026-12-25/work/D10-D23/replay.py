@@ -35,6 +35,7 @@ PINS = {
     "B46": B,
 }
 LOCAL = {
+    "fixed_a": "roles/check_fixed_a.py",
     "two_ends": "loop/check_two_ends.py",
     "two_signs": "roles/check_two_signs.py",
     "one_order": "roles/check_one_order.py",
@@ -324,6 +325,7 @@ def main():
                       "one_order": "one_order_expected.txt",
                       "two_signs": "two_signs_expected.txt",
                       "two_ends": "two_ends_expected.txt",
+                      "fixed_a": "fixed_a_expected.txt",
                       "scale": "scale_expected.txt",
                       "corners": "corners_expected.txt",
                       "ricci": "ricci_expected.txt",

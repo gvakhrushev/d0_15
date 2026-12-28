@@ -6,6 +6,8 @@
 
 ## Источник, две линейки и порядок
 
+* [Неподвижная тройка A,C,D](roles/FIXED_A_RU.md) и один вопрос c. Меняется только старый адрес B. При равных весах на всех знаках занятых пар доля поправок строго между $1/2$ и $9/10$ выделяет ровно четыре пары, тогда доля равна $7/8$. Из четырёх вызовов хотя бы три выходят на одной ранней стороне ровно в случае кватернионной таблицы. Если два порядка в успешном опыте дают c и zc, стороны может заменить один именной бит на старом продолжении.
+
 * [Один вопрос, две полярности](roles/TWO_SIGNS_RU.md) дают ровно четыре пары и всю восьмёрку, когда число исправлений в (3) принимает значения 1 и 2 и никогда 0. При равных весах достаточно $7/9<p<1$, тогда $p=7/8$. [Одна успешная тройка](roles/ONE_ORDER_RU.md) сама по себе допускает и разбиение два на два с потерей угловых строк. На одном c при меняющемся A возможен точный минимум семь.
 
 * [Связность подтверждённых совпадений](roles/AVAILABILITY_RU.md) оставляет у одного источника одну тройку в опыте с ранними встречами. Две раздельные тройки дают семь пар и два определителя, даже когда на каждое общее слово можно ответить без ошибок. Этот опыт отделяет число ролей от числа независимых показаний.
@@ -176,6 +178,7 @@ python3 -B wave_planes/check_walsh.py | diff -u wave_planes/walsh_expected.txt -
 python3 -B roles/check_one_order.py | diff -u roles/one_order_expected.txt -
 python3 -B roles/check_two_signs.py | diff -u roles/two_signs_expected.txt -
 python3 -B loop/check_two_ends.py | diff -u loop/two_ends_expected.txt -
+python3 -B roles/check_fixed_a.py | diff -u roles/fixed_a_expected.txt -
 python3 -B one_start/check.py | diff -u one_start/expected.txt -
 python3 -B role_contact/check.py | diff -u role_contact/expected.txt -
 python3 -B path_contact/check.py | diff -u path_contact/expected.txt -
