@@ -14,14 +14,14 @@ def d(x):
     return (2 + x + 1 / x) / 4
 
 
-for m in (4, 16, 36, 64, 100):
+for m in (4, 16, 36, 64, 100, 256):
     p = sum((m - 1 - 2 * a) * x**a for a in range(m))
     S = sum(x**a for a in range(m))
     t = x**m
     assert expand((x - 1) * p - 2 * S + (m + 1) + (m - 1) * t) == 0
     assert expand((x - 1) * p * s(x) - 2 * (t - 1) / I * d(x) + m * (1 + t) * s(x)) == 0
     assert expand((1 + t) * s(t) - 2 * (t - 1) / I * d(t)) == 0
-print("Transfer of both moments, including m=4,16,36,64,100: exact")
+print("Transfer of both moments, including m=4,16,36,64,100,256: exact")
 
 J = range(4)
 der = [v for v in permutations(J) if all(a != b for a, b in enumerate(v))]

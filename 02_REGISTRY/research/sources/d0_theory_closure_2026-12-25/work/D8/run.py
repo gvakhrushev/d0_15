@@ -67,6 +67,11 @@ SUITE = (
     "center",
     "refusal",
     "polar",
+    "four_torus",
+    "four_symbols",
+    "four_singular",
+    "four_rank",
+    "four_recoding",
 )
 
 
