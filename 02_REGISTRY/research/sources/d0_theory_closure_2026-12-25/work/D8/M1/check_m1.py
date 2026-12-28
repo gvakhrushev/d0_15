@@ -575,7 +575,7 @@ def signed_row(n, digits):
 
 
 def joint(reg, roles, n, a=1, b=4, data=(0, 0, 0), copy=True, engine=False,
-          swap=True):
+          swap=True, prices=False):
     """One setting, four independent replays, order ++,+-,-+,--.
     data = D_old(x), D_new(x), D_new(x+h c). The last two are separate addresses.
     """
@@ -612,7 +612,14 @@ def joint(reg, roles, n, a=1, b=4, data=(0, 0, 0), copy=True, engine=False,
         assert (abs(total) > cap) == (16*n*root*abs(formula) > blocks*P)
         if engine:
             assert raw == [total, -total]
-        out.append(int(abs(total) > cap))
+        # Return the *same* integer charge used by the original verdict.
+        # Unit here is the whole contribution of one copied input mark h.
+        whole = 24*(2*T)**3*2*(m//n)
+        assert total.denominator == 1
+        if copy:
+            assert F(abs(total), whole) == n*abs(formula)/root
+            assert F(cap, whole) == F(blocks*P, 16*n)
+        out.append((abs(int(total)), cap, whole) if prices else int(abs(total) > cap))
     return tuple(out)
 
 
@@ -760,6 +767,322 @@ def joint_controls(base, p, good):
           " digit copy detects ripple, C1,1 bend passes (148 sides at 6 centres)")
 
 
+def price_bit(q, step):
+    """Parity of the nearest price in units of two marks. All inputs are integers."""
+    return ((q + step)//(2*step)) % 2
+
+
+def sign_and_refusal(records):
+    """Compute the *minimum* number of price letters, not the cost of a chosen code.
+    A record is (first sign, second sign, price magnitude, refusal).
+    The sign reader has the first sign; the independent refusal reader has none.
+    """
+    def legal(table, both):
+        seen = {}
+        for s, t, q, y in records:
+            letter = table[q]
+            for test, value in [((s, letter), t)] + ([((0, letter), y)] if both else []):
+                if seen.setdefault(test, value) != value:
+                    return False
+        return True
+
+    alphabet = sorted({q for _, _, q, _ in records})
+    assert len(alphabet) <= 12
+    opt = []
+    for both in (False, True):
+        for size in range(1, 4):
+            # Every labelling can be renamed to give the first price letter zero.
+            count = sum(legal(dict(zip(alphabet, (0,)+code)), both)
+                        for code in product(range(size), repeat=len(alphabet)-1))
+            if count:
+                opt.append((size, count))
+                break
+    assert len(opt) == 2 and opt[0] == (2, 1)
+    sizes = [max(len({t for a, t, _, z in records if a == s and y == z})
+                 for s in (-1, 1)) for y in (0, 1)]
+    assert sum(sizes) == opt[1][0]
+    return opt[0][0], opt[1][0]
+
+
+def full_addresses(n, arm, k):
+    """Read all entries of (34) and the absolute anchor from actual finite words.
+    Coordinates in register() are in half steps. Only time affects these words.
+    """
+    level = (n.bit_length()-1)//2
+    assert 4**level == n
+    t = k
+    c = level % 4
+
+    def values(m, centre):
+        old = register(m, arm, (centre, 0, 0, 0))
+        start = old(zero)
+        e = sp.Matrix(4, 4, start[:16])/m**6
+        out = {}
+        for i in axes:
+            end = old(tuple(2*(d == i) for d in axes))
+            ep = sp.Matrix(4, 4, end[:16])/m**6
+            for a in (0, 1):
+                l = 16+24*a+6*i
+                K = sum((sp.Rational(v, m**6)*u
+                         for v, u in zip(start[l:l+6], generators)), sp.zeros(4))
+                R = (I-K/2).inv()*(I+K/2)
+                rho = F(end[64+a], start[64+a])
+                U = rho*e.inv()*R*ep-I
+                for d, v in enumerate(U):
+                    out["M", a, i, d] = F(v)
+                if a == 0:
+                    out["unit", i] = rho - 1
+        for a in (0, 1):
+            y = e.inv()*sp.Matrix(start[66+4*a:70+4*a])/m**7
+            for d, v in enumerate(y):
+                out["start", a, d] = F(v)
+            out["absolute", a] = F(m**5, start[64+a])
+        for d, v in enumerate((e.T*eta*e).inv()):
+            out["inverse", d] = F(v)/m
+        return out
+
+    coarse = values(n, t)
+    fine = values(4*n, 4*t)
+    other = values(4*n, 4*t+4) if c == 0 else fine
+    assert len(coarse) == 128 + 4 + 8 + 2 + 16
+    return {name: (v, fine[name], other[name]) for name, v in coarse.items()}
+
+
+def price_memory():
+    reg = next(examples())[0]
+    role = (1, 2, 3)
+    roles = [role, (2, 1, 3), (3, 1, 2)]
+    signs = list(product((1, -1), repeat=2))
+    n = 4**16
+    flat = []
+    for level in (16, 17, 18, 19):
+        m = 4**level
+        for arm in ("straight", "hidden0", "hidden1"):
+            data = full_addresses(m, arm, 0)
+            for values in set(data.values()):
+                for p in roles:
+                    for (s, t), (q, limit, step) in zip(
+                            signs, joint(reg, p, m, data=values, prices=True)):
+                        target = int(s != t)
+                        assert price_bit(q, step) == target
+                        # The same reading survives a displacement by the full reserve.
+                        assert step > limit
+                        assert abs(q - 2*step*nearest(F(q, 2*step))) + limit < step
+                        if arm == "straight":
+                            assert (q > limit) == target
+    for arm in ("straight", "hidden0"):
+        data = full_addresses(n, arm, 2)
+        for key in [("M", 0, 0, 5), ("M", 1, 0, 5)]:
+            raw = joint(reg, role, n, data=data[key], prices=True, engine=True)
+            for (s, t), (q, limit, step) in zip(signs, raw):
+                flat.append((s, t, q, int(q > limit)))
+        assert sign_and_refusal(flat) == (2, 2 if arm == "straight" else 3)
+    assert len({q for _, _, q, _ in flat}) == 5
+    assert [q//step for _, _, q, _ in flat[-4:]] == [12288, 12290, 12286, 12288]
+    print("same integer price, 158 addresses, 3 assignments, 4 directions,"
+          " straight/hidden0/hidden1: one price digit decodes every sign")
+    print("hidden0 M11 price in marks: 12288 12290 12286 12288;"
+          " capacity 1111, digit 0110; minimum letters sign/joint: flat 2/2, union 2/3")
+    # If capacity never changes then two letters need not certify (V).
+    constant = []
+    for d in (F(0), F(1, 4), -F(1, 4), F(1, 2)):
+        v = (d/n, d/(4*n), d/(4*n))
+        for (s, t), (q, limit, step) in zip(
+                signs, joint(reg, role, n, a=2, b=3, data=v, prices=True)):
+            value = F(16*q, step)
+            assert value.denominator == 1 and (value % 5 != 0) == (s != t)
+            assert q > limit
+            constant.append((s, t, q, 1))
+    assert sign_and_refusal(constant) == (2, 2)
+    # Every unequal pair first requires at least two states. With the three
+    # independent continuations, concatenation reads any indexed component.
+    classes = {(t, y) for s, t, q, y in flat if s == 1}
+    assert len(classes) == 3
+    words3 = list(product(sorted(classes), repeat=4))
+    assert len({tuple(u[i][j] for i, j in product(axes, (0, 1))) for u in words3}) == 81
+    # Even an arbitrary function of the absolute charge fails on the dihedral
+    # table at a single neutral address, if the three assignments are hidden.
+    bad = list(examples())[1][0]
+    seen = {s: {t: set() for t in (-1, 1)} for s in (-1, 1)}
+    for role_id in roles:
+        for (s, t), (q, _, _) in zip(signs, joint(bad, role_id, n, prices=True)):
+            seen[s][t].add(q)
+    assert all(values[-1] & values[1] for values in seen.values())
+    # A hidden address fixed for the entire batch costs only one header bit.
+    # With fresh addresses every pair of sign/feasibility words can occur
+    # subject to the single-letter constraint, even at fixed s=+.
+    fresh = set()
+    shared = set()
+    for addresses in product((0, 1), repeat=4):
+        for us in product((0, 1), repeat=4):
+            ys = tuple(u | a for u, a in zip(us, addresses))
+            word = tuple(zip(us, ys))
+            fresh.add(word)
+            if len(set(addresses)) == 1:
+                shared.add(word)
+    assert (len(fresh), len(shared)) == (3**4, 2**5-1)
+    # No threshold (any orientation) can realise the digit at prices 0,2,12288.
+    for cutoff in {-1} | {q for s, t, q, y in flat}:
+        for invert in (False, True):
+            assert any(((q > cutoff) ^ invert) != (s != t) for s, t, q, y in flat)
+    print("constant refusal, 2+3 blocks: joint minimum 2 despite a useless refusal;"
+          " 4 late queries, fresh/shared address: 81/31 states")
+    shear_controls(reg, role)
+
+
+def shear_controls(reg, role):
+    """Two different failures. Use the original full variations at each centre."""
+    j = 16
+    n = 4**j
+    for mode in ("volume", "address", "monotone"):
+        A = F(5, 4) if mode == "volume" else F(1)
+        def lower(level, k):
+            m = 4**level
+            if mode == "volume":
+                return F(1, 8) + F(20*profile(level-6, k), m)
+            slope = F(-2) if mode == "address" else F(-1, 4)
+            return F(1, 8) + slope*max(k, 0)/m + F(1, m**2)
+
+        def matrix(level, k):
+            e = sp.eye(4)
+            e[0, 0], e[1, 0] = A, lower(level, k)
+            return e
+
+        def datum(level, k):
+            return F((matrix(level, k).inv()*matrix(level, k+1))[1, 0])
+
+        for k in (-1, 0, 1, 2, 3, 7):
+            v = (datum(j, k), datum(j+1, 4*k), datum(j+1, 4*k+4))
+            assert max(map(abs, v)) < F(1, 16*isqrt(n))
+            raw = joint(reg, role, n, data=v, prices=True, engine=(k == -1))
+            bits = tuple(int(q > cap) for q, cap, _ in raw)
+            assert tuple(price_bit(q, step) for q, cap, step in raw) == (
+                (0, 1, 0, 1) if mode == "address" and k == -1 else (0, 1, 1, 0))
+            if mode == "address":
+                assert bits == ((0, 1, 0, 1) if k == -1 else (0, 1, 1, 0))
+            if mode == "monotone":
+                assert tuple(int(q > step) for q, cap, step in raw) == (0, 1, 1, 0)
+                if k == -1:
+                    assert bits == (0, 1, 1, 1)
+            if mode == "volume":
+                assert bits[:2] == (1, 1)
+                assert [F(q, step) for q, cap, step in raw[:2]] == [20, 18]
+
+            def read(x):
+                word = identity(n**6)
+                q = lower(j, k+x[0]//2)*n**6
+                assert q.denominator == 1
+                word[0], word[4], word[65] = int(A*n**6), int(q), 3*n**6//2
+                return tuple(word)
+
+            paths = {}
+            rows = original.issued_differences(
+                n, read, markers, widths=(n**6, n**12*isqrt(n)), separate=True, delivery=paths)
+            assert len(rows) == 74 and all(len(pair) == 2 for pair in rows)
+            assert all(tuple(vv) == (0, 0) for pair in rows for vv in pair)
+            # Recompute the defect from the actual two delivered paths, both meters.
+            for a in (0, 1):
+                def linear(i, first, l, last):
+                    raw_edge = sp.Matrix(paths[a, i, first, l, last])
+                    end = k + (first if not i else last)
+                    return matrix(j, k).inv()*raw_edge[:4, :4]*matrix(j, end)/raw_edge[4, 4]
+                defect = linear(0, 1, 1, 1)+linear(1, -1, 0, -1)-2*I
+                assert F(defect[1, 0]) == v[0]-datum(j, k-1)
+                if mode == "volume":
+                    assert abs(n*defect[1, 0]) >= 20
+                elif not k:
+                    assert F(n*defect[1, 0]) == (F(-2) if mode == "address" else F(-1, 4))
+        print("shear", mode, ": 6 centres, affine defects from both meters,"
+              " 148 exact zeros each; alternative reading verified")
+
+
+def identical_bills():
+    """All original words identical up to j. Different sign histories after j
+    give exactly the same two marked pulse trains, even before applying W.
+    """
+    j, d = 16, (0, 1, 3, -4, 0)
+    n = 4**j
+    width = 4
+    flat = [F(1, 8)]*(width+1)
+    reg = next(examples())[0]
+    p = (1, 2, 3)
+
+    def extend(values, level, flags=None):
+        size = 4**level
+        out = [values[0]]
+        for k, (left, right) in enumerate(zip(values, values[1:])):
+            base = [((4-r)*left+r*right)/4 for r in range(5)]
+            if flags is not None:
+                options = [-F(2*flags[k], size)]
+            else:
+                options = [F(c, size**2) for c in range(4)]
+            for amount in options:
+                row = [v+amount*shift for v, shift in zip(base, d)]
+                if all(v.numerator % 5 for v in row):
+                    break
+            else:
+                raise AssertionError("no internal refinement")
+            assert all((size**2*v).denominator == 1 for v in row)
+            assert row[0] == left and row[-1] == right
+            assert sum(a+b for a, b in zip(row, row[1:])) == 4*(left+right)
+            out.extend(row[1:])
+        return out
+
+    def check_original(values, level, centre):
+        size = 4**level
+        m = size**6
+
+        def at(k):
+            return values[k] if 0 <= k < len(values) else F(1, 8)
+
+        def read(x):
+            word = identity(m)
+            val = at(centre+x[0]//2)*m
+            assert val.denominator == 1
+            word[0], word[4], word[65] = 5*m//4, int(val), 3*m//2
+            return tuple(word)
+
+        rows = original.issued_differences(
+            size, read, markers, widths=(m, size**12*isqrt(size)), separate=True)
+        assert len(rows) == 74 and all(len(pair) == 2 for pair in rows)
+        assert all(tuple(v) == (0, 0) for pair in rows for v in pair)
+
+    pulse_traces, profiles, price_traces, controls = set(), set(), set(), 0
+    for flags in product((0, 1), repeat=width):
+        values = extend(flat, j+1, flags)
+        pulse_trace = []
+        prices = []
+        signs = []
+        for k, flag in enumerate(flags):
+            delta = values[4*k+1]-values[4*k]
+            tau = 2*flag-1
+            fresh = nearest(delta*n**6) + tau*(n**5//4)
+            assert delta == -F(2*flag, 4*n) and fresh == -n**5//4
+            marks = (n**5*isqrt(n), fresh*isqrt(n))
+            pulse_trace.append(marks)
+            assert F(marks[1], n**6*isqrt(n))-delta == tau*F(1, 4*n)
+            signs.append(tau)
+            first, second = (signed_row(n, mark)[0] for mark in marks)
+            signed = tuple(x-4*y for x, y in zip(first, second))
+            q, cap, step = joint(reg, p, n, data=(0, delta, 0),
+                                 prices=True)[1-flag]
+            assert abs(signed[0]) == abs(signed[1]) == q == 2*step > cap
+            prices.append(signed)
+        pulse_traces.add(tuple(pulse_trace))
+        price_traces.add(tuple(prices))
+        profiles.add(tuple(signs))
+        for level in range(j+1, j+6):
+            if flags == (0, 1, 1, 0) and level <= j+2:
+                for centre in (0, 1, 4, 5, 6, 7, 8, 9, 12, 13):
+                    check_original(values, level, centre)
+                    controls += 1
+            if level < j+5:
+                values = extend(values, level+1)
+    assert (len(profiles), len(pulse_traces), len(price_traces)) == (16, 1, 1)
+    print("4 old intervals: 16 sign profiles, 1 input trace, 1 signed bill trace;"
+          " common ends and trapezoids to j+5;", controls, "original 148-side controls")
+
+
 def replay():
     regular_identity()
     calibration()
@@ -776,6 +1099,8 @@ def replay():
     independent_addresses()
     exact_storage()
     two_holders()
+    price_memory()
+    identical_bills()
 
 
 if __name__ == "__main__":
