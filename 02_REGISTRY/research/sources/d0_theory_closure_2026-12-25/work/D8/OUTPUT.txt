@@ -649,3 +649,22 @@ n 256 296 exact zero differences, variance 1/64, peak meeting 1/(2n)
 n 1024 296 exact zero differences, variance 1/64, peak meeting 1/(2n)
 10 directions, paired versus two separate readings, 10 nonzero. Shear null in all.
 Negative null pressure on 10 directions. Angular -3/64 and coupled -24/64, total -27/64.
+--- check_angular_response.py ---
+exact all words and right inverse (3, 1, 2, 3) 32A = -74491550
+exact all words and right inverse (1, 4, 3, 2) 32A = 1788211
+exact all words and right inverse (2, 2, 2, 2) 32A = -32107887
+D18: both Cayley phases, all 10 directions, exactly -2*k^2/(1+t^2)^2.
+negative branch n 256 parts 3.02825 23.80544 total 26.83369 target 27
+negative branch n 1024 parts 3.00705 23.98964 total 26.99669 target 27
+negative branch n 4096 parts 3.00176 23.99824 total 27.00000 target 27
+negative branch n 16384 parts 3.00044 23.99956 total 27.00000 target 27
+--- check_one_square.py ---
+axes 0 1 readings 18 max(e/h², R/h², Y/h) [0.08938 0.16636 0.04006]
+axes 0 1 readings 16 max(e/h², R/h², Y/h) [0.08938 0.16636 0.04006]
+axes 2 3 readings 18 max(e/h², R/h², Y/h) [0.35252 0.35108 0.03738]
+axes 2 3 readings 16 max(e/h², R/h², Y/h) [0.35252 0.35108 0.03738]
+axes 3 2 readings 18 max(e/h², R/h², Y/h) [0.05248 0.24983 0.00921]
+axes 3 2 readings 16 max(e/h², R/h², Y/h) [0.05248 0.24983 0.00921]
+n 64 both parities, three phases: 16 selected matrices per site. Scaled errors 0.0294 0.0000 0.0248
+n 256 both parities, three phases: 16 selected matrices per site. Scaled errors 0.0293 0.0000 0.0248
+n 1024 both parities, three phases: 16 selected matrices per site. Scaled errors 0.0293 0.0000 0.0249

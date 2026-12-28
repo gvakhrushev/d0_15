@@ -78,6 +78,8 @@ SUITE = (
     "negative_raw",
     "single",
     "response",
+    "angular_response",
+    "one_square",
 )
 
 
