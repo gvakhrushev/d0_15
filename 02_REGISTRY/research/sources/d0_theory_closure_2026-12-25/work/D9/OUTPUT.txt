@@ -110,3 +110,19 @@ Four noncommuting sequential effects, sum I; failure bounded on all density matr
 Dimension two with prior memory: four exact names; eight names bias 17/50, joint success 93/400
 13 exponential coefficients, original bits H2(1/128) < 2/27 exactly
 256 exact Fibonacci deadlines, 1024 late-list bounds, 10 genuine grid scales
+--- check_three_grids.py ---
+Three scales: exact Laurent identities, cubic elimination, 1000 nonzero sums
+Two scales: 64 restrictions, 512 exact origin rows, nonconstant unit
+n 64 and 256 paid sides 2664 worst fraction 0
+n 256 and 1024 paid sides 2664 worst fraction 0
+--- check_sum.py ---
+Palatini Hessian rank 24 on four forms, sixteen independent scalar tests including null covectors
+Mask itinerary test: four hits possible, five impossible, 1296 assignments
+96 curvature product identities, arbitrary marks, exact scale removal
+Separable cutoff: exact first and second kernel differences through R=4096, 9 product rules
+--- check_rare.py ---
+Null sheet: all 48 oriented starting responses, symbolic minor -110592, three parameters and exact operator -v² J[1,0]
+Actual Cayley germ on 48 oriented loops: second coefficient has exactly the same sign and normalization
+Restricted column support and absence of normal differences: 96 tests
+Nondegenerate three-fold restricted torsion and trace equations: 18 rational cases
+Dyadic clipping bounds across arbitrary jumps: 4225 signed pairs
