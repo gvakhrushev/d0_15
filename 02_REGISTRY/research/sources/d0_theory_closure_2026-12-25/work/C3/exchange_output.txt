@@ -906,3 +906,8 @@ gauge correction: all 4 displayed substitutions match
 4012: omitting the value term leaves 2/3 of the dipole coefficient
 4021: direct metric pullback at launch, time and both mixed equations
 4015/4024: outer and inner Morrey margins 81/200, 1/50 with the 1/50 loss paid
+== exchange_rewave.py ==
+4027/4043: 6 signed ray tests with shift, omitted shift detected
+4032/4034/4045: matrix transport and 45 sets of powers
+4046/4047: 3 curvature symbols of rank 6, exact kernel of dimension 4
+4050/4051: flat harmonic shear, average / frequency^6 = +/-4(e^2 + 24e^4)
