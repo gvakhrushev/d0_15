@@ -35,6 +35,10 @@ PINS = {
     "B46": B,
 }
 LOCAL = {
+    "form_six": "wave_planes/check_form_six.py",
+    "form_tangent": "wave_planes/check_form_tangent.py",
+    "form_fixed": "wave_planes/check_form_fixed.py",
+    "form_packet": "wave_planes/check_form_packet.py",
     "raised": "loop/check_raised.py",
     "origin_row": "loop/check_origin_row.py",
     "parity": "loop/check_parity.py",
@@ -289,6 +293,10 @@ def main():
                       "parity": "parity_expected.txt",
                       "slice_filter": "slice_filter_expected.txt",
                       "raised": "raised_expected.txt",
+                      "form_tangent": "form_tangent_expected.txt",
+                      "form_fixed": "form_fixed_expected.txt",
+                      "form_packet": "form_packet_expected.txt",
+                      "form_six": "form_six_expected.txt",
                       "scale": "scale_expected.txt",
                       "corners": "corners_expected.txt",
                       "ricci": "ricci_expected.txt",
