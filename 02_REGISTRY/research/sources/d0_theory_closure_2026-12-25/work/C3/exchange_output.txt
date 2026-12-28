@@ -950,3 +950,8 @@ gauge correction: all 4 displayed substitutions match
 4299: arbitrary radial profile, travel factor a, reciprocal rejected
 4307-4311: direct cofactor on fixed sphere; linear 0, quadratic a/(6*r**3) wrong sign and dropped determinant rejected
 4294-4297: speed cost j^-2, variance j^10, energy and charge ratio j^2
+== exchange_gauss.py ==
+4313-4319: isotropic Schwarzschild m, flat 0, boosted determinant sign
+4330-4333: direct shape and area variations agree in 42 cases, 10 nonzero
+4325/4332: nonzero shift, 10 cofactor variations, unit normal projection
+4317/4334: median bound with 5 nodes, 7 times, 9 radii and an outlier
