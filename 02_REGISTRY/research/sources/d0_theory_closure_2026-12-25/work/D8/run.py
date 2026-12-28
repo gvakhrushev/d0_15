@@ -84,6 +84,12 @@ SUITE = (
     "trace",
     "same_price",
     "repeated_bit",
+    "ray",
+    "square_sum",
+    "curlfree",
+    "curlwave",
+    "curlwave_raw",
+    "first_slice",
 )
 
 

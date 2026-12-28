@@ -696,3 +696,34 @@ exact complete pairs: 12*(p_jk-p_jj)=0, squared gap=0, shared threshold=0
 exact complete pairs: 12*(p_jk-p_jj)=9/1024, squared gap=3/512, shared threshold=3/256
 exact complete pairs: 12*(p_jk-p_jj)=3/256, squared gap=1/128, shared threshold=3/128
 numerical changing periods: 15 tilted means, 3 doublings, 2 mesh sizes
+--- check_ray.py ---
+nu=1, internal=28+28, independent modes=4, energy rank=0
+nu=-1, internal=28+28, independent modes=4, energy rank=0
+nu=0, internal=28+28, independent modes=8, energy rank=4
+nu=0, internal=28+28, independent modes=8, energy rank=4
+--- check_square_sum.py ---
+48 words, frame and gradient rotations have identical dual terms: 40 exact cases
+--- check_curlfree.py ---
+conjugated system verified, Hdet -3/(6*lambda - 1)**2
+raw 16*lambda*(9*L00 - 6*L01 - 6*L02 - 6*L03 + L11 + 2*L12 + 2*L13 + L22 + 2*L23 + L33)/27
+all 29 original equations and signed pressure verified
+--- check_curlwave.py ---
+[(0, 0, 1), (1, 0, 1), (2, 0, 1), (0, 1, 0), (0, 1, 1), (1, 1, 1)]
+OK. Two independent sectors and common 16 frame rows, all 48 words, order two.
+--- check_curlwave_raw.py ---
+64 0 max/slots 2.8842193852471233e-06 [[], []]
+64 1 max/slots 1.6913800441223724e-06 [[], []]
+64 8 max/slots 2.548853070792794e-06 [[], []]
+4096 0 max/slots 3.575042644254288e-07 [[], []]
+4096 1 max/slots 2.1133096541391393e-07 [[], []]
+4096 512 max/slots 3.3931859426515147e-07 [[], []]
+16777216 drop False max/slots 3.491246001146478e-08 [[], []]
+16777216 drop True max/slots 2.458161865569273 [[0, 4, 8, 12, 22, 29, 36, 46, 53, 60], [0, 4, 8, 12, 22, 29, 36, 46, 53, 60]]
+--- check_first_slice.py ---
+j=12, 6 starts, safe>=4, prefix=6..6, max error=0.0499431, hostile prefix stopped
+j=16, 6 starts, safe>=6, prefix=8..8, max error=0.0110536, hostile prefix stopped
+j=20, 6 starts, safe>=8, prefix=8..8, max error=0.0078125, hostile prefix stopped
+j=24, 6 starts, safe>=8, prefix=8..8, max error=0.0078125, hostile prefix stopped
+exact tangential deficit: 3*B=0
+exact tangential deficit: 3*B=9/1024
+exact tangential deficit: 3*B=3/256
