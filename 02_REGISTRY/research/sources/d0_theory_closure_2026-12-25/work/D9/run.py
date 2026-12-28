@@ -59,6 +59,10 @@ def main():
         "check_flux_edges.py",
         "check_flux_tensor.py",
         "check_flux_diag.py",
+        "check_majority.py",
+        "check_two_legs.py",
+        "check_return_vote.py",
+        "check_discrimination.py",
     ):
         print(f"--- {filename} ---", flush=True)
         subprocess.run([sys.executable, "-B", str(here / filename)], check=True)

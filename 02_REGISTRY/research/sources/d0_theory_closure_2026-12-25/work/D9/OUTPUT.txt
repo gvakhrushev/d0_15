@@ -308,3 +308,35 @@ K currents all zero, diagonal excess [Fraction(0, 1), Fraction(1, 120), Fraction
 n 64 sides 2368 max/budget 0.0
 n 256 sides 2368 max/budget 0.0
 n 1024 sides 2368 max/budget 0.0
+--- check_majority.py ---
+Exact frequencies 37890 compatible 17218 maximal tested depth 21
+Strict majorities with refusals 3905 compatible 163 maximal depth 629
+Interpolation witnesses 9216 two-wise test uses 64 of 256 possible texts.
+--- check_two_legs.py ---
+flat d 3 types 2048 coefficient multiplier of q^2 9/256
+flat d 4 types 8192 coefficient multiplier of q^2 1/64
+flat d 5 types 16384 coefficient multiplier of q^2 25/2048
+flat d 7 types 65536 coefficient multiplier of q^2 49/8192
+flat d 9 types 131072 coefficient multiplier of q^2 81/16384
+old null wave n 64 matrix*n, shift*n^2 0.00112082 0.00284044
+old null wave n 256 matrix*n, shift*n^2 0.00111945 0.00284067
+old null wave n 1024 matrix*n, shift*n^2 0.00111911 0.00284063
+old flux n 1024 matrix, mark 0.02033461 0.00508365
+old flux n 65536 matrix, mark 0.02033499 0.00508375
+1184 original sides, all pass, two different failures of the extra question.
+--- check_return_vote.py ---
+6 6+4 x 148=0, exact trapezoids, one return times n^2 [0.2760204947328289, 0.2760397558980618]
+9 6+4 x 148=0, exact trapezoids, one return times n^2 [19.381315385680743, 19.381334003071927]
+12 6+4 x 148=0, exact trapezoids, one return times n^2 [620.0395957549237, 620.0396136800914]
+32 6+4 x 148=0, exact trapezoids, one return times n^2 [2303963561358.8613, 2303963561358.8613]
+32 z > 3.749999888059392 r >= 0.9288888846434374
+33 z > 7.499999888059392 r >= 0.9822222216915408
+40 z > 959.9999998880594 r >= 0.9999989149305553
+--- check_discrimination.py ---
+3905 ordered tables, strict advantage of best plan on 1098
+Optimal admissible before refusals 62 with real refusals 7872 of 11715
+Cases changed by refused draws 7686
+sheet j 4 majority drift 0.06196481 S 0.56764326
+sheet j 8 majority drift 0.0172002 S 9.07729278
+sheet j 12 majority drift 0.00600979 S 145.23553072
+4440 original sides identically zero on the concentrated data.
