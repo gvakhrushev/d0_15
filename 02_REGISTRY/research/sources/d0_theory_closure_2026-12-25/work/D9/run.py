@@ -45,6 +45,20 @@ def main():
         "check_slabs.py",
         "check_secant.py",
         "check_volume.py",
+        "check_mixed.py",
+        "check_layer.py",
+        "check_layer_int.py",
+        "check_boxing.py",
+        "check_nullbox.py",
+        "check_skew_sum.py",
+        "check_pair.py",
+        "check_unit.py",
+        "check_two_weights.py",
+        "check_six_flux.py",
+        "check_unit_filter.py",
+        "check_flux_edges.py",
+        "check_flux_tensor.py",
+        "check_flux_diag.py",
     ):
         print(f"--- {filename} ---", flush=True)
         subprocess.run([sys.executable, "-B", str(here / filename)], check=True)

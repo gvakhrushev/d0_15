@@ -247,3 +247,64 @@ n 64 17760 original sides; worst/budget 1.235908918746325e-07 31 sites: error < 
 n 256 17760 original sides; worst/budget 6.911147423756356e-10 31 sites: error < 6/n^6; one box: derivative +/-1/4.
 n 1024 17760 original sides; worst/budget 5.126067356170266e-12 31 sites: error < 6/n^6; one box: derivative +/-1/4.
 All 15 nontrivial characters, four first moments, two sheets, both signs.
+--- check_mixed.py ---
+7 наборов. Оба знака направлений. Прямой ряд, компенсация, производная обратной формы и остаток из двух собственных квадратов проверены точно.
+--- check_layer.py ---
+В 5 слоях нулевые 16 + 2(24+4+1) производных. Мерка нулевая тождественно по y=0. Начала и углы проверены отдельно у каждой мерки.
+--- check_layer_int.py ---
+n 64 sides 1480 max/budget 0.0 single axis, 3 < p02/h < 4.
+n 256 sides 1480 max/budget 0.0 single axis, 3 < p02/h < 4.
+n 1024 sides 1480 max/budget 0.0 single axis, 3 < p02/h < 4.
+--- check_boxing.py ---
+exact weighted pair checks 252
+--- check_nullbox.py ---
+null row 0 support [1] rank 80 failed single columns [(1, 2), (1, 3)]
+null row 0 support [1] rank 80 failed single columns [(1, 2), (1, 3)]
+null row 0 support [1, 2] rank 84 failed single columns []
+null row 0 support [1, 2, 3] rank 84 failed single columns []
+--- check_skew_sum.py ---
+Exact diagonal pressure and e rows, common derivative and commutator passed.
+--- check_pair.py ---
+Exact transverse K tests and both signed terms passed.
+--- check_unit.py ---
+n=64, 2368 exact zero signed differences, actual gain and tolerances
+n=256, 2368 exact zero signed differences, actual gain and tolerances
+n=1024, 2368 exact zero signed differences, actual gain and tolerances
+j=3, lower bound for mean absolute derivative > 1/80, two different clocks
+j=4, lower bound for mean absolute derivative > 1/20, two different clocks
+j=5, lower bound for mean absolute derivative > 1/20, two different clocks
+j=8, lower bound for mean absolute derivative > 4/5, two different clocks
+j=16, lower bound for mean absolute derivative > 1024/5, two different clocks
+j=24, lower bound for mean absolute derivative > 262144/5, two different clocks
+j=36, lower bound for mean absolute derivative > 1073741824/5, two different clocks
+--- check_two_weights.py ---
+Exact 48-word coefficients with scalar cancellation, 1792 matrix derivative probes.
+Trace-free and trace exponents verified: 448 quadratic tests, swapped weights fail 180 21
+--- check_six_flux.py ---
+96 exact 48-loop insertions, full alternating mode invisible, 32 one-axis modes distinguished.
+n=64: 888 exact zero signed differences; two equal marked units, nonvanishing contrast.
+n=256: 888 exact zero signed differences; two equal marked units, nonvanishing contrast.
+n=1024: 888 exact zero signed differences; two equal marked units, nonvanishing contrast.
+--- check_unit_filter.py ---
+Corners, first moments, circles, transverse first moments, failures: [0, 4, 0, 0] [0, 0, 0, 0] [0, 0, 1, 1] [0, 0, 0, 1]
+Exact quotients: 152 tests on RP, failure of P and both split rules.
+n=64, 3552 actual signed differences, 292 nonzero and inside tolerance.
+n=256, 3552 actual signed differences, 292 nonzero and inside tolerance.
+n=1024, 3552 actual signed differences, 292 nonzero and inside tolerance.
+--- check_flux_edges.py ---
+4000 two-path cases with arbitrary nonsymmetric q, V checked separately for both raw components
+--- check_flux_tensor.py ---
+16 phases x 24 independent K, exact cancellation at leading order. Z and 24 moments verified.
+n 1024 period 256 sides 2368 max/budget 0.006589264135854987
+K failures after only y is zeroed 24 24
+n 65536 period 4096 sides 2368 max/budget 0.012864246804676256
+K failures after only y is zeroed 24 24
+n 16777216 period 524288 sides 2368 max/budget 0.003213436345756778
+K failures after only y is zeroed 24 24
+n 1099511627776 period 4294967296 sides 2812 max/budget 0.0008031930876818269
+K failures after only y is zeroed 24 24
+--- check_flux_diag.py ---
+K currents all zero, diagonal excess [Fraction(0, 1), Fraction(1, 120), Fraction(-1, 120), Fraction(0, 1)] raw Z zero.
+n 64 sides 2368 max/budget 0.0
+n 256 sides 2368 max/budget 0.0
+n 1024 sides 2368 max/budget 0.0
