@@ -37,6 +37,8 @@ LOCAL = {
     "one_start": "one_start/check.py",
     "contact": "role_contact/check.py",
     "path_contact": "path_contact/check.py",
+    "capacity": "path_contact/check_capacity.py",
+    "trace": "mixed_identity/check_trace.py",
     "phases": "role_phases/check.py",
     "roles": "roles/check_roles.py",
     "order": "role_audit/check_order.py",
@@ -181,6 +183,8 @@ def main():
                       "scale": "scale_expected.txt",
                       "edges": "edges_expected.txt",
                       "free": "free_expected.txt",
+                      "trace": "trace_expected.txt",
+                      "capacity": "capacity_expected.txt",
                       "passive_transfer": "transfer_expected.txt",
                       "twenty_four": "twenty_four_expected.txt"}
             expected = script.with_name(report.get(name, "expected.txt"))
