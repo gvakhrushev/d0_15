@@ -23,18 +23,20 @@ ORIGINAL = SRC / "d0_gr_2026-11-18"
 C2 = "e9cc504e104f3378d4c4b54fc6c1c9fc94476bc1"
 B = "1b5b5dfc0032d43ff7114f2a28aa66ac1c7fe65d"
 PINS = {
-    "C3": "bdab6521eb95d710fef105443a2ae36ddb51afab",
+    "C3": "1f8cceec97abd81c546efe6e36d281a83db104d2",
     "B44-front": "23357e311ee2b0227df3f15b9a584b0815a92842",
-    "D3": "9d7858e0997593715cc86c63da528af6a2daab3e",
+    "D3": "4225da10113bed77f240e3533493837490416a70",
     "D4": "5b69ea77632f0b5ccb21c2018425a3ac6ac5571c",
     "D8": "adc6a230e4130bbe3d68e541c40464ffe816ed66",
-    "D9": "993bced6ab5f59c99d8a63ffb6ee06ac5aecd27b",
+    "D9": "0f73f320f9508af5d4d712022e1c14826837f983",
     "C8": "b009996418bd942fb4d9a719fb8e53e2a0d94033",
     "C12": "3fde3b4fa5fdbe8c818b40dfd8cf8c94d0e0146b",
     "B54": B,
     "B46": B,
 }
 LOCAL = {
+    "distance": "loop/check_distance.py",
+    "contracted": "loop/check_contracted.py",
     "form_six": "wave_planes/check_form_six.py",
     "form_tangent": "wave_planes/check_form_tangent.py",
     "form_fixed": "wave_planes/check_form_fixed.py",
@@ -136,9 +138,9 @@ LOCAL = {
 }
 # Targeted replays only. D3/integration.py inspects another set of Git refs.
 CHOICES = {
-    "C3": "angular inward rewave lags surface four exposure variance nested difference slowname gauss",
+    "C3": "angular inward rewave lags surface four exposure variance nested difference slowname gauss ringwork ripple",
     "B44-front": "dimension d3 d3b anti gain balance null_front s_bridge window mass readers dial corners readout lines twins curved_raw raw_twins raw_zero recovery units versions one_grid closed mean trace pairs anchors metric",
-    "D3": "audit calibration mark neutral nine pulses saturation single_pair slab zero line shell faces",
+    "D3": "audit calibration mark neutral nine pulses saturation single_pair slab zero line shell faces one_bit direction",
     "D4": "one_order mass_data mass_rows same_mass motion dust curl two_curls winding packets axial div transverse positive diagonal orbit cycles circle rest quotient levels one_div critical planes sign morrey orbit_step time_shift dini series six no_axis capacity frame_split continuous below band",
     "D8": "calibration static static_law words blind bianchi impulse_shear one_name "
           "charge signal rosen burnett stored_temporal stored_transfer stored_wave regular resonance critical "
@@ -146,7 +148,8 @@ CHOICES = {
           "direction average sharp orders pair after active one_question center refusal polar four_torus four_symbols four_singular four_rank four_recoding "
           "pressure_id pressure negative_second negative_raw single response angular_response one_square drift trace same_price repeated_bit ray square_sum curlfree curlwave curlwave_raw first_slice",
     "D9": "metric tail_free tail_counter compact_threshold two_sides one_side one_four six one_mark late_bit sum three_grids rare levels "
-          "smoothed old_pressure nostore current alternating no_phi observed open_loss closed_cost one_net flat_closed two_closed mean shear_archive secant slabs volume",
+          "smoothed old_pressure nostore current alternating no_phi observed open_loss closed_cost one_net flat_closed two_closed mean shear_archive secant slabs volume "
+          "mixed layer layer_int boxing nullbox skew_sum pair unit two_weights six_flux unit_filter flux_edges flux_tensor flux_diag",
     "C8": "plane_repair dual_plane stored_curl mixed_curl period_three gauge_peaks ring cubic_faces raw_scale rate all_waves zero_rate",
     "C12": "check",
     "B54": "odd",
@@ -175,7 +178,7 @@ def obtain(root, name):
     paths = [WORK / name]
     if name in ("C12", "C8"):
         paths.append(WORK / "B4-09")
-    if name in ("B44-front", "D8", "D9"):
+    if name in ("B44-front", "D3", "D8", "D9"):
         paths.append(ORIGINAL)
     if name == "B46":
         paths.extend(WORK / f"B{i}" for i in (14, 31, 41, 42))
@@ -223,6 +226,11 @@ def check(where, script, extra, expected, label, trim=False):
     env = dict(os.environ, PYTHONHASHSEED="0", OPENBLAS_NUM_THREADS="1",
                PYTHONIOENCODING="utf-8", OMP_NUM_THREADS="1")
     env.pop("PYTHONOPTIMIZE", None)
+    if label in ("D3/one_bit", "D3/direction"):
+        # The owner reads two issuers at a pinned D8 commit via git show.
+        env["GIT_DIR"] = subprocess.check_output(
+            ["git", "rev-parse", "--absolute-git-dir"], cwd=HERE, text=True
+        ).strip()
     process = subprocess.run([sys.executable, "-B", script, *extra], cwd=where,
                              env=env, stdout=subprocess.PIPE, encoding="utf-8")
     result = process.stdout
@@ -297,6 +305,8 @@ def main():
                       "form_fixed": "form_fixed_expected.txt",
                       "form_packet": "form_packet_expected.txt",
                       "form_six": "form_six_expected.txt",
+                      "contracted": "contracted_expected.txt",
+                      "distance": "distance_expected.txt",
                       "scale": "scale_expected.txt",
                       "corners": "corners_expected.txt",
                       "ricci": "ricci_expected.txt",
