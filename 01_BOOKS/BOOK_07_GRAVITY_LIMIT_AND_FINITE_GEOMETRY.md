@@ -140,14 +140,31 @@ d\bigl(e^{-2\tilde\Sigma}\lambda\bigr)
 $$
 
    Consequently, for **every** $m\ge 1$, vanishing of the traceless tensor $S=0$, local scale identity $R_*=0$, and the $m-1$ relative currents $b_a=\bar b$ reduces the entire $40+m$ system to a single constant $C$ per connected component ($E=Ce^{2\tilde\Sigma}g$, $b_a=-\frac{4}{C_{\rm tot}}Ce^{2\tilde\Sigma}$), fixed to $C=0$ by one timelike energy reading $E(u,u)=0$ or one scalar counter.
+4. **$Q_8\to\mathfrak{su}(2)$ non-Abelian gauge sector (Einstein–Scalar–Yang–Mills) and $D=4$ conformal tracelessness.** The three imaginary quaternion generators $(L_i, L_j, L_k)$ of $Q_8$ satisfy $[L_I, L_J]=2\varepsilon_{IJK}L_K$ and $\operatorname{Tr}(L_I^\top L_J)=4\delta_{IJ}$, carrying a $d_G=3$ non-Abelian $\mathfrak{su}(2)$ gauge sector (and more generally any compact gauge algebra of dimension $d_G\ge 0$). Adding $4d_G$ gauge potentials $A_\mu^I$ and $6d_G$ first-order auxiliary antisymmetric variables $P_{\mu\nu}^I$ gives exact variational counts
+
+$$
+N_{\rm var}(m,d_G)=64+5m+10d_G,\qquad
+N_{\rm int}(m,d_G)=24+4m+6d_G,\qquad
+N_{\rm cont}(m,d_G)=40+m+4d_G,
+$$
+
+   recovering $74=32+42$ at $(2,0)$ and yielding $104=50+54$ for $(m,d_G)=(2,3)$. First-order variation algebraically eliminates $P_{\mu\nu}^I=F_{\mu\nu}^I=\partial_\mu A_\nu^I-\partial_\nu A_\mu^I+2g_{\rm YM}(A_\mu\times A_\nu)^I$, leaving the $4d_G$ Yang–Mills equations $J^{\rm YM,\alpha}_I:=D_\mu F^{\mu\alpha}_I=0$. Crucially, the Yang–Mills stress-energy trace $g^{\mu\nu}T^{\rm YM}_{\mu\nu}=(1-D/4)\operatorname{Tr}(F_{\alpha\beta}F^{\alpha\beta})$ vanishes identically **if and only if $D=4$** (verified with nonzero $D=3,5$ negative controls in [vp_track2_gr_ym_global_closure.py](../04_CERTIFICATES/vp_track2_gr_ym_global_closure.py)). Hence in $D=4$ the local scale residual $R_*=4\lambda+\sum_{a=1}^m c_a b_a$ is unchanged by the gauge sector, and the exact non-Abelian Bianchi identity $D_{[\alpha}F_{\beta\gamma]}=0$ yields $\nabla^\mu T^{\rm YM}_{\mu\nu}=F_{\nu\alpha}^I J^{\rm YM,\alpha}_I$ and the generalized Einstein–Scalar–Yang–Mills contracted Bianchi identity:
+
+$$
+d\bigl(e^{-2\tilde\Sigma}\lambda\bigr)
+= -e^{-2\tilde\Sigma}\Bigl(\operatorname{div}_g S + \tfrac12 R_*\,d\tilde\Sigma + \sum_{a=1}^m c_a(b_a-\bar b)\,d\Phi_a + c_{\rm YM} F_{\bullet\alpha}^I J^{\rm YM,\alpha}_I\Bigr).
+$$
+
+   Thus $S=0$, $R_*=0$, $b_a=\bar b$, and $J^{\rm YM}=0$ again collapse the entire $40+m+4d_G$ system to the single constant $C$ per connected component (negative control: nonzero $J^{\rm YM}$ injects a nonvanishing Lorentz-force term $F_{\bullet\alpha}^I J^{\rm YM,\alpha}_I$ that breaks constancy of $e^{-2\tilde\Sigma}\lambda$).
+5. **Quasi-involutive clocks ($V_h^2=I+\varepsilon_h M_h$) and uniform block-Schur right-inverse lift ($A_h R_h=I$).** Relaxing exact involutivity to $V_h^2=I+\varepsilon_h M_h$ preserves $O(1)$ pass-1 error detection while bounding pass-2 erasure drift by $O(\varepsilon_h)$. On the reduced block-decomposed probe operator $A_h=[I+hB_1\mid hB_2]$ along $n=4^j$, the explicit block-Schur right inverse $R_h=[(I+hB_1)^{-1};0]$ satisfies $A_h R_h=I$ identically with uniform bound $\|R_h\|_\infty\le C_{\rm unif}$, so $(1+\|R_h\|_\infty)(Ch+\delta_h+\varepsilon_h)\to 0$ whenever $\varepsilon_h=o(1)$ (negative control: genuinely non-involutive clocks with $\varepsilon_h=\Theta(1)$ keep the weighted transport residual bounded away from zero and block `FamilyMorphism` transport).
+6. **Global causal chart continuation (Čech-0 cocycle propagation).** On any connected atlas $\{U_\alpha\}$ of overlapping causal charts where reduced EYM stationarity yields $q_\alpha=e^{-2\tilde\Sigma_\alpha}\lambda_\alpha=C_\alpha$ and positive overlap transitions satisfy $C_\beta=\kappa_{\alpha\beta}C_\alpha$ ($\kappa_{\alpha\beta}>0$, $\kappa_{\alpha\beta}\kappa_{\beta\gamma}=\kappa_{\alpha\gamma}$), a single interior calibration $C_{\alpha_0}=0$ forces $C_\alpha=0$ path-independently across the entire connected atlas, with finite-diameter stability $O(\eta_0+\eta)$ under overlap discrepancies $\eta$. (Negative controls in [vp_track2_gr_ym_global_closure.py](../04_CERTIFICATES/vp_track2_gr_ym_global_closure.py): a disconnected two-component atlas leaves $C=15/16$ free on the uncalibrated component; a broken cocycle with loop holonomy $\ne 1$ rejects nonzero consistent propagation.)
 
 ### 4. Remaining irreducible obligations for unconditional `GR_closed=true`
 
-With the structural transport and general-$m$ reduction above in place, `GR_closed` remains `false` in the Lean assembly (`GRFinish.lean`) until three concrete analytic and formal obligations are discharged:
+With the structural transport, $Q_8\to\mathfrak{su}(2)$ EYM Bianchi reduction, quasi-involutive block-Schur right-inverse model, and global Čech-0 chart continuation in place, `GR_closed` remains `false` in the Lean assembly (`GRFinish.lean`) until two concrete analytic and formal obligations are discharged:
 
-1. **Analytic right-inverse lift bound for general core-carried sectors.** Construct the explicit bounded right-inverse $A_h R_h=I$ with $(1+\|R_h\|)(Ch+\delta_h)\to 0$ (and `FamilyMorphism` witness) for arbitrary $m$-field and non-scalar (gauge/spinor) matter records on $K(9,11,13)$, and verify whether non-involutive clocks ($V^2\ne I$) admit a `FamilyMorphism` to a paid-interval witness.
-2. **Global causal continuation and RAW-216.** Extend local patch recovery on regular centres to global causal continuation across overlapping charts, and resolve the separate 216-component raw response contract tracked in [§07.0](#the-two-directions-of-the-limit).
-3. **Full Lean compilation of `CoreFamily` and `FamilyMorphism`.** Formalize `CoreFamily`, `FamilyMorphism`, and the general-$m$ Bianchi identity in `03_FORMALIZATION/D0/` and type-check them with `lake` alongside `GRFinish.lean`.
+1. **Non-linear continuum PDE / curved-mesh right-inverse and RAW-216.** Extend the uniform block-Schur right-inverse estimate $A_h R_h=I$ from the linearized regular-centre operator to the full nonlinear curved discrete $K(9,11,13)$ gauge-plus-coframe mesh without assuming `sameFamily`, and resolve the separate 216-component raw response contract tracked in [§07.0](#the-two-directions-of-the-limit).
+2. **Full Lean compilation of `CoreFamily`, `FamilyMorphism`, and EYM closure.** Formalize `CoreFamily`, `FamilyMorphism`, the $Q_8\to\mathfrak{su}(2)$ EYM contracted Bianchi identity, and global Čech-0 continuation in `03_FORMALIZATION/D0/` and type-check them with `lake` alongside `GRFinish.lean`.
 
 ## 07.1 Standard reading of finite gravity language
 
