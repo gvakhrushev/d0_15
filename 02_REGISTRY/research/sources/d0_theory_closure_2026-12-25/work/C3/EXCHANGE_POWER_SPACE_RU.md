@@ -16,11 +16,11 @@
 
 ## 2. Замкнутый список на компакте
 
-Берём фиксированный компакт $r_-\le r\le5$. Из (1989) в этих осях имеем
+Берём фиксированный компакт $r_-\le r\le5$. Из (1989) в этих осях с [тем же знаком, что в (2001)](EXCHANGE_BLOCK_TRANSFER_RU.md), имеем
 
 ```math
      (P_0+p^{ab}D_aD_b+B^aD_a)U
-            =\mathcal L\mathcal S_M v-F_b+Q_{\rm low}.
+            =-\mathcal L\mathcal S_M v-F_b+Q_{\rm low}.
  \tag{2166}
 ```
 

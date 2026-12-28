@@ -833,3 +833,7 @@ affine planes 9526 parallel 788 perpendicular 7632
 clock assignments 256, max null pairs 12 incidence identity exact
 shifted pulses: 27 receiver tests with exact focusing, event and pair energies agree
 Holder split exponent 1/22, 11/10 moment admissible
+== exchange_gaugesign.py ==
+1854/1897: 16 Ricci variations zero, nonzero target change = +LZ
+2001/2166: -LZ, 2204/3284: +D^p Z, old residuals +2LZ and -2D^p LZ
+gauge correction: all 4 displayed substitutions match
