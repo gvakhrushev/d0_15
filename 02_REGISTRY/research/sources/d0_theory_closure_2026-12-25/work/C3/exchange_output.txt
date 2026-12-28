@@ -805,3 +805,11 @@ flat harmonic axes: linear and nonlinear gradient powers 0,0 acceleration square
 3343/3346: 8 wave identities, inverse contractions, lapse and shift agree
 3345/3353: source 15/4 13/4 11/4 9/4 weighted energy 15/4
 3356/3365: mixed 13/4 squared error exponent 23/50 before fixed powers of B; sup-time estimate alone insufficient
+== exchange_echo.py ==
+3390-3401,3422,3431,3444: exact scale identities, rho^2=ell
+3383,3425: (1, 1, 1) count/weight/narrow for n=2,4,8,12 210/325/204 1566/2769/1960 13070/23677/5936 41958/77709/20592
+3383,3425: (1, 2, 3) count/weight/narrow for n=2,4,8,12 30/52/36 248/462/336 1988/3636/928 7138/13140/3376
+3423: signed pair of planar triangular pulses = 2*s^2/(rho*theta)^3
+3430: finite transform, 24 positions, 4 centers, nonseparable data, error < 1e-9
+3397-3403: 9 collinear sites, 16 flights, causal solve = path sum, peak in rho window 1/128
+3414: floors of squared-norm lower bounds for n=6,8,10 149 267 417
