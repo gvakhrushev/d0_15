@@ -126,3 +126,9 @@ Actual Cayley germ on 48 oriented loops: second coefficient has exactly the same
 Restricted column support and absence of normal differences: 96 tests
 Nondegenerate three-fold restricted torsion and trace equations: 18 rational cases
 Dyadic clipping bounds across arbitrary jumps: 4225 signed pairs
+--- check_levels.py ---
+Zero subsums: 216 marked points, 36864 chains; three equal ratio lists in distinct components
+Three different refinements, all nine ordered gaps: positive images and divisibilities
+Density and precision budgets: 6144 prefix tests; sparse and positive-density penalties separated
+Old-site restriction at 4^1 through 4^4, two norms: amplification required
+Different background registers: 729 pairs of complete parity tasks

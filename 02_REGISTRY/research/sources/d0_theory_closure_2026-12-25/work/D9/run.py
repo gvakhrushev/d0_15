@@ -27,6 +27,7 @@ def main():
         "check_three_grids.py",
         "check_sum.py",
         "check_rare.py",
+        "check_levels.py",
     ):
         print(f"--- {filename} ---", flush=True)
         subprocess.run([sys.executable, "-B", str(here / filename)], check=True)
