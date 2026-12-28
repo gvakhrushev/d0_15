@@ -861,3 +861,13 @@ gauge correction: all 4 displayed substitutions match
 3694/3701: Hessian multiplier norm 1, smoothed source cost h^(3/2), denominator cost h^-1
 3702/3703: both Cauchy values needed, mixed commutator exact, 4+1/8 < 9/2 < 5 < 6
 3691: slow test Q0,Q1,Q2 exponents in ell = 1/4,5/4,9/4
+== exchange_burn.py ==
+3709/3735: product residual 0, dropping the spatial cross term fails
+3730/3733/3737: exact mode k=2, end sign -1, restart residual 0, traces 1..7
+3718/3724/3727: regular (3,2,-1), slow worst 1/3, direct Sobolev loss -1/2
+3732/3738: Q1,Q2 and summed collar exponent >= 62/25 > 49/20
+3740: 121 mass scales, sum < 1454, spurious 1/mu cost exceeds 2^120
+== exchange_burn_clock.py ==
+3743/3749: spatial change keeps g^00=-1, prepared derivative 0, time alone gives 2 psi^-5 grad psi
+3747/3748: product through order 3 bounded, Jacobian equals spatial determinant times Schur complement
+3753/3755: isotropic quadratic term 0, anisotropic control -1, h B^4 exponent >= 23/25
