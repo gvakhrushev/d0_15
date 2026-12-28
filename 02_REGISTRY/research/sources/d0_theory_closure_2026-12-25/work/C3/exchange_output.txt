@@ -930,3 +930,9 @@ gauge correction: all 4 displayed substitutions match
 4143-4149: 89 choices approaching 1/2, powers at 2^1000 are 1024 and 1/1024
 4155-4159: both half-intervals, causal recovery and shift commutation exact
 4160: 10 dyadic prefixes, empty coarse sample does not fix the continuous trace
+== exchange_variance.py ==
+4169-4172: variable symbol, mean acceleration, time cutoff and sign
+4178/4180: mixed currents, derivative of frozen coefficient and first moment
+4181-4185: nonzero shift, 10 Ricci components, trace reversal and gauge terms
+4187-4190: 7 distinct prefixes and normalized mass, reversed charge sign rejected
+4174/4198/4206/4210: powers 1/5, 1/4, 3/8, 1/26 and 50 choices of P
