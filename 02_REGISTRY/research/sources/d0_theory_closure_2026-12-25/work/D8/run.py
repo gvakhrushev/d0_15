@@ -81,6 +81,7 @@ SUITE = (
     "angular_response",
     "one_square",
     "drift",
+    "trace",
 )
 
 

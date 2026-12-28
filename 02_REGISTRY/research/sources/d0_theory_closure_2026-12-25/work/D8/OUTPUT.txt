@@ -674,3 +674,14 @@ n=256 k=4 s=0 148 pass, max/slots=0.1551123, fixed error/h=2.390379e-06, drift e
 n=4096 k=4 s=1/2 148 pass, max/slots=0.0443638, fixed error/h=1.00264e-08, drift error/h=0.01132142
 n=65536 k=8 s=0 148 pass, max/slots=0.0154525, fixed error/h=5.412941e-11, drift error/h=0.008034224
 same limiting frame, scalars removed, failed [[0, 1, 4, 5], [0, 1, 4, 5]]
+--- check_trace.py ---
+48 words, 4 signed traces and 256 unsmoothed matrix coefficients: exact
+nonnegative filters and all four gradient identities: exact
+alternating n=64 all 296 sides zero, F=0, max |M-I|/h=18.2857
+alternating n=256 all 296 sides zero, F=0, max |M-I|/h=34.1333
+alternating n=4096 all 296 sides zero, F=0, max |M-I|/h=130.0317
+alternating n=16777216 all 296 sides zero, F=0, max |M-I|/h=8194.0005
+wave n=64, max error against raw scale increments 0.00761328
+wave n=256, max error against raw scale increments 0.00179321
+wave n=1024, max error against raw scale increments 0.00044020
+wave n=4096, max error against raw scale increments 0.00010954
