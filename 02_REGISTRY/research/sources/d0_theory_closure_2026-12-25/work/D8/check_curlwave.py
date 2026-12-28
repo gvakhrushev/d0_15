@@ -80,7 +80,7 @@ def basis(m, A, b, correct=True):
     return frame, rot
 
 
-def run(frame, rot):
+def run(frame, rot, n=n, G=G, H=H):
     ev, ph, y, K = Z(), J(Q(0)), J(np.zeros((4, 1), dtype=object)), [Z() for i in axes]
     for i, j in permutations(axes, 2):
         D = wedge(E[i], E[j])

@@ -727,3 +727,47 @@ j=24, 6 starts, safe>=8, prefix=8..8, max error=0.0078125, hostile prefix stoppe
 exact tangential deficit: 3*B=0
 exact tangential deficit: 3*B=9/1024
 exact tangential deficit: 3*B=3/256
+--- check_price_null.py ---
+n=64: 576 exact zero individual center words, 888 signed tests, peak/budget=0.031257843, 4 distinct perturbed words.
+n=1024: 576 exact zero individual center words, 888 signed tests, peak/budget=0.021704737, 4 distinct perturbed words.
+n=65536: 576 exact zero individual center words, 888 signed tests, peak/budget=0.0069448683, 4 distinct perturbed words.
+--- check_contact.py ---
+Exact rank-four inversion of the two contacts on 30 charts and pairs.
+n=64, 296 signed differences, peak/budget 0.0303493, two-label recovery 2.4092e-10, no shift 0.0491237
+n=1024, 296 signed differences, peak/budget 0.0204135, two-label recovery 1.27896e-16, no shift 0.0475784
+n=65536, 296 signed differences, peak/budget 0.00602563, two-label recovery 2.08249e-25, no shift 0.0438791
+--- check_thin.py ---
+chart 0 degrees 0 0 8 mean 1, nonzero residues 707
+chart 1 degrees 6 0 16 mean 1, nonzero residues 1371
+chart 2 degrees 6 6 16 mean 1, nonzero residues 1443
+chart 3 degrees null null 8 mean 1, nonzero residues 663
+Order three: rank 35+26, three transverse origins. Removal in all three components.
+Timelike, oblique: ranks 35+29 with both tangential edge blocks and all origins zero.
+--- check_axis_lift.py ---
+All 12 measurements agree with the same spurious null covector. Rank 4
+All 3 phases, two independent 29-row blocks and common frame. Bare frame residual 4608
+n=256, 444 raw signs, peak 0.0003907955, contact error 0.000183105, spurious 0.023437501, filtered 3.2526e-19
+n=4096, 444 raw signs, peak 9.769864e-05, contact error 1.14441e-05, spurious 0.0234375, filtered 4.96308e-24
+n=65536, 444 raw signs, peak 2.442466e-05, contact error 7.15256e-07, spurious 0.0234375, filtered 7.57306e-29
+--- check_alphabet.py ---
+Square map: 2690 dyadic rescalings. Phase gradient errors 8.16274e-07 5.10173e-08 3.18858e-09
+Finite adaptive coloring steps 10620
+Last service at priority one in two finite runs 81 16129
+j=3, 444 signed tests, 288 identical zero words, 3 distinct responses, peak/budget 0.05409682
+j=5, 444 signed tests, 288 identical zero words, 3 distinct responses, peak/budget 0.03456181
+j=8, 444 signed tests, 288 identical zero words, 3 distinct responses, peak/budget 0.006020607
+--- check_flux_cut.py ---
+All 84 integer coefficients of the 48-word row, slope -48/64, complementary generators.
+Exact summation across 36 cuts including incomplete periods.
+n=256, both planes selected, 444 signs, peak 0.0238254, maximum current error 9.404429e-05
+n=4096, both planes selected, 444 signs, peak 0.0111852, maximum current error 4.955437e-06
+n=65536, both planes selected, 444 signs, peak 0.00591892, maximum current error 3.376053e-07
+--- check_free_mask.py ---
+period 4: dimension 24, normalized sum 0.0260221
+period 6: dimension 32, normalized sum 0.016398
+period 8: dimension 40, normalized sum 0.0125978
+period 12: dimension 56, normalized sum 0.00959114
+period 16: dimension 72, normalized sum 0.00838774
+n=64: 740 exact zero sides, 480 zero central words, 48 visible subterms, single-site control rejects 2 sides
+n=1024: 740 exact zero sides, 480 zero central words, 48 visible subterms, single-site control rejects 2 sides
+n=65536: 740 exact zero sides, 480 zero central words, 48 visible subterms, single-site control rejects 2 sides

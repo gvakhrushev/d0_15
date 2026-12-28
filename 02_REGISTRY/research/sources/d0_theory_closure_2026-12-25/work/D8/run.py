@@ -90,6 +90,13 @@ SUITE = (
     "curlwave",
     "curlwave_raw",
     "first_slice",
+    "price_null",
+    "contact",
+    "thin",
+    "axis_lift",
+    "alphabet",
+    "flux_cut",
+    "free_mask",
 )
 
 
