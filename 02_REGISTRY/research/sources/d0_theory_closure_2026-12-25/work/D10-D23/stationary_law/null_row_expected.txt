@@ -1,0 +1,2 @@
+distinct cosines: four sign lines, y3, unique exceptional child
+equal cosines: both signs, both diagonal cases, exact growth
