@@ -42,6 +42,9 @@ def main():
         "check_two_closed.py",
         "check_mean.py",
         "check_shear_archive.py",
+        "check_slabs.py",
+        "check_secant.py",
+        "check_volume.py",
     ):
         print(f"--- {filename} ---", flush=True)
         subprocess.run([sys.executable, "-B", str(here / filename)], check=True)

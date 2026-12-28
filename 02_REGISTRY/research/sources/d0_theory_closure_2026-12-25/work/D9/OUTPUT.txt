@@ -229,3 +229,21 @@ Raw storage at old origins, both signs, 48 loops, affine shifts, failure of 4-ch
 n 64 2664 exact zero signed differences
 n 256 2664 exact zero signed differences
 n 1024 2664 exact zero signed differences
+--- check_slabs.py ---
+RESERVE: both time orientations, primal and dual third differences, noncommuting sums.
+SLABS: 4009 locations, eight signs, adjacent slices, maximal difference 1/R.
+--- check_secant.py ---
+rank-three W, inverse pole n 64 D1/n 1.0039215690931087
+rank-three W, exact raw K n 64 error in step units 0.12468791949471253
+rank-three W, inverse pole n 256 D1/n 1.0009775171070041
+rank-three W, exact raw K n 256 error in step units 0.04434882710830643
+rank-three W, inverse pole n 1024 D1/n 1.0002442002442007
+rank-three W, exact raw K n 1024 error in step units 0.01747093176454575
+rank-three W, inverse pole n 4096 D1/n 1.0000610388817677
+rank-three W, exact raw K n 4096 error in step units 0.014198162615178733
+--- check_volume.py ---
+48 original words; frame variation and all 1440 tests of the angular variation.
+n 64 17760 original sides; worst/budget 1.235908918746325e-07 31 sites: error < 6/n^6; one box: derivative +/-1/4.
+n 256 17760 original sides; worst/budget 6.911147423756356e-10 31 sites: error < 6/n^6; one box: derivative +/-1/4.
+n 1024 17760 original sides; worst/budget 5.126067356170266e-12 31 sites: error < 6/n^6; one box: derivative +/-1/4.
+All 15 nontrivial characters, four first moments, two sheets, both signs.
