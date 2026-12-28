@@ -38,3 +38,6 @@ shear volume : 6 centres, affine defects from both meters, 148 exact zeros each;
 shear address : 6 centres, affine defects from both meters, 148 exact zeros each; alternative reading verified
 shear monotone : 6 centres, affine defects from both meters, 148 exact zeros each; alternative reading verified
 4 old intervals: 16 sign profiles, 1 input trace, 1 signed bill trace; common ends and trapezoids to j+5; 20 original 148-side controls
+3 intervals, 216 joint refinements, 64 answer profiles vs 4 for one repeated choice; 64 survive any single raw erasure; 24 original 148-side controls
+paid return projection: 32768 known names incl. omissions and versions; at most 1 of 4 tables changes each name, old a fixed, second return exact; enlarged coherent test Gram = I_4
+3 paired sites, all 255 nonempty pattern sets, both command words free; exact K_min = 8 times pattern count, shared 16 < 27 < independent 64; 32 original 148-side controls

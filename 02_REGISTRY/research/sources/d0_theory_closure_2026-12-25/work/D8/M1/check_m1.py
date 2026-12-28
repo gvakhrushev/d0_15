@@ -996,60 +996,64 @@ def shear_controls(reg, role):
               " 148 exact zeros each; alternative reading verified")
 
 
+def shear_extend(values, level, flags=None):
+    d = (0, 1, 3, -4, 0)
+    size = 4**level
+    out = [values[0]]
+    for k, (left, right) in enumerate(zip(values, values[1:])):
+        base = [((4-r)*left+r*right)/4 for r in range(5)]
+        if flags is not None:
+            options = [-F(2*flags[k], size)]
+        else:
+            options = [F(c, size**2) for c in range(4)]
+        for amount in options:
+            row = [v+amount*shift for v, shift in zip(base, d)]
+            if all(v.numerator % 5 for v in row):
+                break
+        else:
+            raise AssertionError("no internal refinement")
+        assert all((size**2*v).denominator == 1 for v in row)
+        assert row[0] == left and row[-1] == right
+        assert sum(a+b for a, b in zip(row, row[1:])) == 4*(left+right)
+        out.extend(row[1:])
+    return out
+
+
+def check_shear_original(values, level, centre):
+    size = 4**level
+    m = size**6
+    assert values[0] == values[-1]
+
+    def at(k):
+        return values[k] if 0 <= k < len(values) else values[0]
+
+    def read(x):
+        word = identity(m)
+        val = at(centre+x[0]//2)*m
+        assert val.denominator == 1
+        word[0], word[4], word[65] = 5*m//4, int(val), 3*m//2
+        return tuple(word)
+
+    rows = original.issued_differences(
+        size, read, markers, widths=(m, size**12*isqrt(size)), separate=True)
+    assert len(rows) == 74 and all(len(pair) == 2 for pair in rows)
+    assert all(tuple(v) == (0, 0) for pair in rows for v in pair)
+
+
 def identical_bills():
     """All original words identical up to j. Different sign histories after j
     give exactly the same two marked pulse trains, even before applying W.
     """
-    j, d = 16, (0, 1, 3, -4, 0)
+    j = 16
     n = 4**j
     width = 4
     flat = [F(1, 8)]*(width+1)
     reg = next(examples())[0]
     p = (1, 2, 3)
 
-    def extend(values, level, flags=None):
-        size = 4**level
-        out = [values[0]]
-        for k, (left, right) in enumerate(zip(values, values[1:])):
-            base = [((4-r)*left+r*right)/4 for r in range(5)]
-            if flags is not None:
-                options = [-F(2*flags[k], size)]
-            else:
-                options = [F(c, size**2) for c in range(4)]
-            for amount in options:
-                row = [v+amount*shift for v, shift in zip(base, d)]
-                if all(v.numerator % 5 for v in row):
-                    break
-            else:
-                raise AssertionError("no internal refinement")
-            assert all((size**2*v).denominator == 1 for v in row)
-            assert row[0] == left and row[-1] == right
-            assert sum(a+b for a, b in zip(row, row[1:])) == 4*(left+right)
-            out.extend(row[1:])
-        return out
-
-    def check_original(values, level, centre):
-        size = 4**level
-        m = size**6
-
-        def at(k):
-            return values[k] if 0 <= k < len(values) else F(1, 8)
-
-        def read(x):
-            word = identity(m)
-            val = at(centre+x[0]//2)*m
-            assert val.denominator == 1
-            word[0], word[4], word[65] = 5*m//4, int(val), 3*m//2
-            return tuple(word)
-
-        rows = original.issued_differences(
-            size, read, markers, widths=(m, size**12*isqrt(size)), separate=True)
-        assert len(rows) == 74 and all(len(pair) == 2 for pair in rows)
-        assert all(tuple(v) == (0, 0) for pair in rows for v in pair)
-
     pulse_traces, profiles, price_traces, controls = set(), set(), set(), 0
     for flags in product((0, 1), repeat=width):
-        values = extend(flat, j+1, flags)
+        values = shear_extend(flat, j+1, flags)
         pulse_trace = []
         prices = []
         signs = []
@@ -1074,13 +1078,212 @@ def identical_bills():
         for level in range(j+1, j+6):
             if flags == (0, 1, 1, 0) and level <= j+2:
                 for centre in (0, 1, 4, 5, 6, 7, 8, 9, 12, 13):
-                    check_original(values, level, centre)
+                    check_shear_original(values, level, centre)
                     controls += 1
             if level < j+5:
-                values = extend(values, level+1)
+                values = shear_extend(values, level+1)
     assert (len(profiles), len(pulse_traces), len(price_traces)) == (16, 1, 1)
     print("4 old intervals: 16 sign profiles, 1 input trace, 1 signed bill trace;"
           " common ends and trapezoids to j+5;", controls, "original 148-side controls")
+
+
+def four_profiles():
+    """One flat history, arbitrary concatenations of actual four-child refinements."""
+    j, width = 14, 3
+    n, p = 4**j, F(1, 4**(j+1))
+    m = (4*n)**6
+    flat = F(1, 8)
+    reg = next(examples())[0]
+    # Both physical endpoints have the same time because c(j) = 2.
+    assert j % 4 == 2 and (4*n) % 5 == 4
+    roles = (1, 2, 3)
+    rows, selected, controls = {}, {}, 0
+    for i, t in product(range(3), (-1, 1)):
+        row = [flat+p*d for d in (0, -2*i, t, 2*i-t, 0)]
+        assert row[0] == row[4] == flat
+        assert sum(a+b for a, b in zip(row, row[1:])) == 8*flat
+        assert all(x.numerator % 5 and (x*m).denominator == 1 for x in row)
+        for centre in range(4):
+            check_shear_original(row, j+1, centre)
+            controls += 1
+        delta = row[1]-row[0]
+        bills = joint(reg, roles, n, data=(0, delta, delta), prices=True, engine=True)
+        for (s, tau), (q, cap, step) in zip(product((1, -1), repeat=2), bills):
+            assert q == abs(2*i+s-tau)*step and F(cap, step) == F(5148, n)
+        q, cap, step = bills[2+(t == -1)]
+        y = int(q > cap)
+        assert y == (row[3] != flat+p)
+        rows[i, t] = row, y
+        if i != (1+t)//2+y:
+            continue
+        assert row[3] == flat+(1+2*y)*p and q == 2*y*step
+        assert delta+t*p == -(1+2*y)*p
+        # Real positive runs in the two new 16m lists. Read two distinct
+        # occupied positions per answer to test erasure of any one position.
+        bits = []
+        for r, cut in ((2, flat), (3, flat+2*p)):
+            end, pivot = (8+row[r])*m, (8+cut)*m
+            assert end.denominator == pivot.denominator == 1
+            assert abs(end-pivot) == m*p > 1 and 0 < pivot < 16*m-1
+            bits.extend(int(pivot+offset < end) for offset in (0, 1))
+        assert bits == [(1+t)//2]*2+[y]*2
+        selected[i, t] = tuple(bits)
+    assert len(selected) == 4
+    profiles, diagonals, words = set(), set(), {}
+    for history in product(rows, repeat=width):
+        values = [flat]
+        for key in history:
+            values.extend(rows[key][0][1:])
+        assert values[::4] == [flat]*(width+1)
+        assert shear_extend(values, j+2)[::4] == values
+        answers = tuple((key[1], rows[key][1]) for key in history)
+        profiles.add(answers)
+        if len(set(history)) == 1:
+            diagonals.add(answers)
+        if all(key in selected for key in history):
+            words[answers] = sum((selected[key] for key in history), ())
+    assert set(words) == profiles == set(product(product((-1, 1), (0, 1)), repeat=width))
+    assert len(diagonals) == 4
+    for omitted in range(4*width):
+        projected = {word[:omitted]+word[omitted+1:] for word in words.values()}
+        assert len(projected) == 4**width
+    print("3 intervals, 216 joint refinements, 64 answer profiles vs 4 for one repeated"
+          " choice; 64 survive any single raw erasure;", controls, "original 148-side controls")
+    return tuple(selected.values())
+
+
+def paid_returns(words):
+    """Central coordinates of one active name, with four projected positions.
+    Both copies carry the same table. Extra coordinates match here. A mismatch
+    on extra coordinates can only disable the flip. No full U simulation.
+    """
+    assert len(words) == 4 and all(len(w) == 4 for w in words)
+    tables = [sum(v << k for k, v in enumerate(w)) for w in words]
+    size = 1 << 4
+
+    def v(x, theta, test, mask, b):
+        a, c, h, z, old = x
+        initial = not (z & mask)
+        if initial and ((h >> old) & 1):
+            a, c = c, a
+        # F has undone the rank encoding at the turn. B is the actual bit.
+        z ^= theta ^ test
+        if not (z & mask):
+            h ^= 1 << (1-b)
+        z ^= theta ^ test
+        if initial and ((h >> old) & 1):
+            a, c = c, a
+        return a, c, h, z, old
+
+    names, supports = 0, set()
+    for omitted in range(4):
+        mask = size-1-(1 << omitted)
+        for test in range(size):
+            for x in product(range(2), range(2), range(4), range(size), range(2)):
+                names += 1
+                a, c, h, z, old = x
+                hits = []
+                for theta in tables:
+                    # On a correct unomitted part B=old for either submission.
+                    # Else try *both* possible B, even for wrong versions.
+                    wrong = (theta ^ test) & mask
+                    active = not ((z ^ theta ^ test) & mask)
+                    for b in ((0, 1) if wrong else (old,)):
+                        out = v(x, theta, test, mask, b)
+                        assert out[:2] == (a, c) and out[3:] == (z, old)
+                        assert (out != x) == active
+                        assert v(out, theta, test, mask, b) == x
+                    if active:
+                        hits.append(theta)
+                assert len(hits) <= 1
+                if hits:
+                    supports.add(hits[0])
+        # A fixed input with the offered candidate distinguishes it from
+        # all others using the first return, with either last submission.
+        for theta in tables:
+            for s in (0, 1):
+                test = (theta & mask) | (s << omitted)
+                x = (0, 1, 0, 0, 1)
+                got = {u for u in tables if v(x, u, test, mask, 1) != x}
+                assert got == {theta}
+                # A live mismatch on a matching assignment would move a.
+                assert v(x, theta, test, mask, 0)[:2] == (1, 0)
+                same = (0, 0, 0, 0, 1)
+                assert v(same, theta, test, mask, 0)[:2] == (0, 0)
+        # In the enlarged coherent experiment take four antisymmetric
+        # combinations on distinct candidates. Integer Gram matrix on
+        # their orthonormal span, before the common factor 1/2.
+        signs = []
+        for theta in tables:
+            row = []
+            for test in tables:
+                left, right = (0, 1, 0, 0, 1), (0, 1, 1, 0, 1)
+                pair = tuple(v(u, theta, test, mask, 1) for u in (left, right))
+                assert pair in ((left, right), (right, left))
+                row.append(1 if pair[0] == left else -1)
+            signs.append(row)
+        matrix = sp.Matrix(signs)
+        assert matrix*matrix.T == 4*sp.eye(4)
+    assert supports == set(tables)
+    print("paid return projection:", names, "known names incl. omissions and versions;"
+          " at most 1 of 4 tables changes each name, old a fixed, second return exact;"
+          " enlarged coherent test Gram = I_4")
+
+
+def paired_intervals():
+    """Keep both command words free. Correlate only the physical refinements."""
+    j, width, flat = 16, 3, F(1, 16)
+    n, p = 4**j, F(1, 4**(j+1))
+    m = (4*n)**6
+    assert j % 4 == 0 and 4*n % 5 == 4
+    reg = next(examples())[0]
+    events, controls, matching = {}, 0, {s: set() for s in (-1, 1)}
+    for e, t in product((0, 1), (-1, 1)):
+        values = [flat]
+        for side in (1, -1):
+            d = (0, 2*side*e, 5*t, -2*side*e-5*t, 0)
+            row = [flat+p*v for v in d]
+            assert sum(a+b for a, b in zip(row, row[1:])) == 8*flat
+            assert all(v.numerator % 5 and (v*m).denominator == 1 for v in row)
+            assert max(abs(u-v) for u, v in zip(d, d[1:])) <= 12
+            assert ((8+flat)*m < (8+row[2])*m) == (t == 1)
+            assert ((8+flat+side*p)*m < (8+row[1])*m) == (e == (side == 1))
+            values.extend(row[1:])
+        assert values[::4] == [flat]*3
+        assert shear_extend(values, j+2)[::4] == values
+        for centre in range(8):
+            check_shear_original(values, j+1, centre)
+            controls += 1
+        data = (0, values[1]-flat, values[5]-flat)
+        bills = joint(reg, (1, 2, 3), n, data=data, prices=True, engine=True)
+        for (s, tau), (q, cap, step) in zip(product((1, -1), repeat=2), bills):
+            y = int(q > cap)
+            assert q == 2*y*step and y == (tau != (1-2*e)*s)
+            assert tau == s*(-1)**(y+e)
+            if not y:
+                matching[s].add(data[1 if s == 1 else 2]+tau*p)
+            if t == tau:
+                events[e, s, tau] = y
+    assert all(matching[s] == {s*p} for s in matching)
+    patterns = list(product((0, 1), repeat=width))
+    commands = list(product((1, -1), repeat=width))
+    # All nonempty restrictions on e at width 3. Neither command is restricted.
+    for subset in range(1, 1 << len(patterns)):
+        allowed = [e for k, e in enumerate(patterns) if subset & (1 << k)]
+        codes = set()
+        for signs in commands:
+            profiles = set()
+            for e, tau in product(allowed, commands):
+                y = tuple(events[a, b, c] for a, b, c in zip(e, signs, tau))
+                profiles.add((tau, y))
+                codes.add((e, y))
+                assert tau == tuple(s*(-1)**(u+v) for s, u, v in zip(signs, e, y))
+            assert len(profiles) == len(allowed)*2**width
+        assert len(codes) == len(allowed)*2**width
+    assert 2**(width+1) < 3**width < 4**width
+    print("3 paired sites, all 255 nonempty pattern sets, both command words free;"
+          " exact K_min = 8 times pattern count, shared 16 < 27 < independent 64;",
+          controls, "original 148-side controls")
 
 
 def replay():
@@ -1101,6 +1304,8 @@ def replay():
     two_holders()
     price_memory()
     identical_bills()
+    paid_returns(four_profiles())
+    paired_intervals()
 
 
 if __name__ == "__main__":
