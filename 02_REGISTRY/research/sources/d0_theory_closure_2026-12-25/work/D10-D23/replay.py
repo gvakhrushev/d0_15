@@ -23,10 +23,10 @@ ORIGINAL = SRC / "d0_gr_2026-11-18"
 C2 = "e9cc504e104f3378d4c4b54fc6c1c9fc94476bc1"
 B = "1b5b5dfc0032d43ff7114f2a28aa66ac1c7fe65d"
 PINS = {
-    "B44-front": "82f98e82d72629ea2a35a3174c50cc7ed47ac9d9",
+    "B44-front": "2e60bad2d95f50f0c4db4174e98b711e5481a255",
     "D3": "9c9522a9cc16dbf322d78dab67cb7f1266a05bc3",
-    "D4": "44ddaf457a1efdf8a34e14fac4815ce81b195044",
-    "D8": "5dd18190bdea1c25035d78c88fdae5c432b403e8",
+    "D4": "544649df3aea1bdda3a26c507ccd64b2e2117e82",
+    "D8": "f2bd5f1884cabc5146f81dc91037fcc2380dcaaa",
     "D9": "d294ad769cd00bdb47bdce961ec8e235266118d6",
     "C8": "b009996418bd942fb4d9a719fb8e53e2a0d94033",
     "C12": "3fde3b4fa5fdbe8c818b40dfd8cf8c94d0e0146b",
@@ -77,6 +77,9 @@ LOCAL = {
     "radical": "stationary_law/check_radical.py",
     "null_row": "stationary_law/check_null_row.py",
     "average": "stationary_law/check_average.py",
+    "name_bit": "loop/check_name_bit.py",
+    "two_lines": "loop/check_two_lines.py",
+    "one_source": "roles/check_one_source.py",
     "odd": "odd/check_odd.py",
     "twenty_four": "odd/check_twenty_four.py",
     "edge": "probes_edge/check_edge.py",
@@ -88,12 +91,13 @@ LOCAL = {
 }
 # Targeted replays only. D3/integration.py inspects another set of Git refs.
 CHOICES = {
-    "B44-front": "dimension d3 d3b anti gain balance null_front s_bridge window mass readers dial corners readout lines twins curved_raw",
+    "B44-front": "dimension d3 d3b anti gain balance null_front s_bridge window mass readers dial corners readout lines twins curved_raw raw_twins raw_zero recovery units",
     "D3": "audit calibration mark neutral nine pulses saturation single_pair slab zero line shell",
-    "D4": "one_order mass_data mass_rows same_mass motion dust curl two_curls winding packets axial div transverse positive diagonal orbit",
+    "D4": "one_order mass_data mass_rows same_mass motion dust curl two_curls winding packets axial div transverse positive diagonal orbit cycles circle",
     "D8": "calibration static static_law words blind bianchi impulse_shear one_name "
           "charge signal rosen burnett stored_temporal stored_transfer stored_wave regular resonance critical "
-          "addresses diagonal_counter longitudinal subcritical three golden trap",
+          "addresses diagonal_counter longitudinal subcritical three golden trap "
+          "direction average sharp orders pair after active one_question",
     "D9": "metric tail_free tail_counter compact_threshold two_sides one_side one_four six one_mark late_bit sum three_grids rare levels",
     "C8": "plane_repair dual_plane stored_curl mixed_curl period_three gauge_peaks ring cubic_faces raw_scale",
     "C12": "check",
@@ -196,6 +200,9 @@ def main():
                       "radical": "radical_expected.txt",
                       "null_row": "null_row_expected.txt",
                       "average": "average_expected.txt",
+                      "name_bit": "name_bit_expected.txt",
+                      "two_lines": "two_lines_expected.txt",
+                      "one_source": "one_source_expected.txt",
                       "edges": "edges_expected.txt",
                       "sparse": "sparse_expected.txt",
                       "free": "free_expected.txt",
