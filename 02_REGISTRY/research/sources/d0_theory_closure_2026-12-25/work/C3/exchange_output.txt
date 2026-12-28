@@ -844,3 +844,9 @@ gauge correction: all 4 displayed substitutions match
 3607/3613: weighted count and transverse curvature 1/R-1/S exact
 3609: 7 sources and receivers, 3 frequencies, signed Gram sum matches direct power
 3616/3617: both phases, 3 spatial derivatives and div_a(n/r)=-ell/r^2 exact
+== exchange_collarjet.py ==
+3631/3634: Kerr variations give identity, pure coordinate change gives zero, omitting shift fails
+3636/3637: mass current cancels for 6 arbitrary functions, axial spatial mode is a Lie derivative
+3644/3653: two moments, matrix filter exact, both positive endpoint terms required
+3652: full Jacobian gives -symgrad including factor 1/2, squared-error exponent gain >= 959/2000
+3657: radial wave commutator sign and vanishing initial pair exact
