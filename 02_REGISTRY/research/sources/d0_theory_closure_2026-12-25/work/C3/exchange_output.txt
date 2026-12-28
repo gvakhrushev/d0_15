@@ -856,3 +856,8 @@ gauge correction: all 4 displayed substitutions match
 3668: parallel/within 1/m at m=2,4,8,16 [(2, 14), (4, 28), (8, 56), (16, 116)]
 3683: scaled aligned arrivals at N=16,64,256,1024 [2.02148, 2.7146, 3.40775, 4.10089]
 3662/3684: 780 recursions exact, terminal orders 5,5,5 give >= h^(3/2) gain before logs
+== exchange_slowcut.py ==
+3700: radial Hessian eigenvalues 2,-1,-1 in units r^-3, two opposite points do not work
+3694/3701: Hessian multiplier norm 1, smoothed source cost h^(3/2), denominator cost h^-1
+3702/3703: both Cauchy values needed, mixed commutator exact, 4+1/8 < 9/2 < 5 < 6
+3691: slow test Q0,Q1,Q2 exponents in ell = 1/4,5/4,9/4
