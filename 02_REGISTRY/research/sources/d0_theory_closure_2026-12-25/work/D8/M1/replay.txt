@@ -26,3 +26,8 @@ four children, old ends and trapezoids exact, levels 1..8, slope energy 35*j/2
 16 affine paths exact rough 3 148 zeros per meter, 1024*S_10/h 55
 16 affine paths exact rough 15 148 zeros per meter, 1024*S_10/h 55
 16 affine paths exact rough -211 148 zeros per meter, 1024*S_10/h 5
+one-way: 4/16 tables, 2 after common-child cancellation; 64 signed presentations, 3 pivots; a=0 fails at anchor
+D8 survives two pivots; P=28 survives a fixed fourth place
+flat at n = 65536 : sharp counts (1, 4) (686, 2744) out of 3432; capacity and both half ties checked
+saturation accepts large inputs; hidden rotation fails at output; pure gauge has M=I but fails on raw K
+same-end kink passes, routed kink and rough word fail; digit copy detects ripple, C1,1 bend passes (148 sides at 6 centres)

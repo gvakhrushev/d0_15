@@ -191,6 +191,27 @@ def mask(n):
         assert all(mixed(n, arm, 0) == (0, 0) for arm in (first, last))
 
 
+@lru_cache(None)
+def placement(reg, roles):
+    """Signed coefficient before multiplying by the digit step of a given block."""
+    count = changed = coeff = 0
+    names = [reg.names[i] for i in (0, *roles)]
+    for meter, (i, j), a, b, flip in product(
+            (0, 1), permutations(axes, 2), (-1, 1), (-1, 1), (0, 1)):
+        count += 1
+        out, inp = (j, i) if flip else (i, j)
+        if meter or inp:
+            continue
+        changed += 1
+        sign = a*b*(-1 if flip else 1)
+        shift = a*b*(1 if i == 0 else -1)
+        order = [names[l ^ (out ^ 3)] for l in axes]
+        coeff -= sign*shift*reg.W(*order)
+    assert (count, changed) == (192, 24)
+    assert coeff == 24*reg.W(*names)
+    return coeff
+
+
 def group_bill(reg, blocks, n=64, unit_step=False):
     """One shared comparison. Exact signed numerator from all affected placements."""
     m, T, D = n**6, n**12*isqrt(n), 3432
@@ -204,20 +225,7 @@ def group_bill(reg, blocks, n=64, unit_step=False):
     assert jump.denominator == 1
     total = 0
     for roles in blocks:
-        count = changed = 0
-        names = [reg.names[i] for i in (0, *roles)]
-        for meter, (i, j), a, b, flip in product(
-                (0, 1), permutations(axes, 2), (-1, 1), (-1, 1), (0, 1)):
-            count += 1
-            out, inp = (j, i) if flip else (i, j)
-            if meter or inp:
-                continue
-            changed += 1
-            sign = a*b*(-1 if flip else 1)
-            shift = a*b*(1 if i == 0 else -1)
-            order = [names[l ^ (out ^ 3)] for l in axes]
-            total -= sign*shift*reg.W(*order)*(2*T)**3*(2*jump)*(D//len(blocks))
-        assert (count, changed) == (192, 24)
+        total += placement(reg, tuple(roles))*(2*T)**3*(2*jump)*(D//len(blocks))
     assert F(cap, norm) == F(3*P, 64*isqrt(n))
     W = [reg.W(*(reg.names[i] for i in (0, *roles))) for roles in blocks]
     assert F(total, norm) == F(3*n*sum(W), 4*len(W))*signal
@@ -544,6 +552,214 @@ def transfer_checks():
           "cases, direct replacement rejected")
 
 
+@lru_cache(None)
+def active_rows(reg):
+    return len(reg.table())
+
+
+@lru_cache(None)
+def signed_row(n, digits):
+    """Independent original 74-row calculation for one non-neutral control setting."""
+    m = n**6
+    assert digits % 2 == 0
+
+    def read(x):
+        v = identity(m)
+        v[64] += x[0]*digits//2
+        return tuple(v)
+
+    rows, slots, gain, _ = issued(n, markers, read)
+    assert rows[66][0] == -rows[66][1]
+    assert F(rows[66][0], gain) == F(3*n*digits, 4*m)
+    return rows[66], slots
+
+
+def joint(reg, roles, n, a=1, b=4, data=(0, 0, 0), copy=True, engine=False,
+          swap=True):
+    """One setting, four independent replays, order ++,+-,-+,--.
+    data = D_old(x), D_new(x), D_new(x+h c). The last two are separate addresses.
+    """
+    root, m, blocks = isqrt(n), n**6, 3432
+    assert root**2 == n and a >= 0 and b >= 0 and a + b <= blocks
+    T, N, P = m**2*root, (n//16)**4, active_rows(reg)
+    cap = 2*192*blocks*N*(16*T)**3*P
+    other = (roles[0], roles[2], roles[1]) if swap else roles
+    wo = reg.W(*(reg.names[i] for i in (0, *roles)))
+    wf = reg.W(*(reg.names[i] for i in (0, *other)))
+    gain = root if copy else 1
+    out = []
+    for s, t in product((1, -1), repeat=2):
+        total = formula = 0
+        raw = [0, 0]
+        for count, setting, w, value, mark in (
+                (a, roles, wo, data[0], F(s, n)),
+                (b, other, wf, data[1 if s == 1 else 2], F(t, 4*n))):
+            # Saturate the datum only, before adding the independent mark.
+            ceiling = F(1, 16*root)
+            limited = max(-ceiling, min(ceiling, value))
+            units = nearest((limited+mark)*m*gain/root)
+            digits = units*root
+            assert 8*abs(digits) < m
+            jump = F(T*digits, n*m*m)
+            assert jump.denominator == 1
+            total += count*placement(reg, setting)*(2*T)**3*(2*jump)
+            formula += count*w*F(digits, m)
+            if engine:
+                pair, slots = signed_row(n, digits)
+                assert slots*blocks*P == 24*cap
+                for col in (0, 1):
+                    raw[col] += count*w*pair[col]
+        assert (abs(total) > cap) == (16*n*root*abs(formula) > blocks*P)
+        if engine:
+            assert raw == [total, -total]
+        out.append(int(abs(total) > cap))
+    return tuple(out)
+
+
+def two_holders():
+    good, dual = (0, 1, 1, 0), (1, 0, 0, 1)
+    bits = list(product((0, 1), repeat=4))
+    one_way = {b for b in bits if b[0] != b[1] and b[2] != b[3]}
+    assert len(one_way) == 4
+    assert {b for b in one_way if b[0] != b[2] and b[1] != b[3]} == {good, dual}
+    n = 4**8
+    p = (1, 2, 3)
+    pivots = [p, (2, 1, 3), (3, 1, 2)]
+    base, dihedral = [r for r, _ in list(examples())[:2]]
+    for k, l in product((0, 1), repeat=2):
+        for signs in product((0, 1), repeat=4):
+            reg = Register("square", lambda g, h: mul8(g, h, k, l),
+                           (0, 0), (0, 1), [(i, v) for i, v in enumerate(signs)])
+            answers = {joint(reg, role, n) for role in pivots}
+            assert answers == ({good} if k and l else {good, dual})
+            assert {joint(reg, role, n, swap=False) for role in pivots} == {dual}
+    assert {joint(dihedral, role, n) for role in pivots[:2]} == {dual}
+    extra = next(r for r, size in examples() if size == 28)
+    assert {joint(extra, role, n) for role in pivots} == {good}
+    assert joint(extra, (1, 2, 4), n) not in one_way
+    detached = Register("detached", lambda a, b: (mul8(a[0], b[0]), a[1] ^ b[1]),
+                        ((0, 0), 0), ((0, 0), 1), [((i, 0), 0) for i in axes])
+    assert joint(detached, p, n) not in one_way
+    # The three reversed orders alone force an active old input at pivot 3.
+    for reg, _ in examples():
+        for i, j, k in permutations(range(1, reg.n), 3):
+            tests = [(i, j, k), (j, i, k), (k, i, j)]
+            if all(placement(reg, (x, z, y)) for x, y, z in tests):
+                assert placement(reg, tests[2])
+                assert abs(reg.unit(reg.names[k], reg.names[k])) == 1
+    # A single nonzero address can be read directly with a=0. A second entry
+    # of the same anchored matrix already fails on the flat standard frame.
+    child = F(1, 4*n)
+    bypass = joint(base, p, n, a=0, data=(0, child, child))
+    assert bypass in one_way - {good, dual}
+    assert joint(base, p, n, a=0) not in one_way
+    assert joint(base, p, n, b=0) not in one_way
+    # For each allowed one-way reading, cancel the common child in (29).
+    # Test coefficients without any bound on the numerical field itself.
+    for signs in product((1, -1), repeat=3):
+        compatible = set()
+        for pattern in one_way:
+            tp, tm = (1-2*pattern[i] for i in (0, 2))
+            if all(8+4*sign*(tp-tm) == 0 for sign in signs):
+                compatible.add(pattern)
+        assert compatible == ({good} if signs == (-1,)*3 else
+                              {dual} if signs == (1,)*3 else set())
+    print("one-way: 4/16 tables, 2 after common-child cancellation;"
+          " 64 signed presentations, 3 pivots; a=0 fails at anchor")
+    print("D8 survives two pivots; P=28 survives a fixed fourth place")
+    # On the flat word the gap for a wrong integer ratio is at least h/4.
+    assert n > 4*5148
+    pairs = [(a, 4*a) for a in range(1, 3433) if a + 4*a <= 3432]
+    assert pairs[0] == (1, 4) and pairs[-1] == (686, 2744)
+    assert all(joint(base, p, n, a, b) == good for a, b in pairs)
+    assert all(joint(base, p, n, a, b) not in (good, dual)
+               for a, b in [(1, 1), (1, 3), (1, 5), (686, 2746)])
+    assert joint(base, p, n, engine=True) == good
+    # A finite valid pulse even for arbitrarily large old and new data.
+    assert joint(base, p, n, data=(10**30,)*3, engine=True) == (1,)*4
+    # At the capacity itself the unrefused pair must still be readable.
+    edge = F(5148, n**2)
+    half = F(1, 2*n**6)
+    assert joint(base, p, n, data=(edge, 0, 0), engine=True) == good
+    assert joint(base, p, n, data=(edge+half, 0, 0), engine=True) == (1,)*4
+    assert joint(base, p, n, data=(-edge-half, 0, 0)) == good
+    print("flat at n =", n, ": sharp counts", pairs[0], pairs[-1],
+          "out of 3432; capacity and both half ties checked")
+    joint_controls(base, p, good)
+
+
+def joint_controls(base, p, good):
+    j = 12  # c(j) = time
+    n, h = 4**j, F(1, 4**j)
+    # Read the lower off-diagonal entry from the two actual one-step matrices.
+    def shear(u):
+        e = sp.eye(4)
+        e[0, 0], e[1, 0] = sp.Rational(5, 4), sp.Rational(1, 8) + 5*u
+        return e
+
+    def entry(u, v):
+        m = shear(u).inv()*shear(v)
+        assert m - I == 5*(v-u)*I[:, 1]*I[:, 0].T
+        return F(m[1, 0])
+
+    def address(fn, k):
+        return (entry(fn(n, k), fn(n, k+1)),
+                entry(fn(4*n, 4*k), fn(4*n, 4*k+1)),
+                entry(fn(4*n, 4*k+4), fn(4*n, 4*k+5)))
+
+    # Physical large-angle data from Section 2. No rejection at the input.
+    hidden = next(F(v) for v in E*ROT[0]*E-I if v)
+    assert joint(base, p, n, data=(hidden,)*3, engine=True) == (1,)*4
+    # A change of frames leaves M exactly fixed; raw Cayley digits do move.
+    K = next(v for v in cayley(C.inv()) if v)
+    assert all((C**k).inv()*C.inv()*C**(k+1) == I for k in range(3))
+    assert joint(base, p, n, data=(K,)*3) == (1,)*4
+    # Both sides of the cap are clipped before marking. A child read at its
+    # parent's endpoint cannot stay clipped after a successful comparison.
+    for level in (8, 12, 16):
+        m = 4**level
+        cap = F(1, 16*isqrt(m))
+        assert cap/4 + F(5148, 4*m**2) + F(5, 8*m**6) < cap/2
+    kink = address(lambda m, k: F(abs(k), 1024*m), -1)
+    assert kink[0] - 4*kink[2] == -10*h/1024
+    assert joint(base, p, n, data=kink, engine=True) == (0, 1, 1, 1)
+    assert joint(base, p, n, data=kink[:2]+kink[1:2]) == good
+    rough = address(lambda m, k: F(profile(j + (m != n), k), 1024*m), 0)
+    assert joint(base, p, n, data=rough) not in (good, (1, 0, 0, 1))
+    # Saturate the exponent of the weaker physical-unit comparison.
+    def ripple(m, k):
+        return F((0, 1, 3, -4)[k % 4], m*isqrt(m))
+
+    for k in range(4):
+        sample = address(ripple, k)
+        assert joint(base, p, n, data=sample, copy=False) == good
+    n = 4**16
+    sample = address(ripple, 2)
+    assert joint(base, p, n, data=sample, copy=False) == good
+    assert joint(base, p, n, data=sample, copy=True) != good
+    # C^{1,1} fails C^2 at zero. The original engine sees both sides of all 74.
+    def bend(m, k):
+        return F(max(k, 0)**2, 1024*m**2)
+
+    n = 4**8
+    for k in (-2, -1, 0, 1, 2, n//2):
+        assert joint(base, p, n, data=address(bend, k)) == good
+
+        def read(x):
+            v = identity(n**6)
+            u = bend(n, k+x[0]//2)
+            assert (u*n**6).denominator == 1
+            v[0], v[4], v[65] = 5*n**6//4, n**6//8+5*int(n**6*u), 3*n**6//2
+            return tuple(v)
+
+        rows, _, _, missed = issued(n, markers, read)
+        assert missed == [[], []] and all(pair[0] == pair[1] == 0 for pair in rows)
+    print("saturation accepts large inputs; hidden rotation fails at output;"
+          " pure gauge has M=I but fails on raw K")
+    print("same-end kink passes, routed kink and rough word fail;"
+          " digit copy detects ripple, C1,1 bend passes (148 sides at 6 centres)")
+
+
 def replay():
     regular_identity()
     calibration()
@@ -559,6 +775,7 @@ def replay():
     transfer_checks()
     independent_addresses()
     exact_storage()
+    two_holders()
 
 
 if __name__ == "__main__":
