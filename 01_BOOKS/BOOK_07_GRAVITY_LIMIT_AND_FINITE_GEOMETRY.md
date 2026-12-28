@@ -2377,6 +2377,24 @@ $$
 
 For a $C^4$ lift with uniform error $O(h)$ take centred differences at spacing $r$ to compute $\Gamma,\partial\Gamma$. For $h=o(r^3)$ their errors are $O(r^2+h/r)$ and $O(r^2+h/r^2)$. Hence the endpoint error is $O(r^4+rh)$. Using [the segment formula](#comparing-one-issued-record-with-its-price) gives error $O(r^5+hr^2)$ in the squared time. Thus $r=h^{1/4}$ suffices. The [replay](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md#пять-или-семь-геодезических) uses the issued integers and compares each sign before any averaging of the price. Times predicted this way test the computation. A physical comparison needs independently observed times.
 
+## 07.57 A worked test of the gravity claim
+
+The [study of the missing equation](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#1-d0-и-недостающее-уравнение) poses a concrete question. Suppose a history passes every comparison of mixed fluxes, every local scale test and the relative scalar equation. Is that enough to derive gravity with the two specified scalar fields? **No.** There is a smooth expanding history with exactly those properties. At unit time its energy error is $15/16$. Its two scalar errors are both $-5/8$.
+
+There is a precise repair on smooth connected regions, once the independent link and internal equations hold. The [calculation in Book 07](#0753-which-equation-is-missing) leaves one constant. One absolute energy comparison fixes it. This example shows why the allowed operations have to be specified before concluding that a solution passes.
+
+| Step | What would decide the issue? |
+|---|---|
+| [Identify the operation](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#1-как-проверить-вывод-ото-из-d0) | [Which holder can distinguish the histories before the deadline?](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0125-who-can-distinguish-two-histories-in-time) A final answer can arrive too late. |
+| Compare full prices | [Change the scales on the issued data](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03273-use-the-issued-centre-unchanged) and keep both sides of every independent field variation. |
+| Identify the events | [Exclude packet order and uncontrolled registration density](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points) before interpreting a graph as a spacetime sample. |
+| Check the result | With the issued record use [the two legs before a return](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return). With physical volume use [order](#0754-what-one-causal-interval-can-measure) or [clock moments](#two-clock-readings-per-event). With calibrated [geodesics](#0756-five-geodesics-for-energy-seven-for-curvature) the volume is unnecessary. |
+| Try to refute it | [Change the relative payment](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0425-distinguishing-a-matter-weight-from-a-volume-term), [bend a scalar trajectory](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#controls-with-identical-stress-or-zero-trace) and [test a null source](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0910-a-scalar-wave-and-a-change-in-the-metric-source). |
+
+[Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0530-four-ways-to-reject-a-gravity-interpretation) gives the controls. In the [accepted family](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) the receiver must give the old answer on the first return. The full price tests both signs of all 74 variations, including the temporal one that rules out this expanding solution. A different apparatus would need its own derivation.
+
+**What if the first return is inaccessible?** [Compare the two commands at the end](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#can-the-first-return-be-left-unread). A reader can tell which preparation was sent. A reader can also tell whether the commands differed on any given signed word. On wrong fields these two tests can succeed in separate trials. [The exact loss in Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-still-be-asked-after-an-exact-answer) tests whether the second question is still answerable once the first has been answered. Specifying the records that must survive a reading is part of the physics.
+
 ## Sources for the historical notation
 
 The following labels locate earlier derivations and proposals. The hypotheses in the text control their use.

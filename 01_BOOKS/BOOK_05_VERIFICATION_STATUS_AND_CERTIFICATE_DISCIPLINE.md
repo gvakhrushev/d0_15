@@ -485,6 +485,21 @@ A finite accuracy claim needs an error bound. In [the two payment tests](BOOK_03
 
 For [each proposed repair](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#14-что-исправить-в-первую-очередь), state [the earliest measurement](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#20-следующая-проверка-в-репозитории) that distinguishes the two cases. Include failures and the full price of any additional reader. Record the raw orientation and normalization before comparing numerical values. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure) can now reserve the rest direction for a check when a separate triple statistic supplies the trace. Correlated errors between these measurements still need a joint bound.
 
+## 05.31 Working benchmark status ledger (relocated from Book 00 §00.10)
+
+The table below preserves the eight proposed physical benchmark readouts formerly placed in Book 00 §00.10, separated from the universal entry contract and tagged with their current verification status. The input column describes the proposed protocol only; it does not certify independence, observational agreement, or full pipeline replay.
+
+| Object | D0 status | Readout/observable-transfer role | External comparison role | Used as input? | Current audit status |
+|---|---|---:|---|---|---|
+| electron full cycle | section dictionary | `Λ_act=38 m_e c^2` | SI unit section | yes, section only | `CALIBRATION` (external unit convention map) |
+| neutron lifetime | proposed single-section transfer | `877.8706191589381 s` | bottle/beam lifetime | no | `OPEN BRIDGE` / working hypothesis |
+| `M_Z` | bare EW radial readout | `91180.882562 MeV` | pole/RG dressing | no | `OPEN BRIDGE` / working hypothesis |
+| `M_W` | bare EW ratio readout | `80359.420522 MeV` | pole/RG dressing | no | `OPEN BRIDGE` / working hypothesis |
+| `m_μ/m_e` | lepton generation readout | `206.769987111730` | PDG mass comparison | no | `OPEN BRIDGE` / working hypothesis |
+| scalar amplitude | survey comparison protocol | `2.0553825512209827×10^-9` | CLASS/CAMB likelihood | no | `OPEN BRIDGE` / working hypothesis |
+| Newton coupling | Planck-shadow bridge | `G_N^{D0}` | CODATA stress test | no | `FALSIFIED-BRIDGE` (`-28.46σ` offset in Book 07 §07.7) |
+| Born probabilities | calibrated quadratic response | finite trace ratio | QM/QFT comparison | no | `CORE-FORMALIZED` (finite frame) / `OPEN` (physical detector) |
+
 ## Historical sources
 
 The references below locate the earlier proposals. The qualifications in the text specify which implications can be used.

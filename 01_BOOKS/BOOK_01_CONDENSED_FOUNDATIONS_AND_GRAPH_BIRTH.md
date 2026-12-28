@@ -68,20 +68,21 @@ The five structural results of this book — the distinguishability tuple $\Sigm
 
 ## 01.1 Standard-language reading of the foundation
 
-The foundational object is a profinite support represented as a condensed set on profinite test objects:
+The foundational object is a projective system of finite record spaces and its inverse limit (profinite support):
 
 ```math
-S_{D0}=\varprojlim_N S_N,\qquad
-\underline S_{D0}(T)=\operatorname{Hom}_{\mathrm{cont}}(T,S_{D0}).
+S_{D0}=\varprojlim_N S_N,\qquad \pi_{N+1,N}:S_{N+1}\twoheadrightarrow S_N.
 ```
 
-A physical observable is not an arbitrary morphism out of this object. It is an element of an admissible subfunctor:
+An admissible observable is not an arbitrary map out of this limit. It is a finite-stage readout family
 
 ```math
-\operatorname{Obs}^{D0}(S_{D0})\subset \operatorname{Obs}(S_{D0}),
+\operatorname{Obs}^{D0}(S_{D0})\subset \operatorname{Obs}(S_{D0})
 ```
 
-with finite-stage factorization, projection compatibility, a positive response operator, and a halt quotient. Thus D0 words `registration`, `readout`, `four terminal roles A,B,C,D`, and `eight oriented terminal-role states Ω8` are local names for finite instruments and quotient data on this profinite/condensed support.
+satisfying four concrete obligations: finite-stage factorization through some $S_N$, projection compatibility along $\pi_{N+1,N}$, a positive response operator $R_N = D_N^\dagger D_N$, and a finite halt quotient. Thus D0 words `registration`, `readout`, `four terminal roles A,B,C,D`, and `eight oriented terminal-role states Ω8` are local names for finite instruments and quotient data on this projective system.
+
+*Categorical packaging note:* All finite theorems in Books 01–07 depend only on the projective system $(S_N, \pi_{N+1,N})$ and its finite-stage operators. Repackaging $S_{D0}$ as a light condensed set (`LightCondensed` / `Mathlib.Condensed.Light`) is an optional categorical layer for studying sequential limits and topological modules, not a prerequisite for the finite verification theorems.
 
 ### 01.1.0 Σ as the realizability gate, not invented physics
 
@@ -350,40 +351,24 @@ The proof uses all finite projections [^b01-21]. Finitely many replay examples c
 
 ### 01.4.1 The D0 condensed site and admissible subfunctor
 
-The previous paragraph gives the support.  The present paragraph fixes the category-level meaning.  Let `\mathsf{ProfFin}` denote the test category of finite sets and profinite limits with continuous maps, equipped with the usual finite-cover topology.  D0 uses the condensed representative
-
-$$
-\underline S_{D0}:\mathsf{ProfFin}^{op}\to\mathsf{Set},
-\qquad
-T\mapsto\operatorname{Hom}_{\mathrm{cont}}(T,S_{D0}).
-$$
-
-At finite stage `N`, every admissible section must factor through a clopen quotient:
+The previous paragraph gives the projective support $S_{D0}=\varprojlim_N S_N$. At finite stage `N`, every admissible readout parameterized by a finite or sequential profinite test space $T$ must factor locally through a finite clopen quotient:
 
 $$
 T\times S_{D0}\longrightarrow T\times S_N\longrightarrow V_N,
 $$
 
-where `V_N` is a finite readout object or a finite-dimensional vector space assigned to the detector stage.  The full ambient condensed mapping object is too large because it contains maps with no finite halt, no positive response, and no stable terminal quotient.
+where `V_N` is a finite readout object or a finite-dimensional vector space assigned to the detector stage. Arbitrary continuous maps out of $S_{D0}$ are too broad because they include maps with no finite halt, no positive response, and no stable terminal quotient.
 
-D0 therefore uses the subfunctor
+The admissible observable family $\mathrm{Obs}^{D0}(S_{D0})\subset \mathrm{Obs}(S_{D0})$ is therefore restricted to readouts satisfying six concrete finite-stage obligations:
 
-$$
-\underline{\mathrm{Obs}}^{D0}(S_{D0}^{\varphi})(T)
-\subset
-\underline{\mathrm{Obs}}(S_{D0})(T)
-$$
-
-whose sections are exactly those satisfying the following descent obligations:
-
-1. **finite quotient:** locally on `T`, the section factors through some `S_N`;
+1. **finite quotient:** locally on `T`, the readout factors through some finite stage `S_N`;
 2. **operator lift:** the finite factor carries a channel `\mathcal D_N` on `\mathcal H_N=\mathbb C^{S_N}`;
 3. **positive response:** `R_N=\mathcal D_N^\dagger\mathcal D_N`;
 4. **projection compatibility:** refinement from `N+1` to `N` preserves the readout after applying the projection `S_{N+1}\to S_N`;
 5. **halt quotient:** the comparison has a terminal finite quotient, rather than an infinite request for metadata;
 6. **single section:** dimensionful external representatives factor through the declared D0 section, not through a hidden second scale.
 
-When applying this definition, check that changes of the test object preserve the conditions. An arbitrary continuous map need not be an admitted measurement.
+*Formalization note:* When these readouts are packaged categorically as a sheaf on sequential profinite test objects (`LightProfinite` / `LightCondSet` in `Mathlib.Condensed.Light`), conditions 1–6 define an admissible subfunctor of $\underline{S}_{D0}(T)=\operatorname{Hom}_{\mathrm{cont}}(T,S_{D0})$. This categorical packaging is optional for the finite theorems in Books 01–07; when applying it, verify that pullbacks along morphisms of test objects preserve conditions 1–6.
 
 ## 01.4a Condensed φ-quasicrystalline support
 
@@ -1076,25 +1061,7 @@ The resulting ranks are $1,3,4$. On the original eight states the [left action a
 
 A bijective label fixed by a nontrivial sign change would identify two different points. Fixing all signs removes that particular obstruction. The table itself has exponent four and supplies no translation of order eight. See [Book 05 §05.8.V](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#058v-within-zone-labels) for a test on the response.
 
-The following consistency check encodes the proposed capacities.
-
-$$
-J_{scene}=(\Omega-8)^2+(n_1-\Omega-1)^2+(n_2-n_1-2)^2+(n_3-n_2-2)^2+J_{coup}.
-$$
-
-with admissible order constraint
-
-$$
-0<\Omega<n_1<n_2<n_3,
-$$
-
-If `J_coup` is nonnegative and vanishes at the proposed tuple, the sum of squares has the unique zero
-
-$$
-(\Omega,n_1,n_2,n_3)=(8,9,11,13).
-$$
-
-Each square specifies the required value or difference. The minimum checks consistency of the inputs 8, 1, 2, 2. See §01.7 for the signed roles and §§01.20–22 for the proposed capacity rule. `D0-SCENE-002` is a historical label.
+> **DEPRECATED (`D0-SCENE-002` / `J_scene`):** The former sum-of-squares consistency polynomial `J_scene` is removed from active derivation because it merely restates the target tuple `(8, 9, 11, 13)` as squared residuals. For the active structural derivation and rigidity bounds of the tripartite carrier `K(9,11,13)`, see §01.8.1, §01.8.2, §01.20, §01.22a, and [Book 02 §02.34a](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md).
 
 The incidence rule excludes every within-zone edge and includes every cross-zone edge (`D0-CARRIER-FULL-FORCING-001`). Forbidding loops at individual vertices would still allow edges between neighbours in one zone. On [three pairs](../04_CERTIFICATES/vp_carrier_full_forcing.py) the swap symmetries admit 64 loopless graphs, eight with all cross-edges and one with no internal edges among those eight. With the full rule,
 
@@ -1563,7 +1530,7 @@ Particles are stable re-detection classes over finite detector records. They are
 | `D0-FOUND-001` | Uniqueness of the positive quadratic root |
 | `D0-FOUND-002` | Historical label for a record split |
 | `D0-SCENE-001` | Counts on the specified complete tripartite graph |
-| `D0-SCENE-002` | Historical label for the consistency polynomial `J_scene` |
+| `D0-SCENE-002` | `DEPRECATED` — historical consistency polynomial `J_scene` removed from active derivation (§01.8) |
 | `D0-METRO-001` | Historical label for the line/tick convention |
 | `D0-METRO-002` | Calibration check in `vp_calibration_dag_and_lambda_section_rigidity_20260522.py` |
 
@@ -1710,19 +1677,13 @@ $$
 
 where the equivalence uses finite halt, address stability and preservation of roles. For the remainder of this section abbreviate these objects to `S_D0` and `S_N`.
 
-The associated representable test functor is
-
-$$
-\underline S_{D0}(T)=\operatorname{Hom}_{cont}(T,S_{D0})
-$$
-
-for profinite test objects `T`.  The physically admissible observables are not all maps out of this functor.  They form a subfunctor
+The physically admissible observables are not arbitrary continuous maps on the projective limit `S_D0`. They form the restricted family
 
 $$
 \operatorname{Obs}^{D0}\subset \operatorname{Obs}
 $$
 
-whose sections satisfy the following finite obligations:
+(optionally packaged as a subfunctor of the light condensed representable $\underline{S}_{D0}(T)=\operatorname{Hom}_{\mathrm{cont}}(T,S_{D0})$ on `LightProfinite` test objects) whose members satisfy the following finite obligations:
 
 1. finite-stage factorization through some `S_N` before comparison;
 2. lift to a finite operator family `D_N` compatible with projections;
@@ -2166,7 +2127,7 @@ A=\begin{pmatrix}
 \end{pmatrix},
 $$
 
-The off-diagonal blocks consist entirely of ones. See §01.8 for the separate role of `J_scene` and the historical label `D0-SCENE-002`.
+The off-diagonal blocks consist entirely of ones. (The former consistency polynomial `J_scene` / `D0-SCENE-002` is `DEPRECATED` in §01.8 and plays no role in this derivation.)
 
 ### Carrier invariants and honest spectrum
 
@@ -2375,10 +2336,10 @@ of finite type requires strong shift equivalence of the
 presenting matrices. Ordinary shift equivalence is insufficient in
 general ([Kim and Roush](https://arxiv.org/abs/math/9907095)).
 
-`D0-ADLER-WEISS-PARTITION-OWNER-001` uses `ASSUMP-ADLER-WEISS`.
-[The Lean declaration](../03_FORMALIZATION/D0/Bridge/AdlerWeissBridge.lean) combines the
-two propositions supplied by the caller. It constructs no partition or conjugacy.
-Any use of this rate in Book 09 needs a measured clock and a readout.
+**Status: `PROOF-TARGET`.** `D0-ADLER-WEISS-PARTITION-OWNER-001` uses `ASSUMP-ADLER-WEISS`.
+[The Lean declaration](../03_FORMALIZATION/D0/Bridge/AdlerWeissBridge.lean) is a conditional interface stub that combines the
+two propositions supplied by the caller; it constructs no Markov partition or symbolic conjugacy.
+Any use of this rate in Book 09 needs both an actual partition construction and a measured clock with a readout.
 ## 01.22 Candidate return windows from terminal capacity
 
 Reconstruct the proposed windows using only the stated capacities. Check the independent origin of the grouping rule before comparing with a physical frequency.
