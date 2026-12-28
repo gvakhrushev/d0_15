@@ -35,6 +35,7 @@ PINS = {
     "B46": B,
 }
 LOCAL = {
+    "scalar_sum": "loop/check_scalar_sum.py",
     "one_origin": "loop/check_one_origin.py",
     "total_drift": "loop/check_total_drift.py",
     "three_totals": "loop/check_three_totals.py",
@@ -334,6 +335,7 @@ def main():
                       "total_drift": "total_drift_expected.txt",
                       "three_totals": "three_totals_expected.txt",
                       "calibrated": "calibrated_expected.txt",
+                      "scalar_sum": "scalar_sum_expected.txt",
                       "scale": "scale_expected.txt",
                       "corners": "corners_expected.txt",
                       "ricci": "ricci_expected.txt",
