@@ -80,15 +80,16 @@ To preserve full referee-level transparency, we separate what is proved from wha
 ## Reproducibility Commands
 
 ```bash
-# 1. Compile all 9 D0.GRClosure + 3 Track 11 LightCondensed Lean 4 modules (0 errors, 0 warnings, 0 sorry)
+# 1. Compile all 10 D0.GRClosure + 5 Track 11 LightCondensed Lean 4 modules (0 errors, 0 warnings, 0 sorry)
 cd 03_FORMALIZATION
 lake build D0.GRClosure.CoreFamily D0.GRClosure.M1InvolutiveReturn \
   D0.GRClosure.Q8EYMBianchi D0.GRClosure.Cech0GlobalContinuation \
   D0.GRClosure.NonlinearMeshLift D0.GRClosure.RAW216StencilThreshold \
   D0.GRClosure.GlobalSynthesis D0.GRClosure.RealizationPrototype \
-  D0.GRClosure.R5CliffordFockDichotomy \
+  D0.GRClosure.Curved4DRealization D0.GRClosure.R5CliffordFockDichotomy \
   D0.Condensed.LightVerificationSheaf D0.Condensed.ColumnFiniteSolidTower \
-  D0.Condensed.LightSolidLiquidBridge
+  D0.Condensed.LightSolidLiquidBridge D0.Condensed.MittagLefflerCovariance \
+  D0.Condensed.GoldenMarkovPartition
 
 # 2. Run all core Python certificates under strict warnings
 cd ..
@@ -96,6 +97,7 @@ python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py
 python3 -B -W error 04_CERTIFICATES/vp_assumptions_stratification_audit.py
 python3 -B -W error 04_CERTIFICATES/vp_track10_r5_selection_boundary.py
 python3 -B -W error 04_CERTIFICATES/vp_track11_light_condensed_audit.py
+python3 -B -W error 04_CERTIFICATES/vp_track12_curved_4d_realization.py
 
 # 3. Verify repository integrity, status board, and GRFinish Lean audit
 python3 -B tools/check_status_board.py
@@ -104,11 +106,16 @@ python3 -B tools/validate_repo.py
 
 ---
 
-## 7. Universal Verification Facade, Corpus Hygiene & Track 11 (`LightCondensed`)
+## 7. Universal Verification Facade, Corpus Hygiene, Track 11 (`LightCondensed`) & Track 12 (`Curved4DRealization`)
 
 1. **Universal logic entry (`BOOK_00 §00.0`):** Independent repeatable verification by at least two independent verifiers without a hidden external oracle (two-detector coincidence as in LIGO; independent proof checking as in Perelman's proof) is stated cleanly before any D0-specific notation.
 2. **Priority-1 hygiene (`02_REGISTRY/INTERNAL_CATALOG_AUDIT.md`, `02_REGISTRY/LEGACY_CROSSWALK.md`, `90_ARCHIVE/millennium_legacy/`):** Target-fit selector modules (`Book04ConcreteSelectors`, `Book04FullSupportSelectors`, `Book04CoefficientOrigin`, `CKMBasisOrigin`) and interface stubs (`MacroEinsteinInterface`, `FiniteSpin2Dynamics`, `CriticalCollapseDSS`) are explicitly excluded from `Proof Spine` / `Theorem Owners`; `S_fb` is separated from quadratic constraint penalties; `SICalibrationClosure` is named `External Unit Convention Map`; 5 millennium sections are archived; and 310 legacy footnotes are centralized in `LEGACY_CROSSWALK.md`.
-3. **Track 11 — Non-decorative `LightCondensed`, `ColFinMat ZPhi`, and `p`-Liquid Bridge (`03_FORMALIZATION/D0/Condensed/`):**
+3. **Track 11 — Non-decorative `LightCondensed`, `ColFinMat ZPhi`, `p`-Liquid, Mittag–Leffler `lim¹ = 0`, and Golden Markov Coding (`03_FORMALIZATION/D0/Condensed/`):**
    - `LightVerificationSheaf.lean`: genuine `LightProfinite` / `LightCondSet` sheaves (`Mathlib.Condensed.Light`), continuous finite-stage observables with arbitrary $k$-step refinement invariance (`refineBy_eval`), and `EffectiveEpi` two-verifier equalizer descent (`lightProfinite_effectiveEpi_two_verifier_descent`).
    - `ColumnFiniteSolidTower.lean`: verified `CommRing ZPhi`, multiplicative norm, constructive `Ring (ColFinMat R)` for column-finite solid operators, $T_\varphi^2 = T_\varphi + I$, explicit two-sided inverse $T_\varphi^{-1}$, inductive Lucas trace $\operatorname{Tr}(T_\varphi^n) = L_n$, and explicit `SolidVsLiquidBoundary`.
-   - `LightSolidLiquidBridge.lean`: abelian category `LightCondMod.{0} ZPhi` with Clausen–Scholze internal projectivity of $\mathbb{Z}[\varphi][\mathbb{N} \cup \{\infty\}]$ (`d0FreeZPhi_natUnionInfty_internallyProjective`), constructive `Module (ColFinMat R) (ℕ →₀ R)` action and central scalar embedding `scalarMat_comm`, plus concrete archimedean `PLiquidSeq p` ($\ell^p$-bounded sequences over $\mathbb{R}$, $0 < p \le 1$) proving `const_one_not_pLiquid`, geometric convergence `geom`, and golden-ratio decay `goldenDecay_recurrence` as the exact solid-vs-liquid separation boundary for continuum GR limits.
+   - `LightSolidLiquidBridge.lean`: abelian category `LightCondMod.{0} ZPhi` with Clausen–Scholze internal projectivity of $\mathbb{Z}[\varphi][\mathbb{N} \cup \{\infty\}]$ (`d0FreeZPhi_natUnionInfty_internallyProjective`), constructive `Module (ColFinMat R) (ℕ →₀ R)` action and central scalar embedding `scalarMat_comm`, plus concrete archimedean `PLiquidSeq p` ($\ell^p$-bounded sequences over $\mathbb{R}$, $0 < p \le 1$) proving `const_one_not_pLiquid`, geometric convergence `geom`, and golden-ratio decay `goldenDecay_recurrence`.
+   - `MittagLefflerCovariance.lean`: constructive Mittag–Leffler vanishing `lim¹ = 0` (`mittagLeffler_lim1_vanishes`, `covTruncTower_lim1_vanishes`), arbitrary finite-stage section lifting (`projectiveTower_lift_from_stage`), and global `PLiquidSeq p` gluing (`pLiquid_of_compatible_bounded_tower`), directly targeting `ASSUMP-SMOOTH-COVARIANCE`.
+   - `GoldenMarkovPartition.lean`: exact orthogonal hyperbolic eigenbasis of $T_\varphi$ ($v_+ = (1, \varphi)$, $v_- = (1, -\varphi^{-1})$), golden SFT $\Sigma_\varphi$ with exact word count $F_{n+2}$ (`goldenWordCount_eq_fib`), and `PLiquidSeq 1` symbolic coding with exact finite-stage shift semi-conjugacy (`codePartial_shift`).
+4. **Track 12 — Multi-Dimensional Curved 4D `GRFinish` Realization & R5 Shell Audit (`03_FORMALIZATION/D0/GRClosure/`):**
+   - `Curved4DRealization.lean`: upgrades `RealizationPrototype` to 42-component coupled EYM fields (`CurvedField42`), genuine limit convergence `tends`, non-trivial sheared `project`/`lift` on `(Fin 42 → ℝ) × ℝ` with exact right-inverse and uniform Brinkmann norm bound `‖lift‖ ≤ √2`, discrete inf-sup stability (`small_of_uniform_lift_bound`), and unconditional `curved4D_realization`.
+   - `R5CliffordFockDichotomy.lean`: adds `r5_hodge_car_shell_factorization` (`96 / 16 = 6` and `(96 / 5) * 2^7 = (6 / 5) * 2^11 = 12288 / 5`), pinpointing the exact open factors (`5 = Δ(ℤ[φ])` and `2^7`).

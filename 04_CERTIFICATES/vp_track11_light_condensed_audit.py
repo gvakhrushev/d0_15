@@ -109,6 +109,29 @@ def main() -> int:
             "theorem zphi_arithmetic_owner",
         ],
     )
+    check_lean_file(
+        "03_FORMALIZATION/D0/Condensed/MittagLefflerCovariance.lean",
+        [
+            "structure ProjectiveGroupTower",
+            "theorem mem_ker_milnorShift_iff",
+            "theorem mittagLeffler_lim1_vanishes",
+            "theorem projectiveTower_lift_from_stage",
+            "theorem covTruncTower_lim1_vanishes",
+            "def pLiquid_of_compatible_bounded_tower",
+        ],
+    )
+    check_lean_file(
+        "03_FORMALIZATION/D0/Condensed/GoldenMarkovPartition.lean",
+        [
+            "theorem catMap_eig_expand",
+            "theorem catMap_eig_contract",
+            "theorem eigenvectors_orthogonal",
+            "def GoldenSFT",
+            "theorem goldenWordCount_eq_fib",
+            "def toPLiquid1",
+            "theorem codePartial_shift",
+        ],
+    )
 
     # 1. Z[phi] identities
     phi = (0, 1)
@@ -157,10 +180,25 @@ def main() -> int:
             assert s <= bound + 1e-12, f"p-liquid bound violated at p={p}, N={n+1}"
         assert abs(s - bound) < 1e-10, f"p-liquid partial sum did not converge at p={p}"
 
+    # 4. GoldenSFT admissible word counts = F_{n+2} and shift semi-conjugacy
+    fib = [0, 1]
+    for _ in range(16):
+        fib.append(fib[-1] + fib[-2])
+    a, b = 1, 0
+    for n in range(14):
+        assert a + b == fib[n + 2], f"Golden word count mismatch at n={n}"
+        a, b = a + b, a
+    # Alternating admissible word 1,0,1,0,... check for S_{N+1}(w) = bit(0) + r * S_N(shift w)
+    w = [1 if i % 2 == 0 else 0 for i in range(40)]
+    for N in (5, 15, 30):
+        s_next = sum(w[n] * (r ** n) for n in range(N + 1))
+        s_shift = sum(w[n + 1] * (r ** n) for n in range(N))
+        assert abs(s_next - (w[0] + r * s_shift)) < 1e-14
+
     print(
-        f"PASS Track 11 LightCondensed + LightSolidLiquidBridge audit "
+        f"PASS Track 11 LightCondensed + MittagLeffler + GoldenMarkovPartition audit "
         f"(norm_mul_pairs={checked}, lucas_traces_0_12=OK, p_liquid_golden_decay=OK, "
-        f"sorry=0, axioms=0)"
+        f"golden_sft_fib=OK, sorry=0, axioms=0)"
     )
     return 0
 

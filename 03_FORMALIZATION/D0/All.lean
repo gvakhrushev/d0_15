@@ -95,8 +95,10 @@ import D0.Combinatorics.TripartiteSignatureGeneral
 import D0.Complexity.HeatTraceLyapunov
 import D0.Condensed.ColumnFiniteSolidTower
 import D0.Condensed.CondensedPhiVacuum
+import D0.Condensed.GoldenMarkovPartition
 import D0.Condensed.LightSolidLiquidBridge
 import D0.Condensed.LightVerificationSheaf
+import D0.Condensed.MittagLefflerCovariance
 import D0.Condensed.SolidPhi
 import D0.CondensedAnchor.DetectorSupportGoldenWeight
 import D0.Continuum.HeatA2LimitInterchange
@@ -272,6 +274,7 @@ import D0.Foundation.ZoneConnectivity
 import D0.Frozen.ConservedStressProjection
 import D0.GRClosure.Cech0GlobalContinuation
 import D0.GRClosure.CoreFamily
+import D0.GRClosure.Curved4DRealization
 import D0.GRClosure.GlobalSynthesis
 import D0.GRClosure.M1InvolutiveReturn
 import D0.GRClosure.NonlinearMeshLift

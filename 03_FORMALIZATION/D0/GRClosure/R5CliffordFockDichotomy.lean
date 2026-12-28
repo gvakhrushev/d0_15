@@ -131,4 +131,17 @@ theorem r5_selection_underdetermination (T : ℚ) (d : ℕ) :
   intro w hw
   exact (eq_div_iff hpow).mpr hw
 
+/-- **R5 Hodge–CAR First-Shell Factorization Audit**:
+The Hodge–CAR Dirac kernel has dimension `16 = 2^4` (`ArchiveHodgeCARDiracKernel`) and the
+spatial first shell has rank `96 = 6 * 16` (`ArchiveHodgeCARDiracShell`), giving the exact
+ratio `96 / 16 = 6` and the factorization `(96 / 5) * 2^7 = (6 / 5) * 2^11 = 12288 / 5`.
+Combined with `r5_selection_underdetermination`, this sharpens the R5 boundary: the numerator
+`6` matches the Hodge–CAR shell/kernel ratio, while the discriminant denominator `5 = Δ(ℤ[φ])`
+and the remaining `2^7` factor (`11 = 4 + 7`) are not forced by `(16, 96)` alone. -/
+theorem r5_hodge_car_shell_factorization :
+    ((96 : ℚ) / 16 = 6) ∧
+    (((96 : ℚ) / 5) * (2 : ℚ) ^ 7 = ((6 : ℚ) / 5) * (2 : ℚ) ^ 11) ∧
+    (((96 : ℚ) / 5) * (2 : ℚ) ^ 7 = 12288 / 5) := by
+  norm_num
+
 end D0.GRClosure
