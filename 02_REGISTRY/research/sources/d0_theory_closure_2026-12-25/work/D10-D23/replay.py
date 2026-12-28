@@ -62,6 +62,7 @@ LOCAL = {
     "paths": "path_test/check_paths.py",
     "transfer": "stationary_transfer/check.py",
     "law": "stationary_law/check.py",
+    "scale": "stationary_law/check_scale.py",
     "odd": "odd/check_odd.py",
     "twenty_four": "odd/check_twenty_four.py",
     "edge": "probes_edge/check_edge.py",
@@ -173,6 +174,7 @@ def main():
             extra = ["--issued"] if name == "issued" else []
             report = {"issued": "issued_expected.txt", "two": "two_expected.txt",
                       "independence": "independence_expected.txt",
+                      "scale": "scale_expected.txt",
                       "passive_transfer": "transfer_expected.txt",
                       "twenty_four": "twenty_four_expected.txt"}
             expected = script.with_name(report.get(name, "expected.txt"))
