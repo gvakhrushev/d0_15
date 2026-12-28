@@ -7,11 +7,11 @@
 - **B** требует полного источника с действительным усилением и контролем ошибки после подъёма. **D** требует допуска до выбора поля и учёта независимых реакций. [Контракт 3 ноября](research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md) фиксирует прежний пробел. [Итоговое решение, пп. 1, 5, 7–8 и 12](gr_assembly/reviews/one-history-gr-composition.md) принимает оба условия только для указанной семьи.
 - **constitutive** принято [по двум возвратам](gr_assembly/reviews/old-signal-and-paid-returns.md) после состояния, описанного в [§7.8](research/D0_GR_CLOSURE_CONTRACT_RU.md#78-воспроизведение). Выбор этих вопросов для любого прибора из M1 остаётся за пределами континуальной инстанциации `D0.GRFinish.realization` (ядерный возвратный критерий формализован в `D0.GRClosure.M1InvolutiveReturn`).
 - **RAW-216** открыт в континуальном контракте отдельно; точная 1D/4D-дихотомия шаблона ($r \ge 4$, $O(h^8)$, квантование $q > 6$) доказана и скомпилирована в `D0.GRClosure.RAW216StencilThreshold`. [Как оспорить каждое решение и проверить цели книги 04](REVIEW_TESTS.md).
-- Все 9 модулей ядра `D0.GRClosure.*` (6 модулей трека 9 + `GlobalSynthesis`, `RealizationPrototype`, `R5CliffordFockDichotomy`) скомпилированы `lake build` (Lean 4.30.0, 0 `sorry`); переход к `GR_closed=true` требует полной континуальной PDE-инстанциации `D0.GRFinish.realization`. Сводная публикационная статья по проверенному ядру: [D0_CORE_PAPER.md](../00_CORE_PAPER/D0_CORE_PAPER.md).
+- Все 10 модулей ядра `D0.GRClosure.*` (6 модулей трека 9 + `GlobalSynthesis`, `RealizationPrototype`, `R5CliffordFockDichotomy`, `Curved4DRealization`) и 5 модулей конденсированного слоя `D0.Condensed.*` (`LightVerificationSheaf`, `ColumnFiniteSolidTower`, `LightSolidLiquidBridge`, `MittagLefflerCovariance`, `GoldenMarkovPartition`) скомпилированы `lake build` (Lean 4.30.0, 0 `sorry`); переход к `GR_closed=true` требует полной континуальной PDE-инстанциации `D0.GRFinish.realization`. Сводная публикационная статья по проверенному ядру: [D0_CORE_PAPER.md](../00_CORE_PAPER/D0_CORE_PAPER.md).
 
-## Теоретические треки 1–10 (аналитическая программа ядра)
+## Теоретические треки 1–12 (аналитическая программа ядра)
 
-Единый запуск всех 11 сертификатов ядра и аудитов: `python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py`.
+Единый запуск всех 13 сертификатов ядра и аудитов: `python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py`.
 
 - **Транспорт и M1 (Фаза 5, трек 1)**: инвариантный транспорт `Family` (`vp_core_gr_family_transport.py`); базово-слоевое измельчение M1, точная метрика Конна в $\mathbb{Q}(\varphi)$ и динамическое $c_{\mathrm{D0}} = 1$ закрывают R3 (`vp_track1_m1_base_fiber_refinement.py`).
 - **Глобальное замыкание GR+YM и действие (треки 2–3)**: $Q_8 \to \mathfrak{su}(2)$ с бесследовостью при $D=4$, тождеством Бьянки ЭЯМ, квазиинволютивным подъёмом и Чеха-0 склейкой (`vp_track2_gr_ym_global_closure.py`); эндогенная унификация действия (`vp_track3_endogenous_action_unification.py`).
@@ -39,7 +39,8 @@
 
 G использует электронную калибровку и выбранную глубину. Планковская длина повторяет ту же информацию. Для θ₂₃ нельзя продолжать локальную ошибку через границу октантов.
 
-## Итоги рефакторинга и Track 11 (`LightCondensed`)
+## Итоги рефакторинга, Track 11 (`LightCondensed`) и Track 12 (`Curved4DRealization`)
 
-- Проведён аудит и поэтапная чистка корпуса ([INTERNAL_CATALOG_AUDIT.md](INTERNAL_CATALOG_AUDIT.md), [LEGACY_CROSSWALK.md](LEGACY_CROSSWALK.md), [90_ARCHIVE/millennium_legacy/README.md](../90_ARCHIVE/millennium_legacy/README.md)): универсальный логический фасад вынесен в `BOOK_00 §00.0`, целевые селекторные заглушки и пустые интерфейсы исключены из `Proof Spine` / `Theorem Owners`, 306 археологических сносок перенесены в единый указатель.
-- Добавлен и скомпилирован (0 ошибок, 0 предупреждений, 0 `sorry`) слой Track 11 на базе `Mathlib.Condensed.Light`: `D0.Condensed.LightVerificationSheaf` и `D0.Condensed.ColumnFiniteSolidTower` (сертификат `04_CERTIFICATES/vp_track11_light_condensed_audit.py`).
+- Проведён аудит и поэтапная чистка корпуса ([INTERNAL_CATALOG_AUDIT.md](INTERNAL_CATALOG_AUDIT.md), [LEGACY_CROSSWALK.md](LEGACY_CROSSWALK.md), [90_ARCHIVE/millennium_legacy/README.md](../90_ARCHIVE/millennium_legacy/README.md)): универсальный логический фасад вынесен в `BOOK_00 §00.0`, целевые селекторные заглушки и пустые интерфейсы исключены из `Proof Spine` / `Theorem Owners`, 310 археологических сносок перенесены в единый указатель.
+- Добавлен и скомпилирован (0 ошибок, 0 предупреждений, 0 `sorry`) слой Track 11 на базе `Mathlib.Condensed.Light`: `D0.Condensed.LightVerificationSheaf`, `D0.Condensed.ColumnFiniteSolidTower`, `D0.Condensed.LightSolidLiquidBridge`, `D0.Condensed.MittagLefflerCovariance` и `D0.Condensed.GoldenMarkovPartition` (сертификат `04_CERTIFICATES/vp_track11_light_condensed_audit.py`).
+- Добавлен и скомпилирован (0 ошибок, 0 предупреждений, 0 `sorry`) Track 12: `D0.GRClosure.Curved4DRealization` (42-компонентное искривлённое поле, сдвиговый проектор/подъём Бринкманна с $\|R'\|\le\sqrt 2$, дискретная лемма inf-sup и безусловная `curved4D_realization`; сертификат `04_CERTIFICATES/vp_track12_curved_4d_realization.py`) и факторизация первой оболочки Ходжа–CAR `r5_hodge_car_shell_factorization` в `D0.GRClosure.R5CliffordFockDichotomy`.
