@@ -1,0 +1,7 @@
+48 ordered squares, 64 independent coefficients and scalar Laurent identity OK
+Frozen 24 x 24 skew block, det = 1048576
+Mask (C), (D): ordered paths, four projected coefficients, parity factor OK
+n=256: 8 sites x 2 lifts x 148 signs pass, different raw rows at 6 sites
+n=1024: 8 sites x 2 lifts x 148 signs pass, different raw rows at 6 sites
+n=4096: 8 sites x 2 lifts x 148 signs pass, different raw rows at 6 sites
+G_uu = 3/16, kappa from P(F)/3 = 1, using weak raw logarithms = 1/2
