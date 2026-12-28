@@ -6,6 +6,8 @@
 
 ## Источник, две линейки и порядок
 
+* [Один источник и две очередности](roles/ONE_TABLE_RU.md) дают точный порог $24/343$ для числа занятых направлений. При ранних встречах допустимо также [одно совпадение с различимым обращением](roles/OCCUPIED_RU.md) или [чётность ответов без обращения](roles/CLOSED_CALLS_RU.md). Во втором случае выясняется, почему одной положительной самопары недостаточно. [Первый возврат](price/RETURN_RU.md) даёт критерий для любого ответа после утраты одной буквы и оставляет открытым требование S.
+
 * [Чей знак выделен](roles/ORIGIN_RU.md) проверяется на той же активной тройке. $B(A+C+D+O,A+C+D-O)$ равно $-4$ при плюсе у порядка и нулю в трёх остальных случаях. При оставлении только случаев плюса у порядка настоящая угловая строка с пределом $1/2$ исчезает. Это исключает сокращение адресов при расчёте цены.
 * [Одна подача на все пары команд](roles/ONE_SOURCE_RU.md) даёт $Q_8$ по трём испытаниям независимых двоичных линий без заранее заданного числа имён. Если источник и обе поправки заняли три разные нецентральные пары, два порядка выдают $1,z$ — две полярности четвёртой оси. При независимых знаковых приращениях её квадрат имеет знак, противоположный остальным трём. Для центрального источника выделенной осью будет сам источник. Встречи до утраты и физический допуск проверяются отдельно.
 * [Сравнение двух ответов без таблицы правильных битов](loop/TWO_LINES_RU.md) достаточно для оценки суммы Д9 при ограничении вместимости. Для каждой пары имён нужен спад совпадений при обмене более чем на $1/8$ с запасом. При хорошей повторяемости можно меньше. Если проверяется правильность разряда, то даже при квантовой памяти для одной произвольной нумерации длины $m$ хватает [ошибки меньше $1/m$ с запасом](loop/NAME_BIT_RU.md). Для двух специально выбранных нумераций достаточно $1/20$.
@@ -123,6 +125,9 @@ python3 -B loop/check_dissipation.py | diff -u loop/dissipation_expected.txt -
 python3 -B loop/check_finite_moments.py | diff -u loop/finite_moments_expected.txt -
 python3 -B wave_planes/check_first_cube.py | diff -u wave_planes/first_cube_expected.txt -
 python3 -B wave_planes/check_orbit_small.py | diff -u wave_planes/orbit_small_expected.txt -
+python3 -B price/check_return.py | diff -u price/return_expected.txt -
+python3 -B roles/check_occupied.py | diff -u roles/occupied_expected.txt -
+python3 -B roles/check_one_table.py | diff -u roles/one_table_expected.txt -
 python3 -B one_start/check.py | diff -u one_start/expected.txt -
 python3 -B role_contact/check.py | diff -u role_contact/expected.txt -
 python3 -B path_contact/check.py | diff -u path_contact/expected.txt -

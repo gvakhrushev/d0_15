@@ -35,6 +35,9 @@ PINS = {
     "B46": B,
 }
 LOCAL = {
+    "one_table": "roles/check_one_table.py",
+    "occupied": "roles/check_occupied.py",
+    "return": "price/check_return.py",
     "first_cube": "wave_planes/check_first_cube.py",
     "orbit_small": "wave_planes/check_orbit_small.py",
     "finite_moments": "loop/check_finite_moments.py",
@@ -259,6 +262,9 @@ def main():
                       "finite_moments": "finite_moments_expected.txt",
                       "first_cube": "first_cube_expected.txt",
                       "orbit_small": "orbit_small_expected.txt",
+                      "return": "return_expected.txt",
+                      "occupied": "occupied_expected.txt",
+                      "one_table": "one_table_expected.txt",
                       "scale": "scale_expected.txt",
                       "corners": "corners_expected.txt",
                       "ricci": "ricci_expected.txt",
