@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Master certificate runner for D0 Core & GR Closure Tracks (Phase 5 + Tracks 1-7B).
+
+Runs every theoretical-breakthrough Python certificate under `python3 -B -W error`,
+verifies zero exit codes and clean execution, and prints a concise summary table.
+Uses Python standard library only.
+"""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+CERT_DIR = Path(__file__).resolve().parent
+
+CORE_TRACK_CERTIFICATES: list[tuple[str, str]] = [
+    ("Phase 5", "vp_core_gr_family_transport.py"),
+    ("Track 1", "vp_track1_m1_base_fiber_refinement.py"),
+    ("Track 2", "vp_track2_gr_ym_global_closure.py"),
+    ("Track 3", "vp_track3_endogenous_action_unification.py"),
+    ("Track 4", "vp_track4_root_frontier_q8_resolution.py"),
+    ("Track 5", "vp_track5_nonlinear_curved_mesh_lift.py"),
+    ("Track 6", "vp_track6_raw216_superconvergent_lift.py"),
+    ("Track 7A", "vp_track7a_4d_raw216_coframe_lift.py"),
+    ("Track 7B", "vp_track7b_r5_clifford_fock_dichotomy.py"),
+]
+
+
+def main() -> int:
+    results: list[tuple[str, str, bool, float, str]] = []
+    total_start = time.perf_counter()
+
+    for label, filename in CORE_TRACK_CERTIFICATES:
+        script_path = CERT_DIR / filename
+        if not script_path.is_file():
+            results.append((label, filename, False, 0.0, "MISSING FILE"))
+            continue
+
+        t0 = time.perf_counter()
+        proc = subprocess.run(
+            [sys.executable, "-B", "-W", "error", str(script_path)],
+            cwd=str(CERT_DIR.parent),
+            capture_output=True,
+            text=True,
+        )
+        elapsed = time.perf_counter() - t0
+        ok = proc.returncode == 0
+        detail = "" if ok else (proc.stderr.strip() or proc.stdout.strip() or f"exit={proc.returncode}")
+        results.append((label, filename, ok, elapsed, detail))
+
+    total_elapsed = time.perf_counter() - total_start
+    passed = sum(1 for _, _, ok, _, _ in results if ok)
+    total = len(results)
+
+    print(f"D0 Core & GR Closure Master Runner ({passed}/{total} PASS, {total_elapsed:.2f}s)")
+    print("-" * 76)
+    for label, filename, ok, elapsed, detail in results:
+        status = "PASS" if ok else "FAIL"
+        print(f"{label:<9} | {status:<4} | {elapsed:6.2f}s | {filename}")
+        if detail:
+            for line in detail.splitlines()[:10]:
+                print(f"          |      |         |   {line}")
+    print("-" * 76)
+
+    if passed != total:
+        print(f"FAILED: {total - passed} certificate(s) did not pass.", file=sys.stderr)
+        return 1
+
+    print("ALL CORE TRACK CERTIFICATES PASSED (python3 -B -W error).")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
