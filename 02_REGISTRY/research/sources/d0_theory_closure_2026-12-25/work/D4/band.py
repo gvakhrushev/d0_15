@@ -90,7 +90,7 @@ def profile(s, n):
     return f, eps * (scale(k) * c + scale(k + 1) * (1 - c))
 
 
-def record(n, site, negative=False):
+def record(n, site, negative=False, profile_at=profile):
     M = n**6
     E = np.array(
         [[1, 1, -1, 8], [-8, 0, 0, 0], [0, 8, 0, 0], [0, 0, 8, 0]], dtype=object
@@ -99,7 +99,7 @@ def record(n, site, negative=False):
     @lru_cache(None)
     def node(x, meter):
         A0 = E.copy()
-        f, r = profile(x[0] + site, n)
+        f, r = profile_at(x[0] + site, n)
         for k in range(4):
             A0[k, 0] = floor(f * E[k, 0] + r * E[k, 3] + F(1, 2))
         if negative:
