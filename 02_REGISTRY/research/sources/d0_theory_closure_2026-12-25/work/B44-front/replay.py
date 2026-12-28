@@ -8,7 +8,8 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 STUDIES = ("dimension", "dial", "corners", "readout", "d3", "d3b", "readers", "anti", "gain", "balance",
-           "window", "null_front", "twins", "curved_raw", "raw_zero", "raw_twins", "recovery", "lines", "s_bridge", "mass")
+           "window", "null_front", "twins", "curved_raw", "raw_zero", "raw_twins", "recovery",
+           "lines", "units", "s_bridge", "mass")
 
 
 def main():
