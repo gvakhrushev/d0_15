@@ -6,6 +6,8 @@
 
 ## Источник, две линейки и порядок
 
+* [Связность подтверждённых совпадений](roles/AVAILABILITY_RU.md) оставляет у одного источника одну тройку в опыте с ранними встречами. Две раздельные тройки дают семь пар и два определителя, даже когда на каждое общее слово можно ответить без ошибок. Этот опыт отделяет число ролей от числа независимых показаний.
+
 * [Один источник и две очередности](roles/ONE_TABLE_RU.md) дают точный порог $24/343$ для числа занятых направлений. При ранних встречах допустимо также [одно совпадение с различимым обращением](roles/OCCUPIED_RU.md) или [чётность ответов без обращения](roles/CLOSED_CALLS_RU.md). Во втором случае выясняется, почему одной положительной самопары недостаточно. [Первый возврат](price/RETURN_RU.md) даёт критерий для любого ответа после утраты одной буквы и оставляет открытым требование S.
 
 * [Старый бит](price/DIRECTIONS_RU.md) даёт порог $1/12$ по двум итогам без назначения осей. [Одна фиксированная пара](roles/FEW_SOURCES_RU.md) даёт порог $1/25$ при известных ранних сторонах. У чётности с активной утратой достаточны два источника, одного мало.
@@ -163,6 +165,7 @@ python3 -B loop/check_distance.py | diff -u loop/distance_expected.txt -
 python3 -B wave_planes/check_form_six_energy.py | diff -u wave_planes/form_six_energy_expected.txt -
 python3 -B wave_planes/check_form_six_weak.py | diff -u wave_planes/form_six_weak_expected.txt -
 python3 -B wave_planes/check_form_regular.py | diff -u wave_planes/form_regular_expected.txt -
+python3 -B roles/check_availability.py | diff -u roles/availability_expected.txt -
 python3 -B one_start/check.py | diff -u one_start/expected.txt -
 python3 -B role_contact/check.py | diff -u role_contact/expected.txt -
 python3 -B path_contact/check.py | diff -u path_contact/expected.txt -
