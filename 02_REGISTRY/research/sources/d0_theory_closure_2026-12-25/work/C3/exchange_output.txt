@@ -882,3 +882,7 @@ gauge correction: all 4 displayed substitutions match
 3811/3813: second radial coefficient 0, uncorrected limit r*error 4
 3814/3818/3823: shell order -1, both endpoint traces match, weight integral 24
 3828/3831: filled source identity 0, early cutoff and reversed sign both fail
+== exchange_passive.py ==
+3842/3851: 10 exact energy and adjoint identities, wrong jump and active control fail
+3847/3857/3859: ratio 1+h*k/b, two half-integrals 1+1, log control 2*loss
+3864/3865: same principal part, radial correction 2*m*(e+r*e')*v'/r^2 nonzero
