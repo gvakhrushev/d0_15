@@ -25,9 +25,9 @@ B = "1b5b5dfc0032d43ff7114f2a28aa66ac1c7fe65d"
 PINS = {
     "B44-front": "eba6bf8058b7420b26455c297833d60ae1569126",
     "D3": "9c9522a9cc16dbf322d78dab67cb7f1266a05bc3",
-    "D4": "a1e6d200fddce1b5e5a416d0132e31f7f46f21b0",
+    "D4": "8be9f7d07ec6700273a0aaa819cad403ab246eb1",
     "D8": "5df99210a99a84b515dd10e314bf8f294a46d7f2",
-    "D9": "c1ff444fe5b7a6bee62da029870e2b62aaec7b22",
+    "D9": "16242e2511d03907cfdd5e35ccb18ba51f697a29",
     "C8": "b009996418bd942fb4d9a719fb8e53e2a0d94033",
     "C12": "3fde3b4fa5fdbe8c818b40dfd8cf8c94d0e0146b",
     "B54": B,
@@ -35,6 +35,8 @@ PINS = {
 }
 LOCAL = {
     "one_start": "one_start/check.py",
+    "contact": "role_contact/check.py",
+    "path_contact": "path_contact/check.py",
     "phases": "role_phases/check.py",
     "roles": "roles/check_roles.py",
     "order": "role_audit/check_order.py",
@@ -45,6 +47,7 @@ LOCAL = {
     "price": "price/check_price.py",
     "price_corners": "price_corners/check.py",
     "loop": "loop/check_loop.py",
+    "edges": "loop/check_edges.py",
     "covariance": "bianchi/check_covariance.py",
     "issued": "bianchi/check_covariance.py",
     "jumps": "review_loop/check_review.py",
@@ -76,11 +79,11 @@ LOCAL = {
 CHOICES = {
     "B44-front": "dimension d3 d3b anti gain balance null_front s_bridge window mass readers dial corners readout",
     "D3": "audit calibration mark neutral nine pulses saturation single_pair slab zero line shell",
-    "D4": "one_order mass_data mass_rows same_mass motion dust curl two_curls winding packets axial div transverse",
+    "D4": "one_order mass_data mass_rows same_mass motion dust curl two_curls winding packets axial div transverse positive",
     "D8": "calibration static static_law words blind bianchi impulse_shear one_name "
           "charge signal rosen burnett stored_temporal stored_transfer stored_wave regular resonance critical "
           "addresses diagonal_counter longitudinal subcritical three golden",
-    "D9": "metric tail_free tail_counter compact_threshold",
+    "D9": "metric tail_free tail_counter compact_threshold two_sides one_side one_four six",
     "C8": "plane_repair dual_plane stored_curl mixed_curl period_three gauge_peaks ring cubic_faces raw_scale",
     "C12": "check",
     "B54": "odd",
@@ -175,6 +178,7 @@ def main():
             report = {"issued": "issued_expected.txt", "two": "two_expected.txt",
                       "independence": "independence_expected.txt",
                       "scale": "scale_expected.txt",
+                      "edges": "edges_expected.txt",
                       "passive_transfer": "transfer_expected.txt",
                       "twenty_four": "twenty_four_expected.txt"}
             expected = script.with_name(report.get(name, "expected.txt"))
