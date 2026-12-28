@@ -972,3 +972,10 @@ gauge correction: all 4 displayed substitutions match
 4437-4440: 100 direct L variations, nonzero shift, divergence rank 9
 4442: 14 signed exterior integrals, derivative of C and divergence required
 4471-4473: speed j^-3, slice j^-1, two accumulations j^2/q^3 and j^8/q^3, X^2 j^11
+== exchange_static.py ==
+4534/4538: harmonic Schwarzschild, Q-infinity=N*m, Q-N*m = -N*m**2/(2*R*a)
+4539: three exact variations in N,a,m; both sign reversals detected
+4500/4512: six moving inner layers, one new order per step for -log(1+c/R)
+4554: six terms required; changing the mixed time derivative fails
+4565/4580: outward monopole +Q, nonzero dipole work, lower-edge minus sign
+4479/4550-4552: positive margins; r^2/H^3=h^(13 nu), dipole price h^(29 nu/2) up to log
