@@ -894,3 +894,8 @@ gauge correction: all 4 displayed substitutions match
 3906/3911: flux cancels with surface subtraction and complement, both sign controls caught
 3917/3921: 3D divergence 2*u_t/r, two normal traces, lifting and endpoint weights
 3928/3932: phase control, 25 exponent pairs, 343 exact filter tests, weak square ratio < 1e-8 at l=10^8
+== exchange_angular.py ==
+3938/3956/3974: backward remainder, harmonic mean and mass sign including lapse
+3963/3965: 330 exact symbol entries with shift, opposite gauge sign fails in 330
+3968/3970: anisotropic Rellich identity, 13 degrees, coefficient derivative required
+3969/3979: 75 exact cell and radius pairs, max exponents 1/17 and 6/17
