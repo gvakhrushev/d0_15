@@ -23,17 +23,19 @@ ORIGINAL = SRC / "d0_gr_2026-11-18"
 C2 = "e9cc504e104f3378d4c4b54fc6c1c9fc94476bc1"
 B = "1b5b5dfc0032d43ff7114f2a28aa66ac1c7fe65d"
 PINS = {
-    "B44-front": "2e60bad2d95f50f0c4db4174e98b711e5481a255",
+    "B44-front": "89410c9f7b32aeea74629822c3516f9a608553f2",
     "D3": "9c9522a9cc16dbf322d78dab67cb7f1266a05bc3",
-    "D4": "544649df3aea1bdda3a26c507ccd64b2e2117e82",
-    "D8": "f2bd5f1884cabc5146f81dc91037fcc2380dcaaa",
-    "D9": "d294ad769cd00bdb47bdce961ec8e235266118d6",
+    "D4": "9edadaf13eb6899ce9696280240c88faab83b1e0",
+    "D8": "8abd33f3109fc2569c3681710e9f4282a2fa0ce8",
+    "D9": "e1237d3bf76205687cd9bd8ac786209e64b089ed",
     "C8": "b009996418bd942fb4d9a719fb8e53e2a0d94033",
     "C12": "3fde3b4fa5fdbe8c818b40dfd8cf8c94d0e0146b",
     "B54": B,
     "B46": B,
 }
 LOCAL = {
+    "full_s": "loop/check_full_s.py",
+    "one_level": "loop/check_one_level.py",
     "origin": "roles/check_origin.py",
     "spatial": "path_contact/check_spatial.py",
     "tetra": "path_contact/check_tetra.py",
@@ -95,14 +97,15 @@ LOCAL = {
 }
 # Targeted replays only. D3/integration.py inspects another set of Git refs.
 CHOICES = {
-    "B44-front": "dimension d3 d3b anti gain balance null_front s_bridge window mass readers dial corners readout lines twins curved_raw raw_twins raw_zero recovery units",
+    "B44-front": "dimension d3 d3b anti gain balance null_front s_bridge window mass readers dial corners readout lines twins curved_raw raw_twins raw_zero recovery units versions one_grid",
     "D3": "audit calibration mark neutral nine pulses saturation single_pair slab zero line shell",
-    "D4": "one_order mass_data mass_rows same_mass motion dust curl two_curls winding packets axial div transverse positive diagonal orbit cycles circle",
+    "D4": "one_order mass_data mass_rows same_mass motion dust curl two_curls winding packets axial div transverse positive diagonal orbit cycles circle rest quotient",
     "D8": "calibration static static_law words blind bianchi impulse_shear one_name "
           "charge signal rosen burnett stored_temporal stored_transfer stored_wave regular resonance critical "
           "addresses diagonal_counter longitudinal subcritical three golden trap "
-          "direction average sharp orders pair after active one_question",
-    "D9": "metric tail_free tail_counter compact_threshold two_sides one_side one_four six one_mark late_bit sum three_grids rare levels",
+          "direction average sharp orders pair after active one_question center refusal polar",
+    "D9": "metric tail_free tail_counter compact_threshold two_sides one_side one_four six one_mark late_bit sum three_grids rare levels "
+          "smoothed old_pressure nostore current alternating no_phi observed open_loss closed_cost one_net flat_closed two_closed mean shear_archive",
     "C8": "plane_repair dual_plane stored_curl mixed_curl period_three gauge_peaks ring cubic_faces raw_scale",
     "C12": "check",
     "B54": "odd",
@@ -200,6 +203,8 @@ def main():
                       "spatial": "spatial_expected.txt",
                       "tetra": "tetra_expected.txt",
                       "time_so3": "time_so3_expected.txt",
+                      "one_level": "one_level_expected.txt",
+                      "full_s": "full_s_expected.txt",
                       "scale": "scale_expected.txt",
                       "corners": "corners_expected.txt",
                       "ricci": "ricci_expected.txt",
