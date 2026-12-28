@@ -960,3 +960,9 @@ gauge correction: all 4 displayed substitutions match
 4358/4368: 5 nonzero shifts, four charges, normal projection
 4345/4349: 12 finite window sums with spikes, factor 2 needed
 4335/4364/4376: endpoints excluded, speed j^-16, product budget j^-5, X^2 >= c j^4
+== exchange_ripple.py ==
+4377/4407: critical exponent from Holder and the p-cost, 4 gives 6*eps
+4392/4405: radial transport, support of the source and mixed derivative
+4392/4403: overlapping uncut pulses at one event: 26 224 1852 14968
+4381-4386: 64 cost checks, inner-to-outer gain at b^2=s
+4395/4408/4412: rescaling of 4 orders, far speed h^1/4, lower bound j^2/q^3
