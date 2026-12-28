@@ -1315,7 +1315,7 @@ u4   = (1,0,0,0)
 ```
 
 These inputs satisfy $\eta_4(k_4,k_4)=0$ and $\eta_4(u_4,u_4)=1$.
-The calculation is dimensionless and independent of $G_N$.
+The calculation is dimensionless and independent of $G_N$. For the unified derivation linking the $(1,3)$ role assignment, $Q_8$ registration-return asymmetry, the rank-3 tripartite quotient of $K(9,11,13)$, and the gravitational coframe, see [Book 07 §07.0a](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#070a-core-to-gr-unification-from-φ-q_8-and-k91113-to-13-geometry-and-field-equations).
 
 ### 06.36A Lorentz factor under a quadratic budget
 

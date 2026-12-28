@@ -7,7 +7,7 @@ spectrum, a heat trace and a first variation. A physical source requires the las
 
 ## 07.0 From verification to the field equations
 
-The [full proof](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) specifies a task with its holders, connections, widths and deadlines. The [reviewed application](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) uses that same family throughout. To test a step, use the [evidence index](../02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) and [assembly](../02_REGISTRY/gr_assembly/VIEW.md#obligations). M1 does not select these devices for every observer.
+The [full proof](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) specifies a task with its holders, connections, widths and deadlines. The [one-family composition proof](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) uses that same family throughout. To test a step, use the [evidence index](../02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) and [assembly](../02_REGISTRY/gr_assembly/VIEW.md#obligations). M1 does not select these devices for every observer.
 
 ### Two earlier results with specified sources
 
@@ -76,6 +76,58 @@ The [original 216-component response problem](../02_REGISTRY/research/D0_GR_CLOS
 For example, a reflection model at $R/M=8/3$ gives $\tau_{\rm echo}/M=2/3+4\log(3/2)$ using the Schwarzschild tortoise coordinate (`D0-ECHO-DELAY-COMPACTNESS-OWNER-001`, `D0.Gravity.HorizonlessEchoDelay`). The location is assumed. `D0-HORIZONLESS-ECHO-PASSPORT-001` names the target and controls. Book 09 §09.09 lists the missing search inputs.
 
 A different test uses $I_f=\log\varphi$ (`D0-HORIZON-HUM-TRANSFER-OBSERVABLE-OWNER-001`, `D0.Gravity.HorizonHumTransfer`). The algebra gives $0<I_f<1$ and $2I_f=\log(\varphi+1)$. `D0-HORIZON-HUM-EMPIRICAL-PASSPORT-001` requires a transfer-corrected residual. Neither target is a detection.
+
+## 07.0a Core-to-GR Unification: From φ, Q_8, and K(9,11,13) to (1,3) Geometry and Field Equations
+
+Book 01 ([§01.0a](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#010a-unified-self-verifying-cycle-protocol-from-m1-to-φ-q_8-and-k91113)) derives the constructive core $(\varphi, Q_8, K(9,11,13))$ from M1 by forcedness-by-contradiction, and Book 06 ([§§06.43.1–06.43.2](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06431-operational-derivation-of-no-amplification-from-m1-and-the-first-return-deadline)) closes the delivery-balance seam without external optimality postulates. This section states explicitly how that core connects to the $(1,3)$ Lorentzian signature, consolidates the mathematics of the one-family GR derivation, and isolates the exact mathematical obligations needed to lift the conditional closure (`GR_closed=false` in `GRFinish.lean`) to a core-carried theorem.
+
+### 1. Unifying the three $(1,3)$ structures via registration-return asymmetry
+
+Across Books 01, 06, and 07, three separate $(1,3)$ signatures appear: the assigned role signature $(+1,-1,-1,-1)$ on $(A,B,C,D)$ (§07.36), the inertia $(1,k-1,0)=(1,2,0)$ of the tripartite quotient of $K(9,11,13)$ (§07.51.3, [Book 06 §06.36.1](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06361-graph-rank-toral-evolution-and-metric-signature)), and the 4-frame $\eta=\operatorname{diag}(1,-1,-1,-1)$ in the field equations (§07.0). Inside the self-verifying cycle protocol, these are not three unrelated conventions; they reflect one structural asymmetry between *completed registration* and *spatial distinction*:
+
+| Core object | Registration axis (sign $+1$) | Three distinction axes (signs $-1,-1,-1$) | Formalized owner |
+|---|---|---|---|
+| Terminal roles $(A,B,C,D)$ and $Q_8$ | Role $A$ ($1\in Q_8$): unit section $T_\varphi+T_\psi=I$, irreversible completed-registration index | Roles $B,C,D$ ($i,j,k\in Q_8$): three noncommutative order-memory axes ($ij=k$, $i^2=j^2=k^2=-1$) | `BOOK_01` §01.0a, `D0.Algebra.RoleSignature` |
+| Scene carrier $K(9,11,13)$ | Perron-positive total degree direction ($\lambda_1\approx 21.8374>0$) | Rank-3 zone quotient ($V_9,V_{11},V_{13}$) carrying 3 spatial distinction classes and negative orthogonal modes | `D0.Combinatorics.MultipartiteLorentzian`, `TripartiteSignatureGeneral` |
+| Coframe / metric $g=e^\top\eta e$ | Temporal column $e^0$ aligned with the first-return clock tick | Three spatial columns $e^1,e^2,e^3$ spanned by transverse displacements | §07.0, §07.36, §07.38 |
+
+**What this unifies and what remains a dynamical obligation.** Identifying role $A$ ($1\in Q_8$) with the completed-registration index and roles $(B,C,D)$ ($i,j,k\in Q_8$) with the three spatial distinction classes aligns the algebraic $1+3$ split of $Q_8$ with the $3$-zone support of $K(9,11,13)$ and gives a canonical reason for signature $(1,3)$ rather than $(4,0)$ or $(2,2)$: only $(1,3)$ separates the positive-square identity section ($1^2=+1$) from the three negative-square order-memory generators ($i^2=j^2=k^2=-1$). What algebra alone does *not* supply—and what remains an explicit dynamical obligation—is the physical clock map proving that a concrete evolution transports these four algebraic directions with a common quadratic light-cone speed ($c_{\rm D0}=1$) and Lorentzian coframe $e$ across refinement levels.
+
+### 2. Consolidated one-family GR derivation (pure mathematical spine)
+
+On the admitted two-pass clock family ([one-family composition proof](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md), [paid-return analysis](../02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md)), the passage from finite registration costs to the continuum field equations proceeds in five exact steps:
+
+1. **Early-receipt and coherent calibration ($\gamma=1$).** Stopping on receipt at handover $e$ without discarding refusals gives $p/(p+p^2 Z)\le p\Rightarrow Z\ge 1$. Coherent recombination with zero error and zero refusal fixes the transfer weight $w=\gamma i_k$; combining this with the prefix-code work bound yields
+
+$$
+0\le \log Z=\sum_x \mu_x \log f_x^2 = \sum_{t,x}\mu_x\bigl(2\log(r_t/\mu_x)-\log(s_t/\mu_x)-\log(u_t/\mu_x)\bigr)\le 0,
+$$
+
+forcing $\gamma=1$ and unit transmission on every occupied transition ([Book 03 §03.27](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price), [Book 06 §06.43](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0643-which-payments-does-one-complete-delivery-determine)).
+2. **Two-pass clock and heat-mode preservation.** Each working address executes two paid passes $V=WF^{-1}C_*FW$ with $V^2=I$, preserving the $425D'_{\le k}$ heat modes by conjugation. After the first $W$, delayed exits per pass on a working address $\beta$ equal $2(N^2-N)+(2l-4)(N-K_*)$ ($m_c=33$, $l>2$, $D_2=3432$). Counting both passes gives the total bill
+
+$$
+\mathcal B'_{\le k}=H'_{\le k}+J'_{0,\le k}-2\sum_{r\le k}\Gamma_r\sum_\alpha\widehat{\mathcal W}_{r,\alpha},
+\qquad \Xi'_k=2P_{<k}\Gamma_k,
+\qquad \Gamma_h=32h^{-2}m_c j(1)(2l-4)q D_2(2T)^4>0.
+$$
+
+3. **First-return deadline and $O(\sqrt h)$ threshold.** Because $V^2=I$ erases an error after the second pass, the old holder must verify its letter at the first actual return after $V$. The single-bit row-packing bound $|a_0-a_1|\le G$ forces $|\Delta K_*|\le 16G$ with $G=576qD_2(16T)^3N_D$, yielding the normalized residual threshold $73728\,N_D n^8/T$ (equal to $9/(8\sqrt n)$ for $N_D=(n/16)^4$, $M=n^6$, $T=\sqrt n\,M^2$). Earlier releases remain readable with total contamination decaying as $O(n_k^{-52})$.
+4. **Exact $74\to 32+42$ variational reduction.** At each free site and incident link, 74 coordinates vary independently ($16$ coframe $e$, $2$ scales $\ell_a$ for $a\in\{0,15\}$, $8$ internal vectors $y_a$, and $2\times 24$ link connections $K_a$). Changing variables to the mean connection $\Omega$, half-difference $X$, $v_a=-ge^{-1}y_a/4$, and $w_a=d\log\ell_a$: the 32 internal equations force $X=0$ and $v_a=-w_a$. The remaining 42 equations decompose into 24 torsion-free connection equations $D_\Omega e=0$, 16 coframe equations (6 frame-rotation identities plus 10 symmetric metric equations, with $\delta e=\chi e/2$ closing the conformal trace $\lambda=0$), and 2 scalar wave equations $\Box_g\Phi_a=0$, giving
+
+$$
+D_\Omega e=0,\qquad G_{\mu\nu}=3\sum_{a\in\{0,15\}}\bigl(d\Phi_a\otimes d\Phi_a-\tfrac12 g\,|d\Phi_a|_g^2\bigr),\qquad \Box_g\Phi_a=0.
+$$
+
+5. **Both limit directions.** With a bounded right-inverse lift $A_h R_h=I$ ($\|R_h\|\le C$), the direct limit proves **soundness** (every convergent regular family of records obeying the first-return bound satisfies the 42 continuum equations), and the reverse limit proves **$\kappa$-recovery** (every computable regular solution in scope lifts to a sequence of rounded records passing all finite tests, with exact curved-vacuum zeros exhibited for $f=4xy$ at $n=4^j\ge 1024$).
+
+### 3. Core-Carried GR Closure Program (generalizing `GRFinish.lean` beyond `Family.sameFamily`)
+
+In the Lean assembly (`GRFinish.lean`), `GR_closed` remains `false` precisely because the composition theorem above is conditional on `Family.sameFamily`: it takes one fixed apparatus family (two questions, fixed widths, Book 03 action, and two scalar masks $\{0,15\}$) as an input rather than deriving its admissibility from the constructive core. Closing `GR_closed` unconditionally requires discharging three well-defined mathematical obligations:
+
+1. **Core-to-family induction (replacing `Family.sameFamily`).** Prove that *any* finite apparatus implementing the unified self-verifying cycle of [Book 01 §01.0a](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#010a-unified-self-verifying-cycle-protocol-from-m1-to-φ-q_8-and-k91113) and obeying the operational delivery balance of [Book 06 §06.43.1](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06431-operational-derivation-of-no-amplification-from-m1-and-the-first-return-deadline) induces an admissible `(Admission, Work, Limits)` triple with bounded right-inverse lift $A_h R_h=I$, rather than postulating one fixed family.
+2. **Matter generality beyond masks $\{0,15\}$.** Extend the 74-component variational reduction from the two fixed scalar masks $a\in\{0,15\}$ to general core-carried exterior matter sectors (showing how arbitrary non-gravitational records on $K(9,11,13)$ enter $T_{\mu\nu}$ with universal gravitational coupling).
+3. **Global continuation and RAW-216.** Extend local patch recovery on regular centres to global causal continuation across overlapping charts (and resolve the separate 216-component raw response contract tracked in [§07.0](#the-two-directions-of-the-limit)).
 
 ## 07.1 Standard reading of finite gravity language
 
@@ -1792,7 +1844,7 @@ $$
 At fixed entrance charge, $r$ is the absolute price change divided by the gain on one copy, $h^4$ and the step $1/M$. Use $K=h\omega$ on links. With $n=4^j$, $T=n^{12}\sqrt n$ and a fixed interior box, the bound is $O(\sqrt h)$.
 
 * **Recovery.** The 74 densities of a lifted computable regular solution are $O(h)$ or smaller in both directions. Use the literal code with $\gamma=1$. Rounding eventually fits the bound.
-* **Necessity.** At every free site and link keep **both** signs on every copy. When summed against bounded tests with quadrature weight $h^4$ and averaged over copies, the bound tends to zero since $74 N_D h^4=O(1)$. The [review](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) also accounts for heat, old responses and the norm of the right inverse. Only then eliminate 32 of the 74 rows.
+* **Necessity.** At every free site and link keep **both** signs on every copy. When summed against bounded tests with quadrature weight $h^4$ and averaged over copies, the bound tends to zero since $74 N_D h^4=O(1)$. The [one-family composition proof](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) also accounts for heat, old responses and the norm of the right inverse. Only then eliminate 32 of the 74 rows.
 
 [Replay](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L4087-L4135) both signs at $n=64,256$ with $N_D=(n/16)^4$. The respective bounds are $9/64$ and $9/128$. The two-field wave passes. Removing matter while keeping the metric fails rows 1 and 5. The affine counterexample fails row 66. With $T=n^{12}$ the bound would be $9/8$, missing that counterexample. Indices start at zero.
 
