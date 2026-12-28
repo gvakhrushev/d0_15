@@ -996,3 +996,9 @@ gauge correction: all 4 displayed substitutions match
 4691: 4410 scalar checks; 106 fail when the profile cross term is omitted
 4678, 4686-4687, 4704: 3/4-4nu, 16nu, kernel radial integral 3; L4/3 convolution gives L2
 4706-4707: 12 exact excess bounds with original L3 norm up to 10^20
+== exchange_box.py ==
+4750: 729 mixed derivative checks; 432 fail without quadratic correction
+4765-4767: all six polarization parameters in two frames; B = 2*b**2 + 2*p**2 Ric00(1,-2) = -5/2
+4758/4768: trace reversal and time balance on 9 shifted or diagonal metrics; opposite sign leaves -2*n
+4737,4742,4754,4780: exponents 12nu,7nu,10nu,29nu,17nu; Morrey and initial margins positive
+4710/4785: line and normalized box = 1 while integral of spatial maximum reaches 4913
