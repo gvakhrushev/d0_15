@@ -941,3 +941,8 @@ gauge correction: all 4 displayed substitutions match
 4239: variable 4x4 symbol, constant part cancels, asymmetric control fails
 4219/4249/4251: exact positive energy gain 4344/35 and lapse cancellation, reversed signs rejected
 4226/4235/4243/4260: delta^2+L delta, a M, nested limits and 100 powers
+== exchange_difference.py ==
+4272/4281: two independent times, variable symbol and shift, both edge terms needed
+4278-4279/4286: two kernel widths, endpoint jump 0, one width fails
+4280/4283: positive and indefinite forms 2 nonzero variance correction, wrong factor rejected
+4269/4282/4290/4292: powers with s^-2 centers, initial windows and a L
