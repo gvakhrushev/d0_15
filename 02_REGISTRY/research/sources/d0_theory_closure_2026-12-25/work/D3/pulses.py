@@ -74,6 +74,37 @@ def nearest(x):
     return (2*y.numerator+y.denominator)//(2*y.denominator)
 
 
+def walk_numerator(r,t,a,c,o):
+    # Units of u/(2 n). Traverse both endpoints, including untouched corners.
+    position = [0]*4
+    edges = [(r,a),(t,c),(r,-a),(t,-c)]
+    if o<0:
+        edges=[(i,-d) for i,d in reversed(edges)]
+    factor=0
+    def offset(col):
+        if sum(map(abs,position))!=1:
+            return 0
+        if col==1:
+            return position[0]
+        if col==3:
+            return position[2]
+        return 0
+    for i,d in edges:
+        factor+=d*offset(i)
+        position[i]+=d
+        factor+=d*offset(i)
+    assert position==[0]*4
+    return factor
+
+
+def walks():
+    for r,t in ((0,1),(0,2),(0,3),(1,2),(1,3),(2,3)):
+        for a,c,o in product((-1,1),repeat=3):
+            got=walk_numerator(r,t,a,c,o)
+            assert got==(o*a*c if (r,t) in ((0,1),(2,3)) else 0)
+    print("48 paths from the four actual neighbours, one changed endpoint, 1/(8h)")
+
+
 def joint(n,x,k=5):
     # Use one isolated receiving star. Both changes r->t are disjoint
     # in the plane labels; their signed contributions add at the center.
@@ -88,12 +119,13 @@ def joint(n,x,k=5):
         for (r,t),a,c,o in product(((0,1),(2,3)),(1,-1),(1,-1),(1,-1)):
             # The center is I. Its cofactor is I. Before the change
             # all off-diagonal readings in these positions vanish.
+            factor=walk_numerator(r,t,a,c,o)
             def add(i,j):
-                return nearest(F(b*o*a*c*q[i]*int(l==j)*T,n*M*M))
+                return nearest(F(b*factor*q[i]*int(l==j)*T,2*n*M*M))
             change+=a*c*o*(add(r,t)-add(t,r))
         dk=16*T**3*change
         slope=F(b*n*n*M*change,32*T)
-        expected=x[l^1]*F((1 if l%2 else -1)*n,4*2**k)
+        expected=x[l^1]*F((1 if l%2 else -1)*n,8*2**k)
         assert abs(slope-expected)<=F(n,4*M)+F(n*n*M,T)
         assert (abs(dk)<=cap)==(abs(slope)<=F(9,8*isqrt(n)))
         verdict.append(abs(dk)<=cap)
@@ -106,11 +138,16 @@ def verify_bit():
     for n in (64,256,1024,4096):
         for i in R:
             for s in (1,-1):
-                c=F(144,n*isqrt(n))
+                c=F(288,n*isqrt(n))
                 assert joint(n,list(unit[i]*(c-s*F(2,n**3))),5)[0]==(s==1)
                 tie=[0]*4
-                tie[i]=F(s*16*isqrt(n),n**6)
+                tie[i]=F(s*32*isqrt(n),n**6)
+                u=nearest(tie[i]*n**6/32)
+                assert F(u*n**12*isqrt(n),2*n**13)==F(s,2)
                 assert joint(n,tie)[0]
+                between=F(s*216,n*isqrt(n))
+                assert joint(n,list(unit[i]*between))[0]
+                assert n*abs(between)/128>F(9,8*isqrt(n))
         # On the flat cubic at x=0 the pair with d=(1,1,0,0)
         # has exact sum S=2*(|d|^2 I + 2 dd^t)/n^2.
         d=disp((1,2))
@@ -129,5 +166,6 @@ def verify_bit():
 if __name__=='__main__':
     moments()
     radial()
+    walks()
     verify_bit()
     print('D3 pulses OK')
