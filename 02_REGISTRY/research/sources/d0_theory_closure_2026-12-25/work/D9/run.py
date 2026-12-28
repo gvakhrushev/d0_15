@@ -18,6 +18,10 @@ def main():
         "check_tail_free.py",
         "check_tail_counter.py",
         "check_compact_threshold.py",
+        "check_two_sides.py",
+        "check_one_side.py",
+        "check_one_four.py",
+        "check_six.py",
     ):
         print(f"--- {filename} ---", flush=True)
         subprocess.run([sys.executable, "-B", str(here / filename)], check=True)

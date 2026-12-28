@@ -72,3 +72,28 @@ signed y gradients in 81 stars, both loop orders and all four axes passed.
 tent 9 sites * 148 original paid checks, worst fraction 8.27842288547092e-10
 slab 9 sites * 148 original paid checks, worst fraction 8.27842288547092e-10
 jump 9 sites * 148 original paid checks, worst fraction 8.27842288547092e-10
+--- check_two_sides.py ---
+Original one/two affine legs, both marks and both orientations: 48 axial and 144 transverse vector identities
+88 noncommuting straight segments, primal and inverse second differences, determinant, 96 integrated identities
+Three exact totals W and 48 reciprocal identities
+Two independent negative controls: first sum only and neutral signature
+--- check_one_side.py ---
+60 restricted symbols full column rank at identity, 16 exact constant solutions.
+Omitting the scalar row loses rank in 8 restricted symbols.
+Four one-axis Laurent scalar rows checked against all 48 words.
+105 exact matrix Laplacians in seven weighted summation by parts tests
+--- check_one_four.py ---
+m=2 zero B: determinant = A**8*B**6 + A**6*B**8 mod 2
+m=2 nonzero B: resultant = A**5*B**4 + A**4*B**5 mod 2
+m=3 last case = A*B mod 2
+m=2 both mixed blocks for equal and distinct cosines
+60 order three signatures with free scalar, full column rank
+--- check_six.py ---
+66 two-leg words, 792 one-sided quadratic polarizations and central checks, 30 unique positive edges, 16 tests of both sums
+24 null-hyperplane triples and 8 regular triples, both branches exact
+36 null static lengths, 24 different vector responses
+Impulse n=64, layer=1/4, C mass=0.5826817, inverse C mass in strip=0.6048852
+Impulse n=256, layer=1/4, C mass=0.5833343, inverse C mass in strip=0.5930166
+Impulse n=1024, layer=1/4, C mass=0.5834151, inverse C mass in strip=0.5878771
+Impulse n=4096, layer=1/4, C mass=0.5833945, inverse C mass in strip=0.5855185
+Impulse n=65536, layer=1/4, C mass=0.5833524, inverse C mass in strip=0.5838585
