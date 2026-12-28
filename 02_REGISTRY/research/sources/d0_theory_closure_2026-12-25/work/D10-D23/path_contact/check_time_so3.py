@@ -144,6 +144,29 @@ for i in range(3):
 print("shared time profile: skew difference and both contractions exact")
 
 
+# Two repeated layers, unequal lengths, transverse sign obstruction.
+P, Q, c = p.dot(p), q.dot(q), p.dot(q)
+X = (1+Q)*p+(1+P)*q
+for i in range(3):
+    E = cross(X)*I[:, i]-(p[i]-q[i])*h-(p-q)*h[i]
+    eq(diff[:, i], 8*E)
+    eq(E.dot(p-q), 2*(1+c)*h[i])
+    eq(E.dot(h), (X.dot(p)*q[i]-X.dot(q)*p[i]
+                  -(p[i]-q[i])*(P*Q-c*c)))
+eq(X.dot(p)-(P*Q-1), (1+P)*(1+c))
+eq(X.dot(q)-(P*Q-1), (1+Q)*(1+c))
+a, b, u, v, r, s = sp.symbols("a b u v r s", real=True)
+E = diff[2, 0].subs(dict(zip(list(p)+list(q), [a, u, 0, b, v, 0])))
+edge_form = (1+v*v+2*b*b-a*b)*u+(1+u*u+2*a*a-a*b)*v
+eq(E, -8*edge_form)
+eq(edge_form.subs({a: r*u, b: s*v}),
+   u+v+u*v*(u*(1+2*r*r-r*s)+v*(1+2*s*s-r*s)))
+eq(1+2*r*r-r*s, 1-s*s/8+2*(r-s/4)**2)
+assert 3*3*4**2 == 144 > 128 == 2*4**3
+assert (1+sp.sqrt(2))**2 < 8
+print("two layers: unequal angles, transverse components, 144 > 128")
+
+
 # A change at x with a neighbour on which no other change is incident.
 n = sp.Matrix([1, 2, 2])/3
 A = turn(n)

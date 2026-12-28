@@ -23,17 +23,23 @@ ORIGINAL = SRC / "d0_gr_2026-11-18"
 C2 = "e9cc504e104f3378d4c4b54fc6c1c9fc94476bc1"
 B = "1b5b5dfc0032d43ff7114f2a28aa66ac1c7fe65d"
 PINS = {
-    "B44-front": "89410c9f7b32aeea74629822c3516f9a608553f2",
+    "B44-front": "52eaae01fd1af8a337fe4400c0d7b170bd1fe4a8",
     "D3": "9c9522a9cc16dbf322d78dab67cb7f1266a05bc3",
-    "D4": "9edadaf13eb6899ce9696280240c88faab83b1e0",
-    "D8": "8abd33f3109fc2569c3681710e9f4282a2fa0ce8",
-    "D9": "e1237d3bf76205687cd9bd8ac786209e64b089ed",
+    "D4": "39afeddf311a4029f7f9fc4451d3192152affa7a",
+    "D8": "3847eabfa3415e626909058827f35bbd77109965",
+    "D9": "993bced6ab5f59c99d8a63ffb6ee06ac5aecd27b",
     "C8": "b009996418bd942fb4d9a719fb8e53e2a0d94033",
     "C12": "3fde3b4fa5fdbe8c818b40dfd8cf8c94d0e0146b",
     "B54": B,
     "B46": B,
 }
 LOCAL = {
+    "missing": "wave_planes/check_missing.py",
+    "wave_planes": "wave_planes/check_wave_planes.py",
+    "curl_rate": "mixed_identity/check_curl_rate.py",
+    "local_split": "mixed_identity/check_local_split.py",
+    "boost": "stationary_law/check_boost.py",
+    "scale_check": "loop/check_scale_check.py",
     "one_net": "loop/check_one_net.py",
     "three_moments": "stationary_law/check_three_moments.py",
     "shift": "stationary_law/check_shift.py",
@@ -101,16 +107,17 @@ LOCAL = {
 }
 # Targeted replays only. D3/integration.py inspects another set of Git refs.
 CHOICES = {
-    "B44-front": "dimension d3 d3b anti gain balance null_front s_bridge window mass readers dial corners readout lines twins curved_raw raw_twins raw_zero recovery units versions one_grid",
+    "B44-front": "dimension d3 d3b anti gain balance null_front s_bridge window mass readers dial corners readout lines twins curved_raw raw_twins raw_zero recovery units versions one_grid closed mean",
     "D3": "audit calibration mark neutral nine pulses saturation single_pair slab zero line shell",
-    "D4": "one_order mass_data mass_rows same_mass motion dust curl two_curls winding packets axial div transverse positive diagonal orbit cycles circle rest quotient",
+    "D4": "one_order mass_data mass_rows same_mass motion dust curl two_curls winding packets axial div transverse positive diagonal orbit cycles circle rest quotient levels one_div critical planes",
     "D8": "calibration static static_law words blind bianchi impulse_shear one_name "
           "charge signal rosen burnett stored_temporal stored_transfer stored_wave regular resonance critical "
           "addresses diagonal_counter longitudinal subcritical three golden trap "
-          "direction average sharp orders pair after active one_question center refusal polar",
+          "direction average sharp orders pair after active one_question center refusal polar four_torus four_symbols four_singular four_rank four_recoding "
+          "pressure_id pressure negative_second negative_raw single response",
     "D9": "metric tail_free tail_counter compact_threshold two_sides one_side one_four six one_mark late_bit sum three_grids rare levels "
-          "smoothed old_pressure nostore current alternating no_phi observed open_loss closed_cost one_net flat_closed two_closed mean shear_archive",
-    "C8": "plane_repair dual_plane stored_curl mixed_curl period_three gauge_peaks ring cubic_faces raw_scale",
+          "smoothed old_pressure nostore current alternating no_phi observed open_loss closed_cost one_net flat_closed two_closed mean shear_archive secant slabs volume",
+    "C8": "plane_repair dual_plane stored_curl mixed_curl period_three gauge_peaks ring cubic_faces raw_scale rate all_waves zero_rate",
     "C12": "check",
     "B54": "odd",
     "B46": "exact step",
@@ -155,6 +162,14 @@ def reference(where, name, label):
         block = full.split(f"--- {script} ---\n", 1)
         if len(block) != 2:
             raise ValueError(f"Missing {script} in OUTPUT.txt")
+        if name == "D8" and label == "four_recoding":
+            # The driver includes twenty nested reports at this pin.
+            end = ("Executed all contraction and elimination checks. "
+                   "See the statements for coefficient comparisons.\n")
+            section, sep, rest = block[1].partition(end)
+            if not sep or section.count(".py ---\n") != 20 or not rest.startswith("--- check_"):
+                raise ValueError("Incomplete list of sub-reports")
+            return script, section + sep
         return script, re.split(r"^--- .*?\.py ---\n", block[1], maxsplit=1, flags=re.M)[0]
     if name == "B44-front":
         script = f"check_{label}.py"
@@ -213,6 +228,12 @@ def main():
                       "three_moments": "three_moments_expected.txt",
                       "shift": "shift_expected.txt",
                       "all_shift": "all_shift_expected.txt",
+                      "boost": "boost_expected.txt",
+                      "scale_check": "scale_check_expected.txt",
+                      "curl_rate": "curl_rate_expected.txt",
+                      "local_split": "local_split_expected.txt",
+                      "wave_planes": "wave_planes_expected.txt",
+                      "missing": "missing_expected.txt",
                       "scale": "scale_expected.txt",
                       "corners": "corners_expected.txt",
                       "ricci": "ricci_expected.txt",

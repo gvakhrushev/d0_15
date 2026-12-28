@@ -4,4 +4,5 @@ shared axis: projected F and y0 on coordinate and oblique axes
 two values: distinct neighbours require a half-turn; pole control passes
 zero F: exact Cayley determinant, noncommuting neighbours, face and shift identities
 shared time profile: skew difference and both contractions exact
+two layers: unequal angles, transverse components, 144 > 128
 two-step changes: three finite neighbours and 512 binary strings exact
