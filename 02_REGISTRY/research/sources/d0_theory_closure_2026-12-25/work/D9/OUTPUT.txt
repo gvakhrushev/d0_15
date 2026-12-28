@@ -198,3 +198,34 @@ Clipped jumps, pure second-difference averaging exact.
 n 64 888 genuine sides. max/budget 0.00018873844959625208 Both lifts: Q-I and offset of M < 4 h^2. Slow metric offset / sqrt(h) in [1,2).
 n 256 888 genuine sides. max/budget 8.427758787602822e-05 Both lifts: Q-I and offset of M < 4 h^2. Slow metric offset / sqrt(h) in [1,2).
 n 1024 888 genuine sides. max/budget 3.969572911400348e-05 Both lifts: Q-I and offset of M < 4 h^2. Slow metric offset / sqrt(h) in [1,2).
+--- check_flat_closed.py ---
+Proper rotations, averaged columns, complementary bivectors and Ricci exact.
+n 64 1184 old signed sides passed, max/budget 2.102417634348524e-08 loop rotation error <80h^6, shift error <80h^7, min peak C 0.5169829790978795 upper signed cost per mark -0.15323965185648367
+n 256 1184 old signed sides passed, max/budget 1.013055911546788e-10 loop rotation error <80h^6, shift error <80h^7, min peak C 0.5169829790847402 upper signed cost per mark -0.15342311217798163
+n 1024 1184 old signed sides passed, max/budget 2.3341997622704314e-13 loop rotation error <80h^6, shift error <80h^7, min peak C 0.5169829790847401 upper signed cost per mark -0.15346864458197193
+--- check_two_closed.py ---
+Exact rank-one correction and invisible complementary plane.
+n 64 exact reconstruction of both integer frames and all K. max raw slot error 0.2770787943710499
+n 64 max known angle error / h^6 0.20671616957982694 max hidden angle or N error / h^2 0.0009482809142419246
+n 64 296 original sides, exact angular return, |C|>1/2.
+n 256 exact reconstruction of both integer frames and all K. max raw slot error 0.19276399008335826
+n 256 max known angle error / h^6 0.10452275449881343 max hidden angle or N error / h^2 0.0009486014480381997
+n 256 296 original sides, exact angular return, |C|>1/2.
+n 1024 exact reconstruction of both integer frames and all K. max raw slot error 0.1598084523417989
+n 1024 max known angle error / h^6 0.05417242068462459 max hidden angle or N error / h^2 0.00094868180021267
+n 1024 296 original sides, exact angular return, |C|>1/2.
+--- check_mean.py ---
+Four signs, two orders and all 12 derivative identities on a single grid.
+Unimodular shape and conformal covector, all independent metric increments.
+n 64 1776 sides, amplitude 1 and sqrt(h); max/budget 9.597686018634601e-08 all metric and reciprocal-square averages within 3 raw ticks.
+n 64 open-loss return on both measures: 1/64 < p/h^2 < 1 on each 0j.
+n 256 1776 sides, amplitude 1 and sqrt(h); max/budget 6.140675061874855e-10 all metric and reciprocal-square averages within 3 raw ticks.
+n 256 open-loss return on both measures: 1/64 < p/h^2 < 1 on each 0j.
+n 1024 1776 sides, amplitude 1 and sqrt(h); max/budget 9.740145404765801e-12 all metric and reciprocal-square averages within 3 raw ticks.
+n 1024 open-loss return on both measures: 1/64 < p/h^2 < 1 on each 0j.
+--- check_shear_archive.py ---
+Two families, signed cycles, projected columns, ranks, old costs and Ricci00 exact.
+Raw storage at old origins, both signs, 48 loops, affine shifts, failure of 4-child rotation.
+n 64 2664 exact zero signed differences
+n 256 2664 exact zero signed differences
+n 1024 2664 exact zero signed differences

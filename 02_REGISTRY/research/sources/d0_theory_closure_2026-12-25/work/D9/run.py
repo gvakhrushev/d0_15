@@ -38,6 +38,10 @@ def main():
         "check_open_loss.py",
         "check_closed_cost.py",
         "check_one_net.py",
+        "check_flat_closed.py",
+        "check_two_closed.py",
+        "check_mean.py",
+        "check_shear_archive.py",
     ):
         print(f"--- {filename} ---", flush=True)
         subprocess.run([sys.executable, "-B", str(here / filename)], check=True)
