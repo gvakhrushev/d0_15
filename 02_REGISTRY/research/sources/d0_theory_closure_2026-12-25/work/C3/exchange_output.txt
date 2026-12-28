@@ -955,3 +955,8 @@ gauge correction: all 4 displayed substitutions match
 4330-4333: direct shape and area variations agree in 42 cases, 10 nonzero
 4325/4332: nonzero shift, 10 cofactor variations, unit normal projection
 4317/4334: median bound with 5 nodes, 7 times, 9 radii and an outlier
+== exchange_ringwork.py ==
+4353-4360: two flux decompositions, 2 kernel widths, 10 omitted terms detected
+4358/4368: 5 nonzero shifts, four charges, normal projection
+4345/4349: 12 finite window sums with spikes, factor 2 needed
+4335/4364/4376: endpoints excluded, speed j^-16, product budget j^-5, X^2 >= c j^4
