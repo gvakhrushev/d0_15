@@ -899,3 +899,10 @@ gauge correction: all 4 displayed substitutions match
 3963/3965: 330 exact symbol entries with shift, opposite gauge sign fails in 330
 3968/3970: anisotropic Rellich identity, 13 degrees, coefficient derivative required
 3969/3979: 75 exact cell and radius pairs, max exponents 1/17 and 6/17
+== exchange_inward.py ==
+3986/4009: matching first jet, 32 weight pairs, both borderline layer sums 20
+4007: 3 divergence identities with shift and variable matrix, omitted correction detected
+4005/4013: anisotropic monopole and dipole matrix / (4*pi) = -det(P)*diag(1,P), rank 4
+4012: omitting the value term leaves 2/3 of the dipole coefficient
+4021: direct metric pullback at launch, time and both mixed equations
+4015/4024: outer and inner Morrey margins 81/200, 1/50 with the 1/50 loss paid
