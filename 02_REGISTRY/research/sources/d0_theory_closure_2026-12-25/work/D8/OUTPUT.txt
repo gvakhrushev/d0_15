@@ -685,3 +685,14 @@ wave n=64, max error against raw scale increments 0.00761328
 wave n=256, max error against raw scale increments 0.00179321
 wave n=1024, max error against raw scale increments 0.00044020
 wave n=4096, max error against raw scale increments 0.00010954
+--- check_same_price.py ---
+n=64 4 sums of 48 = 0, nonzero terms [32, 32, 32, 32], 296 pass, largest/slots=0.4250011, distinct paired responses=40
+n=256 4 sums of 48 = 0, nonzero terms [32, 32, 32, 32], 296 pass, largest/slots=0.1551123, distinct paired responses=42
+n=4096 4 sums of 48 = 0, nonzero terms [32, 32, 32, 32], 296 pass, largest/slots=0.0443638, distinct paired responses=44
+n=65536 4 sums of 48 = 0, nonzero terms [32, 32, 32, 32], 296 pass, largest/slots=0.0154525, distinct paired responses=44
+--- check_repeated_bit.py ---
+exact slots 29,53: common and independent thresholds, signed list scaling, old vs changed
+exact complete pairs: 12*(p_jk-p_jj)=0, squared gap=0, shared threshold=0
+exact complete pairs: 12*(p_jk-p_jj)=9/1024, squared gap=3/512, shared threshold=3/256
+exact complete pairs: 12*(p_jk-p_jj)=3/256, squared gap=1/128, shared threshold=3/128
+numerical changing periods: 15 tilted means, 3 doublings, 2 mesh sizes

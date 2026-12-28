@@ -82,6 +82,8 @@ SUITE = (
     "one_square",
     "drift",
     "trace",
+    "same_price",
+    "repeated_bit",
 )
 
 
