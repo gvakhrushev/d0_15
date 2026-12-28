@@ -41,3 +41,6 @@ shear monotone : 6 centres, affine defects from both meters, 148 exact zeros eac
 3 intervals, 216 joint refinements, 64 answer profiles vs 4 for one repeated choice; 64 survive any single raw erasure; 24 original 148-side controls
 paid return projection: 32768 known names incl. omissions and versions; at most 1 of 4 tables changes each name, old a fixed, second return exact; enlarged coherent test Gram = I_4
 3 paired sites, all 255 nonempty pattern sets, both command words free; exact K_min = 8 times pattern count, shared 16 < 27 < independent 64; 32 original 148-side controls
+overlap: exact routes for all phases over 4-20 levels; 8192 scalar masks on 81 sites with 13 independent choices
+old cell: exact moment coefficients for 4/16/64/256, periodic average identity, variance bound on 4096 sites
+3 old bits: same outer transports and marked inputs, 8 archives, 64 vs 16 profiles; neighbouring starts through j+4; 30 original 148-side controls incl. 2 simultaneous ties

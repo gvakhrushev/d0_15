@@ -1286,6 +1286,236 @@ def paired_intervals():
           controls, "original 148-side controls")
 
 
+def overlap_surface():
+    """Route to a future vertex. Sharp binary upper sets for the scalar interface."""
+    for start, length in product(range(4), range(4, 21)):
+        strides = [4**(length-1-k) for k in range(length)]
+        for axis in range(4):
+            used = [v for k, v in enumerate(strides) if (start+k) % 4 == axis]
+            assert sum(used) < 2*strides[0]
+            # In finest tested units, target is on the grid of the first of
+            # the last four levels. Finish on the last occurrence of this axis.
+            for endpoint in (2*strides[0], 2*strides[0]+4**3, 5*strides[0]):
+                extra = endpoint-sum(used)
+                assert extra >= 0 and extra % used[-1] == 0
+
+    j, side, rank = 13, 3, 4
+    n = 4**j
+    c = j % 4
+    points = list(product(range(side), repeat=4))
+    front = [x for x in points if sum(x) == rank and x[c] > 0]
+    assert len(front) == 13
+    reg = next(examples())[0]
+    for left, right in ((0, 0), (0, 1), (1, 1)):
+        response = joint(reg, (1, 2, 3), n,
+                         data=(-F(2*left, n), -F(left, 2*n), -F(right, 2*n)),
+                         engine=True)
+        assert response == ((0, 1, 0, 1) if left < right else (0, 1, 1, 0))
+
+    def shift(x, by):
+        return x[:c]+(x[c]+by,)+x[c+1:]
+
+    starts = [shift(x, -1) for x in front]
+    masks = set()
+    for word in product((0, 1), repeat=len(front)):
+        on = {v for v, bit in zip(front, word) if bit}
+
+        def mark(x):
+            return int(sum(x) > rank or x in on)
+
+        changes = tuple(mark(shift(x, 1))-mark(x) for x in points)
+        assert set(changes) <= {0, 1}
+        assert tuple(mark(shift(x, 1))-mark(x) for x in starts) == word
+        masks.add(changes)
+    assert len(masks) == 8192
+    print("overlap: exact routes for all phases over 4-20 levels;"
+          " 8192 scalar masks on 81 sites with 13 independent choices")
+
+
+def old_cell_rigidity():
+    """Integer identities for the scalar theorem, independent of any shear data."""
+    C0, H = 10300, F(1, 4**12)
+    assert C0*H < F(1, 512)
+    for B in (4, 16, 64, 256):
+        weights = [a*(B-a) for a in range(B+1)]
+        assert min(weights[1:-1]) == B-1 and sum(weights) == B*(B*B-1)//6
+        # Coefficients after summing adjacent drops by parts.
+        assert [weights[k+1]-weights[k] for k in range(B)] == [
+            B-1-2*k for k in range(B)]
+        assert C0*(H/B)*sum(weights) < 2*min(weights[1:-1])
+        assert 3*C0*H < 2-C0*H
+    # w_d averaged on one residue class mod b, d = b * r.
+    a, b, r, k = sp.symbols('a b r k', integer=True, positive=True)
+    w = lambda num, den: num*(den-num)/den**2
+    mu = lambda den: (1-den**-2)/6
+    identity0 = sp.summation(w(a+k*b, b*r), (k, 0, r-1))/r
+    assert sp.simplify(identity0-mu(b*r)-(w(a, b)-mu(b))/r**2) == 0
+    assert F(32, 5)**2*F(17, 240) < 4
+    # Size 4^6, exact second moment with no limiting argument.
+    length, m = 6, 4**6
+    numerators = [0]*m
+    for l in range(1, length+1):
+        d = 4**l
+        for i in range(m):
+            u = i % d
+            numerators[i] += u*(d-u)*(m//d)**2
+    average = F(sum(numerators), m**3)
+    variance = F(sum(v*v for v in numerators), m**5)-average**2
+    assert average >= F(5*length, 32) and variance <= F(17*length, 240)
+    print("old cell: exact moment coefficients for 4/16/64/256, periodic average identity,"
+          " variance bound on 4096 sites")
+
+
+def rotation_ties(n, b):
+    """Integer difference of the skew part, including a simultaneous half-integer."""
+    m, T = n**6, n**12*isqrt(n)
+    N, c = n**6*isqrt(n), isqrt(n)//2
+    assert (n*b).denominator == 1 and F(1, 4) <= b <= F(1, 2)
+    d = F(4*m*m-1, 4*m*m+1)
+    s = F(4*m, 4*m*m+1)
+    assert 0 < T*d-(T-c) == (N-T*s)/(2*m)
+    assert 2*(N-T*s) < F(1, 2*n)
+    tied = ((T-c)*b) % 1 == F(1, 2)
+
+    def skew(sign):
+        def column(u, v):
+            return (nearest(-T*(d*u+sign*s*v)), nearest(-T*(d*v-sign*s*u)))
+        x, y = column(1, 1)
+        return sum(column(b, b+1)) - b*x - (b+1)*y
+
+    assert skew(1)-skew(-1) == -4*N
+    return tied
+
+
+def old_knot_centres(knots, j, centres):
+    """Exact original signed controls in the spatial block 12."""
+    n, m = 4**j, 4**(6*j)
+    assert all((n*u).denominator == 1 for u in knots)
+
+    def b(k):
+        return F(1, 4)+2*sum(max(0, F(k, n)-u) for u in knots)
+
+    def matrix(k):
+        x = b(k)
+        e = sp.eye(4)
+        e[1, 1], e[1, 2], e[2, 1] = 1+x, -1, -x
+        return e
+
+    tied = 0
+    for centre in centres:
+        tied += rotation_ties(n, b(centre))
+
+        def read(x):
+            word = identity(m)
+            value = b(centre+x[1]//2)*m
+            assert value.denominator == 1
+            word[5], word[6], word[9], word[65] = m+int(value), -m, -int(value), 3*m//2
+            return tuple(word)
+
+        paths = {}
+        rows = original.issued_differences(
+            n, read, markers, widths=(m, n**12*isqrt(n)), separate=True, delivery=paths)
+        assert len(rows) == 74 and all(len(pair) == 2 for pair in rows)
+        assert all(tuple(v) == (0, 0) for pair in rows for v in pair)
+        for meter in (0, 1):
+            def path(sign):
+                raw = sp.Matrix(paths[meter, 0, sign, 1, sign])
+                return matrix(centre).inv()*raw[:4, :4]*matrix(centre+sign)/raw[4, 4]
+            defect = path(1)+path(-1)-2*I
+            assert defect == (-F(2, n)*int(F(centre, n) in knots))*(I[:, 2]*I[:, 1].T)
+    return tied
+
+
+def retained_knots():
+    """One or three retained bits. All neighbouring starts still transmit tau."""
+    width, pitch, j = 3, F(1, 4**6), 13
+    n = 4**j
+    assert j % 4 == 1
+    locations = ((1, 2, 6), (0, 4, 5))
+    assert [[sum(u**k for u in row) for k in range(3)] for row in locations] == [
+        [3, 9, 41], [3, 9, 41]]
+    bases = [(1+8*k)*pitch for k in range(width)]
+    reg = next(examples())[0]
+    roles = (1, 2, 3)
+    outer, all_bills, archived, messages, shared = set(), set(), set(), set(), set()
+    tied, controls = 0, 0
+
+    @lru_cache(None)
+    def table(level, values):
+        return joint(reg, roles, 4**level, data=values, engine=True)
+
+    for pattern in product((0, 1), repeat=width):
+        knots = tuple(base+pitch*i for base, e in zip(bases, pattern) for i in locations[e])
+
+        def b(u):
+            return F(1, 4)+2*sum(max(0, u-r) for r in knots)
+
+        def area(u):
+            return u/4+sum(max(0, u-r)**2 for r in knots)
+
+        def z(u, step):
+            return b(u)-b(u+step)
+
+        def check_site(level, u):
+            h = F(1, 4**level)
+            other = u+h if level % 4 == 1 else u
+            values = (z(u, h), z(u, h/4), z(other, h/4))
+            signals = table(level, values)
+            changed = int(level % 4 == 1 and u+h in knots)
+            assert signals == ((0, 1, 0, 1) if changed else (0, 1, 1, 0))
+            for (s, t), y in zip(product((1, -1), repeat=2), signals):
+                assert s*(-1)**(y+changed*(s == -1)) == t
+
+        outside = []
+        for base in bases:
+            for u in (base-pitch, base, base+7*pitch):
+                outside.extend((b(u), area(u)))
+        outer.add(tuple(outside))
+        for level in (j, j+1, j+2, j+3, j+4):
+            h = F(1, 4**level)
+            # Representatives of every slope, both sides of every kink,
+            # and the old interval ending there. Check the actual shift too.
+            for knot in knots:
+                for u in (knot-2*h, knot-h, knot, knot+h):
+                    check_site(level, u)
+                    assert area(u+h)-area(u) == h*(b(u)+b(u+h))/2
+                    fine = [b(u+i*h/4) for i in range(5)]
+                    assert sum(a+c for a, c in zip(fine, fine[1:])) == 4*(fine[0]+fine[4])
+        old_signs, bills = [], []
+        h, m = F(1, n), n**6
+        for k, (base, e) in enumerate(zip(bases, pattern)):
+            old = z(base-h, h)
+            fresh = z(base, h/4)
+            assert old == -6*k*h and fresh == -(6*k+2*e)*h/4
+            pivot = m*(9+b(base)+(6*k+1)*h)
+            assert pivot.denominator == 1
+            old_signs.append(int(pivot < m*(9+b(base+h))))
+            tau = 2*e-1
+            bills.append((old-h, fresh+tau*h/4))
+            assert table(j, (old, z(base-h, h/4), fresh))[2+(tau == -1)] == 0
+        assert tuple(old_signs) == pattern
+        all_bills.add(tuple(bills))
+        archived.add(tuple(old_signs))
+        for tau in product((-1, 1), repeat=width):
+            y = tuple(int(t != 2*e-1) for e, t in zip(pattern, tau))
+            messages.add((y, tau))
+            if len(set(pattern)) == 1:
+                shared.add((y, tau))
+        if pattern in ((0, 1, 0), (1, 0, 1)):
+            centres = {int(n*u) for u in knots} | {int(n*u)-1 for u in bases}
+            first = int(n*knots[0])
+            centres |= {first+2**(j-1)+i for i in (-1, 0, 1)}
+            tied += old_knot_centres(knots, j, sorted(centres))
+            controls += len(centres)
+    assert tied == 2 and len(archived) == 2**width
+    assert len(outer) == len(all_bills) == 1
+    assert len(messages) == 4**width and len(shared) == 2**(width+1)
+    assert (0, 1, 1, 1) == table(j, (0, 0, F(-1, 4*n)))  # half of the required jump
+    print("3 old bits: same outer transports and marked inputs, 8 archives, 64 vs 16"
+          " profiles; neighbouring starts through j+4;", controls,
+          "original 148-side controls incl.", tied, "simultaneous ties")
+
+
 def replay():
     regular_identity()
     calibration()
@@ -1306,6 +1536,9 @@ def replay():
     identical_bills()
     paid_returns(four_profiles())
     paired_intervals()
+    overlap_surface()
+    old_cell_rigidity()
+    retained_knots()
 
 
 if __name__ == "__main__":
