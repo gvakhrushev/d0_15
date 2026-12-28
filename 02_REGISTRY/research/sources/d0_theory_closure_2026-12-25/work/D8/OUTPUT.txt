@@ -363,3 +363,7 @@ slots=4 Vx=2 wrong returns=27 gap>=13732/10^6 before rounding
 slots=3 pairings=15 surviving anchor checks=960 all checks=2
 slots=4 pairings=15 surviving anchor checks=960 all checks=2
 extra memory: 8 roles, 4096 starts; post-loss central generator fails both tests
+--- check_trap.py ---
+Transfer of both moments, including m=4,16,36,64,100: exact
+Four martingales, three signed sums and three-active-axis reduction for all nine derangements: exact
+Hessian, J_2, Schur complement and ranks 28/122 for diagonal, mixed and null-coordinate frames: exact

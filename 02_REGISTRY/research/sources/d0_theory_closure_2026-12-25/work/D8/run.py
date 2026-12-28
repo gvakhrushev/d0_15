@@ -55,6 +55,7 @@ SUITE = (
     "addresses",
     "three",
     "golden",
+    "trap",
 )
 
 
