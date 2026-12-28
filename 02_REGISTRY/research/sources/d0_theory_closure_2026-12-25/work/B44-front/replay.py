@@ -9,7 +9,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 STUDIES = ("dimension", "dial", "corners", "readout", "d3", "d3b", "readers", "anti", "gain", "balance",
            "window", "null_front", "twins", "curved_raw", "raw_zero", "raw_twins", "recovery", "versions", "one_grid",
-           "lines", "units", "mean", "closed", "trace", "s_bridge", "mass")
+           "lines", "pairs", "units", "mean", "closed", "trace", "s_bridge", "mass")
 
 
 def main():
