@@ -7,16 +7,17 @@
 - **B** требует полного источника с действительным усилением и контролем ошибки после подъёма. **D** требует допуска до выбора поля и учёта независимых реакций. [Контракт 3 ноября](research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md) фиксирует прежний пробел. [Итоговое решение, пп. 1, 5, 7–8 и 12](gr_assembly/reviews/one-history-gr-composition.md) принимает оба условия только для указанной семьи.
 - **constitutive** принято [по двум возвратам](gr_assembly/reviews/old-signal-and-paid-returns.md) после состояния, описанного в [§7.8](research/D0_GR_CLOSURE_CONTRACT_RU.md#78-воспроизведение). Выбор этих вопросов для любого прибора из M1 остаётся за пределами континуальной инстанциации `D0.GRFinish.realization` (ядерный возвратный критерий формализован в `D0.GRClosure.M1InvolutiveReturn`).
 - **RAW-216** открыт в континуальном контракте отдельно; точная 1D/4D-дихотомия шаблона ($r \ge 4$, $O(h^8)$, квантование $q > 6$) доказана и скомпилирована в `D0.GRClosure.RAW216StencilThreshold`. [Как оспорить каждое решение и проверить цели книги 04](REVIEW_TESTS.md).
-- Все 6 модулей ядра `D0.GRClosure.*` из [плана формализации Lean 4](gr_assembly/LEAN_CLOSURE_BLUEPRINT.md) скомпилированы `lake build` (Lean 4.30.0, 0 `sorry`); переход к `GR_closed=true` требует полной континуальной PDE-инстанциации `D0.GRFinish.realization`.
+- Все 9 модулей ядра `D0.GRClosure.*` (6 модулей трека 9 + `GlobalSynthesis`, `RealizationPrototype`, `R5CliffordFockDichotomy`) скомпилированы `lake build` (Lean 4.30.0, 0 `sorry`); переход к `GR_closed=true` требует полной континуальной PDE-инстанциации `D0.GRFinish.realization`. Сводная публикационная статья по проверенному ядру: [D0_CORE_PAPER.md](../00_CORE_PAPER/D0_CORE_PAPER.md).
 
-## Теоретические треки 1–7 (аналитическая программа ядра)
+## Теоретические треки 1–10 (аналитическая программа ядра)
 
-Единый запуск всех 9 сертификатов ядра: `python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py`.
+Единый запуск всех 11 сертификатов ядра и аудитов: `python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py`.
 
 - **Транспорт и M1 (Фаза 5, трек 1)**: инвариантный транспорт `Family` (`vp_core_gr_family_transport.py`); базово-слоевое измельчение M1, точная метрика Конна в $\mathbb{Q}(\varphi)$ и динамическое $c_{\mathrm{D0}} = 1$ закрывают R3 (`vp_track1_m1_base_fiber_refinement.py`).
 - **Глобальное замыкание GR+YM и действие (треки 2–3)**: $Q_8 \to \mathfrak{su}(2)$ с бесследовостью при $D=4$, тождеством Бьянки ЭЯМ, квазиинволютивным подъёмом и Чеха-0 склейкой (`vp_track2_gr_ym_global_closure.py`); эндогенная унификация действия (`vp_track3_endogenous_action_unification.py`).
-- **Корневой фронтир R1–R5 (треки 4 и 7B)**: R1, R2, R4 закрыты через $Q_8$-структуру (`vp_track4_root_frontier_q8_resolution.py`); для R5 доказано универсальное base-$e$ no-go (трансцендентность $\ln\varphi$) и точное замыкание в собственной шкале $\log_{\varphi^3}$ на $\Lambda^*(V_{11})$ с весом $6/5$ при открытой границе физического отбора $(V_{11}, 6/5)$ (`vp_track7b_r5_clifford_fock_dichotomy.py`).
+- **Корневой фронтир R1–R5 (треки 4, 7B, 10)**: R1, R2, R4 закрыты через $Q_8$-структуру (`vp_track4_root_frontier_q8_resolution.py`); для R5 доказано универсальное base-$e$ no-go (трансцендентность $\ln\varphi$) и точное замыкание в собственной шкале $\log_{\varphi^3}$ на $\Lambda^*(V_{11})$ с весом $6/5$ при честной стоп-границе недоопределённости отбора $(V_{11}, 6/5)$ (`vp_track7b_r5_clifford_fock_dichotomy.py`, `vp_track10_r5_selection_boundary.py`, `D0.GRClosure.R5CliffordFockDichotomy`).
 - **Нелинейный подъём и RAW-216 в 1D/4D (треки 5–7A)**: правый обратный $A'_h R'_h = I_{42}$ и теорема Канторовича на FRW и Бринкманне (`vp_track5_nonlinear_curved_mesh_lift.py`); точный порог центрального шаблона $r_{\min} = 4$ ($O(h^8)$, квантование $q > 6$ для струй и $q > 8$ для полей, $T > n^9$) в 1D (`vp_track6_raw216_superconvergent_lift.py`) и на 4D-кофрейме Бринкманна с лоренцевым кручением (`vp_track7a_4d_raw216_coframe_lift.py`).
+- **Аксиоматическая гигиена (Этап 2)**: все 31 запись `assumptions.csv` стратифицированы на классы M (8), A (7) и P (16) в [ASSUMPTIONS_STRATIFICATION.md](ASSUMPTIONS_STRATIFICATION.md) с машинным аудитом (`vp_assumptions_stratification_audit.py`).
 
 ## Покрытие
 

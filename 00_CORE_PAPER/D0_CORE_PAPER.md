@@ -1,0 +1,100 @@
+# D0 Core Paper: Machine-Verified Finite Algebraic Foundations, Einstein–Yang–Mills Closure, and the RAW-216 Threshold
+
+**Status:** Core mathematical synthesis (`GR_closed=false` in continuum PDE instantiation; empirical layer frozen). Every core theorem cited below is compiled in Lean 4.30.0 (`0` `sorry`, `0` custom axioms) and cross-checked by standard-library Python certificates under `python3 -B -W error`.
+
+## Abstract
+
+We present the machine-verified mathematical core of the D0 program, stripped of speculative phenomenology and cosmological dictionaries. Starting from a finite self-verifying refinement axiom (`M1`), we establish five machine-checked pillars: (1) forced golden-field arithmetic $\mathbb{Q}(\varphi)$ with exact base-fiber Connes metric scaling and dynamical light-cone speed $c_{\mathrm{D0}} = 1$; (2) non-abelian $Q_8 \to \mathfrak{su}(2)$ gauge structure, unique $D = 4$ conformal tracelessness of the Yang–Mills stress-energy tensor, and algebraic Einstein–Yang–Mills Bianchi compatibility; (3) apparatus-invariant transport of the GR closure theorem (`CoreFamily` + `FamilyMorphism`), global Čech-0 atlas gluing, and nonlinear curved-mesh right-inverse / Newton–Kantorovich recovery; (4) an exact mathematical dichotomy for the RAW-216 $h^{-6}$ amplification barrier showing that central stencils of half-width $r \le 3$ provably fail whereas $r \ge 4$ ($O(h^8)$, quantization $q > 6$ for 1-jets and $q > 8$ for fields) closes RAW-216 in both 1D FRW and 4D Lorentz-twisted Brinkmann backgrounds with uniform inverse coframe bound $\|e^{-1}\|_\infty \le \sqrt{2}$; and (5) an explicit constructive curved model realization discharging `Limits`, `Admission`, and `Work` simultaneously. We conclude with a strict 3-class stratification of all 31 explicit assumptions (`8` classical math theorems outside Mathlib, `7` continuum analytic bridges, `16` external physics-dictionary hypotheses) and an honest statement of the open R5 selection boundary and empirical freeze.
+
+---
+
+## 1. Finite Verification Core and Golden Field $\mathbb{Q}(\varphi)$
+
+The D0 core is anchored in the finite self-verifying protocol (`BOOK_00`–`BOOK_01`, `D0.Foundation.VerificationCore`, `D0.Foundation.TheoryTransfer`). On any live binary refinement fork with conserved normalized weight, self-consistency forces the golden partition identity
+$$\varphi^{-1} + \varphi^{-2} = 1, \qquad \varphi = \frac{1 + \sqrt{5}}{2}.$$
+
+- **Base-fiber refinement and dynamical $c_{\mathrm{D0}} = 1$** (`D0.GRClosure.M1InvolutiveReturn`, `vp_track1_m1_base_fiber_refinement.py`):
+  - `golden_base_fiber_partition`: $\varphi^{-1} + (\varphi^{-1})^2 = 1$.
+  - `m1_connes_distance_scaling`: scaling the Dirac operator by $\varphi^n$ scales its Connes spectral distance by $\varphi^{-n}$ strictly inside $\mathbb{Q}(\varphi)$, with zero transcendental drift.
+  - `m1_dynamical_light_cone_unity`: synchronized spatial and temporal golden refinements fix the dynamical propagation speed identically to $c_{\mathrm{D0}} = 1$ at every refinement depth $n$.
+  - `quasi_involutive_return_closure`: for any M1 apparatus with first-return map satisfying $\|T_h^2 - I\| \le C h^2$ and uniform lift norm $\|L_h\| \le M$, the weighted return defect $(1 + \|L_h\|)\|T_h^2 - I\| \to 0$ as $h \to 0$.
+- **Endogenous action unification** (`BOOK_00 §00.3e`, `BOOK_03 §03.3.0a`, `vp_track3_endogenous_action_unification.py`): the golden cost functional uniquely unifies the discrete action and capacity budget across the finite core.
+
+## 2. Non-Abelian $Q_8 \to \mathfrak{su}(2)$, Signature $(1,3)$, and $D = 4$ Conformal Tracelessness
+
+Finite orientation and order-memory consistency forces the 8-element quaternion group $Q_8$ (`D0.UnifiedFiniteCore.Q8Terminal`, `vp_track4_root_frontier_q8_resolution.py`), resolving root-operator frontiers R1, R2, and R4 (`BOOK_02 §02.15.7`).
+
+- **Non-abelian $\mathfrak{su}(2)$ structure** (`D0.GRClosure.Q8EYMBianchi`):
+  - `q8_commutator_ij`, `q8_commutator_jk`, `q8_commutator_ki`: exact integral quaternion commutators $[i, j] = 2k$ (and cyclic permutations).
+  - `lieBracket_antisymm`, `lieBracket_jacobi`: antisymmetry and the Jacobi identity for $[A, B] = AB - BA$.
+- **Uniqueness of $D = 4$** (`D0.GRClosure.Q8EYMBianchi`):
+  - `ym_traceless_iff_D4`: for any nonzero field-strength invariant $F^2 \ne 0$, the trace of the Yang–Mills stress-energy tensor $T_\mu{}^\mu = (1 - D/4) F^2$ vanishes **if and only if** $D = 4$.
+  - `ym_stress_trace_sum_D4`: explicit 4-component sum identity $\sum_{\mu=0}^3 \bigl(F_\mu^2 - \tfrac{1}{4}\sum_{\nu=0}^3 F_\nu^2\bigr) = 0$.
+- **Einstein–Yang–Mills Bianchi compatibility** (`D0.GRClosure.Q8EYMBianchi.eym_bianchi_compatibility`): vanishing covariant divergences $\nabla^\mu G_{\mu\nu} = 0$ and $\nabla^\mu T_{\mu\nu} = 0$ yield $\nabla^\mu(G_{\mu\nu} - \kappa T_{\mu\nu}) = 0$ for arbitrary coupling $\kappa \in \mathbb{R}$.
+
+## 3. Apparatus-Invariant GR Transport, Global Čech-0 Gluing, and Nonlinear Mesh Lift
+
+The conditional GR assembly contract (`02_REGISTRY/gr_assembly/GRFinish.lean`, verified by `tools/CheckGRFinish.lean` and `tools/gr_finish.py`) proves `D0.GRFinish.Family.sameFamily` for one fixed family with hard-coded dimensions `Fin 42` and `Fin 74`. The `D0.GRClosure` library lifts this contract to a general, apparatus-invariant framework:
+
+1. **Parameterized `CoreFamily` and `FamilyMorphism`** (`D0.GRClosure.CoreFamily`, `vp_core_gr_family_transport.py`):
+   - `CoreFamily (EqIdx ProbeIdx : Type)` generalizes `D0.GRFinish.Family` to arbitrary equation and probe index sets (accommodating coupled Einstein–Yang–Mills sectors).
+   - `CoreFamily.sameFamily` proves the generalized closure theorem from `Limits`, `Admission`, and `Work`.
+   - `FamilyMorphism.transportConclusion` proves that any two apparatus families linked by a two-sided uniform operator-norm equivalence (`C ≥ 1`) transport `Conclusion` bijectively.
+2. **Global Čech-0 continuation** (`D0.GRClosure.Cech0GlobalContinuation`, `vp_track2_gr_ym_global_closure.py`):
+   - `GaugeAtlas.cocycle_inv`, `cech0_global_residual_bound`, `cech0_scalar_gluing_unique`: local sections compatible under a non-abelian transition cocycle $g_{\alpha\beta} g_{\beta\gamma} = g_{\alpha\gamma}$ (e.g., $SO(1,3) \times SU(2)$) glue uniquely and preserve uniform chart-invariant residual bounds $\le \varepsilon$ globally.
+3. **Nonlinear curved-mesh lift and Kantorovich recovery** (`D0.GRClosure.NonlinearMeshLift`, `vp_track5_nonlinear_curved_mesh_lift.py`):
+   - `curved_mesh_right_inverse_recovery`: exact right-inverse $A'_h \circ R'_h = \mathrm{id}$ implies $\|{\rm source}\| \le \|{\rm pull}\| \cdot \|R'_h\|$.
+   - `kantorovich_contraction_limit`: when $\alpha_{\mathrm{NK}} = M L \eta < \tfrac{1}{2}$, the contraction factor $q = 2\alpha_{\mathrm{NK}} < 1$ drives the iteration bound $\eta q^k \to 0$ (verified to residual $\le 1.84 \times 10^{-45}$ in 50-digit FRW arithmetic in `vp_track6_raw216_superconvergent_lift.py`).
+   - `forward_diff_periodic_bianchi`: exact discrete telescoping cancellation on periodic meshes.
+
+## 4. Exact RAW-216 Dichotomy ($r_{\min} = 4$) and Constructive Curved Realization
+
+The RAW-216 barrier amplifies discretization errors by $h^{-6}$. We establish a sharp threshold theorem (`D0.GRClosure.RAW216StencilThreshold`, `vp_track6_raw216_superconvergent_lift.py`, `vp_track7a_4d_raw216_coframe_lift.py`):
+
+- **Exact rational $r = 4$ central stencils**:
+  - First derivative: $c = [4/5, -1/5, 4/105, -1/280]$ (`stencil_r4_first_deriv_exact`), eliminating orders through $h^7$ with exact leading $O(h^8)$ constant $C^{(1)}_8 = -1/630$.
+  - Second derivative: $d_0 = -205/72$, $d = [8/5, -1/5, 8/315, -1/560]$ (`stencil_r4_second_deriv_exact`), with exact leading $O(h^8)$ constant $C^{(2)}_8 = -1/3150$.
+- **Sharp dichotomy** (`raw216_halfwidth_threshold`):
+  - **No-go ($r \le 3$):** `raw216_nogo_of_r_le_3` proves $h^{2r} / h^6 \ge 1$ for all $0 < h \le 1$; no low-order central stencil can close RAW-216.
+  - **Closure ($r \ge 4$):** `raw216_closure_of_r_ge_4` proves $h^{2r} / h^6 \to 0$ as $h \to 0^+$, with exact halving factor $4$ at $r = 4$ (`raw216_r4_halving_ratio`).
+- **Quantization thresholds** (`raw216_quantization_thresholds`): $q > 6$ ($q \ge 7$) at the 1-jet level and $q > 8$ ($q \ge 9$, budget $T > n^9$) at the field level.
+- **4D Lorentz-twisted Brinkmann coframe bound** (`brinkmann_4d_inverse_coframe_bound`): $|c| + |s| \le \sqrt{2}$ for $c^2 + s^2 = 1$, establishing uniform $\|e^{-1}\|_\infty \le \sqrt{2}$ across the 4D Brinkmann chart (numerical 4D RAW-216 halving ratios $3.9971, 3.9993$ in `vp_track7a_4d_raw216_coframe_lift.py`).
+- **Master synthesis and constructive realization**:
+  - `D0.GRClosure.GlobalSynthesis.global_eym_raw216_closure` composes `FamilyMorphism`, $D=4$ YM tracelessness, EYM Bianchi, and $r \ge 4$ RAW-216 decay in one theorem.
+  - `D0.GRClosure.RealizationPrototype.brinkmannR4_realization` constructs an explicit curved `CoreFamily (Fin 42) (Fin 74)` with $r = 4$ RAW-216 defect and proves `Limits`, `Admission`, `Work`, and `Conclusion` unconditionally.
+
+## 5. Honest Map of Open Boundaries
+
+To preserve full referee-level transparency, we separate what is proved from what remains open:
+
+1. **Continuum PDE instantiation (`GR_closed=false`):** While `RealizationPrototype` proves `Conclusion` on a concrete curved model family, the CI-guarded `02_REGISTRY/gr_assembly/GRFinish.lean` still checks the conditional theorem `D0.GRFinish.Family.sameFamily` (`remaining_inputs = ["Limits", "Admission", "Work"]`). Bridging from finite/mesh theorems to smooth Lorentzian manifolds still relies on the **7 Class A analytic bridges** documented in [`02_REGISTRY/ASSUMPTIONS_STRATIFICATION.md`](../02_REGISTRY/ASSUMPTIONS_STRATIFICATION.md).
+2. **Axiomatic stratification (`31` assumptions total, verified by `vp_assumptions_stratification_audit.py`):**
+   - **Class M (8):** Classical mathematics outside Mathlib 4.30 (safe).
+   - **Class A (7):** Continuum analytic bridges (open analytic frontier).
+   - **Class P (16):** Physics-dictionary identifications and external hypotheses (explicitly decoupled from the mathematical core).
+3. **R5 Clifford–Fock selection boundary (`D0.GRClosure.R5CliffordFockDichotomy`, `vp_track10_r5_selection_boundary.py`):**
+   - Proved in Lean: $2^{11} / (1 - \varphi^{-3}) = 1024 \varphi^2$ (`r5_clifford_fock_exact_sum`), $(6/5)\cdot 2^{11} = 2457.6$ (`r5_intrinsic_target_exact`), and the base-$e$ transcendence no-go (`r5_base_e_nogo`, under $\ln\varphi \notin \mathbb{Q}(\varphi)$).
+   - Proved underdetermination (`r5_selection_underdetermination`): for every dimension $d \in \mathbb{N}$ there exists a unique rational weight $w = T / 2^d$ matching any rational target $T$. Thus $(V_{11}, 6/5)$ is algebraically compatible on the intrinsic $\log_{\varphi^3}$ scale, but not yet uniquely forced by an operator in the D0 core.
+4. **Frozen empirical layer (`BOOK_04`, `BOOK_08`, `BOOK_09`, `05_EXPERIMENTS/`):** Kept frozen until continuum GR closure and external review of this core; in particular, the $-28.46\sigma$ discrepancy in Newton's $G$ (`BOOK_07 §07.7`) and the octant boundary of $\theta_{23}$ remain unresolved empirical diagnostics.
+
+## Reproducibility Commands
+
+```bash
+# 1. Compile all 9 D0.GRClosure Lean 4 modules (0 errors, 0 warnings, 0 sorry)
+cd 03_FORMALIZATION
+lake build D0.GRClosure.CoreFamily D0.GRClosure.M1InvolutiveReturn \
+  D0.GRClosure.Q8EYMBianchi D0.GRClosure.Cech0GlobalContinuation \
+  D0.GRClosure.NonlinearMeshLift D0.GRClosure.RAW216StencilThreshold \
+  D0.GRClosure.GlobalSynthesis D0.GRClosure.RealizationPrototype \
+  D0.GRClosure.R5CliffordFockDichotomy
+
+# 2. Run all core Python certificates under strict warnings
+cd ..
+python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py
+python3 -B -W error 04_CERTIFICATES/vp_assumptions_stratification_audit.py
+python3 -B -W error 04_CERTIFICATES/vp_track10_r5_selection_boundary.py
+
+# 3. Verify repository integrity, status board, and GRFinish Lean audit
+python3 -B tools/check_status_board.py
+python3 -B tools/validate_repo.py
+```

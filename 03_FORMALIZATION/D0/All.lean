@@ -269,10 +269,13 @@ import D0.Foundation.ZoneConnectivity
 import D0.Frozen.ConservedStressProjection
 import D0.GRClosure.Cech0GlobalContinuation
 import D0.GRClosure.CoreFamily
+import D0.GRClosure.GlobalSynthesis
 import D0.GRClosure.M1InvolutiveReturn
 import D0.GRClosure.NonlinearMeshLift
 import D0.GRClosure.Q8EYMBianchi
+import D0.GRClosure.R5CliffordFockDichotomy
 import D0.GRClosure.RAW216StencilThreshold
+import D0.GRClosure.RealizationPrototype
 import D0.Gauge.AlbertSMProjection
 import D0.Gauge.AnomalySums
 import D0.Gauge.BianchiResidual
