@@ -886,3 +886,7 @@ gauge correction: all 4 displayed substitutions match
 3842/3851: 10 exact energy and adjoint identities, wrong jump and active control fail
 3847/3857/3859: ratio 1+h*k/b, two half-integrals 1+1, log control 2*loss
 3864/3865: same principal part, radial correction 2*m*(e+r*e')*v'/r^2 nonzero
+== exchange_joint.py ==
+3876/3887: 7 exact Zerilli accelerations, W^-1 weighted square has a 1/w pole
+3878/3885: initial mismatch F -> 0, joint flux 0, omitting surface energy leaves v_t*p
+3879/3892: both tensor norms at 10 degrees, field and work exponents at 25 scales
