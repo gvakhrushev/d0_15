@@ -911,3 +911,9 @@ gauge correction: all 4 displayed substitutions match
 4032/4034/4045: matrix transport and 45 sets of powers
 4046/4047: 3 curvature symbols of rank 6, exact kernel of dimension 4
 4050/4051: flat harmonic shear, average / frequency^6 = +/-4(e^2 + 24e^4)
+== exchange_lags.py ==
+4055/4061/4088: initial correction, halving and 75 one-sided cubic tests
+4073: exact product on 3 samples, both wrong coefficients and offsets detected
+4078/4086: anisotropic energy, signed flux and both endpoint terms
+4066/4087/4093: 49 exponent choices, 1/17 and 6/17 at m=15/4
+4026 vs 4056: normalized old/new fundamental powers at N=2^64: 65536 and 1/16384
