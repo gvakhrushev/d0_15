@@ -966,3 +966,9 @@ gauge correction: all 4 displayed substitutions match
 4392/4403: overlapping uncut pulses at one event: 26 224 1852 14968
 4381-4386: 64 cost checks, inner-to-outer gain at b^2=s
 4395/4408/4412: rescaling of 4 orders, far speed h^1/4, lower bound j^2/q^3
+== exchange_storage.py ==
+4421/4430: 16 radial inversions split growing and decaying parts
+4427: two mixed coefficients, time product and spatial divergence signs
+4437-4440: 100 direct L variations, nonzero shift, divergence rank 9
+4442: 14 signed exterior integrals, derivative of C and divergence required
+4471-4473: speed j^-3, slice j^-1, two accumulations j^2/q^3 and j^8/q^3, X^2 j^11
