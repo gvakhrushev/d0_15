@@ -28,6 +28,13 @@ def main():
         "check_sum.py",
         "check_rare.py",
         "check_levels.py",
+        "check_smoothed.py",
+        "check_old_pressure.py",
+        "check_nostore.py",
+        "check_current.py",
+        "check_alternating.py",
+        "check_no_phi.py",
+        "check_observed.py",
     ):
         print(f"--- {filename} ---", flush=True)
         subprocess.run([sys.executable, "-B", str(here / filename)], check=True)

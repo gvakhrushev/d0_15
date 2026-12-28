@@ -132,3 +132,50 @@ Three different refinements, all nine ordered gaps: positive images and divisibi
 Density and precision budgets: 6144 prefix tests; sparse and positive-density penalties separated
 Old-site restriction at 4^1 through 4^4, two norms: amplification required
 Different background registers: 729 pairs of complete parity tasks
+--- check_smoothed.py ---
+K-only kernel: dimension 6, both signs. K plus old y: -v^2 J[1,0] with the same normalization.
+Column cancellation on the whole kernel by a polynomial identity before imposing stationarity.
+Signed scalar shifts and free single-column variations: 192 ordered pairs of distinct axes at 16 starts.
+Exact transverse projection bounds: 256 supports.
+--- check_old_pressure.py ---
+n 64 target [-1, -4] errors 8795824603135/144115188075855872 562812531240961/576460752303423488
+n 64 target [-1, 1] errors 8795824603135/144115188075855872 8796629909505/144115188075855872
+n 256 target [-1, -4] errors 36028659580272639/9444732965739290427392 36892925201760583681/604462909807314587353088
+n 256 target [-1, 1] errors 36028659580272639/9444732965739290427392 36028934458179585/9444732965739290427392
+n 1024 target [-1, -4] errors 147573917405308518399/618970019642690137449562112 2417849333387348646297601/633825300114114700748351602688
+n 1024 target [-1, 1] errors 147573917405308518399/618970019642690137449562112 147573987774052696065/618970019642690137449562112
+--- check_nostore.py ---
+n 64 u 0 all 148 sides pass, every second response <8h², every storage error <4h/j
+n 64 u 1/16 all 148 sides pass, every second response <8h², every storage error <4h/j
+n 256 u 0 all 148 sides pass, every second response <8h², every storage error <4h/j
+n 256 u 1/16 all 148 sides pass, every second response <8h², every storage error <4h/j
+n 1024 u 0 all 148 sides pass, every second response <8h², every storage error <4h/j
+n 1024 u 1/16 all 148 sides pass, every second response <8h², every storage error <4h/j
+--- check_current.py ---
+Three-dimensional face flux: derivative of all 96 noncommuting ordered loops, exact weights and factor Z/4.
+Exact tensor reconstruction and the common current for an arbitrary two-row gradient.
+FLRW n 64 t 0 all 148 sides pass, all components <8h², M errors <4h/j
+FLRW n 64 t 1/16 all 148 sides pass, all components <8h², M errors <4h/j
+FLRW n 256 t 0 all 148 sides pass, all components <8h², M errors <4h/j
+FLRW n 256 t 1/16 all 148 sides pass, all components <8h², M errors <4h/j
+FLRW n 1024 t 0 all 148 sides pass, all components <8h², M errors <4h/j
+FLRW n 1024 t 1/16 all 148 sides pass, all components <8h², M errors <4h/j
+--- check_alternating.py ---
+n 64 all 3996 raw integers are zero on 27 temporal triples, opposite reflected second mark
+n 256 all 3996 raw integers are zero on 27 temporal triples, opposite reflected second mark
+n 256 active time layers 8 sum of central jumps without divisor 16 all inherited values constant
+n 1024 active time layers 16 sum of central jumps without divisor 32 all inherited values constant
+n 4096 active time layers 32 sum of central jumps without divisor 64 all inherited values constant
+n 16384 active time layers 64 sum of central jumps without divisor 128 all inherited values constant
+--- check_no_phi.py ---
+Null G, arbitrary p: minor 4096, full kernel dimension 6, L_j=3(Z_j)_00 and L_K=4v, zero commutators on the joint kernel.
+Transverse transfer, both orders and four orientations: 48 arbitrary-matrix Laurent identities including the scalar sign.
+K0 shift: (13), (14) at all Laurent frequencies, arbitrary trace-free spatial block.
+Angular K0: full mixed derivative and curl including the factor (1+T0)/2, arbitrary symmetric G, both probe and background axes.
+--- check_observed.py ---
+Positive integer weights 64, 256, 4096, all masks and all thirds. Sites and box lengths: [(32, (4, 2, 2, 2)), (80, (4, 4, 4, 4)), (297, (5, 5, 5, 5))]
+Identity (5) for arbitrary symmetric G, weighted sum and right contraction.
+24 angular rows (7) on 4 full mask families and 16 mixed sign modes, scalar and joint frame rows.
+n 64 pass 888 sides < 1e-6 budget. Rejections (changed cosine, flipped beginning): [(24, 24), (8, 8)]
+n 256 pass 888 sides < 1e-6 budget. Rejections (changed cosine, flipped beginning): [(24, 24), (8, 8)]
+n 1024 pass 888 sides < 1e-6 budget. Rejections (changed cosine, flipped beginning): [(24, 24), (8, 8)]
