@@ -34,6 +34,10 @@ PINS = {
     "B46": B,
 }
 LOCAL = {
+    "one_net": "loop/check_one_net.py",
+    "three_moments": "stationary_law/check_three_moments.py",
+    "shift": "stationary_law/check_shift.py",
+    "all_shift": "stationary_law/check_all_shift.py",
     "full_s": "loop/check_full_s.py",
     "one_level": "loop/check_one_level.py",
     "origin": "roles/check_origin.py",
@@ -205,6 +209,10 @@ def main():
                       "time_so3": "time_so3_expected.txt",
                       "one_level": "one_level_expected.txt",
                       "full_s": "full_s_expected.txt",
+                      "one_net": "one_net_expected.txt",
+                      "three_moments": "three_moments_expected.txt",
+                      "shift": "shift_expected.txt",
+                      "all_shift": "all_shift_expected.txt",
                       "scale": "scale_expected.txt",
                       "corners": "corners_expected.txt",
                       "ricci": "ricci_expected.txt",
