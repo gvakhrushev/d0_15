@@ -3,6 +3,8 @@ Q8 P 24 one, thirds, worst half-pair / capacity: 7/6 7/6 7/6
 D8 P 24 one, thirds, worst half-pair / capacity: 7/6 -7/18 0
 detached P 12 one, thirds, worst half-pair / capacity: 7/3 7/3 0
 729 signed cases: P=24, opposite cycles after reversal, global sign free
+384 presentations and orders: unit step selects Q8, free role excludes P=28
+unit signal h, old 66: tight upper half-step fails, equality at capacity passes
 two comparison lines on three different retained words, external flip detected
 straight 148/148 pass, S(+0,+1)[1,1] zero
 hidden0 148/148 pass, S(+0,+1)[1,1] below -3

@@ -191,7 +191,7 @@ def mask(n):
         assert all(mixed(n, arm, 0) == (0, 0) for arm in (first, last))
 
 
-def group_bill(reg, blocks, n=64):
+def group_bill(reg, blocks, n=64, unit_step=False):
     """One shared comparison. Exact signed numerator from all affected placements."""
     m, T, D = n**6, n**12*isqrt(n), 3432
     N, L = (n//16)**4, 16*T
@@ -199,7 +199,8 @@ def group_bill(reg, blocks, n=64):
     assert D % len(blocks) == 0
     cap = 2*192*D*N*L**3*P
     norm = 32*D*(2*T)**4//n**8
-    jump = F(7*T, 4*n*isqrt(n)*n*m)
+    signal = F(1, n) if unit_step else F(7, 4*n*isqrt(n))
+    jump = F(T, n*m)*signal
     assert jump.denominator == 1
     total = 0
     for roles in blocks:
@@ -219,8 +220,8 @@ def group_bill(reg, blocks, n=64):
         assert (count, changed) == (192, 24)
     assert F(cap, norm) == F(3*P, 64*isqrt(n))
     W = [reg.W(*(reg.names[i] for i in (0, *roles))) for roles in blocks]
-    assert F(total, norm) == F(21*sum(W), 16*isqrt(n)*len(W))
-    assert (abs(total) > cap) == (28*abs(sum(W)) > len(W)*P)
+    assert F(total, norm) == F(3*n*sum(W), 4*len(W))*signal
+    assert (abs(total) > cap) == (16*isqrt(n)*n*signal*abs(sum(W)) > len(W)*P)
     return F(total, cap) if cap else F(0)
 
 
@@ -256,14 +257,42 @@ def calibration():
     print("729 signed cases: P=24, opposite cycles after reversal, global sign free")
 
 
+def free_role():
+    # Four order-eight presentations with all choices of representatives.
+    # Separating the two messages must work through every allowed assignment.
+    count = 0
+    for a, b in product((0, 1), repeat=2):
+        for eps in product((0, 1), repeat=4):
+            reg = Register("presentation", lambda g, h: mul8(g, h, a, b),
+                           (0, 0), (0, 1), [(j, s) for j, s in enumerate(eps)])
+            responses = []
+            for p in permutations((1, 2, 3)):
+                assert abs(group_bill(reg, [p], unit_step=True)) > 1
+                responses.append(abs(group_bill(reg, [p, cyc(p)], unit_step=True)))
+                thirds = group_bill(reg, [p, cyc(p), cyc(cyc(p))], n=256)
+                assert (abs(thirds) > 1) == bool(a and b)
+                count += 1
+            assert (min(responses) > 1) == bool(a and b)
+    # The first four roles of the seven-axis example give a false positive
+    # for the unit slope if the issuer may never use another fourth role.
+    extra = next(g for g, size in examples() if size == 28)
+    assert extra.n == 7 and len(extra.table()) == 28
+    for p in permutations((1, 2, 3)):
+        assert abs(group_bill(extra, [p, cyc(p)], unit_step=True)) > 1
+    for i in (4, 5, 6):
+        assert group_bill(extra, [(1, 2, i)], unit_step=True) == 0
+    print(count, "presentations and orders: unit step selects Q8, free role excludes P=28")
+
+
 def nearest(x):
     return (x + F(1, 2))//1
 
 
-def pulse(n, shift, bit=1):
+def pulse(n, shift, bit=1, unit_step=False):
     """shift in physical register units, before the 66 comparison."""
     m, fine = n**6, isqrt(n)
-    V = bit*7*m//(4*n*fine) + fine*nearest(shift*m/fine)
+    signal = m//n if unit_step else 7*m//(4*n*fine)
+    V = bit*signal + fine*nearest(F(shift)*m/fine)
     assert abs(F(V, m)) < F(1, 8) and V % fine == 0
 
     def affine(x):
@@ -285,8 +314,7 @@ def stability(n, defect):
     assert pulse(n, -scale/4 - F(isqrt(n), n**6)) < 1
     h = F(defect[1, 1])
     assert h < -3
-    # Find the first dyadic attenuation that brings the perturbed register
-    # under the original threshold. This is an adversarial command, not a fit.
+    # An adversarial dyadic attenuation with a response in the admission band.
     k = 0
     while -h/2**k > 2*scale:
         k += 1
@@ -313,6 +341,17 @@ def stability(n, defect):
     print("old 66 / capacity: zero 7/6, boundary 1, hidden1 k", k, "gives", response)
 
 
+def unit_boundary():
+    n = 64
+    fine = F(isqrt(n), n**6)
+    threshold = F(3, 2*n*isqrt(n))
+    for shift in (0, threshold, threshold+fine/2, threshold+fine):
+        images = [{pulse(n, s, b, unit_step=True) > 1 for s in (0, -shift, shift)}
+                  for b in (0, 1)]
+        assert images[0].isdisjoint(images[1]) == (shift < threshold+fine/2)
+    print("unit signal h, old 66: tight upper half-step fails, equality at capacity passes")
+
+
 def independent(records):
     """Independent comparison lines over the same retained preparation."""
     def line0(x, y, catalogue):
@@ -331,6 +370,8 @@ def independent(records):
 def replay():
     regular_identity()
     calibration()
+    free_role()
+    unit_boundary()
     n = 4096
     records = [register(n, arm)(corner) for arm in ("straight", "hidden0", "hidden1")]
     assert len(set(records)) == 3
