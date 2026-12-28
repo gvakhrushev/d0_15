@@ -890,3 +890,7 @@ gauge correction: all 4 displayed substitutions match
 3876/3887: 7 exact Zerilli accelerations, W^-1 weighted square has a 1/w pole
 3878/3885: initial mismatch F -> 0, joint flux 0, omitting surface energy leaves v_t*p
 3879/3892: both tensor norms at 10 degrees, field and work exponents at 25 scales
+== exchange_impedance.py ==
+3906/3911: flux cancels with surface subtraction and complement, both sign controls caught
+3917/3921: 3D divergence 2*u_t/r, two normal traces, lifting and endpoint weights
+3928/3932: phase control, 25 exponent pairs, 343 exact filter tests, weak square ratio < 1e-8 at l=10^8
