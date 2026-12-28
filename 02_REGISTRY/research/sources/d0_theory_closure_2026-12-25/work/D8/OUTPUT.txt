@@ -421,3 +421,28 @@ Dic3: each of 12 fixed questions, 144/1728 flips = 1/12, active=864
 A4: each of 12 fixed questions, 144/1728 flips = 1/12, active=1152
 Q8 x C2: each of 16 fixed questions, 192/4096 flips = 3/64, active=1536
 Q8: all eight graphs recover four pairs, threshold midpoint 17/192
+--- check_center.py ---
+coherent      Pi = 25165824  Omega = 256  R_B = 511704832  R_0 = 201326592
+shift         Pi =        0  Omega =   0  R_B = 536870912  R_0 = 201326592
+one_colour    Pi = 12582912  Omega = 256  R_B = 524287744  R_0 = 201326592
+two_colours   Pi = 12582912  Omega =   0  R_B = 524288000  R_0 = 201326592
+uniform       Pi = 12582912  Omega = 128  R_B = 524287872  R_0 = 201326592
+Exact checks passed.
+--- check_refusal.py ---
+Q8                       d=4 P= 24 reject reject reject
+D8                       d=4 P= 24 reject reject reject
+S3 x C2                  d=6 P=108 pass pass pass
+Q8 x C2                  d=8 P=192 pass pass pass
+two Q8 triples           d=6 P= 48 pass pass reject
+central shift            d=4 P=  0 pass pass pass
+Q8 and three A4 names    d=7 P= 28 reject pass reject
+Exact checks passed.
+--- check_polar.py ---
+Ordered pair threshold, Q8 count vectors 108900 exact 6 next 14 ties 48
+S3 noncentral negative and order three, minimum scores [32, 16]
+n 64 integer above the boundary 25165825 raw excess 20705239040371691362304267586831076357353326916511159665487572671397888
+n 64 five preparations x 148 sides. Two at or below, three strictly above, only 66 fails.
+n 256 integer above the boundary 6442450945 raw excess 782221814912442657127083144349201213843763863167719520244277932552082419109121295174424592384
+n 256 five preparations x 148 sides. Two at or below, three strictly above, only 66 fails.
+n 1024 integer above the boundary 1649267441665 raw excess 29551504647295859409209280075107710353809804452849085000961220053184291328622907958560699691163686730604970992730112
+n 1024 five preparations x 148 sides. Two at or below, three strictly above, only 66 fails.

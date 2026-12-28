@@ -64,6 +64,9 @@ SUITE = (
     "after",
     "active",
     "one_question",
+    "center",
+    "refusal",
+    "polar",
 )
 
 
