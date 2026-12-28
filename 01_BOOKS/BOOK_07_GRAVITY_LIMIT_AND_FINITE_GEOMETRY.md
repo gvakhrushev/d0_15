@@ -632,7 +632,7 @@ invisible to the detector can still affect a separate field equation.
 ### 07.10.1 Isotropy at second order
 
 Let $\mu$ be an invariant probability measure on a configuration space $\mathcal X$. Suppose a group acts orthogonally on
-$\mathbb R^3$ by $R_g$ and a measurable direction map $u:\mathcal X\to S^2$ satisfies $u(gx)=R_g u(x)$.[^b07-23] Define
+$\mathbb R^3$ by $R_g$ and a measurable direction map $u:\mathcal X\to S^2$ satisfies $u(gx)=R_g u(x)$. Define
 
 $$
 \Sigma=\int_{\mathcal X}u(x)u(x)^\top\,d\mu(x).
@@ -667,7 +667,7 @@ conclusion thus leaves orientation dependence at fourth order.
 ### 07.10.2 Which coefficient is bounded?
 
 For the complete tripartite graph with parts $9,11,13$, there are $33$ vertices and $9\cdot11+9\cdot13+11\cdot13=359$
-edges. Squaring the size of the four-letter alphabet gives $16$. This explains the arithmetic of a proposed ceiling [^b07-24]
+edges. Squaring the size of the four-letter alphabet gives $16$. This explains the arithmetic of a proposed ceiling
 
 $$
 |c_4|\ \stackrel{?}{\le}\ \frac{16\cdot359}{33}\delta_0^{12}
@@ -2395,8 +2395,4 @@ There is a precise repair on smooth connected regions, once the independent link
 
 ## Sources for the historical notation
 
-The following labels locate earlier derivations and proposals. The hypotheses in the text control their use.
-
-[^b07-23]: v17 IR-Lorentz Hull-Pushforward Lock, `SCHUR-LOCKED`
-
-[^b07-24]: v17 IR-Lorentz Hull-Pushforward Lock
+All historical manuscript provenance notes (`GOLDEN`, `v17`, `CVFT.v5`) have been moved to [02_REGISTRY/LEGACY_CROSSWALK.md](../02_REGISTRY/LEGACY_CROSSWALK.md).

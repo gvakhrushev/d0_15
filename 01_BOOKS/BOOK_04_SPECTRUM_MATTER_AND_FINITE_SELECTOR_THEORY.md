@@ -406,7 +406,7 @@ This is a rewriting of `D0-DELTA-ALPHA-MOMENT-001`. Counting all subsets gives $
 
 ### 04.6B Quaternionic signs and spin
 
-Left multiplication by $i$ satisfies $L_i^2=-I$ and $L_i^4=I$ [^b04-60]. $F_N=PU^\dagger QUP$ is positive. On a nonzero space it cannot equal $L_i$, since its square has nonnegative quadratic form. The order sign belongs to a transport operator. To interpret it as spin or weak chirality, identify physical rotations and the interaction.
+Left multiplication by $i$ satisfies $L_i^2=-I$ and $L_i^4=I$. $F_N=PU^\dagger QUP$ is positive. On a nonzero space it cannot equal $L_i$, since its square has nonnegative quadratic form. The order sign belongs to a transport operator. To interpret it as spin or weak chirality, identify physical rotations and the interaction.
 
 ### 04.6.PAULI Exchange, exclusion and a separate rate estimate
 
@@ -1169,5 +1169,3 @@ At the common centre of the circle $|z|^2\to 2$ in either convention. For both s
 ## Apparatus — sources & open obligations
 
 Historical manuscript provenance has been moved to [02_REGISTRY/LEGACY_CROSSWALK.md](../02_REGISTRY/LEGACY_CROSSWALK.md). Current scope is specified in the corresponding section and in the [claim registry](../02_REGISTRY/claims.csv).
-
-[^b04-60]: v17 Thm 04.6B / D0.Core. Proposed contradiction argument.

@@ -348,3 +348,11 @@ This registry preserves all historical manuscript provenance notes extracted fro
 | `[^b08-5]` | GOLDEN THE 61.1, DarkRatio. The dimension ratio becomes a measure ratio only with specified weights. |
 | `[^b08-2]` | GOLDEN THE 61.3 and CHK 61.5 concern the sign for positive coupling. The derivative of the full functional also involves the heat term. |
 
+## Additional Legacy Footnotes (`v17` / `D0-PHILOSOPHY-AND-METHOD`)
+
+| Book | Legacy Footnote ID | Historical Provenance |
+|---|---|---|
+| `BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md` | `[^b04-60]` | v17 Thm 04.6B / D0.Core. Proposed contradiction argument. |
+| `BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md` | `[^b05-13]` | D0-PHILOSOPHY-AND-METHOD §10. |
+| `BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md` | `[^b07-23]` | v17 IR-Lorentz Hull-Pushforward Lock, `SCHUR-LOCKED` |
+| `BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md` | `[^b07-24]` | v17 IR-Lorentz Hull-Pushforward Lock |

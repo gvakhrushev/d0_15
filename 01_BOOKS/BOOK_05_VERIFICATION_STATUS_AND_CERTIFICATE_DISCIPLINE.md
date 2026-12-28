@@ -143,7 +143,7 @@ The [status model](../tools/d0_status_model.py) defines the canonical release vo
 | `BRIDGE-ASSUMPTIONS-EXPLICIT`, `BRIDGE-CALIBRATION`, `CORE_BRIDGE_SPLIT` | Carry the comparison premises into every subsequent use. |
 | `EMPIRICAL-PASSPORT`, `PASSPORT-CLOSED` | An external comparison or its procedure. Both map to `EMPIRICAL_PASSPORT`. |
 | `EXTERNAL-BACKGROUND` | External information is required. |
-| `PROOF-TARGET`, `OPEN` | A proof or an application is missing [^b05-13]. A related finite check may already exist. |
+| `PROOF-TARGET`, `OPEN` | A proof or an application is missing. A related finite check may already exist. |
 | `FORMALISM`, `DEPRECATED` | A formulation or a retired claim, without a positive closure classification. |
 
 The phrase `MECH-LIMIT` in older text identifies an additional limit or identification needed after a finite calculation, as in `D0-GENERATIVE-DYNAMICS-001` and `D0-MODULAR-TIME-FLAVOR-001`. It is a prose qualifier. `LEM` means lemma.
@@ -529,6 +529,4 @@ The four Lean modules below remain in the build for import compatibility (`Final
 
 ## Historical sources
 
-The references below locate the earlier proposals. The qualifications in the text specify which implications can be used.
-
-[^b05-13]: D0-PHILOSOPHY-AND-METHOD §10.
+All historical manuscript provenance notes (`GOLDEN`, `D0-PHILOSOPHY-AND-METHOD`, `v17`) have been moved to [02_REGISTRY/LEGACY_CROSSWALK.md](../02_REGISTRY/LEGACY_CROSSWALK.md). The qualifications in the active text govern all implications.

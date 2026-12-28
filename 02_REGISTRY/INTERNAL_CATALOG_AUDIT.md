@@ -78,3 +78,19 @@
 ## 5. Готовность локального Mathlib 4 к Этапу V (`LightCondensed`)
 
 В локальном пресобранном Mathlib 4 (`03_FORMALIZATION/.lake/packages/mathlib/Mathlib/Condensed/Light/`) доступны все 16 модулей: `AB`, `Basic`, `CartesianClosed`, `EffectiveEpi`, `Epi`, `Explicit`, `Functors`, `Instances`, `InternallyProjective`, `Limits`, `Module`, `Monoidal`, `Sequence`, `Small`, `TopCatAdjunction`, `TopComparison`. Это позволяет на Этапе V реализовать `S_D0 = {A,B}^ℕ` как настоящий `LightProfinite` / `LightCondSet` и конструктивную башню колонно-конечных матриц ($M$-модулей) над $\mathbb{Z}[\varphi]$ без декоративных обёрток.
+
+---
+
+## 6. Статус выполнения плана (Этапы I–VI)
+
+| Этап | Коммит | Статус | Ключевой результат |
+|---|---|---|---|
+| Этап I | `8f6281b6c` | ВЫПОЛНЕНО | Создана карта аудита `02_REGISTRY/INTERNAL_CATALOG_AUDIT.md`. |
+| Этап II | `042db7dc1` | ВЫПОЛНЕНО | Чистый универсальный фасад в `BOOK_00 §00.0`, перенос `§00.10` → `BOOK_05 §05.31` и `§00.18` → `BOOK_07 §07.57`, де-декорирование `BOOK_01`. |
+| Этап III | `ab4c08829` | ВЫПОЛНЕНО | 4 селекторных модуля и 3 интерфейса выведены из `Proof Spine`/`Theorem Owners`; $S_{\rm fb}$ отделён от штрафных блоков; `SICalibrationClosure` переименован в `External Unit Convention Map`; единый реестр `BOOK_05 §05.32`. |
+| Этап IV | `79bc25149` | ВЫПОЛНЕНО | 5 миллениум-секций вынесены в `90_ARCHIVE/millennium_legacy/README.md`, 310 legacy-сносок вынесены в `02_REGISTRY/LEGACY_CROSSWALK.md`, устранён дубль $\Lambda_{\rm act}$. |
+| Этап V | `9047d33aa` + доработка | ВЫПОЛНЕНО | Скомпилирован слой `Mathlib.Condensed.Light` (`LightVerificationSheaf.lean`, `ColumnFiniteSolidTower.lean`, `vp_track11_light_condensed_audit.py`), очищен докстринг `SolidPhi.lean`. |
+| Этап VI | `9047d33aa` + доработка | ВЫПОЛНЕНО | Синхронизированы `D0_CORE_PAPER.md`, `VOCABULARY.md`, `STATUS_BOARD.md`, `formal_support.csv`, `D0/All.lean`; `validate_repo.py PASS warnings=0`, 12/12 сертификатов PASS. |
+
+*Примечание по `formal_support.csv`:* 6 выведенных из `Proof Spine` модулей (`Book04ConcreteSelectors`, `Book04FullSupportSelectors`, `Book04CoefficientOrigin`, `CKMBasisOrigin`, `FiniteSpin2Dynamics`, `CriticalCollapseDSS`) сохраняют техническую роль `EXPLICIT_SUPPORT` в `formal_support.csv` исключительно для целостности импортов `FinalBridgeIndex.lean` и валидатора репозитория.
+

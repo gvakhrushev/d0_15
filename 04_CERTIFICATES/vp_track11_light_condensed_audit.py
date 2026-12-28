@@ -65,6 +65,8 @@ def main() -> int:
             "def d0ArchiveLightCondSet",
             "def binaryRecordLightProfinite",
             "theorem two_verifier_equalizer_descent",
+            "theorem lightProfinite_effectiveEpi_two_verifier_descent",
+            "theorem refineBy_eval",
         ],
     )
     check_lean_file(
@@ -73,7 +75,10 @@ def main() -> int:
             "instance : CommRing ZPhi",
             "theorem norm_mul",
             "structure ColFinMat",
+            "instance [Ring R] : Ring (ColFinMat R)",
             "theorem goldenShiftSolidOp_charpoly",
+            "theorem goldenShiftSolidOp_mul_inv",
+            "theorem goldenBlockPow_trace",
             "structure SolidVsLiquidBoundary",
         ],
     )

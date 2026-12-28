@@ -15,11 +15,13 @@ Genuine `Mathlib.Condensed.Light` formalization of D0's finite-stage verificatio
    the binary record tower `S_n = (Fin n → Bool)` and its inverse limit `{A, B}^ℕ` as a
    genuine `LightProfinite` object and `LightCondSet`.
 3. `FiniteStageObservable` — observables factoring through a finite stage `ArchivePoints N`
-   via the continuous stage projection `archiveStageProj N`, proved continuous and invariant
-   under stage refinement `N ↦ N + 1`.
-4. `two_verifier_equalizer_descent` — categorical/topological descent: for any surjective
-   cover `p : X → B` (an effective epimorphism in `LightProfinite`), readouts on `X` that agree
-   on every fiber pair `(x₁, x₂)` with `p x₁ = p x₂` descend uniquely to `B`.
+   via the continuous stage projection `archiveStageProj N`, proved continuous, closed under
+   arbitrary `k`-step stage refinement (`refineBy_eval`), and functorial under pullback along
+   continuous maps from any `LightProfinite` test object (`pullback_continuous`).
+4. `lightProfinite_effectiveEpi_two_verifier_descent` — bridges D0's two-verifier principle
+   directly to Mathlib's `EffectiveEpi` in `LightProfinite`: for any effective epimorphism
+   `p : X ⟶ B` in `LightProfinite.{0}`, any readout on `X` invariant on fiber pairs descends
+   uniquely to `B`.
 
 Zero `sorry`, zero custom axioms.
 -/
@@ -116,6 +118,14 @@ theorem continuous_eval {α : Type*} [TopologicalSpace α] [DiscreteTopology α]
     (obs : FiniteStageObservable α) : Continuous obs.eval :=
   continuous_of_discreteTopology.comp (archiveStageProj obs.stage).continuous
 
+/-- Functoriality on `LightProfinite` test objects: pulling back any finite-stage observable
+along a continuous test map `g : C(T, D0Continuum)` yields a continuous readout on `T`. -/
+theorem pullback_continuous {T : LightProfinite.{0}} {α : Type*}
+    [TopologicalSpace α] [DiscreteTopology α]
+    (obs : FiniteStageObservable α) (g : C(T, D0Continuum)) :
+    Continuous (fun t : T => obs.eval (g t)) :=
+  obs.continuous_eval.comp g.continuous
+
 /-- Refinement of a stage-`N` observable to stage `N + 1` via `archiveProjection N`. -/
 def refine {α : Type*} (obs : FiniteStageObservable α) : FiniteStageObservable α where
   stage := obs.stage + 1
@@ -126,6 +136,20 @@ preserves its readout on every thread in `D0Continuum`. -/
 theorem refine_eval {α : Type*} (obs : FiniteStageObservable α) (x : D0Continuum) :
     obs.refine.eval x = obs.eval x :=
   congrArg obs.readout (archiveStageProj_compat obs.stage x)
+
+/-- Iterated `k`-step stage refinement from `N` to `N + k`. -/
+def refineBy {α : Type*} (obs : FiniteStageObservable α) : ℕ → FiniteStageObservable α
+  | 0 => obs
+  | k + 1 => (obs.refineBy k).refine
+
+/-- Multi-step projection compatibility: refining by any `k : ℕ` steps preserves evaluation
+identically on every thread in `D0Continuum`. -/
+theorem refineBy_eval {α : Type*} (obs : FiniteStageObservable α) (k : ℕ) (x : D0Continuum) :
+    (obs.refineBy k).eval x = obs.eval x := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    simpa [refineBy, refine_eval] using ih
 
 end FiniteStageObservable
 
@@ -151,6 +175,17 @@ theorem two_verifier_equalizer_descent {X B α : Type*} (p : X → B) (hp : Func
   · intro g hg
     exact two_verifier_cover_uniqueness p hp (fun x => (hg x).trans
       (hcompat _ _ (Classical.choose_spec (hp (p x)))).symm)
+
+/-- Direct bridge to Mathlib's `LightProfinite` Grothendieck site:
+for any effective epimorphism `p : X ⟶ B` in `LightProfinite.{0}` (equivalently, any
+continuous surjection of sequential profinite spaces), any verification readout on `X`
+that agrees across all fiber pairs `(x₁, x₂)` with `p x₁ = p x₂` descends uniquely to `B`. -/
+theorem lightProfinite_effectiveEpi_two_verifier_descent
+    {X B : LightProfinite.{0}} (p : X ⟶ B) [EffectiveEpi p] {α : Type*}
+    (f : X → α) (hcompat : ∀ x₁ x₂ : X, p x₁ = p x₂ → f x₁ = f x₂) :
+    ∃! g : B → α, ∀ x : X, g (p x) = f x := by
+  have hp : Function.Surjective p := (LightProfinite.effectiveEpi_iff_surjective p).mp inferInstance
+  exact two_verifier_equalizer_descent p hp f hcompat
 
 end
 
