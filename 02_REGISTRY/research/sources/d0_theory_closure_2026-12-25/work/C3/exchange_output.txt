@@ -813,3 +813,10 @@ flat harmonic axes: linear and nonlinear gradient powers 0,0 acceleration square
 3430: finite transform, 24 positions, 4 centers, nonseparable data, error < 1e-9
 3397-3403: 9 collinear sites, 16 flights, causal solve = path sum, peak in rho window 1/128
 3414: floors of squared-norm lower bounds for n=6,8,10 149 267 417
+== exchange_outtrace.py ==
+3452: polynomial residual 0 missing coefficient terms at t=1 33624/7 worst gap is a square
+3454-3458: interpolation tests 1440 angular margins eta/6 and 5*eta/8
+3475-3477: radial Laplacian, Neumann sign and outer maximum for degrees 0..25
+3464-3502: omega 4/3 cubic cost 1/3, quartic cost -1/3, individual mass error h^(7/2)
+3507-3509: outgoing price (a+1)^2/a^4, incoming (a-1)^2/a^4, spherical 1/r correction retained
+3510-3513: normal incidence cancels, outgoing factor -2*speed, variable-speed work residual 0
