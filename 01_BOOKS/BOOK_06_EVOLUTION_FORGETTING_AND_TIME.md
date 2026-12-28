@@ -51,6 +51,15 @@ a specified family of tests. A restriction to a subalgebra, a
 partial trace over a tensor factor and a map between scales are
 different operations. Identify the map before asking what it preserves.
 
+**Canonical disambiguation of *archive* in Book 06.** Because the word *archive* appears in four distinct mathematical roles across the D0 corpus, keep the following four objects strictly separate whenever a theorem or calculation is cited:
+
+| Sense | Mathematical object | Primary owner | What it does **not** automatically supply |
+|---|---|---|---|
+| 1. Complementary subspace | $\mathcal H_{\rm archive}=\mathcal H_{\rm active}^\perp$ ($\Pi_{\rm active}+\Pi_{\rm archive}=I$) | §06.4, `BOOK_01` §01.0 | A tensor-product factorization or partial-trace entropy |
+| 2. Forgetting / coupling kernel | Dephasing map $\Delta(\rho_N)$ or max-entropy kernel $K_N^*$ | §06.5, §06.24 | Recovery of erased labels without a joint isometry |
+| 3. Accumulated scalar transfer | $B_t=(1-p^t)A_0$ under repeated golden split $A_{t+1}=pA_t$ | §06.40 | Microscopic operator structure or physical dark-sector identification |
+| 4. Scene adjacency kernel | 30-dimensional $\ker A$ of $K(9,11,13)$ ($\operatorname{rank}A=3$) | §06.34a, `BOOK_01` §01.20 | Nonzero active–archive coupling without a separate step operator $U_N$ |
+
 ### 06.1.1 Heat-trace operator and the u↔t bridge
 
 For a finite positive semidefinite Laplacian $L$ with eigenvalues $\lambda_i$, write [^b06-3]
@@ -953,6 +962,8 @@ bounds below noise at one input. This [counterexample](../03_FORMALIZATION/D0/Pr
 
 ## 06.27 Lepton magnetic moment as RG/forgetting bridge
 
+*Status: Frozen empirical cross-reference. Phenomenological evaluation in `05_EXPERIMENTS/LEPTON_GM2_PASSPORT/` is frozen until the theoretical core and GR closure are complete; the bridge schema below is retained for structural continuity.*
+
 The lepton anomalous magnetic moment $a_\ell=(g_\ell-2)/2$ is an observable. Intermediate parameters, matching and truncation of the [reference calculation](https://arxiv.org/abs/2505.21476) can depend on scheme and scale. Write the proposed additional contribution as
 
 $$
@@ -1645,6 +1656,8 @@ $$
 
 ### Eliminating the SI rate against expansion
 
+*Status: Frozen empirical cross-reference. The DESI DR2 retrospective fit below belongs to the frozen applied layer (`05_EXPERIMENTS/`); the internal integer-depth identity above is independent of it.*
+
 Combine the drift equations $\dot z=(1+z)H_0-H(z)$ in FLRW and
 $\dot z=\rho\log\varphi\,(1+z)$ in the constant-rate interpolation. They imply
 
@@ -1723,6 +1736,8 @@ To compare this proposal with running in a field theory, one would need to recov
 on matter content and thresholds. The example in §06.31 gives a discrete slope for specified samples. It cannot predict those samples.
 
 ### An experimental analogy
+
+*Status: Frozen empirical cross-reference. Dusty-plasma phenomenology (`D0-DUSTY-PLASMA-001`) is frozen until the theoretical core and GR closure are complete.*
 
 In [Vasiliev and Vasilieva's dusty-plasma experiment](https://doi.org/10.1063/5.0310772) the response of particles to an electron beam depends on
 the operating regime. The proposed comparison treats the beam as a probe
@@ -2036,6 +2051,20 @@ $$
 Consequently a stage with no increase in the number of occupied names is a permutation with unit transmission. If the initial mass is one and each binary split uses one codeword of integer length per transition, $p^a+p^b=p^m$ forces the child lengths to be $m+1,m+2$. Both exceed $m$ and $2p^{m+2}<p^m$. This argument neither determines the order of the two letters nor covers a split into packets of codewords.
 
 Multiplying every amplitude at a stage by the same factor below one leaves a normalized report unchanged. The absolute bound can then fail. Also, when paths interfere, a reported terminal name need not resolve them. The [balance with a common output](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/FLOW_RU.md#3-если-несколько-путей-дают-один-результат) specifies the extra evidence needed from the credits. The [two experiments in Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price) retain their own calibration. Neither experiment requires recording the path during coherent transfer.
+
+### 06.43.1 Operational derivation of no-amplification from M1 and the first-return deadline
+
+The delivery-balance inequality $P_w \le R_w$ is not an external optimality postulate (`optimal` is not an independent premise of the dynamics). It is forced by two operational requirements already owned by Books 00–03:
+
+1. **No unbilled probability source (M1).** Each stage must pay for its delivered transitions from the prefix-code budget $\sum_e r_e \le 1$ and the endpoint credit bounds $s_i \ge \mu_i$, $u_k \ge \mu'_k$ (established without re-normalization by the early-receipt stop in [Book 03 §03.27](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price)). Exceeding $R_w$ on an occupied history $w$ would require either an unbilled external weight (an exogenous catalogue forbidden by M1) or a hidden re-normalization that discards refusals.
+2. **First-return accountability before $V^2=I$.** On a two-pass clock where the second pass restores the input ($V^2=I$), an error or unbilled detour that is only checked after $V^2=I$ disappears ([Book 01 §01.25](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0125-who-can-distinguish-two-histories-in-time)). Enforcing the absolute weight bound $P_w \le R_w$ on the resolved record *before* the second pass forces $\mathbb E_P\log(P_w/R_w)\le 0$. Because every summand in the identity above — $D(\mu_0\Vert\nu)$, $I(E;H\mid i)$, $2D(q\Vert r)$, $H(E\mid k)$, and $\mathbb E_P\log\tfrac{s_i u_k}{\mu_i\mu'_k}$ — is individually nonnegative, each must vanish identically. Thus Markovianity, exact credit matching ($r_e=q_e=\mu'_k=u_k$, $s_i=\mu_i$), and the golden binary split lengths $(m+1,m+2)$ are forced by contradiction against M1 and the first-return deadline, without invoking an ad-hoc variational optimality assumption.
+
+### 06.43.2 Coherent-interference extension (trace-preserving instrument form)
+
+When intermediate paths are not recorded and can interfere coherently, replace the classical resolved-history distribution $P_w$ by a finite quantum instrument $\{\mathcal E_x\}$ with Kraus operators $K_x$ satisfying the trace-nonincreasing no-amplification bound $\sum_x K_x^\dagger K_x \le I$ (with equality when refusals are included explicitly as an outcome). Let $\rho_{\rm out} = \sum_x K_x \rho_{\rm in} K_x^\dagger$ be the post-stage state and $\sigma_{\rm paid}$ the paid reference state induced by the stage credits and prefix weights.
+
+- **Resolved-branch reduction.** On any decohered or projectively read history branch $w$, $\operatorname{Tr}(K_w \rho_{\rm in} K_w^\dagger) \le R_w$ reduces identically to the classical inequality $P_w \le R_w$ of §06.43.
+- **Interfering-branch balance.** When multiple paths interfere into a single terminal outcome $x$, path-level $H(E\mid k)$ is replaced by the quantum relative entropy $D(\rho_{\rm out}\Vert\sigma_{\rm paid}) \ge 0$ (monotonic under completely positive trace-preserving coarse-graining). Coherent transfer preserves unit transmission without recording the path precisely when the early-receipt test and coherent recombination test of [Book 03 §03.27](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price) jointly force $Z\ge 1$ and $\rho=0$.
 
 ## Sources and earlier formulations
 

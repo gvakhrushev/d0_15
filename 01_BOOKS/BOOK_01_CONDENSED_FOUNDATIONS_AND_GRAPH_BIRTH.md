@@ -48,6 +48,24 @@ D0.finite_effect_born_readout_unique
 D0.finite_effect_born_no_hidden_response
 ```
 
+## 01.0a Unified Self-Verifying Cycle Protocol (from M1 to φ, Q_8, and K(9,11,13))
+
+The five structural results of this book — the distinguishability tuple $\Sigma$, the golden split $\varphi^{-1}$, the quaternion role group $Q_8$, the marked triple $(9,11,13)$, and the complete tripartite graph $K(9,11,13)$ — are not five unrelated combinatorial choices. They are five consecutive projections of **one single operational requirement**: a finite, self-verifying registration cycle between two independent readers who share no external catalogue (**M1**).
+
+| Stage of the cycle | Operational requirement (forced by contradiction against M1) | Unique object forced | Formal owner & boundary |
+|---|---|---|---|
+| 1. Verdict & support | Two readers must compare completed records reproducibly without an external oracle | $\Sigma=(C,C^*,D_{\min},\Delta,R,O)$; orthogonal supports $\operatorname{supp}(\tau_x)\perp\operatorname{supp}(\tau_y)$ | `VerifiabilityNecessity.lean`, `BOOK_00` §00.3a, §01.1 |
+| 2. Scale-reuse split | Signed integer comparisons on the two-branch mass module $G_x=\mathbb Z+\mathbb Zx$ must survive repetition after the dominant branch without a new external unit ($xG_x=G_x$) | $x=p=\varphi^{-1}=(\sqrt5-1)/2$, $1-p=p^2$, half-gap $\delta_0=\tfrac{1}{2\varphi^3}$ | `Phi.lean`, §01.6, `BOOK_06` §06.6.A |
+| 3. Order & sign memory | One cycle must separate read counts ($R$ vs $RR$), operation order ($RW$ vs $WR$), and recover every starting state from any sign-sensitive detector under left translations ($z\in\langle d\rangle$ for $d\ne1$) | $Q_8\cong\Omega_8=\{A,B,C,D\}\times\{\pm\}$, identifiable without resets in one 73-command record | `CascadeFloorOrderMemory.lean`, `OneRecord.lean`, §01.7.1A, §01.25 |
+| 4. Halt & timing cuts | The rotating octet $\Omega_8$ needs one rotation-invariant halt address $\omega_0$, and the same two-bit role carrier is read at two fundamental cuts: question-before-message (min 2) and message-before-question (min 4) | $V_9=\Omega_8\sqcup\{\omega_0\}$; extensions $(9,\,9+2,\,9+4)=(9,11,13)$ | `WRecArchitecture.lean`, `SceneTripleUnique.lean`, §01.20, §01.25 |
+| 5. Distinguishability carrier | Join two sites iff some permitted future test separates them; nonadjacency is then an equivalence relation whose classes are the three timing shells | $K(9,11,13)$: $\lvert V\rvert=33$, $\lvert E\rvert=359$, $\lvert T\rvert=1287$, $\operatorname{rank}A=3$, $\dim\ker A=30$ | `ZoneCountCompleteness.lean`, §01.8, §01.20 |
+
+**Closing the $(1/2,1/2)$ vs. $(\varphi^{-1},\varphi^{-2})$ seam.** A fair coin $(1/2,1/2)$ is internally describable, so M1 without scale-reuse does not exclude it. The exact operational dividing line is **integer scale-reuse** ($xG_x=G_x$ on $G_x=\mathbb Z+\mathbb Zx$, §01.6 and `BOOK_06` §06.6.A): at $x=1/2$, $G_{1/2}=\tfrac12\mathbb Z$ maps to $xG_{1/2}=\tfrac14\mathbb Z\supsetneq G_{1/2}$, so translating the sub-branch comparison back to the original unit requires introducing a new denominator $2$ at every depth (an external scale counter). Requiring exact two-way integer translation $x^2=a+bx$ and $1=x(c+dx)$ on $1/2\le x<1$ eliminates every rational split and leaves $p=\varphi^{-1}$ uniquely.
+
+**Why one carrier holds both timing cuts.** A single cycle has two causal instants at which the writer can commit a message to the holder: *after* the query is fixed (only the 1-bit answer is needed: 2 messages) or *before* the query is fixed (the full distinguishable row of the two-bit role table must survive: 4 messages). Together with the rotation-invariant halt shell $V_9=\Omega_8\sqcup\{\omega_0\}$, these two operational cuts generate the three shells $(9,11,13)$ on one unified carrier.
+
+**Honest physical boundary.** Each implication in the table above is proved in Lean at its stated operational hypotheses. What remains outside M1 alone — and is tracked as the physical-realization obligation connecting Book 01 to Books 03, 06, and 07 — is demonstrating that a concrete physical apparatus implements exact integer scale-reuse, full left-translation access on $\Omega_8$, and both timing cuts on the same clock.
+
 ## 01.1 Standard-language reading of the foundation
 
 The foundational object is a profinite support represented as a condensed set on profinite test objects:

@@ -1301,7 +1301,7 @@ $$
  \Xi'_k=2P_{<k}\Gamma_k .
 $$
 
-Here $P_{<k}$ is the number of old copies. Both the change and the gain have doubled. This is why the same normalized comparison applies. Using a polar normalization in just one of the two experiments would lose the bound on $Z$. If a single instrument delivers resolved histories at their absolute paid weights, [the balance of the whole delivery](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0643-which-payments-does-one-complete-delivery-determine) also determines the transitions.
+Here $P_{<k}$ is the number of old copies. Both the change and the gain have doubled. This is why the same normalized comparison applies. Using a polar normalization in just one of the two experiments would lose the bound on $Z$. If a single instrument delivers resolved histories at their absolute paid weights, [the balance of the whole delivery](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0643-which-payments-does-one-complete-delivery-determine) — together with its M1/first-return derivation and coherent-instrument extension in [Book 06 §§06.43.1–06.43.2](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06431-operational-derivation-of-no-amplification-from-m1-and-the-first-return-deadline) — forces the transition weights, Markovianity, and golden branch lengths without an external optimality postulate.
 
 #### How precisely must the two probabilities be known?
 
