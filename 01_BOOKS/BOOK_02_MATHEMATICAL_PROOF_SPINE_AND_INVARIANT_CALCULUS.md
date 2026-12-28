@@ -1344,6 +1344,27 @@ At a vertex in the part of size 9, [two uniform steps](../04_CERTIFICATES/vp_vne
 
 Even here [conditioning](../04_CERTIFICATES/vp_vnext2_endpoint_conditional_expectation.py) matters. An incoming neighbor has degree 22 with probability $11/24$ under uniform edges and $(11/22)/(11/22+13/20)=10/23$ under uniform origins followed by a uniform step. Under NB the next degree-22 probability changes from $11/24$ to $(11-10/23)/23=243/529$ (`D0-VNEXT2-SCENE-XI-INTERTWINER-OWNER-001`). These tests leave the physical clock and measure open.
 
+### 02.15.6 M1 Base–Fiber Refinement, Exact Isometric Connes Metric, and Dynamical Light Cone
+
+Sections 02.15.2 and 02.15.5 isolate two structural obstructions: (i) raw vertex walks on $K(9,11,13)$ grow as $\rho^n$ ($\rho\approx 21.8374 > \varphi^4$) and split into non-unique completions (`W` vs `NB`, $15708\ne 14990$), and (ii) the diagonal word-tower Dirac operator $D_{N+1}=D_N\oplus(N+1)I_a$ commutes with $p_0=(1,0)$, making its Connes spectral distance infinite. Both obstructions share one cause: treating the 30-dimensional unobservable within-zone kernel $A_{30}=\ker A_K$ as spacetime branching while omitting nearest-neighbor coupling along the golden tiling.
+
+**Base–Fiber Factorization from M1 (`vp_track1_m1_base_fiber_refinement.py`).** By the future-profile quotient (`VerificationCore.representedRecord_eq_iff`) and the rank-3 zone decomposition $\mathbb Q^{33}=A_{30}\oplus S_1\oplus D_2$ (§02.34c), vertices inside a single zone ($V_9,V_{11},V_{13}$) are indistinguishable under a single adjacency tick. Operational refinement therefore splits only the **four distinguishable M1 role channels**—the registration channel $A$ ($1\in Q_8$) and the three spatial zone-orbit channels $B,C,D$ ($i,j,k\in Q_8\leftrightarrow V_9,V_{11},V_{13}$)—each governed by the unique golden halt language $W_n^\varphi$ (length-$n$ words forbidding `11`, $|W_n^\varphi|=F_{n+2}$), while $K(9,11,13)$ remains the **fixed 33-dimensional local scene fiber** at every base address:
+
+$$
+\mathcal B_n := (W_n^\varphi)^4 \otimes \mathbb Q^{33},
+\qquad
+\dim_{\rm base}(n) = F_{n+2}^4 \sim \frac{\varphi^8}{25}\,(\varphi^n)^4,
+\qquad
+\dim\mathcal B_n = 33\,F_{n+2}^4.
+$$
+
+Four exact properties hold (verified in exact $\mathbb Q(\varphi)$ and integer arithmetic in [vp_track1_m1_base_fiber_refinement.py](../04_CERTIFICATES/vp_track1_m1_base_fiber_refinement.py)):
+
+1. **Exact $\mathbb Q(\varphi)$ isometric refinement.** Assign each word $w\in W_n^\varphi$ its Perron–Frobenius cylinder measure $\mu_n(w)=\varphi^{-n}$ if $w$ ends in `0` and $\varphi^{-(n+1)}$ if $w$ ends in `1`, with cumulative position $x_n(w_j)=\sum_{i<j}\mu_n(w_i)\in[0,1]$. Then $\sum_{w\in W_n^\varphi}\mu_n(w)=1$ identically in $\mathbb Q(\varphi)$, the canonical M1 refinement $\iota_n:w\mapsto w0$ has zero `W`-vs-`NB` ambiguity and preserves exact left-endpoint positions $x_{n+1}(w0)=x_n(w)$, the diameter is $1-\varphi^{-2\lceil n/2\rceil}\to 1$, and the Gromov–Hausdorff distance to $[0,1]^4$ is bounded by $\varphi^{-n}\to 0$.
+2. **Exact 4D Weyl scaling.** Unlike raw vertex walks ($N_{\rm raw}(n)/\varphi^{4n}\to\infty$), the base count obeys $F_{n+2}^4/\varphi^{4n}\to\varphi^8/25\approx 1.87915$, and the periodic 4D discrete Laplacian eigenvalue count $N(R)/(R^4/(32\pi^2))$ converges cleanly to $1$ ($1.1231$ at $n=7$, $1.0476$ at $n=8$).
+3. **Finite isometric Connes metric.** Replacing the diagonal word-tower operator $D_{\rm diag}$ by the Perron-weighted nearest-neighbor Fibonacci Dirac $D_n^{(1)}=\begin{pmatrix}0&B_n^\top\\B_n&0\end{pmatrix}$ with $(B_n f)_j=(f_{j+1}-f_j)/\mu_n(w_j)$ and left-endpoint edge representation $\pi(f)=\operatorname{diag}(f_V)\oplus\operatorname{diag}(f_{V,\rm left})$ yields $\|[D_n^{(1)},\pi(p_0)]\|=\varphi^n>0$ (removing the §02.15.2 obstruction) and exact unit Lipschitz norm $\|[D_n^{(1)},\pi(x_n)]\|=1$, hence exact Connes distance $d_n(w_a,w_b)=|x_n(w_a)-x_n(w_b)|$ with exact isometric refinement $d_{n+1}(u0,v0)=d_n(u,v)$. On the internal $K(9,11,13)$ fiber, the unit-edge Dirac gives finite internal Connes distance $1$ between distinct zones and $2$ within the same zone.
+4. **Dynamical causal light cone ($c_{\rm D0}=1$).** Coupled with the $Q_8$ quaternion generators ($i^2=j^2=k^2=-I$, $ij=-ji=k$), the nearest-neighbor unitary split-step walk on the refinement lattice satisfies exact unitarity and strictly zero amplitude outside $|x-x_0|\le t$ (saturating $|x-x_0|=t$ for all $t$, with 2-step hopping rejected as a negative control), upgrading `InternalConeSpeed` ($c_{\rm D0}=1$) from a unit convention to a dynamical locality theorem on the flat base chart $[0,1]^4$ entering [Book 07 §07.0a](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#070a-core-to-gr-unification-from-φ-q_8-and-k91113-to-13-geometry-and-field-equations).
+
 ## 02.16 Archive/cosmology proof cells
 
 ### 02.16.1 Static archive-pressure coefficient closure
