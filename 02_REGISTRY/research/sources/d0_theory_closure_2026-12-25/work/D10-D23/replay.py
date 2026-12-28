@@ -23,11 +23,11 @@ ORIGINAL = SRC / "d0_gr_2026-11-18"
 C2 = "e9cc504e104f3378d4c4b54fc6c1c9fc94476bc1"
 B = "1b5b5dfc0032d43ff7114f2a28aa66ac1c7fe65d"
 PINS = {
-    "C3": "8d8aaaf0a8b704174c06c45ffb91e0f7fce8323b",
-    "B44-front": "23357e311ee2b0227df3f15b9a584b0815a92842",
-    "D3": "4225da10113bed77f240e3533493837490416a70",
-    "D4": "76eea288a96eb1dfb2a2faab834efcfefbec39d7",
-    "D8": "adc6a230e4130bbe3d68e541c40464ffe816ed66",
+    "C3": "4e53f21cf9e0b1cf4182ecc4f27805a554a8ad4e",
+    "B44-front": "10473096d7d5a4037a7323f9b32cb663e3e58952",
+    "D3": "c45ad6b7a3ab63a08a99acf385cb67ab9158c2d2",
+    "D4": "d077c93ef51f49bbad3fa151b757c50c87282f7e",
+    "D8": "a8c8f1c8919c4c789d75951cf5ec6b5aa01c1e83",
     "D9": "0f73f320f9508af5d4d712022e1c14826837f983",
     "C8": "b009996418bd942fb4d9a719fb8e53e2a0d94033",
     "C12": "3fde3b4fa5fdbe8c818b40dfd8cf8c94d0e0146b",
@@ -35,6 +35,7 @@ PINS = {
     "B46": B,
 }
 LOCAL = {
+    "two_ends": "loop/check_two_ends.py",
     "two_signs": "roles/check_two_signs.py",
     "one_order": "roles/check_one_order.py",
     "walsh": "wave_planes/check_walsh.py",
@@ -145,15 +146,16 @@ LOCAL = {
 }
 # Targeted replays only. D3/integration.py inspects another set of Git refs.
 CHOICES = {
-    "C3": "angular inward rewave lags surface four exposure variance nested difference slowname gauss ringwork ripple storage",
-    "B44-front": "dimension d3 d3b anti gain balance null_front s_bridge window mass readers dial corners readout lines twins curved_raw raw_twins raw_zero recovery units versions one_grid closed mean trace pairs anchors metric",
-    "D3": "audit calibration mark neutral nine pulses saturation single_pair slab zero line shell faces one_bit direction",
-    "D4": "one_order mass_data mass_rows same_mass motion dust curl two_curls winding packets axial div transverse positive diagonal orbit cycles circle rest quotient levels one_div critical planes sign morrey orbit_step time_shift dini series six no_axis capacity frame_split continuous below band metric_band sample_planes log_band",
+    "C3": "angular inward rewave lags surface four exposure variance nested difference slowname gauss ringwork ripple storage static uniform beam excess",
+    "B44-front": "dimension d3 d3b anti gain balance null_front s_bridge window mass readers dial corners readout lines twins curved_raw raw_twins raw_zero recovery units versions one_grid closed mean trace pairs anchors metric corner_price",
+    "D3": "audit calibration mark neutral nine pulses saturation single_pair slab zero line shell faces one_bit direction spread spread_rows",
+    "D4": "one_order mass_data mass_rows same_mass motion dust curl two_curls winding packets axial div transverse positive diagonal orbit cycles circle rest quotient levels one_div critical planes sign morrey orbit_step time_shift dini series six no_axis capacity frame_split continuous below band metric_band sample_planes log_band pairs",
     "D8": "calibration static static_law words blind bianchi impulse_shear one_name "
           "charge signal rosen burnett stored_temporal stored_transfer stored_wave regular resonance critical "
           "addresses diagonal_counter longitudinal subcritical three golden trap "
           "direction average sharp orders pair after active one_question center refusal polar four_torus four_symbols four_singular four_rank four_recoding "
-          "pressure_id pressure negative_second negative_raw single response angular_response one_square drift trace same_price repeated_bit ray square_sum curlfree curlwave curlwave_raw first_slice",
+          "pressure_id pressure negative_second negative_raw single response angular_response one_square drift trace same_price repeated_bit ray square_sum curlfree curlwave curlwave_raw first_slice "
+          "price_null contact thin axis_lift alphabet flux_cut free_mask",
     "D9": "metric tail_free tail_counter compact_threshold two_sides one_side one_four six one_mark late_bit sum three_grids rare levels "
           "smoothed old_pressure nostore current alternating no_phi observed open_loss closed_cost one_net flat_closed two_closed mean shear_archive secant slabs volume "
           "mixed layer layer_int boxing nullbox skew_sum pair unit two_weights six_flux unit_filter flux_edges flux_tensor flux_diag",
@@ -233,8 +235,8 @@ def check(where, script, extra, expected, label, trim=False):
     env = dict(os.environ, PYTHONHASHSEED="0", OPENBLAS_NUM_THREADS="1",
                PYTHONIOENCODING="utf-8", OMP_NUM_THREADS="1")
     env.pop("PYTHONOPTIMIZE", None)
-    if label in ("D3/one_bit", "D3/direction"):
-        # The owner reads two issuers at a pinned D8 commit via git show.
+    if label in ("D3/one_bit", "D3/direction", "D3/spread_rows"):
+        # The owner loads the pinned D8 issuers or D4 counter via git show.
         env["GIT_DIR"] = subprocess.check_output(
             ["git", "rev-parse", "--absolute-git-dir"], cwd=HERE, text=True
         ).strip()
@@ -321,6 +323,7 @@ def main():
                       "walsh": "walsh_expected.txt",
                       "one_order": "one_order_expected.txt",
                       "two_signs": "two_signs_expected.txt",
+                      "two_ends": "two_ends_expected.txt",
                       "scale": "scale_expected.txt",
                       "corners": "corners_expected.txt",
                       "ricci": "ricci_expected.txt",
