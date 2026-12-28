@@ -1008,3 +1008,9 @@ gauge correction: all 4 displayed substitutions match
 4799: two high frequencies at output (1,0): minor -1/1000000 ordinary product -999999/1000000
 4826: exact scalar identity; omitted terms leave C*Q*e or P**2*bx
 4810-4830: scale margins 4nu,3nu,8nu,7nu,nu/2; no time derivative of the unsmoothed speed
+== exchange_past.py ==
+4840-4854: p -> gamma for this proof: 4 -> 0, 5 -> 1/150, 8 -> 1/24
+4850: 576 normal tests; fixed boundary would fail 144 tests
+4865: all 55 residual monomials carry a field value; opposite sign doubles the derivative error
+4876/4881: zeta 11/40 L5 beam/remainder upper power -1/40 line^2 1/20 volume^2 -19/20
+4876/4881: zeta 7/8 L5 beam/remainder upper power 23/40 line^2 5/4 volume^2 1/4
