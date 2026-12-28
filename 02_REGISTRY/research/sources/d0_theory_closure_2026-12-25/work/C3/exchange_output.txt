@@ -826,3 +826,10 @@ Cartesian jets: gauge 4 Ricci 16 radii [2, 3, 5, 7] radial coefficient -642/49
 extension jets 3 Hardy polynomials 7 resolvent entries 196
 single-node high budget: 11 exact scales, max E=1/rho
 two pulse signs with 1/r term, annular factor 11*(1+lambda/a)^2
+== exchange_unsync.py ==
+two distances exact, signed Jacobian/(r_j*r_k)=-1/D, radial phase derivative exact
+unit ball jump: integral/(pi^2*ell/R^2)=16/15, primitive derivative=-t/R^2
+affine planes 9526 parallel 788 perpendicular 7632
+clock assignments 256, max null pairs 12 incidence identity exact
+shifted pulses: 27 receiver tests with exact focusing, event and pair energies agree
+Holder split exponent 1/22, 11/10 moment admissible
