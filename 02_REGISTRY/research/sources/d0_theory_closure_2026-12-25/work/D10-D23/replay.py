@@ -35,6 +35,8 @@ PINS = {
     "B46": B,
 }
 LOCAL = {
+    "two_signs": "roles/check_two_signs.py",
+    "one_order": "roles/check_one_order.py",
     "walsh": "wave_planes/check_walsh.py",
     "availability": "roles/check_availability.py",
     "form_six_energy": "wave_planes/check_form_six_energy.py",
@@ -317,6 +319,8 @@ def main():
                       "form_regular": "form_regular_expected.txt",
                       "availability": "availability_expected.txt",
                       "walsh": "walsh_expected.txt",
+                      "one_order": "one_order_expected.txt",
+                      "two_signs": "two_signs_expected.txt",
                       "scale": "scale_expected.txt",
                       "corners": "corners_expected.txt",
                       "ricci": "ricci_expected.txt",

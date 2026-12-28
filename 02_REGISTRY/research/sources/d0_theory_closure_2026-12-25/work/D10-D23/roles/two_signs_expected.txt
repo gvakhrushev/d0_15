@@ -1,0 +1,12 @@
+triple (0, 1, 4) squares and order (1, 1, 1) outside 1 inside 7/8
+signed tensor: determinant and rank four on every slot
+all subsets and issued signs for presentation 4 2 checks 14336
+triple (0, 1, 4) squares and order (1, 0, 1) outside 7/9 inside 17/24
+all subsets and issued signs for presentation 4 0 checks 14336
+triple (0, 4, 1) squares and order (0, 1, 1) outside 7/9 inside 17/24
+triple (0, 6, 7) squares and order (1, 1, 0) outside 7/9 inside 17/24
+all subsets and issued signs for presentation 6 3 checks 21504
+four early actions, all occupied hits: 7/8
+five early actions, all occupied hits: 7/10
+seven early actions, all occupied hits: 1/2
+split early actions, all occupied hits: 13/24
