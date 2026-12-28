@@ -35,6 +35,10 @@ PINS = {
     "B46": B,
 }
 LOCAL = {
+    "one_origin": "loop/check_one_origin.py",
+    "total_drift": "loop/check_total_drift.py",
+    "three_totals": "loop/check_three_totals.py",
+    "calibrated": "loop/check_calibrated.py",
     "fixed_a": "roles/check_fixed_a.py",
     "two_ends": "loop/check_two_ends.py",
     "two_signs": "roles/check_two_signs.py",
@@ -326,6 +330,10 @@ def main():
                       "two_signs": "two_signs_expected.txt",
                       "two_ends": "two_ends_expected.txt",
                       "fixed_a": "fixed_a_expected.txt",
+                      "one_origin": "one_origin_expected.txt",
+                      "total_drift": "total_drift_expected.txt",
+                      "three_totals": "three_totals_expected.txt",
+                      "calibrated": "calibrated_expected.txt",
                       "scale": "scale_expected.txt",
                       "corners": "corners_expected.txt",
                       "ricci": "ricci_expected.txt",
