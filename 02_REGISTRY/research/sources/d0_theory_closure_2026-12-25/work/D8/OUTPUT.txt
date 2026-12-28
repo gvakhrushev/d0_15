@@ -367,3 +367,57 @@ extra memory: 8 roles, 4096 starts; post-loss central generator fails both tests
 Transfer of both moments, including m=4,16,36,64,100: exact
 Four martingales, three signed sums and three-active-axis reduction for all nine derangements: exact
 Hessian, J_2, Schur complement and ranks 28/122 for diagonal, mixed and null-coordinate frames: exact
+--- check_direction.py ---
+Q8: 105 pairings, 256 marks, 2 tables, each with 80 marks below 1/6, 16 exact
+fixed binary readers: loss 4/16 on each of 64 trials, 4 settings, 8 distinct names
+Dic3: 72 paths, 3 marks exact, bit loss 4/24, max qubit loss (2-sqrt(3))/4
+Dic4: 128 paths, zero errors with a mark chosen after seeing the path
+--- check_average.py ---
+Sharp endpoints of the two finite intervals: 24, 10
+Counterexample n = 16 square and exchange errors 1/4 1/7
+Counterexample n = 32 square and exchange errors 1/8 1/15
+Counterexample n = 128 square and exchange errors 1/32 1/63
+Counterexample n = 512 square and exchange errors 1/128 1/255
+Q8 exhaustive, 256 bits x 105 pairings, 16 colorings x 2 exact tables
+Negative eigenspace of the exchange operator, exact compression at all eight addresses
+--- check_sharp.py ---
+All ordered multiplications, signatures, right continuations and probes verified.
+Anchored cost = 2/15 mean contrast off anchor = 14/15
+--- check_orders.py ---
+S3 3 pairs, 144 tests, empty return True inverse True sign False post False
+S3 3 pairs, 144 tests, empty return True inverse False sign False post False
+S3 3 pairs, 144 tests, empty return True inverse False sign False post False
+S3 3 pairs, 144 tests, empty return True inverse False sign False post False
+S3 3 pairs, 144 tests, empty return True inverse True sign False post False
+S3 3 pairs, 144 tests, empty return True inverse False sign False post False
+S3 3 pairs, 144 tests, empty return True inverse False sign False post False
+S3 3 pairs, 144 tests, empty return True inverse False sign False post False
+S3 3 pairs, 144 tests, empty return True inverse True sign False post False
+Q8 4 pairs, 384 tests, empty return True inverse True sign True post True
+Q8 4 pairs, 384 tests, empty return True inverse True sign True post True
+D8 4 pairs, 384 tests, empty return False inverse False sign True post True
+A4 6 pairs, 1440 tests, empty return False inverse False sign False post True
+A4, post-loss opposite partners, all names separated, both base returns pass the immediate bit
+--- check_pair.py ---
+extension n 16 tests 112 inverse False max error 0 mean 0
+extension n 32 tests 480 inverse False max error 1/2 mean 1/30
+extension n 48 tests 1104 inverse False max error 1/2 mean 1/23
+dicyclic n 12 tests 60 inverse True max error 1/6 mean 1/15
+quaternion n 8 tests 24 inverse True max error 0 mean 0
+quaternion n 8 tests 24 inverse True max error 0 mean 0
+--- check_after.py ---
+Q8: 48 double readings, 16 exact bits, one surviving pairing, loss flags both zero at D=1
+Dic3: 120 double readings, optimum 1/15, attaining bits 36, qubit (2-sqrt(3))/10
+--- check_active.py ---
+Q8: classes=4, center=2, minimum=0, edge occurrences=192
+dihedral: classes=4, center=2, minimum=2/3, edge occurrences=192
+Dic3: classes=6, center=2, minimum=1/9, edge occurrences=864
+Q8 x C2: classes=4, center=4, minimum=0, edge occurrences=1536
+512 signatures, 8 classes, 7 shifts on every signature, shortest odd walk = 7
+--- check_one_question.py ---
+Q8: each of 8 fixed questions, 48/512 flips = 3/32, active=192
+dihedral: each of 8 fixed questions, 16/512 flips = 1/32, active=192
+Dic3: each of 12 fixed questions, 144/1728 flips = 1/12, active=864
+A4: each of 12 fixed questions, 144/1728 flips = 1/12, active=1152
+Q8 x C2: each of 16 fixed questions, 192/4096 flips = 3/64, active=1536
+Q8: all eight graphs recover four pairs, threshold midpoint 17/192

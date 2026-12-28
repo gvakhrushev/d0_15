@@ -56,6 +56,14 @@ SUITE = (
     "three",
     "golden",
     "trap",
+    "direction",
+    "average",
+    "sharp",
+    "orders",
+    "pair",
+    "after",
+    "active",
+    "one_question",
 )
 
 
