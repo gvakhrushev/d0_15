@@ -612,3 +612,40 @@ degree 8
 H Matrix([[-1/(2*x + 2), 1/(2*x + 2), 1/4, 1/4], [1/(2*x + 2), -1/(2*x + 2), 1/4, 1/4], [1/4, 1/4, -x/8 - 1/8, 3/8 - x/8], [1/4, 1/4, 3/8 - x/8, -x/8 - 1/8]]) Q Matrix([[-(2*x + 1)/(2*(x + 1)), -1/(2*(x + 1)), (2*c*x + c + 4*x + 3)/(2*(x + 1)), (2*c*x + c + 4*x + 3)/(2*(x + 1))], [-1/(2*(x + 1)), 1/(2*(x + 1)), -(2*c*x + c - 2*x - 3)/(2*(x + 1)), -(2*c*x + c - 2*x - 3)/(2*(x + 1))], [(2*c*x + c + 4*x + 3)/(2*(x + 1)), -(2*c*x + c - 2*x - 3)/(2*(x + 1)), -(2*c**2*x + c**2 - 2*c + 12*x + 11)/(2*(x + 1)), (2*c**2*x + c**2 - 2*c + 12*x + 11)/(2*(x + 1))], [(2*c*x + c + 4*x + 3)/(2*(x + 1)), -(2*c*x + c - 2*x - 3)/(2*(x + 1)), (2*c**2*x + c**2 - 2*c + 12*x + 11)/(2*(x + 1)), -(2*c**2*x + c**2 - 2*c + 12*x + 11)/(2*(x + 1))]]) det -(2*c**2*x + c**2 - 2*c + 12*x + 11)*(4*c**2*x**2 + 4*c**2*x + c**2 - 8*c*x**2 - 16*c*x - 6*c + 4*x**2 - 6*x - 9)/(2*(x + 1)**3)
 
 Executed all contraction and elimination checks. See the statements for coefficient comparisons.
+--- check_pressure_id.py ---
+48 words, all coefficients over Z (times 16), net nonzero 1448
+XX, BX, BY, Yp, XY: 384 288 144 56 576
+controls: missing word or missing pole term both detected
+--- check_pressure.py ---
+48 words, exact P, A, J1, J2, including poles and time edges: 80
+stored with masks, parity 0 upper tensor 0 0 0 0 4 0 0 0 0 0
+stored with masks, parity 1 upper tensor 0 0 0 0 4 0 0 0 0 0
+flat, volume times squared shear/h, j=3: 507/8192
+flat, j 3 exact storage, 4 x 148 signs, shifts at seed 8,8,8
+flat, j 5 exact storage, 4 x 148 signs, shifts at seed 8,8,8
+flat, j 8 exact storage, 4 x 148 signs, shifts at seed 8,8,8
+--- check_negative_second.py ---
+48 oriented paths, three phases, E 16 K 24 phi 1 through order 2, y 4 through order 1
+without correction E_00[0]/h^2 = -93/2
+--- check_negative_raw.py ---
+n 64 N 0 148 pass, max/slots 0.000204, M error/h 0.117133
+n 64 N 1 148 pass, max/slots 0.000707, M error/h 0.117491
+n 64 N 2 148 pass, max/slots 0.000707, M error/h 0.117492
+n 64 N 8 148 pass, max/slots 0.000707, M error/h 0.117492
+n 256 N 0 148 pass, max/slots 0.000102, M error/h 0.117174
+n 256 N 1 148 pass, max/slots 0.000353, M error/h 0.117263
+n 256 N 2 148 pass, max/slots 0.000353, M error/h 0.117263
+n 256 N 32 148 pass, max/slots 0.000353, M error/h 0.117263
+n 4096 omit correction False missed [[], []]
+n 4096 omit correction True missed [[0, 1, 4, 5, 16, 22, 40, 46], [0, 1, 4, 5, 16, 22, 40, 46]]
+--- check_single.py ---
+shape (2, 2, 2, 2) all inverse edges, equality of 16 frame derivatives, sum 2856
+shape (3, 1, 4, 2) all inverse edges, equality of 16 frame derivatives, sum 962
+shape (1, 3, 3, 1) all inverse edges, equality of 16 frame derivatives, sum 5666
+Detected removal of one corner in 3 cases, explicit metric term in 48 directions.
+--- check_response.py ---
+n 64 296 exact zero differences, variance 1/64, peak meeting 1/(2n)
+n 256 296 exact zero differences, variance 1/64, peak meeting 1/(2n)
+n 1024 296 exact zero differences, variance 1/64, peak meeting 1/(2n)
+10 directions, paired versus two separate readings, 10 nonzero. Shear null in all.
+Negative null pressure on 10 directions. Angular -3/64 and coupled -24/64, total -27/64.

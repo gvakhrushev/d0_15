@@ -72,6 +72,12 @@ SUITE = (
     "four_singular",
     "four_rank",
     "four_recoding",
+    "pressure_id",
+    "pressure",
+    "negative_second",
+    "negative_raw",
+    "single",
+    "response",
 )
 
 
