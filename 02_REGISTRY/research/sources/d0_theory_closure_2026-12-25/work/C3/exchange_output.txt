@@ -917,3 +917,11 @@ gauge correction: all 4 displayed substitutions match
 4078/4086: anisotropic energy, signed flux and both endpoint terms
 4066/4087/4093: 49 exponent choices, 1/17 and 6/17 at m=15/4
 4026 vs 4056: normalized old/new fundamental powers at N=2^64: 65536 and 1/16384
+== exchange_surface.py ==
+4112/4113: variable symbol identity, outward normal and shift controls
+4118: bulk extension, time endpoints and sign of source
+4100/4106/4124: halving, 40 exponents, early cutoff 1/32 for (3/5,2/5)
+== exchange_four.py ==
+4128/4132: exact shift identities at 9 ratios, wrong last shift and sign rejected
+4137: triple integral for C2 splice at zero, all 4 crossing patterns
+4131-4138: margins 1/250, 3/100, 1/50, 6/25; interior threshold 1/152
