@@ -946,3 +946,7 @@ gauge correction: all 4 displayed substitutions match
 4278-4279/4286: two kernel widths, endpoint jump 0, one width fails
 4280/4283: positive and indefinite forms 2 nonzero variance correction, wrong factor rejected
 4269/4282/4290/4292: powers with s^-2 centers, initial windows and a L
+== exchange_slowname.py ==
+4299: arbitrary radial profile, travel factor a, reciprocal rejected
+4307-4311: direct cofactor on fixed sphere; linear 0, quadratic a/(6*r**3) wrong sign and dropped determinant rejected
+4294-4297: speed cost j^-2, variance j^10, energy and charge ratio j^2
