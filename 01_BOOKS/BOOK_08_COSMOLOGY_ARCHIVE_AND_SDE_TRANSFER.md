@@ -1,5 +1,7 @@
 # BOOK 08 — Cosmology, Archive, and Observable Transfer
 
+> **Status: FROZEN / APPLIED LAYER.** Cosmological models and survey comparisons in this book are frozen until the theoretical core (Books 00–03, Book 06) and the General Relativity derivation (Book 07) are closed.
+
 **What is fixed?** The normalized graph Laplacian has an intrinsic two-dimensional invariant sector. The roots used in the proposed $S_{DE}$ window are its eigenvalues. A pressure, redshift or survey prediction needs further data. The [expanding solution with a wrong energy](#0852-the-extra-expanding-solution) tests the field equations before any survey fit.
 
 **Standard-language guide.** A projection separates subspaces. A partial trace discards a tensor factor. A measurement returns a statistic. A phason here starts as a transverse shift of a cut-and-project window. Its dynamics and couplings require a model. See the [vocabulary](../02_REGISTRY/VOCABULARY.md).

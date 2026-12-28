@@ -103,6 +103,6 @@ python3 -B tools/run_research_certs.py --ref HEAD --base origin/main --workers 2
 ## История проверки
 
 [Сверка десяти расчётов](ARCHIVE_CERTIFICATE_REVIEW.md) ·
-[Разбор 19 файлов в ноябре](CERTIFICATE_CONSUMER_AUDIT_2026_11_28.md) ·
+[Разбор 19 файлов в ноябре](../90_ARCHIVE/process_audits_2026_12_28/CERTIFICATE_CONSUMER_AUDIT_2026_11_28.md) ·
 [Прежняя опись целиком](../90_ARCHIVE/d0_registry_2026_12_21/CERTIFICATE_INVENTORY.txt) ·
 [Её исходная редакция с активными ссылками](https://github.com/gvakhrushev/d0_15/blob/be88bf4e895fbc15e12269d47662cc7f318efdf3/02_REGISTRY/CERTIFICATE_INVENTORY.md)

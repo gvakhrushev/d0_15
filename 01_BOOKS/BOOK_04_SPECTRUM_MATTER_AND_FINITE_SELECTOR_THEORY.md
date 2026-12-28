@@ -1,5 +1,7 @@
 # BOOK 04 — Spectrum, Matter, and Finite Selector Theory
 
+> **Status: FROZEN / APPLIED LAYER.** Matter-sector readouts and empirical comparisons in this book are frozen until the theoretical core (Books 00–03, Book 06) and the General Relativity derivation (Book 07) are closed.
+
 Three questions separate a finite calculation from a particle prediction.
 
 1. **What is the state?** Give the space, transition and detector. Explain which records survive.
