@@ -24,10 +24,10 @@ C2 = "e9cc504e104f3378d4c4b54fc6c1c9fc94476bc1"
 B = "1b5b5dfc0032d43ff7114f2a28aa66ac1c7fe65d"
 PINS = {
     "C3": "cbc44841df7a109745b89bd4d3971f28002ca0b3",
-    "B44-front": "97a082aab7b1e66c68695b008f7c7c60051b121b",
-    "D3": "9c9522a9cc16dbf322d78dab67cb7f1266a05bc3",
+    "B44-front": "c0d372c4b47ab9a1b0f4553ad9175692ff2ce20e",
+    "D3": "9d7858e0997593715cc86c63da528af6a2daab3e",
     "D4": "baba8223f5e7990724e7ef93606e373a21513392",
-    "D8": "2315a21386eaa646df6f206fba36f63fc5d509a7",
+    "D8": "193630c783ad5bad8d40cd471e4f0b742ceea631",
     "D9": "993bced6ab5f59c99d8a63ffb6ee06ac5aecd27b",
     "C8": "b009996418bd942fb4d9a719fb8e53e2a0d94033",
     "C12": "3fde3b4fa5fdbe8c818b40dfd8cf8c94d0e0146b",
@@ -35,6 +35,9 @@ PINS = {
     "B46": B,
 }
 LOCAL = {
+    "finite_moments": "loop/check_finite_moments.py",
+    "dissipation": "loop/check_dissipation.py",
+    "local_price": "loop/check_local_price.py",
     "hidden": "loop/check_hidden.py",
     "one_meter": "loop/check_one_meter.py",
     "order_drift": "loop/check_order_drift.py",
@@ -113,14 +116,14 @@ LOCAL = {
 # Targeted replays only. D3/integration.py inspects another set of Git refs.
 CHOICES = {
     "C3": "angular",
-    "B44-front": "dimension d3 d3b anti gain balance null_front s_bridge window mass readers dial corners readout lines twins curved_raw raw_twins raw_zero recovery units versions one_grid closed mean trace",
-    "D3": "audit calibration mark neutral nine pulses saturation single_pair slab zero line shell",
+    "B44-front": "dimension d3 d3b anti gain balance null_front s_bridge window mass readers dial corners readout lines twins curved_raw raw_twins raw_zero recovery units versions one_grid closed mean trace pairs",
+    "D3": "audit calibration mark neutral nine pulses saturation single_pair slab zero line shell faces",
     "D4": "one_order mass_data mass_rows same_mass motion dust curl two_curls winding packets axial div transverse positive diagonal orbit cycles circle rest quotient levels one_div critical planes sign morrey orbit_step time_shift dini",
     "D8": "calibration static static_law words blind bianchi impulse_shear one_name "
           "charge signal rosen burnett stored_temporal stored_transfer stored_wave regular resonance critical "
           "addresses diagonal_counter longitudinal subcritical three golden trap "
           "direction average sharp orders pair after active one_question center refusal polar four_torus four_symbols four_singular four_rank four_recoding "
-          "pressure_id pressure negative_second negative_raw single response angular_response one_square drift",
+          "pressure_id pressure negative_second negative_raw single response angular_response one_square drift trace",
     "D9": "metric tail_free tail_counter compact_threshold two_sides one_side one_four six one_mark late_bit sum three_grids rare levels "
           "smoothed old_pressure nostore current alternating no_phi observed open_loss closed_cost one_net flat_closed two_closed mean shear_archive secant slabs volume",
     "C8": "plane_repair dual_plane stored_curl mixed_curl period_three gauge_peaks ring cubic_faces raw_scale rate all_waves zero_rate",
@@ -249,6 +252,9 @@ def main():
                       "order_drift": "order_drift_expected.txt",
                       "one_meter": "one_meter_expected.txt",
                       "hidden": "hidden_expected.txt",
+                      "local_price": "local_price_expected.txt",
+                      "dissipation": "dissipation_expected.txt",
+                      "finite_moments": "finite_moments_expected.txt",
                       "scale": "scale_expected.txt",
                       "corners": "corners_expected.txt",
                       "ricci": "ricci_expected.txt",
