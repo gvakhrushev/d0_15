@@ -50,10 +50,10 @@ def test(g, W, z):
     return (*moments(m, cv), m[rows, :])
 
 
-def record(A0, b, O, d, Z):
+def record(A0, b, omega, d, Z):
     B = b * b.T - A0
     g = B.row_join(b).col_join(b.T.row_join(sp.ones(1)))
-    T = O * B + d * b.T
+    T = omega * B + d * b.T
     m = -rat(8, 3) * sp.trace(D * T)
     v = sp.diag(*b) * Z
     U = (
@@ -68,7 +68,7 @@ def record(A0, b, O, d, Z):
         f = d + C * Z / 2
         P = eye[:, i] * f.T - f * eye[:, i].T
         W.append(skew(P, U[:, i] - P * b))
-    W.append(skew(O, d))
+    W.append(skew(omega, d))
     z = Z.col_join(sp.Matrix([m - b.dot(C * Z)]))
     return g, W, z
 
@@ -208,16 +208,20 @@ def axis():
     }
     R = sp.Symbol("r")
     Q = sp.Matrix([0, sp.Symbol("q1"), sp.Symbol("q2")])
-    O = alt(eye[:, 0]) * R
-    g, W, z = record(A, beta, O, Q - O * beta, Z)
+    omega = alt(eye[:, 0]) * R
+    g, W, z = record(A, beta, omega, Q - omega * beta, Z)
     V, L, eq = test(g, W, z)
     check(eq.subs(sub))
     check((V - A * (Q + Z / 4))[1:, :].subs(sub))
     check((L + A * (Q - Z / 2))[1:, :].subs(sub))
-    check(((W[0] * g)[:3, 3] - beta[0] * (Q - (1 - x) * Z / 2) + O * A[:, 0]).subs(sub))
+    check(
+        ((W[0] * g)[:3, 3] - beta[0] * (Q - (1 - x) * Z / 2) + omega * A[:, 0]).subs(
+            sub
+        )
+    )
     check(z.subs(sub) - Z.col_join(sp.Matrix([-beta.dot(Z)])))
     # Once u vanishes the mixed temporal contribution has to disappear too.
-    g, W, z = record(eye, zero, O, -Z / 4, Z)
+    g, W, z = record(eye, zero, omega, -Z / 4, Z)
     W = [w.subs(sub) for w in W]
     T = sp.Matrix(4, 4, lambda i, j: sp.Symbol("t%d%d" % (min(i, j), max(i, j))))
     q = sum(
