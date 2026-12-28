@@ -367,6 +367,183 @@ def independent(records):
     assert any((x != y) != ((x != y) ^ c) for x, y, c in product(records, records, (0, 1)))
 
 
+@lru_cache(None)
+def profile(j, k):
+    """New scalar values, in units 1/(1024*4**j), including negative addresses."""
+    if not j:
+        return 0
+    q, r = divmod(k, 4)
+    return (4-r)*profile(j-1, q) + r*profile(j-1, q+1) + (0, 1, 3, -4)[r]
+
+
+def exact_storage():
+    for j in range(1, 9):
+        n = 4**j
+        u = [profile(j, k) for k in range(n+1)]
+        assert u[0] == u[n] == 0
+        increments = [b-a for a, b in zip(u, u[1:])]
+        assert 2*sum(t*t for t in increments) == 35*j*n
+        for k in range(n):
+            q, r = divmod(k, 4)
+            d = increments[k]-increments[k-1]
+            prev = profile(j-1, q+1)+profile(j-1, q-1)-2*profile(j-1, q)
+            assert d == (prev-3, 1, -9, 11)[r] and d
+            if not r:
+                assert u[k] == 4*profile(j-1, q)
+                assert 2*sum(u[k+1:k+4]) == 3*(u[k]+u[k+4])
+    print("four children, old ends and trapezoids exact, levels 1..8, slope energy 35*j/2")
+    j = 6
+    n, m = 4**j, 4**(6*j)
+    for arm, center in [("flat", 0), ("kink", 0)]+[("rough", k) for k in (0, 1, 2, 3, 15, -211)]:
+        def height(level, k):
+            if arm == "rough":
+                return profile(level, k)
+            return abs(k) if arm == "kink" else 0
+
+        def read(x):
+            v = identity(m)
+            v[0] = 5*m//4
+            v[4] = m//8 + 5*(m//(1024*n))*height(j, center+x[0]//2)
+            v[65] = 3*m//2
+            return tuple(v)
+
+        data = {}
+        rows = original.issued_differences(
+            n, read, markers, widths=(m, n**12*isqrt(n)), separate=True, delivery=data)
+        assert len(rows) == 74 and all(len(pair) == 2 for pair in rows)
+        assert all(tuple(v) == (0, 0) for pair in rows for v in pair)
+
+        # Compare both chronological orders with the actual affine data, including
+        # the translation accumulated on the four fine edges in either orientation.
+        assert len(data) == 16
+        for (meter, i, a, k, b), raw in data.items():
+            t, x = (a, b) if i == 0 else (b, a)
+            fine = [F(1, 8) + F(5*height(j+1, 4*center+t*r), 1024*4*n) for r in range(5)]
+            path = sp.eye(5)
+            path[0, 4] = F(5*t, 4*n)
+            path[1, 4] = F(x, n) + t*sum(z+w for z, w in zip(fine, fine[1:]))/(8*n)
+            assert path*raw[4, 4] == sp.Matrix(raw)
+
+        def two(meter, i, a, k, b):
+            edge = sp.Matrix(data[meter, i, a, k, b])
+            end = tuple(2*(a*(r == i)+b*(r == k)) for r in axes)
+            return (sp.Matrix(4, 4, read(zero)[:16]).inv()*edge[:4, :4]
+                    * sp.Matrix(4, 4, read(end)[:16])/edge[4, 4])
+
+        for meter in (0, 1):
+            S = two(meter, 0, 1, 1, 1)+two(meter, 1, -1, 0, -1)-2*I
+            D = 0 if arm == "flat" else 2 if arm == "kink" else (
+                profile(j, center-1)+profile(j, center+1)-2*profile(j, center))
+            assert 1024*n*S == 5*D*I[:, 1]*I[:, 0].T
+            assert (D == 0) == (arm == "flat")
+        print("16 affine paths exact", arm, center, "148 zeros per meter, 1024*S_10/h", 5*D)
+
+
+def independent_addresses():
+    """One prepared old mesh. Only the choice of bits inside the old cells changes."""
+    j = 10
+    n = 4**j
+    m = n**6
+    width = 4
+    profiles = set()
+    for bits in product((0, 1), repeat=width):
+        def value(k):
+            cell, r = divmod(k, 4)
+            return bits[cell % width]*(0, 1, 3, -4)[r]
+
+        def read(x):
+            v = identity(m)
+            v[0], v[65] = 5*m//4, 3*m//2
+            v[4] = m//8 + 5*(m//(n*2**j))*value(1+x[0]//2)
+            return tuple(v)
+
+        # A bit at the inner node 1 is independent of the remaining cells.
+        data = {}
+        rows = original.issued_differences(
+            n, read, markers, widths=(m, n**12*isqrt(n)), separate=True, delivery=data)
+        assert len(rows) == 74 and all(len(pair) == 2 for pair in rows)
+        assert all(tuple(v) == (0, 0) for pair in rows for v in pair)
+        for meter in (0, 1):
+            measured = -2*I
+            for key, sign in [((0, 1, 1, 1), 1), ((1, -1, 0, -1), -1)]:
+                edge = sp.Matrix(data[(meter,)+key])
+                end = sp.Matrix(4, 4, read((2*sign, 2*sign, 0, 0))[:16])
+                measured += sp.Matrix(4, 4, read(zero)[:16]).inv()*edge[:4, :4]*end/edge[4, 4]
+            assert n*2**j*measured == 5*bits[0]*I[:, 1]*I[:, 0].T
+        decoded = []
+        for cell in range(width):
+            k = 4*cell
+            assert value(k) == value(k+4) == sum(value(k+r) for r in (1, 2, 3)) == 0
+            second = value(k+2)+value(k)-2*value(k+1)
+            decoded.append(int(abs(5*second) > 1))
+        assert tuple(decoded) == bits
+        profiles.add(tuple(decoded))
+    assert len(profiles) == 2**width
+    # The two changes smoothing later slopes have zero value and zero first moment.
+    for vector in ((1, -2, 1, 0), (0, 1, -2, 1)):
+        assert sum(vector) == sum(k*v for k, v in enumerate(vector)) == 0
+    print("one old preparation, 16 distinct address profiles, all old price changes zero")
+
+
+def transfer_checks():
+    """Test the factors before/after removing a power of two, without dividing at a root."""
+    from check_symbol import loop_matrix
+    from check_resonance import full
+    # Direct orientation and relative weights over the 48 original loops.
+    t = sp.symbols("t0:4", nonzero=True)
+    Q = [(1+z)*(1+1/z)/4 for z in t]
+    q = sp.symbols("q0:4", nonzero=True)
+    substitution = dict(zip(t, [z**-2 for z in q]))
+    row = loop_matrix(eta, q)[16, 1:]
+    for i in axes:
+        coeff = (t[i]-1)*(1+1/t[i])/2 * (sum(Q)-Q[i])
+        assert (row[i]-coeff.subs(substitution)).expand() == 0
+    # Do not assume the inputs of the two angular systems move together.
+    G = sp.Matrix([[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, -2, 0], [0, 0, 0, -3]])
+    assert G[0, 0] == G[1, 1] == 0 and G.det() < 0
+    H = full(G, sp.zeros(4, 1), sp.ones(4, 1))[16:, 16:]
+    assert H[:24, :24].rank() == 24
+    assert H[:, list(range(24))+[25, 26, 27, 28]].rank() == 28
+    # A single generation is insufficient. Use one new negative phase per axis.
+    branch = [[(F(1, 2*4**(j-i)) if j >= i else F(0)) for i in axes] for j in range(5)]
+    assert all(any(v == F(1, 2) for v in a) for a in branch[:-1])
+    assert all((4*b-a) % 1 == 0 for x, y in zip(branch, branch[1:]) for a, b in zip(x, y))
+    assert all(v != F(1, 2) for v in branch[-1])
+    print("48 loops, scalar stencil exact, null axes at zero: 24 and 28, four distinct poles")
+
+    # Work over triples of coefficients, modulo z**3 = 1. An odd phase z != 1
+    # is obtained by evaluating there. No approximate trigonometric arithmetic.
+    def pattern(k):
+        return (k*k+3*k+7) % 13 - 6
+
+    cases = 0
+    for kappa, b in product((1, 2, 4, 8), (-5, -3, 1, 3, 5)):
+        m = 4 if kappa <= 4 and b % 5 else 16
+        assert not (m % kappa or (m-1) % abs(b) or (m-1) % 3)
+        for p in (-5, 0, 3):
+            a, c, alt = [[0]*3 for _ in range(3)]
+            for k in range(m):
+                a[k*kappa % 3] += pattern(m*p+k*kappa*b)
+                alt[k % 3] += pattern(m*p+k*b)
+            for j, k in product(range(kappa), range(m//kappa)):
+                c[(j+k*kappa) % 3] += pattern(m*(p+b*j)+k*kappa*b)
+            assert a == c
+            if kappa == 2 and b == 1 and p == 0:
+                assert len(set(x-y for x, y in zip(a, alt))) > 1
+            for k0 in range(abs(b)):
+                offset = (m-1)*k0//b
+                for d in range(m):
+                    child = m*p+offset+d
+                    assert k0+b*child == m*(k0+b*p)+d*b
+                    assert (child-offset-p-d) % 3 == 0
+            cases += 1
+    # If one divides by 1+r at r=-1, the recursion misses its exact zero.
+    assert sum((-1)**j for j in range(2)) == 0
+    assert sum((-1)**(2*j) for j in range(4)) == 4
+    print("odd phase, negative and even exponents, exact subdivision:", cases,
+          "cases, direct replacement rejected")
+
+
 def replay():
     regular_identity()
     calibration()
@@ -379,6 +556,9 @@ def replay():
     print("two comparison lines on three different retained words, external flip detected")
     sample(n, "straight")
     mask(n)
+    transfer_checks()
+    independent_addresses()
+    exact_storage()
 
 
 if __name__ == "__main__":

@@ -14,3 +14,15 @@ equal by meter. Corner / capacity (both signs) hidden0 1 hidden1 506778668238028
 curved1 148/148 pass, S(+0,+1)[1,1] below -3
 curved2/5 148/148 pass, S(+0,+1)[1,1] below -3
 equal by meter. Corner / capacity (both signs) curved1 562941363683323/562949953421312 curved2/5 32769/32768
+48 loops, scalar stencil exact, null axes at zero: 24 and 28, four distinct poles
+odd phase, negative and even exponents, exact subdivision: 60 cases, direct replacement rejected
+one old preparation, 16 distinct address profiles, all old price changes zero
+four children, old ends and trapezoids exact, levels 1..8, slope energy 35*j/2
+16 affine paths exact flat 0 148 zeros per meter, 1024*S_10/h 0
+16 affine paths exact kink 0 148 zeros per meter, 1024*S_10/h 10
+16 affine paths exact rough 0 148 zeros per meter, 1024*S_10/h -90
+16 affine paths exact rough 1 148 zeros per meter, 1024*S_10/h 5
+16 affine paths exact rough 2 148 zeros per meter, 1024*S_10/h -45
+16 affine paths exact rough 3 148 zeros per meter, 1024*S_10/h 55
+16 affine paths exact rough 15 148 zeros per meter, 1024*S_10/h 55
+16 affine paths exact rough -211 148 zeros per meter, 1024*S_10/h 5
