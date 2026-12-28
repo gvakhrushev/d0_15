@@ -1,0 +1,4 @@
+9 stationary jets: all four divergences and mixed variations, nonzero spatial current
+incorrect lapse power rejected: 9
+inverse tt: -1627/72 -1015/72 -547/72 -223/72 1/4 0 -115/72 -367/72 -763/72
+weak matter term zero; trace zero
