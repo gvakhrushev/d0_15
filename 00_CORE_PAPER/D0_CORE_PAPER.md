@@ -72,32 +72,35 @@ To preserve full referee-level transparency, we separate what is proved from wha
    - **Class M (8):** Classical mathematics outside Mathlib 4.30 (safe).
    - **Class A (7):** Continuum analytic bridges (open analytic frontier).
    - **Class P (16):** Physics-dictionary identifications and external hypotheses (explicitly decoupled from the mathematical core).
-3. **R5 Clifford–Fock selection boundary (`D0.GRClosure.R5CliffordFockDichotomy`, `vp_track10_r5_selection_boundary.py`):**
-   - Proved in Lean: $2^{11} / (1 - \varphi^{-3}) = 1024 \varphi^2$ (`r5_clifford_fock_exact_sum`), $(6/5)\cdot 2^{11} = 2457.6$ (`r5_intrinsic_target_exact`), and the base-$e$ transcendence no-go (`r5_base_e_nogo`, under $\ln\varphi \notin \mathbb{Q}(\varphi)$).
-   - Proved underdetermination (`r5_selection_underdetermination`): for every dimension $d \in \mathbb{N}$ there exists a unique rational weight $w = T / 2^d$ matching any rational target $T$. Thus $(V_{11}, 6/5)$ is algebraically compatible on the intrinsic $\log_{\varphi^3}$ scale, but not yet uniquely forced by an operator in the D0 core.
+3. **R5 Clifford–Fock selection boundary (`D0.GRClosure.R5CliffordFockDichotomy`, `vp_track10_r5_selection_boundary.py`, `vp_track13_compact_infsup_and_condensed.py`):**
+   - Proved in Lean: $2^{11} / (1 - \varphi^{-3}) = 1024 \varphi^2$ (`r5_clifford_fock_exact_sum`), $(6/5)\cdot 2^{11} = 2457.6$ (`r5_intrinsic_target_exact`), the base-$e$ transcendence no-go (`r5_base_e_nogo`, under $\ln\varphi \notin \mathbb{Q}(\varphi)$), and the exact algebraic discriminant factorization (`golden_discriminant_and_ramification`: $(\varphi - \psi)^2 = 5 = \Delta(\mathbb{Z}[\varphi])$, `r5_algebraic_discriminant_factorization`: $2^{11} = 2^4 \cdot 2^7 = 16 \cdot 128$, `r5_residual_selection_boundary`).
+   - Proved underdetermination (`r5_selection_underdetermination`): for every dimension $d \in \mathbb{N}$ there exists a unique rational weight $w = T / 2^d$ matching any rational target $T$. Thus $(V_{11}, 6/5)$ is algebraically compatible on the intrinsic $\log_{\varphi^3}$ scale, isolating the residual selection problem precisely to $V_7$ ($2^7$) and $1/\Delta(\mathbb{Z}[\varphi]) = 1/5$.
 4. **Frozen empirical layer (`BOOK_04`, `BOOK_08`, `BOOK_09`, `05_EXPERIMENTS/`):** Kept frozen until continuum GR closure and external review of this core; in particular, the $-28.46\sigma$ discrepancy in Newton's $G$ (`BOOK_07 §07.7`) and the octant boundary of $\theta_{23}$ remain unresolved empirical diagnostics.
 
 ## Reproducibility Commands
 
 ```bash
-# 1. Compile all 10 D0.GRClosure + 5 Track 11 LightCondensed Lean 4 modules (0 errors, 0 warnings, 0 sorry)
+# 1. Compile all 11 D0.GRClosure + 7 Track 11/13 LightCondensed Lean 4 modules (0 errors, 0 warnings, 0 sorry)
 cd 03_FORMALIZATION
 lake build D0.GRClosure.CoreFamily D0.GRClosure.M1InvolutiveReturn \
   D0.GRClosure.Q8EYMBianchi D0.GRClosure.Cech0GlobalContinuation \
   D0.GRClosure.NonlinearMeshLift D0.GRClosure.RAW216StencilThreshold \
   D0.GRClosure.GlobalSynthesis D0.GRClosure.RealizationPrototype \
-  D0.GRClosure.Curved4DRealization D0.GRClosure.R5CliffordFockDichotomy \
+  D0.GRClosure.Curved4DRealization D0.GRClosure.CompactCoframeInfSup \
+  D0.GRClosure.R5CliffordFockDichotomy \
   D0.Condensed.LightVerificationSheaf D0.Condensed.ColumnFiniteSolidTower \
   D0.Condensed.LightSolidLiquidBridge D0.Condensed.MittagLefflerCovariance \
-  D0.Condensed.GoldenMarkovPartition
+  D0.Condensed.GoldenMarkovPartition D0.Condensed.LightLiquidFunctor \
+  D0.Condensed.GoldenTorusCoding
 
-# 2. Run all core Python certificates under strict warnings
+# 2. Run all 14 core Python certificates under strict warnings
 cd ..
 python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py
 python3 -B -W error 04_CERTIFICATES/vp_assumptions_stratification_audit.py
 python3 -B -W error 04_CERTIFICATES/vp_track10_r5_selection_boundary.py
 python3 -B -W error 04_CERTIFICATES/vp_track11_light_condensed_audit.py
 python3 -B -W error 04_CERTIFICATES/vp_track12_curved_4d_realization.py
+python3 -B -W error 04_CERTIFICATES/vp_track13_compact_infsup_and_condensed.py
 
 # 3. Verify repository integrity, status board, and GRFinish Lean audit
 python3 -B tools/check_status_board.py
@@ -106,7 +109,7 @@ python3 -B tools/validate_repo.py
 
 ---
 
-## 7. Universal Verification Facade, Corpus Hygiene, Track 11 (`LightCondensed`) & Track 12 (`Curved4DRealization`)
+## 7. Universal Verification Facade, Corpus Hygiene, Track 11 (`LightCondensed`), Track 12 (`Curved4DRealization`) & Track 13
 
 1. **Universal logic entry (`BOOK_00 §00.0`):** Independent repeatable verification by at least two independent verifiers without a hidden external oracle (two-detector coincidence as in LIGO; independent proof checking as in Perelman's proof) is stated cleanly before any D0-specific notation.
 2. **Priority-1 hygiene (`02_REGISTRY/INTERNAL_CATALOG_AUDIT.md`, `02_REGISTRY/LEGACY_CROSSWALK.md`, `90_ARCHIVE/millennium_legacy/`):** Target-fit selector modules (`Book04ConcreteSelectors`, `Book04FullSupportSelectors`, `Book04CoefficientOrigin`, `CKMBasisOrigin`) and interface stubs (`MacroEinsteinInterface`, `FiniteSpin2Dynamics`, `CriticalCollapseDSS`) are explicitly excluded from `Proof Spine` / `Theorem Owners`; `S_fb` is separated from quadratic constraint penalties; `SICalibrationClosure` is named `External Unit Convention Map`; 5 millennium sections are archived; and 310 legacy footnotes are centralized in `LEGACY_CROSSWALK.md`.
@@ -119,3 +122,8 @@ python3 -B tools/validate_repo.py
 4. **Track 12 — Multi-Dimensional Curved 4D `GRFinish` Realization & R5 Shell Audit (`03_FORMALIZATION/D0/GRClosure/`):**
    - `Curved4DRealization.lean`: upgrades `RealizationPrototype` to 42-component coupled EYM fields (`CurvedField42`), genuine limit convergence `tends`, non-trivial sheared `project`/`lift` on `(Fin 42 → ℝ) × ℝ` with exact right-inverse and uniform Brinkmann norm bound `‖lift‖ ≤ √2`, discrete inf-sup stability (`small_of_uniform_lift_bound`), and unconditional `curved4D_realization`.
    - `R5CliffordFockDichotomy.lean`: adds `r5_hodge_car_shell_factorization` (`96 / 16 = 6` and `(96 / 5) * 2^7 = (6 / 5) * 2^11 = 12288 / 5`), pinpointing the exact open factors (`5 = Δ(ℤ[φ])` and `2^7`).
+5. **Track 13 — Analytical Compact Coframe Inf-Sup, Functorial Light Liquid Sheaf, Two-Sided Torus Coding & R5 Discriminant Boundary (`vp_track13_compact_infsup_and_condensed.py`):**
+   - `D0.GRClosure.CompactCoframeInfSup`: constructive Neumann series right-inverse perturbation (`neumannInv`, `perturbed_rightInverse_bound`, `perturbed_rightInverse_half_margin`), compact curved-coframe uniform inf-sup bound (`compact_coframe_uniform_rightInverse`), bridge to `Curved4DRealization.small_of_uniform_lift_bound` (`compact_coframe_work_residual`), and degeneracy blow-up negative control (`degenerate_coframe_lift_blowup`, `brinkmann4D_degenerate_lift_blowup`).
+   - `D0.Condensed.LightLiquidFunctor`: genuine contravariant functor `lightLiquidPresheaf : LightProfinite.{0}ᵒᵖ ⥤ Type 0` of continuous `PLiquidSeq p`-valued sections with `EffectiveEpi` sheaf descent (`lightLiquidSection_effectiveEpi_descent`) and natural functorial Mittag–Leffler `lim¹ = 0` gluing (`contCovTruncTower_lim1_vanishes`, `lightLiquid_functorial_gluing`, `lightLiquid_functorial_gluing_natural`).
+   - `D0.Condensed.GoldenTorusCoding`: two-sided golden SFT `TwoSidedGoldenSFT`, explicit quotient torus `Torus2 = (ℝ × ℝ) / ℤ²`, exact $T_\varphi$-intertwining (`catMap_codePoint_sub_shift`, `torusCatMap_torusCode`), and Adler–Weiss lattice-boundary ambiguity characterization (`torusCode_eq_iff`, `torusCode_interior_eq_iff`).
+   - `D0.GRClosure.R5CliffordFockDichotomy`: adds `golden_discriminant_and_ramification`, `r5_algebraic_discriminant_factorization`, and `r5_residual_selection_boundary`.

@@ -93,6 +93,12 @@
 | Этап VI | `9047d33aa`, `08ea7a1d5` | ВЫПОЛНЕНО | Синхронизированы `D0_CORE_PAPER.md`, `VOCABULARY.md`, `STATUS_BOARD.md`, `formal_support.csv`, `D0/All.lean`; `validate_repo.py PASS warnings=0`, 12/12 сертификатов PASS. |
 | Track 11 (углубление) | `252234d18` | ВЫПОЛНЕНО | Скомпилирован `D0.Condensed.LightSolidLiquidBridge`: `LightCondMod.{0} ZPhi`, внутренняя проективность Клаузена–Шольце (`d0FreeZPhi_natUnionInfty_internallyProjective`), `Module (ColFinMat R) (ℕ →₀ R)`, архимедовы `PLiquidSeq p`. |
 | Приоритеты 1–3 (Track 12 + ML + SFT + R5) | `808512d92` | ВЫПОЛНЕНО | Скомпилированы `D0.GRClosure.Curved4DRealization` (`vp_track12_curved_4d_realization.py`), `D0.Condensed.MittagLefflerCovariance` ($\lim^1=0$ для проективных башен ковариаций), `D0.Condensed.GoldenMarkovPartition` (`GoldenSFT`, $F_{n+2}$, `PLiquidSeq 1` кодирование) и `r5_hodge_car_shell_factorization` в `R5CliffordFockDichotomy`; **13/13** сертификатов PASS. |
+| Track 13 (Inf-Sup + LightLiquidFunctor + Torus2 + R5 Δ) | текущий коммит | ВЫПОЛНЕНО | Скомпилированы `D0.GRClosure.CompactCoframeInfSup` (ряд Неймана, равномерная оценка inf-sup на компактных кофреймах и контроль вырождения), `D0.Condensed.LightLiquidFunctor` (функторный пучок над `LightProfinite.{0}` + естественная склейка $\lim^1=0$), `D0.Condensed.GoldenTorusCoding` (`TwoSidedGoldenSFT`, `Torus2`, `torusCatMap_torusCode`, граничный критерий Адлера–Вайса) и дискриминантная факторизация `golden_discriminant_and_ramification` / `r5_residual_selection_boundary`; создан `vp_track13_compact_infsup_and_condensed.py`; **14/14** сертификатов PASS. |
 
 *Примечание по `formal_support.csv`:* 6 выведенных из `Proof Spine` модулей (`Book04ConcreteSelectors`, `Book04FullSupportSelectors`, `Book04CoefficientOrigin`, `CKMBasisOrigin`, `FiniteSpin2Dynamics`, `CriticalCollapseDSS`) сохраняют техническую роль `EXPLICIT_SUPPORT` в `formal_support.csv` исключительно для целостности импортов `FinalBridgeIndex.lean` и валидатора репозитория.
+
+*Аудит 5 Lean-файлов с `:= True` (Block A):*
+- `D0.Geometry.ArchiveCARFockCarrier`, `D0.Geometry.SpatialCrossRoleFluxCanonicity`, `D0.Synthesis.RepresentationAndCirculationCanonicity`: содержательные универсально-квантифицированные предикаты допустимости (`∀ σ`), участвующие в `ObservableCompletionCanonicity.constant_readout_m1_forced` (не заглушки).
+- `D0.Geometry.ArchiveWeylDimensionVacuityNoGo`: намеренная теорема пустотности (vacuity no-go).
+- `D0.Geometry.ArchiveVariationSpace` (`PhaseLocalSupport _M := True`): прозрачно задокументировано в `BOOK_07 §07.31`.
 
