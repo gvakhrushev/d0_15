@@ -1,0 +1,4 @@
+y0: 24 mixed words, two orders and all signs; three spatial rows zero
+SO(3): edge identity, four-child product, 67 sqrt(3/2) < 83
+shared axis: projected F and y0 on coordinate and oblique axes
+two values: distinct neighbours require a half-turn; pole control passes

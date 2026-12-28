@@ -34,6 +34,10 @@ PINS = {
     "B46": B,
 }
 LOCAL = {
+    "origin": "roles/check_origin.py",
+    "spatial": "path_contact/check_spatial.py",
+    "tetra": "path_contact/check_tetra.py",
+    "time_so3": "path_contact/check_time_so3.py",
     "one_start": "one_start/check.py",
     "contact": "role_contact/check.py",
     "path_contact": "path_contact/check.py",
@@ -192,6 +196,10 @@ def main():
             extra = ["--issued"] if name == "issued" else []
             report = {"issued": "issued_expected.txt", "two": "two_expected.txt",
                       "independence": "independence_expected.txt",
+                      "origin": "origin_expected.txt",
+                      "spatial": "spatial_expected.txt",
+                      "tetra": "tetra_expected.txt",
+                      "time_so3": "time_so3_expected.txt",
                       "scale": "scale_expected.txt",
                       "corners": "corners_expected.txt",
                       "ricci": "ricci_expected.txt",
