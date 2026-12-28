@@ -877,3 +877,8 @@ gauge correction: all 4 displayed substitutions match
 3764/3787: checked 30 exponent pairs, lattice gain at k=h^-2 is h^(5/4)
 3779/3780: static shell mismatch 0, delayed derivative per point pair in sqrt(a)/r units 1
 3791: radial total flux residual 0, omitting the inner commutator leaves a nonzero term
+== exchange_seven.py ==
+3803/3824: mass 1, spin 1, dipole I3, determinant 1, 7 missing-row controls
+3811/3813: second radial coefficient 0, uncorrected limit r*error 4
+3814/3818/3823: shell order -1, both endpoint traces match, weight integral 24
+3828/3831: filled source identity 0, early cutoff and reversed sign both fail
