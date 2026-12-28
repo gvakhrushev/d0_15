@@ -936,3 +936,8 @@ gauge correction: all 4 displayed substitutions match
 4181-4185: nonzero shift, 10 Ricci components, trace reversal and gauge terms
 4187-4190: 7 distinct prefixes and normalized mass, reversed charge sign rejected
 4174/4198/4206/4210: powers 1/5, 1/4, 3/8, 1/26 and 50 choices of P
+== exchange_nested.py ==
+4221-4223/4238: kernel mass 1, both endpoints, missing rank term detected
+4239: variable 4x4 symbol, constant part cancels, asymmetric control fails
+4219/4249/4251: exact positive energy gain 4344/35 and lapse cancellation, reversed signs rejected
+4226/4235/4243/4260: delta^2+L delta, a M, nested limits and 100 powers
