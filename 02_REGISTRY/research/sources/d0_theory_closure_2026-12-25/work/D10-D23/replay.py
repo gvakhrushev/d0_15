@@ -26,7 +26,7 @@ PINS = {
     "C3": "8d8aaaf0a8b704174c06c45ffb91e0f7fce8323b",
     "B44-front": "23357e311ee2b0227df3f15b9a584b0815a92842",
     "D3": "4225da10113bed77f240e3533493837490416a70",
-    "D4": "91051c4e7019dbc5c0497efd6605cb3b810ce07e",
+    "D4": "76eea288a96eb1dfb2a2faab834efcfefbec39d7",
     "D8": "adc6a230e4130bbe3d68e541c40464ffe816ed66",
     "D9": "0f73f320f9508af5d4d712022e1c14826837f983",
     "C8": "b009996418bd942fb4d9a719fb8e53e2a0d94033",
@@ -35,6 +35,7 @@ PINS = {
     "B46": B,
 }
 LOCAL = {
+    "walsh": "wave_planes/check_walsh.py",
     "availability": "roles/check_availability.py",
     "form_six_energy": "wave_planes/check_form_six_energy.py",
     "form_six_weak": "wave_planes/check_form_six_weak.py",
@@ -145,7 +146,7 @@ CHOICES = {
     "C3": "angular inward rewave lags surface four exposure variance nested difference slowname gauss ringwork ripple storage",
     "B44-front": "dimension d3 d3b anti gain balance null_front s_bridge window mass readers dial corners readout lines twins curved_raw raw_twins raw_zero recovery units versions one_grid closed mean trace pairs anchors metric",
     "D3": "audit calibration mark neutral nine pulses saturation single_pair slab zero line shell faces one_bit direction",
-    "D4": "one_order mass_data mass_rows same_mass motion dust curl two_curls winding packets axial div transverse positive diagonal orbit cycles circle rest quotient levels one_div critical planes sign morrey orbit_step time_shift dini series six no_axis capacity frame_split continuous below band metric_band",
+    "D4": "one_order mass_data mass_rows same_mass motion dust curl two_curls winding packets axial div transverse positive diagonal orbit cycles circle rest quotient levels one_div critical planes sign morrey orbit_step time_shift dini series six no_axis capacity frame_split continuous below band metric_band sample_planes log_band",
     "D8": "calibration static static_law words blind bianchi impulse_shear one_name "
           "charge signal rosen burnett stored_temporal stored_transfer stored_wave regular resonance critical "
           "addresses diagonal_counter longitudinal subcritical three golden trap "
@@ -315,6 +316,7 @@ def main():
                       "form_six_weak": "form_six_weak_expected.txt",
                       "form_regular": "form_regular_expected.txt",
                       "availability": "availability_expected.txt",
+                      "walsh": "walsh_expected.txt",
                       "scale": "scale_expected.txt",
                       "corners": "corners_expected.txt",
                       "ricci": "ricci_expected.txt",
