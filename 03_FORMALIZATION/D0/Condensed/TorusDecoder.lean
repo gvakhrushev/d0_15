@@ -2,6 +2,7 @@ import D0.Condensed.TorusDecoderJoint
 import D0.Condensed.TorusDecoderLoss
 import D0.Condensed.TorusDecoderRate
 import D0.Condensed.TorusDecoderReadout
+import D0.Condensed.TorusDecoderTree
 
 /-!
 # Recovery of the observable future on the D0 archive
@@ -125,7 +126,6 @@ theorem archive_precision_cap (law : VisibleDeletion U h) {b : V h → Fin K} {�
     2*ε < φ^2 / (Real.sqrt 5 * ((occupancy h K - 1 : ℕ) : ℝ)) :=
   precision_cap ((programs_iff_reads law _ _).mp ok) hk ho
 
-
 /-- An actual survivor of the finite nine-lift search executes the requested
 archive commands. No exact representative is passed to the observer. -/
 theorem finite_archive (law : VisibleDeletion U h) (hh : 0 < h)
@@ -147,6 +147,126 @@ theorem archive_scale (law : VisibleDeletion U h) (hh : 5 ≤ h) :
   obtain ⟨a,b⟩ := six_scale hh
   exact ⟨(programs_iff_reads law _ _).mpr a, fun ε he t ok =>
     b ε he t ((programs_iff_reads law _ _).mp ok)⟩
+
+def AtBudget (U : D0Continuum → D0Continuum) (h : ℕ) (ε : ℝ)
+    (b : D0Continuum → Fin K) : Prop :=
+  ∃ F : Fin K → Torus2 → Commands → Answer,
+    ∀ x w y, raw w = beta x → Error ε w y →
+      ∀ q, F (b x) y q = (archiveSource U).profile (h,x) q ()
+
+/-- A single message computed on the entire archive, before h is revealed.
+Here the executable update may be chosen as a function of the public budget. -/
+def FixedPrograms (A : ℕ → D0Continuum → D0Continuum) (δ : ℕ → ℝ)
+    (b : D0Continuum → Fin K) : Prop :=
+  ∀ h, AtBudget (A h) h (δ h) b
+
+variable {A : ℕ → D0Continuum → D0Continuum} {δ : ℕ → ℝ}
+
+/-- Necessity allows even messages using the part of x not read by beta. -/
+theorem force_block (law : VisibleDeletion U h) {ε : ℝ} {b : D0Continuum → Fin K}
+    (ok : AtBudget U h ε b) :
+    ∃ d : Fin K → Torus2 → V h, ∀ w y, Error ε w y → d (b (embed (raw w))) y = block h w := by
+  letI : Nonempty Word := ⟨fromRaw allA⟩
+  obtain ⟨F,hf⟩ := ok
+  let answers : Word → Commands → Answer := fun w q => source.profile (h,raw w) q ()
+  refine ⟨fun i y => block h (Function.invFun answers (F i y)),?_⟩
+  intro w y he
+  have eq : F (b (embed (raw w))) y = answers w := by
+    funext q
+    rw [hf _ w y (beta_embed _).symm he q, (sameAnswers_iff U h).mpr law _ q, beta_embed]
+  dsimp only
+  rw [eq]
+  apply (profile_iff _ _).mp
+  funext q t
+  cases t
+  exact congrFun (Function.invFun_eq (f := answers) ⟨w,rfl⟩) q
+
+theorem fixed_to_blocks (law : ∀ h, VisibleDeletion (A h) h) {b : D0Continuum → Fin K}
+    (ok : FixedPrograms A δ b) : Fixed δ (fun w => b (embed (raw w))) :=
+  fun h => force_block (law h) (ok h)
+
+theorem fixed_to_programs (law : ∀ h, VisibleDeletion (A h) h) {b : History → Fin K}
+    (ok : Fixed δ (fun w => b (raw w))) : FixedPrograms A δ (fun x => b (beta x)) := by
+  intro h
+  obtain ⟨d,hd⟩ := ok h
+  refine ⟨fun i y q => wordReader.profile (unpack (d i y)) q (),?_⟩
+  intro x w y hw he q
+  simp only [← hw,hd _ _ he]
+  have same : block h w = archiveBlock h x := by rw [archiveBlock,← hw,raw,code_parse]; rfl
+  exact (compatible_iff (law h) x w).mp same q
+
+theorem fixed_exact_archive (law : ∀ h, VisibleDeletion (A h) h) :
+    FixedPrograms A (fun _ => 0) (fun x => globalTag (beta x)) := by
+  apply fixed_to_programs law (b := globalTag)
+  intro h
+  refine ⟨fun i y => takeBits h (code (globalRead i y)),?_⟩
+  intro w y e
+  rw [Error,near_zero] at e
+  rw [← e]
+  exact global_block h w
+
+theorem fixed_archive_iff (law : ∀ h, VisibleDeletion (A h) h) (he : ∀ h, 0 ≤ δ h) :
+    (∃ K, ∃ b : D0Continuum → Fin K, FixedPrograms A δ b) ↔
+      ∃ H, ∀ h ≥ H, δ h = 0 := by
+  constructor
+  · rintro ⟨_,_,ok⟩
+    exact eventual_exact he (fixed_to_blocks law ok)
+  · rintro ⟨H,hz⟩
+    exact ⟨count H * 6, _, fixed_to_programs law (b := combinedTag H) (fixed_from hz)⟩
+
+theorem clipped_register (he : ∀ h, 0 ≤ δ h) :
+    (∃ K, ∃ b : D0Continuum → Fin K, FixedPrograms clipped δ b) ↔
+      ∃ H, ∀ h ≥ H, δ h = 0 :=
+  fixed_archive_iff clipped_visible he
+
+theorem archive_tree_budget {b : D0Continuum → Fin K} {n : ℕ}
+    (ok : ∀ j < n, AtBudget liftDrop (5+7*j) (tolerance (5+7*j)) b) :
+    2^n ≤ K := by
+  apply tree_budget (b := fun w => b (embed (raw w)))
+  intro j hj
+  exact force_block (visible_of_shift liftDrop_law _) (ok j hj)
+
+/-- One upper register for all smaller budgets, ignoring even the point. -/
+theorem archive_prefix_register (H : ℕ) :
+    ∃ b : D0Continuum → Fin (count H), ∀ h ≤ H, ∀ ε, AtBudget liftDrop h ε b := by
+  refine ⟨fun x => blocks H (archiveBlock H x),?_⟩
+  intro h hh ε
+  refine ⟨fun i _ q => wordReader.profile (unpack (restrict h ((blocks H).symm i))) q (),?_⟩
+  intro x w _ hw _ q
+  have same (n : ℕ) : archiveBlock n x = block n w := by
+    rw [archiveBlock,← hw,raw,code_parse]; rfl
+  dsimp only
+  rw [Equiv.symm_apply_apply,same,restrict_block hh]
+  exact (compatible_iff (visible_of_shift liftDrop_law h) x w).mp (same h).symm q
+
+/-- The very same archive update and errors. The timing of the register
+choice changes the answer even if a fixed sender can inspect the full x. -/
+theorem memory_separation :
+    (∀ h, Programs liftDrop (tag (h := h)) (Error (tolerance h))) ∧
+    ¬ ∃ K, ∃ b : D0Continuum → Fin K, FixedPrograms (fun _ => liftDrop) tolerance b := by
+  have law := visible_of_shift liftDrop_law
+  have pos (h : ℕ) (hh : 5 ≤ h) : 0 < tolerance h := by
+    rw [tolerance,if_pos hh]
+    have hr := r_pos
+    positivity
+  constructor
+  · intro h
+    by_cases hh : 5 ≤ h
+    · rw [tolerance,if_pos hh]
+      exact (archive_scale (law h) hh).1
+    · apply (programs_iff_reads (law h) _ _).mpr
+      refine ⟨decoder h,?_⟩
+      intro w y e
+      rw [Error,tolerance,if_neg hh,near_zero] at e
+      rw [← e]
+      exact decode_exact h w
+  · have he (h : ℕ) : 0 ≤ tolerance h := by
+      by_cases hh : 5 ≤ h
+      · exact (pos h hh).le
+      · rw [tolerance,if_neg hh]
+    intro ok
+    obtain ⟨H,hz⟩ := (fixed_archive_iff (A := fun _ => liftDrop) law he).mp ok
+    exact (pos (H+5) (by omega)).ne' (hz _ (by omega))
 
 end
 
