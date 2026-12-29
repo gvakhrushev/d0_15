@@ -415,7 +415,7 @@ Book 03 assigns a laboratory duration $\tau_{\rm SI}=h/(38m_ec^2)$ using its cyc
 Consider three proposed mechanisms.
 
 1. **Noncommutation**. With column vectors $JY$ applies $Y$ first. The two orders differ on a specified input (§06.8.S). Both products are deterministic. A test that accepts only one must be justified on the actual record.
-2. **Fusion** [^b06-17]. Under $\tau\otimes\tau=1\oplus\tau$, the object $\tau$ has dimension $\varphi>1$ and no tensor inverse in the Fibonacci
+2. **Fusion.** Under $\tau\otimes\tau=1\oplus\tau$, the object $\tau$ has dimension $\varphi>1$ and no tensor inverse in the Fibonacci
   category. Its incidence matrix $S$ still has an integral inverse. To infer an irreversible state update specify a channel and what information is discarded.
 3. **Hyperbolicity.** The toral map $T$ expands in one direction and contracts in another. The inverse does the same with the directions exchanged. A stable direction alone cannot select the time orientation.
 
@@ -435,7 +435,7 @@ It preserves volume in absolute value. The signed trace is $\operatorname{Tr}(T^
 
 ### 06.8.W Determinant and orientation
 
-By Vieta's formula the product of the eigenvalues is $-1$, equal to $B=\varphi\psi$ in Book 01 [^b06-22]. Thus $\det(T^n)=(-1)^n$. The least positive orientation-preserving power is $T^2$ with eigenvalues $\varphi^{-2},\varphi^2$. Every even power also preserves orientation.
+By Vieta's formula the product of the eigenvalues is $-1$, equal to $B=\varphi\psi$ in Book 01. Thus $\det(T^n)=(-1)^n$. The least positive orientation-preserving power is $T^2$ with eigenvalues $\varphi^{-2},\varphi^2$. Every even power also preserves orientation.
 
 ### 06.8.M Toral time and the external modular-flow bridge (Tomita-Takesaki)
 
@@ -447,13 +447,13 @@ an eigenvalue of modulus $\varphi$. Identifying $T^n$ with physical time needs a
 
 ### 06.8.K Entropy of the memory-torus automorphism
 
-For normalized Haar measure, the [entropy formula for toral automorphisms](https://ems.press/content/book-chapter-files/27393#page=8) sums $\log|\lambda|$ over the expanding eigenvalues, with multiplicity. Thus $h_{\rm KS}(T)=\log\varphi$ [^b06-24]. The same holds for $T^{-1}$. The proposed $I_f$ in Book 09 needs a transfer to an observed frequency statistic.
+For normalized Haar measure, the [entropy formula for toral automorphisms](https://ems.press/content/book-chapter-files/27393#page=8) sums $\log|\lambda|$ over the expanding eigenvalues, with multiplicity. Thus $h_{\rm KS}(T)=\log\varphi$. The same holds for $T^{-1}$. The proposed $I_f$ in Book 09 needs a transfer to an observed frequency statistic.
 <a name="068f-phenomenological-time-as-the-feshbach-schur-archive-circulation-delay"></a>
 ### 06.8.F The Feshbach–Schur archive-circulation delay
 
 Take complementary projections $P_N,Q_N$ of ranks 3 and 30. The direct
 block is $P_N U_N P_N$. Eliminating the $Q_N$ variable in a linear
-fixed-point equation at spectral parameter one gives the following operator when the indicated inverse exists on the complement [^b06-25].
+fixed-point equation at spectral parameter one gives the following operator when the indicated inverse exists on the complement.
 
 ```math
 \mathcal W_{\mathrm{eff}}
@@ -1065,13 +1065,13 @@ compatible with the published numbers. The scene-only equation has no dependence
 
 ### Field degree, state space and signature
 
-The polynomial $x^2-x-1$ has nonsquare discriminant 5. Its roots satisfy $\varphi>1$ and $-1<\psi<0$ [^b06-36].
+The polynomial $x^2-x-1$ has nonsquare discriminant 5. Its roots satisfy $\varphi>1$ and $-1<\psi<0$.
 [Time2DPisot.lean](../03_FORMALIZATION/D0/Claims/Time2DPisot.lean) checks the corresponding arithmetic (`D0-TIME-2D-PISOT-001`).
 
 Multiplication by a unit on the rank-two lattice $\mathbb Z[\varphi]$ gives a way to build a two-dimensional toral model. A choice of coordinates, lattice
-and quotient is needed to realize that model. Field degree alone specifies neither the physical space nor the regularity of a Markov partition [^b06-37].
+and quotient is needed to realize that model. Field degree alone specifies neither the physical space nor the regularity of a Markov partition.
 
-Three counts often enter a proposed signature argument [^b06-38].
+Three counts often enter a proposed signature argument.
 
 - The scene adjacency has rank three.
 - The toral operator has two eigenvalues, with one contracting direction and one expanding direction.
@@ -1104,7 +1104,7 @@ both reversible and dissipative evolution. To extract a causal form one must spe
 
 **Fixed points.** Since $T=S^{-1}$, the toral automorphisms have the same fixed points at every power. Their count is $|\det(I-S^n)|=|1-L_n+(-1)^n|$, where $L_n$ is the Lucas number. The golden shift has $L_n$ fixed points. At $n=2$ the counts are one and three. Even at the level of spaces a connected torus cannot be homeomorphic to a totally disconnected shift (`D0.Dynamics.ToralSFTConjugacyNoGo`, `D0-TORAL-TIME-MARKOV-CONJUGACY-001`).
 
-**What a coding still needs.** A symbolic factor requires a map from sequences to points satisfying the intertwining relation. A quotient description must also specify identifications on boundaries. The three periodic seed points alone supply no such construction (`D0-TORAL-CANONICAL-MARKOV-PARTITION-NOGO-001`). See [the partition questions](../02_REGISTRY/frontier/toral_markov_frontier.csv). The interval construction belongs to `D0-ADLER-WEISS-INTERNAL-CONSTRUCTION-001` and the geometric input to `D0-ADLER-WEISS-PARTITION-OWNER-001`.
+**What a coding still needs.** A symbolic factor requires a map from sequences to points satisfying the intertwining relation. A quotient description must also specify identifications on boundaries. The three periodic seed points alone supply no such construction (`D0-TORAL-CANONICAL-MARKOV-PARTITION-NOGO-001`). See [the partition questions](../02_REGISTRY/frontier/toral_markov_frontier.csv). The interval construction belongs to `D0-ADLER-WEISS-INTERNAL-CONSTRUCTION-001` and the geometric input to `D0-ADLER-WEISS-PARTITION-OWNER-001`. In the compiled Track 11/13/14 Lean 4 core, `D0.Condensed.GoldenMarkovPartition`, `D0.Condensed.GoldenTorusCoding` (`torusCatMap_torusCode`, `torusCode_eq_iff`, `torusCode_interior_eq_iff`), and `D0.Condensed.GoldenTorusSurjectivity` (`torusCode_surjective`) construct the explicit two-sided Adler–Weiss covering $R_0 \cup R_1$ and discharge geometric surjectivity onto the quotient torus $\mathbb{T}^2$; only measure-theoretic almost-everywhere uniqueness away from the boundary lines remains open.
 
 **Labels.** `D0.Geometry.ToralSeedMarkovMaximalityNoGo` compares $S$, its relabelling $N_\tau$ and $A_3=\left(\begin{smallmatrix}1&1&0\\1&0&0\\0&1&0\end{smallmatrix}\right)$. Let $R$ be its first two columns and $Q=(I_2\ 0)$. Then [one elementary step](../03_FORMALIZATION/D0/Geometry/ToralSeedMarkovMaximalityNoGo.lean) gives $A_3=RQ$ and $S=QR$. The third symbol has no predecessor. Both zeta denominators are $1-z-z^2$. These presentations provide no evidence for a third rectangle (`D0-TORAL-SEED-MARKOV-MAXIMALITY-NOGO-001`).
 
@@ -1188,7 +1188,7 @@ and zero on the new ones. Its absolute error against fresh sampling is **one at 
 
 For $B_S$ the counting Gram trace is $L^k(L+1)^{4-k}$ per sector. At $L=2$ the sum is **625**. Dividing each trace by $L^k$ gives **256** in total. For $\widehat B_S$ the factor is $c^{2k}$ instead and the total is **50625/16** (`D0-ARCHIVE-REFINEMENT-HODGE-WEIGHTS-001`).
 
-Identifying $\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$ in `D0-DELTA-ALPHA-EXACT-001` with a statistic of $C_N$ would require a map, units and sign convention. Inferring a time direction from M1 requires a separate argument.
+Identifying $\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$ in `D0-DELTA-ALPHA-EXACT-001` with a statistic of $C_N$ would require a map, units and sign convention. Inferring a time direction from M1 requires a separate argument. For projective refinement towers of $p$-liquid observables and 4D symmetric coframe covariance sections, the compiled Lean 4 owners `D0.Condensed.MittagLefflerCovariance`, `D0.Condensed.LightLiquidFunctor`, `D0.Condensed.CoframeCovarianceTower` ($\lim^1=0$ and natural functorial gluing), and `D0.GRClosure.M1InvolutiveReturn` (`quasi_involutive_return_closure`) establish exact inverse-limit compatibility across refinement stages.
 
 ### 06.34a Four finite calculations for a proposed dynamics
 
@@ -1289,7 +1289,7 @@ These theorems use the same table. Their application to spacetime requires a phy
 
 ### 06.36.1 Graph rank, toral evolution and metric signature
 
-There are three distinct calculations behind the proposed $3+1$ interpretation.[^b06-43]
+There are three distinct calculations behind the proposed $3+1$ interpretation.
 
 1. The adjacency of $K(9,11,13)$ factors through three part indicators. Its three-vertex triangle minor has determinant two. For $k\ge2$ positive part sizes $n_i$ set $v_i=\sqrt{n_i}$. The symmetric quotient $S=vv^\top-\operatorname{diag}(n)$ satisfies $x^\top Sx=(v^\top x)^2-\sum_i n_i x_i^2$ ([proof](../03_FORMALIZATION/D0/Combinatorics/MultipartiteLorentzian.lean), `D0-MULTIPARTITE-LORENTZIAN-001`).
   This is negative on every nonzero vector perpendicular to $v$. Taking $x_i=1/v_i$ gives $k(k-1)>0$. Thus the quotient has inertia $(1,k-1,0)$. For three parts Book 07 §07.51.3 checks the actual cubic (`D0-TRIPARTITE-SIGNATURE-GENERAL-001`). The graph converse (`ASSUMP-SMITH-ONE-POSITIVE`) is separate.
@@ -1297,11 +1297,11 @@ There are three distinct calculations behind the proposed $3+1$ interpretation.[
   $-\varphi$. In forward iteration the first contracts. Inverting the map exchanges expanding and contracting directions.
 3. The assigned role signs in §06.36 determine the inertia of a diagonal form on a real four-dimensional space.
 
-`D0.Claims.Signature31Split.signature_31_split` proves the rank, matrix identities and integer sign changes bracketing the two roots.
+`D0.Claims.Signature31Split.signature_31_split` (`D0-SIGNATURE-31-SPLIT-001`) proves the rank, matrix identities and integer sign changes bracketing the two roots.
 The root $p$ belongs to $T$. The Galois conjugate of $\varphi$ is $\psi=-p$. Confusing those two numbers reverses signs at odd powers.
 
 `D0.Physics.GaloisLorentzSignature` combines the traces $3,-4,-11$ at
-powers $2,3,5$, the identity $\det(T^n)^2=1$ and the role count.[^b06-44]
+powers $2,3,5$, the identity $\det(T^n)^2=1$ and the role count.
 Changing the role signs leaves those traces unchanged. A choice of which direction
 of the invertible dynamics records a retained history is still required.
 
@@ -2067,20 +2067,4 @@ When intermediate paths are not recorded and can interfere coherently, replace t
 
 ## Sources and earlier formulations
 
-The numbered references identify the earlier statements that motivated the
-constructions. Their hypotheses and present scope are specified in the
-corresponding sections above. See also the [shared vocabulary](../02_REGISTRY/VOCABULARY.md) and the [claims registry](../02_REGISTRY/claims.csv).
-
-[^b06-17]: BOOK-00-ENTRY-CONTRACT-AND-ADMISSIBILITY 00.2A
-
-[^b06-22]: D0-CKM-INTERFACE-ITERATION-REPORT §32, verified n=1..10
-[^b06-24]: D0-CKM-INTERFACE-ITERATION-REPORT §33
-[^b06-25]: BOOK_06 §06.8.F, Feshbach–Schur archive-circulation delay (historical label Theorem 06.2E)
-
-[^b06-36]: D0-RESEARCH-ADDENDUM-cosmology-sterile-2D §A with `04_CERTIFICATES/vp_time_2d_pisot.py`, `PASS_TIME_2D_PISOT`
-
-[^b06-37]: D0-RESEARCH-ADDENDUM §A, earlier proposal about regularity of the partition
-[^b06-38]: D0-RESEARCH-ADDENDUM §A with `04_CERTIFICATES/vp_signature_31_split.py`, `PASS_SIGNATURE_31_SPLIT`, and `04_CERTIFICATES/vp_galois_lorentz_signature.py`
-
-[^b06-43]: D0-SIGNATURE-31-SPLIT-001
-[^b06-44]: D0-SIGNATURE-31-SPLIT-001 and  D0-TIME-2D-PISOT-001
+All historical manuscript provenance notes (`GOLDEN`, `v17`, `D0-RESEARCH-ADDENDUM`, `D0-CKM-INTERFACE-ITERATION-REPORT`) have been moved to [02_REGISTRY/LEGACY_CROSSWALK.md](../02_REGISTRY/LEGACY_CROSSWALK.md). See also the [shared vocabulary](../02_REGISTRY/VOCABULARY.md) and the [claims registry](../02_REGISTRY/claims.csv).

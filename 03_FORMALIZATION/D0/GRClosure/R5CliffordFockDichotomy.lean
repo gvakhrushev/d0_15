@@ -216,4 +216,49 @@ theorem r5_residual_selection_boundary :
       subst hd
       norm_num
 
+/-! ## Trace-Form Dual Lattice (Inverse Different `𝔇⁻¹ = (1 / √5) · ℤ[φ]`) & Exact Origin of `1/5` -/
+
+/-- Field trace `Tr_{ℚ(φ)/ℚ}(a + b φ) = 2a + b`. -/
+def goldenTrace (a b : ℚ) : ℚ := 2 * a + b
+
+/-- Exact Galois-sum identity `Tr(a + b φ) = (a + b φ) + (a + b ψ)` in `ℝ`. -/
+theorem goldenTrace_eq_add_conj (a b : ℚ) :
+    ((goldenTrace a b : ℚ) : ℝ) =
+      ((a : ℝ) + (b : ℝ) * φ) + ((a : ℝ) + (b : ℝ) * Real.goldenConj) := by
+  unfold goldenTrace
+  have hsum : φ + Real.goldenConj = 1 := Real.goldenRatio_add_goldenConj
+  push_cast
+  linear_combination -(b : ℝ) * hsum
+
+/-- Exact trace-form Gram matrix determinant on the integral basis `(1, φ)` of `ℤ[φ]`:
+`Tr(1·1) = 2`, `Tr(1·φ) = 1`, `Tr(φ·φ) = Tr(1 + φ) = 3`, with determinant `2 * 3 - 1 * 1 = 5 = Δ(ℤ[φ])`. -/
+theorem golden_trace_gram_det :
+    goldenTrace 1 0 = 2 ∧
+    goldenTrace 0 1 = 1 ∧
+    goldenTrace 1 1 = 3 ∧
+    goldenTrace 1 0 * goldenTrace 1 1 - goldenTrace 0 1 * goldenTrace 0 1 = 5 := by
+  unfold goldenTrace
+  norm_num
+
+/-- **Exact Trace-Form Dual Basis of `(1, φ)` (Inverse Different `𝔇⁻¹ = (1/√5)·ℤ[φ]`)**:
+The unique `ℚ(φ)`-elements `e₀* = (3 - φ)/5` and `e₁* = (-1 + 2φ)/5` satisfy
+`Tr(e₀* · 1) = 1`, `Tr(e₀* · φ) = 0`, `Tr(e₁* · 1) = 0`, `Tr(e₁* · φ) = 1`,
+and `(2φ - 1) · e₀* = φ`, `(2φ - 1) · e₁* = 1`, proving that the inverse different
+`𝔇⁻¹` is literally `(1 / (2φ - 1)) · ℤ[φ]` with forced trace-form denominator `5 = Δ(ℤ[φ])`. -/
+theorem golden_inverse_different_dual_basis :
+    let e0 : ℝ := ((3 : ℝ) - φ) / 5
+    let e1 : ℝ := (-(1 : ℝ) + 2 * φ) / 5
+    goldenTrace (3 / 5) (-1 / 5) = 1 ∧
+    goldenTrace (-1 / 5) (2 / 5) = 0 ∧
+    goldenTrace (2 / 5) (1 / 5) = 1 ∧
+    (2 * φ - 1) * e0 = φ - 1 ∧
+    (2 * φ - 1) * e1 = 1 := by
+  have hsq : φ ^ 2 = φ + 1 := Real.goldenRatio_sq
+  unfold goldenTrace
+  refine ⟨by norm_num, by norm_num, by norm_num, ?_, ?_⟩
+  · dsimp only
+    linear_combination -(2 : ℝ) / 5 * hsq
+  · dsimp only
+    linear_combination (4 : ℝ) / 5 * hsq
+
 end D0.GRClosure

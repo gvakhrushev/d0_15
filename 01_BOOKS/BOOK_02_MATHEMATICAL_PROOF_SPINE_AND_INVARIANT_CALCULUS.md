@@ -252,7 +252,7 @@ Check each input independently.
 
 ## 02.4 Uniqueness obligations for high-sensitivity formulas
 
-The following candidate formulas need selection arguments before any comparison with data.
+*Status: Frozen empirical cross-reference (Book 04 / Book 08).* The following candidate formulas need selection arguments before any comparison with data and are not prerequisites of the mathematical core.
 
 ### 02.4.1 Electroweak radial depth
 
@@ -773,7 +773,7 @@ At level $n$ use $M_n=(n+2)^4$ labels. Project one step by reducing modulo $M_n$
 > **Archived (`millennium_legacy`):** The historical P vs NP complexity discussion (`D0-PVSNP-LYAPUNOV-M1-001`, `ASSUMP-GLOBAL-LYAPUNOV-POTENTIAL`, [HeatTraceLyapunov](../03_FORMALIZATION/D0/Complexity/HeatTraceLyapunov.lean)) has been moved to [90_ARCHIVE/millennium_legacy/README.md](../90_ARCHIVE/millennium_legacy/README.md). Only the elementary finite uniqueness conditional on a supplied strict selector survives.
 ## 02.11 Matter, baryon, meson and hadron proof blocks
 
-Distinguish three types of matter calculation, detailed in [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md).
+*Status: Frozen empirical cross-reference (Book 04).* Distinguish three types of matter calculation, detailed in [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md).
 
 - **Support.** The baryon gap and lower-Hodge meson seed describe finite sectors.
 - **Readout.** The Schur reduction gives a nucleon candidate. The proton
@@ -940,7 +940,7 @@ Deriving a proton subtraction of 306 still requires a physical readout. A neutro
 
 ## 02.12 Gauge, electroweak, lepton and CKM proof obligations
 
-Book 04 treats hypercharge, electromagnetic normalization, the QCD scale and lepton generations. Each application needs a specified representation, probe and scale.
+*Status: Frozen empirical cross-reference (Book 04).* Book 04 treats hypercharge, electromagnetic normalization, the QCD scale and lepton generations. Each application needs a specified representation, probe and scale.
 
 For CKM, fix the mass basis, ordering and return map before comparing matrix entries.
 
@@ -1014,7 +1014,7 @@ Comparing this with measurements at other scales requires an explicit evolution 
 
 ### 02.13.4 Electromagnetic runtime normalization
 
-The proposed topological value is
+*Status: Frozen empirical cross-reference (Book 04).* The proposed topological value is
 
 ```math
 \alpha_{top}^{-1}={359\over\varphi^2}-\varphi^{-5}\simeq137.035628095.
@@ -1331,7 +1331,7 @@ $$
 \dim\mathcal B_n = 33\,F_{n+2}^4.
 $$
 
-Four exact properties hold (verified in exact $\mathbb Q(\varphi)$ and integer arithmetic in [vp_track1_m1_base_fiber_refinement.py](../04_CERTIFICATES/vp_track1_m1_base_fiber_refinement.py)):
+Four exact properties hold (compiled in Lean 4 in [M1InvolutiveReturn](../03_FORMALIZATION/D0/GRClosure/M1InvolutiveReturn.lean) and verified in exact $\mathbb Q(\varphi)$ and integer arithmetic in [vp_track1_m1_base_fiber_refinement.py](../04_CERTIFICATES/vp_track1_m1_base_fiber_refinement.py)):
 
 1. **Exact $\mathbb Q(\varphi)$ isometric refinement.** Assign each word $w\in W_n^\varphi$ its Perron–Frobenius cylinder measure $\mu_n(w)=\varphi^{-n}$ if $w$ ends in `0` and $\varphi^{-(n+1)}$ if $w$ ends in `1`, with cumulative position $x_n(w_j)=\sum_{i<j}\mu_n(w_i)\in[0,1]$. Then $\sum_{w\in W_n^\varphi}\mu_n(w)=1$ identically in $\mathbb Q(\varphi)$, the canonical M1 refinement $\iota_n:w\mapsto w0$ has zero `W`-vs-`NB` ambiguity and preserves exact left-endpoint positions $x_{n+1}(w0)=x_n(w)$, the diameter is $1-\varphi^{-2\lceil n/2\rceil}\to 1$, and the Gromov–Hausdorff distance to $[0,1]^4$ is bounded by $\varphi^{-n}\to 0$.
 2. **Exact 4D Weyl scaling.** Unlike raw vertex walks ($N_{\rm raw}(n)/\varphi^{4n}\to\infty$), the base count obeys $F_{n+2}^4/\varphi^{4n}\to\varphi^8/25\approx 1.87915$, and the periodic 4D discrete Laplacian eigenvalue count $N(R)/(R^4/(32\pi^2))$ converges cleanly to $1$ ($1.1231$ at $n=7$, $1.0476$ at $n=8$).
@@ -1348,9 +1348,11 @@ With R3 resolved by the Base–Fiber refinement above (§02.15.6), the remaining
 4. **R5 (`D0-ALPHA-LOG-CESARO-MEASURABILITY-NOGO-001`) — Exact base-$e$ transcendence no-go vs. intrinsic golden Clifford–Fock $\Lambda^*(V_{11})$ dichotomy.** Verified in exact $\mathbb Q(\varphi)$ and 50-digit arithmetic in [vp_track7b_r5_clifford_fock_dichotomy.py](../04_CERTIFICATES/vp_track7b_r5_clifford_fock_dichotomy.py):
    - *Universal base-$e$ no-go:* On a $\varphi^{-3N}$ spectral tower, the base-$e$ log-Cesàro limit of any fiber of weight $w$ is $w/(3\ln\varphi)$, yielding $0.6927$ (unit), $182.8716$ (maximal fixed core fiber $d_{\rm fiber}=33\cdot 8=264$), $1418.6407$ ($\Lambda^*(V_{11})$ with unit weight $2^{11}=2048$), and $1702.3688$ (even at weight $w=\mu_2=12288/5$). Reaching $\mu_2=2457.6$ in base $e$ would require level weight $3\mu_2\ln\varphi\approx 3547.8785$, which is transcendental over $\mathbb Q(\varphi)$ under `ASSUMP-LINDEMANN-LNPHI`. Thus **no** $\mathbb Q(\varphi)$-weighted base-$e$ Dixmier trace on a $\varphi^{-3N}$ tower can ever output $\mu_2$.
    - *Intrinsic golden base-$\varphi^3$ Clifford–Fock resolution:* Replacing the exogenous base-$e$ logarithm by the intrinsic tower scale $\log_{\varphi^3}(1+\varphi^{3M})=M+O(\varphi^{-3M})$ cancels the $3\ln\varphi$ base-conversion factor identically. On the non-fixed-fiber exterior algebra $\Lambda^*(V_{11})$ over the middle zone $V_{11}$ ($\dim=2^{11}=2048$, even/odd split $1024+1024$) with canonical weight $6/5=\pi_0/\varphi^2$, the intrinsic golden Cesàro trace converges exponentially to $\mu_2=12288/5=2457.6$ (error $3.55\times 10^{-24}$ at $M=40$), yielding the exact $\mathbb Q(\varphi)$ geometric sum $2^{11}/(1-\varphi^{-3})=1024\varphi^2$ and exact gluing anomaly $\Delta_\alpha=-\frac{156109}{5}+\frac{289442}{15}\varphi$ ($|\Delta_\alpha|\approx 4.152\times 10^{-4}<\varphi^{-16}$).
-   - *Remaining physical selection boundary (open):* Negative controls confirm that alternative zones $\Lambda^*(V_9)$ ($614.4$, ratio $1/4$) and $\Lambda^*(V_{13})$ ($9830.4$, ratio $4$), even-parity restriction $\Lambda^{\rm even}(V_{11})$ ($1228.8$, ratio $1/2$), and unit weight ($2048$, ratio $5/6$) all miss $\mu_2$. Deriving from M1 alone why the electromagnetic channel selects the full exterior algebra over $V_{11}$ and the weight $6/5$ remains an open physical selection boundary (frozen in [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md)).
+   - *Remaining physical selection boundary (open):* Compiled in Lean 4 in [R5CliffordFockDichotomy](../03_FORMALIZATION/D0/GRClosure/R5CliffordFockDichotomy.lean) (`r5_selection_underdetermination`, `r5_hodge_car_shell_factorization`, `golden_discriminant_and_ramification`, `r5_algebraic_discriminant_factorization`, `r5_residual_selection_boundary`, `golden_trace_gram_det`, `golden_inverse_different_dual_basis`) and audited in [vp_track10_r5_selection_boundary.py](../04_CERTIFICATES/vp_track10_r5_selection_boundary.py), [vp_track13_compact_infsup_and_condensed.py](../04_CERTIFICATES/vp_track13_compact_infsup_and_condensed.py), and [vp_track14_core_advancement.py](../04_CERTIFICATES/vp_track14_core_advancement.py): the numerator $6=96/16$ matches the Hodge–CAR shell/kernel ratio, $2^4=16$ matches the 4D Dirac kernel, and $1/5=1/\Delta(\mathbb Z[\varphi])$ arises from the trace-form dual lattice (inverse different $\mathfrak D^{-1}=(1/\sqrt 5)\mathbb Z[\varphi]$), leaving the 7-dimensional internal carrier $V_7$ ($\dim\Lambda^*(V_7)=2^7=128$) as the sole remaining independent selector to reach $12288/5=2457.6$ (physical identification frozen in [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md)).
 
 ## 02.16 Archive/cosmology proof cells
+
+*Status: Frozen empirical cross-reference (Book 08).* The cosmological transfer coordinates below are not prerequisites of the mathematical core.
 
 ### 02.16.1 Static archive-pressure coefficient closure
 

@@ -17,6 +17,7 @@ excludes a compulsory outside list of answers. [Vocabulary](../02_REGISTRY/VOCAB
 | What makes a solution unique? | [Proof by contradiction](#method-forcing-by-contradiction-not-enumeration) and §00.8 |
 | Where does a physical model enter? | [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md) builds one support. [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md) assigns dynamics. |
 | What does the GR result cover? | [One admitted family](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#070-from-verification-to-the-field-equations) gives a local Einstein system with two scalar fields. [Test the missing energy equation](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0757-a-worked-test-of-the-gravity-claim) and [check the scope of acceptance](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0513-current-inherited-priority-gates). |
+| Where is the compact mathematical synthesis & assumptions ledger? | [Core Mathematical Paper](../00_CORE_PAPER/D0_CORE_PAPER.md) and [Assumptions Stratification](../02_REGISTRY/ASSUMPTIONS_STRATIFICATION.md) (31 assumptions: Class M=8 / A=7 / P=16), backed by 12 compiled `D0.GRClosure.*` + 9 `D0.Condensed.*` Lean 4 modules. |
 
 ## 00.0 Universal principle of independent verification
 
@@ -370,7 +371,7 @@ For the direct route to gravity, read 00 → 01 → 02 → 03 → 06 → 07. Use
 08 cosmology and survey transfer, 09 gravitational waves and interferometry
 ```
 
-Books 04, 08 and 09 develop additional applications. A comparison there cannot justify an input used earlier.
+Books 04, 08 and 09 are the **frozen empirical / phenomenological layers**; a comparison there cannot justify an input used earlier in the mathematical core (Books 00–03, 05–07, synthesized in [D0_CORE_PAPER.md](../00_CORE_PAPER/D0_CORE_PAPER.md)).
 
 ### 00.6A The scope of the coding argument
 
@@ -609,7 +610,7 @@ For example, a zero eigenvalue contributes one to the heat trace and nothing to 
 |---|---|
 | Coefficient | Give its definition, units and assumptions. |
 | Spectrum | Name the operator, support, multiplicities and zero modes. |
-| Window | Derive the weights from the proposed $S_{DE}$, heat trace, memory response or finite return. |
+| Window | Derive the weights from the proposed $S_{DE}$ (frozen empirical layer, Book 08), heat trace, memory response or finite return. |
 | Transfer | Give the map to the observed quantity, including its calibration. |
 | Test | Reserve independent data and specify the negative controls. |
 

@@ -2947,13 +2947,13 @@ A device whose readings change the state, whose future questions have different 
 
 ## Apparatus — sources & open obligations
 
-These notes preserve the source numbering of the earlier arguments. Use the hypotheses in the text and [current registry](../02_REGISTRY/claims.csv) when applying them.
+These notes preserve the source numbering of the earlier arguments. Use the hypotheses in the text, [claims.csv](../02_REGISTRY/claims.csv), and [ASSUMPTIONS_STRATIFICATION.md](../02_REGISTRY/ASSUMPTIONS_STRATIFICATION.md) when applying them.
 
-[^b01-21]: open obligation — cert obligation open
+[^b01-21]: Infinite-projection quantifier: tracked in `D0.Foundation.ContinuumAsInverseLimit` and `ASSUMP-CONNES-RECONSTRUCTION` (Class A).
 [^b01-33]: The fixed-point identity alone supplies no perturbative stability theorem.
 [^b01-34]: The identification with a physical rotation remains conditional. See §01.21.
-[^b01-42]: open obligation — cert obligation open
-[^b01-43]: open obligation — cert obligation open
-[^b01-44]: open obligation — cert obligation open
-[^b01-50]: forcing: transfer D0-CKM-INTERFACE THE-A…COR-E; owner BOOK_01
-[^b01-51]: open obligation — cert obligation open
+[^b01-42]: Observable sufficiency boundary: tracked in `D0.Synthesis.VerifiedScene` and `D0.Foundation.VerificationCore`.
+[^b01-43]: Quotient cubic `x³ − 359x − 2574`: algebraic eigenvalue check in `D0.Synthesis.TransportCubicGalois`; physical sector identification remains in the frozen empirical layer (Book 04).
+[^b01-44]: Finite capacity count verified by `vp_v1141_abcd_omega8_v9_phi_capacity.py`; quark-mass comparison remains in the frozen empirical layer (Book 04).
+[^b01-50]: Historical provenance moved to [LEGACY_CROSSWALK.md](../02_REGISTRY/LEGACY_CROSSWALK.md).
+[^b01-51]: Comparison operation boundary: tracked in `D0.Foundation.AdmissibleComparisonGrammar` and `D0.GRClosure.M1InvolutiveReturn`.

@@ -294,6 +294,15 @@ This registry preserves all historical manuscript provenance notes extracted fro
 | `[^b06-50]` | GOLDEN THE — D0-TIME-2D-PISOT-001, dossier §VI.1. |
 | `[^b06-41]` | GOLDEN THE 61.10 |
 | `[^b06-46]` | GOLDEN THE 36, 40 |
+| `[^b06-17]` | BOOK-00-ENTRY-CONTRACT-AND-ADMISSIBILITY 00.2A |
+| `[^b06-22]` | D0-CKM-INTERFACE-ITERATION-REPORT §32, verified n=1..10 |
+| `[^b06-24]` | D0-CKM-INTERFACE-ITERATION-REPORT §33 |
+| `[^b06-25]` | BOOK_06 §06.8.F, Feshbach–Schur archive-circulation delay (historical label Theorem 06.2E) |
+| `[^b06-36]` | D0-RESEARCH-ADDENDUM-cosmology-sterile-2D §A with `04_CERTIFICATES/vp_time_2d_pisot.py`, `PASS_TIME_2D_PISOT` |
+| `[^b06-37]` | D0-RESEARCH-ADDENDUM §A, earlier proposal about regularity of the partition |
+| `[^b06-38]` | D0-RESEARCH-ADDENDUM §A with `04_CERTIFICATES/vp_signature_31_split.py`, `PASS_SIGNATURE_31_SPLIT`, and `04_CERTIFICATES/vp_galois_lorentz_signature.py` |
+| `[^b06-43]` | D0-SIGNATURE-31-SPLIT-001 |
+| `[^b06-44]` | D0-SIGNATURE-31-SPLIT-001 and D0-TIME-2D-PISOT-001 |
 
 ## BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md
 

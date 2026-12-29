@@ -257,7 +257,7 @@ For the chosen scene use the following order of construction.
 ```math
 K(9,11,13)
 \to
-S_{\rm test},\,J_{\rm scene}
+S_{\rm test},\,S_{\rm fb}
 \to
 \mathcal G_{spec}
 \to
@@ -265,6 +265,8 @@ S_{\rm test},\,J_{\rm scene}
 \to
 \text{quadratic readout}.
 ```
+
+*(The former polynomial `J_scene` / `D0-SCENE-002` is `DEPRECATED` in Book 01 §01.8 and replaced by the operator feedback action $S_{\rm fb}$ / $S_{\rm gate}$.)*
 
 The operators specify which record persists, decays or reaches a terminal channel. A selector also requires a comparison rule and a proof that the chosen configuration meets it.
 
@@ -549,7 +551,7 @@ and the [historical labels](../02_REGISTRY/aliases.csv) have no independent rele
 
 | Label | Question to check |
 |---|---|
-| `D0-SCENE-002` | Does another admissible scene have the same score and required invariants? |
+| `D0-SCENE-002` (`DEPRECATED`) | Former `J_scene` polynomial (removed from active derivation; use $S_{\rm fb}$ / `D0-ACTION-001` and Book 01 §01.8). |
 | `D0-MATH-001` | Can the finite test distinguish a change below the proposed $I_{12}$ cutoff? |
 | `D0-ACTION-001` | Are the scene, gate and boundary cell consistent in one functional? |
 | `D0-METRO-002` | Do the nine scale powers and the 38-step calibration agree (§§03.16–20)? |
@@ -858,6 +860,9 @@ D0.Geometry.HigherCurvatureSuppression.higher_curvature_suppression_by_floor
 D0.Geometry.SpectralActionLadder.a0_is_volume_proxy
 D0.Geometry.SpectralActionLadder.a2_is_eh_proxy
 D0.Geometry.SpectralActionLadder.higher_powers_floor_bounded
+D0.Condensed.LightLiquidFunctor.lightLiquidSection_effectiveEpi_descent
+D0.Condensed.CoframeCovarianceTower.coframeCovTower_lim1_vanishes
+D0.Condensed.GoldenTorusSurjectivity.torusCode_surjective
 ```
 
 **Logarithmic trace.** The proposed moments are $(0,1/3,12288/5)$ (`D0-DELTA-ALPHA-MOMENT-001`, `D0-ALPHA-MU2-FULL-LEDGER-001`). A summable sequence has bounded partial sums, so dividing by $\log(1+K)$ gives zero (`D0-ALPHA-PROFINITE-TOWER-NOGO-001`). Residue extraction uses `D0-DIXMIER-RESIDUE-OWNER-001` and `ASSUMP-DIXMIER-TRACE`. The application `D0-ALPHA-FESHBACH-DIXMIER-OWNER-001` remains open. See the [alpha frontier](../02_REGISTRY/frontier/alpha_dixmier_frontier.csv).

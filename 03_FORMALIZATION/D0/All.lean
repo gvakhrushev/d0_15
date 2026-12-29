@@ -93,10 +93,12 @@ import D0.Combinatorics.SceneChromaticThree
 import D0.Combinatorics.Tripartite
 import D0.Combinatorics.TripartiteSignatureGeneral
 import D0.Complexity.HeatTraceLyapunov
+import D0.Condensed.CoframeCovarianceTower
 import D0.Condensed.ColumnFiniteSolidTower
 import D0.Condensed.CondensedPhiVacuum
 import D0.Condensed.GoldenMarkovPartition
 import D0.Condensed.GoldenTorusCoding
+import D0.Condensed.GoldenTorusSurjectivity
 import D0.Condensed.LightLiquidFunctor
 import D0.Condensed.LightSolidLiquidBridge
 import D0.Condensed.LightVerificationSheaf
@@ -276,6 +278,7 @@ import D0.Foundation.ZoneConnectivity
 import D0.Frozen.ConservedStressProjection
 import D0.GRClosure.Cech0GlobalContinuation
 import D0.GRClosure.CompactCoframeInfSup
+import D0.GRClosure.CompactCurvedFamily
 import D0.GRClosure.CoreFamily
 import D0.GRClosure.Curved4DRealization
 import D0.GRClosure.GlobalSynthesis
