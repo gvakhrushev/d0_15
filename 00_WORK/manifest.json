@@ -74,7 +74,7 @@
       "id": "CTRL-D0-PARALLEL-PROGRAM",
       "class": "CONTROL",
       "parent": "ROOT",
-      "state": "PLANNED",
+      "state": "IN_PROGRESS",
       "affected_claims": [],
       "exit_condition": "Integrate reviewed record and operator applications at their stated scope, confirm or qualify analytic and metric extensions, and reconcile ten books and their active references without losing evidence. Retire the parent only after child dispositions are recorded in merged PRs.",
       "brief": "00_WORK/tasks/CTRL-D0-PARALLEL-PROGRAM.md"
