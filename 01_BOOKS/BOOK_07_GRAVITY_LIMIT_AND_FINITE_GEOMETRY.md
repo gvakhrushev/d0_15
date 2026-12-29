@@ -851,14 +851,14 @@ $$
 F_L=F_L^{(2)}+E_L.
 $$
 
-One way to use the threshold in §07.10 would be to establish a bound of the form
+One way to use the threshold in [§07.10](#0710-a-proposed-threshold-for-higher-curvature) would be to establish a bound of the form
 
 $$
 \|E_L\|\le C\left(\ell_P^{\rm D0}/L\right)^2
 $$
 
-in the chosen dimensionless units. Then $L>\sqrt C\,L_{\rm cut}$
-suffices for $\|E_L\|<\mathcal I_{12}$ when $C>0$. The proposed
+in the chosen dimensionless units with $C\ge0$ uniform over the stated family and scales. Then $L>\sqrt C\,L_{\rm cut}$
+suffices for $\|E_L\|<\mathcal I_{12}$. If $C=0$ the remainder vanishes. The proposed
 threshold itself corresponds to taking $C=1$. A different normalization
 or a factor growing with refinement changes this conclusion.
 
@@ -870,17 +870,17 @@ would need a separate argument to control the full source.
 **Which equation remains?** Symmetry and a conservation identity constrain the form of a candidate tensor.
 They leave choices. For a metric connection, adding $\Lambda g$ with constant $\Lambda$ to a symmetric
 divergence-free tensor preserves both properties. Multiplication by a constant also preserves them. A
-zero-background condition, derivative restrictions and a normalization can therefore carry essential information.
+zero-background condition, derivative restrictions and a normalization can therefore carry essential information. In particular $\nabla g=0$ leaves the added constant multiple invisible to the divergence test.
 
-The formal result [MacroEinsteinInterface](../03_FORMALIZATION/D0/Gravity/MacroEinsteinInterface.lean)
-derives a finite trace identity from the positive weights and symmetric matrix of its witness. Its output field `higherCurvatureCut`
-is set to `M.secondOrder`. The field `ttStressCoupling` is set to `M.finiteCutCompatible`.
+The formal result [MacroEinsteinInterface](../03_FORMALIZATION/D0/Gravity/MacroEinsteinInterface.lean#L14-L39)
+derives the [finite trace identity](#076-geometric-heat-trace-and-einstein-interface) from the positive weights and symmetric matrix of its witness. In the [finite construction](../03_FORMALIZATION/D0/Gravity/MacroEinsteinInterface.lean#L41-L71) conservation is a zero sum of net fluxes. The [output field](../03_FORMALIZATION/D0/Gravity/MacroEinsteinInterface.lean#L101-L114) `higherCurvatureCut`
+is set to `M.secondOrder`, here the [resolution predicate](../03_FORMALIZATION/D0/Geometry/SpectralActionAdmissibility.lean#L17-L18). The field `ttStressCoupling` is set to `M.finiteCutCompatible`, here the TT property of a projected probe.
 The names in the output record do not provide an estimate on $E_L$ or a physical coupling.
 
-The relevant test for the actual source is the equality of
-covectors on all physical variations after the stated transport. A
+For exact identification, compare the full source
+covectors on all physical variations after the stated transport. For a limit, a controlled remainder can suffice. A
 term invisible on one solution can be visible on nearby probes.
-This explains the need for the error and lift estimates in §07.0.
+This explains the need for error and lift estimates with the actual gain in [§07.0](#the-two-directions-of-the-limit).
 
 For a model where the error estimate fails, one can still use the finite operator directly.
 Failure of the estimate gives no prediction of a new interaction and no value for its coupling.
@@ -889,13 +889,13 @@ Failure of the estimate gives no prediction of a new interaction and no value fo
 
 ### 07.19.1 Separating the inputs
 
-The [numerical calculation](../04_CERTIFICATES/vp_single_section_gravity_completion.py) in §07.7 can be
+The [numerical calculation](../04_CERTIFICATES/vp_single_section_gravity_completion.py#L13-L45) in [§07.7](#077-a-depth-proposal-and-its-newton-comparison) can be
 reproduced in three steps. Keep the dimensionless
-depth distinct from the dimension of a vector space.
+depth distinct from the dimension of a vector space. From the repository root run `python3 -B 04_CERTIFICATES/vp_single_section_gravity_completion.py`.
 
 1. Form the exponent $n=9\cdot11$ and set $D_L=8\varphi^n(1+\delta_0/13)$.
 2. Use $\ell_0=h/(38m_ec)$ from the single scale
-  convention in Book 03. Then $\ell_P^{\rm D0}=\ell_0/D_L$.
+   convention in [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units). Then $\ell_P^{\rm D0}=\ell_0/D_L$.
 3. Use $\hbar=h/(2\pi)$ and compute $G_N^{\rm D0}=c^3(\ell_P^{\rm D0})^2/\hbar$.
 
 Combining the equations gives an independent check of the units,
@@ -915,7 +915,7 @@ $$
 D_{\rm ref}=\frac{\sqrt{2\pi h c/G}}{38 m_e}.
 $$
 
-This is a useful diagnostic of the fractional change
+For the reference in §07.7, $D_{\rm ref}/D_L-1=\sqrt{G_N^{\rm D0}/G}-1\simeq-0.000319837$. This is the fractional change
 needed to match the reference. It would be circular
 to use $D_{\rm ref}$ to choose a formula for $D_L$ and
 then claim the original $G$ as an independent check.
@@ -934,10 +934,10 @@ $$
 =\left(\frac{1+\delta_0/13}{1+\delta_0/r}\right)^2.
 $$
 
-This expression isolates the proposed terminal correction. It varies even though the number of active
-pairs stays fixed. Comparing nearby denominators cannot establish that only one transport law is possible.
+Keeping the same pair count and electron calibration gives $G(12)/G(13)\simeq0.9985020$ and $G(14)/G(13)\simeq1.0012866$. Here $r$ changes only the denominator in the proposed correction,
+leaving the graph itself fixed. Comparing nearby denominators cannot establish that only one transport law is possible.
 
-The phase accumulated around a loop (§07.11) is a separate observable. Identifying that phase with a change of the length scale requires a transport equation.
+The [phase accumulated around a loop](#0711-finite-phase-and-newton-calibration) is a separate observable. Identifying that phase with a change of the length scale requires a transport equation.
 
 ### 07.19.3 Higher-curvature threshold in SI
 
@@ -958,8 +958,8 @@ $$
 \eta_{\rm HC}(2L_{\rm cut})=\mathcal I_{12}/4.
 $$
 
-The script checks both inequalities and the equality to
-numerical tolerance. In a program, compare the lengths directly
+The [script](../04_CERTIFICATES/vp_single_section_gravity_completion.py#L46-L51) checks both strict inequalities and tests the equality with a relative
+tolerance of $10^{-14}$. In a program, compare the lengths directly
 to implement the strict cutoff at the boundary. Two separately
 rounded powers can otherwise disagree about equality.
 
@@ -967,7 +967,7 @@ This calculation uses a proposed length and a definition of resolution.
 There is no independent experimental observation of the transition in this
 calculation. To decide whether a particular higher-order term can be
 ignored one still needs the bound in
-the units of the observable (§07.18).
+the units of the observable ([§07.18](#0718-how-to-test-a-continuum-interpretation)).
 
 ## 07.20 The line index and the depth
 
@@ -977,13 +977,13 @@ $$
 n_{\rm pair}=|V_9\times V_{11}|=99
 $$
 
-positions. A covariance matrix between two vector-valued variables of dimensions nine and eleven
-also has this shape. It can have rank at most nine. Counting positions does not measure its rank.
+positions. A cross-covariance matrix between random vectors of dimensions nine and eleven
+also has this shape. Its rank is at most nine. For example, let $X$ have covariance $I_9$ and form $Y$ by appending two zero coordinates. Then $\operatorname{Cov}(X,Y)=[I_9\;0]$ has rank nine. An independent $Y$ with the same distribution gives rank zero.
 
 The same table can be filled by a parallel update or by a sequence of scalar operations. A physical explanation
 for $\varphi^{99}$ must show which operations are successive and which change scale. The table specifies neither.
 
-Use $n_{\rm pair}$ for the count and $D_L$ for the full multiplier in §07.7. They have different numerical values and different roles.
+Use $n_{\rm pair}$ for the count and $D_L$ for the full multiplier in [§07.7](#077-a-depth-proposal-and-its-newton-comparison). A tensor product uses the count differently in [§07.22](#0722-which-choice-produces-99).
 
 ## 07.21 Boundary counts and the proposed area law
 
@@ -991,23 +991,23 @@ Dividing $A_{\rm D0}$ oriented elementary units into independent groups of four 
 and divisibility by four. A four-letter alphabet can also encode two binary digits per letter. The alphabet by itself does not specify the entropy of a boundary state.
 
 **Cut proposal.** Distinguish the capacity of one chosen cut, the minimum capacity
-for given terminals and the entropy of a reduced state. On the four-vertex example in
-`vp_finite_mincut_holographic_entropy.py`, the specified cut has capacity four. For the original
-source and sink the minimum is zero. The graph differs from the scene $K(9,11,13)$. See §07.40.
+for given terminals and the entropy of a reduced state. In the [four-vertex example](../04_CERTIFICATES/vp_finite_mincut_holographic_entropy.py#L57-L89) the only arcs of positive capacity are $0\to2$ and $1\to3$, each with capacity two.
+Both leave $\{0,1\}$, so that cut has capacity four. Neither leaves $\{0,2\}$, which still separates source 0 from sink 3. Since capacities are nonnegative, the minimum is zero.
+The graph differs from the scene $K(9,11,13)$. See [§07.40](#0740-capacity-flux-and-a-macroscopic-interpretation).
 
 **Colour proposal.** The three parts of the scene give a proper colouring
 with three colours. Choosing a vertex from each part gives a triangle, which requires
-three. Hence the exact chromatic number is three (`D0-SCENE-CHROMATIC-THREE-NOGO-001`).
+three. Hence the exact chromatic number is three ([`D0-SCENE-CHROMATIC-THREE-NOGO-001`](../03_FORMALIZATION/D0/Combinatorics/SceneChromaticThree.lean#L94-L105)).
 An upper bound of four for a planar map cannot force a minimum of four on this scene.
 
-**Conditional value.** The calculation in `vp_black_hole_capacity_a4_witness.py` uses the four-role normalization to obtain
+**Conditional value.** The [capacity calculation](../04_CERTIFICATES/vp_black_hole_capacity_a4_witness.py#L5-L23) uses the four-role normalization to obtain
 
 $$
 S_{\rm D0}^{\rm BH}=A_{\rm D0}/4.
 $$
 
-The relation to horizon entropy requires a map from geometric area to independent states, the logarithm convention and a physical
-account of the accessible sector. A comparison with alternative divisors tests the normalization after it has been supplied.
+The [rational identity](../03_FORMALIZATION/D0/Gravity/BlackHoleCapacityA4.lean#L15-L21) holds even at five cells, with capacity $5/4$ but only one complete group of four. The relation to horizon entropy requires a map from geometric area to independent states, the logarithm convention and a physical
+account of the accessible sector. For example, a product state and an entangled pair on the same two qubits can give [reduced entropies zero and $\log 2$](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06v16-two-split-rule--medium-archive-and-observer-purification). Comparing divisors tests the normalization after it has been supplied.
 
 ## 07.22 Which choice produces 99?
 
@@ -1018,7 +1018,7 @@ $$
 $$
 
 A product basis gives exactly 99 vectors. The same construction for the other pairs gives 117 and 143. The
-certificate `vp_phi99_depth_forcing.py` checks these three products and excludes 98 and 100 within this list.
+[certificate](../04_CERTIFICATES/vp_phi99_depth_forcing.py#L8-L19) checks these three products and excludes 98 and 100 within this list.
 
 If the terminal sector is specified to be $V_{13}$ and the other two sectors both enter exactly
 once, the product is unique. The choice of sectors and of a tensor product carries that conclusion.
@@ -1029,8 +1029,8 @@ A measured length would have to depend on the appropriate quantity.
 
 ## 07.23 Return windows and residue counts
 
-The finite unfolding in Book 01 keeps an ordered registration and a residue class. A change of generator of the
-cyclic group of size $q$ is multiplication by a unit. The number of these changes is Euler's totient $\varphi_E(q)$.
+The finite unfolding in [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0122-candidate-return-windows-from-terminal-capacity) keeps an ordered registration and a residue class. A change of generator of the
+cyclic group of size $q$ is multiplication by a unit. Indeed, the additive order of a residue $a$ is $q/\gcd(a,q)$. The number of these changes is Euler's totient $\varphi_E(q)$.
 
 For the terminal convention set
 
@@ -1045,15 +1045,15 @@ $$
 =44(1-1/2)(1-1/11)=20.
 $$
 
-This is `D0-WINDOW44-TOTIENT-M1-001`, checked by `vp_window44_totient_m1.py`. For the group decomposition see
+This is [`D0-WINDOW44-TOTIENT-M1-001`](../03_FORMALIZATION/D0/VNext2/Window44Totient.lean#L37-L46), checked by [enumeration](../04_CERTIFICATES/vp_window44_totient_m1.py#L19-L31). For the group decomposition see [§04.5.5](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0455-the-units-modulo-44-and-the-cabibbo-comparison) and the [counts](../03_FORMALIZATION/D0/Claims/Window44GroupSpectrum.lean#L28-L79) in
 `D0-WINDOW44-GROUP-SPECTRUM-001`. The neighbouring moduli 43 and 45 have 42 and 24 units. The value 20 also occurs for 25.
 
-The choice to read all units is consequential. The square units are an intrinsic
-subset of size five, preserved by every automorphism of the unit group.
+The choice to read all units is consequential. Their squares form an intrinsic
+subset $\{1,5,9,25,37\}$, preserved by every automorphism since $\sigma(a^2)=\sigma(a)^2$.
 Selecting this subset would also require no external naming catalogue. A task that
 requires *every* change of cyclic generator would distinguish the two rules.
 
-For the electroweak convention define the pair
+For the [electroweak convention](../04_CERTIFICATES/vp_v1143_forced_return_windows_capacity.py#L18-L35) define the pair
 
 $$
 q_{\rm EW}=2\cdot5(2\cdot33+5)=710,\qquad
@@ -1067,11 +1067,11 @@ $$
 |710-113\cdot2\pi|\simeq6.03\times10^{-5}.
 $$
 
-**Least denominator.** A ratio $q/m$ with $m>0$ and error below $10^{-6}$ beats $377/60$, whose error exceeds $10^{-4}$. Any improvement on $377/60$ lies strictly between $333/53$ and $377/60$. Thus $a=53q-333m$ and $b=377m-60q$ are positive integers.
-Since $53\cdot377-60\cdot333=1$, we have $m=60a+53b\ge113$ and $q=377a+333b$. Equality requires $a=b=1$ and gives $q=710$. See the [proof](../03_FORMALIZATION/D0/Geometry/PhaseReturnBranchCount.lean) and the [rational check](../04_CERTIFICATES/vp_ew_window_forcing.py) (`D0-EW-WINDOW-FORCING-001`).
+**Least denominator.** Let $q,m$ be positive integers. A ratio $q/m$ with error below $10^{-6}$ beats $377/60$, whose error exceeds $10^{-4}$. The [bounds on $\pi$](../04_CERTIFICATES/vp_ew_window_forcing.py#L14-L20) give $333/53<4\pi-377/60$. Any improvement on $377/60$ therefore lies strictly between $333/53$ and $377/60$. Thus $a=53q-333m$ and $b=377m-60q$ are positive integers.
+Since $53\cdot377-60\cdot333=1$, we have $m=60a+53b\ge113$ and $q=377a+333b$. Equality requires $a=b=1$ and gives $q=710$. See the [proof](../03_FORMALIZATION/D0/Geometry/PhaseReturnBranchCount.lean#L52-L89) and the [rational check](../04_CERTIFICATES/vp_ew_window_forcing.py) (`D0-EW-WINDOW-FORCING-001`).
 
 The totient alone cannot choose this numerator. The alternatives $355$ and $568$ also have 280 units ([check](../04_CERTIFICATES/vp_v1143_forced_return_windows_capacity.py)). They omit the orientation factor or use four labels instead of five.
-The physical choice of a phase and tolerance remains open. The irrational rotation in §07.25 uses a different phase.
+The physical choice of a phase and tolerance remains open. The [irrational rotation](#0725-irrational-rotation-and-finite-return) in §07.25 uses a different phase.
 
 ## 07.24 When a branch count gives a depth
 
@@ -1086,30 +1086,30 @@ If the second set of units splits into eight equal sectors, each sector has $280
 is additional information. Divisibility supplies a possible
 size but no distinguished partition of physical records.
 
-In particular, if the proposed partition is into cosets, one needs a subgroup of
-order 35 and a reason to use its cosets. Here the group of units is a product of
-cyclic groups of orders four and seventy. Its elements of odd order form just such
-a subgroup. This gives an intrinsic mathematical partition into eight classes.
+For a partition into cosets one needs a subgroup of order 35 and a reason to use its cosets. By the Chinese remainder theorem the units modulo 710 form the product of the unit groups modulo 2, 5 and 71, hence
+$C_1\times C_4\times C_{70}$. The elements of odd order are trivial in $C_4$ and form the subgroup of order 35 in $C_{70}$. Equivalently, select units satisfying $a^{35}=1$ modulo 710.
+The subgroup has index eight. Its cosets have equal size, and every group automorphism permutes the cosets.
+Thus the partition can be defined without choosing a generator.
 
 The unresolved interpretation is why these eight classes correspond to the eight signed roles of the readout, and
 why the count *within* a class measures successive radial
-operations. Book 04 treats the particle readout separately.
+operations. [§04.7](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#047-electroweak-radial-depth-as-a-concrete-finite-variational-selector) treats the particle readout separately.
 
 ## 07.25 Irrational rotation and finite return
 
 In the rotation $x\mapsto x+\alpha\bmod1$ with $\alpha=\varphi^{-2}$, a positive period $m$ would imply
-$m\alpha\in\mathbb Z$. This contradicts irrationality. At finite resolution, near returns are possible.
+$m\alpha\in\mathbb Z$. This contradicts irrationality. At resolution $1/M$ for a positive integer $M$, put the first $M+1$ orbit points in $M$ equal half-open arcs. Two share an arc. Their index difference gives a positive return within $1/M$ of the start in circle distance.
 
 The residue $n\bmod q$ has a different property. It repeats after $q$ steps for *every* positive
 integer $q$. Observing such repetition after imposing a quotient cannot select 44 or 710.
 
 For the statements involving the rotation, return counts and the combined predicate see the following Lean modules.
 
-- `D0.Geometry.HurwitzRigidPhaseGenerator`
-- `D0.Geometry.PhaseReturnBranchCount`
-- `D0.Geometry.PhaseUnfoldingQuasicrystal`
+- [`HurwitzRigidPhaseGenerator`](../03_FORMALIZATION/D0/Geometry/HurwitzRigidPhaseGenerator.lean#L33-L59) proves irrationality. Its extremal score compares the period-one class.
+- [`PhaseReturnBranchCount`](../03_FORMALIZATION/D0/Geometry/PhaseReturnBranchCount.lean#L14-L31) collects the arithmetic of the specified windows.
+- [`PhaseUnfoldingQuasicrystal`](../03_FORMALIZATION/D0/Geometry/PhaseUnfoldingQuasicrystal.lean#L17-L55) proves density for integer iterates and excludes a positive exact period. It conjoins the rotation and count statements. The counts require their own input.
 
-The finite rotation word used for the tiling test in §07.10.1
+The [finite rotation word](../04_CERTIFICATES/vp_d0_tiling_hull.py#L12-L19) used for the tiling test in §07.10.1
 uses the complementary frequency $\varphi^{-1}=1-\alpha$.
 Its prefix checks return windows. A proof about an infinite
 symbolic readout would also have to specify its partition.
