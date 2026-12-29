@@ -49,3 +49,8 @@ twins: all admissible 6-level sign menus, both next signs; forced roots at 6 dep
 radius: paired centres within 2/3, 64 strict diameter thresholds by (83)
 paid: 378 balanced word pairs, equal open weights and different letters; H/3 through 9
 linked: 21 complete pair projections; 1024 < 2187 < 16384 profiles by (77)
+span twins: 511 equal jumps, fixed endpoints, same 10 laws, 6 levels force budget 1
+origin: both columns, common loss, relative gain, refusal and equal failing totals
+centred mask: exact stopping tail, t,h,th conserved for 12 blocks; hostile h detected
+common affine rational register: 12 steps, imbalances 6 and 10, budget > 1
+positive receipt: 64 block paths, 63 harmonic updates, contrast gain 1/48, forced spreads at 12/24/48
