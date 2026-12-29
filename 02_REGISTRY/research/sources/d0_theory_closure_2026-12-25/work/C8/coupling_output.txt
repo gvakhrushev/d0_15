@@ -1,0 +1,6 @@
+111 47 x 40, first 40 rows nonsingular at shifted g
+211 47 x 40, first 40 rows nonsingular at shifted g
+111 control: rank 39, rank without parent 31, null mode has zero parent
+211: limiting equations tested on three indices, z plane free
+111: metric-free z storage ranks 3 -> 4, transverse limit in n-perp
+111: limiting contracted rows at general g, including d=0

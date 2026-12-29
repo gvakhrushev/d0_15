@@ -1,0 +1,10 @@
+Sk35: direct loop polarization, 24 edge-start probes and one scale row
+C2: all 24 angular rows, symbolic shift and spatial block
+Spatial contraction and boost trace: exact identities
+Singular spatial block: B=1/2 contradicts 4B+1/2=0
+Bad nodes: at most three successive two-step losses of support
+Nonzero divergence: w=1 gives G+a=0, w=0 requires x*y=L>1
+Angular block on both measures: contraction gives 2*v
+At (pi,pi,pi) with z=0 all six X3 components are unseen by angular rows
+All-start means: sharp multipliers 1/12 and 1/4, old angular minor survives
+Continuum gradient contribution: exact divergence for every pair

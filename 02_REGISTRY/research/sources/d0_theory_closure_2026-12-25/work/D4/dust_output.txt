@@ -1,0 +1,8 @@
+outer metric, both geodesic components, normal, inner PG: exact
+changing the mass breaks the normal and the metric
+radial flux 15/8 per 4*pi*m: -1/15, 29/45, 29/45, 29/45
+all 64 Christoffel entries used: flux minus quadratic excess = I_4
+bit 0 ADM in 478480759/51200000000 478527037/51200000000 outer horizon crossed before a=1/8
+bit 1 ADM in 265086293/25600000000 66277983/6400000000 outer horizon crossed before a=1/8
+Cartesian moving chart: all 16 Einstein slots, constant H rejected
+60 full generations: remaining volume fraction < 1/1000000

@@ -1,0 +1,15 @@
+Exact products, quarter phase at residue (1,1,0), determinant and b projection
+Both original outputs, 48 signed directions: residues and all cubic collisions exact
+Two sites of the same profile; transverse b coefficient / (eps^3 t^5)
+Real parts, full 27-site fit at machine precision
+ t         origin      quarter
+0.30     0.376650     0.812297
+0.15     0.176528     1.704090
+0.08     0.091066     1.918228
+0.04     0.044676     1.982188
+Limit     0.000000     2.003546
+50 decimal digits, both components of the unrounded projection
+       t         origin (Re, Im)         quarter (Re, Im)
+  1e-2  (0.01101220, 0.46875728)   (2.00221225, 0.52273024)
+  1e-4  (0.00010961, 0.00467665)   (2.00354612, 0.00522724)
+  1e-6  (0.00000110, 0.00004677)   (2.00354625, 0.00005227)

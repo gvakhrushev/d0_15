@@ -1,0 +1,5 @@
+48 loops, all 28 letters, three first derivatives 1 1
+orders, base vs neighbour, opposite signs, three transverse differences, wrong sign 1
+48 loops, all 28 letters, three first derivatives 15 3
+orders, base vs neighbour, opposite signs, three transverse differences, wrong sign 15
+weak kernel at arbitrary constant shift, 25 rows, 4|r|^2

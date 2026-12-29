@@ -1,0 +1,5 @@
+reflection 2 12 192
+reflection 3 54 648
+reflection 4 144 1536
+reflection 5 300 3000
+links 54 36 30

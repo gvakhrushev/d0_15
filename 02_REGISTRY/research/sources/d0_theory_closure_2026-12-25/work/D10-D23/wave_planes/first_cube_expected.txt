@@ -1,0 +1,5 @@
+First gap, second gap, three products: 3/1000 47/50000 3/1000 491/1000 61/125
+Sampling: distinct axes, p=2 and 3. Repeated axis fails.
+Central, double and endpoint identities. Telescoping depth 2, 3, 4.
+Commutator uses a differentiated field on both sides.
+Full (17), no prior condition q+z/4=0. Rotation coefficients +2 and -6.

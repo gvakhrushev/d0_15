@@ -1,0 +1,39 @@
+✔ [3040/3057] Built D0.GRClosure.CurvedLorentzianBianchi (81s)
+✔ [3276/3280] Built D0.Bridge.RieffelGHPBridge (2.0s)
+✔ [3277/3280] Built D0.GRClosure.SeeleyDeWittCurvature (108s)
+✔ [3279/3284] Built D0.Bridge.SmoothMetricBridge (1.2s)
+✔ [3280/3287] Built D0.Algebra.GammaMatrices (56s)
+✔ [3282/3288] Built D0.Algebra.Clifford13 (50s)
+✔ [3283/3288] Built D0.Bridge.Assumptions.SmoothInterpolation (1.0s)
+✔ [3284/3288] Built D0.Algebra.LieCarrierFinite (60s)
+✔ [3285/3288] Built D0.Bridge.DixmierTraceBridge (1.0s)
+✔ [3286/3289] Built D0.Bridge.PhiDiscreteRG (68s)
+✔ [3287/3295] Built D0.Bridge.LorentzBridge (59s)
+⚠ [3313/3324] Replayed D0.Matter.FiniteSelector
+warning: D0/Matter/FiniteSelector.lean:16:0: Definition `D0.Matter.finiteSelectorSupportFintype` of class type must be marked with `@[reducible]` or `@[implicit_reducible]`
+⚠ [3314/3324] Replayed D0.Foundation.M1Predicate
+warning: D0/Foundation/M1Predicate.lean:77:16: unused variable `b`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3315/3324] Replayed D0.Foundation.ObservableCompletionCanonicity
+warning: D0/Foundation/ObservableCompletionCanonicity.lean:129:8: unused variable `hc₀`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: D0/Foundation/ObservableCompletionCanonicity.lean:130:8: unused variable `hconst`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: D0/Foundation/ObservableCompletionCanonicity.lean:133:8: unused variable `ha`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: D0/Foundation/ObservableCompletionCanonicity.lean:133:28: unused variable `hb`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: D0/Foundation/ObservableCompletionCanonicity.lean:133:48: unused variable `hne`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: D0/Foundation/ObservableCompletionCanonicity.lean:135:50: unused variable `hex`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3673/3678] Built D0.GRClosure.TypedBridgeInterfaces (109s)
+✔ [3678/3678] Built D0.GRClosure.GRFinishWiring (22s)
+Build completed successfully (3678 jobs).

@@ -1,0 +1,20 @@
+45-row C2: d=1, p=-1/9, residual only in K3, components 03,23 = -2 sqrt(3)
+36 depths x 50 offsets: exactly one lift for each sign, both wave orders
+Probe: 17 exact zeros, primary pairing 3/2+sqrt(3)/4, spans 3 and 2
+Old frames, scales and exact products on 4 levels. Dropping the tails fails.
+All 48 orientations and both sectors, exact torus sums over the two phase variables
+ j      e term        K term        full C6      quadratic
+ 3  -0.006766527   0.013872059   0.007105532   0.007105514
+ 4  -0.006940670   0.014046182   0.007105512   0.007105512
+ 5  -0.007046914   0.014152428   0.007105514   0.007105513
+ 6  -0.007074354   0.014179867   0.007105514   0.007105513
+Finitely many fixed indices near the origin. Unboosted step rows multiplied by j^4
+ j        bare K         tuned K         tuned y        no Phi y
+ 32      0.1830848      0.0493033      0.0091303      0.0268058
+ 64      0.1719824      0.0230882      0.0041642      0.0229685
+128      0.1670178      0.0111841      0.0019903      0.0215066
+One-generator control, partial e test: linear means by two independent sums agree
+j=   9 normalized mean 0.7913274
+j=  32 normalized mean 0.8341622
+j= 256 normalized mean 0.8615810
+j=1000 normalized mean 0.8648750

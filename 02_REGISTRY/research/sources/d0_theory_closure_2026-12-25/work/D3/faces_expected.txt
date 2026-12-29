@@ -1,0 +1,7 @@
+36 face sums: all edges once; ordered paths, (3), contraction
+flat 64 two-meter loss 2181693440/276789769 skew 0
+flat 256 two-meter loss 551913783296/69255817225 skew 0
+flat 1024 two-meter loss 140875095080960/17626537369609 skew 0
+flat 4096 two-meter loss 36037595796340736/4505798516310025 skew 0
+DRIFT: loss 20, skew 12, source [[3, -3, 0, 0], [-3, 3, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]
+D3 faces OK

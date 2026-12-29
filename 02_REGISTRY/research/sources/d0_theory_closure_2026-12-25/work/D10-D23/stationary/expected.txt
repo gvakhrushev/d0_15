@@ -1,0 +1,6 @@
+shifted     e and scalar contractions=28  boosts + passive y rank=10
+aliases     nonzero root  maximum refinement depth=3
+passive     7 corners x 8 children  z3 at depth=1  ranks=2,5,10
+principal   rank=20  kernel=8  longitudinal=3  passive=5
+quadratic   66 polarizations x 16 entries  spatial=2p^2+R  time=-6p^2+R
+tensor      all Ricci components  plane trace / 2 = 2

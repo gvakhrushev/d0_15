@@ -1,0 +1,6 @@
+Signed mixed loops: 4(A-D), 4(C-N-At), no quadratic rotation
+Variation: 8(X-Z)(A,C-At), cubic AAA coefficient at X=Z=1 is -4
+Full 5x5 words: both orders, 3 axes, 4 signs, exact error O(h) on three scales
+Passive current: -F^(i3) - 6 grad^i Phi per ruler
+Bianchi examples: -1; -3 at zero, derivative after cancellation 29/4
+Surviving cone: Ric=diag(1,1,0,0), a=0, b=1, trace=-2

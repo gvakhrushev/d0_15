@@ -1,0 +1,2 @@
+25 cells: max local entry 1349/2 sum zero, including lift
+matter prefix: exact

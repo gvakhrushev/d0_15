@@ -1,0 +1,3 @@
+Loop flux: 48 signed ordered words, 56 nonzero coefficients, first moments -3I/4.
+Temporal jump: endpoint weights 1/2 and trapezoid average exact.
+16 sites, 192 readings, every column used by its spatial loop.

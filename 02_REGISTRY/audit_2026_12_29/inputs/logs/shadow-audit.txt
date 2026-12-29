@@ -1,0 +1,37 @@
+AFTER_SELF	D0.Core.BornQuadraticOrigin	D0.BornQuadraticOriginClosure.finite_amplitude_born_owner	Out,State
+SUSPECT	D0.Bridge.Assumptions.SmoothInterpolation	D0.Bridge.BridgeAssumption.SmoothInterpolationAssumptions.rec	ℤ	false
+SUSPECT	D0.Bridge.Assumptions.SmoothInterpolation	D0.Bridge.BridgeAssumption.SmoothInterpolationAssumptions.mk.sizeOf_spec	ℤ	false
+SUSPECT	D0.Bridge.Assumptions.SmoothInterpolation	D0.Bridge.BridgeAssumption.SmoothInterpolationAssumptions.mk._flat_ctor	ℤ	false
+SUSPECT	D0.Bridge.Assumptions.SmoothInterpolation	D0.Bridge.BridgeAssumption.SmoothInterpolationAssumptions.mk.inj	ℤ	false
+SUSPECT	D0.Bridge.Assumptions.SmoothInterpolation	D0.Bridge.BridgeAssumption.SmoothInterpolationAssumptions.mk.injEq	ℤ	false
+AFTER_SELF	D0.Bridge.Assumptions.SmoothInterpolation	D0.Bridge.BridgeAssumption.SmoothInterpolationAssumptions.scale	ℤ,ℝ
+SUSPECT	D0.Bridge.Assumptions.SmoothInterpolation	D0.Bridge.BridgeAssumption.SmoothInterpolationAssumptions.scale	ℤ	true
+SUSPECT	D0.Bridge.Assumptions.SmoothInterpolation	D0.Bridge.BridgeAssumption.SmoothInterpolationAssumptions.recOn	ℤ	false
+SUSPECT	D0.Bridge.Assumptions.SmoothInterpolation	D0.Bridge.BridgeAssumption.SmoothInterpolationAssumptions.mk.noConfusion	ℤ	false
+SUSPECT	D0.Bridge.Assumptions.SmoothInterpolation	D0.Bridge.BridgeAssumption.SmoothInterpolationAssumptions.casesOn	ℤ	false
+SUSPECT	D0.Bridge.Assumptions.SmoothInterpolation	D0.Bridge.BridgeAssumption.SmoothInterpolationAssumptions.mk	ℤ	false
+AFTER_SELF	D0.Bridge.FinalBridgeIndex	D0.Bridge.FinalFoundationIndex.finitePowerReadoutNoAlternative	ι
+AFTER_SELF	D0.Bridge.FinalBridgeIndex	D0.Bridge.FinalFoundationIndex.finiteAmplitudeBornReadoutUnique	ι,σ
+AFTER_SELF	D0.Bridge.FinalBridgeIndex	D0.Bridge.FinalFoundationIndex.ckmNoAlternativeAtFixedBases	Op
+AFTER_SELF	D0.Bridge.FinalBridgeIndex	D0.Bridge.FinalFoundationIndex.ckmBasisMismatchUnique	Op
+AFTER_SELF	D0.Bridge.FinalBridgeIndex	D0.Bridge.FinalFoundationIndex.gaugeKineticNonnegative	n
+AFTER_SELF	D0.Bridge.FinalBridgeIndex	D0.Bridge.FinalFoundationIndex.ckmNoFreeMatrixAtFixedBasisOrigin	Op
+AFTER_SELF	D0.Bridge.FinalBridgeIndex	D0.Bridge.FinalFoundationIndex.ckmOriginCandidateMatrixUnique	Op
+AFTER_SELF	D0.Bridge.FinalBridgeIndex	D0.Bridge.FinalFoundationIndex.finiteSelectorNoFreeAlternative	α
+AFTER_SELF	D0.Bridge.FinalBridgeIndex	D0.Bridge.FinalFoundationIndex.finiteEffectBornNoHiddenResponse	ι,σ
+AFTER_SELF	D0.Bridge.FinalBridgeIndex	D0.Bridge.FinalFoundationIndex.finiteBornNoAlternative	ι
+AFTER_SELF	D0.Bridge.FinalBridgeIndex	D0.Bridge.FinalFoundationIndex.finiteConservedStressSpin2CouplingClosed	ι
+AFTER_SELF	D0.Bridge.FinalBridgeIndex	D0.Bridge.FinalFoundationIndex.finiteCoarseBornReadoutUnique	ι,σ,κ
+AFTER_SELF	D0.Bridge.FinalBridgeIndex	D0.Bridge.FinalFoundationIndex.finiteSelectorUnique	α
+AFTER_SELF	D0.Bridge.FinalBridgeIndex	D0.Bridge.FinalFoundationIndex.finiteEffectBornReadoutUnique	ι,σ
+AFTER_SELF	D0.Bridge.FinalBridgeIndex	D0.Bridge.FinalFoundationIndex.finiteAmplitudeBornNoAlternative	ι,σ
+AFTER_SELF	D0.Bridge.FinalBridgeIndex	D0.Bridge.FinalFoundationIndex.finiteSelectorHasFiniteSupport	α
+AFTER_SELF	D0.Bridge.FinalBridgeIndex	D0.Bridge.FinalFoundationIndex.finiteWeakFieldQuotientYieldsTT	ι
+AFTER_SELF	D0.Bridge.FinalBridgeIndex	D0.Bridge.FinalFoundationIndex.spectralA2IsEHProxy	N
+AFTER_SELF	D0.Bridge.FinalBridgeIndex	D0.Bridge.FinalFoundationIndex.finiteTraceModeRemovedFromSpin2Carrier	ι
+AFTER_SELF	D0.Bridge.FinalBridgeIndex	D0.Bridge.FinalFoundationIndex.differentSelectionRequiresScoreChange	α
+AFTER_SELF	D0.Bridge.FinalBridgeIndex	D0.Bridge.FinalFoundationIndex.finiteGaugeTraceQuotientClosed	ι
+AFTER_SELF	D0.Bridge.FinalBridgeIndex	D0.Bridge.FinalFoundationIndex.finiteSpin2TTCarrierClosed	ι
+AFTER_SELF	D0.Bridge.FinalBridgeIndex	D0.Bridge.FinalFoundationIndex.finiteBornReadoutUnique	ι
+AFTER_SELF	D0.Bridge.FinalBridgeIndex	D0.Bridge.FinalFoundationIndex.finiteTensorBornReadoutUnique	ι,κ
+TOTAL	1056	39546	1491	10
