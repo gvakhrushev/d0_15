@@ -71,6 +71,10 @@ TRACK_BATCHES = {
         20: ("vp_track20_curved_bianchi_seeley_dewitt.py",
              ("D0.GRClosure.CurvedLorentzianBianchi", "D0.GRClosure.SeeleyDeWittCurvature")),
     }),
+    "core-typed-readings": ((20, "vp_track20_curved_bianchi_seeley_dewitt.py"), {
+        21: ("vp_track21_typed_bridges_grfinish_wiring.py",
+             ("D0.GRClosure.TypedBridgeInterfaces", "D0.GRClosure.GRFinishWiring")),
+    }),
 }
 
 

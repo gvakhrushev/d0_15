@@ -1730,6 +1730,9 @@ class AssemblyTests(unittest.TestCase):
     def test_flrw_draft_preserves_sources_and_existing_checks(self):
         self.check_example_batch("core-flrw-series", 8, 19, "vp_track19_connes_latremoliere.py")
 
+    def test_typed_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-typed-readings", 8, 20, "vp_track20_curved_bianchi_seeley_dewitt.py")
+
     def check_example_batch(self, batch, count, previous, script_before):
         import gr_drafts as d
 
