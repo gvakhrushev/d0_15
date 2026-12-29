@@ -1,0 +1,10 @@
+six coefficients: (z - 1)**12*(z + 1)**4/z**8
+d 1 nonzero parity preimages 2
+d 2 nonzero parity preimages 12
+d 3 nonzero parity preimages 56
+d 4 nonzero parity preimages 240
+last strip, both residues: -295996645/1358954496
+m 4 K3 in step units / boost component: 0.0544530
+m 8 K3 in step units / boost component: 0.0544530
+m 12 K3 in step units / boost component: 0.0544530
+internal y under shear: [1, 0, 0, 0] literal yA: [1, 2, 0, 0]
