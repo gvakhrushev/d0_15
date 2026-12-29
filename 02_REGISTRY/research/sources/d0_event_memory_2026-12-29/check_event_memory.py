@@ -178,10 +178,121 @@ def controls():
     assert options(3,1,1,3)[0] != 4  # tied one-point marginals
 
 
+def verify_lines():
+    # One common preparation, one reader lists paths, the other counts fibres.
+    words = tuple(product((0,1), repeat=2))
+    seen = []
+    for read in (lambda x: x[0], lambda x: x[0] | x[1]):
+        for branch in (1,0):
+            counts = Counter(0 if read(i) != branch else 1 + (read(j) != branch)
+                             for i,j in product(words, repeat=2))
+            x = sum(read(i) == branch for i in words)
+            w = (4*(4-x), x*x, x*(4-x))
+            assert tuple(counts[i] for i in range(3)) == w
+            m = [sum(counts[i] for i in range(3) if (test >> i)&1)
+                 for test in range(1,7)]
+            # The second reader can compare two sums independently on each input.
+            for u,v in product(range(1,7), repeat=2):
+                diff = sum(w[k]*(((u >> k)&1)-((v >> k)&1)) for k in range(3))
+                assert (m[u-1] == m[v-1]) == (diff == 0)
+            seen.append(profile(w))
+    assert seen == [3,3,6,6]
+    return seen
+
+
+def triple_control():
+    pairs = []
+    after = []
+    for a,b,c,d in [(9,6,3,3),(10,5,4,2)]:
+        table = {w: (a,b,c,d)[sum(w)] for w in product((0,1), repeat=3)}
+        assert sum(table.values()) == 39
+        for i,j in product(range(3), repeat=2):
+            if i == j:
+                continue
+            q = [sum(n for w,n in table.items() if (w[i],w[j]) == e)
+                 for e in product((0,1), repeat=2)]
+            assert q == [15,9,9,6] and options(*q)[0] == 4
+            pairs.append(q)
+        after.append(options(a,b,c,d))
+    assert after == [(4,4),(6,6)]
+    return pairs[0], after
+
+
+def masses_in_ring(items):
+    # Each mass a+b*p is represented by (a,b), p^2=1-p and p irrational.
+    return tuple(map(sum, zip(*items)))
+
+
+def conditional_check(depth):
+    def power(k):
+        a,b = 1,0
+        for _ in range(k):
+            a,b = b,a-b
+        return a,b
+
+    def cut(leaves):
+        terms = [masses_in_ring(s) for k in (1,2) for s in combinations(leaves,k)]
+        return len(set(terms))
+
+    n = depth+1
+    delta = power(2*n+2)
+    old = {w: power(n+sum(w)) for w in product((0,1), repeat=n)}
+    new = {w: (a+(-1)**sum(w)*delta[0], b+(-1)**sum(w)*delta[1])
+           for w,(a,b) in old.items()}
+    assert masses_in_ring(new.values()) == masses_in_ring(old.values()) == (1,0)
+    # Every proper marginal follows by summing a table with one position omitted.
+    for i in range(n):
+        for w in product((0,1), repeat=depth):
+            keys = [w[:i]+(b,)+w[i:] for b in (0,1)]
+            assert masses_in_ring(old[k] for k in keys) == masses_in_ring(new[k] for k in keys)
+    seen = []
+    for tab in (old,new):
+        a,b,c,d = [tab[(0,)*(n-2)+w] for w in product((0,1), repeat=2)]
+        assert masses_in_ring([a,b,c,d]) == power(n-2)
+        # A common positive denominator cannot change equality of masses.
+        seen.append((cut([masses_in_ring([c,d]),a,b]),
+                     cut([masses_in_ring([a,b]),c,d])))
+    assert seen == [(4,6),(6,6)]
+    return seen
+
+
+def memory_after_split():
+    def archive(w):
+        # On the three leaves L, HH, HL compare total and retained portions.
+        signatures = set()
+        for m in range(1,7):
+            def part(indices):
+                return masses_in_ring([w[i] for i in indices if (m >> i)&1] + [(0,0)])
+            signatures.add((part(range(3)), part((1,2))))
+        return len({s[0] for s in signatures}),len(signatures)
+    golden = archive(((1,-1),(1,-1),(-1,2)))
+    fair = archive(((2,0),(1,0),(1,0)))
+    assert (golden,fair) == ((4,6),(3,4))
+    return golden,fair
+
+
+def low_capacity():
+    # Build all permutations of the two possible leaf multisets at T <= 3.
+    # Scale by 12. The common child is the intersection of the selected events.
+    from itertools import permutations
+    choices = {(r+s,r) for vals in [(4,4,4),(6,3,3)]
+               for _,r,s in permutations(vals)}
+    both = {(u,v,r) for (u,r),(v,t) in product(choices,repeat=2)
+            if r == t and r > u+v-12}
+    assert both == {(6,6,3)}
+    return both
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so the assertions are enabled.")
     controls()
+    print("first bit, OR (two splits each) =", verify_lines())
+    print("same pair, two conditional profiles =", triple_control())
+    print("total and retained, golden and fair =", memory_after_split())
+    print("at most three classes, denominator 12 =", sorted(low_capacity()))
+    for depth in range(2,11):
+        conditional_check(depth)
+    print("indistinguishable marginals checked at depths 2 to 10")
     print("pair tables, survivors, unequal survivors =", audit_tables(42))
     print("noise check: states and covariance =", robust(12))
     for size in (4, 5, 8, 12, 24, 64):
