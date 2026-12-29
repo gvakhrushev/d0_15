@@ -309,11 +309,13 @@ import D0.GRClosure.NonlinearMeshLift
 import D0.GRClosure.Q8EYMBianchi
 import D0.GRClosure.R5CliffordFockDichotomy
 import D0.GRClosure.RAW216StencilThreshold
+import D0.GRClosure.RNdSThermodynamicsExtremal
 import D0.GRClosure.RealizationPrototype
 import D0.GRClosure.ReissnerNordstromDeSitterHorizons
 import D0.GRClosure.SeeleyDeWittCurvature
 import D0.GRClosure.SpectralActionGaugeCurvature
 import D0.GRClosure.SpectralActionRenormFlow
+import D0.GRClosure.TwoLoopSMBetaInvariants
 import D0.GRClosure.TypedBridgeInterfaces
 import D0.Gauge.AlbertSMProjection
 import D0.Gauge.AnomalySums
