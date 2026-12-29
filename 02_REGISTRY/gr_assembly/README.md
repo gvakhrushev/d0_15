@@ -183,6 +183,7 @@ label nor a digest supplied in a PR description grants permission. The command
 | `core-typed-readings` | `8b2e72953c0e57ef9ef6557f92a77e950449eccea991f8d89cf3c6ea0feda77e` | Seven separate examples and a repeated finite norm predicate (8 paths) |
 | `core-radial-action` | `9dc8dbddac2c47e5fb82bf2aec3905ff72bbc52063dcc5e20b40e36798ab0162` | Radial component identities and a product of prescribed heat series (8 paths) |
 | `december-additions` | `161119d6c92b622d349a3898bef1f9851bbc89f7bb8759b01fa82f9a2f36b377` | C3, D8 and D10 working files with a draft notice and separate replay (12 paths) |
+| `december-width` | `b9870f69e5c7683f3cb18d22d0c74bed660a1df4ee150aacb29c27699cbd21c4` | One archive guide and the exact merge retaining three historical inputs, including seven width files |
 | `december-b409` | `b1967157b5e4003f6c6337c0dc1561ff61f90ebeabcc45f21324bf70420b8206` | B4-09 imports, finite Ricci checks and replay instructions (4 paths) |
 
 The Core Paper delivery adapts [the proposed supporting modules](https://github.com/gvakhrushev/d0_15/tree/3f81a30f99e5fbe094bfe963397e977c035c966d/03_FORMALIZATION/D0/GRClosure)

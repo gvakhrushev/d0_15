@@ -1763,6 +1763,30 @@ class AssemblyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 delivery.check_paths(key, {notice: addition, name: mode})
 
+    def test_width_delivery_requires_the_actual_historical_merge(self):
+        import gr_drafts as d
+        from unittest.mock import patch
+
+        key = "december-width"
+        addition = ("000000", "100644", "A")
+        paths = {d.WIDTH_NOTICE: addition}
+        self.assertEqual(d.check_paths(key, paths), d.WIDTH_NOTICE)
+        for other in ({}, {d.WIDTH_NOTICE: ("100644", "100644", "M")},
+                      {d.WIDTH_NOTICE: ("000000", "120000", "A")},
+                      {**paths, d.GUIDE: addition},
+                      {**paths, "90_ARCHIVE/d0_m1_necessity_2026_12_23/tower/Tower.lean": addition}):
+            with self.subTest(paths=other), self.assertRaises(ValueError):
+                d.check_paths(key, other)
+        status = {"assembly_complete": True}
+        change = dict(base="base", ref="copy", scope="GR research", before=status,
+                      after=status, gained=[], lost=[], reviewed_exclusions=[])
+        with patch.object(d, "receipt", return_value=("a" * 64, paths)), \
+                patch.object(d.guard, "git", return_value=d.WIDTH_MERGE + "\n") as git:
+            with self.assertRaisesRegex(ValueError, "Missing the reviewed width history"):
+                d.verify(None, change, key, "CONTROL-PLANE")
+            git.assert_called_once_with(None, "rev-list", "--max-count=1", d.WIDTH_MERGE,
+                                        "--not", "copy")
+
     def test_additional_drafts_only_allow_twelve_new_regular_files(self):
         import gr_drafts as d
 
