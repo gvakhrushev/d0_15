@@ -504,9 +504,9 @@ def matter_identities():
 
 
 @lru_cache(None)
-def nested(n, j):
+def nested(n, j, beta=Q(1, 2)):
     """Downward quantization. All older raw entries are literal prefixes."""
-    u = 1 + Q(j, 4 * n)
+    u = 1 + beta * Q(j, 2 * n)
     M = n**6
 
     def floor4(a):
@@ -518,10 +518,10 @@ def nested(n, j):
     row[0] = M
     row[5] = row[10] = row[15] = floor4(M**4 * u**3)
     value = floor4(M**4 / u**2)
-    boost = floor4(Q(M, 8 * n) ** 4 / u)
+    boost = floor4((beta * Q(M, 4 * n)) ** 4 / u)
     for a in (0, 1):
         row[64 + a] = value
-        row[66 + 4 * a] = math.floor(-M / u)
+        row[66 + 4 * a] = math.floor(-2 * M * beta / u)
         for i in (1, 2, 3):
             row[16 + 24 * a + 6 * i + i - 1] = boost
     require(max(map(abs, row)) < 8 * M - n, "inside both signed margins")
@@ -1214,13 +1214,127 @@ def growth_and_gr():
                 retained=retained, fields=fields)
 
 
+def width_run(j, s, beta, markers, *, full, on_shell=False):
+    """One old signed change on the original 1/16 box. No change to the contact.
+    A large n is sampled at named times only, never multiplied up to a full count."""
+    n = 4**j
+    M = n**6
+    T = s * M**2
+    require(T.bit_length() <= 1024, "exact path, without the wide-column shortcut")
+    times = n // 16 - 2
+    lo, hi = -times // 2, times // 2
+    sample = range(lo, hi) if full else sorted({lo, 0, hi - 1})
+    # Cancel the same q D2 in G and U. Divide 2 Γ h^4/M by
+    # 2 * 33 * j(1) * (2 l - 4) * q D2 to obtain U.
+    slots = 576 * (16 * T) ** 3 * (n // 16) ** 4
+    unit = 32 * (2 * T) ** 4 // n**8
+    require(32 * n**2 * (2 * T) ** 4 == unit * n**4 * M, "two-pass gain")
+    require(Q(16 * slots, unit) == Q(9, 8 * s), "capacity in paid units")
+    require(T % M**2 == 0 and M**2 <= T <= 2**j * M**2, "lawful widths")
+    stamp, input_stamp = sha256(), sha256()
+    scalars, other, bad, rows = [], 0, 0, set()
+    for tick in sample:
+
+        def read(pos):
+            require(-2 <= pos[0] <= 2, "all raw input times covered by the digest")
+            t = 2 * tick + pos[0]
+            return matter(n, t, True) if on_shell else nested(n, t, beta)
+
+        for dt in range(-2, 3):
+            input_stamp.update((str(read((dt,))) + "\n").encode())
+        if not on_shell:
+            # Check old digits directly without changing the rounding of the 4 thresholds.
+            nxt = nested(4 * n, 8 * tick, beta)
+            for i, v in enumerate(read((0,))):
+                require(v == nxt[i] // (4**5 if 16 <= i < 64 else 4**6), "old numeral")
+        ds = pr.issued_differences(n, read, markers, widths=(M, T))
+        require(len(ds) == 74 and all(len(z) == 2 for z in ds), "74 independent probes")
+        require(all(type(v) is int and v % 16 == 0 for z in ds for v in z), "raw integer counts")
+        stamp.update((str(tick) + " " + ",".join(str(v) for z in ds for v in z) + "\n").encode())
+        refused = {(i, d) for i, pair in enumerate(ds) for d, v in zip((-1, 1), pair)
+                   if abs(v) > 16 * slots}
+        bad += len(refused)
+        rows.update(i for i, _ in refused)
+        scalars.extend(d * v for i in (64, 65) for d, v in zip((-1, 1), ds[i]))
+        other = max(other, max(abs(v) for i, pair in enumerate(ds) if i not in (64, 65)
+                               for v in pair))
+        if on_shell or s * beta**2 <= Q(1, 2):
+            require(not refused, "every old address passes")
+        else:
+            require(s * beta**2 == 1, "first differing issue only")
+            require(refused == {(i, d) for i in (64, 65) for d in (-1, 1)},
+                    "both scalar rows and exactly these rows fail")
+        if not on_shell:
+            require(ds[64] == ds[65], "same preparation on both scalar channels")
+            if tick == 0:
+                for i, target in [(0, -Q(15, 16) * beta**2), (64, -Q(15, 8) * beta**2)]:
+                    for d, val in zip((-1, 1), ds[i]):
+                        require(abs(Q(d * val, unit) - target) <= Q(1, n), "centre limit")
+
+    def interval(low, high):
+        # Two outward-rounded integers enclose all scaled readings. Decisions above are exact.
+        return [low * s * 10**6 // unit, -((-high * s * 10**6) // unit)]
+
+    out = dict(j=j, n=n, s=s, threshold_bits=T.bit_length() - 1,
+               field="two" if on_shell else "C", input_sha256=input_stamp.hexdigest(),
+               integer_sha256=stamp.hexdigest(), tested_times=len(sample),
+               extent="all" if full else "three times only", failed_rows=sorted(rows),
+               oriented_scalar_millionths=interval(min(scalars), max(scalars)),
+               other_magnitude_millionths=interval(0, other)[1])
+    if full:
+        out.update(sites=times**4, failed_signs=bad * times**3)
+    else:
+        out.update(time_indices=list(sample), failed_sample_signs=bad)
+    return out
+
+
+def width_and_gr():
+    """Two extensions of one finite prescription, with s selected before the field."""
+    with contextlib.redirect_stdout(io.StringIO()):
+        markers = pr.literal_retention()
+    expansion.identities()
+    matter_identities()
+    J = 3
+    M0 = (4**J)**6
+    require((Q(15, 16)**2 * Q(32, 31) < 1
+             and Q(15, 16)**4 * Q(33, 32) < 1
+             and Q(7, 4)**4 < Q(15, 8)**4 * Q(31, 32)**3
+             and Q(15, 8)**4 * Q(33, 32)**3 < 2**4), "uniform density margins")
+    out = []
+    # A small complete box and then the cap equal to the first signed denominator.
+    for cap in (2**J, 2 * M0):
+        K = cap.bit_length() - 1
+        require(2**K == cap and K % 2 == 1, "dyadic cap at an odd exponent")
+        beta = Q(1, 2**((K + 1) // 2))
+        require(2 * cap * beta**2 == 1, "same field on the two branches")
+        history = []
+        for j in range(J, K + 1):
+            require(2**j == min(2**j, cap), "same prefix")
+            history.append(width_run(j, 2**j, beta, markers, full=j <= 4))
+        branches = []
+        for exact in (False, True):
+            pair = [width_run(K + 1, v, beta, markers, full=K == J, on_shell=exact)
+                    for v in (cap, 2 * cap)]
+            require(pair[0]["input_sha256"] == pair[1]["input_sha256"], "same raw input")
+            require(pair[0]["failed_rows"] == [], "capped branch passes")
+            require(pair[1]["failed_rows"] == ([] if exact else [64, 65]), "first verdict")
+            branches.extend(pair)
+        # Only the successful continuation can be tested again on this field.
+        after = width_run(K + 2, cap, beta, markers, full=K == J)
+        out.append(dict(J=J, K=K, cap=cap, beta=str(beta), C=str(Q(15, 16) * beta**2),
+                        common=history, first_separate=branches, after=after))
+        print("Width, shared through", K, "split", K + 1, "cap", cap,
+              file=sys.stderr, flush=True)
+    return dict(box="1/16", step=1, scaled_threshold="9/8", cases=out)
+
+
 def main():
     import argparse
 
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument(
         "--only", choices=["tiny", "ports", "contacts", "old", "masks", "amplifiers",
-                           "nested", "internal", "observers", "early", "growth"]
+                           "nested", "internal", "observers", "early", "growth", "width"]
     )
     ap.add_argument("--kernel474", type=Path)
     args = ap.parse_args()
@@ -1231,7 +1345,7 @@ def main():
     if args.kernel474:
         use_archive(args.kernel474.resolve())
     checks = {"internal": internal, "observers": observers, "early": early,
-              "growth": growth_and_gr}
+              "growth": growth_and_gr, "width": width_and_gr}
     if args.only in checks:
         with contextlib.redirect_stdout(io.StringIO()):
             result = checks[args.only]()

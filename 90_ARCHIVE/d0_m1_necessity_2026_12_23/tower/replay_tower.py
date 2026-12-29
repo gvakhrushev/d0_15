@@ -104,6 +104,7 @@ def check_python(kernel=None):
         ("observers", "both independent readers, joint price and signed probes"),
         ("early", "early evidence, two lawful growth histories and all signed probes"),
         ("growth", "coherent prefixes, both allocations and both scalar equations"),
+        ("width", "common width prefix, scalar separation and the two-field control"),
     ]:
         result = subprocess.check_output(cmd + ["--only", name], cwd=ROOT)
         ensure(result == (HERE / (name + ".json")).read_bytes(), f"changed {name} calculation")

@@ -2607,6 +2607,372 @@ theorem growth_and_gr (b : Series p Nat.succ) (lib : Library)
 
 end Internal
 
+section PhysicalWidth
+
+/-! One ordered question, the two old exchanges and 148 signed addresses.
+The nominal threshold counter grows in both schedules. The parameter in
+a Panel counts *additional* quadratic blocks, so its real ratio is width q. -/
+
+/-- L counts the steps after the first issue in the common part. -/
+def heldWidth (J L k : ℕ) := standardWidth J (min k L)
+
+def fieldScale (J k : ℕ) : ℝ := ((4:ℝ)^(J+k))^6
+
+def thresholdSize (J : ℕ) (sched : ℕ → ℕ) (k : ℕ) :=
+  (fieldScale J k)^2 * width (sched k)
+
+def amplitude2 (J L : ℕ) : ℝ := ((2:ℝ)^(J+L+1))⁻¹
+
+theorem count_ratio (J : ℕ) (sched : ℕ → ℕ) (k : ℕ) :
+    thresholdSize J sched k / (fieldScale J k)^2 = width (sched k) := by
+  have a : fieldScale J k ≠ 0 := by unfold fieldScale; positivity
+  rw [thresholdSize, mul_div_cancel_left₀ _ (pow_ne_zero 2 a)]
+
+theorem exact_cap (J L k : ℕ) :
+    width (heldWidth J L k) = (2:ℝ)^(J + min k L) := usual_width J _
+
+/-- In the concrete apparatus the ceiling is the initial 2 M, with no
+index of a later issue supplied. -/
+theorem initial_denominator (J k : ℕ) :
+    width (heldWidth J (11*J+1) k) =
+      min (width (standardWidth J k)) (2*fieldScale J 0) := by
+  have e : 2*fieldScale J 0 = (2:ℝ)^(J+(11*J+1)) := by
+    rw [fieldScale, Nat.add_zero, show (4:ℝ) = 2^2 by norm_num, ← pow_mul, ← pow_mul,
+      show J+(11*J+1) = 2*J*6+1 by omega, pow_succ, mul_comm, Nat.mul_assoc]
+  rw [exact_cap, usual_width, e]
+  rcases le_total k (11*J+1) with h|h
+  · rw [min_eq_left h, min_eq_left (pow_le_pow_right₀ (by norm_num) (by omega))]
+  · rw [min_eq_right h, min_eq_right (pow_le_pow_right₀ (by norm_num) (by omega))]
+
+theorem same_width_prefix (J L : ℕ) :
+    (∀ k ≤ L, heldWidth J L k = standardWidth J k ∧
+      thresholdSize J (heldWidth J L) k = thresholdSize J (standardWidth J) k) ∧
+    (∀ k ≥ L, thresholdSize J (heldWidth J L) (k+1) =
+      (4:ℝ)^12 * thresholdSize J (heldWidth J L) k) ∧
+    (∀ k, thresholdSize J (standardWidth J) (k+1) =
+      2 * (4:ℝ)^12 * thresholdSize J (standardWidth J) k) := by
+  refine ⟨fun k h => by simp [thresholdSize, heldWidth, min_eq_left h],?_,?_⟩
+  · intro k h
+    simp only [thresholdSize,fieldScale,exact_cap,min_eq_right h,
+      min_eq_right (show L ≤ k+1 by omega),← Nat.add_assoc,pow_succ (4:ℝ) (J+k)]
+    ring
+  · intro k
+    simp only [thresholdSize,fieldScale,usual_width,← Nat.add_assoc,
+      pow_succ (4:ℝ) (J+k),pow_succ (2:ℝ) (J+k)]
+    ring
+
+theorem ratio_fork (J L : ℕ) :
+    Tendsto (thresholdSize J (heldWidth J L)) atTop atTop ∧
+    ¬ Tendsto (fun k => width (heldWidth J L k)) atTop atTop ∧
+    Tendsto (fun k => width (standardWidth J k)) atTop atTop := by
+  have go : Tendsto (fun k => J+k) atTop atTop :=
+    tendsto_atTop_mono (fun k => show k ≤ J+k by omega) tendsto_id
+  constructor
+  · have huge : Tendsto (fun k => (4:ℝ)^(J+k)) atTop atTop :=
+      (tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1:ℝ) < 4)).comp go
+    refine tendsto_atTop_mono (fun k => ?_) huge
+    rw [thresholdSize,fieldScale,← pow_mul,← pow_mul]
+    calc
+      _ ≤ (4:ℝ)^((J+k)*(6*2)) := pow_le_pow_right₀ (by norm_num) (by omega)
+      _ ≤ _ := le_mul_of_one_le_right (by positivity) (width_ge (heldWidth J L k))
+  constructor
+  · intro unbounded
+    obtain ⟨k,hk⟩ := (unbounded.eventually (eventually_gt_atTop ((2:ℝ)^(J+L)))).exists
+    rw [exact_cap] at hk
+    exact (not_lt.mpr (pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2)
+      (Nat.add_le_add_left (min_le_right k L) J))) hk
+  · simp only [usual_width]
+    exact (tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1:ℝ) < 2)).comp go
+
+/-- No sound finite positive certificate of divergence may fire on the
+reviewed schedule when the admissible extensions include all held schedules.
+The output can encode all the evidence issued by that point. -/
+theorem finite_width_evidence {X : Type} (J : ℕ) (reports : (ℕ → ℕ) → ℕ → X)
+    (prefix_only : ∀ q r k, (∀ j ≤ k, q j = r j) → reports q k = reports r k)
+    (accept : ℕ → X → Prop) (allowed : (ℕ → ℕ) → Prop)
+    (extensions : ∀ L, allowed (heldWidth J L))
+    (sound : ∀ q, allowed q → ∀ k, accept k (reports q k) →
+      Tendsto (fun i => width (q i)) atTop atTop) :
+    ∀ k, ¬ accept k (reports (standardWidth J) k) := by
+  intro k yes
+  have eq := prefix_only (heldWidth J k) (standardWidth J) k
+    (fun j hj => ((same_width_prefix J k).1 j hj).1)
+  exact (ratio_fork J k).2.1 (sound _ (extensions k) k (by rwa [eq]))
+
+/-- The square of the fixed expansion parameter is chosen only after the
+two widths are specified, and never changes along the history. -/
+theorem first_power (J L : ℕ) :
+    0 < amplitude2 J L ∧
+    (2:ℝ)^(J+L) * amplitude2 J L = 1/2 ∧
+    width (standardWidth J (L+1)) * amplitude2 J L = 1 := by
+  unfold amplitude2
+  rw [usual_width,← Nat.add_assoc]
+  refine ⟨by positivity,?_,mul_inv_cancel₀ (by positivity)⟩
+  rw [pow_succ]
+  field_simp
+
+def isScale (i : Fin 74) : Prop := i = 64 ∨ i = 65
+
+def density {q : ℕ → ℕ} (p : Sequence F q (9/8)) (t : F.Tape) (k : ℕ) (i : Index F t k) :=
+  (p.panels t k).dK i / (p.panels t k).U
+
+/-- Independent analytic inputs, before any approval or allocation.
+The bounds are on the unscaled densities, with a common O(h) remainder.
+They apply separately to both signs of every raw row, including the links. -/
+structure ExpansionData (J L : ℕ) {q : ℕ → ℕ} (p : Sequence F q (9/8)) (t : F.Tape) where
+  D : ℝ
+  nonneg : 0 ≤ D
+  start : D ≤ (2:ℝ)^J/16
+  limit : ∀ k (i : Index F t k), ∃ a : ℝ,
+    |density p t k i - a| ≤ D * standardMesh J k ∧
+    |a| ≤ 2 * amplitude2 J L ∧
+    (isScale i.2.1 → a ≤ -(7/4) * amplitude2 J L) ∧
+    (¬ isScale i.2.1 → |a| ≤ amplitude2 J L)
+
+variable {J L : ℕ} {seq : ℕ → ℕ} {pp : Sequence F seq (9/8)} {tape : F.Tape}
+
+theorem test_density (p : Sequence F seq (9/8)) (t : F.Tape) (k : ℕ) (i : Index F t k) :
+    (ask F t k i).possible ↔ width (seq k) * |density p t k i| ≤ 9/8 := by
+  rw [density, magnitude]
+  exact score_iff _ (by norm_num) _ _ ((p.panels t k).places i)
+
+theorem scaled_accuracy (w : ExpansionData J L pp tape)
+    (k : ℕ) (hw : width (seq k) ≤ (2:ℝ)^(J+k)) :
+    width (seq k) * (w.D * standardMesh J k) ≤ 1/16 := by
+  have mesh : 0 ≤ standardMesh J k := by unfold standardMesh; positivity
+  calc
+    _ ≤ (2:ℝ)^(J+k) * (w.D * standardMesh J k) :=
+      mul_le_mul_of_nonneg_right hw (mul_nonneg w.nonneg mesh)
+    _ = w.D * (1/2:ℝ)^(J+k) := by
+      rw [standardMesh,mul_left_comm,← mul_pow]
+      norm_num
+    _ ≤ ((2:ℝ)^J/16) * (1/2:ℝ)^J :=
+      mul_le_mul w.start
+        (pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)) (by positivity)
+        (by positivity)
+    _ = 1/16 := by rw [one_div, inv_pow]; field_simp
+
+theorem all_before (w : ExpansionData J L pp tape)
+    (k : ℕ) (hw : width (seq k) ≤ (2:ℝ)^(J+k)) (hc : width (seq k) ≤ (2:ℝ)^(J+L)) :
+    atLevel F tape k := by
+  intro c i s
+  let j : Index F tape k := (c,i,s)
+  apply (test_density pp tape k j).mpr
+  obtain ⟨a,err,upper,_⟩ := w.limit k j
+  have gain := (width_pos (seq k)).le
+  have h := (abs_sub_abs_le_abs_sub (density pp tape k j) a).trans err
+  have bound := (mul_le_mul_of_nonneg_left h gain).trans (scaled_accuracy w k hw)
+  have peak := mul_le_mul_of_nonneg_left upper gain
+  have half := (mul_le_mul_of_nonneg_right hc (first_power J L).1.le).trans_eq
+    (first_power J L).2.1
+  rw [mul_sub] at bound
+  linarith
+
+theorem split_at_next {p : Sequence F (standardWidth J) (9/8)}
+    (w : ExpansionData J L p tape) :
+    (∀ k ≤ L, atLevel F tape k) ∧
+    (∀ c i side, (F.question tape (L+1) c i side).possible ↔ ¬ isScale i) := by
+  constructor
+  · intro k hk
+    exact all_before w k (usual_width J k).le
+      ((usual_width J k).le.trans (pow_le_pow_right₀ (by norm_num) (by omega)))
+  intro c i side
+  let j : Index F tape (L+1) := (c,i,side)
+  rw [show F.question tape (L+1) c i side = ask F tape (L+1) j from rfl,
+    test_density p]
+  obtain ⟨a,err,_,neg,other⟩ := w.limit (L+1) j
+  have gain := (width_pos (standardWidth J (L+1))).le
+  have good := (mul_le_mul_of_nonneg_left err gain).trans
+    (scaled_accuracy w _ (usual_width J _).le)
+  have exact_one := (first_power J L).2.2
+  constructor
+  · intro pass scale
+    have low := mul_le_mul_of_nonneg_left (neg scale) gain
+    have close := (mul_le_mul_of_nonneg_left
+      (le_abs_self (density p tape (L+1) j - a)) gain).trans good
+    have lo := (mul_le_mul_of_nonneg_left (neg_le_abs (density p tape (L+1) j)) gain).trans pass
+    rw [mul_sub] at close
+    linarith
+  · intro ns
+    have close := (mul_le_mul_of_nonneg_left
+      (abs_sub_abs_le_abs_sub (density p tape (L+1) j) a) gain).trans good
+    have small := mul_le_mul_of_nonneg_left (other ns) gain
+    rw [mul_sub] at close
+    linarith
+
+/-- A fixed nonnegative scalar probe after quadrature and averaging.
+It tests a single channel. Its integral stays positive. No value for the
+price, field equation, source limit or decision is specified here. -/
+structure ScalarTest (p : Sequence F seq (9/8)) (t : F.Tape) where
+  v : ∀ k, (F.stage t k).V
+  B : ℝ
+  b : ℝ
+  pos : 0 < b
+  bounded : ∀ᶠ k in atTop, ‖v k‖ ≤ B
+  support : ∀ᶠ k in atTop, ∀ (i : Index F t k),
+    0 ≤ (p.panels t k).row i (v k) ∧
+    (i.2.1 ≠ 64 → (p.panels t k).row i (v k) = 0)
+  volume : ∀ᶠ k in atTop, b ≤ ∑ i, (p.panels t k).row i (v k)
+
+/-- The sign on the raw scalar row survives the conversion to the
+unrounded source. This uses the consistency estimate of the whole panel. -/
+theorem scalar_stencil (w : ExpansionData J L pp tape) :
+    ∀ᶠ k in atTop, ∀ (i : Index F tape k), i.2.1 = 64 →
+      (pp.panels tape k).signed i ≤ -amplitude2 J L := by
+  have pos := (first_power J L).1
+  have mesh : Tendsto (fun k => w.D * standardMesh J k) atTop (𝓝 0) := by
+    have go : Tendsto (fun k : ℕ => J+k) atTop atTop :=
+      tendsto_atTop_mono (fun k => show k ≤ J+k by omega) tendsto_id
+    simpa [standardMesh] using
+      ((tendsto_pow_atTop_nhds_zero_of_lt_one (r := (1/4:ℝ))
+        (by norm_num) (by norm_num)).comp go).const_mul w.D
+  obtain ⟨_,err,_,toZero,_,bound⟩ := pp.bounds tape
+  have part : 0 < amplitude2 J L / 4 := by positivity
+  filter_upwards [bound,mesh.eventually (gt_mem_nhds part),
+    toZero.eventually (gt_mem_nhds part)] with k bk small close
+  intro i hi
+  obtain ⟨a,diff,_,scalar,_⟩ := w.limit k i
+  have a1 := (le_abs_self _).trans diff
+  have a2 := (neg_le_abs _).trans (bk.2.2 i)
+  unfold density at a1
+  linarith [scalar (Or.inl hi)]
+
+theorem scalar_pull (w : ExpansionData J L pp tape) (v : ScalarTest pp tape) :
+    ∀ᶠ k in atTop, (F.stage tape k).pull (v.v k) ≤ -(amplitude2 J L * v.b) := by
+  filter_upwards [scalar_stencil w,v.support,v.volume] with k neg support total
+  rw [(pp.panels tape k).stencil,weighted,ContinuousLinearMap.sum_apply]
+  simp only [ContinuousLinearMap.smul_apply,smul_eq_mul]
+  calc
+    _ ≤ ∑ i, -amplitude2 J L * ((pp.panels tape k).row i (v.v k)) := by
+      refine Finset.sum_le_sum fun i _ => ?_
+      by_cases hi : i.2.1 = 64
+      · exact mul_le_mul_of_nonneg_right (neg i hi) (support i).1
+      · rw [(support i).2 hi,mul_zero,mul_zero]
+    _ ≤ _ := by
+      rw [← Finset.mul_sum,neg_mul]
+      exact neg_le_neg (mul_le_mul_of_nonneg_left total (first_power J L).1.le)
+
+/-- Downstream check on a scalar pairing. The required identification is
+weak convergence on this test, without assuming a nonzero limiting value. -/
+theorem scalar_violation (w : ExpansionData J L pp tape) (v : ScalarTest pp tape)
+    (a : ChartData F) (x : F.Field) (i : Fin 42) (u : a.Test)
+    (pairing : Tendsto (fun k => (F.stage tape k).pull (v.v k)) atTop (𝓝 (a.E x i u))) :
+    ¬ F.solves x := by
+  have limit := le_of_tendsto pairing (scalar_pull w v)
+  intro sol
+  rw [(a.names x i).mp (sol i) u] at limit
+  exact (not_lt.mpr limit) (neg_neg_of_pos (mul_pos (first_power J L).1 v.pos))
+
+/-- The full price on the original history is nonstationary even without a
+choice of continuum representation. -/
+theorem not_stationary_width (w : ExpansionData J L pp tape) (v : ScalarTest pp tape) :
+    ¬ F.stationary tape := by
+  intro ok
+  have h := (F.transfer (work pp) tape).mp ok
+  have lim : Tendsto (fun k => ‖(F.stage tape k).pull‖) atTop (𝓝 0) := by
+    refine squeeze_zero (fun k => norm_nonneg _) (fun k => ?_) h
+    exact le_mul_of_one_le_left (norm_nonneg _) (by simp)
+  have van : Tendsto (fun k => ‖(F.stage tape k).pull‖ * v.B) atTop (𝓝 0) := by
+    simpa using lim.mul_const v.B
+  have lower : amplitude2 J L * v.b ≤ 0 := by
+    apply ge_of_tendsto van
+    filter_upwards [scalar_pull w v,v.bounded] with k paid bounded
+    calc
+      _ ≤ -((F.stage tape k).pull (v.v k)) := by linarith
+      _ ≤ ‖(F.stage tape k).pull (v.v k)‖ := by rw [Real.norm_eq_abs]; exact neg_le_abs _
+      _ ≤ _ := ((F.stage tape k).pull.le_opNorm (v.v k)).trans
+        (mul_le_mul_of_nonneg_left bounded (norm_nonneg _))
+  exact (not_lt.mpr lower) (mul_pos (first_power J L).1 v.pos)
+
+/-- The same library test at every width. All extra names are paid by
+their own Panel. The catalogue has no input in the choice of width. -/
+def widthComparison (F : Family) : CatalogueSystem where
+  Candidate := F.Tape
+  Catalogue := Library
+  Output := Prop
+  eval t lib := (served F lib).issued t
+
+theorem width_m1 (F : Family) (t : F.Tape) :
+    M1ClassAdmissible (widthComparison F) t :=
+  fun l r => congrFun (unchanged F l r) t
+
+theorem capped_application {p : Sequence F (heldWidth J L) (9/8)}
+    (w : ExpansionData J L p tape) (v : ScalarTest p tape)
+    (lib : Library) :
+    (served F lib).Admission ∧ (served F lib).Work ∧
+    (served F lib).issued tape ∧ ¬ F.stationary tape ∧
+    ¬ (served F lib).Limits ∧ ¬ (served F lib).Conclusion := by
+  have all : F.tests tape Reading.possible := by
+    intro k
+    apply all_before w k
+    · rw [exact_cap]
+      exact pow_le_pow_right₀ (by norm_num) (Nat.add_le_add_left (min_le_left k L) J)
+    · rw [exact_cap]
+      exact pow_le_pow_right₀ (by norm_num) (Nat.add_le_add_left (min_le_right k L) J)
+  have issued : (served F lib).issued tape := fun k c i s =>
+    (executable _ _ (lib.complete _)).mpr (all k c i s)
+  have g : (served F lib).Work :=
+    ⟨(work p).positive,(work p).right,(work p).residual⟩
+  have no := not_stationary_width w v
+  exact ⟨admission F lib,g,issued,no,
+    fun limits => no ((F.transfer (work p) tape).mpr
+      (limits.count tape ((F.capacity tape).mp all))),
+    fun conclusion => no (conclusion.2.1 tape issued)⟩
+
+/-- Derive both the divergent ratio and the recovery budget for the
+reviewed sequence. A bounds the rounding error divided by h on the
+regular solution class. The starting exponent is fixed before the test. -/
+def reviewedMesh (J : ℕ) (A : ℝ) (pos : 0 ≤ A)
+    (start : A ≤ (9/8:ℝ) * 2^J) : Mesh (standardWidth J) (9/8) where
+  go := (ratio_fork J 0).2.2
+  positive := by norm_num
+  h := standardMesh J
+  A := A
+  budget := by
+    intro k
+    rw [usual_width, standardMesh, mul_left_comm, ← mul_pow]
+    norm_num
+    calc
+      _ ≤ (9/8 * (2:ℝ)^J) * (1/2:ℝ)^J := mul_le_mul start
+        (pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega))
+        (by positivity) (pos.trans start)
+      _ = 9/8 := by rw [one_div, inv_pow]; field_simp
+
+/-- Both realizations use a single first-return request, with their own
+paid clocks. The analytic hypotheses refer to the same expansion scale.
+Physical identity of the supplied field data is checked at instantiation.
+There is no assumption of a verdict, a field violation or stationarity. -/
+theorem width_and_gr {G : Family} {u : G.Tape}
+    {p : Sequence F (heldWidth J L) (9/8)}
+    {r : Sequence G (standardWidth J) (9/8)}
+    (w : ExpansionData J L p tape) (v : ScalarTest p tape)
+    (w' : ExpansionData J L r u)
+    (a : ChartData G) (A : ℝ) (nonneg : 0 ≤ A)
+    (large : A ≤ (9/8:ℝ) * 2^J)
+    (lift : sampling r a (reviewedMesh J A nonneg large)) (lib : Library) :
+    (∀ k ≤ L, heldWidth J L k = standardWidth J k ∧
+      thresholdSize J (heldWidth J L) k = thresholdSize J (standardWidth J) k) ∧
+    Tendsto (thresholdSize J (heldWidth J L)) atTop atTop ∧
+    ¬ Tendsto (fun k => width (heldWidth J L k)) atTop atTop ∧
+    Tendsto (fun k => width (standardWidth J k)) atTop atTop ∧
+    M1ClassAdmissible (widthComparison F) tape ∧ M1ClassAdmissible (widthComparison G) u ∧
+    ((served F lib).Admission ∧ (served F lib).Work ∧
+      (served F lib).issued tape ∧ ¬ F.stationary tape ∧
+      ¬ (served F lib).Limits ∧ ¬ (served F lib).Conclusion) ∧
+    (∀ k ≤ L, atLevel G u k) ∧
+    (∀ c i s, (G.question u (L+1) c i s).possible ↔ ¬ isScale i) ∧
+    ¬ (served G lib).issued u ∧
+    (served G lib).Limits ∧ (served G lib).Admission ∧ (served G lib).Work ∧
+    (served G lib).Conclusion := by
+  obtain ⟨grow,stop,go⟩ := ratio_fork J L
+  obtain ⟨before,after⟩ := split_at_next w'
+  refine ⟨(same_width_prefix J L).1,grow,stop,go,width_m1 F tape,width_m1 G u,
+    capped_application w v lib,before,after,?_,compiled r a (reviewedMesh J A nonneg large) lift lib⟩
+  intro h
+  have read := (admission G lib).required u h (L+1) 0 64 false
+  exact (after 0 64 false).mp read (Or.inl rfl)
+
+end PhysicalWidth
 
 end
 end D0.Tower
@@ -2737,3 +3103,21 @@ end D0.Tower
 #print axioms D0.Tower.finite_route
 #print axioms D0.Tower.list_admission
 #print axioms D0.Tower.growth_and_gr
+#print axioms D0.Tower.count_ratio
+#print axioms D0.Tower.exact_cap
+#print axioms D0.Tower.initial_denominator
+#print axioms D0.Tower.same_width_prefix
+#print axioms D0.Tower.ratio_fork
+#print axioms D0.Tower.finite_width_evidence
+#print axioms D0.Tower.first_power
+#print axioms D0.Tower.test_density
+#print axioms D0.Tower.scaled_accuracy
+#print axioms D0.Tower.all_before
+#print axioms D0.Tower.split_at_next
+#print axioms D0.Tower.scalar_stencil
+#print axioms D0.Tower.scalar_pull
+#print axioms D0.Tower.scalar_violation
+#print axioms D0.Tower.not_stationary_width
+#print axioms D0.Tower.width_m1
+#print axioms D0.Tower.capped_application
+#print axioms D0.Tower.width_and_gr
