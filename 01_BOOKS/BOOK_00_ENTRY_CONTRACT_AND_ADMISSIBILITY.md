@@ -44,7 +44,7 @@ A physical use needs the record that selects the split, the operations that impl
 
 **Does agreement fix the metric?** On the complete tripartite graph $K(9,11,13)$ let $B_+$ [sum incident edge values](../03_FORMALIZATION/D0/Geometry/SignlessSignedCommonCarrier.lean#L90-L101) at each vertex. Let $W$ weight edges between parts $AB,AC,BC$ by [three positive rationals](../03_FORMALIZATION/D0/Gravity/A1RieszMismatch.lean#L96-L118), respectively. Then $B_+ W^{-1}$ vanishes on $\ker B_+$ [exactly for equal weights](../03_FORMALIZATION/D0/Gravity/A1RieszMismatch.lean#L610-L630).
 
-On the cycle $a,b,a',c,a$ with $a,a'\in A$ distinct, $b\in B$ and $c\in C$, use successive edge values $1,-1,1,-1$ and zero elsewhere. Each vertex sum is zero. With weights $(1,2,3)$ the sum at $a$ after inverse weighting is $1-1/2=1/2$. The correct two-line protocol in §00.3e can [coexist](../03_FORMALIZATION/D0/Foundation/M1RieszRepresentationGap.lean#L318-L349) with weights $`(1,2,3)`$. Agreement of the readers leaves this choice open (`D0-M1-RIESZ-REPRESENTATION-GAP-001`).
+On the cycle $a,b,a',c,a$ with $a,a'\in A$ distinct, $b\in B$ and $c\in C$, use successive edge values $1,-1,1,-1$ and zero elsewhere. Each vertex sum is zero. With weights $(1,2,3)$ the sum at $a$ after inverse weighting is $1-1/2=1/2$. The correct two-line protocol in [§00.3e](#003e-popperian-bootstrap-falsifiability-forces-the-functional-tuple) can [coexist](../03_FORMALIZATION/D0/Foundation/M1RieszRepresentationGap.lean#L318-L349) with weights $`(1,2,3)`$. Agreement of the readers leaves this choice open (`D0-M1-RIESZ-REPRESENTATION-GAP-001`).
 
 **Testing uniqueness.** Fix the admitted completions, record $r$ and observable $o$. On **realized** records a unique decoder exists exactly when $r(x)=r(y)$ implies $o(x)=o(y)$. One pair with the same record and different answers defeats every decoder, even after further forgetting. The [proof](../03_FORMALIZATION/D0/Extensions/CompletionAdmissibility.lean#L17-L54) chooses a preimage, so computable access requires more (`D0-COMPLETION-ADMISSIBILITY-001`).
 
@@ -140,7 +140,7 @@ The [verification protocol](../02_REGISTRY/frontier/verification_protocol.md) de
 
 Start with a finite detector record. Which later questions must that record answer?
 
-The model in §00.4 uses a weighted binary support. Its ability
+The model in [§00.4](#004-condensedprofinite-placement) uses a weighted binary support. Its ability
 to answer a particular question must be demonstrated.
 
 ### What question the corpus answers
@@ -150,7 +150,7 @@ The question is which features every implementation of a declared verification t
 - **M1** excludes a decision that requires a privileged external catalogue. The [formal test](../03_FORMALIZATION/D0/Foundation/M1ClassAdmissibility.lean#L38-L51) holds the candidate fixed and compares its **outputs** for every pair of catalogue values.
 - **M1+** uses a canonical representative `Can(S)` when the equivalence class and an effective ordering are supplied.
 
-A theory can share this verification structure while having its own state space and dynamical law. Reusing its results requires the interpretation in §00.0.
+A theory can share this verification structure while having its own state space and dynamical law. Reusing its results requires the interpretation in [§00.0](#000-publication-entry-status).
 
 ### Two uses of M1
 
@@ -159,7 +159,7 @@ Ask separately whether the answer depends on a hidden convention and whether an 
 - **Operational test.** Vary the catalogue while keeping the records fixed. Does a verdict change?
 - **Coding test.** Compare equivalent descriptions under a specified order. Does the canonical representative exist and can it be computed?
 
-Neither test alone gives a transition law. In the golden model, the particular normalization `p + p² = 1` fixes a positive root. The origin of the two weights is a separate question (§00.3).
+Neither test alone gives a transition law. In the golden model, the particular normalization `p + p² = 1` fixes a positive root. The origin of the two weights is a separate question ([§00.3](#003-admissible-measurement-skeleton)).
 
 ### Method: forcing-by-contradiction, not enumeration
 
@@ -173,7 +173,7 @@ Check where the assumptions enter.
 - Four labels encode the four states of a pair of binary registers. Distinct witnesses alone need not form a pair of binary registers.
 - The minimal nonabelian Hamiltonian group example uses the normality requirement on subgroups. Justify that requirement before invoking the classification.
 - Torus loops commute in the fundamental group. A test sensitive to order needs additional structure.
-- The ladder 9, 11, 13 uses a specified inventory, centre and step. §00.3d records the arithmetic.
+- The ladder 9, 11, 13 uses a specified inventory, centre and step. [§00.3d](#003d-external-input-ledger-after-the-two-channel-origin) records the arithmetic.
 
 For each claim, ask which test would fail under an alternative and whether the alternatives exhaust the class. For a finite device reading its own records, even a reset raises this question. With fixed initial memory, an injective evolution sending every input to one target must [retain the input in memory](../03_FORMALIZATION/D0/Representation/PreparationMemoryBound.lean#L9-L24). The allowed later tests determine which distinctions remain accessible ([Book 03 §03.26.2](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03262-ports-and-interaction-from-the-source-operators)).
 
@@ -195,13 +195,13 @@ The fusion object above is non-invertible. To infer irreversible evolution one m
 ### Carried objects and the feedback layer
 
 The toral model uses an integer automorphism T. Its return counts and traces are inputs to comparisons with other sectors.
-Observable sectors can carry measurement effects, defect classes, holonomies, domain-wall operators, K0 gap labels and boundary-capacity bounds. Given the orthogonal split and unitary step in §00.16, the one-step loss operator is
+Observable sectors can carry measurement effects, defect classes, holonomies, domain-wall operators, K0 gap labels and boundary-capacity bounds. Given the orthogonal split and unitary step in [§00.16](#0016-active-entry-contract), the one-step loss operator is
 
 ```math
 F_N=P_NU_N^\dagger Q_NU_NP_N,\qquad Q_N=I-P_N.
 ```
 
-For `D_N` a detector, `D_N† D_N` determines its response. The compressed step `P_N U_N P_N` evolves retained amplitudes. See §00.16 for the identity relating compression to `F_N`.
+For `D_N` a detector, `D_N† D_N` determines its response. The compressed step `P_N U_N P_N` evolves retained amplitudes. See [§00.16](#0016-active-entry-contract) for the identity relating compression to `F_N`.
 
 [InternalFeedbackResolvent](../03_FORMALIZATION/D0/Dynamics/InternalFeedbackResolvent.lean#L28-L50) counts possible slots and combines flags. In `external_mirror_model_forbidden`, `noOutside = true` is a premise. Neither a positive slot count nor a loss proves a later return. For example, a unitary swap takes a retained basis vector out in one step and back in two. A three-cycle can give the same first loss and no return at step two.
 
@@ -303,7 +303,7 @@ The [refuting test](../03_FORMALIZATION/D0/Foundation/PopperianBootstrap.lean#L3
 [EndogenousActionQuantum](../03_FORMALIZATION/D0/Foundation/EndogenousActionQuantum.lean) (`D0-ENDOGENOUS-ACTION-QUANTUM-001`) adds `ActionProtocol`.
 - `endogenous_action_quantum_minimal` uses the unit floor in `action_nontrivial`. Every cost profile at or above it is allowed, with arbitrary nonnegative excess on each ordered pair of distinct states. A lower bound need never be paid exactly, as when every change costs two.
 - `subquantum_collapse` says a threshold detector returns false for `0 < s < 1`. It does not identify the underlying transition with the identity.
-- `relative_action_scale_invariant` preserves ratios under common positive rescaling. It leaves the return price open. Even two agreeing lines can admit a forward cost of 2 and a least return cost of 4 with all closed bills unchanged. See [the counterexample](../90_ARCHIVE/d0_strategy_2026_12_21/D0PaidReturn.lean#L95-L122) and Book 03 §03.3.0a.
+- `relative_action_scale_invariant` preserves ratios under common positive rescaling. It leaves the return price open. Even two agreeing lines can admit a forward cost of 2 and a least return cost of 4 with all closed bills unchanged. See [the counterexample](../90_ARCHIVE/d0_strategy_2026_12_21/D0PaidReturn.lean#L95-L122) and Book 03 [§03.3.0a](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0330a-work-and-information-along-a-history).
 
 ## 00.4 Condensed/profinite placement
 
@@ -346,7 +346,7 @@ A bare sequence and its probability measure leave that map open. A smooth spacet
 
 ## 00.5 Terminal alphabet and scene orientation
 
-In this grammar four roles label four operations. These labels are distinct from the two source letters in §00.4.
+In this grammar four roles label four operations. These labels are distinct from the two source letters in [§00.4](#004-condensedprofinite-placement).
 
 | Role | Function in the detector grammar |
 |---|---|
@@ -486,7 +486,7 @@ The [registry](../02_REGISTRY/claims.csv) and [historical labels](../02_REGISTRY
 
 | Reference | Meaning here |
 |---|---|
-| `D0-FOUND-001` | Unique positive root of the quadratic in §00.3 |
+| `D0-FOUND-001` | Unique positive root of the quadratic in [§00.3](#003-admissible-measurement-skeleton) |
 | `D0-SCENE-001` | Counts of vertices, edges and triangles of the given scene |
 | `D0-FOUND-002` | Historical label for record splitting |
 | `D0-FOUND-003` | Historical label for measurement scales |
@@ -528,7 +528,7 @@ A mass table is external input if a purported prediction has to read the mass fr
 \operatorname{compare}(l,c,Rx,Ry)=\operatorname{compare}(l,c',Rx,Ry).
 ```
 
-In §00.3e this follows by equating both sides to the inequality bit. The two-line premise enters separately. A whole class of tests can satisfy this equation. Uniqueness needs an independent constraint.
+In [§00.3e](#003e-popperian-bootstrap-falsifiability-forces-the-functional-tuple) this follows by equating both sides to the inequality bit. The two-line premise enters separately. A whole class of tests can satisfy this equation. Uniqueness needs an independent constraint.
 
 **Changing descriptions.** Suppose a map $F$ preserves and reflects admission of candidate answers, and only $a$ passes in the source. Then $F(a)$ is the unique target answer [exactly when](../03_FORMALIZATION/D0/Foundation/M1Universality.lean#L65-L104) every admitted target answer lies in the image. Conversely, given target uniqueness at $F(a)$, source uniqueness requires exactly $`F^{-1}(F(a))=\{a\}`$. A second accepted target outside the image or two sources with the same image defeat the respective inferences. For inhabited classes of implementations, apply the coverage test to actual readouts. Whether a datum is compulsory and affects a reading must still be checked (`D0-M1-UNIVERSALITY-001`).
 
@@ -551,7 +551,7 @@ The criterion for dropping a register is thus relative to the task. A lossless d
 
 ### The science/numerology boundary is instrumental, not aesthetic
 
-The positive root calculation in §00.3 is exact. Using the same number in an unrelated observable still needs an independent argument.
+The positive root calculation in [§00.3](#003-admissible-measurement-skeleton) is exact. Using the same number in an unrelated observable still needs an independent argument.
 
 - **Example.** For a natural numerator and $1\le m\le113$, only [the ratio](../03_FORMALIZATION/D0/Geometry/PhaseReturnBranchCount.lean#L52-L90) $`710/113`$ approximates $2\pi$ within $10^{-6}$ in **ratio**. The displacement $\lvert710-113\cdot2\pi\rvert$ exceeds that tolerance (`D0-EW-WINDOW-FORCING-001`). The decompositions `710 = 2·D_Σ·(2|V|+D_Σ)` and `113 = (|ABCD|+1)·d₁₃+|V₁₃|` still require independent choices of grammar and criterion. See [Book 07 §07.23](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0723-return-windows-and-residue-counts).
 - **Test.** Record alternatives, fitted quantities and independent measurements. Count shared inputs only once.
@@ -683,7 +683,7 @@ A proof object owns the theorem.  A certificate evaluates a finite invariant or 
 
 ### CORE and BRIDGE: the admissibility split is forced, not a style choice
 
-Apply the distinction in §00.1 to the assumptions and to the conclusion separately.
+Apply the distinction in [§00.1](#001-standard-language-protocol) to the assumptions and to the conclusion separately.
 
 **CORE.** Derive the claim from the stated axioms and internal constructions without external numerical constants or a hand-chosen SI scale. Examples include the finite counts of $K(9,11,13)$ and arithmetic in $\mathbb Q(\varphi)$, the **smallest field over the rationals** containing the positive solution of $p+p^2=1$. That equation does not exclude a larger field. Check three requirements.
 

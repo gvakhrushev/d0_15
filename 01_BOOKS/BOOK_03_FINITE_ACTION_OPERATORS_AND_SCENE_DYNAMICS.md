@@ -109,11 +109,11 @@ the question is what changes under an allowed variation.
 
 | Quantity | Meaning | Use |
 |---|---|---|
-| $S(\gamma)$ | work less information along one history | §03.3.0a |
-| $\mathcal S_{\rm stack}$ | contributions included in a test | §03.3 |
-| $S_{\rm fb}$ | Log determinant evaluated on the leakage operator, with a chosen loop weight | §03.0 |
-| $H+J$ | Heat plus feedback for the specified pair of operators | §03.25 |
-| $\Lambda_{\rm act}$ | scale for dimensional comparisons | §§03.6, 03.16 |
+| $S(\gamma)$ | work less information along one history | [§03.3.0a](#0330a-work-and-information-along-a-history) |
+| $\mathcal S_{\rm stack}$ | contributions included in a test | [§03.3](#033-action-as-a-finite-admissible-operator-stack) |
+| $S_{\rm fb}$ | Log determinant evaluated on the leakage operator, with a chosen loop weight | [§03.0](#030-active-actionvariation-layer) |
+| $H+J$ | Heat plus feedback for the specified pair of operators | [§03.25](#0325-cvft-master-bootstrap-action) |
+| $\Lambda_{\rm act}$ | scale for dimensional comparisons | [§§03.6](#036-single-full-cycle-action-section), [03.16](#0316-how-a-change-of-scale-propagates) |
 
 A list of terms leaves their coefficients and the identity between functionals to
 be proved. A scale choice cannot resolve an ambiguity in the dimensionless action.
@@ -150,7 +150,7 @@ This gives $w(\gamma)=p^{S(\gamma)}$ with $S(\gamma)=\sum_{i=1}^N C_i-\sum_{i=0}
 Z_D(k):=\sum_{\gamma\in\Gamma_D(k)} w(\gamma)\,[q(\gamma)],
 ```
 
-Here $[q]$ is a basis vector in the class algebra. The same coefficient counts as in §03.1.3 apply with each path weighted by $w$. If a level allows arbitrarily many repetitions, bound the duration or supply a convergence theorem before using the sum.
+Here $[q]$ is a basis vector in the class algebra. The same coefficient counts as in [§03.1.3](#0313-path-memory-and-a-wavefunction-model-the-412) apply with each path weighted by $w$. If a level allows arbitrarily many repetitions, bound the duration or supply a convergence theorem before using the sum.
 
 **When is the weight exponential?** Assume weights depend only on an additive score and decrease with it.
 
@@ -173,7 +173,7 @@ S(\gamma):=\sum_{i=1}^{N} C_i-\sum_{i=0}^{N} I_i,\qquad C_i=\operatorname{Cost}(
 
 Use one clock for generation, retention, settings, failed attempts and comparison. A binary choice need not leave a readable bit. M1 allows comparison without a compulsory external catalogue. If $r$ flags the initial record, $3\mathbf1_{u\ne v}+r(v)-r(u)$ preserves every closed bill. Leaving costs 2 and returning at least 4 [even with two lines](../90_ARCHIVE/d0_strategy_2026_12_21/D0PaidReturn.lean#L95-L122). [Prepaid stock](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1711-L1734) allows bills $(3,1)$ for net purchases $(2,0)$ or $(3,-1)$.
 
-**Count each join once.** If the two segments include the same visit to $v$, then $S(\gamma_2\circ\gamma_1)=S(\gamma_1)+S(\gamma_2)+\operatorname{Info}(v)$. The product rule in §03.3.0 therefore needs a boundary convention. With $k_i=2C_i-I_{i-1}-I_i$ we get $2S=\sum_i k_i-I_0-I_N$. For $\Delta a=a_{00}+a_{11}-a_{01}-a_{10}$ this gives $2\Delta S=\sum_i\Delta k_i-\Delta I_0-\Delta I_N$. In the [two-step return](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1841-L1861), the bills each contribute $-1$, the join information $-2$ and the endpoints zero to the mixed difference. Hence $\Delta S=0$, or [equal increments](../90_ARCHIVE/d0_strategy_2026_12_21/D0PaidReturn.lean#L429-L441) $S_{10}-S_{00}=S_{11}-S_{01}$. A common command charge remains invisible to this test.
+**Count each join once.** If the two segments include the same visit to $v$, then $S(\gamma_2\circ\gamma_1)=S(\gamma_1)+S(\gamma_2)+\operatorname{Info}(v)$. The product rule in [§03.3.0](#0330-weights-and-the-statistical-sum-over-histories) therefore needs a boundary convention. With $k_i=2C_i-I_{i-1}-I_i$ we get $2S=\sum_i k_i-I_0-I_N$. For $\Delta a=a_{00}+a_{11}-a_{01}-a_{10}$ this gives $2\Delta S=\sum_i\Delta k_i-\Delta I_0-\Delta I_N$. In the [two-step return](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1841-L1861), the bills each contribute $-1$, the join information $-2$ and the endpoints zero to the mixed difference. Hence $\Delta S=0$, or [equal increments](../90_ARCHIVE/d0_strategy_2026_12_21/D0PaidReturn.lean#L429-L441) $S_{10}-S_{00}=S_{11}-S_{01}$. A common command charge remains invisible to this test.
 
 With equal prior weights a most probable individual history minimizes $S$. A macrostate can win by multiplicity. With signed amplitudes, making a cost readable can destroy interference. In a [76-step test](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1666-L1709) keep all path amplitudes fixed and retain just the parity of $S$. On the specified prepared subspace the active fraction falls from about $0.8701$ to below $0.50037$. This rules out reusing the original response after that change. Actual selection and stationarity in all fields each need a separate argument.
 
@@ -538,7 +538,7 @@ and the other eight [historical labels](../02_REGISTRY/aliases.csv) have no inde
 
 | Label | Question to check |
 |---|---|
-| `D0-SCENE-002` | Historical `J_scene` check of supplied capacities (Book 01 §01.8) |
+| `D0-SCENE-002` | Historical `J_scene` check of supplied capacities (Book 01 [§01.8](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#018-from-eight-oriented-terminal-role-states-ω8-to-v9-and-construction-of-the-finite-incidence-graph)) |
 | `D0-MATH-001` | Can the finite test distinguish a change below the proposed $I_{12}$ cutoff? |
 | `D0-ACTION-001` | Are the scene, gate and boundary cell consistent in one functional? |
 | `D0-METRO-002` | Do the [nine scale powers](#0316-how-a-change-of-scale-propagates) agree with the [38-visit calibration](#03191-from-the-electron-slot-to-si-units)? |
@@ -550,9 +550,9 @@ and the other eight [historical labels](../02_REGISTRY/aliases.csv) have no inde
 
 ## 03.16 How a change of scale propagates
 
-Let the electron energy set the common scale of §03.6.
+Let the electron energy set the common scale of [§03.6](#036-single-full-cycle-action-section).
 
-For the count $\gamma=10$ of §03.18 the dimensionless electron slot and the SI dictionary give
+For the count $\gamma=10$ of [§03.18](#0318-counting-the-terminal-cycle) the dimensionless electron slot and the SI dictionary give
 
 ```math
 C_e=\frac1{2(2\gamma-1)}=\frac1{38},
@@ -753,13 +753,13 @@ Run `python3 -B 04_CERTIFICATES/vp_calibration_dag_and_lambda_section_rigidity_2
 Λ_act ≈ 19.4179601262866 MeV.
 ```
 
-Holding the electron energy fixed tests the absolute conversion. Varying it tests the powers in §03.16. Neither test estimates the uncertainty of a physical prediction.
+Holding the electron energy fixed tests the absolute conversion. Varying it tests the powers in [§03.16](#0316-how-a-change-of-scale-propagates). Neither test estimates the uncertainty of a physical prediction.
 
 In particular, $\ell_0/\tau_0=c$ follows from how the length was defined.
 
 ### 03.19.2 Solving the coupled boundary problem
 
-Write $a=r_0/d_9$ and $b=\Delta_\lambda^2\delta_0^3$. The residuals of §03.7 are
+Write $a=r_0/d_9$ and $b=\Delta_\lambda^2\delta_0^3$. The residuals of [§03.7](#037-boundary-curvature-and-interaction-information-cell) are
 
 ```math
 u=r-r_0-aI,
@@ -1045,7 +1045,7 @@ The negative root violates positivity.
 This calculation determines $s$ once the recursion is fixed.
 Changing the recursion can give another internally computable number.
 
-The proposed aspect uses five such steps. The integer 11 in §03.23 comes from the fifth trace.
+The proposed aspect uses five such steps. The integer 11 in [§03.23](#0323-k91113-torus-shell-interpretation) comes from the fifth trace.
 Connecting five steps to the actual boundary still requires an operation
 whose scale change obeys this recursion.
 
@@ -1172,7 +1172,7 @@ The determinant is $(1-zp^2)^{\operatorname{rank}P_N}$. On the branch from $z=0$
 
 ### 03.26.1 Forward-only order comparison with an internal stage register
 
-Here $X=\operatorname{diag}(I,L_i)$ acts on one port and $Y=\operatorname{diag}(L_j,L_j)$ on both. These are spin operations, distinct from the operators of §03.3.1. Then $X^2=Z=\operatorname{diag}(I,-I)$, $X^4=Y^4=I$ and $ZU_\varphi Z=U_\varphi^{-1}$. Local access to $X$ implements the inverse with the forward sequence `X X Uφ X X`. For a unit vector $v$, $`U_\varphi^{-1}ZU_\varphi(v,0)=(p^3v,-2p\sqrt p\,v)`$ since $p-p^2=p^3$. The port weights $(p^6,4p^3)$ come from squaring after addition.
+Here $X=\operatorname{diag}(I,L_i)$ acts on one port and $Y=\operatorname{diag}(L_j,L_j)$ on both. These are spin operations, distinct from the operators of [§03.3.1](#0331-a-finite-test-of-order-dependence). Then $X^2=Z=\operatorname{diag}(I,-I)$, $X^4=Y^4=I$ and $ZU_\varphi Z=U_\varphi^{-1}$. Local access to $X$ implements the inverse with the forward sequence `X X Uφ X X`. For a unit vector $v$, $`U_\varphi^{-1}ZU_\varphi(v,0)=(p^3v,-2p\sqrt p\,v)`$ since $p-p^2=p^3$. The port weights $(p^6,4p^3)$ come from squaring after addition.
 
 In chronological order, [`X X X X Y Y Y Y` and `X Y X X X Y Y Y`](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L150-L173) give $I$ and $Z$. Both use four of each letter. Prepare $(v,0)$ with $v\ne0$, split, run a word and implement the inverse. These $1+8+5=14$ operations are followed by `(arm,r) ↦ (arm,r XOR arm)` on a blank record. The normalized weights are $(1,0)$ and $(p^6,4p^3)$. Equal letter counts ensure equal costs only under the corresponding accounting rule.
 
@@ -1188,7 +1188,7 @@ Use the three zone values $v=(v_0,v_1,v_2)$ and [the matrices](../03_FORMALIZATI
 
 The reflection $Z=I-2R$ preserves $G$ and the neutral sector, and $ZKZ=-K$. In an orthonormal frame on the plane, every reflection reverses the quarter-turn $J$, so $Z(aI+bJ)Z=aI-bJ$. The [degree 22 and 20 controls](../04_CERTIFICATES/order_memory_source_verify.py#L105-L122) also reverse the flow. The maximum-degree rule selects one frame.
 
-On scene times spin, $H_{\rm int}=R\otimes L_i$ is metric-skew and $H_{\rm int}^2=-R\otimes I$. Thus $X=I+H_{\rm int}+H_{\rm int}^2=(I-R)\otimes I+R\otimes L_i$. The columns of $B=[q,Kq/\sqrt{2840}]$ satisfy $B^\top GB=63I$. In this frame $X$ restricts to the local gate of §03.26.1. A [realignment minor](../03_FORMALIZATION/D0/Representation/SourcePortPreparation.lean#L130-L149) is $5657/8946$, whereas such minors vanish for a product $M\otimes N$.
+On scene times spin, $H_{\rm int}=R\otimes L_i$ is metric-skew and $H_{\rm int}^2=-R\otimes I$. Thus $X=I+H_{\rm int}+H_{\rm int}^2=(I-R)\otimes I+R\otimes L_i$. The columns of $B=[q,Kq/\sqrt{2840}]$ satisfy $B^\top GB=63I$. In this frame $X$ restricts to the local gate of [§03.26.1](#03261-forward-only-order-comparison-with-an-internal-stage-register). A [realignment minor](../03_FORMALIZATION/D0/Representation/SourcePortPreparation.lean#L130-L149) is $5657/8946$, whereas such minors vanish for a product $M\otimes N$.
 
 Retaining both branches gives $Q^\top GQ+(I-Q)^\top G(I-Q)=G$. Under injective complete dynamics a reset to one state must leave an injective archive record. Also, product dynamics with a fixed detector input leaves that detector independent of the system input. These facts require retention and interaction under the stated tasks. They leave the choice of interaction open.
 
@@ -1901,13 +1901,13 @@ the proposed functional is $S_{\rm fb}=-\log\det(I-zF_N)$, on the
 [domain of §03.0](#030-active-actionvariation-layer). Unitarity gives the leakage identity in
 [Book 00 §00.16](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#0016-active-entry-contract). The logarithm and weights require their own argument.
 
-The squares in §§03.5–03.7 test the gauge constraints, calibration and
+The squares in [§§03.5](#035-internal-action-gauge)–[03.7](#037-boundary-curvature-and-interaction-information-cell) test the gauge constraints, calibration and
 boundary data already supplied. For real residuals $r_i$, the first
 variation of $\sum_i r_i^2$ is $2\sum_i r_i\delta r_i$. It vanishes
 at every common zero. This test alone cannot select between such zeros
 or determine the physical price away from them.
 
-The polynomial $J_{\rm scene}$ tests the specified capacities (Book 01 §01.8).
+The polynomial $J_{\rm scene}$ tests the specified capacities (Book 01 [§01.8](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#018-from-eight-oriented-terminal-role-states-ω8-to-v9-and-construction-of-the-finite-incidence-graph)).
 To identify a sum of such penalties with a physical action one must derive the
 coefficients, check cross terms and count each cost once. Test any
 proposed identity on the same histories and all independent variations.

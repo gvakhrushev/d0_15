@@ -226,7 +226,7 @@ With $K(u)=e^{-uL}$ a projected vector takes the form
 \psi_{\rm active}(P,u)=P K(u)\psi_{\rm support},
 ```
 
-where $P$ is the active projector. The trace $H(u)$ from §06.1 is a scalar. The operator $K(u)$ acts on vectors. Neither the heat step nor the projection need preserve their norm.
+where $P$ is the active projector. The trace $H(u)$ from [§06.1](#061-standard-reading-of-evolution-and-forgetting) is a scalar. The operator $K(u)$ acts on vectors. Neither the heat step nor the projection need preserve their norm.
 
 The two projections satisfy
 
@@ -244,7 +244,7 @@ A forgetting map restricts the information available to the next test. For insta
 \Delta(\rho_N)=\sum_j P_j\rho_N P_j .
 ```
 
-This map preserves the trace and the probabilities $\operatorname{Tr}(P_j\rho_N)$, by cyclicity and orthogonality. Here $\Delta$ acts on matrices, unlike the test in §06.2. A single compression $P\rho P$ can lose trace. A partial trace over $B$ acts on $\mathcal H_A\otimes\mathcal H_B$ and preserves trace. The direct sum of §06.4 supplies no tensor decomposition by itself.
+This map preserves the trace and the probabilities $\operatorname{Tr}(P_j\rho_N)$, by cyclicity and orthogonality. Here $\Delta$ acts on matrices, unlike the test in [§06.2](#062-role-of-this-book). A single compression $P\rho P$ can lose trace. A partial trace over $B$ acts on $\mathcal H_A\otimes\mathcal H_B$ and preserves trace. The direct sum of [§06.4](#064-activearchive-decomposition) supplies no tensor decomposition by itself.
 
 **Which map was formalized?** For $n>0$, [`D0-FORGETTING-CHANNEL-PTP-001`](../03_FORMALIZATION/D0/Probability/ForgettingChannelPTP.lean#L28-L72) proves linearity, positivity and trace preservation for $M\mapsto(\operatorname{Tr}M/n)I$ on real matrices. [`D0-FORGETTING-CHANNEL-CP-001`](../03_FORMALIZATION/D0/Probability/ForgettingChannelCP.lean#L28-L48) uses complete positivity of complex matrix $\ast$-homomorphisms and instantiates the identity. To apply that argument one would need multiplicativity. For example, dephasing a qubit in the standard basis sends the swap $X$ to zero and $X^2$ to $I$. Complete positivity of the displayed dephasing map follows directly by replacing each $P_j$ with $I_k\otimes P_j$ at any amplification level $k$.
 
@@ -563,7 +563,7 @@ A finite-window protocol may postulate the dimensionless budget
 \Delta_J\Delta_\partial\ge 1.
 ```
 
-Here $J$ labels action resolution and $\partial$ labels boundary resolution. Neither denotes the order operators of §06.8.S. Specify the two widths, their normalization and the operation enforcing the budget. For standard deviations of Hermitian matrices, noncommutation alone gives no such lower bound. Take the bit flip $X$ and $Z=\operatorname{diag}(1,-1)$. Then $XZ=-ZX$, yet in the zero basis state the widths are $1$ and $0$ respectively.
+Here $J$ labels action resolution and $\partial$ labels boundary resolution. Neither denotes the order operators of [§06.8.S](#068s-static-to-dynamics-closure). Specify the two widths, their normalization and the operation enforcing the budget. For standard deviations of Hermitian matrices, noncommutation alone gives no such lower bound. Take the bit flip $X$ and $Z=\operatorname{diag}(1,-1)$. Then $XZ=-ZX$, yet in the zero basis state the widths are $1$ and $0$ respectively.
 
 ## 06.11 Evolution of scales
 
@@ -770,7 +770,7 @@ and define the retained address, phase or depth observables. At the field-theory
 \mathcal R_{\mathrm{SM}}^{\mathsf S}(\mu \leftarrow \Lambda_{\mathrm{act}}),
 ```
 
-where the right-hand side transports an effective description from the proposed matching scale to $\mu$. This use of $\Lambda_{\rm act}$ needs justification. For example, $M_Z$ lies **above** the [electron-based scale of about $`19.4`$ MeV](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units). Coarse graining from that scale to lower energies cannot by itself supply the $M_Z$ comparison of §06.12.
+where the right-hand side transports an effective description from the proposed matching scale to $\mu$. This use of $\Lambda_{\rm act}$ needs justification. For example, $M_Z$ lies **above** the [electron-based scale of about $`19.4`$ MeV](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units). Coarse graining from that scale to lower energies cannot by itself supply the $M_Z$ comparison of [§06.12](#0612-runtime-coefficient-readout-sequence).
 
 For an observable this means
 
@@ -908,7 +908,7 @@ have identical marginals but are orthogonal.
 A partial trace preserves the trace of a state and can still erase a
 distinction from the tests left available. Even an apparatus without
 an external output requires a proof of joint injectivity. The golden
-recording example of §06.6.B gives a concrete comparison of the tests.
+recording example of [§06.6.B](#066b-finite-depth-and-the-observers-stopping-rule) gives a concrete comparison of the tests.
 
 ## 06.25 RG/forgetting as an executed finite entropy bridge
 
@@ -920,7 +920,7 @@ K^*(j\mid r)=\frac{\exp(\theta(r)y_j)}{\sum_k\exp(\theta(r)y_k)}.
 
 The derivative of $\log\sum_j\exp(\theta y_j)$ is the mean, and the second derivative is the strictly positive variance. As $\theta$ goes from $-\infty$ to $+\infty$, the mean increases continuously between the extreme values. Thus $\theta(r)$ exists and is unique. For any feasible row $P$, $`\log K^*(j\mid r)`$ is affine in $`y_j`$, so its averages under $`P`$ and $`K^*`$ agree. With natural logs this gives $`H(K^*)-H(P)=D(P\Vert K^*)\ge0`$, with equality only for $P=K^*$.
 
-An endpoint mean forces support on its extremizers, with uniform weights there at maximum entropy. No finite $\theta$ attains it. A mean outside the interval is infeasible. When rows share an output constraint as in §06.24, check that their joint marginal is correct before using independent row solutions. Applying this calculation to BAO or RG requires an appropriate retained response.
+An endpoint mean forces support on its extremizers, with uniform weights there at maximum entropy. No finite $\theta$ attains it. A mean outside the interval is infeasible. When rows share an output constraint as in [§06.24](#0624-forgetting-as-entropy-selected-coupling), check that their joint marginal is correct before using independent row solutions. Applying this calculation to BAO or RG requires an appropriate retained response.
 
 The [integer step law](../03_FORMALIZATION/D0/Bridge/PhiDiscreteRG.lean#L6-L21) in `D0-RG-001` takes $\Lambda\varphi^{-k}$ to $\Lambda\varphi^{-(k+1)}$. Smooth interpolation is an assumption. For an affine $f(t)=a+bt$, every nonzero step in **that variable** gives quotient $b$. Affinity in log scale need not imply affinity in energy.
 
@@ -948,7 +948,7 @@ The left side starts at zero. Its derivative is the expected conditional varianc
 
 For any competing posterior $p$ with the same masses and moments, $\mathbb E[H(q)-H(p)]=\mathbb E D_{\rm KL}(p\Vert q)\ge0$. Indeed $\log q_i$ is affine in $y$ up to a common normalizer, which cancels by the row sums. [Lean](../03_FORMALIZATION/D0/Probability/EntropyCouplingKernel.lean#L101-L127) assumes a feasible positive kernel of this form and integrable entropies. It proves the bound and that equality implies agreement almost everywhere (`D0-ARCHIVE-ENTROPY-001`). The converse follows by integration. The [quadrature check](../04_CERTIFICATES/vp_archive_entropy_softmax_coupling.py#L43-L84) gives $\beta\simeq1.01010268$ at orders 7 and 11 and rejects $0.9\beta$.
 
-**From the model to an instrument.** The map from the archive operator to the eight-point law remains open. For a given posterior, the [factorization test](../03_FORMALIZATION/D0/Probability/ArchiveClassicalGaussianChannel.lean#L22-L31) of §06.22 applies to the detector's signature **bound**. The bound must agree for every pair of states with the same posterior. Almost-everywhere uniqueness leaves exceptional inputs to the protocol (`D0-ARCHIVE-GAUSSIAN-CHANNEL-001`).
+**From the model to an instrument.** The map from the archive operator to the eight-point law remains open. For a given posterior, the [factorization test](../03_FORMALIZATION/D0/Probability/ArchiveClassicalGaussianChannel.lean#L22-L31) of [§06.22](#0622-comparing-a-quotient-with-a-prediction) applies to the detector's signature **bound**. The bound must agree for every pair of states with the same posterior. Almost-everywhere uniqueness leaves exceptional inputs to the protocol (`D0-ARCHIVE-GAUSSIAN-CHANNEL-001`).
 
 In `D0-DM-CLASSICALITY-001` the [assumed bound](../03_FORMALIZATION/D0/Detector/WeakCouplingClassicalization.lean#L14-L44) is $\eta B/\sqrt m$ for $m>1$ averaged modes, raw bound $B\ge0$ and coupling $\eta\ge0$. For $m=4$, $\eta=1$ and noise 1, two states with the same archive input zero but $B=0,1$ give
 bounds $0,1/2$, both below noise. This [counterexample](../03_FORMALIZATION/D0/Probability/ArchiveClassicalGaussianChannel.lean#L33-L46) excludes a deduction of factorization from noise suppression alone. Correlated modes can also invalidate the assumed averaging law.
@@ -971,7 +971,7 @@ For an ordered registration index $n\in\mathbb N$ and an integer modulus $q>0$, 
 
 ## 06.29 Phase unfolding and return windows
 
-[Book 01 §01.19](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0119-phase-unfolding-master-chain) describes the residue classes. [Section 06.8](#068-normalized-discrete-evolution-step-operator) supplies a matrix with traces $(-1)^n L_n$. The rotation of §01.21 adds $\alpha_{\rm phase}=\varphi^{-2}$ modulo one. The Lean name `alphaD0` here denotes a phase step, distinct from the coupling in §06.12. The toral automorphism has periodic points, including the origin.
+[Book 01 §01.19](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0119-phase-unfolding-master-chain) describes the residue classes. [Section 06.8](#068-normalized-discrete-evolution-step-operator) supplies a matrix with traces $(-1)^n L_n$. The rotation of [§01.21](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0121-hurwitz-rigid-phase-generator-and-non-resonant-spatial-unfolding) adds $\alpha_{\rm phase}=\varphi^{-2}$ modulo one. The Lean name `alphaD0` here denotes a phase step, distinct from the coupling in [§06.12](#0612-runtime-coefficient-readout-sequence). The toral automorphism has periodic points, including the origin.
 
 The conventions of [§01.22](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0122-candidate-return-windows-from-terminal-capacity) and [§07.23](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0723-return-windows-and-residue-counts) give the pairs $(q,m)=(44,7)$ and $(710,113)$. In [`D0-PHASE-UNFOLD-002`](../03_FORMALIZATION/D0/Phase.lean#L16-L27) the totients $\varphi_E(44)=20=d_{13}$
 and $\varphi_E(710)=280=8\cdot35$ count coprime residue classes. [The alternatives](../04_CERTIFICATES/vp_v1143_forced_return_windows_capacity.py#L20-L50) 355 and 568 also give 280.
@@ -1066,7 +1066,7 @@ These facts concern different spaces. The inverse toral map also has one contrac
 
 **Causal form.** `D0-RANK3-CAUSAL-CONE-FORCING-001` evaluates the supplied $Q(t,x,y,z)=t^2-x^2-y^2-z^2$ on the four coordinate vectors and $(1,1,0,0)$. [The theorem](../03_FORMALIZATION/D0/Synthesis/RankCausalConeForcing.lean#L61-L68) also gives $|\psi|<1$ and $6185264>0$. A distinguished coordinate and three others also admit the positive form $2t^2+x^2+y^2+z^2$. Even for $Q$, both $(1,0,0,0)$ and $(5,3,0,0)$ are timelike. The physical identification of the modes and the proposed compactness ratio $3/8$ need further work in [Book 07 §07.51.3](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#07513-which-quadratic-form).
 
-**Modular flow.** The structure in [TomitaTakesakiBridge.lean](../03_FORMALIZATION/D0/Bridge/TomitaTakesakiBridge.lean#L12-L25) takes `timeEqualsModularFlow` and its witness as inputs. `D0-TIME-MODULAR-FLOW-OWNER-001` is conditional on `ASSUMP-TOMITA-TAKESAKI`. The application to a particular physical state is the issue in §06.8.M.
+**Modular flow.** The structure in [TomitaTakesakiBridge.lean](../03_FORMALIZATION/D0/Bridge/TomitaTakesakiBridge.lean#L12-L25) takes `timeEqualsModularFlow` and its witness as inputs. `D0-TIME-MODULAR-FLOW-OWNER-001` is conditional on `ASSUMP-TOMITA-TAKESAKI`. The application to a particular physical state is the issue in [§06.8.M](#068m-toral-time-and-the-external-modular-flow-bridge-tomita-takesaki).
 
 **Modular group.** This term also refers to a discrete matrix group. The square $T^2$ has determinant one. Reducing modulo five gives $`\left(\begin{smallmatrix}1&4\\4&2\end{smallmatrix}\right)`$. Its class generates five elements among sixty in $\mathrm{PSL}(2,5)$ (`D0-MODULAR-TIME-FLAVOR-001`, [`vp_modular_time_flavor.py`](../04_CERTIFICATES/vp_modular_time_flavor.py)). The check counts matrices modulo sign. For the [level-five identification](https://arxiv.org/pdf/1812.02158#page=3) with $`A_5`$, additional structure is needed beyond equal cardinalities. No representation on physical flavours is selected by this order.
 
@@ -1080,7 +1080,7 @@ The period-three orbit of nonzero half-lattice points in [§01.14](BOOK_01_CONDE
 
 **Trace data.** [`D0-LUCAS-VORONOI-MARKOV-PARTITION-001`](../03_FORMALIZATION/D0/Geometry/LucasVoronoiMarkovPartition.lean#L58-L64) gives the traces $3,-4,-11$, the general signed Lucas identity, the squared determinant and the bound $|\psi|<1$. The unsigned values are $L_2=3,L_3=4,L_5=11$ ([`vp_lucas_voronoi_markov_partition.py`](../04_CERTIFICATES/vp_lucas_voronoi_markov_partition.py)). These checks do not construct the cells. The older suggestion of a future homeomorphism with the raw shift conflicts with the obstruction below.
 
-**Matrix identity.** Use $`S=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)`$ as in §06.6.C. For $`U=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)`$ direct multiplication gives $UTU^{-1}=-S$ ([`vp_adler_weiss_symbolic_owner.py`](../04_CERTIFICATES/vp_adler_weiss_symbolic_owner.py)). The [integer identities](../03_FORMALIZATION/D0/VNext2/AdlerWeissInternalMarkov.lean#L27-L63) in `D0-ADLER-WEISS-INTERNAL-CONSTRUCTION-001` concern these matrices. Negative entries cannot serve as transition counts.
+**Matrix identity.** Use $`S=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)`$ as in [§06.6.C](#066c-from-steps-to-continuous-and-symbolic-descriptions). For $`U=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)`$ direct multiplication gives $UTU^{-1}=-S$ ([`vp_adler_weiss_symbolic_owner.py`](../04_CERTIFICATES/vp_adler_weiss_symbolic_owner.py)). The [integer identities](../03_FORMALIZATION/D0/VNext2/AdlerWeissInternalMarkov.lean#L27-L63) in `D0-ADLER-WEISS-INTERNAL-CONSTRUCTION-001` concern these matrices. Negative entries cannot serve as transition counts.
 
 **Interval model.** For $x\in[0,1)$ let $B(x)=\varphi x-\lfloor\varphi x\rfloor$. It sends $R_0=[0,p)$ onto $[0,1)$ and $R_1=[p,1)$ onto $[0,p)$, since $\varphi-1=p$. This gives transition matrix $S$. Here $B(0)=B(p)=0$, so the interval map is many-to-one while $T$ is invertible.
 
@@ -1207,7 +1207,7 @@ B^\top L B=I_2,\qquad LB-BI_2=
 \begin{pmatrix}-1&-1\\0&0\\-1&-1\end{pmatrix}.
 ```
 
-[`D0.Claims.GluingAnomalyTime`](../03_FORMALIZATION/D0/Claims/GluingAnomalyTime.lean#L42-L60) proves the restriction identity and nonvanishing via entry $(0,0)$. [`vp_gluing_anomaly_time.py`](../04_CERTIFICATES/vp_gluing_anomaly_time.py) also checks the entries. The restricted operator sends the constant vector to itself, so it differs from a graph Laplacian. The defect here has rank one, compared with rank two for the simple cycles of §06.34 with $N\ge3$. Neither rank supplies a clock.
+[`D0.Claims.GluingAnomalyTime`](../03_FORMALIZATION/D0/Claims/GluingAnomalyTime.lean#L42-L60) proves the restriction identity and nonvanishing via entry $(0,0)$. [`vp_gluing_anomaly_time.py`](../04_CERTIFICATES/vp_gluing_anomaly_time.py) also checks the entries. The restricted operator sends the constant vector to itself, so it differs from a graph Laplacian. The defect here has rank one, compared with rank two for the simple cycles of [§06.34](#0634-refinement-seam-as-archive-forgetting-boundary) with $N\ge3$. Neither rank supplies a clock.
 
 **Resolution.** Given weights $w_k=\varphi^{-2k}$ and threshold $\varepsilon^2=\varphi^{-16}=(2207-987\sqrt5)/2$, equality holds at $k=8$. The first term strictly below the threshold is $w_9$. Discarding $w_9$ and every following term removes
 
@@ -1285,7 +1285,7 @@ There are three distinct calculations behind the proposed $3+1$ interpretation.
    The form is negative on each nonzero vector perpendicular to $v$. Taking $x_i=1/v_i$ gives $k(k-1)>0$. These subspaces account for all $k$ dimensions, giving inertia $(1,k-1,0)$ in positive, negative, zero order. Vectors with zero sum on every part contribute $\sum_i n_i-k$ additional zeros to the full adjacency, hence 30 here. [Book 07 §07.51.3](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#07513-which-quadratic-form) checks the [three-part cubic](../03_FORMALIZATION/D0/Combinatorics/TripartiteSignatureGeneral.lean#L22-L63) (`D0-TRIPARTITE-SIGNATURE-GENERAL-001`). Recovering complete multipartite structure after removing isolated vertices from a graph with one positive adjacency eigenvalue uses a [separate assumption](../03_FORMALIZATION/D0/Bridge/Assumptions/SmithOnePositive.lean#L5-L16) (`ASSUMP-SMITH-ONE-POSITIVE`).
 2. The toral automorphism $T$ has trace and determinant $-1$ and obeys $T^2+T=I$. Its roots are $p=\varphi^{-1}$ and
    $-\varphi$. In forward iteration the first contracts. Inverting the map exchanges expanding and contracting directions.
-3. The assigned role signs in §06.36 determine the inertia of a diagonal form on a real four-dimensional space.
+3. The assigned role signs in [§06.36](#0636-finite-discrete-evolution-step-gauge-closure) determine the inertia of a diagonal form on a real four-dimensional space.
 
 In module `D0.Claims.Signature31Split`, [`D0.Claims.signature_31_split`](../03_FORMALIZATION/D0/Claims/Signature31Split.lean#L138-L148) (`D0-SIGNATURE-31-SPLIT-001`) proves the rank, matrix identities and integer sign changes for $f(x)=x^2+x-1$. The signs at $-2,-1,0,1$ are $+,-,-,+$.
 The positive root $p$ belongs to $T$. The Galois conjugate of $\varphi$ is $\psi=-p$. Confusing these numbers reverses signs at odd powers. The [Pisot calculation](../03_FORMALIZATION/D0/Dynamics/PisotContraction.lean#L29-L47) (`D0-PISOT-CONTRACTION-TIME-ARROW-001`) establishes $\varphi>1$ and $|\psi|<1$.
@@ -1339,7 +1339,7 @@ One would therefore have to justify a quadratic norm, a unit budget and a clock 
   over all admissible implementations as the boundary is approached. The [rank bound in §07.50](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0750-capacity-rank-and-unitarity) and inaccessibility after
   projection alone does not imply an infinite price.
 
-The heat coordinate in §06.1 refers to a different evolution. A common physical clock needs an
+The heat coordinate in [§06.1](#061-standard-reading-of-evolution-and-forgetting) refers to a different evolution. A common physical clock needs an
 explicit map of intervals and work, including the treatment of operations that cross the chosen cut.
 
 ## 06.37 A torus with address $\varphi^5$
@@ -1414,11 +1414,11 @@ Tr((Delta_T)^m) = Tr(T^(2m)) = L_(2m)
 
 Both eigenvalues of $\Delta_T=T^2$ are positive. The even traces are power moments. The unnormalized heat trace is $\operatorname{tr}e^{-u\Delta_T}=e^{-u\varphi^2}+e^{-u\varphi^{-2}}$. Its $m$-th derivative at zero is $(-1)^mL_{2m}$, including the dimension $L_0=2$ for $m=0$.
 
-This identifies exactly where the Lucas sequence enters the heat calculation. The odd trace at the fifth iterate enters the address calculation in §06.37.1.
+This identifies exactly where the Lucas sequence enters the heat calculation. The odd trace at the fifth iterate enters the address calculation in [§06.37.1](#06371-the-fractional-part-of-the-address).
 
 ## 06.38 What does a trace determine?
 
-The ladder of §06.37.3 records traces. For a two-dimensional operator $A$, the first two power traces give $\det A=((\operatorname{tr}A)^2-\operatorname{tr}(A^2))/2$, hence the characteristic polynomial. A change of basis preserves every trace. Identifying a particular labelled rewrite in §06.39 still requires the words and the allowed moves.
+The ladder of [§06.37.3](#06373-trace-heat-time-ladder) records traces. For a two-dimensional operator $A$, the first two power traces give $\det A=((\operatorname{tr}A)^2-\operatorname{tr}(A^2))/2$, hence the characteristic polynomial. A change of basis preserves every trace. Identifying a particular labelled rewrite in [§06.39](#0639-phason-flips-and-finite-rewrite-inertia) still requires the words and the allowed moves.
 
 The word *archive* also depends on the observation. In [§06.4](#064-activearchive-decomposition) it names a complementary sector. In [§06.24](#0624-forgetting-as-entropy-selected-coupling) a kernel describes what survives forgetting. In [§06.40](#0640-time-as-completed-trace-production) the scalar $B_t$ counts accumulated transfers. A total alone cannot specify the kernel or recover a lost label.
 
@@ -2014,7 +2014,7 @@ For $\tau=1/4$, a million points still give a standard deviation near $5.04$. Fi
 
 The [clock test in §07.55](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#two-clock-readings-per-event) needs volume averages of individual events. Suppose $N$ points are sampled independently and uniformly in physical volume. For bounded smooth fields and exact times, $N\tau^4\to\infty$ suffices for convergence in probability. Indeed the squared proper times $a,b$ from the past tip and to the future tip, scaled as $A=a/\tau^2$ and $B=b/\tau^2$, are bounded. Their half-sum has mean tending to $1/6$. The estimated moments fluctuate by $O_P(N^{-1/2})$ before division by $\tau^2$. The same argument permits known bounded weights with nonvanishing mean if they correct the sampling measure.
 
-The constant matters. On a flat diamond with constant fields put $\bar s=\langle(A+B)/2\rangle$. In the notation of §07.55, the estimated energy times $\tau^2$ is $(900x-180y)/(6\bar s)$ with $x=1-5\langle A^2+B^2\rangle/(18\bar s^2)$ and $y=5\langle AB\rangle/(3\bar s^2)-1$. At the flat means $\bar s=1/6$, $\langle A^2+B^2\rangle=1/10$ and $\langle AB\rangle=1/60$, both $x,y$ vanish. Differentiating with respect to the three averages gives the centred contribution of one point
+The constant matters. On a flat diamond with constant fields put $\bar s=\langle(A+B)/2\rangle$. In the notation of [§07.55](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0755-testing-the-field-equations-on-the-same-events), the estimated energy times $\tau^2$ is $(900x-180y)/(6\bar s)$ with $x=1-5\langle A^2+B^2\rangle/(18\bar s^2)$ and $y=5\langle AB\rangle/(3\bar s^2)-1$. At the flat means $\bar s=1/6$, $\langle A^2+B^2\rangle=1/10$ and $\langle AB\rangle=1/60$, both $x,y$ vanish. Differentiating with respect to the three averages gives the centred contribution of one point
 
 $$
  \psi=-9000(A^2+B^2)-10800AB+6480(A+B)-1080 .
@@ -2028,7 +2028,7 @@ For a deterministic comparison the errors in dimensionless moments must be $o(\t
 
 [Five or seven geodesics](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0756-five-geodesics-for-energy-seven-for-curvature) avoid the choice of weights. The two radii must refer to the same launch directions. A change of order $r^2$ in their scalar products can contribute a finite false curvature after the two measurements are subtracted.
 
-There is a sharper limitation even with fixed directions. In flat space let $g_{ij}=g(v_i,v_j)$. Add $`c\,t^4(g_{ij}^2-1)/3`$ to every squared chord time at $t=r$ and $t=r/2$. In §07.56 the added terms cancel in $16D_{ij}(r/2)-D_{ij}(r)$, leaving the scalar products unchanged. In $4[4D_{ij}(r/2)-D_{ij}(r)]/r^4$ they survive. The inferred sectional data become $c(1-g_{ij}^2)$, precisely those of $R_{abcd}=c(g_{ac}g_{bd}-g_{ad}g_{bc})$. The Bianchi identity and the unused chord still agree. Constant fields now give the false result $E=-3cg$. Even the same-ray times are unaltered.
+There is a sharper limitation even with fixed directions. In flat space let $g_{ij}=g(v_i,v_j)$. Add $`c\,t^4(g_{ij}^2-1)/3`$ to every squared chord time at $t=r$ and $t=r/2$. In [§07.56](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0756-five-geodesics-for-energy-seven-for-curvature) the added terms cancel in $16D_{ij}(r/2)-D_{ij}(r)$, leaving the scalar products unchanged. In $4[4D_{ij}(r/2)-D_{ij}(r)]/r^4$ they survive. The inferred sectional data become $c(1-g_{ij}^2)$, precisely those of $R_{abcd}=c(g_{ac}g_{bd}-g_{ad}g_{bc})$. The Bianchi identity and the unused chord still agree. Constant fields now give the false result $E=-3cg$. Even the same-ray times are unaltered.
 
 The [exact control](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_geodesics.py#L50-L67) uses $c=1$. It explains the fourth-order accuracy requirement on the squared times. A common change of unit acts on the radii as well. It cannot turn zero curvature into this signal.
 
@@ -2165,7 +2165,7 @@ and credit inequalities hold. Yet $R_w=p^2<1=P_w$. Even a reader
 who sees the full transition in time can report this discrepancy.
 This tests the numerical inequalities alone. To derive the bound
 from M1 one must explain why such a billing rule cannot occur on an
-admitted execution. The conclusions of §06.43 use the bound as a
+admitted execution. The conclusions of [§06.43](#0643-which-payments-does-one-complete-delivery-determine) use the bound as a
 hypothesis.
 
 ### 06.43.2 Which outcome did the instrument resolve?

@@ -149,7 +149,7 @@ For transport $J(x)=Ax$ these 30 directions are invisible. A spectral trace can 
 
 ### 04.1.START The first shell and a counting assumption
 
-The shell model assigns separate addresses to four roles (Book 03 §03.23) and five operations — code, canonization, test, history and access. With disjoint sets the sum is $4+5=9$. Taking the smallest positive step preserving orientation then gives $9,11,13$. Separating the operations requires five addresses under that encoding rule. It does not require the two sets to be disjoint.
+The shell model assigns separate addresses to four roles (Book 03 [§03.23](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0323-k91113-torus-shell-interpretation)) and five operations — code, canonization, test, history and access. With disjoint sets the sum is $4+5=9$. Taking the smallest positive step preserving orientation then gives $9,11,13$. Separating the operations requires five addresses under that encoding rule. It does not require the two sets to be disjoint.
 
 For a different count, suppose each of the five coordinates independently has order $R$ choices and a positive fraction of tuples are allowed. Then $`\#\Omega(R)\asymp R^5`$. Merely naming five operations does not establish independence or explain a decay rate.
 
@@ -244,7 +244,7 @@ The model treats a phason as a change in the internal position of a cut-and-proj
 
 For $n\ge1$ the budget $L_n\le9n$ first fails at 10. The first eight terms are $1,3,4,7,11,18,29,47$. A threshold of ten in the ratio would give 15, but would require its own explanation. This test supplies no independent count of generations.
 
-**Orbit averages.** [The 30 adjacent swaps](../03_FORMALIZATION/D0/Foundation/InvariantMinimal.lean) connect each zone and preserve degree. [InvariantGenerationBridge](../03_FORMALIZATION/D0/Claims/InvariantGenerationBridge.lean) sums over each orbit and divides by its size. The two matrices agree entrywise since the orbit of each vertex is exactly its zone. Squaring preserves each zone average. Each block contributes its size times its reciprocal to the trace, giving three. Book 01 §01.8 explains which observable algebras must contain its image (`D0-P-INVARIANT-MINIMAL-001`). Identifying the three lines with physical generations still requires a map (`D0-INVARIANT-GENERATION-BRIDGE-001`).
+**Orbit averages.** [The 30 adjacent swaps](../03_FORMALIZATION/D0/Foundation/InvariantMinimal.lean) connect each zone and preserve degree. [InvariantGenerationBridge](../03_FORMALIZATION/D0/Claims/InvariantGenerationBridge.lean) sums over each orbit and divides by its size. The two matrices agree entrywise since the orbit of each vertex is exactly its zone. Squaring preserves each zone average. Each block contributes its size times its reciprocal to the trace, giving three. Book 01 [§01.8](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#L1333-L1366) explains which observable algebras must contain its image (`D0-P-INVARIANT-MINIMAL-001`). Identifying the three lines with physical generations still requires a map (`D0-INVARIANT-GENERATION-BRIDGE-001`).
 
 **What is independent of the choice?** Compare [two invariants](../03_FORMALIZATION/D0/Synthesis/RepresentationAndCirculationCanonicity.lean#L227-L232) (`D0-REPRESENTATION-AND-CIRCULATION-CANONICITY-001`). All [six bijections](../03_FORMALIZATION/D0/Synthesis/RepresentationAndCirculationCanonicity.lean#L147-L173) between the three terminal sectors and these three lines preserve the count 8 in [the grading test](#what-remains-free). Separately, a nonzero rational [current constant on each oriented zone pair](#from-graph-currents-to-charges) with zero divergence has [ratio](../03_FORMALIZATION/D0/Synthesis/RepresentationAndCirculationCanonicity.lean#L200-L222) $x/y=13/9$. This leaves both the magnitude and the direction of circulation free.
 
@@ -274,7 +274,7 @@ A fourth generation requires a fourth zone only under an additional assignment r
 
 ### 04.4.5 CKM K-class and oriented CP area
 
-[The finite check](../04_CERTIFICATES/vp_ckm_phason_holonomy_k0.py) distinguishes loop reversal from CP violation (`D0-QUASI009-CKM-PHASON-HOLONOMY-001`). For a unitary three-family matrix the [area of a unitarity triangle](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-ckm-matrix.pdf#page=2) is half the magnitude of the Jarlskog invariant. In this convention $U_{11},U_{22}$ denote the first two diagonal entries. For the real $U$ above, the imaginary part of $U_{11}U_{22}\overline{U_{12}U_{21}}$ vanishes. Also, $\operatorname{Tr}[A,D]=0$ for all finite matrices. Neither a sign assigned to a reversal nor this trace computes a nonzero CP area. Constructing the proposed K-class and its physical readout remains open (`D0-CKM-K0-001`, §04.10).
+[The finite check](../04_CERTIFICATES/vp_ckm_phason_holonomy_k0.py) distinguishes loop reversal from CP violation (`D0-QUASI009-CKM-PHASON-HOLONOMY-001`). For a unitary three-family matrix the [area of a unitarity triangle](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-ckm-matrix.pdf#page=2) is half the magnitude of the Jarlskog invariant. In this convention $U_{11},U_{22}$ denote the first two diagonal entries. For the real $U$ above, the imaginary part of $U_{11}U_{22}\overline{U_{12}U_{21}}$ vanishes. Also, $\operatorname{Tr}[A,D]=0$ for all finite matrices. Neither a sign assigned to a reversal nor this trace computes a nonzero CP area. Constructing the proposed K-class and its physical readout remains open (`D0-CKM-K0-001`, [§04.10](#0410-ckm-basis-selection-and-mixing)).
 
 ### 04.4.6 CKM↔PMNS hierarchy inversion from rank-nullity
 
@@ -292,7 +292,7 @@ A rational interval $[c-r,c+r]$ with $r\ge0$ is [invariant under inversion](../0
 
 ### 04.4.9 Neutrino as neutral bulk phason wave
 
-To apply §04.U to a neutrino, identify both its mode and the actual electromagnetic probe. A single-site probe distinguishes $e_0-e_1$ from zero even though the mode belongs to the kernel. The proposed mass ratio $m_\nu/m_e\sim\Delta_\alpha^2$ needs a separate mechanism. A nonzero commutator on one space can vanish on another block. The four-state example of Book 03 does not identify a least positive eigenvalue on the 30-dimensional kernel.
+To apply [§04.U](#04u-matter-as-defects-and-gap-labeled-spectra-of-the-φ-quasicrystal-hull) to a neutrino, identify both its mode and the actual electromagnetic probe. A single-site probe distinguishes $e_0-e_1$ from zero even though the mode belongs to the kernel. The proposed mass ratio $m_\nu/m_e\sim\Delta_\alpha^2$ needs a separate mechanism. A nonzero commutator on one space can vanish on another block. The four-state example of Book 03 does not identify a least positive eigenvalue on the 30-dimensional kernel.
 
 ## 04.5 Terminal matter triad
 
@@ -330,7 +330,7 @@ Over $\mathbb C$ the roots are $\lambda^{1/n}\xi_n^j$ with $\xi_n=e^{2\pi i/n}$ 
 
 ### 04.5.4 Fibonacci fusion and the index comparison
 
-For the rule $\tau\otimes\tau=1\oplus\tau$, a positive additive and multiplicative dimension satisfies $d^2=1+d$ and gives $d=\varphi$. Its square equals $(3+\sqrt5)/2$, also the $n=5$ index value in Book 01 §01.21.3. This numerical identity does not construct a subfactor or a braiding on the edges. Relating the exponents or a Higgs projector to that structure remains open.
+For the rule $\tau\otimes\tau=1\oplus\tau$, a positive additive and multiplicative dimension satisfies $d^2=1+d$ and gives $d=\varphi$. Its square equals $(3+\sqrt5)/2$, also the $n=5$ index value in Book 01 [§01.21.3](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#01213-the-index-calculation). This numerical identity does not construct a subfactor or a braiding on the edges. Relating the exponents or a Higgs projector to that structure remains open.
 
 ### 04.5.5 The units modulo 44 and the Cabibbo comparison
 
@@ -419,17 +419,17 @@ An [integer matrix commuting with all creators and annihilators](../03_FORMALIZA
 
 For two indistinguishable separated points in $\mathbb R^3$, remove the centre and distance. The relative direction is a point of $\mathbb{RP}^2$, whose double cover is $S^2$. Since the sphere is simply connected, the fundamental group is the two-element deck group. The two one-dimensional exchange characters are $+1$ and $-1$. Choosing the Fermi character takes the latter. In the plane the relative direction modulo reversal is a circle. The [two-strand braid group](../03_FORMALIZATION/D0/Gauge/BraidValence.lean#L45-L71) is infinite cyclic and its generator may take any unit phase (`D0-BRAID-VALENCE-U1-001`). A spin-statistics theorem would have to connect exchange to rotations.
 
-The decay estimate uses the separate count of §04.1.START. If $`\#\Omega(R)\asymp R^5`$ and the mean contribution per configuration stays bounded above and away from zero, the total rate has that order. The number of role names alone fixes no exponent.
+The decay estimate uses the separate count of [§04.1.START](#041start-the-first-shell-and-a-counting-assumption). If $`\#\Omega(R)\asymp R^5`$ and the mean contribution per configuration stays bounded above and away from zero, the total rate has that order. The number of role names alone fixes no exponent.
 
 ### 04.6.M1 Which assumptions carry the other interpretations?
 
-**Orientation.** The Lucas error $L_n-\varphi^n=(-\varphi)^{-n}$ alternates. Two is the least positive step preserving its sign (Book 03 §03.23.6).
+**Orientation.** The Lucas error $L_n-\varphi^n=(-\varphi)^{-n}$ alternates. Two is the least positive step preserving its sign (Book 03 [§03.23.6](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03236-orientation-and-the-address-step)).
 
 **Spatial dimension.** The knot interpretation starts with stable one-dimensional defects of codimension two. That choice gives dimension three. One must still derive the defect type, its stability and a time variable.
 
 **Gauge.** Port counts do not specify a representation of a braid group or its image. Even the trivial representation exists for every valence. Section 04.11 separates finite decompositions from gauge dynamics.
 
-**Charge.** Projecting three equally spaced planar vectors onto the direction of one gives ratios $1,-1/2,-1/2$. Scaling the first to $2/3$ gives $2/3,-1/3,-1/3$. The scale and the physical projection are inputs, as in §04.4.7.
+**Charge.** Projecting three equally spaced planar vectors onto the direction of one gives ratios $1,-1/2,-1/2$. Scaling the first to $2/3$ gives $2/3,-1/3,-1/3$. The scale and the physical projection are inputs, as in [§04.4.7](#0447-window-sector-fractional-charges).
 
 **Generations.** One can assign the point, cycle and shell to $e,\mu,\tau$. The assignment must explain the two-orbit obstruction and the open exhaustivity condition `D0-TOWER-STOP-NOEXT-001`.
 
@@ -471,7 +471,7 @@ With [the calibration](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#031
 
 ### 04.7.1 Electron reference and the two expressions for the index
 
-The calibration fixes $R_e=1$. Its finite selection proof is in §04.8. A separate proposal identifies the electron with a shortest stable charged cycle. It needs a charged dynamics, a periodic mode and uniqueness up to equivalence. Under the inverse-period convention a shortest cycle actually has the **largest** mass index. Longer cycles would give lighter copies.
+The calibration fixes $R_e=1$. Its finite selection proof is in [§04.8](#048-charged-leptons-as-a-concrete-finite-variational-selector-family). A separate proposal identifies the electron with a shortest stable charged cycle. It needs a charged dynamics, a periodic mode and uniqueness up to equivalence. Under the inverse-period convention a shortest cycle actually has the **largest** mass index. Longer cycles would give lighter copies.
 
 The proposed normalization $m(e)\equiv\alpha^{-1}$ uses the scene count $9\cdot11+11\cdot13+13\cdot9=359$ for one of two expressions. Book 02 compares them with the signed difference $\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$. A meaningful closeness test bounds $|\Delta_\alpha|$. The nonzero residual leaves the normalization an input. The raw inverse of an integer period is at most one, so a rescaling would be required even to express this index.
 
@@ -495,7 +495,7 @@ The M1 proposal requires a rule for the ratios that can be fixed before comparis
 
 ### Lucas counts and the three-family proposal
 
-For the transfer matrix of §04.0 the signed trace is $(-1)^n L_n$. Integrality by itself allows many other sequences. The threshold test in §04.4 does not derive a cutoff at 15. The independent algebraic question is whether an actual representation supplies three families.
+For the transfer matrix of [§04.0](#040-active-matter-sector-law) the signed trace is $(-1)^n L_n$. Integrality by itself allows many other sequences. The threshold test in [§04.4](#044-matter-as-defects-and-gap-labeled-spectra-over-the-φ-quasicrystalline-hull) does not derive a cutoff at 15. The independent algebraic question is whether an actual representation supplies three families.
 
 **04.8.SEDENION.3.** The deprecated `D0-SEDENIONS-THREE-GENERATIONS-001` supplies [three labels](../03_FORMALIZATION/D0/Algebra/Sedenions.lean#L106-L149) (`D0-SEDENION-BRANCH-THREESET-SCAFFOLD-001`). Both $(x,y)\mapsto x$ and $(x,y)\mapsto y$ respect every permutation of the labels. The action alone leaves even the product unspecified.
 
@@ -516,7 +516,7 @@ For the transfer matrix of §04.0 the signed trace is $(-1)^n L_n$. Integrality 
 
 In [AlbertJordan](../03_FORMALIZATION/D0/Algebra/AlbertJordan.lean#L40-L65) the pair has charge $2X_{\nu^c}$. On the branch $X=uY+b(B-L)$ this equals $2b$ since $Y_{\nu^c}=0$ and $(B-L)_{\nu^c}=1$. Neutrality of the pair forces $b=0$. This branch is one of [three solution planes](#five-fields-and-six-fields-give-different-problems).
 
-On the full six-field locus [`normalized_neutral_iff`](../03_FORMALIZATION/D0/Algebra/AlbertJordan.lean#L123-L137) says that among anomaly-free rational rows, $2X_{\nu^c}=0$, $X_{e^c}=1$ and $X_{u^c}<X_{d^c}$ together are equivalent to $X=Y$. The first two give $3a-s=0$ and $3a+s=1$ in §04.11, hence $a=1/6$ and $s=1/2$. The cubic permits $t=\pm1/2$. The order fixes $t=-1/2$. All three conditions are inputs.
+On the full six-field locus [`normalized_neutral_iff`](../03_FORMALIZATION/D0/Algebra/AlbertJordan.lean#L123-L137) says that among anomaly-free rational rows, $2X_{\nu^c}=0$, $X_{e^c}=1$ and $X_{u^c}<X_{d^c}$ together are equivalent to $X=Y$. The first two give $3a-s=0$ and $3a+s=1$ in [§04.11](#0411-sm-facing-finite-gauge-decomposition), hence $a=1/6$ and $s=1/2$. The cubic permits $t=\pm1/2$. The order fixes $t=-1/2$. All three conditions are inputs.
 
 The [charged-scalar control](../03_FORMALIZATION/D0/Algebra/AlbertJordan.lean#L73-L83) (`D0-MAJORANA-BL-SCALAR-COMPENSATION-NOGO-001`) permits $2b+q_\phi=0$ through $q_\phi=-2b$. The charge theorem takes uncompensated neutrality as a premise. The [frozen-scene calculation in §04.11](#majorana-frozen-scene) tests whether the fixed carrier supplies that premise.
 
@@ -611,7 +611,7 @@ For nonzero amplitudes and $f_c>0$, the modulation frequency is $|\Delta|f_c$. T
 
 ### Counting parameters
 
-The three interfaces $(9,11),(11,13),(9,13)$ give the triangle in §04.4.4. Its cycle rank one counts a graph cycle. The familiar CKM count uses further structure. A generic $3\times3$ unitary has nine real parameters. Rephasing three up and three down states removes five phase parameters because the common phase acts trivially. The four parameters left can be written as three angles and a CP phase. The number of generations requires its own assignment. `D0-TOWER-STOP-NOEXT-001` still needs the exhaustivity argument.
+The three interfaces $(9,11),(11,13),(9,13)$ give the triangle in [§04.4.4](#0444-ckm-as-noncommutative-phason-holonomy). Its cycle rank one counts a graph cycle. The familiar CKM count uses further structure. A generic $3\times3$ unitary has nine real parameters. Rephasing three up and three down states removes five phase parameters because the common phase acts trivially. The four parameters left can be written as three angles and a CP phase. The number of generations requires its own assignment. `D0-TOWER-STOP-NOEXT-001` still needs the exhaustivity argument.
 
 ### What would imply a hierarchy?
 
@@ -844,7 +844,7 @@ For the [fixed doublet](../03_FORMALIZATION/D0/Matter/HiggsScalarProjectorConstr
 
 For $Y:\mathcal H_R\to\mathcal H_L\otimes\mathcal H_\phi$, the block $`\left(\begin{smallmatrix}0&Y^\dagger\\Y&0\end{smallmatrix}\right)`$ is Hermitian by construction. [Left compression](../03_FORMALIZATION/D0/Claims/HiggsYukawaBlock.lean#L24-L36) by the identity on $\mathcal H_R$ and $I_L\otimes P_\phi$ on the other block leaves it fixed precisely when $(I_L\otimes P_\phi)Y=Y$ (`D0-HIGGS-YUKAWA-001`).
 
-For $Y=(1,1/2)^\top$, $\operatorname{diag}(1,0)$ fails, yet the [rank-one projection](../03_FORMALIZATION/D0/Claims/HiggsYukawaBlock.lean#L93-L115) $YY^\top/(Y^\top Y)$ fixes $Y$. Neither commutes with both generators. The [two coordinate projectors](../03_FORMALIZATION/D0/Matter/HiggsRadialInstabilityBoundary.lean#L54-L84) are exchanged by $X$. Neither commutes with $T$ of §04.16.7 (`D0-HIGGS-RADIAL-DYNAMICS-MAXIMALITY-NOGO-001`).
+For $Y=(1,1/2)^\top$, $\operatorname{diag}(1,0)$ fails, yet the [rank-one projection](../03_FORMALIZATION/D0/Claims/HiggsYukawaBlock.lean#L93-L115) $YY^\top/(Y^\top Y)$ fixes $Y$. Neither commutes with both generators. The [two coordinate projectors](../03_FORMALIZATION/D0/Matter/HiggsRadialInstabilityBoundary.lean#L54-L84) are exchanged by $X$. Neither commutes with $T$ of [§04.16.7](#04167-yukawa-overlap-and-scalar-sector-boundary) (`D0-HIGGS-RADIAL-DYNAMICS-MAXIMALITY-NOGO-001`).
 
 A normalized constant vector gives a different test. For every $n>0$, entries $a/\sqrt n$ have norm $\lvert a\rvert$ ([`constant_norm`](../03_FORMALIZATION/D0/VNext2/HiggsAnchorProjector.lean#L40-L56), `D0-EW-002`). The choices $n=39$ and $a=(\sqrt5-2)/2$ give no GeV calibration. See also the [square-face comparison](#046m1-which-assumptions-carry-the-other-interpretations).
 In the rational linear section $aY+bZ'$ the second matrix $Z'$ is a possible extra term, distinct from the doublet generator $Z$. Requiring equality to $aY$ for all $a,b$ gives $Z'=0$ at $(0,1)$. The converse is immediate. The choice of $Y$ and the transfer convention remain open. We use $\Lambda_{\rm act}=38m_ec^2$ from [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units).
@@ -1008,7 +1008,7 @@ For a [single doublet](../03_FORMALIZATION/D0/Matter/HiggsScalarProjectorConstru
 
 - For [rational](../03_FORMALIZATION/D0/Geometry/TorusCore13GeometryOrigin.lean#L11-L30) $`a>1`$, [the three radii](../03_FORMALIZATION/D0/Geometry/TorusShellAttachment.lean#L39-L95) are $1,(a+1)/2,a$. The shell sizes 9, 11, 13 are assigned by name (`D0-TORUS-SHELL-ATTACHMENT-001`). Using the irrational $\varphi^5$ exactly would require a change of scalars.
 - The [commutator](../03_FORMALIZATION/D0/Geometry/TorusCore13GeometryOrigin.lean#L85-L99) at $`(0,1)`$ is $(a-1)/2>0$ (`D0-TORUS-CORE13-GEOMETRY-001`, `D0-TORUS-GENERATION-SELECTOR-001`). The [overlap source](../03_FORMALIZATION/D0/Matter/GenerationOverlapResponseOrigin.lean#L85-L95) concludes noncommutation (`D0-TORUS-GENERATION-OVERLAP-001`). [Transferring a non-permutation response](../03_FORMALIZATION/D0/Matter/CKMNontrivialFlavourAlgebra.lean#L44-L50) requires that property as a premise. The [numerical test](../04_CERTIFICATES/vp_generation_selector_origin.py#L49-L79) chooses eigenbases of phase drift $D$ and $D+A_{\rm radial}$ at $a\approx\varphi^5$. For this pair a permutation of squared overlaps would make the eigenbases agree up to phases and ordering. The two operators would commute, contradicting the displayed entry. Other choices need their own comparison.
-- For $F_{\rm fl}=I-O$, [squared column norms](../03_FORMALIZATION/D0/Matter/CKMNontrivialFlavourAlgebra.lean#L55-L82) are nonnegative for every real $O$. Even the permutation in §04.24 gives three values of 2, since each column moves to a different coordinate. Use the [lift of §04.15](#0415-mesons-and-the-chiral-transfer) on the product carrier.
+- For $F_{\rm fl}=I-O$, [squared column norms](../03_FORMALIZATION/D0/Matter/CKMNontrivialFlavourAlgebra.lean#L55-L82) are nonnegative for every real $O$. Even the permutation in [§04.24](#0424-how-to-apply-the-selection-proofs) gives three values of 2, since each column moves to a different coordinate. Use the [lift of §04.15](#0415-mesons-and-the-chiral-transfer) on the product carrier.
 - [`BaryonS3Symmetrizer`](../03_FORMALIZATION/D0/Matter/BaryonS3Symmetrizer.lean#L9-L23) counts $3^3=27$ ordered triples. The [Core-13 comparison](../04_CERTIFICATES/vp_core13_shell_geometry_passport.py#L149-L189) (`D0-PASSPORT-CORE13-001`) uses the [PDG masses](../05_EXPERIMENTS/PDG/pdg_dataset_manifest.json) to fit circles. Sets A and C in the [protocol](../05_EXPERIMENTS/PDG/core13_geometry_protocol.json) share indices 2 and 3. The two reported ratios use the same fitted radius B. Treating the two fits as independent evidence would require a covariance analysis. A Higgs observable needs its own readout.
 
 ## 04.V Nuclear shell-contact SRC operator
@@ -1123,7 +1123,7 @@ The [extra expanding branch](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0852-
 
 ## 04.26 Two wave equations from the shape of a curve
 
-**What can the metric miss?** Use the smooth fields of [§07.53](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) after the internal equations. Here $E=G-T_0-T_{15}$ denotes the full metric residual, with $G$ the Einstein tensor. No two-parameter form from §04.25 is assumed. Put $\Phi=(\log\ell_0,\log\ell_{15})$, $b=\Box_g\Phi$ and write $R$ for the spacetime scalar curvature. Suppose first that $E=0$ throughout the region. Then the two wave equations follow wherever $d\Phi$ has rank two. On a patch of constant rank one there is one possible error, normal to the curve traced by the fields. Its **vector**, in the two original field coordinates, is
+**What can the metric miss?** Use the smooth fields of [§07.53](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) after the internal equations. Here $E=G-T_0-T_{15}$ denotes the full metric residual, with $G$ the Einstein tensor. No two-parameter form from [§04.25](#0425-distinguishing-a-matter-weight-from-a-volume-term) is assumed. Put $\Phi=(\log\ell_0,\log\ell_{15})$, $b=\Box_g\Phi$ and write $R$ for the spacetime scalar curvature. Suppose first that $E=0$ throughout the region. Then the two wave equations follow wherever $d\Phi$ has rank two. On a patch of constant rank one there is one possible error, normal to the curve traced by the fields. Its **vector**, in the two original field coordinates, is
 
 $$
  3b=R K,\qquad K=\frac{d^2\gamma}{ds^2},
@@ -1182,7 +1182,7 @@ These are limits. Even with the metric fixed, reflecting a circular arc in its c
 
 ### Comparing the two field conventions
 
-In the [circle and line calculation](../90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py#L49-L89) the logarithms of the [two test fields](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#14-какие-ложные-решения-пропускает-тест) are rotated by $`U=\tfrac15\left(\begin{smallmatrix}3&-4\\4&3\end{smallmatrix}\right)`$. In the [unrotated comparison](https://github.com/gvakhrushev/d0_15/blob/66386793c6d1aa5543ab3f562102f8082a2c9124/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L7239-L7323) the signed price has the opposite sign to the corresponding derivative of $W$. First restore the sign of $W$. If $x_a$ is the local derivative density with respect to $\ell_a$, the covector in log coordinates is $z_a=\ell_a x_a$. Its limit is $3\det(e)b_a$ by §07.53. Thus $z'=Uz$ in the limit, while $x'=Ux$ generally fails.
+In the [circle and line calculation](../90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py#L49-L89) the logarithms of the [two test fields](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#14-какие-ложные-решения-пропускает-тест) are rotated by $`U=\tfrac15\left(\begin{smallmatrix}3&-4\\4&3\end{smallmatrix}\right)`$. In the [unrotated comparison](https://github.com/gvakhrushev/d0_15/blob/66386793c6d1aa5543ab3f562102f8082a2c9124/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L7239-L7323) the signed price has the opposite sign to the corresponding derivative of $W$. First restore the sign of $W$. If $x_a$ is the local derivative density with respect to $\ell_a$, the covector in log coordinates is $z_a=\ell_a x_a$. Its limit is $3\det(e)b_a$ by [§07.53](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing). Thus $z'=Uz$ in the limit, while $x'=Ux$ generally fails.
 
 At the common event $t=1$ of the [expanding circle](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#controls-with-identical-stress-or-zero-trace), $\det e=1$ and $b=-\Phi$ with $|\Phi|^2=2/9$. Hence $|z|^2\to 2$ in either convention. For both signs at $n=256,1024,4096$ the [finite error](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md#три-показания-двух-полей) $`\|z'-Uz\|_\infty`$ is below $3/(4n^2)$ for the circle and the line. Omitting the factors $\ell_a$ gives an error above $1/10$ for the circle on every tested mesh. This comparison does not rotate the physical addresses or exchange their payment rights. Use [both pinned revisions](../02_REGISTRY/research/sources/d0_books_maintenance/REVIEW_RU.md#сверка-двух-соглашений-из-0426) to compare the signed rows before elimination.
 

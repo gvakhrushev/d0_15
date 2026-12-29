@@ -135,7 +135,7 @@ Before interpreting it, specify the waveform to subtract, instrument correction,
 
 ## 09.08 Which channel has a sign?
 
-Let $P$ be an orthogonal projector and $Q=I-P$, independent of the spatial axis in §09.01. For a unitary $U$ on the finite space $\operatorname{ran}P\oplus\operatorname{ran}Q$, write $A=PUP$, $B=PUQ$, $C=QUP$. As in [Book 07 §07.43](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0743-where-information-crosses-a-measurement-boundary), $AA^\dagger+BB^\dagger=A^\dagger A+C^\dagger C=P$. Taking traces gives
+Let $P$ be an orthogonal projector and $Q=I-P$, independent of the spatial axis in [§09.01](#0901-choosing-an-axis). For a unitary $U$ on the finite space $\operatorname{ran}P\oplus\operatorname{ran}Q$, write $A=PUP$, $B=PUQ$, $C=QUP$. As in [Book 07 §07.43](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0743-where-information-crosses-a-measurement-boundary), $AA^\dagger+BB^\dagger=A^\dagger A+C^\dagger C=P$. Taking traces gives
 
 $$
 \operatorname{Tr}(BB^\dagger)=\operatorname{rank}P-\operatorname{Tr}(AA^\dagger)
@@ -200,7 +200,7 @@ At $n=256,1024,4096$ the [integer calculation](https://github.com/gvakhrushev/d0
 
 ## 09.11 Curvature with zero price response
 
-How can a measurement see a wave when all the field equations hold? Keep the chart of §09.10 with a constant symmetric transverse Hessian,
+How can a measurement see a wave when all the field equations hold? Keep the chart of [§09.10](#0910-a-scalar-wave-and-a-change-in-the-metric-source) with a constant symmetric transverse Hessian,
 
 ```math
  g=2\,du\,dv+2f\,du^2-|dz|^2,\quad z=(x,y),\quad

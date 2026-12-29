@@ -241,7 +241,7 @@ For $a=|z|\rho(F)<1$ the Neumann series for $(I-zF)^{-1}$ converges. Use the [lo
 ```
 
 The [numerical check](../04_CERTIFICATES/vp_cvft_refined_logdet_rank_bound_REFORGED.py#L140-L166) uses a margin of $10^{-12}$ below one and a numerical rank cutoff. For the mathematical tail, comparing the bound with a prescribed tolerance such as $\delta_0^{12}$ is different from establishing convergence. If the upper bound is too large,
-the test is inconclusive. A successful scalar bound still leaves the derivatives, constraints and refinement estimates of §07.0 to be justified.
+the test is inconclusive. A successful scalar bound still leaves the derivatives, constraints and refinement estimates of [§07.0](#070-from-verification-to-the-field-equations) to be justified.
 
 ## 07.3 Line covariance and the metric problem
 
@@ -470,7 +470,7 @@ the same information. The calibration here makes the two proposed outputs algebr
 **Sensitivity.** Changing the exponent by $m$ multiplies $G_N^{\rm D0}$ by $\varphi^{-2m}$
 at fixed calibration. [Rescaling the adopted energy unit](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0316-how-a-change-of-scale-propagates) by a factor $s>0$ multiplies it by
 $s^{-2}$. Fitting either after comparison would use the reference as an input. This test leaves
-the source and the equations of §07.0 independent of the numerical agreement criterion.
+the source and the equations of [§07.0](#070-from-verification-to-the-field-equations) independent of the numerical agreement criterion.
 
 ## 07.8 A separate area normalization
 
@@ -482,7 +482,7 @@ G_{\rm runtime}=\frac1{16\pi\kappa_B\beta_{\rm area}}.
 $$
 
 Here $|E|=359$ counts graph edges and $\kappa_B\ne0$ is a normalization in the model. At fixed graph, doubling $\kappa_B$ halves $G_{\rm runtime}$. Relating this quantity to the SI
-value in §07.7 would require a rule for lengths, action and the variation with respect to the same metric.
+value in [§07.7](#077-a-depth-proposal-and-its-newton-comparison) would require a rule for lengths, action and the variation with respect to the same metric.
 
 The entropy ansatz
 
@@ -538,7 +538,7 @@ L>L_{\rm cut}=\ell_P^{\rm D0}/\delta_0^6.
 $$
 
 Equality at the boundary fails the strict inequality.
-See [§07.19.3](#07193-higher-curvature-threshold-in-si) for the values in the units of §07.7. The Lean predicate [`HigherCurvatureCutoff`](../03_FORMALIZATION/D0/Geometry/SpectralActionAdmissibility.lean#L17-L32) states positivity and the definition of the resolution.
+See [§07.19.3](#07193-higher-curvature-threshold-in-si) for the values in the units of [§07.7](#077-a-depth-proposal-and-its-newton-comparison). The Lean predicate [`HigherCurvatureCutoff`](../03_FORMALIZATION/D0/Geometry/SpectralActionAdmissibility.lean#L17-L32) states positivity and the definition of the resolution.
 
 Using this criterion for actual suppression requires a relation between
 the operator error and the scale ratio. For a correction $`b\,\eta_{\rm HC}`$, its magnitude is strictly below $\mathcal I_{12}$ exactly when $`L>\sqrt{|b|}\,L_{\rm cut}`$. See [§07.18](#0718-how-to-test-a-continuum-interpretation) for the role of the
@@ -846,7 +846,7 @@ $$
 G_N^{\rm D0}=\frac{2\pi h c}{38^2m_e^2D_L^2}.
 $$
 
-Here $h$ in the numerator denotes Planck's constant. It is unrelated to the refinement spacing in §07.0. Since $hc$ has units $`\mathrm{kg\,m^3\,s^{-2}}`$, division by a squared mass gives the required SI unit.
+Here $h$ in the numerator denotes Planck's constant. It is unrelated to the refinement spacing in [§07.0](#070-from-verification-to-the-field-equations). Since $hc$ has units $`\mathrm{kg\,m^3\,s^{-2}}`$, division by a squared mass gives the required SI unit.
 
 A calculation that starts with the reference value of $G$ can invert the same equations,
 
@@ -854,11 +854,11 @@ $$
 D_{\rm ref}=\frac{\sqrt{2\pi h c/G}}{38 m_e}.
 $$
 
-For the reference in §07.7, $D_{\rm ref}/D_L-1=\sqrt{G_N^{\rm D0}/G}-1\simeq-0.000319837$. This is the fractional change
+For the reference in [§07.7](#077-a-depth-proposal-and-its-newton-comparison), $D_{\rm ref}/D_L-1=\sqrt{G_N^{\rm D0}/G}-1\simeq-0.000319837$. This is the fractional change
 needed to match the reference. It would be circular to use $D_{\rm ref}$ to choose a formula for $D_L$ and then claim the original $G$ as an independent check.
 
 The depth proposal and the physical origin of the comparison operation are also logically distinct. An exact match to the reference would still leave the
-issue of the field variation in §07.0. Conversely a successful derivation of an equation would need a separate calibration to test its dimensional coefficient.
+issue of the field variation in [§07.0](#070-from-verification-to-the-field-equations). Conversely a successful derivation of an equation would need a separate calibration to test its dimensional coefficient.
 
 ### 07.19.2 Phase sensitivity
 
@@ -876,7 +876,7 @@ The [phase accumulated around a loop](#0711-finite-phase-and-newton-calibration)
 
 ### 07.19.3 Higher-curvature threshold in SI
 
-For $\delta_0=(\sqrt5-2)/2$ and the same electron calibration, the proposed criterion of §07.10 gives
+For $\delta_0=(\sqrt5-2)/2$ and the same electron calibration, the proposed criterion of [§07.10](#0710-a-proposed-threshold-for-higher-curvature) gives
 
 | Quantity | Value |
 |---|---|
@@ -1034,7 +1034,7 @@ For the statements involving the rotation, return counts and the combined predic
 - [`PhaseReturnBranchCount`](../03_FORMALIZATION/D0/Geometry/PhaseReturnBranchCount.lean#L14-L31) collects the arithmetic of the specified windows.
 - [`PhaseUnfoldingQuasicrystal`](../03_FORMALIZATION/D0/Geometry/PhaseUnfoldingQuasicrystal.lean#L17-L56) proves density for integer iterates and excludes a positive exact period. It conjoins the rotation and count statements. The counts require their own input.
 
-The [finite rotation word](../04_CERTIFICATES/vp_d0_tiling_hull.py#L12-L19) used for the tiling test in §07.10.1
+The [finite rotation word](../04_CERTIFICATES/vp_d0_tiling_hull.py#L12-L19) used for the tiling test in [§07.10.1](#07101-isotropy-at-second-order)
 uses the complementary frequency $\varphi^{-1}=1-\alpha$. Its prefix checks return windows. A proof about an infinite symbolic readout would also have to specify its partition.
 
 
@@ -1125,7 +1125,7 @@ For the metric model see [`D0-ARCHIVE-ROLE-PHASE-PRODUCT-CARRIER-001`](../03_FOR
 
 ## 07.30 Variation of one seam and of the total action
 
-Work with the real, unscaled cycle Laplacians of §07.29. Fix the lift $B$ and the finer Laplacian. Vary the coarse Laplacian by $\varepsilon D$. For the Frobenius
+Work with the real, unscaled cycle Laplacians of [§07.29](#0729-the-seam-in-one-and-four-dimensions). Fix the lift $B$ and the finer Laplacian. Vary the coarse Laplacian by $\varepsilon D$. For the Frobenius
 pairing $\langle X,Y\rangle=\operatorname{Tr}(X^\top Y)$ the seam changes from $C$ to $C-\varepsilon BD$. Thus
 
 ```math
@@ -1185,7 +1185,7 @@ a restricted test family leaves undetermined. A physical reduction to that probl
 
 ### What the proposed clock identity assumes
 
-Suppose a period $\tau$ in the rest frame measures one complete cycle, as in §07.12. Its ordinary rest frequency is $1/\tau$,
+Suppose a period $\tau$ in the rest frame measures one complete cycle, as in [§07.12](#0712-from-cycle-frequency-to-a-possible-matter-observable). Its ordinary rest frequency is $1/\tau$,
 its angular frequency $\omega_0=2\pi/\tau$ in radians per unit time. Use $c=\hbar=1$. Take a unit
 tick in a chosen frame. Suppose the external displacement $\Delta x$ and an internal displacement $\Delta s$ satisfy the quadratic budget
 
@@ -2008,7 +2008,7 @@ $$
  \delta\log\mu=\tfrac12\operatorname{tr}(g^{-1}\delta g)+2\delta\Sigma .
 $$
 
-Nine trace-free metric variations, opposite scalar shifts and the common scaling of §03.27.1 span the 11 directions preserving this density among the 12 field coordinates. For the last variation $\delta g=2g$ and $\delta\Sigma=-2$. Substituting the residuals above gives $`\delta W=-C\,\delta\int\mu\,d^4x`$ for **any** compactly supported variation at this field. If $\Sigma$ varies, this extra density also changes the scalar equations. Counting words or conserving their Golden mass does not establish conservation of $\mu$.
+Nine trace-free metric variations, opposite scalar shifts and the common scaling of [§03.27.1](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03271-what-the-price-at-one-starting-point-measures) span the 11 directions preserving this density among the 12 field coordinates. For the last variation $\delta g=2g$ and $\delta\Sigma=-2$. Substituting the residuals above gives $`\delta W=-C\,\delta\int\mu\,d^4x`$ for **any** compactly supported variation at this field. If $\Sigma$ varies, this extra density also changes the scalar equations. Counting words or conserving their Golden mass does not establish conservation of $\mu$.
 
 **A decisive test.** At any interior point take a unit timelike $u$. Then $C=e^{-2\Sigma}E(u,u)$, so an independent reading $E(u,u)=0$ fixes $C=0$. On an initial spacelike slice with normal $u$, positive spatial metric $\gamma$ and second fundamental form $K$, the [Gauss constraint reading](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#9-откуда-получить-последнее-число) is
 
@@ -2145,7 +2145,7 @@ $$
 
 In the flat ordered pair the three future-directed increments from tip to tip are exchangeable. Permuting them preserves their sum, the cone constraints and the integration measure. Their mean is $u/3$ at unit duration. Multiplying by the pair fraction $1/20$ gives $L/\tau=\partial_u\Phi/60+o(1)$ under the corresponding first moment bound. Thus $`3600\,|L|^2/\tau^2`$ estimates $J_{uu}$, and another expression for the same limit is $`315d_2/2+90v_1-48600\,|L|^2/\tau^2`$.
 
-On the family of §07.53 the limit is $-7Ce^{2\Sigma}$. A **single shrinking family** at one point with $B\to0$ then fixes $C=0$ throughout the component. Without the nine projections a zero of $B$ alone permits cancellation between $S$ and $\lambda$. [The tests](../05_EXPERIMENTS/CausalIntervals/README.md#повторить) target $-105/16$ on the extra expanding solution. On the admitted family the [first-return test](#reading-the-field-test-directly-from-the-record) makes the normalized response vanish. A measurement on another apparatus tests that conclusion on its own data.
+On the family of [§07.53](#0753-which-equation-is-missing) the limit is $-7Ce^{2\Sigma}$. A **single shrinking family** at one point with $B\to0$ then fixes $C=0$ throughout the component. Without the nine projections a zero of $B$ alone permits cancellation between $S$ and $\lambda$. [The tests](../05_EXPERIMENTS/CausalIntervals/README.md#повторить) target $-105/16$ on the extra expanding solution. On the admitted family the [first-return test](#reading-the-field-test-directly-from-the-record) makes the normalized response vanish. A measurement on another apparatus tests that conclusion on its own data.
 
 **Try the [five-event input](../05_EXPERIMENTS/CausalIntervals/README.md#измерить-свой-интервал).** The program [`interval.py`](../05_EXPERIMENTS/CausalIntervals/interval.py#L61-L113) returns $f_2=9/20$, $f_3=7/60$. The two balance estimates are $-79310/13$ and $-179766$. Their different finite values illustrate the role of the sampling conditions. This example tests the input format. Even for the pair formulas the current program expects a triple because it computes all estimates together.
 
@@ -2161,7 +2161,7 @@ $$
  \end{aligned}
 $$
 
-Indeed $B=3S_{00}-7\lambda$, $d=-S_{00}-\lambda$ and $I=3b_-$. The determinant of the first two equations in $(S_{00},\lambda)$ is $-10$. Use $3b_+=-2w-4\lambda$ for the remaining pair. Neither the triple count nor either individual scalar variation enters these formulas, so they can serve as checks. On the reduced family of §07.53 the three determinations must satisfy
+Indeed $B=3S_{00}-7\lambda$, $d=-S_{00}-\lambda$ and $I=3b_-$. The determinant of the first two equations in $(S_{00},\lambda)$ is $-10$. Use $3b_+=-2w-4\lambda$ for the remaining pair. Neither the triple count nor either individual scalar variation enters these formulas, so they can serve as checks. On the reduced family of [§07.53](#0753-which-equation-is-missing) the three determinations must satisfy
 
 ```math
  B=7d=\tfrac72\ell_0\,\partial_{\ell_0}W\big|_{\rm density}
@@ -2230,14 +2230,14 @@ An [independent integration](https://github.com/gvakhrushev/d0_15/blob/8b224f24b
 
 ### Ten fitted directions and three independent checks
 
-In the [ten-direction construction](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#10-десять-направлений-и-три-контроля), start with the rest direction, then the [nine boosts](#nine-directions-and-four-checks). Keep the last three directions outside the fit. These checks are independent of the fitting equations but can share events with them. For each direction measure the field values $\Phi_c$ at the geodesic centre separately. Average over the interior events with the volume law of §07.54 to obtain
+In the [ten-direction construction](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#10-десять-направлений-и-три-контроля), start with the rest direction, then the [nine boosts](#nine-directions-and-four-checks). Keep the last three directions outside the fit. These checks are independent of the fitting equations but can share events with them. For each direction measure the field values $\Phi_c$ at the geodesic centre separately. Average over the interior events with the volume law of [§07.54](#0754-what-one-causal-interval-can-measure) to obtain
 
 $$
  P=315d_2/2,\qquad D=\langle|\Phi-\Phi_c|^2\rangle/\tau^2,\qquad
  A_a=\langle\Phi_a-\Phi_{a,c}\rangle/\tau^2 .
 $$
 
-Here $D$ denotes the quadratic reading, distinct from the field difference in §07.53. At leading order each value is a contraction with $u\otimes u$. The [flat second moments](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#8-две-проверки-на-тех-же-событиях) give tensors $`D=J/20-g\operatorname{tr}_gJ/30`$ and $`A_a=\nabla^2\Phi_a/40-g b_a/60`$. The pair tensor is $`P=3\operatorname{Ric}+g R`$. Use the [ordered columns](../90_ARCHIVE/d0_closure_2026_12_22/d0_research_checks.py#L57-L87) $`01,02,03,12,13,23,00,11,22,33`$ in the matrix with entries $`2u^i u^j`$ for $`i<j`$ and $`(u^i)^2`$ on the diagonal. Its determinant is $`2460375/941192`$. Let $`M`$ be its inverse and $`e_\eta`$ the column of metric entries of $\eta$ in that order. The trace row is
+Here $D$ denotes the quadratic reading, distinct from the field difference in [§07.53](#0753-which-equation-is-missing). At leading order each value is a contraction with $u\otimes u$. The [flat second moments](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#8-две-проверки-на-тех-же-событиях) give tensors $`D=J/20-g\operatorname{tr}_gJ/30`$ and $`A_a=\nabla^2\Phi_a/40-g b_a/60`$. The pair tensor is $`P=3\operatorname{Ric}+g R`$. Use the [ordered columns](../90_ARCHIVE/d0_closure_2026_12_22/d0_research_checks.py#L57-L87) $`01,02,03,12,13,23,00,11,22,33`$ in the matrix with entries $`2u^i u^j`$ for $`i<j`$ and $`(u^i)^2`$ on the diagonal. Its determinant is $`2460375/941192`$. Let $`M`$ be its inverse and $`e_\eta`$ the column of metric entries of $\eta$ in that order. The trace row is
 
 $$
  L=e_\eta^\top M=(28/3,-8/9,-8/9,-8/9,-8/9,-8/9,-8/9,0,0,0).
@@ -2262,7 +2262,7 @@ For independently variable componentwise errors bounded by $\epsilon_P,\epsilon_
 
 ### Check the same energy with a spatial boundary
 
-Form a small spatial ball by exponentiating the plane orthogonal to $u$ at the event. Let $r$ be the radius of a Euclidean ball of **the same volume** and $\delta A=A_{\rm physical}-4\pi r^2$. In four spacetime dimensions [Jacobson, (5)–(7)](https://arxiv.org/pdf/1505.04753#page=2) gives $G_{uu}=-15\delta A/(4\pi r^4)+o(1)$. As $r,\tau\to0$ at the same centre, with area error $o(r^4)$ and the accuracy of §07.54,
+Form a small spatial ball by exponentiating the plane orthogonal to $u$ at the event. Let $r$ be the radius of a Euclidean ball of **the same volume** and $\delta A=A_{\rm physical}-4\pi r^2$. In four spacetime dimensions [Jacobson, (5)–(7)](https://arxiv.org/pdf/1505.04753#page=2) gives $G_{uu}=-15\delta A/(4\pi r^4)+o(1)$. As $r,\tau\to0$ at the same centre, with area error $o(r^4)$ and the accuracy of [§07.54](#0754-what-one-causal-interval-can-measure),
 
 $$
  \frac{\delta A}{\pi r^4}+21(5d_3-11d_2)=o(1),\qquad
@@ -2282,7 +2282,7 @@ This yields $\delta A=-4\pi H^2s^4/5+O(s^6)$ and recovers $3H^2$. Using $4\pi s^
 
 ### Two clock readings per event
 
-There is a shorter test when clocks supply more than the order in §07.54. It uses the same physical volume and fields. For each event record the **squared geodesic proper times** $a$ from the past tip and $b$ to the future tip in a common unit. A route with waiting time can give a different reading. See [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#sampling-two-clock-readings) for the accuracy needed to use a sample.
+There is a shorter test when clocks supply more than the order in [§07.54](#0754-what-one-causal-interval-can-measure). It uses the same physical volume and fields. For each event record the **squared geodesic proper times** $a$ from the past tip and $b$ to the future tip in a common unit. A route with waiting time can give a different reading. See [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#sampling-two-clock-readings) for the accuracy needed to use a sample.
 
 Take a volume average $\langle\cdot\rangle$ in the diamond. For calibrated cells weight each event by its positive volume. Require $\mu>0$. Here $L$ sets a time scale, separate from the trace row above. Set
 
@@ -2306,11 +2306,11 @@ $$
  \end{aligned}
 $$
 
-These formulas need no event graph, field at the centre or separately supplied tip separation. For sampled data a sufficient accuracy is $o(\tau^2)$ in $x,y,V_0,V_1,m_1-m_0$ and $o(1)$ relative error in $L^2$ compared with their volume values. Individual finite samples need their own error bounds. On the [reduced family](#one-number-on-each-connected-component), $60(15x-3y-V_1)/L^2$ tends to $C e^{2\Sigma}$. Its negative is the limiting temporal density $d$ for $W$ in §07.54. The numerator alone tends to zero even on the extra branch. Multiplying both squared times by the same fixed $c>0$ multiplies $L^2$ by $c$ and divides each estimate by $c$. Two different factors can change $x$ and $y$ themselves.
+These formulas need no event graph, field at the centre or separately supplied tip separation. For sampled data a sufficient accuracy is $o(\tau^2)$ in $x,y,V_0,V_1,m_1-m_0$ and $o(1)$ relative error in $L^2$ compared with their volume values. Individual finite samples need their own error bounds. On the [reduced family](#one-number-on-each-connected-component), $60(15x-3y-V_1)/L^2$ tends to $C e^{2\Sigma}$. Its negative is the limiting temporal density $d$ for $W$ in [§07.54](#0754-what-one-causal-interval-can-measure). The numerator alone tends to zero even on the extra branch. Multiplying both squared times by the same fixed $c>0$ multiplies $L^2$ by $c$ and divides each estimate by $c$. Two different factors can change $x$ and $y$ themselves.
 
 ### Where the constants come from
 
-Use the same $(+---)$ convention as in §07.54. Work in normal coordinates at the past tip, rescaled by $\tau$. The future tip is $(1,\mathbf 0)$ and $X=(t,\mathbf z)$, $r=|\mathbf z|$. Put $A=t^2-r^2$, $B=(1-t)^2-r^2$ and $U=\operatorname{Ric}(u,u)$ with $u$ parallel along the central geodesic. Compare [Gibbons and Solodukhin, (5)–(8)](https://arxiv.org/pdf/hep-th/0703098#page=3), where a timelike tangent has negative norm squared. In our signature $a,b$ are positive for timelike separation and each is **twice** [Synge's world function](https://arxiv.org/pdf/1204.0794#page=7) computed with our metric. The following calculation weights individual events.
+Use the same $(+---)$ convention as in [§07.54](#0754-what-one-causal-interval-can-measure). Work in normal coordinates at the past tip, rescaled by $\tau$. The future tip is $(1,\mathbf 0)$ and $X=(t,\mathbf z)$, $r=|\mathbf z|$. Put $A=t^2-r^2$, $B=(1-t)^2-r^2$ and $U=\operatorname{Ric}(u,u)$ with $u$ parallel along the central geodesic. Compare [Gibbons and Solodukhin, (5)–(8)](https://arxiv.org/pdf/hep-th/0703098#page=3), where a timelike tangent has negative norm squared. In our signature $a,b$ are positive for timelike separation and each is **twice** [Synge's world function](https://arxiv.org/pdf/1204.0794#page=7) computed with our metric. The following calculation weights individual events.
 
 With the curvature at the past tip we have
 
@@ -2399,7 +2399,7 @@ In a convex normal neighbourhood of a point $o$, take a rest frame for $g_o=\eta
 
 Use the order $(+,+),(+,-),(-,+),(-,-)$. For $i<j$ let $D_{ij}(t)$ be the **squared** proper time on the direct timelike geodesic from $\exp_o(-t v_i)$ to $\exp_o(t v_j)$, for small positive $t$. The broken path through $o$ would take exactly $2t$ and lose the signal. Use the same rays at $t=r$ and $t=r/2$. See [Brewin, §9](https://arxiv.org/pdf/0903.2087#page=11) for the length expansion and [Puetzfeld, Obukhov and Lämmerzahl](https://arxiv.org/pdf/1805.10673) for a different clock experiment using a reference frame.
 
-**Eliminate the quadratic term.** In the convention of §07.55 put $K_{ij}=R(v_i,v_j,v_i,v_j)$. In normal coordinates the straight segment has displacement $t(v_i+v_j)$. The quadratic metric correction along it is constant after contraction, by antisymmetry. Bending first changes its energy at order $t^6$ since the displacement of the curve is $O(t^3)$ and the flat segment is stationary. Thus
+**Eliminate the quadratic term.** In the convention of [§07.55](#0755-testing-the-field-equations-on-the-same-events) put $K_{ij}=R(v_i,v_j,v_i,v_j)$. In normal coordinates the straight segment has displacement $t(v_i+v_j)$. The quadratic metric correction along it is constant after contraction, by antisymmetry. Bending first changes its energy at order $t^6$ since the displacement of the curve is $O(t^3)$ and the flat segment is stationary. Thus
 
 $$
  \begin{aligned}
@@ -2510,7 +2510,7 @@ to the same family. The reviews were internal AI reviews.
 * For the coframe we specify a four-dimensional form $\eta$ and compute
   $g=e^\top\eta e$. The [coframe module](../03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean#L32-L77)
   takes $(-+++)$ and proves $\det g=-(\det e)^2$. The [spin calculation](../03_FORMALIZATION/D0/GRClosure/CliffordSpinLorentz.lean#L9-L26)
-  uses $(+---)$ as in §07.0. A comparison has to transport the
+  uses $(+---)$ as in [§07.0](#070-from-verification-to-the-field-equations). A comparison has to transport the
   metric and the source with the same convention.
 
 A proposed identification must say which physical variations correspond
@@ -2566,4 +2566,4 @@ for two examples of evidence a limit can lose.
 
 The [crosswalk](../02_REGISTRY/LEGACY_CROSSWALK.md#book-07) lists
 the manuscript references. The [evidence index](../02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md)
-tracks the revisions of the argument used in §07.0.
+tracks the revisions of the argument used in [§07.0](#070-from-verification-to-the-field-equations).
