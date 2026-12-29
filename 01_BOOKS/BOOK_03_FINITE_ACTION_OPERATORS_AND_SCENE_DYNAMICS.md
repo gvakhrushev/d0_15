@@ -2,15 +2,15 @@
 
 [Shared notation for $p,L,A,W,\delta_0$](../02_REGISTRY/VOCABULARY.md#golden-constants-and-recurring-symbols)
 
-A record may change while the action stays fixed. For example, rotate the retained subspace of a golden gate. Its loss operator is $p^2P$, with
-$p=\varphi^{-1}$. If the rank stays fixed, the determinant sees exactly the same
-eigenvalues. A comparison of two records can still detect a change of orientation.
+A record may change while its feedback determinant stays fixed. In the [golden gate](#0326-golden-tick-gate) with $p=\varphi^{-1}$, rotate the retained projector $P$ and the tick $U$ by the same unitary conjugation. The loss $F=P U^\dagger(I-P)UP=p^2P$ rotates with them. Its eigenvalues stay fixed, while a comparison against a fixed reference can detect the new orientation.
+
+Rank alone does not suffice. On two complex coordinates keep the golden tick fixed and move the retained line from $e_1$ to $e_1+i e_2$. The second line is invariant under $U$, so its loss vanishes.
 
 **Which operation makes the distinction cost work?** This is the question connecting the finite model to gravity. The following three steps lead to [two local identities and an absolute comparison](#03271-what-the-price-at-one-starting-point-measures).
 
-1. Specify the future comparison and the physical operations on one retained record (§§03.1.3, 03.26).
-2. Account for information and work on the whole history (§03.3.0a). State the feedback functional on the same clock and derive its stationarity (§03.25); the additional sectors of the six-term stack of §03.3 remain separate.
-3. Vary every independent field with its boundary conditions (§03.8). Test the physical source after transport and refinement in
+1. Specify the future comparison and the physical operations on one retained record ([§03.1.3](#0313-path-memory-and-a-wavefunction-model-the-412) and [§03.26.1](#03261-forward-only-order-comparison-with-an-internal-stage-register)).
+2. Account for information and work on the [whole history](#0330a-work-and-information-along-a-history). To use [§03.25](#0325-cvft-master-bootstrap-action), identify the heat and feedback terms on that clock and justify stationarity. Check how the [six contributions](#033-action-as-a-finite-admissible-operator-stack) enter the same comparison.
+3. Vary every independent field with its [boundary conditions](#038-finite-equations-of-motion). Test the physical source after transport and refinement in
   [the joint argument, §7](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений).
 
 On the [clock with two returns](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале), a holder who already knows the answer must pass it on. An [early receipt](#how-the-early-receipt-fixes-the-price) fixes a scale that could disappear from the final reading. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record) explains how much accuracy the equations require.
@@ -22,7 +22,7 @@ use. The [vocabulary](../02_REGISTRY/VOCABULARY.md) gives the conventions.
 The book works at finite resolution. Claims about measured couplings, particle spectra, gravity or cosmology require their own comparisons.
 ## 03.0 Active action/variation layer
 
-Fix a finite feedback matrix $F_N$, a scalar $z$ and a branch of the logarithm where $I-zF_N$ is invertible. The determinant contribution is
+Fix a finite feedback matrix $F_N$ and a scalar $z$. Where $\det(I-zF_N)\ne0$, choose a local branch of the logarithm. A positive determinant allows the real logarithm. The determinant contribution is
 
 ```text
 S_fb = -log det(I - z F_N)
@@ -41,21 +41,21 @@ With trace pairing $\operatorname{Tr}(\Pi\,\delta F_N)$, the covector is
 Pi_fb = z(I - z F_N)^(-1)
 ```
 
-For a field $x$ insert $\delta F_N=D_xF_N[\delta x]$. A nonzero $\Pi$ can pair to zero with every admitted variation. Other terms of the action contribute their own derivatives.
+For a field $x$ insert $\delta F_N=D_xF_N[\delta x]$. If the allowed directions are commutators $[K,F_N]$, cyclicity gives $\operatorname{Tr}([F_N,\Pi_{\rm fb}]K)=0$ even for nonzero $\Pi_{\rm fb}$. If $z$ also varies, add $\operatorname{Tr}((I-zF_N)^{-1}F_N)\,\delta z$. Other terms contribute their own derivatives.
 
 ## 03.1 Standard reading of action and finite incidence/clique complex terminology
 
 The incidence maps give boundary and coboundary operators. A variational functional assigns a number to each allowed configuration. One calibration fixes a dimensional scale once the remaining ratios and unit conventions are known.
 
-Book 01 constructs K(9,11,13). Its adjacency matrix has rank 3 and nullity 30. Neither fixes the following operator choices.
+[Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#carrier-invariants-and-honest-spectrum) gives the adjacency rank 3 and nullity 30 of $K(9,11,13)$ from its three part sums. These counts leave the following operator choices open.
 
 ### 03.1.1 The finite spectral triple `X_D0 = (A, H, D)` (DEF 15.2.1)
 
 To use a finite spectral triple, specify the three data in the proposed construction [^b03-2].
 
-1. Begin with paths over $\mathbb Q(\varphi)$ and reversal as involution. A cycle has powers of arbitrary length. Obtain a finite algebra $A$ by specifying a quotient or a finite matrix image. Check which orders the quotient retains.
-2. Choose a faithful *-representation of that algebra on $H$ after extending scalars. Vertex functions act on $\ell^2(V)$, but two paths with the same endpoints may have identical matrix units there.
-3. Choose a self-adjoint $D$ and verify its commutators with the represented algebra. Different choices can give different distances.
+1. Start with the path algebra over $\mathbb Q(\varphi)$, including reverse arrows so that reversal defines an involution. A cycle has powers of arbitrary length. Specify a finite-dimensional quotient by an involution-stable ideal or a finite matrix image respecting reversal. Check which orders survive.
+2. Choose a faithful $*$-representation $\pi$ of that algebra on $H$ after extending scalars. For instance, sending each path from $u$ to $v$ to the matrix unit $E_{vu}$ on $\ell^2(V)$ makes all paths with those endpoints identical. Faithfulness here concerns the image algebra.
+3. Choose a self-adjoint $D$ and compute its commutators. On the two-point diagonal algebra take $D$ to swap the coordinates. The commutator norm for $\operatorname{diag}(a,b)$ is $|a-b|$, so the two point states have distance one. Replacing $D$ by $\operatorname{diag}(1,-1)$ preserves its eigenvalues but makes that distance infinite.
 
 For two states $x,y$ on $A$, the spectral distance is [^b03-3]
 
@@ -70,7 +70,7 @@ If a commuting element separates the states, scaling it gives infinite distance.
 One can choose $D^2=L_{\rm sym}$ or specify another Laplacian. Record the choice when comparing levels. For positive eigenvalues $\lambda_n$ of $D^2$, counted with multiplicity, omit the kernel [^b03-5].
 
 ```math
-\zeta_D(s)=\operatorname{Tr}'|D|^{-s}=\sum_{\lambda_n>0}\lambda_n^{-s/2}.
+\zeta_D(s)=\operatorname{Tr}'|D|^{-s}=\sum_{\lambda_n>0}\lambda_n^{-s/2}=\sum_{\mu_n>0}\mu_n^{-s},\qquad \mu_n=\sqrt{\lambda_n}.
 ```
 
 Every term is entire in $s$. The proposed dimension pole [^b03-6] therefore requires a separate limit and proof of continuation [^b03-1]. At zero this sum counts the rank. Assigning mass units to the levels or using the A0/A2 expansion of Book 08 needs additional hypotheses.
@@ -88,20 +88,20 @@ Assign a class to each path in an admitted finite family. Concatenation must res
 The group algebra can retain the entire histogram of classes ending at $x$ [^b03-9].
 
 ```math
-\Psi(x)=\sum_{\gamma:\,0\to x}[q(\gamma)]\in\mathbb Q(\varphi)[\mathcal Q].
+\Psi(x)=\sum_{\gamma:\,0\to x}[q(\gamma)]=\sum_{q\in\mathcal Q}\#\{\gamma:0\to x,\ q(\gamma)=q\}\,[q]\in\mathbb Q(\varphi)[\mathcal Q].
 ```
 
 A single total probability loses which classes contributed. This matters exactly when a required future test separates them [^b03-10]. A labelled classical distribution can keep that distinction too. To show interference one must exhibit a coherent preparation, a transformation and a readout.
 
 A scalar character sends $ij$ and $ji$ to the same complex number. In $Q_8$ these products are $k$ and $-k$. Every scalar character loses the order sign [^b03-11].
 
-Left multiplication on quaternion coordinates gives eight distinct orthogonal matrices $L_q$, with $L_qL_r=L_{qr}$ and $L_{q^{-1}}=L_q^\top$. A commuting quarter-turn $J^2=-I$ gives complex coordinates $(x_0+ix_1,x_2-ix_3)$. This realizes the group faithfully in complex dimension two, the least possible. The construction exhibits one compatible complex structure.
+Left multiplication on quaternion coordinates gives eight distinct orthogonal matrices $L_q$, with $L_qL_r=L_{qr}$ and $L_{q^{-1}}=L_q^\top$. On columns $r$ acts first. Right multiplication by $i$ commutes with them and squares to $-I$. In complex coordinates $(x_0+ix_1,x_2-ix_3)$ it acts by the scalar $i$. This faithful complex representation has dimension two, minimal by the scalar obstruction.
 
-**Group sums.** $L_1+L_{-1}=0$ loses a nonzero formal sum. With regular matrices $R_q$, the identity column of $\sum c_qR_q$ recovers every coefficient. The map $T$ to quaternion coordinates satisfies $TR_q=L_qT$, $TT^\top=2I$ and $T^\top T=2E_4$ in the terminal basis. The projection retains just the order sector.
+**Group sums.** $L_1+L_{-1}=0$ loses a nonzero formal sum. For $R_q e_r=e_{qr}$, the identity column of $\sum c_qR_q$ recovers every coefficient. Send $e_q$ to the four coordinates of $q$ by $T$. Then $TR_q=L_qT$, $TT^\top=2I$ and $T^\top T/2=(I-R_{-1})/2$. This is [the projector $E_4$](../03_FORMALIZATION/D0/Representation/OrderMemoryReadout.lean#L125-L149) in the terminal order $(1,i,j,k,-1,-i,-j,-k)$. It keeps the differences of opposite coefficients.
 
-**Readout.** The word $iji^{-1}j^{-1}$ acts by $-I$. An isolated squared norm cannot see this sign. Compare coherently with a reference using the gate and inverse of §03.26. The output weights change from $(1,0)$ to $(p^6,4p^3)$, with $p^6+4p^3=1$. Erasing coherence removes the distinction. Physical preparation, local access and calibration remain to be justified.
+**Readout.** The product $iji^{-1}j^{-1}$ acts by $-I$. An isolated squared norm cannot see this sign. On the second arm of the [golden splitter](#0326-golden-tick-gate), insert either $+I$ or $-I$ and recombine with the inverse. For a unit input in the first arm, the amplitudes change from $(1,0)$ to $(p^3,-2p\sqrt p)$. Their squared weights obey $p^6+4p^3=1$. Erasing inter-arm coherence before recombination gives the same second-port weight $2p^3$ in both cases. Physical preparation, local access and calibration remain to be justified.
 
-See [OrderMemoryReadout](../03_FORMALIZATION/D0/Representation/OrderMemoryReadout.lean), [GoldenOrderInterferometer](../03_FORMALIZATION/D0/Representation/GoldenOrderInterferometer.lean) and [the finite check](../04_CERTIFICATES/order_memory_verify.py). The response uses the quadratic Born assumptions. The CKM application of Book 04 §04.4.4 requires its own map.
+See [OrderMemoryReadout](../03_FORMALIZATION/D0/Representation/OrderMemoryReadout.lean#L31-L96), [GoldenOrderInterferometer](../03_FORMALIZATION/D0/Representation/GoldenOrderInterferometer.lean#L19-L63) and [the finite check](../04_CERTIFICATES/order_memory_verify.py). The response uses the quadratic Born assumptions. The [CKM application in Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0444-ckm-as-noncommutative-phason-holonomy) requires its own map.
 ## 03.2 Role and boundary of this book
 
 Books 01 and 02 specify the support and response. Here
@@ -150,12 +150,12 @@ At level $k$ specify a finite set of admitted histories $\Gamma_D(k)$, a weight 
 Z_D(k):=\sum_{\gamma\in\Gamma_D(k)} w(\gamma)\,[q(\gamma)],
 ```
 
-If a level allows arbitrarily many repetitions, bound the duration or supply a convergence theorem before using this sum.
+Here $[q]$ is a basis vector in the class algebra. The same coefficient counts as in §03.1.3 apply with each path weighted by $w$. If a level allows arbitrarily many repetitions, bound the duration or supply a convergence theorem before using the sum.
 
 **When is the weight exponential?** Assume weights depend only on an additive score and decrease with it [^b03-14].
 
-1. Normalize $w(0)=1$ and impose $w(s+t)=w(s)w(t)>0$ for independent concatenation.
-2. On integer scores, induction gives $w(n)=w(1)^n$. On real scores, positivity fixes the rational powers and monotonicity extends them by density.
+1. Normalize $w(0)=1$ and impose $w(s+t)=w(s)w(t)>0$ on the entire score domain. Independent concatenation justifies this step only for scores one can actually combine.
+2. On $\mathbb Z$ use induction and $w(-n)=1/w(n)$ to obtain $w(n)=w(1)^n$. On $\mathbb R$ positivity fixes the rational powers and monotonicity extends them by density.
 3. For a strictly decreasing weight, $w(s)=e^{-cs}$ with $c=-\log w(1)>0$. Rescaling the score rescales $c$.
 4. Set $w(1)=p$ when the unit is the golden branch with $p+p^2=1$. This additional calibration fixes $c=\log\varphi$.
 
@@ -168,12 +168,12 @@ Then $w(\gamma)=\varphi^{-S(\gamma)}$ [^b03-15]. Probabilities need normalizatio
 The proposed physical score counts traversals and visits, including repetitions [^b03-18].
 
 ```math
-S(\gamma):=\sum_{e\in\gamma}\operatorname{Cost}(e)\;-\;\sum_{v\in\gamma}\operatorname{Info}(v).
+S(\gamma):=\sum_{i=1}^{N} C_i-\sum_{i=0}^{N} I_i,\qquad C_i=\operatorname{Cost}(e_i),\quad I_i=\operatorname{Info}(v_i).
 ```
 
 Use one clock for generation, retention, settings, failed attempts and comparison. A binary choice need not leave a readable bit. M1 allows comparison without a compulsory external catalogue [^b03-19] [^b03-20]. If $r$ flags the initial record, $3\mathbf1_{u\ne v}+r(v)-r(u)$ preserves every closed bill. Leaving costs 2 and returning at least 4 [even with two lines](../90_ARCHIVE/d0_strategy_2026_12_21/D0PaidReturn.lean#L95-L120). [Prepaid stock](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1711-L1734) allows bills $(3,1)$ for net purchases $(2,0)$ or $(3,-1)$.
 
-**Count each join once.** Write $k_i=2C_i-I_{i-1}-I_i$. Then $2S=\sum_i k_i-I_0-I_N$. On four paths indexed by two binary outcomes let $\Delta a=a_{00}+a_{11}-a_{01}-a_{10}$. Thus $\Delta S=0$ exactly when $\sum_i\Delta k_i=\Delta I_0+\Delta I_N$. In a [two-step return](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1841-L1861) both bills have difference $-1$ and the join information has difference $-2$. The endpoint differences vanish, so the [joined score](../90_ARCHIVE/d0_strategy_2026_12_21/D0PaidReturn.lean#L429-L441) separates. A common command charge remains invisible to this test.
+**Count each join once.** If the two segments include the same visit to $v$, then $S(\gamma_2\circ\gamma_1)=S(\gamma_1)+S(\gamma_2)+\operatorname{Info}(v)$. The product rule in §03.3.0 therefore needs a boundary convention. With $k_i=2C_i-I_{i-1}-I_i$ we get $2S=\sum_i k_i-I_0-I_N$. For $\Delta a=a_{00}+a_{11}-a_{01}-a_{10}$ this gives $2\Delta S=\sum_i\Delta k_i-\Delta I_0-\Delta I_N$. In the [two-step return](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1841-L1861), the bills each contribute $-1$, the join information $-2$ and the endpoints zero to the mixed difference. Hence $\Delta S=0$, or [equal increments](../90_ARCHIVE/d0_strategy_2026_12_21/D0PaidReturn.lean#L429-L441) $S_{10}-S_{00}=S_{11}-S_{01}$. A common command charge remains invisible to this test.
 
 With equal prior weights a most probable individual history minimizes $S$ [^b03-21] [^b03-22]. A macrostate can win by multiplicity. With signed amplitudes, making a cost readable can destroy interference. In a [76-step test](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1666-L1709) keep all path amplitudes fixed and retain just the parity of $S$. On the specified prepared subspace the active fraction falls from about $0.8701$ to below $0.50037$. This rules out reusing the original response after that change. Actual selection and stationarity in all fields each need a separate argument.
 
@@ -185,7 +185,7 @@ Suppose a family of finite problems has a smooth limit on a specified time inter
 
 The information-economy proposal [^b03-26] splits the score rate in two.
 
-- $V(x)$ charges for position. A proposed dependence on local cycle density needs a rule that computes the rate at each $x$.
+- $V(x)$ charges for position. A proposed dependence on local cycle density needs a rule that computes a differentiable rate in the coordinates used for the variation.
 - $T(v,m)$ credits predictable motion. Exact coasting alone cannot fix the dependence on speed. Assume $T=m|v|^2/2$ for constant $m>0$.
 
 Under these assumptions [^b03-27] the rate is
@@ -194,7 +194,7 @@ Under these assumptions [^b03-27] the rate is
 L_{code}=\operatorname{Cost}_{pos}-\operatorname{Benefit}_{pred}=V-T,
 ```
 
-Changing its sign preserves stationarity and exchanges minima with maxima. For fixed endpoints and a stationary smooth trajectory, write
+Changing its sign preserves stationarity and exchanges minima with maxima. For fixed endpoints and a stationary smooth trajectory $x(t)$ with $v=\dot x$, write
 
 ```math
 \delta\!\int (T-V)\,dt=0,
@@ -208,7 +208,7 @@ Reject a fitted counterterm introduced to cancel a discrepancy [^b03-29]. A resi
 
 ### 03.3.1 A finite test of order dependence
 
-In the [four-state example](../03_FORMALIZATION/D0/Evolution/JYNoncommutativeOrderObstruction.lean) a shift $J$ and an oblique projection $Y$ give
+In the [four-state example](../03_FORMALIZATION/D0/Evolution/JYNoncommutativeOrderObstruction.lean#L59-L96) a shift $J$ and an oblique projection $Y$ give
 
 ```math
 [J,Y]e_1=JYe_1-YJe_1=0-e_3.
@@ -223,25 +223,25 @@ To use the example on a scene of histories $(\Gamma,\approx)$ with canonical rep
 - Shell closure $Y$ merges histories that differ only in the outer zone 13 and chooses representatives under the coarser relation.
 - Localization $J$ marks a defect in zone 9 and chooses representatives under the old relation.
 
-Show that the two orders give different accessible records for the same preparation [^b03-12]. Changing the relation can leave the selected representative unchanged. Even a detected difference can leave the complete work derivative zero.
+Show that the two orders give different accessible records for the same preparation [^b03-12]. Changing the relation can leave the selected representative unchanged. A physical interpretation of [the unit charge](../03_FORMALIZATION/D0/Evolution/JYNoncommutativeOrderObstruction.lean#L165-L204) also requires excluding recovery from another internal record. Even a detected difference can leave the complete work derivative zero.
 
 ### 03.3.2 The closed feedback action component
 
-For a unitary step $U_N$, orthogonal projector $P_N$ and $Q_N=I-P_N$, define $F_N=P_NU_N^\dagger Q_NU_NP_N$. This positive contraction measures leakage. A detector response $D^\dagger D$ agrees with it for $D=Q_NU_NP_N$. With $S_{\rm fb}=-\log\det(I-zF_N)$,
+For a unitary step $U_N$, orthogonal projector $P_N$ and $Q_N=I-P_N$, put $L=Q_NU_NP_N$ and $F_N=L^\dagger L$. Since $\|Lx\|\le\|P_Nx\|$, we have $0\preceq F_N\preceq P_N$. A detector $D=L$ has this response. At fixed $z$ use [§03.0](#030-active-actionvariation-layer) with $S_{\rm fb}=-\log\det(I-zF_N)$,
 
 ```math
 \Pi_{fb}=z(I-zF_N)^{-1},\qquad dS_{fb}=\operatorname{Tr}(\Pi_{fb}\,dF_N).
 ```
 
-If $|z|\rho(F_N)<1$, expand $S_{\rm fb}=\sum_{m\ge1}z^m\operatorname{Tr}(F_N^m)/m$. Away from this disk the inverse still exists wherever the determinant is nonzero. To recover a history sum, derive the cyclic trace weights and multiplicities. For pressure specify the ensemble and volume variable.
+On the branch with $S_{\rm fb}(0)=0$ and $|z|\rho(F_N)<1$, expand each eigenvalue logarithm to get $S_{\rm fb}=\sum_{m\ge1}z^m\operatorname{Tr}(F_N^m)/m$. The inverse still exists wherever the determinant is nonzero. To recover a history sum, derive the cyclic trace weights and multiplicities. For pressure specify the ensemble and volume variable.
 
-Book 06 §06.8.S (`D0-STATIC-TO-DYNAMICS-OWNER-001`) separates a delay index from elapsed time. For a unitary tick $U$ on a complete record, write $L=Q_N U P_N$. Then $LL^\dagger=Q_N-(Q_N U Q_N)(Q_N U Q_N)^\dagger$. [Lean proof](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L679-L691). The nonzero eigenvalues of $LL^\dagger$ and $F_N=L^\dagger L$ coincide. Thus the delayed transfer fixes the feedback determinant even when the final delivery is not unique. The heat term still needs its own calculation.
+[Book 06 §06.8.S](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#068s-static-to-dynamics-closure) separates a delay index from elapsed time (`D0-STATIC-TO-DYNAMICS-OWNER-001`). For a complete unitary tick, inserting $P_N+Q_N=I$ into $Q_NU_NU_N^\dagger Q_N$ gives $LL^\dagger=Q_N-(Q_NU_NQ_N)(Q_NU_NQ_N)^\dagger$. See [the real matrix identity](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L679-L691). The nonzero eigenvalues of $LL^\dagger$ and $L^\dagger L$ are the same squared singular values with multiplicity. At fixed split the delayed block fixes the determinant even if the complete delivery is ambiguous. The heat term still needs its own calculation.
 
-**Constrained Hamiltonian comparison.** `D0-NONRECIPROCAL-ACTIVE-DYNAMICS-FORMALISM-BRIDGE-001` checks dimensions $3+3-3=3$, a mirror involution and $J_{\rm symp}^2=-I$. The auxiliary triple differs from the 30-dimensional archive. An embedding of the actual flow would also have to preserve the constraint.
+**Constrained Hamiltonian comparison.** [`D0-NONRECIPROCAL-ACTIVE-DYNAMICS-FORMALISM-BRIDGE-001`](../03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean#L51-L109) checks dimensions $3+3-3=3$, a mirror involution and $J_{\rm symp}^2=-I$. The auxiliary triple differs from the 30-dimensional archive. An embedding of the actual flow would also have to preserve the constraint.
 
 ## 03.4 From a scene to a finite test
 
-For the chosen scene use the following order of construction.
+Start with the scene and specify the test functional $S_{\rm test}$. Use [Book 02 §02.7](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#027-action-gate-and-scene-calculus) to distinguish the scene constraint from the feedback determinant. The arrows give an order of construction.
 
 ```math
 K(9,11,13)
@@ -255,16 +255,16 @@ S_{\rm test},\,J_{\rm scene}
 \text{quadratic readout}.
 ```
 
-The operators specify which record persists, decays or reaches a terminal channel. A selector also requires a comparison rule and a proof that the chosen configuration meets it.
+The spectral operator $\mathcal G_{\rm spec}$ needs a domain and a rule relating its levels to the readout. Which record persists, decays or reaches a terminal channel depends on the dynamics. A selector also requires a comparison rule and a proof that the chosen configuration meets it.
 
 Graph degrees, projectors, spectra, Hessians and finite differences are available. A target table belongs to the comparison after the choice.
 
 ## 03.5 Internal action gauge
 
-With $\Omega_8$ denoting the alphabet size and $V_i$ the zone sizes, take the proposed depth
+Let $V_i$ be the zone of size $i$ and $|\Omega_8|=8$ the alphabet size. Take the [depth proposal](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#077-a-depth-proposal-and-its-newton-comparison) at $\delta_0=(\sqrt5-2)/2$,
 
 ```math
-D_L=\Omega_8\varphi^{V_9V_{11}}\left(1+\frac{\delta_0}{V_{13}}\right).
+D_L=|\Omega_8|\varphi^{|V_9||V_{11}|}\left(1+\frac{\delta_0}{|V_{13}|}\right)=8\varphi^{99}(1+\delta_0/13).
 ```
 
 The normalized internal cell density is
@@ -289,7 +289,7 @@ The three squares vanish together precisely at
 \rho_*=D_L^{-2}.
 ```
 
-This proves a unique global minimum for the stated functional. The prescribed depth is an input. Both variables are dimensionless.
+For real, dimensionless variables the first two squares already fix the unique global minimum. The third vanishes there as well. This consistency check takes the depth as input.
 
 ## 03.6 Single full-cycle action section
 
@@ -301,7 +301,7 @@ S_\Lambda(\tau,\Lambda)=
 \left(38\tau/(h/(m_ec^2))-1\right)^2.
 ```
 
-For $\tau>0$, variation in $\Lambda$ makes the first square zero. Variation in $\tau$ then sets the second residual to zero. Thus
+Write $A=\Lambda\tau/h-1$, $B=38m_ec^2\tau/h-1$. The two stationarity equations are $\tau A=0$ and $\Lambda A+38m_ec^2 B=0$. For $\tau>0$ and $m_e>0$ they force both squares to vanish, giving the unique minimum
 
 ```math
 \tau_0=\frac{h}{38m_ec^2},
@@ -311,15 +311,15 @@ For $\tau>0$, variation in $\Lambda$ makes the first square zero. Variation in $
 \Lambda_{act}=\frac{h}{\tau_0}=38m_ec^2.
 ```
 
-The dimensional input is $m_ec^2$ with the unit conventions for $h,c$. Keep this calibration fixed in every sector. Section 03.18 examines the count 38.
+The dimensional input is $m_ec^2$ with the unit conventions for $h,c$. Keep this calibration fixed in every sector. The count refers to charged visits, including the initial one. [§03.20](#0320-what-the-adjacent-counts-test) checks which endpoints coincide.
 
-For a dimensionless squared energy level $\lambda_a$, write $M_a$ in energy units ($m_ac^2$).
+For a nonnegative dimensionless squared energy level $\lambda_a$, write $M_a$ in energy units ($m_ac^2$).
 
 ```math
 M_a^2=(\Lambda_{act}^{SI})^2\lambda_a.
 ```
 
-With $h,c$ fixed, the exponents of the energy scale are
+With $h,c$ and [all dimensionless factors](#0316-how-a-change-of-scale-propagates) fixed, including the depth and the response fractions, the exponents of the energy scale are
 
 ```text
 mass, Q_beta, rate        : Lambda_act^(+1)
@@ -330,7 +330,7 @@ Born/entropy probabilities: Lambda_act^(0)
 
 ## 03.6a Gap labels do not create action sections
 
-K-theory labels gaps of a specified operator on the tiling hull. A gap label has no energy unit.
+In [Book 02 §02.K](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02k-k-theory--gap-labeling-proof-spine) the normalized trace on a spectral projection labels a gap of a specified operator on the hull. This number has no energy unit. Multiplying the operator by any positive scale moves the gap edges by that factor and preserves the projection below the corresponding gap.
 
 To compare sectors use
 
@@ -350,14 +350,14 @@ gap label -> new action scale.
 
 ## 03.7 Boundary curvature and interaction-information cell
 
-To model a coupled boundary and information cell, define
+Take $\Delta_\lambda$ as a fixed dimensionless parameter ($\sqrt{10}/20$ in [§03.19.2](#03192-solving-the-coupled-boundary-problem)). A vertex in $V_9$ has $11+13$ neighbours. Use this degree and the following dimensionless variables for the coupled boundary model,
 
 ```math
 r=\frac{c_\partial^2}{\delta_0^6},
 \qquad
 r_0=\frac{13}{8}\frac{1+\delta_0^3/38}{1+\delta_0/9},
 \qquad
-d_9=\deg(V_9)=24.
+d_9=\deg(v)=24\quad(v\in V_9).
 ```
 
 The finite boundary action is
@@ -368,7 +368,7 @@ S_\partial(r,I)=
 \left(I-\Delta_\lambda^2\delta_0^3\right)^2.
 ```
 
-The $r$ derivative kills the first residual. The $I$ derivative then kills the second. This gives the unique minimum
+Vary $r$ and $I$ independently. The $r$ derivative kills the first residual. The $I$ derivative then kills the second. This gives the unique minimum in $(r,I)$,
 
 ```math
 I_*=\Delta_\lambda^2\delta_0^3,
@@ -384,19 +384,19 @@ The interaction-information cell used later is
 I_B=\frac{\Delta_\lambda^2\delta_0^3}{24}.
 ```
 
-The coupling is built into the first square. Book 04 can test its use in a hadron formula only after identifying the same cell and normalization.
+The first square imposes the coupling. Recovering $c_\partial$ from its square still leaves a sign choice. [Book 08 §08.9](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#089-a-proposed-scalar-amplitude) uses $I_B$ in an amplitude. The [neutron rate in Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0413-baryon-support-and-nucleon-readout) uses the separately specified $q_{\rm mass}$.
 
 ## 03.8 Finite equations of motion
 
-For differentiable variables on a finite complex, impose stationarity on the independent admissible directions $v$ with the prescribed boundary conditions.
+For differentiable variables on a finite complex, let $\mathcal X_N$ be the smooth configuration space with its constraints and prescribed boundary data. Impose stationarity on its independent admissible directions.
 
 ```math
 D\mathcal S_{\rm stack}(x)[v]=0\qquad (v\in T_x\mathcal X_N).
 ```
 
-With free coordinates this gives one equation per coordinate. A discrete choice needs a finite comparison. Eliminate an internal variable only with its own equation or a justified constraint. A projected equation can miss an independent component.
+With free coordinates this gives one equation per coordinate. A discrete choice needs a finite comparison. Eliminate an internal variable only with its own equation or a justified constraint. For example, at the origin $S(x,y)=x^2+y$ is stationary on $y=0$ but has derivative one in the omitted direction.
 
-For an operator $Q\ne0$ and a resolution of the identity by effects $\Pi_a$ on its input space, the trace rule gives
+**Readout after variation.** Let $Q\ne0$ denote a response operator here, distinct from the archive projector. For positive effects $\Pi_a$ summing to the identity on its input space, the trace rule gives
 
 ```math
 \text{finite operator}\ Q
@@ -406,11 +406,11 @@ Q^\dagger Q
 P(a)=\frac{\operatorname{Tr}(\Pi_a Q^\dagger Q)}{\operatorname{Tr}(Q^\dagger Q)}.
 ```
 
-Positivity and $\sum_a\Pi_a=I$ give normalized probabilities. Book 02 specifies the assumptions on the response. The rule reads out a state once the dynamics has supplied it.
+[Book 02 §02.6](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#026-condensed-admissibility-and-finite-response) proves positivity and normalization by cyclicity. This reads out the normalized effect $Q^\dagger Q/\operatorname{Tr}(Q^\dagger Q)$ on the input. For the outgoing state from one prepared column use [§03.10](#0310-vertex-registry-and-finite-scattering-discipline).
 
 ## 03.9 Runtime, forgetting and witness transport
 
-An active record can be reused if the retained state still answers the required future tests. For two candidate histories compare the answers after the same admissible continuation.
+A retained record is sufficient only if it still answers every required future test. Compare two histories with the same retained state. Check that they admit the same required continuations and give the same answers along them, using the same resources.
 
 In the model the stages are
 
@@ -418,7 +418,7 @@ In the model the stages are
 \text{tick}\rightarrow\text{witness transport}\rightarrow\text{active/archive split}\rightarrow\text{quadratic readout}.
 ```
 
-If two retained states coincide but their required answers differ, forgetting has discarded necessary information. Book 02 supplies finite-window entropy and transport results. Entropy alone does not identify which history survived.
+A differing answer witnesses lost information. Even two orthogonal pure states have equal entropy, so entropy alone cannot certify sufficiency. See [the dephasing example](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0210-runtime-entropy-and-finite-s-matrix) and [the coupling problem](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0624-forgetting-as-entropy-selected-coupling).
 
 ## 03.10 Vertex registry and finite scattering discipline
 
@@ -430,13 +430,13 @@ For fixed input and output channels consider a finite scattering operator with t
 P(i\to f)=|\langle f|\mathcal S_{finite}|i\rangle|^2
 ```
 
-for normalized inputs, an isometry and a complete orthonormal output basis. With loss, include all omitted outcomes or label the conditional distribution. Book 04 handles the kinematic comparison.
+for normalized inputs, an isometry and a complete orthonormal output basis. With loss, include the omitted outcomes or use [the conditional distribution](#0317-scattering-and-decay-comparisons) on a detected subset of positive weight. [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0417-photon-scattering-and-finite-resolution-comparisons) adds the kinematic comparison.
 <a name="why-the-registry-is-finite-and-why-amplitudes-not-probabilities-populate-it"></a>
 ### Assumptions for a finite transition registry
 
 Distinguish the finite test alphabet, the set of histories, the rule for composing transitions and the final response [^b03-34]. Each needs a separate argument.
 
-**(a) Finiteness.** Let tests have codes over a finite alphabet $C$, length at most $L=\lfloor\kappa_k\rfloor$ with $\kappa_k=\varphi^k$, and finite answer sets $A_T$. For states identified by their answer profiles,
+**(a) Finiteness.** Give each test a distinct code over a finite alphabet $C$, of length at most $L=\lfloor\kappa_k\rfloor$ with $\kappa_k=\varphi^k$. Give test $T$ a finite answer set $A_T$, including any recorded failure. If a state is identified by one answer per test, then
 
 ```math
 |\mathcal T_k|\le\sum_{j=0}^L |C|^j,\qquad |V_k|\le\prod_{T\in\mathcal T_k}|A_T|<\infty.
@@ -447,11 +447,11 @@ This bounds the index set for the table [^b03-35]. Even one test with unbounded 
 **(b) Arity.** A refinement is nontrivial when some class gains at least two children.
 - One child preserves that class without distinguishing anything new.
 - Three or more children can have an internal rule, for example equal weights $1/m$. M1 alone does not exclude them.
-- Two is the least nontrivial arity. With child weights $p,p^2$ as in Book 01 §01.6, normalization gives $p=\varphi^{-1}$.
+- Two is the least nontrivial arity. With child weights $p,p^2$ as in [Book 01 §01.6](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#016-minimal-positive-response-closure-and-the-equation-pp21), normalization gives $p=\varphi^{-1}$.
 
 We use the binary model and this weight convention [^b03-36]. Factoring a general transition through these vertices requires a construction.
 
-**(c) Composition.** When a later comparison needs order, keep the relevant class of each path. Several paths may share a class. For oriented transitions one can store signed or phased coefficients in the class algebra, with the following positive-weight case.
+**(c) Composition.** When a later comparison needs order, keep the relevant class of each path. Several paths may share a class. For signed or complex amplitudes specify the phases too. For positive weights with additive exponents $a_i$ and the join convention of [§03.3.0a](#0330a-work-and-information-along-a-history), use
 
 ```math
 D_k(u\to v):=\sum_{\gamma\in\mathrm{Path}_k(u\to v)} W(\gamma)\,[\mathrm{Hol}(\gamma)],\qquad W(\gamma)=\prod_i\varphi^{-a_i}.
@@ -486,23 +486,23 @@ The electroweak example combines three ingredients.
 \text{common scale},\quad \text{radial depth},\quad \text{weak transition rule}.
 ```
 
-Use the same scale for both W and Z. Treat their measured masses as comparisons. Book 04 handles generation, mixing and coupling normalization.
+Use the same scale for both $W$ and $Z$. Treat their measured masses as comparisons. [Book 04 §04.7](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#047-electroweak-radial-depth-as-a-concrete-finite-variational-selector) separates the depth rule from the input ratio $T_W/T_Z$.
 
-The photon model uses phase transport without a rest-return term. To use it as a benchmark, check the signal speed in the same time and length units.
+The photon model uses phase transport without a rest-return term. Check propagation in the same time and length units. Setting $\ell_0=c\tau_0$ alone gives no dispersion law.
 
 ## 03.12 Proton, neutron and beta/archive blocks as action mechanisms
 
-Book 04 tests two further proposals for transitions.
+[Book 04 §04.13](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0413-baryon-support-and-nucleon-readout) tests two proposals for transitions.
 
-The first assigns a loss to a terminal readout,
+First specify how support produces the core level. Then apply the proposed loss in the terminal readout,
 
 ```math
 \text{terminal destructive readout}:
 \quad
-\lambda_{support}\rightarrow\lambda_{active}-\Delta_{readout},
+\lambda_{B2}=3960\ \longrightarrow\ \lambda_{N\text{-core}}\ \longrightarrow\ \lambda_p^{D0}=\lambda_{N\text{-core}}-306.
 ```
 
-and the second models the rate of a weak transition,
+The second uses the neutron shift and the positive beta window as inputs for a weak transition,
 
 ```math
 \text{beta/archive unlock}:
@@ -510,19 +510,19 @@ and the second models the rate of a weak transition,
 \text{finite active support}\rightarrow\text{weak unlock}\rightarrow\text{archive leakage/rate}.
 ```
 
-Both require a transition map and a calibrated final detector. The arrows alone predict no mass or lifetime.
+The [lifetime calculation](../04_CERTIFICATES/vp_neutron_lifetime_rate_closure.py#L10-L43) specifies the exponents and uses $\tau_0$ to convert the rate. Both models need a physical transition map and a calibrated final detector.
 
 ## 03.13 Gravity and cosmology cross-reference
 
-Book 07 needs a source on every independent field. A length scale and a scalar action value leave even the direction of the source undetermined.
+[Book 07 §07.53](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) tests the source on independent fields. A length scale and a scalar action value leave even the direction of the source undetermined.
 
-Book 08 uses a different sequence for the proposed dark-energy term $S_{\rm DE}$.
+[Book 08 §08.12](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0812-from-two-eigenvalues-to-a-bao-hypothesis) uses a different sequence for the proposed dark-energy term $S_{\rm DE}$.
 
 ```math
 \text{coefficient}\to\text{spectrum}\to\text{finite window}\to\text{observable}.
 ```
 
-An archive pressure or BAO comparison must supply that final map.
+The [BAO test](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0848-desi-baryon-acoustic-oscillations) compares distances after fitting a scale. It needs a map from the finite window to an expansion history.
 
 ## 03.14 Tests before using a prediction
 
@@ -533,20 +533,20 @@ An archive pressure or BAO comparison must supply that final map.
 
 ## 03.15 Claims covered or handed off
 
-[Claims](../02_REGISTRY/claims.csv) give current status. The old precision tag `D0-RESOLUTION-EXACT`
-and the [historical labels](../02_REGISTRY/aliases.csv) have no independent release status.
+Check [claims](../02_REGISTRY/claims.csv) for current status. The [metrology row](../02_REGISTRY/claims.csv#L216) has a registered calibration check. The old precision tag `D0-RESOLUTION-EXACT`
+and the other eight [historical labels](../02_REGISTRY/aliases.csv) have no independent release status.
 
 | Label | Question to check |
 |---|---|
 | `D0-SCENE-002` | Does another admissible scene have the same score and required invariants? |
 | `D0-MATH-001` | Can the finite test distinguish a change below the proposed $I_{12}$ cutoff? |
 | `D0-ACTION-001` | Are the scene, gate and boundary cell consistent in one functional? |
-| `D0-METRO-002` | Do the nine scale powers and the 38-step calibration agree (§§03.16–20)? |
-| `D0-BOUND-001` | Does the coupled boundary residual solve both equations? |
-| `D0-QM-001` | Is the readout positive and normalized on its domain? |
-| `D0-VERTEX-001` | Which input and output states does the transition operator link? |
-| `D0-GAUGE-001` | Does the photon channel pass its whitening test before including interference? |
-| `D0-EW-001` | What fixes the asymmetric kernels used to read the weak angle? |
+| `D0-METRO-002` | Do the [nine scale powers](#0316-how-a-change-of-scale-propagates) agree with the [38-visit calibration](#03191-from-the-electron-slot-to-si-units)? |
+| `D0-BOUND-001` | Does the [coupled boundary residual](#03192-solving-the-coupled-boundary-problem) solve both equations? |
+| `D0-QM-001` | Is the [readout](#038-finite-equations-of-motion) positive and normalized on its domain? |
+| `D0-VERTEX-001` | Which [input and output states](#0310-vertex-registry-and-finite-scattering-discipline) does the transition operator link? |
+| `D0-GAUGE-001` | Does the [edge normalization](#0312-spectral-action-reading-of-mass-and-α-the-zeta-residue-route-the-1542) (historical “whitening”) enter the [photon benchmark](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0417-photon-scattering-and-finite-resolution-comparisons) with its stated threshold and omitted interference terms? |
+| `D0-EW-001` | What fixes the [ratio](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#047-electroweak-radial-depth-as-a-concrete-finite-variational-selector) used to read the weak angle? |
 
 ## 03.16 How a change of scale propagates
 
@@ -577,7 +577,7 @@ verification algebra
   -> predictions in declared units
 ```
 
-Rescale $\Lambda_{\rm act}$ by $s>0$ with $h,c$ and all dimensionless inputs fixed. The last column gives the power of $s$.
+Rescale $\Lambda_{\rm act}$ by $s>0$ with $h,c$ and all dimensionless inputs fixed. In particular $\mu_a=\sqrt{\lambda_a}$, $\Gamma\tau_0$ and $D_L$ stay fixed. The last column gives the power of $s$.
 
 | object | formula | scale power |
 |---|---|---:|
@@ -591,7 +591,7 @@ Rescale $\Lambda_{\rm act}$ by $s>0$ with $h,c$ and all dimensionless inputs fix
 | cross-section area | $\sigma=\ell_0^2 f$ for dimensionless $f$ | -2 |
 | trace probabilities and entropy weights | finite ratios | 0 |
 
-The column has rank one. This gives a useful test of any proposed prediction. For example, rescaling the energy by two halves the tick and divides the proposed $G$ by four.
+The column has rank one. Doubling the energy halves the tick and divides the proposed $G$ by four. The Newton row, of dimension $[M]^{-1}[L]^3[T]^{-2}$, uses $\hbar=h/(2\pi)$ and the [depth proposal](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#077-a-depth-proposal-and-its-newton-comparison). The reference measurement of $G$ plays no part in the rescaling test.
 
 Here are three dimensionless combinations that must stay fixed.
 
@@ -603,7 +603,7 @@ Here are three dimensionless combinations that must stay fixed.
 \frac{G\hbar\Lambda_{\rm act}^2}{c^5h^2}.
 ```
 
-The last follows by substituting the two length formulas.
+The last combination equals $D_L^{-2}$ by substituting the two length formulas.
 
 ```math
 \frac{G\hbar}{c^3}
@@ -645,7 +645,7 @@ M_1=E,\qquad M_2=F=E(F/E).
 ```
 
 The two rows have identical dimensions. Varying $E$ and $F$ independently
-gives two directions of change. Varying both together shows only one.
+gives two directions of change. Varying both together shows only one. The [calibration check](../04_CERTIFICATES/vp_calibration_dag_and_lambda_section_rigidity_20260522.py#L81-L96) illustrates this with a second scale affecting only the beta row.
 
 To establish a one-scale prediction, justify every dimensionless ratio
 entering the output, including $F/E$ if present. A fixed ratio can
@@ -654,7 +654,7 @@ which one was used. Dimensional analysis cannot decide between them.
 
 ## 03.17 Scattering and decay comparisons
 
-Some experiments select a subset of final channels. With a specified nonempty selection $C$ and positive total response, restrict $b$ to $C$.
+For an input column $a$ let $C$ be the accepted final channels with $\sum_{c\in C}|S_{ca}|^2>0$. Restrict $b$ to $C$.
 
 The conditional probability is
 
@@ -662,7 +662,7 @@ The conditional probability is
 P(b\mid a,C)=\frac{|S_{ba}|^2}{\sum_{c\in C}|S_{ca}|^2}.
 ```
 
-Rescaling the entire column by the same nonzero number leaves this ratio unchanged. A rate also needs the absolute flux and exposure.
+Rescaling the column by any nonzero factor leaves this ratio unchanged. Even $C=\{b\}$ gives probability one whenever $S_{ba}\ne0$, irrespective of how seldom the channel fires. An event count also needs the absolute flux, exposure and efficiency.
 
 ```text
 prepared input -> transition operator -> quadratic weights -> cuts and detector comparison
@@ -674,21 +674,21 @@ Specify the cuts and channel names before the comparison. A measured collider no
 
 The coefficient 38 follows from the graph counts together with a particular traversal rule.
 
-In the complete tripartite scene the adjacency matrix has
+For the complete tripartite scene use [the adjacency rank](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#carrier-invariants-and-honest-spectrum),
 
 ```math
 |V|=9+11+13=33,
-\qquad Rank=3,
-\qquad nullity=|V|-Rank=30.
+\qquad \operatorname{rank}A=3,
+\qquad \operatorname{nullity}A=|V|-\operatorname{rank}A=30.
 ```
 
 Use the nullity per active mode as the length of one traversal.
 
 ```math
-\gamma=\frac{\operatorname{nullity}}{\operatorname{rank}}=10.
+\gamma=\frac{\operatorname{nullity}A}{\operatorname{rank}A}=10.
 ```
 
-Count the forward and return lists with the turning point shared.
+Count the forward and return lists with the turning point shared. This counts visits. A list of 19 visits contains 18 transitions between consecutive entries.
 
 ```math
 N_{unlock}=2\gamma-1=19.
@@ -706,7 +706,7 @@ Finally, assign one slot the electron rest energy.
 \Lambda_{act}=N_{act}m_ec^2=38m_ec^2.
 ```
 
-The rank and nullity determine the quotient 10. They leave the traversal, the treatment of the turning point and the calibration open. Any physical use of 38 must justify these choices.
+The rank and nullity determine the quotient 10. They leave the traversal, the treatment of the turning point and the calibration open. Even with these choices, using 19 as the exponent of a [beta rate](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0413-baryon-support-and-nucleon-readout) needs a separate law.
 
 ## 03.19 Checking the calibration and the boundary equations
 
@@ -714,7 +714,7 @@ Each check has a numeric part and a separate question about the model that suppl
 
 ### 03.19.1 From the electron slot to SI units
 
-Reproduce the example in `D0-METRO-002` using $m_ec^2=0.5109989506917533\,{\rm MeV}$ as the fixed input. The extra digits allow a replay of the arithmetic.
+Reproduce `D0-METRO-002` with the frozen input $m_ec^2=0.5109989506917533\,{\rm MeV}$. The extra digits serve the arithmetic replay. The [mass used in Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#077-a-depth-proposal-and-its-newton-comparison) converts to $0.5109989506917531\,{\rm MeV}$ to the displayed precision.
 
 The conversion uses
 
@@ -744,13 +744,13 @@ With the [SI defining constants](https://www.bipm.org/en/measurement-units/si-de
 \Lambda_{act}={h\over\tau_0}=38m_ec^2.
 ```
 
-[The calibration check](../04_CERTIFICATES/vp_calibration_dag_and_lambda_section_rigidity_20260522.py) recomputes the following values up to rounding.
+Run `python3 -B 04_CERTIFICATES/vp_calibration_dag_and_lambda_section_rigidity_20260522.py` from the repository root. The [calculation](../04_CERTIFICATES/vp_calibration_dag_and_lambda_section_rigidity_20260522.py#L63-L96) gives the following values rounded to 15 significant digits.
 
 ```text
-τ0 = 2.1298157324596072e-22 s,
-ℓ0 = 6.3850269352113602e-14 m,
+τ0 ≈ 2.12981573245961e-22 s,
+ℓ0 ≈ 6.38502693521136e-14 m,
 ℓ0/τ0 = 299792458 m/s,
-Λ_act = 19.417960126286623 MeV.
+Λ_act ≈ 19.4179601262866 MeV.
 ```
 
 Holding the electron energy fixed tests the absolute conversion. Varying it tests the powers in §03.16. Neither test estimates the uncertainty of a physical prediction.
@@ -792,7 +792,7 @@ I_B=I_*/24=\delta_0^3/960,
 q_{\rm mass}=(1+\delta_0^3)^{-1}.
 ```
 
-The formula for $q_{\rm mass}$ is a separate definition. The equation for $I$ gives $I_B$ after division by the degree.
+The $I$ equation gives $I_B$ after division by the degree. The [neutron calculation](../04_CERTIFICATES/vp_neutron_lifetime_rate_closure.py#L20-L35) uses $q_{\rm mass}$ as a separate input. It would have to be derived independently to predict the rate.
 
 If another action term depends on $r$ or $I$, add its gradient before eliminating either variable.
 
