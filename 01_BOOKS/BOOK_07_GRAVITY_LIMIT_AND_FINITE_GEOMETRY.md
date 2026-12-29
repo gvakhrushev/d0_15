@@ -1196,7 +1196,7 @@ For the metric model see [`D0-ARCHIVE-ROLE-PHASE-PRODUCT-CARRIER-001`](../03_FOR
 
 ## 07.30 Variation of one seam and of the total action
 
-Fix the lift $B$ and the finer Laplacian. Vary the coarse Laplacian by $\varepsilon D$. For the Frobenius
+Work with the real, unscaled cycle Laplacians of §07.29. Fix the lift $B$ and the finer Laplacian. Vary the coarse Laplacian by $\varepsilon D$. For the Frobenius
 pairing $\langle X,Y\rangle=\operatorname{Tr}(X^\top Y)$ the seam changes from $C$ to $C-\varepsilon BD$. Thus
 
 $$
@@ -1209,36 +1209,38 @@ G&=-2B^\top C.
 \end{aligned}
 $$
 
-The linear term is $\varepsilon\langle G,D\rangle$. This expansion is proved in
-[ArchiveVariation](../03_FORMALIZATION/D0/Geometry/ArchiveVariation.lean). The zero row
-sums of both Laplacians and $B\mathbf1=\mathbf1$ imply $C\mathbf1=0$ and $G\mathbf1=0$.
+The linear term is $\varepsilon\langle G,D\rangle$. The [quadratic expansion](../03_FORMALIZATION/D0/Geometry/ArchiveVariation.lean#L54-L86) uses only the fixed lift and the specified line.
+For the canonical seam the [row sums](../03_FORMALIZATION/D0/Geometry/ArchiveBianchiIdentity.lean#L7-L57) of both Laplacians vanish.
+Since $B\mathbf1=\mathbf1$, this gives $C\mathbf1=0$ and $G\mathbf1=0$. It says nothing yet about $G^\top\mathbf1$.
 
-The distinction between a single step and the whole action matters. In a sum $\sum_n\|C_n\|^2$
-with $C_n=L_{n+1}B_n-B_nL_n$, an interior $L_n$ occurs twice. With all lifts fixed its gradient is
+In the [finite action](../03_FORMALIZATION/D0/Geometry/ArchiveActionFunctional.lean#L8-L25) $\sum_{j=0}^{m-1}\|C_j\|_{\rm HS}^2$ with $C_j=L_{j+1}B_j-B_jL_j$, an interior $L_n$ occurs twice.
+For $0<n<m$ its variation adds $\varepsilon DB_{n-1}$ to $C_{n-1}$ and subtracts $\varepsilon B_nD$ from $C_n$. Expanding both squares gives the unrestricted gradient
 
 $$
 2C_{n-1}B_{n-1}^\top-2B_n^\top C_n.
 $$
 
-At the endpoints keep only the relevant term and respect the boundary conditions. If a lift also varies, differentiate both
-occurrences of the lift. For an unknown internal variable there must
-either be an equation or an explicit restriction on its variation.
+The second derivative along this line is $2(\|DB_{n-1}\|_{\rm HS}^2+\|B_nD\|_{\rm HS}^2)$. At a free endpoint use only the incident term. At a fixed endpoint there is no test.
+A varying lift contributes $L_{j+1}\delta B_j-\delta B_j L_j$ to $\delta C_j$. For each internal variable specify its equation
+or the restriction on its variation.
 
-For `D0-ARCHIVE-FIELD-EQ-001` the [single-step derivative](../03_FORMALIZATION/D0/Geometry/ArchiveVariationDomains.lean#L39-L59) pairs $G=-2B_n^\top C_n$ with $D$. On
-the full test space of §07.31, stationarity
-means $HSH=0$. A symmetric conserved source
-$T$ solves the variational equation exactly when $T=HSH$. This allows $T\ne G$.
+**What the formal equation tests.** For `D0-ARCHIVE-FIELD-EQ-001` the [single-step derivative](../03_FORMALIZATION/D0/Geometry/ArchiveVariationDomains.lean#L39-L59) pairs $G=-2B_n^\top C_n$ with $D$. For $N$ coarse vertices set $H=I-\mathbf1\mathbf1^\top/N$ and $S=(G+G^\top)/2$.
+The [two sourced equations](../03_FORMALIZATION/D0/Geometry/ArchiveFieldEquation.lean#L25-L47) ask respectively for $G=T$ and for equality of the pairings with every symmetric $D$ with zero row sums.
+On this full space [the projection criterion](../03_FORMALIZATION/D0/Geometry/ArchiveVariationDomains.lean#L88-L106) gives stationarity exactly when $HSH=0$.
+A symmetric conserved $T$ solves the variational equation exactly when $T=HSH$. The example in [§07.31](#0731-which-stress-is-visible-to-a-variation) explains how $T\ne G$ is possible. Applying the argument to an interior level requires projecting the **sum** of the two gradient terms.
 
 ### What would make the source physical?
 
-The proposed scalar law for a curvature defect $K$ and closure density $\varrho$ is $K=a\varrho$. A
-possible argument assumes that the observable depends only on the density, adds on separated systems and is
-continuous as a function of density. Additivity for nonnegative real arguments then gives linearity, first for
-rationals and then by continuity. This still leaves the
+Suppose a [curvature contrast](#what-a-neighbour-count-can-test) depends only on the [closure density](#closure-frequency-as-a-candidate-matter-observable), so that $K=f(\varrho)$. Does additivity on separated systems give $K=a\varrho$? Pool two volumes $V_1,V_2>0$ with unchanged lists and periods and no new cycles. The pooled rate per volume is
+$(V_1\varrho_1+V_2\varrho_2)/(V_1+V_2)$. Even two identical copies retain the original density.
+
+At **fixed** volume, superposing disjoint cycle lists adds their rates if the periods stay fixed and no cross terms enter. Additivity of the contrast under this operation is a separate assumption.
+If it gives $f(x+y)=f(x)+f(y)$ for all nonnegative real densities in fixed units, then $f(0)=0$ and $q f(p/q)=p f(1)$ for integers $p\ge0$, $q>0$.
+Continuity extends the identity from rational arguments to all nonnegative reals. For a restricted set of realizable densities one must justify the extension. Even the full argument leaves the
 factor $a$ and the identification of the observables.
 
 The seam is a matrix on a specified refinement. The density
-in §07.12 counts weighted cycles per volume. An equality
+in [§07.12](#0712-from-cycle-frequency-to-a-possible-matter-observable) counts weighted cycles per volume. An equality
 between a matrix variation and a physical stress cannot follow
 by replacing both with a scalar called curvature.
 
@@ -1250,15 +1252,15 @@ internal. Check separately how the common clock and volume enter both expression
 A source obtained by projecting $G$ will pass the pairing test by construction. It is a good check of the
 projection code. It supplies no evidence that the projected tensor is the one carried by the matter state.
 
-The scalar Poisson problem in §07.32 illustrates what information
+The scalar Poisson problem in [§07.32](#0732-the-missing-mode-in-the-poisson-equation) illustrates what information
 a restricted test family leaves undetermined. A physical
 reduction to that problem would have to specify the scalar variable,
 source, boundary and linearization of the complete action.
 
 ### What the proposed clock identity assumes
 
-One interpretation of the cycle weight in §07.12 identifies the inverse
-period with a rest frequency. To compare clocks, take a unit
+Suppose a period $\tau$ in the rest frame measures one complete cycle, as in §07.12. Its ordinary rest frequency is $1/\tau$,
+its angular frequency $\omega_0=2\pi/\tau$ in radians per unit time. Use $c=\hbar=1$. Take a unit
 tick in a chosen frame. Suppose the external displacement $\Delta x$ and an
 internal displacement $\Delta s$ satisfy the quadratic budget
 
@@ -1276,8 +1278,8 @@ $$
 
 At $v=1$ the increment vanishes and this formula gives
 no finite $\gamma$. For a series of unit ticks add the
-increments $\sqrt{1-v_j^2}$. Substitution of an average velocity
-into the square root generally gives a different answer.
+increments $\sqrt{1-v_j^2}$. For instance, two velocities $3/5$ and $-3/5$ on a line give $8/5$ in total,
+while two ticks at their mean velocity give $2$. More generally the vectors $(\mathbf v_j,\sqrt{1-\|\mathbf v_j\|^2})$ have unit length. Their mean has length strictly below one if two velocities differ. Its last component is therefore smaller than the value computed at the mean velocity.
 
 The formula uses orthogonality, the quadratic budget and the reading of the internal
 displacement as time. Keeping the same two labels while imposing an additive budget
@@ -1285,7 +1287,7 @@ $\|\Delta x\|+\|\Delta s\|=1$ instead gives $1-v$. For instance at $v=3/5$ the t
 $4/5$ and $2/5$. Distinguishing the two clocks
 requires more than the existence of separate labels.
 
-Take a positive rest scale $\omega_0$, with frequency and action units fixed. The assignments
+With $\|\mathbf v\|=v$, the assignments
 
 $$
 E=\gamma\omega_0,\qquad \mathbf p=\gamma\omega_0\mathbf v
@@ -1304,8 +1306,8 @@ also require a transformation law for the clock, periods, counting
 of cycles and volume element appearing in the density.
 
 For refinement one must specify how a coarse tick is represented by fine
-ticks. Even when their total external displacement agrees, a pair of opposite
-motions can have less accumulated internal time than a pair at rest. Applying
+ticks. Even when total external displacement and duration agree, the opposite
+motions above give less internal time than the stationary pair. Applying
 the same rule independently at each resolution does not prove compatibility.
 
 For the field equation the required quantity is the variation of the full price with respect
@@ -1321,11 +1323,11 @@ $$
 \langle G,D\rangle=\langle S,D\rangle,\qquad S=(G+G^\top)/2.
 $$
 
-Two Lean records describe these same tests (`D0-ARCHIVE-VARIATION-DUAL-001`). One stores a proposition `local_support`
-and the other proves a predicate defined as `True`. Neither
-requires edge support. Both discard the skew part.
+Two Lean records describe these same tests (`D0-ARCHIVE-VARIATION-DUAL-001`). One stores a [proposition](../03_FORMALIZATION/D0/Geometry/ArchiveVariation.lean#L54-L58) `local_support` without a proof.
+The other proves [`PhaseLocalSupport`](../03_FORMALIZATION/D0/Geometry/ArchiveVariationSpace.lean#L14-L21), defined as `True`. The [conversions](../03_FORMALIZATION/D0/Geometry/ArchiveVariationDomains.lean#L22-L37) keep the same matrix.
+Neither requires edge support. Both [discard the skew part](../03_FORMALIZATION/D0/Geometry/ArchiveVariationDual.lean#L16-L46).
 
-**Conservation.** Symmetrizing need not preserve zero row sums. For example,
+**Conservation.** The [canonical representative](../03_FORMALIZATION/D0/Geometry/ArchiveStressRepresentative.lean#L12-L35) is $S$. The counterexample there allows arbitrary input. Even imposing $G\mathbf1=0$ does not ensure $S\mathbf1=0$. For example,
 
 $$
 G=\begin{pmatrix}1&-1\\0&0\end{pmatrix}
@@ -1333,7 +1335,7 @@ G=\begin{pmatrix}1&-1\\0&0\end{pmatrix}
 S\mathbf1=(1/2,-1/2)^\top.
 $$
 
-There is a simple orthogonal projection onto the whole symmetric zero-row-sum space. With $N$ vertices put
+Here $G$ and $S$ give the same work as the centred projection $\frac12\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$, distinct from both. In general, for $N\ge1$ vertices put
 
 $$
 H=I-\frac1N\mathbf1\mathbf1^\top,\qquad T=HSH.
@@ -1352,21 +1354,50 @@ $$
 T=S-\frac1N(v\mathbf1^\top+\mathbf1v^\top).
 $$
 
-Only this shorter formula uses $G\mathbf1=0$. Uniqueness follows by
+The [implemented formula](../03_FORMALIZATION/D0/Frozen/ConservedStressProjection.lean#L9-L15) uses this shorter expression. Its [conservation proof](../03_FORMALIZATION/D0/Frozen/ConservedStressProjection.lean#L126-L147) uses $G\mathbf1=0$. For arbitrary $G$, double centring retains an additional $\mathbf1\mathbf1^\top(\mathbf1^\top S\mathbf1)/N^2$. Uniqueness on the full space follows by
 [testing two representatives against their difference](../03_FORMALIZATION/D0/Geometry/ArchiveVariationDomains.lean#L61-L98). Its squared norm must vanish. See `D0-ARCHIVE-STRESS-REP-001` and `D0-ARCHIVE-STRESS-CONSERVATION-001`.
 
-**Locality.** Changing conductance on $(i,j)$ gives $E_{ij}=(e_i-e_j)(e_i-e_j)^\top$
-and measures $T_{ii}+T_{jj}-2T_{ij}$. On a four-cycle the conserved difference
-$E_{02}-E_{13}$ pairs to zero on all four edges, yet to $4$ on $E_{02}$. The
+**Locality.** For $i\ne j$ put $E_{ij}=(e_i-e_j)(e_i-e_j)^\top$. The tests for all $i<j$ form a basis since $D=\sum_{i<j}(-D_{ij})E_{ij}$ by symmetry and the row sums. Varying one unscaled edge conductance gives just $E_{ij}$
+and measures $T_{ii}+T_{jj}-2T_{ij}$ for symmetric $T$. A constant matrix is invisible. A shift by $cI$ contributes $2c$ on this test. The [trace restriction](../03_FORMALIZATION/D0/Gravity/VariationalCarrierAudit.lean#L67-L71) needed to remove such shifts is extra.
+
+On a four-cycle the conserved difference
+$E_{02}-E_{13}$ pairs to zero on all four edges, yet to $4$ on $E_{02}$. Indeed $\langle E_{ij},E_{kl}\rangle$ is the squared dot product of the two endpoint differences. The
 [numerical check](../04_CERTIFICATES/vp_archive_variational_field_equation.py) also tests the full basis.
 
-On the four-role product edge weights parametrize local tests (`D0-ARCHIVE-LOCAL-LAPLACIAN-VARIATION-ISOMORPHISM-001`). For symmetric sources [agreement on those tests amounts to agreement on scaled edge readings](../02_REGISTRY/research/certificates/a4d_native_edge_source.lean#L113-L135). `D0-ARCHIVE-STRESS-EDGE-READOUT-001` gives the scalar identities. On a cycle of length at least three [a multiple of the Laplacian fails](../02_REGISTRY/research/A4D_NATIVE_EDGE_SOURCE_QUOTIENT.md#L168-L198). It gives $(6\alpha,6\alpha)$ on edges $01,12$ against $(6,0)$.
+**Which graph?** On the four-role product, edge weights [parametrize local tests](../03_FORMALIZATION/D0/Geometry/ArchiveLocalLaplacianVariation.lean#L375-L432) (`D0-ARCHIVE-LOCAL-LAPLACIAN-VARIATION-ISOMORPHISM-001`). With $N=n+2$ sites per axis the [scale](../03_FORMALIZATION/D0/Geometry/ArchivePhaseEdgeMetricScale.lean#L31-L39) multiplying $E_{ij}$ is $N^2$. For symmetric sources [agreement on those tests amounts to agreement on scaled edge readings](../02_REGISTRY/research/certificates/a4d_native_edge_source.lean#L113-L137). The [scalar identities](../03_FORMALIZATION/D0/Geometry/ArchiveStressEdgeReadout.lean#L27-L43) in `D0-ARCHIVE-STRESS-EDGE-READOUT-001` cover diagonal and constant sources.
+
+Return to **one unscaled cycle** with $N\ge3$. The [matter prescription](../03_FORMALIZATION/D0/Matter/ArchiveStressCoupling.lean#L8-L45) uses $T=\alpha L$ with the anomaly sum as $\alpha$. This is symmetric and conserved for any $\alpha$ and vanishes when the anomaly cancels. In the canonical seam, only row zero of $G$ survives, with $4$ on the diagonal and $-2$ at both neighbours. Thus on edges $01,12$ the readings of $G$ are $(6,0)$ and those of $T$ are $(6\alpha,6\alpha)$. The [squared discrepancy](../02_REGISTRY/research/A4D_NATIVE_EDGE_SOURCE_QUOTIENT.md#L168-L205) is $18+72(\alpha-1/2)^2$. This rules out this source even for two local tests. The bound refers to this normalization and source class.
+
+A separate [compensator identity](../03_FORMALIZATION/D0/Gravity/A2CompensatorNoether.lean#L216-L225) uses the unsigned endpoint sum $B_+$. It gives $R_{\rm diag}+B_+R_{\rm edge}=0$. To conclude $B_+R_{\rm edge}=0$ one still needs the diagonal equation, as in the [normal-equation hypothesis](../03_FORMALIZATION/D0/Gravity/A2CompensatorNoether.lean#L373-L385). See [§07.41](#the-edge-derivative-and-the-conserved-matrix) for the uncorrected response.
 
 ### 07.31a What does the first variation leave free?
 
-Even when the allowed tests fix the first response, they can leave the second response undetermined. In the [finite family](../03_FORMALIZATION/D0/Geometry/A4DConstitutiveKernelClassification.lean) $W_\alpha(t)=I+tH+\alpha t^2H^2$ every symmetric $H$ gives $W_\alpha(0)=I$ and $W_\alpha'(0)=H$. For $\alpha>1/4$ the polynomial $1+x+\alpha x^2$ stays positive. Yet $W_\alpha''(0)=2\alpha H^2$ distinguishes the choices whenever $H\ne0$.
+Let $H$ now denote a real symmetric perturbation. The [family](../03_FORMALIZATION/D0/Geometry/A4DConstitutiveKernelClassification.lean#L31-L45) $W_\alpha(t)=I+tH+\alpha t^2H^2$ has $W_\alpha(0)=I$ and $W_\alpha'(0)=H$. On each eigenspace set $x=t\lambda$. For $\alpha>1/4$,
 
-Check the actual transport as well. For $Q(t)=I+tG+t^2K/2$ the [second derivative](../03_FORMALIZATION/D0/Geometry/A4DSecondOrderCartanCongruence.lean) of $Q^{-T}Q^{-1}$ at zero is $2(G^T)^2+2G^TG+2G^2-K^T-K$. [Endpoint changes](../03_FORMALIZATION/D0/Geometry/A4DHorizontalDressingSecondJetFreedom.lean) can preserve composition and reversal while leaving the second derivative of the frame free. Using $K=G^2$ assumes an exponential evolution through this order. A physical application must derive the needed variation or show that the remaining freedom disappears in the complete equations.
+$$
+1+x+\alpha x^2=\alpha(x+1/(2\alpha))^2+1-1/(4\alpha)>0.
+$$
+
+At $\alpha=1/4$ the factor can vanish at $x=-2$. The [positive quadratic form](../03_FORMALIZATION/D0/Geometry/A4DConstitutiveKernelClassification.lean#L94-L119) uses the counting inner product. It does not select $\alpha$. Since $H^2=H^\top H$, the derivative $W_\alpha''(0)=2\alpha H^2$ separates the choices whenever $H\ne0$.
+
+**Transport.** Even [preserving a given form](../03_FORMALIZATION/D0/Geometry/A4DConstitutiveHolonomyStabilizer.lean#L28-L60) leaves room for different transports. For instance the identity and a quarter turn both preserve the Euclidean form. For a moving frame write $Q(t)=I+tG+t^2K/2$, where $G$ is now a generator. Multiplying out gives $Q(t)^{-1}=I-tG+t^2(2G^2-K)/2+O(t^3)$ near zero. Hence
+
+$$
+\left.\frac{d^2}{dt^2}\left(Q(t)^{-\top}Q(t)^{-1}\right)\right|_{t=0}
+=2(G^\top)^2+2G^\top G+2G^2-K^\top-K.
+$$
+
+The [rational coefficient calculation](../03_FORMALIZATION/D0/Geometry/A4DSecondOrderCartanCongruence.lean#L78-L111) also treats $Q^{-\top}B_0Q^{-1}$, with the middle weight $B_0$ retained in every product. Choosing $K=G^2$ uses exponential evolution through this order. If the generator on the moved background is $G+t\,Dg$, the mixed $st$ term in the composition instead requires $K=G^2+Dg$. The [formal implication](../03_FORMALIZATION/D0/Geometry/A4DActionGroupoidSecondJet.lean#L53-L67) assumes exact equality of the displayed polynomials for all rational $s,t$. It supplies no $Dg$.
+
+For example, $T_{xy}\mapsto P_xT_{xy}P_y^{-1}$ preserves [identity, composition and reversal](../03_FORMALIZATION/D0/Geometry/A4DHorizontalDressingSecondJetFreedom.lean#L23-L71) by cancellation at the shared endpoint. Take $P_x=P_y=\operatorname{diag}(1+a t^2,1)$, $a\ge0$. Conjugating the identity does nothing. For the [swap](../03_FORMALIZATION/D0/Geometry/A4DHorizontalDressingSecondJetFreedom.lean#L222-L265) the upper right entry becomes $1+a t^2$. Its centred second difference at zero with step $1/2$ is $a/2$ before division by the squared step. The constant and linear terms agree for $a=1,2$.
+
+**A test on a cycle.** On $N\ge3$ sites set $(U\psi)_j=\psi_{j+1}$, $D=N(U-U^{-1})/2$, $G=M_\xi D$ with $M_\xi$ pointwise multiplication, and $h=N(U-I)\xi$. The [commutator](../03_FORMALIZATION/D0/Geometry/A4DScalarBackgroundWordMixing.lean#L92-L96) $GU-UG=-M_h(U^2-I)/2$ already mixes two shifts with an on-site term. A related [four-role flux](../03_FORMALIZATION/D0/Geometry/A4DStaggeredFirstJetPathExpansion.lean#L23-L51) contains the average of $U_s$ and $U_sU_r^{-1}$. Concatenating paths alone would not determine the two weights.
+
+Take $\xi=e_0$. Then $G^2=0$ and $h_1=0$. At site $+1$ the exponential formula gives $2(G^\top G)_{11}=N^2/2$. The [proposed cell expression](../03_FORMALIZATION/D0/Geometry/A4DScalarDeltaSecondJet.lean#L640-L660) $(M_bU+U^{-1}M_b)/2+2cM_{h^2}$ has zero there for every $b,c$. Also, delta generators at neighbouring sites [do not commute](../03_FORMALIZATION/D0/Geometry/A4DAffineMatterLiftObstruction.lean#L56-L91), blocking a background-independent additive representation of both.
+
+For the [rule using the value of $\xi$ at the output site](../03_FORMALIZATION/D0/Geometry/A4DScalarAdvectiveGroupoidObstruction.lean#L126-L156) the prescribed background derivative gives $K=M_{\xi^2}D^2$. For $\xi=e_0$ only row zero of $K$ can contribute. At $(+1,-1)$ the Hessian formula leaves $2G_{0,1}G_{0,-1}=-N^2/2$. For $N\ge5$ [no single elementary cell contains both sites](../03_FORMALIZATION/D0/Geometry/A4DScalarAdvectiveGroupoidObstruction.lean#L222-L263). This excludes direct support on those cells for that Hessian. Larger patches and elimination of auxiliary fields require separate tests.
+
+A physical application must derive the variations or show their cancellation in the complete equations. In particular, when a differential moves, [its product-rule terms](../03_FORMALIZATION/D0/Geometry/A4DMovingDifferentialSecondJet.lean#L43-L53) enter too. A [vanishing parent variation](../03_FORMALIZATION/D0/Geometry/A4DPathWordParentWard.lean#L331-L335) can leave two independent Euler contributions with zero sum.
 
 ## 07.32 The missing mode in the Poisson equation
 
