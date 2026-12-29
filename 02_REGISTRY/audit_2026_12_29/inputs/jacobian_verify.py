@@ -3,6 +3,10 @@ from pathlib import Path
 import json,sys
 from fractions import Fraction as Q
 from math import lcm
+
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE. Verification needs assertions.")
+
 def eliminate(mat):
     B,scale=[],1
     for row in mat:
@@ -30,6 +34,7 @@ assert eliminate([[Q(0),Q(1,3)],[Q(2,5),Q(4)]])==(2,Q(-2,15))
 assert eliminate([[Q(1,7),Q(2,3)],[Q(2,7),Q(4,3)]])==(1,Q(0))
 source=Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).with_name('degree_jacobian.json')
 D=json.loads(source.read_text())
+assert set(D['matrices']) == {'forward_step_1_50', 'rational_exact', 'cleared_exact', 'reduced_exact'}
 assert D['selected_internal']==list(range(8)) and list(map(Q,D['point'].values()))==[Q(1,7)+Q(i,11) for i in range(14)]
 A={}
 for name,M in D['matrices'].items():
