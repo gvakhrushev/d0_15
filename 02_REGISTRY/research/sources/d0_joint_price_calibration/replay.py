@@ -11,12 +11,15 @@ ROOT = HERE.parents[3]
 PROJECT = ROOT / "03_FORMALIZATION"
 INPUT = ROOT / "02_REGISTRY/audit_2026_12_29/inputs/AnyCalibration.lean"
 PIN = "c7b0a0b5a184312c3423d9ac7a23c3ba5b64f5a2353afb87463d1fef4a5ffbaf"
-MODULES = ["Application", "Threshold"]
+MODULES = ["Application", "Threshold", "Stateful"]
 CHECKS = [
     "verified", "recover", "calibrated", "same_words", "same_run", "same_bill",
-    "optimum", "all_and_two", "best_of_execution", "identifies", "not_forced",
+    "optimum", "read_from_records", "all_and_two", "best_of_execution", "identifies", "not_forced",
     "five_bits", "boundary", "small_only", "threshold", "two_optima", "applies",
-    "schedules_calibrated",
+    "schedules_calibrated", "small_needed", "Stateful.dichotomy", "Stateful.variation",
+    "Stateful.exact_value", "Stateful.strict_decision", "Stateful.actual",
+    "Stateful.original_local", "Stateful.original_triangle", "Stateful.exact_gate",
+    "Stateful.exclude_full",
 ]
 
 

@@ -3,7 +3,7 @@ import D0.Foundation.ProspectiveExecution
 import D0.Foundation.ObservableCompletionCanonicity
 
 /- The input AnyCalibration.lean is the archived proof, built in a temporary
-   directory by replay.sh. All prices below are in quarter units. -/
+   directory by replay.py. All prices below are in quarter units. -/
 namespace D0Audit.JointPrice
 open D0Audit.Calibration
 open D0.Foundation
@@ -205,16 +205,33 @@ theorem identifies (hk : 2 ≤ k) {b : Bool} {cut : List (Mask k) → Prop}
   · change cheap w ≤ 5*k+5 at bound
     exact ⟨iff_of_true (by omega) rfl, fun _ => by omega⟩
 
+/-- One streaming bit suffices given access to successive records.
+    The final record alone is the same goal for both histories. -/
+def sawFull (x : State k) : List (Mask k) → Bool
+  | [] => false
+  | s::w =>
+    let y := Calibration.flip x s
+    let changed := Finset.univ.filter (fun i => x i ≠ y i)
+    decide (changed.card = 2*k+1) || sawFull y w
+
+theorem read_from_records (x : State k) (w : List (Mask k)) :
+    sawFull x w = true ↔ Full w := by
+  induction w generalizing x with
+  | nil => simp [sawFull, Full]
+  | cons s w ih =>
+    simp only [sawFull, recover, Bool.or_eq_true, decide_eq_true_eq, ih]
+    simp [Full]
+
 /-- No single verified value of the full-step flag is forced on a class
-    containing the two executions. The class need not consist only of these. -/
+    containing even one selected optimum of each tariff. -/
 theorem not_forced (hk : 2 ≤ k) {cut : List (Mask k) → Prop}
     (ha : cut (A k)) (hb : cut (B k))
     (admit : List (Mask k) → Prop)
-    (cover : ∀ b w, Best b cut w → admit w) :
+    (cover : ∀ b, ∃ w, Best b cut w ∧ admit w) :
     ¬ ∃ value, M1Forced (CompletionForcesReadout admit Full) value := by
-  have f := attained hk false (cut := cut) ha
-  have g := attained hk true (cut := cut) hb
-  apply distinct_readouts_no_m1_forced admit Full (cover _ _ f) (cover _ _ g)
+  obtain ⟨u, f, au⟩ := cover false
+  obtain ⟨v, g, av⟩ := cover true
+  apply distinct_readouts_no_m1_forced admit Full au av
   intro eq
   have h := (identifies hk g hb).1.mpr rfl
   rw [← eq] at h
@@ -296,6 +313,7 @@ theorem small_only (hk : 2 ≤ k) (b : Bool) :
 #print axioms best_of_execution
 #print axioms all_and_two
 #print axioms identifies
+#print axioms read_from_records
 #print axioms not_forced
 #print axioms five_bits
 #print axioms boundary
