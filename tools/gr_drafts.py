@@ -249,6 +249,14 @@ def check_paths(batch, paths):
         if paths != {p: ("100644", "100644", "M") for p in files}:
             raise ValueError("Only the R5 proofs, four checks, guide and inventory may change")
         return CORE_NOTICE
+    if batch == "december-b10c":
+        work = PACKAGE + "work/"
+        expected = {work + f: ("100644", "100644", "M")
+                    for f in ("B9/jitter.py", "B10c/tree.py", "B10c/RESULT_RU.md")}
+        expected[work + "B10c/test_tree.py"] = ("000000", "100644", "A")
+        if paths != expected:
+            raise ValueError("Only the B10c replay, input reader, tests and draft note may change")
+        return work + "B10c/RESULT_RU.md"
     if batch == "december-b42":
         folder = PACKAGE + "work/B42/"
         expected = {folder + f: ("100644", "100644", "M")
