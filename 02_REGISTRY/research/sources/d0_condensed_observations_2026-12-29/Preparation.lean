@@ -1,3 +1,5 @@
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Tactic.FieldSimp
 import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
@@ -213,5 +215,101 @@ theorem child_errors (p M j D K : ℝ) (hp : p + p^2 = 1) :
   constructor
   · linear_combination -D * M * hp
   · linear_combination D * M * hp
+
+end D0.PaidPreparation
+
+/-! Finite, time-limited comparison in ONE_COMPARISON_RU.md, (242).
+The probabilities s need not exhaust the reference partition. In particular
+the test counts runs that did not finish by the deadline. -/
+namespace D0.PaidPreparation
+
+/-- A blind table indexed by the old address fits a transcript exactly
+when two calls to the same address never require different answers. -/
+theorem blind_table_iff {Time Address : Type*} (slot : Time → Address) (response : Time → Bool) :
+    (∃ tab : Address → Bool, ∀ i, tab (slot i) = response i) ↔
+      ∀ i j, slot i = slot j → response i = response j := by
+  classical
+  constructor
+  · rintro ⟨tab, same⟩ i j e
+    rw [← same i, ← same j, e]
+  · intro consistent
+    refine ⟨fun x => decide (∃ j, slot j = x ∧ response j = true), ?_⟩
+    intro i
+    cases hi : response i with
+    | false =>
+      have h : ¬∃ j, slot j = slot i ∧ response j = true := by
+        rintro ⟨j, eq, val⟩
+        have bad := consistent j i eq
+        simp [val, hi] at bad
+      simp [h]
+    | true =>
+      have h : ∃ j, slot j = slot i ∧ response j = true := ⟨i, rfl, hi⟩
+      simp [h]
+
+variable {W : Type*} [Fintype W]
+
+theorem paired_gap (s v : W → ℝ) (late : ℝ) (pos : ∀ i, 0 < v i)
+    (all : (∑ i, s i) + late = 1) (norm : ∑ i, v i = 1) :
+    2*late + (∑ i, s i ^ 2 / v i) - 1 = ∑ i, (s i - v i)^2 / v i := by
+  have point (i : W) : (s i-v i)^2 / v i = s i^2 / v i - 2*s i + v i := by
+    have h := (pos i).ne'
+    field_simp
+    ring
+  simp only [point, Finset.sum_add_distrib, Finset.sum_sub_distrib,
+    ← Finset.mul_sum, norm]
+  linarith
+
+theorem paired_iff (s v : W → ℝ) (late : ℝ) (pos : ∀ i, 0 < v i)
+    (all : (∑ i, s i) + late = 1) (norm : ∑ i, v i = 1) :
+    2*late + (∑ i, s i ^ 2 / v i) ≤ 1 ↔ late = 0 ∧ s = v := by
+  rw [← sub_nonpos, paired_gap s v late pos all norm]
+  constructor
+  · intro bound
+    have hn (i : W) : 0 ≤ (s i - v i)^2 / v i :=
+      div_nonneg (sq_nonneg _) (pos i).le
+    have eq : s = v := by
+      funext i
+      have a := Finset.single_le_sum (s := Finset.univ)
+        (fun j _ => hn j) (Finset.mem_univ i)
+      have z := le_antisymm (a.trans bound) (hn i)
+      have t := (div_eq_zero_iff.mp z).resolve_right (pos i).ne'
+      exact sub_eq_zero.mp (sq_eq_zero_iff.mp t)
+    rw [eq, norm] at all
+    exact ⟨by linarith, eq⟩
+  · rintro ⟨_, rfl⟩
+    simp
+
+/-- One finite complete cut, no restriction on path lengths. The clock
+floor and the upper bound only on timely deliveries are separate. The
+old work discharged by each timely word is its length (188). -/
+theorem paid_cut_law (p : ℝ) (hp : 0 < p) (hp1 : p < 1) (base : ℕ)
+    (len clock : W → ℕ) (s : W → ℝ) (late : ℝ)
+    (all : (∑ i, s i) + late = 1) (norm : ∑ i, p ^ len i = 1)
+    (floor : ∀ i, base + 2 * len i ≤ clock i)
+    (timely : ∀ i, 0 < s i → clock i ≤ base + 2 * len i)
+    (test : 2*late + (∑ i, s i ^ 2 / p ^ len i) ≤ 1) :
+    late = 0 ∧ (∀ i, clock i = base + 2 * len i) ∧
+      (∀ i, s i = p ^ (clock i - len i) / p ^ base) ∧
+      (∑ i, s i * (len i : ℝ)) = -(∑ i, s i * Real.log (s i)) / (-Real.log p) := by
+  obtain ⟨zl, eq⟩ := (paired_iff s (fun i => p ^ len i) late
+    (fun _ => pow_pos hp _) all norm).mp test
+  have cost (i : W) : clock i = base + 2 * len i :=
+    le_antisymm (timely i (by rw [eq]; exact pow_pos hp _)) (floor i)
+  refine ⟨zl, cost, ?_, ?_⟩
+  · intro i
+    have a : clock i - len i = len i + base := by rw [cost]; omega
+    rw [eq, a, pow_add, mul_div_cancel_right₀ _ (pow_pos hp base).ne']
+  · have hn : 0 < -Real.log p := neg_pos.mpr (Real.log_neg hp hp1)
+    apply (eq_div_iff hn.ne').mpr
+    rw [Finset.sum_mul, ← Finset.sum_neg_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    simp only [eq, Real.log_pow]
+    ring
+
+#print axioms blind_table_iff
+#print axioms paired_gap
+#print axioms paired_iff
+#print axioms paid_cut_law
 
 end D0.PaidPreparation
