@@ -1698,6 +1698,44 @@ class AssemblyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 delivery.check_paths(key, {notice: addition, name: mode})
 
+    def test_core_support_restricts_paths_and_both_index_changes(self):
+        import gr_drafts as d
+
+        key = "core-support"
+        addition = ("000000", "100644", "A")
+        edit = ("100644", "100644", "M")
+        modules = [f"Example{i:02d}" for i in range(15)]
+        scripts = ["vp_lean_depth_audit"] + [f"vp_example{i}" for i in range(17)]
+        paths = {d.CORE_NOTICE: addition, d.CORE_REPORT: addition, d.SUPPORT: edit, d.IMPORTS: edit}
+        paths.update({d.CORE_DIR + name + ".lean": addition for name in modules})
+        paths.update({"04_CERTIFICATES/" + name + ".py": addition for name in scripts})
+        self.assertEqual(d.check_paths(key, paths), d.CORE_NOTICE)
+        for extra in (d.GUIDE, "02_REGISTRY/claims.csv", gr.gr_firewall.ARGUMENT,
+                      gr.gr_finish.CONSUMER, "tools/gr_drafts.py", "02_REGISTRY/gr_assembly/GRFinish.lean",
+                      d.CORE_DIR + "Other.lean", d.CORE_DIR + "../Other.lean", "04_CERTIFICATES/vp_extra.py"):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, extra: addition})
+        for p in paths:
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                d.check_paths(key, {k: v for k, v in paths.items() if k != p})
+            with self.subTest(replaced=p), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, p: ("000000", "120000", "A")})
+
+        before = {d.IMPORTS: "import D0.A\nimport D0.Z\n", d.SUPPORT: "old record\n"}
+        rows = "".join(f"D0.GRClosure.{m},D0/GRClosure/{m}.lean,EXPLICIT_SUPPORT,"
+                       "04_CERTIFICATES/vp_lean_depth_audit.py\n" for m in modules)
+        imports = "".join(f"import D0.GRClosure.{m}\n" for m in modules)
+        after = {d.IMPORTS: f"import D0.A\n{imports}import D0.Z\n", d.SUPPORT: before[d.SUPPORT] + rows}
+        d.check_core_indexes(paths, before.get, after.get)
+        for replacement in (rows, after[d.SUPPORT].replace("EXPLICIT_SUPPORT", "CLAIM"),
+                            after[d.SUPPORT] + rows, after[d.SUPPORT].replace("old", "new")):
+            with self.assertRaisesRegex(ValueError, "EXPLICIT_SUPPORT"):
+                d.check_core_indexes(paths, before.get, {**after, d.SUPPORT: replacement}.get)
+        for replacement in (imports, before[d.IMPORTS], after[d.IMPORTS] + imports,
+                            after[d.IMPORTS].replace("D0.A", "D0.B"), after[d.IMPORTS] + "axiom x : False\n"):
+            with self.assertRaisesRegex(ValueError, "imports"):
+                d.check_core_indexes(paths, before.get, {**after, d.IMPORTS: replacement}.get)
+
     def test_progress_covers_gr_modules_pilot_and_registered_sources_only(self):
         p = gr.gr_progress
         self.add_result()

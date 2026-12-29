@@ -69,6 +69,107 @@
       ],
       "exit_condition": "The frozen mathematical corpus is formally covered at its honest scope, Lean declarations and concrete applications are type-checked against existing registry and assembly owners, the proof library and retrieval workflow are migrated with compatibility, real rediscovery regressions and current integration builds pass, and all remaining physical assumptions remain explicit.",
       "brief": "00_WORK/tasks/WRK-D0-PROOF-ARCHITECTURE-FORMALIZATION.md"
+    },
+    {
+      "id": "CTRL-D0-PARALLEL-PROGRAM",
+      "class": "CONTROL",
+      "parent": "ROOT",
+      "state": "PLANNED",
+      "affected_claims": [],
+      "exit_condition": "Integrate reviewed record and operator applications at their stated scope, confirm or qualify analytic and metric extensions, and reconcile ten books and their active references without losing evidence. Retire the parent only after child dispositions are recorded in merged PRs.",
+      "brief": "00_WORK/tasks/CTRL-D0-PARALLEL-PROGRAM.md"
+    },
+    {
+      "id": "WRK-D0-CONDENSED-RECORDS",
+      "class": "WORKER",
+      "parent": "CTRL-D0-PARALLEL-PROGRAM",
+      "state": "PLANNED",
+      "affected_claims": [
+        "D0-CONDENSED-GOLDEN-WEIGHT-ANCHOR-001",
+        "D0-ARCHIVE-TOWER-001",
+        "D0-OBSERVABLE-COMPLETION-CANONICITY-001"
+      ],
+      "exit_condition": "Construct the archive and finite-budget Interpretation in Lean, transfer all finite programs, prove reconstruction under refinement and the sharp one-bit noise threshold, and test failure on identical coordinates.",
+      "brief": "00_WORK/tasks/WRK-D0-CONDENSED-RECORDS.md",
+      "track": "records"
+    },
+    {
+      "id": "WRK-D0-CONDENSED-OPERATORS",
+      "class": "WORKER",
+      "parent": "CTRL-D0-PARALLEL-PROGRAM",
+      "state": "PLANNED",
+      "affected_claims": [
+        "D0-LEAN-CORE-001",
+        "D0-CONDENSED-GOLDEN-WEIGHT-ANCHOR-001"
+      ],
+      "exit_condition": "Prove criterion (10), uniqueness and both countercontrols in Lean, then apply it to both golden operators on glued sections and complete finite blocks.",
+      "brief": "00_WORK/tasks/WRK-D0-CONDENSED-OPERATORS.md",
+      "track": "operators"
+    },
+    {
+      "id": "WRK-D0-BOOKS-AND-CLEANUP",
+      "class": "WORKER",
+      "parent": "CTRL-D0-PARALLEL-PROGRAM",
+      "state": "PLANNED",
+      "affected_claims": [
+        "D0-M1-UNIVERSALITY-001",
+        "D0-CONDENSED-GOLDEN-WEIGHT-ANCHOR-001",
+        "D0-LEAN-CORE-001"
+      ],
+      "exit_condition": "Reread and revise all ten current books, verify the status and sources of their arguments, repair navigation and obsolete passages, and document section coverage and exceptions against exact blobs.",
+      "brief": "00_WORK/tasks/WRK-D0-BOOKS-AND-CLEANUP.md",
+      "track": "books"
+    },
+    {
+      "id": "WRK-D0-CONDENSED-TORUS",
+      "class": "WORKER",
+      "parent": "CTRL-D0-PARALLEL-PROGRAM",
+      "state": "PLANNED",
+      "affected_claims": [
+        "D0-CONDENSED-GOLDEN-WEIGHT-ANCHOR-001",
+        "D0-LEAN-CORE-001"
+      ],
+      "exit_condition": "Construct and verify a six-label torus decoder, prove the sharp uniform obstruction at h=4 and the sufficient accuracy for h>=5, and replay exact seam and noise controls.",
+      "brief": "00_WORK/tasks/WRK-D0-CONDENSED-TORUS.md",
+      "track": "records"
+    },
+    {
+      "id": "WRK-D0-LIQUID-MEASURES",
+      "class": "WORKER",
+      "parent": "CTRL-D0-PARALLEL-PROGRAM",
+      "state": "PLANNED",
+      "affected_claims": [
+        "D0-LEAN-CORE-001"
+      ],
+      "exit_condition": "Formalize the natural zero-total-mass tower equivalence in Lean and supply a separate analytic justification of (11) and the p-liquid extension, with its exact external hypotheses.",
+      "brief": "00_WORK/tasks/WRK-D0-LIQUID-MEASURES.md",
+      "track": "operators"
+    },
+    {
+      "id": "WRK-D0-MATERIALS-CLEANUP",
+      "class": "WORKER",
+      "parent": "CTRL-D0-PARALLEL-PROGRAM",
+      "state": "PLANNED",
+      "affected_claims": [
+        "D0-LEAN-CORE-001",
+        "D0-M1-UNIVERSALITY-001"
+      ],
+      "exit_condition": "Repair the active supporting materials and navigation identified by the book pass, deliver a repeatable link check and show evidence preservation for every displaced reference.",
+      "brief": "00_WORK/tasks/WRK-D0-MATERIALS-CLEANUP.md",
+      "track": "books"
+    },
+    {
+      "id": "WRK-D0-COFRAME-INCREMENTS",
+      "class": "WORKER",
+      "parent": "CTRL-D0-PARALLEL-PROGRAM",
+      "state": "PLANNED",
+      "affected_claims": [
+        "D0-LEAN-CORE-001",
+        "D0-LEAN-BRIDGE-001"
+      ],
+      "exit_condition": "Recover a metric from ten increment streams in Lean, derive the determinant estimate and signature near the fixed background, apply the actual limit theorem and separate pointwise from uniform convergence.",
+      "brief": "00_WORK/tasks/WRK-D0-COFRAME-INCREMENTS.md",
+      "track": "operators"
     }
   ]
 }

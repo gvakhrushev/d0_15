@@ -227,6 +227,40 @@ def validate_work(root: pathlib.Path) -> None:
                 )
             brief_map[brief_clean] = tid
 
+    # Managed lanes share the normal queue, lifecycle and class limits.
+    if any("track" in t or t.get("parent") == "CTRL-D0-PARALLEL-PROGRAM" for t in tasks):
+        from task_dispatch import field
+        from task_queue import PARENT
+        import re
+        used, active = {}, set()
+        for task in tasks:
+            tid, track = task["id"], task.get("track")
+            managed = "track" in task or task.get("parent") == PARENT
+            if managed:
+                if (not isinstance(track, str) or not re.fullmatch(r"[a-z][a-z0-9-]{0,30}", track)
+                        or task.get("parent") != PARENT or task["class"] != "WORKER"
+                        or not tid.startswith("WRK-D0-") or "A4D" in tid
+                        or task.get("brief") != f"00_WORK/tasks/{tid}.md"):
+                    raise WorkValidationError(f"{tid}: invalid managed WORKER track or brief")
+                if task["state"] in WIP_STATES:
+                    if track in active:
+                        raise WorkValidationError(f"{track}: multiple active workers")
+                    active.add(track)
+            if task["class"] == "CONTROL" or not task.get("brief"):
+                continue
+            text = (root / task["brief"]).read_text(encoding="utf-8")
+            try:
+                branch = field(text, "Branch")
+                if managed and (branch != "wrk/" + tid[4:].lower()
+                                or field(text, "Parent") != PARENT or field(text, "Class") != "WORKER"):
+                    raise ValueError(f"{tid}: expected canonical branch, Parent and Class")
+                for key in (branch, field(text, "Primary artifact")):
+                    if key in used and (managed or used[key][1]):
+                        raise ValueError(f"{tid} and {used[key][0]} share {key}")
+                    used[key] = (tid, managed)
+            except ValueError as exc:
+                raise WorkValidationError(str(exc)) from exc
+
     # 3. Parent rules & acyclicity
     for tid, task in task_map.items():
         parent = task.get("parent")
