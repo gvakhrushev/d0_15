@@ -1,0 +1,8 @@
+N 8 old vertices fixed, exactly 4 target modes cancelled, other modes remain
+N 16 old vertices fixed, exactly 12 target modes cancelled, other modes remain
+N 32 old vertices fixed, exactly 28 target modes cancelled, other modes remain
+N 64 old vertices fixed, exactly 60 target modes cancelled, other modes remain
+j=4,6,10,12, two sectors: 6 passive projections from the loops, active K and y detected
+m=3 on j=12: all 4092 old projections zero; 27-point tent factor at pi/4 = 1/2
+bounded harmonic sum through j=20; peak at (h,h,0), zero at its edge
+constant metric impulse: ranks 6,9,10 for 1,2,3 independent sine directions

@@ -1,0 +1,38 @@
+The two paired readings use b+c and B-conjugate(C).
+b an(+1,-1) Cn(-1,+1)
+  rank 4, [[1, 0, 0, -1, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, -1, 0], [0, 0, 0, 0, 0, 1]]
+C an(-1,-1) bn(+1,+1)
+  rank 4, [[1, 0, 0, 0, -1, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, -1], [0, 0, 0, 1, 0, 0]]
+B am(+1,+1) cm(-1,-1)
+  rank 4, [[1, 0, 0, -1, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 1, 0], [0, 0, 0, 0, 0, 1]]
+c am(+1,-1) Bm(-1,-1)
+  rank 4, [[1, 0, 0, 0, -1, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 1], [0, 0, 0, 1, 0, 0]]
+a bn(+1,-1) cm(+1,-1) Bm(-1,+1) Cn(-1,-1)
+0 bm(-1,+1) Bn(+1,-1)
+2 cn(+1,-1) Cm(-1,-1)
+One tone. Rows (zero based) (0, 3, 4, 6, 9, 10, 12, 15, 17, 18, 21, 23, 24, 27, 28, 30, 33, 34) det = 531441*(u - 1)**2*(u + 1)**4*(u**2 - u + 1)**4*(u**2 + u + 1)**2/16777216
+Five profiles, auxiliary minor: -6561*u**4*(u**3 + 2)*(2*u**3 + 1)/65536
+Kernels at u=+1,-1 checked, dimensions 2 and 4. Incompatible cross products.
+Two tones. Four rank-four systems, incompatible signs or |u^3|^2=1/5.
+Hostile columns pass all short and axial tests. Actual quadratic vectors: n, m, p, q.
+Bound on spatial perturbation 0.032407127
+Stored profiles, both signs and products of half-rotations through grid 23.
+Grid      RMS N/t^2       max change N/t^2     weighted mixed/t^3
+       16    3.188392641           0.16710148762        -4.5261056477
+       64    3.182690270           0.03903478678        -4.5011617583
+      256    3.182109693           0.00960841317        -4.5000290535
+     1024    3.182009894           0.00239298272        -4.4999919723
+     4096    3.181987679           0.00059767972        -4.4999971834
+    65536    3.181980960           0.00003734395        -4.4999998725
+  1048576    3.181980543           0.00000233395        -4.5000000095
+ 16777216    3.181980517           0.00000014587        -4.5000000050
+268435456    3.181980515           0.00000000912        -4.5000000014
+27 sites for active W. Maximum original residuals, 48 loops and both meters.
+ 16   8.795985 2112.413633 0.000000 0.005861
+ 17   17.353493 7663.948364 0.000000 0.006093
+ 31   247275.920536 86623672320.000000 0.000000 10.320725
+One whole torus per grid, 48 oriented loops and both meters.
+  i  sites     full C6       (981)     e        K        Phi      y   (maxima)
+  3     27  0.00781254  0.00781252 0.008015 0.257868 0.000000 0.005862
+  4    216  0.00781253  0.00781252 0.008015 0.515796 0.000000 0.005862
+  5   1728  0.00781253  0.00781252 0.008015 1.031708 0.000000 0.005862

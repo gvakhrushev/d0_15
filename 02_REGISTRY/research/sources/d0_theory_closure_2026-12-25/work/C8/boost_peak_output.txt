@@ -1,0 +1,13 @@
+Passive component, 18 basis tests at a free axial frequency.
+Both lifts and their central primitives on even and odd periods.
+Two further levels, exact difference in (1804); free odd injection control.
+Nine refinements of five scattered sites, exact adjoint, L1, L2, interpolation.
+  i      mass   newest peak   L1 norm   L2 step
+  8   2.00923       1.00000   0.60562   1.06993
+ 12   2.00534       1.00000   0.30814   1.05689
+ 16   2.00234       1.00000   0.15429   1.05102
+ 20   2.00008       1.00000   0.07709   1.04817
+ i  normalized errors: stored K   even part    peak angular  peak y
+ 6                     0.061122   0.0335738        0.535752  0.26547
+10                     0.061042   0.0020686        0.507166  0.25159
+14                     0.061041   0.0001286        0.492364  0.24425

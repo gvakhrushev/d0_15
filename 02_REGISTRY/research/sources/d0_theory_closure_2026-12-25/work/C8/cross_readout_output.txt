@@ -1,0 +1,40 @@
+Condition (1455) for four triples: [0, 23, -22, 3] hidden but transverse lines: 6
+Negative control: K contains a tensor a (x) d and P a = 0.
+Integer stencil (1449), (1450), all planes, both parity classes: 36
+Norm polynomials at both signs of d, all nonzero roots are sixth roots: 72
+Uniform bound on ||F-I||: 0.050102701
+Stored fields and two half-rotations through grid 23.
+i, |W(3h)|/s_M, |H U_+|/(s_M t_i^2) at zero and maximum masked sum.
+  48   0.690965   0.518224 <1e-13
+  64   0.690983   0.518237 <1e-13
+  96   0.554262   0.415696 <1e-13
+ 128   0.554262   0.415696 <1e-13
+ 192   1.401695   1.051272 <1e-13
+ 256   0.453052   0.339789 <1e-13
+ 384   1.900969   1.425727 <1e-13
+ 512   0.376510   0.282383 <1e-13
+ 768   0.037083   0.027812 <1e-13
+1024   0.317447   0.238085 <1e-13
+Outside (1458) at M+1 the same mask at argument 1 is nonzero.
+27 classes at origin: N/t^2 RMS, maximum error relative to two leading modes.
+  12    4.9062399    3.4411741
+  19    4.9721440    3.7057185
+  31    5.2849675    4.7095918
+  32    4.6460584    2.1549988
+  41    4.9744203    3.6823077
+  53    5.0378687    3.9067239
+  64    4.5671214    1.5827288
+  99    4.8522517    3.2021159
+ 127    4.9016317    3.4010510
+ 191    4.8341062    3.1255877
+ 255    4.7628535    2.8073866
+ 300    4.8383840    3.1435936
+ 511    4.6671975    2.3113798
+ 512    4.5010628    0.7161757
+ 700    4.5074844    0.8795747
+ 999    4.4984921    0.0675692
+One whole torus per grid, 48 oriented loops and both meters.
+  i  sites     full C6       (981)     e        K        Phi      y   (maxima)
+  3     27  0.00780671  0.00780669 0.007998 0.258720 0.000000 0.005894
+  4    216  0.00780589  0.00780589 0.007998 0.517420 0.000000 0.005894
+  5   1728  0.00779929  0.00779929 0.013865 1.034920 0.000000 0.005894

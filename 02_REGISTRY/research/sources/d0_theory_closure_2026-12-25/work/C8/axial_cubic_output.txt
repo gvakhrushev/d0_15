@@ -1,0 +1,30 @@
+Cubic coefficient: [0, -3*sqrt(3)*I/4, -9*sqrt(3)*I/4]
+Full torus. Rank 972/972.
+Planes. 45 witnesses cover all 28672 primitive residues modulo 32.
+With the first angle 2/8 and nine output shifts dropped the rank is 539/540.
+Signed line [0, 0, 1] width 288 kernel 0
+Signed line [0, 1, -1] width 324 kernel 0
+Signed line [0, 1, 0] width 288 kernel 0
+Signed line [0, 1, 1] width 324 kernel 0
+Signed line [1, -1, -1] width 36 kernel 6
+Signed line [1, -1, 0] width 324 kernel 0
+Signed line [1, -1, 1] width 36 kernel 6
+Signed line [1, 0, -1] width 324 kernel 0
+Signed line [1, 0, 0] width 288 kernel 1
+Signed line [1, 0, 1] width 324 kernel 0
+Signed line [1, 1, -1] width 36 kernel 6
+Signed line [1, 1, 0] width 324 kernel 0
+Signed line [1, 1, 1] width 36 kernel 6
+v2 =  1  4 odd residues x 18 placements, full rank
+v2 =  2  4 odd residues x 18 placements, full rank
+v2 =  3  4 odd residues x 18 placements, full rank
+v2 =  4  4 odd residues x 18 placements, full rank
+v2 =  5  4 odd residues x 18 placements, full rank
+v2 =  6  4 odd residues x 18 placements, full rank
+v2 =  7  4 odd residues x 18 placements, full rank
+v2 =  8  4 odd residues x 18 placements, full rank
+v2 =  9  4 odd residues x 18 placements, full rank
+v2 = 10  4 odd residues x 18 placements, full rank
+v2 = 11  4 odd residues x 18 placements, full rank
+v2 = 12  4 odd residues x 18 placements, full rank
+v2 = 13  4 odd residues x 18 placements, full rank
