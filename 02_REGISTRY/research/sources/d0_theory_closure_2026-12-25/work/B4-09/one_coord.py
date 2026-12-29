@@ -12,18 +12,61 @@ def ricci(g, d, dd):
     G = np.einsum('ax,xbc->abc', gi, low(d)); dG = np.einsum('ax,xbc->abc', dgi, low(d)) + np.einsum('ax,xbc->abc', gi, low(dd))
     R = dG[0].copy(); R[:, 0] -= np.einsum('aab->b', dG); R += np.einsum('aax,xbc->bc', G, G) - np.einsum('acx,xab->bc', G, G); return R
 def sym(n, s=1.): A = rng.normal(size=(n, n)) * s; return (A + A.T) / 2
+def lorentz_volume(q):
+    if not np.isfinite(q).all():
+        raise ValueError("nonfinite metric")
+    eigen = np.linalg.eigvalsh(q)
+    d = np.linalg.det(q)
+    if not (np.isfinite(eigen).all() and np.isfinite(d) and eigen[0] < 0 < eigen[1] and d < 0):
+        raise ValueError("expected signature (-,+,+,+)")
+    return np.sqrt(-d)
+
+
+def finite_max(old, residual):
+    if not np.isfinite(residual).all():
+        raise ValueError("nonfinite Ricci residual")
+    return max(old, np.max(np.abs(residual)))
+
+
 def ricci_check():
     w1 = w2 = w3 = 0.
-    for _ in range(200):
-        P = [np.diag([-1., 1, 1, 1]) + sym(4, .3), sym(4), sym(4)]; g = P[0]; R = ricci(*P); gi = np.linalg.inv(g); s = lambda q: np.sqrt(-np.linalg.det(q))
-        adj = lambda h: np.linalg.det(h) * np.linalg.inv(h)
-        def F(e=1e-5):
-            f = lambda u: (lambda q, dq: adj(q[1:, 1:]) @ dq[1:, 1:] / -s(q))(P[0] + u * P[1] + u * u / 2 * P[2], P[1] + u * P[2]); return (f(e) - f(-e)) / (2 * e)
-        A = s(g) * (gi @ R)[1:, 1:]; w1 = max(w1, abs(A + F() / 2).max())
-        k = np.linalg.inv(g[1:, 1:]) @ P[1][1:, 1:]; G = gi @ R - np.eye(4) * np.trace(gi @ R) / 2; w2 = max(w2, abs(G[0, 0] - gi[0, 0] / 8 * (np.trace(k)**2 - np.trace(k @ k))))
+    valid = 0
+    for trial in range(1, 202):
+        P = [np.diag([-1., 1, 1, 1]) + sym(4, .3), sym(4), sym(4)]
+        g = P[0]
+        R = ricci(*P)
+        gi = np.linalg.inv(g)
+        if trial == 167:
+            # Fixed seed 3. The old sqrt(-det g) was NaN here, hidden by max.
+            eigen = np.linalg.eigvalsh(g)
+            if not (np.isfinite(eigen).all() and eigen[1] < 0 < eigen[2]):
+                raise ValueError("changed signature of negative control 167")
+            try:
+                lorentz_volume(g)
+            except ValueError:
+                pass
+            else:
+                raise ValueError("accepted split signature")
+        else:
+            def flux(u):
+                q = g + u * P[1] + u * u / 2 * P[2]
+                h = q[1:, 1:]
+                dh = (P[1] + u * P[2])[1:, 1:]
+                adj = np.linalg.det(h) * np.linalg.inv(h)
+                return (adj @ dh) / -lorentz_volume(q)
+            step = 1e-5
+            dflux = (flux(step) - flux(-step)) / (2 * step)
+            A = lorentz_volume(g) * (gi @ R)[1:, 1:]
+            w1 = finite_max(w1, A + dflux / 2)
+            valid += 1
+        # Keep both remaining checks on every draw, including the control.
+        k = np.linalg.inv(g[1:, 1:]) @ P[1][1:, 1:]; G = gi @ R - np.eye(4) * np.trace(gi @ R) / 2; w2 = finite_max(w2, G[0, 0] - gi[0, 0] / 8 * (np.trace(k)**2 - np.trace(k @ k)))
         h, h1, h2 = np.eye(2) + np.clip(sym(2, .1), -.3, .3), sym(2), sym(2); Z = lambda m, c: np.block([[np.array([[0, c], [c, 0.]]), np.zeros((2, 2))], [np.zeros((2, 2)), m]]); R = ricci(Z(h, 1.), Z(h1, 0.), Z(h2, 0.))
         L = lambda u: np.linalg.det(h + u * h1 + u * u / 2 * h2)**.25; e = 1e-3; LL = (-L(2 * e) + 16 * L(e) - 30 * L(0) + 16 * L(-e) - L(-2 * e)) / (12 * e * e) / L(0); m = np.linalg.inv(h) @ h1; t = m - np.eye(2) * np.trace(m) / 2
-        r = abs(-2 * LL - np.trace(t @ t) / 4 - R[0, 0]); assert np.isfinite(r); w3 = max(w3, r)
+        w3 = finite_max(w3, -2 * LL - np.trace(t @ t) / 4 - R[0, 0])
+    if valid != 200:
+        raise ValueError("expected 200 Lorentzian jets")
+    print("Риччи, seed 3. 200 лоренцевых рядов, №167 отклонён (2,2). Две другие проверки на 201 ряде.", file=sys.stderr)
     print(f'   200 случайных рядов: sqrt|g| R^a_b + (1/2) d/du(adj(h) h\' / -sqrt|g|): {w1:.1e}; G^u_u: {w2:.1e}; световой случай R_uu = -2L\'\'/L - tr(s^2)/4: {w3:.1e}')
 def modes():
     u = np.linspace(0, 1, 4001); I = (u > .25) & (u < .75); worst = {}
