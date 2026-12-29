@@ -1763,6 +1763,27 @@ class AssemblyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 delivery.check_paths(key, {notice: addition, name: mode})
 
+    def test_affine_replay_is_limited_to_three_existing_programs(self):
+        import gr_drafts as d
+
+        batch = "affine-replay"
+        edit = ("100644", "100644", "M")
+        paths = {p: edit for p in d.AFFINE_REPLAYS}
+        self.assertEqual(len(paths), 3)
+        self.assertEqual(d.check_paths(batch, paths), d.GUIDE)
+        for p in paths:
+            rest = {f: mode for f, mode in paths.items() if f != p}
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                d.check_paths(batch, rest)
+            with self.subTest(substitution=p), self.assertRaises(ValueError):
+                d.check_paths(batch, {**rest, p + ".bak": edit})
+            for mode in (("100644", "100755", "M"), ("000000", "100644", "A")):
+                with self.subTest(path=p, mode=mode), self.assertRaises(ValueError):
+                    d.check_paths(batch, {**paths, p: mode})
+        for p in (d.GUIDE, d.guard.RESEARCH + "D0_GR_CLOSURE_CONTRACT_RU.md"):
+            with self.subTest(extra=p), self.assertRaises(ValueError):
+                d.check_paths(batch, {**paths, p: edit})
+
     def test_link_repairs_cannot_replace_files_or_edit_the_notices(self):
         import gr_drafts as d
 
