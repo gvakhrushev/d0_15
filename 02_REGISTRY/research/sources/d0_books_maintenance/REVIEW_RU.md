@@ -421,7 +421,7 @@ PY
 | 997–1002 | §04.T, три оболочки | Добавлены рациональная область радиусов, [ненулевой коммутатор](../../../../03_FORMALIZATION/D0/Geometry/TorusCore13GeometryOrigin.lean#L85-L99), выбор пары операторов в [численном примере](../../../../04_CERTIFICATES/vp_generation_selector_origin.py#L49-L79) и приложение к 27 тройкам. У перестановки из §04.24 все три диагональных элемента матрицы Грама дефекта равны 2. В [подгонке](../../../../04_CERTIFICATES/vp_core13_shell_geometry_passport.py#L149-L189) повторяются две точки и радиус B. Получены 1,069452 и 0,973255. |
 | 1003–1032 | §04.V, след | Явно указаны два пространства и средние квадраты элементов матрицы, нужные для перехода от нормы Гильберта–Шмидта к весам. Одни ранги проекторов этого перехода не определяют. |
 | 1033–1042 | Валентная оболочка | У [деления в натуральных числах](../../../../03_FORMALIZATION/D0/Matter/NuclearShellContactSRC.lean#L33-L77) пример (1,1) даёт 0 вместо 1/8. Разведены [избытки 8 и 2](../../../../03_FORMALIZATION/D0/Matter/NuclearShellContactSRC.lean#L79-L114) и [приращения 8 и −6](../../../../04_CERTIFICATES/vp_nuclear_shell_contact_src.py#L55-L87). Монотонность проверена в указанном порядке сравнения. |
-| 1043–1056 | Ядерные данные | Сверены [статья](https://pubmed.ncbi.nlm.nih.gov/42236944/), [формула среднего](../../../../04_CERTIFICATES/vp_nuclear_shell_contact_src.py#L121-L154), округление обеих строк и порядок величин по CSV. Новая загрузка обеих таблиц XLSX при прямом проходе вернула HTTP 503. Ниже даны границы повтора. |
+| 1043–1056 | Ядерные данные | Сверены [статья](https://doi.org/10.1038/s41586-026-10616-2), [формула среднего](../../../../04_CERTIFICATES/vp_nuclear_shell_contact_src.py#L121-L154), округление обеих строк и порядок величин по CSV. Новая загрузка обеих таблиц XLSX при прямом проходе вернула HTTP 503. При обратной сверке обе таблицы получены и проверены, см. [повтор](#сверка-таблицы-из-04v). |
 | 1057–1070 | Коммутатор и утечка | В [проверке щели](../../../../01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#04cvftgauge-boundary-commutator-obstruction) обмен второй и третьей осей оставляет единичный вектор без утечки. Нужна оценка снизу на всём цветовом подпространстве и связь с полюсами при уточнении. |
 | 1071–1080 | Электромагнитный коэффициент | Уточнена коммутативность квадратных корней. Сверены [выбранная диагональ](../../../../04_CERTIFICATES/vp_edge_alpha_trace_constructive.py#L29-L65), [точный след](../../../../03_FORMALIZATION/D0/Spectral/ZetaResidueAlpha.lean#L32-L59) и две более близкие альтернативы для ведущего члена. Выбор шва и семи координат остаётся в [вопросах 04](../../../REVIEW_TESTS.md#книга-04). |
 | 1081–1097 | §04.25, две ошибки | Разведены [старый контрпример](../../../gr_assembly/reviews/same-gain-returns-do-not-fix-source.md#что-сравнивалось) и [условия часов](../../../gr_assembly/reviews/old-signal-and-paid-returns.md#что-устанавливает-цену). Свёртка с обратной метрикой даёт $4L-3r\operatorname{tr}_g D_J$. Восстановление r требует ненулевого знаменателя. |
@@ -448,10 +448,11 @@ with (root / "nature2026_src_results.csv").open() as f:
             for row in csv.DictReader(f)]
 assert len(rows) == 2
 for row, model, displayed in zip(rows, src.comparisons(),
-                                 [(1.097, .028, 1.09270), (1.493, .039, 1.47410)]):
+                                 [(1.097, .028, 1.09270, .01757), (1.493, .039, 1.47410, .02631)]):
     assert model.items() <= row.items()
     assert (row["observed_integral_ratio"], row["observed_integral_error"],
-            round(row["observed_bin_weighted_mean"], 5)) == displayed
+            round(row["observed_bin_weighted_mean"], 5),
+            round(row["observed_bin_weighted_error"], 5)) == displayed
 summary = src.report(rows)
 summary["source_sha256"] = {k: v["sha256"] for k, v in files.items()}
 assert summary == json.loads((root / "nature2026_src_summary.json").read_text())
@@ -459,6 +460,37 @@ assert summary["status"].startswith("PASS_")
 print([r["comparison"] for r in rows])
 PY
 ```
+
+При обратной сверке на `7bf6a7fa9` повтор `--mode nature2026_source_data --fetch --check` прошёл. Оба XLSX с сайта издателя совпали по SHA-256 с манифестом. Из листа `Values` рис. 3 получены четыре значения с учётом погрешностей. Из `Sheet1` рис. 2 независимо пересчитаны обе средние и их ошибки по десяти интервалам без учёта ковариации. Все восемь чисел совпали с CSV. Для независимого повтора с `openpyxl` используйте ту же проверку хеша до чтения таблиц.
+
+```sh
+python3 -B - <<'PY'
+import sys
+from decimal import Decimal as D, getcontext
+from openpyxl import load_workbook
+sys.path.insert(0, "04_CERTIFICATES")
+import vp_nuclear_shell_contact_src as src
+getcontext().prec = 45
+files = src.pinned_files(src.DEFAULT_MANIFEST)
+def rows(i, name):
+    stream = src.source_table(files[f"source_data_fig{i}"], fetch=True)
+    return list(load_workbook(stream, data_only=True, read_only=True)[name].values)
+a, b = rows(2, "Sheet1"), rows(3, "Values")
+assert len(a) == 11 and (a[1][1], a[-1][3]) == (0.375, 0.7)
+for key in ("Ca48/Ca40", "Fe54/Ca48"):
+    j = a[0].index(key)
+    assert a[0][j+1] == key + " Uncer"
+    v = [(D(str(r[j])), D(str(r[j+1]))) for r in a[1:]]
+    assert all(e > 0 for x, e in v)
+    w = sum(e**-2 for x, e in v)
+    m = sum(x/e**2 for x, e in v)/w
+    q = sum(((x-m)/e)**2 for x, e in v)/9
+    integral, = [r[1:3] for r in b[1:] if r[0] == key]
+    print(key, integral, round(m, 10), round((1/w).sqrt(), 10), round(q, 5))
+PY
+```
+
+Последний столбец — дополнительная проверка подгонки одной константы. По опубликованным ячейкам χ²/9 получается 1,47180 и 1,32369. В [подписи к рис. 2](https://www.nature.com/articles/s41586-026-10616-2#Fig2) указаны 1,46 и 1,32. Для первого отношения остаётся различие в сотой доле. Например, прибавка 0,0002 ко всем десяти ошибкам сохраняет их округление до тысячных и даёт 1,46194. Это проверка чувствительности. Для точного воспроизведения подписи нужны исходная точность и способ подгонки. В критерий из §04.V это число не входит.
 
 ### Перебор для следа на рёбрах
 
@@ -1473,3 +1505,4 @@ cmp "$dest/expected.json" "$dest/read.json"
 | [07.57, первый возврат](../../../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0757-a-worked-test-of-the-gravity-claim) | В [целочисленном сравнении](../../../../05_EXPERIMENTS/CausalIntervals/check_price.py#L174-L236) при n=256 обе стороны дают для временного столбца W около −0,937501, что по модулю превышает 9/128. Сверены [устранение 32 из 74 уравнений](../../../gr_assembly/reviews/one-history-gr-composition.md#5-образ-источника-и-правый-подъём), усиление, норма и [оба предела](../../../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#the-two-directions-of-the-limit). | Нужен один и тот же [получатель прежнего ответа](../../../gr_assembly/reviews/old-signal-and-paid-returns.md). На [другом правиле выдачи](../../../../03_FORMALIZATION/D0/GRClosure/GRFinishWiring.lean#L221-L242) единичный выброс нарушает допуск при сохранении предела. Восстановлены пять адресов по строкам и 49 привязок ID. [Размеры зон](../../../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0726-graph-distance-signature-and-the-smooth-limit) ограничивают перестановки. [Условие насыщения](../../../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0740-capacity-flux-and-a-macroscopic-interpretation) само не даёт гравитационной динамики. |
 | [06.44, переход между уровнями](../../../../01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0644-checking-the-comparison-across-scales) | [Обратный сдвиг](../../../../03_FORMALIZATION/D0/Condensed/GoldenTorusCoding.lean#L224-L240) возникает после перестановки координат и обращения матрицы. [Массы Парри](../../../../01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0630a1-toral-markov-coding-and-its-boundary) имеют отношение φ² к 1. [Сравнение окон](../../../../01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06v16-two-split-rule--medium-archive-and-observer-purification) использует один вход. В [разборе спектра](../../../../01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#moving-the-differential-and-changing-a-return) повторить перенос через diag(2,1) и один оборот с фазой −1. Проверены 16 меток, 24 перестановки ролей и длины 2, 3, 5. | Сюръекция не даёт единственной записи. [Ограниченная башня](../../../../03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean#L333-L345) несовместима с равномерным нижним порогом для модуля определителя при данных условиях. Для [вывода Бианки](../../../../03_FORMALIZATION/D0/Gauge/GradedBianchiIdentity.lean#L13-L21) требуется градуированный комплекс. Сверены 32 привязки ID и 73 диапазона входящих ссылок. |
 | [05.31, сравнение с ориентиром](../../../../01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0531-benchmark-inputs-and-comparisons) | Повтор приведённой выше десятичной проверки даёт 877,870619 с при показателях 19 и 14. В [§05.11](../../../../01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0511-external-data-and-scheme-discipline) сверены две области жёсткости и шесть коэффициентов по [рис. 4 и табл. I AMS](https://journals.aps.org/prl/pdf/10.1103/d2vf-fw3v#page=6). В [§05.12a](../../../../01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0512a-destructive-no-go-stress-tests) проверить четыре маски и умножить матрицу проектора на обмен с обеих сторон. | [Числа в Lean](../../../../03_FORMALIZATION/D0/Integration/V15/PhysicalBoundary.lean#L55-L67) заданы. Коэффициент при потоке фтора и доля вторичного потока различны. [Тест обмена](../../../../04_CERTIFICATES/vp_no_go_stress_test_suite.py#L21-L45) исключает координатные маски ранга один. Прямая (1,1) инвариантна. Добавлены шесть привязок ID и переход из [монографии](../../../frontier/D0_RESEARCH_MONOGRAPH.md#L107) к условию на рост кратности. Устранён повтор перед сравнительной таблицей. |
+| [04.26, два поля](../../../../01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#comparing-the-two-field-conventions) | В логарифмических координатах множители ℓ переводят производные в ковектор. На окружности при t=1 квадрат его предельной нормы равен 9·2/9. Для проверки см. [два исходных соглашения](#сверка-двух-соглашений-из-0426). В [§04.16.2](../../../../01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#04162-shell-metric-boundary) знаки на шести концах разделяют три корня без округления. | Порядок корней оставляет выбор ориентации. В [§04.6.PAULI](../../../../01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#046pauli-exchange-exclusion-and-a-separate-rate-estimate) различены билинейные операторы, их произведения и все сохраняющие степень матрицы. Сверены 12 ID и три входящих диапазона. Для [§04.V](#сверка-таблицы-из-04v) получены оба исходных файла, отдельно отмечена точность подписи к рис. 2. |
