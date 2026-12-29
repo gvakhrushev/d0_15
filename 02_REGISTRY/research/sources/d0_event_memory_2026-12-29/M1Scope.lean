@@ -220,6 +220,98 @@ theorem or_never_half {n a : ℕ} (h : OrCount n a) : 2*a ≠ 4^n := by
     | succ n ih => rw [pow_succ]; omega
   omega
 
+/-- Physical interchange of the first two output ports, acting on event masks. -/
+abbrev Mask := Bool × Bool × Bool
+
+def switch (e : Mask) : Mask := (e.2.1,e.1,e.2.2)
+
+def weight (a b c : ℝ) (e : Mask) :=
+  (if e.1 then a else 0) + (if e.2.1 then b else 0) + (if e.2.2 then c else 0)
+
+theorem switch_iff (a b c : ℝ) :
+    (∀ e, weight a b c (switch e) = weight a b c e) ↔ a = b := by
+  constructor
+  · intro h
+    simpa [weight, switch] using (h (true,false,false)).symm
+  · rintro rfl ⟨i,j,k⟩
+    cases i <;> cases j <;> simp [weight, switch]
+
+def orMass (e : Mask) : ℕ :=
+  (if e.1 then 4 else 0) + (if e.2.1 then 9 else 0) + (if e.2.2 then 3 else 0)
+
+theorem or_separates : Function.Injective orMass := by
+  rintro ⟨a,b,c⟩ ⟨d,e,f⟩
+  cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases f <;> decide
+
+/-- Both inputs have been switched when the comparison is made. -/
+theorem same_verdict (e f : Mask) :
+    orMass (switch e) = orMass (switch f) ↔ orMass e = orMass f := by
+  rw [or_separates.eq_iff, or_separates.eq_iff]
+  exact (show Function.Involutive switch from fun _ => rfl).injective.eq_iff
+
+def checkStep (v : Mask × Mask × Bool) : Mask × Mask × Bool :=
+  let e := switch v.1
+  let f := switch v.2.1
+  (e, f, if orMass e = orMass f then v.2.2 else !v.2.2)
+
+theorem reversible_check : Function.Involutive checkStep := by
+  rintro ⟨e,f,z⟩
+  change (e,f,if orMass e = orMass f then
+    (if orMass (switch e) = orMass (switch f) then z else !z) else
+    !(if orMass (switch e) = orMass (switch f) then z else !z)) = (e,f,z)
+  by_cases h : orMass e = orMass f <;> simp [same_verdict, h]
+
+theorem switch_counterexample :
+    good (values 4 9 3) ∧ Function.Involutive checkStep ∧
+    (∀ e f, orMass (switch e) = orMass (switch f) ↔ orMass e = orMass f) ∧
+    orMass (true,false,false) ≠ orMass (switch (true,false,false)) :=
+  ⟨good_of_card (by decide),reversible_check,same_verdict,by decide⟩
+
+/-- The old evidence must factor through the actual destination address.
+The protocol only has to distinguish sources inside this one branch. -/
+theorem destination_bound {P : VerificationProtocol} (V : VerificationContract P)
+    {S D : Type} [Fintype S] [Fintype D] (src : S ↪ P.State) (move : S → D)
+    (recover : D → P.Record) (ok : ∀ x, recover (move x) = P.record (src x)) :
+    Fintype.card S ≤ Fintype.card D := by
+  apply Fintype.card_le_of_injective move
+  intro x y e
+  apply src.injective
+  apply record_injective V
+  rw [← ok, ← ok, e]
+
+theorem closed_exchange {P : VerificationProtocol} (V : VerificationContract P)
+    {S D : Type} [Fintype S] [Fintype D] (s : S ↪ P.State) (d : D ↪ P.State)
+    (f : S → D) (g : D → S) (u : D → P.Record) (v : S → P.Record)
+    (hf : ∀ x, u (f x) = P.record (s x)) (hg : ∀ y, v (g y) = P.record (d y)) :
+    Fintype.card S = Fintype.card D :=
+  le_antisymm (destination_bound V s f u hf) (destination_bound V d g v hg)
+
+/-- Additional destinations are counted even when the branch itself is read correctly. -/
+theorem excess_destinations {P : VerificationProtocol} (V : VerificationContract P)
+    {S D A : Type} [Fintype S] [Fintype D] [Fintype A] (src : S ↪ P.State)
+    (move : S → D ⊕ A) (recover : D ⊕ A → P.Record)
+    (ok : ∀ x, recover (move x) = P.record (src x)) :
+    Fintype.card S - Fintype.card D ≤ Fintype.card A := by
+  have h := destination_bound V src move recover ok
+  rw [Fintype.card_sum] at h
+  omega
+
+/-- Local changes of grouping on a fixed exterior. No probabilities occur here. -/
+theorem local_regrouping (H L : Type) [Fintype H] [Fintype L] :
+    Nonempty (L ≃ (H × H)) ↔ Fintype.card L = Fintype.card H ^ 2 := by
+  constructor
+  · rintro ⟨f⟩
+    simpa [Fintype.card_prod, pow_two] using Fintype.card_congr f
+  · intro h
+    exact ⟨Fintype.equivOfCardEq (by simpa [Fintype.card_prod, pow_two] using h)⟩
+
+/-- A single fixed reference detects the defect even for correlated lines.
+Only equality of the two original short marginals is needed. -/
+theorem mismatch (s d ref both : ℝ) (h : s = ref) :
+    (d - both) - (ref - both) = d - s := by
+  rw [h]
+  ring
+
 end D0.EventMemory.Scope
 #print axioms D0.EventMemory.Scope.verification_does_not_force_four
 #print axioms D0.EventMemory.Scope.pair_data_insufficient
@@ -228,3 +320,9 @@ end D0.EventMemory.Scope
 #print axioms D0.EventMemory.Scope.two_bits_fail
 #print axioms D0.EventMemory.Scope.copy_refresh
 #print axioms D0.EventMemory.Scope.or_never_half
+#print axioms D0.EventMemory.Scope.switch_iff
+#print axioms D0.EventMemory.Scope.switch_counterexample
+#print axioms D0.EventMemory.Scope.closed_exchange
+#print axioms D0.EventMemory.Scope.excess_destinations
+#print axioms D0.EventMemory.Scope.local_regrouping
+#print axioms D0.EventMemory.Scope.mismatch
