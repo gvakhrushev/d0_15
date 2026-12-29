@@ -1117,66 +1117,82 @@ symbolic readout would also have to specify its partition.
 
 ## 07.26 Graph distance, signature and the smooth limit
 
-The four matrices in `D0-CARRIER-003` satisfy $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I$ with the chosen convention $\eta=\operatorname{diag}(1,-1,-1,-1)$. The role count alone leaves the choice of sign open. The following distance calculation is positive.
+The four [matrices](../03_FORMALIZATION/D0/Algebra/GammaMatrices.lean#L25-L80) in `D0-CARRIER-003` satisfy the [Clifford relation](../03_FORMALIZATION/D0/Algebra/Clifford.lean#L5-L8) $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I$ with the chosen convention $\eta=\operatorname{diag}(1,-1,-1,-1)$. The role count alone leaves the choice of sign open. The [Lorentz bridge](../03_FORMALIZATION/D0/Bridge/LorentzBridge.lean#L10-L21) takes a macroscopic limit and integration of the spin cover as hypotheses. The next distance calculation is positive.
 
-Give each unit edge $(i,j)$ a two-dimensional block with $D$ the endpoint swap and $f$ acting by $\operatorname{diag}(f_i,f_j)$. Taking their direct sums gives
+On a finite connected graph with at least one edge, give each unit edge $(i,j)$ a two-dimensional block with $D$ the endpoint swap and a real $f$ acting by $\operatorname{diag}(f_i,f_j)$. Each commutator block is $f_j-f_i$ times the matrix with rows $(0,1),(-1,0)$. Taking direct sums gives
 
 $$
 \|[D,f]\|=\max_{i\sim j}|f_i-f_j|.
 $$
 
-Telescoping along a shortest path bounds $|f_p-f_q|$ by the graph distance on this unit ball. The function $f_x=d(p,x)$ attains equality (`D0-CONNES-DISTANCE-GEODESIC-001`). On the path of three vertices, using vertex adjacency for $D$ instead gives norm $\sqrt2$ for $f=(0,1,2)$, versus one with edge blocks. No clock enters this calculation.
+On the ball $\|[D,f]\|\le1$, telescoping along a shortest path gives $|f_p-f_q|\le d(p,q)$. The function $f_x=d(p,x)$ attains equality by the triangle inequality ([`D0-CONNES-DISTANCE-GEODESIC-001`](../04_CERTIFICATES/vp_connes_distance_geodesic.py#L36-L72)). On the path of three vertices, using vertex adjacency for $D$ instead gives norm $\sqrt2$ for $f=(0,1,2)$, since the commutator has squared singular values $2,2,0$. The edge blocks give one. No clock enters this calculation.
 
-`D0-IM-003` supplies a semigroup identity. `D0-SMOOTH-001` assumes compatibility, nondegeneracy, heat convergence, a four-dimensional Weyl law and signature. The [flat heat limit](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06spectral1-what-converges-under-fresh-sampling) covers the specified periodic differences. The smooth interpretation in `D0-SMOOTH-MANIFOLD-PASSPORT-001` also needs the following two steps.
+[`D0-IM-003`](../03_FORMALIZATION/D0/IM/ContinuumFromFractalTick.lean#L56-L78) gives $A(s+t)=A(s)A(t)/A_0$ for $A(t)=A_0\varphi^{-t}$ and $A_0\ne0$. [`D0-SMOOTH-001`](../03_FORMALIZATION/D0/Bridge/SmoothMetricBridge.lean#L6-L21) takes compatibility, nondegeneracy, heat convergence, a four-dimensional Weyl law and signature as inputs. The [flat heat limit](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06spectral1-what-converges-under-fresh-sampling) covers the specified periodic differences. The smooth interpretation in `D0-SMOOTH-MANIFOLD-PASSPORT-001` also needs the following two steps.
 
-- `D0-RIEFFEL-GHP-CONTINUUM-OWNER-001` requires a specified convergence claim (`ASSUMP-RIEFFEL-GHP`).
-- `D0-CONNES-RECONSTRUCTION-OWNER-001` requires the hypotheses of reconstruction on the limit (`ASSUMP-CONNES-RECONSTRUCTION`).
+- [`D0-RIEFFEL-GHP-CONTINUUM-OWNER-001`](../03_FORMALIZATION/D0/Bridge/RieffelGHPBridge.lean#L13-L26) requires an actual metric, a proof of convergence in it and identification of the limit ([`ASSUMP-RIEFFEL-GHP`](../02_REGISTRY/assumptions.csv#L19)).
+- [`D0-CONNES-RECONSTRUCTION-OWNER-001`](../03_FORMALIZATION/D0/Bridge/ConnesReconstructionBridge.lean#L13-L26) requires the algebraic and analytic hypotheses of reconstruction on the limit triple ([`ASSUMP-CONNES-RECONSTRUCTION`](../02_REGISTRY/assumptions.csv#L11)). Eigenvalues alone are insufficient.
 
-`vp_smooth_manifold_passport.py` checks registration and wording under `D0-BRIDGE-COMPRESSION-001`. See §07.52 for the remaining gap.
+[`vp_smooth_manifold_passport.py`](../04_CERTIFICATES/vp_smooth_manifold_passport.py#L36-L60) checks registration and wording under `D0-BRIDGE-COMPRESSION-001`. See [§07.52](#0752-which-limit-would-finish-the-argument) for the remaining gap.
 
 ## 07.27 Three different Laplacians
 
 | Operator | Null mode | Use |
 |---|---|---|
-| Diagonal entries $x.\mathrm{val}$ | First basis vector | `D0-ARCHIVE-LAPLACIAN-001`, lift and positivity checks |
-| Unit cycle $L_N$ for $N\ge3$ | Constant vector | Dirichlet energy and seam calculation |
-| Product of four cycles with each factor scaled by $N^2$ | Constant vector | Approximation on a flat unit torus |
+| Diagonal entries $x.\mathrm{val}$ | First basis vector | [`D0-ARCHIVE-LAPLACIAN-001`](../03_FORMALIZATION/D0/Geometry/ArchiveLaplacianProperties.lean#L14-L46), positivity and kernel |
+| Simple unit cycle $L_N$ for $N\ge3$ | Constant vector | [Nearest neighbours with off-diagonal weight $-1$](../03_FORMALIZATION/D0/Geometry/ArchiveLaplacianPhaseNaturality.lean#L24-L43), Dirichlet energy and seam |
+| Sum of four simple cycle Laplacians on separate axes, scaled by $N^2$ | Constant vector | [Flat product model](../03_FORMALIZATION/D0/Geometry/ArchiveRoleProductLaplacian.lean#L117-L126) with periods normalized to one |
 
-The diagonal operator sends the constant one to the vector of indices. A second distinction concerns distance. At displacement $(1/4,1/4,0,0)$, $\ell^1$ gives $1/2$ while $\ell^2$ gives $\sqrt{1/8}$ (`D0-ARCHIVE-HODGE-DIRAC-EUCLIDEAN-METRIC-MISMATCH-NOGO-001`). For scalar point multiplication, the [finite Hodge/CAR calculation](../02_REGISTRY/research/A4D_NATIVE_HODGE_CONNES_METRIC.md) gives the Euclidean product of circle distances. The distance theorem is analytic. Lean checks the operator identities.
+The diagonal operator sends the constant one to the vector of indices. For $N=2$, a simple edge and a forward periodic difference give different Laplacians. The former has degree one, the latter counts both arcs and has degree two. Their four-axis sums have unscaled diagonal entries 4 and 8. They agree for $N\ge3$. See the [two-site test](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06spectral1-what-converges-under-fresh-sampling).
+
+**Which point distance?** At displacement $(1/4,1/4,0,0)$, $\ell^1$ gives $1/2$ and $\ell^2$ gives $\sqrt{1/8}$. [`D0-ARCHIVE-HODGE-DIRAC-EUCLIDEAN-METRIC-MISMATCH-NOGO-001`](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeDiracMetricMismatchNoGo.lean#L62-L67) proves the arithmetic discrepancy. Its proposition contains no operator.
+
+For the [Hodge/CAR operator](../02_REGISTRY/research/A4D_NATIVE_HODGE_CONNES_METRIC.md#1-fix-the-actual-triple-and-its-readout) at $N\ge2$, use real scalar multiplication at every site on all sixteen occupation states. If $\ell_r$ is the shortest coordinate separation in steps, the distance is $\sqrt{\sum_r\ell_r^2}/N$. To see the [upper bound](../02_REGISTRY/research/A4D_NATIVE_HODGE_CONNES_METRIC.md#2-upper-bound-from-every-actual-fock-column), test every commutator column. The possible occupations recover all corner gradients of the multilinear interpolant. Their convex combinations bound the gradient on a cube. Column bounds alone need not control the operator norm. For the [lower bound](../02_REGISTRY/research/A4D_NATIVE_HODGE_CONNES_METRIC.md#3-sharp-lower-bound-from-existing-scalar-fields) use the sum of coordinate distances from the start, weighted by $\ell_r/(N\|\ell\|_2)$ for distinct endpoints. Anticommutation cancels the cross terms in the squared norm. This function attains the bound.
+
+The distance proof is analytic. The [formal calculation](../02_REGISTRY/research/certificates/a4d_native_hodge_connes_metric.lean) verifies operator identities. The [numerical and exact checks](../02_REGISTRY/research/certificates/a4d_native_hodge_connes_metric_check.py) include a counterexample to replacing the operator norm by the largest column norm. Use the [original inputs and replay command](../02_REGISTRY/research/sources/d0_books_maintenance/REVIEW_RU.md#повтор-метрики-ходжа). The stored test also checks the historical Book 03 file.
 
 ## 07.28 Compatibility of quadratic forms
 
-Let $Bf=(f_0,\ldots,f_{N-1},f_0)$ and use the simple cycle with $N=n+2$. For $N\ge3$ the extra edge has zero difference, so $B^\top L_{N+1}B=L_N$. At $N=2$ the triangle counts the original difference twice and gives $2L_2$. Replacing $L_N$ by $N^2 L_N$ multiplies each factor by $((N+1)/N)^2$ (`D0-ARCHIVE-METRIC-LAPLACIAN-SCALE-OWNER-001`).
+Let $Bf=(f_0,\ldots,f_{N-1},f_0)$ and use the simple cycle with $N=n+2$, $n\ge0$. For $N\ge3$, the closing edge is replaced by an edge of the same difference and a zero difference. Thus $B^\top L_{N+1}B=L_N$. At $N=2$ the triangle counts the original difference twice and gives $2L_2$. Replacing each $L_j$ by $j^2 L_j$ multiplies the pullback factor by $((N+1)/N)^2$ ([scale comparison](../03_FORMALIZATION/D0/Geometry/ArchiveMetricLaplacianScaleNoGo.lean#L81-L89), `D0-ARCHIVE-METRIC-LAPLACIAN-SCALE-OWNER-001`).
 
-`D0-ARCHIVE-LAPLACIAN-RG` proves both energy factors. The lift fails to intertwine the two operators at every level.
+`D0-ARCHIVE-LAPLACIAN-RG` gives [both energy factors](../03_FORMALIZATION/D0/Geometry/ArchiveSeamCanonicity.lean#L301-L307) by pullback. The lift [fails to intertwine](../03_FORMALIZATION/D0/Geometry/ArchiveSeamCanonicity.lean#L241-L253) the two unscaled operators at every level. Preserving the quadratic form on lifted inputs does not prescribe the full output vector.
 
 ## 07.29 The seam in one and four dimensions
 
-For $N\ge3$, the only nonzero rows of $C=L_{N+1}B-BL_N$ return $f_{N-1}-f_0$ and $f_1-f_0$. They are
-independent. Hence $(\operatorname{rank}C,\|C\|_{\rm HS}^2,\langle C,B\rangle)=(2,4,-2)$. At $N=2$ only the middle
-row survives, returning $f_1-f_0$. The triple is $(1,2,1)$. Independent relabellings preserve the norm
-(`D0-ARCHIVE-SEAM-CANONICITY-001`). Starting at $n=0$,
+For $N\ge3$, the only nonzero rows of the [unscaled difference](../03_FORMALIZATION/D0/Geometry/ArchiveSeamCanonicity.lean#L139-L157) $C=L_{N+1}B-BL_N$ are rows 0 and $N$, returning $f_{N-1}-f_0$ and $f_1-f_0$. They are
+independent. Hence $(\operatorname{rank}C,\|C\|_{\rm HS}^2,\langle C,B\rangle)=(2,4,-2)$ in the Frobenius pairing. At $N=2$ only the middle
+row survives, returning $f_1-f_0$. The [triple](../03_FORMALIZATION/D0/Geometry/ArchiveSeamCanonicity.lean#L175-L191) is $(1,2,1)$. Independent permutations of input and output labels preserve the sum of squares
+([`D0-ARCHIVE-SEAM-CANONICITY-001`](../03_FORMALIZATION/D0/Geometry/ArchiveSeamCanonicity.lean#L381-L395)). Starting at $n=0$,
 the first $m+1$ squared norms therefore sum to $2+4m$.
 
-In four dimensions, each term in the commutator replaces one factor of $B^{\otimes4}$ by
+In four dimensions take the sum of the four single-axis operators acting on separate factors. In the [difference of the two transports](../03_FORMALIZATION/D0/Geometry/ArchiveSeamCurvatureScope.lean#L148-L171) each summand replaces one factor of $B^{\otimes4}$ by
 $C$. Write $b=\|B\|_{\rm HS}^2=N+1$. The four squares and twelve ordered cross terms give
 
 $$
 \|C^{(4)}\|_{\rm HS}^2=4\|C\|_{\rm HS}^2 b^3+12\langle C,B\rangle^2 b^2=\begin{cases}324&N=2,\\16(N+1)^2(N+4)&N\ge3.\end{cases}
 $$
 
-Counting the two-vertex edge twice gives 864 instead of 324 (`D0-ARCHIVE-SEAM-CURVATURE-SCOPE-001`). In a pullback the other three factors contribute
-$B^\top B$ each. The diagonal ratios at the all-zero and all-one sites differ by $2^3$, ruling out any common scalar (`D0-ARCHIVE-1D-TO-4D-RG-LIFT-NOGO-001`).
+For a doubled two-vertex edge the two outer rows of $C$ both return $f_1-f_0$, with zero middle row. The triple becomes $(1,4,-2)$, giving $864$ instead of $324$ (`D0-ARCHIVE-SEAM-CURVATURE-SCOPE-001`).
 
-**Which limit?** The flat and product maps from 81 sites to 16 have six and sixteen points above zero. [Book 06 §06.34](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0634-refinement-seam-as-archive-forgetting-boundary) separates their complete address histories (`D0-ARCHIVE-OPERATOR-IDENTITY-AUDIT-001`, `D0-ARCHIVE-TWO-LIMIT-SEPARATION-001`). Even under arbitrary bijections with Hodge sites, a [collapsed fibre](../02_REGISTRY/research/A4D_NATIVE_HODGE_ARCHIVE_METRIC_REFINEMENT.md#4-the-declared-physical-mesh-family-already-witnesses-the-obstruction) excludes uniform $O(1/L)$ distortion of the full point metric on doubling.
+**Why the energy factor does not transfer.** When pulling back a single-axis term, each of the other three axes contributes
+$B^\top B=\operatorname{diag}(2,1,\ldots,1)$. The two [diagonal ratios](../03_FORMALIZATION/D0/Geometry/ArchiveSeamCurvatureScope.lean#L124-L143) at the all-zero and all-one sites differ by a factor $2^3$, ruling out a common scalar (`D0-ARCHIVE-1D-TO-4D-RG-LIFT-NOGO-001`).
 
-**Can the record recover the response?** Fix a nonempty class of admissible inputs at each level. Let $r_n(x)$ be the retained record and $F_n(x)$ the required response in a common metric at that level. A function of $r_n$ alone can approximate $F_n$ uniformly with vanishing error [exactly when](../03_FORMALIZATION/D0/Geometry/ArchiveTwoLimitSeparation.lean#L231-L251) all pairs having the same record give responses whose separation tends uniformly to zero.
+**Which limit?** The flat and product maps from 81 sites to 16 have six and sixteen points above zero. [Book 06 §06.34](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0634-refinement-seam-as-archive-forgetting-boundary) separates their complete address histories (`D0-ARCHIVE-TWO-LIMIT-SEPARATION-001`). The [operator comparison](../03_FORMALIZATION/D0/Geometry/ArchiveOperatorIdentityAudit.lean#L96-L107) distinguishes the pulled-back record kernel from the index diagonal (`D0-ARCHIVE-OPERATOR-IDENTITY-AUDIT-001`).
 
-Indeed, an error below $\epsilon/2$ bounds the separation by $\epsilon$ by the triangle inequality. Conversely choose one representative per occupied record and use its response. This proves existence. Physical admission still requires a realizable reader. For §07.0 compare the **full** covectors after transport, with actual gain and the factor $1+\|R_h\|$ in the bound.
+For the flat map from side $2L$ down to $L$, compose the successive reductions modulo $t^4$. The labels $0$ and $t^4$ for $L\le t<2L$ all project to zero. Under arbitrary bijections with the Hodge sites, if the distortion in the full point distance is $\eta$, these $L+1$ points fit in a ball of radius $\eta$ about any one of them. Each coordinate has at most $4L\eta+1$ possible values. Thus
 
-A continuous choice of discrete records on a connected field family is constant at each level. Any pointwise limit of functions of those records alone into a Hausdorff space is constant too. This [obstruction](../03_FORMALIZATION/D0/Geometry/ArchiveTwoLimitSeparation.lean#L203-L226) allows discontinuous quantization or extra real data. Neither is assumed to be available.
+$$
+ \eta\ge\frac{(L+1)^{1/4}-1}{4L}.
+$$
 
-For the metric model see `D0-ARCHIVE-ROLE-PHASE-PRODUCT-CARRIER-001`, `D0-ARCHIVE-PHASE-EDGE-METRIC-SCALE-001` and `D0-ARCHIVE-4D-METRIC-LAPLACIAN-001`. The flat target in `D0-ARCHIVE-4D-CURVATURE-PERTURBATION-BRIDGE-001` has zero curvature by convention. `D0-ARCHIVE-CONCRETE-SPECTRAL-PROPINQUITY-001` remains open. `D0-A2-EINSTEIN-DIVERGENCE-OBSTRUCTION-NOGO-001` limits the inference from a trace square to a conserved tensor.
+This [packing bound](../02_REGISTRY/research/A4D_NATIVE_HODGE_ARCHIVE_METRIC_REFINEMENT.md#4-the-declared-physical-mesh-family-already-witnesses-the-obstruction) excludes uniform $O(1/L)$ distortion on doubling, even if $L$ stays a multiple of four. It allows slower convergence to zero. Other correspondences between the grids are a separate question.
+
+**Can the record recover the response?** Fix a nonempty class of admissible inputs at each level. Let $r_n(x)$ be the retained record and $F_n(x)$ the required response in a common pseudometric at that level. A function of $r_n$ alone can approximate $F_n$ uniformly with vanishing error [exactly when](../03_FORMALIZATION/D0/Geometry/ArchiveTwoLimitSeparation.lean#L231-L251) all pairs having the same record give responses whose separation tends uniformly to zero.
+
+Indeed, an error below $\epsilon/2$ bounds the separation by $\epsilon$ by the triangle inequality. Conversely choose one representative per occupied record and use its response. For unoccupied records use the response of any input at that level. This proves existence. Physical admission still requires a realizable reader. For [§07.0](#the-two-directions-of-the-limit) compare the **full** covectors after transport, with actual gain and the factor $1+\|R_h\|$ in the bound.
+
+A continuous encoding of a connected field family into a discrete or totally disconnected space is constant at each level because its image is connected. Any pointwise limit of functions of those records alone into a Hausdorff space is constant too. This [obstruction](../03_FORMALIZATION/D0/Geometry/ArchiveTwoLimitSeparation.lean#L203-L226) leaves discontinuous quantization and additional real data as possibilities. Their physical availability needs justification.
+
+For the metric model see [`D0-ARCHIVE-ROLE-PHASE-PRODUCT-CARRIER-001`](../03_FORMALIZATION/D0/Geometry/ArchiveRolePhaseCarrier.lean#L26-L45), [`D0-ARCHIVE-PHASE-EDGE-METRIC-SCALE-001`](../03_FORMALIZATION/D0/Geometry/ArchivePhaseEdgeMetricScale.lean#L33-L57) and [`D0-ARCHIVE-4D-METRIC-LAPLACIAN-001`](../03_FORMALIZATION/D0/Geometry/ArchiveRoleProductLaplacian.lean#L117-L126). The flat target in [`D0-ARCHIVE-4D-CURVATURE-PERTURBATION-BRIDGE-001`](../03_FORMALIZATION/D0/Geometry/Archive4DCurvaturePerturbationBridge.lean#L14-L20) has zero curvature by convention. [`D0-ARCHIVE-CONCRETE-SPECTRAL-PROPINQUITY-001`](../03_FORMALIZATION/D0/Geometry/ArchiveConcreteSpectralPropinquity.lean#L26-L44) adds two assumed bounds via a common limit. Proving the stage estimates remains open. [`D0-A2-EINSTEIN-DIVERGENCE-OBSTRUCTION-NOGO-001`](#the-edge-derivative-and-the-conserved-matrix) limits the inference from a trace square to a conserved tensor.
 
 ## 07.30 Variation of one seam and of the total action
 

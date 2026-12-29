@@ -865,6 +865,35 @@ git show "$f.json" | cmp - "$tmp/controls.json"
 
 [Полная цена](../d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py), blob `d29734a6bb7ee96a588e1e70fac14dd075c8d901`. При n от 128 до 512 у заданного решения ошибки по узлам и связям упали с 0,04724858 до 0,00296755 и с 0,42956434 до 0,10795643. В строках вывода `one ordered group` для n = 64 и 256 пороги 9/64 и 9/128. В аффинном примере не прошла строка 66, с источником прошли все, после его удаления при той же метрике отклонены строки 1 и 5. В отдельном тесте `exact wave at joint widths` при n = 16384 добавка x² дала четыре ненулевые разности. Конечный прогон проверяет конкретные входы. Переход ко всему семейству опирается на указанные ниже оценки и гипотезы.
 
+### Повтор метрики Ходжа
+
+В [§07.27](../../../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0727-three-different-laplacians) используется [аналитическое доказательство](../../A4D_NATIVE_HODGE_CONNES_METRIC.md). Для проверки важна пара версий. В [записи компиляции](https://github.com/gvakhrushev/d0_15/blob/60a33aa3cdc98fc2d181e9f25f6e8687dee8a161/02_REGISTRY/research/certificates/a4d_native_hodge_connes_metric_results.json) исходный вход `569abdc48795b161aa5fe6d2a1c12ecdd05f66b0` ещё не содержит скрипта. Скрипт с проверенными входами опубликован на `60a33aa3cdc98fc2d181e9f25f6e8687dee8a161`. В `8f7300bf5` тот же скрипт, но его запуск на текущих файлах останавливается с `source_hash_primary_and_prior_input_sha256`. Из 39 транзитивных, 4 первичных и 3 сборочных входов отличается книга 03. Требуется SHA-256 `dfa47d91c4994fa8eea64cda67115590056d8aaf48605daf61a1750aaaf0646d`. Расхождение существовало уже на `4f12d7d34`.
+
+Повтор из корня репозитория с историческим коммитом в Git, Python 3.11.15, NumPy 2.4.6, SciPy 1.17.1 и SymPy 1.14.0. Временный каталог содержит только исходные файлы для этого запуска. Команды не изменяют рабочее дерево и сохранённую запись.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+set -e
+rev=60a33aa3cdc98fc2d181e9f25f6e8687dee8a161
+tmp=$(mktemp -d)
+r=02_REGISTRY/research
+f=$r/certificates/a4d_native_hodge_connes_metric
+git archive "$rev" "$f*" "$r/A4D_NATIVE_HODGE_CONNES_METRIC.md" | tar -xf - -C "$tmp"
+python3 -B - "$tmp" "$rev" "$f" <<'PY'
+import json, pathlib, subprocess, sys
+root, rev, base = sys.argv[1:]
+receipt = json.loads((pathlib.Path(root) / (base + "_results.json")).read_text())
+for group in ("primary_and_prior_input_sha256", "toolchain_input_sha256", "transitive_d0_source_sha256"):
+    for name in receipt[group]:
+        path = pathlib.Path(root) / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(subprocess.check_output(["git", "show", rev + ":" + name]))
+PY
+python3 -B "$tmp/$f"_check.py
+```
+
+Итог `PASS_NATIVE_HODGE_CONNES_METRIC 5479134 CONTROLS 19 FALSE_LEDGERS_REJECTED`. Программа сопоставляет вычисления и сохранённую компиляцию с контрольными суммами. Lean заново не запускался. Для [препятствия на уточнениях](../../A4D_NATIVE_HODGE_ARCHIVE_METRIC_REFINEMENT.md#4-the-declared-physical-mesh-family-already-witnesses-the-obstruction) из корня `8f7300bf5` выполнено `python3 -B 02_REGISTRY/research/certificates/a4d_native_hodge_archive_metric_refinement_check.py`, 50366 проверок, 17 испорченных записей отклонены.
+
 **Сверка 07.** На `b506a6e88` проверены строки 10, 104, 118, 121, 128, 131, 139, 147, 149, 171, 225, 258, 264, 278, 282, 285, 290, 296, 300, 307, 309, 335, 358, 367, 369, 372, 400, 431, 522, 536, 559, 571, 592, 604, 637, 642, 688, 704, 797, 822, 880, 939, 944, 952, 991, 1006. Сохранены указатель #528 на вспомогательные задачи и адрес первого примечания в [таблице соответствий](../../../LEGACY_CROSSWALK.md#book-07). В [§07.0](../../../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#070-from-verification-to-the-field-equations) использованы решения по цене и [по двенадцати применениям](../../../gr_assembly/reviews/one-history-gr-composition.md). Их область сверена с [A–D](../../A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md), [картой](../../D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен) и [проверкой #560](https://github.com/gvakhrushev/d0_15/blob/06571e4068a61c5a9a53fd63dd07d11090b6a9c6/02_REGISTRY/audit_2026_12_29/gravity.md#L50-L94).
 
 | Строки | Раздел | Вывод, источник и переход |
@@ -935,3 +964,12 @@ git show "$f.json" | cmp - "$tmp/controls.json"
 | 1002–1021 | Окно 710 | Восстановлена нижняя граница 4π − 377/60 > 333/53. На [рациональных концах](../../../../04_CERTIFICATES/vp_ew_window_forcing.py#L14-L35) ошибки 5,33528 × 10⁻⁷ и 6,02887 × 10⁻⁵. [Доказательство](../../../../03_FORMALIZATION/D0/Geometry/PhaseReturnBranchCount.lean#L57-L89) ограничивает знаменатель, а не числитель. |
 | 1022–1043 | §07.24 | Выписаны китайское разложение и условие на степень. Среди 280 единиц 35 удовлетворяют a³⁵ = 1. Для проверки [классов](../../../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0724-when-a-branch-count-gives-a-depth) умножить эту подгруппу на каждую единицу и удалить повторы множеств. Минимумы представителей 1, 3, 7, 9, 11, 13, 27, 39. Остаётся физическая привязка. |
 | 1044–1063 | §07.25 | Ближний возврат доказан разбиением окружности. Плотность и отсутствие периода отделены от [конъюнкции с размерами окон](../../../../03_FORMALIZATION/D0/Geometry/PhaseUnfoldingQuasicrystal.lean#L17-L55). Сверена дополнительная частота [префикса](../../../../04_CERTIFICATES/vp_d0_tiling_hull.py#L12-L19). |
+| 1064–1075 | §07.26, два оператора | [Клиффордова сигнатура](../../../../03_FORMALIZATION/D0/Algebra/GammaMatrices.lean#L66-L80) задана. Для [рёберных блоков](../../../../04_CERTIFICATES/vp_connes_distance_geodesic.py#L36-L72) добавлены связность и блок коммутатора. Для смежности пути с диагональю 0,1,2 квадрат нормы равен 2. |
+| 1076–1082 | Условный переход | [Скалярная полугруппа](../../../../03_FORMALIZATION/D0/IM/ContinuumFromFractalTick.lean#L56-L78) требует ненулевого начального значения для деления. Сверены [пять входов](../../../../03_FORMALIZATION/D0/Bridge/SmoothMetricBridge.lean#L6-L21), [сходимость](../../../../03_FORMALIZATION/D0/Bridge/RieffelGHPBridge.lean#L13-L26), [реконструкция](../../../../03_FORMALIZATION/D0/Bridge/ConnesReconstructionBridge.lean#L13-L26) и [проверка регистрации](../../../../04_CERTIFICATES/vp_smooth_manifold_passport.py#L36-L60). |
+| 1083–1092 | §07.27 | Для двух узлов указаны разные степени. У [диагонального сравнения](../../../../03_FORMALIZATION/D0/Geometry/ArchiveHodgeDiracMetricMismatchNoGo.lean#L62-L67) в заключении нет оператора. Раскрыты верхняя оценка по столбцам и нижняя по пробной функции. [Повтор исходной версии](#повтор-метрики-ходжа) проверяет различие норм. |
+| 1093–1098 | §07.28 | Проверены множитель 2 при N = 2, 1 при N ≥ 3 и [отсутствие сплетения](../../../../03_FORMALIZATION/D0/Geometry/ArchiveSeamCanonicity.lean#L241-L253). При масштабировании добавляется квадрат отношения размеров. |
+| 1099–1106 | §07.29, одна ось | Прямая сборка над ℤ при N от 2 до 13 через B, L и разность BL и LB воспроизвела [нормы и смешанные члены](../../../../03_FORMALIZATION/D0/Geometry/ArchiveSeamCanonicity.lean#L175-L191). В исходном порядке C = L′B − BL. |
+| 1107–1116 | Четыре оси | При N от 2 до 5 разреженная сумма четырёх осевых лапласианов и кронекерово произведение подъёмов дали [квадраты норм](../../../../03_FORMALIZATION/D0/Geometry/ArchiveSeamCurvatureScope.lean#L148-L171) 324, 1792, 3200, 5184. Для ориентированного N = 2 ранг каждой отдельной разности всё ещё 1, итог 864. У [поднятой формы](../../../../03_FORMALIZATION/D0/Geometry/ArchiveSeamCurvatureScope.lean#L124-L143) диагонали в нуле и единице 64 и 8. |
+| 1117–1118 | Проекции | Добавлены L + 1 точек одного слоя и [оценка упаковкой](../../A4D_NATIVE_HODGE_ARCHIVE_METRIC_REFINEMENT.md#L85-L124) при удвоении размера. Она исключает порядок 1/L. Уточнение с меньшей скоростью не исключено. |
+| 1119–1124 | Восстановление | Для [псевдометрики](../../../../03_FORMALIZATION/D0/Geometry/ArchiveTwoLimitSeparation.lean#L231-L251) добавлено продолжение чтения на пустые слои. На связном семействе непрерывное кодирование в вполне несвязное пространство постоянно. Реализуемость читающего устройства проверяется отдельно. |
+| 1125–1126 | К источнику | Привязаны четыре явных конструкции, [условная оценка расстояния](../../../../03_FORMALIZATION/D0/Geometry/ArchiveConcreteSpectralPropinquity.lean#L26-L44) и [§07.41](../../../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#the-edge-derivative-and-the-conserved-matrix). В [контроле](../../../../04_CERTIFICATES/vp_g_a2_einstein_obstruction.py) обе дивергенции ненулевые. |
