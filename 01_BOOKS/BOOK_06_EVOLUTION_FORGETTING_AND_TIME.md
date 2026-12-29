@@ -1,6 +1,6 @@
 # BOOK 06 — Evolution, Forgetting, and Time
 
-[Shared notation for $p,L,A,W,\delta_0$](../02_REGISTRY/VOCABULARY.md#golden-constants-and-recurring-symbols)
+[Shared notation](../02_REGISTRY/VOCABULARY.md#golden-constants-and-recurring-symbols) for $`p,L,A,W,\delta_0`$
 
 How much of the past must survive for the next comparison? The answer depends on the
 tests allowed between two observations. We will see two procedures with the same
@@ -238,7 +238,7 @@ The two projections satisfy
 
 ## 06.5 Forgetting maps as typed quotients
 
-A forgetting map restricts the information available to the next test. For instance, let $\{P_j\}$ be mutually orthogonal projections summing to the identity. The dephasing map is
+A forgetting map restricts the information available to the next test. For instance, let $`\{P_j\}`$ be mutually orthogonal projections summing to the identity. The dephasing map is
 
 ```math
 \Delta(\rho_N)=\sum_j P_j\rho_N P_j .
@@ -314,25 +314,25 @@ The Lean proofs cover the [generator test](../03_FORMALIZATION/D0/Phi.lean#L22-L
 
 Fix a resolution threshold for a particular test. On the inward ladder the successive levels are
 
-$$
+```math
 \delta_{-n}=\delta_0^{\,n+1},\qquad n\ge0,\qquad
 \frac{\delta_{-(n+1)}}{\delta_{-n}}=\delta_0.
-$$
+```
 
 Their geometric decay ensures that the level falls below every positive threshold in finitely many steps. This does not require a level to equal the threshold.
 
 **DEF 54.2.** For the chosen internal threshold take
 
-$$
+```math
 \varepsilon^2=\varphi^{-16}\approx 4.531038537848\times10^{-4},
 \qquad \kappa=\min\{n\ge0:\delta_0^{\,n+1}\le\varepsilon^2\}.
-$$
+```
 
 Here $\delta_0^3\approx0.00164445$ and $\delta_0^4\approx0.00019410$, so $\kappa=3$. Equivalently, multiplying the two comparisons by $\varphi^{16}$ gives $\varphi^7/8>1$ and $\varphi^4/16<1$.
 
 This is a stopping rule on the specified ladder. Applied directly to $Q_N/Q_0=\varphi^{-N}$ for $Q_0>0$, the same threshold gives $N=16$. A universal ultraviolet cutoff or a bound on the history length would require further identifications.
 
-**Endpoint storage versus process storage.** A step of [§03.26.4](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03264-golden-transfer-into-retained-correlations) applies $G=\left(\begin{smallmatrix}\sqrt p&-p\\p&\sqrt p\end{smallmatrix}\right)$ to a qubit and copies the output basis label coherently into a fresh blank bit. If the record is inaccessible, the local channel $\Phi$ keeps just the diagonal of $G\rho G^\dagger$. Put $Z=\operatorname{diag}(1,-1)$, $M=G^\dagger ZG$ and $c=p-p^2=p^3$. After $n\ge1$ steps with no interventions,
+**Endpoint storage versus process storage.** A step of [§03.26.4](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03264-golden-transfer-into-retained-correlations) applies $`G=\left(\begin{smallmatrix}\sqrt p&-p\\p&\sqrt p\end{smallmatrix}\right)`$ to a qubit and copies the output basis label coherently into a fresh blank bit. If the record is inaccessible, the local channel $\Phi$ keeps just the diagonal of $G\rho G^\dagger$. Put $Z=\operatorname{diag}(1,-1)$, $M=G^\dagger ZG$ and $c=p-p^2=p^3$. After $n\ge1$ steps with no interventions,
 
 $$
 \Phi^n(\rho)=\tfrac12\big(\operatorname{Tr}(\rho)I+c^{n-1}\operatorname{Tr}(M\rho)Z\big).
@@ -344,7 +344,7 @@ Use the unnormalized Choi matrix $J(\Lambda)=\sum_{ij}E_{ij}\otimes\Lambda(E_{ij
 
 With every input and output accessible to interventions, feed one half of a fresh maximally entangled pair into each slot and retain the outputs. For independent uses the unnormalized process matrix is $J(\Phi)^{\otimes n}$, up to permutation of factors. The one-step $J(\Phi)$ is a rank-two projector, so the process matrix has rank $2^n$ and trace $2^n$.
 
-A closed implementation from a pure preparation with no discarded records needs final purifying dimension at least $2^n$ by Schmidt rank. Retaining one fresh bit per step attains it. For the trace distance $\epsilon=\tfrac12\|\omega-\widetilde\omega\|_1$ between the target and simulated **normalized** process matrices,
+A closed implementation from a pure preparation with no discarded records needs final purifying dimension at least $2^n$ by Schmidt rank. Retaining one fresh bit per step attains it. For the trace distance $`\epsilon=\tfrac12\|\omega-\widetilde\omega\|_1`$ between the target and simulated **normalized** process matrices,
 a purifying dimension $D$ gives $\operatorname{rank}\widetilde\omega\le D$, hence $\epsilon\ge\max(0,1-D/2^n)$. Indeed the support projector of $\widetilde\omega$ accepts it with probability one and accepts $\omega$ with probability at most $D/2^n$. Measuring it gives the bound. This concerns
 retained purifications with the full intervention interface. A device allowed to reset its registers has different storage requirements.
 
@@ -359,7 +359,7 @@ These are different tests of memory. The bound for general $n$ uses the product 
 **Continuous envelope.** For $A_0>0$, a positive continuous $A$ on $\mathbb R$ with $A(1)=A_0/\varphi$ and $A(s+t)=A(s)A(t)/A_0$ has $\log(A/A_0)$ continuous and additive. Its value at one fixes $A(s)=A_0e^{-s\log\varphi}$
 ([`env_unique`, `env_cocycle` and `env_restricts_to_ladder`](../03_FORMALIZATION/D0/IM/ContinuumFromFractalTick.lean#L61-L102) in `D0.IM.ContinuumFromFractalTick`, `D0-PHI-LADDER-SEMIGROUP-001`). The [finite check](../04_CERTIFICATES/vp_phi_ladder_semigroup.py) tests the recurrence through 16 ticks. Multiplication by $e^{\sin(2\pi s)}$ preserves all integer samples but changes $A(1/4)^2/(A_0 A(1/2))$ from $1$ to $e^2$. A [smooth limit](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0726-graph-distance-signature-and-the-smooth-limit) requires separate evidence (`D0-SMOOTH-MANIFOLD-PASSPORT-001`).
 
-**What is unique?** Put $S=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$. For $\pi=(x,y)$ with $x+y=1$, the equation $\pi S=\varphi\pi$ gives $1=\varphi x$ and hence $\pi=(p,p^2)$ (`D0-PHI-CYLINDER-TRACE-UNIQUE-001`, [`vp_phi_cylinder_trace_unique.py`](../04_CERTIFICATES/vp_phi_cylinder_trace_unique.py)). Two different symbolic spaces use this matrix.
+**What is unique?** Put $`S=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)`$. For $\pi=(x,y)$ with $x+y=1$, the equation $\pi S=\varphi\pi$ gives $1=\varphi x$ and hence $\pi=(p,p^2)$ (`D0-PHI-CYLINDER-TRACE-UNIQUE-001`, [`vp_phi_cylinder_trace_unique.py`](../04_CERTIFICATES/vp_phi_cylinder_trace_unique.py)). Two different symbolic spaces use this matrix.
 
 1. As an adjacency matrix $S$ forbids `bb`. The shift preserves the point mass at the constant word `a` and the uniform measure on the period-two orbit `ab`. Mix them with weights $1-2p^2$ and $2p^2$. The mixture has letter frequencies $(p,p^2)$ and gives `aaa` mass $1-2p^2>0$.
 2. As an incidence matrix $S$ counts letters of $\sigma(a)=ab$, $\sigma(b)=a$. The Fibonacci word contains neither `bb` nor `aaa`. Each `b` is the end of `ab`,
@@ -377,8 +377,8 @@ and $L+1$ distinct factors for $1\le L\le11$. The [geometric Markov partition](#
 **Matching the archive.** [`D0-STURMIAN-REFINEMENT`](../03_FORMALIZATION/D0/Integration/V15/Refinement.lean#L78-L84) gives a determinant and a trace. It still needs a map between the substitution levels and the archive refinements (`PRIM-STURMIAN-REFINEMENT-OWNER`). The following checks narrow the possible identifications (`D0-STURMIAN-REFINEMENT-DISCHARGE-NOGO-001`, [`vp_sturmian_refinement_discharge_nogo.py`](../04_CERTIFICATES/vp_sturmian_refinement_discharge_nogo.py)).
 
 - The normalized scene roots of $160x^2-480x+359$ are $3/2\pm\sqrt{10}/40$ (historical label `D0-WINDOW-SCALE-DISCRIMINANT-FORCED-001`). Neither belongs to $\mathbb Q(\sqrt5)$. Indeed $\sqrt{10}=a+b\sqrt5$
-  with rational $a,b$ would give $ab=0$ and either $a^2=10$ or $b^2=2$. Yet the roots have rational product $359/160$ and are realized by $\left(\begin{smallmatrix}0&-359/160\\1&3\end{smallmatrix}\right)$. The product lies strictly between $\varphi$ and $\varphi^2$, excluding every integer power of $\varphi$.
-- The [matrix $T$](#068-normalized-discrete-evolution-step-operator) has trace $-1$ and $S$ has trace $+1$, so they are not similar. Both reverse orientation and $S=T^{-1}$. For every positive $m$, $S^m$ and $T^m$ fix the same points on the torus.
+  with rational $a,b$ would give $ab=0$ and either $a^2=10$ or $b^2=2$. Yet the roots have rational product $359/160$ and are realized by $`\left(\begin{smallmatrix}0&-359/160\\1&3\end{smallmatrix}\right)`$. The product lies strictly between $\varphi$ and $\varphi^2$, excluding every integer power of $\varphi$.
+- The [matrix](#068-normalized-discrete-evolution-step-operator) $`T`$ has trace $-1$ and $S$ has trace $+1$, so they are not similar. Both reverse orientation and $S=T^{-1}$. For every positive $m$, $S^m$ and $T^m$ fix the same points on the torus.
 
 These obstructions exclude the proposed scalar match and forward similarity. They leave other maps open.
 
@@ -407,24 +407,24 @@ The [review of proposed routes](../02_REGISTRY/forcing_routes.json) concerns the
 
 Define the integer toral automorphism $x\mapsto Tx\bmod\mathbb Z^2$ on $\mathbb R^2/\mathbb Z^2$ by
 
-$$
+```math
 T=\begin{pmatrix}0&1\\1&-1\end{pmatrix},\qquad
 \chi_T(\lambda)=\lambda^2+\lambda-1,\qquad
 \operatorname{spec}(T)=\{\varphi^{-1},-\varphi\}.
-$$
+```
 
 Its determinant has absolute value one, so it preserves Haar probability. The signed trace is $\operatorname{Tr}(T^n)=(-1)^n L_n$ with $L_0=2$, $L_1=1$ and $L_{n+2}=L_{n+1}+L_n$. See [`toral_volume_conservation_square`](../03_FORMALIZATION/D0/Dynamics/ToralAutomorphism.lean#L23-L40) and [`trace_T_pow_eq_signed_lucas`](../03_FORMALIZATION/D0/Dynamics/ToralAutomorphism.lean#L88-L110) (`D0-TORAL-AUTOMORPHISM-GALOIS-BALANCE-001`).
 
 ### 06.8.W Determinant and orientation
 
-By Vieta's formula the product of the eigenvalues is $-1$, equal to [the scalar $\varphi\psi$](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#017-four-roles-of-the-terminal-operators) with $\psi=-1/\varphi$. Thus $\det(T^n)=(-1)^n$. The least positive orientation-preserving power is $T^2$ with eigenvalues $\varphi^{-2},\varphi^2$.
+By Vieta's formula the product of the eigenvalues is $-1$, equal to [the scalar](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#017-four-roles-of-the-terminal-operators) $`\varphi\psi`$ with $\psi=-1/\varphi$. Thus $\det(T^n)=(-1)^n$. The least positive orientation-preserving power is $T^2$ with eigenvalues $\varphi^{-2},\varphi^2$.
 
 **What returns after two ticks?** For integer bilinear forms, $T^{\mathsf T}BT=B$ implies $B=0$. The [two-tick equation](../03_FORMALIZATION/D0/Dynamics/TwoTickSymplectic.lean#L93-L135) gives
 
-$$
+```math
  (T^2)^{\mathsf T}BT^2=B\quad\Longleftrightarrow\quad
  B=\begin{pmatrix}-a&a-b\\ b&a\end{pmatrix},\qquad a,b\in\mathbb Z.
-$$
+```
 
 For $(a,b)=(0,-1)$ this gives the standard alternating form. For $(2,1)$ it gives a symmetric form of determinant $-5$. [One tick negates both](../03_FORMALIZATION/D0/Dynamics/TwoTickSymplectic.lean#L11-L48). In [rational coordinates](../03_FORMALIZATION/D0/Dynamics/TwoTickSymplectic.lean#L137-L163) the two-tick map is $(q,r)\mapsto(q-r,-q+2r)$, giving $q_{j+2}=3q_{j+1}-q_j$ when $j$ counts pairs of ticks (`D0-TWO-TICK-SYMPLECTIC-GENERATOR-001`). Interpreting these as physical position and momentum requires a separate identification.
 
@@ -438,7 +438,7 @@ an eigenvalue of modulus $\varphi$. The [Lean implication](../03_FORMALIZATION/D
 
 ### 06.8.K Entropy of the memory-torus automorphism
 
-For normalized Haar measure, [Example 4.2](https://ems.press/content/book-chapter-files/27393#page=8) sums $\log|\lambda|$ over the expanding eigenvalues, with multiplicity. Thus $h_{\rm KS}(T)=\log\varphi$ nats per iteration. The same holds for $T^{-1}$. The [proposed spacing $I_f$](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0905-which-quantity-would-be-tested) needs a transfer to an observed frequency statistic.
+For normalized Haar measure, [Example 4.2](https://ems.press/content/book-chapter-files/27393#page=8) sums $\log|\lambda|$ over the expanding eigenvalues, with multiplicity. Thus $h_{\rm KS}(T)=\log\varphi$ nats per iteration. The same holds for $T^{-1}$. The [proposed spacing](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0905-which-quantity-would-be-tested) $`I_f`$ needs a transfer to an observed frequency statistic.
 
 <a name="068f-phenomenological-time-as-the-feshbach-schur-archive-circulation-delay"></a>
 ### 06.8.F The Feshbach–Schur archive-circulation delay
@@ -479,7 +479,7 @@ $$
 M=D^{-1/2}AD^{-1/2},\qquad \rho(M)=1.
 $$
 
-Indeed $M$ is similar to the stochastic matrix $D^{-1}A$, which fixes the constant vector and has infinity norm one. Symmetry gives $\|M\|_2=1$. The [archived paid return](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1356-L1408) denotes the actual weighted step by $T$, a different operator from the torus matrix above. Transferring the normalization would require proving spectral radius one on the same clock. Rescaling first can erase the very cost factor under investigation.
+Indeed $M$ is similar to the stochastic matrix $D^{-1}A$, which fixes the constant vector and has infinity norm one. Symmetry gives $`\|M\|_2=1`$. The [archived paid return](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1356-L1408) denotes the actual weighted step by $T$, a different operator from the torus matrix above. Transferring the normalization would require proving spectral radius one on the same clock. Rescaling first can erase the very cost factor under investigation.
 
 For a route $\gamma$ and an isometry
 
@@ -599,7 +599,7 @@ identification still needed in each case.
 | Electron length $\ell_0$ and depth $D_L=8\varphi^{99}(1+\delta_0/13)$ | $G_N^{\rm D0}=c^3(\ell_0/D_L)^2/\hbar$ | [§07.7](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#077-a-depth-proposal-and-its-newton-comparison) requires a length law and a physical gravitational normalization. The earlier reference to $\pi_0$ and holonomy supplies neither. |
 | $a$ and the seam correction | $\alpha_{\rm D0}$ | Identify the [proposed inverse coupling](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0213h-seam-closure-holonomy-the-closure-holonomy-law), scale and observable. |
 | $T_W/T_Z=0.7767227212877189$ | $\sin^2\theta_W=1-T_W/T_Z$ in the mass convention | This is a [squared mass ratio](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#047-electroweak-radial-depth-as-a-concrete-finite-variational-selector). Specify pole and radiative conventions before comparing it with the [carrier angle](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02133-hypercharge-and-carrier-weak-angle). |
-| Two-way colour factor $2\cdot8$, degree $d_9=24$ on $V_9$ and adjacency rank $r=3$ | $\alpha_s^{\rm D0}(M_Z)=16\alpha_{\rm D0}q_{\rm mass}^{-6}(\pi_0/\pi)^{142/3}$ | Justify the [exponent $2d_9-2/r$](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02135-qcd-runtime-and-archive-scale) and the renormalization scheme at $M_Z$. |
+| Two-way colour factor $2\cdot8$, degree $d_9=24$ on $V_9$ and adjacency rank $r=3$ | $\alpha_s^{\rm D0}(M_Z)=16\alpha_{\rm D0}q_{\rm mass}^{-6}(\pi_0/\pi)^{142/3}$ | Justify the [exponent](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02135-qcd-runtime-and-archive-scale) $`2d_9-2/r`$ and the renormalization scheme at $M_Z$. |
 | $\Lambda_{\rm act}\varphi^5q_{\rm mass}^{-(d_9+2r)}$ | $\Lambda_{\rm QCD}^{\rm D0}\simeq226.229640$ MeV | The exponent uses $d_9+2r=30$. Derive its role and threshold matching given the [mass prescription](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03192-solving-the-coupled-boundary-problem). |
 
 **Which electromagnetic input?** The [earlier calculation](https://github.com/gvakhrushev/d0_15/blob/4f99c2c46e646d21ae5b9b0491da17bd1b094da0/01_BOOKS/BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#L829-L893)
@@ -643,10 +643,10 @@ the system responds to changes in the boundary. To define pressure one
 needs a variable, a functional and a rule for what is held fixed. For example,
 take the feedback contribution to $\log Z$ in [§05.27](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0527-cvft-operator-admissibility), for fixed $z$ and a differentiable finite matrix $F(V)$. Then
 
-$$
+```math
 \partial_V[-\log\det(I-zF(V))]
 =z\,\operatorname{Tr}[(I-zF)^{-1}\partial_V F].
-$$
+```
 
 [Jacobi's formula](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#finite-deformation-and-pressure) gives this identity
 where the inverse exists and a local logarithm
@@ -770,7 +770,7 @@ and define the retained address, phase or depth observables. At the field-theory
 \mathcal R_{\mathrm{SM}}^{\mathsf S}(\mu \leftarrow \Lambda_{\mathrm{act}}),
 ```
 
-where the right-hand side transports an effective description from the proposed matching scale to $\mu$. This use of $\Lambda_{\rm act}$ needs justification. For example, $M_Z$ lies **above** the [electron-based scale of about $19.4$ MeV](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units). Coarse graining from that scale to lower energies cannot by itself supply the $M_Z$ comparison of §06.12.
+where the right-hand side transports an effective description from the proposed matching scale to $\mu$. This use of $\Lambda_{\rm act}$ needs justification. For example, $M_Z$ lies **above** the [electron-based scale of about $`19.4`$ MeV](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units). Coarse graining from that scale to lower energies cannot by itself supply the $M_Z$ comparison of §06.12.
 
 For an observable this means
 
@@ -804,14 +804,14 @@ $$
 g(k)=\pi_{k+1\to k}(g(k+1))+r_k.
 $$
 
-The bound $\|r_k\|\le b_k$ alone need not determine the coupling. For an observable with Lipschitz constant $C_k$, omitting this remainder at fixed input changes
+The bound $`\|r_k\|\le b_k`$ alone need not determine the coupling. For an observable with Lipschitz constant $C_k$, omitting this remainder at fixed input changes
 the output by at most $C_k b_k$. Now use the same fine input $g(m)=\widetilde g(m)$
 and omit every remainder in $\widetilde g$. Suppose $\pi_{k+1\to k}$ has Lipschitz constant $L_k$ on the required inputs in the stated norms. Then
 
-$$
+```math
 e_k=\|g(k)-\widetilde g(k)\|\le b_k+L_ke_{k+1},\qquad
 e_0\le\sum_{j=0}^{m-1} b_j\prod_{i=0}^{j-1}L_i.
-$$
+```
 
 Substitute backwards from $e_m=0$, using one for the empty product. Carry $C_0e_0$ into the final observable comparison. For instance, two errors bounded by $b$ give $e_0\le(1+L_0)b$ even with perfect initial agreement.
 
@@ -918,7 +918,7 @@ Let $y_1,\ldots,y_m$ be a finite real grid with at least two distinct values. Ma
 K^*(j\mid r)=\frac{\exp(\theta(r)y_j)}{\sum_k\exp(\theta(r)y_k)}.
 ```
 
-The derivative of $\log\sum_j\exp(\theta y_j)$ is the mean, and the second derivative is the strictly positive variance. As $\theta$ goes from $-\infty$ to $+\infty$, the mean increases continuously between the extreme values. Thus $\theta(r)$ exists and is unique. For any feasible row $P$, $\log K^*(j\mid r)$ is affine in $y_j$, so its averages under $P$ and $K^*$ agree. With natural logs this gives $H(K^*)-H(P)=D(P\Vert K^*)\ge0$, with equality only for $P=K^*$.
+The derivative of $\log\sum_j\exp(\theta y_j)$ is the mean, and the second derivative is the strictly positive variance. As $\theta$ goes from $-\infty$ to $+\infty$, the mean increases continuously between the extreme values. Thus $\theta(r)$ exists and is unique. For any feasible row $P$, $`\log K^*(j\mid r)`$ is affine in $`y_j`$, so its averages under $`P`$ and $`K^*`$ agree. With natural logs this gives $`H(K^*)-H(P)=D(P\Vert K^*)\ge0`$, with equality only for $P=K^*$.
 
 An endpoint mean forces support on its extremizers, with uniform weights there at maximum entropy. No finite $\theta$ attains it. A mean outside the interval is infeasible. When rows share an output constraint as in §06.24, check that their joint marginal is correct before using independent row solutions. Applying this calculation to BAO or RG requires an appropriate retained response.
 
@@ -936,13 +936,13 @@ $$
 \mathbb E[cG\mid X]=X,\qquad \mathbb E f(X)\le\mathbb E f(cG).
 $$
 
-The first identity uses $\mathbb E|G_j|=\sqrt{2/\pi}$ and independence. Conditional Jensen gives the second for each integrable convex test. Ordinary domination by $G$ follows too, since $\mathbb E f(cG)\le c\,\mathbb E f(G)+(1-c)f(0)\le\mathbb E f(G)$ for integrable convex $f$. The Gaussian has a density and finite first moments. Thus [Hua, Song and Tudose, Proposition 3.3](https://arxiv.org/pdf/2605.10908v2#page=7) applies with slack $1-c$. Their densities $f_i$ give posterior probabilities $q_i=f_i/8$. In Lean the [contracted comparison](../03_FORMALIZATION/D0/Probability/HSTExternalInterface.lean#L29-L42) and [external theorem](../03_FORMALIZATION/D0/Bridge/Assumptions/ExternalHST.lean#L5-L13) are explicit inputs to existence. The projection bound alone does not check these hypotheses.
+The first identity uses $\mathbb E|G_j|=\sqrt{2/\pi}$ and independence. Conditional Jensen gives the second for each integrable convex test. Ordinary domination by $G$ follows too, since $`\mathbb E f(cG)\le c\,\mathbb E f(G)+(1-c)f(0)\le\mathbb E f(G)`$ for integrable convex $f$. The Gaussian has a density and finite first moments. Thus [Hua, Song and Tudose, Proposition 3.3](https://arxiv.org/pdf/2605.10908v2#page=7) applies with slack $1-c$. Their densities $f_i$ give posterior probabilities $q_i=f_i/8$. In Lean the [contracted comparison](../03_FORMALIZATION/D0/Probability/HSTExternalInterface.lean#L29-L42) and [external theorem](../03_FORMALIZATION/D0/Bridge/Assumptions/ExternalHST.lean#L5-L13) are explicit inputs to existence. The projection bound alone does not check these hypotheses.
 
 **A direct solution for these atoms.** In a new coupling, set $q_i(y)=\Pr(X=x_i\mid G=y)\propto\exp(\beta x_i\cdot y)$ with $\sum_i q_i(y)=1$. Here the Gaussian is **unscaled**. Symmetry under signed permutations gives $\mathbb E q_i(G)=1/8$ and $\mathbb E[G q_i(G)]=b x_i$ for a common $b$. The [martingale constraint](../03_FORMALIZATION/D0/Probability/HSTExternalInterface.lean#L44-L60) is $b=1/8$. Since every squared radius is $1/25$, this is equivalent to
 
-$$
+```math
 \mathbb E\sum_i q_i(G)\, x_i\cdot G=1/25.
-$$
+```
 
 The left side starts at zero. Its derivative is the expected conditional variance of $x_i\cdot G$, strictly positive at every finite $\beta$. Its limit is $\mathbb E\max_j |G_j|/5\ge\sqrt{2/\pi}/5>1/25$. Gaussian first and second moments justify the limit and differentiation. Thus one positive $\beta$ works.
 
@@ -1011,7 +1011,7 @@ G_{\rm fib}=G_{\rm space}\otimes I+I\otimes(\varepsilon^2 G_{\rm scene}),
 \qquad u=\varepsilon^2 t,
 $$
 
-so the exponential factors into a tensor product. Write $P(t)$ for the heat trace divided by dimension and $d(t)=-2t\,\partial_t\log P(t)$. Normalized traces multiply and logarithmic derivatives add by the chain rule,
+so the exponential factors into a tensor product. Write $P(t)$ for the heat trace divided by dimension and $`d(t)=-2t\,\partial_t\log P(t)`$. Normalized traces multiply and logarithmic derivatives add by the chain rule,
 
 $$
 P_{\mathrm{fib}}(t)=P_{\mathrm{space}}(t)\cdot P_{\mathrm{scene}}(\varepsilon^2 t),
@@ -1033,9 +1033,9 @@ Both summands are nondecreasing for nonnegative times. This supplies a monotone 
 
 For one generator with argument $t$ and eigenvalues $\widehat\lambda_i$, differentiate the finite sum directly,
 
-$$
+```math
 d_S(t)=2t\frac{\sum_i \widehat\lambda_i\,e^{-t\widehat\lambda_i}}{\sum_i e^{-t\widehat\lambda_i}}.
-$$
+```
 
 For a fixed finite spectrum $d_S(t)\to0$ as $t\downarrow0$. Indeed $0\le d_S(t)\le 2t\max_i\widehat\lambda_i$. A four-dimensional Weyl law needs an [actual family and limit](#06spectral1-what-converges-under-fresh-sampling). [The old interface](../03_FORMALIZATION/D0/Geometry/ArchiveWeylDimensionVacuityNoGo.lean#L19-L50) accepts every tower because its fields store propositions, even `False`, without proofs (`D0-ARCHIVE-WEYL-DIMENSION-VACUITY-NOGO-001`, formerly `D0-ARCHIVE-WEYL-INTERFACE-VACUITY-NOGO-001`).
 
@@ -1068,7 +1068,7 @@ These facts concern different spaces. The inverse toral map also has one contrac
 
 **Modular flow.** The structure in [TomitaTakesakiBridge.lean](../03_FORMALIZATION/D0/Bridge/TomitaTakesakiBridge.lean#L12-L25) takes `timeEqualsModularFlow` and its witness as inputs. `D0-TIME-MODULAR-FLOW-OWNER-001` is conditional on `ASSUMP-TOMITA-TAKESAKI`. The application to a particular physical state is the issue in §06.8.M.
 
-**Modular group.** This term also refers to a discrete matrix group. The square $T^2$ has determinant one. Reducing modulo five gives $\left(\begin{smallmatrix}1&4\\4&2\end{smallmatrix}\right)$. Its class generates five elements among sixty in $\mathrm{PSL}(2,5)$ (`D0-MODULAR-TIME-FLAVOR-001`, [`vp_modular_time_flavor.py`](../04_CERTIFICATES/vp_modular_time_flavor.py)). The check counts matrices modulo sign. For the [level-five identification with $A_5$](https://arxiv.org/pdf/1812.02158#page=3), additional structure is needed beyond equal cardinalities. No representation on physical flavours is selected by this order.
+**Modular group.** This term also refers to a discrete matrix group. The square $T^2$ has determinant one. Reducing modulo five gives $`\left(\begin{smallmatrix}1&4\\4&2\end{smallmatrix}\right)`$. Its class generates five elements among sixty in $\mathrm{PSL}(2,5)$ (`D0-MODULAR-TIME-FLAVOR-001`, [`vp_modular_time_flavor.py`](../04_CERTIFICATES/vp_modular_time_flavor.py)). The check counts matrices modulo sign. For the [level-five identification](https://arxiv.org/pdf/1812.02158#page=3) with $`A_5`$, additional structure is needed beyond equal cardinalities. No representation on physical flavours is selected by this order.
 
 [Book 02 §02.13.h](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0213h-seam-closure-holonomy-the-closure-holonomy-law) imports $\log\varphi$ as a stretch per turn (`D0-SEAM-HOLONOMY-001`). The [solar proposal](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0455-the-units-modulo-44-and-the-cabibbo-comparison) $\sin^2\theta_{12}=1/3-2\delta_0^2=0.305469\ldots$ uses the separate sign rule `D0-PMNS-SEAM-TOPOLOGY-001`. The script compares three formulas against a fixed central value $0.307$. See the [PMNS comparisons](../05_EXPERIMENTS/passport_pmns.md#comparisons-at-fixed-normal-ordering) for the separate data selections.
 
@@ -1080,7 +1080,7 @@ The period-three orbit of nonzero half-lattice points in [§01.14](BOOK_01_CONDE
 
 **Trace data.** [`D0-LUCAS-VORONOI-MARKOV-PARTITION-001`](../03_FORMALIZATION/D0/Geometry/LucasVoronoiMarkovPartition.lean#L58-L64) gives the traces $3,-4,-11$, the general signed Lucas identity, the squared determinant and the bound $|\psi|<1$. The unsigned values are $L_2=3,L_3=4,L_5=11$ ([`vp_lucas_voronoi_markov_partition.py`](../04_CERTIFICATES/vp_lucas_voronoi_markov_partition.py)). These checks do not construct the cells. The older suggestion of a future homeomorphism with the raw shift conflicts with the obstruction below.
 
-**Matrix identity.** Use $S=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$ as in §06.6.C. For $U=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ direct multiplication gives $UTU^{-1}=-S$ ([`vp_adler_weiss_symbolic_owner.py`](../04_CERTIFICATES/vp_adler_weiss_symbolic_owner.py)). The [integer identities](../03_FORMALIZATION/D0/VNext2/AdlerWeissInternalMarkov.lean#L27-L62) in `D0-ADLER-WEISS-INTERNAL-CONSTRUCTION-001` concern these matrices. Negative entries cannot serve as transition counts.
+**Matrix identity.** Use $`S=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)`$ as in §06.6.C. For $`U=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)`$ direct multiplication gives $UTU^{-1}=-S$ ([`vp_adler_weiss_symbolic_owner.py`](../04_CERTIFICATES/vp_adler_weiss_symbolic_owner.py)). The [integer identities](../03_FORMALIZATION/D0/VNext2/AdlerWeissInternalMarkov.lean#L27-L62) in `D0-ADLER-WEISS-INTERNAL-CONSTRUCTION-001` concern these matrices. Negative entries cannot serve as transition counts.
 
 **Interval model.** For $x\in[0,1)$ let $B(x)=\varphi x-\lfloor\varphi x\rfloor$. It sends $R_0=[0,p)$ onto $[0,1)$ and $R_1=[p,1)$ onto $[0,p)$, since $\varphi-1=p$. This gives transition matrix $S$. Here $B(0)=B(p)=0$, so the interval map is many-to-one while $T$ is invertible.
 
@@ -1088,15 +1088,15 @@ For the corresponding two-sided shift of finite type the Parry distribution is p
 
 **Integer invariants.** $-T$ and $S$ have characteristic polynomial $X^2-X-1$. Both $I+T$ and $I-S$ have determinant $-1$, so their cokernels vanish ([`D0-WILLIAMS-SHIFT-EQUIVALENCE-OWNER-001`](../03_FORMALIZATION/D0/Dynamics/ToralShiftEquivalence.lean#L157-L173), [`vp_toral_shift_equivalence.py`](../04_CERTIFICATES/vp_toral_shift_equivalence.py)). The characteristic polynomial of $T$ is $X^2+X-1$.
 
-**Symbolic equivalence.** Put $N_\tau=\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$, $R=\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$ and $V=R^\top$. Then $A=N_\tau^2=RV$, $B=S^2=VR$, $AR=RB$ and $VA=BV$. Here $B$ denotes a matrix. The two factorizations give an elementary strong shift equivalence of the two nonnegative matrices $A,B$. Separately, $U'=\left(\begin{smallmatrix}-1&0\\1&1\end{smallmatrix}\right)$ satisfies $U'T^2=BU'$ ([`vp_toral_shift_equivalence_supplied.py`](../04_CERTIFICATES/vp_toral_shift_equivalence_supplied.py)). These operations on matrices supply no geometric partition.
+**Symbolic equivalence.** Put $`N_\tau=\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)`$, $`R=\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)`$ and $V=R^\top$. Then $A=N_\tau^2=RV$, $B=S^2=VR$, $AR=RB$ and $VA=BV$. Here $B$ denotes a matrix. The two factorizations give an elementary strong shift equivalence of the two nonnegative matrices $A,B$. Separately, $`U'=\left(\begin{smallmatrix}-1&0\\1&1\end{smallmatrix}\right)`$ satisfies $U'T^2=BU'$ ([`vp_toral_shift_equivalence_supplied.py`](../04_CERTIFICATES/vp_toral_shift_equivalence_supplied.py)). These operations on matrices supply no geometric partition.
 
-**Fixed points.** Since $T=S^{-1}$, the toral automorphisms have the same fixed points at each power $n\ge1$. Their count is $|\det(I-S^n)|=|1-L_n+(-1)^n|$, the index of $(I-S^n)\mathbb Z^2$ in $\mathbb Z^2$. The golden shift has $\operatorname{Tr}(S^n)=L_n$ fixed sequences under the $n$th shift by counting closed walks with a marked start. At $n=2$ the counts are one and three.
+**Fixed points.** Since $T=S^{-1}$, the toral automorphisms have the same fixed points at each power $n\ge1$. Their count is $|\det(I-S^n)|=|1-L_n+(-1)^n|$, the index of $(I-S^n)\mathbb Z^2$ in $\mathbb Z^2$. The golden shift has $\operatorname{Tr}(S^n)=L_n$ fixed sequences under the $`n`$th shift by counting closed walks with a marked start. At $n=2$ the counts are one and three.
 
 Independently, the connected torus cannot be homeomorphic to a totally disconnected shift with more than one point. [Lean](../03_FORMALIZATION/D0/Dynamics/ToralSFTConjugacyNoGo.lean#L78-L102) rules out the homeomorphism (`D0-TORAL-TIME-MARKOV-CONJUGACY-001`), using the relabelled matrix $N_\tau$.
 
 **What a coding still needs.** For a symbolic model of the torus, give a continuous surjection $\pi$ from the two-sided shift with $\pi\circ\sigma=T\circ\pi$ for the declared direction of $\sigma$. Describe which sequences represent the same boundary point. The three periodic seed points alone supply no such construction. [The conditional theorem](../03_FORMALIZATION/D0/Bridge/AdlerWeissBridge.lean#L18-L30) combines two supplied witnesses (`D0-ADLER-WEISS-PARTITION-OWNER-001`). The [two passport entries](../02_REGISTRY/frontier/external_passports.csv#L4-L5) record those inputs. The [checker](../04_CERTIFICATES/vp_final_external_passports.py) verifies their registry links (`D0-ADLER-WEISS-WILLIAMS-PASSPORT-001`). See [the partition questions](../02_REGISTRY/frontier/toral_markov_frontier.csv) and [the clock and coding calculation](#0644-checking-the-comparison-across-scales) for the direction of the shift.
 
-**Labels.** `D0.Geometry.ToralSeedMarkovMaximalityNoGo` compares $S$, its relabelling $N_\tau$ and $A_3=\left(\begin{smallmatrix}1&1&0\\1&0&0\\0&1&0\end{smallmatrix}\right)$. Let $R$ be its first two columns and $Q=(I_2\ 0)$. Then [one elementary step](../03_FORMALIZATION/D0/Geometry/ToralSeedMarkovMaximalityNoGo.lean) gives $A_3=RQ$ and $S=QR$. With transitions from rows to columns, column three vanishes. The third symbol has no predecessor and cannot appear in a two-sided sequence. Both zeta denominators are $1-z-z^2$. These presentations provide no evidence for a third rectangle (`D0-TORAL-SEED-MARKOV-MAXIMALITY-NOGO-001`).
+**Labels.** `D0.Geometry.ToralSeedMarkovMaximalityNoGo` compares $S$, its relabelling $N_\tau$ and $`A_3=\left(\begin{smallmatrix}1&1&0\\1&0&0\\0&1&0\end{smallmatrix}\right)`$. Let $R$ be its first two columns and $Q=(I_2\ 0)$. Then [one elementary step](../03_FORMALIZATION/D0/Geometry/ToralSeedMarkovMaximalityNoGo.lean) gives $A_3=RQ$ and $S=QR$. With transitions from rows to columns, column three vanishes. The third symbol has no predecessor and cannot appear in a two-sided sequence. Both zeta denominators are $1-z-z^2$. These presentations provide no evidence for a third rectangle (`D0-TORAL-SEED-MARKOV-MAXIMALITY-NOGO-001`).
 
 ## 06.31 φ-discrete RG as a typed forgetting step
 
@@ -1126,7 +1126,7 @@ The [joint test](../04_CERTIFICATES/vp_fibonacci_gap_labeling_owner_edge.py#L31-
 
 On an $N$-cycle with $N>0$, use representatives $0,\ldots,N-1$ and divide edge distance by $N$. This gives $d_{\rm phase}(i,j)=\frac{\min((i-j)\bmod N,(j-i)\bmod N)}{N}$.
 
-[`D0.Geometry.ArchivePhaseDistance`](../03_FORMALIZATION/D0/Geometry/ArchivePhaseDistance.lean#L8-L86) gives nonnegativity, symmetry and separation for the [archive sizes $N=n+2$](../03_FORMALIZATION/D0/Geometry/ArchiveRefinementTower.lean#L12-L16) (`D0-ARCHIVE-PHASE-DISTANCE`). For arbitrary $N>0$ the same minimum is zero exactly for equal residues. The triangle inequality follows by concatenating shortest paths. With the order $0,1,2,3$ the distance from 0 to 1 is $1/4$. In the order $0,2,1,3$ it is $1/2$.
+[`D0.Geometry.ArchivePhaseDistance`](../03_FORMALIZATION/D0/Geometry/ArchivePhaseDistance.lean#L8-L86) gives nonnegativity, symmetry and separation for the [archive sizes](../03_FORMALIZATION/D0/Geometry/ArchiveRefinementTower.lean#L12-L16) $`N=n+2`$ (`D0-ARCHIVE-PHASE-DISTANCE`). For arbitrary $N>0$ the same minimum is zero exactly for equal residues. The triangle inequality follows by concatenating shortest paths. With the order $0,1,2,3$ the distance from 0 to 1 is $1/4$. In the order $0,2,1,3$ it is $1/2$.
 
 ## 06.32.1 Boundary status for Hurwitz, Bianchi and gauge transformations
 
@@ -1134,17 +1134,17 @@ On an $N$-cycle with $N>0$, use representatives $0,\ldots,N-1$ and divide edge d
 
 **Which curvature?** For real skew matrices the [tensor product](../03_FORMALIZATION/D0/Gauge/FlatTensorNoGo.lean#L8-L24) satisfies $(A\otimes B)^\top=(-A)\otimes(-B)=A\otimes B$ (`D0-NO-GO-FLAT-TENSOR-NONABELIAN-001`). For skew matrices of the same size $[A,B]^\top=-[A,B]$, where $[A,B]=AB-BA$. In particular the ungraded [single-matrix expression](../03_FORMALIZATION/D0/Gauge/NonAbelianDiscreteCurvature.lean#L52-L81) is $K=[D,A]+\tfrac12[A,A]=[D,A]$ (`D0-GAUGE-NONABELIAN-DISCRETE-CURVATURE-001`). The [boundary theorem](../03_FORMALIZATION/D0/Bridge/OperatorOriginIndex.lean#L25-L29) here states precisely that [a matrix commutes with itself](../03_FORMALIZATION/D0/Matter/GaugeCurvatureOrigin.lean#L51-L56) (`D0-NO-GO-BARE-ARCHIVE-NONABELIAN-001`). A commutator of [distinct quaternionic generators](../03_FORMALIZATION/D0/Geometry/QuaternionMixedCurvature.lean#L126-L146) can be nonzero.
 
-**Two Bianchi tests.** The [ungraded residual](../03_FORMALIZATION/D0/Gauge/BianchiResidual.lean#L14-L24) expands to $[D,K]+[A,K]$ (`D0-GAUGE-BIANCHI-RESIDUAL-BOUNDARY-001`). In the [two-dimensional counterexample](../03_FORMALIZATION/D0/Gauge/GradedBianchiIdentity.lean#L23-L45) take $D=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ and $A=\operatorname{diag}(1,0)$. Then
+**Two Bianchi tests.** The [ungraded residual](../03_FORMALIZATION/D0/Gauge/BianchiResidual.lean#L14-L24) expands to $[D,K]+[A,K]$ (`D0-GAUGE-BIANCHI-RESIDUAL-BOUNDARY-001`). In the [two-dimensional counterexample](../03_FORMALIZATION/D0/Gauge/GradedBianchiIdentity.lean#L23-L45) take $`D=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)`$ and $A=\operatorname{diag}(1,0)$. Then
 
-$$
+```math
 [D,K]=\operatorname{diag}(-2,2),\qquad [D,K]+[A,K]=\begin{pmatrix}-2&-1\\1&2\end{pmatrix}.
-$$
+```
 
 The cited theorem tests the double commutator on the left (`D0-NO-GO-UNGRADED-BIANCHI-RESIDUAL-001`). Here $D$ is skew and $A$ is symmetric. For two skew inputs [Lean proves skew symmetry of the residual](../03_FORMALIZATION/D0/Gauge/BianchiResidual.lean#L29-L38). For a direct check use [the three-dimensional matrices](../03_FORMALIZATION/D0/Gauge/WilsonLinkGaugeCovariance.lean#L52-L61) $D=E_{01}-E_{10}$ and $A=E_{12}-E_{21}$ with matrix units $E_{ij}$. Then $K=E_{02}-E_{20}$, $[D,K]=-A$ and $[A,K]=D$, so the residual $D-A$ is skew and nonzero.
 
 On a [graded complex](../03_FORMALIZATION/D0/Topology/GradedIncidenceComplex.lean#L10-L46), successive incidence matrices compose to zero by hypothesis. Multiplying by the vertex data gives $d_1 d_0 f=0$. The [higher identity](../03_FORMALIZATION/D0/Topology/GradedIncidenceComplex.lean#L72-L84) uses the next boundary relation. [Both conclusions](../03_FORMALIZATION/D0/Gauge/GradedBianchiIdentity.lean#L13-L21) use the given complex (`D0-GRADED-BIANCHI-EXACT-001`). The [deprecated statement](../03_FORMALIZATION/D0/Gauge/MatrixRepGaugeTransform.lean#L101-L111) only preserves skew symmetry of a matrix commutator (`D0-GAUGE-BIANCHI-GRADED-DEPRECATED-001`).
 
-**Action and transformations.** For a [skew commutator](../03_FORMALIZATION/D0/Algebra/ArchiveCommutatorOperators.lean#L18-L37) $K$, $-\operatorname{Tr}(K^2)=\operatorname{Tr}(K^\top K)\ge0$. Thus the [action](../03_FORMALIZATION/D0/Matter/GaugeCurvatureOrigin.lean#L27-L33) with coefficient $c>0$ is nonnegative (`D0-OPERATOR-GAUGE-CURVATURE-ORIGIN-001`). With a general [Killing form](../03_FORMALIZATION/D0/Gauge/YangMillsKillingPositivity.lean#L9-L26) the nonpositive diagonal is a premise. Summing its negatives then gives a nonnegative action (`D0-GAUGE-YANG-MILLS-KILLING-POSITIVITY-001`). [Matrix conjugation by an orthogonal $U$](../03_FORMALIZATION/D0/Gauge/MatrixRepGaugeTransform.lean#L48-L78) preserves skew symmetry (`D0-GAUGE-MATRIX-REP-TRANSFORM-001`). In fact the transpose calculation for $UAU^\top$ works for any real square $U$. The [older name](../03_FORMALIZATION/D0/Gauge/MatrixRepGaugeTransform.lean#L92-L99) refers to this matrix result (`D0-NO-GO-ABSTRACT-LIERING-FINITE-TRANSFORM-001`). The theorem makes no assertion about all possible actions of an abstract Lie ring.
+**Action and transformations.** For a [skew commutator](../03_FORMALIZATION/D0/Algebra/ArchiveCommutatorOperators.lean#L18-L37) $K$, $-\operatorname{Tr}(K^2)=\operatorname{Tr}(K^\top K)\ge0$. Thus the [action](../03_FORMALIZATION/D0/Matter/GaugeCurvatureOrigin.lean#L27-L33) with coefficient $c>0$ is nonnegative (`D0-OPERATOR-GAUGE-CURVATURE-ORIGIN-001`). With a general [Killing form](../03_FORMALIZATION/D0/Gauge/YangMillsKillingPositivity.lean#L9-L26) the nonpositive diagonal is a premise. Summing its negatives then gives a nonnegative action (`D0-GAUGE-YANG-MILLS-KILLING-POSITIVITY-001`). [Matrix conjugation](../03_FORMALIZATION/D0/Gauge/MatrixRepGaugeTransform.lean#L48-L78) by an orthogonal $`U`$ preserves skew symmetry (`D0-GAUGE-MATRIX-REP-TRANSFORM-001`). In fact the transpose calculation for $UAU^\top$ works for any real square $U$. The [older name](../03_FORMALIZATION/D0/Gauge/MatrixRepGaugeTransform.lean#L92-L99) refers to this matrix result (`D0-NO-GO-ABSTRACT-LIERING-FINITE-TRANSFORM-001`). The theorem makes no assertion about all possible actions of an abstract Lie ring.
 
 For a link $i\to j$ in a group, replacing $U_{ij}$ by $g_i^{-1}U_{ij}g_j$ cancels the internal factors on a [triangular loop](../03_FORMALIZATION/D0/Gauge/WilsonLinkGaugeCovariance.lean#L28-L42). The result is conjugation at the starting vertex (`D0-GAUGE-WILSON-LINK-COVARIANCE-001`). A [different matrix rule](../03_FORMALIZATION/D0/Gauge/WilsonLinkGaugeCovariance.lean#L44-L71), $A\mapsto UAU+[D,U]$, can change zero curvature to nonzero curvature (`D0-NO-GO-NAIVE-LOCAL-GAUGE-COVARIANCE-001`). Its displayed $U$ has a zero first row, so this example cannot refute the group identity. Using octonions for links would require specifying an associative group action, for instance through automorphisms.
 
@@ -1186,26 +1186,26 @@ Locally $m_r(x)=2$ at $x_r=0$ and 1 elsewhere. With $\mu(x)=\prod_r m_r(x)$ the 
 
 `D0-GENERATIVE-DYNAMICS-001` groups four calculations with different inputs. To apply them together one must identify those inputs on the same history. For example the [two role-phase types](../03_FORMALIZATION/D0/Geometry/A4DGoldenCarrierWeldBoundary.lean#L58-L77) agree by definition. A [supplied scalar comparison](../03_FORMALIZATION/D0/Geometry/A4DGoldenCarrierWeldBoundary.lean#L38-L54) keeps the period and the Bratteli depth independent. Using $\varphi$ as the probe provides no map of towers (`D0-A4D-GOLDEN-CARRIER-WELD-BOUNDARY-001`). Similarly, the commutator in [§06.8.S](#068s-static-to-dynamics-closure) has no specified spatial links. The [dimension check](../03_FORMALIZATION/D0/Geometry/ArchiveJYToPlaquetteBoundary.lean#L18-L32) evaluates two constants, 4 and 2 (`D0-ARCHIVE-JY-TO-PLAQUETTE-TYPE-BOUNDARY-001`). To infer a plaquette holonomy one still needs a map to links and a transport law.
 
-**Eliminating a block.** Let $M=\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)$ and take $z$ outside the spectrum of $D$. Eliminating the second component gives
+**Eliminating a block.** Let $`M=\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)`$ and take $z$ outside the spectrum of $D$. Eliminating the second component gives
 
 $$
 W_{\rm eff}(z)=A-B(D-zI)^{-1}C,\qquad
 \det(M-zI)=\det(D-zI)\det(W_{\rm eff}(z)-zI).
 $$
 
-On this domain the eigenvalues of $M$ are the zeros of the reduced determinant. At $z\in\sigma(D)$ one must check the full matrix. In [`vp_feshbach_schur_dynamics.py`](../04_CERTIFICATES/vp_feshbach_schur_dynamics.py#L13-L47), $(W_{\rm eff})_{01}=1/(z-1)^2$ while $\det(M-I)=11$. With zero couplings an eigenvalue of $D$ can instead survive without appearing in $W_{\rm eff}$.
+On this domain the eigenvalues of $M$ are the zeros of the reduced determinant. At $z\in\sigma(D)$ one must check the full matrix. In [`vp_feshbach_schur_dynamics.py`](../04_CERTIFICATES/vp_feshbach_schur_dynamics.py#L13-L47), $`(W_{\rm eff})_{01}=1/(z-1)^2`$ while $`\det(M-I)=11`$. With zero couplings an eigenvalue of $`D`$ can instead survive without appearing in $`W_{\rm eff}`$.
 
 For $|z|>\rho(D)$, $W_{\rm eff}(z)=A+\sum_{k\ge0} z^{-k-1}BD^k C$.
 
 The $k=0$ term already includes entry and exit as in [§06.8.F](#068f-the-feshbachschur-archive-circulation-delay). The example has dimensions $3+2$. After 40 terms at $z=10$ the exact tail $B(D/10)^{40}(10I-D)^{-1}C$ has maximum absolute entry about $4.679\times10^{-40}$. For the adjacency operator of $K(9,11,13)$ the
 image and kernel have dimensions $3+30$. In that operator's own spectral splitting the off-diagonal blocks vanish. A nonzero coupling requires specifying which other operator acts.
 
-**A different lift.** On the three-vertex path take the combinatorial Laplacian $L$ and $B=\left(\begin{smallmatrix}1&0\\1&1\\0&1\end{smallmatrix}\right)$. Then
+**A different lift.** On the three-vertex path take the combinatorial Laplacian $L$ and $`B=\left(\begin{smallmatrix}1&0\\1&1\\0&1\end{smallmatrix}\right)`$. Then
 
-$$
+```math
 B^\top L B=I_2,\qquad LB-BI_2=
 \begin{pmatrix}-1&-1\\0&0\\-1&-1\end{pmatrix}.
-$$
+```
 
 [`D0.Claims.GluingAnomalyTime`](../03_FORMALIZATION/D0/Claims/GluingAnomalyTime.lean#L42-L60) proves the restriction identity and nonvanishing via entry $(0,0)$. [`vp_gluing_anomaly_time.py`](../04_CERTIFICATES/vp_gluing_anomaly_time.py) also checks the entries. The restricted operator sends the constant vector to itself, so it differs from a graph Laplacian. The defect here has rank one, compared with rank two for the simple cycles of §06.34 with $N\ge3$. Neither rank supplies a clock.
 
@@ -1231,7 +1231,7 @@ If one step only connects vertices at graph distance at most one, a product of $
 Check this support condition on the **step operator**. For example, if $A$ is path adjacency on three vertices, $(A^2)_{13}=1$ in one-based indexing. A single evaluation of $I+A+A^2$ can therefore reach two layers away.
 
 **Units.** Under the common tick convention $\ell_0=\tau_0>0$ for dimensionless tick sizes, the internal ratio $c_{\rm D0}=\ell_0/\tau_0$ equals one. The theorem
-[`internal_cone_speed_eq_one`](../03_FORMALIZATION/D0/Bridge/InternalConeSpeed.lean#L11-L26) takes this equality as input. In the [raw exponentials](../03_FORMALIZATION/D0/Geometry/ArchiveTickGaugeFixing.lean#L7-L16), equality of $e^{\eta G(x)_i}$ and $e^{H(x)_i}$ for all $x,i$ is equivalent to $H=\eta G$ by real injectivity (`D0-COSMO-TICK-GAUGE-EQUIV-001`). [Book 08 §08.37](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0837-results-available-for-a-transfer) describes the common additive ambiguity of the scores after normalization. The SI value $299\,792\,458\ \mathrm{m/s}$ is a [metrological definition](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units).
+[`internal_cone_speed_eq_one`](../03_FORMALIZATION/D0/Bridge/InternalConeSpeed.lean#L11-L26) takes this equality as input. In the [raw exponentials](../03_FORMALIZATION/D0/Geometry/ArchiveTickGaugeFixing.lean#L7-L16), equality of $e^{\eta G(x)_i}$ and $e^{H(x)_i}$ for all $x,i$ is equivalent to $H=\eta G$ by real injectivity (`D0-COSMO-TICK-GAUGE-EQUIV-001`). [Book 08 §08.37](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0837-results-available-for-a-transfer) describes the common additive ambiguity of the scores after normalization. The SI value $`299\,792\,458\ \mathrm{m/s}`$ is a [metrological definition](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units).
 
 **Connectivity.** For the combinatorial Laplacian of $K(9,11,13)$, vectors supported in one part with zero sum have eigenvalue $33-n_i$ for part size $n_i$. These give eigenvalues $24,22,20$ with
 multiplicities $8,10,12$. For a vector with value $a_i$ on each part and total $s=\sum_i n_i a_i$, the Laplacian returns $33a_i-s$. This gives one constant zero mode and a two-dimensional total-zero space of eigenvalue $33$. The 33 dimensions are exhausted. The gap is $20$ and the trace is $24\cdot8+22\cdot10+20\cdot12+33\cdot2=718$.
@@ -1259,7 +1259,7 @@ D0.Bridge.common_tick_rescaling_preserves_internal_cone_speed
 D0.Bridge.asymmetric_ticks_not_internal_gauge
 ```
 
-For a physical experiment one still has to identify the readings that share $s$. If one line unit represents $a$ metres and one time unit represents $b$ seconds, $a,b>0$, the calibrated speed is $(a/b)\,\mathrm{m/s}$. The internal ratio stays one.
+For a physical experiment one still has to identify the readings that share $s$. If one line unit represents $a$ metres and one time unit represents $b$ seconds, $a,b>0$, the calibrated speed is $`(a/b)\,\mathrm{m/s}`$. The internal ratio stays one.
 
 **Adding the role signs.** [`D0.Bridge.FiniteLorentzTickGaugeClosure`](../03_FORMALIZATION/D0/Bridge/TickGaugeLorentz.lean#L14-L40) pairs a tick section with a statement about a [fixed sign assignment](../03_FORMALIZATION/D0/Algebra/RoleSignature.lean#L7-L29) in `D0.Algebra.RoleSignature`.
 
@@ -1322,9 +1322,9 @@ $$
 
 **Area conservation.** In dimension two let
 
-$$
+```math
 J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad F=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
-$$
+```
 
 Then $F^\top J F=J$, while $F^\top F\ne I$. The coordinate unit vectors become $(1,0)$ and $(1,1)$. This shear
 preserves area and changes both the angle and the length of the second vector. The example is included in [`vp_signature_31_split.py`](../04_CERTIFICATES/vp_signature_31_split.py).
@@ -1435,7 +1435,7 @@ InertialCost
 phason_flip_drag_positive_cost
 ```
 
-[`vp_phason_flip_inertia.py`](../04_CERTIFICATES/vp_phason_flip_inertia.py#L14-L49) uses a different count. It compares membership in $\{0,\ldots,19\}$ for each of the 43 adjacent pairs of 44 residues modulo 44, leaving the path open.
+[`vp_phason_flip_inertia.py`](../04_CERTIFICATES/vp_phason_flip_inertia.py#L14-L49) uses a different count. It compares membership in $`\{0,\ldots,19\}`$ for each of the 43 adjacent pairs of 44 residues modulo 44, leaving the path open.
 Starting at zero, the unit step gives one change. Switching to step eight immediately after recording position 11 gives twelve.
 The script prices the excess over the uniform path as $\max(0,12-1)=11$. Switching to step zero at the same point keeps every sample inside the window and gives zero changes.
 A change of step can therefore leave membership unchanged. Deriving a flip from a physical acceleration and relating either count to physical work remain separate questions.
@@ -1582,9 +1582,9 @@ $$
 
 The [factorization](../03_FORMALIZATION/D0/Cosmology/PhysicalRedshiftDetectionPassport.lean#L204-L236) of the measured ratio gives
 
-$$
+```math
 \frac{\nu_e}{\nu_o}=\frac{C_e}{C_o}\,\varphi^{o-e}.
-$$
+```
 
 Hence $C_e=C_o$ is necessary and sufficient for this pair to
 yield the internal comparison. A different ratio requires a
@@ -1627,14 +1627,14 @@ count. The four-turn identity justifies the cycle. The window supplies the scale
 Allowing positive integer counts $N_e,N_o$ and positive durations $W_e,W_o$ to vary gives the exact
 factorization in [`D0-RAW-CYCLE-WINDOW-REDSHIFT-NOGO-001`](../03_FORMALIZATION/D0/Cosmology/PhaseCycleFrequencyRealization.lean#L197-L232).
 
-$$
+```math
 \frac{\nu_e}{\nu_o}
 =\frac{N_e}{N_o}\,
  \frac{\bar W_o}{\bar W_e}\,
  \varphi^{o-e},
 \qquad
 \bar W_n=\frac{W_n}{\varphi^n}.
-$$
+```
 
 Equal counts and equal normalized windows suffice. More generally their two
 ratios can compensate. For example, doubling both $N_o$ and $\bar W_o$ leaves the product unchanged.
@@ -1671,7 +1671,7 @@ The bound applies to that interpolation and data selection. It leaves the physic
 ### Eliminating the SI rate against expansion
 
 For a common observer time and $1+z>0$, combine the drift equations $\dot z=(1+z)H_0-H(z)$ in FLRW and
-$\dot z=\rho\log\varphi\,(1+z)$ in the constant-rate interpolation.
+$`\dot z=\rho\log\varphi\,(1+z)`$ in the constant-rate interpolation.
 Express $H_0,H(z)$ and $\rho$ in the same inverse time unit. Then
 
 $$
@@ -1689,7 +1689,7 @@ $D_H=c/H(z)$ gives $D_H/r_d=C/(1+z)$, with $C=c/[r_d(H_0-\rho\log\varphi)]$ in c
 with six radial [DESI DR2](https://journals.aps.org/prd/abstract/10.1103/tr6y-kpc6)
 measurements fits only $C=31.78441\pm0.19922$ using the [radial covariance submatrix](../04_CERTIFICATES/vp_redshift_drift_expansion_coupled.py#L43-L70).
 It gives $\chi^2=132.0132$ for five degrees of freedom ($p=8.90\times10^{-27}$). The
-five galaxy measurements alone give $p=0.179$. Rejection at $0.001$ depends on the Lyman-$\alpha$ point at $z=2.33$.
+five galaxy measurements alone give $p=0.179$. Rejection at $0.001$ depends on the Lyman-$`\alpha`$ point at $z=2.33$.
 
 The full sample rejects the coupled constant-rate model. Its fitted shape contains no $\varphi$. The internal identity for integer depths is independent of that fit. Substituting $1-z/(1+z)$ for $1/(1+z)$ leaves the same shape.
 Equating $z/(1+z)$ to a measured dark response still needs an [independent representation](../03_FORMALIZATION/D0/Bridge/RedshiftExpansionArchiveCoupling.lean#L76-L113) (`D0-EXPANSION-DARK-RESPONSE-COUPLING-001`). See [Book 08 §08.51.3](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#08513-drift-and-expansion-together).
@@ -1699,10 +1699,10 @@ Equating $z/(1+z)$ to a measured dark response still needs an [independent repre
 The minimal polynomial of $p$ over the rationals is $X^2+X-1$. Indeed $\pm1$ are the only possible rational roots and both
 fail. The field has degree two. In the basis $(1,p)$ multiplication by $p$ sends the coordinates $(a,b)$ to $(b,a-b)$, giving
 
-$$
+```math
 T=\begin{pmatrix}0&1\\1&-1\end{pmatrix},\qquad
 \operatorname{spec}(T)=\{\varphi^{-1},-\varphi\},\qquad \det T=-1.
-$$
+```
 
 Since $\det T=-1$, the inverse is integral.
 This constructs an automorphism of the lattice $\mathbb Z[p]$ in coefficient coordinates. Passing to the
@@ -1823,13 +1823,13 @@ $d=L\sum_r c_r^\dagger(U_r-I)$ [raises degree by one](../03_FORMALIZATION/D0/Geo
 
 Each label specifies a subset of the four roles. The counts by degree are $1,4,6,4,1$ (`D0-ARCHIVE-CAR-FOCK-CARRIER-001`). The [identification with cubical cell types](../03_FORMALIZATION/D0/Geometry/ArchiveCubicalCochainCarrier.lean#L34-L60) (`D0-ARCHIVE-CUBICAL-COCHAIN-CARRIER-001`) uses the same four Boolean coordinates. Its five Betti numbers are supplied as constants. The kernel calculation below uses the operator.
 
-Suppose $w(x)>0$ everywhere and let $s$ multiply every degree by $\sqrt{w(x)}$ at the output site. Put $d_w=s\,d$. **Then $d_w^2=0$ exactly for constant $w$.** A constant factor commutes with $d$. Otherwise some edge $x\to x+e_a$ changes $s$, since the role steps generate the carrier. Choose $b\ne a$ and put a unit scalar at $x+e_a$, zero elsewhere. The [two orders of creation](../03_FORMALIZATION/D0/Geometry/ArchiveWeightedExterior.lean#L103-L127) give the following coefficient at $x$.
+Suppose $w(x)>0$ everywhere and let $s$ multiply every degree by $\sqrt{w(x)}$ at the output site. Put $`d_w=s\,d`$. **Then $d_w^2=0$ exactly for constant $w$.** A constant factor commutes with $d$. Otherwise some edge $x\to x+e_a$ changes $s$, since the role steps generate the carrier. Choose $b\ne a$ and put a unit scalar at $x+e_a$, zero elsewhere. The [two orders of creation](../03_FORMALIZATION/D0/Geometry/ArchiveWeightedExterior.lean#L103-L127) give the following coefficient at $x$.
 
-$$
+```math
 (d_w^2\psi)_{\{a,b\}}(x)
  = \varepsilon_{ab} L^2 s(x)\,[s(x)-s(x+e_a)]\ne0,\qquad
  \varepsilon_{ab}\in\{-1,1\}.
-$$
+```
 
 The sign is positive when $a$ precedes $b$ in the chosen role order and negative otherwise. In the [two-site-per-role control](../02_REGISTRY/research/sources/d0_weighted_leakage_2026_11_27/RESULT_STRUCTURAL_RU.md#L28-L61), $a=A$, $b=B$, $s(0)=1$ and $s(e_A)=2$. The differences there omit $L$, so the value $-1$ corresponds to $-4$ here. The [all-level proof](../03_FORMALIZATION/D0/Geometry/ArchiveWeightedExterior.lean#L131-L155) uses the full operator with the canonical anticommutation relations (CAR) (`D0-ARCHIVE-NAIVE-WEIGHTED-CAR-DEGREE-LEAKAGE-NOGO-001`). The test concerns this placement of a variable factor. Changing the inner product while holding $d$ fixed preserves nilpotency.
 
@@ -1842,7 +1842,7 @@ D_H^2=\Delta_{\rm or}\otimes I_{16},\qquad
 \Delta_{\rm or}=L^2\sum_r(2I-U_r-U_r^{-1}).
 $$
 
-The cross terms cancel by the [anticommutation relations](../03_FORMALIZATION/D0/Geometry/ArchiveCARRelations.lean#L274-L291) (`D0-ARCHIVE-CAR-RELATIONS-001`). The sixteen occupancy labels give independent copies **for the square**. Indeed $\|D_H\psi\|_2^2=L^2\sum_r\|(U_r-I)\psi\|_2^2$. On a zero mode each difference must vanish, and the role steps generate every site. Hence the [kernel](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDiracKernel.lean#L319-L368) consists of constant sections with one amplitude per label. Its dimension is 16 at every level.
+The cross terms cancel by the [anticommutation relations](../03_FORMALIZATION/D0/Geometry/ArchiveCARRelations.lean#L274-L291) (`D0-ARCHIVE-CAR-RELATIONS-001`). The sixteen occupancy labels give independent copies **for the square**. Indeed $`\|D_H\psi\|_2^2=L^2\sum_r\|(U_r-I)\psi\|_2^2`$. On a zero mode each difference must vanish, and the role steps generate every site. Hence the [kernel](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDiracKernel.lean#L319-L368) consists of constant sections with one amplitude per label. Its dimension is 16 at every level.
 
 Exponentiation commutes with the map $M\mapsto M\otimes I_{16}$. Taking the [matrix trace](../03_FORMALIZATION/D0/Geometry/ArchiveLatremoliereTorusInstantiation.lean#L37-L90) gives
 
@@ -1861,7 +1861,7 @@ At $L=2$ this comparison can be made on all $16\cdot16=256$ basis states. On a c
 
 **Scope of the declarations.** [Symmetry of hopping](../03_FORMALIZATION/D0/Geometry/ArchiveCARDirac.lean#L460-L466) and [symmetry of Hodge](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDirac.lean#L275-L281) apply to the respective matrices (`D0-ARCHIVE-CAR-DIRAC-OWNER-001`). The [declared numbers](../03_FORMALIZATION/D0/Geometry/ArchiveCARDirac.lean#L468-L489) alone cannot identify a kernel. The [trace convention](../03_FORMALIZATION/D0/Geometry/ArchiveLatremoliereTorusInstantiation.lean#L95-L105) (`D0-ARCHIVE-SPECTRAL-TRACE-MULTIPLICITY-GUARD-001`) distinguishes normalized and full fibres. Keep the broader questions `D0-ARCHIVE-CAR-DIRAC-SQUARE-001`, `D0-ARCHIVE-CAR-ZERO-MODE-OWNER-001` and `D0-ARCHIVE-DIRAC-HEATTRACE-MULTIPLICITY-001` at `PROOF-TARGET`.
 
-On fields constant along role $A$, the first sine and cosine on the three remaining axes span a [subspace for $D_H^2$](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDiracShell.lean#L388-L394) of eigenvalue $(2L\sin(\pi/L))^2$. Its real dimension is [$6\cdot16=96$ for $L\ge3$](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDiracShell.lean#L607-L614) and [48 at $L=2$](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDiracShell.lean#L685-L690) where the sine terms vanish. Only three of the four one-bit characters above are constant along $A$. The [frequency tends to $2\pi$](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDiracShell.lean#L48-L80). For $L\ge3$ the [restriction to this shell](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeSpatialShellOperator.lean#L222-L225) is scalar. Permutations [fixing role $A$](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeSpatialShellOperator.lean#L290-L295) preserve the subspace (`D0-SPATIAL-HODGE-SHELL-OPERATOR-001`). Swapping $A$ with $B$ sends a wave depending on $B$ alone to one varying along $A$. This one shell leaves open a decomposition of the first-order operator into four continuum spinor copies (`D0-ARCHIVE-CAR-SPECTRUM-AMPLIFICATION-001`).
+On fields constant along role $A$, the first sine and cosine on the three remaining axes span a [subspace](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDiracShell.lean#L388-L394) for $`D_H^2`$ of eigenvalue $(2L\sin(\pi/L))^2$. Its real dimension is $`6\cdot16=96`$ [for sizes](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDiracShell.lean#L607-L614) $L\ge3$ and [48](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDiracShell.lean#L685-L690) at $`L=2`$ where the sine terms vanish. Only three of the four one-bit characters above are constant along $`A`$. The [frequency](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDiracShell.lean#L48-L80) tends to $`2\pi`$. For $`L\ge3`$ the [restriction to this shell](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeSpatialShellOperator.lean#L222-L225) is scalar. Permutations [fixing role](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeSpatialShellOperator.lean#L290-L295) $`A`$ preserve the subspace (`D0-SPATIAL-HODGE-SHELL-OPERATOR-001`). Swapping $A$ with $B$ sends a wave depending on $B$ alone to one varying along $A$. This one shell leaves open a decomposition of the first-order operator into four continuum spinor copies (`D0-ARCHIVE-CAR-SPECTRUM-AMPLIFICATION-001`).
 
 For convergence of the whole geometry one would need a common comparison, the corresponding distance and an estimate for this sequence. The [dimension and kernel checks](../03_FORMALIZATION/D0/Geometry/ArchiveLatremoliereTorusInstantiation.lean#L23-L27) (`D0-ARCHIVE-LATREMOLIERE-TORUS-INSTANTIATION-001`) supply only part of that input. If the distances of stages $L,M$ to the same limit are bounded by $C/L,C/M$ for $C\ge0$, the [triangle inequality](../03_FORMALIZATION/D0/Geometry/ArchiveConcreteSpectralPropinquity.lean#L26-L37) gives $C(1/L+1/M)$ between them. Obtaining the stage bounds remains open (`D0-ARCHIVE-CONCRETE-SPECTRAL-PROPINQUITY-001`). See [Book 07 §07.52](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0752-which-limit-would-finish-the-argument) for the extra condition on spectral windows.
 
@@ -1897,7 +1897,7 @@ Keeping only vertices and oriented edges changes the answer. Put $m=L^4$. The [i
 
 ### Moving the differential and changing a return
 
-**A change of basis.** For an invertible map $Q_j$ on each degree use $d'_j=Q_{j+1}d_jQ_j^{-1}$. The middle maps cancel, giving [the exact product](../03_FORMALIZATION/D0/Geometry/ArchiveMovingDifferential.lean#L44-L61) $d'_{j+1}d'_j=Q_{j+2}(d_{j+1}d_j)Q_j^{-1}$ (`D0-MOVING-GRADED-DIFFERENTIAL-001`). This preserves a zero square and cannot erase a nonzero one. Weighting only the output, as in [the site test](#06spectral-which-site-weights-preserve-the-differential), lacks that cancellation. For instance $d_0=(1,1)^\top$ and $d_1=(1,-1)$ satisfy $d_1d_0=0$. With $Q_1=\operatorname{diag}(2,1)$, $d_1Q_1d_0=1$, whereas $(d_1Q_1^{-1})(Q_1d_0)=0$. In coordinates with the dot pairing, preserving $(Qx)^\top y'=x^\top y$ for all $x$ forces [the dual action](../03_FORMALIZATION/D0/Geometry/ArchivePrimalDualMovingAction.lean#L169-L175) $y'=Q^{-\top}y$. Transporting an existing pairing leaves its physical choice open (`D0-PRIMAL-DUAL-MOVING-ACTION-001`).
+**A change of basis.** For an invertible map $Q_j$ on each degree use $`d'_j=Q_{j+1}d_jQ_j^{-1}`$. The middle maps cancel, giving [the exact product](../03_FORMALIZATION/D0/Geometry/ArchiveMovingDifferential.lean#L44-L61) $`d'_{j+1}d'_j=Q_{j+2}(d_{j+1}d_j)Q_j^{-1}`$ (`D0-MOVING-GRADED-DIFFERENTIAL-001`). This preserves a zero square and cannot erase a nonzero one. Weighting only the output, as in [the site test](#06spectral-which-site-weights-preserve-the-differential), lacks that cancellation. For instance $d_0=(1,1)^\top$ and $d_1=(1,-1)$ satisfy $d_1d_0=0$. With $Q_1=\operatorname{diag}(2,1)$, $d_1Q_1d_0=1$, whereas $(d_1Q_1^{-1})(Q_1d_0)=0$. In coordinates with the dot pairing, preserving $(Qx)^\top y'=x^\top y$ for all $x$ forces [the dual action](../03_FORMALIZATION/D0/Geometry/ArchivePrimalDualMovingAction.lean#L169-L175) $y'=Q^{-\top}y$. Transporting an existing pairing leaves its physical choice open (`D0-PRIMAL-DUAL-MOVING-ACTION-001`).
 
 **A change of cell.** Send $(x,S)$ to the [dual cell](../03_FORMALIZATION/D0/Geometry/A4DLocatedPrimalDualCell.lean#L142-L168) $(x-\mathbf1_{S^c},S^c)$. On the way back add the indicator of the dual label, then complement that label (`D0-LOCATED-PRIMAL-DUAL-CELL-001`). The site returns exactly, even for $L=2$. Exchanging blocks of sizes $j$ and $4-j$ requires $j(4-j)$ swaps. Thus composing the [signed stars](../03_FORMALIZATION/D0/Geometry/A4DLocatedTopologicalStar.lean#L893-L918) in degree $j$ gives $(-1)^{j(4-j)}I$. An [odd role permutation](../03_FORMALIZATION/D0/Geometry/A4DLocatedTopologicalStar.lean#L948-L954) reverses the sign of the intertwining relation (`D0-LOCATED-PRIMAL-DUAL-STAR-001`). Such duality does not choose a metric.
 
@@ -1915,13 +1915,13 @@ $$
 \rho(f)=\pi(f)+ED^+,\qquad D\pi(f)-\rho(f)D=G(f)+EP=G(f).
 $$
 
-Let $K$ bound $L|f(y)-f(x)|$ on every edge. Cauchy–Schwarz on the four terms per row and the energy identity for $D^2$ give [the estimate](../03_FORMALIZATION/D0/Geometry/ArchivePseudoinverseTwist.lean#L172-L210) $L^2\|Eu\|_2^2\le 4K^2\|Du\|_2^2$. Substitute $D^+u$ and use $\|(I-P)u\|_2\le\|u\|_2$ to get $\|\rho(f)-\pi(f)\|_{2\to2}\le 2K/L$. This [tends to zero](../03_FORMALIZATION/D0/Geometry/ArchivePseudoinverseTwist.lean#L243-L265) for uniformly bounded $K$.
+Let $K$ bound $L|f(y)-f(x)|$ on every edge. Cauchy–Schwarz on the four terms per row and the energy identity for $D^2$ give [the estimate](../03_FORMALIZATION/D0/Geometry/ArchivePseudoinverseTwist.lean#L172-L210) $`L^2\|Eu\|_2^2\le 4K^2\|Du\|_2^2`$. Substitute $D^+u$ and use $`\|(I-P)u\|_2\le\|u\|_2`$ to get $`\|\rho(f)-\pi(f)\|_{2\to2}\le 2K/L`$. This [tends to zero](../03_FORMALIZATION/D0/Geometry/ArchivePseudoinverseTwist.lean#L243-L265) for uniformly bounded $K$.
 
-The identity does **not** imply multiplicativity. For $f=1_{\{x_A=0\}}$, [integer matrix products](../04_CERTIFICATES/vp_archive_pseudoinverse_twist.py#L67-L87) give $\rho(f)^2\ne\rho(f)$ at $L=2,3$, although $f^2=f$. Across levels this indicator has least bound $K=L$, so the uniform estimate does not imply decay for this sequence. See `D0-ARCHIVE-PSEUDOINVERSE-TWIST-OWNER-001` and `D0-ARCHIVE-TWIST-DISPLACEMENT-BOUND-001` for the two positive results.
+The identity does **not** imply multiplicativity. For $`f=1_{\{x_A=0\}}`$, [integer matrix products](../04_CERTIFICATES/vp_archive_pseudoinverse_twist.py#L67-L87) give $\rho(f)^2\ne\rho(f)$ at $L=2,3$, although $f^2=f$. Across levels this indicator has least bound $K=L$, so the uniform estimate does not imply decay for this sequence. See `D0-ARCHIVE-PSEUDOINVERSE-TWIST-OWNER-001` and `D0-ARCHIVE-TWIST-DISPLACEMENT-BOUND-001` for the two positive results.
 
 ### 06.spectral.1 What converges under fresh sampling?
 
-Keep the same oriented difference $\Delta_{\rm or}$ and put $\Theta_L(u)=\operatorname{Tr} e^{-u\Delta_{\rm or}}$. On each new grid sample the same integer frequency $k\in\mathbb Z^4$ by [reduction modulo $L$](../03_FORMALIZATION/D0/Geometry/ArchiveProductSpectrumConvergence.lean#L115-L128). This choice differs from copying the first vertex in [§06.34](#0634-refinement-seam-as-archive-forgetting-boundary). The [Fourier calculation](../03_FORMALIZATION/D0/Geometry/ArchiveProductSpectrumConvergence.lean#L62-L86) gives
+Keep the same oriented difference $\Delta_{\rm or}$ and put $\Theta_L(u)=\operatorname{Tr} e^{-u\Delta_{\rm or}}$. On each new grid sample the same integer frequency $k\in\mathbb Z^4$ by [reduction modulo](../03_FORMALIZATION/D0/Geometry/ArchiveProductSpectrumConvergence.lean#L115-L128) $`L`$. This choice differs from copying the first vertex in [§06.34](#0634-refinement-seam-as-archive-forgetting-boundary). The [Fourier calculation](../03_FORMALIZATION/D0/Geometry/ArchiveProductSpectrumConvergence.lean#L62-L86) gives
 
 $$
 \lambda_L(k)=4L^2\sum_r\sin^2(\pi k_r/L),\qquad
@@ -1933,12 +1933,12 @@ For $x\ge0$, $|\sin x|\le x$ and $1-\cos x\le x^2/2$ give $0\le x-\sin x\le x^3/
 
 [Fourier inversion](../03_FORMALIZATION/D0/Geometry/ArchiveProductSpectrumConvergence.lean#L233-L255) gives every mode with its multiplicity. The scalar trace factors as
 
-$$
+```math
 \Theta_L(u)=\left(\sum_{j=0}^{L-1} e^{-4uL^2\sin^2(\pi j/L)}\right)^4
-\ \longrightarrow\
-\left(\sum_{m\in\mathbb Z}e^{-4\pi^2 u m^2}\right)^4=:\Theta(u)
+\ \longrightarrow
+\ \left(\sum_{m\in\mathbb Z}e^{-4\pi^2 u m^2}\right)^4=:\Theta(u)
 \qquad(u>0).
-$$
+```
 
 Choose the representatives $-L/2<m\le L/2$, counting the even endpoint once. The chord bound $\sin y\ge2y/\pi$ on $[0,\pi/2]$ gives $4L^2\sin^2(\pi m/L)\ge16m^2$. Extend each summand by zero outside this interval. The summable bound $e^{-16u m^2}$ permits the [fixed-time limit](../03_FORMALIZATION/D0/Geometry/ArchiveProductSpectrumConvergence.lean#L349-L364). The full Hodge square carries sixteen copies at every level and in this limit.
 
@@ -1950,13 +1950,13 @@ u^2\Theta(u)=\frac{1}{16\pi^2}\left(\sum_{m\in\mathbb Z} e^{-m^2/(4u)}\right)^4
 \qquad(u\downarrow0).
 $$
 
-Only the zero term survives in the last sum. For [fixed $L$](../03_FORMALIZATION/D0/Geometry/ArchiveProductSpectrumConvergence.lean#L405-L418) the finite trace tends to $L^4$ and $u^2\Theta_L(u)\to0$. The two iterated limits differ (`D0-ARCHIVE-PRODUCT-SPECTRUM-CONVERGENCE-001`).
+Only the zero term survives in the last sum. For fixed $`L`$, the [finite trace](../03_FORMALIZATION/D0/Geometry/ArchiveProductSpectrumConvergence.lean#L405-L418) tends to $L^4$ and $u^2\Theta_L(u)\to0$. The two iterated limits differ (`D0-ARCHIVE-PRODUCT-SPECTRUM-CONVERGENCE-001`).
 
 **Taking both limits together.** For $u=u_L\downarrow0$ and $L\to\infty$, write $c_L=u_LL^2$. A [separate calculation](https://github.com/gvakhrushev/d0_15/blob/06571e4068a61c5a9a53fd63dd07d11090b6a9c6/02_REGISTRY/audit_2026_12_29/sectors.md#L156-L168) distinguishes three scales for the scalar trace.
 
 1. If $c_L\to0$, then $0\le u_L^2\Theta_L(u_L)\le c_L^2\to0$.
-2. If $c_L\to c$ with $0<c<\infty$, divide the one-dimensional sum by $L$. Its summands converge uniformly as functions of $j/L$ on $[0,1]$. The Riemann sum gives $u_L^2\Theta_L(u_L)\to c^2(\int_0^1 e^{-4c\sin^2(\pi x)}\,dx)^4$.
-3. If $c_L\to\infty$, use $x=m\sqrt{u_L}$ in the centred representatives above. The mesh $h=\sqrt{u_L}$ tends to zero and the half-width $\sqrt{c_L}/2$ diverges. The exponent $-4c_L\sin^2(\pi x/\sqrt{c_L})$ tends uniformly on compact intervals to $-4\pi^2x^2$. For $R>h$, the chord bound controls the two tails of the sum multiplied by $h$ by $2\int_{R-h}^\infty e^{-16x^2}\,dx$. The scaled sum thus tends to $\int_{\mathbb R}e^{-4\pi^2x^2}\,dx=1/(2\sqrt\pi)$. Its fourth power gives $1/(16\pi^2)$.
+2. If $c_L\to c$ with $0<c<\infty$, divide the one-dimensional sum by $L$. Its summands converge uniformly as functions of $j/L$ on $[0,1]$. The Riemann sum gives $`u_L^2\Theta_L(u_L)\to c^2(\int_0^1 e^{-4c\sin^2(\pi x)}\,dx)^4`$.
+3. If $c_L\to\infty$, use $x=m\sqrt{u_L}$ in the centred representatives above. The mesh $h=\sqrt{u_L}$ tends to zero and the half-width $\sqrt{c_L}/2$ diverges. The exponent $-4c_L\sin^2(\pi x/\sqrt{c_L})$ tends uniformly on compact intervals to $-4\pi^2x^2$. For $R>h$, the chord bound controls the two tails of the sum multiplied by $h$ by $`2\int_{R-h}^\infty e^{-16x^2}\,dx`$. The scaled sum thus tends to $`\int_{\mathbb R}e^{-4\pi^2x^2}\,dx=1/(2\sqrt\pi)`$. Its fourth power gives $1/(16\pi^2)$.
 
 At $u=1/L^2$ the second case gives about $0.009058735$, compared with $0.006332574$ in the third. [Finite checks](https://github.com/gvakhrushev/d0_15/blob/06571e4068a61c5a9a53fd63dd07d11090b6a9c6/02_REGISTRY/audit_2026_12_29/inputs/spectrum.py#L34-L53) sample these scalings. The Lean limits cited above fix one parameter at a time.
 
@@ -1993,7 +1993,7 @@ Restriction to the old vertices restores exactly the original order. In the [two
 
 **Sampling error.** Fix the tips at proper time separation $\tau>0$. For independent volume-uniform points in a flat four-dimensional diamond, $f_2$ is the average over unordered pairs of half the indicator of comparability. This kernel has mean $1/20$ and variance $9/400$. Its conditional mean given one point is $(F_-+F_+)/2$ for the two subinterval volume fractions in [§07.54](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#three-averages-of-the-same-two-fields).
 
-In units $\tau=1$, let $t$ be time from the midpoint and $r$ the spatial radius. Set $u=1/2+t-r$, $v=1/2-t-r$. Integration of the angles and the change of variables give density $12(1-u-v)^2$ on $u,v\ge0$, $u+v\le1$. Thus $\langle u^i v^j\rangle=24\,i!j!/(i+j+4)!$. With $A=u(1-v)$ and $B=v(1-u)$ the two fractions are $A^2,B^2$. Expansion gives
+In units $\tau=1$, let $t$ be time from the midpoint and $r$ the spatial radius. Set $u=1/2+t-r$, $v=1/2-t-r$. Integration of the angles and the change of variables give density $12(1-u-v)^2$ on $u,v\ge0$, $u+v\le1$. Thus $`\langle u^i v^j\rangle=24\,i!j!/(i+j+4)!`$. With $A=u(1-v)$ and $B=v(1-u)$ the two fractions are $A^2,B^2$. Expansion gives
 
 $$
  \langle A^2\rangle=1/20,\qquad\langle A^4\rangle=1/105,\qquad
@@ -2002,11 +2002,11 @@ $$
 
 By symmetry the conditional mean has variance $(1/105+1/2100)/2-1/400=1/400$. This is also the covariance of two kernels sharing one point, by conditional independence. There are $3\binom N3$ unordered pairs of such pairs. Disjoint pairs have zero covariance. Hence
 
-$$
+```math
  \operatorname{Var}(f_2)=\frac{4(N-2)+18}{400N(N-1)},\qquad
  \operatorname{sd}\!\left(\frac{315(1-20f_2)}{2\tau^2}\right)
  \sim \frac{315}{\tau^2\sqrt N}.
-$$
+```
 
 For $\tau=1/4$, a million points still give a standard deviation near $5.04$. Fixed-order chain statistics with bounded kernels have variance $O(1/N)$ under independent sampling because disjoint tuples are independent. As $\tau\to0$, $N\tau^4\to\infty$ therefore suffices for both $f_2$ and $f_3$ to differ from their expectations by $o_P(\tau^2)$. This controls sampling error in the curvature estimates of [§07.54](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure). For the scalar means the common constant cancels and the field range is $O(\tau)$ on a smooth patch. The normalized weights have denominators converging to positive limits. A dependent sequence of D0 records needs its own error bounds and an actual rule for the physical endpoints.
 
@@ -2028,7 +2028,7 @@ For a deterministic comparison the errors in dimensionless moments must be $o(\t
 
 [Five or seven geodesics](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0756-five-geodesics-for-energy-seven-for-curvature) avoid the choice of weights. The two radii must refer to the same launch directions. A change of order $r^2$ in their scalar products can contribute a finite false curvature after the two measurements are subtracted.
 
-There is a sharper limitation even with fixed directions. In flat space let $g_{ij}=g(v_i,v_j)$. Add $c\,t^4(g_{ij}^2-1)/3$ to every squared chord time at $t=r$ and $t=r/2$. In §07.56 the added terms cancel in $16D_{ij}(r/2)-D_{ij}(r)$, leaving the scalar products unchanged. In $4[4D_{ij}(r/2)-D_{ij}(r)]/r^4$ they survive. The inferred sectional data become $c(1-g_{ij}^2)$, precisely those of $R_{abcd}=c(g_{ac}g_{bd}-g_{ad}g_{bc})$. The Bianchi identity and the unused chord still agree. Constant fields now give the false result $E=-3cg$. Even the same-ray times are unaltered.
+There is a sharper limitation even with fixed directions. In flat space let $g_{ij}=g(v_i,v_j)$. Add $`c\,t^4(g_{ij}^2-1)/3`$ to every squared chord time at $t=r$ and $t=r/2$. In §07.56 the added terms cancel in $16D_{ij}(r/2)-D_{ij}(r)$, leaving the scalar products unchanged. In $4[4D_{ij}(r/2)-D_{ij}(r)]/r^4$ they survive. The inferred sectional data become $c(1-g_{ij}^2)$, precisely those of $R_{abcd}=c(g_{ac}g_{bd}-g_{ad}g_{bc})$. The Bianchi identity and the unused chord still agree. Constant fields now give the false result $E=-3cg$. Even the same-ray times are unaltered.
 
 The [exact control](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_geodesics.py#L51-L67) uses $c=1$. It explains the fourth-order accuracy requirement on the squared times. A common change of unit acts on the radii as well. It cannot turn zero curvature into this signal.
 
@@ -2073,10 +2073,10 @@ It remains to balance $F(x)=\binom xk-\beta\binom x2$ on the lengths. The line t
 
 Suppose $N$ grows and $f_2\to1/20$. On any subsequence with width at most a fixed $w$, divide the bound by $(N)_k$ and let $r/N\to u<1/(2w)$. The leading terms give
 
-$$
+```math
  \liminf f_k\ \ge\ \frac1{k!\,w^{k-1}}+\frac{u^{k-2}}{(k-2)!}
  \left(\frac1{20}-\frac1{2w}-\frac{w(w-1)(k-2)}{2k}u^2\right).
-$$
+```
 
 For $w=24$, $r=\lfloor N/100\rfloor$ and $k=3$ the right side is $26407/54000000>1/2100$. Thus $f_3\to1/2100$ requires at least **25 chains** eventually. For $w=35$, $r=\lfloor3N/400\rfloor$ and $k=4$ it is $31729469/21073920000000>1/705600$. The pair and fourth limits require at least 36 chains. Sharpness below concerns only the first threshold.
 
@@ -2084,7 +2084,7 @@ To attain the first threshold, put equal meshes on 25 chains of length $1/25$ in
 
 ### How unlikely is a small width?
 
-Fix the interval and condition on $N$ independent volume-uniform points in a flat four-dimensional diamond. In the Poisson calculation of [Roy, Sinha and Surya, Eq. (9)](https://arxiv.org/pdf/1212.0631#page=5) the mean chain count is the flat integral $\chi_k$ times the $k$th factorial moment of the count. At fixed $N$, the same ordered integral applies to each of the $(N)_k$ distinct labelled tuples. For $1\le k\le N$ this gives $\mathbb E f_k=\chi_k=6\cdot12^{k-1}/[k(2k-1)!(2k+1)!]$. An unordered group of $k$ labels is a chain with probability $k!\chi_k$. Disjoint groups are independent. Counting partitions into $w$ nonempty chains therefore gives
+Fix the interval and condition on $N$ independent volume-uniform points in a flat four-dimensional diamond. In the Poisson calculation of [Roy, Sinha and Surya, Eq. (9)](https://arxiv.org/pdf/1212.0631#page=5) the mean chain count is the flat integral $\chi_k$ times the $`k`$th factorial moment of the count. At fixed $N$, the same ordered integral applies to each of the $(N)_k$ distinct labelled tuples. For $1\le k\le N$ this gives $\mathbb E f_k=\chi_k=6\cdot12^{k-1}/[k(2k-1)!(2k+1)!]$. An unordered group of $k$ labels is a chain with probability $k!\chi_k$. Disjoint groups are independent. Counting partitions into $w$ nonempty chains therefore gives
 
 $$
  \Pr(\mathrm{width}\le w\mid N)
@@ -2147,7 +2147,7 @@ $$
 
 A stage with no increase in the number of occupied names therefore induces a [bijection with unit transmission](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/WorkFlow.lean#L14-L29). Each input must lead somewhere, and outputs cannot be shared. On the same name set this is a permutation.
 
-For a [binary split](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/FLOW_RU.md#L112-L120) of mass $p^m$ with integer $m$, assume one codeword of integer cost per transition. Since $r=q$ exhausts the code budget there can be no surcharge. For costs $a\le b$ we have $p^a+p^b=p^m$. Both costs exceed $m$, and $2p^{m+2}<p^m$ forces $a=m+1$, hence $b=m+2$. Start at $m=0$ for a single root of mass one. The order of the two letters remains free. Grouping the four two-letter words into packets $\{AA,BB\}$ and $\{AB,BA\}$ instead gives masses $p^2+p^4,2p^3$.
+For a [binary split](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/FLOW_RU.md#L112-L120) of mass $p^m$ with integer $m$, assume one codeword of integer cost per transition. Since $r=q$ exhausts the code budget there can be no surcharge. For costs $a\le b$ we have $p^a+p^b=p^m$. Both costs exceed $m$, and $2p^{m+2}<p^m$ forces $a=m+1$, hence $b=m+2$. Start at $m=0$ for a single root of mass one. The order of the two letters remains free. Grouping the four two-letter words into packets $`\{AA,BB\}`$ and $`\{AB,BA\}`$ instead gives masses $p^2+p^4,2p^3$.
 
 Under the weaker bound $zP_w\le R_w$ for $0<z<1$ the sum of losses is at most $-\log z$. The [history proof](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/HistoryFlow.lean#L68-L125) uses `issued 1` for exact recovery. For example, multiplying every success amplitude by $1/2$ divides its probability by four and leaves the distribution conditional on success unchanged. A report that omits the refusals cannot detect this loss. Interference presents a different issue, discussed [below](#06432-which-outcome-did-the-instrument-resolve).
 
@@ -2181,7 +2181,7 @@ If the apparatus resolves a history $w$, compare
 $\operatorname{Tr}(K_w\rho K_w^\dagger)$ directly with its proposed
 $R_w$, including refusals in the record. If distinct paths interfere
 at one output, the terminal probability alone supplies no such
-path distribution. In the [balance with a common output](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/FLOW_RU.md#L70-L110) suppose $m_y=\|\sum_{w\to y}v_w\|^2$ with $\sum_y m_y=1$ and $\|v_w\|\le c_w=\sqrt{R_w}$. On a positive output set $L_y=\sum_{w\to y}c_w$ and assign **auxiliary** shares $P_w=m_y c_w/L_y$. The triangle inequality gives $m_y\le L_y^2$, hence $P_w^2\le m_yR_w$. This differs from the bound on a resolved history.
+path distribution. In the [balance with a common output](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/FLOW_RU.md#L70-L110) suppose $`m_y=\|\sum_{w\to y}v_w\|^2`$ with $\sum_y m_y=1$ and $`\|v_w\|\le c_w=\sqrt{R_w}`$. On a positive output set $L_y=\sum_{w\to y}c_w$ and assign **auxiliary** shares $P_w=m_y c_w/L_y$. The triangle inequality gives $m_y\le L_y^2$, hence $P_w^2\le m_yR_w$. This differs from the bound on a resolved history.
 
 For example, two parallel contributions $v_1=v_2=1/2$ with $c_1=c_2=1/2$ yield $m_y=1$, $P_w=1/2$ and $R_w=1/4$. To recover the credited names by the test in the linked calculation, the total output mass compatible with each name must fit its credit weight. Recovering a transition from two names also requires that its endpoints identify it. The [early receipt and recombination tests](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price)
 specify their own observables and calibration.
@@ -2198,12 +2198,12 @@ specify their own observables and calibration.
 | 4. Scene adjacency kernel | 30-dimensional $\ker A$ of $K(9,11,13)$ ($\operatorname{rank}A=3$) | [Rank calculation](#06361-graph-rank-toral-evolution-and-metric-signature), [block coupling](#0634a-four-finite-calculations-for-a-proposed-dynamics), [unitary tick](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#010-active-supportfoundation-layer) | Nonzero active–archive coupling without a separate step operator $U_N$ |
 
 **Which clock does the code use?** The map
-[$N_\tau(x,y)=(y,x+y)$](../03_FORMALIZATION/D0/Condensed/GoldenMarkovPartition.lean#L21-L30)
-uses the swapped coordinates of [$S$ in §06.30a.1](#0630a1-toral-markov-coding-and-its-boundary). For $J(x,y)=(y,x)$ we have
+$`N_\tau(x,y)=(y,x+y)`$ ([definition](../03_FORMALIZATION/D0/Condensed/GoldenMarkovPartition.lean#L21-L30))
+uses the swapped coordinates of [$`S`$ in §06.30a.1](#0630a1-toral-markov-coding-and-its-boundary). For $J(x,y)=(y,x)$ we have
 $N_\tau=JSJ$ and $T=JN_\tau^{-1}J$. Thus the
 [two-sided code](../03_FORMALIZATION/D0/Condensed/GoldenTorusCoding.lean#L224-L240)
-$C$ satisfies $N_\tau C=C\,\mathrm{shift}$ on the quotient, with $(\mathrm{shift}\,w)_j=w_{j+1}$. In the
-coordinates of this book, $T(JC)=(JC)\,\mathrm{shift}^{-1}$. This
+$C$ satisfies $`N_\tau C=C\,\mathrm{shift}`$ on the quotient, with $`(\mathrm{shift}\,w)_j=w_{j+1}`$. In the
+coordinates of this book, $`T(JC)=(JC)\,\mathrm{shift}^{-1}`$. This
 distinguishes the direction of time from the sign in $UTU^{-1}=-S$.
 
 The [surjectivity proof](../03_FORMALIZATION/D0/Condensed/GoldenTorusSurjectivity.lean#L589-L611)

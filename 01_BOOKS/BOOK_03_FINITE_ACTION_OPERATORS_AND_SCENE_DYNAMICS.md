@@ -1,6 +1,6 @@
 # BOOK 03 — Finite Action Operators and Scene Dynamics
 
-[Shared notation for $p,L,A,W,\delta_0$](../02_REGISTRY/VOCABULARY.md#golden-constants-and-recurring-symbols)
+[Shared notation](../02_REGISTRY/VOCABULARY.md#golden-constants-and-recurring-symbols) for $`p,L,A,W,\delta_0`$
 
 A record may change while its feedback determinant stays fixed. In the [golden gate](#0326-golden-tick-gate) with $p=\varphi^{-1}$, rotate the retained projector $P$ and the tick $U$ by the same unitary conjugation. The loss $F=P U^\dagger(I-P)UP=p^2P$ rotates with them. Its eigenvalues stay fixed, while a comparison against a fixed reference can detect the new orientation.
 
@@ -35,13 +35,13 @@ delta S_fb
 = Tr[(I - z F_N)^(-1) z delta F_N]
 ```
 
-With trace pairing $\operatorname{Tr}(\Pi\,\delta F_N)$, the covector is
+With trace pairing $`\operatorname{Tr}(\Pi\,\delta F_N)`$, the covector is
 
 ```text
 Pi_fb = z(I - z F_N)^(-1)
 ```
 
-For a field $x$ insert $\delta F_N=D_xF_N[\delta x]$. If the allowed directions are commutators $[K,F_N]$, cyclicity gives $\operatorname{Tr}([F_N,\Pi_{\rm fb}]K)=0$ even for nonzero $\Pi_{\rm fb}$. If $z$ also varies, add $\operatorname{Tr}((I-zF_N)^{-1}F_N)\,\delta z$. Other terms contribute their own derivatives.
+For a field $x$ insert $\delta F_N=D_xF_N[\delta x]$. If the allowed directions are commutators $[K,F_N]$, cyclicity gives $\operatorname{Tr}([F_N,\Pi_{\rm fb}]K)=0$ even for nonzero $\Pi_{\rm fb}$. If $z$ also varies, add $`\operatorname{Tr}((I-zF_N)^{-1}F_N)\,\delta z`$. Other terms contribute their own derivatives.
 
 ## 03.1 Standard reading of action and finite incidence/clique complex terminology
 
@@ -83,8 +83,8 @@ Assign each path in an admitted finite family a class $\mathrm{Hol}(\gamma)=q(\g
 
 ```math
 \begin{aligned}
-\Psi(x)&=\sum_{\gamma:\,0\to x}[q(\gamma)]\\
-&=\sum_{q\in\mathcal Q}\#\{\gamma:0\to x,\ q(\gamma)=q\}\,[q]\in\mathbb Q(\varphi)[\mathcal Q].
+\Psi(x)&=\sum_{\gamma:\,0\to x}[q(\gamma)]
+\\&=\sum_{q\in\mathcal Q}\#\{\gamma:0\to x,\ q(\gamma)=q\}\,[q]\in\mathbb Q(\varphi)[\mathcal Q].
 \end{aligned}
 ```
 
@@ -97,7 +97,7 @@ A scalar character sends $ij$ and $ji$ to the same complex number. In $Q_8$ thes
 
 Left multiplication on quaternion coordinates gives eight distinct orthogonal matrices $L_q$, with $L_qL_r=L_{qr}$ and $L_{q^{-1}}=L_q^\top$. On columns $r$ acts first. Right multiplication by $i$ commutes with them and squares to $-I$. In complex coordinates $(x_0+ix_1,x_2-ix_3)$ it acts by the scalar $i$. This faithful complex representation has dimension two, minimal by the scalar obstruction.
 
-**Group sums.** $L_1+L_{-1}=0$ loses a nonzero formal sum. For $R_q e_r=e_{qr}$, the identity column of $\sum c_qR_q$ recovers every coefficient. Send $e_q$ to the four coordinates of $q$ by $T$. Then $TR_q=L_qT$, $TT^\top=2I$ and $T^\top T/2=(I-R_{-1})/2$. This is [the projector $E_4$](../03_FORMALIZATION/D0/Representation/OrderMemoryReadout.lean#L125-L149) in the terminal order $(1,i,j,k,-1,-i,-j,-k)$. It keeps the differences of opposite coefficients.
+**Group sums.** $L_1+L_{-1}=0$ loses a nonzero formal sum. For $R_q e_r=e_{qr}$, the identity column of $\sum c_qR_q$ recovers every coefficient. Send $e_q$ to the four coordinates of $q$ by $T$. Then $TR_q=L_qT$, $TT^\top=2I$ and $T^\top T/2=(I-R_{-1})/2$. This is [the projector](../03_FORMALIZATION/D0/Representation/OrderMemoryReadout.lean#L125-L149) $`E_4`$ in the terminal order $(1,i,j,k,-1,-i,-j,-k)$. It keeps the differences of opposite coefficients.
 
 **Readout.** The product $iji^{-1}j^{-1}$ acts by $-I$. An isolated squared norm cannot see this sign. On the second arm of the [golden splitter](#0326-golden-tick-gate), insert either $+I$ or $-I$ and recombine with the inverse. For a unit input in the first arm, the amplitudes change from $(1,0)$ to $(p^3,-2p\sqrt p)$. Their squared weights obey $p^6+4p^3=1$. Erasing inter-arm coherence before recombination gives the same second-port weight $2p^3$ in both cases. Physical preparation, local access and calibration remain to be justified.
 
@@ -200,7 +200,7 @@ Changing its sign preserves stationarity and exchanges minima with maxima. For f
 \delta\!\int (T-V)\,dt=0,
 ```
 
-Integration by parts gives $\int(-m\ddot x-\nabla V)\cdot\delta x\,dt=0$ for arbitrary interior variations, hence $m\ddot x=-\nabla V$. Deriving this limit from the execution still requires the rates, the admitted variations and the selection or limiting law. A weight for one history cannot supply them. In particular, exclude any counterterm fitted only to cancel a discrepancy.
+Integration by parts gives $`\int(-m\ddot x-\nabla V)\cdot\delta x\,dt=0`$ for arbitrary interior variations, hence $m\ddot x=-\nabla V$. Deriving this limit from the execution still requires the rates, the admitted variations and the selection or limiting law. A weight for one history cannot supply them. In particular, exclude any counterterm fitted only to cancel a discrepancy.
 
 ### 03.3.0c Refinement and the resolution residual
 
@@ -227,7 +227,7 @@ Show that the two orders give different accessible records for the same preparat
 
 ### 03.3.2 The closed feedback action component
 
-For a unitary step $U_N$, orthogonal projector $P_N$ and $Q_N=I-P_N$, put $L=Q_NU_NP_N$ and $F_N=L^\dagger L$. Since $\|Lx\|\le\|P_Nx\|$, we have $0\preceq F_N\preceq P_N$. A detector $D=L$ has this response. At fixed $z$ use [§03.0](#030-active-actionvariation-layer) with $S_{\rm fb}=-\log\det(I-zF_N)$,
+For a unitary step $U_N$, orthogonal projector $P_N$ and $Q_N=I-P_N$, put $L=Q_NU_NP_N$ and $F_N=L^\dagger L$. Since $`\|Lx\|\le\|P_Nx\|`$, we have $0\preceq F_N\preceq P_N$. A detector $D=L$ has this response. At fixed $z$ use [§03.0](#030-active-actionvariation-layer) with $S_{\rm fb}=-\log\det(I-zF_N)$,
 
 ```math
 \Pi_{fb}=z(I-zF_N)^{-1},\qquad dS_{fb}=\operatorname{Tr}(\Pi_{fb}\,dF_N).
@@ -662,7 +662,7 @@ The conditional probability is
 P(b\mid a,C)=\frac{|S_{ba}|^2}{\sum_{c\in C}|S_{ca}|^2}.
 ```
 
-Rescaling the column by any nonzero factor leaves this ratio unchanged. Even $C=\{b\}$ gives probability one whenever $S_{ba}\ne0$, irrespective of how seldom the channel fires. An event count also needs the absolute flux, exposure and efficiency.
+Rescaling the column by any nonzero factor leaves this ratio unchanged. Even $`C=\{b\}`$ gives probability one whenever $S_{ba}\ne0$, irrespective of how seldom the channel fires. An event count also needs the absolute flux, exposure and efficiency.
 
 ```text
 prepared input -> transition operator -> quadratic weights -> cuts and detector comparison
@@ -714,7 +714,7 @@ Each check has a numeric part and a separate question about the model that suppl
 
 ### 03.19.1 From the electron slot to SI units
 
-Reproduce `D0-METRO-002` with the frozen input $m_ec^2=0.5109989506917533\,{\rm MeV}$. The extra digits serve the arithmetic replay. The [mass used in Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#077-a-depth-proposal-and-its-newton-comparison) converts to $0.5109989506917531\,{\rm MeV}$ to the displayed precision.
+Reproduce `D0-METRO-002` with the frozen input $`m_ec^2=0.5109989506917533\,{\rm MeV}`$. The extra digits serve the arithmetic replay. The [mass used in Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#077-a-depth-proposal-and-its-newton-comparison) converts to $`0.5109989506917531\,{\rm MeV}`$ to the displayed precision.
 
 The conversion uses
 
@@ -734,7 +734,7 @@ Use one line length per tick as the internal velocity convention.
 c_{D0}=\ell_0^{D0}/\tau_0^{D0}=1.
 ```
 
-With the [SI defining constants](https://www.bipm.org/en/measurement-units/si-defining-constants), $1\,{\rm MeV}=1.602176634\times10^{-13}\,{\rm J}$ and $h=6.62607015\times10^{-34}\,{\rm J\,s}$.
+With the [SI defining constants](https://www.bipm.org/en/measurement-units/si-defining-constants), $`1\,{\rm MeV}=1.602176634\times10^{-13}\,{\rm J}`$ and $`h=6.62607015\times10^{-34}\,{\rm J\,s}`$.
 
 ```math
 \tau_0={h\over 38m_ec^2},
@@ -772,8 +772,8 @@ Half of the gradient and half of the Hessian of $S_\partial=u^2+v^2$ are
 \frac12\nabla S_\partial=\binom{u}{-au+v},
 \qquad
 \frac12\nabla^2 S_\partial=
-\begin{pmatrix}1&-a\\
--a&1+a^2\end{pmatrix}.
+\begin{pmatrix}1&-a
+\\-a&1+a^2\end{pmatrix}.
 ```
 
 The leading minor and determinant are both one. The coupled problem is strictly convex and its unique critical point satisfies
@@ -975,9 +975,9 @@ counters of [Book 01 §01.6.1c](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md
 $RW$ and $WR$ have the same final value and length.
 
 To store a value $k$ and an access bit $m$, one integer is enough with unrestricted coding.
-
-$$n=2k+m,\qquad m\in\{0,1\}.$$
-
+```math
+n=2k+m,\qquad m\in\{0,1\}.
+```
 Parity recovers $m$ and $(n-m)/2$ recovers $k$. The
 [Lean proof](../03_FORMALIZATION/D0/Foundation/CascadeFloorOneLoop.lean#L85-L105) calls this `value_mode_injective`.
 
@@ -1146,7 +1146,7 @@ With $\beta>0$, a self-adjoint $\Delta_N(V)$ on a nonempty finite space and the 
 * **Variation.** Here $\beta^{-1}$ multiplies only the heat term. Compare [Book 08 §08.6.2](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0862-logarithmic-derivative-of-a-loop). At fixed $\beta,z$ differentiate the exponential series under the trace. Cyclicity makes all insertions in each power equal.
 * **Stationarity.** Assume the total is stationary in the sense of [§03.8](#038-finite-equations-of-motion). Every allowed smooth variation, including a noncommuting change, then satisfies $0=-\operatorname{Tr}(e^{-\beta\Delta_N}\delta\Delta_N)/\operatorname{Tr}(e^{-\beta\Delta_N})+\operatorname{Tr}(\Pi_{\rm fb}\delta F_N)$. A minimum over implementations at each fixed field does not impose this equation across fields.
 * **Discrete volume.** For $V_N=\operatorname{rank}P_N$, use $(\mathcal B_{N+1}-\mathcal B_N)/(V_{N+1}-V_N)$ for a difference per unit rank when the denominator is nonzero. The loop increment for the [rank step](../04_CERTIFICATES/vp_master_bootstrap_and_volume_derivative.py#L140-L165) in `D0-MASTER-BOOTSTRAP-001` differs from both endpoint derivatives.
-* **What is compared?** An ordinary derivative can vanish on all continuous paths of exact names while a [normalized finite comparison gives $3/16$](../02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md). With common access to the settings $Y$, [equal prices on a matter wave](../02_REGISTRY/gr_assembly/reviews/central-bill-does-not-fix-matter-response.md) permit different responses. Check the cost at both ends of each signed comparison. For [the active loss test, (Ск86с)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах), multiply a uniform mean loss by the number of active inputs. The bound assumes contraction on the entire active space at the stated scale. A [change in relative prices](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#joint-limit) can alter the coupling of two matter fields even when their common gain is known.
+* **What is compared?** An ordinary derivative can vanish on all continuous paths of exact names while a [normalized finite comparison gives](../02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md) $`3/16`$. With common access to the settings $Y$, [equal prices on a matter wave](../02_REGISTRY/gr_assembly/reviews/central-bill-does-not-fix-matter-response.md) permit different responses. Check the cost at both ends of each signed comparison. For [the active loss test, (Ск86с)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах), multiply a uniform mean loss by the number of active inputs. The bound assumes contraction on the entire active space at the stated scale. A [change in relative prices](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#joint-limit) can alter the coupling of two matter fields even when their common gain is known.
 
 ## 03.26 Golden tick gate
 
@@ -1154,8 +1154,8 @@ Let $p=\varphi^{-1}$. On two equal ports let $P_N$ retain the first, $Q_N$ the s
 
 ```math
 U_\varphi=\begin{pmatrix}
-\sqrt p\,I&-pI\\
-pI&\sqrt p\,I\end{pmatrix}.
+\sqrt p\,I&-pI
+\\pI&\sqrt p\,I\end{pmatrix}.
 ```
 
 The [forward-only comparison in §03.26.1](#03261-forward-only-order-comparison-with-an-internal-stage-register) uses this block together with a stored program bit and a 16-stage clock. First compute the loss of a single split.
@@ -1172,7 +1172,7 @@ The determinant is $(1-zp^2)^{\operatorname{rank}P_N}$. On the branch from $z=0$
 
 ### 03.26.1 Forward-only order comparison with an internal stage register
 
-Here $X=\operatorname{diag}(I,L_i)$ acts on one port and $Y=\operatorname{diag}(L_j,L_j)$ on both. These are spin operations, distinct from the operators of §03.3.1. Then $X^2=Z=\operatorname{diag}(I,-I)$, $X^4=Y^4=I$ and $ZU_\varphi Z=U_\varphi^{-1}$. Local access to $X$ implements the inverse with the forward sequence `X X Uφ X X`. For a unit vector $v$, $U_\varphi^{-1}ZU_\varphi(v,0)=(p^3v,-2p\sqrt p\,v)$ since $p-p^2=p^3$. The port weights $(p^6,4p^3)$ come from squaring after addition.
+Here $X=\operatorname{diag}(I,L_i)$ acts on one port and $Y=\operatorname{diag}(L_j,L_j)$ on both. These are spin operations, distinct from the operators of §03.3.1. Then $X^2=Z=\operatorname{diag}(I,-I)$, $X^4=Y^4=I$ and $ZU_\varphi Z=U_\varphi^{-1}$. Local access to $X$ implements the inverse with the forward sequence `X X Uφ X X`. For a unit vector $v$, $`U_\varphi^{-1}ZU_\varphi(v,0)=(p^3v,-2p\sqrt p\,v)`$ since $p-p^2=p^3$. The port weights $(p^6,4p^3)$ come from squaring after addition.
 
 In chronological order, [`X X X X Y Y Y Y` and `X Y X X X Y Y Y`](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L150-L173) give $I$ and $Z$. Both use four of each letter. Prepare $(v,0)$ with $v\ne0$, split, run a word and implement the inverse. These $1+8+5=14$ operations are followed by `(arm,r) ↦ (arm,r XOR arm)` on a blank record. The normalized weights are $(1,0)$ and $(p^6,4p^3)$. Equal letter counts ensure equal costs only under the corresponding accounting rule.
 
@@ -1213,7 +1213,7 @@ difference by $2\delta_0$. Iteration requires diagonal inputs at every step. See
 [`D0.Representation.GoldenRelativeChannel`](../03_FORMALIZATION/D0/Representation/GoldenRelativeChannel.lean#L15-L44).
 
 Here $G$ is the two-port golden gate and $X,Y,Z$ denote Pauli matrices. Reversible recording of its output into a blank bit uses the orthogonal matrix
-$W=\mathrm{CNOT}\,(G\otimes I)$. For an input density matrix $(I+xX+yY+zZ)/2$ with $x^2+y^2+z^2\le1$, set
+$`W=\mathrm{CNOT}\,(G\otimes I)`$. For an input density matrix $(I+xX+yY+zZ)/2$ with $x^2+y^2+z^2\le1$, set
 $c=p-p^2=2\delta_0$ and $s=2p\sqrt p$. The local readout $Z\otimes I$ gives $z'=cz-sx$. The joint
 readouts $X\otimes X$ and $Y\otimes X$ give $C_x=sz+cx$ and $C_y=y$. Since $c^2+s^2=1$,
 
@@ -1240,7 +1240,7 @@ The calculation assumes those resources and access to the joint test.
 
 The [application to one family](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) uses two previous questions. A holder must recover an earlier letter on the first return of its address, before seeing the last new letter. The next holder must also be able to repeat the old answer about the preparation without receiving a copy of its number. These requirements are set before choosing fields.
 
-**First return.** Let $W$ be the exchange of the old and new letters, $F$ the reversible forward computation and $C_*$ the controlled involution. With the rightmost factor acting first, $V=WF^{-1}C_*FW$ is the conjugate of $C_*$ by $FW$ since $W^{-1}=W$. Here $W$ names an exchange, distinct from the field functional $W_h$ below.
+**First return.** Let $W$ be the exchange of the old and new letters, $F$ the reversible forward computation and $C_*$ the controlled involution. With the rightmost factor acting first, $`V=WF^{-1}C_*FW`$ is the conjugate of $`C_*`$ by $FW$ since $W^{-1}=W$. Here $W$ names an exchange, distinct from the field functional $W_h$ below.
 A second pass gives $V^2=I$ even on an erroneous input. A final check of this identity can miss a wrong first delivery. [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0125-who-can-distinguish-two-histories-in-time) explains the information loss and [§03.27.4](#03274-which-old-address-would-fail-first) gives an address that detects it. A [different test](#can-the-first-return-be-left-unread) keeps the clock unchanged and asks which comparison can still be made at the end.
 
 **Price.** A comparison after both passages can miss a common charge. Keep the earlier handover available on a separate repetition, with identical preparation, prices and connections. Its probability bounds the absolute scale. A coherent repetition tests the individual paths. [The calculation below](#how-the-early-receipt-fixes-the-price) gives unit transmission relative to the prescribed name weights at both ends of each variation.
@@ -1255,7 +1255,7 @@ The [four homogeneous preparations](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md
 
 ### From changed answers to the norm of the price
 
-On one clock with common preparation, gain and earlier issues, ask which names still admit the next two joint readings. Their count $K_*$ is the number of fixed inputs of the list shift $\Pi$ in (Ск25–26). For a one-step change of raw coordinate $j$ to side $s$, call the numbers gaining and losing this right $P_{js},Q_{js}$. Label the sets by the **same inputs** before the change. Then $\Delta K_*=P_{js}-Q_{js}$. In the [reference clock (Ск33б–34)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77д-полная-цена-одного-обращения) the heat is unchanged. The price changes by $-c\Delta K_*$ with $c=m_c j(1)(2l-4)$. Here $m_c=33$ counts scene vertices, $j(1)=-\log(1-2^{-20})$ is the unit delay charge and $2l-4$ counts transitions between joint cuts on the two legs of length $l$. The gain needs $l>2$. The clock with two applications of $V$ doubles the change and gain together.
+On one clock with common preparation, gain and earlier issues, ask which names still admit the next two joint readings. Their count $`K_*`$ is the number of fixed inputs of the list shift $`\Pi`$ in (Ск25–26). For a one-step change of raw coordinate $`j`$ to side $`s`$, call the numbers gaining and losing this right $`P_{js},Q_{js}`$. Label the sets by the **same inputs** before the change. Then $`\Delta K_*=P_{js}-Q_{js}`$. In the [reference clock (Ск33б–34)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77д-полная-цена-одного-обращения) the heat is unchanged. The price changes by $-c\Delta K_*$ with $c=m_c j(1)(2l-4)$. Here $m_c=33$ counts scene vertices, $j(1)=-\log(1-2^{-20})$ is the unit delay charge and $2l-4$ counts transitions between joint cuts on the two legs of length $l$. The gain needs $l>2$. The clock with two applications of $V$ doubles the change and gain together.
 
 For $a=P_{<k}$ current copies indexed by earlier names, take the [gain (Ск35)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77е-цена-в-физических-переменных) $\Gamma_h=32c qD_2(2T)^4/h^2$ per copy. Here $q$ counts equal fillings of an old address, including both polarities, and $D_2=11\cdot13\cdot(11+13)=3432$ counts path choices. Set $h=1/n$, $M=n^6$. The threshold denominator $T$ is $n^{12}$ in (Ск21–24) and $n^{12}\sqrt n$ for $n=4^j$ in the final limit of §7.7с.6. Divide each price difference by $a\Gamma_h$ and the signed step $s/M$. Since $Mh^2=h^4 n^8$, summing the larger absolute response at each coordinate gives
 
@@ -1268,7 +1268,7 @@ Earlier issues, variable heat and any charge for reading a new name enter separa
 
 ### How the early receipt fixes the price
 
-Here is the short proof for the literal code in [§7.7с.6](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#как-прежний-приёмник-проверяет-оплату). The two old inputs are $\xi_0=\sqrt p\,e+p b$ and $\xi_1=-p\,e+\sqrt p\,b$, where $p=\varphi^{-1}$ and $p+p^2=1$. The answer on $e$ is already due. The branch $b$ still has to deliver. Write $w$ for its unnormalized output, including every occupied path to the last handover. Put $Z=\|w\|^2$.
+Here is the short proof for the literal code in [§7.7с.6](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#как-прежний-приёмник-проверяет-оплату). The two old inputs are $`\xi_0=\sqrt p\,e+p b`$ and $`\xi_1=-p\,e+\sqrt p\,b`$, where $p=\varphi^{-1}$ and $p+p^2=1$. The answer on $e$ is already due. The branch $b$ still has to deliver. Write $w$ for its unnormalized output, including every occupied path to the last handover. Put $`Z=\|w\|^2`$.
 
 In one repetition stop $e$ on receipt, before any later work on it, and let $b$ finish. The early fraction on input 0 must be reproducible by an effect $0\le E\le I$ on the old pair. An early answer from $b$ is impossible, so $Eb=0$ and $E\le |e\rangle\langle e|$. Include all refusals and divide by the total mass once. Comparing the fraction with $\langle\xi_0,E\xi_0\rangle$ gives
 
@@ -1284,11 +1284,11 @@ $$
 
 The right sides telescope from the header mass $p^2$ to $\sqrt{p^2\mu_x/p^2}=\sqrt{\mu_x}$ along the unique positive path. Now $0<f_x\le1$ and $1\le Z=\sum_x\mu_x f_x^2\le1$. All inequalities are equalities on every occupied path, starting at the first birth.
 
-In a second repetition leave no record of the branch en route. Let $\gamma$ be the product of the actual subsequent factors on $e$. Put $i_k=\sum_x\sqrt{\mu_x}\,|x\rangle$ and decompose $w=q i_k+d$ with $d\perp i_k$. On input 0 the output is $\sqrt p\,\gamma e+p w$. Projecting onto the old input 1 with $b$ represented by $i_k$ gives wrong amplitude $p\sqrt p(q-\gamma)$. The part $p d$ is refused. Their total squared weight before normalization is $p^3|q-\gamma|^2+p^2\|d\|^2$, at least
+In a second repetition leave no record of the branch en route. Let $\gamma$ be the product of the actual subsequent factors on $e$. Put $`i_k=\sum_x\sqrt{\mu_x}\,|x\rangle`$ and decompose $w=q i_k+d$ with $d\perp i_k$. On input 0 the output is $`\sqrt p\,\gamma e+p w`$. Projecting onto the old input 1 with $b$ represented by $i_k$ gives wrong amplitude $p\sqrt p(q-\gamma)$. The part $p d$ is refused. Their total squared weight before normalization is $`p^3|q-\gamma|^2+p^2\|d\|^2`$, at least
 
-$$
+```math
  p^3\left\|w-\gamma\sum_x\sqrt{\mu_x}\,|x\rangle\right\|^2.
-$$
+```
 
 With no error or refusal $w=\gamma i_k$, hence $\gamma=1$ by the literal path equalities. Between distinct time positions on $e$ the work is at least one and each credit at most one. Every factor is therefore at most one and the product forces each to equal one. Passive insertions contribute one. Omitting the early stop would allow a common attenuation of both branches in the late reading.
 
@@ -1356,21 +1356,21 @@ $$
  \frac{V-U}{V}\ \ge\ \varphi d=p^{3N-1}.
 $$
 
-The coefficient $\varphi$ works uniformly in $N$ and cannot be increased. Already at $N=1$ take $U=p^2,V=p$. To see why it is approached at large depths, use the auxiliary law $P_*$ with the two letter probabilities exchanged. Under conjugation, the mass of a word becomes $(-1)^{\#A}P_*(w)/d$. Start with the event B. On four independent blocks replace the event by “both first blocks pass or both last blocks pass”. Its probability changes by $g(t)=2t^2-t^4$. Under $P_*$ the probability stays $p$. Under the original law it starts at $p^2$ and tends to zero since $0<g(t)<t$ for $0<t<p$.
+The coefficient $\varphi$ works uniformly in $N$ and cannot be increased. Already at $N=1$ take $U=p^2,V=p$. To see why it is approached at large depths, use the auxiliary law $`P_*`$ with the two letter probabilities exchanged. Under conjugation, the mass of a word becomes $`(-1)^{\#A}P_*(w)/d`$. Start with the event B. On four independent blocks replace the event by “both first blocks pass or both last blocks pass”. Its probability changes by $g(t)=2t^2-t^4$. Under $P_*$ the probability stays $p$. Under the original law it starts at $p^2$ and tends to zero since $0<g(t)<t$ for $0<t<p$.
 
 At depth $N=4^k$ include every word outside the resulting event in both selections. Inside, divide by parity. The signed difference has conjugate $p/d$ up to sign, hence absolute value $\varphi d$. Both masses tend to one. The [integer calculation](../04_CERTIFICATES/vp_golden_readout_symmetrization.py) counts all event masses with multiplicities through $N=6$ and checks this construction through $N=1024$.
 
-**When the deadline counts work.** For the [cut at cost $n$](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-fresh-letters-reconstruct), use $D=n+1$ and $n\ge2$. With $F_0=0,F_1=1$ and $F_{k+2}=F_{k+1}+F_k$, the first crossing of cost $n$ gives $F_{n+1}$ words at cost $n$ and $F_n$ overshoots at cost $n+1$. In place of the bound for $N$ letters there is a sharp value at each such deadline. Put
+**When the deadline counts work.** For the [cut](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-fresh-letters-reconstruct) at cost $`n`$, use $D=n+1$ and $n\ge2$. With $F_0=0,F_1=1$ and $F_{k+2}=F_{k+1}+F_k$, the first crossing of cost $n$ gives $F_{n+1}$ words at cost $n$ and $F_n$ overshoots at cost $n+1$. In place of the bound for $N$ letters there is a sharp value at each such deadline. Put
 
 $$
  d_D=p^{2n},\qquad V_*=1-\min(F_{n-1}p^n,F_np^{n+1}).
 $$
 
-Then $V-U\ge d_D$ and $(V-U)/V\ge d_D/V_*$. Both are attained together, so ratios use $r=1-d_D/V_*$. For $D=2$ direct inspection of $0,p^2,p,1$ gives minimum gaps $p^3,p^2$, respectively.
+Then $V-U\ge d_D$ and $`(V-U)/V\ge d_D/V_*`$. Both are attained together, so ratios use $`r=1-d_D/V_*`$. For $D=2$ direct inspection of $0,p^2,p,1$ gives minimum gaps $p^3,p^2$, respectively.
 
 Indeed $V-U=p^n(a+bp)$ with $|a|\le F_{n+1}$ and $|b|\le F_n$. Write $(a,b)=M u_n+L u_{n+1}$ in the integer basis $u_n=(F_{n-1},-F_n)$, $u_{n+1}=(F_n,-F_{n+1})$. The determinant alternates between 1 and $-1$ by the Fibonacci recurrence. The value of $u_n$ in the basis $1,p$ is $(-1)^n p^n$. Thus $|V-U|=d_D|M-pL|$. If $L\ne0$, the bound on $b$ forces $M$ and $L$ to be nonzero with opposite signs. Then $\lvert M-pL\rvert\ge1+p=\varphi$. If $L=0$, $0<\lvert M\rvert\le1$ by the same bound. Thus the gap is at least $\varphi d_D$ unless the difference vector is $\pm u_n$.
 
-At the smallest gap, put $F_{n-1}$ words of cost $n$ in one event alone and $F_n$ of cost $n+1$ in the other alone. Include all remaining words in both. This maximizes $V$ at $V_*$. Since $F_{n-1}p^n\le p^2$ by induction, $V_*\ge p$ and the larger gaps cannot give a smaller ratio. The same [integer test](../04_CERTIFICATES/vp_golden_readout_symmetrization.py) compares every pair of adjacent masses through $D=12$.
+At the smallest gap, put $F_{n-1}$ words of cost $n$ in one event alone and $F_n$ of cost $n+1$ in the other alone. Include all remaining words in both. This maximizes $V$ at $`V_*`$. Since $`F_{n-1}p^n\le p^2`$ by induction, $`V_*\ge p`$ and the larger gaps cannot give a smaller ratio. The same [integer test](../04_CERTIFICATES/vp_golden_readout_symmetrization.py) compares every pair of adjacent masses through $D=12$.
 
 **A fixed statistical test.** On one preselected setting use independent repetitions of each experiment with unchanged probabilities. Accept the calibration only if both of the following happen.
 
@@ -1379,15 +1379,15 @@ At the smallest gap, put $F_{n-1}$ words of cost $n$ in one event alone and $F_n
 
 If any factor differs from one in the specified grid model, at least one bound applies. Passing **both** is contained in passing that particular test. Hence the false acceptance probability is at most $0.05$ for this protocol. This is a sampling claim for a fixed setting. It supplies neither exact calibration nor uniform control over refinement. Repeating a single dependent record does not justify the binomial model.
 
-**Can an adaptive choice save most of the trials?** Suppose each trial reports just the early bit or the coherent success bit. Allow at most $M$ independent trials, with either question chosen from the previous answers. Require at least $95\%$ acceptance of the all-one list and at most $5\%$ acceptance of every other grid list. For one least probable $f_x=\sqrt p$ with all other entries one, the probabilities of an early receipt and a coherent failure are $p'=p/(1-a(1-p))$ and $g$. Set $x=(p'-p)^2/[p(1-p)]$. Then its probability of acceptance is at least
+**Can an adaptive choice save most of the trials?** Suppose each trial reports just the early bit or the coherent success bit. Allow at most $M$ independent trials, with either question chosen from the previous answers. Require at least $`95\%`$ acceptance of the all-one list and at most $`5\%`$ acceptance of every other grid list. For one least probable $f_x=\sqrt p$ with all other entries one, the probabilities of an early receipt and a coherent failure are $p'=p/(1-a(1-p))$ and $g$. Set $x=(p'-p)^2/[p(1-p)]$. Then its probability of acceptance is at least
 
-$$
+```math
  (1-g)^M\left(0.95-\sqrt{0.95\cdot0.05\,((1+x)^M-1)}\right).
-$$
+```
 
 Prepare two independent streams of $M$ possible answers. With probability $(1-g)^M$ the entire coherent stream consists of successes. On this event the decision depends only on the early stream and any independent randomization. Under the all-one list its acceptance indicator has mean at least $0.95$ and variance at most $0.95\cdot0.05$. Changing the early probability from $p$ to $p'$ multiplies the probability of each stream by a likelihood ratio $L$. For one draw its second moment is $p'^2/p+(1-p')^2/(1-p)=1+x$. Thus $\operatorname{Var} L=(1+x)^M-1$. Bounding the covariance with the indicator by Cauchy–Schwarz proves the estimate.
 
-While positive the lower bound decreases with $M$. It still exceeds $0.05$ at $M=7{,}725$ for $j=4$ and $M=820{,}979{,}828$ for $j=16$. Thus the respective budgets must reach at least $7{,}726$ and $820{,}979{,}829$. Crossing the bound does not prove sufficiency. For the second case, using $a=p^{34}$ and $r=p$ without rounding the inputs, [`python3 -B tools/check_book_trials.py`](../tools/check_book_trials.py) gives $g=3.58618858316757\cdot10^{-9}$ and bounds $0.05000000010562$ at $M$ and $0.04999999992630$ at $M+1$ (rounded). The fixed rule uses $835{,}352{,}943$ trials in all and accepts the all-one list with probability above $0.96$. The gap is under $2\%$ at this length. This comparison requires a model allowing the rare change. Reading a chosen address directly or measuring more than the two bits is a different experiment.
+While positive the lower bound decreases with $M$. It still exceeds $0.05$ at $M=7{,}725$ for $j=4$ and $M=820{,}979{,}828$ for $j=16$. Thus the respective budgets must reach at least $7{,}726$ and $820{,}979{,}829$. Crossing the bound does not prove sufficiency. For the second case, using $a=p^{34}$ and $r=p$ without rounding the inputs, [`python3 -B tools/check_book_trials.py`](../tools/check_book_trials.py) gives $g=3.58618858316757\cdot10^{-9}$ and bounds $0.05000000010562$ at $M$ and $0.04999999992630$ at $M+1$ (rounded). The fixed rule uses $835{,}352{,}943$ trials in all and accepts the all-one list with probability above $0.96$. The gap is under $`2\%`$ at this length. This comparison requires a model allowing the rare change. Reading a chosen address directly or measuring more than the two bits is a different experiment.
 
 **Why the qualifications matter.** With continuous charges, a common factor just below one meets both strict probability thresholds. An actual finite sample still fluctuates. Even on the grid, changing only the rarest $f_x$ to $p^k$ makes $\rho\le a$ and $0\le P-p\le pa/(1-a)$ for every $k\ge0$. The mean extra charge on that branch of the code is $k\mu_x$ in work units. For example $k=\lceil p^{-4j}\rceil$ gives $k\mu_x\ge p^{-2j}$ while both deviations tend to zero. Neither an unqualified fixed tolerance nor mere convergence of the two probabilities justifies the price identity.
 
@@ -1417,7 +1417,7 @@ e_x\mapsto c_x e_x,\qquad
 y_{ax}\mapsto y_{ax}/c_x,\qquad a=0,15.
 $$
 
-On an edge from $x$ to $z$ the linear block $B_{xz}=(\ell_{az}/\ell_{ax})R_{xz}$ gains $c_x/c_z$. Its translation $sh(e_r(x)+B_{xz}e_r(z))/2$ gains $c_x$. With $A_x=\operatorname{diag}(c_x I_4,1)$ this gives $G'_{xz}=A_x G_{xz} A_z^{-1}$. The loop $H_w$ based at $x$ is conjugated by $A_x$. In (Ск23), stack $\eta=\operatorname{diag}(1,-1,-1,-1)$ above the row $y_{ax}^\mathsf{T}$ to form $Z_x=\binom{\eta}{y_{ax}^\mathsf{T}}e_x^{-\mathsf T}$. Then $Z_x'=c_x^{-2} A_x Z_x$. The four upper rows $V_w$ of $H_w Z_x$ scale by $1/c_x$. The cofactor in the determinant derivative scales by $c_x^3$. This gives the local identities
+On an edge from $x$ to $z$ the linear block $B_{xz}=(\ell_{az}/\ell_{ax})R_{xz}$ gains $c_x/c_z$. Its translation $sh(e_r(x)+B_{xz}e_r(z))/2$ gains $c_x$. With $A_x=\operatorname{diag}(c_x I_4,1)$ this gives $`G'_{xz}=A_x G_{xz} A_z^{-1}`$. The loop $H_w$ based at $x$ is conjugated by $A_x$. In (Ск23), stack $\eta=\operatorname{diag}(1,-1,-1,-1)$ above the row $y_{ax}^\mathsf{T}$ to form $Z_x=\binom{\eta}{y_{ax}^\mathsf{T}}e_x^{-\mathsf T}$. Then $Z_x'=c_x^{-2} A_x Z_x$. The four upper rows $V_w$ of $H_w Z_x$ scale by $1/c_x$. The cofactor in the determinant derivative scales by $c_x^3$. This gives the local identities
 
 $$
  W_x'=c_x^2 W_x,\qquad
@@ -1453,7 +1453,7 @@ $$
     =\sum_x\chi_x I_x^{(a)}.
 $$
 
-Indeed every exponent is $\chi_z-\chi_x\in\{-1,0,1\}$. Vary the two scales in opposite directions to measure $I^{(0)}-I^{(15)}$. In the [smooth limit](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#5-почему-нельзя-убрать-дивергенцию) this difference divided by $3h^4$ gives the divergence of the relative current density. By (Ск40), $y_a=4e g^{-1}d\Phi_a$ with $\Phi_a=\log\ell_a$ and $g=e^\mathsf{T}\eta e$. Thus the candidate density is $\det(e)e^{-1}(y_0-y_{15})/4=\det(e)g^{-1}d(\Phi_0-\Phi_{15})$. A conserved message charge still needs equal values for inputs indistinguishable at the deadline and exact balance including memory and refusals. For a smooth compactly supported test each shared face carries a difference of adjacent test values bounded by $Ch$. Thus weak balance follows if $h$ times the sum of absolute errors in the integrated face fluxes vanishes. Global telescoping alone supplies no such local balance.
+Indeed every exponent is $`\chi_z-\chi_x\in\{-1,0,1\}`$. Vary the two scales in opposite directions to measure $I^{(0)}-I^{(15)}$. In the [smooth limit](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#5-почему-нельзя-убрать-дивергенцию) this difference divided by $3h^4$ gives the divergence of the relative current density. By (Ск40), $y_a=4e g^{-1}d\Phi_a$ with $\Phi_a=\log\ell_a$ and $g=e^\mathsf{T}\eta e$. Thus the candidate density is $\det(e)e^{-1}(y_0-y_{15})/4=\det(e)g^{-1}d(\Phi_0-\Phi_{15})$. A conserved message charge still needs equal values for inputs indistinguishable at the deadline and exact balance including memory and refusals. For a smooth compactly supported test each shared face carries a difference of adjacent test values bounded by $Ch$. Thus weak balance follows if $h$ times the sum of absolute errors in the integrated face fluxes vanishes. Global telescoping alone supplies no such local balance.
 
 There is a direct way to test [the message interpretation](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#16-как-искать-ток-среди-старых-адресов). For a finite table over the reals, group messages by the answers available in time. Let $B$ count output minus input of each type for every legal local move, including stored states. Let $A$ count the signed crossings of each test face by each type. Stack the preparations and both signs using **one** charge vector $z$ and one calibration. Write $F$ for the proposed fluxes. Then
 
@@ -1463,7 +1463,7 @@ $$
  u^\mathsf T F=0\quad\text{whenever }A^\mathsf T u=B^\mathsf T v.
 $$
 
-Indeed the right side tests exactly the orthogonal complement of $A(\ker B)$. For $Bz=0$ we have $u^\mathsf T Az=v^\mathsf T Bz=0$. Thus any nonzero $u$ in such a pair gives $\|Az-F\|_1\ge|u^\mathsf T F|/\|u\|_\infty$ for every conserved assignment. For instance, exchanging the two scalar fields reverses the proposed flux. Identical visible counts in the two preparations, even modulo a combination of move balances, rule it out whenever it is nonzero. The test is specific to the proposed memory and faces.
+Indeed the right side tests exactly the orthogonal complement of $A(\ker B)$. For $Bz=0$ we have $u^\mathsf T Az=v^\mathsf T Bz=0$. Thus any nonzero $u$ in such a pair gives $`\|Az-F\|_1\ge|u^\mathsf T F|/\|u\|_\infty`$ for every conserved assignment. For instance, exchanging the two scalar fields reverses the proposed flux. Identical visible counts in the two preparations, even modulo a combination of move balances, rule it out whenever it is nonzero. The test is specific to the proposed memory and faces.
 
 ### 03.27.3 Use the issued centre unchanged
 
@@ -1509,14 +1509,14 @@ The comparison is exact for this schedule. Permitting a different order can move
 
 How much more can be recovered from the answers? Hold the question, copy, widths and gain fixed. Orient the two versions so that $Y^1-Y^0$ is the **positive** unit change even when comparing to the lower neighbour. Let $x$ be the signed density for $\widehat{\mathcal W}_h$, with the opposite sign to the price. For $k^s$ the fixed count **if** version $s$ were true, $k^1-k^0=32(A_1-A_0)$. On the actual wrong submission the other registers need not return. Dividing the count difference by $32qD_2(2T)^4/n^8$ gives $x$. With $n=4^j\ge16$, the one-polarity relations [(Ск43в, х, ч)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага) give
 
-$$
+```math
  \begin{aligned}
  \Delta_n &=73728\,N_D n^8/T,\qquad
- x=\Delta_n\frac{A_1-A_0}{g},\\
- N_D&=(n/16)^4,\quad T=n^{12}\sqrt n
+ x=\Delta_n\frac{A_1-A_0}{g},
+\\ N_D&=(n/16)^4,\quad T=n^{12}\sqrt n
        \quad\Longrightarrow\quad \Delta_n=\frac{9}{8\sqrt n}.
  \end{aligned}
-$$
+```
 
 On a later issue, use the [two exchanges](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) with both switches initially AB, a correct format, the other old bits correct, and $c\ne a$. Here $a,c$ are the old and new letters. This $c$ is independent of the earlier group label $c=f=1$. Choose version 1. The first exchange leaves the address fixed. At the turn switch $1-B$ changes, with $B=m\oplus S_0\oplus S_1$. The return exchange moves the old letter $a$ exactly when that switch is $m$. Thus for an interior rank $i$,
 
@@ -1527,7 +1527,7 @@ $$
 
 The failed letter supplies the magnitude of a mismatch. Its sign uses the **earlier** polarity $b$, since $[b\ne m]=1-S_0$. Exchanging the two lists preserves every $\chi_i$ and reverses the sign. Watching only the second return loses even the failures.
 
-**Paired order.** Count backwards from the end of the interior with $p=1,2,\ldots,(L-1)g$. Rank $i=(L-1)g-p$ changes exactly when $p\le H-g$. Let $J$ count the affected interior marks. At the last rank of the $k$th interior block from the end, $p=(k-1)g+1$. The query asks whether $H>kg$.
+**Paired order.** Count backwards from the end of the interior with $p=1,2,\ldots,(L-1)g$. Rank $i=(L-1)g-p$ changes exactly when $p\le H-g$. Let $J$ count the affected interior marks. At the last rank of the $`k`$th interior block from the end, $p=(k-1)g+1$. The query asks whether $H>kg$.
 
 * One negative answer at $k=1$ bounds $|x|$ by $\Delta_n$. Every gap up to one block gives the same unchanged letters there and throughout the interior.
 * Otherwise double $k$ until the answer changes, using $L$ as a known upper bound. Bisect to find $J$. Then $J\Delta_n<|x|\le(J+1)\Delta_n$. One more bisection inside the boundary mark finds the exact number $F$ of changed interior ranks. Since $H=F+g$, a single recorded comparison $[b\ne m]$ at any changed rank now gives $x$ exactly.
@@ -1566,7 +1566,7 @@ Let $\epsilon$ be the sum of origin error probabilities, counting refusals, and 
 
 There are two ways to compare the field predictions on an issued grid. One changes a single raw coordinate at a time and evaluates both signs as above. The other reconstructs the continuum tensors from the **unchanged** displacements already present halfway through the squares of [(Ск21–22)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77б-что-именно-записано-у-четырёх-предъявителей). It needs neither a sampling law for the events nor a fit of the price.
 
-**Which numbers to retain.** Work first with one mark $a$. Take axes $i<j$. From the same start follow $d$ along $i$ and then $ds$ along $j$, where $s,d\in\{-1,1\}$. For the translation column $D$ of that delivery read
+**Which numbers to retain.** Work first with one mark $a$. Take axes $i<j$. From the same start follow $d$ along $i$ and then $ds$ along $j$, where $`s,d\in\{-1,1\}`$. For the translation column $D$ of that delivery read
 
 $$
  q_{ij,s,d}=h^{-2}D^\top\eta D,\qquad
@@ -1575,7 +1575,7 @@ $$
 
 The sign matters. A zero reading on a null direction is useful. The return could erase it. The tests on the two marks are separate.
 
-For a regular lift with $e,\ell_a$ varying by $O(h)$, scales bounded away from zero and $K=O(h)$, both linear blocks are $I+O(h)$. The first shift plus the transported second shift gives $D=dh(e_i+s e_j)+O(h^2)$, with $e_i$ the column at the start. Hence $p_{ij}^s=g_{ii}+g_{jj}+2s g_{ij}+O(h)$. Keep the six plus readings and the four minus readings on $01,02,12,03$. Put $b_{ij}=(p^+_{ij}+p^-_{ij})/2$ on those four pairs. Then
+For a regular lift with $e,\ell_a$ varying by $O(h)$, scales bounded away from zero and $K=O(h)$, both linear blocks are $I+O(h)$. The first shift plus the transported second shift gives $D=dh(e_i+s e_j)+O(h^2)$, with $e_i$ the column at the start. Hence $p_{ij}^s=g_{ii}+g_{jj}+2s g_{ij}+O(h)$. Keep the six plus readings and the four minus readings on $01,02,12,03$. Put $`b_{ij}=(p^+_{ij}+p^-_{ij})/2`$ on those four pairs. Then
 
 $$
  \begin{aligned}
@@ -1589,7 +1589,7 @@ Here $b_{ij}$ estimates $g_{ii}+g_{jj}$. The formulas invert the leading measure
 
 **Take derivatives on the same record.** Retain these readings and the two positive $\ell_a$ at the centre, the eight axial neighbours and the 24 corners in coordinate planes. These are the 33 possible starts in the full node stencil of [(Ск91)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77т-местная-сверка-после-полного-оборота). A difference routine can skip terms at a start when they cancel. Read the two legs of the indicated words there, including the ones the routine skips. The number of starts is unrelated to the multiplicity in the heat trace.
 
-Use centred first and second differences with spacing $\rho$. For a mixed derivative use the four corner signs $+,-,-,+$ divided by $4\rho^2$. Construct the Levi-Civita connection and curvature by substituting these derivatives in the coordinate formulas. Use $\Gamma_{abc}=g_{ad}\Gamma^d{}_{bc}=(g_{ab,c}+g_{ac,b}-g_{bc,a})/2$ and $\operatorname{Ric}_{bd}=g^{ac}R_{abcd}$ with
+Use centred first and second differences with spacing $\rho$. For a mixed derivative use the four corner signs $+,-,-,+$ divided by $4\rho^2$. Construct the Levi-Civita connection and curvature by substituting these derivatives in the coordinate formulas. Use $`\Gamma_{abc}=g_{ad}\Gamma^d{}_{bc}=(g_{ab,c}+g_{ac,b}-g_{bc,a})/2`$ and $`\operatorname{Ric}_{bd}=g^{ac}R_{abcd}`$ with
 
 $$
  \begin{aligned}
@@ -1600,7 +1600,7 @@ $$
  \end{aligned}
 $$
 
-This gives the full curvature, $J=\sum_a d\Phi_a\otimes d\Phi_a$, the ten components of $E=G-3(J-\tfrac12g\,\operatorname{tr}_g J)$ and both waves $b_a=\Box_g\Phi_a$ by rational operations. Here $G=\operatorname{Ric}-\tfrac12 g\operatorname{tr}_g\operatorname{Ric}$ and $\Box_g$ takes the metric trace of the covariant Hessian. The construction uses no field equation.
+This gives the full curvature, $J=\sum_a d\Phi_a\otimes d\Phi_a$, the ten components of $`E=G-3(J-\tfrac12g\,\operatorname{tr}_g J)`$ and both waves $b_a=\Box_g\Phi_a$ by rational operations. Here $G=\operatorname{Ric}-\tfrac12 g\operatorname{tr}_g\operatorname{Ric}$ and $\Box_g$ takes the metric trace of the covariant Hessian. The construction uses no field equation.
 
 **When adjacent starts suffice.** Suppose $e,\ell$ are $C^4$, uniformly regular, and the variable on each positively oriented link is $hA$ at the edge midpoint for a $C^3$ field $A$. Allow uniform $O(h^4)$ errors in these issued variables and the normalized squared readings. This includes rounding at $h^6$. In the smooth formula, reversing both steps replaces $h$ by $-h$ in $D/h$ up to the overall direction sign. Indeed the sample points reverse and the signed Cayley arguments reverse with them. The average cancels both odd orders. Taylor expansion gives
 
@@ -1616,13 +1616,13 @@ For a sharp test, start flat and change just $\ell_0(0)$ from $1$ to $1+h^2$. It
 
 **Where the comparison stops.** After (Ск40) and the common connection equation, on the oriented section $\det e>0$, the predicted densities for $W$ are, in matrix notation,
 
-$$
+```math
  -|\det e|\,E_{\rm frame}\eta e^{-\top},\qquad
  3|\det e|\,b_a/\ell_a,\qquad
  E_{\rm frame}=e^{-\top}E e^{-1}.
-$$
+```
 
-Use $\delta g=\delta e^\top\eta e+e^\top\eta\,\delta e$ in the metric pairing $-\tfrac12\lvert\det e\rvert (g^{-1}E g^{-1}):\delta g$. The two terms coincide. The scale variation uses $\delta\Phi_a=\delta\ell_a/\ell_a$. The coframe at the centre translates a tensor into the sixteen price coordinates. It enters after reconstruction. [The archived replay](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_delivery.py) compares the 16 coframe and two scale predictions with both signs, keeping 48 link and eight internal vector responses separate. Run `python3 -B -W error 05_EXPERIMENTS/CausalIntervals/check_delivery.py` at the linked revision.
+Use $`\delta g=\delta e^\top\eta e+e^\top\eta\,\delta e`$ in the metric pairing $-\tfrac12\lvert\det e\rvert (g^{-1}E g^{-1}):\delta g$. The two terms coincide. The scale variation uses $\delta\Phi_a=\delta\ell_a/\ell_a$. The coframe at the centre translates a tensor into the sixteen price coordinates. It enters after reconstruction. [The archived replay](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_delivery.py) compares the 16 coframe and two scale predictions with both signs, keeping 48 link and eight internal vector responses separate. Run `python3 -B -W error 05_EXPERIMENTS/CausalIntervals/check_delivery.py` at the linked revision.
 
 In fact $y_a$ occurs at the inlet and is absent from both leg maps. On the flat patch with $K=0$, $\ell=1$, replacing the first internal vector $0$ by $(1,0,0,0)$ throughout the patch preserves **every** reading above. At $n=64,256,1024,4096$ the [integer control](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_delivery.py#L95-L113) changes exactly three link rows, numbered 22, 29 and 36 from zero. Both signed readings of row 22 are $n/4$ at the tested widths. The 56 equations are essential to the use of this independent calculation. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) explains which component to check after reduction.
 
@@ -1655,7 +1655,7 @@ $$
  S_{-1}=0,\qquad S_k=a_k-pS_{k-1}.
 $$
 
-Expand any earlier leaves with labels unchanged until each branch first reaches cost $D-1$ or more. At this cost-$D$ cut let the same mass use $u\le F_D$ slots of cost $D-1$ and $v\le F_{D-1}$ of cost $D$. Moving a cut forward sends $(u,v)$ to $(u+v,u)$ and multiplies $v-pu$ by $-p$. At cost $K$, the contribution of a leaf at $k$ to this difference is $(-p)^{K-k}$, starting from the second slot of its own cut. Thus the combined difference equals $S_K$. Irrationality of $p$ fixes both integer counts at any common cut of equal masses. Consequently
+Expand any earlier leaves with labels unchanged until each branch first reaches cost $D-1$ or more. At this cost-$`D`$ cut let the same mass use $u\le F_D$ slots of cost $D-1$ and $v\le F_{D-1}$ of cost $D$. Moving a cut forward sends $(u,v)$ to $(u+v,u)$ and multiplies $v-pu$ by $-p$. At cost $K$, the contribution of a leaf at $k$ to this difference is $(-p)^{K-k}$, starting from the second slot of its own cut. Thus the combined difference equals $S_K$. Irrationality of $p$ fixes both integer counts at any common cut of equal masses. Consequently
 
 $$
  |S_K|=p^{K-D}|v-pu|\le\max(F_{D-1}p^{D-1},F_Dp^D)\le 2p^3 .
@@ -1675,7 +1675,7 @@ There are therefore at least two leaves at $K-1$, with distinct answers by move 
 
 **An unbounded wait cannot improve the mean.** Let $W$ be the work of a rule with finite mean. Keep all decisions of cost below $k\ge D$. Both the target and the mass already allocated to an answer fit the cut at costs $k,k+1$. Their difference $r$ belongs to $\mathbb Z[p]$. Its conjugate under $p\mapsto-\varphi$ satisfies $|r'|\le2\varphi^{2k}$, since each of the two original conjugates has magnitude at most $\max(F_{k+1}\varphi^k,F_k\varphi^{k+1})\le\varphi^{2k}$. For $r>0$ the nonzero integer norm gives $r\ge p^{2k}/2$. Thus $r/p^{2k+2}$ exceeds one and its conjugate has magnitude below one. For $z=r/p^{2k+2}=a+bp$ this gives $b=(z-z')/\sqrt5>0$ and $a=(\varphi z+pz')/\sqrt5>0$. Both are integers since $p^{-1}=1+p$. Zero remainders take no slots.
 
-Extend the undecided branches to the cut at costs $2k+2,2k+3$. The resulting counts match the remainders in total, so allocate them as in Book 01. Additional expected work is at most $(2k+3)\Pr(W\ge k)$, which tends to zero since $k\Pr(W\ge k)\le\mathbb E[W\,\mathbf1_{W\ge k}]\to0$. Every finite replacement can already be reduced to the stated bound. The finite minimum therefore applies even with no time limit.
+Extend the undecided branches to the cut at costs $2k+2,2k+3$. The resulting counts match the remainders in total, so allocate them as in Book 01. Additional expected work is at most $(2k+3)\Pr(W\ge k)$, which tends to zero since $`k\Pr(W\ge k)\le\mathbb E[W\,\mathbf1_{W\ge k}]\to0`$. Every finite replacement can already be reduced to the stated bound. The finite minimum therefore applies even with no time limit.
 
 **Why the bound is sharp.** First ignore the tree and expand each answer separately in powers of $p$. Combine adjacent exponents and replace equal ones by the pair in move 2. Each change strictly lowers the mean for that answer. The sorted list decreases lexicographically at fixed length, and merging shortens it. This gives the unique finite expansion with no repeated or consecutive exponents. Indeed the terms strictly beyond $j$ sum to less than $p^{j+1}/(1-p^2)=p^j$ by the finite geometric series, so the largest fitting mass must be taken first. Whenever the resulting leaves fit a tree they give the minimum.
 
@@ -1699,10 +1699,10 @@ If there is no leaf at $k$, the later leaves cannot cover $f_m$. Indeed, when $H
 
 **The whole tradeoff in the sharp example.** For $U_D,V_D$ the first deadline $D$ forces all leaves to the last two levels, since each answer has just one nonzero coordinate there. With $j$ extra units, stop on A during the first $j$ stages and carry the two interchanged answers forward on B. The direct rule takes each such A as soon as it fits. What remains is the first deadline for $D-j$. For $0\le j\le D-2$ the minimum at cost limit $D+j$ is therefore
 
-$$
+```math
  W_{D,j}=(p+2p^2)\sum_{r=0}^{j-1}p^{2r}
  + p^{2j}(D-j-1+V_{D-j}).
-$$
+```
 
 **Three answers can conflict.** At limit 8 give two answers $p^3+p^5$ each and the third $p^3+p^5+p^8$. Individual optima require three leaves at cost 5 after taking all three leaves of cost 3. The full cost-3 cut has three cost-3 words and two cost-4 overshoots. After stopping at 3, only the latter two can send A children to cost 5. The third answer can instead use $p^3+2p^6$ since $1+p^3=2p$. The joint minimum is $21-28p$.
 
@@ -1831,7 +1831,7 @@ An internal node of cost $k$ requires another letter with probability $p^k$. The
 
 **Why arbitrary regrouping cannot improve it.** For any normalized counts the undelivered mass at a cut is
 $1-\sum_{j\le k}c_jp^j=p^k(b_k+p b_{k-1})\ge0$.
-Thus no two levels in the set $H=\{k:b_k<0\}$ are consecutive. For each label $i$ of requested exponent $j$, take all the words assigned to it in a competing tree. Their costs are at least $j$. Subtract $j$ from them to obtain a normalized list. Form its signed counts as above, then shift them up by $j$, padding with zeros. Denote this sequence by $e_{ik}$. The competing tree has internal counts
+Thus no two levels in the set $`H=\{k:b_k<0\}`$ are consecutive. For each label $i$ of requested exponent $j$, take all the words assigned to it in a competing tree. Their costs are at least $j$. Subtract $j$ from them to obtain a normalized list. Form its signed counts as above, then shift them up by $j$, padding with zeros. Denote this sequence by $e_{ik}$. The competing tree has internal counts
 
 $$
  I_k=b_k+\sum_i e_{ik}\ge0 .
@@ -1927,11 +1927,11 @@ keep the inputs visible.
    history with $I_0=1$ and $I_1=2$ gives 1 and 3. In the [actual two-step word AA](../04_CERTIFICATES/vp_track3_endogenous_action_unification.py#L198-L218), $C=(1,1)$ and $I=(0,1,2)$ give endpoint gain 2, total information 3 and $S=-1$. The tested exponential factor is 1, whereas $p^S=1/p$.
 2. Split the first port as in [§03.26](#0326-golden-tick-gate), multiply the second component by $\sigma=\pm1$ and recombine with $U_\varphi^{-1}$. The first amplitude $p+\sigma p^2$ gives the two pairs of
    weights $(1,0)$ and $(p^6,4p^3)$. Retaining an orthogonal mark for each arm and tracing it out gives
-   [$(p^2+p^4,2p^3)$ for either sign](../04_CERTIFICATES/vp_track3_endogenous_action_unification.py#L250-L287). The two diagonal input weights $p,p^2$ are independent of $\sigma$.
+   [$`(p^2+p^4,2p^3)`$ for either sign](../04_CERTIFICATES/vp_track3_endogenous_action_unification.py#L250-L287). The two diagonal input weights $p,p^2$ are independent of $\sigma$.
    Recombination then adds the two contributions to each output without a cross term.
 3. Similarity $\Delta'=V\Delta V^{-1}$ preserves the traces of all
    finite powers. The determinant functional has variation
-   $\delta J=z\,\mathrm{Tr}((I-zF_N)^{-1}\delta F_N)$ at fixed $z$,
+   $`\delta J=z\,\mathrm{Tr}((I-zF_N)^{-1}\delta F_N)`$ at fixed $z$,
    where $I-zF_N$ is invertible and the logarithm is defined. A
    similarity of $\Delta$ alone places no constraint on $\delta F_N$.
    A comparison of the full responses requires their common dependence

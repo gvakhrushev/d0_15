@@ -48,7 +48,7 @@ For $a=(0,3/5,4/5)$ the coefficients are $-21/50$ and $36/25$. Their individual 
 
 ## 09.03 An entropy per step
 
-For $T=\left(\begin{smallmatrix}0&1\\1&-1\end{smallmatrix}\right)$ the characteristic polynomial is $x^2+x-1$, the eigenvalues $\varphi^{-1},-\varphi$ and the spectral radius $\varphi$. The [algebraic result](../03_FORMALIZATION/D0/Claims/FibonacciIfBridge.lean#L35-L46) checks $(-\varphi)^2-\varphi-1=0$ and $|-\varphi|=\varphi$ (`D0-IF-KS-FORMULA-FIX-001`). The [Fibonacci fusion matrix](../03_FORMALIZATION/D0/Claims/FibonacciFusionRing.lean#L26-L50) uses the other polynomial $x^2-x-1$ (`D0-FIBONACCI-FUSION-RING-001`). [Book 01 §01.21.4](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#01214-growth-rate-and-symbolic-coding) shows where reversal of the shift enters.
+For $`T=\left(\begin{smallmatrix}0&1\\1&-1\end{smallmatrix}\right)`$ the characteristic polynomial is $x^2+x-1$, the eigenvalues $\varphi^{-1},-\varphi$ and the spectral radius $\varphi$. The [algebraic result](../03_FORMALIZATION/D0/Claims/FibonacciIfBridge.lean#L35-L46) checks $(-\varphi)^2-\varphi-1=0$ and $|-\varphi|=\varphi$ (`D0-IF-KS-FORMULA-FIX-001`). The [Fibonacci fusion matrix](../03_FORMALIZATION/D0/Claims/FibonacciFusionRing.lean#L26-L50) uses the other polynomial $x^2-x-1$ (`D0-FIBONACCI-FUSION-RING-001`). [Book 01 §01.21.4](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#01214-growth-rate-and-symbolic-coding) shows where reversal of the shift enters.
 
 On $\mathbb R^2/\mathbb Z^2$ with Haar probability, $T$ is an automorphism since it has integer entries and determinant $-1$. The [entropy formula in Katok, Katok and Schmidt, §2.1, p. 721](https://ems.press/content/serial-article-files/42943#page=4) sums $\log|\lambda|$ over expanding eigenvalues with multiplicity. See also [Petersen, §6.3.8](https://petersen.web.unc.edu/wp-content/uploads/sites/17054/2018/04/lecturespdf.pdf#page=22). Only $-\varphi$ expands, giving $\log\varphi$ nats per iterate. For the invariant point mass at the origin, each iterated partition has only one atom of positive probability and the entropy is zero. A matrix logarithm $L$ of $T$ cannot have real trace since $\exp(\operatorname{tr} L)=\det T=-1$. See the [spectrum and logarithm check](../04_CERTIFICATES/vp_if_kolmogorov_sinai.py#L8-L24).
 
@@ -58,12 +58,12 @@ The [*horizon hum* proposal](https://github.com/gvakhrushev/d0_15/blob/c3b5c1697
 
 For two coherent complex amplitudes, quadratic readout gives
 
-$$
+```math
 |A_1e^{i\omega_1t}+A_2e^{i\omega_2t}|^2
 =|A_1|^2+|A_2|^2+2\Re\!\left(A_1\bar A_2 e^{i(\omega_1-\omega_2)t}\right).
-$$
+```
 
-**If the path is recorded.** Replace each amplitude by $A_j e^{i\omega_j t} r_j$ with $\|r_j\|=1$ and take the squared norm of the sum. With $\langle u,v\rangle=u^\dagger v$ this inserts $\langle r_2,r_1\rangle$ inside the real part. Orthogonal records erase the beat when we ignore the record. Identical records recover the displayed formula. For $r_2=i r_1$ the factor is $-i$, so even unit overlap magnitude can shift the phase. Compare [Book 06 §06.24](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0624-forgetting-as-entropy-selected-coupling) on losing a distinction in the marginal.
+**If the path is recorded.** Replace each amplitude by $A_j e^{i\omega_j t} r_j$ with $`\|r_j\|=1`$ and take the squared norm of the sum. With $\langle u,v\rangle=u^\dagger v$ this inserts $\langle r_2,r_1\rangle$ inside the real part. Orthogonal records erase the beat when we ignore the record. Identical records recover the displayed formula. For $r_2=i r_1$ the factor is $-i$, so even unit overlap magnitude can shift the phase. Compare [Book 06 §06.24](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0624-forgetting-as-entropy-selected-coupling) on losing a distinction in the marginal.
 
 **If the signal is sampled on a grid.** At $t_j=jh$ with $h>0$ and integer $j$, adding $2\pi/h$ to $\omega_1-\omega_2$ multiplies each sampled phase by $e^{2\pi i j}=1$. The [same ambiguity for action phases](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#18-что-дают-другие-выводы-гравитации) lets $S(x)=2\pi\hbar x/h$ give unit phase at every $x=jh$ despite $S(x+h)-S(x)=2\pi\hbar$. Inferring a strain waveform from intensity still requires a detector model.
 
@@ -75,15 +75,15 @@ The [saved search proposal](../05_EXPERIMENTS/GWOSC_LIGO/protocols/HORIZON_HUM_P
 
 **One physical step or a change of scale?** For $x,x_0>0$ and $\lambda>1$, a discrete scale symmetry $S(\lambda x)=S(x)$ gives a period $\ln\lambda$ in $\ln(x/x_0)$, as in $\cos(2\pi\ln(x/x_0)/\ln\lambda)$. It need not be the shortest period. Fix the observable and decide which peaks are consecutive before testing a step of size $\ln\varphi$. For any observed ratio $r>1$, choosing $X(x)=(x/x_0)^{\ln\varphi/\ln r}$ afterwards gives $X(rx)/X(x)=\varphi$. Compare [the freedom in choosing a clock window](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#a-detector-protocol).
 
-**A calibration example from magnetoresistance.** Divide the larger field magnitude by the smaller at successive peaks. A golden step in field would require $r=\varphi$. In inverse magnetic length, proportional to $\sqrt B$, it would require $r=\varphi^2$. [Wang et al. (2018), p. 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC6214643/#sec6) (DOI `10.1126/sciadv.aau5096`) report about $0.50$ **decades** in bulk ZrTe$_5$. Thus $r\simeq10^{0.50}=\sqrt{10}$ and the natural log spacing is about $1.15$.
+**A calibration example from magnetoresistance.** Divide the larger field magnitude by the smaller at successive peaks. A golden step in field would require $r=\varphi$. In inverse magnetic length, proportional to $\sqrt B$, it would require $r=\varphi^2$. [Wang et al. (2018), p. 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC6214643/#sec6) (DOI `10.1126/sciadv.aau5096`) report about $0.50$ **decades** in bulk ZrTe$`_5`$. Thus $r\simeq10^{0.50}=\sqrt{10}$ and the natural log spacing is about $1.15$.
 
 The [replay](../04_CERTIFICATES/vp_dsi_experimental.py#L15-L29) (`D0-DSI-EXPERIMENTAL-001`) starts from rounded field ratios derived from full widths of Fourier peaks at half maximum.
 
 | Source | Sample | Reported ranges for $r$ in the same order |
 |---|---|---|
-| [Wang et al., Fig. 2D and discussion](https://pmc.ncbi.nlm.nih.gov/articles/PMC6214643/#F2) | Bulk ZrTe$_5$, s6, s7, s9 | $[2.30,4.00]$, $[2.38,5.80]$, $[2.4,5.30]$ |
-| Wang et al. (DOI `10.1093/nsr/nwz110`), [Fig. 2d, p. 916](https://ira.lib.polyu.edu.hk/bitstream/10397/82222/1/Wang_Magneto-Oscillations_Discrete-Scale_Topological.pdf#page=3) | HfTe$_5$, combined | $[2.5,5.9]$ |
-| [Liu et al., Fig. 2d](https://www.nature.com/articles/s41535-020-00290-6#Fig2) and [Fig. 3b](https://www.nature.com/articles/s41535-020-00290-6#Fig3) | ZrTe$_5$ flakes s1, s2 | $[2.58,5.98]$, $[1.45,3.61]$ |
+| [Wang et al., Fig. 2D and discussion](https://pmc.ncbi.nlm.nih.gov/articles/PMC6214643/#F2) | Bulk ZrTe$`_5`$, s6, s7, s9 | $[2.30,4.00]$, $[2.38,5.80]$, $[2.4,5.30]$ |
+| Wang et al. (DOI `10.1093/nsr/nwz110`), [Fig. 2d, p. 916](https://ira.lib.polyu.edu.hk/bitstream/10397/82222/1/Wang_Magneto-Oscillations_Discrete-Scale_Topological.pdf#page=3) | HfTe$`_5`$, combined | $[2.5,5.9]$ |
+| [Liu et al., Fig. 2d](https://www.nature.com/articles/s41535-020-00290-6#Fig2) and [Fig. 3b](https://www.nature.com/articles/s41535-020-00290-6#Fig3) | ZrTe$`_5`$ flakes s1, s2 | $[2.58,5.98]$, $[1.45,3.61]$ |
 
 The largest lower endpoint comes from s1 and the smallest upper endpoint from s2. Their intersection with the other four ranges is $[2.58,3.61]$. It contains $\varphi^2$ and many other ratios. Only the thin flake s2 admits $\varphi$. These widths give no confidence level or test of universality.
 
@@ -129,7 +129,7 @@ The differences are positive twice and negative four times. Their mean before ro
 
 ## 09.07 A residual requires a sensitivity test
 
-A [proposed diagnostic](https://github.com/gvakhrushev/d0_15/blob/c3b5c1697ce1579ad1240ab3d69fdeef88f6e779/01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY/0008__09.07__residual-programme-after-fixed-alpha-failure.md#L3-L9) centres scores for one event at $m_e=\operatorname{median}_\alpha S_e(\alpha)$ and divides $S_e(\alpha)-m_e$ by $\operatorname{median}_\alpha|S_e(\alpha)-m_e|$. On the V10 grid the divisor ranges from about $0.337$ to $0.388$ across the six events. With 131 or more of the 261 scores tied at the median it would be zero and the statistic undefined. Even a finite value is a within-event contrast.
+A [proposed diagnostic](https://github.com/gvakhrushev/d0_15/blob/c3b5c1697ce1579ad1240ab3d69fdeef88f6e779/01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY/0008__09.07__residual-programme-after-fixed-alpha-failure.md#L3-L9) centres scores for one event at $`m_e=\operatorname{median}_\alpha S_e(\alpha)`$ and divides $`S_e(\alpha)-m_e`$ by $`\operatorname{median}_\alpha|S_e(\alpha)-m_e|`$. On the V10 grid the divisor ranges from about $0.337$ to $0.388$ across the six events. With 131 or more of the 261 scores tied at the median it would be zero and the statistic undefined. Even a finite value is a within-event contrast.
 
 Before interpreting it, specify the waveform to subtract, instrument correction, event selection, time and frequency windows, background, trials correction and sensitivity to a stated signal family. Time shifts and off-source controls test contamination. Injection recovery tests what a null result could exclude. The [saved control list](../05_EXPERIMENTS/GWOSC_LIGO/protocols/HORIZON_HUM_NEGATIVE_CONTROL_MATRIX.csv) describes the checks. It reports no measured efficiency.
 
@@ -170,7 +170,7 @@ The [echo target](../05_EXPERIMENTS/GWOSC_LIGO/protocols/ECHO_PRE_REGISTRATION.j
 
 ## 09.10 A scalar wave and a change in the metric source
 
-Use signature $(+---)$ and the chart $g=2\,du\,dv+2f\,du^2-dx^2-dy^2$. Write $\Phi_a=\log\ell_a$ for $a=0,15$. The [two-field null solution](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77и-две-волны-материи-и-общая-кривизна) has $\Phi_a=\alpha_a u$. Since $g^{uu}=0$, both gradient squares vanish. With $T_a=3(d\Phi_a\otimes d\Phi_a-\tfrac12|d\Phi_a|_g^2 g)$ only the $uu$ entry of $T_0+T_{15}$ survives, equal to $3(\alpha_0^2+\alpha_{15}^2)$.
+Use signature $(+---)$ and the chart $`g=2\,du\,dv+2f\,du^2-dx^2-dy^2`$. Write $\Phi_a=\log\ell_a$ for $a=0,15$. The [two-field null solution](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77и-две-волны-материи-и-общая-кривизна) has $\Phi_a=\alpha_a u$. Since $g^{uu}=0$, both gradient squares vanish. With $`T_a=3(d\Phi_a\otimes d\Phi_a-\tfrac12|d\Phi_a|_g^2 g)`$ only the $`uu`$ entry of $`T_0+T_{15}`$ survives, equal to $3(\alpha_0^2+\alpha_{15}^2)$.
 
 **Test a change of weights.** At fixed field slopes, replacing the two unit weights by $1+r$ and $1-r$ changes the required $\operatorname{Ric}_{uu}$ by
 
@@ -190,7 +190,7 @@ $$
  \Phi=\frac{\sqrt{2}}3(\cos\log t,\sin\log t).
 $$
 
-The additional connection coefficient relative to the [time-independent profile](#0911-curvature-with-zero-price-response) is $\Gamma^v_{uu}=\partial_u f$. Its $v$ derivative vanishes, so the only nonzero Ricci component is still $\operatorname{Ric}_{uu}=\Delta_{x,y} f=2/(3t^2)=3|\partial_u\Phi|^2$. As $\sqrt{|\det g|}=1$ and $g^{\mu u}\partial_\mu=\partial_v$, each wave operator reduces to $\partial_v\partial_u\Phi_a=0$ on these fields. Hence $b=0$, $E=0$ and $R=0$.
+The additional connection coefficient relative to the [time-independent profile](#0911-curvature-with-zero-price-response) is $\Gamma^v_{uu}=\partial_u f$. Its $v$ derivative vanishes, so the only nonzero Ricci component is still $`\operatorname{Ric}_{uu}=\Delta_{x,y} f=2/(3t^2)=3|\partial_u\Phi|^2`$. As $\sqrt{|\det g|}=1$ and $g^{\mu u}\partial_\mu=\partial_v$, each wave operator reduces to $\partial_v\partial_u\Phi_a=0$ on these fields. Hence $b=0$, $E=0$ and $R=0$.
 
 At $x=y=0$ the function $f$ and its first derivatives vanish. The line $v=u/2$ there is a unit timelike geodesic with proper time $u$ up to an additive constant. Its two readings agree for every $t=1+u>0$ with those on a comoving clock in the [expanding circle example](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#controls-with-identical-stress-or-zero-trace). In that example $E=0$, $R=2/(3t^2)$ and $b=-\Phi/t^2$.
 
@@ -202,12 +202,12 @@ At $n=256,1024,4096$ the [integer calculation](https://github.com/gvakhrushev/d0
 
 How can a measurement see a wave when all the field equations hold? Keep the chart of §09.10 with a constant symmetric transverse Hessian,
 
-$$
+```math
  g=2\,du\,dv+2f\,du^2-|dz|^2,\quad z=(x,y),\quad
  f=\tfrac12 z^\top H z,\quad H=H^\top .
-$$
+```
 
-The factor two multiplying $f$ matters. The nonzero connection terms can only be $\Gamma^i_{uu}=\partial_i f$ and $\Gamma^v_{ui}=\Gamma^v_{iu}=\partial_i f$ for transverse $i$. Thus $R_{uiuj}=-H_{ij}$, $\operatorname{Ric}_{uu}=\operatorname{tr}H$ and $R=0$. Use the [coframe of (Ск44)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77з-точный-конечный-нуль-на-искривлённой-записи). Its first two forms are $e^0=dv+(f+1/2)du$ and $e^1=dv+(f-1/2)du$. Since $du=e^0-e^1$, the frame component $R_{0203}=-H_{xy}$.
+The factor two multiplying $f$ matters. The nonzero connection terms can only be $\Gamma^i_{uu}=\partial_i f$ and $\Gamma^v_{ui}=\Gamma^v_{iu}=\partial_i f$ for transverse $i$. Thus $R_{uiuj}=-H_{ij}$, $`\operatorname{Ric}_{uu}=\operatorname{tr}H`$ and $`R=0`$. Use the [coframe of (Ск44)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77з-точный-конечный-нуль-на-искривлённой-записи). Its first two forms are $`e^0=dv+(f+1/2)du`$ and $`e^1=dv+(f-1/2)du`$. Since $`du=e^0-e^1`$, the frame component $`R_{0203}=-H_{xy}`$.
 
 For the [shifted vacuum grid](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) the profile is $f=4xy$. The trace vanishes and $R_{0203}=-4$. At $h=1/n$ with $n=4^j\ge1024$, storage denominator $M=n^6$ and price denominator $T=M^2\sqrt n$, the [reviewed result](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md#6-точные-совместные-решения) gives 148 zero comparisons at each interior site of each copy. These are separate signed tests of all 74 coordinates on the specified grid and collar. Nonzero tidal curvature is compatible with every one of them.
 
@@ -230,7 +230,7 @@ $$
 
 Exchange $x,y$ for $H_{yy}$. The recovered $w$ can now be tested against the centred height differences without using it as a gradient in the reconstruction.
 
-**Why storage is exact here.** In [the shifted construction](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L3240-L3261) take $x=X/(2n)$ and $y=Y/(2n)$ with odd $X,Y$. For $f=4xy+\delta x^2$, $\delta\in\{0,1\}$ and $w=h\nabla f$,
+**Why storage is exact here.** In [the shifted construction](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L3240-L3261) take $x=X/(2n)$ and $y=Y/(2n)$ with odd $X,Y$. For $f=4xy+\delta x^2$, $`\delta\in\{0,1\}`$ and $w=h\nabla f$,
 
 $$
 4n^2 f=4XY+\delta X^2,\qquad n^2 w=(2Y+\delta X,2X).
@@ -249,26 +249,26 @@ The mixed component before correction is $-4-2\delta h^2$. The [integer calculat
 
 ### Keep the same metric when testing the source
 
-For the slopes $(1/5,-1/7)$ of [§09.10](#0910-a-scalar-wave-and-a-change-in-the-metric-source) take $f=2xy+\tfrac34(\alpha_0^2+\alpha_{15}^2)(x^2+y^2)$. Now $\operatorname{Ric}_{uu}=3(1/25+1/49)=222/1225$. Both linear log fields solve their wave equations. With the fields, $E=0$. Remove both gradients and [solve the internal equations again at the same coframe](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L4598-L4625). The change in $E$ is $(222/1225)\,du\otimes du$.
+For the slopes $(1/5,-1/7)$ of [§09.10](#0910-a-scalar-wave-and-a-change-in-the-metric-source) take $f=2xy+\tfrac34(\alpha_0^2+\alpha_{15}^2)(x^2+y^2)$. Now $\operatorname{Ric}_{uu}=3(1/25+1/49)=222/1225$. Both linear log fields solve their wave equations. With the fields, $E=0$. Remove both gradients and [solve the internal equations again at the same coframe](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L4598-L4625). The change in $E$ is $`(222/1225)\,du\otimes du`$.
 
-**Why two entries matter.** In the frame $du$ has column of components $l=(1,-1,0,0)^\top$. Let $e$ be the coframe matrix with frame indices on the rows, and $\eta=\operatorname{diag}(1,-1,-1,-1)$. Here $\det e=1$ and $e^{-1}\eta l=(0,1,0,0)^\top$. The [coframe response of $W$](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_geodesics.py#L133-L143) therefore changes in the limit by
+**Why two entries matter.** In the frame $du$ has column of components $l=(1,-1,0,0)^\top$. Let $e$ be the coframe matrix with frame indices on the rows, and $\eta=\operatorname{diag}(1,-1,-1,-1)$. Here $\det e=1$ and $e^{-1}\eta l=(0,1,0,0)^\top$. The [coframe response](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_geodesics.py#L133-L143) of $`W`$ therefore changes in the limit by
 
-$$
+```math
 -\frac{222}{1225}\,l l^\top\eta e^{-\top}
 =-\frac{222}{1225}\,l(0,1,0,0).
-$$
+```
 
 The two nonzero entries are $-222/1225$ and $+222/1225$ in positions 1 and 5 counted from zero in row order. Adding them would miss the error.
 
 **A direct geodesic check.** For a timelike geodesic in the quadratic chart, $u$ is affine and cannot be constant since $du=0$ would leave a nonpositive squared length. Use $u$ as parameter. Then $z''=-Hz$ and the squared speed is constant. Integrating it over the chord and multiplying by $\Delta u$ gives the squared proper time
 
-$$
+```math
  (\Delta s)^2=2\Delta u\,\Delta v-\Delta u\,[z^\top z']_{\rm start}^{\rm end}.
-$$
+```
 
 Indeed the transverse integrand $z^\top H z-|z'|^2$ equals $-(z^\top z')'$. For an eigenvalue $k$ of $H$ set $S''=-kS$, $S(0)=0$, $S'(0)=1$, $C=S'$. For endpoints $a,b$ of one component write $b=Ca+S p$ with initial derivative $p$ and evaluate $C,S$ at $\Delta u$. If $S\ne0$, then $p=(b-Ca)/S$. The final derivative is $-kSa+Cp$, so $C^2+kS^2=1$ gives the boundary difference $(C(a^2+b^2)-2ab)/S$.
 
-For $k<0$ use $\sinh(\sqrt{-k}\,\Delta u)/\sqrt{-k}$ for $S$. For $k=0$ use $\Delta u$. For $k>0$ orient the chord so $\Delta u>0$ and stay before the first positive zero at $\pi/\sqrt k$. At that zero the same endpoint data could admit many initial derivatives or none.
+For $k<0$ use $`\sinh(\sqrt{-k}\,\Delta u)/\sqrt{-k}`$ for $S$. For $k=0$ use $\Delta u$. For $k>0$ orient the chord so $\Delta u>0$ and stay before the first positive zero at $\pi/\sqrt k$. At that zero the same endpoint data could admit many initial derivatives or none.
 
 The [historical calculation](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_geodesics.py#L70-L130) uses nine issued coframes to fit a nonsingular transverse Hessian and translate the origin. For the two shifted profiles the eigenvalues are $\delta\pm\sqrt{\delta^2+16}$. For the two matter comparisons the fitted diagonal lies between 0 and 1 with mixed entry 2. Thus on all four profiles each eigenvalue is nonzero with magnitude below 6. Each of the [seven unit directions](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/geodesics.py#L14-L21) has $du$ between 1 and 3. At radius $2/n$ the full span in $u$ is at most $12/n$, well below $\pi/\sqrt6$ for $n\ge1024$.
 

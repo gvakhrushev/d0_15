@@ -44,7 +44,7 @@ A physical use needs the record that selects the split, the operations that impl
 
 **Does agreement fix the metric?** On the complete tripartite graph $K(9,11,13)$ let $B_+$ [sum incident edge values](../03_FORMALIZATION/D0/Geometry/SignlessSignedCommonCarrier.lean#L90-L101) at each vertex. Let $W$ weight edges between parts $AB,AC,BC$ by [three positive rationals](../03_FORMALIZATION/D0/Gravity/A1RieszMismatch.lean#L96-L118), respectively. Then $B_+ W^{-1}$ vanishes on $\ker B_+$ [exactly for equal weights](../03_FORMALIZATION/D0/Gravity/A1RieszMismatch.lean#L610-L622).
 
-On the cycle $a,b,a',c,a$ with $a,a'\in A$ distinct, $b\in B$ and $c\in C$, use successive edge values $1,-1,1,-1$ and zero elsewhere. Each vertex sum is zero. With weights $(1,2,3)$ the sum at $a$ after inverse weighting is $1-1/2=1/2$. The correct two-line protocol in §00.3e can [coexist with weights $(1,2,3)$](../03_FORMALIZATION/D0/Foundation/M1RieszRepresentationGap.lean#L318-L349). Agreement of the readers leaves this choice open (`D0-M1-RIESZ-REPRESENTATION-GAP-001`).
+On the cycle $a,b,a',c,a$ with $a,a'\in A$ distinct, $b\in B$ and $c\in C$, use successive edge values $1,-1,1,-1$ and zero elsewhere. Each vertex sum is zero. With weights $(1,2,3)$ the sum at $a$ after inverse weighting is $1-1/2=1/2$. The correct two-line protocol in §00.3e can [coexist](../03_FORMALIZATION/D0/Foundation/M1RieszRepresentationGap.lean#L318-L349) with weights $`(1,2,3)`$. Agreement of the readers leaves this choice open (`D0-M1-RIESZ-REPRESENTATION-GAP-001`).
 
 **Testing uniqueness.** Fix the admitted completions, record $r$ and observable $o$. On **realized** records a unique decoder exists exactly when $r(x)=r(y)$ implies $o(x)=o(y)$. One pair with the same record and different answers defeats every decoder, even after further forgetting. The [proof](../03_FORMALIZATION/D0/Extensions/CompletionAdmissibility.lean#L17-L54) chooses a preimage, so computable access requires more (`D0-COMPLETION-ADMISSIBILITY-001`).
 
@@ -97,12 +97,12 @@ The meaning of an operation depends on its domain. These are possible mathematic
 
 ```math
 \begin{aligned}
-\text{archive} &:= \text{complement or environment at a specified cut},\\
-\text{forgetting} &:= \text{conditional expectation, partial trace, or RG coarse-graining},\\
-\text{readout} &:= \text{outcome of a specified instrument},\\
-\text{terminal readout} &:= \text{final measurement in the protocol},\\
-\text{comparison protocol} &:= \text{specified test of retained evidence},\\
-\text{carrier} &:= \text{space on which the stated operations act}.
+\text{archive} &:= \text{complement or environment at a specified cut},
+\\\text{forgetting} &:= \text{conditional expectation, partial trace, or RG coarse-graining},
+\\\text{readout} &:= \text{outcome of a specified instrument},
+\\\text{terminal readout} &:= \text{final measurement in the protocol},
+\\\text{comparison protocol} &:= \text{specified test of retained evidence},
+\\\text{carrier} &:= \text{space on which the stated operations act}.
 \end{aligned}
 ```
 
@@ -253,29 +253,29 @@ For the positive root $p$, use $p^2=1-p$. The half-difference is $p-\tfrac12$.
 ### 00.3a Exact verification forces orthogonal registration supports
 
 For density operators $\tau_x$, suppose the **same** effect $0\le C\le I$ reports inequality without error on every independently prepared pair. Fix $x\ne y$. On $\tau_x\otimes\tau_x$ the expectation of $C$ is zero, and on $\tau_y\otimes\tau_x$ that of $I-C$ is zero. A positive operator of zero expectation annihilates the support, since the squared norm after applying its square root vanishes on each occupied eigenvector. The product supports thus lie in orthogonal eigenspaces of $C$. Take $u\in\operatorname{supp}\tau_x$ and $v\in\operatorname{supp}\tau_y$. Compare $u\otimes w$ and $v\otimes w$ for a fixed unit vector $w\in\operatorname{supp}\tau_x$. Their inner product is $\langle u,v\rangle$, hence
-$$
+```math
 \operatorname{supp}(\tau_x) \perp \operatorname{supp}(\tau_y)\qquad\text{for all }x \ne y.
-$$
+```
 This proves `D0-VERIFIABLE-REGISTRATION-ORTHOGONALITY-001` under the stated comparison rule. The [finite check](../04_CERTIFICATES/vp_verifiable_registration_metric_closure.py#L138-L147) counts $2\cdot8+12+2=30$ dimensions in a construction omitting the middle archive and $1+8+10+12=31$ in a coherent channel using one copy of each ([Book 02 §02.34c](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0234c-covariant-active-archive-channels-memory-dimension-31-and-degree-preservation)). Neither minimum follows from orthogonality alone.
 
 ### 00.3b Symmetrizing the golden source: exact price and parity uniqueness
 
 Take $N\ge1$ independent letters $A,B$ of weights $p=\varphi^{-1}$ and $q=p^2$. Among deterministic bits $f$ of the whole word, parity of the number of $A$'s and its complement attain (`D0-GOLDEN-READOUT-SYMMETRIZATION-COST-001`)
-$$
+```math
 \varepsilon_N^* = \min_f \left|\Pr(f = 1) - \frac{1}{2}\right| = \frac{1}{2}\varphi^{-3N}.
-$$
+```
 Write $z=\sum_w(-1)^{f(w)}P(w)=1-2\Pr(f=1)$. In $\mathbb Z[p]$, $z\equiv1\bmod 2$, so its integer norm is odd. Under conjugation $p\mapsto-\varphi$ we have $|z'|\le(\varphi+\varphi^2)^N=\varphi^{3N}$. Thus $|z|\ge1/|z'|\ge\varphi^{-3N}$. Equality requires all conjugate summands to share a sign, forcing parity up to inversion. It works since $p-q=p^3$, giving $\varepsilon_1^*=\delta_0$. This assumes a fixed length and no extra randomness. The [finite check](../04_CERTIFICATES/vp_golden_readout_symmetrization.py) tests all events through $N=6$. A stopping rule changes the class.
 
 ### 00.3c Operational independence defect on finite preparation records
 
 For a finite pair $(A,B)$ with law $p$ and marginals $u,v$, compare equalities in independent copies of the pair (`D0-PREPARATION-INDEPENDENCE-DEFECT-001`). Define
-$$
+```math
 J = \Pr[A_1 = A_2, B_1 = B_2],\quad M = \Pr[A_1 = A_2, B_1 = B_3],\quad K = \Pr[A_1 = A_2, B_3 = B_4],
-$$
+```
 Expanding gives a defect measurable from these event probabilities,
-$$
+```math
 \Delta = J - 2M + K = \sum_{a,b} (p_{ab} - u_a v_b)^2 \ge 0,
-$$
+```
 which vanishes exactly for $p=u\otimes v$. Four copies define an event. Estimating its probability requires repeated trials. For independent unbiased estimators of the two marginal coincidence probabilities, the product estimates $K$, the coincidence probability for independent marginals. The relative mean squared errors obey $1+\rho_K=(1+\rho_A)(1+\rho_B)$ by multiplication of second moments. Under independence $K=J$. For $A=B$ a single fair bit, $J=1/2$ but $M=K=1/4$, so $\Delta=1/4$. [Check the three sums](../04_CERTIFICATES/vp_preparation_factorization_and_finite_cost.py#L15-L33).
 
 ## 00.3d External-input ledger after the two-channel origin
@@ -427,7 +427,7 @@ State the domains so the displayed products make sense. Calling the dressing map
 
 ## 00.8 Proof ownership and promotion discipline
 
-A certificate can verify arithmetic, matrices and tolerances. Different rules may give the same number. Hence $\text{proof of selection}\ne\text{certificate of calculation}$.
+A certificate can verify arithmetic, matrices and tolerances. Different rules may give the same number. Hence $`\text{proof of selection}\ne\text{certificate of calculation}`$.
 
 The [A–J table](../02_REGISTRY/frontier/closure_frontier.csv) names scopes, open inputs and tests. The [checker](../04_CERTIFICATES/vp_total_closure_board.py) follows the references and compares fields with the registry (`D0-TOTAL-CLOSURE-PROGRAM-001`).
 
@@ -530,7 +530,7 @@ A mass table is external input if a purported prediction has to read the mass fr
 
 In §00.3e this follows by equating both sides to the inequality bit. The two-line premise enters separately. A whole class of tests can satisfy this equation. Uniqueness needs an independent constraint.
 
-**Changing descriptions.** Suppose a map $F$ preserves and reflects admission of candidate answers, and only $a$ passes in the source. Then $F(a)$ is the unique target answer [exactly when](../03_FORMALIZATION/D0/Foundation/M1Universality.lean#L65-L104) every admitted target answer lies in the image. Conversely, given target uniqueness at $F(a)$, source uniqueness requires exactly $F^{-1}(F(a))=\{a\}$. A second accepted target outside the image or two sources with the same image defeat the respective inferences. For inhabited classes of implementations, apply the coverage test to actual readouts. Whether a datum is compulsory and affects a reading must still be checked (`D0-M1-UNIVERSALITY-001`).
+**Changing descriptions.** Suppose a map $F$ preserves and reflects admission of candidate answers, and only $a$ passes in the source. Then $F(a)$ is the unique target answer [exactly when](../03_FORMALIZATION/D0/Foundation/M1Universality.lean#L65-L104) every admitted target answer lies in the image. Conversely, given target uniqueness at $F(a)$, source uniqueness requires exactly $`F^{-1}(F(a))=\{a\}`$. A second accepted target outside the image or two sources with the same image defeat the respective inferences. For inhabited classes of implementations, apply the coverage test to actual readouts. Whether a datum is compulsory and affects a reading must still be checked (`D0-M1-UNIVERSALITY-001`).
 
 **Description length.** Shared information and coding overhead prevent an exact general rule $K(T,\theta)=K(T)+K(\theta\mid T)$. **External inputs.** [Masanes and Müller](https://arxiv.org/abs/1004.1483) use five physical requirements. Finite capacity alone gives no such reconstruction (`D0-M1-INFO-RECONSTRUCTION-001`, `ASSUMP-M1-INFO-RECONSTRUCTION`). Testing a real quantum model also requires its composition rule (`D0-COMPLEX-QM-FORCING-001`, `ASSUMP-COMPLEX-QM`). [Book 02 §02.28](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0228-bornepr-assumption-split) compares two rules.
 
@@ -553,7 +553,7 @@ The criterion for dropping a register is thus relative to the task. A lossless d
 
 The positive root calculation in §00.3 is exact. Using the same number in an unrelated observable still needs an independent argument.
 
-- **Example.** For a natural numerator and $1\le m\le113$, [only $710/113$](../03_FORMALIZATION/D0/Geometry/PhaseReturnBranchCount.lean#L52-L90) approximates $2\pi$ within $10^{-6}$ in **ratio**. The displacement $\lvert710-113\cdot2\pi\rvert$ exceeds that tolerance (`D0-EW-WINDOW-FORCING-001`). The decompositions `710 = 2·D_Σ·(2|V|+D_Σ)` and `113 = (|ABCD|+1)·d₁₃+|V₁₃|` still require independent choices of grammar and criterion. See [Book 07 §07.23](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0723-return-windows-and-residue-counts).
+- **Example.** For a natural numerator and $1\le m\le113$, only [the ratio](../03_FORMALIZATION/D0/Geometry/PhaseReturnBranchCount.lean#L52-L90) $`710/113`$ approximates $2\pi$ within $10^{-6}$ in **ratio**. The displacement $\lvert710-113\cdot2\pi\rvert$ exceeds that tolerance (`D0-EW-WINDOW-FORCING-001`). The decompositions `710 = 2·D_Σ·(2|V|+D_Σ)` and `113 = (|ABCD|+1)·d₁₃+|V₁₃|` still require independent choices of grammar and criterion. See [Book 07 §07.23](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0723-return-windows-and-residue-counts).
 - **Test.** Record alternatives, fitted quantities and independent measurements. Count shared inputs only once.
 
 **Expected accidental matches.** With a predeclared grammar and approximately constant local density of candidates, a first estimate is
@@ -567,7 +567,7 @@ State the null model and account for searches over multiple families. Correlated
 Two [discarded comparisons](https://github.com/gvakhrushev/d0_15/blob/3f7b2b63febe3014e1c4def4cac625d69520a12e/01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#L567-L572) illustrate the procedure.
 
 - The proposed `sin² θ₁₂ = 9/40` lacked an independently justified denominator. Keep it separate from the [current mixing comparison](../05_EXPERIMENTS/passport_pmns.md).
-- For the two negative roots of the [unnormalized zone cubic](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02184-the-zone-matrix-m-and-its-active-spectrum), the ratio of larger to smaller modulus is about $12.07909949/9.75828291\simeq1.23783043$ to eight places. Relative to $2/\varphi$ this misses by about $0.143\%$. A significance claim would also require a reproducible count of the alternatives.
+- For the two negative roots of the [unnormalized zone cubic](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02184-the-zone-matrix-m-and-its-active-spectrum), the ratio of larger to smaller modulus is about $12.07909949/9.75828291\simeq1.23783043$ to eight places. Relative to $2/\varphi$ this misses by about $`0.143\%`$. A significance claim would also require a reproducible count of the alternatives.
 
 A useful certificate includes a test that can fail on a relevant input.
 
@@ -781,11 +781,11 @@ $$
 
 define the trace intensity of a retained state $\psi$ by
 
-$$
+```math
 \langle\psi,F_N\psi\rangle=\|Q_NU_NP_N\psi\|^2,
 \qquad
 F_N=(Q_NU_NP_N)^\dagger(Q_NU_NP_N).
-$$
+```
 
 This identity quantifies leakage into the complement. A recorded event needs a readable trace, and a later test may require additional memory. [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md) develops the finite representation. [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md) considers what survives repeated steps.
 
