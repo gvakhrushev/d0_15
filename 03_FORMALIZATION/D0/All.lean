@@ -114,6 +114,9 @@ import D0.Condensed.LightLiquidFunctor
 import D0.Condensed.LightSolidLiquidBridge
 import D0.Condensed.LightVerificationSheaf
 import D0.Condensed.MittagLefflerCovariance
+import D0.Condensed.OperatorNaturality
+import D0.Condensed.ProfiniteSupport
+import D0.Condensed.ProjectiveSystem
 import D0.Condensed.SolidPhi
 import D0.Condensed.TorusMeasureUniqueness
 import D0.Condensed.TorusSpectralPropinquity
