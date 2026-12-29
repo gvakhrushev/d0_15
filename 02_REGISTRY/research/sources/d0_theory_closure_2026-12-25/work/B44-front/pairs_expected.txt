@@ -1,0 +1,5 @@
+Timelike integer basis, all 6 hyperbolic planes and 6 adjacent pair systems: scalar kernel
+Color rule: 01230303010101212121012121210121
+4 missing entries recovered, 4095 parent addresses tested, stencil 1 2 3 4 3 2 1
+n=256 kappa=1: 148 old sides pass, 0/4 fixed pairs fail, 0/16 address choices fail
+n=256 kappa=8/13: 148 old sides pass, 0/4 fixed pairs fail, 16/16 address choices fail

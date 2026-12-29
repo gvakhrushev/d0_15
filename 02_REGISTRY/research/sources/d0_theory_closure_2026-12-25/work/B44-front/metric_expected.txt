@@ -1,0 +1,12 @@
+12 mixed and 24 pure difference identities. The scalar multiplier uses three grids.
+Both orders on three v-planes use complementary minors. Shift budget < sqrt(h)/16.
+g00=1  two meters, 16 x 10 x 10 equal coefficients, 240 nonzero.
+Conformal Hessian from Ricci: exact inverse and rank 10.
+g00=0  two meters, 16 x 10 x 10 equal coefficients, 656 nonzero.
+Conformal Hessian from Ricci: exact inverse and rank 10.
+n=256  4 x 148 pass, 4 x 96 S < h^1.5, 4 x 8 errors < h^1.25.
+Changing kappa to -3: both signs reject indices 1, 5.
+n=4096  4 x 148 pass, 4 x 96 S < h^1.5, 4 x 8 errors < h^1.25.
+Changing kappa to -3: both signs reject indices 1, 5.
+n=65536  4 x 148 pass, 4 x 96 S < h^1.5, 4 x 8 errors < h^1.25.
+Changing kappa to -3: both signs reject indices 1, 5.

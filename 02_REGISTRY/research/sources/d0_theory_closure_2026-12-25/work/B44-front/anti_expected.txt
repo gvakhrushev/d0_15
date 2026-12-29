@@ -1,0 +1,15 @@
+affine loops: independent boost and frame variations verified for all 36 orientations
+n=64 k=5 c=r1/2: y0=-1/8 four sites PASS, -1/4 planes FAIL, cap=9/64
+all J signs, both meters; c1=9/16+(-512,-256,0,256,512)/M: PASS PASS PASS FAIL FAIL
+n=64 STATIC + BRANCH: 3 phases each; old 148 pass, (01, r1) fails both signs
+n=64 BLIND: F=t^(-2,1,2), both rotations; old 148 pass, S_01 r1=-4 r1
+n=64 CONE: old 148 pass, (e S_01 r1)_1=-49/8
+n=64 K=0: 36/96 pass, both meters; old 148 pass for F=t
+F=t^2: both signs fail exactly e[0:16], signed row 0 squared near 108
+F=t, y=0: failures only among K, including row 16, both signs
+n=256 STATIC + BRANCH: 3 phases each; old 148 pass, (01, r1) fails both signs
+n=256 BLIND: F=t^(-2,1,2), both rotations; old 148 pass, S_01 r1=-4 r1
+n=256 CONE: old 148 pass, (e S_01 r1)_1=-49/8
+n=256 K=0: 36/96 pass, both meters; old 148 pass for F=t
+F=t^2: both signs fail exactly e[0:16], signed row 0 squared near 108
+F=t, y=0: failures only among K, including row 16, both signs

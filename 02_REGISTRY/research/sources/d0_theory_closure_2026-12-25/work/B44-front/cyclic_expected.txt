@@ -1,0 +1,8 @@
+signed tangent ranks 10/10: 30 planes: 30 degenerate: 2
+coarse alternating directions, 4 children: 0 3 children: 6
+n=64: max |C|/theta=2.529942, single/theta=2.509758, cyclic/(h theta)=2.245226, omitted shift/h=1.007951
+n=64: one e and one ell probe at each phase, both shifted e22 sides recovered
+n=256: max |C|/theta=2.515444, single/theta=2.510032, cyclic/(h theta)=2.248731, omitted shift/h=1.001985
+n=256: one e and one ell probe at each phase, both shifted e22 sides recovered
+n=1024: max |C|/theta=2.507789, single/theta=2.506382, cyclic/(h theta)=2.249673, omitted shift/h=1.000493
+n=1024: one e and one ell probe at each phase, both shifted e22 sides recovered
