@@ -84,7 +84,7 @@ Z_N=\frac{\operatorname{Tr} H}{\det(I-zF_N)},\quad
 ```
 Cyclicity makes the differentiated terms of each trace power equal, giving the heat term even when $\Delta_N$ and $\Delta_N'$ do not commute. Jacobi's formula gives the second term. Only that term comes from the determinant. For discrete volumes use a labelled finite difference of $\log Z_N$. For a geometric interpretation see [Book 07 §07.6](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#076-geometric-heat-trace-and-einstein-interface), [§07.10](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0710-a-proposed-threshold-for-higher-curvature) and [§07.13](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0713-einstein-limit).
 
-[Book 04 §04.13](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0413-baryon-support-and-nucleon-readout) uses [§02.36.3b](#0236-theorem-spine-for-the-matter-gauge-gravity-and-cosmology-sectors). In [`D0.Matter.book04_operator_boundaries_closed`](../03_FORMALIZATION/D0/Matter/Book04OperatorBoundary.lean#L142-L155), `nucleon_line_cannot_promote_full_baryon_multiplet`, `lower_hodge_400_cannot_promote_meson_masses` and `missing_scalar_projector_cannot_promote_higgs_yukawa_core` record three limits on what a restricted operator can establish.
+[Book 04 §04.13](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0413-baryon-support-and-nucleon-readout) uses [§02.36.3b](#02363b-book-04-operator-boundary). In [`D0.Matter.book04_operator_boundaries_closed`](../03_FORMALIZATION/D0/Matter/Book04OperatorBoundary.lean#L142-L155), `nucleon_line_cannot_promote_full_baryon_multiplet`, `lower_hodge_400_cannot_promote_meson_masses` and `missing_scalar_projector_cannot_promote_higgs_yukawa_core` record three limits on what a restricted operator can establish.
 
 **Residue boundary.** Since $\varphi>3/2$, $\log\varphi\ge1-1/\varphi>1/3$. Thus $1/(3\log\varphi)<1<12288/5$ [for the unit coefficient](../03_FORMALIZATION/D0/Spectral/AlphaLogCesaroMeasurability.lean#L20-L44) (`D0-ALPHA-LOG-CESARO-MEASURABILITY-NOGO-001`).
 Excluding $1/\log\varphi$ from the [whole field](../03_FORMALIZATION/D0/Spectral/DeltaAlphaResidueBlocked.lean#L55-L69) $\mathbb Q(\varphi)$ uses `ASSUMP-LINDEMANN-LNPHI` (`D0-CVFT-F1`). The [conditional trace bridge](../03_FORMALIZATION/D0/Bridge/DixmierTraceBridge.lean#L14-L26) takes the multiplicity identity as input.
@@ -591,7 +591,7 @@ S_{gate},\qquad J_{scene},\qquad \mathcal G_{spec},\qquad W_A.
 
 The proposed common interpretation is that a system generates its dynamics from its boundary record. To test it, distinguish what each calculation actually takes as input.
 
-**02.7A.1 Quadratic response.** Within real phase quadratics, `QuarterTurnInvariant` forces equal diagonal coefficients and a zero mixed term. An area-preserving shear changes `x²+y²` from 2 to 5 at `(1,1)` (`BornAreaPreservationNoGo`, `D0-BORN-AREA-PRESERVATION-INSUFFICIENT-NOGO-001`). The argument presupposes a quadratic class and a specific symmetry.
+<a name="027a1-quadratic-response"></a>**02.7A.1 Quadratic response.** Within real phase quadratics, `QuarterTurnInvariant` forces equal diagonal coefficients and a zero mixed term. An area-preserving shear changes `x²+y²` from 2 to 5 at `(1,1)` (`BornAreaPreservationNoGo`, `D0-BORN-AREA-PRESERVATION-INSUFFICIENT-NOGO-001`). The argument presupposes a quadratic class and a specific symmetry.
 
 **02.7A.2 Fibonacci fusion.** Suppose dimension adds on direct sums, multiplies on tensor products and takes value 1 on the unit. The rule $\tau\otimes\tau=\mathbf 1\oplus\tau$ then yields $d_\tau^2=1+d_\tau$. Its positive solution and the index calculation of [Book 01 §01.21.3](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#01213-the-index-calculation) use the same number as the return model,
 
@@ -615,7 +615,7 @@ Here `Λ_act=38` is shorthand in electron rest-energy units. With units restored
 
 ## 02.8 Universal quadratic readout
 
-The [rational calculation](../03_FORMALIZATION/D0/Core/BornQuadraticResponse.lean#L26-L93) in §02.7A.1 uses the same coefficient comparison as the real one in [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#01171a-quarter-turn-invariance-within-the-quadratic-class). For a homogeneous quadratic, invariance under $(x,y)\mapsto(-y,x)$ equates the two diagonal coefficients and kills the mixed term. Unit response at $(1,0)$ fixes the common coefficient to one (`D0-FOUND-004`). Even with this calibration and symmetry, $(x^2+y^2)^2$ also works outside the quadratic class. Here we choose a linear amplitude map and its quadratic response
+The [rational calculation](../03_FORMALIZATION/D0/Core/BornQuadraticResponse.lean#L26-L93) in [§02.7A.1](#027a1-quadratic-response) uses the same coefficient comparison as the real one in [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#01171a-quarter-turn-invariance-within-the-quadratic-class). For a homogeneous quadratic, invariance under $(x,y)\mapsto(-y,x)$ equates the two diagonal coefficients and kills the mixed term. Unit response at $(1,0)$ fixes the common coefficient to one (`D0-FOUND-004`). Even with this calibration and symmetry, $(x^2+y^2)^2$ also works outside the quadratic class. Here we choose a linear amplitude map and its quadratic response
 
 ```math
 R=\mathcal D^\dagger\mathcal D.
@@ -1220,7 +1220,7 @@ This gives $\eta_{EM}\simeq0.62530738$. It is separate from the depth 17 of §02
 
 ### 02.13.7 Laboratory isolation operator lemma
 
-The comparison uses nested orthogonal projections on one space. It does not assume a new evolution for the laboratory.
+<a name="lemma-219-laboratory-projector-bound"></a>Lemma 2.19 in §02.13.7 compares nested orthogonal projections on one space with the same evolution. The larger active space may include inputs inaccessible to the laboratory.
 
 **Clock-Sector Hypothesis 2.13A.** In this sector assume $F_N=\varphi^{-2}P_N$. The estimate below only needs the corresponding lower bound on laboratory inputs.
 
@@ -2515,7 +2515,7 @@ A [`D0.Matter.StrictSelectorCertificate`](../03_FORMALIZATION/D0/Matter/FiniteSe
   - [`charged_lepton_coefficient_table_forced`](../03_FORMALIZATION/D0/Matter/Book04CoefficientOrigin.lean#L123-L133) substitutes the strict winner.
   - This excludes retuning. The [benchmark comparison](#0242-charged-lepton-generation-action) uses different bridge factors.
 
-- **02.36.3b Book 04 operator-boundary closure.**
+- <a name="02363b-book-04-operator-boundary"></a>**02.36.3b Book 04 operator-boundary closure.**
   [Book04OperatorBoundary](../03_FORMALIZATION/D0/Matter/Book04OperatorBoundary.lean#L142-L155) collects three tests in
   `D0.Matter.book04_operator_boundaries_closed`.
   - [`nucleon_line_cannot_promote_full_baryon_multiplet`](../03_FORMALIZATION/D0/Matter/BaryonMultipletBoundary.lean#L24-L49) uses the absence of a decuplet carrier from the nucleon record.

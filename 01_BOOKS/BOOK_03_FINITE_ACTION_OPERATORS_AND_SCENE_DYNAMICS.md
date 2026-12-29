@@ -75,7 +75,7 @@ One can choose $D^2=L_{\rm sym}$ or specify another Laplacian. Record the choice
 
 The finite sum is entire in $s$. The proposed dimension pole requires a separate limit and proof of continuation [^b03-1]. At zero this sum counts the rank. Assigning mass units to the levels or calibrating a trace pair as in [Book 08 §08.39](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0839-si-calibration) needs additional hypotheses.
 
-The edge model uses $\zeta_E(s)=358(p^2)^{-s}+(p^2-p^5)^{-s}$. Thus $\zeta_E(0)=359$ and $\zeta_E(-1)=359p^2-p^5=\alpha_{\rm top}^{-1}$, by [the two integer moments](../03_FORMALIZATION/D0/Spectral/ZetaResidueAlpha.lean). The latter is a trace. The shift $p^5=\xi_5$ is already included. The difference $\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$ is a separate question in Book 02. These traces depend on the multiset of weights. To test [path order](#0313-path-memory-and-a-wavefunction-model-the-412) we need a record of composition.
+The edge model uses $\zeta_E(s)=358(p^2)^{-s}+(p^2-p^5)^{-s}$. Thus $\zeta_E(0)=359$ and $\zeta_E(-1)=359p^2-p^5=\alpha_{\rm top}^{-1}$, by [the two integer moments](../03_FORMALIZATION/D0/Spectral/ZetaResidueAlpha.lean). The latter is a trace. The shift $p^5=\xi_5$ is already included. The difference $\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$ is a separate question in Book 02. These traces depend on the multiset of weights. To test [path order in §03.1.3](#0313-path-memory-and-a-wavefunction-model-the-412) we need a record of composition.
 <a name="0313-why-the-wavefunction-is-an-algebraic-sum-of-path-memory-classes-the-412"></a>
 ### 03.1.3 Path memory and a wavefunction model (THE 4.1.2)
 
@@ -140,11 +140,11 @@ A second measured scale can test the model. Using it to set a sector parameter c
 \Lambda_{act}\ \text{has been chosen}.
 ```
 
-The [score of a history](#0330a-work-and-information-along-a-history) $S=\sum\mathrm{Cost}-\sum\mathrm{Info}$ enters the [sum over histories](#0330-weights-and-the-statistical-sum-over-histories) through one weight $p^S$ under the calibration below. Summing also counts how many histories contribute to each class.
+The [score of a history in §03.3.0a](#0330a-work-and-information-along-a-history) $S=\sum\mathrm{Cost}-\sum\mathrm{Info}$ enters the [sum over histories in §03.3.0](#0330-weights-and-the-statistical-sum-over-histories) through one weight $p^S$ under the calibration below. Summing also counts how many histories contribute to each class.
 <a name="0330-why-an-action-exists-at-all-the-statistical-sum-over-histories"></a>
 ### 03.3.0 Weights and the statistical sum over histories
 
-At level $k$ fix a finite set $\Gamma_D(k)$ of admitted histories $\gamma=(v_0,e_1,v_1,\ldots,e_N,v_N)$ and a memory class $q(\gamma)$ for each. Multiplying the edge weights $p^{C_i}$ and the visit factors $p^{-I_i}$ of [§03.3.0a](#0330a-work-and-information-along-a-history) counts each visit once.
+At level $k$ fix a finite set $\Gamma_D(k)$ of admitted histories $\gamma=(v_0,e_1,v_1,\ldots,e_N,v_N)$ and a memory class $q(\gamma)$ for each. Multiplying the edge weights $p^{C_i}$ and the visit factors $p^{-I_i}$ of [§03.3.0a](#0330a-work-and-information-along-a-history) counts each visit once. For composition with memory see [§03.10(c)](#0310c-composition). The [stationarity test in §03.25](#0325-cvft-master-bootstrap-action) needs a separate link from the weights to its operators.
 This gives $w(\gamma)=p^{S(\gamma)}$ with $S(\gamma)=\sum_{i=1}^N C_i-\sum_{i=0}^N I_i$ and $p=\varphi^{-1}$. For any weight $w$ form
 ```math
 Z_D(k):=\sum_{\gamma\in\Gamma_D(k)} w(\gamma)\,[q(\gamma)],
@@ -161,7 +161,7 @@ Here $[q]$ is a basis vector in the class algebra. The same coefficient counts a
 
 Then $w(\gamma)=\varphi^{-S(\gamma)}$. Probabilities need normalization. Replacing $S$ by $iS$ gives a phase and changes the interpretation.
 
-**Factorization.** For Cartesian histories with product weights and tensor-product classes, distributivity gives $Z=Z_1\otimes Z_2$. With $w=p^S$ the product rule for each pair is equivalent to additivity of the [Cost−Info score](#0330a-work-and-information-along-a-history). Shared preparation or a global constraint can couple disconnected paths. A minimum description length argument must specify the code and account for any shared part.
+**Factorization.** For Cartesian histories with product weights and tensor-product classes, distributivity gives $Z=Z_1\otimes Z_2$. With $w=p^S$ the product rule for each pair is equivalent to additivity of the [Cost−Info score in §03.3.0a](#0330a-work-and-information-along-a-history). Shared preparation or a global constraint can couple disconnected paths. A minimum description length argument must specify the code and account for any shared part.
 <a name="0330a-action-is-assembly-cost-not-an-imported-functional"></a>
 ### 03.3.0a Work and information along a history
 
@@ -388,7 +388,7 @@ The first square imposes the coupling. Recovering $c_\partial$ from its square s
 
 ## 03.8 Finite equations of motion
 
-For differentiable variables on a finite complex, let $\mathcal X_N$ be the smooth configuration space with its constraints and prescribed boundary data. Impose stationarity on its independent admissible directions.
+For differentiable variables on a finite complex, let $\mathcal X_N$ be the smooth configuration space with its constraints and prescribed boundary data. Impose stationarity on its independent admissible directions. Passing from the [history weights of §03.3](#0330-weights-and-the-statistical-sum-over-histories) to a functional such as [§03.25](#0325-cvft-master-bootstrap-action) requires identifying both the heat and feedback terms.
 
 ```math
 D\mathcal S_{\rm stack}(x)[v]=0\qquad (v\in T_x\mathcal X_N).
@@ -451,7 +451,7 @@ This bounds the index set for the table. Even one test with unbounded output cou
 
 We use the binary model and this weight convention. Factoring a general transition through these vertices requires a construction.
 
-**(c) Composition.** When a later comparison needs order, keep the relevant class of each path. Several paths may share a class. For signed or complex amplitudes specify the phases too. For positive weights with additive exponents $a_i$ and the join convention of [§03.3.0a](#0330a-work-and-information-along-a-history), use
+<a name="0310c-composition"></a>**(c) Composition.** When a later comparison needs order, keep the relevant class of each path. Several paths may share a class. For signed or complex amplitudes specify the phases too. For positive weights with additive exponents $a_i$ and the join convention of [§03.3.0a](#0330a-work-and-information-along-a-history), use
 
 ```math
 D_k(u\to v):=\sum_{\gamma\in\mathrm{Path}_k(u\to v)} W(\gamma)\,[\mathrm{Hol}(\gamma)],\qquad W(\gamma)=\prod_i\varphi^{-a_i}.
@@ -1144,7 +1144,7 @@ With $\beta>0$, a self-adjoint $\Delta_N(V)$ on a nonempty finite space and the 
 =\beta^{-1}\log\operatorname{Tr}(e^{-\beta\Delta_N(V)})-\log\det(I-zF_N(V)).
 ```
 * **Variation.** Here $\beta^{-1}$ multiplies only the heat term. Compare [Book 08 §08.6.2](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0862-logarithmic-derivative-of-a-loop). At fixed $\beta,z$ differentiate the exponential series under the trace. Cyclicity makes all insertions in each power equal.
-* **Stationarity.** Assume the total is stationary. Every allowed smooth variation, including a noncommuting change, then satisfies $0=-\operatorname{Tr}(e^{-\beta\Delta_N}\delta\Delta_N)/\operatorname{Tr}(e^{-\beta\Delta_N})+\operatorname{Tr}(\Pi_{\rm fb}\delta F_N)$. A minimum over implementations at each fixed field does not impose this equation across fields.
+* **Stationarity.** Assume the total is stationary in the sense of [§03.8](#038-finite-equations-of-motion). Every allowed smooth variation, including a noncommuting change, then satisfies $0=-\operatorname{Tr}(e^{-\beta\Delta_N}\delta\Delta_N)/\operatorname{Tr}(e^{-\beta\Delta_N})+\operatorname{Tr}(\Pi_{\rm fb}\delta F_N)$. A minimum over implementations at each fixed field does not impose this equation across fields.
 * **Discrete volume.** For $V_N=\operatorname{rank}P_N$, use $(\mathcal B_{N+1}-\mathcal B_N)/(V_{N+1}-V_N)$ for a difference per unit rank when the denominator is nonzero. The loop increment for the [rank step](../04_CERTIFICATES/vp_master_bootstrap_and_volume_derivative.py#L140-L165) in `D0-MASTER-BOOTSTRAP-001` differs from both endpoint derivatives.
 * **What is compared?** An ordinary derivative can vanish on all continuous paths of exact names while a [normalized finite comparison gives $3/16$](../02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md). With common access to the settings $Y$, [equal prices on a matter wave](../02_REGISTRY/gr_assembly/reviews/central-bill-does-not-fix-matter-response.md) permit different responses. Check the cost at both ends of each signed comparison. For [the active loss test, (Ск86с)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах), multiply a uniform mean loss by the number of active inputs. The bound assumes contraction on the entire active space at the stated scale. A [change in relative prices](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#joint-limit) can alter the coupling of two matter fields even when their common gain is known.
 
@@ -1158,7 +1158,7 @@ U_\varphi=\begin{pmatrix}
 pI&\sqrt p\,I\end{pmatrix}.
 ```
 
-The [forward-only comparison](#03261-forward-only-order-comparison-with-an-internal-stage-register) uses this block together with a stored program bit and a 16-stage clock. First compute the loss of a single split.
+The [forward-only comparison in §03.26.1](#03261-forward-only-order-comparison-with-an-internal-stage-register) uses this block together with a stored program bit and a 16-stage clock. First compute the loss of a single split.
 
 Since $p+p^2=1$, this block is unitary. For $U_{\rm eff}=P_N U_\varphi P_N$,
 
@@ -1168,7 +1168,7 @@ F_N=p^2P_N=\varphi^{-2}P_N,
 U_{\rm eff}^\dagger U_{\rm eff}=pP_N=\varphi^{-1}P_N
 ```
 
-The determinant is $(1-zp^2)^{\operatorname{rank}P_N}$. On the branch from $z=0$ within $|z|p^2<1$ this gives $J=-\operatorname{rank}(P_N)\log(1-zp^2)$. A rotation preserving the loss law and the rank gives $\delta J=0$ at fixed $z$. The heat term can still vary. Changing the splitter angle would require differentiating $J$ too. Keeping it fixed still allows a [relative sign](#03261-forward-only-order-comparison-with-an-internal-stage-register) to change the result of recombination.
+The determinant is $(1-zp^2)^{\operatorname{rank}P_N}$. On the branch from $z=0$ within $|z|p^2<1$ this gives $J=-\operatorname{rank}(P_N)\log(1-zp^2)$. A rotation preserving the loss law and the rank gives $\delta J=0$ at fixed $z$. The heat term can still vary. Changing the splitter angle would require differentiating $J$ too. Keeping it fixed still allows a [relative sign in §03.26.1](#03261-forward-only-order-comparison-with-an-internal-stage-register) to change the result of recombination.
 
 ### 03.26.1 Forward-only order comparison with an internal stage register
 
@@ -1180,7 +1180,7 @@ Store 16 stage labels, including a final idle slot, and advance by $W=\sum_c |c+
 
 Every product of common port maps `diag(A,A)` and mixers `[[aI,−pI],[pI,aI]]` commutes with `[[0,−I],[I,0]]`. Since $Z$ fails this test, neither $Z$ nor its square root $X$ can be synthesized from [these operations](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L91-L148). Replacing local $i$ by global $i$ throughout gives weight $4p^3$ on the second port for [both stored programs](../04_CERTIFICATES/order_memory_control_verify.py#L115-L165). The [clock](../03_FORMALIZATION/D0/Representation/FiniteProtocolClock.lean#L22-L82) assumes the preparation and commands.
 
-**Which observation must survive?** For port weights alone, [`X Y X` and `Y X X`](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L1039-L1064) give $Y$ and $ZY$. The common $Y$ commutes with the mixer and preserves both norms. Appending [`Y Y Y`](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L1093-L1118) gives the full operators $I,Z$. [Six letters are minimal](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L1319-L1374) for that pair with equal counts using only $X,Y$. These shorter programs change the intermediate history and clock.
+**Which observation must survive?** For port weights alone, [`X Y X` and `Y X X`](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L1039-L1064) give $Y$ and $ZY$. The common $Y$ commutes with the mixer and preserves both norms. Appending [`Y Y Y`](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L1093-L1118) gives the full operators $I,Z$. [Six letters are minimal](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L1319-L1374) for that pair with equal counts using only $X,Y$. These shorter programs change the history and clock. For a reversible reset with a fixed initial archive, suppose the final state outside the archive is the same for both programs. Then [the archive must distinguish them](../03_FORMALIZATION/D0/Representation/PreparationMemoryBound.lean#L9-L24) ([§03.26.2](#03262-ports-and-interaction-from-the-source-operators)).
 
 ### 03.26.2 Ports and interaction from the source operators
 

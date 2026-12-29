@@ -701,7 +701,7 @@ separately supplied scene we must establish the correspondence.
 In both cases [Lean](../03_FORMALIZATION/D0/Foundation/M1RepairObservationalQuotient.lean#L353-L375) counts three zones once the representation
 provides injections in both directions. The size of each zone is a further question.
 
-**What can an observer tell apart?** Consider two repetitions of
+<a name="0161c-history-support"></a>**What can an observer tell apart?** Consider two repetitions of
 a test. Hold the [membership and value bits](../03_FORMALIZATION/D0/Foundation/ConcreteIndependentDetectionRepairSemantics.lean#L33-L58) fixed and vary the recorded
 history on just one side. If the answer can change, the comparison
 uses that side. Call the set of used sides its support.
@@ -735,8 +735,8 @@ two answers. The left-only answer stays fixed. Flipping just the left bit instea
 has the opposite effect on the single-side tests. Both arity-one supports are
 therefore realized, and one can tell them apart when the sides have names.
 
-**Labelled sides.** If the labels are
-physical, there are four distinct supports.
+**Labelled sides.**
+If the sides have physical labels, the four tests above realize four distinct [history supports](#0161c-history-support) in §01.6.1c. The [distinguishability tuple in §01.1](#0112-the-distinguishability-tuple-σ-def-111) alone leaves the status of those labels open.
 The two single-side tests are distinct
 functions. The [admissible counterexample](../03_FORMALIZATION/D0/Foundation/IndependentDetectionSideSymmetryBoundary.lean#L95-L130)
 reads only the left **membership** bit. It ignores history yet changes under exchange
