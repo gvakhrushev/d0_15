@@ -8,8 +8,8 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 |---|---|---|---|---|---|---|
 | CONTROL | 1 | 0 | 0 | 1 | 2 | 1 / 2 |
 | EXPENSIVE | 3 | 0 | 0 | 0 | 3 | 0 / 3 |
-| WORKER | 13 | 0 | 0 | 0 | 13 | 0 / 10 |
-| **Total** | **17** | **0** | **0** | **1** | **18** | **1 / 15** |
+| WORKER | 12 | 0 | 0 | 0 | 12 | 0 / 10 |
+| **Total** | **16** | **0** | **0** | **1** | **17** | **1 / 15** |
 
 ## Очередь для агентов
 
@@ -30,7 +30,6 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 | passports | [WRK-D0-PASSPORT-INPUTS](tasks/WRK-D0-PASSPORT-INPUTS.md) | PLANNED |
 | passports | [WRK-D0-CERTIFICATE-OUTCOMES](tasks/WRK-D0-CERTIFICATE-OUTCOMES.md) | PLANNED |
 | cosmology | [WRK-D0-DRIFT-BOUND](tasks/WRK-D0-DRIFT-BOUND.md) | PLANNED |
-| constants | [WRK-D0-CALIBRATION-REFERENCES](tasks/WRK-D0-CALIBRATION-REFERENCES.md) | PLANNED |
 
 ## Repository Queue / Control Tasks
 
@@ -53,7 +52,6 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 | WRK-D0-PASSPORT-INPUTS | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-VNEXT-QUANTUM-METRIC-EXTENSION-PASSPORT-001, D0-CONSTRAINED-HAMILTONIAN-EMBEDDING-PASSPORT-001 |
 | WRK-D0-CERTIFICATE-OUTCOMES | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-TRACEABILITY-STATUS-TAXONOMY-001, D0-GRAV-QNM-001 |
 | WRK-D0-DRIFT-BOUND | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-DIRECT-REDSHIFT-DRIFT-PASSPORT-001, D0-REDSHIFT-DRIFT-EXPANSION-COUPLED-PASSPORT-001 |
-| WRK-D0-CALIBRATION-REFERENCES | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-ALPHA-MEASUREMENT-LIMIT-001, D0-PMNS-DELTA0-NUFIT-001, D0-BRIDGE-SI-CALIBRATION-BOUNDARY-001 |
 
 ## Registry Health & Metrics
 
