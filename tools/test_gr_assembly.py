@@ -1958,6 +1958,30 @@ class AssemblyTests(unittest.TestCase):
             with self.subTest(extra=extra), self.assertRaises(ValueError):
                 d.check_paths(key, {**paths, extra: add})
 
+    def test_retained_reserve_requires_four_existing_regular_files(self):
+        import gr_drafts as d
+
+        folder = d.guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/"
+        key = "comparison-reserve"
+        edit = ("100644", "100644", "M")
+        paths = {folder + name: edit for name in (
+            "PRECISION_COST_RU.md", "PRICE_OF_ORDER_RU.md", "Preparation.lean",
+            "check_scene_clock.py")}
+        self.assertEqual(d.check_paths(key, paths), d.GUIDE)
+        for path in paths:
+            partial = paths.copy()
+            del partial[path]
+            with self.subTest(missing=path), self.assertRaises(ValueError):
+                d.check_paths(key, partial)
+            for mode in (("000000", "100644", "A"), ("100644", "000000", "D"),
+                         ("100644", "120000", "M"), ("100644", "100755", "M")):
+                with self.subTest(path=path, mode=mode), self.assertRaises(ValueError):
+                    d.check_paths(key, {**paths, path: mode})
+        for other in (d.GUIDE, "00_WORK/manifest.json", folder + "ComparisonStorage.lean",
+                      folder + "check_jump_descent.py"):
+            with self.subTest(extra=other), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, other: edit})
+
     def test_b409_replay_repair_preserves_programs_and_outputs(self):
         import gr_drafts as d
 
