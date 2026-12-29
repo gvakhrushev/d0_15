@@ -7,7 +7,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | Group | Files | Code lines | Theorem or lemma headers |
 |---|---:|---:|---:|
 | Files explicitly listed for checking hypotheses | 8 | 499 | 25 |
-| GRClosure, Condensed and the extra named sources | 71 | 13435 | 935 |
+| GRClosure, Condensed and the extra named sources | 73 | 13747 | 959 |
 | Remaining Matter and Cosmology paths | 118 | 6979 | 710 |
 | Other sources under 45 nonblank code lines | 341 | 8334 | 1307 |
 | All remaining files | 567 | 109324 | 8636 |
@@ -64,6 +64,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [CurvedLorentzianBianchi.lean](../03_FORMALIZATION/D0/GRClosure/CurvedLorentzianBianchi.lean) | 457 | 24 |
 | [CurvedSpectralAction.lean](../03_FORMALIZATION/D0/GRClosure/CurvedSpectralAction.lean) | 143 | 12 |
 | [CurvedSpectralActionA4.lean](../03_FORMALIZATION/D0/GRClosure/CurvedSpectralActionA4.lean) | 675 | 16 |
+| [EinsteinFriedmannCosmology.lean](../03_FORMALIZATION/D0/GRClosure/EinsteinFriedmannCosmology.lean) | 189 | 13 |
 | [EinsteinMaxwellCoupling.lean](../03_FORMALIZATION/D0/GRClosure/EinsteinMaxwellCoupling.lean) | 195 | 15 |
 | [GRFinishWiring.lean](../03_FORMALIZATION/D0/GRClosure/GRFinishWiring.lean) | 185 | 11 |
 | [GlobalSynthesis.lean](../03_FORMALIZATION/D0/GRClosure/GlobalSynthesis.lean) | 27 | 1 |
@@ -78,6 +79,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [RAW216StencilThreshold.lean](../03_FORMALIZATION/D0/GRClosure/RAW216StencilThreshold.lean) | 73 | 8 |
 | [RealizationPrototype.lean](../03_FORMALIZATION/D0/GRClosure/RealizationPrototype.lean) | 120 | 6 |
 | [SeeleyDeWittCurvature.lean](../03_FORMALIZATION/D0/GRClosure/SeeleyDeWittCurvature.lean) | 742 | 22 |
+| [SpectralActionGaugeCurvature.lean](../03_FORMALIZATION/D0/GRClosure/SpectralActionGaugeCurvature.lean) | 123 | 11 |
 | [TypedBridgeInterfaces.lean](../03_FORMALIZATION/D0/GRClosure/TypedBridgeInterfaces.lean) | 247 | 10 |
 
 ## Interfaces selected for review
