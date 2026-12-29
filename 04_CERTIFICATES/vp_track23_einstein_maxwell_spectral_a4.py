@@ -141,16 +141,20 @@ def check_track23b_spectral_action_a4() -> None:
     with localcontext() as context:
         context.prec = 40
         target = D(88)/45
+        pi2 = D(str(math.pi))**2
+        times = tuple(map(D, ("0.001", "0.0001", "0.0000001")))
+        zero = (D(0),)
         for r in map(D, ("1", "2", "3.5", "5")):
-            errors = [
-                abs(a4_sample(r, D(s)*r*r, (D(0),)) - target) * D(str(math.pi))**2
-                for s in ("0.001", "0.0001", "0.0000001")
-            ]
+            samples = [a4_sample(r, s*r*r, zero) for s in times]
+            # Richardson cancellation at s=t/r² removes the linear term.
+            extrapolated = 2*samples[0] - a4_sample(r, 2*times[0]*r*r, zero)
+            assert abs(extrapolated - target)*pi2 < D("1e-5"), (r, extrapolated)
+            errors = [abs(sample - target)*pi2 for sample in samples]
             # The original finite time fails the 1e-6 tolerance even at high precision.
             assert errors[0] > D("0.002") and errors[0] > errors[1] > errors[2]
             assert errors[2] < D("1e-6"), (r, errors)
             # At the same time on different spheres, s=t/r² actually varies.
-            fixed = abs(a4_sample(r, D("0.0001"), (D(0),)) - target) * D(str(math.pi))**2
+            fixed = abs(a4_sample(r, times[1], zero) - target)*pi2
             if r == 1:
                 assert fixed == errors[1]
             else:
@@ -162,10 +166,13 @@ def check_track23b_spectral_action_a4() -> None:
         r = D("1.5")
         volume = 8*r**4/3  # divided by pi²
         expected = 16*target + 4*volume*tr2/r**2 + 2*volume*tr4
-        samples = [a4_sample(r, D(t), mu) for t in ("0.001", "0.0001", "0.0000001")]
+        # The product uses physical t, so both factors change together.
+        samples = [a4_sample(r, t, mu) for t in times]
+        extrapolated = 2*samples[0] - a4_sample(r, 2*times[0], mu)
+        assert abs(extrapolated - expected)/expected < D("1e-6"), extrapolated
         errors = [abs(sample - expected)/expected for sample in samples]
         assert errors[0] > D("1e-5") and errors[0] > errors[1] > errors[2]
-        assert errors[2] < D("1e-5"), errors
+        assert errors[2] < D("1e-6"), errors
         # Dropping the fourth moment while keeping the second fails this check.
         assert abs(samples[-1] - (expected - 2*volume*tr4)) > volume*tr4
 

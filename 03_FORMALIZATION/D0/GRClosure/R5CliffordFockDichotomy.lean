@@ -1,3 +1,5 @@
+import D0.Spectral.DeltaAlphaExact
+import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.NumberTheory.Real.GoldenRatio
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.Linarith
@@ -22,6 +24,12 @@ open scoped goldenRatio
 /-- Membership in the golden quadratic field `ℚ(φ) ⊂ ℝ`. -/
 def inGoldenField (x : ℝ) : Prop :=
   ∃ a b : ℚ, x = (a : ℝ) + (b : ℝ) * φ
+
+/-- Sum of the binomial multiplicities for eleven generators. -/
+theorem clifford_fock_v11_dim :
+    (∑ k ∈ Finset.range 12, Nat.choose 11 k) = 2048 := by
+  rw [Nat.sum_range_choose 11]
+  norm_num
 
 /-- Exact golden identity `1 - φ⁻³ = 2 / φ^2` (equivalently `φ^3 - 1 = 2 * φ`). -/
 theorem one_sub_inv_phi_cube : 1 - (φ⁻¹) ^ 3 = 2 / φ ^ 2 := by
@@ -56,6 +64,30 @@ theorem r5_clifford_fock_exact_sum :
 theorem r5_intrinsic_target_exact :
     ((6 : ℚ) / 5) * (2 : ℚ) ^ 11 = 12288 / 5 := by
   norm_num
+
+/-- Exact inverse sixteenth power in the golden basis. -/
+theorem phi_inv16_exact : phi⁻¹ ^ 16 = 1597 - 987 * phi := by
+  have h8 : phi⁻¹ ^ 8 = 34 - 21 * phi := by
+    rw [show phi⁻¹ ^ 8 = phi⁻¹ ^ 6 * phi⁻¹ ^ 2 by ring, Spectral.phi_inv6, Spectral.phi_inv2]
+    linear_combination 8 * phi_sq
+  rw [show phi⁻¹ ^ 16 = (phi⁻¹ ^ 8) ^ 2 by ring, h8]
+  linear_combination 441 * phi_sq
+
+/-- Strict bounds on the exact expression in `D0.Spectral.delta_alpha_exact`. -/
+theorem r5_delta_alpha_strict_bounds :
+    -(phi⁻¹ ^ 16) < (-156109 / 5 + 289442 / 15 * phi) ∧
+    (-156109 / 5 + 289442 / 15 * phi) < 0 := by
+  rw [phi_inv16_exact]
+  have hlo : 614107 < 274637 * Real.sqrt 5 := by
+    apply lt_of_pow_lt_pow_left₀ 2 (by positivity)
+    rw [mul_pow, sqrt_five_sq]
+    norm_num
+  have hhi : 144721 * Real.sqrt 5 < 323606 := by
+    apply lt_of_pow_lt_pow_left₀ 2 (by positivity)
+    rw [mul_pow, sqrt_five_sq]
+    norm_num
+  unfold phi
+  constructor <;> linarith
 
 /-- Conditional exclusion assuming that log φ is outside the specified field. -/
 theorem r5_base_e_nogo (w : ℚ) (hw : w ≠ 0)
@@ -113,6 +145,19 @@ theorem r5_base_e_nogo (w : ℚ) (hw : w ≠ 0)
     div_eq_div_iff (mul_ne_zero (by norm_num) hne) (mul_ne_zero (by norm_num) hN)]
   linear_combination (w : ℝ) * 3 * hinv.symm
 
+/-- For a golden-field numerator the specified quotient misses the rational target
+under the same log assumption. The quotient formula itself is an input. -/
+theorem base_e_log_cesaro_nogo
+    (hTransc : ¬ inGoldenField (Real.log φ)) (a b : ℚ) :
+    ((a : ℝ) + b * φ) / (3 * Real.log φ) ≠ (12288 / 5 : ℝ) := by
+  intro heq
+  have hlog : 0 < Real.log φ := Real.log_pos Real.one_lt_goldenRatio
+  have hmul := (div_eq_iff (by positivity : 3 * Real.log φ ≠ 0)).mp heq
+  apply hTransc
+  refine ⟨5 / 36864 * a, 5 / 36864 * b, ?_⟩
+  push_cast
+  linarith
+
 /-- Selection underdetermination boundary: for any rational target `T` and any
 Clifford–Fock dimension `d : ℕ`, there is a unique rational weight `w = T / 2^d`
 satisfying `w * 2^d = T`. Hence matching `2457.6` alone does not select `(11, 6/5)`. -/
@@ -122,6 +167,23 @@ theorem r5_selection_underdetermination (T : ℚ) (d : ℕ) :
   refine ⟨T / (2 : ℚ) ^ d, div_mul_cancel₀ T hpow, ?_⟩
   intro w hw
   exact (eq_div_iff hpow).mpr hw
+
+/-- Seven fixed alternatives miss the target. Allowing a positive rational weight
+that depends on the dimension recovers it for every dimension. -/
+theorem R5SelectionBoundary :
+    ((6 / 5 : ℚ) * 2 ^ 9 ≠ 12288 / 5) ∧
+    ((6 / 5 : ℚ) * 2 ^ 13 ≠ 12288 / 5) ∧
+    ((6 / 5 : ℚ) * 2 ^ 10 ≠ 12288 / 5) ∧
+    ((1 : ℚ) * 2 ^ 11 ≠ 12288 / 5) ∧
+    ((5 / 4 : ℚ) * 2 ^ 11 ≠ 12288 / 5) ∧
+    ((11 / 10 : ℚ) * 2 ^ 11 ≠ 12288 / 5) ∧
+    ((12 / 11 : ℚ) * 2 ^ 11 ≠ 12288 / 5) ∧
+    (∀ d : ℕ, ∃ w : ℚ, 0 < w ∧ w * (2 : ℚ) ^ d = 12288 / 5) := by
+  norm_num
+  intro d
+  obtain ⟨w, hw, _⟩ := r5_selection_underdetermination (12288 / 5) d
+  have hpos : 0 < w * (2 : ℚ) ^ d := by rw [hw]; norm_num
+  exact ⟨w, pos_of_mul_pos_left hpos (by positivity), hw⟩
 
 /-- **R5 Hodge–CAR First-Shell Factorization Audit**:
 The Hodge–CAR Dirac kernel has dimension `16 = 2^4` (`ArchiveHodgeCARDiracKernel`) and the
