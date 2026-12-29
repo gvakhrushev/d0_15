@@ -278,11 +278,12 @@ live assignments. The block below is generated from the branch manifest.
 <!-- D0-WORK-STATUS:BEGIN -->
 ### Work Queue & Control Plane
 
-- **Tracked Queue/Control Tasks**: CONTROL: 1, EXPENSIVE: 3, WORKER: 1 (Total: 5)
+- **Tracked Queue/Control Tasks**: CONTROL: 2, EXPENSIVE: 3, WORKER: 8 (Total: 13)
 - **Runtime Execution**: see open GitHub pull requests; PR number = execution ID
 - **WIP Utilization**: CONTROL: 1/2, EXPENSIVE: 0/3, WORKER: 0/10
 - **Legacy Scaffolds Remaining**: 0
 - **Detailed Status Report**: [00_WORK/STATUS.md](00_WORK/STATUS.md)
+- [Инструкции агентам](00_WORK/tasks/CTRL-D0-PARALLEL-PROGRAM.md) · Живая очередь `python3 -B tools/task_queue.py`
 <!-- D0-WORK-STATUS:END -->
 
 [Previous extended guide](https://github.com/gvakhrushev/d0_15/blob/be88bf4e895fbc15e12269d47662cc7f318efdf3/README.md)
