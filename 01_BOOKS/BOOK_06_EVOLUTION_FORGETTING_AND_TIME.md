@@ -974,7 +974,7 @@ For an ordered registration index $n\in\mathbb N$ and an integer modulus $q>0$, 
 [Book 01 §01.19](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0119-phase-unfolding-master-chain) describes the residue classes. [Section 06.8](#068-normalized-discrete-evolution-step-operator) supplies a matrix with traces $(-1)^n L_n$. The rotation of §01.21 adds $\alpha_{\rm phase}=\varphi^{-2}$ modulo one. The Lean name `alphaD0` here denotes a phase step, distinct from the coupling in §06.12. The toral automorphism has periodic points, including the origin.
 
 The conventions of [§01.22](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0122-candidate-return-windows-from-terminal-capacity) and [§07.23](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0723-return-windows-and-residue-counts) give the pairs $(q,m)=(44,7)$ and $(710,113)$. In [`D0-PHASE-UNFOLD-002`](../03_FORMALIZATION/D0/Phase.lean#L16-L27) the totients $\varphi_E(44)=20=d_{13}$
-and $\varphi_E(710)=280=8\cdot35$ count coprime residue classes. [The alternatives](../04_CERTIFICATES/vp_v1143_forced_return_windows_capacity.py#L20-L48) 355 and 568 also give 280.
+and $\varphi_E(710)=280=8\cdot35$ count coprime residue classes. [The alternatives](../04_CERTIFICATES/vp_v1143_forced_return_windows_capacity.py#L20-L50) 355 and 568 also give 280.
 
 Which turns are being counted? For one radian per step, $q/(2\pi)$ is about $7.00282$ or $113.00001$. For $\alpha_{\rm phase}$ **turns** per step the corresponding counts are about $16.80650$ and $271.19587$. These are different tests.
 
@@ -1048,7 +1048,7 @@ For a fixed finite spectrum $d_S(t)\to0$ as $t\downarrow0$. Indeed $0\le d_S(t)\
 | $\xi_5=\varphi^{-5}$ | 209.0166 | 338.1960 |
 | $\delta_0$ | 278.0226 | 449.8500 |
 
-[Replay both columns](../04_CERTIFICATES/vp_scene_active_eigenvalues_exact.py#L32-L58). Multiplying the generator by $\varphi^{-1}$ replaces $t$ by $t/\varphi$ in the exponent and multiplies each required time by $\varphi$. This reconstructs a convention compatible with the published numbers. The scene-only equation has no dependence on a spatial side length such as 129. Assigning the rows to cosmological epochs requires an independent time map.
+[Replay both columns](../04_CERTIFICATES/vp_scene_active_eigenvalues_exact.py#L32-L60). Multiplying the generator by $\varphi^{-1}$ replaces $t$ by $t/\varphi$ in the exponent and multiplies each required time by $\varphi$. This reconstructs a convention compatible with the published numbers. The scene-only equation has no dependence on a spatial side length such as 129. Assigning the rows to cosmological epochs requires an independent time map.
 
 ### Field degree, state space and signature
 
@@ -1112,7 +1112,7 @@ For $g_k=g_0+ck$ the slope is $-c/\log\varphi$. The [smooth curves](../03_FORMAL
 
 A spectral gap belongs to an operator on a specified hull. For $p=1/\varphi$, [`D0.Claims.KTheoryGapModule`](../03_FORMALIZATION/D0/Claims/KTheoryGapModule.lean#L23-L49) proves $p^2=1-p$ and $0<p<1$ (`D0-KTHEORY-GAP-MODULE-001`). Thus products reduce to the same form $n+mp$ with integers $n,m$ and $\mathbb Z+\mathbb Zp$ is a countable ring.
 
-[On a ring of 987 Fibonacci sites](../04_CERTIFICATES/vp_gap_labeling_d0_tiling_hull.py#L13-L56), use unit hopping to both neighbours and put the coupling on the diagonal at each `b`. Rank adjacent eigenvalue spacings numerically (`D0-KTHEORY-001`). For the 25 widest at coupling 1 the number $k$ below the spacing satisfies
+[On a ring of 987 Fibonacci sites](../04_CERTIFICATES/vp_gap_labeling_d0_tiling_hull.py#L13-L62), use unit hopping to both neighbours and put the coupling on the diagonal at each `b`. Rank adjacent eigenvalue spacings numerically (`D0-KTHEORY-001`). For the 25 widest at coupling 1 the number $k$ below the spacing satisfies
 
 $$
 k\equiv610m\pmod{987},\qquad |k-987(n+mp)|<2,\qquad n=-\lfloor mp\rfloor
@@ -1193,7 +1193,7 @@ W_{\rm eff}(z)=A-B(D-zI)^{-1}C,\qquad
 \det(M-zI)=\det(D-zI)\det(W_{\rm eff}(z)-zI).
 $$
 
-On this domain the eigenvalues of $M$ are the zeros of the reduced determinant. At $z\in\sigma(D)$ one must check the full matrix. In [`vp_feshbach_schur_dynamics.py`](../04_CERTIFICATES/vp_feshbach_schur_dynamics.py#L13-L47), $`(W_{\rm eff})_{01}=1/(z-1)^2`$ while $`\det(M-I)=11`$. With zero couplings an eigenvalue of $`D`$ can instead survive without appearing in $`W_{\rm eff}`$.
+On this domain the eigenvalues of $M$ are the zeros of the reduced determinant. At $z\in\sigma(D)$ one must check the full matrix. In [`vp_feshbach_schur_dynamics.py`](../04_CERTIFICATES/vp_feshbach_schur_dynamics.py#L11-L47), $`(W_{\rm eff})_{01}=1/(z-1)^2`$ while $`\det(M-I)=11`$. With zero couplings an eigenvalue of $`D`$ can instead survive without appearing in $`W_{\rm eff}`$.
 
 For $|z|>\rho(D)$, $W_{\rm eff}(z)=A+\sum_{k\ge0} z^{-k-1}BD^k C$.
 
@@ -1807,7 +1807,7 @@ $$
 F(\Pi)-\Pi F(P)\Pi=V^\dagger V\succeq0.
 $$
 
-Compare the two leakages on the **same input space**. Their trace difference is $\sum_{ij}|V_{ij}|^2$, zero exactly when $V=0$ ([proof](../03_FORMALIZATION/D0/Metrology/QuantumLimits.lean#L21-L51), `D0-QUANT-MET-001`). This identity holds for every matrix $U$. In the [three permutation tests](../04_CERTIFICATES/vp_quantum_metrology_limits.py#L66-L84), $\Pi$ and $P$ retain the first 3 and 15 coordinates, respectively. Swapping coordinate 0 with coordinate 3 raises the leakage on shrinking the window by one. Swapping 0 with 15 sends it outside both windows and leaves their compressed traces equal to one. The identity step gives zero for both.
+Compare the two leakages on the **same input space**. Their trace difference is $\sum_{ij}|V_{ij}|^2$, zero exactly when $V=0$ ([proof](../03_FORMALIZATION/D0/Metrology/QuantumLimits.lean#L21-L51), `D0-QUANT-MET-001`). This identity holds for every matrix $U$. In the [three permutation tests](../04_CERTIFICATES/vp_quantum_metrology_limits.py#L66-L88), $\Pi$ and $P$ retain the first 3 and 15 coordinates, respectively. Swapping coordinate 0 with coordinate 3 raises the leakage on shrinking the window by one. Swapping 0 with 15 sends it outside both windows and leaves their compressed traces equal to one. The identity step gives zero for both.
 For real $\lambda$ with $F(P)-\lambda P\succeq0$, [compression](../03_FORMALIZATION/D0/Metrology/Phi2Flux.lean#L24-L38) gives $\operatorname{Tr}(\Pi F(P)\Pi)\ge\lambda\operatorname{Tr}\Pi$. With $U=I$ and $P\ne0$ no positive $\lambda$ meets the premise. A sector bound at $p^2$ needs independent calibration (`D0-QUANT-MET-003`).
 
 Changing the observer also requires a map preserving histories and tests. An old bit and an independent fresh flag of the same frequency $k$ [disagree with probability](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1194-L1198) $k(1-k)+(1-k)k=2k(1-k)$. The old event must remain readable across its continuations.
@@ -2030,7 +2030,7 @@ For a deterministic comparison the errors in dimensionless moments must be $o(\t
 
 There is a sharper limitation even with fixed directions. In flat space let $g_{ij}=g(v_i,v_j)$. Add $`c\,t^4(g_{ij}^2-1)/3`$ to every squared chord time at $t=r$ and $t=r/2$. In §07.56 the added terms cancel in $16D_{ij}(r/2)-D_{ij}(r)$, leaving the scalar products unchanged. In $4[4D_{ij}(r/2)-D_{ij}(r)]/r^4$ they survive. The inferred sectional data become $c(1-g_{ij}^2)$, precisely those of $R_{abcd}=c(g_{ac}g_{bd}-g_{ad}g_{bc})$. The Bianchi identity and the unused chord still agree. Constant fields now give the false result $E=-3cg$. Even the same-ray times are unaltered.
 
-The [exact control](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_geodesics.py#L51-L67) uses $c=1$. It explains the fourth-order accuracy requirement on the squared times. A common change of unit acts on the radii as well. It cannot turn zero curvature into this signal.
+The [exact control](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_geodesics.py#L50-L67) uses $c=1$. It explains the fourth-order accuracy requirement on the squared times. A common change of unit acts on the radii as well. It cannot turn zero curvature into this signal.
 
 ## 06.42 A test using only the event order
 

@@ -120,7 +120,7 @@ $$
 
 The arrows have different hypotheses. The first is a finite computation on a weighted graph. The second needs regularity and a rule extracting a quadratic form. The third must identify which action is realized. The last needs all independent variations. Multiplying a distance by a conversion factor cannot supply the missing steps.
 
-A second direction starts from operators on finite algebras. For example, the Fibonacci approximately finite-dimensional algebra has a candidate seminorm $`a\mapsto\|[D_N,a]\|`$ in a chosen representation. [`D0-VNEXT-QUANTUM-METRIC-EXTENSION-PASSPORT-001`](../04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py#L14-L28) asks for the hypotheses of a
+A second direction starts from operators on finite algebras. For example, the Fibonacci approximately finite-dimensional algebra has a candidate seminorm $`a\mapsto\|[D_N,a]\|`$ in a chosen representation. [`D0-VNEXT-QUANTUM-METRIC-EXTENSION-PASSPORT-001`](../04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py#L13-L28) asks for the hypotheses of a
 quantum metric convergence theorem. The script checks the proposed inputs and scope flags. It supplies no estimate between stages. For example, if a nonscalar self-adjoint element commutes with $D_N$, two states that differ on it have infinite distance under the supremum over the seminorm unit ball. Arbitrary multiples still have seminorm zero. See [§07.52](#0752-which-limit-would-finish-the-argument) for the additional estimates. A spectral comparison alone leaves the physical source unspecified.
 
 ### Distinguish tolerance from equality
@@ -390,7 +390,7 @@ $$
  \operatorname{Tr}(\Delta^2)=\sum_i L_{ii}^2/\rho_i^2+2\sum_{i<j}L_{ij}^2/(\rho_i\rho_j).
 $$
 
-[`D0.Geometry.discreteEHActionProxy`](../03_FORMALIZATION/D0/Geometry/HeatTraceEHProxy.lean#L12-L13) counts both orders (`D0-GEOM-HEAT-TRACE-EH-PROXY-001`). [`HeatTraceA2Decomposition.discreteEHActionProxy`](../03_FORMALIZATION/D0/Geometry/HeatTraceA2Decomposition.lean#L15-L30) counts each pair once (`D0-GEOM-HEAT-TRACE-A2-DECOMP-001`). The [three-vertex check](../04_CERTIFICATES/vp_spectral_action_eh_coefficient.py#L64-L107) gives $4$ and $2$ respectively. Neither quantity is yet the coefficient of a pole.
+[`D0.Geometry.discreteEHActionProxy`](../03_FORMALIZATION/D0/Geometry/HeatTraceEHProxy.lean#L12-L13) counts both orders (`D0-GEOM-HEAT-TRACE-EH-PROXY-001`). [`HeatTraceA2Decomposition.discreteEHActionProxy`](../03_FORMALIZATION/D0/Geometry/HeatTraceA2Decomposition.lean#L15-L30) counts each pair once (`D0-GEOM-HEAT-TRACE-A2-DECOMP-001`). The [three-vertex check](../04_CERTIFICATES/vp_spectral_action_eh_coefficient.py#L64-L108) gives $4$ and $2$ respectively. Neither quantity is yet the coefficient of a pole.
 
 For the nonnegative scalar Laplacian on a smooth compact four-dimensional **Riemannian** manifold
 without boundary the [heat kernel coefficients (4.26)–(4.27)](https://arxiv.org/pdf/hep-th/0306138#page=40) with unit smearing and no potential give
@@ -458,7 +458,7 @@ $$
 | Reference $G$ | $6.67430(15)\times10^{-11}$ m³ kg⁻¹ s⁻² |
 
 The difference is $`-0.063957\%`$. It passes the original coarse $`0.1\%`$ check in
-[`vp_single_section_gravity_completion.py`](../04_CERTIFICATES/vp_single_section_gravity_completion.py#L32-L47). The difference is also $-28.46$ times the
+[`vp_single_section_gravity_completion.py`](../04_CERTIFICATES/vp_single_section_gravity_completion.py#L31-L47). The difference is also $-28.46$ times the
 quoted standard uncertainty of the reference. This ratio describes the discrepancy. A
 statistical test of a model with uncertain inputs would require its own error budget.
 
@@ -573,7 +573,7 @@ Permutations now give all three axes, proving irreducibility. The second moment 
 
 This gives $1/3$ at $v=e_1$ and $1/9$ at $v=(1,1,1)/\sqrt3$. The quadratic conclusion thus leaves orientation dependence at fourth order.
 
-**What the finite tests measure.** [One prefix of length 100](../04_CERTIFICATES/vp_d0_tiling_hull.py#L22-L42) has six distinct length-five patches. For the 72 starts with a full search window, each patch returns within 24 shifts. The [ring calculation](../04_CERTIFICATES/vp_gap_labeling_d0_tiling_hull.py#L43-L61) checks 25 spacings at size 987 against [stored labels](../02_REGISTRY/gap_labels.json). The [signature calculation](../04_CERTIFICATES/vp_galois_lorentz_signature.py#L47-L67) counts assigned signs. None of these tests supplies the physical group action.
+**What the finite tests measure.** [One prefix of length 100](../04_CERTIFICATES/vp_d0_tiling_hull.py#L22-L44) has six distinct length-five patches. For the 72 starts with a full search window, each patch returns within 24 shifts. The [ring calculation](../04_CERTIFICATES/vp_gap_labeling_d0_tiling_hull.py#L43-L61) checks 25 spacings at size 987 against [stored labels](../02_REGISTRY/gap_labels.json). The [signature calculation](../04_CERTIFICATES/vp_galois_lorentz_signature.py#L47-L67) counts assigned signs. None of these tests supplies the physical group action.
 
 **A different residual.** On functions constant within each zone, the [adjacency cubic](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#carrier-invariants-and-honest-spectrum) is $x^3-359x-2574$. [`isotropization_residual`](../03_FORMALIZATION/D0/Foundation/IsotropizationResidual.lean#L21-L29) proves the two integer coefficients. The [root intervals](../03_FORMALIZATION/D0/Combinatorics/TripartiteSignatureGeneral.lean#L47-L63) put the positive difference between the two negative roots in $(2.3207,2.3209)$. Dividing by the absolute value of their mean gives [about 0.2126](../04_CERTIFICATES/vp_isotropization_residual.py#L19-L32). For equal part sizes 11 the polynomial factors as $(x-22)(x+11)^2$. The gap then vanishes. Converting the splitting to an observed anisotropy remains open (`D0-ISOTROPIZATION-MECH-001`, `PROOF-TARGET`).
 
@@ -891,7 +891,7 @@ $$
 \eta_{\rm HC}(2L_{\rm cut})=\mathcal I_{12}/4.
 $$
 
-The [script](../04_CERTIFICATES/vp_single_section_gravity_completion.py#L46-L51) checks both strict inequalities and tests the equality with a relative
+The [script](../04_CERTIFICATES/vp_single_section_gravity_completion.py#L46-L55) checks both strict inequalities and tests the equality with a relative
 tolerance of $10^{-14}$. In a program, compare the lengths directly to implement the strict cutoff at the boundary. Two separately rounded powers can otherwise disagree about equality.
 
 This calculation uses a proposed length and a definition of resolution. There is no independent experimental observation of the transition in this
@@ -919,7 +919,7 @@ Dividing $A_{\rm D0}$ oriented elementary units into independent groups of four 
 and divisibility by four. A four-letter alphabet can also encode two binary digits per letter. The alphabet by itself does not specify the entropy of a boundary state.
 
 **Cut proposal.** Distinguish the capacity of one chosen cut, the minimum capacity
-for given terminals and the entropy of a reduced state. In the [four-vertex example](../04_CERTIFICATES/vp_finite_mincut_holographic_entropy.py#L57-L89) the only arcs of positive capacity are $0\to2$ and $1\to3$, each with capacity two.
+for given terminals and the entropy of a reduced state. In the [four-vertex example](../04_CERTIFICATES/vp_finite_mincut_holographic_entropy.py#L54-L89) the only arcs of positive capacity are $0\to2$ and $1\to3$, each with capacity two.
 Both leave $`\{0,1\}`$, so that cut has capacity four. Neither leaves $`\{0,2\}`$, which still separates source 0 from sink 3. Since capacities are nonnegative, the minimum is zero.
 The graph differs from the scene $K(9,11,13)$. See [§07.40](#0740-capacity-flux-and-a-macroscopic-interpretation).
 
@@ -993,7 +993,7 @@ $$
 |710-113\cdot2\pi|\simeq6.03\times10^{-5}.
 $$
 
-**Least denominator.** Let $q,m$ be positive integers. A ratio $q/m$ with error below $10^{-6}$ beats $377/60$, whose error exceeds $10^{-4}$. The [bounds](../04_CERTIFICATES/vp_ew_window_forcing.py#L14-L20) on $`\pi`$ give $333/53<4\pi-377/60$. Any improvement on $377/60$ therefore lies strictly between $333/53$ and $377/60$. Thus $a=53q-333m$ and $b=377m-60q$ are positive integers.
+**Least denominator.** Let $q,m$ be positive integers. A ratio $q/m$ with error below $10^{-6}$ beats $377/60$, whose error exceeds $10^{-4}$. The [bounds](../04_CERTIFICATES/vp_ew_window_forcing.py#L12-L37) on $`\pi`$ give $333/53<4\pi-377/60$. Any improvement on $377/60$ therefore lies strictly between $333/53$ and $377/60$. Thus $a=53q-333m$ and $b=377m-60q$ are positive integers.
 Since $53\cdot377-60\cdot333=1$, we have $m=60a+53b\ge113$ and $q=377a+333b$. Equality requires $a=b=1$ and gives $q=710$. See the [proof](../03_FORMALIZATION/D0/Geometry/PhaseReturnBranchCount.lean#L52-L90) and the [rational check](../04_CERTIFICATES/vp_ew_window_forcing.py) (`D0-EW-WINDOW-FORCING-001`).
 
 The totient alone cannot choose this numerator. The alternatives $355$ and $568$ also have 280 units ([check](../04_CERTIFICATES/vp_v1143_forced_return_windows_capacity.py)). They omit the orientation factor or use four labels instead of five.
@@ -1057,7 +1057,7 @@ On the ball $`\|[D,f]\|\le1`$, telescoping along a shortest path gives $|f_p-f_q
 - [`D0-RIEFFEL-GHP-CONTINUUM-OWNER-001`](../03_FORMALIZATION/D0/Bridge/RieffelGHPBridge.lean#L13-L26) requires an actual metric, a proof of convergence in it and identification of the limit ([`ASSUMP-RIEFFEL-GHP`](../02_REGISTRY/assumptions.csv#L19)).
 - [`D0-CONNES-RECONSTRUCTION-OWNER-001`](../03_FORMALIZATION/D0/Bridge/ConnesReconstructionBridge.lean#L13-L26) requires the algebraic and analytic hypotheses of reconstruction on the limit triple ([`ASSUMP-CONNES-RECONSTRUCTION`](../02_REGISTRY/assumptions.csv#L11)). Eigenvalues alone are insufficient.
 
-[`vp_smooth_manifold_passport.py`](../04_CERTIFICATES/vp_smooth_manifold_passport.py#L36-L60) checks registration and wording under `D0-BRIDGE-COMPRESSION-001`. The [assumption check](../04_CERTIFICATES/vp_smooth_manifold_formalism_passport.py#L22-L44) requires named inputs and failure modes (`D0-SMOOTH-MANIFOLD-FORMALISM-PASSPORT-001`). The [algebra-compatible example](../04_CERTIFICATES/vp_inductive_spectral_triple_tower.py#L33-L58) retains a projection of zero seminorm separating two states (`D0-SMOOTH-QUANTUM-METRIC-PASSPORT-001`). Its arbitrary multiples force infinite distance, as in [Book 02 §02.15.2](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02152-bratteli-refinement-and-the-finite-dirac-compatible-leg). See [§07.52](#0752-which-limit-would-finish-the-argument) for the remaining gap.
+[`vp_smooth_manifold_passport.py`](../04_CERTIFICATES/vp_smooth_manifold_passport.py#L36-L60) checks registration and wording under `D0-BRIDGE-COMPRESSION-001`. The [assumption check](../04_CERTIFICATES/vp_smooth_manifold_formalism_passport.py#L22-L44) requires named inputs and failure modes (`D0-SMOOTH-MANIFOLD-FORMALISM-PASSPORT-001`). The [algebra-compatible example](../04_CERTIFICATES/vp_inductive_spectral_triple_tower.py#L32-L59) retains a projection of zero seminorm separating two states (`D0-SMOOTH-QUANTUM-METRIC-PASSPORT-001`). Its arbitrary multiples force infinite distance, as in [Book 02 §02.15.2](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02152-bratteli-refinement-and-the-finite-dirac-compatible-leg). See [§07.52](#0752-which-limit-would-finish-the-argument) for the remaining gap.
 
 ## 07.27 Three different Laplacians
 
@@ -1350,7 +1350,7 @@ $$
 
 At $N=2$ the single edge instead gives $d=1$. Counting two parallel edges would give $1/2$. This distinction also affects the [first nonzero eigenvalue](#07332-minimal-plaquette-and-the-gauge-mass-gap).
 
-The [Poisson check](../04_CERTIFICATES/vp_archive_weak_field_poisson.py#L38-L81) uses $j=\lfloor N/2\rfloor$ at [levels](../04_CERTIFICATES/vp_archive_weak_field_poisson.py#L206-L235) $n=2,3,5,8,13,21$. The added matrix $\mathbf1\mathbf1^\top/N$ acts as the identity on constants and as zero on centred vectors. It fixes the gauge after the neutrality check.
+The [Poisson check](../04_CERTIFICATES/vp_archive_weak_field_poisson.py#L38-L81) uses $j=\lfloor N/2\rfloor$ at [levels](../04_CERTIFICATES/vp_archive_weak_field_poisson.py#L206-L237) $n=2,3,5,8,13,21$. The added matrix $\mathbf1\mathbf1^\top/N$ acts as the identity on constants and as zero on centred vectors. It fixes the gauge after the neutrality check.
 The [unbalanced control](../04_CERTIFICATES/vp_archive_weak_field_poisson.py#L111-L131) measures the residual against the original source. A physical reduction would still have to produce the point pair and the scalar action.
 
 ## 07.33 What can be combined?
@@ -1422,7 +1422,7 @@ To use a proposed $\kappa$-stability criterion, specify what the tests preserve,
 pro-homotopy equivalence or homeomorphism in the specified category. A sufficient special case for a homeomorphism is a tower of spheres whose bonding maps are
 all homeomorphisms. The first coordinate then determines a unique coherent lift, continuous in each coordinate.
 
-The proposed conclusion for the wider class remains open. In [§07.52](#0752-which-limit-would-finish-the-argument) the distance bound is an input. For $C=1$ the [numerical control](../04_CERTIFICATES/vp_smooth_manifold_internal_limit.py#L103-L117) uses the larger ratio $3/25$ and checks $(3/25)^{40}/(1-3/25)<10^{-30}$ (`D0-SMOOTH-MANIFOLD-INTERNAL-LIMIT-001`). A geometric series supplies neither a metric on this tower nor a physical source equation.
+The proposed conclusion for the wider class remains open. In [§07.52](#0752-which-limit-would-finish-the-argument) the distance bound is an input. For $C=1$ the [numerical control](../04_CERTIFICATES/vp_smooth_manifold_internal_limit.py#L103-L119) uses the larger ratio $3/25$ and checks $(3/25)^{40}/(1-3/25)<10^{-30}$ (`D0-SMOOTH-MANIFOLD-INTERNAL-LIMIT-001`). A geometric series supplies neither a metric on this tower nor a physical source equation.
 
 ### 07.33.2 Minimal plaquette and the gauge mass gap
 
@@ -1443,7 +1443,7 @@ For the scalar [shift variation](../03_FORMALIZATION/D0/Geometry/A4DCrossedDeriv
 For period $L\ge4$ the [radius-one symbol test](../03_FORMALIZATION/D0/Geometry/A4DStaggeredHodgeSelector.lean#L652-L674) identifies exactly the flat curls within its rational ansatz (`D0-RADIUS-ONE-WARD-KERNEL-001`). The [path calculation](../03_FORMALIZATION/D0/Geometry/A4DCrossedPathAlgebraBoundary.lean#L19-L47) at these periods exhibits a commutator outside the one-letter sector and a first variation represented by a sum with maximum word length two. The two specified even quadratic factors agree at zero and have different second differences (`D0-A4D-CROSSED-PATH-ALGEBRA-BOUNDARY-001`). The tests leave the physical energy open.
 
 **From cost to energy.** Take positive step weights $W_{\rm ext}=\varphi^{-1}$ and $W_{\rm int}=\varphi^{-2}$. For a nonempty cycle charged additively, with no subtraction, the cost is at
-least the [smaller weight](../03_FORMALIZATION/D0/Gauge/MassGapCostQuantum.lean#L24-L45). In the [two commutator tests](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#finite-arithmetic-and-physical-identification), the value $2$ is a squared norm at fixed generators. [Lean](../03_FORMALIZATION/D0/Claims/NonabelianSeamGap.lean#L18-L41) compares the identity and a quarter-turn (`D0-NONABELIAN-SEAM-001`). In [one calculation](../04_CERTIFICATES/vp_nonabelian_seam_gap.py#L35-L50) the commutator is $\operatorname{diag}(-1,1)$. The reported `gap_proxy` is a fallback $0.1$ for a zero off-diagonal entry. It gives no bound on an eigenvalue. The [rescaling test](../04_CERTIFICATES/vp_gauge_mass_gap_plaquette.py#L26-L39) gives $1/50$ when one generator is divided by ten (`D0-GAUGE-MASS-GAP-PLAQUETTE-001`). Three questions remain.
+least the [smaller weight](../03_FORMALIZATION/D0/Gauge/MassGapCostQuantum.lean#L24-L45). In the [two commutator tests](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#finite-arithmetic-and-physical-identification), the value $2$ is a squared norm at fixed generators. [Lean](../03_FORMALIZATION/D0/Claims/NonabelianSeamGap.lean#L18-L41) compares the identity and a quarter-turn (`D0-NONABELIAN-SEAM-001`). In [one calculation](../04_CERTIFICATES/vp_nonabelian_seam_gap.py#L35-L50) the commutator is $\operatorname{diag}(-1,1)$. The reported `gap_proxy` is a fallback $0.1$ for a zero off-diagonal entry. It gives no bound on an eigenvalue. The [rescaling test](../04_CERTIFICATES/vp_gauge_mass_gap_plaquette.py#L26-L40) gives $1/50$ when one generator is divided by ten (`D0-GAUGE-MASS-GAP-PLAQUETTE-001`). Three questions remain.
 
 1. Is every physical excitation detected by such a loop? Test-invisible modes require a specified quotient.
 2. Does the comparison with vacuum retain a positive difference? Two distinct cycles of equal cost can have different holonomies.
@@ -1555,7 +1555,7 @@ $$
 
 Thus $L$ is positive semidefinite, though an off-diagonal entry can be negative. The row sum at $i$ is $w_{ii}$. To use a constant zero mode as in [§07.32](#0732-the-missing-mode-in-the-poisson-equation), set the diagonal weights to zero. A one-vertex graph with $w_{00}=1$ has capacity zero and $L=(1)$.
 
-For an [antisymmetric flux](../03_FORMALIZATION/D0/Gravity/EntropicArchiveInterface.lean#L78-L97) the total over all ordered pairs vanishes already by cancellation. Local conservation is stronger. A unit transfer from one vertex to another gives net fluxes $1,-1$. A unit circulation around the [four-cycle](../04_CERTIFICATES/vp_entropic_archive_gravity.py#L59-L86) gives zero at each vertex. The cut around two consecutive vertices has weight two and capacity $1/2$. The [tension energy](../03_FORMALIZATION/D0/Gravity/EntropicArchiveInterface.lean#L100-L119) is capacity times a supplied nonnegative pressure (`D0-GRAVITY-ENTROPIC-ARCHIVE-001`).
+For an [antisymmetric flux](../03_FORMALIZATION/D0/Gravity/EntropicArchiveInterface.lean#L78-L97) the total over all ordered pairs vanishes already by cancellation. Local conservation is stronger. A unit transfer from one vertex to another gives net fluxes $1,-1$. A unit circulation around the [four-cycle](../04_CERTIFICATES/vp_entropic_archive_gravity.py#L55-L86) gives zero at each vertex. The cut around two consecutive vertices has weight two and capacity $1/2$. The [tension energy](../03_FORMALIZATION/D0/Gravity/EntropicArchiveInterface.lean#L100-L119) is capacity times a supplied nonnegative pressure (`D0-GRAVITY-ENTROPIC-ARCHIVE-001`).
 
 The [directed cut of §07.21](#0721-boundary-counts-and-the-proposed-area-law) (`D0-MINCUT-001`) uses raw capacities. The vertex sets $`\{0,1\}`$ and $`\{0,2\}`$ there give four and zero. Those arc weights are asymmetric, so one cannot substitute them into this graph record.
 
@@ -1614,7 +1614,7 @@ The only diagonal subtraction cancelling those sums is $4D_M$. Even allowing any
 \|G_{A2}-T\|_{\max}\ge96/33=32/11.
 ```
 
-This is [`D0-A2-EINSTEIN-DIVERGENCE-OBSTRUCTION-NOGO-001`](../04_CERTIFICATES/einstein_field_eq_check.py#L501-L538) on this scene and with this divergence. For arbitrary real $h$ and positive $\rho$ the more general identity is
+This is [`D0-A2-EINSTEIN-DIVERGENCE-OBSTRUCTION-NOGO-001`](../04_CERTIFICATES/einstein_field_eq_check.py#L501-L542) on this scene and with this divergence. For arbitrary real $h$ and positive $\rho$ the more general identity is
 
 ```math
 \sum_i h_{ij}(G_{A2})_{ij}=-2\rho_j\,\partial_{\rho_j}S_{A2}.
@@ -1635,7 +1635,7 @@ G_0=G-\frac{\operatorname{Tr}G}{32}H,\qquad
 \|G_0\|_{\rm HS}^2=4(15708+718)-1436^2/32=2527/2.
 ```
 
-[`vp_hodge_links_carrier_nogo.py`](../04_CERTIFICATES/vp_hodge_links_carrier_nogo.py#L38-L58) compares these choices. The [A-GRAV review](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L14) withdrew the projection-independent claim. The representation question in `D0-HODGE-LINKS-001` remains open. A map to the two polarizations of [§07.38](#0738-the-explicit-four-role-projector) needs frame or symmetry data. A nonzero traceless matrix on vertices supplies no such map.
+[`vp_hodge_links_carrier_nogo.py`](../04_CERTIFICATES/vp_hodge_links_carrier_nogo.py#L33-L58) compares these choices. The [A-GRAV review](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L14) withdrew the projection-independent claim. The representation question in `D0-HODGE-LINKS-001` remains open. A map to the two polarizations of [§07.38](#0738-the-explicit-four-role-projector) needs frame or symmetry data. A nonzero traceless matrix on vertices supplies no such map.
 
 ### Where 359 is reused
 
@@ -1680,7 +1680,7 @@ $$
 
 Their traces agree. Indeed $PUQU^\dagger P=P-AA^\dagger$, so both traces equal $`\operatorname{rank}P-\|A\|_F^2`$. This rules out a net direction from a single unrestricted trace comparison. The [one-step test](../02_REGISTRY/research/certificates/d0_v16_one_tick_balance_two_split_check.py) includes unequal ranks and a nonunitary control. For example, a nonunitary matrix with sole nonzero entry $`U_{21}=1`$ on a two-dimensional space with $P$ projecting onto the first coordinate gives traces one and zero.
 
-In [the two rotations](../04_CERTIFICATES/vp_measurement_horizon_equivalence.py#L5-L17) each retained axis mixes with its own archive axis by $\pi/4$. Thus $QUP$ has rank two and $F_P=P/2$. Its top eigenvalue is $1/2$ and its trace is one. [`D0-GRAV-004`](../03_FORMALIZATION/D0/Gravity/MeasurementHorizonEquivalence.lean#L24-L55) proves the scalar identities for $s=\sqrt2/2$. Neither this eigenvalue nor the cut capacity in [§07.41](#0741-from-heat-traces-to-a-finite-response) identifies a causal horizon.
+In [the two rotations](../04_CERTIFICATES/vp_measurement_horizon_equivalence.py#L4-L17) each retained axis mixes with its own archive axis by $\pi/4$. Thus $QUP$ has rank two and $F_P=P/2$. Its top eigenvalue is $1/2$ and its trace is one. [`D0-GRAV-004`](../03_FORMALIZATION/D0/Gravity/MeasurementHorizonEquivalence.lean#L24-L55) proves the scalar identities for $s=\sqrt2/2$. Neither this eigenvalue nor the cut capacity in [§07.41](#0741-from-heat-traces-to-a-finite-response) identifies a causal horizon.
 
 ## 07.44 From a fixed split to a history
 
@@ -1711,7 +1711,7 @@ For a unit input $\psi_{\ell,\omega}$ in the archive, $\langle\psi_{\ell,\omega}
 
 For an orthogonal projector $\Pi$ within $Q$, $`\operatorname{Tr}(\Pi F_Q^{\rm emit})=\|PUQ\Pi\|_F^2`$ sums transmission over any orthonormal basis of this **input** subspace. The following two choices specify how the incident channels are weighted.
 
-- In [the rotation example](../04_CERTIFICATES/vp_optical_jet_backreaction.py#L5-L21) the two rank-one readings are $\sin^2(0.7)$ and $\sin^2(0.2)$. [`D0-GRAV-005`](../03_FORMALIZATION/D0/Gravity/OpticalJetBackreaction.lean#L29-L39) uses the ordering of nonnegative sines. Interchanging the angles reverses the inequality.
+- In [the rotation example](../04_CERTIFICATES/vp_optical_jet_backreaction.py#L4-L21) the two rank-one readings are $\sin^2(0.7)$ and $\sin^2(0.2)$. [`D0-GRAV-005`](../03_FORMALIZATION/D0/Gravity/OpticalJetBackreaction.lean#L29-L39) uses the ordering of nonnegative sines. Interchanging the angles reverses the inequality.
 - [`D0-HORIZON-JET-001`](../03_FORMALIZATION/D0/Gravity/HorizonJetAndBaryonPole.lean#L40-L53) gives orthogonal masks for coordinates three and four. For the [QR example](../04_CERTIFICATES/vp_horizon_jet_axis_observable.py#L30-L68), the last two orthonormal columns are, up to signs, $(3,-4,-1,2)/\sqrt{30}$ and $(0,1,-2,1)/\sqrt6$. Squaring their first two components and summing gives $5/6$ and $1/6$. The capacity mask does not enter either sum.
 
 To measure output along an axis insert its projector **after** $PUQ$. The [unit swap](../04_CERTIFICATES/vp_horizon_emission_conjugate_feedback.py#L10-L19) gives certain return for one input. `D0-CVFT-F2` remains open. A physical jet still needs an axis, occupations, transport, energy and time calibration.
@@ -1807,7 +1807,7 @@ The largest normalized value is $\lfloor D/2\rfloor/D$. For $D=33$ it is $16/33$
 
 In units $G=c=1$, [Jampolski and Rezzolla](https://arxiv.org/abs/2509.15302v2) model the collapse of a uniform dust sphere with a growing de Sitter core. Their [equation (10)](https://arxiv.org/pdf/2509.15302v2#page=4) constrains the **initial** compactness $C=M/\bar R_2$. They tune the [final radii in (8)–(9)](https://arxiv.org/pdf/2509.15302v2#page=2) to $2M$ and $2M+\epsilon$. Here `ASSUMP-GRAVASTAR-GR-EXTERNAL` labels the external model locally. There is no row with this name in the [assumption ledger](../02_REGISTRY/assumptions.csv).
 
-At a Schwarzschild horizon $M/(2M)=1/2$ is constant for positive mass. [`D0-COMPACTNESS-DEF-FORCING-001`](../03_FORMALIZATION/D0/Gravity/CompactnessLimit.lean#L61-L68) checks this ratio, $1/(8/3)=3/8$ and the strict inequality $3/8<1/2$ over the rationals. The [radius test](../04_CERTIFICATES/vp_compactness_def_forcing.py#L15-L24) checks that $M/\bar R_2$ and its reciprocal distinguish the same four initial radii for fixed $M$.
+At a Schwarzschild horizon $M/(2M)=1/2$ is constant for positive mass. [`D0-COMPACTNESS-DEF-FORCING-001`](../03_FORMALIZATION/D0/Gravity/CompactnessLimit.lean#L61-L68) checks this ratio, $1/(8/3)=3/8$ and the strict inequality $3/8<1/2$ over the rationals. The [radius test](../04_CERTIFICATES/vp_compactness_def_forcing.py#L12-L24) checks that $M/\bar R_2$ and its reciprocal distinguish the same four initial radii for fixed $M$.
 
 For a separate static example with $M,R,L>0$, compare $f_{\rm in}=1-(R/L)^2$ and $f_{\rm out}=1-2M/R$. The adopted sign $0<f_{\rm out}<f_{\rm in}$ is equivalent to $2M<R$ and $R^3<2ML^2$. At $M=1$, $R=8/3$, $L=4$ the values are $1/4<5/9$. At $L=3$ the inner value drops to $17/81<1/4$. At $R=3$, $L=4$ we have $1/3<7/16$. These tests in [`vp_gravastar_os_arrest.py`](../04_CERTIFICATES/vp_gravastar_os_arrest.py) (`D0-GRAVASTAR-FORMATION-BRIDGE-001`) leave the collapse history unspecified.
 
@@ -1883,7 +1883,7 @@ For one copy [divide the absolute price change](../02_REGISTRY/gr_assembly/revie
 * **Recovery.** Lift a computable regular solution as in [§07.0](#the-two-directions-of-the-limit) and round the readings with the literal code and $\gamma=1$. The signed densities on the constructed record are $O(h)$ or smaller. For sufficiently fine grids the pairing therefore works on every copy.
 * **Necessity.** Test **both** signs for all 26 node and 48 link coordinates at every free position on every copy. In the dual norm the current part is bounded by $74 N_D h^4$ times the tolerance after averaging over copies. The [composition review](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md#L75-L104) controls earlier issues and lifts the independent variations with bounded norm, using $`\delta K=h\,\delta\omega`$ on links. The vanishing response then gives every interior equation before eliminating the 32 internal rows.
 
-[Replay](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L4087-L4135) both signs at $n=64,256$ with $N_D=(n/16)^4$. The respective bounds are $9/64$ and $9/128$. The two-field wave passes at the tested centre. Removing its matter while keeping the metric fails rows 1 and 5. The affine example fails row 66. Its excess relative to the tolerance is $1/3$ and $5/3$ respectively. With $T=n^{12}$ the bound would be $9/8$, missing that example.
+[Replay](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L4087-L4186) both signs at $n=64,256$ with $N_D=(n/16)^4$. The respective bounds are $9/64$ and $9/128$. The two-field wave passes at the tested centre. Removing its matter while keeping the metric fails rows 1 and 5. The affine example fails row 66. Its excess relative to the tolerance is $1/3$ and $5/3$ respectively. With $T=n^{12}$ the bound would be $9/8$, missing that example.
 
 **Why the first return matters.** The bit test describes the first issue. On later issues the holder must recover an old letter. In the [exchange test](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения), $AB\mapsto BA$ can hide that letter when $BB$ stays $BB$. The first holder sees $B$ in both cases. [Lean](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L3393-L3455) allows extra visible data on a complete permutation. The diagonal condition requires that equal output letters reproduce the old first letter. Each visible output has such a diagonal completion, so correct decoding without the second letter requires the first to be unchanged.
 
@@ -2125,7 +2125,7 @@ $$
  \end{aligned}
 $$
 
-A constant shift of either field cancels exactly. A common absolute error bound $\epsilon$ on the three means can still contribute up to $525\epsilon/(2\tau^2)$ to each recovered wave component. The geometry of the interval also matters. The earlier mean-minus-centre test subtracts a field value. If the midpoint error is of order $\tau^2$ it can survive that division. On the [straight history](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#почему-важна-середина), using the coordinate midpoint instead of the geodesic one gives [the spurious second component](../90_ARCHIVE/d0_closure_2026_12_22/d0_research_checks.py#L239-L284) $2\sqrt2/3$ in place of zero.
+A constant shift of either field cancels exactly. A common absolute error bound $\epsilon$ on the three means can still contribute up to $525\epsilon/(2\tau^2)$ to each recovered wave component. The geometry of the interval also matters. The earlier mean-minus-centre test subtracts a field value. If the midpoint error is of order $\tau^2$ it can survive that division. On the [straight history](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#почему-важна-середина), using the coordinate midpoint instead of the geodesic one gives [the spurious second component](../90_ARCHIVE/d0_closure_2026_12_22/d0_research_checks.py#L238-L284) $2\sqrt2/3$ in place of zero.
 
 ### One absolute comparison
 
@@ -2486,7 +2486,7 @@ On a smooth connected region, once the 32 internal and 24 common connection equa
 | Check the result | With the issued record use [the two legs before a return](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return). With a volume sample and fields use [order and duration](#0754-what-one-causal-interval-can-measure) or [clock moments](#two-clock-readings-per-event). With fields on calibrated [geodesics](#0756-five-geodesics-for-energy-seven-for-curvature) and chord times the volume is unnecessary. |
 | Try to refute it | [Change the relative payment](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0425-distinguishing-a-matter-weight-from-a-volume-term), [bend a scalar trajectory](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#controls-with-identical-stress-or-zero-trace) and [test a null source](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0910-a-scalar-wave-and-a-change-in-the-metric-source). |
 
-[Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0530-four-ways-to-reject-a-gravity-interpretation) gives the controls. In the [accepted family](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) the receiver must give the old answer on the first return. The full price tests both signs of all 74 variations. To [repeat the comparison](../05_EXPERIMENTS/CausalIntervals/README.md#повторить) run `python3 -B -W error 05_EXPERIMENTS/CausalIntervals/check_price.py` from the repository root. For $n=256$ the [fixed-address test](../05_EXPERIMENTS/CausalIntervals/check_price.py#L217-L237) uses a tolerance $9/128$. Both temporal readings in the sign convention of $W$ are approximately $-0.937501$. The two readings of the first scale are about $-1.875000$ because its limiting density here is $3b_0$. Both rows fail on both sides. A different apparatus would need its own derivation.
+[Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0530-four-ways-to-reject-a-gravity-interpretation) gives the controls. In the [accepted family](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) the receiver must give the old answer on the first return. The full price tests both signs of all 74 variations. To [repeat the comparison](../05_EXPERIMENTS/CausalIntervals/README.md#повторить) run `python3 -B -W error 05_EXPERIMENTS/CausalIntervals/check_price.py` from the repository root. For $n=256$ the [fixed-address test](../05_EXPERIMENTS/CausalIntervals/check_price.py#L201-L237) uses a tolerance $9/128$. Both temporal readings in the sign convention of $W$ are approximately $-0.937501$. The two readings of the first scale are about $-1.875000$ because its limiting density here is $3b_0$. Both rows fail on both sides. A different apparatus would need its own derivation.
 
 **What if the first return is inaccessible?** [Compare the two commands at the end](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#can-the-first-return-be-left-unread). On separate trials a reader can identify the preparation or check the command difference on each signed input, even for wrong fields. Let $r$ be the total weight of inputs with different commands. On one apparatus without an extra tag, retaining the exact origin answer forces [an error](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-still-be-asked-after-an-exact-answer) of at least $`p^2r`$ in one of the two target rates $0,r$, where $p=1/\varphi$. Requiring both rates exactly with that answer retained would force $r=0$. The joint requirement is an extra physical premise.
 

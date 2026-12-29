@@ -645,7 +645,7 @@ M_1=E,\qquad M_2=F=E(F/E).
 ```
 
 The two rows have identical dimensions. Varying $E$ and $F$ independently
-gives two directions of change. Varying both together shows only one. The [calibration check](../04_CERTIFICATES/vp_calibration_dag_and_lambda_section_rigidity_20260522.py#L81-L96) illustrates this with a second scale affecting only the beta row.
+gives two directions of change. Varying both together shows only one. The [calibration check](../04_CERTIFICATES/vp_calibration_dag_and_lambda_section_rigidity_20260522.py#L81-L100) illustrates this with a second scale affecting only the beta row.
 
 To establish a one-scale prediction, justify every dimensionless ratio
 entering the output, including $F/E$ if present. A fixed ratio can
@@ -744,7 +744,7 @@ With the [SI defining constants](https://www.bipm.org/en/measurement-units/si-de
 \Lambda_{act}={h\over\tau_0}=38m_ec^2.
 ```
 
-Run `python3 -B 04_CERTIFICATES/vp_calibration_dag_and_lambda_section_rigidity_20260522.py` from the repository root. The [calculation](../04_CERTIFICATES/vp_calibration_dag_and_lambda_section_rigidity_20260522.py#L63-L96) gives the following values rounded to 15 significant digits.
+Run `python3 -B 04_CERTIFICATES/vp_calibration_dag_and_lambda_section_rigidity_20260522.py` from the repository root. The [calculation](../04_CERTIFICATES/vp_calibration_dag_and_lambda_section_rigidity_20260522.py#L63-L100) gives the following values rounded to 15 significant digits.
 
 ```text
 τ0 ≈ 2.12981573245961e-22 s,
@@ -1178,7 +1178,7 @@ In chronological order, [`X X X X Y Y Y Y` and `X Y X X X Y Y Y`](../03_FORMALIZ
 
 Store 16 stage labels, including a final idle slot, and advance by $W=\sum_c |c+1\rangle\langle c|\otimes U_c$ cyclically. A program bit selects the word. Program, stage, port, spin and record require $2\cdot16\cdot2\cdot4\cdot2=512$ real coordinates in this implementation. The result is read after 15 transitions, before wrap.
 
-Every product of common port maps `diag(A,A)` and mixers `[[aI,−pI],[pI,aI]]` commutes with `[[0,−I],[I,0]]`. Since $Z$ fails this test, neither $Z$ nor its square root $X$ can be synthesized from [these operations](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L91-L148). Replacing local $i$ by global $i$ throughout gives weight $4p^3$ on the second port for [both stored programs](../04_CERTIFICATES/order_memory_control_verify.py#L115-L165). The [clock](../03_FORMALIZATION/D0/Representation/FiniteProtocolClock.lean#L22-L82) assumes the preparation and commands.
+Every product of common port maps `diag(A,A)` and mixers `[[aI,−pI],[pI,aI]]` commutes with `[[0,−I],[I,0]]`. Since $Z$ fails this test, neither $Z$ nor its square root $X$ can be synthesized from [these operations](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L91-L148). Replacing local $i$ by global $i$ throughout gives weight $4p^3$ on the second port for [both stored programs](../04_CERTIFICATES/order_memory_control_verify.py#L110-L165). The [clock](../03_FORMALIZATION/D0/Representation/FiniteProtocolClock.lean#L22-L82) assumes the preparation and commands.
 
 **Which observation must survive?** For port weights alone, [`X Y X` and `Y X X`](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L1039-L1064) give $Y$ and $ZY$. The common $Y$ commutes with the mixer and preserves both norms. Appending [`Y Y Y`](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L1093-L1118) gives the full operators $I,Z$. [Six letters are minimal](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L1319-L1375) for that pair with equal counts using only $X,Y$. These shorter programs change the history and clock. For a reversible reset with a fixed initial archive, suppose the final state outside the archive is the same for both programs. Then [the archive must distinguish them](../03_FORMALIZATION/D0/Representation/PreparationMemoryBound.lean#L9-L24) ([§03.26.2](#03262-ports-and-interaction-from-the-source-operators)).
 
@@ -1798,7 +1798,7 @@ For four labels $p^4+p^5=p^3$ and $4p^3+p^6=1$. Repetition gives $p^3/(1-p^6)=1/
 python3 -B 04_CERTIFICATES/vp_golden_readout_symmetrization.py --repeat 1/3 0 1/3 0 1/3 0
 ```
 
-**Independent lower check.** For each uniform law [the checker](../04_CERTIFICATES/vp_golden_readout_symmetrization.py#L589-L660) tries every feasible row, remembering only the cheapest bill for identical remaining tasks up to relabeling. In at most 5, 10 and 8 levels respectively each alternative either pays the proposed minimum $W$ already or returns to the initial task at cost level $j>0$ having paid at least $(1-p^j)W$. If the infimum were $V<W$, all these alternatives would cost at least $V+(1-p)(W-V)>V$, a contradiction. This check uses no priority comparisons.
+**Independent lower check.** For each uniform law [the checker](../04_CERTIFICATES/vp_golden_readout_symmetrization.py#L589-L664) tries every feasible row, remembering only the cheapest bill for identical remaining tasks up to relabeling. In at most 5, 10 and 8 levels respectively each alternative either pays the proposed minimum $W$ already or returns to the initial task at cost level $j>0$ having paid at least $(1-p^j)W$. If the infimum were $V<W$, all these alternatives would cost at least $V+(1-p)(W-V)>V$, a contradiction. This check uses no priority comparisons.
 
 ### Minimum work with several words per answer
 
@@ -1924,7 +1924,7 @@ keep the inputs visible.
    $p^{\sum C_i-(I_N-I_0)}$ is one if every information increment equals
    the corresponding step cost. The [history score](#0330a-work-and-information-along-a-history) instead subtracts
    $\sum_{i=0}^N I_i$. Endpoint gain and that sum can differ. A one-step
-   history with $I_0=1$ and $I_1=2$ gives 1 and 3. In the [actual two-step word AA](../04_CERTIFICATES/vp_track3_endogenous_action_unification.py#L198-L218), $C=(1,1)$ and $I=(0,1,2)$ give endpoint gain 2, total information 3 and $S=-1$. The tested exponential factor is 1, whereas $p^S=1/p$.
+   history with $I_0=1$ and $I_1=2$ gives 1 and 3. In the [actual two-step word AA](../04_CERTIFICATES/vp_track3_endogenous_action_unification.py#L187-L243), $C=(1,1)$ and $I=(0,1,2)$ give endpoint gain 2, total information 3 and $S=-1$. The tested exponential factor is 1, whereas $p^S=1/p$.
 2. Split the first port as in [§03.26](#0326-golden-tick-gate), multiply the second component by $\sigma=\pm1$ and recombine with $U_\varphi^{-1}$. The first amplitude $p+\sigma p^2$ gives the two pairs of
    weights $(1,0)$ and $(p^6,4p^3)$. Retaining an orthogonal mark for each arm and tracing it out gives
    [$`(p^2+p^4,2p^3)`$ for either sign](../04_CERTIFICATES/vp_track3_endogenous_action_unification.py#L250-L287). The two diagonal input weights $p,p^2$ are independent of $\sigma$.
