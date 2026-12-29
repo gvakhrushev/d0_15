@@ -79,6 +79,10 @@ TRACK_BATCHES = {
         22: ("vp_track22_inhomogeneous_gr_spectral_action.py",
              ("D0.GRClosure.InhomogeneousLorentzianBianchi", "D0.GRClosure.CurvedSpectralAction")),
     }),
+    "core-charged-series": ((22, "vp_track22_inhomogeneous_gr_spectral_action.py"), {
+        23: ("vp_track23_einstein_maxwell_spectral_a4.py",
+             ("D0.GRClosure.EinsteinMaxwellCoupling", "D0.GRClosure.CurvedSpectralActionA4")),
+    }),
 }
 
 
