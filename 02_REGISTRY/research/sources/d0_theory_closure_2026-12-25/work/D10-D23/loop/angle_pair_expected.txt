@@ -1,0 +1,5 @@
+j=18. All 4608 angular word changes agree per marker. All 148 full increments agree.
+Nonzero angular entries: 768 Nonzero full increments: 0
+j=48. All 4608 angular word changes agree per marker. All 148 full increments agree.
+Nonzero angular entries: 768 Nonzero full increments: 0
+Control: exact individual E02 and E22 probes differ at cubic order.
