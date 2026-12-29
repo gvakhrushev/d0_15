@@ -16,6 +16,38 @@ physical theory.
  · [Books](#books) · [Results](#find-a-result) · [Checks](#reproduce-a-result)
  · [Working in the repository](AGENTS.md)
 
+## Referee quickstart
+
+Start with the [Core Paper](00_CORE_PAPER/D0_CORE_PAPER.md). Its opening table
+separates algebraic identities, estimates with explicit inputs and analytical
+results for prescribed geometries. The [assumption index](02_REGISTRY/ASSUMPTIONS_STRATIFICATION.md)
+and [open targets](02_REGISTRY/OPEN_PROOF_TARGETS_AUDIT.md) give the scope of
+each claim. The [Lean inventory](02_REGISTRY/LEAN_DEPTH_CLASSIFICATION.md)
+counts source declarations. For proof strength, inspect the hypotheses.
+
+Run the finite examples and check the decisions for the one reviewed family
+from the repository root. Keep Python assertions enabled.
+
+```sh
+python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py
+python3 -B tools/gr_assembly.py finish --require-closed
+```
+
+For the [readout estimate](03_FORMALIZATION/D0/Condensed/SectionResidual.lean),
+build its dependencies with the [pinned Lean version](03_FORMALIZATION/lean-toolchain).
+
+```sh
+python3 -B tools/lean_task_build.py narrow D0.Condensed.SectionResidual
+```
+
+This proof bounds a full covector error when a row tail bounds it on every
+unit variation. The lift can grow. The FLRW scale factor and sphere spectrum
+are separate inputs. Their derivation from finite D0 observations remains
+open. The [examples and limitations](03_FORMALIZATION/D0/GRClosure/README.md)
+include counterexamples and full build instructions. Empirical comparisons
+in Books 04, 08 and 09 and [experiments](05_EXPERIMENTS/README.md) have
+separate evidence requirements.
+
 ## When the GR derivation is finished
 
 **Для одной семьи получены локальные уравнения Эйнштейна с двумя скалярными полями.**
@@ -222,7 +254,7 @@ views without changing any files.
 python3 -B tools/validate_repo.py
 ```
 
-After editing the books or the registry, use `python3 -B tools/validate_repo.py --refresh`
+After editing Lean sources, the books or the registry, use `python3 -B tools/validate_repo.py --refresh`
 to update the affected indexes, Lean views and work summary. Review the diff.
 [How to read a claim](02_REGISTRY/CLOSURE_CONTRACT.md) explains the source fields.
 A compiled reference check follows the Lean build.
@@ -278,7 +310,7 @@ live assignments. The block below is generated from the branch manifest.
 <!-- D0-WORK-STATUS:BEGIN -->
 ### Work Queue & Control Plane
 
-- **Tracked Queue/Control Tasks**: CONTROL: 2, EXPENSIVE: 3, WORKER: 18 (Total: 23)
+- **Tracked Queue/Control Tasks**: CONTROL: 2, EXPENSIVE: 3, WORKER: 16 (Total: 21)
 - **Runtime Execution**: see open GitHub pull requests; PR number = execution ID
 - **WIP Utilization**: CONTROL: 1/2, EXPENSIVE: 0/3, WORKER: 0/10
 - **Legacy Scaffolds Remaining**: 0
