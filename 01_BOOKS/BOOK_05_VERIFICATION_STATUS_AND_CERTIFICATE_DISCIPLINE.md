@@ -246,71 +246,86 @@ Start with the space and allowed operations. Establish the result, integrate it 
 
 | Available result | Missing step for a stronger claim |
 |---|---|
-| A Poisson response or a symmetric tensor with two transverse traceless components | Derive an evolution equation, constraints, source and physical limit. |
-| A gauge decomposition or anomaly cancellation | Derive the representations and action. Establish any continuum and renormalization map. |
-| A rank-two scalar on a chosen doublet | Select the doublet in the full space, derive the potential and show how masses arise with one scale. |
-| A seed 400, gap, pole or baryon subspace | Fix the operator and physical sector, prove stability, derive the units and identify the observable. |
-| A basis overlap or coefficient row | Justify the bases, phases and coefficient rule independently of the data. |
-| An agreement with observations | Check the assumptions that turn the internal result into a prediction. State how the model was chosen. |
+| A [Poisson response](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0732-the-missing-mode-in-the-poisson-equation) or a [symmetric tensor with two transverse traceless components](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0735-the-transverse-traceless-sector) | Derive an evolution equation, constraints, source and physical limit. |
+| A [gauge decomposition or anomaly cancellation](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#the-fixed-representation-and-the-charge-equations) | Derive the representations and action. Establish any continuum and renormalization map. |
+| A [rank-two projector](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#04151-higgs-scalar-projector-closure) on a chosen doublet | Select the doublet in the full space, derive the potential and show how masses arise with one scale. |
+| A [seed 400](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0415-mesons-and-the-chiral-transfer), gap, pole or [baryon subspace](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0414-baryon-4056-carriers-and-anonymous-poles) | Fix the operator and physical sector, prove stability, derive the units and identify the observable. |
+| A [basis overlap](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0410-ckm-basis-selection-and-mixing) or [coefficient row](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#the-operator-origin-coefficient-row) | Justify the bases, phases and coefficient rule independently of the data. |
+| An [agreement with observations](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0907-a-residual-requires-a-sensitivity-test) | Check the assumptions that turn the internal result into a prediction. State how the model was chosen. |
 
 ### 05.8a Classification principle (derived-not-fitted)
 
-A claim of necessity has to cover all alternatives it quantifies over. Classify them, prove uniqueness up to the required equivalence, or show that they agree on the observable. Optimization can give a theorem if its objective, constraints and attainment are justified. Choosing the objective to recover a desired answer leaves the physical question open.
+A claim of necessity has to cover all alternatives it quantifies over. To establish uniqueness up to the required equivalence, show that the admissible choices all belong to one class. If only an observable matters, equality of that observable across the class of alternatives can suffice. Optimization needs a specified objective and constraints, a proof of attainment and, for uniqueness, control of ties. Choosing the objective to recover a desired answer leaves the physical question open.
 
-- In **Book 01**, $p+p^2=1$ fixes the positive root $\varphi^{-1}$. The branching assumptions leading to that equation need a separate argument. The rank and nullity of $K(9,11,13)$ apply once the three sizes are given.
-- In **Book 03**, a specified traversal has ten forward contributions and nine turns in each orientation. Its count is $2(10+9)=38$. A universal claim needs a reason why the process must execute this traversal.
+- In [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#016-minimal-positive-response-closure-and-the-equation-pp21), $p+p^2=1$ fixes the positive root $\varphi^{-1}$. The argument counts two disjoint terminal events, direct and first return. It multiplies the same weight twice for the return and normalizes their sum to one. Rank three and nullity thirty for $K(9,11,13)$ likewise apply once the graph is given.
+- In [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0320-what-the-adjacent-counts-test), a specified traversal has ten outbound visits and nine return visits in each orientation. Charging both endpoints gives $2(10+9)=38$. Identifying the final visit with the first in each list gives 36. A universal claim needs a reason for the traversal and the counting convention.
 
 ### 05.8.R Reviewing a necessity claim
 
-An admissible counterexample can disprove uniqueness. A gap in the argument can leave it unproved even without a counterexample. Check the class itself. A first return in a fixed grammar is a result about that grammar. When a search informed the grammar, report the search and account for selection before interpreting the agreement. See Book 00 §00.9.
+An admissible counterexample can disprove uniqueness. A gap in the argument can leave it unproved even without a counterexample. Check the class itself. A first return in a fixed grammar is a result about that grammar. When a search informed the grammar, report the search and account for selection before interpreting the agreement. See [Book 00 §00.9](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#009-anti-numerology-firewall).
 
 ### 05.8.S Testing a literature link
 
-Check the theorem's hypotheses on both objects and exhibit the map needed for its intended use. The Fibonacci fusion matrix and the golden-mean transition matrix agree after a permutation. The common Perron root gives the same logarithmic growth rate. The toral coding still needs a geometric partition and treatment of its boundary (`D0-ADLER-WEISS-PARTITION-OWNER-001`). A numerical resemblance such as a critical exponent close to $3/8$ at one dimension warrants a separate test of variation with dimension.
+Check the theorem's hypotheses on both objects and exhibit the map needed for its intended use. Exchanging the two indices in the [fusion matrix](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0161b-quadratic-response-and-fibonacci-fusion) $\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$ gives the golden-mean transition matrix $\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$. Their path counts have the same logarithmic growth rate. The [numerical comparison](../04_CERTIFICATES/vp_fibonacci_if_bratteli.py#L161-L164) tests equality of rates. To use the [geometric partition theorem](../03_FORMALIZATION/D0/Bridge/AdlerWeissBridge.lean#L18-L30) specify the rectangles and boundary identifications (`D0-ADLER-WEISS-PARTITION-OWNER-001`). See [§05.6.1](#0561-which-questions-remain-open). Likewise, if a proposed critical exponent is near $3/8$ at one choice of dimension, test how it varies with dimension before inferring a law.
 
 ### 05.8.T Correcting a contribution
 
-Keep the sound implication and record the first failed step. The spectrum of $M$, the spectrum of $I-M$ and a proposed tick $\varphi^{-1}$ have different meanings (Book 02). For a hyperbolic toral automorphism with invariant Haar measure the entropy formula uses the sum of positive logarithms of eigenvalue moduli, which here is $\log\varphi$ (Book 09). The mean of all logarithms of moduli is zero since $|\det T|=1$.
+Keep the sound implication and record the first failed step. The [row-normalized zone matrix](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02184-the-zone-matrix-m-and-its-active-spectrum) $M$ has eigenvalues $1,-1/2\pm\sqrt{10}/40$. For $I-M$ these become $0,3/2\mp\sqrt{10}/40$. Neither list contains the proposed tick $\varphi^{-1}$. For the toral return $T$, [Haar entropy](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0903-an-entropy-per-step) sums the positive logarithms of eigenvalue moduli and gives $\log\varphi$ per iterate. The mean over **both** logarithms is zero since $|\det T|=1$.
 
 ### 05.8.U Reusing an earlier result
 
-Find the ID or alias in the registry. Follow the proof and any correction before repeating the calculation. In `D0-GEN-MASS-001` an index is available, but $m=m_0W$ still needs $W$. Restoring the formula alone would reintroduce the input.
+Find the [ID](../02_REGISTRY/claims.csv) or [alias](../02_REGISTRY/aliases.csv). Follow the proof and any correction before repeating the calculation. In `D0-GEN-MASS-001` [the formal result](../03_FORMALIZATION/D0/Spectrum/BranchDefectProjectiveControls.lean#L5-L14) counts three defect generations and gives a return after three applications. The [rest mass proposal](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#what-would-count-as-a-mass-derivation) $m=m_0W$ still needs an assignment of windings $W$ to particles, a clock and a mass scale $m_0$.
 
 ### 05.8.V Within-zone labels
 
-Within-zone labels form a torsor for $S_9\times S_{11}\times S_{13}$. Treat a choice as gauge only if the operations and observables respect it (`D0-WITHINZONE-GAUGE-ORGANIZING-LEMMA-001`). In [Book 01 §01.8](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#018-from-eight-oriented-terminal-role-states-ω8-to-v9-and-construction-of-the-finite-incidence-graph) the block projectors are invariant. An injective phase label cannot be invariant under a flip that moves a point (`D0-M2-PHASE-LABELING-V9-SHELL-001`, `D0-M2-NO-CANONICAL-CYCLIC-LABELING-V9-001`). For an [exact response test](../04_CERTIFICATES/m2_phase_labeling_check.py), take the diagonal involution $U$ with four signs of each kind and sign $b=\pm1$ at the added point. Write $e=\mathbf 1/3$, $Q=I-ee^\top$ and $v=QUe$. Then $\|v\|^2=80/81$ but $QUQv=-(b/9)v$. The sum of the resulting scalar series is $8/9$ for $b=1$ and $10/9$ for $b=-1$. This calculation uses only the reached line. Other modes have modulus one.
+A full labelling assigns distinct names within each zone. Any two such labellings differ by exactly one element of $S_9\times S_{11}\times S_{13}$, so the set of labellings is a torsor. Treat relabelling as gauge only when it preserves the required operations and observables (`D0-WITHINZONE-GAUGE-ORGANIZING-LEMMA-001`). The zone projectors of [Book 01 §01.8](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#018-from-eight-oriented-terminal-role-states-ω8-to-v9-and-construction-of-the-finite-incidence-graph) are invariant. By [injectivity](../03_FORMALIZATION/D0/Representation/OrientationZoneDescentNoGo.lean#L229-L235), a phase label fixed by a flip would force the flip to fix every point. This test needs a nontrivial allowed flip (`D0-M2-PHASE-LABELING-V9-SHELL-001`, `D0-M2-NO-CANONICAL-CYCLIC-LABELING-V9-001`).
+
+For the [response test](../04_CERTIFICATES/m2_phase_labeling_check.py#L85-L115) take the diagonal involution $U$ with four signs of each kind and sign $b=\pm1$ at the added point. Write $e=(1,\ldots,1)^\top/3\in\mathbb R^9$, $Q=I-ee^\top$ and $v=QUe$. Since $e^\top Ue=b/9$, we have $v=Ue-(b/9)e$, $\|v\|^2=80/81$ and $QUQv=-(b/9)v$. Thus
+
+$$
+\sum_{k\ge0}v^\top(QUQ)^k v=\frac{80/81}{1+b/9}=\begin{cases}8/9& b=1,\\10/9& b=-1.\end{cases}
+$$
+
+Only the reached line is needed. A difference of two standard basis vectors with the same sign is an eigenvector of $QUQ$ with eigenvalue $1$ or $-1$. The full operator series therefore fails to converge.
 
 ### 05.8.W Extremality and its domain
 
-[The formal statement](../03_FORMALIZATION/D0/Foundation/M1CoreSaturation.lean) in `D0-P-M1-SATURATION-001` combines four results.
+[The formal statement](../03_FORMALIZATION/D0/Foundation/M1CoreSaturation.lean#L127-L143) in `D0-P-M1-SATURATION-001` combines four results.
 
-1. The frame $(24,22,20)$ reaches the lower bounds 3 for equal pairs and 1 for stabilizer order. Uniqueness holds on the three listed frames. Every triple with distinct entries reaches those bounds.
-2. For natural $a$, $\varphi^{a-3}<1$ exactly when $a\le2$. The associated geometric weights are summable in exactly that range (`D0-P-SUBCRIT-001`). Interpreting them as singular values needs an operator.
-3. The stated multiplicities give $3^2+1+1+1=12$ in the commutant count.
-4. Over $\mathbb Z/44$, the commutant of the given $T$ consists of $aI+bT$ (`D0-P-ABELIAN-001`). This leaves the sign in the symmetry-breaking potential undetermined.
+1. For a degree triple $d$, count ordered pairs with $d_i=d_j$, including the diagonal. Count separately the permutations preserving the triple. Among [the three frames](../03_FORMALIZATION/D0/Foundation/M1CoreSaturation.lean#L58-L71) $(22,22,22),(24,24,20),(24,22,20)$ only the last reaches both lower bounds $(3,1)$. Every triple with distinct entries reaches them.
+2. For natural $a$, $\varphi^{a-3}<1$ exactly when $a\le2$. A [separate summability theorem](../03_FORMALIZATION/D0/Spectral/SubcriticalTraceClass.lean#L53-L70) gives exactly the same range for convergence of $\sum_{n\ge0}(\varphi^{a-3})^n$ (`D0-P-SUBCRIT-001`). Interpreting the weights as singular values needs an operator.
+3. The [specified multiplicities](../03_FORMALIZATION/D0/Representation/FinitePathRepresentation.lean#L24-L38) give $3^2+1+1+1=12$ in the commutant count. Also requiring commutation with adjacency [reduces this to six](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02184-the-zone-matrix-m-and-its-active-spectrum).
+4. Over $\mathbb Z/44$ the [commutant](../03_FORMALIZATION/D0/Foundation/M1CoreSaturation.lean#L102-L124) of $T=\left(\begin{smallmatrix}0&1\\1&-1\end{smallmatrix}\right)$ consists of $aI+bT$ (`D0-P-ABELIAN-001`). This leaves the sign in the symmetry-breaking potential undetermined.
 
-These instances give no rule selecting an arbitrary physical objective. `D0-P-INVARIANT-MINIMAL-001` addresses a different minimum, the common classification by the three vertex orbits. Distinguish observables fixed individually from an algebra preserved as a set.
+These instances give no rule selecting an arbitrary physical objective. In `D0-P-INVARIANT-MINIMAL-001` a classifier invariant under the adjacent swaps and separating unequal degrees has [exactly three fibres](../03_FORMALIZATION/D0/Foundation/InvariantMinimal.lean#L160-L182). Without separation even the constant classifier is invariant. Distinguish [observables fixed individually from an algebra preserved as a set](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0181-homology-reads-the-quotient-scene-not-a-preferred-label).
 
 ## 05.9 What a negative control tests
 
-State which answers should change when a weight, support or operator changes. For example, a face weight $\theta$ kills every exact density $d_1 B$ [exactly when](../03_FORMALIZATION/D0/Topology/FiniteCochainNoAxion.lean) $d_1^\top\theta=0$. Changing one weight can break this while $d_1d_0=0$ stays true. The [tetrahedron test](../04_CERTIFICATES/vp_no_axion_finite_cochain.py) gives $b_1=0,0,1,3$ with four, three, two and no faces. Neither test excludes a physical axion (`D0-NOAXION-001`).
+State which answers should change when a weight, support or operator changes. A face weight $\theta$ annihilates every exact density $d_1B$ [exactly when](../03_FORMALIZATION/D0/Topology/FiniteCochainNoAxion.lean#L25-L43) $d_1^\top\theta=0$. On the oriented tetrahedron [the test](../04_CERTIFICATES/vp_no_axion_finite_cochain.py#L14-L27) starts from $(-1,1,-1,1)$. Raising the first entry to zero gives a pairing of one on edge $01$, while $d_1d_0=0$ stays true. Keeping all six edges and retaining four, three, two or no faces gives $b_1=0,0,1,3$ respectively. Neither test excludes a physical axion (`D0-NOAXION-001`).
 
 ## 05.10 Certificate tiers
 
 | Tier | Role | Public meaning |
 |---|---|---|
-| Tier 1 | canonical core certificate | safe finite theorem witness |
-| Tier 2 | bridge/external comparison protocol certificate | external data or convention required |
-| Tier 3 | workbench/helper certificate | development aid, not release evidence |
-| Tier 4 | retired/generator/mutating script | scaffold, not public evidence |
+| Tier 1 | Core calculation | The finite statement at the checked inputs and precision |
+| Tier 2 | Bridge or comparison protocol | The outcome under stated conventions or external data |
+| Tier 3 | Helper | A development aid requiring a separate argument for any claim |
+| Tier 4 | Retired script, generator or tool changing files | A source of history or inputs. Verify the result independently. |
 
-Release evidence must be reproducible from the active import spine or a named executable check. Read the result of the check, including the domain and failure conditions.
+These tiers describe how a check is used. The registry assigns statuses to claims. To see which claims cite a script, run the following from the repository root.
+
+```sh
+python3 -B tools/run_registered_certs.py --list | grep 'vp_phason_flip_entropy_sde.py,'
+python3 -B 04_CERTIFICATES/vp_phason_flip_entropy_sde.py
+```
+
+The [inventory](../tools/run_registered_certs.py#L20-L46) reads direct references in `python_cert`. A blank ID means there is no direct reference. A single script can serve several claims. Here the [finite calculation](../04_CERTIFICATES/vp_phason_flip_entropy_sde.py#L8-L28) checks the polynomial $160x^2-480x+359$ for `D0-QUASI008-PHASON-FLIP-ENTROPY-SDE-001`. It exits successfully and also prints `OPEN D0-SDE-K0-001`. Read each claim separately. For the execution categories see [§05.16](#0516-reproducibility-requirements).
 
 ## 05.10a Gap-label certificate discipline
 
 Freeze the space, operator, approximants, gap and labelling map before comparison. A finite gap requires a stability argument to pass to a limit. An allowed label need not be attained. A label alone gives neither a mass nor a mixing angle.
 
-The three claims `D0-MESON-K0-001`, `D0-CKM-K0-001` and `D0-SDE-K0-001` remain `PROOF-TARGET`. A finite profile, a rational shell rotation and a polynomial with two specified levels can be checked separately. To use them here, construct the relevant spectral projection and compute its class with the specified pairing. A Boolean flag cannot do this.
+The [50-site spectrum](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0443-meson-k0-gap-labeled-fluctuation-spectrum), [rational rotation](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0445-ckm-k-class-and-oriented-cp-area) and [two-level polynomial](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#08123-what-a-gap-label-would-require) are finite checks. The corresponding `D0-MESON-K0-001`, `D0-CKM-K0-001` and `D0-SDE-K0-001` remain `PROOF-TARGET`. To use them here, construct the spectral projection for the declared family and compute its class with the specified pairing. A Boolean flag cannot do this.
 
 ## 05.11 External-data and scheme discipline
 
@@ -326,7 +341,9 @@ Ask which proof can use the change. A derivation can remove an assumption. A cou
 
 ## 05.12a Destructive NO-GO stress tests
 
-Modify one assumption and identify the invariant that fails. For a useful example, read [NuclearShellContactSRC.lean](../03_FORMALIZATION/D0/Matter/NuclearShellContactSRC.lean) (`D0-SRC-NOGO-001`). The specified shell has contact counts $0,0,6$ for Ca-40, Ca-48 and Fe-54. The larger mass increment 8 produces the smaller contact increment. The larger neutron excess 8 belongs to the lower of the last two counts. These comparisons rule out the proposed monotone orderings. An arbitrary function of distinct masses can interpolate all three values. The calculation includes no density observable.
+Modify one assumption and identify the invariant that fails. In the [shell model](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#04v-nuclear-shell-contact-src-operator) the contact counts are $0,0,6$ for Ca-40, Ca-48 and Fe-54 (`D0-SRC-NOGO-001`). Compare [two order tests](../03_FORMALIZATION/D0/Matter/NuclearShellContactSRC.lean#L79-L103). The larger mass increment 8 produces the smaller contact increment. The larger neutron excess 8 belongs to the lower of the last two counts. These comparisons exclude a contact **increment** nondecreasing with mass increment and a contact **count** nondecreasing with neutron excess. A contact count nondecreasing with total mass fits all three points. There is no density observable in this test.
+
+For [the tower questions](#0561-which-questions-remain-open), let a relabelling exchange the chosen copy with another. A unique invariant selection would have to fix the chosen copy under that exchange (`D0-REPEATED-ZONE-M1-NOGO-001`). Marking the first copy removes this symmetry. For $p=\varphi^{-1}$ every $p^n$ belongs to the rational span of $1,p$, yet $0<p<1$ makes the sequence strictly decreasing (`D0-DEGREE2-VALUE-EXHAUSTION-NOGO-001`). Neither test rules out all possible new roles.
 
 ## 05.13 Current inherited priority gates
 
