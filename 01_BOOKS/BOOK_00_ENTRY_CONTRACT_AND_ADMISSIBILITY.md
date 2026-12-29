@@ -62,7 +62,7 @@ Five cases illustrate the limits. G gives the Wedderburn decomposition with a gr
 
 ## 00.0 Publication entry status
 
-Use the statement that matches the question.
+Use the statement that matches the question. [Independent verification](#0019-independent-verification) gives an example. The [Core Paper draft](../00_CORE_PAPER/D0_CORE_PAPER.md) has separate guides to [assumptions by role](../02_REGISTRY/ASSUMPTIONS_STRATIFICATION.md) and [open questions](../02_REGISTRY/OPEN_PROOF_TARGETS_AUDIT.md).
 
 1. For a record that must support future tests, [VerificationCore](../03_FORMALIZATION/D0/Foundation/VerificationCore.lean) identifies empirical classes by equality of all available future answers.
 2. To reuse a result from another theory, [TheoryTransfer](../03_FORMALIZATION/D0/Foundation/TheoryTransfer.lean)
@@ -393,7 +393,7 @@ For the direct route to gravity, read 00 → 01 → 02 → 03 → 06 → 07. Use
 08 cosmology and survey transfer, 09 gravitational waves and interferometry
 ```
 
-Books 04, 08 and 09 develop additional applications. A comparison there cannot justify an input used earlier.
+Books 04, 08 and 09 apply the earlier models to matter, survey comparisons and interferometry. A measurement used for calibration must be marked as an input when the same data are later used to evaluate a prediction.
 
 ### 00.6A The scope of the coding argument
 
@@ -620,18 +620,18 @@ They label spectra of frozen operators.
 
 ## 00.10 Benchmark closure table
 
-The entries below reproduce model outputs and proposed comparisons. The input column describes the proposed protocol. It does not certify independence, current observational agreement or full pipeline replay.
+The [benchmark table in Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0531-benchmark-inputs-and-comparisons)
+lists the model outputs and the proposed external comparisons.
+Read the last column first. For each quantity, record the measurements
+that fixed its units, scale, operator and parameters.
 
-| Object | D0 status | Readout/observable-transfer role | External comparison role | Used as input? |
-|---|---|---:|---|---|
-| electron full cycle | section dictionary | `Λ_act=38 m_e c^2` | SI unit section | yes, section only |
-| neutron lifetime | proposed single-section transfer | `877.8706191589381 s` | bottle/beam lifetime | no |
-| `M_Z` | bare EW radial readout | `91180.882562 MeV` | pole/RG dressing | no |
-| `M_W` | bare EW ratio readout | `80359.420522 MeV` | pole/RG dressing | no |
-| `m_μ/m_e` | lepton generation readout | `206.769987111730` | PDG mass comparison | no |
-| scalar amplitude | survey comparison protocol | `2.0553825512209827×10^-9` | CLASS/CAMB likelihood | no |
-| Newton coupling | Planck-shadow bridge | `G_N^{D0}` | CODATA stress test | no |
-| Born probabilities | calibrated quadratic response | finite trace ratio | QM/QFT comparison | no |
+For example, using the electron mass to convert a cycle into seconds
+sets a unit. A later lifetime calculation inherits that calibration.
+An independent test must keep it fixed when the comparison data change.
+
+The [status board](../02_REGISTRY/STATUS_BOARD.md) reports the size of
+selected discrepancies and specifies which uncertainties enter them.
+The [review tests](../02_REGISTRY/REVIEW_TESTS.md) give the failure criteria.
 
 ## 00.11 Spectrum before transfer
 
@@ -643,7 +643,7 @@ For example, a zero eigenvalue contributes one to the heat trace and nothing to 
 |---|---|
 | Coefficient | Give its definition, units and assumptions. |
 | Spectrum | Name the operator, support, multiplicities and zero modes. |
-| Window | Derive the weights from the proposed $S_{DE}$, heat trace, memory response or finite return. |
+| Window | Derive the weights from the proposed $S_{DE}$ (Book 08), heat trace, memory response or finite return. |
 | Transfer | Give the map to the observed quantity, including its calibration. |
 | Test | Reserve independent data and specify the negative controls. |
 
@@ -765,7 +765,7 @@ Unit calibration fixes the remaining scalar. Probabilities then require normaliz
 **Application to the price of a history.** A change of represented state can be detected by some allowed test.
 There is no guarantee that the test is already in the retained record, that performing it preserves interference,
 or that the work is proportional to the number of bits read.
-For the effect of adding one bit see [Book 03 §03.3.0a](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L164-L176).
+For the effect of adding one bit see [Book 03 §03.3.0a](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0330a-work-and-information-along-a-history).
 
 ## 00.17 Self-substrate trace and informational mechanics
 
@@ -791,18 +791,39 @@ This identity quantifies leakage into the complement. A recorded event needs a r
 
 ## 00.18 A worked test of the gravity claim
 
-The [study of the missing equation](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#1-d0-и-недостающее-уравнение) poses a concrete question. Suppose a history passes every comparison of mixed fluxes, every local scale test and the relative scalar equation. Is that enough to derive gravity with the two specified scalar fields? **No.** There is a smooth expanding history with exactly those properties. At unit time its energy error is $15/16$. Its two scalar errors are both $-5/8$.
+[Book 07 §07.57](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0757-a-worked-test-of-the-gravity-claim)
+tracks the missing energy equation through the field test. Follow the
+links there to check each step against its original evidence.
 
-There is a precise repair on smooth connected regions, once the independent link and internal equations hold. The [calculation in Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) leaves one constant. One absolute energy comparison fixes it. This example shows why the allowed operations have to be specified before concluding that a solution passes.
+## 00.19 Independent verification
 
-| Step | What would decide the issue? |
-|---|---|
-| [Identify the operation](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#1-как-проверить-вывод-ото-из-d0) | [Which holder can distinguish the histories before the deadline?](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0125-who-can-distinguish-two-histories-in-time) A final answer can arrive too late. |
-| Compare full prices | [Change the scales on the issued data](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03273-use-the-issued-centre-unchanged) and keep both sides of every independent field variation. |
-| Identify the events | [Exclude packet order and uncontrolled registration density](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points) before interpreting a graph as a spacetime sample. |
-| Check the result | With the issued record use [the two legs before a return](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return). With physical volume use [order](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure) or [clock moments](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#two-clock-readings-per-event). With calibrated [geodesics](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0756-five-geodesics-for-energy-seven-for-curvature) the volume is unnecessary. |
-| Try to refute it | [Change the relative payment](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0425-distinguishing-a-matter-weight-from-a-volume-term), [bend a scalar trajectory](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#controls-with-identical-stress-or-zero-trace) and [test a null source](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0910-a-scalar-wave-and-a-change-in-the-metric-source). |
+To repeat the comparison in the opening example, a second reader needs
+the preparation, the permitted operations and the evidence left after
+the measurement. Suppose both readers consult the same erroneous lookup
+table. Their answers can agree on every run. Change the table while keeping
+the preparation fixed. If the verdict changes, the table supplied an input
+that must be disclosed.
 
-[Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0530-four-ways-to-reject-a-gravity-interpretation) gives the controls. In the [accepted family](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) the receiver must give the old answer on the first return. The full price tests both signs of all 74 variations, including the temporal one that rules out this expanding solution. A different apparatus would need its own derivation.
+This separates three tests.
 
-**What if the first return is inaccessible?** [Compare the two commands at the end](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#can-the-first-return-be-left-unread). A reader can tell which preparation was sent. A reader can also tell whether the commands differed on any given signed word. On wrong fields these two tests can succeed in separate trials. [The exact loss in Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-still-be-asked-after-an-exact-answer) tests whether the second question is still answerable once the first has been answered. Specifying the records that must survive a reading is part of the physics.
+1. Can the record distinguish the alternatives that require different answers?
+2. Can a second reader reconstruct the comparison from the disclosed data?
+3. Does any compulsory outside catalogue decide the result?
+
+D0 uses these tests when choosing a physical interpretation. The finite
+contract in [§00.3e](#003e-popperian-bootstrap-falsifiability-forces-the-functional-tuple)
+makes its assumptions explicit. Two distinct line labels there express
+an input of the model. Establishing independent access still requires
+an experiment or a proof about the proposed apparatus.
+
+**An additional normalization test.** Suppose a complete cut has two
+alternatives of cost $c$ and $2c$, where $c>0$. Assume positive
+multiplicative weights on the integer multiples of $c$ and require the
+weights of the two alternatives to sum to one. Writing $p=w(c)$ gives
+$p+p^2=1$, so $p=\varphi^{-1}$ and $w(nc)=p^n$. At this *fixed*
+unit, the pair $(2c,4c)$ has sum $p^2+p^4=7-4\varphi<1$. If the unit
+is free, taking $c'=2c$ gives a normalized cut again. The calculation
+leaves the absolute price, the choice of exhaustive cut and the two-use
+rule open. Extending the weight to arbitrary real costs needs a further
+condition such as monotonicity. Compare the [finite checks](../04_CERTIFICATES/vp_track3_endogenous_action_unification.py)
+and [the price of a history](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0330a-work-and-information-along-a-history).
