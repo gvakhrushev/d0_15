@@ -289,7 +289,7 @@ Blob `acb807c485488cddbe01775efbe19b89089f3ee9`. [Исходный текст](h
 
 ## 04 · [Спектры, материя и селекторы](../../../../01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md)
 
-Blob `0dd4f94c0dc1d67c4df8cd144aae27b94dd1e5a9`. [Исходный текст](https://github.com/gvakhrushev/d0_15/blob/4f12d7d340234f388c719a9c7b42dd9ba3c51bdf/01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#L1-L44). Для каждого выбора проверяю, что меняется при тех же входных данных. [Вопросы 04](../../../REVIEW_TESTS.md#книга-04) сохраняют статус PROOF-TARGET. С #528 сверяю вставки про заданные оценки, калибровки и перенос примечаний.
+Blob `0dd4f94c0dc1d67c4df8cd144aae27b94dd1e5a9`. [Исходный текст](https://github.com/gvakhrushev/d0_15/blob/4f12d7d340234f388c719a9c7b42dd9ba3c51bdf/01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#L1-L44). Для каждого выбора проверено, что меняется при тех же входных данных. [Вопросы 04](../../../REVIEW_TESTS.md#книга-04) сохраняют статус PROOF-TARGET. Сверены все 16 вопросов, вставки #528 про заданные оценки, калибровки и перенос примечаний.
 
 **Сверка 04.** Строки 3, 48–102, 139–222, 238–279, 293–339, 380–498, 525–545, 596–646, 802 и 826. В единичной моде восстановлен множитель $1/\sqrt{718}$. Уточнены удвоенная норма, условие возврата класса, [разделение двух спектров](../../../../01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0446-ckmpmns-hierarchy-inversion-from-rank-nullity) и [три шага к сравнению массы](../../../../01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0492-distinct-inputs-to-the-comparison). Отдельной строке реестра для квадрата соответствует дополнительный адрес в указателе.
 
@@ -417,3 +417,110 @@ PY
 | 985–992 | §04.23, интерфейсы | По полям трёх структур проверены [коэффициенты и показатель](../../../../03_FORMALIZATION/D0/Matter/ChargedLeptonMassTransfer.lean#L12-L53), определённая пара базисов, [нулевой второй столбец](../../../../03_FORMALIZATION/D0/Matter/Book04OperatorBoundary.lean#L67-L96) при наличии соглашения. |
 | 993–996 | §04.24, доказательства | У [матрицы](../../../../03_FORMALIZATION/D0/Matter/CKMExactMatrixCertificate.lean#L6-L30) столбцы 2, 0, 1 образуют перестановку. В отличие от одного дублета две копии допускают проектор на одну из них. |
 | 997–1002 | §04.T, три оболочки | Добавлены рациональная область радиусов, [ненулевой коммутатор](../../../../03_FORMALIZATION/D0/Geometry/TorusCore13GeometryOrigin.lean#L85-L99), выбор пары операторов в [численном примере](../../../../04_CERTIFICATES/vp_generation_selector_origin.py#L49-L79) и приложение к 27 тройкам. У перестановки из §04.24 все три диагональных элемента матрицы Грама дефекта равны 2. В [подгонке](../../../../04_CERTIFICATES/vp_core13_shell_geometry_passport.py#L149-L189) повторяются две точки и радиус B. Получены 1,069452 и 0,973255. |
+| 1003–1032 | §04.V, след | Явно указаны два пространства и средние квадраты элементов матрицы, нужные для перехода от нормы Гильберта–Шмидта к весам. Одни ранги проекторов этого перехода не определяют. |
+| 1033–1042 | Валентная оболочка | У [деления в натуральных числах](../../../../03_FORMALIZATION/D0/Matter/NuclearShellContactSRC.lean#L33-L77) пример (1,1) даёт 0 вместо 1/8. Разведены [избытки 8 и 2](../../../../03_FORMALIZATION/D0/Matter/NuclearShellContactSRC.lean#L79-L114) и [приращения 8 и −6](../../../../04_CERTIFICATES/vp_nuclear_shell_contact_src.py#L55-L87). Монотонность проверена в указанном порядке сравнения. |
+| 1043–1056 | Ядерные данные | Сверены [статья](https://pubmed.ncbi.nlm.nih.gov/42236944/), [формула среднего](../../../../04_CERTIFICATES/vp_nuclear_shell_contact_src.py#L121-L154), округление обеих строк и порядок величин по CSV. Новая загрузка обеих таблиц XLSX при прямом проходе вернула HTTP 503. Ниже даны границы повтора. |
+| 1057–1070 | Коммутатор и утечка | В [проверке щели](../../../../01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#04cvftgauge-boundary-commutator-obstruction) обмен второй и третьей осей оставляет единичный вектор без утечки. Нужна оценка снизу на всём цветовом подпространстве и связь с полюсами при уточнении. |
+| 1071–1080 | Электромагнитный коэффициент | Уточнена коммутативность квадратных корней. Сверены [выбранная диагональ](../../../../04_CERTIFICATES/vp_edge_alpha_trace_constructive.py#L29-L65), [точный след](../../../../03_FORMALIZATION/D0/Spectral/ZetaResidueAlpha.lean#L32-L59) и две более близкие альтернативы для ведущего члена. Выбор шва и семи координат остаётся в [вопросах 04](../../../REVIEW_TESTS.md#книга-04). |
+| 1081–1097 | §04.25, две ошибки | Разведены [старый контрпример](../../../gr_assembly/reviews/same-gain-returns-do-not-fix-source.md#что-сравнивалось) и [условия часов](../../../gr_assembly/reviews/old-signal-and-paid-returns.md#что-устанавливает-цену). Свёртка с обратной метрикой даёт $4L-3r\operatorname{tr}_g D_J$. Восстановление r требует ненулевого знаменателя. |
+| 1098–1101 | Вырождение | По [§07.54](../../../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure) проверена обратная матрица двух моментов для каждой компоненты. По [§07.56](../../../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0756-five-geodesics-for-energy-seven-for-curvature) восстановлена диагональ (1,−1,−1,−1) из пяти лучей. Добавлены шаг от конуса к полиному и пример нулевых норм с разными тензорами. |
+| 1102–1111 | §04.26, остаток | Взята полная невязка [§07.53](../../../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing). Для двух [круговых профилей](../../../../01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#identical-fields-along-a-clock) в центре R равна 0 и 2/3. Одни показания на траектории согласуются с разными волновыми остатками. |
+| 1112–1131 | Доказательство | Сверены знак дивергенции, след и [правило дифференцирования композиции](https://d-nb.info/138522679X/34#page=18), лемма 1.1.5. Здесь свёртка лоренцева. На участке постоянного ранга один разложение определяет обе компоненты. В точках смены ранга применима непрерывность проверки на нуль. |
+| 1132–1160 | Три события | Проверены знак определителя в проекции, деление на произведение длин и оценка при разных шагах. В [вычисление](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/delivery.py#L41-L63) отдельно подаются R и три значения λ. При нулевой скорости делить нельзя. |
+| 1161–1166 | Поворот полей | Уточнены знак производной и событие t = 1. По [целым данным](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_fields.py#L168-L194) обе стороны дают ошибку меньше $3/(4n^2)$ после перехода к логарифмам. При пропуске множителя в круговом примере ошибка больше 1/10. |
+| 1167–1239 | Источники и примечания | Сверены [69 записей](https://github.com/gvakhrushev/d0_15/blob/4f12d7d340234f388c719a9c7b42dd9ba3c51bdf/01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#L1167-L1239), в том числе предложения доказательств от противного и условие 61.10.B. В [указатель 04](../../../LEGACY_CROSSWALK.md#book-04) ведёт прямая ссылка. Перенос #528 сохранён. |
+
+### Сверка таблицы из §04.V
+
+На [версии проверки исходных данных](https://github.com/gvakhrushev/d0_15/commit/a335556a6dca03b216e2c474090df26c528516f8) и на версии прямого чтения совпадают программа и содержимое `05_EXPERIMENTS/NuclearSRC`. Для повтора с исходными файлами используйте последнюю команду [§04.V](../../../../01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#04v-nuclear-shell-contact-src-operator). Если данные доступны локально, проверьте пути из [манифеста](../../../../05_EXPERIMENTS/NuclearSRC/nature2026_src_manifest.json) и уберите `--fetch`. При отсутствии файлов `--check` завершится с ошибкой. Следующая команда независимо сверяет с книгой сохранённые строки, их порядок, модельные разности и согласованность записанных хешей. Значения среднего и хеши исходных файлов здесь взяты из репозитория.
+
+```sh
+python3 -B - <<'PY'
+import csv, json, sys
+sys.path.insert(0, "04_CERTIFICATES")
+import vp_nuclear_shell_contact_src as src
+files = src.pinned_files(src.DEFAULT_MANIFEST)
+root = src.PASSPORT_DIR
+with (root / "nature2026_src_results.csv").open() as f:
+    rows = [{k: v if k == "comparison" else float(v) for k, v in row.items()}
+            for row in csv.DictReader(f)]
+assert len(rows) == 2
+for row, model, displayed in zip(rows, src.comparisons(),
+                                 [(1.097, .028, 1.09270), (1.493, .039, 1.47410)]):
+    assert model.items() <= row.items()
+    assert (row["observed_integral_ratio"], row["observed_integral_error"],
+            round(row["observed_bin_weighted_mean"], 5)) == displayed
+summary = src.report(rows)
+summary["source_sha256"] = {k: v["sha256"] for k, v in files.items()}
+assert summary == json.loads((root / "nature2026_src_summary.json").read_text())
+assert summary["status"].startswith("PASS_")
+print([r["comparison"] for r in rows])
+PY
+```
+
+### Перебор для следа на рёбрах
+
+Для [поиска ведущего члена](../../../../04_CERTIFICATES/vp_alpha_leading_term_sweep.py#L31-L48) оценка $N\varphi^p>137.035999084+200$ сама по себе не исключает большой отрицательной поправки, например при $q=20$. Проверим весь диапазон. Храним $\varphi^k=a+b\varphi$ точно. При сравнении после умножения на S заменяем $S\varphi$ его целой частью H. Ошибка суммы меньше либо равна `eps`, так как $N+\lvert m\rvert\le512$. Ни один интервал неопределённости не касается границы. Разные пары целых задают разные числа по иррациональности $\varphi$.
+
+```sh
+python3 -B - <<'PY'
+from math import isqrt
+from collections import Counter
+
+S = 10**22
+H = (S + isqrt(5*S*S)) // 2
+assert (2*H-S)**2 < 5*S*S < (2*H+2-S)**2
+powers = {0: (1, 0)}
+for i in range(20):
+    a, b = powers[i]
+    powers[i+1] = b, a+b
+    a, b = powers[-i]
+    powers[-i-1] = b-a, a
+
+def terms(lo, hi):
+    for a, b in powers.values():
+        for m in range(lo, hi+1):
+            if m:
+                yield m*(a*S+b*H), m*a, m*b
+
+eps = 512*max(abs(b) for a, b in powers.values())
+ref = 137035999084 * (S // 10**9)
+wide, narrow = 40*(S // 10**5), 25*(S // 10**5)
+second = list(terms(-12, 12))
+counts, close = Counter(), Counter()
+for x, a, b in terms(1, 500):
+    for y, c, d in second:
+        gap = abs(x+y-ref)
+        if gap > wide+eps:
+            continue
+        assert gap < wide-eps and abs(gap-narrow) > eps
+        counts[a+c, b+d] += 1
+        if gap < narrow:
+            close[a+c, b+d] += 1
+assert counts == {(-261, 246): 5, (726, -364): 6, (4907, -2948): 1}
+assert close == {(4907, -2948): 1}
+print(counts, close)
+PY
+```
+
+### Сверка двух соглашений из §04.26
+
+Выполните из корня при доступных в Git версиях и зависимостях проекта. Сначала выгружаются оба знака 74 координат на восьми входах, затем [вторая программа](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_fields.py#L205-L242) проверяет каждую пару до сложения и итоговую дробь. На прямом проходе совпали 1184 строки. Для прямой при n = 4096 максимальная ошибка поворота в логарифмах около $4.31\times10^{-8}$, для окружности $3.13\times10^{-8}$. Это проверка центрального счёта до тепловой поправки, хвоста прежних выпусков и исключения внутренних переменных.
+
+```sh
+set -eu
+a=66386793c6d1aa5543ab3f562102f8082a2c9124
+b=8b224f24bcc900be1c225366dca1ef5257d5f3db
+src=02_REGISTRY/research/sources/d0_gr_2026-11-18/followups
+dest=$(mktemp -d)
+printf '%s\n' "$dest"
+for rev in "$a" "$b"; do
+    mkdir "$dest/$rev"
+    git archive "$rev" "$src" | tar -xf - -C "$dest/$rev"
+done
+git archive "$b" 90_ARCHIVE/d0_closure_2026_12_22 05_EXPERIMENTS/CausalIntervals | tar -xf - -C "$dest/$b"
+python3 -B "$dest/$a/$src/2026-12-18/check_gr_execution.py" --study --rows "$dest/rows.json"
+python3 -B "$dest/$b/05_EXPERIMENTS/CausalIntervals/check_fields.py" --rows "$dest/rows.json"
+```
+
+**Переход к 05.** Выполните `python3 -B 04_CERTIFICATES/vp_nuclear_shell_contact_src.py` и сопоставьте 0, 6 с [§05.12a](../../../../01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0512a-destructive-no-go-stress-tests). Из двух сравнений не выводятся ни отношения сечений, ни общий закон плотности. Для [селектора](../../../../01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0532-open-choices-of-exponents-and-selectors) проверьте, что выбор сделан до численного сравнения.

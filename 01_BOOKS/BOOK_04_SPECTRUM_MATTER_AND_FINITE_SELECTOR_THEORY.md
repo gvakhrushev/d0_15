@@ -1013,7 +1013,7 @@ For a [single doublet](../03_FORMALIZATION/D0/Matter/HiggsScalarProjectorConstru
 
 ## 04.V Nuclear shell-contact SRC operator
 
-The proposed short-range proton-neutron contact is
+Let $\mathcal W_J^{D0}$ map the neutron shell space to the proton shell space. Write $P_n^{\rm shell},P_p^{\rm shell}$ for the respective orthogonal projectors on occupied states. The proposed short-range proton-neutron contact is
 
 ```math
 \mathcal C^{D0}_{SRC}(A)
@@ -1026,7 +1026,7 @@ P_n^{shell}\,
 \right).
 ```
 
-For orthogonal shell projectors the trace equals $\|P_p^{\rm shell}\mathcal W_J^{D0}P_n^{\rm shell}\|_{\rm HS}^2$. The angular-momentum map $\mathcal W_J^{D0}$ and occupations are inputs. The diagonal approximation with $g_\alpha=2j_\alpha+1$ is
+The trace is over the proton space. Writing $P_n,P_p$ for the two projectors and using idempotence and cyclicity, we obtain $\|P_p^{\rm shell}\mathcal W_J^{D0}P_n^{\rm shell}\|_{\rm HS}^2$. This sums squared matrix elements between occupied states. The occupancies $p_\alpha,n_\alpha$ count the selected states in each shell $\alpha$ of degeneracy $g_\alpha=2j_\alpha+1$. Suppose the mean squared element for each occupied pair of shells is $\omega_\alpha/g_\alpha$ on the diagonal and $\delta_0\omega_{\alpha\beta}/\sqrt{g_\alpha g_\beta}$ off it. Counting pairs then gives the model
 
 ```math
 \mathrm{SCI}_{D0}(A)
@@ -1041,7 +1041,7 @@ For orthogonal shell projectors the trace equals $\|P_p^{\rm shell}\mathcal W_J^
 \frac{p_\alpha n_\beta}{\sqrt{g_\alpha g_\beta}}.
 ```
 
-The first term counts weighted same-shell contact. The second uses the chosen cross-shell weight $\delta_0$. Take a common closed core, one valence $f_{7/2}$ shell of degeneracy eight and unit same-shell weight. Occupancies $(p,n)$ for Ca-40, Ca-48 and Fe-54 are $(0,0),(0,8),(6,8)$.
+The map, occupancies and weights are inputs. For the **same-shell term only**, take a common closed core and one valence $f_{7/2}$ shell of degeneracy eight with weight one. Occupancies $(p,n)$ for Ca-40, Ca-48 and Fe-54 are $(0,0),(0,8),(6,8)$. The core cancels in the differences of this term.
 
 ```math
 \Delta \mathrm{SCI}^{same}_{Ca48-Ca40}=\frac{0\cdot 8}{8}=0,
@@ -1049,25 +1049,30 @@ The first term counts weighted same-shell contact. The second uses the chosen cr
 \Delta \mathrm{SCI}^{same}_{Fe54-Ca48}=\frac{6\cdot 8}{8}=6.
 ```
 
-[`NuclearShellContactSRC.lean`](../03_FORMALIZATION/D0/Matter/NuclearShellContactSRC.lean) checks these increments. The mass-number increments $(8,6)$ and neutron-excess increments $(8,-6)$ have the opposite ordering. This excludes increasing functions of those increments as sole explanations of the pattern. No density-only test follows.
+The [Lean calculation](../03_FORMALIZATION/D0/Matter/NuclearShellContactSRC.lean#L33-L77) uses natural-number division (`D0-SRC-001`). It is exact for these inputs. With one proton and one neutron in that shell it would give 0 where the formula gives $1/8$.
 
-The [source data for figures 2 and 3 of Nguyen et al.](https://www.nature.com/articles/s41586-026-10616-2) give the [following comparison](../05_EXPERIMENTS/NuclearSRC/nature2026_src_results.csv).
+The [two order tests](../03_FORMALIZATION/D0/Matter/NuclearShellContactSRC.lean#L79-L114) use **mass increments** $(8,6)$ and **neutron excesses** $N-Z=(8,2)$ in Ca-48 and Fe-54. The [Python witness](../04_CERTIFICATES/vp_nuclear_shell_contact_src.py#L55-L87) also checks the **increments** in neutron excess $(8,-6)$. Each pair decreases while the two contact increments rise. This excludes nondecreasing predictions from each indicated variable alone for that comparison. [Book 05 §05.12a](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0512a-destructive-no-go-stress-tests) explains why this leaves other mass laws and density dependence open.
+
+The [saved comparison](../05_EXPERIMENTS/NuclearSRC/nature2026_src_results.csv) uses the source data for figures 2 and 3 of [Nguyen et al.](https://doi.org/10.1038/s41586-026-10616-2) ([bibliographic record](https://pubmed.ncbi.nlm.nih.gov/42236944/)).
 
 | Ratio | Integrated value (Fig. 3) | Inverse-variance mean of ten bins (Fig. 2) | Model contact increment |
 |---|---|---|---|
 | Ca-48 / Ca-40 | $1.097\pm0.028$ | $1.09270$ | 0 |
 | Fe-54 / Ca-48 | $1.493\pm0.039$ | $1.47410$ | 6 |
 
-Only the ordering is compared. The bin means are descriptive and omit correlations. The contact increments are not cross-section ratios. To run the [synthetic witness](../05_EXPERIMENTS/NuclearSRC/synthetic_src_results.csv) and then check both public tables against the [manifest](../05_EXPERIMENTS/NuclearSRC/nature2026_src_manifest.json), use
+Only the ordering is compared. The bin means use weights $1/\sigma_i^2$ and omit correlations. Predicting cross-section ratios from contact increments requires a separate response model. From the repository root run the [synthetic witness](../05_EXPERIMENTS/NuclearSRC/synthetic_src_results.csv) and check the [manifest](../05_EXPERIMENTS/NuclearSRC/nature2026_src_manifest.json). The final command also needs `pandas`, an XLSX reader such as `openpyxl` and the two workbooks. It uses the manifest's local paths first, downloads missing files and checks both digests before comparing with the saved results.
 
 ```sh
 python3 -B 04_CERTIFICATES/vp_nuclear_shell_contact_src.py
+python3 -B 04_CERTIFICATES/vp_nuclear_shell_contact_src.py --mode manifest_only
 python3 -B 04_CERTIFICATES/vp_nuclear_shell_contact_src.py --mode nature2026_source_data --fetch --check
 ```
 
+If the publisher is unavailable, the [saved-table check](../02_REGISTRY/research/sources/d0_books_maintenance/REVIEW_RU.md#сверка-таблицы-из-04v) verifies the displayed rounding and ordering only. Recomputing the bin means requires the original workbooks.
+
 ### 04.CVFT.Gauge-boundary commutator obstruction
 
-For $Q_N=I-P_N$ and an abelian generator commuting with $P_N$, $Q_Ng_{U(1)}P_N=0$. For a general update,
+For an orthogonal projector $P_N$ put $Q_N=I-P_N$. If $g_{U(1)}$ commutes with $P_N$, then $Q_Ng_{U(1)}P_N=0$. Commutation with this projector is an assumption even for an abelian group. For a general update $U_N$ and $F_N=P_NU_N^\dagger Q_NU_NP_N$,
 $$
 \langle\psi,F_N\psi\rangle
 =
@@ -1077,42 +1082,46 @@ The internal lower-bound target is
 $$
 \langle\psi_{color},F_N\psi_{color}\rangle\ge m_{gap}^2\|\psi_{color}\|^2.
 $$
-Noncommutation alone cannot provide this bound. It requires a positive least singular value of the leakage map restricted to the proposed colour space. Even then one needs a theorem relating the bound to stable poles and its behaviour under refinement to compare with confinement.
+Suppose $P_N$ retains $e_1,e_2$ of an orthonormal triple and $U_N$ swaps $e_2,e_3$ while fixing $e_1$. Then $[P_N,U_N]\ne0$ but $F_Ne_1=0$. A gap $m_{\rm gap}>0$ on the proposed colour space requires the least singular value of the restricted leakage map to be at least $m_{\rm gap}$. Even then one needs a theorem relating the bound to stable poles and its behaviour under refinement to compare with confinement.
 
 ### 04.CVFT.Edge-sector electromagnetic coefficient target
 
-The finite model takes $F_E=\varphi^{-2}I_{359}-\varphi^{-5}|\omega_0\rangle\langle\omega_0|$ for a unit seam vector. Since its spectrum lies in $[0,1]$, set $S=\sqrt{F_E}$ and $C=\sqrt{I-F_E}$. The unitary block rotation with diagonal $C$ and off-diagonals $-S,S$ gives, on the first summand,
+The finite model takes $F_E=\varphi^{-2}I_{359}-\varphi^{-5}|\omega_0\rangle\langle\omega_0|$ for a unit seam vector. Both eigenvalues lie in $[0,1]$. Thus $S=\sqrt{F_E}$ and $C=\sqrt{I-F_E}$ are commuting self-adjoint functions of $F_E$ with $C^2+S^2=I$. On two copies let $U_E$ have block rows $(C,-S)$ and $(S,C)$. These identities give $U_E^\dagger U_E=I$. Projecting onto the first and second copies with $P_E$ and $Q_E$ gives, on the first copy,
 $$
 F_E=P_EU_E^\dagger Q_EU_EP_E,
 \qquad
 \operatorname{Tr}(F_E)=\frac{359}{\varphi^2}-\varphi^{-5}.
 $$
-This [dilation](../04_CERTIFICATES/vp_edge_alpha_trace_constructive.py) realizes the assigned spectrum. The [zeta identity](../03_FORMALIZATION/D0/Spectral/ZetaResidueAlpha.lean) counts 358 bulk entries and one corrected entry. The physical origin of the seam remains a separate question. The companion cover of §04.8 also needs an embedding into physical edge dynamics. Its seven coordinates are auxiliary. See `D0-EDGE-ALPHA-001` and `D0-EDGE-002`.
+The [numerical dilation](../04_CERTIFICATES/vp_edge_alpha_trace_constructive.py#L29-L65) assigns the seam to the first coordinate. The [exact zeta identity](../03_FORMALIZATION/D0/Spectral/ZetaResidueAlpha.lean#L32-L59) at $-1$ counts 358 bulk entries and one corrected entry (`D0-EDGE-ALPHA-001`). The physical origin of the seam, the embedding of the [seven auxiliary coordinates](#what-the-shell-resolvent-determines) and the continuation for the physical dynamics remain open (`D0-EDGE-002`).
+
+**Does proximity select the trace?** Compare the leading term alone with the [2018 reference](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0213h-seam-closure-holonomy-the-closure-holonomy-law) $137.035999084$. The [search](../04_CERTIFICATES/vp_alpha_leading_term_sweep.py) takes $N\varphi^p+m\varphi^q$ with integers $1\le N\le500$, $1\le |m|\le12$ and $|p|,|q|\le20$. At absolute error below $4\times10^{-4}$, [checking the full range](../02_REGISTRY/research/sources/d0_books_maintenance/REVIEW_RU.md#перебор-для-следа-на-рёбрах) gives twelve tuples and three values. Both $221\varphi^{-1}+5\varphi^{-5}$ and $375\varphi^{-6}+4\varphi^7$ are closer than the assigned trace. Only the latter rival survives at $2.5\times10^{-4}$. The extra terms in §02.13.h have their own assumptions.
 
 ## 04.25 Distinguishing a matter weight from a volume term
 
-The two scalar scales in [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) have fixed independent readings. Consider two explanations of an observed metric error. The [payment ambiguity](../02_REGISTRY/gr_assembly/reviews/same-gain-returns-do-not-fix-source.md) gives opposite changes to their weights at the same total gain. A missing variation of the volume gives an error proportional to the metric. The [early and coherent readings](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price) rule out that freedom on the admitted two-pass clock. The following test separates these errors in observations or proposed changes of the clock.
+The two scalar scales in [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) have fixed independent readings. Consider two explanations of an observed metric error. The [payment ambiguity](../02_REGISTRY/gr_assembly/reviews/same-gain-returns-do-not-fix-source.md) gives opposite changes to their weights at the same total gain. A missing variation of the volume gives an error proportional to the metric. The [early and coherent readings](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price) rule out that freedom on the [reviewed two-pass clock](../02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md#что-устанавливает-цену), with its specified earlier tests. The following test separates these errors in observations or proposed changes of the clock.
 
-Write $J_a=d\Phi_a\otimes d\Phi_a$ and $T_a=3(J_a-\tfrac12\operatorname{tr}_g(J_a)g)$. For this test suppose the measured error relative to equal weights has the form
+Write $\Phi_a=\log\ell_a$, $J_a=d\Phi_a\otimes d\Phi_a$ and $T_a=3(J_a-\tfrac12\operatorname{tr}_g(J_a)g)$ for $a=0,15$. Use four dimensions with signature $(+---)$. For this test suppose the measured error relative to equal weights has the form
 
 $$
  E=L g+r(T_0-T_{15}),\qquad D_J=J_0-J_{15}.
 $$
 
-Here $L$ and $r$ are unknown, and the measured fields keep their original units. Removing one quarter of the trace leaves $S=rU$ with $U=3(D_J-\tfrac14\operatorname{tr}_g(D_J)g)$. On any unit timelike direction $u$ with $U(u,u)\ne0$,
+Here $L$ and $r$ are unknown, and the measured fields keep their original units. Since $\operatorname{tr}_g E=4L-3r\operatorname{tr}_g D_J$, the trace-free part $S=E-\tfrac14(\operatorname{tr}_g E)g$ equals $rU$ with $U=3(D_J-\tfrac14\operatorname{tr}_g(D_J)g)$. On any unit timelike direction $u$ with $U(u,u)\ne0$,
 
 $$
  r=S(u,u)/U(u,u),\qquad L=\tfrac14\operatorname{tr}_g E+
                          \tfrac34r\operatorname{tr}_g D_J .
 $$
 
-The [interval moments](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure) give $J_a(u,u)$ and $\operatorname{tr}_gJ_a$ by applying the variance formula to each field separately. Use other directions to test the same two coefficients. An interval with $U(u,u)=0$ cannot identify $r$ this way. Require a measured lower bound on the denominator before using noisy data. Alternatively use the field slopes on the [five geodesics](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0756-five-geodesics-for-energy-seven-for-curvature). The square on the rest ray estimates each longitudinal component and the signed weighted sum of squares estimates its trace.
+The [interval moments](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure) give $J_a(u,u)$ and $\operatorname{tr}_gJ_a$ in the limit by applying the variance formula to each field separately. Keep the two variances before taking their sum. Use other directions to test the same two coefficients. An interval with $U(u,u)=0$ cannot identify $r$ this way. Require a measured lower bound on the denominator before using noisy data. Alternatively use the field slopes on the [five geodesics](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0756-five-geodesics-for-energy-seven-for-curvature). The square on the rest ray estimates each longitudinal component and the signed weighted sum of squares estimates its trace.
 
-If **all** directions fail, $D_J$ is proportional to $g$. Its rank is at most two, whereas $g$ has rank four. Hence $D_J=0$ and the two gradients agree up to sign, including zero and null gradients. Conversely, this equality makes every value of $r$ invisible in the metric. The [extra expanding branch](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0852-the-extra-expanding-solution) has this degeneracy, while two unequal null slopes need not. This is an identification test for the stated form of $E$. The scalar equations and the origin of each physical coefficient remain independent checks.
+If $U(u,u)=0$ for **all** unit timelike directions, homogeneity gives zero on the open timelike cone. The quadratic polynomial is then identically zero, so $D_J$ is proportional to $g$. Its rank is at most two, whereas $g$ has rank four. Hence $D_J=0$. Equality of the two outer products forces the covectors to agree up to sign, as one sees by comparing a nonzero column or observing that both vanish. Conversely, this equality makes every $r$ invisible in the metric.
+
+The [extra expanding branch](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0852-the-extra-expanding-solution) has equal gradients. Nullity alone does not imply this degeneracy. With covectors $(1,1,0,0)$ and $(2,2,0,0)$ in an orthonormal frame, both traces vanish and $U_{00}=-9$. The test identifies coefficients within the stated form of $E$. The scalar equations and the origin of each physical coefficient remain independent checks.
 
 ## 04.26 Two wave equations from the shape of a curve
 
-**What can the metric miss?** Use the smooth fields of [§07.53](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) after the internal equations. Put $\Phi=(\log\ell_0,\log\ell_{15})$, $b=\Box_g\Phi$ and write $R$ for the spacetime scalar curvature. Suppose first that the metric equation $E=0$ holds throughout the region. Then the two wave equations follow automatically wherever $d\Phi$ has rank two. At rank one there is one possible error, normal to the curve traced by the fields. Its **vector**, in the two original field coordinates, is
+**What can the metric miss?** Use the smooth fields of [§07.53](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) after the internal equations. Here $E=G-T_0-T_{15}$ denotes the full metric residual, with $G$ the Einstein tensor. No two-parameter form from §04.25 is assumed. Put $\Phi=(\log\ell_0,\log\ell_{15})$, $b=\Box_g\Phi$ and write $R$ for the spacetime scalar curvature. Suppose first that $E=0$ throughout the region. Then the two wave equations follow wherever $d\Phi$ has rank two. On a patch of constant rank one there is one possible error, normal to the curve traced by the fields. Its **vector**, in the two original field coordinates, is
 
 $$
  3b=R K,\qquad K=\frac{d^2\gamma}{ds^2},
@@ -1122,7 +1131,7 @@ where $\gamma$ is the field curve with Euclidean arc length $s$. A straight curv
 
 ### Proof and the missing parallel component
 
-By Bianchi, $(\operatorname{div}_g E)(X)=-3 b\cdot d\Phi(X)$ for every $X$. This proves the rank-two assertion. Work on an open patch of constant rank one. Use one field with nonzero differential as a coordinate. The other is independent of all the remaining coordinates, so locally $\Phi=\gamma(s)$ with $ds\ne0$. Write $T=\gamma'$ and $J=ds\otimes ds$. Direct differentiation gives
+Symmetry of the scalar Hessian cancels the derivative of the trace term in each divergence, giving $\operatorname{div}_g T_a=3b_a\,d\Phi_a$. Thus by Bianchi, $(\operatorname{div}_g E)(X)=-3 b\cdot d\Phi(X)$ for every $X$. This proves the rank-two assertion. Work on an open patch of constant rank one. Use one field with nonzero differential as a coordinate. The other is independent of all the remaining coordinates, so locally $\Phi=\gamma(s)$ with $ds\ne0$. Write $T=\gamma'$ and $J=ds\otimes ds$. Direct differentiation gives
 
 $$
  b=T\Box_g s+K\,\operatorname{tr}_gJ,\qquad
@@ -1136,20 +1145,20 @@ $$
      -(\operatorname{div}_g E)(X)\frac{V}{|V|^2}.
 $$
 
-Indeed $V$ spans the tangent line. Bianchi fixes the projection of $3b$ onto this line. Both terms are unchanged by a regular reparametrization. This proves the formula for $E=0$. Conversely, every unit-speed bending of a single harmonic field $s$ preserves $J$ and hence the metric equation. The new pair solves the waves exactly when $RK=0$.
+Indeed $V$ spans the tangent line. Bianchi fixes the projection of $3b$ onto this line. Both terms are unchanged by a regular reparametrization. This proves the formula for $E=0$. Conversely, start with $E=0$ for one harmonic field $s$ and stress $3(J-\tfrac12 g\operatorname{tr}_g J)$. Every unit-speed bending of $s$ preserves $J$ and hence the metric equation. The new pair solves the waves exactly when $RK=0$.
 
 At rank zero on an open set the fields are constant. The open sets of locally constant rank together are dense, since in every open set a nonzero minor of maximal rank stays nonzero nearby, or the rank is zero throughout. Continuity of $b$ extends the zero test across rank changes. Do not divide by a small speed at a critical point or infer rank one from one path.
 
 ### Three readings without a time calibration
 
-Take the two positive scales at three ordered events on a regular path, with the centre between the other two. Compute componentwise
+On a constant rank-one patch take the two positive scales at three ordered events on a path with nonzero field velocity $V$ at the centre. Work locally so the centre lies between the other readings in arc length. Compute componentwise
 
 $$
  A=2\frac{\ell_- -\ell_c}{\ell_-+\ell_c},\qquad
  B=2\frac{\ell_+ -\ell_c}{\ell_++\ell_c},\qquad D=B-A,\quad P=I-\frac{DD^\top}{D^\top D}.
 $$
 
-Each ratio is $2\tanh(\Delta\Phi/2)=\Delta\Phi+O(|\Delta\Phi|^3)$. For $E=\lambda g$ on the patch the [rational estimator](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/delivery.py) is
+Each ratio is $2\tanh(\Delta\Phi/2)=\Delta\Phi+O(|\Delta\Phi|^3)$. For $E=\lambda g$ on the patch supply the scalar curvature $R_c$ at the centre and the three values of $\lambda$ independently. The [rational estimator](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/delivery.py#L41-L63) is
 
 $$
  \widehat K=\frac{P(A+B)}{-A\cdot B},\qquad
@@ -1165,16 +1174,16 @@ $$
  A=-aT+a^2K/2+O(a^3),\qquad B=cT+c^2K/2+O(c^3).
 $$
 
-Use $P(A+B)=2\det(B,A)(-D_2,D_1)/|D|^2$ in coordinates $1,2$. The determinant is $ac(a+c)\det(T,K)/2+O(ac(a+c)^2)$ and $-A\cdot B\sim ac$. Hence $\widehat K=K+O(a+c)$ even for unequal spacings. The second quotient gives the signed derivative along the tangent. For a smooth symmetric step $\pm h$ the errors are $O(h^2)$ by parity and Taylor expansion. With comparable spacings of order $h$, errors $o(h^2)$ in the scales and $o(h)$ in the two endpoint values of $\lambda$ suffice for convergence at a fixed nonzero speed.
+Use $P(A+B)=2\det(B,A)(-D_2,D_1)/|D|^2$ in coordinates $1,2$. The determinant is $ac(a+c)\det(T,K)/2+O(ac(a+c)^2)$ and $-A\cdot B\sim ac$. Hence $\widehat K=K+O(a+c)$ even for unequal spacings. Since $D/(a+c)\to T$, the factor $(\lambda_+-\lambda_-)D/|D|^2$ tends to $(d\lambda/ds)T$ along the path. For a smooth symmetric step $\pm h$ the errors are $O(h^2)$ by parity and Taylor expansion. With comparable spacings of order $h$, errors $o(h^2)$ in the scales and $o(h)$ in the two endpoint values of $\lambda$ suffice for convergence at a fixed nonzero speed.
 
 These are limits. Even with the metric fixed, reflecting a circular arc in its chord preserves its two endpoint readings and all kinetic tensors, while changing the curvature vector. The metric condition, the rank and the regularity have to be checked independently. The [integer comparison](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_fields.py) keeps both signs and tests the two sectors before combining them.
 
 ### Comparing the two field conventions
 
-In the [circle and line calculation](../90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py#L22-L24) the logarithms of the [two test fields](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#14-какие-ложные-решения-пропускает-тест) are rotated by $U=\tfrac15\left(\begin{smallmatrix}3&-4\\4&3\end{smallmatrix}\right)$. In the [unrotated comparison](https://github.com/gvakhrushev/d0_15/blob/66386793c6d1aa5543ab3f562102f8082a2c9124/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L7239-L7323) the signed price has the opposite sign to the action $W$. First restore the sign of $W$. If $x_a$ is the local derivative density with respect to $\ell_a$, the covector in log coordinates is $z_a=\ell_a x_a$. Its limit is $3\det(e)b_a$ by §07.53. Thus $z'=Uz$ in the limit, while $x'=Ux$ generally fails.
+In the [circle and line calculation](../90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py#L75-L89) the logarithms of the [two test fields](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#14-какие-ложные-решения-пропускает-тест) are rotated by $U=\tfrac15\left(\begin{smallmatrix}3&-4\\4&3\end{smallmatrix}\right)$. In the [unrotated comparison](https://github.com/gvakhrushev/d0_15/blob/66386793c6d1aa5543ab3f562102f8082a2c9124/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L7239-L7323) the signed price has the opposite sign to the corresponding derivative of $W$. First restore the sign of $W$. If $x_a$ is the local derivative density with respect to $\ell_a$, the covector in log coordinates is $z_a=\ell_a x_a$. Its limit is $3\det(e)b_a$ by §07.53. Thus $z'=Uz$ in the limit, while $x'=Ux$ generally fails.
 
-At the common centre of the circle $|z|^2\to 2$ in either convention. For both signs at $n=256,1024,4096$ the [finite error](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md#три-показания-двух-полей) $\|z'-Uz\|_\infty$ is below $3/(4n^2)$ for the circle and the line. Omitting the factors $\ell_a$ gives an error above $1/10$ for the circle on every tested mesh. This comparison does not rotate the physical addresses or exchange their payment rights.
+At the common event $t=1$ of the [expanding circle](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#controls-with-identical-stress-or-zero-trace), $\det e=1$ and $b=-\Phi$ with $|\Phi|^2=2/9$. Hence $|z|^2\to 2$ in either convention. For both signs at $n=256,1024,4096$ the [finite error](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md#три-показания-двух-полей) $\|z'-Uz\|_\infty$ is below $3/(4n^2)$ for the circle and the line. Omitting the factors $\ell_a$ gives an error above $1/10$ for the circle on every tested mesh. This comparison does not rotate the physical addresses or exchange their payment rights. Use [both pinned revisions](../02_REGISTRY/research/sources/d0_books_maintenance/REVIEW_RU.md#сверка-двух-соглашений-из-0426) to compare the signed rows before elimination.
 
 ## Apparatus — sources & open obligations
 
-Historical manuscript provenance has been moved to [02_REGISTRY/LEGACY_CROSSWALK.md](../02_REGISTRY/LEGACY_CROSSWALK.md). Current scope is specified in the corresponding section and in the [claim registry](../02_REGISTRY/claims.csv).
+Historical manuscript provenance has been moved to [the Book 04 crosswalk](../02_REGISTRY/LEGACY_CROSSWALK.md#book-04). Current scope is specified in the corresponding section and in the [claim registry](../02_REGISTRY/claims.csv).
