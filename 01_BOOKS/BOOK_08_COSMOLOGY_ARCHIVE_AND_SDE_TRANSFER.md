@@ -310,66 +310,80 @@ The numbering retains historical cross-references. A finite covariance matrix an
 
 ## 08.32 Choosing a Laplacian
 
-The nearest-neighbour phase cycle, the integer scene Laplacian and its degree normalization have different spectra. Specify which enters each heat trace. Translation invariance alone allows many choices of edge weights and interaction range.
+For example, the [unit cycle](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0727-three-different-laplacians) on 33 sites has first trace 66. The integer scene Laplacian has trace 718 and its [degree normalization](#08125-exact-normalized-conjugacy) has trace 33. Their heat traces already have different slopes at zero, since $\partial_u\operatorname{Tr}(e^{-uL})|_{u=0}=-\operatorname{Tr}L$. Multiplying every edge weight of the cycle by two preserves translation invariance and doubles the slope in magnitude.
+
+Two other operators indexed here act on matrices. For real skew matrices $D,A$, the [vector operator](../03_FORMALIZATION/D0/Matter/VectorOperatorOrigin.lean#L16-L56) $-[D,[D,A]]$ is skew. If its difference from a skew source $J$ pairs to zero with **all** skew tests in the Frobenius pairing, use the difference itself to get equality (`D0-OPERATOR-VECTOR-LAPLACIAN-ORIGIN-001`).
+
+For symmetric $H$ with zero diagonal, let $S$ take the symmetric part and erase the diagonal. The [edge operator](../03_FORMALIZATION/D0/Geometry/EdgeStiffnessOrigin.lean#L14-L30) is $S(HP+PH)/2$, with capacity choice $P=BB^\top$ (`D0-OPERATOR-EDGE-STIFFNESS-ORIGIN-001`). Against such $H$, $\operatorname{Tr}(H S(M))=\operatorname{Tr}(HM)$ because the diagonal and skew terms vanish in [the trace decomposition](../03_FORMALIZATION/D0/Matter/TraceDecompositionSigns.lean#L19-L39). The [edge lemma](../03_FORMALIZATION/D0/Geometry/EdgeStiffnessOrigin.lean#L47-L74) takes that identity as an input. Its nonnegativity test is a squared norm of the projected output.
+
+The [two-site control](../03_FORMALIZATION/D0/Geometry/EdgeStiffnessOrigin.lean#L76-L84) uses $H=P=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and gives $HP+PH=2I$ (`D0-NO-GO-EDGE-STIFFNESS-SCALAR-LEAKAGE-001`). This $P$ has a negative eigenvalue. Keep the same $H$ and take instead $B=\left(\begin{smallmatrix}1&0\\1&0\end{smallmatrix}\right)$. Now $P=BB^\top$ is the all-ones matrix and $HP+PH=2P$ still has a nonzero diagonal. The projection is relevant even with a positive semidefinite capacity.
 
 ## 08.33 Projection across scales
 
-For a lift $B$ the coarse quadratic form is $B^T L_{n+1}B$. In nonorthonormal coordinates its metric is $B^TB$. Identify the metric and scale before comparing operators. A fitted scalar and a nonzero residual are separate outputs (Book 07 §07.28).
+For an injective real lift $B$ into a Euclidean space the coarse quadratic form is $B^\top L_{n+1}B$ and the induced metric is $G=B^\top B$. The operator in this metric is $G^{-1}B^\top L_{n+1}B$. For the [simple cycle lift](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0728-compatibility-of-quadratic-forms) repeating the first entry, $G=\operatorname{diag}(2,1,\ldots,1)$. From three to four sites the quadratic form stays $L_3$ while the induced operator halves its first row.
 
 ## 08.34 The seam commutator
 
-The rank and support of a commutator constrain a finite measurement. Interpreting its squared norm as a curvature density needs a map to fields and the appropriate scaling. In particular, the rank-two calculation of Book 07 §07.29 leaves the continuum curvature undetermined.
+For this lift from $N$ to $N+1$ sites the [difference of the two compositions](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0729-the-seam-in-one-and-four-dimensions) $C=L_{N+1}B-BL_N$ is rectangular. For $N\ge3$ its rank is two and its squared Frobenius norm is four, even when the forms agree. For a single undirected edge at $N=2$ the values are one and two. Interpreting a norm as a curvature density needs a map to fields and a scale.
 
 ## 08.35 Variations
 
-A seam variation tests a restricted set of changes. The variation of the full action must include every term and the independent internal variables. A stress tensor representative can agree on a subspace of variations and differ on its complement (Book 07 §§07.30–31).
+At fixed $B$ and $L_{N+1}$, varying $L_N$ by $\epsilon D$ gives [derivative](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0730-variation-of-one-seam-and-of-the-total-action) $-2\langle C,BD\rangle$ for $\|C\|_{\rm F}^2$. A [symmetric test](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0731-which-stress-is-visible-to-a-variation) cannot distinguish stress representatives differing by a skew matrix. The variation of the full action must include every term and the independent internal variables.
 
 ## 08.36 The Poisson compatibility condition
 
-On a connected finite cycle $\ker L$ consists of constants. The equation $Lu=f$ requires $\sum f_i=0$. If this holds, the zero-mean gauge selects a unique solution. A point pair with opposite strengths is admissible. A nonzero isolated point charge needs a changed source or boundary. Stationarity alone does not establish neutrality. See Book 07 §07.32.
+On the connected undirected cycle with unit weights, $\ker L$ consists of constants since the energy sums squared differences. Symmetry gives $\operatorname{im}L=(\ker L)^\perp$. Hence $Lu=f$ has a solution exactly when $\sum_i f_i=0$. A zero-mean gauge then selects one solution. A point pair with opposite strengths is admissible. For $f=e_0$ [stationarity at fixed mean](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0732-the-missing-mode-in-the-poisson-equation) gives $Lu=e_0-\mathbf1/N$. Solving for an isolated charge requires changing the source or the boundary.
 
 ## 08.37 Results available for a transfer
 
 | Result | Hypotheses and conclusion |
 |---|---|
-| [Homogeneous fixed point](../03_FORMALIZATION/D0/Cosmology/ArchiveHomogeneousState.lean) | A map preserving mass and homogeneity on a finite nonempty carrier fixes every homogeneous input. It need not homogenize other inputs. |
-| [Zero-mean mode](../03_FORMALIZATION/D0/Cosmology/ZeroMeanModes.lean) | A nonzero real vector with zero sum has a negative component. Its time dependence is unspecified. |
-| [Transient acceleration](../03_FORMALIZATION/D0/Cosmology/TransientAcceleration.lean) | For $c>0$, $v<0$, $\lambda>1$ and three positive denominators, the second difference of $1/(c+v\lambda^j)$ at $j=-1,0,1$ is positive. |
-| [Normalized update](../03_FORMALIZATION/D0/Cosmology/ConcreteEntropyArchiveFlow.lean) | For fixed $\rho_i>0$, normalize $\rho_i e^{s_i}$ back to total mass, with $s_i=\eta G(\rho-\bar\rho)_i$. Two outputs coincide iff their scores differ by one common constant. Keeping $Z=\sum_i \rho_i e^{s_i}$ too fixes every score. A homogeneous input is fixed if $G(0)=0$. |
-| [Nearest density](../03_FORMALIZATION/D0/Cosmology/FloorMassProjection.lean) | On $N>0$ sites the [mass equation](../03_FORMALIZATION/D0/Probability/ArchiveFloorWaterFilling.lean) $\sum_i\max(\rho_i-\nu,b)=M$ has a solution iff $M\ge Nb$. The vector is the unique least-squares projection, including at $M=Nb$ where the shift can vary. Every feasible input is fixed. |
-| [Spectral moments](../03_FORMALIZATION/D0/Geometry/SpectralActionLadder.lean) | For positive $\rho$ the first trace is $\sum_i L_{ii}/\rho_i$. For symmetric $L$ the second splits into a diagonal term and twice an off-diagonal action proxy. With a positive floor and entries bounded by $B$ in magnitude the $k$th trace is bounded in magnitude by $N^{k+1}(B/\rho_{\min})^k$ for $k\ge3$. |
+| [Homogeneous fixed point](../03_FORMALIZATION/D0/Cosmology/ArchiveHomogeneousState.lean#L17-L39) | On $N>0$ sites a map preserving mass and homogeneity fixes every homogeneous input since its value must be mass divided by $N$. The identity map obeys both assumptions without homogenizing an inhomogeneous input (`D0-COSMO-HOMOGENEOUS-FIXED-POINT-001`). |
+| [Zero-mean mode](../03_FORMALIZATION/D0/Cosmology/ZeroMeanModes.lean#L11-L42) | A nonzero finite real vector with zero sum has **both** signs. Its time dependence is unspecified. See [the density test](#08514-local-pressure-capacity-and-density). |
+| [Transient acceleration](../03_FORMALIZATION/D0/Cosmology/TransientAcceleration.lean#L12-L57) | With $v<0$, $\lambda>1$ and $c+v\lambda>0$, all three $d_j=c+v\lambda^j$ for $j=-1,0,1$ are positive. The second difference of $1/d_j$ is $(-v)(c-v)(\lambda-1)^2/(\lambda d_{-1}d_0d_1)>0$. No expansion history follows from these three samples. |
+| [Normalized update](../03_FORMALIZATION/D0/Cosmology/ConcreteEntropyArchiveFlow.lean#L12-L58) | On $N>0$ sites fix $\rho_i>0$, $M=\sum_i\rho_i$ and $\bar\rho=M/N$. For scores $s_i=\eta G(\rho-\bar\rho\mathbf1)_i$ put $Z=\sum_i\rho_i e^{s_i}$ and $x_i=M\rho_i e^{s_i}/Z$. This preserves mass and positivity. Two outputs coincide iff the scores differ by one common constant. [Retaining $Z$](../03_FORMALIZATION/D0/Cosmology/ConcreteEntropyArchiveFlow.lean#L76-L103) then fixes each $s_i=\log(x_i Z/(M\rho_i))$. A homogeneous input is fixed if $G(0)=0$ (`D0-COSMO-CONCRETE-FLOW-001`). |
+| [Nearest density](../03_FORMALIZATION/D0/Cosmology/FloorMassProjection.lean#L18-L58) | On $N>0$ sites prescribe mass $M$ and floor $b$. The [equation](../03_FORMALIZATION/D0/Probability/ArchiveFloorWaterFilling.lean#L29-L82) $\sum_i\max(\rho_i-\nu,b)=M$ has a solution iff $M\ge Nb$. The shifted and clipped vector uniquely minimizes squared distance to $\rho$ and fixes every feasible input (`D0-COSMO-FLOOR-PROJECTION-001`, `D0-COSMO-WATER-FILLING-001`). At $M=Nb$ every $\nu\ge\max_i\rho_i-b$ gives the same vector. Below threshold the code's constant fallback violates the floor. |
+| [Spectral moments](../03_FORMALIZATION/D0/Geometry/SpectralActionLadder.lean#L16-L41) | For [the weighted operator](../03_FORMALIZATION/D0/Geometry/ConformalLaplacianTrace.lean#L14-L23) $A_{ij}=L_{ij}/\sqrt{\rho_i\rho_j}$ with $\rho_i>0$, $\operatorname{Tr}A=\sum_i L_{ii}/\rho_i$. For real symmetric $L$, $\operatorname{Tr}(A^2)=\sum_i A_{ii}^2+2\sum_{i<j} A_{ij}^2$. On $N>0$ sites with $\rho_i\ge\rho_{\min}>0$ and entries of $L$ bounded in magnitude by $B$, [the $k$th trace](../03_FORMALIZATION/D0/Geometry/SpectralActionLadder.lean#L136-L150) is bounded in magnitude by $N^{k+1}(B/\rho_{\min})^k$ for $k\ge3$. |
 
-The update and the projection have different inputs. The former assumes an exponential law. The latter assumes squared distance. Neither supplies a geometric time profile or a uniform limit as $N$ grows.
+Recovering the scores at one input leaves the rule undetermined. For example $(\eta,G)$ and $(2\eta,G/2)$ give the same scores. The normalized update assumes an exponential law. The projection assumes squared distance. Neither supplies a geometric time profile or a uniform limit as $N$ grows.
 
 ## 08.38 What the executable examples test
 
-* `vp_cosmology_entropy_flow_likelihood.py` implements the three-cycle softmax example with a fixed positive input and **synthetic** data. It tries to change internal parameters and checks that only the declared calibration inputs are accepted.
-* `vp_spectral_action_eh_coefficient.py` and `vp_spectral_action_expansion_stability.py` evaluate finite traces and variations. See Book 07 §07.41 for the scope of the action proxy.
-* `vp_v1133_bao_sde_reproducible_passport.py` checks the legacy file inventory and covariance dimensions when present. The old `D0-COSMO-004` and `D0-COSMO-005` names denote historical calculations. §08.48 has the current distance test and its own inputs.
+* The [three-cycle calculation](../04_CERTIFICATES/vp_cosmology_entropy_flow_likelihood.py#L13-L59) is **synthetic**. For $\rho=(1.1,0.9,1)$ and $\eta=1$ it applies the pseudoinverse $L/9$ of $L=3I-\mathbf1\mathbf1^\top$ to the centred density. The result after normalization is approximately $(1.134343,0.868243,0.997414)$. The code checks the floor on this output. It does not apply the floor projection. It tries five calibration triples against $(1.5,1.2,1.35)$ with covariance $0.1I$ and rejects extra keys for six internal fields. In the [score model](#0831-what-the-formal-split-establishes), $(z_{\rm pivot},\gamma,A_{\rm amp})=(1,0.2,1)$ and $(0.5,0.1,2)$ give identical predictions for every shape. Accepting the three inputs cannot establish separate estimates of all three.
+* For $\rho=(1,5/4,3/2)$ on the same cycle, the [trace calculation](../04_CERTIFICATES/vp_spectral_action_eh_coefficient.py#L66-L122) gives $\operatorname{Tr}A=74/15$, $\sum_{i<j}A_{ij}^2=2$ and $\operatorname{Tr}(A^2)=2776/225$. The last quantity is called `a2_proxy` here. The [expansion test](../04_CERTIFICATES/vp_spectral_action_expansion_stability.py#L28-L84) fits a different finite heat curve at side 128 and checks seam and field variations at [level $n=13$](../04_CERTIFICATES/vp_archive_seam_curvature_action.py#L29-L41), with 15 and 16 sites. See [§07.6](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#076-geometric-heat-trace-and-einstein-interface) and [the conserved matrix](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#the-edge-derivative-and-the-conserved-matrix) before interpreting either calculation as gravity.
+* The [legacy file test](../04_CERTIFICATES/vp_v1133_bao_sde_reproducible_passport.py#L7-L34) looks for a separate v11.33 bundle. With no bundle manifest it prints `SKIP_V11_33_BAO_SDE_EXTERNAL_DATA_REQUIRED` even when the [current DR2 inputs](#0848-desi-baryon-acoustic-oscillations) are available. With the manifest it checks filenames, hashes and dimensions. It computes no likelihood. `D0-COSMO-004` and `D0-COSMO-005` are [historical labels](../02_REGISTRY/aliases.csv).
 
 ## 08.39 SI calibration
 
-[The calibration interface](../03_FORMALIZATION/D0/Bridge/SICalibrationBoundary.lean) sends $(a_0,a_2)$ to the action values $(c_0a_0,c_2a_2)$. It returns the original trace pair under projection. This separates unit or amplitude changes from changes of the spectrum. The dimensionless traces alone assign no SI value to $G_N$, $H_0$ or $\Lambda$.
+The [calibration interface](../03_FORMALIZATION/D0/Bridge/SICalibrationBoundary.lean#L18-L53) maps $(a_0,a_2)$ to $(c_0a_0,c_2a_2)$ and retains the original pair. The [numerical check](../04_CERTIFICATES/vp_si_calibration_boundary.py#L65-L73) changes the multipliers from $(1,1)$ to $(5/2,1/8)$, giving $(37/3,347/225)$ on the preceding example (`D0-BRIDGE-SI-CALIBRATION-BOUNDARY-001`).
+
+A [second interface](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean#L10-L56) adds the two scaled terms and copies $H_0,G_N,\Lambda$ from the external record (`D0-BRIDGE-SI-CALIBRATION-CLOSURE-001`). Its `CoreProducesSIConstants` predicate is defined as false. A field `units_declared` stores a proposition. The construction does not require a proof of it. State the actual units and their source in the [comparison](#0840-the-observing-protocol).
 
 ## 08.40 The observing protocol
 
-Declare the time, frequency or distance coordinate on which an instrument reports. If a latent quantity is measured indirectly, specify the response and its uncertainty. Parameters supplied to make this conversion belong in the comparison record.
+Declare the time, frequency or distance coordinate on which an instrument reports. If a latent quantity is measured indirectly, specify the response and its uncertainty. State which parameters were estimated using the test rows, which were calibrated elsewhere and which were fixed before data access. Compare all models on the same selection with the same covariance and report the baseline.
 
 ## 08.41 Reproduction
 
-The links below give the files, commands and decisions for each measurement. Successful arithmetic can coexist with a failed model criterion or a missing physical comparison. The [superseded outputs](../90_ARCHIVE/withdrawn_comparisons_2026_12_21/README.md) are retained to explain the corrections.
+Start at the repository root with the [certificate dependencies](../requirements.txt). Run each command with the indicated inputs. Check the file hashes, row count and reported decision as well as the exit code. Successful arithmetic can coexist with a failed model criterion or a missing physical comparison. The [superseded outputs](../90_ARCHIVE/withdrawn_comparisons_2026_12_21/README.md) preserve the previous comparisons and their replacements.
 
 ## 08.42 Global pressure and local propagation
 
-The sign in §08.6.2 concerns a derivative of the full log determinant. In §08.45 the proposed [propagation law](../03_FORMALIZATION/D0/Matter/NeutrinoPhasonWaves.lean) uses proxies $x,z$ and $u=x/\varphi^2$. With $g=(1+100|u-\operatorname{round}(u)|)^{-1}$, the damping is $D=\exp[-\delta_0^2\log(1+z)g]$. The distance to the nearest integer is at most $1/2$, so $1/51\le g\le1$. Thus $D=1$ at zero depth and $0<D<1$ for $z>0$. The determinant sign does not select this law.
+The [scalar loop signs](#0862-logarithmic-derivative-of-a-loop) concern derivatives in a specified family. The proposed [propagation law](../03_FORMALIZATION/D0/Matter/NeutrinoPhasonWaves.lean#L85-L116) uses proxies $x,z$ and $u=x/\varphi^2$. With $g=(1+100|u-\operatorname{round}(u)|)^{-1}$ the damping is $D=(1+z)^{-\delta_0^2 g}$. Integer and half-integer $u$ attain $g=1$ and $g=1/51$ respectively. Thus for $z\ge0$,
+
+$$
+(1+z)^{-\delta_0^2}\le D\le(1+z)^{-\delta_0^2/51}.
+$$
+
+At zero depth $D=1$ and at positive depth $0<D<1$. The determinant sign does not select this law or supply the [detector response](#0845-icecube).
 
 ## 08.43 Matter comparisons
 
-The particle-mass and nuclear short-range correlation tests in [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md) have their own measured quantities and data releases. They do not constrain the normalization of a primordial spectrum without a separate transfer.
+The [charged-lepton masses](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#048-charged-leptons-as-a-concrete-finite-variational-selector-family) and [nuclear short-range correlations](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#04v-nuclear-shell-contact-src-operator) have their own measured quantities and data releases. They do not constrain the normalization of a primordial spectrum without a separate transfer.
 
 ## 08.44 Local strain and lensing
 
-Book 07 §07.42 gives a model in which one coordinate is invisible to an assigned projection while its norm enters a positive quadratic form. This does not predict a galactic velocity, lensing shear or a common origin for local strain and accelerated expansion.
+[Book 07 §07.42](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0742-a-model-with-an-invisible-archive-coordinate) gives a model in which one coordinate is invisible to an assigned projection while its norm enters a positive quadratic form. This does not predict a galactic velocity, lensing shear or a common origin for local strain and accelerated expansion.
 
 ## 08.45 IceCube
 

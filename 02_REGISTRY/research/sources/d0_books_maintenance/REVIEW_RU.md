@@ -1160,3 +1160,35 @@ Blob `ab3a68ccafebd44ceb31ab5d04a84ee49d261410`. [Начало исходной 
 | 266–269 | §08.15 | [§07.34](../../../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0734-what-book-08-can-use) сохраняет масштабную свободу. Пограничные члены и вариации не выводятся из ковариации. |
 | 270–273 | §08.16 | Оставлено различие между сбоем воспроизведения и отсутствием физического перехода. Атрибуция отказа требует контролей. |
 | 274–277 | §08.31.1 | 44 и 710 оказались [числителями](../../../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0723-return-windows-and-residue-counts). Исправлена отсылка к [повороту без точного периода](../../../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0725-irrational-rotation-and-finite-return). Старая нумерация сохранена. |
+| 278–281 | §08.32 | Сопоставлены следы 66, 718 и 33. [Кососимметричный тест](../../../../03_FORMALIZATION/D0/Matter/VectorOperatorOrigin.lean#L44-L56) требует всех направлений. [Тождество для следа](../../../../03_FORMALIZATION/D0/Matter/TraceDecompositionSigns.lean#L34-L48) в [частной лемме](../../../../03_FORMALIZATION/D0/Geometry/EdgeStiffnessOrigin.lean#L47-L84) принято как вход. Для обмена H и P из единиц HP+PH=2P даже при P=BBᵀ. |
+| 282–285 | §08.33 | [Подъём 3→4](../../../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0728-compatibility-of-quadratic-forms) сохраняет форму. В метрике diag(2,1,1) первая строка оператора делится на два. |
+| 286–289 | §08.34 | [Разность композиций](../../../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0729-the-seam-in-one-and-four-dimensions) прямоугольна. Ранг и квадрат нормы 2,4 сменяются 1,2 у отдельного ребра. |
+| 290–293 | §08.35 | [Производная при фиксированном подъёме](../../../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0730-variation-of-one-seam-and-of-the-total-action) оставляет проверку остальных вариаций. Косая часть невидима на симметричных пробах. |
+| 294–297 | §08.36 | [Стационарность при фиксированном среднем](../../../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0732-the-missing-mode-in-the-poisson-equation) центрирует единичный источник. Для исходного уравнения нужна нейтральность. |
+| 298–304 | §08.37, три первые строки | [Сохранение массы](../../../../03_FORMALIZATION/D0/Cosmology/ArchiveHomogeneousState.lean#L17-L39), оба знака и [вторая разность](../../../../03_FORMALIZATION/D0/Cosmology/TransientAcceleration.lean#L12-L57) проверены по доказательствам. При v<0 и λ>1 достаточно положительности последнего знаменателя. |
+| 305–306 | Два преобразования | [Нормировка](../../../../03_FORMALIZATION/D0/Cosmology/ConcreteEntropyArchiveFlow.lean#L55-L93) восстанавливает значения с множителем Z. Замена (η,G) на (2η,G/2) их сохраняет. [Проекция](../../../../03_FORMALIZATION/D0/Cosmology/FloorMassProjection.lean#L18-L58) ниже порога массы даёт константу, нарушающую нижнюю границу. |
+| 307–310 | Моменты | Добавлены [взвешенный оператор](../../../../03_FORMALIZATION/D0/Geometry/ConformalLaplacianTrace.lean#L14-L23) и явный двойной счёт. [Оценка](../../../../03_FORMALIZATION/D0/Geometry/SpectralActionLadder.lean#L136-L150) зависит от числа узлов. |
+| 311–313 | §08.38 | Проверены [три узла](../../../../04_CERTIFICATES/vp_cosmology_entropy_flow_likelihood.py#L13-L59) и инвариантность обновления на 64 входах из {0.4,0.8,1.2,2}³. Две разные калибровки дают одинаковую синтетическую оценку −0.34042317. |
+| 314–316 | Скрипты | [Следы](../../../../04_CERTIFICATES/vp_spectral_action_eh_coefficient.py#L66-L122) равны 74/15 и 2776/225. Для уровня n=13 проверены размеры 15 и 16. Старый [v11.33](../../../../04_CERTIFICATES/vp_v1133_bao_sde_reproducible_passport.py#L7-L34) без манифеста сообщает SKIP. Его замена в §08.48. |
+| 317–320 | §08.39 | [Изменение коэффициентов](../../../../04_CERTIFICATES/vp_si_calibration_boundary.py#L65-L73) даёт 37/3 и 347/225. [Второй интерфейс](../../../../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean#L10-L56) копирует три константы и не проверяет объявление единиц. |
+| 321–324 | §08.40 | Требуется различать величины, оценённые на той же выборке, внешние калибровки и заранее заданные значения. |
+| 325–328 | §08.41 | К [архиву заменённых сравнений](../../../../90_ARCHIVE/withdrawn_comparisons_2026_12_21/README.md) добавлен порядок проверки входов, количества строк и решения. |
+| 329–332 | §08.42 | Для [затухания](../../../../03_FORMALIZATION/D0/Matter/NeutrinoPhasonWaves.lean#L85-L116) выведены обе границы с достижением на целых и полуцелых фазах. Знак производной петли их не определяет. |
+| 333–336 | §08.43 | Проложены пути к [массам](../../../../01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#048-charged-leptons-as-a-concrete-finite-variational-selector-family) и [ядерным данным](../../../../01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#04v-nuclear-shell-contact-src-operator). Амплитуда начального спектра остаётся отдельной целью. |
+| 337–340 | §08.44 | [Модель невидимой координаты](../../../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0742-a-model-with-an-invisible-archive-coordinate) оставлена с границей вывода о линзировании и вращении галактик. |
+
+**Повтор §§08.0–44.** Из корня на `72939415f6f35b56f07ce5ee3128ddb11665379a` с зависимостями проекта. Тесты формы и границ просмотреть вместе с выводом. Ожидаемы открытая метка щели, отсутствие карты петли, пропуск для H₀ и без старого набора v11.33. Текущая проверка 13 расстояний использует другие входы.
+
+```sh
+set -e
+for cert in archive_pressure_coupling_from_relative_acceleration strong_logdet_pressure_coupling \
+  logdet_second_response_and_stability dark_archive_transfer_owner \
+  boundary_dark_survey_driver_kernel final_survey_likelihood_and_baryon_form_factor_closure_20260522 \
+  sde_feedback_reduction window_scale_discriminant_forced phason_flip_entropy_sde \
+  vacuum_cubic_window phason_wz_logdet_window_owner h0_evolving_w \
+  cosmology_entropy_flow_likelihood spectral_action_eh_coefficient \
+  spectral_action_expansion_stability v1133_bao_sde_reproducible_passport si_calibration_boundary
+do
+  python3 -B "04_CERTIFICATES/vp_$cert.py"
+done
+```
