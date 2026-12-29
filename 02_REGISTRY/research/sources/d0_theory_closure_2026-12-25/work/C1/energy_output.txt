@@ -1,0 +1,10 @@
+internal block at zero: (28, 28) det = -81*(A*D - B**2)**7/4294967296
+stationary density = -dr∧omega_LC/det(E) + kinetic: exact
+longitudinal curl determined by mean link: det = 1/(A*D - B**2)
+both z = -4 G^(-1) grad(phi), z transverse = 0
+trace : G*flux = [trace0/2, trace1/2]
+difference : G*flux = [-diff0/2, -diff1/2]
+shear : G*flux = [shear0/2, shear1/2]
+field 0 : G*flux = [-3*p0, -3*p1]
+field 1 : G*flux = [-3*q0, -3*q1]
+no independent equations dropped in internal solve
