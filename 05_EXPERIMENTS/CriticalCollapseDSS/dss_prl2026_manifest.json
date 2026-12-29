@@ -18,7 +18,11 @@
   "lean_owners": [
     "D0.Gravity.CriticalCollapseDSS"
   ],
-  "archived_example": "https://github.com/gvakhrushev/d0_15/blob/a66b2e73421a3cf476c90e0e74a32f2bb21a8a1f/90_ARCHIVE/d0_branch_recovery_2026_12_04/snapshots/archive-d0v15-main/09_LEAN_FORMALIZATION/D0/Gravity/EchoCapacityHorizon.lean",
+  "archived_example": {
+    "snapshot": "https://github.com/gvakhrushev/d0_15/tree/a66b2e73421a3cf476c90e0e74a32f2bb21a8a1f/90_ARCHIVE/d0_branch_recovery_2026_12_04/snapshots/archive-d0v15-main",
+    "filename": "EchoCapacityHorizon.lean",
+    "git_blob": "cf28aff6bc7481959d598994f4815e75d29484c4"
+  },
   "book": "Book 07 §07.49",
   "status": "BRIDGE_RECORDED_CRITICAL_COLLAPSE_DSS_ECHO_LATTICE",
   "notebook_repro": "SKIP_DSS_NOTEBOOK_REPRODUCTION_TOOL_REQUIRED",

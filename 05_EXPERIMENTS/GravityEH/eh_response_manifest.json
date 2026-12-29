@@ -2,7 +2,11 @@
   "passport_id": "D0-GRAV-EH-001",
   "title": "Historical proposal for a finite Einstein response",
   "book": "Book 07 §07.41",
-  "historical_script": "https://github.com/gvakhrushev/d0_15/blob/a66b2e73421a3cf476c90e0e74a32f2bb21a8a1f/90_ARCHIVE/d0_branch_recovery_2026_12_04/snapshots/archive-d0v15-main/05_CERTS/vp_spectral_action_einstein_tensor_response.py",
+  "historical_script": {
+    "snapshot": "https://github.com/gvakhrushev/d0_15/tree/a66b2e73421a3cf476c90e0e74a32f2bb21a8a1f/90_ARCHIVE/d0_branch_recovery_2026_12_04/snapshots/archive-d0v15-main",
+    "filename": "vp_spectral_action_einstein_tensor_response.py",
+    "git_blob": "06e58282273f1b6f6e7f14582388e03a01a12121"
+  },
   "scope": "The archived program printed five literal success messages. It did not compute the variation, a Bianchi identity, or the proposed negative controls. This proposal has no active certificate.",
   "related_claim_ids": [
     "D0-SPECTRAL-EINSTEIN-001",
