@@ -1,3 +1,4 @@
+import D0.Foundation.EndogenousActionQuantum
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Data.Real.Basic
@@ -511,4 +512,129 @@ theorem origin_paid_cut (p : ℝ) (hp : 0 < p) (hp1 : p < 1) (base : ℕ)
 #print axioms entropy_clock
 #print axioms origin_paid_cut
 
+end D0.PaidPreparation
+
+/-! The clock-to-action application only constrains transitions actually
+reached with positive weight. Unused transitions retain their excess. -/
+namespace D0.PaidPreparation
+open D0.Foundation.VerifiabilityNecessity D0.Foundation.EndogenousActionQuantum
+
+variable {P : VerificationProtocol} {W Z : Type*} [Fintype W] [Fintype Z]
+
+/-- At least two nonidentity traversals per delivered sign. Additional
+nonnegative work need not be a multiple of the nominal action quantum. -/
+theorem action_bill (A : ActionProtocol P) (L n : ℕ) (x y : Fin n → P.State)
+    (changes : ∀ i, x i ≠ y i) (copies : 2*L ≤ n) (fixed : ℝ) (hf : 0 ≤ fixed) :
+    let R := fixed + (∑ i, A.action (x i) (y i)) - 2 * (L : ℝ)
+    0 ≤ R ∧ (min 1 R ≤ 0 → fixed = 0 ∧ n = 2*L ∧ ∀ i, A.action (x i) (y i) = S_min) := by
+  have d (i : Fin n) : 0 ≤ A.action (x i) (y i) - 1 :=
+    sub_nonneg.mpr (A.action_nontrivial _ _ (changes i))
+  have tot : 0 ≤ ∑ i, (A.action (x i) (y i) - 1) :=
+    Finset.sum_nonneg (fun i _ => d i)
+  have e : (∑ i, (A.action (x i) (y i) - 1)) = (∑ i, A.action (x i) (y i)) - n := by
+    simp [Finset.sum_sub_distrib]
+  have bound : 2 * (L : ℝ) ≤ n := by exact_mod_cast copies
+  dsimp only
+  refine ⟨by linarith, fun h => ?_⟩
+  have k := (min_le_iff.mp h).resolve_left (by norm_num)
+  refine ⟨by linarith, ?_, ?_⟩
+  · have h' : (n : ℝ) = 2 * (L : ℝ) := by linarith
+    exact_mod_cast h'
+  · intro i
+    have single := Finset.single_le_sum (s := Finset.univ) (fun j _ => d j) (Finset.mem_univ i)
+    unfold S_min
+    linarith [d i]
+
+/-- The physical input is that the cumulative usable budget covers the
+sum of nominal signs and clipped excess, up to bounded rounding. The finite
+window test is applied after preloading, as in (257). -/
+theorem origin_action [DecidableEq W] (A : ActionProtocol P)
+    (p : ℝ) (hp : 0 < p) (hp1 : p < 1)
+    (len : W → ℕ) (word : Z → W) (μ : Z → ℝ) (hm : ∀ z, 0 ≤ μ z) (total : ∑ z, μ z = 1)
+    (norm : ∑ w, p ^ len w = 1)
+    (n : Z → ℕ) (x y : ∀ z, Fin (n z) → P.State) (changes : ∀ z i, x z i ≠ y z i)
+    (copies : ∀ z, 2 * len (word z) ≤ n z) (fixed : Z → ℝ) (hf : ∀ z, 0 ≤ fixed z)
+    (admit : ℕ → ℝ → Prop) :
+    let s (w : W) := ∑ z, if word z = w then μ z else 0
+    let R (z : Z) := fixed z + (∑ i, A.action (x z i) (y z i)) - 2 * (len (word z) : ℝ)
+    let extra := ∑ z, μ z * min 1 (R z)
+    (∀ ε : ℝ, 0 < ε → ∃ k : ℕ, 0 < k ∧ ∃ c, admit k c ∧
+      c < k * (-(∑ w, s w * Real.log (s w)) / (-Real.log p) + ε)) →
+    (∀ k c, admit k c → eventualTest (k * ((∑ w, s w * (len w : ℝ)) + extra) - c)) →
+    (∀ w, s w = p ^ len w) ∧ ∀ z, 0 < μ z → fixed z = 0 ∧ n z = 2 * len (word z) ∧
+      ∀ i, A.action (x z i) (y z i) = S_min := by
+  intro s R extra codes test
+  have hs (w : W) : 0 ≤ s w := by
+    apply Finset.sum_nonneg
+    intro z _
+    split
+    · exact hm z
+    · exact le_rfl
+  have mass : ∑ w, s w = 1 := by
+    unfold s
+    rw [Finset.sum_comm]
+    simpa using total
+  have bill (z : Z) := action_bill A (len (word z)) (n z) (x z) (y z)
+    (changes z) (copies z) (fixed z) (hf z)
+  have pos (z : Z) : 0 ≤ μ z * min 1 (R z) :=
+    mul_nonneg (hm z) (le_min zero_le_one (bill z).1)
+  have nonneg : 0 ≤ extra := Finset.sum_nonneg (fun z _ => pos z)
+  obtain ⟨no, law⟩ := entropy_clock p hp hp1 len s extra nonneg hs mass norm
+    (port_ceiling _ _ admit codes (fun k c a => sub_nonpos.mp (no_gain_of_test (test k c a))))
+  refine ⟨congrFun law, fun z hz => (bill z).2 ?_⟩
+  have single : μ z * min 1 (R z) ≤ extra :=
+    Finset.single_le_sum (fun j _ => pos j) (Finset.mem_univ z)
+  rw [no] at single
+  exact nonpos_of_mul_nonpos_right single hz
+
+#print axioms action_bill
+#print axioms origin_action
+end D0.PaidPreparation
+
+/-! Finite response tests and their profinite closure. -/
+namespace D0.PaidPreparation
+open Filter Topology
+
+/-- An open opportunity for each admitted state in a compact space
+already has a common finite horizon. The successful words can differ. -/
+theorem compact_opportunity {K A : Type*} [TopologicalSpace K]
+    (states : Set K) (compact : IsCompact states) (yes : K → List A → Prop)
+    (obs : ∀ w, IsOpen {x | yes x w}) (existsWord : ∀ x ∈ states, ∃ w, yes x w) :
+    ∃ n : ℕ, ∀ x ∈ states, ∃ w, w.length ≤ n ∧ yes x w := by
+  have cover : states ⊆ ⋃ w, {x | yes x w} := by
+    intro x h
+    exact Set.mem_iUnion.mpr (existsWord x h)
+  obtain ⟨s, hs⟩ := compact.elim_finite_subcover _ obs cover
+  refine ⟨s.sup List.length, ?_⟩
+  intro x hx
+  obtain ⟨w, hw, hit⟩ := Set.mem_iUnion₂.mp (hs hx)
+  exact ⟨w, Finset.le_sup hw, hit⟩
+
+/-- All actual unresolved prefixes can eventually receive a certificate.
+Arbitrarily long windows with no possible certificate put the zero profile
+in the closure and rule out a finite set of actual profiles. -/
+theorem zero_profile {U A : Type*} (q : U → List A → Bool)
+    (escape : ∀ u, ∃ w, q u w = true)
+    (hard : ∀ n : ℕ, ∃ u, ∀ w, w.length ≤ n → q u w = false) :
+    (fun _ => false) ∈ closure (Set.range q) \ Set.range q ∧
+    (Set.range q).Infinite := by
+  choose u hu using hard
+  have limit : Tendsto (fun n => q (u n)) atTop (𝓝 (fun _ => false)) := by
+    apply tendsto_pi_nhds.mpr
+    intro w
+    apply tendsto_const_nhds.congr'
+    exact (eventually_ge_atTop w.length).mono (fun n hn => (hu n w hn).symm)
+  have h : (fun _ => false) ∈ closure (Set.range q) :=
+    mem_closure_of_tendsto limit (Eventually.of_forall (fun n => ⟨u n, rfl⟩))
+  have no : (fun _ => false) ∉ Set.range q := by
+    rintro ⟨x, eq⟩
+    obtain ⟨w, hw⟩ := escape x
+    simp [eq] at hw
+  refine ⟨⟨h, no⟩, ?_⟩
+  intro fin
+  rw [fin.isClosed.closure_eq] at h
+  exact no h
+
+#print axioms compact_opportunity
+#print axioms zero_profile
 end D0.PaidPreparation

@@ -96,15 +96,18 @@ class Trial:
     word: str
     first: int
     end: int
+    reply: str = ""
 
 
-def read_trials(stream, h):
+def read_trials(stream, h, *, both=False):
     if h < 1:
         raise ValueError("h должно быть положительным")
     rows = csv.reader(stream)
     if next(rows, None) != ["word", "reply", "first", "ticks"]:
         raise ValueError("Нужны столбцы word,reply,first,ticks")
     trials = []
+    if both and h != 1:
+        raise ValueError("В непрерывном опыте одна строка соответствует одной команде")
     for idx, row in enumerate(rows, 2):
         if len(row) != 4:
             raise ValueError(f"Строка {idx}, ожидаются четыре поля")
@@ -113,13 +116,15 @@ def read_trials(stream, h):
             raise ValueError(f"Строка {idx}, слово вне среза")
         if len(reply) != len(word) or set(reply) - set("AB"):
             raise ValueError(f"Строка {idx}, неполный или неверный ответ")
-        if word != reply:
+        if both and trials and (word == reply) != (trials[0].word == trials[0].reply):
+            raise ValueError(f"Строка {idx}, ответы несовместимы с одним неизменным битом")
+        if not both and word != reply:
             raise ValueError(f"Строка {idx}, расхождение. Подтверждать равенство этим протоколом нельзя")
         first, end = int(f), int(t)
         if (first < 2*ticks(word[0]) or end-first < 2*ticks(word[1:])
                 or (len(word) == 1 and first != end)):
             raise ValueError(f"Строка {idx}, несовместимые часы")
-        trials.append(Trial(word, first, end))
+        trials.append(Trial(word, first, end, reply))
     if not trials:
         raise ValueError("Нет завершённых запусков")
     return trials
@@ -204,7 +209,7 @@ def stream_path(prior, trials):
     """
     if set(prior)-set("AB"):
         raise ValueError("Предыдущий ответ записывается буквами A и B")
-    stream = "".join(t.word for t in trials)
+    stream = "".join(t.reply or t.word for t in trials)
     n, m = len(trials), len(prior)
     for a, b in zip(prior, stream):
         if a != b:
@@ -300,12 +305,13 @@ def main():
     cli.add_argument("--tape", action="store_true", help="Напечатать старую ленту, если она существует")
     args = cli.parse_args()
     height = args.height if args.prior is None else 1
+    both = args.prior is not None
     try:
         if args.csv == "-":
-            trials = read_trials(sys.stdin, height)
+            trials = read_trials(sys.stdin, height, both=both)
         else:
             with open(args.csv, encoding="utf-8-sig", newline="") as file:
-                trials = read_trials(file, height)
+                trials = read_trials(file, height, both=both)
         if args.prior is not None:
             failed, plan = stream_explain(args.prior, trials)
         else:
@@ -314,7 +320,8 @@ def main():
         cli.error(str(error))
     if args.prior is not None:
         if failed:
-            print(f"По (247) в модели §6ч равенство доказано к концу команды {failed}.")
+            claim = "равенство" if trials[0].word == trials[0].reply else "неравенство"
+            print(f"По (247) в модели §6ч {claim} доказано к концу команды {failed}.")
         else:
             print("Подтверждения нет. Старый источник допускает весь журнал.")
             if args.tape:

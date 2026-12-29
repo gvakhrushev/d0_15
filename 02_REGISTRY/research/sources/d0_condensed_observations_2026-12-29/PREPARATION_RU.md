@@ -344,6 +344,7 @@ $$
 ```sh
 dir=02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29
 python3 -B -W error "$dir/check_preparation.py"
+python3 -B tools/lean_task_build.py narrow D0.Foundation.EndogenousActionQuantum
 (cd 03_FORMALIZATION && lake env lean "../$dir/Preparation.lean")
 ```
 

@@ -184,7 +184,16 @@ def inputs():
         except ValueError:
             continue
         raise ArithmeticError(("invalid input accepted", s))
-    print("21 deadlines | first vs final clock | 10 hostile logs rejected")
+    for sign in ("A,B,2,2\nB,A,4,4", "A,A,2,2\nB,B,4,4"):
+        log = tested.read_trials(StringIO("word,reply,first,ticks\n"+sign), 1, both=True)
+        require(tested.stream_explain(sign[2], log)[0] == 2, "old reply is public")
+    try:
+        tested.read_trials(StringIO("word,reply,first,ticks\nA,A,2,2\nB,A,4,4"), 1, both=True)
+    except ValueError:
+        pass
+    else:
+        raise ArithmeticError("inconsistent bit accepted")
+    print("21 deadlines | first vs final clock | both bit values | 11 hostile logs rejected")
 
 def labels(r):
     return ["".join(t) for t in product("AB", repeat=r)]
@@ -207,7 +216,7 @@ def block_entries(slots, limit):
 
 
 def stream_brute(prior, ts):
-    text = "".join(t.word for t in ts)
+    text = "".join(t.reply or t.word for t in ts)
     def oldest(i, charged):
         due = sum(t.end-length(t.word) for t in ts[:i+1])-charged
         tail = text[i:]
@@ -220,11 +229,14 @@ def stream_brute(prior, ts):
 
 def stream_controls():
     checked = fitted = 0
-    for log in product("AB", repeat=5):
+    for bit, log in product((0, 1), product("AB", repeat=5)):
         for prior in ("", "A", "BB", "ABBAAA", "".join(log[:2])):
             for delta in (0, 12, 14, 15, 16, 17, 18, 19, 20, 22, 24, 34, 39):
                 for where in (0, 2):
-                    ts = [tested.Trial(a, t, t) for j, a in enumerate(log)
+                    commands = "".join(log)
+                    if bit:
+                        commands = commands.translate(str.maketrans("AB", "BA"))
+                    ts = [tested.Trial(a, t, t, log[j]) for j, a in enumerate(commands)
                           for t in [2*length(a)+(delta if j == where else 0)]]
                     failed, plan = tested.stream_explain(prior, ts)
                     want = next((i for i in range(1, len(log)+1)
@@ -294,6 +306,14 @@ def funding():
     require(r < F(1, 40) and 1-r/(1-r) > F(38, 39), "exact drift bound")
     # A late tick in every trial is sufficient even at the least favourable letter.
     require(D < 2*k, "delay alone funds the packet")
+    # A half tick on every word already funds all orders for a pooled port.
+    # A port that resets after each word loses exactly that contribution.
+    require(k*(1+F(1, 2)) >= D > k*int(1+F(1, 2)), "fractional carry")
+    for grouped in range(1, 17):
+        for loss in range(5):
+            start = D+loss+1
+            earned = int(grouped*k*(1+F(1, 2)))-loss
+            require(start+earned >= D*(grouped+1), "fund next packet despite rounding")
     # Two stationary windows may share their entire randomness. Use all
     # rotations as a stationary preparation, compute the balance directly.
     count = 0
