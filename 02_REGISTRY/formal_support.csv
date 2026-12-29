@@ -220,3 +220,4 @@ D0.GRClosure.CurvedLorentzianBianchi,D0/GRClosure/CurvedLorentzianBianchi.lean,E
 D0.GRClosure.SeeleyDeWittCurvature,D0/GRClosure/SeeleyDeWittCurvature.lean,EXPLICIT_SUPPORT,04_CERTIFICATES/vp_track20_curved_bianchi_seeley_dewitt.py
 D0.GRClosure.TypedBridgeInterfaces,D0/GRClosure/TypedBridgeInterfaces.lean,EXPLICIT_SUPPORT,04_CERTIFICATES/vp_track21_typed_bridges_grfinish_wiring.py
 D0.GRClosure.GRFinishWiring,D0/GRClosure/GRFinishWiring.lean,EXPLICIT_SUPPORT,04_CERTIFICATES/vp_track21_typed_bridges_grfinish_wiring.py
+D0.Condensed.SectionOperator,D0/Condensed/SectionOperator.lean,EXPLICIT_SUPPORT,02_REGISTRY/research/sources/d0_condensed_operators/HANDOFF_RU.md
