@@ -1,6 +1,7 @@
 import D0.Condensed.TorusDecoderJoint
-import D0.Condensed.TorusDecoderSharp
-import D0.Condensed.TorusDecoderRefinement
+import D0.Condensed.TorusDecoderLoss
+import D0.Condensed.TorusDecoderRate
+import D0.Condensed.TorusDecoderReadout
 
 /-!
 # Recovery of the observable future on the D0 archive
@@ -123,6 +124,29 @@ theorem archive_precision_cap (law : VisibleDeletion U h) {b : V h → Fin K} {�
     (ok : Programs U b (Error ε)) (hk : 0 < K) (ho : 1 < occupancy h K) :
     2*ε < φ^2 / (Real.sqrt 5 * ((occupancy h K - 1 : ℕ) : ℝ)) :=
   precision_cap ((programs_iff_reads law _ _).mp ok) hk ho
+
+
+/-- An actual survivor of the finite nine-lift search executes the requested
+archive commands. No exact representative is passed to the observer. -/
+theorem finite_archive (law : VisibleDeletion U h) (hh : 0 < h)
+    {ε : ℝ} (hc : Calibrated h ε) {a : ℝ × ℝ} (ha : UnitSquare a)
+    {x : D0Continuum} {w : Word} (hw : block h w = archiveBlock h x)
+    (he : Near ε (torusCode w) (toTorus2 a)) {u : V h}
+    (ht : tag u = tag (archiveBlock h x)) (hit : ∃ m n, Nine m n ∧ Test ε a m n u)
+    (q : Commands) :
+    wordReader.profile (unpack u) q () = (archiveSource U).profile (h,x) q () := by
+  rw [← hw] at ht
+  rw [(finite_readout hh hc ha he u).mp ⟨ht,hit⟩]
+  exact (compatible_iff law x w).mp hw q
+
+/-- Two constants independent of h, for the same archive programs. -/
+theorem archive_scale (law : VisibleDeletion U h) (hh : 5 ≤ h) :
+    Programs U (tag (h := h)) (Error ((r/4)*r^h)) ∧
+    ∀ ε : ℝ, 0 ≤ ε → ∀ b : V h → Fin 6, Programs U b (Error ε) →
+      ε < (φ^2*6/Real.sqrt 5)*r^h := by
+  obtain ⟨a,b⟩ := six_scale hh
+  exact ⟨(programs_iff_reads law _ _).mpr a, fun ε he t ok =>
+    b ε he t ((programs_iff_reads law _ _).mp ok)⟩
 
 end
 

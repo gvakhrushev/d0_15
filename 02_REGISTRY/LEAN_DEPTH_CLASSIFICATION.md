@@ -7,7 +7,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | Group | Files | Code lines | Theorem or lemma headers |
 |---|---:|---:|---:|
 | Files explicitly listed for checking hypotheses | 8 | 499 | 25 |
-| GRClosure, Condensed and the extra named sources | 86 | 15133 | 1099 |
+| GRClosure, Condensed and the extra named sources | 89 | 15439 | 1120 |
 | Remaining Matter and Cosmology paths | 118 | 6979 | 710 |
 | Other sources under 45 nonblank code lines | 341 | 8334 | 1307 |
 | All remaining files | 567 | 109324 | 8636 |
@@ -52,16 +52,19 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [SectionProbe.lean](../03_FORMALIZATION/D0/Condensed/SectionProbe.lean) | 162 | 11 |
 | [SectionResidual.lean](../03_FORMALIZATION/D0/Condensed/SectionResidual.lean) | 48 | 3 |
 | [SolidPhi.lean](../03_FORMALIZATION/D0/Condensed/SolidPhi.lean) | 58 | 8 |
-| [TorusDecoder.lean](../03_FORMALIZATION/D0/Condensed/TorusDecoder.lean) | 95 | 12 |
+| [TorusDecoder.lean](../03_FORMALIZATION/D0/Condensed/TorusDecoder.lean) | 113 | 14 |
 | [TorusDecoderBlock.lean](../03_FORMALIZATION/D0/Condensed/TorusDecoderBlock.lean) | 86 | 13 |
 | [TorusDecoderDescent.lean](../03_FORMALIZATION/D0/Condensed/TorusDecoderDescent.lean) | 125 | 15 |
-| [TorusDecoderFour.lean](../03_FORMALIZATION/D0/Condensed/TorusDecoderFour.lean) | 141 | 13 |
+| [TorusDecoderFour.lean](../03_FORMALIZATION/D0/Condensed/TorusDecoderFour.lean) | 143 | 13 |
 | [TorusDecoderFuture.lean](../03_FORMALIZATION/D0/Condensed/TorusDecoderFuture.lean) | 78 | 10 |
 | [TorusDecoderGroups.lean](../03_FORMALIZATION/D0/Condensed/TorusDecoderGroups.lean) | 156 | 15 |
 | [TorusDecoderJoint.lean](../03_FORMALIZATION/D0/Condensed/TorusDecoderJoint.lean) | 53 | 2 |
 | [TorusDecoderLattice.lean](../03_FORMALIZATION/D0/Condensed/TorusDecoderLattice.lean) | 116 | 13 |
+| [TorusDecoderLoss.lean](../03_FORMALIZATION/D0/Condensed/TorusDecoderLoss.lean) | 55 | 4 |
 | [TorusDecoderNear.lean](../03_FORMALIZATION/D0/Condensed/TorusDecoderNear.lean) | 118 | 13 |
 | [TorusDecoderPacking.lean](../03_FORMALIZATION/D0/Condensed/TorusDecoderPacking.lean) | 94 | 7 |
+| [TorusDecoderRate.lean](../03_FORMALIZATION/D0/Condensed/TorusDecoderRate.lean) | 61 | 3 |
+| [TorusDecoderReadout.lean](../03_FORMALIZATION/D0/Condensed/TorusDecoderReadout.lean) | 170 | 12 |
 | [TorusDecoderRect.lean](../03_FORMALIZATION/D0/Condensed/TorusDecoderRect.lean) | 129 | 11 |
 | [TorusDecoderRefinement.lean](../03_FORMALIZATION/D0/Condensed/TorusDecoderRefinement.lean) | 112 | 11 |
 | [TorusDecoderSharp.lean](../03_FORMALIZATION/D0/Condensed/TorusDecoderSharp.lean) | 83 | 5 |

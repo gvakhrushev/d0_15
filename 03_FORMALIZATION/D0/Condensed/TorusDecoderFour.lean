@@ -113,15 +113,17 @@ theorem clique_lt (i j : Fin 6) (hij : i < j) : Collide (entry (vertex i)) (entr
     dsimp only [vertex, k]
     have hr := r_bounds
     norm_num at hr
-    fin_cases i <;> fin_cases j <;> first | exact absurd hij (by decide) |
-      norm_num [Meets, witness4, edge] <;> first | apply And.intro <;> linarith | linarith
+    fin_cases i <;> fin_cases j
+    all_goals first | exact absurd hij (by decide) | norm_num [Meets, witness4, edge]
+    all_goals first | apply And.intro <;> linarith | linarith
   · rw [(entry_box _).2.2, (entry_box _).2.2]
     dsimp only [vertex, k]
     have hr := r_bounds
     have he := r_phi
     norm_num at hr he
-    fin_cases i <;> fin_cases j <;> first | exact absurd hij (by decide) |
-      norm_num [Meets, witness4] <;> first | apply And.intro <;> linarith | linarith
+    fin_cases i <;> fin_cases j
+    all_goals first | exact absurd hij (by decide) | norm_num [Meets, witness4]
+    all_goals first | apply And.intro <;> linarith | linarith
 
 def clique (i : Fin 6) : V 4 := entry (vertex i)
 
