@@ -1,0 +1,4 @@
+48 loops, five raw slots. Independent alternating edge parts cancel in R.
+Y equation: off-diagonal mass 2/3. Triple root at 1. Checker coefficient 3.
+Trace of the word 01 and its opposite: first coefficient 4(p_i-p_{i-1}).
+E' = q(z'')^2. With q>0 the end states have E(+d)=-4d^3 and E(-d)=4d^3.

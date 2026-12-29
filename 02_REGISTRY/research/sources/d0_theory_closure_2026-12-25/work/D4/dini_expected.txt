@@ -1,0 +1,8 @@
+lines by active coordinates [(1, 3), (2, 6), (3, 4)] two orders 8736
+block 6 guaranteed sum / epsilon >= 4/9
+block 10 guaranteed sum / epsilon >= 64/25
+block 16 guaranteed sum / epsilon >= 64
+block 25 guaranteed sum / epsilon >= 8388608/625
+block 40 guaranteed sum / epsilon >= 4294967296/25
+coarse, fine, scalar margins 1/16 11/16 3/8
+Dini tail/first term unbounded, ratio through next 10000 levels checked

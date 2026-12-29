@@ -1,0 +1,4 @@
+Five calls: every side assignment forces a noncentral involution.
+Both early actions and all signed quadruples give the original cost.
+Without reversal: five calls pass the early tests, the fifth is silent in the signed cost.
+n=64, 148 sides, normalized rows 66=(3/16,-3/16), 70=(-3/32,3/32), all others zero.

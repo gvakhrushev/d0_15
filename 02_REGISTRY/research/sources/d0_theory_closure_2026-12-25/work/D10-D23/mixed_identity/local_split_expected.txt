@@ -1,0 +1,4 @@
+13 separators, exact restrictions, degrees [(12, 3), (13, 6), (15, 4)]
+two-sided recurrence and parity polynomial: OK
+all 78 pairs: exact transfer on 4 planes 111 and 12 planes 211
+one pair per 211, mask rank 1, wedge rank 2 attained

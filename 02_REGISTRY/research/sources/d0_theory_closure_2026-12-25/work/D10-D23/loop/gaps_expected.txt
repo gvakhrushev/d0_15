@@ -1,0 +1,4 @@
+3 calendars, 6 blocks each. Apex means (21,+/-72)/125, kappa=25/9.
+n=65536, height=0: 2 x 48 words sum to 0 separately, 148 sides pass.
+n=65536, height=1: 2 x 48 words sum to 0 separately, 148 sides pass.
+The signed integer increments distinguish these two profiles.

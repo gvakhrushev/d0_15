@@ -1,0 +1,8 @@
+active det -1048576 ; 15 identities at independent d,C,M; dropping the column differences fails
+all 24 pair and branch choices [3, 12, 6, 3] ; long factor 4; second transfer has order 3
+single pi, arbitrary shift and spatial block: Y=0, two required B components zero; active rows can be nonzero
+non-orthogonal shear: Q fixed, spatial g changes
+j 8 mean square step / h / epsilon^2 >= 1024/2401
+j 16 mean square step / h / epsilon^2 >= 262144/50625
+j 32 mean square step / h / epsilon^2 >= 17179869184/923521
+j 64 mean square step / h / epsilon^2 >= 73786976294838206464/15752961

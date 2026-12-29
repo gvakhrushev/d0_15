@@ -1,0 +1,7 @@
+offset -> twice the coefficient {(-1, 0): (-4, -2), (-1, 1): (-4, 2), (0, 0): (0, 0), (0, 1): (0, 0), (1, 0): (-4, 2), (1, 1): (-4, -2)}
+I parity 0,1,4 odd directions [4, 4, 0] inward rows [4, 4, 4, 4]
+null pair parity 0,1,4 odd directions [4, 4, 0] inward rows [4, 4, 4, 4]
+skew parity 0,1,4 odd directions [4, 4, 0] inward rows [4, 4, 4, 4]
+one corner alone in orthogonal axes: rank 1
+determinant for six shears (x - 1)**12*(x + 1)**4/x**8
+D4 checks of y rows OK

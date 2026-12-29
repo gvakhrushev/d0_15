@@ -1,0 +1,8 @@
+4 mixed planes, 4 starts and both orders: all mixed angle columns and shifts; inverse sign caught
+C2: separated critical rows verified; low algebra rank 16 / 18 free transverse B1,B2
+cos k=1/3, g=(1,-3,-3,-3): plus 12, minus 8; doubled minus 9
+separated cross derivatives: rank 16 on all 15 supports
+n 64 H=1+u+0u^2 max/threshold 1.06283e-07 fail 0 /148
+n 64 H=1+u+1u^2 max/threshold 14.2222 fail 8 /148
+n 256 H=1+u+0u^2 max/threshold 2.67552e-10 fail 0 /148
+n 256 H=1+u+1u^2 max/threshold 28.4444 fail 8 /148

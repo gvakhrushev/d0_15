@@ -1,0 +1,4 @@
+null pairs, rank-one trace obstruction, cyclic contraction: exact
+parallel: Bianchi I+II, nabla R=0, tau=0, D=(1,-1,-1,-1), rank H=1
+stationary: Bianchi I+II, two harmonic scalars, div S=0, tau=0
+adapted: D_tz=-8/3, twist=2, leading minors H=(17/12,15/16,15/16)

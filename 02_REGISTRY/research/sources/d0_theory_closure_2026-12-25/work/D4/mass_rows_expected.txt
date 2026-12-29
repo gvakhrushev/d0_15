@@ -1,0 +1,13 @@
+inside 64 threshold 9/64 max e ell K y 0.000116588 8.42625e-05 0.00132148 1.83709e-05 rejected 0 of 148
+inside 256 threshold 9/128 max e ell K y 7.28164e-06 5.26507e-06 0.000330379 1.14799e-06 rejected 0 of 148
+inside 1024 threshold 9/256 max e ell K y 4.55085e-07 3.29062e-07 8.25949e-05 7.17485e-08 rejected 0 of 148
+outside 64 threshold 9/64 max e ell K y 5.48806e-06 0 0.000132267 4.44249e-07 rejected 0 of 148
+outside 256 threshold 9/128 max e ell K y 3.4735e-07 0 3.30574e-05 2.76889e-08 rejected 0 of 148
+outside 1024 threshold 9/256 max e ell K y 2.17029e-08 0 8.26432e-06 1.73045e-09 rejected 0 of 148
+empty 64 threshold 9/64 max e ell K y 0.744236 0 2.14567e-05 2.92925e-07 rejected 8 of 148
+empty 256 threshold 9/128 max e ell K y 0.744179 0 5.3703e-06 1.81671e-08 rejected 8 of 148
+empty 1024 threshold 9/256 max e ell K y 0.744175 0 1.34261e-06 1.13544e-09 rejected 8 of 148
+drop_y 64 threshold 9/64 max e ell K y 0.741228 8.42625e-05 31.7533 1.83711e-05 rejected 14 of 148
+drop_y 256 threshold 9/128 max e ell K y 0.741276 5.26507e-06 127.006 1.14799e-06 rejected 14 of 148
+drop_y 1024 threshold 9/256 max e ell K y 0.741279 3.29062e-07 508.023 7.17485e-08 rejected 14 of 148
+D4 signed mass checks OK

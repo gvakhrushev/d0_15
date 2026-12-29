@@ -1,0 +1,13 @@
+48 loops, four free half phases, free symmetric g, 45x45: exact
+metric column det 2*(a0 + 2*a1 + 4*a2 + 8*a3)**4
+half-tangents [2, 0, 0, 0] ranks H, H-, H+column, H+volume (35, 29, 39, 36)
+half-tangents [2, 2, 0, 0] ranks H, H-, H+column, H+volume (35, 29, 39, 36)
+half-tangents [2, 2, 2, 0] ranks H, H-, H+column, H+volume (35, 29, 39, 36)
+half-tangents [2, 2, 2, 2] ranks H, H-, H+column, H+volume (35, 29, 39, 36)
+half-tangents [1, 2, 3, 4] ranks H, H-, H+column, H+volume (36, 29, 39, 36)
+half-tangents [1, 0, -2, 1] ranks H, H-, H+column, H+volume (36, 29, 39, 36)
+parity control (pi,0,0,0) one-level rank 22
+40 lines, 16 children, three non-parity checks per line: exact
+odd-root reduction through 81 OK
+averages and powers of the difference: exact
+D4 space-time checks OK
