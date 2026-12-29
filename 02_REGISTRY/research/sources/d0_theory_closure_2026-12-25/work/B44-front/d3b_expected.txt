@@ -1,0 +1,8 @@
+H[01] cells efau, determinant -2
+H[02] cells cdav, determinant 2
+H[03] cells cdeu, determinant -2
+H[12] cells abvw, determinant 2
+H[13] cells efbu, determinant -2
+H[23] cells cdbw, determinant 2
+Linear step, only (+0,+1) survives with (1+2*zeta) X.
+X annihilates columns 0 and 1. No claim about the 148 field tests.

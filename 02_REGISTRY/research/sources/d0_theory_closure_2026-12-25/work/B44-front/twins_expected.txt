@@ -1,0 +1,16 @@
+n=256, p=3, c=2, common=0, G=24, T_B=39, G/T_B=8/13
+A,B 148/148 pass, first counts identical. C fails both signs of 16 frame rows
+B: 36+36 probes, failures 0+22. S(01)r1=-4r1. Linear storage passed
+B: two fixed vectors pass on each straight line, a transverse vector rejects on each
+n=256, p=-1, c=0, common=0, G=0, T_B=3, G/T_B=0
+A,B 148/148 pass, first counts identical. C fails both signs of 7 frame rows
+B: 36+36 probes, failures 0+22. S(01)r1=-4r1. Linear storage passed
+B: two fixed vectors pass on each straight line, a transverse vector rejects on each
+n=1024, p=3, c=2, common=15, G=24, T_B=39, G/T_B=8/13
+A,B 148/148 pass, first counts identical. C fails both signs of 16 frame rows
+B: 36+36 probes, failures 0+22. S(01)r1=-4r1. Linear storage passed
+B: two fixed vectors pass on each straight line, a transverse vector rejects on each
+n=1024, p=-1, c=0, common=15, G=0, T_B=3, G/T_B=0
+A,B 148/148 pass, first counts identical. C fails both signs of 16 frame rows
+B: 36+36 probes, failures 0+22. S(01)r1=-4r1. Linear storage passed
+B: two fixed vectors pass on each straight line, a transverse vector rejects on each

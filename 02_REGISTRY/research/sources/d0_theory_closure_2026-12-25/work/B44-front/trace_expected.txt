@@ -1,0 +1,10 @@
+16 corners, two zeros. Four children have sums 4 and 0 at the zeros.
+D_i P_j to Delta_i P: all twelve exact filter identities.
+Volume cancels in U. Ten probes give -6 zDz + 3 zDy, hence +6 zDz for y=4z.
+One meter, 24 angular slots: 21 zero and three filter residuals 0, -6r^2 Y, -6r^2 Y.
+Ric_uu=3/16 T_uu=27/400 C_uu=1/25 kappa=25/9.
+n=256 k=2: 4x148 sides < sqrt(h)/100, 4x96 S and 4x8 held M < 2k h^2.
+n=4096 k=8: 4x148 sides < sqrt(h)/100, 4x96 S and 4x8 held M < 2k h^2.
+No adjustment: both signs reject at 22. Middle to end: |delta M| < h/100.
+n=65536 k=32: 4x148 sides < sqrt(h)/100, 4x96 S and 4x8 held M < 2k h^2.
+No adjustment: both signs reject at 22. Middle to end: |delta M| < h/100.

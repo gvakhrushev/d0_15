@@ -1,0 +1,15 @@
+D2 D1 - 2 D1² and refinement 4 verified. One-sided quadratic at t=1 gives -1/4.
+Two lightlike gradients 1/4, -1/8. T_00=15/64.
+n=64, 11 layers x 148 below h, |S| < 16 h², four-child error < 4 h².
+  shifted step, layer +1. Both edits of e33 reject, |D+1/4| < h. Smooth control passes.
+  full S, k=-3, both signs reject original indices [1, 5].
+  full S, k=2, both signs reject original indices [].
+n=256, 11 layers x 148 below h, |S| < 16 h², four-child error < 4 h².
+  shifted step, layer +1. Both edits of e33 reject, |D+1/4| < h. Smooth control passes.
+  full S, k=-3, both signs reject original indices [1, 5].
+  full S, k=2, both signs reject original indices [1, 5].
+n=4096, 11 layers x 148 below h, |S| < 16 h², four-child error < 4 h².
+  shifted step, layer +1. Both edits of e33 reject, |D+1/4| < h. Smooth control passes.
+  full S, k=-3, both signs reject original indices [1, 5].
+  full S, k=2, both signs reject original indices [1, 5].
+  omitting the central difference at the jump breaks eight raw K rows.

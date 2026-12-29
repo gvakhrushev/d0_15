@@ -116,6 +116,24 @@ Only then mark it Ready. A GR research PR with no new accepted step fails
 at Ready. A lost acceptance fails even in Draft. Reviewed exclusions remain
 visible for the next attempt. The separate scope and Lean checks still apply.
 
+### Recovery of the historical working copies in PR 488
+
+On 29 December 2026 the owner authorised removing the 2,852 redundant
+copies from the default checkout after checking their recovery. This
+[one transfer](../../tools/gr_archive.py) requires PR 488 at
+`256d3d715bcd45230117f159df82b8ba2faa845f`, the actual merge parents and
+an exact fingerprint for the deletions and three recovery guides. The
+tag `d0-recovery-20261224` must point to
+[`a66b2e734`](https://github.com/gvakhrushev/d0_15/tree/a66b2e73421a3cf476c90e0e74a32f2bb21a8a1f/90_ARCHIVE).
+The three original directories must match that tree before transfer.
+A changed path, object, file mode or guide blocks the transfer.
+
+Fetch the tag before running `python3 -B tools/test_archive_recovery.py`
+in the reduced checkout. The original files and their instructions remain
+available with `git worktree add --detach ../d0-recovered d0-recovery-20261224`.
+This decision concerns storage only. Scientific decisions stay unchanged
+and the progress measurement gains no credit.
+
 ### Verified draft material
 
 A researcher can inspect supporting work on main without assigning it to an

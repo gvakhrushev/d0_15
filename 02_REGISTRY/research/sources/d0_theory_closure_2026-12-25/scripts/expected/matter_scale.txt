@@ -1,0 +1,19 @@
+weights {A: 1, chi: 0, psi: -1/2, Phi: 0}
+R                          scales as L^2 ok
+|dchi|^2                   scales as L^2 ok
+psi d psi                  scales as L^2 ok
+F^2                        scales as L^2 ok
+|dPhi|^2                   scales as L^2 ok
+mark units: Phi->Phi+c     scales as L^2 ok
+charged scalar             scales as L^3 needs a length^1
+charged spinor             scales as L^3 needs a length^1
+A^3 (non-abelian)          scales as L^3 needs a length^1
+A^4 (non-abelian)          scales as L^4 needs a length^2
+chi mass                   scales as L^4 needs a length^2
+psi mass                   scales as L^3 needs a length^1
+chi^4                      scales as L^4 needs a length^2
+Yukawa                     scales as L^3 needs a length^1
+Lambda                     scales as L^4 needs a length^2
+chi F^2 (any f(chi))       scales as L^2 ok
+magnetic moment            scales as L^2 ok
+chi^2 R                    scales as L^2 ok
