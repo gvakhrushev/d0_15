@@ -4,6 +4,9 @@
 (при n=4^j это целые кратности 2^j+1, 2^j, 2^j, 2^j-1). Предельная плотность та же.
 Проверяется: точные и ложные записи против допуска 9/(8 sqrt n), и ядро формы в углах зоны.
 Запуск: python3 repaired_star.py ПУТЬ_К_d0_closure_checks.py n | corners"""
+if not __debug__:
+    raise SystemExit("Для проверки нужны assert. Запустите без -O и PYTHONOPTIMIZE.")
+
 import sys, itertools, importlib.util
 import numpy as np
 from mpmath import mp, mpf
