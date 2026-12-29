@@ -1,0 +1,3 @@
+45 x 6 gauge columns: all phases, arbitrary g; plus sign rejected
+248 rational phase triples incl. parity; wrong sign singular at cos=3/5, correct 32/25
+long part: |s|^2 |r|^2 + (s.r)^2 at the identity
