@@ -558,13 +558,13 @@ Thus $r=q$ persists on the interval of existence both for $V(q)=q$ and for $V(q)
 
 ## 06.9 Phase transport and quantum emergence
 
-Given a finite complex state space with unitary transport $U_N$, the induced channel is
+On the [finite Hilbert space of §01.5](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#015-finite-hilbert-stage-response-and-halt) take a positive matrix $\rho_N$ of trace one. A unitary $U_N$ induces the channel
 
 ```math
-\rho_N\mapsto U_N\rho_NU_N^\dagger,
+\rho_N\mapsto U_N\rho_NU_N^\dagger.
 ```
 
-This preserves trace, positivity and entropy. It specifies a finite quantum model. To derive it from registration one must justify the complex amplitudes, inner product and reversible law.
+The eigenvectors rotate by $U_N$ with unchanged eigenvalues. This preserves positivity, trace and von Neumann entropy. An output effect $0\le E\le I$ has probability $\operatorname{Tr}(\rho_N U_N^\dagger E U_N)$ by cyclicity. Two successive steps $U_1,U_2$ give conjugation by $U_2U_1$. To derive this model from registration one must justify the complex amplitudes, inner product and reversible law.
 
 Write the proposed interpretation as
 
@@ -572,7 +572,7 @@ Write the proposed interpretation as
 \mathcal F_Q:D0\to QM,
 ```
 
-and specify which states, transformations and effects it sends to the corresponding quantum objects. A continuum completion further requires compatible finite windows and convergence estimates.
+and give the state map, compiled operations and effects. Check that each allowed step commutes with translation and that the translated tests recover the specified answers. An injective encoding of outcomes then preserves and reflects equality of the tested profiles. [Book 02 §02.3](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#023-proof-ownership-rule) shows what can go wrong with additional target tests. A continuum completion further requires compatible finite windows and convergence estimates.
 
 ## 06.9a Tiling-hull ordered finite evolution
 
@@ -581,11 +581,11 @@ A separate model translates a tiling and reads a finite window around the origin
 The data required at each step are the tiling space and topology, the translation
 or return map, the window and the measured quantity. For a limit of window
 averages, supply the invariant measure and convergence theorem. A gap label also
-needs a fixed operator and a persistent spectral gap on that hull (§05.10a).
+needs a fixed operator and a persistent spectral gap on that hull ([§05.10a](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0510a-gap-label-certificate-discipline)).
 
-In the Fibonacci example (§06.6.C) the same sequence of symbols
-can be realized with different tile lengths. This preserves
-symbolic adjacency while changing the translation distances. A symbolic
+In the [Fibonacci example](#066c-from-steps-to-continuous-and-symbolic-descriptions) the same sequence of symbols
+can be realized with different tile lengths. Doubling all lengths preserves
+symbolic adjacency and doubles the translation distances. A symbolic
 match alone cannot fix elapsed time or a propagation velocity.
 
 ## 06.10 Uncertainty as a finite-window protocol
@@ -596,14 +596,14 @@ A finite-window protocol may postulate the dimensionless budget
 \Delta_J\Delta_\partial\ge 1.
 ```
 
-Here $J$ and $\partial$ label action and boundary resolution. Specify the two widths, their normalization and the operation that enforces this budget. Noncommutation alone supplies no positive constant lower bound for all states. In an eigenstate of a finite Hermitian operator its standard deviation is zero, including when another operator fails to commute with it.
+Here $J$ labels action resolution and $\partial$ labels boundary resolution. Neither denotes the order operators of §06.8.S. Specify the two widths, their normalization and the operation enforcing the budget. For standard deviations of Hermitian matrices, noncommutation alone gives no such lower bound. Take the bit flip $X$ and $Z=\operatorname{diag}(1,-1)$. Then $XZ=-ZX$, yet in the zero basis state the widths are $1$ and $0$ respectively.
 
 ## 06.11 Evolution of scales
 
 A change of scale may alter the retained variables
 and the effective operator. Track each coefficient
 through this change. Reuse the action scale $\Lambda_{\rm act}$
-of Book 03 where the same process supplies it.
+of [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units) where the same process supplies it.
 
 Three questions test a proposed scale relation.
 
@@ -615,38 +615,39 @@ Three questions test a proposed scale relation.
 3. Does the relation hold on every required input or only at one
   chosen window? For a limit, track the error after any rescaling.
 
-A reference scale or threshold fitted to the data belongs to the
+[Follow the units through the transfer](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0316-how-a-change-of-scale-propagates). A scale or threshold fitted to the data belongs to the
 comparison. Report it even when its numerical value is later held fixed.
 
 ## 06.12 Runtime coefficient readout sequence
 
-Books 02–04 consider the following
-proposed transfers. Each row needs the
-identification in the
-last column before
-it can be used as a
-physical prediction.
+Start from the [five proposed transfers](https://github.com/gvakhrushev/d0_15/blob/4f99c2c46e646d21ae5b9b0491da17bd1b094da0/01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#L294-L317)
+and follow the inputs used in the current calculations.
+Write $a=359/\varphi^2-\varphi^{-5}$ for the leading inverse coupling,
+$q_{\rm mass}=(1+\delta_0^3)^{-1}$ for the mass factor and
+$\pi_0=6\varphi^2/5$. The last column gives the
+identification still needed in each case.
 
 | Input | Target | Additional step |
 |---|---|---|
-| $\pi_0$ and a holonomy prescription | $G_N$ | Match the complete gravitational source and calibration in Book 07. |
-| $q_{\rm res}$ and electromagnetic dressing | $\alpha$ | Specify the coupling, scale and residual in §02.13. |
-| $T_W/T_Z$ | $\theta_W$ | Fix the pole convention and radiative corrections. |
-| Two-way colour transport on $V_9$ | $\alpha_s$ | Specify the normalization, renormalization scheme and scale. |
-| $\Lambda_{\rm act}\varphi^5q_{\rm mass}^{-(d_9+2\operatorname{Rank})}$ | $\Lambda_{\rm QCD}$ | Derive the exponents, conversion to energy and threshold matching. |
+| Electron length $\ell_0$ and depth $D_L=8\varphi^{99}(1+\delta_0/13)$ | $G_N^{\rm D0}=c^3(\ell_0/D_L)^2/\hbar$ | [§07.7](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#077-a-depth-proposal-and-its-newton-comparison) requires a length law and a physical gravitational normalization. The earlier reference to $\pi_0$ and holonomy supplies neither. |
+| $a$ and the seam correction | $\alpha_{\rm D0}$ | Identify the [proposed inverse coupling](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0213h-seam-closure-holonomy-the-closure-holonomy-law), scale and observable. |
+| $T_W/T_Z=0.7767227212877189$ | $\sin^2\theta_W=1-T_W/T_Z$ in the mass convention | This is a [squared mass ratio](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#047-electroweak-radial-depth-as-a-concrete-finite-variational-selector). Specify pole and radiative conventions before comparing it with the [carrier angle](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02133-hypercharge-and-carrier-weak-angle). |
+| Two-way colour factor $2\cdot8$, degree $d_9=24$ on $V_9$ and adjacency rank $r=3$ | $\alpha_s^{\rm D0}(M_Z)=16\alpha_{\rm D0}q_{\rm mass}^{-6}(\pi_0/\pi)^{142/3}$ | Justify the [exponent $2d_9-2/r$](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02135-qcd-runtime-and-archive-scale) and the renormalization scheme at $M_Z$. |
+| $\Lambda_{\rm act}\varphi^5q_{\rm mass}^{-(d_9+2r)}$ | $\Lambda_{\rm QCD}^{\rm D0}\simeq226.229640$ MeV | The exponent uses $d_9+2r=30$. Derive its role and threshold matching given the [mass prescription](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03192-solving-the-coupled-boundary-problem). |
 
-A chain of numerical
-equalities can inherit a
-common calibration. Trace
-it back to its first use
-and count it once. If a
-later comparison requires
-a second input, state the
-dependency explicitly.
+**Which electromagnetic input?** The [earlier calculation](https://github.com/gvakhrushev/d0_15/blob/4f99c2c46e646d21ae5b9b0491da17bd1b094da0/01_BOOKS/BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#L829-L893)
+supplied $q_{\rm res}=1.0000043305576405$ and used $a q_{\rm res}^{5/8+\delta_0/384}\simeq137.035999177578$.
+The [count behind the exponent](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02136-analytic-proof-cell-for-the-electromagnetic-residual-exponent) leaves the factor itself open.
+The seam prescription uses $a+\varphi^{-17}(1+\log(\varphi)\sin(12/5))\simeq137.035999150979$.
+Taking the reciprocals separately gives $0.11799994384$ and $0.11799994386$ in the strong coupling row.
+The archive scale in the last row uses neither correction.
+
+Count the electron calibration once even when several rows use it.
+Record any further input at its first use.
 
 ## 06.13 Tick-to-scattering comparison protocol
 
-A finite transition probability can be compared with scattering data only through a declared transfer.
+Use [§03.17](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0317-scattering-and-decay-comparisons) to specify the transfer from a finite transition probability to scattering data. A normalized adjacency $M$ need not be unitary. Give the law for the operation $\mathcal U_\gamma$ separately.
 
 ```math
 \text{finite support}\to M\to\mathcal U_\gamma\to P(b\mid a,\gamma)\to\sigma_{\rm exp}.
@@ -659,11 +660,11 @@ The proposed calibration is
 \ell_0=\frac{h}{38m_ec}.
 ```
 
-Fix $P_{\rm D0}$ before choosing experimental cuts. For a total cross section expressed in area units, the Jacobian $\mathcal J_{\rm exp}$ must be dimensionless. Supply the flux, final-state measure, acceptance and the derivation of this conversion. A normalized transition probability alone gives no cross section.
+Fix the channel, normalization and cuts defining $P_{\rm D0}$ before the comparison. With only one accepted channel its conditional probability is one even if the accepted events are arbitrarily rare. For a total cross section in area units, $\mathcal J_{\rm exp}$ must be dimensionless. Supply the flux, final-state measure, acceptance and the derivation of this conversion.
 
 ## 06.14 Archive pressure and the retained operator
 
-Start with $\mathcal H_A\oplus\mathcal H_N$ as in §06.4.
+Use the [direct sum of §06.4](#064-activearchive-decomposition) with $\mathcal H_A$ active and $\mathcal H_N$ the archive.
 An example of a dimensionless detector threshold is
 
 $$
@@ -674,15 +675,15 @@ This scalar operator has no information about the directions in which
 the system responds to changes in the boundary. To define pressure one
 needs a variable, a functional and a rule
 for what is held fixed. For example,
-the feedback contribution to $\log Z$ in §05.27 gives, at fixed $z$,
+take the feedback contribution to $\log Z$ in [§05.27](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0527-cvft-operator-admissibility), for fixed $z$ and a differentiable finite matrix $F(V)$. Then
 
 $$
 \partial_V[-\log\det(I-zF(V))]
 =z\,\operatorname{Tr}[(I-zF)^{-1}\partial_V F].
 $$
 
-The identity follows by differentiating
-the determinant where the logarithm
+[Jacobi's formula](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#finite-deformation-and-pressure) gives this identity
+where the inverse exists and a local logarithm
 is defined. If $F$ is independent of
 $V$, this term vanishes even when
 $F\ne0$. If other terms depend on $V$,
@@ -690,8 +691,8 @@ their derivatives must be included.
 For a discrete change use a finite
 difference and specify its normalization.
 
-A comparison with a survey requires more information. Book
-08 must specify the background, the observed quantity, the
+A comparison with a survey requires more information. [Book 08](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#086-three-different-pressure-quantities)
+must specify the background, the observed quantity, the
 redshift map and the relation between the derivative and physical
 pressure. Fix these data before evaluating a survey residual.
 
@@ -702,7 +703,7 @@ $\sigma(R)\in[0,1]$ tends to one. State what capacity was counted, what
 the readout uses and which limit increases $R$. The saturation
 condition alone supplies no surface, causal cone or equation of state.
 
-Book 07 considers the additional horizon assumptions. An area
+[Book 07 §07.9](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#079-boundary-horizon-and-retained-information) considers the additional horizon assumptions. An area
 law needs a map from finite capacity to area, including its
 normalization and the regime where it applies. A heat trace can test
 that map only if it is computed for the same states and boundary.
@@ -718,29 +719,33 @@ To challenge an evolution claim, keep the preparation and the allowed operations
 3. Compute the probability and the entropy before and after an update.
   Test the actual normalization and choice of retained algebra.
 4. Compare the time and scale assignments across
-  sectors. A new calibration changes the prediction.
+  sectors. A new calibration can change more than one prediction.
 5. Repeat the external comparison with the frozen operator and declared input
   data. Changing a selection after the comparison invalidates an independent test.
 
 Record the first failed implication and its consequence for the
-next calculation. Book 05 gives the general evidence rules.
+next calculation. [Book 05 §05.9](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#059-what-a-negative-control-tests) gives the general evidence rules.
 
 ## 06.17 Claims inherited from the theorem database
 
-The [registry](../02_REGISTRY/claims.csv) holds the
-status of each record. Some names in older editions are
-[historical labels](../02_REGISTRY/aliases.csv). The table groups
-the references by the question they address in this chapter.
+Of the nineteen names below, three have their own entries in the
+[registry](../02_REGISTRY/claims.csv). The other sixteen are
+[historical labels](../02_REGISTRY/aliases.csv). Follow the corresponding argument
+for its hypotheses. The three registered calculations are summarized below.
 
-| Question | References |
-|---|---|
-| Which distinctions can be addressed? | `D0-FOUND-002`, `D0-FOUND-003` |
-| What selects the scene and the action? | `D0-SCENE-002`, `D0-ACTION-001` |
-| How are a tick, a scale and a cycle defined? | `D0-METRO-001`, `D0-METRO-002`, `D0-PI0-001` |
-| What is read out, transported or forgotten? | `D0-QM-001`, `D0-THERMO-001`, `D0-DYN-001` |
-| What enters a scattering comparison? | `D0-VERTEX-001`, `D0-COLLIDER-001` |
-| Which matter inputs are used? | `D0-LEPTON-002`, `D0-PHOTON-001`, `D0-NEUTRINO-001`, `D0-COEFF-003` |
-| What physical maps are needed downstream? | `D0-GRAV-001`, `D0-COSMO-001`, `D0-COSMO-003` |
+| Question | References | Where to check |
+|---|---|---|
+| Which distinctions can be addressed? | `D0-FOUND-002`, `D0-FOUND-003` | [Address and test](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0112-the-distinguishability-tuple-σ-def-111) |
+| What selects the scene and the action? | `D0-SCENE-002`, `D0-ACTION-001` | [Finite action](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#033-action-as-a-finite-admissible-operator-stack) |
+| How are a tick, a scale and a cycle defined? | `D0-METRO-001`, `D0-METRO-002`, `D0-PI0-001` | [Cycle and calibration](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units) |
+| What is read out, transported or forgotten? | `D0-QM-001`, `D0-THERMO-001`, `D0-DYN-001` | [Retained tests](#065-forgetting-maps-as-typed-quotients) |
+| What enters a scattering comparison? | `D0-VERTEX-001`, `D0-COLLIDER-001` | [Probability and area](#0613-tick-to-scattering-comparison-protocol) |
+| Which matter inputs are used? | `D0-LEPTON-002`, `D0-PHOTON-001`, `D0-NEUTRINO-001`, `D0-COEFF-003` | [Lucas proposal](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#muon-ratio-from-the-lucas-proposal) and [couplings](#0612-runtime-coefficient-readout-sequence) |
+| What physical maps are needed downstream? | `D0-GRAV-001`, `D0-COSMO-001`, `D0-COSMO-003` | [Gravitational depth](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#077-a-depth-proposal-and-its-newton-comparison) and [attenuation](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0871-a-conditional-attenuation-kernel) |
+
+* `D0-METRO-002` counts 38 visits for the stipulated traversal and uses the supplied electron energy ([`vp_calibration_dag_and_lambda_section_rigidity_20260522.py`](../04_CERTIFICATES/vp_calibration_dag_and_lambda_section_rigidity_20260522.py)).
+* `D0-LEPTON-002` gives $L_{11}+L_4=206$. The separate proposal $209-\sqrt5$ falls short of $206.7682830$ by between $0.00434$ and $0.00436$ ([`vp_charged_lepton_transfer_certificate.py`](../04_CERTIFICATES/vp_charged_lepton_transfer_certificate.py)).
+* `D0-COSMO-003` maps the supplied scale $0.012763468417239953$ to $0.012648624753253252$ ([`vp_boundary_dark_survey_driver_kernel.py`](../04_CERTIFICATES/vp_boundary_dark_survey_driver_kernel.py)). A survey comparison still needs the physical window.
 
 ## 06.18 Cross-book boundary summary
 
@@ -758,38 +763,38 @@ The third is a cost and clock for
 implementing the sequence. Knowing
 the first two leaves the third open.
 
-In Book 07 this means identifying the actual history and
-source before passing to field equations. In Book 08 it means
+In [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#070-from-verification-to-the-field-equations) this means identifying the actual history and
+source before passing to field equations. In [Book 08](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0840-the-observing-protocol) it means
 specifying the discarded sector, the response operation and
-the map to observations before using an empirical likelihood.
+the map to observations before using an empirical likelihood. [Book 09](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0907-a-residual-requires-a-sensitivity-test) asks whether the resulting test can distinguish two laws.
 
 ## 06.19 Integrated causal-information invariants
 
-A history is sufficient for a task only relative to its allowed future tests. Two completed records may have the same final readout and different responses to a later intervention (§06.6.B).
+Fix a cut in the history and specify which interventions are still possible. In [§06.6.B](#066b-finite-depth-and-the-observers-stopping-rule) the two schedules have identical uninterrupted endpoint channels. The distinguishing swap occurs **after the first slot**, while their remaining operations differ. Once the final reduced states agree, any further common test acting solely on those states gives identical outcome laws.
 
 **Different answers or different legal commands?** A state bit starts at zero. The first command
 sets it to one and consumes the last unit. Further copies leave it at one and cost zero.
 Every word is still legal. A test of the bit sees a change even though the [set of executable words](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidFutures.lean#L165-L207) is unchanged.
 
-In contrast, suppose $w$ is executable and $w^n$ fails for some finite $n$. Take the least such $n$. Then
+For a deterministic partial command law, suppose $w$ is executable and $w^n$ fails for some finite $n$. Take the least such $n$. Then
 $w^{n-1}$ is legal initially and fails after the first $w$, since successful concatenation would execute
-$w^n$. A [strict decrease of a natural stock](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidFutures.lean#L29-L59) on each repetition suffices. The stopping point by itself leaves the value of each debit open.
+$w^n$. A [strict decrease of a natural stock](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidFutures.lean#L29-L59) on each successful repetition allows at most as many repetitions as the initial stock. The stopping point by itself leaves the size of each debit open.
 
 For the finite measurement model specify how to address and register the states, how to read a quadratic response, what fixes causal order and which parts remain active.
 
-Retain the ordered class of transitions
+For addresses $a_i$ and their recorded responses $R_{a_i}$ retain the equivalence class of the ordered record
 
 ```math
-\mathcal H_N=\big((a_0,R_{a_0}), (a_1,R_{a_1}),\ldots,(a_k,R_{a_k})\big)/\sim_{D0}.
+\mathfrak h_N=\big[(a_0,R_{a_0}), (a_1,R_{a_1}),\ldots,(a_k,R_{a_k})\big]_{\sim_{\rm D0}}.
 ```
 
-where $\sim_{\rm D0}$ identifies histories with equal required future responses. A common example of forgetting is dephasing by a complete orthogonal family of projections,
+As in [§01.8.3](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0183-typed-memory-from-future-continuations-and-atomicity-boundary), require the same legal continuations and equal answers to every required test on them. To see what a reduced state can omit, implement the dephasing of [§06.5](#065-forgetting-maps-as-typed-quotients) with orthonormal record states $|a\rangle$,
 
 ```math
-\Delta(\rho_N)=\sum_a \Pi_a\rho_N\Pi_a,
+V\psi=\sum_a P_a\psi\otimes|a\rangle,\qquad V^\dagger V=\sum_a P_a^2=I.
 ```
 
-which deletes cross-block terms in the reduced description. To say where that information went one must give a joint realization of the map (§06.24).
+Tracing out the record in $V\rho_N V^\dagger$ gives $\Delta(\rho_N)$. Before tracing, the isometry retains the input and the off-diagonal blocks can enter joint tests ([§03.26.4](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03264-golden-transfer-into-retained-correlations) and [§06.24](#0624-forgetting-as-entropy-selected-coupling)).
 
 ## 06.20 Wilsonian RG as a typed forgetting map
 
@@ -809,7 +814,7 @@ and define the retained address, phase or depth observables. At the field-theory
 \mathcal R_{\mathrm{SM}}^{\mathsf S}(\mu \leftarrow \Lambda_{\mathrm{act}}),
 ```
 
-where the right-hand side transports an effective description from the matching scale to $\mu$.
+where the right-hand side transports an effective description from the proposed matching scale to $\mu$. This use of $\Lambda_{\rm act}$ needs justification. For example, $M_Z$ lies **above** the [electron-based scale of about $19.4$ MeV](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units). Coarse graining from that scale to lower energies cannot by itself supply the $M_Z$ comparison of §06.12.
 
 For an observable this means
 
@@ -844,23 +849,31 @@ $$
 g(k)=\pi_{k+1\to k}(g(k+1))+r_k.
 $$
 
-A bound $\|r_k\|\le b_k$ gives a set of couplings unless the remainder is determined or
-invisible to the tests. For an observable with Lipschitz constant $C_k$, replacing the
-remainder by zero changes the output by at most $C_k b_k$. Under composition the intervening
-Lipschitz constants also enter. Keep the resulting bound through the final comparison.
+The bound $\|r_k\|\le b_k$ alone need not determine the coupling.
+For an observable with Lipschitz constant $C_k$, omitting this remainder at fixed input changes
+the output by at most $C_k b_k$. Now use the same fine input $g(m)=\widetilde g(m)$
+and omit every remainder in $\widetilde g$. Suppose $\pi_{k+1\to k}$ has Lipschitz constant $L_k$ on the required inputs in the stated norms. Then
+
+$$
+e_k=\|g(k)-\widetilde g(k)\|\le b_k+L_ke_{k+1},\qquad
+e_0\le\sum_{j=0}^{m-1} b_j\prod_{i=0}^{j-1}L_i.
+$$
+
+Substitute backwards from $e_m=0$, using one for the empty product. Carry $C_0e_0$ into the final observable comparison. For instance, two errors bounded by $b$ give $e_0\le(1+L_0)b$ even with perfect initial agreement.
 
 The actual projection, the law for these remainders and the link to a specified beta
 function are substantive inputs. M1 alone supplies no numerical recurrence for $g$.
+
 ## 06.21 Claim-level RG bridge guardrail
 
 When the preceding maps have been specified, write the result as
 
 ```math
-O_{SM}^{\mathcal S}(\mu)
-=\mathfrak D_{SM}^{D0}(\mathcal S,\mu,\Lambda_{act})[O_{D0}^{bare}].
+O_{\rm SM}^{\mathsf S}(\mu)
+=\mathfrak D_{\rm SM}^{\rm D0}(\mathsf S,\mu,\Lambda_{\rm act})[O_{\rm D0}^{\rm bare}].
 ```
 
-This operator $\mathfrak D$ includes both matching and running. State the field content, beta functions and thresholds. An extra free coefficient makes a different prediction even when its fitted value is small.
+The map $\mathfrak D$ includes both matching and running. State the field content, beta functions and thresholds. An extra free coefficient changes the inputs. Check whether the predicted observable varies with it. A coefficient in a direction invisible to all retained tests cannot be inferred from them.
 
 ## 06.22 Comparing a quotient with a prediction
 
@@ -881,13 +894,15 @@ measures an unavoidable error. If points in the same fibre give
 values distance $d$ apart, at least one incurs error at least
 $d/2$ from any common prediction, by the triangle inequality.
 
+For example, take the golden gate of [§03.26.4](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03264-golden-transfer-into-retained-correlations) with $c=p-p^2$, $s=2p\sqrt p$. The Bloch vectors $(0,0,0)$ and $(c,0,s)$ agree on the reduced output $z'=cz-sx=0$ but give joint correlations $C_x=sz+cx$ of $0$ and $1$. Predicting this correlation from the reduced output incurs absolute error at least $1/2$ on one input.
+
 Use this test for a proposed infrared observable. A renormalization prescription can require
 additional information beyond the retained record.
 When it does, list that information among the inputs.
 
 ## 06.23 Scheme-specific RG/PDG comparison protocol closure
 
-Before calculating a residual, specify the following fields.
+Before calculating a residual, specify the following fields. If the matching scale differs from $\Lambda_{\rm act}$, record the actual scale and the map between them.
 
 ```text
 bare_d0_object
@@ -903,17 +918,17 @@ forbidden_parameters
 falsification_hook
 ```
 
-Then evaluate the frozen prescription. A completed template establishes which comparison is intended. The data, uncertainties and decision rule are still needed to report an outcome.
+Then evaluate the frozen prescription. Follow [§05.11](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0511-external-data-and-scheme-discipline) and the [PDG comparison rules](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#05151-pdg-strict-passport-protocol) for the data edition, uncertainties, common inputs and decision rule. A completed template alone gives no outcome.
 
 ## 06.24 Forgetting as entropy-selected coupling
 
-One model of forgetting selects a finite coupling by maximizing conditional entropy. Fix an input law $\mu$ and retained response constraints. Over the feasible row-stochastic kernels set
+Fix finite alphabets, an input law $\mu$ and retained response constraints. Take $K_N(y\mid x)\ge0$ with $\sum_y K_N(y\mid x)=1$ for each $x$. If the output law $\nu$ is prescribed, require $\sum_x\mu(x)K_N(y\mid x)=\nu(y)$. Over the feasible kernels choose
 
 ```math
-K_N^* = \arg\max_{K_N}\ H(Y_N|X_N)
+K_N^* \in \arg\max_{K_N}\ H(Y_N\mid X_N),
 ```
 
-where $H(Y|X)=\sum_x\mu(x)H(K(\cdot|x))$. With linear equalities and closed linear inequalities the feasible set is compact and convex. If nonempty it admits a maximizer. Strict concavity gives uniqueness on the rows with positive input mass. Rows at zero-mass inputs may remain arbitrary.
+where $H(Y\mid X)=\sum_x\mu(x)H(K(\cdot\mid x))$ with $0\log0=0$. With linear equalities and closed linear inequalities the feasible set is compact and convex. If nonempty it admits a maximizer by continuity. Two maximizers differing on a positive-mass row would have a midpoint with strictly greater entropy. At a zero-mass input only the constraints restrict the row.
 
 The model must identify
 
@@ -927,19 +942,19 @@ flow scheme.
 
 The entropy maximizer is a particular representative. Realization by the physical process requires an independent argument for the objective and its attainment.
 
-This is the `convex-response` construction. Its `coupling kernel` must reproduce the retained tests before passing to the loss quotient.
+For the [`convex-response` construction](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02201-finite-response-coupling), check the convex test inequalities as well. On each positive-mass row, the `coupling kernel` must recover the prescribed response as a conditional mean, either exactly or after the declared loss map. Agreement in the loss quotient can leave the original responses different.
 
 **Complete information accounting.** Let $v(s)$
 and $a(s)$ be the visible output and archive of
 a complete update. The map $s\mapsto(v(s),a(s))$
 is injective exactly when $a$ distinguishes all
-pairs in each fibre of $v$. For finite sets
-this requires $|A|\ge\max_y|v^{-1}(y)|$. See
-[ArchiveFiberConservation.lean](../03_FORMALIZATION/D0/Representation/ArchiveFiberConservation.lean).
+pairs in each fibre of $v$. An injective archive restriction on each finite fibre
+requires $|v^{-1}(y)|\le |A|$ for every $y$, hence $|A|\ge\max_y|v^{-1}(y)|$ for a nonempty finite domain. See
+[ArchiveFiberConservation.lean](../03_FORMALIZATION/D0/Representation/ArchiveFiberConservation.lean#L13-L46).
 
 A conditional distribution for the visible
 output supplies no archive map. To establish
-information preservation for a quantum realization, exhibit the complete isometry. Even if
+information preservation for a quantum realization, exhibit the complete isometry and account for any purifying systems or discarded registers. Even if
 neither marginal distinguishes two inputs, joint
 correlations may do so. For instance, the two
 Bell states $(|00\rangle\pm|11\rangle)/\sqrt2$
@@ -949,17 +964,20 @@ A partial trace preserves the trace of a state and can still erase a
 distinction from the tests left available. Even an apparatus without
 an external output requires a proof of joint injectivity. The golden
 recording example of §06.6.B gives a concrete comparison of the tests.
+
 ## 06.25 RG/forgetting as an executed finite entropy bridge
 
-Let $y_1,\ldots,y_m$ be a finite real grid with at least two distinct values. Maximize Shannon entropy over probability vectors with mean $r$. For $\min y_j<r<\max y_j$ the solution is
+Let $y_1,\ldots,y_m$ be a finite real grid with at least two distinct values. Maximize Shannon entropy over probability vectors on the **indices** with mean $r$, counting repeated values with their multiplicity. For $\min y_j<r<\max y_j$ the solution of this [single-row problem](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0221-maximum-entropy-on-a-finite-response-grid) is
 
 ```math
-K^*(y_j\mid r)=\frac{\exp(\theta(r)y_j)}{\sum_k\exp(\theta(r)y_k)},
+K^*(j\mid r)=\frac{\exp(\theta(r)y_j)}{\sum_k\exp(\theta(r)y_k)}.
 ```
 
-The derivative of $\log\sum_j\exp(\theta y_j)$ is the mean, and the second derivative is the strictly positive variance. The mean varies continuously from the minimum to the maximum, giving a unique finite $\theta(r)$. The difference in entropy from the optimum is the relative entropy of any feasible competitor with respect to $K^*$. This proves maximality and uniqueness.
+The derivative of $\log\sum_j\exp(\theta y_j)$ is the mean, and the second derivative is the strictly positive variance. As $\theta$ goes from $-\infty$ to $+\infty$, the mean increases continuously between the extreme values. Thus $\theta(r)$ exists and is unique. For any feasible row $P$, $\log K^*(j\mid r)$ is affine in $y_j$, so its averages under $P$ and $K^*$ agree. With natural logs this gives $H(K^*)-H(P)=D(P\Vert K^*)\ge0$, with equality only for $P=K^*$.
 
-An endpoint mean forces support on its extremizers, with uniform weights at maximum entropy. No finite $\theta$ attains it. A mean outside the interval is infeasible. Applying this calculation to BAO or RG requires an appropriate retained response. The exact step $\Lambda\varphi^{-k}\mapsto\Lambda\varphi^{-(k+1)}$ in `D0-RG-001` leaves smooth interpolation open. Any nonzero step recovers the same slope for an affine function.
+An endpoint mean forces support on its extremizers, with uniform weights there at maximum entropy. No finite $\theta$ attains it. A mean outside the interval is infeasible. When rows share an output constraint as in §06.24, check that their joint marginal is correct before using independent row solutions. Applying this calculation to BAO or RG requires an appropriate retained response.
+
+The [integer step law](../03_FORMALIZATION/D0/Bridge/PhiDiscreteRG.lean#L6-L21) in `D0-RG-001` takes $\Lambda\varphi^{-k}$ to $\Lambda\varphi^{-(k+1)}$. Smooth interpolation is an assumption. For an affine $f(t)=a+bt$, every nonzero step in **that variable** gives quotient $b$. Affinity in log scale need not imply affinity in energy.
 
 ## 06.26 Fluctuations of a finite archive source
 
