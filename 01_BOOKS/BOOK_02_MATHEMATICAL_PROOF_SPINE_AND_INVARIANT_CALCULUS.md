@@ -2494,109 +2494,109 @@ Use the following declarations to check the applications in Books 01 and 04. The
 
 ## 02.36 Theorem spine for the matter, gauge, gravity and cosmology sectors
 
-[Concrete selectors](../03_FORMALIZATION/D0/Matter/Book04ConcreteSelectors.lean) include `chargedLeptonElectronTerminalClaim`,
-`electroweakDepth35Claim`, `protonReadout306Claim`,
-`neutronArchiveSiblingClaim` and `betaUnlockDepth19Claim`.
+The [concrete selectors](../03_FORMALIZATION/D0/Matter/Book04ConcreteSelectors.lean#L14-L44) compare three candidates apiece. `chargedLeptonElectronTerminalClaim` assigns the electron score zero and its two rivals one.
+[`electroweakDepth35Claim` and `protonReadout306Claim`](../03_FORMALIZATION/D0/Matter/Book04ConcreteSelectors.lean#L53-L115) put zero at the centre of $34,35,36$ and $305,306,307$.
+[`neutronArchiveSiblingClaim` and `betaUnlockDepth19Claim`](../03_FORMALIZATION/D0/Matter/Book04ConcreteSelectors.lean#L125-L187) select the archive sibling and the middle depth of $18,19,20$.
 
-Each strict minimum is relative to a supplied score. A physical claim must derive the score as well.
+A [`D0.Matter.StrictSelectorCertificate`](../03_FORMALIZATION/D0/Matter/FiniteSelector.lean#L57-L68) includes strict selection. [`D0.Matter.book04_selector_claim_no_free_alternative`](../03_FORMALIZATION/D0/Matter/Book04Selectors.lean#L37-L44) excludes another strict winner **at the same score**. A physical application must explain that score.
 
-- [CKM finite basis origin](../03_FORMALIZATION/D0/Matter/CKMBasisOrigin.lean)
-  fixes two bases before testing uniqueness.
-  Changing the bases changes the problem.
-  - `ckm_origin_candidate_matrix_unique`
-  - `ckm_no_free_matrix_at_fixed_basis_origin`
-  - `ckm_no_free_matrix_at_fixed_bases`
-  - `D0.Matter.StrictSelectorCertificate`
-  - `D0.Matter.book04_selector_claim_no_free_alternative`
+- [CKM finite basis origin](../03_FORMALIZATION/D0/Matter/CKMBasisOrigin.lean#L31-L65) takes strict selections for both sectors.
+  A candidate must report the down-sector coordinates of each up-sector vector,
+  $M_{ij}=\mathrm{coord}_{\rm down}(u_i)_j$.
+  - [`ckm_origin_candidate_matrix_unique`](../03_FORMALIZATION/D0/Matter/CKMBasisOrigin.lean#L102-L124) fixes both selected labels, then all entries.
+  - `ckm_no_free_matrix_at_fixed_basis_origin` excludes a different matrix at this origin.
+  - [`ckm_no_free_matrix_at_fixed_bases`](../03_FORMALIZATION/D0/Matter/CKMBasisMismatch.lean#L70-L84) starts directly from the two bases.
+    Their [type](../03_FORMALIZATION/D0/Matter/CKMBasisMismatch.lean#L11-L30) gives a list and a rational coordinate function. Unitarity and measured mixing angles require additional structure.
+    The [worked finite choice](../03_FORMALIZATION/D0/Matter/CKMBasisOrigin.lean#L176-L226) pairs the canonical and cyclic orders.
 
-- **02.36.3a Charged-lepton coefficients.** [Book04CoefficientOrigin](../03_FORMALIZATION/D0/Matter/Book04CoefficientOrigin.lean)
-  assigns scores `0,1,2` to three rows. `ChargedLeptonCoefficientOrigin`
-  fixes the table attached to the selected row.
-  - `charged_lepton_coefficient_table_forced`
-  - Retuning is excluded at that fixed table. Deriving its coefficients is a different question.
+- **02.36.3a Charged-lepton coefficients.** [Book04CoefficientOrigin](../03_FORMALIZATION/D0/Matter/Book04CoefficientOrigin.lean#L22-L44)
+  assigns scores $0,1,2$ to the operator, depth-only and free-fit rows respectively. [`ChargedLeptonCoefficientOrigin`](../03_FORMALIZATION/D0/Matter/Book04CoefficientOrigin.lean#L90-L98)
+  requires all coefficients, exponents and bridge factors to equal those of the selected row.
+  - [`charged_lepton_coefficient_table_forced`](../03_FORMALIZATION/D0/Matter/Book04CoefficientOrigin.lean#L123-L133) substitutes the strict winner.
+  - This excludes retuning. The [benchmark comparison](#0242-charged-lepton-generation-action) uses different bridge factors.
 
 - **02.36.3b Book 04 operator-boundary closure.**
-  [Book04OperatorBoundary](../03_FORMALIZATION/D0/Matter/Book04OperatorBoundary.lean) records limits on three proposed transfers.
-  - `D0.Matter.book04_operator_boundaries_closed`
-  - `nucleon_line_cannot_promote_full_baryon_multiplet`
-  - `lower_hodge_400_cannot_promote_meson_masses`
-  - `missing_scalar_projector_cannot_promote_higgs_yukawa_core`
+  [Book04OperatorBoundary](../03_FORMALIZATION/D0/Matter/Book04OperatorBoundary.lean#L142-L155) collects three tests in
+  `D0.Matter.book04_operator_boundaries_closed`.
+  - [`nucleon_line_cannot_promote_full_baryon_multiplet`](../03_FORMALIZATION/D0/Matter/BaryonMultipletBoundary.lean#L24-L49) uses the absence of a decuplet carrier from the nucleon record.
+  - [`lower_hodge_400_cannot_promote_meson_masses`](../03_FORMALIZATION/D0/Matter/Book04OperatorBoundary.lean#L32-L59) tests the lift of $400 I_6$. Its equal generation diagonals fail the separation test even if a window is supplied.
+  - [`missing_scalar_projector_cannot_promote_higgs_yukawa_core`](../03_FORMALIZATION/D0/Matter/Book04OperatorBoundary.lean#L68-L105) excludes the zero projector. The stated linear test also requires a zero extra leg and a transfer convention.
 
 - **02.36.6 SM-facing gauge decomposition.**
-  [SMGaugeDecomposition](../03_FORMALIZATION/D0/Gauge/SMGaugeDecomposition.lean) checks a fixed factor and representation ledger.
-  [AlbertSMProjection](../03_FORMALIZATION/D0/Gauge/AlbertSMProjection.lean) checks `12<52` and matches
-  hypercharges (`D0-ALBERT-SM-GAUGE-DIMENSION-ALIGNMENT-001`).
-  A subgroup embedding needs a map respecting the Lie bracket.
+  [SMGaugeDecomposition](../03_FORMALIZATION/D0/Gauge/SMGaugeDecomposition.lean#L13-L62) fixes the three factors and a one-generation Weyl table.
+  [AlbertSMProjection](../03_FORMALIZATION/D0/Gauge/AlbertSMProjection.lean#L48-L75) checks $8+3+1=12<52$, six matching hypercharges
+  and four zero anomaly sums (`D0-ALBERT-SM-GAUGE-DIMENSION-ALIGNMENT-001`).
+  An embedding at Lie-algebra level still needs an injective bracket-preserving map. A group claim also needs the global form.
 
-- [Finite weak-field quotient](../03_FORMALIZATION/D0/Geometry/FiniteSpin2.lean) uses a supplied
-  transverse predicate in `FiniteWeakFieldQuotient`.
-  Check the concrete four-role operator separately.
+- [Finite weak-field quotient](../03_FORMALIZATION/D0/Geometry/FiniteSpin2.lean#L64-L102) takes a representative, its transverse predicate,
+  reconstruction and the two stress-annihilation statements with their proofs as fields of `FiniteWeakFieldQuotient`.
+  The following extract the supplied properties.
   - `finite_weak_field_quotient_yields_tt_representative`
   - `finite_conserved_stress_spin2_coupling_closed`
-  - [FiniteSpin2WaveOperator](../03_FORMALIZATION/D0/Geometry/FiniteSpin2WaveOperator.lean)
-  projects before and after an input map `Lsym`.
-  - `PiTT4_idempotent`
-  - `WTT4_preserves_tt`
-  - Supplying a projector or a Poisson response leaves the physical evolution map to be derived.
-  - `D0.Geometry.finite_spin2_tt_carrier_closed`
+  - [FiniteSpin2WaveOperator](../03_FORMALIZATION/D0/Geometry/FiniteSpin2WaveOperator.lean#L14-L27) separately fixes $\eta=\operatorname{diag}(1,-1,-1,-1)$, $k=(1,1,0,0)$ and $u=(1,0,0,0)$.
+    Its [two polarizations](../03_FORMALIZATION/D0/Geometry/FiniteSpin2WaveOperator.lean#L83-L98) live on the 2–3 block.
+  - [`PiTT4_idempotent`](../03_FORMALIZATION/D0/Geometry/FiniteSpin2WaveOperator.lean#L159-L174) uses half the pairing against each polarization.
+  - [`WTT4_preserves_tt`](../03_FORMALIZATION/D0/Geometry/FiniteSpin2WaveOperator.lean#L238-L246) holds for $W=\Pi L_{\rm sym}\Pi$ with **any** map `Lsym` on symmetric perturbations.
+    Taking the zero map also passes. A projected output alone supplies no law of propagation.
+  - [`D0.Geometry.finite_spin2_tt_carrier_closed`](../03_FORMALIZATION/D0/Geometry/FiniteSpin2.lean#L43-L52) is the general statement for a supplied TT mode.
 
 - **02.37 Cosmology reproducibility split.**
-  [SurveyReproducibilitySplit](../03_FORMALIZATION/D0/Cosmology/SurveyReproducibilitySplit.lean) separates the following objects.
-  - `InternalArchiveCosmologyObject`
-  - `SurveyLikelihoodPassport`
-  - A survey likelihood tests a specified model.
+  [SurveyReproducibilitySplit](../03_FORMALIZATION/D0/Cosmology/SurveyReproducibilitySplit.lean#L12-L53) keeps a fixed three-component shape distinct from the comparison.
+  - `InternalArchiveCosmologyObject` holds the shape. Its evaluator ignores the empirical argument.
+  - `SurveyLikelihoodPassport` requires a reported likelihood computed after redshift calibration and amplitude normalization on external data.
+  - The [manifest predicate](../03_FORMALIZATION/D0/Cosmology/SurveyReproducibilitySplit.lean#L55-L65) tests only a nonempty list. For [§08.48](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0848-desi-baryon-acoustic-oscillations), check the actual inputs, covariance and profiled scale separately.
 
 - **02.38 Tick-gauge and Lorentz-compatible cone invariant.** See
-  [InternalConeSpeed](../03_FORMALIZATION/D0/Bridge/InternalConeSpeed.lean) and [TickGaugeLorentz](../03_FORMALIZATION/D0/Bridge/TickGaugeLorentz.lean).
-  - `finite_causal_tick_section_cone_speed_eq_one`
-  - `finite_lorentz_tick_gauge_no_euclidean_export`
-  - `finite_lorentz_tick_rescaling_preserves_closure`
+  [InternalConeSpeed](../03_FORMALIZATION/D0/Bridge/InternalConeSpeed.lean#L43-L71) and [TickGaugeLorentz](../03_FORMALIZATION/D0/Bridge/TickGaugeLorentz.lean#L14-L52).
+  - `finite_causal_tick_section_cone_speed_eq_one` uses a common positive section for length and time. The ratio is internal.
+  - `finite_lorentz_tick_gauge_no_euclidean_export` excludes $(4,0)$ for the given role signature $(1,3)$.
+  - `finite_lorentz_tick_rescaling_preserves_closure` rescales both ticks by one positive rational. See [§07.4](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#074-causal-section-and-metrological-separation) for metrology.
 
-- **02.39 Book 04 full-support selectors.** [Book04FullSupportSelectors](../03_FORMALIZATION/D0/Matter/Book04FullSupportSelectors.lean)
-  assigns zero exactly at the target, one elsewhere. The target
-  is an input even if every point in the interval is tested.
+- **02.39 Book 04 full-support selectors.** [Book04FullSupportSelectors](../03_FORMALIZATION/D0/Matter/Book04FullSupportSelectors.lean#L10-L35)
+  assigns zero exactly at the target and one elsewhere. The three domains are the integers $0$ through $70$, [through 612](../03_FORMALIZATION/D0/Matter/Book04FullSupportSelectors.lean#L62-L78) and [through 38](../03_FORMALIZATION/D0/Matter/Book04FullSupportSelectors.lean#L91-L107).
+  Even on these enlarged domains the targets $35,306,19$ are inputs.
 
-- [Higgs scalar projector](../03_FORMALIZATION/D0/Matter/HiggsScalarProjectorConstructive.lean) uses the designated gauge matrices.
+- [Higgs scalar projector](../03_FORMALIZATION/D0/Matter/HiggsScalarProjectorConstructive.lean#L28-L77) uses rational $2\times2$ matrices. Commutation with $Z$ kills the off-diagonals and commutation with $X$ equates the diagonals.
   - `commutes_XZ_forces_scalar_matrix`
-  - `nonzero_gauge_idempotent_eq_identity`
-  - `rank1_scalar_projector_breaks_su2_gauge_compatibility`
+  - `nonzero_gauge_idempotent_eq_identity` uses $a^2=a$ and $a\ne0$.
+  - [`rank1_scalar_projector_breaks_su2_gauge_compatibility`](../03_FORMALIZATION/D0/Matter/HiggsScalarProjectorConstructive.lean#L80-L90) tests $\operatorname{diag}(1,0)$.
   - `rank2_scalar_projector_exists`
   - `minimal_positive_scalar_projector_rank_two`
   - `minimal_positive_scalar_projector_unique`
-  - `higgs_yukawa_core_promotion_valid`
+  - [`higgs_yukawa_core_promotion_valid`](../03_FORMALIZATION/D0/Matter/HiggsScalarProjectorConstructive.lean#L119-L124) concludes $P=I$, $\operatorname{tr}P=2$ and $P^2=P$. A Yukawa value is outside that conclusion. See [§04.15.1](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#04151-higgs-scalar-projector-closure).
 
-- [Baryon symmetry](../03_FORMALIZATION/D0/Matter/PhasonStrainGenerations.lean)
-  gives a symmetric tensor sector for the
-  specified triplet (`D0-QUASI-002A`).
+- [Baryon symmetry](../03_FORMALIZATION/D0/Matter/PhasonStrainGenerations.lean#L44-L61) uses triples of three prescribed modes.
+  There are $3^3=27$ ordered triples and $\binom53=10$ sorted representatives under $S_3$
+  (`D0-QUASI-002A`). The [same theorem](../03_FORMALIZATION/D0/Matter/PhasonStrainGenerations.lean#L117-L128) retains the boundary on the nucleon line.
   - `phason_strain_generations_baryon_closure`
 
-- The quasicrystal application (`D0-QUASI-002`) depends
-  on the chosen inflation, strain and charge windows.
-  - `quasi_generation_inflation_orbit`
-  - `archive_phason_strain_em_dark_metric_visible`
-  - `fractional_charge_window_weights`
+- The historical label `D0-QUASI-002` covers three separate model choices.
+  The identities below test their consequences.
+  - [`quasi_generation_inflation_orbit`](../03_FORMALIZATION/D0/Physics/QuasiGenerationsInflation.lean#L13-L30) uses $0\to1\to2\to2$ and one defect type. The [count and trace](../03_FORMALIZATION/D0/Physics/QuasiGenerationsInflation.lean#L57-L66) both equal three.
+  - [`archive_phason_strain_em_dark_metric_visible`](../03_FORMALIZATION/D0/Physics/ArchivePhasonDarkMatter.lean#L12-L45) sets the electromagnetic coupling to zero and uses the assumed positive energy as the metric response.
+  - [`fractional_charge_window_weights`](../03_FORMALIZATION/D0/Physics/WindowFractionalCharge.lean#L24-L70) divides the selected sector count by three. A sign is a separate input.
 
-- **Gravity.** [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md) distinguishes the pressure
+- **Gravity.** [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#070-from-verification-to-the-field-equations) distinguishes the pressure
   model, spin-2 projector, curvature truncation,
-  spectral-action coefficient and Einstein equation. For
-  the common execution and the
-  remaining physical assumptions see
-  [the closure contract, §7](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений).
+  spectral-action coefficient and Einstein equation. Follow
+  [the two exchanges](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) on the same record into
+  [the two signs and actual gain](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md#L11-L29) before using the limits of
+  [§7](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений). A different carrier requires an application of [§02.3](#023-proof-ownership-rule).
 
 
 ## 02.40 Master bootstrap and discrete volume derivative
 
-Define volume at stage `N` by the rank of the retained orthogonal projection,
+On a finite space define volume at stage $N$ by the rank of the retained orthogonal projection,
 $$
 V_N := \operatorname{rank}(P_N)=\operatorname{Tr}(P_N).
 $$
-If the specified extension increases this rank by one, use the finite difference
+For a specified extension with $V_{N+1}-V_N=1$, the change per unit rank is
 $$
 \partial_V A_N := A_{N+1}-A_N.
 $$
-To take a difference of operator-valued quantities also specify their identification on a common space.
+For a jump of $k>0$ ranks divide the change by $k$. If the rank is unchanged, the comparison has no such quotient. For operator-valued $A_N$ specify the common space and embeddings as well.
 
-Book 03 §03.25 proposes the stationarity condition
+[Book 03 §03.25](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0325-cvft-master-bootstrap-action) proposes, for a smooth variation of fixed size with $\beta>0$, real $z$ fixed and the [positive determinant of §02.0](#finite-deformation-and-pressure),
 $$
 \delta\left[
 \beta^{-1}\log\operatorname{Tr}(e^{-\beta\Delta_N(V)})
@@ -2604,17 +2604,17 @@ $$
 \log\det(I-zP_NU_N^\dagger Q_NU_NP_N)
 \right]=0.
 $$
-This functional places `β⁻¹` on the heat term alone. In §02.0, `β⁻¹ log Z_N` multiplies both terms by `β⁻¹`. A comparison must account for this relative weight and for all other work on the same clock.
+Here the determinant contributes $z\operatorname{Tr}(G_N\delta F_N)$ at fixed $\beta,z$. In $\beta^{-1}\log Z_N$ its contribution is divided by $\beta$. The two tests agree at $\beta=1$. Neither supplies the remaining work or the finite signed comparisons of a physical history.
 
 ## 02.41 Self-substrate trace identity and fractal tick
 
-For $\psi\in P_N\mathcal H_N$, unitarity and orthogonality give
+With the complementary pair of [§02.0](#020-active-mathematical-spine) and $\psi\in P_N\mathcal H_N$, unitarity gives
 
 $$
 \|\psi\|^2=\|P_NU_NP_N\psi\|^2+\|Q_NU_NP_N\psi\|^2.
 $$
 
-The feedback-return operator satisfies
+Write $F_N$ for the extension by zero to the full space. Then
 
 $$
 F_N=(Q_NU_NP_N)^\dagger(Q_NU_NP_N),
@@ -2624,7 +2624,7 @@ $$
 
 ### Fractal Tick Fixed Point
 
-Set `p=φ⁻¹`. Suppose `Π_τ≤P_N` selects a clock subspace with the first compression below. The norm identity then gives the second, with `U_eff=P_NU_NP_N`,
+Set $p=\varphi^{-1}$. Suppose $\Pi_\tau\le P_N$ is an orthogonal clock projector with the first compression below. Compress $F_N=P_N-U_{\rm eff}^\dagger U_{\rm eff}$ with $U_{\rm eff}=P_NU_NP_N$ to obtain the second,
 
 $$
 \Pi_\tau F_N\Pi_\tau=p^2\Pi_\tau,
@@ -2632,17 +2632,17 @@ $$
 \Pi_\tau U_{\rm eff}^\dagger U_{\rm eff}\Pi_\tau=p\Pi_\tau.
 $$
 
-This uses `1−p²=p`. The first compression is an extra clock-sector assumption.
+This uses $1-p^2=p$. [Book 03 §03.26](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0326-golden-tick-gate) realizes the first compression by a chosen splitter. Taking $U_N=I$ violates it on any nonzero clock subspace. Preservation of the [step sign](#seven-uses-of-a-sign) in `D0-Z2-SPINOR-COVER-001` does not select a splitter either.
 
 ### Continuum from Fractal Tick
 
-For positive amplitude samples with `A_{n+1}=A_n/φ`, the log difference is
+For positive amplitude samples with $A_{n+1}=A_n/\varphi$, the log difference per sample is
 
 $$
 \Delta\log A=-\log\varphi
 $$
 
-Choosing an exponential interpolation and constant total `A+B` gives
+Choosing exponential interpolation in the sample index $s$ and keeping $A+B$ constant gives
 
 $$
 \frac{dA}{ds}=-(\log\varphi)A,
@@ -2650,47 +2650,47 @@ $$
 \frac{dB}{ds}=(\log\varphi)A.
 $$
 
-Discrete samples alone do not determine the interpolation. Multiplying the exponential by any positive period-one function equal to one at zero leaves the samples unchanged.
+The samples alone leave the interpolation undetermined. For example $A_0\varphi^{-s}(1+\varepsilon\sin(2\pi s))$ has the same samples for $0<\varepsilon<1$ and a different derivative at zero.
 
-**Uniqueness under a semigroup law.** Assume continuity on `s≥0`, `A(0)=A₀>0`, `A(1)=A₀/φ` and
+**Uniqueness under a semigroup law.** Assume continuity on $s\ge0$, $A(0)=A_0>0$, $A(1)=A_0/\varphi$ and, for $s,t\ge0$,
 
 $$
-A(s+t) = \frac{A(s) A(t)}{A_0},
+A(s+t) = \frac{A(s) A(t)}{A_0}.
 $$
 
-Then `log(A(s)/A₀)` is continuous and additive. Its value on the rationals is `−s log φ` and continuity extends this to all `s≥0`. Hence `A(s)=A₀φ^{−s}`. This is a uniqueness statement about the interpolation.
+For fixed $s$ choose $n$ large enough that $A(s/n)>0$ by continuity at zero. Iteration gives $A(s)/A_0=(A(s/n)/A_0)^n>0$. Thus $\log(A(s)/A_0)$ is continuous and additive, equals $-s\log\varphi$ on nonnegative rationals and hence everywhere on the half-line. This determines the interpolation $A_0\varphi^{-s}$ under the additional law.
 
 ### Quadratic Peel Theorem
 
-The leakage weight of §02.3 is quadratic by construction,
+For a normalized retained input $\psi$, use the [quadratic weight of §02.3](#023-proof-ownership-rule). Under the unitary tick the leakage and retention effects add to $I_K$ on $K=P_N\mathcal H_N$,
 
 $$
-F_N=(Q_NU_NP_N)^\dagger(Q_NU_NP_N).
+0\le F_N|_K\le I_K,\qquad (I_K-F_N|_K)=U_{\rm eff}^\dagger U_{\rm eff}|_K.
 $$
-To use the weight as a probability, specify the remaining outcomes and apply the normalization in §02.22.1.
+Using $W_N=\psi\psi^\dagger$ in [§02.22.1](#02221-theorem-finite-positive-frame-representation) gives probabilities $\|Q_NU_N\psi\|^2$ and $\|P_NU_N\psi\|^2$ for this two-outcome instrument. The first weight alone does not specify a subsequent physical return.
 
 ## 02.42 Which difference detects a missing mode?
 
-The [one-constant estimate](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#what-survives-small-errors) controls the nonconstant part of $q=e^{-2\Sigma}\lambda$ through a derivative. On a periodic $n^4$ grid put $h=1/n$ and use the unitary Fourier transform. Define a positive auxiliary norm by
+The [one-constant estimate](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#what-survives-small-errors) controls the nonconstant part of $q=e^{-2\Sigma}\lambda$ through a derivative. On a periodic $n^4$ grid put $h=1/n$ and use the unitary Fourier transform. Define the auxiliary norm **on mean-zero data** (a seminorm on unrestricted data) by
 
 $$
  \sigma(k)=4h^{-2}\sum_{\mu=0}^3\sin^2(\pi k_\mu/n),\qquad
  \|F\|_{-1,h}^2=\sum_{k\ne0}|\widehat F(k)|^2/\sigma(k).
 $$
 
-For the forward difference $D_\mu^+$ the symbol is $(e^{2\pi i k_\mu/n}-1)/h$. The sum of squared moduli is exactly $\sigma(k)$. Parseval therefore gives
+For vector data sum the squared norms over components. The forward difference $D_\mu^+$ has symbol $(e^{2\pi i k_\mu/n}-1)/h$. The sum of squared moduli is exactly $\sigma(k)$, so Parseval gives
 
 $$
  \|D^+q\|_{-1,h}=\|q-\bar q\|_2 .
 $$
 
-For the centred difference the symbol is $i\sin(2\pi k_\mu/n)/h$. When $n$ is even, all choices with every component either $0$ or $n/2$ vanish. Removing the mean leaves [fifteen invisible modes](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#17-как-не-потерять-чередующуюся-ошибку). In particular $(-1)^{j_0+j_1+j_2+j_3}$ has zero mean and unit magnitude at every site. The [periodic calculation](../90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py) checks this failure at $n=4,8,16$.
+For the centred difference the symbol is $i\sin(2\pi k_\mu/n)/h$. When $n$ is even, all choices with each component either $0$ or $n/2$ vanish. Removing the mean leaves [fifteen invisible modes](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#17-как-не-потерять-чередующуюся-ошибку). In particular $(-1)^{j_0+j_1+j_2+j_3}$ has zero mean and unit magnitude at every site. Run the [periodic check](../90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py#L373-L391) for this example at $n=4,8,16$ with `python3 -B -c "import runpy; runpy.run_path('90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py')['discrete_pressure']()"`.
 
 An interior patch with a collar needs a boundary estimate or controlled smooth interpolants. To transfer the argument to actual records, compute the error in the discrete contracted Bianchi identity from the independent rows before using this norm. A geometrically small distance between records alone gives no bound on that error.
 
 The [two-leg calculation](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) uses centred differences for a different purpose. It estimates derivatives of smooth interpolants with a controlled error. No inverse inequality over arbitrary grid data is used. In particular the pure second difference has symbol $-4\sin^2(\pi k_\mu/n)/h^2$. Squaring the centred first difference instead would lose the alternating mode even on a single axis.
 
-The [accepted proof for one family](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) starts with the original signed comparisons. The volume-normalized sum of their bounds tends to zero on smooth probes. This step does not need a discrete Poincaré inequality for centred gradients.
+The [review for one family](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md#L63-L74) starts with the original signed comparisons. Its volume-weighted estimate contains $74 N_D h^4 O(\sqrt h)$, which vanishes for $N_D=O(h^{-4})$. The earlier contribution requires a separate bound. This argument on smooth probes does not invert the centred gradient.
 
 ## Apparatus — sources & open obligations
 
@@ -2759,18 +2759,18 @@ The GOLDEN references below identify the original formulations. Use the hypothes
 
 ## 02.V16-CHANNEL-BALANCE — fixed-tick finite budget
 
-For a fixed orthogonal split and a unitary tick write
+For a fixed finite orthogonal split $\operatorname{im}P\oplus\operatorname{im}Q$ write a unitary tick in blocks, so $C$ maps retained inputs into the archive and $B$ maps archive inputs back,
 
 $$
 U=\begin{pmatrix}A&B\\C&D\end{pmatrix},\qquad
 F_N=C^\dagger C,\qquad F_Q^{\rm emit}=B^\dagger B.
 $$
 
-The retained blocks of `U*U=I` and `UU*=I` give `A*A+C*C=I_P` and `AA*+BB*=I_P`. Taking traces yields
+In the retained block, $U^\dagger U=I$ gives $A^\dagger A+C^\dagger C=I_P$ and $UU^\dagger=I$ gives $AA^\dagger+BB^\dagger=I_P$. Taking traces and using $\operatorname{Tr}_P(BB^\dagger)=\operatorname{Tr}_Q(B^\dagger B)$ even for unequal ranks yields
 
 $$
 \operatorname{Tr}F_N=\operatorname{Tr}F_Q^{\rm emit}
 =\operatorname{rank}P-\|A\|_{HS}^2.
 $$
 
-The global difference vanishes. A normalized difference is zero when its denominator is positive, and undefined when both channels vanish. A nonzero signal requires a different comparison, such as a restricted window or a history. See [the two-split calculation](../02_REGISTRY/research/D0_V16_ONE_TICK_BALANCE_TWO_SPLIT_OWNER.md) (`WRK-D0-V16-ONE-TICK-BALANCE-TWO-SPLIT-OWNER`).
+The difference divided by the sum is zero for a positive sum. At $B=C=0$ the quotient is undefined and the [two-split calculation](../02_REGISTRY/research/D0_V16_ONE_TICK_BALANCE_TWO_SPLIT_OWNER.md#1-theorem) assigns zero by convention (`WRK-D0-V16-ONE-TICK-BALANCE-TWO-SPLIT-OWNER`). The [exact check](../02_REGISTRY/research/certificates/d0_v16_one_tick_balance_two_split_check.py) gives $6304/4225$ on both sides at ranks 2 and 3. A [selected history](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0744-from-a-fixed-split-to-a-history) compares different inputs.
