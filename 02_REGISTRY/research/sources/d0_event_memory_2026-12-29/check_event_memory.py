@@ -607,10 +607,73 @@ def reset_machines(depth):
     return cases,mixed,sharp
 
 
+def quarter_examples():
+    """One preparation, three output letters at the boundary and a separate
+    three-state delay device with four output letters and no positive return.
+    """
+    pairs = tuple(product((0,1),repeat=2))
+    checked = 0
+    for n in range(1,8):
+        hit = [0]*4
+        lagged = Counter()
+        for word in product(pairs,repeat=n):
+            # 3 never fits on the tile. Its positions restore exactly the old input.
+            u = tuple(2*x+y for x,y in word)
+            locations = {j for j,t in enumerate(u) if t == 3}
+            tiles = tuple(t % 3 for t in u)
+            assert tuple(3 if j in locations else t for j,t in enumerate(tiles)) == u
+            for k in range(4):
+                # k one-step words, the other admitted words take two steps.
+                hit[k] += u[0] < k or (u[0] < 3 and n >= 2 and u[1] < 3)
+            # Initial state differs operationally from both occupied states.
+            pending = None
+            outputs = []
+            for x,y in word:
+                outputs.append((x ^ y,0) if pending is None else (x,pending))
+                pending = y
+            old_y = tuple(t[1] for t in outputs[1:]) + (pending,)
+            old_x = (outputs[0][0] ^ old_y[0],) + tuple(t[0] for t in outputs[1:])
+            assert tuple(zip(old_x,old_y)) == word
+            lagged[tuple(outputs),pending] += 1
+            checked += 1
+        assert all(v == 1 and lagged[word,1-bit] == 1
+                   for (word,bit),v in lagged.items())
+        for k in range(4):
+            assert F(hit[k],4**n) == (F(k,4) if n == 1 else F(9+k,16))
+        assert 4*hit[3] == 3*4**n
+    return checked
+
+
+def return_by_incoming():
+    """Count all balanced transition multiplicities of up to three states.
+    Test every initial state by propagation of words without a return.
+    """
+    cases = 0
+    for m in range(1,4):
+        rows = [r for r in product(range(5),repeat=m) if sum(r) == 4]
+        for table in product(rows,repeat=m):
+            if not all(sum(col) == 4 for col in zip(*table)):
+                continue
+            for root in range(m):
+                alive = [int(j == root) for j in range(m)]
+                total = list(map(F,alive))
+                for n in range(1,4*m-2):
+                    alive = [0 if j == root else sum(alive[i]*table[i][j] for i in range(m))
+                             for j in range(m)]
+                    total = [z+F(count,4**n) for z,count in zip(total,alive)]
+                    assert max(total) <= 1
+                    assert n*sum(alive) <= (m-1)*4**n
+                assert 4*sum(alive) < 4**(4*m-3)
+                cases += 1
+    return cases
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so the assertions are enabled.")
     controls()
+    print("quarter boundary and zero return: inputs =", quarter_examples())
+    print("balanced transition tables with initial state =", return_by_incoming())
     print("growing archive: input words =", growing_archive())
     print("reset machines: total, mixed times, sharp =", reset_machines(8))
     print("late reading: encoders checked =", late_pair_checks())

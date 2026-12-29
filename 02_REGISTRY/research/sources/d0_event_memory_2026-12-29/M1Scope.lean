@@ -517,6 +517,177 @@ theorem reset_bound {A B : Type} [Fintype A] [Fintype B] [Nonempty B]
   exact pow_le_of_le_one (div_nonneg hb.le ha.le) ((div_le_one ha).mpr hba)
     (List.length_pos_of_ne_nil hw0).ne'
 
+/-! Three distinguishable control states, an output on every input, and no return. -/
+abbrev PairBits := Bool × Bool
+
+def emitPair (c : Option Bool) (p : PairBits) : PairBits :=
+  match c with
+  | none => (xor p.1 p.2, false)
+  | some old => (p.1, old)
+
+def delayRun (c : Option Bool) : List PairBits → List PairBits × Option Bool
+  | [] => ([],c)
+  | p :: ps =>
+    let tail := delayRun (some p.2) ps
+    (emitPair c p :: tail.1, tail.2)
+
+def unpackTail : List PairBits → Bool → Bool × List PairBits
+  | [], last => (last, [])
+  | (x,old) :: rest, last =>
+    let ans := unpackTail rest last
+    (old, (x,ans.1) :: ans.2)
+
+def unpackDelay (r : List PairBits × Option Bool) : List PairBits :=
+  match r.1 with
+  | [] => []
+  | (z,_) :: rest =>
+    let ans := unpackTail rest (r.2.getD false)
+    (xor z ans.1, ans.1) :: ans.2
+
+theorem unpack_tail_exact (ps : List PairBits) (old : Bool) :
+    unpackTail (delayRun (some old) ps).1 ((delayRun (some old) ps).2.getD false) =
+      (old,ps) := by
+  induction ps generalizing old with
+  | nil => rfl
+  | cons p ps ih =>
+    rcases p with ⟨x,y⟩
+    simp only [delayRun, emitPair, unpackTail, ih]
+
+theorem unpack_delay_exact : Function.LeftInverse unpackDelay (delayRun none) := by
+  rintro (_ | ⟨⟨x,y⟩,ps⟩)
+  · rfl
+  · simp only [unpackDelay, delayRun, emitPair, unpack_tail_exact]
+    cases x <;> cases y <;> rfl
+
+theorem pending_stays (ps : List PairBits) (old : Bool) :
+    (delayRun (some old) ps).2 ≠ none := by
+  induction ps generalizing old with
+  | nil => simp [delayRun]
+  | cons p ps ih => exact ih p.2
+
+theorem control_separates :
+    Function.Injective (fun c => emitPair c (false,true)) := by
+  rintro (_ | x) (_ | y)
+  · simp
+  · cases y <;> decide
+  · cases x <;> decide
+  · cases x <;> cases y <;> decide
+
+def delayProtocol : VerificationProtocol where
+  State := List PairBits
+  Record := List PairBits × Option Bool
+  Line := Bool
+  Catalogue := Bool
+  stateDecidableEq := inferInstance
+  record := delayRun none
+  compare := fun l _ x y => if l then decide (x ≠ y)
+    else decide (unpackDelay y ≠ unpackDelay x)
+
+theorem delay_killing : KillingTest delayProtocol where
+  prediction_violation := by
+    change ∃ x y : List PairBits, x ≠ y
+    exact ⟨[(false,false)], [(true,false)], by decide⟩
+  two_witnesses := ⟨true,false,by simp⟩
+  runnable := ⟨false⟩
+  verdict := by
+    change ∀ (l _ : Bool) (x y : List PairBits),
+      (if l then decide (delayRun none x ≠ delayRun none y)
+       else decide (unpackDelay (delayRun none y) ≠ unpackDelay (delayRun none x))) =
+      decide (x ≠ y)
+    intro l _ x y
+    cases l
+    · simp [unpack_delay_exact y, unpack_delay_exact x, ne_comm]
+    · simp [Ne, unpack_delay_exact.injective.eq_iff]
+
+theorem verified_no_return :
+    VerificationContract delayProtocol ∧ FunctionalTuple delayProtocol ∧
+    Function.Injective (fun c => emitPair c (false,true)) ∧
+    (∀ p ps, (delayRun none (p :: ps)).2 ≠ none) :=
+  ⟨delay_killing.toContract, killingTest_forces_functional_tuple delay_killing,
+    control_separates, fun p ps => pending_stays ps p.2⟩
+
+/-- A refinement at the boundary of three possible output symbols.
+Every one-step loop spends one third of the Kraft sum. -/
+theorem strict_three {A : Type} (S : Finset (List A))
+    (hne : [] ∉ S) (kraft : (∑ w ∈ S, (1/3 : ℝ) ^ w.length) ≤ 1) :
+    16 * (∑ w ∈ S, (1/4 : ℝ) ^ w.length) ≤
+      9 + ((S.filter (fun w => w.length = 1)).card : ℝ) := by
+  have point (w : List A) (hw : w ∈ S) : 16 * (1/4 : ℝ) ^ w.length ≤
+      9 * (1/3 : ℝ) ^ w.length + (if w.length = 1 then (1:ℝ) else 0) := by
+    cases w with
+    | nil => exact False.elim (hne hw)
+    | cons a w =>
+      cases w with
+      | nil => norm_num
+      | cons b w =>
+        simp only [List.length_cons, Nat.succ_ne_zero, Nat.succ.injEq, if_false, pow_succ]
+        have h : (1/4 : ℝ)^w.length ≤ (1/3 : ℝ)^w.length :=
+          pow_le_pow_left₀ (by norm_num) (by norm_num) _
+        linarith
+  have h := Finset.sum_le_sum point
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum,
+    ← Finset.sum_filter] at h
+  simp only [Finset.sum_const, nsmul_eq_mul, mul_one] at h
+  linarith
+
+/-- A sufficient recurrence condition on the actual table: each destination
+has at most unit incoming mass.  w j s is the fraction of input words that
+reach s at step j without a positive-time visit to the starting state. -/
+theorem balanced_return {C : Type} [Fintype C] (start : C)
+    (p : C → C → ℝ) (nn : ∀ s t, 0 ≤ p s t)
+    (rows : ∀ s, ∑ t, p s t = 1) (cols : ∀ t, ∑ s, p s t ≤ 1)
+    (w : ℕ → C → ℝ) (pos : ∀ j t, 0 ≤ w j t)
+    (initial : w 0 start = 1) (rest : ∀ t, t ≠ start → w 0 t = 0)
+    (avoid : ∀ j, w (j+1) start = 0)
+    (step : ∀ j t, t ≠ start → w (j+1) t = ∑ s, w j s * p s t)
+    (N : ℕ) (long : 4 * Fintype.card C ≤ N + 3) :
+    (3:ℝ) / 4 < 1 - ∑ t, w N t := by
+  classical
+  have cap (j : ℕ) (t : C) : ∑ i ∈ range (j+1), w i t ≤ 1 := by
+    induction j generalizing t with
+    | zero =>
+      by_cases h : t = start
+      · subst t; simp [initial]
+      · simp [rest t h]
+    | succ j ih =>
+      by_cases h : t = start
+      · subst t
+        rw [sum_range_succ, avoid, add_zero]
+        exact ih _
+      · rw [sum_range_succ', rest _ h, add_zero]
+        simp_rw [fun i => step i t h]
+        rw [Finset.sum_comm]
+        refine le_trans (sum_le_sum (fun s _ => ?_)) (cols t)
+        rw [← Finset.sum_mul]
+        exact mul_le_of_le_one_left (nn s t) (ih s)
+  have mono : Antitone (fun i => ∑ t, w i t) := by
+    apply antitone_nat_of_succ_le
+    intro i
+    calc
+      ∑ t, w (i+1) t ≤ ∑ t, ∑ s, w i s * p s t := by
+        refine Finset.sum_le_sum (fun t _ => ?_)
+        by_cases h : t = start
+        · subst t
+          rw [avoid]
+          exact sum_nonneg fun s _ => mul_nonneg (pos i s) (nn s start)
+        · exact le_of_eq (step i t h)
+      _ = ∑ t, w i t := by
+        rw [Finset.sum_comm]
+        simp_rw [← Finset.mul_sum, rows, mul_one]
+  have total : (∑ i ∈ range (N+1), ∑ t, w i t) ≤ Fintype.card C := by
+    rw [Finset.sum_comm]
+    simpa using (Finset.sum_le_sum (s := univ) (fun t _ => cap N t))
+  rw [Finset.sum_range_succ'] at total
+  have unit : (1:ℝ) ≤ ∑ t, w 0 t :=
+    initial ▸ Finset.single_le_sum (f := w 0) (fun t _ => pos 0 t) (mem_univ start)
+  have low : (N:ℝ) * (∑ t, w N t) ≤ ∑ i ∈ range N, ∑ t, w (i+1) t := by
+    simpa using (Finset.sum_le_sum (s := range N)
+      (fun i hi => mono (show i+1 ≤ N from Finset.mem_range.mp hi)))
+  have hN : (4:ℝ) * Fintype.card C ≤ (N:ℝ) + 3 := by exact_mod_cast long
+  by_contra! h
+  have nz : (0:ℝ) ≤ N := Nat.cast_nonneg _
+  nlinarith [mul_nonneg nz (show (0:ℝ) ≤ (∑ t, w N t) - 1/4 by linarith)]
+
 end D0.EventMemory.Scope
 #print axioms D0.EventMemory.Scope.verification_does_not_force_four
 #print axioms D0.EventMemory.Scope.pair_data_insufficient
@@ -542,3 +713,7 @@ end D0.EventMemory.Scope
 #print axioms D0.EventMemory.Scope.reused_archive
 #print axioms D0.EventMemory.Scope.first_return_code
 #print axioms D0.EventMemory.Scope.reset_bound
+#print axioms D0.EventMemory.Scope.unpack_delay_exact
+#print axioms D0.EventMemory.Scope.verified_no_return
+#print axioms D0.EventMemory.Scope.strict_three
+#print axioms D0.EventMemory.Scope.balanced_return
