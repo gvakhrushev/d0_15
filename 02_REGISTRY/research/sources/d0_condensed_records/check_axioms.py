@@ -12,7 +12,8 @@ NAMES = """
 continuous_readout_iff continuous_family_iff minimal_refinement profile_criteria
 future_criteria verified_answers_iff beta_B beta_embed continuous_embed prefix_stage
 actual_residue_control no_common_stage archive_profile_eq_iff continuous_liftDrop
-cutEquiv cut_refine goldenEquiv cut_eq_iff_tape cost_last continuous_z range_z
+cutEquiv cut_refine parse_decompose tape_parse goldenEquiv cut_eq_iff_tape
+cost_last continuous_z range_z
 cut_range adjacent label_separation read_record limitHomeo probe_naturality
 no_reverse no_continuous_label selector_injective selector_discontinuous
 step_pack interpretation transfer archive_verified archive_transfer archive_stage_programs
@@ -28,6 +29,8 @@ def main():
     expected = [PREFIX + name for name in NAMES]
     source = "import D0.Condensed.RecordTransfer\n"
     source += """open D0.Condensed.Records
+#guard parse (code (put true (put false allA))) 1 == false
+#guard parse (code (put false (put true allB))) 1 == true
 #guard play [false] [] == some false
 #guard play [false] [(), ()] == none
 #guard (show Option Bool from wordReader.profile [true, false] [()] ()) == some false

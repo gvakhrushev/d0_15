@@ -1606,6 +1606,71 @@ class AssemblyTests(unittest.TestCase):
         self.assertIn(data["ref"], summary.read_text())
         return code, data
 
+    def test_archive_transfer_only_for_pinned_head_merge_and_tagged_bytes(self):
+        import gr_archive as archive
+
+        self.finish_fixture()
+        self.add_result("proof")
+        for ob in "ABCD":
+            self.sign(self.add_app(ob.lower(), "proof", ob))
+        self.save()
+        item = self.root / archive.DIRECTORIES[1] / "paper/GR_old.md"
+        item.parent.mkdir(parents=True)
+        item.write_text("reviewed archived bytes\n")
+        for name in archive.GUIDES:
+            p = self.root / name
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text("old location\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", "archive and complete assembly")
+        recovery = self.git("rev-parse", "HEAD").strip()
+        self.git("tag", archive.TAG.removeprefix("refs/tags/"), recovery)
+        item.unlink()
+        for name in archive.GUIDES:
+            (self.root / name).write_text("recover by tag\n")
+        self.git("commit", "-qam", "reduce checkout")
+        head = self.git("rev-parse", "HEAD").strip()
+        self.git("switch", "-qc", "current", recovery)
+        self.git("commit", "--allow-empty", "-qm", "advance main")
+        base = self.git("rev-parse", "HEAD").strip()
+        self.git("merge", "--no-ff", "-qm", "test merge", head)
+        ref = self.git("rev-parse", "HEAD").strip()
+        digest, _ = archive.gr_drafts.receipt(self.root, base, ref)
+        event = self.root / "pr.json"
+        event.write_text(json.dumps({"number": 488, "pull_request": {
+            "base": {"sha": base}, "head": {"sha": head}, "draft": False,
+            "body": "Task: `CONTROL-PLANE`"}}))
+        with patch.multiple(archive, HEAD=head, RECOVERY=recovery, DIGEST=digest, COPIES=1), \
+                patch.object(gr.gr_firewall, "ROOT", self.root.resolve()), \
+                patch.dict(os.environ, GITHUB_EVENT_PATH=str(event)):
+            code, output, _ = self.cli("progress", "--ci")
+            change = json.loads(output)
+            self.assertEqual((code, change["gate"], change["increased"]),
+                             (0, "verified archive transfer", False))
+            self.assertIn(digest, gr.gr_progress.summary(change))
+            self.assertEqual(self.cli("progress", "--base", base, "--require-increase")[0], 2)
+            task = "CONTROL-PLANE"
+            for bad in (dict(change, pr=489), dict(change, head=base), dict(change, ref=head),
+                        dict(change, base=recovery), dict(change, gained=["A"]),
+                        dict(change, after=dict(change["after"], witnesses={}))):
+                with self.assertRaises(ValueError):
+                    archive.verify(self.root, bad, task)
+            with self.assertRaises(ValueError):
+                archive.verify(self.root, change, TASK)
+            with patch.object(archive, "DIGEST", "0" * 64), self.assertRaisesRegex(ValueError, "delta"):
+                archive.verify(self.root, change, task)
+            with patch.object(archive, "RECOVERY", head), self.assertRaisesRegex(ValueError, "tagged"):
+                archive.verify(self.root, change, task)
+            # Even a trusted tag name cannot compensate for a newer copy on the base.
+            self.git("switch", "-qc", "altered", base)
+            item.write_text("new archived bytes\n")
+            self.git("commit", "-qam", "different contents")
+            newer = self.git("rev-parse", "HEAD").strip()
+            tree = self.git("rev-parse", ref + "^{tree}").strip()
+            merged = self.git("commit-tree", tree, "-p", newer, "-p", head, "-m", "merge").strip()
+            with self.assertRaisesRegex(ValueError, "tagged"):
+                archive.verify(self.root, dict(change, base=newer, ref=merged), task)
+
     def test_draft_delivery_requires_a_prior_exact_receipt_and_gives_no_credit(self):
         import gr_drafts as delivery
 
