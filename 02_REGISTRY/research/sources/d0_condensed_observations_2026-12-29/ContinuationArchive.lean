@@ -9,6 +9,7 @@ on which the old program is run. Build via replay_bridge.py.
 namespace D0.ContinuationArchive
 
 open D0.Foundation D0.Condensed.Records D0.CondensedAnchor
+open D0.Foundation.VerifiabilityNecessity D0.Foundation.VerificationCore
 
 theorem join (y : List Bool) (h : ℕ) (s : History) :
     cut (weightExp y + h) (prepend y s) = y ++ cut h s := by
@@ -175,5 +176,89 @@ theorem full_receipt (r h : ℕ) (odd : r % 2 = 1) (hh : 1 ≤ h) (x : D0Continu
   · have tail := cut_weight (r+h-weightExp (cut r (beta x))) s
     unfold extra at charge
     split at charge <;> omega
+
+/-- No new output variable has to be invented. At any positive old
+depth, the existing public comparison has both verdicts on every row.
+The competing input may be kept on the same archive interface. -/
+theorem both_verdicts (n : ℕ) (x : D0Continuum)
+    (E : TheoryVerification (archiveSource liftDrop).futureEmpiricalTheory)
+    (l : E.protocol.Line) (c : E.protocol.Catalogue) :
+    ∃ z : D0Continuum, ∀ b : Bool,
+      E.protocol.compare l c (representedRecord E (n+1,x))
+        (representedRecord E (n+1,if b then z else x)) = b := by
+  let z := embed (put (!(beta x 0)) (drop (beta x)))
+  have different : cut (n+1) (beta x) ≠ cut (n+1) (beta z) := by
+    intro h
+    simp only [z, beta_embed, cut_succ, put_zero, List.cons.injEq] at h
+    have nope := h.1
+    cases eq : beta x 0 <;> simp [eq] at nope
+  refine ⟨z, ?_⟩
+  intro b
+  cases b with
+  | false =>
+    apply Bool.eq_false_iff.mpr
+    intro yes
+    exact ((representedComparison_iff E l c (n+1,x) (n+1,x)).mp yes) rfl
+  | true =>
+    apply (representedComparison_iff E l c (n+1,x) (n+1,z)).mpr
+    intro same
+    apply different
+    exact (archive_verified liftDrop_law E (n+1) x z).mp
+      ((representedRecord_eq_iff E (n+1,x) (n+1,z)).mpr same)
+
+/-- Given the two possible answers, a prefix word costing less than two
+on both would be empty or a single A. They are comparable. -/
+theorem return_price (word : Bool → List Bool) (reader : List Bool → Bool)
+    (correct : ∀ b, reader (word b) = b)
+    (stop : ∀ a b tail, word a ++ tail = word b → a = b) :
+    (∃ b, 2 ≤ weightExp (word b)) ∧ word false ≠ word true := by
+  have diff : word false ≠ word true := by
+    intro eq
+    have := correct false
+    rw [eq, correct] at this
+    cases this
+  refine ⟨?_, diff⟩
+  by_contra! small
+  have short (b : Bool) : word b = [] ∨ word b = [true] := by
+    have s := small b
+    cases e : word b with
+    | nil => exact Or.inl rfl
+    | cons a w =>
+      rw [e, weight_cons] at s
+      have low := cost_bounds a
+      cases w with
+      | nil =>
+        cases a
+        · norm_num [cost, weightExp] at s
+        · exact Or.inr rfl
+      | cons d u =>
+        rw [weight_cons] at s
+        have := cost_bounds d
+        omega
+  rcases short false with a|a
+  · have := stop false true (word true) (by rw [a, List.nil_append])
+    cases this
+  rcases short true with b|b
+  · have := stop true false (word false) (by rw [b, List.nil_append])
+    cases this
+  exact diff (a.trans b.symm)
+
+/-- Pointwise comparison with a literal immediate opening. Waiting
+costs two ticks per step but replaces the old initial B's and the A.
+Only the record containing no A lacks the one-tick surplus. -/
+theorem one_tick (r : ℕ) (s : History) (v : ℕ) :
+    let y := cut r s
+    let j := (issue y).1
+    let w := (issue y).2
+    2*(j+2+v)+weightExp w+1 = (2*(2+v)+weightExp y) + extra r j := by
+  obtain ⟨charge, _⟩ := saving r s
+  dsimp only
+  omega
+
+#print axioms current_choice
+#print axioms full_receipt
+#print axioms both_verdicts
+#print axioms return_price
+#print axioms one_tick
 
 end D0.ContinuationArchive

@@ -1,4 +1,7 @@
 import Mathlib.Data.Nat.Fib.Basic
+import Mathlib.NumberTheory.Real.GoldenRatio
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
@@ -120,5 +123,137 @@ theorem boundary (p : ℝ) (root : p+p^2=1) (m : ℕ) :
     (∑ j ∈ Finset.range (m+1), p^(2*j+1)) + p^(2*m) - p^(2*m+1) = 1 := by
   rw [Finset.sum_range_succ]
   linarith [tail p root m]
+
+/-- Unknown but common integer stock. A fully successful run and a
+deadline loss on literal immediate opening pin the available stock.
+The final comparison can have any common fixed worst-case cost. -/
+theorem reserve (limit best actual tail : ℤ)
+    (floor : best ≤ actual) (works : actual+tail ≤ limit)
+    (fails : limit < best+1+tail) :
+    actual = best ∧ limit = best+tail := by
+  omega
+
+/-- On the two-command return, a success with A and physical timeout
+with B locate the last usable tick without reading a clock. -/
+theorem one_verdict_left (limit direct : ℤ) :
+    (direct+1 ≤ limit ∧ limit < direct+2) ↔ limit = direct+1 := by
+  omega
+
+/-- In the literal realization H=r+h, with the header counted once
+per recipient. A late line identity and its verdict have four values.
+This class fits precisely when there was no overshoot at the old cut. -/
+theorem line_and_verdict (h r y v e : ℤ)
+    (early : r ≤ y ∧ y ≤ r+1)
+    (whole : r+h ≤ y+v ∧ y+v ≤ r+h+1)
+    (edge : e = 0 ∨ (e = 1 ∧ y = r+1)) :
+    let budget := 2*(h+1)+r+3+2
+    let issued := y+2*v+3+e
+    issued + 2 ≤ budget ∧ (issued+4 ≤ budget ↔ y+v = r+h) := by
+  dsimp only
+  omega
+
+theorem four_answers : seats 3 0 < 4 ∧ 4 ≤ seats 4 0 := by decide
+
+/-- For a genuinely common normalization, the old odds are preserved
+only when the new row totals are equal. -/
+theorem old_odds (a b f g : ℝ) (ha : 0 < a) (hb : 0 < b) :
+    (a*f)*b = (b*g)*a ↔ f = g := by
+  rw [show (a*f)*b = (a*b)*f by ring, show (b*g)*a = (a*b)*g by ring]
+  exact mul_right_inj' (mul_pos ha hb).ne'
+
+/-- At most one tick of slack relative to the anchor. Two admissible
+contributions would already exceed its whole mass. -/
+theorem single_completion {I : Type*} [Fintype I] (p a : ℝ) (big : 1 < 2*p)
+    (positive : 0 < a) (w : I → ℝ)
+    (floor : ∀ i, p*a ≤ w i) (same : (∑ i, w i) = a) :
+    ∃ i, (∀ j, j = i) ∧ w i = a := by
+  classical
+  have low : (Fintype.card I : ℝ)*(p*a) ≤ a := by
+    have h := Finset.sum_le_sum (s := Finset.univ) (fun i _ => floor i)
+    simpa [same] using h
+  have zero : Fintype.card I ≠ 0 := by
+    intro eq
+    have empty := Fintype.card_eq_zero_iff.mp eq
+    simp at same
+    linarith
+  have small : Fintype.card I < 2 := by
+    by_contra! many
+    have high : (2:ℝ) ≤ Fintype.card I := by exact_mod_cast many
+    have large : a < 2*(p*a) := by nlinarith [mul_lt_mul_of_pos_right big positive]
+    exact (not_lt_of_ge low) (large.trans_le
+      (mul_le_mul_of_nonneg_right high (mul_nonneg (by linarith) positive.le)))
+  obtain ⟨i, hi⟩ := Fintype.card_eq_one_iff.mp (show Fintype.card I = 1 by omega)
+  refine ⟨i, hi, ?_⟩
+  have univ : (Finset.univ : Finset I) = {i} := by
+    ext j
+    simp [hi j]
+  rw [univ, Finset.sum_singleton] at same
+  exact same
+
+/-- The only price preserving all old odds at this clock leaves too
+little room for the four-way return, even at the shorter old length. -/
+theorem calibrated_refuses_line (h r b : ℤ) (len : r+h ≤ b) :
+    2*(h+1)+r+3+2 < b+(h+4)+4 := by omega
+
+/-- Write φ^k as F_k φ + constant. The constant vanishes only at k=1. -/
+def constantPart : ℕ → ℕ
+  | 0 => 1
+  | n+1 => Nat.fib n
+
+theorem expanded (k : ℕ) :
+    Real.goldenRatio ^ k = Real.goldenRatio * Nat.fib k + constantPart k := by
+  cases k with
+  | zero => simp [constantPart]
+  | succ n => exact (Real.goldenRatio_mul_fib_succ_add_fib n).symm
+
+/-- After dividing by p^(h+4) and multiplying by φ, an item with bill
+S has exponent k=h+5-S ≥ 0. At the saturated reference row all such
+exponents are 1. Equality of masses permits arbitrary integer hidden
+multiplicity there, but forces every exponent and the multiplicity
+on any other row. -/
+theorem integer_fibre {I : Type*} [Fintype I] (k : I → ℕ) (m : ℕ)
+    (eq : (∑ i, Real.goldenRatio ^ k i) = Real.goldenRatio * m) :
+    (∀ i, k i = 1) ∧ Fintype.card I = m := by
+  classical
+  let a := ∑ i, Nat.fib (k i)
+  let b := ∑ i, constantPart (k i)
+  have identity : Real.goldenRatio * ((m : ℤ) - a : ℤ) = b := by
+    simp only [expanded, Finset.sum_add_distrib, ← Finset.mul_sum] at eq
+    unfold a b
+    push_cast
+    linarith
+  have balanced : (m : ℤ) - a = 0 := by
+    by_contra bad
+    exact (Real.goldenRatio_irrational.mul_intCast bad).ne_nat b identity
+  rw [balanced, Int.cast_zero, mul_zero] at identity
+  have zero : b = 0 := by exact_mod_cast identity.symm
+  have all (i : I) : k i = 1 := by
+    have low : constantPart (k i) ≤ b :=
+      Finset.single_le_sum (f := fun j => constantPart (k j))
+        (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)
+    rw [zero, Nat.le_zero] at low
+    cases hi : k i with
+    | zero => simp [hi, constantPart] at low
+    | succ n =>
+      rw [hi, constantPart, Nat.fib_eq_zero] at low
+      omega
+  refine ⟨all, ?_⟩
+  have ae : a = Fintype.card I := by simp [a, all]
+  omega
+
+/-- Sharpness at two extra ticks: two possible continuations replace
+a single unit of mass. The two histories need not have the same cost. -/
+theorem two_ticks :
+    Real.goldenRatio⁻¹ + Real.goldenRatio⁻¹ ^ 2 = 1 := by
+  suffices ∀ x : ℝ, x ≠ 0 → x^2 = x+1 → x⁻¹ + x⁻¹ ^ 2 = 1 from
+    this _ Real.goldenRatio_ne_zero Real.goldenRatio_sq
+  intro x nz sq
+  field_simp
+  linarith
+
+#print axioms settle
+#print axioms first_letter
+#print axioms integer_fibre
+#print axioms line_and_verdict
 
 end D0.Continuation

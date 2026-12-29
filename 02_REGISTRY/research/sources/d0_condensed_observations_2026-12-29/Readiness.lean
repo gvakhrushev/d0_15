@@ -44,9 +44,10 @@ theorem replay (g : Probe X I) (δ : ℝ) (x y : X) (t : History I)
       exact near t v List.suffix_rfl i
 
 /-- One common adaptive run of any specified finite length. The closed
-endpoint belongs to both allowed noise cubes. -/
-theorem overlap (g : Probe X I) (δ : ℝ) (x y : X) (m : ℕ)
-    (gap : ∀ u : History I, u.length < m → ∀ i, |g u x i - g u y i| ≤ 2 * δ) :
+endpoint belongs to both allowed noise cubes. The gap is only needed
+on post-opening prefixes admissible for the first (tight) input. -/
+theorem overlap_on_left (g : Probe X I) (δ : ℝ) (x y : X) (m : ℕ)
+    (gap : ∀ u : History I, u.length < m → Admits g δ x u → ∀ i, |g u x i - g u y i| ≤ 2 * δ) :
     ∃ u : History I, u.length = m ∧ Admits g δ x u ∧ Admits g δ y u := by
   induction m with
   | zero => exact ⟨[], rfl, trivial, trivial⟩
@@ -57,15 +58,20 @@ theorem overlap (g : Probe X I) (δ : ℝ) (x y : X) (m : ℕ)
     · rw [Admits]
       refine ⟨hx, ?_⟩
       intro i
-      have h := abs_le.mp (gap u (by omega) i)
+      have h := abs_le.mp (gap u (by omega) hx i)
       unfold z
       exact abs_le.mpr ⟨by linarith [h.1, h.2], by linarith [h.1, h.2]⟩
     · rw [Admits]
       refine ⟨hy, ?_⟩
       intro i
-      have h := abs_le.mp (gap u (by omega) i)
+      have h := abs_le.mp (gap u (by omega) hx i)
       unfold z
       exact abs_le.mpr ⟨by linarith [h.1, h.2], by linarith [h.1, h.2]⟩
+
+theorem overlap (g : Probe X I) (δ : ℝ) (x y : X) (m : ℕ)
+    (gap : ∀ u : History I, u.length < m → ∀ i, |g u x i - g u y i| ≤ 2 * δ) :
+    ∃ u : History I, u.length = m ∧ Admits g δ x u ∧ Admits g δ y u :=
+  overlap_on_left g δ x y m (fun u h _ => gap u h)
 
 private theorem attenuate (p : ℝ) (hp : 0 < p) (hlt : p < 1)
     {a b d : ℕ} (hle : a + d ≤ b) :
@@ -81,6 +87,28 @@ private theorem attenuate (p : ℝ) (hp : 0 < p) (hlt : p < 1)
 deadline. The input bounds are on the clean old protocol and common new
 protocols. No comparison of unequal controller histories is required.
 Use W=A_n for holding and W=2*A_n when early amplification is available. -/
+theorem masked_response
+    (g : Probe X I) (k : History I → Probe X I) (out : History I → History I → Bool)
+    (answer : X → Bool) (δ p : ℝ) (hp : 0 < p) (hlt : p < 1)
+    (D n W r reads : ℕ) (dOK : p^(D+3) ≤ 2*δ)
+    (a b : X) (t : History I)
+    (left : Admits g δ a t) (right : Admits g δ b t) (different : answer a ≠ answer b)
+    (later : ∀ u : History I, u.length < reads → Admits (k t) δ a u →
+      ∀ i, |k t u a i - k t u b i| ≤ (p⁻¹)^(W+r) * p^n * p^(r+2))
+    (correct : ∀ y, Admits g δ y t → ∀ u : History I, u.length = reads →
+      Admits (k t) δ y u → out t u = answer y) :
+    n ≤ W + D := by
+  by_contra short
+  have late : (p⁻¹)^(W+r) * p^n * p^(r+2) ≤ 2*δ := by
+    rw [mul_assoc, ← pow_add]
+    exact (attenuate p hp hlt (a := W+r) (b := n+(r+2)) (d := D+3) (by omega)).trans dOK
+  obtain ⟨u, len, ha, hb⟩ := overlap_on_left (k t) δ a b reads (by
+    intro v h admissible i
+    exact (later v h admissible i).trans late)
+  have ca := correct a left u len ha
+  have cb := correct b right u len hb
+  exact different (ca.symm.trans cb)
+
 theorem response_work
     (g : Probe X I) (k : History I → Probe X I) (out : History I → History I → Bool)
     (answer : X → Bool) (δ p : ℝ) (hp : 0 < p) (hlt : p < 1)
@@ -90,7 +118,7 @@ theorem response_work
     (clean : Admits g 0 x t) (different : answer a ≠ answer b)
     (old : ∀ y, y = a ∨ y = b → ∀ u v, (v :: u).IsSuffix t →
       ∀ i, |g u x i - g u y i| ≤ (p⁻¹)^M * p^r)
-    (later : ∀ u : History I, u.length < reads →
+    (later : ∀ u : History I, u.length < reads → Admits (k t) δ a u →
       ∀ i, |k t u a i - k t u b i| ≤ (p⁻¹)^(W+r) * p^n * p^(r+2))
     (correct : ∀ y, Admits g δ y t → ∀ u : History I, u.length = reads →
       Admits (k t) δ y u → out t u = answer y) :
@@ -99,16 +127,8 @@ theorem response_work
     apply replay g δ x y t clean
     intro u v tail i
     exact (old y h u v tail i).trans ((attenuate p hp hlt deep).trans qOK)
-  by_contra short
-  have late : (p⁻¹)^(W+r) * p^n * p^(r+2) ≤ 2*δ := by
-    rw [mul_assoc, ← pow_add]
-    exact (attenuate p hp hlt (a := W+r) (b := n+(r+2)) (d := D+3) (by omega)).trans dOK
-  obtain ⟨u, len, ha, hb⟩ := overlap (k t) δ a b reads (by
-    intro v h i
-    exact (later v h i).trans late)
-  have ca := correct a (replayed a (Or.inl rfl)) u len ha
-  have cb := correct b (replayed b (Or.inr rfl)) u len hb
-  exact different (ca.symm.trans cb)
+  exact masked_response g k out answer δ p hp hlt D n W r reads dOK a b t
+    (replayed a (Or.inl rfl)) (replayed b (Or.inr rfl)) different later correct
 
 theorem waiting_work
     (g : Probe X I) (k : History I → Probe X I) (out : History I → History I → Bool)
@@ -125,7 +145,7 @@ theorem waiting_work
       Admits (k t) δ y u → out t u = answer y) :
     n ≤ W + D := by
   exact response_work g k out answer δ p hp hlt q D M n W r (r+1) qOK dOK deep
-    x a b t clean different old (fun u h => later u (by omega)) correct
+    x a b t clean different old (fun u h _ => later u (by omega)) correct
 
 /-- The device itself chose to begin delivery at j. No correctness
 assumption at any earlier request time. Each subsequent holding tick
@@ -134,20 +154,17 @@ permitted gain before the distinguishing decision. -/
 theorem committed_prefix
     (g : Probe X I) (k : History I → Probe X I) (out : History I → History I → Bool)
     (answer : X → Bool) (δ p : ℝ) (hp : 0 < p) (hlt : p < 1)
-    (q D M j active recovery r reads elapsed held : ℕ) (qOK : p^q ≤ δ) (dOK : p^(D+3) ≤ 2*δ)
-    (deep : M+q ≤ r)
+    (D j active recovery r reads elapsed held : ℕ) (dOK : p^(D+3) ≤ 2*δ)
     (before : elapsed ≤ j) (unit : active ≤ held + (j-elapsed))
-    (x a b : X) (t : History I)
-    (clean : Admits g 0 x t) (different : answer a ≠ answer b)
-    (old : ∀ y, y = a ∨ y = b → ∀ u v, (v :: u).IsSuffix t →
-      ∀ i, |g u x i - g u y i| ≤ (p⁻¹)^M * p^r)
-    (later : ∀ u : History I, u.length < reads →
+    (a b : X) (t : History I)
+    (left : Admits g δ a t) (right : Admits g δ b t) (different : answer a ≠ answer b)
+    (later : ∀ u : History I, u.length < reads → Admits (k t) δ a u →
       ∀ i, |k t u a i - k t u b i| ≤ (p⁻¹)^(active+recovery+r) * p^j * p^(r+2))
     (correct : ∀ y, Admits g δ y t → ∀ u : History I, u.length = reads →
       Admits (k t) δ y u → out t u = answer y) :
     elapsed ≤ held + recovery + D := by
-  have cost := response_work g k out answer δ p hp hlt q D M j (active+recovery) r reads
-    qOK dOK deep x a b t clean different old later correct
+  have cost := masked_response g k out answer δ p hp hlt D j (active+recovery) r reads
+    dOK a b t left right different later correct
   omega
 
 /-- A strict control at the noise value used in the two explicit machines. -/

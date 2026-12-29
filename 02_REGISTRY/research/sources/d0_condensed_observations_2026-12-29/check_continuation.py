@@ -2,7 +2,7 @@
 """Exact checks for the settlement and commitment arguments. No sampling."""
 from collections import Counter, defaultdict
 from fractions import Fraction as F
-from itertools import product
+from itertools import combinations_with_replacement, product
 
 from check_precision_cost import G, ONE, P, ZERO, length, prefix, require, scale, total, words
 from check_scale_memory import fib
@@ -181,6 +181,7 @@ def full_profile(r, h):
             "forced long split")
     charges, times, latest = set(), defaultdict(lambda: ZERO), 0
     mean, swapped, slack = ZERO, 0, 0
+    old_short, tilted_short, tilted_total = ZERO, ZERO, ZERO
     outputs = set()
     old = words(r+h)
     for x in old:
@@ -198,11 +199,37 @@ def full_profile(r, h):
         outputs.add(actual)
         cost = length(actual) + j+2+length(v)
         require(cost <= limit, "one common clock")
+        direct = 4+2*length(v)+length(y)
+        require(cost+1 == direct+int(j == d+1), "one tick pays for the final answer")
+        # A second input of the same cost with the other first letter.
+        last = "B" if length(x) == r+h+1 else ""
+        first = "B" if x[0] == "A" else "A"
+        other = first+"A"*(length(x)-length(first)-length(last))+last
+        require(other in old and other != x and length(other) == length(x), "other old input")
+        for partner in (x, other):
+            reply = "B" if x != partner else "A"
+            require(cost+length(reply) <= limit+2, "both verdicts fit")
+            if direct == limit+1:
+                require((direct+length(reply) <= limit+2) == (x == partner), "clock observed")
         surcharge = cost-length(x)-length(v)
         require(surcharge == 3+int(j == d+1), "surcharge on a common old cut")
         charges.add((length(y)-r, length(v)-h, surcharge))
         times[j] += scale(length(x))
         mean += G(cost-length(x))*scale(length(x))
+        # Conditional old report weights cancel only when kept in both
+        # experiments. Test the common normalizer on the entire old cut.
+        short = length(x) == r+h
+        room = limit+2-cost
+        require((seats(room) >= 4) == short, "recover line and verdict")
+        k = h+4
+        neutral = length(x)+k
+        require(cost <= neutral <= limit, "uniform extra price fits")
+        require(2 <= seats(limit+2-neutral) < 4, "line identity lost")
+        require(G(2)*scale(k+1) > scale(k), "no duplicate on a calibrated row")
+        if short:
+            old_short += scale(length(x))
+            tilted_short += scale(cost)
+        tilted_total += scale(cost)
         # A single final-time code B^j A on the cold line, or
         # a spare tick while keeping both temporal decision checks.
         swapped = max(swapped, 3+length(y)+2*length(v))
@@ -211,6 +238,13 @@ def full_profile(r, h):
     require(not any(w[:k] in outputs for w in outputs for k in range(len(w))),
             "self-delimiting second line")
     require(latest == limit, "clock attained")
+    require(old_short*tilted_total < tilted_short, "old event tilted by future inspection")
+    # Same early y, different end of the late cut.
+    anchor = "B"*d+"A"
+    long_word = anchor+"A"*(h-1)+"B"
+    short_word = anchor+"A"*h
+    require({long_word, short_word} <= old, "two old comparison rows")
+    require(scale(h+3) > scale(h+4), "strict gain in short/long odds")
     require(swapped == limit and slack == limit+1, "two immediate-opening controls")
     require(total(G(j)*wt for j, wt in times.items()) == P*(ONE-scale(r+1)), "mean holds")
     alpha = G(fib(r))*scale(r+1)
@@ -246,13 +280,132 @@ def common_clock():
     return masks, runs
 
 
+def public_verdict():
+    # Exhaust prefix codes for the two possible replies up to cost six.
+    addresses = {u for k in range(7) for u in words(k) if length(u) == k}
+    possible = [(s, t) for s, t in product(addresses, repeat=2)
+                if not s.startswith(t) and not t.startswith(s)]
+    require(min(max(length(s), length(t)) for s, t in possible) == 2, "two replies")
+    require(seats(3) == 3 and seats(4) == 5, "four-value frontier")
+    # The two return alphabets have the same total weight at completion.
+    for result in (("A", "B"), ("AA", "AB", "BA", "BB")):
+        require(total(scale(length(w)) for w in result) == ONE, "full return tree")
+    stocks = 0
+    for best, tail, over, change in product(range(1, 15), range(1, 5), range(5), range(-4, 8)):
+        limit = best+tail+change
+        hit = best+over+tail <= limit and limit < best+1+tail
+        require(hit == (over == change == 0), "joint reserve test")
+        stocks += 1
+    # A weak ordering can tie an adjacent price on one trial. Two
+    # copies separate all distinct integers, and a longer block every
+    # tested fraction. No sign restriction on true or asserted charges.
+    tested = 0
+    for d, num, den in product(range(-4, 6), range(-6, 7), range(1, 8)):
+        price = F(num, den)
+        n = den+1
+        require((n*d-1 <= n*price <= n*d+1) == (price == d), "ordinal calibration")
+        tested += 1
+    return len(possible), stocks, tested
+
+
+def hidden_totals():
+    # Exact integer multiplicities. k = h+5-S ranges over the
+    # admissible nonnegative exponents after multiplication by phi.
+    phi = ONE+P
+    trials = 0
+    for n in range(1, 6):
+        for indices in combinations_with_replacement(range(9), n):
+            value = total(scale(-k) for k in indices)
+            const = sum(fib(k-1) if k else 1 for k in indices)
+            coef = sum(fib(k) for k in indices)
+            require(value == G(const)+G(coef)*phi, "positive constant part")
+            for m in range(1, 8):
+                diff = value-G(m)*phi
+                if n == m and all(k == 1 for k in indices):
+                    require(diff == ZERO, "equal hidden completions")
+                else:
+                    # Nonzero integer norm in Q(phi), tested without rounding.
+                    conjugate = G(diff.a-diff.b, -diff.b)
+                    norm = diff*conjugate
+                    require(norm.b == 0 and abs(norm.a) >= 1, "hidden obstruction")
+                    require(max(diff, -diff)*(G(n)+G(m)*P) >= ONE, "separation")
+                trials += 1
+    require(scale(1)+scale(2) == ONE, "one extra available tick removes rigidity")
+    for k in range(1, 40):
+        require(G(fib(k))*phi-G(fib(k+1)) == G((-1)**(k+1))*scale(k),
+                "nonuniform gap for growing multiplicities")
+    return trials
+
+
+def tight_recovery():
+    """Tight extensions for each reached B, including the straddling B."""
+    trials = 0
+    delta = G(F(1, 6))
+    for r in range(1, 16, 2):
+        d = (r-1)//2
+        for t in range(1, d+2):
+            at_end = t == d+1
+            y = "B"*(d+1) if at_end else "B"*d+"A"
+            j, w = release(y)
+            require(y.startswith("B"*t) and y in words(r) and not w, "same visible prefix")
+            for h in (8, 9, 10):
+                m = h-int(at_end)
+                for u in words(5):
+                    common = u+"A"*(m-1-length(u))
+                    high, low = common+"B", common+"A"
+                    require({high, low} <= words(m), "straddling and aligned lengths")
+                    require({y+high, y+low} <= words(r+h), "one original cut")
+                    require(scale(length(u)-1) < delta, "common waiting observations")
+                    cost = 2*(j+2+length(high))
+                    require(cost == r+3+2*(h+1), "paid recovery would break the deadline")
+                    # Choose the infinite low continuation 001010..., not
+                    # the zero extension of the finite short word.
+                    gap = scale(m-1)*(ONE-P)
+                    require(gap == scale(m+1), "late separation")
+                    for missed in range(t+1):
+                        for free in range(3):
+                            final = gap*scale(missed-free-(m-1))
+                            require((final > delta+delta) == (missed <= free), "free recovery")
+                            trials += 1
+    # Private knowledge of the whole word permits a targeted idle step.
+    y = "BAAB"
+    j, w = release(y)
+    require(j == 1 and y in words(5) and length(y) == 6, "private alternative")
+    for price in (7, 8):
+        require(2*(j+2+price)+length(w)+1 <= 2*9+5+3, "one paid correction fits")
+    return trials
+
+
+def worked_example():
+    rows = []
+    for v in ("A"*7+"B", "A"*8):
+        x = "BA"+v
+        require(x in words(11), "worked archive")
+        y = prefix(x, 3)
+        j, w = release(y)
+        require(j == 1 and not w, "BA timing")
+        old = length(x)
+        gross = 2*(j+2+length(v))
+        direct = 2*(2+length(v))+length(y)
+        rows.append((old, direct, gross, old-length(w), gross+length(w)-old,
+                     26-gross-length(w)))
+    require(rows == [(12, 25, 24, 12, 12, 2), (11, 23, 22, 11, 11, 4)], "26-tick table")
+    require(seats(26-25) < 2 <= seats(26-24), "one verdict")
+    require(seats(26-23) < 4 <= seats(26-22), "including identity")
+    return rows
+
+
 def main():
+    print("old, immediate, issued, credit, difference, reserve", worked_example())
     print("settlement tests", threshold())
     print("prefix and recovery tests", recovery())
     print("deadlines", clocks())
     print("independent old inputs", exercise())
     print("joint census cells", census())
     print("masked prefixes and old archive rows", common_clock())
+    print("verdict codes, stocks and ordinal trials", public_verdict())
+    print("positive integer completion tables", hidden_totals())
+    print("tight continuations and recovery", tight_recovery())
     print("PASS: serial settlement, one pending delivery, two paid time addresses")
 
 

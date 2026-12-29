@@ -145,4 +145,19 @@ theorem priced_refinement {K : Type*} [Fintype K] (v u w t : K → ℝ)
   exact ⟨rfl, funext fun k =>
     le_antisymm (le_of_mul_le_mul_left (paid k) (hu k)) (hv k)⟩
 
+/-- Two weak rankings at each block length suffice. Neither equality
+of ratings on ties nor proportional sampling is assumed. The two
+controls cost one physical tick less/more than n copies of the change. -/
+theorem ordinal_charge (d price tick : ℝ)
+    (earlier : ∀ n : ℕ, (n*d-1)*tick ≤ n*price)
+    (later : ∀ n : ℕ, n*price ≤ (n*d+1)*tick) :
+    price = d*tick := by
+  apply le_antisymm
+  · apply no_fixed_reserve tick
+    intro n
+    nlinarith [later n]
+  · apply no_fixed_reserve tick
+    intro n
+    nlinarith [earlier n]
+
 end D0.Handover
