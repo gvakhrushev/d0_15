@@ -29,7 +29,7 @@ $$
 $$
 
 This update can be nonlinear in $\rho$. For a mixture the posterior mixing weights are proportional to the original weights times the respective outcome probabilities. In a complete instrument the sum of the **unnormalized** outcome maps is a trace-preserving
-channel for a complete instrument. A normalized outcome can lower entropy. Measuring a
+channel. A normalized outcome can lower entropy. Measuring a
 maximally mixed qubit in an orthonormal basis and retaining one outcome gives a pure state.
 Even a trace-preserving reset to a pure state lowers the entropy of the maximally mixed input. [Section 06.43](#0643-which-payments-does-one-complete-delivery-determine) tests completeness before conditioning on delivery.
 

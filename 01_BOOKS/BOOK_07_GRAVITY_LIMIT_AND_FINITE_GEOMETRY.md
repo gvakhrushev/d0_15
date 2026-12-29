@@ -149,7 +149,7 @@ d_k(u,v)=\min_{\gamma:u\to v}\sum_{e\in\gamma}J_k(e),\qquad
 s_k^2(u,v)=d_k(u,v)^2.
 $$
 
-Removing cycles cannot raise cost. There are finitely many simple paths. Reversal gives symmetry and concatenation gives the triangle inequality for $d_k$. Zero costs can identify distinct vertices and directed costs can break symmetry.
+The empty path costs zero. For distinct vertices, cycle removal leaves a simple path with positive cost. The minimum exists because there are only finitely many such paths. Reversal gives symmetry and concatenation gives the triangle inequality for $d_k$. A zero-cost edge can identify distinct vertices, while two directed edges with costs 1 and 2 can break symmetry. The square $s_k^2$ need not be a metric. On a path of two unit edges, $4>1+1$.
 
 ### When does a quadratic metric follow?
 
@@ -159,12 +159,12 @@ $$
 d(0,u+v)^2+d(0,u-v)^2=2d(0,u)^2+2d(0,v)^2.
 $$
 
-The sides are eight and four. Refining the same grid with scaled costs preserves this discrepancy at the indicated points. No external catalogue is needed to implement that
-graph. A limit with an inner product requires additional structure such as a norm satisfying the parallelogram identity. Obtaining an indefinite spacetime form is a further step.
+The sides are eight and four. Refining with mesh $1/n$ and cost $1/n$ per edge keeps these four distances fixed. Take a box containing the indicated points and shortest paths with no periodic shortcuts. No external catalogue is needed to implement that
+graph. To obtain a norm from an inner product one needs the parallelogram identity. In that case the real pairing is recovered as $(\|x+y\|^2-\|x-y\|^2)/4$. Obtaining an indefinite spacetime form is a further step.
 
 ### How a reference enters a curvature statistic
 
-For a nonempty finite family $\mathcal U_{k,m}$ of connected neighbourhoods on $m$ vertices, compare the lengths of their canonical descriptions.
+For a nonempty finite family $\mathcal U_{k,m}$ of connected neighbourhoods on $m\ge1$ vertices, compare the lengths of their [canonical descriptions](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-massenergy-is-allowed-to-mean-before-calibration). Use one fixed format, with length measured in symbols and $D_{\min}$ a shortest representative chosen by a fixed tie rule.
 
 $$
 \mathcal F_{k,m}=\operatorname*{arg\,min}_{U\in\mathcal U_{k,m}}|D_{\min}(U)|.
@@ -174,14 +174,14 @@ Finiteness gives at least one minimizer. Two different canonical strings can hav
 this prescription one must show either that the relevant value is the same on all minimizers or
 that an admissible rule breaks ties. Stability under refinement is an additional assertion.
 
-Given a reference density $\rho^{\rm ref}_{k,m}$, define the edge-density difference
+Given a reference $\rho^{\rm ref}_{k,m}$ for the same size, define the edge count per vertex and its difference from the reference for an $m$-vertex neighbourhood $U_k(x)$,
 
 $$
 K_k(x)=\rho_k(U_k(x))-\rho^{\rm ref}_{k,m},\qquad
 \rho_k(U)=|E(U)|/m.
 $$
 
-It measures the change in mean degree, divided by two. Its relation to heat data is precise at first order for an unweighted simple graph with combinatorial Laplacian $L$,
+Here $\rho_k$ counts edges per vertex, without dividing by the number of possible edges. For a reference measured the same way, $K_k$ is half the change in mean degree. For an unweighted simple graph with combinatorial Laplacian $L$ the short-time expansion at fixed size is
 
 $$
 \operatorname{tr}e^{-uL}
@@ -189,45 +189,47 @@ $$
 $$
 
 Indeed $\operatorname{tr}L=\sum_i d_i$ and $\operatorname{tr}L^2$ sums the squares of every matrix entry. The four-vertex path and the three-leaf
-star both have three edges. Their values of $\operatorname{tr}L^2$ are 16 and 18. The linear coefficient agrees and the quadratic coefficient differs.
+star both have three edges and $\rho_k=3/4$. Their degree lists are $(1,2,2,1)$ and $(3,1,1,1)$. Hence $\operatorname{tr}L^2$ is 16 and 18 respectively. The linear coefficient agrees and the quadratic coefficient differs.
 
 A density defect cannot recover the full heat trace on this class. Calling it curvature in the sense
 of a continuum geometry requires a comparison theorem with a specified scaling, reference and norm.
 
 ### Which dimension is being measured?
 
-Define a spectral diagnostic for a nonnegative generator by
+For a fixed nonnegative self-adjoint generator $L$ on a nonzero finite space, define the [spectral diagnostic](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0612-information-time-and-the-arrow-as-heat-trace-monotonicity)
 
 $$
 d_s(u)=-2u\frac{d}{du}\log\operatorname{tr}e^{-uL}.
 $$
 
-On a fixed finite connected graph it tends to zero at both ends of the positive $u$-axis. An effective dimension in a scaling window needs a specified
-family of operators, a window and a stability estimate. A condition such as $D\ge6$ in a truncation estimate must be checked for the chosen meaning of $D$.
+For eigenvalues $\lambda_i$ with multiplicity this is $2u\sum_i\lambda_i e^{-u\lambda_i}/\sum_i e^{-u\lambda_i}$. At $u\downarrow0$ the weighted mean stays bounded. For the combinatorial Laplacian of a finite connected graph the denominator tends to one at $u\to\infty$ and each positive mode decays exponentially, so $d_s$ tends to zero again. The zero mode matters. For $L=I$ one gets $d_s=2u$.
 
-**Growth of histories.** For the full adjacency of $K(9,11,13)$ the constant-vector Rayleigh quotient gives $\rho(A)\ge718/33>\varphi^3$. `D0.Spectral.SceneNativeMultiscaleTower`
+An effective dimension in a scaling window needs a specified
+family of operators, a window and control of derivatives. Compare the [order of limits](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06spectral1-what-converges-under-fresh-sampling). A condition such as $D\ge6$ in a truncation estimate must be checked for the chosen meaning of $D$.
+
+**Growth of histories.** For the full unweighted adjacency of $K(9,11,13)$ the all-ones vector gives $\rho(A)\ge\mathbf 1^\top A\mathbf 1/33=718/33>\varphi^3$ by the Rayleigh quotient. [`D0.Spectral.SceneNativeMultiscaleTower`](../03_FORMALIZATION/D0/Spectral/SceneNativeMultiscaleTower.lean#L33-L52)
 proves the numerical comparison (`D0-SCENE-NATIVE-MULTISCALE-TOWER-NOGO-001`). The lower bound need not survive restriction. One induced edge has spectral radius one.
 
 For all walks and for walks without immediate backtracking each incoming edge has at least 20 and 19 possible
-continuations respectively. Both exceed $\varphi^3$. At depth two their totals already differ, $15708$ versus $14990$
-(`D0-VNEXT2-SCENE-NATIVE-REFINEMENT-NOGO-001`, `D0-POSTCORE-HISTORY-REFINEMENT-MAXIMALITY-NOGO-001`, `D0.Extensions.SceneHistoryRefinementExtension`). A different refinement needs its own analysis (`PRIM-SCENE-HISTORY-REFINEMENT-RULE`).
+continuations respectively. Both exceed $\varphi^3$. At depth two the [middle-vertex count](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#060-active-timeevolution-sector-law) gives $15708$, decreasing to $14990$ when the 718 immediate returns are excluded
+([`D0-VNEXT2-SCENE-NATIVE-REFINEMENT-NOGO-001`](../03_FORMALIZATION/D0/VNext2/SceneNativeRefinementClassification.lean#L26-L40), [`D0-POSTCORE-HISTORY-REFINEMENT-MAXIMALITY-NOGO-001`](../03_FORMALIZATION/D0/Extensions/SceneHistoryRefinementExtension.lean#L23-L44), `D0.Extensions.SceneHistoryRefinementExtension`). A different refinement needs its own analysis (`PRIM-SCENE-HISTORY-REFINEMENT-RULE`).
 
 ### What a pressure comparison predicts
 
-Let $V$ be a declared smooth variable. One model uses $\mathsf P_{\rm fb}=\beta^{-1}\partial_V\log Z_N$ and
-$\mathsf P_{\rm cap}=\partial_V E_\partial$. If $V$ is a discrete rank, specify the finite difference instead. These are proposed inputs to the update
+Let $V$ be a declared smooth variable. For a positive differentiable partition function $Z_N(V)$, differentiable boundary energy $E_\partial(V)$ and fixed $\beta>0$, one model uses $\mathsf P_{\rm fb}=\beta^{-1}\partial_V\log Z_N$ and
+$\mathsf P_{\rm cap}=\partial_V E_\partial$. For discrete rank, give the two levels and divide by a nonzero rank difference as in [§03.25](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0325-cvft-master-bootstrap-action). These are proposed inputs to the unit-step update
 
 $$
 \theta_{\rm next}-\theta=\kappa(\mathsf P_{\rm fb}-\mathsf P_{\rm cap}),\qquad\kappa>0.
 $$
 
-`D0-LOCAL-PRESSURE-CAPACITY-DYNAMICS-001` proves sign and reversal statements for this rule. Balance preserves the current rate $\theta$. In
-particular $\theta=1$ stays at one. Capacity excess reverses a positive rate in one step only when $\kappa(\mathsf P_{\rm cap}-\mathsf P_{\rm fb})>\theta$.
+[`D0-LOCAL-PRESSURE-CAPACITY-DYNAMICS-001`](../03_FORMALIZATION/D0/Gravity/LocalPressureCapacityDynamics.lean#L28-L73) proves sign and reversal statements for this rule. Balance preserves the current rate $\theta$. In
+particular $\theta=1$ stays at one. Capacity excess reverses a positive rate in one step exactly when $\kappa(\mathsf P_{\rm cap}-\mathsf P_{\rm fb})>\theta$. Equality brings it to zero.
 
-A common density ceiling also permits different densities at two sites. Saturating it everywhere would imply
-homogeneity. Saturating only a boundary does not imply bulk saturation (`D0-PACKING-LIMIT-HOMOGENEITY-NOGO-001`).
+A common density ceiling of one permits density one at the boundary and zero inside. [Saturating it everywhere](../03_FORMALIZATION/D0/Gravity/LocalPressureCapacityDynamics.lean#L107-L138) implies
+homogeneity (`D0-PACKING-LIMIT-HOMOGENEITY-NOGO-001`). Compare the [two-site example](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#08514-local-pressure-capacity-and-density).
 
-**Local focusing.** `D0-LOCAL-RAYCHAUDHURI-REPRESENTATION-001` assumes three identifications. Map the scaled pressures to
+**Local focusing.** [`D0-LOCAL-RAYCHAUDHURI-REPRESENTATION-001`](../03_FORMALIZATION/D0/Bridge/LocalRaychaudhuriRepresentation.lean#L76-L115) assumes three identifications. Map the scaled pressures to
 
 $$
 \kappa\mathsf P_{\rm cap}=\theta^2/3+\mathrm{shear}^2+\mathrm{activeMatter},
@@ -238,22 +240,21 @@ $$
 and identify the increment with the measured acceleration in these units.
 Substitution gives defocusing minus focusing. The physical dictionary is an input.
 
-One net response $d-f$ is invariant under $(d,f)\mapsto(d+g,f+g)$. It cannot determine the two contributions.
-Given $f$ independently one recovers $d$ by addition (`D0-NET-RESPONSE-DARK-DECOMPOSITION-NOGO-001`).
+One net response $d-f$ is [invariant](../03_FORMALIZATION/D0/Bridge/LocalRaychaudhuriRepresentation.lean#L183-L217) under $(d,f)\mapsto(d+g,f+g)$. For example, the pairs $(2,1)$ and $(3,2)$ yield the same reading. It cannot determine the two contributions.
+Given $f$ independently one [recovers $d$](../03_FORMALIZATION/D0/Bridge/LocalRaychaudhuriRepresentation.lean#L238-L251) by addition (`D0-NET-RESPONSE-DARK-DECOMPOSITION-NOGO-001`). [§08.51.5](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#08515-what-a-second-measurement-adds) applies this distinction to observational residuals.
 
-**Boundary and cutoff.** For complementary orthogonal projections $P,Q$ and a step $U$, write $X=QUP$.
-Then $F=X^\dagger X$ is positive semidefinite with $\ker F=\ker X$. Factoring $X$ through a boundary
-space of dimension $b$ gives $\operatorname{rank}F\le b$. The reverse block satisfies the same
-argument with $X$ replaced by $PUQ$. This does not specify a thermal spectrum or the entropy per channel.
+**Boundary and cutoff.** For complementary orthogonal projections $P,Q$ and a linear step $U$ on a finite Hilbert space, write $X=QUP$.
+Then $F=X^\dagger X$ is positive semidefinite with $\ker F=\ker X$ since $\langle v,Fv\rangle=\|Xv\|^2$. Factoring $X$ through a boundary
+space of dimension $b$ gives [the rank bound](../03_FORMALIZATION/D0/CVFT/BoundaryRankLocalization.lean#L46-L66) $\operatorname{rank}F=\operatorname{rank}X\le\min(b,\operatorname{rank}P)$. The reverse block satisfies the same
+argument with $X$ replaced by $PUQ$ and its own factorization. This does not specify a thermal spectrum or the entropy per channel.
 
-For $a=|z|\rho(F)<1$ the Neumann series for $(I-zF)^{-1}$ converges. For a positive
-semidefinite $F$ of rank $r$ the log determinant tail after order $M\ge0$ obeys
+For $a=|z|\rho(F)<1$ the Neumann series for $(I-zF)^{-1}$ converges. Use the [logarithm branch from zero](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#030-active-actionvariation-layer). Let $T_M$ be the tail of $-\log\det(I-zF)$ after integer order $M\ge0$. Expanding each nonzero eigenvalue contribution gives $T_M=\sum_{j>M}z^j\operatorname{tr}(F^j)/j$. For $r=\operatorname{rank}F$ we have $0\le\operatorname{tr}(F^j)\le r\rho(F)^j$, hence
 
 $$
 |T_M|\le r\sum_{j>M}a^j/j\le\frac{r\,a^{M+1}}{(M+1)(1-a)}.
 $$
 
-Comparing the error with a prescribed tolerance such as $\delta_0^{12}$ is different from establishing convergence. If the upper bound is too large,
+The [numerical check](../04_CERTIFICATES/vp_cvft_refined_logdet_rank_bound_REFORGED.py#L140-L166) uses a margin of $10^{-12}$ below one and a numerical rank cutoff. For the mathematical tail, comparing the bound with a prescribed tolerance such as $\delta_0^{12}$ is different from establishing convergence. If the upper bound is too large,
 the test is inconclusive. A successful scalar bound still leaves the derivatives, constraints and refinement estimates of §07.0 to be justified.
 
 ## 07.3 Line covariance and the metric problem
