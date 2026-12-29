@@ -312,6 +312,12 @@ def check_paths(batch, paths):
         if paths != expected:
             raise ValueError("Only the B10c replay, input reader, tests and draft note may change")
         return work + "B10c/RESULT_RU.md"
+    if batch == "december-m1-amplitude":
+        folder = PACKAGE + "work/D8/M1/"
+        names = ("AMPLITUDE_RU.md", "check_amplitude.py", "amplitude.txt")
+        if paths != {folder + name: ("000000", "100644", "A") for name in names}:
+            raise ValueError("Only the D8 amplitude note, its check and its transcript may be added")
+        return GUIDE
     if batch == "december-b42":
         folder = PACKAGE + "work/B42/"
         expected = {folder + f: ("100644", "100644", "M")
