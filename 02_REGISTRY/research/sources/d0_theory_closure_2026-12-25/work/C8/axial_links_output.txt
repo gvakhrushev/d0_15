@@ -1,0 +1,13 @@
+26 nonzero frequency types, failures at depth 0,1,2: [19, 6, 0]
+Central primitive on next level: exact, incl. alternating coarse weight.
+All 27 active entries in the two-point minor identity.
+C2 transverse projection incl. y and longitudinal rotation. Ranks out of 18: [12, 12, 12]
+Null plane: rank 3. Symbolic shift in two directions. Pure boost control invisible.
+Period seven on both half-axes. Raw mean square 6/7. Squared block factor 7.
+ i lam   max full   mean error   max angular  max y
+ 6  1    8.39607    0.0147130      2.31064  0.68832
+ 6  0   14.21555    0.0003885      2.32503  0.68832
+ 9  1    8.20434    0.0015986      2.30787  0.68832
+ 9  0   14.21635    0.0000061      2.31618  0.68832
+12  1    8.18050    0.0001964      2.29257  0.68832
+12  0   14.21637    0.0000001      2.30025  0.68832

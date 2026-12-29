@@ -1,0 +1,2 @@
+unreduced polar Einstein tensor OK
+homogeneous core: all Ricci components and both wave equations OK

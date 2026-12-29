@@ -1,0 +1,27 @@
+Weight checks including repeated and boundary points: 508032
+At (pi,pi,pi) eight children have total energy 1/4 at unit parent.
+Eight adjoint lifts on four inputs. Last sum of squared amplitudes: 7.0000093
+  i     sqnorm     high tail   error to envelope
+ 10     1.03125      0.000000        0.823223
+ 12     1.04442      0.000000        0.455970
+ 14     1.01111      0.000000        0.526041
+ 16     1.00278      0.000000        0.483981
+ 18     1.00069      0.000417        0.560484
+ 20     1.00017      0.004457        0.389951
+  i   i times amplitude at the upper folded harmonic
+   21        -4.120221
+   66        -4.520207
+  207        -4.095723
+  654        -3.948969
+ 2067        -3.905270
+ 6533        -3.893162
+ i       link/h^3     even part      angle       y
+10      0.2928880     0.000006074     0.902376    0.425006
+12      0.3564768     0.000000493     0.968704    0.456247
+14      0.1571034     0.000000010     0.729214    0.343450
+Forced passive response at cos=0: [2/11, 6/11, -19/22]
+Two-level minor including storage: -3420*sqrt(2)/72677
+Single polarization without dividing by an individual determinant: exact.
+Free direction and mixed rotation: all nine angular projections at symbolic g.
+Minor on six independent off-diagonal entries: -8*g03**2*g13**2*g23**2
+Seven sign coefficients and squared norm of the lifted differences: verified.

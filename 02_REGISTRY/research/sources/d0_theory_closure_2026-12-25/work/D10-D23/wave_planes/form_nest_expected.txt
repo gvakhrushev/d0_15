@@ -1,0 +1,2 @@
+vertices 27 edges 54 faces 36
+nonzero curl corrections 36 nonzero mean correction True

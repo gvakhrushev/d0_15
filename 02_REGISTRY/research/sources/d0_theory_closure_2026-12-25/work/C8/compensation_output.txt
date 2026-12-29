@@ -1,0 +1,7 @@
+coefficients of H and A, general constant basis exact
+m [0, 0, 0] null diagonal [] identities, (904) and zero-input projection exact x free with arbitrary input False
+m [2, 0, 0] null diagonal [0] identities, (904) and zero-input projection exact x free with arbitrary input True
+m [2, -3, 4] null diagonal [0, 1, 2] identities, (904) and zero-input projection exact x free with arbitrary input True
+m [2, 1, 7] null diagonal [0] identities, (904) and zero-input projection exact x free with arbitrary input True
+dropping child y3 breaks (904), dropping active transfers allows x at zero input
+one nonzero branch at depths 0..4 on grids j=3,5,6

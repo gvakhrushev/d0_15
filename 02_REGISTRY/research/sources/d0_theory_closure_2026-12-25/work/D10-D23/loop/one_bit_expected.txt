@@ -1,0 +1,4 @@
+Trace on 10 generators and 6 light rays. Dropping the shift fails on 4.
+m=1: 324 questions. Period in eligible positions 1296.
+m=2: 5400 questions. Period in eligible positions 43200.
+Two-field weighted energy on 6 tetrahedra: 69.

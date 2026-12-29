@@ -1,0 +1,20 @@
+C2, unrestricted D, G, phi, z: 24 angular, 4 y and 1 phi rows exact
+24 signed returns, projected Gram, parity loss: exact
+projection onto ker(s^t), trace and coefficient on the repeated block: exact
+all-distinct obstruction and odd-order conjugates through 127: OK
+bad pair polynomial coefficients [-1, 4, 354, -1076, -449, 2696, -2008, 480, -16] gcd with next = 1
+ratio 2 at most 20 consecutive bad frequencies
+ratio 4 at most 20 consecutive bad frequencies
+tan (2, 0, 0, 0) ranks old, + angular, + direct (two versions) (64, 64, 68, 68)
+tan (2, 2, 0, 0) ranks old, + angular, + direct (two versions) (60, 64, 68, 68)
+tan (2, -2, 2, 2) ranks old, + angular, + direct (two versions) (64, 64, 68, 68)
+tan (1, 2, 2, 0) ranks old, + angular, + direct (two versions) (65, 65, 68, 68)
+tan (2, 3, -4, 2) ranks old, + angular, + direct (two versions) (65, 65, 68, 68)
+tan (1, 2, 3, 4) ranks old, + angular, + direct (two versions) (65, 65, 68, 68)
+tan (2, 3, 3, 0) ranks old, + angular, + direct (two versions) (65, 65, 68, 68)
+tan (0, 3, -2, 5) ranks old, + angular, + direct (two versions) (65, 65, 68, 68)
+trapped 64 projected, direct, centered, whole loops / h^(3/2) 0.000406159 0.000967968 1.31314e-05 0.00191898
+trapped 1024 projected, direct, centered, whole loops / h^(3/2) 0.000101954 0.00024194 2.05134e-07 0.00047925
+D8 branch, varying H False projected, direct, centered, raw: 0 0 0 2
+D8 branch, varying H True projected, direct, centered, raw: 0 0 0 2
+D4 projected loops OK

@@ -1,0 +1,18 @@
+45 rows exact on one grid: J02 = -3/2, predicted -13/8 if (250) were automatic
+Equation (251): both terms and all six entries exact on two metrics
+Depths 0..11: 2^s active angles, absolute sum 2^(1-s), squared sum -> 32/7
+Old vertices, both sectors on the original 48 loops, all 6 passive projections
+Direct cubes with 32^3 and 64^3 nodes agree with the reduced formula
+j    curl^2      mixed^2/kappa^2    total^2/kappa^2 (eps removed)
+   5   12.82269296   47.62617173       368.19532381
+   6   11.61557373   37.34507439       316.94200680
+  12   8.65730983   26.23408274       212.21055236
+  16   7.16780543   26.66431033       175.26536678
+  32   4.37040406   27.95111037       112.65398013
+  64   2.62824267   28.88158051       77.43123836
+ 128   1.54830963   29.43662224       57.07281752
+ 256   0.88705642   29.74322254       45.19343002
+ 512   0.50427532   29.90612079       38.53728711
+1024   0.28034564   29.99078894       34.72995438
+4096   0.08468177   30.05630610       31.46639962
+limits 0           30.07879437       30.07879437

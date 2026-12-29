@@ -1,0 +1,7 @@
+Old sample, j=32, error to discontinuous cycle < 30/j
+Old sample, j=128, error to discontinuous cycle < 30/j
+Old sample, j=512, error to discontinuous cycle < 30/j
+Old sample, j=2048, error to discontinuous cycle < 30/j
+Two independent passive components in the original rows: 6 levels, bound (115) at 6,8,10
+Six exact joint ranks in (120), failure with one sign, all six generators in (124)
+Signs and independence for both lifts in (126), all residues of orders 3,5,7,9,15

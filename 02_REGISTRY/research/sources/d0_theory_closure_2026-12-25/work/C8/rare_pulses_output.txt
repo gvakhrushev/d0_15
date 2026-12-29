@@ -1,0 +1,7 @@
+j=4: active new lines 4/16, first 1.194444 >= 0.500000, quarter 0.732053 <= 0.822427
+j=7: active new lines 16/128, first 1.422436 >= 0.653061, quarter 0.542182 <= 0.630024
+j=10: active new lines 64/1024, first 2.545346 >= 1.280000, quarter 0.413791 <= 0.485634
+j=13: active new lines 256/8192, first 5.714715 >= 3.029586, quarter 0.328409 <= 0.382402
+j=3: full row unchanged on 512 sites, mean -7.39850052e-09
+j=4: full row unchanged on 4096 sites, mean -1.22094824e-08
+j=9: full row unchanged on 12 sites

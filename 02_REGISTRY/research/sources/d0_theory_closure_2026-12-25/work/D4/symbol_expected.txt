@@ -1,0 +1,11 @@
+xi (1, 0, 0, 0) kernel 0 without divergence 6
+xi (0, 1, 0, 0) kernel 0 without divergence 6
+xi (1, 0, 0, 1) kernel 4 without divergence 10
+xi (1, 0, 0, -1) kernel 4 without divergence 10
+xi (5, 3, 0, 4) kernel 4 without divergence 10
+xi (6, 3, 0, 4) kernel 0 without divergence 6
+xi (4, 3, 0, 4) kernel 0 without divergence 6
+energy 3*f**2 + 3*g**2 + p**2/2 + q**2/2
+inertia of sign-reversed matter (2, 2, 0)
+pure infinitesimal frame change without divergence: energy 0
+D4 symbolic controls OK

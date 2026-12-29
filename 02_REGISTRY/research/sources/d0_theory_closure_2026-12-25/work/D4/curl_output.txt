@@ -1,0 +1,11 @@
+transfer, endpoint, parity, scalar projection: exact
+geometric sums, powers 2..64, two negative controls
+Laurent interpolation: exact. Pair counts [(0, 54), (3, 12), (4, 12)]
+perpendicular normals per line [(0, 3), (3, 4), (4, 6)]
+sufficient power of Q 8
+theta 0 last root 0.487120155928
+theta 1/2 last root 0.467333358779
+theta 1 last root 0.432876250108
+first root 0.480278799331
+alpha 12007/25000 theta 1/2 steps 15 sum 1.000000465
+alpha 48713/100000 theta 1/100000 steps 11 sum 1.000007523

@@ -1,0 +1,13 @@
+ i    store/h^(4/3)       angle          y
+10      0.05383270       1.2303879    0.3459699
+12      0.05562967       0.8923631    0.4425390
+14      0.05634295       0.8278170    0.3607938
+ i   nodes    mean sq     lag one      trace      error
+ 9     32    1.062500   0.557611   1.115215   0.000003152
+10     64    1.031250   0.326641   0.653281   0.000000081
+12    256    1.044424   0.754534   1.509068   0.000000068
+Three independent rotations, arbitrary metric: C2 and the passive reading.
+At interior angles the y3 residual on the transverse mode is -(x+2)*U*A.
+Negative control without y3. Residual at cos=0: -3*(g03 - g23)
+Exact two-child projection on X1 and X3: rank two.
+Six projected columns at three corners. Off-diagonal determinant: 319440

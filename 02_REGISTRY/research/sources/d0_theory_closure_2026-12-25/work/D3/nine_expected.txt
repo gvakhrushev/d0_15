@@ -1,0 +1,12 @@
+16 sign 1 bound 9/32 passed 4 two -0.6666589421 linked -0.1999840826 crossings 12.24017183
+16 sign -1 bound 9/32 passed 4 two -0.6666589414 linked -0.1999840685 crossings 12.24017182
+n 64 e 162 max 0.00062429423
+n 64 l 4 max 0.00018093888
+n 64 K 1296 max 0.010083993
+n 64 y 36 max 8.6950642e-05
+64 sign 1 bound 9/64 passed 1498 two -0.6666664143 linked -0.1999992323 crossings 12.72984371
+64 sign -1 bound 9/64 passed 1498 two -0.6666664143 linked -0.1999992323 crossings 12.72984371
+256 sign 1 bound 9/128 passed 4 two -0.6666666508 linked -0.1999999520 crossings 12.79122070
+256 sign -1 bound 9/128 passed 4 two -0.6666666508 linked -0.1999999520 crossings 12.79122070
+1024 sign 1 bound 9/256 passed 4 two -0.6666666657 linked -0.1999999970 crossings 12.79890198
+1024 sign -1 bound 9/256 passed 4 two -0.6666666657 linked -0.1999999970 crossings 12.79890198

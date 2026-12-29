@@ -1,0 +1,5 @@
+35 C2 rows imply (457) on seven exact tests, (458) exact
+axis and two equal angles: three diagonal equations and two constraints rank 3, full rank 4
+28x28 moment: arbitrary six passive entries and three gradients, (463) rank 3
+nine records, two sectors: retained sites, all six passive entries, shift and length controls
+finite projection: 13^3 slots, naive change detected, projected test error < 1e-13

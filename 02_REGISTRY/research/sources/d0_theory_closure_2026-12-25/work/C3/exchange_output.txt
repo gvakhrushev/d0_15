@@ -1,0 +1,1016 @@
+== exchange_geometry.py ==
+inhomogeneous dust: 2 Ric(G)=S, S00 = 1/44
+k=(1, 2, 3): Ric0=S/2, Ric1=C1=C2=0, omit K: nonzero Ric1 and C2
+k=(-1, 0, 2): Ric0=S/2, Ric1=C1=C2=0, omit K: nonzero Ric1 and C2
+k=(0, 3, 0): Ric0=S/2, Ric1=C1=C2=0, omit K: nonzero Ric1 and C2
+omit contracted connection: nonzero Ric1 in both radial tests
+at rest: K/(8*pi)=B W1, omitting contracted connection breaks (184)
+variable speed and shift: (191), (193) exact in 1+1, wrong flux rejected
+== exchange_cell.py ==
+two heat splits agree within 2e-12, trace Hess(P1)=P within 1e-13
+n poles |df-dpsi| after_W0 after_W1 err1/h^3 err_value/h^4 (max over three points)
+8 2103 9.75257e+00 2.21429e-01 5.29310e-03 2.71007e+00 3.84377e-01
+12 7123 6.49913e+00 9.79035e-02 1.55831e-03 2.69276e+00 3.81072e-01
+16 17071 4.87336e+00 5.49228e-02 6.55134e-04 2.68343e+00 3.79815e-01
+24 57747 3.24825e+00 2.43429e-02 1.93406e-04 2.67365e+00 3.78815e-01
+32 137059 2.43593e+00 1.36737e-02 8.14388e-05 2.66859e+00 3.78411e-01
+48 462751 1.62379e+00 6.06855e-03 2.40833e-05 2.66342e+00 3.78071e-01
+endpoint powers, n=8 to 48: 1.001 2.008 3.010
+== exchange_master.py ==
+all l: R*L(B_l)/a_l = -w*q*(2*l+3*w+1)/Lambda
+direct l=2,3,5: verified, missing factor f rejected; l=2 limits -5/56 and -8
+rational primitive differentiated back, exact integral: 15674033/512512
+integral for A2/(12 h^4 m sum c_2k^2) at b/m=infinity: 30.58276294
+static subtraction, selected site (1/4,0,0), b=h/12, all neighbours
+n m/h^3 sum_c2^2 Hess_error A2_l2/h^7
+8 7.634249e-01 9.380148e-03 2.159160e-02 4.271471e-01
+12 7.677546e-01 7.941124e-03 9.635356e-03 1.003537e+00
+16 7.692801e-01 7.463081e-03 5.426735e-03 1.341076e+00
+24 7.703729e-01 7.129982e-03 2.413938e-03 1.648327e+00
+32 7.707560e-01 7.015060e-03 1.358232e-03 1.771708e+00
+48 7.710298e-01 6.933505e-03 6.037813e-04 1.865486e+00
+64 7.711257e-01 6.905065e-03 3.396509e-04 1.899478e+00
+continuum coefficient of h^7 at this site: 1.94410429
+== exchange_jets.py ==
+change of angular and radial gauge cancels in (215); deleting j fails
+quadratic source divided by R^3 at m/R -> 0: 8/3
+ADM l=2: linear acceleration = -L(B_2), order two is nonzero
+quadratic acceleration / (w R^3), horizon and infinity: -5/12544 -4/3
+frozen sphere: (218) exact, gradient and minimal graph factors 5/32, -5/14
+n t_*/h at m=h^3, k=1/(4m), P(0)=m^2, P(t_*)=1 in mass units
+8 0.82311228
+16 0.27076062
+32 0.08393579
+64 0.02504536
+128 0.00727669
+== exchange_flux.py ==
+tilted operator (225), hybrid work (240), horizon flux = -P^2
+Wronskian (244), omitting the radial residual fails
+all l>=2: (236) and (245) exact, missing sphere storage rejected
+dipole flux exact, D1 >= -(A-2 beta)^2/(6 R^3)
+nonzero pure dipole endpoint model: Q = -2*v*y/81 D1 = -y**2/54
+completion of square (243) exact, l=2 negative sample = -6
+stationary comparison (242): polynomial certificate, limiting gain bound 3/20
+l = 2 tidal correction: shifted radial identity, nonzero time cost, sign verified
+l = 3 tidal correction: shifted radial identity, nonzero time cost, sign verified
+h=s^(7/10), q=1/10+e: h-weighted powers in s = 2e, 4e, 2e
+uncorrected O(1) neighbour mismatch would give s^(-2/5) in this bound
+== exchange_red.py ==
+redshift at R=2m: S_RR/4 + S_VV - S_VR; missing A' loses coercivity
+inner cut: g(N,N)/m -> D/2-2K and g^RR/m -> -D/2
+divergence of two-form stress: all 144 value/derivative basis pairs
+moving pole at speed 3/5: both divergences zero; ignoring motion breaks both
+sphere geometry: both normal derivatives of radius cancel
+rank of the remaining map = 16, squared singular values: [(18, 8), (54, 8)]
+== exchange_local.py ==
+pure coordinate jet: 36 component pairs cancel, raw sectional/mixed = (75, 9)
+all l>=2 radial pressure: time derivative and D/R have coefficient +1/8
+master radial multiplier exact including source, flat F=R gives bulk=e
+h-weighted exponents: outer=1/5, core=1/5, overlap_m=1/5, overlap_neighbours=3/5, no_calibration=-1/5, interpolation=2/15, absorbed=1/5
+== exchange_cartan.py ==
+two-form polarization and signed Maxwell source exact
+exact coefficient grid: 32 points, 400 source and 270 exterior components each
+SO(2) invariance, both Cartan cancellations and background Bianchi exact
+negative controls: deleting kernel term or principal term fails
+radial coefficients: all 6 derivatives, k=3+1/f
+cutoff primitive: six entries, all four directions exact
+regular frame: 44 nonzero coefficients, all polynomial in f
+null pullback = -w(l) tr(chi)+2 det(chi), shear cost = 2 kappa_0^2
+== exchange_tube.py ==
+Q on llll, llln, llnn: 2|alpha|^2, 2|beta|^2, sec^2+mag^2
+tilted tube pullback exact; leaving out the area term fails
+all nu: boundary difference is a time derivative, including l=0,1
+the uncorrected shear leaves a nonzero remainder
+moving quadrupole in exact Schwarzschild: z=7U, y=2U, k=-U, K=4U, zeta=DU
+== exchange_mass.py ==
+all normal directions: leading d(mass)=0, k=A*mass/r^2; missing term detected
+variable M(v,r): Ric_vv+f Ric_vr=2 M_v/r^2; (1-x^2) Ric_xx=2 M_r
+r=R+t*P2(x): mass=m-(5R+m)t^2/(10R^2), Hawking=m+3m t^2/(10R^2) to order 2
+arbitrary V(v,r): normalized A=dV, kappa=(m/r^2)dV, all second derivatives cancel
+== exchange_spin.py ==
+four flat coordinate jets: 16 exact angular balances; omitting area breaks 12
+dipole: 2r^2 Ric_rphi'/(1-x^2)=(r^4 u')'; u=-2j/r^3 gives J=-8*pi*j
+rectangle: 7/(24 eps^2); moving tube: a-1 is quadratic, 2a*(alpha-S/2)^2
+== exchange_time.py ==
+arbitrary harmonic f-jet: 16 Ricci, 4 gauge and 4 gauge-velocity entries vanish
+dropping g00,tt violates the time derivative of the gauge
+full off-diagonal spatial block and two mixed speeds: flux and commutator exact
+wall integral for G=d*omega: B_p^p=16*pi^2*d^3, any p>1
+harmonic clock: Box(t)=0, radial/tangential coefficients +2,-1
+d=1/  8  |g_0r|=0.353553  |d_r g_0r|=5.656854  flux scale d^2=0.015625
+d=1/ 32  |g_0r|=0.176777  |d_r g_0r|=11.313708  flux scale d^2=0.000976562
+d=1/128  |g_0r|=0.088388  |d_r g_0r|=22.627417  flux scale d^2=6.10352e-05
+d=1/512  |g_0r|=0.044194  |d_r g_0r|=45.254834  flux scale d^2=3.8147e-06
+== exchange_rate.py ==
+signed symmetric density: (411), (413), all three accelerations (416) exact
+negative control: omitting the velocity-gradient term fails in all axes
+initial scalar constraint: J^0=-w*Delta(w)/(2*pi), arbitrary lapse cancels
+== exchange_front.py ==
+static chart: vacuum, harmonicity, induced metric and lapse exact
+initial g-S at order m^2/r^2: time, radial, tangential = -1/2,-1/2,+1/2
+flat scalar waves, zero mixed velocity and (443) exact
+third time derivatives / D4 (00,0r,rr,tangent) = [-3/2, 0, 3/2, 0] outgoing flux sign positive
+clock and label reset: all l=0,1,2 equations exact
+negative control: both l=0 and l=2 fail without the stationary correction
+sector powers checked through j=60; cap flux powers = h^(-7) L^(-10)
+h=2^-k   lambda/h       1/(h L^4)    M*L/lambda
+k=12     5.17492e-06    5.43391e-01    1.07322e-01
+k=24     1.10494e-12    1.73447e+02    5.67037e-02
+k=48     1.48243e-26    2.04047e+08    2.91791e-02
+k=96     7.26759e-55    3.80698e+21    1.48056e-02
+== exchange_delay.py ==
+harmonic labels and full angular operator (476) exact
+wrong radial phase r-s: second derivatives survive; delayed phase: coefficient zero
+sums over radii, h=2^-k, q0=128*h^3, P_R=max(1,R/q0)
+ k    sum(M/R)   sum(R^2 P_R)   sum(M P_R/R)
+  8    0.0312347   0.0089286      0.0937500
+ 16    0.0312500   0.0089286      0.2187500
+ 32    0.0312500   0.0089286      0.4687500
+ 64    0.0312500   0.0089286      0.9687500
+128    0.0312500   0.0089286      1.9687500
+inner past radius for gamma=1, D=8: theta, gap x-theta
+       0  0.250000000
+   1e-10  0.249999995
+  0.0001  0.247537171
+     0.1  0.003804362
+     0.5  0.007081787
+       1  0.012509651
+       2  0.023512316
+minimum over subtracted constants: per-ring cost / h^3 -> A^2*v
+curvature test for bounded curvature: layer O(h^4), reference ring O(h^2)
+== exchange_clock.py ==
+radial reduction and both stationary modes exact; slopes at infinity 1,0
+min_C integral_0^L (1-C*w)^2 dw = L/4; no finite-norm static choice
+variable matrix, mixed and angular coefficients: (510), (516), (517) exact
+negative control: reversing the boundary commutator sign fails
+probe test: linear density variation (-8,0,0,0); orders 0,1,2 vanish
+omitting either amplitude leaves a term of order X^-2
+volume error sums as X^(-1/2); double Volterra ordering checked for k=1..5
+== exchange_target.py ==
+target data: r^-2 coefficient -1/4, after cancelling the inner factor 0
+metric 00 at fixed labels: leading coefficient -k^3 m^2/(4 R Q^2)
+second difference 11/18, error 1/16 tolerated; triangular weight norm^2 2 ell^3/3
+all cells, squared scaled norms for j=0,1,2: h^0, h^-4, h^-8
+spatial commutators preserve j>=1; derivative source gains h after integration
+== exchange_long.py ==
+logarithmic tilt: radial block (3.26) exact, determinant -1
+regular cone test: eikonal 0; flat retarded time leaves c^2-1
+hard source time integrals, beta=1/8, powers of m: 9/4 5/4 1/4
+beta=1/8, p=5/4, e=1/16, normalized time m^(-1/8), sum error m^1/8
+beta=1/16, p=3/2, e=13/32, normalized time m^(-1/16), sum error m^13/16
+bound for |E|/m at m=h^3, h exponents: separate 3/16, mixed 3/32
+bound for |E|/m at m=h^300, h exponents: separate 3/4, mixed -519/8
+beta=1/8, m=h^k; k, h, ell/h, m*(1+log(h/m))/ell, h^3/ell
+3 2^-12 1.34870e-06 7.79388e-01 4.41942e-02
+3 2^-24 1.81899e-12 6.69357e-02 1.95312e-03
+3 2^-36 2.45327e-18 4.39409e-03 8.63167e-05
+7 2^-12 3.06659e-19 3.51527e-02 1.94368e+11
+7 2^-24 9.40395e-38 4.80715e-05 3.77789e+22
+7 2^-36 2.88380e-56 4.96278e-08 7.34302e+33
+== exchange_cone.py ==
+curl blocks from div and d: symmetric, speeds 0,+-1; inner signs: -7/4 -3/4 1/4
+four root energies after subtracting nu: 7/2 5/2 3/2 1/2
+timelike ratio > 1, cut radius 17/20, retarded margin 1/20
+beta 3/10, nu 1/20: m power in zeta 17/200; h power in sum 61/100
+m=h^3: power of h for |E|/ell 51/200
+m=h^300: power of h for |E|/ell 6
+beta 33/100, nu 1/100: m power in zeta 67/10000; h power in sum 251/5000
+m=h^3: power of h for |E|/ell 201/10000
+m=h^300: power of h for |E|/ell 201/200
+endpoint 1/3 at nu>0: h power -2*nu; insufficient
+== exchange_one.py ==
+16 commuted jets: all h^-2 and h^-1 terms cancel
+without (610), row t,x,y,z: 0 0 -24 4
+B19: Q(0)=2*pi*sigma*psi^-8*G0', ML=sigma*psi
+moving axes: 12x10 rank 9, kernel V tensor V after trace reversal
+added spatial stress (635): rejected
+reflection up to order two: exact; rates (630), (632), (604): 3/8 1/7 1/8
+== exchange_ray.py ==
+even inverse (647)-(648): K, xx, tx exact for symbolic nu
+shift (651): 7 identities; omitted time integral, tx residual (l=2,R=6): 4/15
+low modes (653) from metric variation: 2 monopole + 4 dipole identities
+beta = 1/16 lambda^2 L^21 exponent = 41/20 release exponent in h when m~h^3 = 45/16
+D/ell^(3/2) = sqrt(m); samples m=h^3,h^6,h^60: scaling OK
+negative control L=h/m for m=h^3: small remainder test fails
+== exchange_charge.py ==
+harmonic jet: div(U)=0; f^4 V_t = +curl(U); opposite sign residual 00: -96
+pole: trace and divergence zero; Lap(J)=-2D, Lap(D)=0, curl(D)=0, (a.grad)C=6D
+angular test: (682), (684) exact on a non-solenoidal polynomial
+== exchange_net.py ==
+conformal tide: linear jet zero; full Hessian matches (705)-(706)
+delete gradient correction: b=(1,0,0) leaves xx defect 4
+symbolic nu: six overlap equations; (712) defect = lambda*(Y+z_t/R)*Lz/4
+l=2 exact wave: omit endpoint at t=R=1, uncancelled flux -456
+all l>=2: static tide solves overlap equation; (707) leading factors match
+dipole ring Gram determinant 17/1440 one-wall blind vector (1,-1)
+integrated D1 indefinite: determinant -45*log(2)/256 - 9/256
+== exchange_shear.py ==
+H4 -> H2 after rotation: shape (5, 9) nonzero 5-minors 24 gcd degree 0
+isotropic control rank 0; either nonzero single gap gives rank 5
+non-diagonal test: 5 exact identities (734); dropping the commutator fails all 5
+all nine cutoff components exact; unit jump for the Coulomb tensor returns +m
+radial shear: homogeneous rate 0; M/R0^3=4-r^2 gives 2 r^2/Gamma
+== exchange_high.py ==
+metric jet: translation divergence agrees in 4 components; rotation sign -2 Pi
+ten currents conserved; internal time derivative in angular moment cancels
+moment ranks with 0,1,2,3 independent axis tilts: [3, 5, 6, 6]
+moving wall: correct static cancellation; omitting the radial endpoint loses 5/2
+weighted integral: earlier incoming unit and later outgoing unit give exp(1)-exp(2)
+== exchange_slide.py ==
+760: moving wall x momentum / energy -1/32 wall squared 1/32 moment identity exact
+null Ricci + zero screen: kernel 4; slice momentum + zero screen: kernel 1
+767: dimension 3 both projections exact for general symmetric input
+768: dimension 3 antisymmetry exact for symbolic covector and inverse metric
+767: dimension 4 both projections exact for general symmetric input
+768: dimension 4 antisymmetry exact for symbolic covector and inverse metric
+== exchange_weak.py ==
+784: 12 surface coefficients exact, (energy, -ADM momentum)
+779-783: exact flat graph, nonzero K, zero ambient connection
+788: vacuum and harmonic coordinate exact
+beta 0 h-powers for old L2 / new L2 / scaled H^-1 squared -1 0 0
+beta 1/4 h-powers for old L2 / new L2 / scaled H^-1 squared -1/2 1/2 1/2
+two phase probes, smaller Gram entry -sin(1/16)*cos(1/16) + 1/16
+== exchange_scales.py ==
+803: 64 TT energy entries exact including sign, boost and gauge
+801: projected connection rank 6 in null, spacelike and temporal tests
+808-810: ranks without centres, with centres, then with spin 42 45 48
+794-795: 16 exact saturated chains, 818: 18 harmonic radial ratios
+== exchange_witten.py ==
+831,834: Clifford relations exact, real Gram I6, ADM traces 4 0 0 0
+833: Kelvin reflection in dimension 3, gradient-square weight a^2/|x|^2
+837: arbitrary finite boost cancels before estimating components
+829: finite budget check, non-uniform diagonal countercheck exact
+== exchange_true.py ==
+847-852: Pauli action, Lorentz signs, determinant, inverse bound exact
+854: Dirac zero, single-column coefficient 6, six-pair coefficient 8
+857: one pole with constant background, full flux 4*pi*alpha/F^3
+858: unit determinant, w^2=1-q^2, exact
+n= 4 holes=  251 ADM=0.01981126 flux/target=0.9576072 relative_error/h^1.5=0.339142
+n= 8 holes= 2103 ADM=0.01981111 flux/target=0.9847943 relative_error/h^1.5=0.344066
+n=12 holes= 7123 ADM=0.01981111 flux/target=0.9916912 relative_error/h^1.5=0.345389
+n=16 holes=17071 ADM=0.01981111 flux/target=0.9945943 relative_error/h^1.5=0.345963
+two sphere quadratures, change of ratios below 1e-12
+== exchange_max.py ==
+859-869: initial lapse 1/f, Q=2*pi*M, inner boundary term zero
+874,876: angle moments 1/3 and 2/15, coefficient 12*pi exact
+866,870: maximal slice, R=K^2, lapse, radial +2/r^3 and tangential -1/r^3
+873,875: canonical energy derivative and divergence 3*a exact
+tilt=-1.1 r_min=4.65650 V=0.22490 TV(sqrt(J))=0.34043 |J*E^3-1|<2e-9, power 2 fails
+tilt= 0.0 r_min=4.50056 V=0.23333 TV(sqrt(J))=0.33516 |J*E^3-1|<2e-9, power 2 fails
+tilt= 1.1 r_min=4.33634 V=0.26455 TV(sqrt(J))=0.35829 |J*E^3-1|<2e-9, power 2 fails
+== exchange_lapse.py ==
+895-898: metric/pi=-2/35, potential/pi=16/35, sum/pi=2/5
+906-907: sum/pi=2*(a+b)^3/5; b=a nonzero, b=-a zero
+903: zero-shift and graph first variations agree after integration
+B19 node (1/4,0,0), exact initial t^2 integrand / target, d=0,.375,1
+n= 4 holes=  251   0.9998874628 0.9999177450 0.9999427026
+n= 8 holes= 2103   0.9999947739 0.9999962047 0.9999973700
+n=12 holes= 7123   0.9999991460 0.9999993808 0.9999995715
+n=16 holes=17071   0.9999997647 0.9999998295 0.9999998821
+both quadrature rules agree within 1e-6
+== exchange_chart.py ==
+918-923: outer flux 32/3 and twice Gaussian integral 16/3 in pi*M
+937: full quadratic identity -1/4 and +1/2 on 18 independent entries
+935: inverse-metric differentiation gives 2*T before subtracting T
+948: Clifford contraction and anticommutator exact
+n= 4 ends= 251 residual<5e-15 max|c-Phi|=0.00017758 min probe eig(G)=0.273693
+n= 6 ends= 895 residual<5e-15 max|c-Phi|=0.00003687 min probe eig(G)=0.347856
+n= 8 ends=2103 residual<5e-15 max|c-Phi|=0.00001115 min probe eig(G)=0.378553
+n=10 ends=4139 residual<5e-15 max|c-Phi|=0.00000458 min probe eig(G)=0.393713
+finite checks at t=0; future coverage not tested
+== exchange_path.py ==
+959-960: Kelvin metric and initial inward end capacity 2*pi*m exact
+962: exact chord identity for arbitrary unit-scale triangle
+964,973: minimum crossing time >= 6*L^2*T/C; residual (2*sqrt(J)-1)^2
+970: profile 0.1*(1-r^2)^8, T=1/8; all positive nodes included
+n= 4 holes=   251 sum(m^1.5)=0.000472365 sum/h^1.5=0.00377892 sum(b^3)/L^3=0.0000260553
+n= 8 holes=  2103 sum(m^1.5)=0.000167772 sum/h^1.5=0.00379624 sum(b^3)/L^3=0.0000080331
+n=12 holes=  7123 sum(m^1.5)=0.000091403 sum/h^1.5=0.00379957 sum(b^3)/L^3=0.0000042206
+n=16 holes= 17071 sum(m^1.5)=0.000059387 sum/h^1.5=0.00380074 sum(b^3)/L^3=0.0000027006
+n=24 holes= 57747 sum(m^1.5)=0.000032333 sum/h^1.5=0.00380158 sum(b^3)/L^3=0.0000014514
+n=32 holes=137059 sum(m^1.5)=0.000021003 sum/h^1.5=0.00380187 sum(b^3)/L^3=0.0000009376
+regular parts compared with direct sums for n=4,8; error <1e-13
+== exchange_gate.py ==
+kinematic check only: flat metric, expanding first axis, T=1
+985: normalized initial=0.0231829740 flux(power=0)=0.0468750000
+985: normalized initial=0.0231829740 flux(power=2)=0.0285895678
+985: normalized initial=0.0231829740 flux(power=3)=0.0231829740
+986: 1/h= 16 mean=11.0000000 count+=11 count-=11
+986: 1/h= 18 mean=12.4065970 count+=12 count-=13
+986: 1/h= 32 mean=22.0000000 count+=22 count-=22
+986: 1/h= 64 mean=44.0000000 count+=44 count-=44
+986: 1/h=128 mean=89.0000000 count+=89 count-=89
+axial ray: each full leg dt in [h,2h], |d log E| integrated = h
+== exchange_carry.py ==
+995: exact Clifford contraction, all 18 jets of a symmetric B
+994: (Delta-K^2)S^2 = 4*S*|Dchi|^2 + 2*|DS|^2; 988,998: 336,756
+two ends, Schwarzschild M=1, energies divided by 4*pi
+r0=1.950 spin=1 dot_energy=0.013034660 Q=0.638249882 defect<2e-9 omitted_term=0.0030731
+r0=1.800 spin=1 dot_energy=0.027048903 Q=0.877703306 defect<2e-9 omitted_term=0.0067107
+r0=1.625 spin=1 dot_energy=0.029525330 Q=0.983239686 defect<2e-9 omitted_term=0.0088586
+r0=1.510 spin=1 dot_energy=0.029652087 Q=0.999904861 defect<2e-9 omitted_term=0.0092549
+128/256 nodes agree within 1e-10; s^4<=N at all nodes
+== exchange_life.py ==
+1021,1029: trace-free quartic = -|K|^4; 1034: 48/R^6 and 3/4 exact
+1017: finite difference=0.07749760 form=0.07749760 error<2e-9
+1033: B19; six axial probes at |y|=1/2, max error in m_i^4 W^2 from 3/4
+n= 4 nodes=   251 m(center)=0.0016039 err<1e-9 quarter=3.96e-08 m(min-alpha node)=9.4118e-11 err<1e-9
+n= 8 nodes=  2103 m(center)=0.0002017 err<1e-9 quarter=5.65e-10 m(min-alpha node)=1.7942e-16 err<1e-9
+n=12 nodes=  7123 m(center)=5.9834e-05 err<1e-9 quarter=4.83e-11 m(min-alpha node)=8.093e-20 err<1e-9
+n=16 nodes= 17071 m(center)=2.5253e-05 err<1e-9 quarter=8.52e-12 m(min-alpha node)=3.4218e-22 err<1e-9
+n=24 nodes= 57747 m(center)=7.4845e-06 err<1e-9 quarter=7.43e-13 m(min-alpha node)=1.5435e-25 err<1e-9
+n=32 nodes=137059 m(center)=3.1579e-06 err<1e-9 quarter=1.32e-13 m(min-alpha node)=6.5264e-28 err<1e-9
+No bound for later slices is inferred from these probes.
+== exchange_bridge.py ==
+1040,1042: det=-1, both radial null slopes exact, H(5/4)=-8*sqrt(15)/75, H(3/2)=0, H(7/4)=8*sqrt(7)/49
+1049: right four linear moments / (16 pi) error < 3e-15, nonlinear max residual / (16 pi mu eps): 1.48193 0.80480 0.41996 0.21459
+1049: left four linear moments / (16 pi) error < 3e-15, nonlinear max residual / (16 pi mu eps): 0.03614 0.01808 0.00904 0.00452
+1049: inserted Kelvin dipole 0.001 changes normalized z moment by -0.002
+1055: beta=1/3, delta=1/10 gives m^(3/10); beta=2/5 fails this bound
+These tests do not simulate nonlinear stability or repeated exchanges.
+== exchange_restart.py ==
+1068: time exponent 5/6 for L4, 1 for L6 (endpoint fails this argument)
+1079,1080: lower coefficient 7/36, retained 1/6 for power 6, 0 for 3
+1065: round cylinder r=3m/2, tr K=0, R=|K|^2, W^2=48 m^2/r^6 exact
+ell=0.25000000 base W2 integral=0.8028561 mean multiplicity=2.727947 lifted=2.1901487 Q=0.2633745
+ell=0.03125000 base W2 integral=0.1024398 mean multiplicity=21.379871 lifted=2.1901487 Q=0.2633745
+ell=0.00195312 base W2 integral=0.006404542 mean multiplicity=341.968044 lifted=2.1901487 Q=0.2633745
+ell=0.00006104 base W2 integral=0.0002001422 mean multiplicity=10942.963646 lifted=2.1901487 Q=0.2633745
+1084: conformal Dirichlet integrand identity exact, including divergence and Delta f
+1061: constant field, width r/5, width r^2 give r^3, 1/5, r respectively
+The quotient and artificial time windows do not determine the B19 lifetime.
+== exchange_push.py ==
+1097: tr(P)[phi] / (4*pi); d/dt vs transport + K, independent lapse and Wronskian
+r0=1.94 value=0.6539853 derivative=-0.0164579 transport=0.0059930 K=-0.0224509
+r0=1.80 value=0.6252370 derivative=-0.0113145 transport=0.0144296 K=-0.0257441
+r0=1.66 value=0.6075355 derivative=-0.0034903 transport=0.0200561 K=-0.0235464
+r0=1.56 value=0.6017332 derivative=-0.0004855 transport=0.0220273 K=-0.0225128
+error < 3e-9; quadrature difference < 5e-8; freezing w fails by > 5e-4
+This tests the identity, not the many-hole evolution.
+== exchange_spread.py ==
+1108: flat quotient, differential=I at center, all three harmonic exactly
+ell=1.0000 vol=2.87979 spread ratio upper bound=0.14945
+ell=0.5000 vol=1.53807 spread ratio upper bound=0.00086564
+ell=0.2500 vol=0.781308 spread ratio upper bound=9.6614e-09
+ell=0.1250 vol=0.392188 spread ratio upper bound=3.8461e-19
+ell=0.0625 vol=0.196286 spread ratio upper bound=1.8864e-40
+1112: single puncture singular values times f^3 = 1, 1, 1+a/(r+a) exactly
+1119: determinant-one transport, damped derivative=0.231731 integral bound=0.538672 Cauchy bound=1.194905
+The flat quotient and the transport curve are not B19 evolutions.
+== exchange_shape.py ==
+Brill seed, Gaussian Fourier moments   Poisson 19/10  TT 19/5  ratio 2
+radial Gram [[827039/53625, -225162/3575], [-225162/3575, 183987/715]]  determinant 23548587/12780625
+l=2  H,B (1, 0)  Poisson 827039/53625  Gram 827039/53625
+l=2  H,B (0, 1)  Poisson 183987/715  Gram 183987/715
+l=2  H,B (1, 1)  Poisson 715564/4875  Gram 715564/4875
+l=2  H,B (4, 1)  Poisson 12209/53625  Gram 12209/53625
+l=2  H,B (5, 1)  Poisson 196/15  Gram 196/15
+radial limit L 0.2089776136  m/t^4 0.000259842345
+n= 4  holes=  251  leading local sum 0.187643606  ratio 0.8979125
+n= 6  holes=  895  leading local sum 0.195989975  ratio 0.9378515
+n= 8  holes= 2103  leading local sum 0.201088285  ratio 0.9622480
+n=12  holes= 7123  leading local sum 0.205269281  ratio 0.9822549
+n=16  holes=17071  leading local sum 0.206849962  ratio 0.9898188
+n=24  holes=57747  leading local sum 0.208018469  ratio 0.9954103
+== exchange_reduce.py ==
+C at (1, 0, 0), eigenvalues C*C/|k|^2 [(0, 1), (1/2, 2), (2, 2)]
+C at (2, 3, -6), eigenvalues C*C/|k|^2 [(0, 1), (1/2, 2), (2, 2)]
+C at (9, -4, 8), eigenvalues C*C/|k|^2 [(0, 1), (1/2, 2), (2, 2)]
+Codazzi conformal correction   all 27 ordered components exact
+punctured cylinder   D(R) = 8*pi*R ratio 1/2
+compactly supported example   TT symbol trace=0 div=0 value at e3=diag(1,-1,0)
+one bridge   P=0 B=0   physical full curvature squared integral 256*pi/(5*m)
+== exchange_balance.py ==
+full STF matrices   curl coefficient 8   trace fourth power factor 1/2
+sign=+1 fixed=0 flat=0  direct -614087/2048  balance -614087/2048  lapse 939/64  algebraic -99/32
+sign=-1 fixed=0 flat=0  direct -825465/2048  balance -825465/2048  lapse -939/64  algebraic 99/32
+sign=+1 fixed=1 flat=0  direct 105689/2048  balance 105689/2048  lapse 939/64  algebraic -99/32
+sign=-1 fixed=0 flat=1  direct -3671/16384  balance -3671/16384  lapse 0  algebraic 0
+== exchange_cell_flow.py ==
+1223: k/(4*pi) = c(1+c), H/2-k/(4*pi) at e=c=t, t^2 coeff = -152/35 (cannot omit the remainder)
+1233: constant mode exact for n=1/(1+c/r); wrong sign fails
+finite sphere r=200 M=1, k_phi/(4*pi), k_N/(4*pi), ratio
+2.000 0.501256289 0.501256289 1.0000000
+1.900 0.501256268 0.744316018 1.4849012
+1.660 0.501256240 0.976120249 1.9473478
+1.502 0.501256236 1.005033575 2.0050296
+1227: h, degree, first/h, paired/h^3
+1/8 1 4.387185 0.879513
+1/16 1 4.238005 0.874619
+1/32 1 4.201070 0.873406
+1/64 1 4.191859 0.873103
+1/8 3 5.583690 0.013040
+1/16 3 5.434784 0.013029
+1/32 3 5.397866 0.013026
+1/64 3 5.388656 0.013026
+1/8 7 6.062292 0.000007
+1/16 7 5.913496 0.000007
+1/32 7 5.876585 0.000007
+1/64 7 5.867375 0.000007
+No lattice time evolution assumed in these checks.
+== exchange_space.py ==
+1253-1254: [dt,P]affine=0, [dt,P]x^2=2*Xdot*(x-X), exact
+1248: h |Nt|_Fourier |uxx|_Fourier lhs boundary lapse extension
+1/4 8.176777 3.946804 3.016691 -0.001953 -0.047413 -1.178097
+1/8 64.176777 3.825540 3.021156 0.035417 -0.049087 -1.178097
+1/16 512.176777 3.801979 3.021156 0.040179 -0.049087 -1.178097
+1/64 32768.176777 3.795079 3.021156 0.041575 -0.049087 -1.178097
+1/256 2097152.176777 3.794656 3.021156 0.041661 -0.049087 -1.178097
+all identities exact; deleting any displayed correction fails
+== exchange_track.py ==
+1271,1274,1279: exact in 15 full 4D jets, N_t=0,+/-1000000, nonzero trace terms
+1270: 45 geodesic components, E=5/4, E+|U|^2/E=2E-1/E=17/10
+h=1/8: required/instantaneous flux at rest = 1.8777506
+h=1/16: required/instantaneous flux at rest = 1.9679693
+h=1/64: required/instantaneous flux at rest = 1.9979676
+h=1/256: required/instantaneous flux at rest = 1.9998729
+== exchange_compare.py ==
+1285: 48 components in 16 exact jets, including the momentum constraint
+1296-1297: variable coefficients exact; dropped commutator fails
+frequency, positive symbol with mu, H1(z0)+L2(P0), omitted lapse term
+1 8.87731 4.648968290 0.4815725
+4 67.037 2.353509040 0.6450021
+16 997.593 0.630428816 0.6589793
+64 15886.5 0.158316565 0.6598730
+256 254109 0.039590280 0.6599289
+1024 4.06566e+06 0.009897744 0.6599324
+timelike symbol positive, principal symbol zero for aligned null transport
+== exchange_dini.py ==
+1309 c=0.250000  Hess=12.4971134 R+=43.3284393 R-=55.8255527  k/(4pi*c)=1.250000  |sum|<2e-9
+1309 c=0.062500  Hess=9.1735666 R+=47.1450619 R-=56.3186286  k/(4pi*c)=1.062500  |sum|<2e-9
+1309 c=0.015625  Hess=8.2965564 R+=48.1572353 R-=56.4537917  k/(4pi*c)=1.015625  |sum|<2e-9
+1309 c=0.003906  Hess=8.0743383 R+=48.4140545 R-=56.4883927  k/(4pi*c)=1.003906  |sum|<2e-9
+1314 exact radial Hessian integral incl. tail /(4pi*A^2*d^3) = 32768/2078505
+1314 h=2^-5  sum<=1.329698  height=9.7656e-05  |grad(d/2)|=2.885047
+1314 h=2^-10  sum<=1.486075  height=9.5367e-08  |grad(d/2)|=92.321501
+1314 h=2^-15  sum<=1.513719  height=9.3132e-11  |grad(d/2)|=2954.288023
+1314 layers=8  L3^3=5.577414  max=1.345841  sum=3.865014  grad=0.905952
+1314 layers=64  L3^3=5.609038  max=1.345888  sum=7.356203  grad=1.581297
+1314 layers=512  L3^3=5.609590  max=1.345888  sum=11.001289  grad=2.272172
+== exchange_drift.py ==
+1339: 81 angular means zero, including four equal indices
+1342 c=0.250000 bulk=1.68589613 normal=1.16872848 GB=0.51716765 |difference|<5e-11
+1342 c=0.062500 bulk=0.47766748 normal=0.32219542 GB=0.15547207 |difference|<5e-11
+1342 c=0.015625 bulk=0.12355319 normal=0.08262236 GB=0.04093083 |difference|<5e-11
+1342 c=0.003906 bulk=0.03115873 normal=0.02078866 GB=0.01037008 |difference|<5e-11
+1352: exact integrated terms 18304/77175 -195904/1528065 236672/7640325 -317392/2546775 -2656/231525 -14368/231525 29648/509355 sum=0
+1361,1363,1364: 12 exact jets, nonzero divergence term. Spikes +/-10^6 cancel at fixed d_t k.
+Negative control: fixing d_tt B instead changes Ric(normal,normal) and spatial current for all 3 seeds.
+== exchange_sweep.py ==
+1375 k=1 v=1 weight for exponent 1/3 = 1, for 1/4 = 1.000000
+1375 k=8 v=4.0625 weight for exponent 1/3 = 1, for 1/4 = 1.419706
+1375 k=1024 v=512 weight for exponent 1/3 = 1, for 1/4 = 4.756830
+1375 k=1000000000 v=5e+08 weight for exponent 1/3 = 1, for 1/4 = 149.534878
+1375: exact determinant and both quadratic-form bounds on 24 graphs
+1377: integral / (4*pi), log = 1/log(b/a)^2, linear limit = 1/3
+1367 h=1/16 ell/h^2=2.0 b/h=0.50000 speed=8192 variation=8
+1367 h=1/64 ell/h^2=4.0 b/h=0.25000 speed=524288 variation=16
+1367 h=1/256 ell/h^2=8.0 b/h=0.12500 speed=33554432 variation=32
+1367 h=1/1024 ell/h^2=16.0 b/h=0.06250 speed=2147483648 variation=64
+1381: exact solid angle flux 1 inside, 0 outside (5 spheres)
+== exchange_cap.py ==
+1389/90/91: sharp profile, 2*pi/15, 4*pi/105, 256*pi^2/315
+1397: conformal correction 4*f/W+2*|D log W|^2 exact; 1398: 22,42
+n= 3 ends=  93 capacity-vs-mass/h^3=0.0600602  failed fixed-zero flux=0.0098391
+n= 4 ends= 251 capacity-vs-mass/h^3=0.0899171  failed fixed-zero flux=0.0082455
+n= 5 ends= 485 capacity-vs-mass/h^3=0.1094649  failed fixed-zero flux=0.0062947
+n= 6 ends= 895 capacity-vs-mass/h^3=0.1229368  failed fixed-zero flux=0.0048010
+Schwarzschild m=1; delta=r_min-1.5, cap, cap_dot, |Dv|^3, F/cap, J, majorant
+    0.5 6.28318531 -0.00000000 0.41887902 0.00000000 0.00000000 0.00000000
+   0.25 4.73983530 -0.40729332 0.33042072 2.23345283 0.72542068 0.90000423
+   0.01 2.19394693 -0.09824737 0.12101239 5.72665606 0.77370786 0.98547713
+ 0.0001 1.24747589 -0.03177688 0.04598647 10.07343750 0.77376202 0.98557899
+  1e-08 0.66995375 -0.00916509 0.01447218 18.75707172 0.77376203 0.98557900
+  1e-12 0.45794703 -0.00428230 0.00696932 27.44066390 0.77376203 0.98557900
+1396: both weighted energies = cap/2; 1391: two derivatives agree within 4e-10
+global 256/512 quadrature agreement <2e-9; finite tests only
+== exchange_ricci.py ==
+1419  lapse cancellation exact, reversed coefficient rejected
+1448/1450  lambda 1 B_lambda 377/48 dJ 14123/384
+1448/1450  lambda 3 B_lambda 229/156 dJ 94967/27378
+1448/1450  lambda 7 B_lambda 19601/58104 dJ 355808249/562679136
+1433/1443  TT and gauge modes separated, p*=9/2
+1455  poles 1 trace 7/64 off-diagonal 0
+1455  poles 2 trace 1722112/158203125 off-diagonal 2076928/1423828125
+1455  poles 3 trace 2398883872000/6351461955384057 off-diagonal 68667424000/2117153985128019
+1458  integral/pi 777728/2078505 integral 1.175510557488
+== exchange_conform.py ==
+1467/1475  scale powers 4,0,-4; tr(DY^2), |DY|^2 69 79
+1481/1487/1488/1494  corrected ranks 2,2,2,2; reversed sign 3,3,3,3
+1493  curved variation div(P_dot) 31/32 -3/4 -1/8 connection terms required
+1495  five moving terms sum 49450/14161
+== exchange_critical.py ==
+1518  divided equation, coefficient of Y R + 2*b*n
+1521/1522  spatial and time terms -69 -14 -44 24 -112 -8 112 -21 sum -132
+1524  periodic mean 244/9 principal 959/36 remainder 17/36
+1535/1536  det 951/640 outer signs -5.0513445 0.9433063
+n=  2  log(h_J)=1.939988  J*e^(3/2)=0.5000000  log10(e*h_J^-4*8^J)=2.4325e+01
+n=  4  log(h_J)=3.992208  J*e^(3/2)=0.2500000  log10(e*h_J^-4*8^J)=9.1542e+02
+n=  8  log(h_J)=7.999024  J*e^(3/2)=0.1250000  log10(e*h_J^-4*8^J)=2.9575e+04
+n= 32  log(h_J)=31.999985  J*e^(3/2)=0.0312500  log10(e*h_J^-4*8^J)=3.0303e+07
+n=128  log(h_J)=128.000000  J*e^(3/2)=0.0078125  log10(e*h_J^-4*8^J)=3.1030e+10
+== exchange_integral.py ==
+1549  period 1/64 V(r)/r^3 / pi 191/768 r*ratio vs unit 0.99481191
+1549  period 1/1024 V(r)/r^3 / pi 191/768 r*ratio vs unit 0.99479175
+1549  period 1/262144 V(r)/r^3 / pi 191/768 r*ratio vs unit 0.99479167
+1557/1558  units 4*pi, A^2 1/5 H0(db,db) 1/6 P(db,db) -1/5
+1562  K=0, integral P^2 4/5 Z'(0) -2/5
+1571/1575  commutator 4/7 2 8/7 metric derivative -28 scalar shortcut -202/7
+1572-1578  six integrated exponents 1 1 1 1 2 2
+1583/1584  end 22 frozen decay 1478766249/67108864 moving correction -11883749/335544320
+== exchange_zero.py ==
+1603/1605/1607  point-density model 4/3 Riccati exact, shifted coefficient 1/4
+1612  rms oscillation, 65 scales 0.497963204
+1633/1637  k 1 0 0 curl^2 245/2 without half trace -3
+1633/1637  k 2 -1 3 curl^2 2185/28 without half trace 113
+1633/1637  k -3 4 2 curl^2 222813/58 without half trace -79
+1631  curved div(G)-Delta W-d sigma -82 10 -32
+1649/1663  m exponents 3/2 1 3/2 1 1/2 1 time loss 1 with 8/5 31/30
+== exchange_reach.py ==
+barriers: odd r^3, even coefficients 3 0 -6 0, all degrees
+wrong parity at r=3, residual 2/9
+linearized Einstein tensor from metric: (1687),(1689),(1690) exact
+even l=1 at r=2, k=1 g=0: Qrr = 3/2
+angular reconstruction d_r Z = F, d_q^3 Z = V
+naive d_q^3 at q=0 -> 12/5, repaired at R=2r: -12/r
+mass >= h^3   a=1/3   rho=1   (1712) margin=3/4
+mass >= h^4   a=1/4   rho=2/3   (1712) margin=1/2
+mass >= h^19   a=1/19   rho=1/9   (1712) margin=1/12
+mass >= h^101   a=1/101   rho=1/50   (1712) margin=3/200
+mass >= h^10001   a=1/10001   rho=1/5000   (1712) margin=3/20000
+n=8 holes=2103 min alpha / h^19=256
+n=16 holes=17071 min alpha / h^19=256
+n=24 holes=57747 min alpha / h^19=256
+n=32 holes=137059 min alpha / h^19=256
+n=64 holes=1097911 min alpha / h^19=256
+== exchange_meet.py ==
+p 2 scaled jet 4 -9 lower-limit jet 4 at infinity 12
+p 3 scaled jet 4 -12 lower-limit jet 4 at infinity 24
+cone k 0 vertex 2 angular edge -37/96 bulk 0
+cone k 1/9 vertex 2 angular edge -901/2240 bulk -1083556391/1970749440
+clock jets exact, missed mixed term without spatial change t/8
+time margins: 99 cases, two arrivals: 98 cases
+== exchange_accel.py ==
+observer jet, zero linear metric, D/m and P/m jets: F=2*grad(U)/A^9
+slice density det 6 exact, missing 1/det rejected
+translated pole: D/E=0.210000, missing B term=0.140000
+continuum F_x(0.25)=-0.059993042
+n= 8 holes=  2103 F_x=-0.057801167 n*error=0.0175350
+n=12 holes=  7123 F_x=-0.059014694 n*error=0.0117402
+n=16 holes= 17071 F_x=-0.059441909 n*error=0.0088181
+n=24 holes= 57747 F_x=-0.059747837 n*error=0.0058849
+n=32 holes=137059 F_x=-0.059855064 n*error=0.0044153
+n=48 holes=462751 F_x=-0.059931702 n*error=0.0029443
+== exchange_pass.py ==
+L=   8 tangent integral/pi=0.457406812 normalized=1.759729
+L=  64 tangent integral/pi=0.091196693 normalized=1.403403
+L= 512 tangent integral/pi=0.015487347 normalized=1.271098
+L=4096 tangent integral/pi=0.002444011 normalized=1.203529
+two cone integrations differ by less than 3e-13
+initial Cotton tensor: 27 identities, 12 failures without trace term
+mass units: sup L^-4 and spatial L2 L^-3, orders 1 through 64
+k=0.062500000 closest=0.062500000 exit=1.176406452 roof=1.187123612
+k=0.031250000 closest=0.031250000 exit=1.088631204 roof=1.093590038
+k=0.007812500 closest=0.007812500 exit=1.022237935 roof=1.023402423
+k=0.000976562 closest=0.000976562 exit=1.002782663 roof=1.002925474
+== exchange_in.py ==
+r^2 T_2(P/r)/(P/r) - 1 = 3*(r - 2)/r
+r^2 T_2(P/r)/(P/r) - 1 = 3*(r - 2)*(2*r**4 + 7*r**3 + 9*r**2 + 12*r + 6)/(r*(2*r + 3)*(r**3 + 3*r**2 - 6))
+Morawetz potential = R/(r*(R + r)**3)
+L((1-2/r) dt sym dz) = 0, divergence = 0
+L(dt sym dz)[t,r] = 2*cos(theta)/(r**3*(r - 2))  [t,theta] = 0
+LE* exponents at R=L^0 -7/2 -9/2 -7/2 -7/2 -9/2 -7/2
+LE* exponents at R=L^1 -5/2 -5/2 -5/2 -5/2 -5/2 -5/2
+plateau L=4096 scaled zero=0.000219590839 scaled first=0.145460834
+plateau L=65536 scaled zero=0.000276080837 scaled first=0.181826042
+plateau L=1048576 scaled zero=0.000279293186 scaled first=0.183860207
+plateau L=16777216 scaled zero=0.000279493004 scaled first=0.183986595
+== exchange_linear.py ==
+moments 1 0 -35/16
+coefficient of a' minus stationary generalized mode equation = 0
+zone 0 relative powers -5/6 -4/3 -2/3 -1 -4/3
+zone 1 relative powers -5/6 -4/3 -1/3 -1/3 -1
+zone 2 relative powers -1/2 -1 -1 -5/3 -3/2
+total power -17/6
+cut radius exponent 1/2 gain 0
+cut radius exponent 3/5 gain 1/5
+cut radius exponent 2/3 gain 1/3
+cut radius exponent 3/4 gain 1/4
+cut radius exponent 1 gain 0
+without sharper time bound, relative power at R=L = 0
+== exchange_strong.py ==
+angular speed identity OK, horizon coefficients -j/2 for j=1..6
+trapping maximum at 3 and critical double root OK
+max relative exponents (1943)-(1945), coefficient, lower: -1/3 -1/3 -1/3 -1 -3/2 -1
+sum of cubic dyadic factors < 8/7 times largest (levels 0..30)
+turn 1 r_min 3.520617963151926 b 5.356958630741789 Binet endpoint error < 1e-29
+turn 2 r_min 3.018160368836138 b 5.196433501105725 Binet endpoint error < 1e-29
+== exchange_block.py ==
+linearized 4-Ricci: all 16 zero, opposite sign gives 2 Ric(gamma)
+cut identity OK, nonlinear interface second derivative coefficient a(1-a)U
+collar inequalities j=0..29 OK, physical exponents 7 (error), 3 (full)
+R=80, angle 0.067011183547846 Hessian eigenvalues 0.17975721613176 79.484159064757 79.82381509728
+direct optical times: three normal curvatures agree within 1e-11
+== exchange_order.py ==
+10 components: v**2*(c + 3*v)**3*(2*c + 3*v)*(3*v + y)**3*(3*v + 2*y)/6561
+three amplitude pairs: neutral kernel 2, no Jordan growth there
+each individual sign flip has positive growth, undamped system nilpotent
+escape identity and transverse derivative f/E OK, Weyl cancellations OK
+orders 160..330: no upper derivative beyond n, all relative losses <= -1
+== exchange_log.py ==
+stationary matrix and conjugation: exact / flat or omitted potential: fails
+J times H, H_tau: -5/2 -3
+two H factors, before and after time derivative: -3 -7/2
+Z with known field / two Z / speed, by region: -2/3 -1/3 -1 / -1 -1/3 -5/3 / -1 -1 -5/3
+slack in (2114), (2121), (2123), (2130), (2134): positive
+order in (2120), n=160..360: C_h <= n-1, U <= n
+sum of squared budgets, A=2, b=5: 1365/1024 / equal budgets: 6
+Dirichlet derivative kernel, L1: 2*u*(H-u)/H
+countertest A=2, Lambda=4^12: log2(A^sqrt(Lambda))=4096, log2(Lambda^5)=120
+== exchange_power.py ==
+horizon divergence error 0 inner radial determinant 198/39601 reversed sign fails
+ordered words m=6 1092 1092 3279
+phase, first coefficient 0 opposite sign 2*(3*r**2 + r*t + t**2 + 1)
+commutator flux exact, moving endpoint contribution 713/22176
+incoming exponents (phase, true, flux, graph, other hole) -3/10 -499/1000 -37/40 -7/20 -1/40
+no angular gain 1/40 same bound at fixed physical time 9/40
+inner Z norms, JZ and JH relative prices -2 -1 -1 -3/20
+worst quadratic source before D^2 -19/6
+extra spatial derivative splits 181500 factorial tests 16383
+strip weights, top growth covered, adjacent ratio bounded
+ball volume 4*pi*R**3/3 relay exponent -1/20
+cube max-norm shell sum n=32 915526972259472239/72201776446800 bounds 12288 26624
+== exchange_relay.py ==
+radial current error 0 reversed source fails, angular tail telescopes
+causal filter and both changes of units exact, local dyadic sum < 10/3 through mu=2^-128
+admissible paths 1982 reverse symmetry and row bound, six-hop return 1
+two centres, Lambda=512^2, m=256, q=3 term > 10^100, q=2 term < 1
+Kirchhoff radial wave and cut identity exact, nonzero radial cutoff cost 2/35
+B19 n 4 atoms 251 |V(z)|/z^2 interior, edge 0.120850 0.030598 reversed dipole detected
+B19 n 8 atoms 2103 |V(z)|/z^2 interior, edge 0.146498 0.040074 reversed dipole detected
+B19 n 12 atoms 7123 |V(z)|/z^2 interior, edge 0.149709 0.020334 reversed dipole detected
+price h^3/2 value h^3 weighted curvature h^1
+price h^9/2 value h^6 weighted curvature h^7
+slow term direct/lifted exponents -1 5
+== exchange_proper.py ==
+clock identity error 0 mass psi*sig shift omission detected
+spatial Riemann identities 729 Bianchi pairs 81 reversed curl failures 80
+tilted time matrix determinant 170 all leading minors positive
+static Schwarzschild Ricci zero, tidal limit xx -58496*c/14739 unit lapse x^2 Ricci -64/289
+Newton average and retarded Hessian exact, p=3 lower bound grows as J^(2/3)
+binomial time orders m=0..79, no terms below 2
+early shells through h=2^-64, sums <2 and <=2h+4t/3 (normalized)
+== exchange_elliptic.py ==
+LTB radial D'' + 4*pi*grad(rho) = 0; D'' at sample 36147200000000000000000/57998064692731100928561649 reversed sign fails
+harmonic Z and 27 components of target at centre; sign failures 21
+tube residual, exact a/r mode, physical rescaling, time primitive OK
+exact shell sums 1652 naive endpoint factor 57 squared weak part/a < 2; no endpoint loss after parts
+== exchange_morrey.py ==
+stationary inverse and determinant OK. Spatial Killing flux power 3. Power 4 fails
+moving operator residual = 0. Dropping q'' term fails
+vacuum harmonic translation and H OK. d2/du2 G22(pi) = -17/512 B'(J)<0
+energy recurrence sum <= 58/7. Exact patch rescalings 6480
+Morrey powers 7917 fixed label threshold beta=1/3. Larger fails
+== exchange_launch.py ==
+spatial acceleration 9/9. Single pole cancellation 9/9. Wrong lapse and mismatched constant fail
+time and shift identities 4/4. Omitting spatial trace fails
+cubic shells 178 mean coefficient -12. Old energy power -2. Intermediate flux power 3/2
+n= 8 value error / h^2 = -0.839156, gradient mismatch / h^2 = -2.373583
+n=16 value error / h^2 = -0.844704, gradient mismatch / h^2 = -2.399397
+n=24 value error / h^2 = -0.845723, gradient mismatch / h^2 = -2.404138
+n=32 value error / h^2 = -0.846078, gradient mismatch / h^2 = -2.405795
+== exchange_budget.py ==
+general 3D commutator and signed local balance residuals = 0. Three changes to mixed terms detected
+radial balance without 4pi. Delta = 4209633/286720 outer = -16375/768 inner = -17/24 bulk = -1700607/286720
+shell checks 1224 uncorrected logarithmic test factor 49
+slice L2 and L6 sums: diffuse and single-node concentration both pass
+early work integral upper bound 474 cases
+== exchange_kick.py ==
+theta sum C_lat = -1.4186487397, gradient coefficient = 0.9457658265
+direct nodal gradient test (4, 8, 16) = 0.91002714 0.93699117 0.94358163
+mixed gauge residuals 0. Pulse force / B before and after = 0, -2
+double divergence vs twice Einstein, second-jet components = 1000
+mixed radial flux tangential, normal, mean, integral/pi = -8 -8 -8 -32
+lowest powers wave, core, force = 1/2 11/2 5 (last term uses little-o)
+== exchange_retime.py ==
+clock law residual 0. Local changes alone leave -2 B. Annular force with unchanged nodal jet = -35
+9 Hessian product identities. Cubic cutoff in the new squared lapse = 0
+radial test. Nodal gradient h^2 coefficient vanishes, h^3 allowed
+slice, sphere and volume tests = 1863
+== exchange_readout.py ==
+clock map. Shift and all nine metric jet identities verified
+Weyl mean trace 0, missing trace without flux = -4*pi*rho. Radial acceleration residual 0
+nonlinear flux expansion. h^3 = m h^4 = 0, h^5 = -112*d**5*v**2/5 + 7*m**2/(2*d)
+L2 powers 11/2 9/2 7/2 3/2 -3/2 Morrey gain 1/200
+== exchange_angle.py ==
+transverse determinant A^2*z^2/r^4. Rank lost at z=0
+dyadic sums tested 5900 including zero and both sides of w*A=d
+line. M^3/w=1/16 and M^4/w=M/16. Dyadic harmonic lower bound verified
+retarded shells. 38910 lattice sites. Five widths verified
+physical powers in (2640) at eps=1/300 299/60 179/60 74/75
+== exchange_h1.py ==
+LL. Symmetric Hessian cancels in all 4 columns. Non-gradient control fails.
+shift-independent initial block verified. Trace determinant -2
+weighted energy minus initial 749568/175175 positive endpoint 524288/255255
+64 box derivatives. Early work exponents 523/75 12
+proper clock. Rest metric unchanged, third time derivative coefficient 2*f'*g00
+== exchange_onlytime.py ==
+Gamma-Gamma. 10 independent variations agree with -D*Einstein. Affine correction verified
+144 LL variations. Charge N^3/4. Correct flux cancels the volume source, reversed sign fails
+time row and wave energy identities verified. Omitting the lapse derivative fails
+smallest positive powers, integrated core and blow-up 3/4 1/8
+dyadic absorption verified on 39 ranges. beta=2/3 loses a strict power at the chosen radius
+== exchange_follow.py ==
+moving charge flux sign verified. Wrong sign fails. Static speed grows as h^(-3/4), transported speed zero
+wave divergence and two moving normals verified with shift. Frozen multiplier leaves a nonzero square
+27 clock projection derivatives vanish at rest. Nonzero shift gives a nonzero derivative
+40 exponent choices. At speed h^(1/2), transition costs h^(1/8) with beta=7/8, h^(-1/4) with beta=3/4
+== exchange_edge.py ==
+cap eigenvalues verified. Full punctured ball gives 0 inside and 4*l^3/(3*x^3) outside in axial units
+finite axial sums (signed, absolute), n=8,16,32,48 [(0.95537, 22.87081), (1.54967, 25.50483), (1.98354, 28.12899), (2.1637, 29.74884)]
+seam. All 9 values and normal derivatives agree. Omitting time correction fails. Relative acceleration -4*pi*rho
+tilted slice and all four gauge components verified. Spatial velocity unchanged, wrong sign fails
+fixed powers after subtracting the stationary field. First derivative 99/100 slice energy 1
+== exchange_radial.py ==
+transverse acceleration agrees with -M/R^3. Dropping the correction leaves +C33*rho. Opposite sign fails
+all three cofactor divergences vanish on Hessians. Removing trace fails
+finite sums (n, near, half) [(12, 3.434378, -0.329563), (24, 3.694933, -0.29525), (48, 3.88796, -0.288067), (72, 3.976092, -0.281293)]
+limit estimates from disk and tail (4.34973, 4.35526, -0.16647, -0.16094)
+exact Z2 lower bound 8690380/1000000 > 8*pi/3. Two limiting signs are opposite
+== exchange_l2time.py ==
+pole and extension powers 1/4 3/4 2 1 9/8 old r=h^2 loses 1/4
+time dependent slope term and moving projection agree. Omitting either correction fails
+9 dyadic windows of a unit square pulse. Weighted square bound < 9. Unweighted maximum average > 3
+L1 flux error 1/n times a speed pulse can cost 1. Clipping inequality checked on 175 pairs
+variable-time weight and ordered double integral agree. Reversed order fails
+== exchange_outercut.py ==
+Gamma Gamma pencil for 3 backgrounds, 6 directions and 10 entries: 180 exact. Omitting the second term fails on 141
+complementary minor with shift and integrated 8*pi*q/N^2 verified
+moving flux, acceleration and normalized derivative agree. Static current leaves u*L
+sample tau, mu, observation exponent, nu: 5/2 8/5 7/4 15/8 gain in the moving transition 1/8
+unweighted rescaled time power -3/8 good-time power 9/32
+p=2 allows an odd harmonic dipole. Initial monopole coefficient is +A*alpha
+== exchange_multipole.py ==
+full nonlinear jets, Freud vs Ricci and polarized L: 32 equalities. Dropping d(g/D) fails on 32
+moving shift, 5 modes, 3 fluxes. Mean of all higher fluxes is zero
+dipole wave work per 4*pi: -483745/124416 pointwise asymmetric entries: 24
+both integrated forms symmetric. Factor 1/2 and momentum term retained
+tau, nu, lambda, lambda': 2 65/49 38/25 39/25 minimum strict margin 31/1250 tail gain at L=17 22/625
+radial Gram, degrees 0..63, max squared cosine: 27/28
+== exchange_lateslice.py ==
+lower exponent after (3032) 197/200 requested 49/50 crude tilted trace without velocity split 97/200
+tau=2, time integral powers 99/25 4 oscillatory norm power with only (2806) -301/100
+moving trace test: graph norm squared D, fixed-time maxima squared 256/315 256/105
+9 entries of the second form and the future normal agree. Omitting both product terms fails
+nested cone check up to 80 cuts. Total paid time stays below the available width at unit speed
+== exchange_virial.py ==
+tau 19/10 lambda 151/100 first flux power 11/10 epsilon/h power 1/10 bare Hessian squared power -27/10
+aggregate alone permits amplitude/rho power -2/5 sum of gradient 12/5 powers with max 17/50
+variable current, both sides 90 four nonzero corrections -825 1100 -4 -240
+radial identity on three axes, all four minors positive, dropping Y^0 fails
+double transfer 1219608 volume, divergence, time edge 6107088 8297832 -13185312 quadratic correction 282560
+retarded and advanced fluxes divided by 4 pi 4/45045 -4/45045
+== exchange_annulus.py ==
+rho exponents: squared error 1 uniform field 3/8 uniform velocity 1/8 largest local J exponent 2
+3 stationary quartics, 36 spatial moments, 30 variations, 3 charges and gauge terms exact
+time projection: -G00 3 nonzero shift, trace reversal retained
+harmonic flux 0 mass 3*a squared monopole gradient pi*a**2/(8*rho)
+== exchange_weyl.py ==
+256 components, vacuum and Bianchi exact. Pure magnetic scalar -48
+shell scalar integral 56*pi*m**2/s**3 squared recovery factor 1568*pi**2/3 signed mass A*alpha
+gradient coefficient 48*pi*A**6 + 16*pi/A**2
+one surface with arbitrary radial derivatives: integral m
+10 stationary directions, arbitrary covector. L^2 4 N^2 3 cofactor derivative exact
+early h power 49/50 at s=h^(3/2), outer h power 1/3 in s^(5/2)/ell for s=h^(4/3)
+== exchange_spatial.py ==
+arbitrary shift magnitude: 36 pairs, skew entries before correction 4 after 0
+time symbol: 10 directions, C^0nu zero, 6 projected coefficients +1
+variable inner product, both transfers exact. Omitted terms at (1,2) -2248
+delta=rho^ 1/2 time width power 0 integral grad^2 power 0, integral c^2 power -1 peak c power -1/2
+delta=rho^ 2/3 time width power 2/3 integral grad^2 power 0, integral c^2 power -2/3 peak c power -2/3
+== exchange_gradonly.py ==
+time symbol: 100 entries, symmetric rank 6 normal speed squared 9 derivative of quadratic at 1 -14/3
+local powers x,y,d = -1/4,-1,-3/2. Weighted powers 0,-1/2,-1
+oscillation exponent 1/6 cell mean squared gradient price rho
+flat harmonic axes: linear and nonlinear gradient powers 0,0 acceleration squared power -2/5
+== exchange_sharp.py ==
+3286: initial defect = commutator - a*N; two false cancellations rejected
+3292: outgoing phase, radial time-dependent test, first variation = 0
+3274–3302: test=3/200 weak=-9/1000 smoothing=-1/500 sum=-1/1000
+3304: worst high remainder exponent=-1/5; H^2/R^3 at fixed T=+3/4
+3320: flat outgoing shell, C_ann*space/(4*pi*norm) = 11 + 11*ell**2/(70*a**2*q**2)
+3320: C_ann*time/(4*pi*norm) = 11/a**2
+== exchange_reclock.py ==
+3334: 27 matrix entries agree; missing dp squared rejected at every point
+3343/3346: 8 wave identities, inverse contractions, lapse and shift agree
+3345/3353: source 15/4 13/4 11/4 9/4 weighted energy 15/4
+3356/3365: mixed 13/4 squared error exponent 23/50 before fixed powers of B; sup-time estimate alone insufficient
+== exchange_echo.py ==
+3390-3401,3422,3431,3444: exact scale identities, rho^2=ell
+3383,3425: (1, 1, 1) count/weight/narrow for n=2,4,8,12 210/325/204 1566/2769/1960 13070/23677/5936 41958/77709/20592
+3383,3425: (1, 2, 3) count/weight/narrow for n=2,4,8,12 30/52/36 248/462/336 1988/3636/928 7138/13140/3376
+3423: signed pair of planar triangular pulses = 2*s^2/(rho*theta)^3
+3430: finite transform, 24 positions, 4 centers, nonseparable data, error < 1e-9
+3397-3403: 9 collinear sites, 16 flights, causal solve = path sum, peak in rho window 1/128
+3414: floors of squared-norm lower bounds for n=6,8,10 149 267 417
+== exchange_outtrace.py ==
+3452: polynomial residual 0 missing coefficient terms at t=1 33624/7 worst gap is a square
+3454-3458: interpolation tests 1440 angular margins eta/6 and 5*eta/8
+3475-3477: radial Laplacian, Neumann sign and outer maximum for degrees 0..25
+3464-3502: omega 4/3 cubic cost 1/3, quartic cost -1/3, individual mass error h^(7/2)
+3507-3509: outgoing price (a+1)^2/a^4, incoming (a-1)^2/a^4, spherical 1/r correction retained
+3510-3513: normal incidence cancels, outgoing factor -2*speed, variable-speed work residual 0
+== exchange_bandread.py ==
+tilted cone: positive minors 4 null-speed failure witnessed
+Cartesian jets: gauge 4 Ricci 16 radii [2, 3, 5, 7] radial coefficient -642/49
+extension jets 3 Hardy polynomials 7 resolvent entries 196
+single-node high budget: 11 exact scales, max E=1/rho
+two pulse signs with 1/r term, annular factor 11*(1+lambda/a)^2
+== exchange_unsync.py ==
+two distances exact, signed Jacobian/(r_j*r_k)=-1/D, radial phase derivative exact
+unit ball jump: integral/(pi^2*ell/R^2)=16/15, primitive derivative=-t/R^2
+affine planes 9526 parallel 788 perpendicular 7632
+clock assignments 256, max null pairs 12 incidence identity exact
+shifted pulses: 27 receiver tests with exact focusing, event and pair energies agree
+Holder split exponent 1/22, 11/10 moment admissible
+== exchange_gaugesign.py ==
+1854/1897: 16 Ricci variations zero, nonzero target change = +LZ
+2001/2166: -LZ, 2204/3284: +D^p Z, old residuals +2LZ and -2D^p LZ
+gauge correction: all 4 displayed substitutions match
+== exchange_moderay.py ==
+3594: 24 rotations, 9 basis matrices, scalar-only projection fails on diag(1,0,-1)
+3604: U,V=1,4 parallel=76, within 1/8=148, tested=48152
+3604: U,V=2,4 parallel=340, within 1/8=1516, tested=414848
+3607/3613: weighted count and transverse curvature 1/R-1/S exact
+3609: 7 sources and receivers, 3 frequencies, signed Gram sum matches direct power
+3616/3617: both phases, 3 spatial derivatives and div_a(n/r)=-ell/r^2 exact
+== exchange_collarjet.py ==
+3631/3634: Kerr variations give identity, pure coordinate change gives zero, omitting shift fails
+3636/3637: mass current cancels for 6 arbitrary functions, axial spatial mode is a Lie derivative
+3644/3653: two moments, matrix filter exact, both positive endpoint terms required
+3652: full Jacobian gives -symgrad including factor 1/2, squared-error exponent gain >= 959/2000
+3657: radial wave commutator sign and vanishing initial pair exact
+== exchange_direction.py ==
+3670/3675: frequency majorant gap is a square, endpoint weight exact
+3665/3682: 6 centered gradients vanish, reversed sign gives 2, mixed transverse derivative -1/D
+3668: parallel/within 1/m at m=2,4,8,16 [(2, 14), (4, 28), (8, 56), (16, 116)]
+3683: scaled aligned arrivals at N=16,64,256,1024 [2.02148, 2.7146, 3.40775, 4.10089]
+3662/3684: 780 recursions exact, terminal orders 5,5,5 give >= h^(3/2) gain before logs
+== exchange_slowcut.py ==
+3700: radial Hessian eigenvalues 2,-1,-1 in units r^-3, two opposite points do not work
+3694/3701: Hessian multiplier norm 1, smoothed source cost h^(3/2), denominator cost h^-1
+3702/3703: both Cauchy values needed, mixed commutator exact, 4+1/8 < 9/2 < 5 < 6
+3691: slow test Q0,Q1,Q2 exponents in ell = 1/4,5/4,9/4
+== exchange_burn.py ==
+3709/3735: product residual 0, dropping the spatial cross term fails
+3730/3733/3737: exact mode k=2, end sign -1, restart residual 0, traces 1..7
+3718/3724/3727: regular (3,2,-1), slow worst 1/3, direct Sobolev loss -1/2
+3732/3738: Q1,Q2 and summed collar exponent >= 62/25 > 49/20
+3740: 121 mass scales, sum < 1454, spurious 1/mu cost exceeds 2^120
+== exchange_burn_clock.py ==
+3743/3749: spatial change keeps g^00=-1, prepared derivative 0, time alone gives 2 psi^-5 grad psi
+3747/3748: product through order 3 bounded, Jacobian equals spatial determinant times Schur complement
+3753/3755: isotropic quadratic term 0, anisotropic control -1, h B^4 exponent >= 23/25
+== exchange_sinc.py ==
+3768/3777/3783: sine, cosine, radial delay and ball identities exact, missing endpoint fails
+3759: 18 sites, 3 frequencies, 1056 directions, relative discrepancy < 1e-11
+3764/3787: checked 30 exponent pairs, lattice gain at k=h^-2 is h^(5/4)
+3779/3780: static shell mismatch 0, delayed derivative per point pair in sqrt(a)/r units 1
+3791: radial total flux residual 0, omitting the inner commutator leaves a nonzero term
+== exchange_seven.py ==
+3803/3824: mass 1, spin 1, dipole I3, determinant 1, 7 missing-row controls
+3811/3813: second radial coefficient 0, uncorrected limit r*error 4
+3814/3818/3823: shell order -1, both endpoint traces match, weight integral 24
+3828/3831: filled source identity 0, early cutoff and reversed sign both fail
+== exchange_passive.py ==
+3842/3851: 10 exact energy and adjoint identities, wrong jump and active control fail
+3847/3857/3859: ratio 1+h*k/b, two half-integrals 1+1, log control 2*loss
+3864/3865: same principal part, radial correction 2*m*(e+r*e')*v'/r^2 nonzero
+== exchange_joint.py ==
+3876/3887: 7 exact Zerilli accelerations, W^-1 weighted square has a 1/w pole
+3878/3885: initial mismatch F -> 0, joint flux 0, omitting surface energy leaves v_t*p
+3879/3892: both tensor norms at 10 degrees, field and work exponents at 25 scales
+== exchange_impedance.py ==
+3906/3911: flux cancels with surface subtraction and complement, both sign controls caught
+3917/3921: 3D divergence 2*u_t/r, two normal traces, lifting and endpoint weights
+3928/3932: phase control, 25 exponent pairs, 343 exact filter tests, weak square ratio < 1e-8 at l=10^8
+== exchange_angular.py ==
+3938/3956/3974: backward remainder, harmonic mean and mass sign including lapse
+3963/3965: 330 exact symbol entries with shift, opposite gauge sign fails in 330
+3968/3970: anisotropic Rellich identity, 13 degrees, coefficient derivative required
+3969/3979: 75 exact cell and radius pairs, max exponents 1/17 and 6/17
+== exchange_inward.py ==
+3986/4009: matching first jet, 32 weight pairs, both borderline layer sums 20
+4007: 3 divergence identities with shift and variable matrix, omitted correction detected
+4005/4013: anisotropic monopole and dipole matrix / (4*pi) = -det(P)*diag(1,P), rank 4
+4012: omitting the value term leaves 2/3 of the dipole coefficient
+4021: direct metric pullback at launch, time and both mixed equations
+4015/4024: outer and inner Morrey margins 81/200, 1/50 with the 1/50 loss paid
+== exchange_rewave.py ==
+4027/4043: 6 signed ray tests with shift, omitted shift detected
+4032/4034/4045: matrix transport and 45 sets of powers
+4046/4047: 3 curvature symbols of rank 6, exact kernel of dimension 4
+4050/4051: flat harmonic shear, average / frequency^6 = +/-4(e^2 + 24e^4)
+== exchange_lags.py ==
+4055/4061/4088: initial correction, halving and 75 one-sided cubic tests
+4073: exact product on 3 samples, both wrong coefficients and offsets detected
+4078/4086: anisotropic energy, signed flux and both endpoint terms
+4066/4087/4093: 49 exponent choices, 1/17 and 6/17 at m=15/4
+4026 vs 4056: normalized old/new fundamental powers at N=2^64: 65536 and 1/16384
+== exchange_surface.py ==
+4112/4113: variable symbol identity, outward normal and shift controls
+4118: bulk extension, time endpoints and sign of source
+4100/4106/4124: halving, 40 exponents, early cutoff 1/32 for (3/5,2/5)
+== exchange_four.py ==
+4128/4132: exact shift identities at 9 ratios, wrong last shift and sign rejected
+4137: triple integral for C2 splice at zero, all 4 crossing patterns
+4131-4138: margins 1/250, 3/100, 1/50, 6/25; interior threshold 1/152
+== exchange_exposure.py ==
+4145-4147: two finite-difference multipliers, 4 oblique rays, wrong shift rejected
+4143-4149: 89 choices approaching 1/2, powers at 2^1000 are 1024 and 1/1024
+4155-4159: both half-intervals, causal recovery and shift commutation exact
+4160: 10 dyadic prefixes, empty coarse sample does not fix the continuous trace
+== exchange_variance.py ==
+4169-4172: variable symbol, mean acceleration, time cutoff and sign
+4178/4180: mixed currents, derivative of frozen coefficient and first moment
+4181-4185: nonzero shift, 10 Ricci components, trace reversal and gauge terms
+4187-4190: 7 distinct prefixes and normalized mass, reversed charge sign rejected
+4174/4198/4206/4210: powers 1/5, 1/4, 3/8, 1/26 and 50 choices of P
+== exchange_nested.py ==
+4221-4223/4238: kernel mass 1, both endpoints, missing rank term detected
+4239: variable 4x4 symbol, constant part cancels, asymmetric control fails
+4219/4249/4251: exact positive energy gain 4344/35 and lapse cancellation, reversed signs rejected
+4226/4235/4243/4260: delta^2+L delta, a M, nested limits and 100 powers
+== exchange_difference.py ==
+4272/4281: two independent times, variable symbol and shift, both edge terms needed
+4278-4279/4286: two kernel widths, endpoint jump 0, one width fails
+4280/4283: positive and indefinite forms 2 nonzero variance correction, wrong factor rejected
+4269/4282/4290/4292: powers with s^-2 centers, initial windows and a L
+== exchange_slowname.py ==
+4299: arbitrary radial profile, travel factor a, reciprocal rejected
+4307-4311: direct cofactor on fixed sphere; linear 0, quadratic a/(6*r**3) wrong sign and dropped determinant rejected
+4294-4297: speed cost j^-2, variance j^10, energy and charge ratio j^2
+== exchange_gauss.py ==
+4313-4319: isotropic Schwarzschild m, flat 0, boosted determinant sign
+4330-4333: direct shape and area variations agree in 42 cases, 10 nonzero
+4325/4332: nonzero shift, 10 cofactor variations, unit normal projection
+4317/4334: median bound with 5 nodes, 7 times, 9 radii and an outlier
+== exchange_ringwork.py ==
+4353-4360: two flux decompositions, 2 kernel widths, 10 omitted terms detected
+4358/4368: 5 nonzero shifts, four charges, normal projection
+4345/4349: 12 finite window sums with spikes, factor 2 needed
+4335/4364/4376: endpoints excluded, speed j^-16, product budget j^-5, X^2 >= c j^4
+== exchange_ripple.py ==
+4377/4407: critical exponent from Holder and the p-cost, 4 gives 6*eps
+4392/4405: radial transport, support of the source and mixed derivative
+4392/4403: overlapping uncut pulses at one event: 26 224 1852 14968
+4381-4386: 64 cost checks, inner-to-outer gain at b^2=s
+4395/4408/4412: rescaling of 4 orders, far speed h^1/4, lower bound j^2/q^3
+== exchange_storage.py ==
+4421/4430: 16 radial inversions split growing and decaying parts
+4427: two mixed coefficients, time product and spatial divergence signs
+4437-4440: 100 direct L variations, nonzero shift, divergence rank 9
+4442: 14 signed exterior integrals, derivative of C and divergence required
+4471-4473: speed j^-3, slice j^-1, two accumulations j^2/q^3 and j^8/q^3, X^2 j^11
+== exchange_static.py ==
+4534/4538: harmonic Schwarzschild, Q-infinity=N*m, Q-N*m = -N*m**2/(2*R*a)
+4539: three exact variations in N,a,m; both sign reversals detected
+4500/4512: six moving inner layers, one new order per step for -log(1+c/R)
+4554: six terms required; changing the mixed time derivative fails
+4565/4580: outward monopole +Q, nonzero dipole work, lower-edge minus sign
+4479/4550-4552: positive margins; r^2/H^3=h^(13 nu), dipole price h^(29 nu/2) up to log
+== exchange_uniform.py ==
+4604: zero Neumann trace after removing the mean; squared norm ratio 2/45
+4627/4631: 32 Freud components on shifted metrics, normal factor 5/4
+4612/4620/4622: feedback powers 10nu and 3/2+16nu, mass margins 12nu,7nu,17nu
+4613/4595: separated single-cell time spikes give max of means 1/n vs mean of maxima 1
+== exchange_beam.py ==
+4644: real transverse rank 2 at focus; complex rank 3, both conserved forms and Im(M) checked on 3 flows
+4643-4647: null symbol zero through degree 3, transport through 1; dropped term leaves b*(m + u)
+4655-4656: pointwise powers -9/4, -5/4, -1/4; degree-2 phase alone gives +1/4 in this bound
+4636, 4662: shifted null ray; response rank 4; sum of two phase squares equals full squared norm
+4641, 4666: ring margins and 98 interval vertices; certified fraction in this test 1/375
+== exchange_excess.py ==
+4670-4674: two cells, all subsets; threshold 50067/23800 cost 14743678311/566440000 two-sided root bound verified
+4675-4676: equal speed averages, peak 4096 costs 16789501/16777216 and 16777216
+4691: 4410 scalar checks; 106 fail when the profile cross term is omitted
+4678, 4686-4687, 4704: 3/4-4nu, 16nu, kernel radial integral 3; L4/3 convolution gives L2
+4706-4707: 12 exact excess bounds with original L3 norm up to 10^20
+== exchange_box.py ==
+4750: 729 mixed derivative checks; 432 fail without quadratic correction
+4765-4767: all six polarization parameters in two frames; B = 2*b**2 + 2*p**2 Ric00(1,-2) = -5/2
+4758/4768: trace reversal and time balance on 9 shifted or diagonal metrics; opposite sign leaves -2*n
+4737,4742,4754,4780: exponents 12nu,7nu,10nu,29nu,17nu; Morrey and initial margins positive
+4710/4785: line and normalized box = 1 while integral of spatial maximum reaches 4913
+== exchange_band.py ==
+4795/4796: 96 Ricci entries from second jets; 96 fail without inverse-metric minors
+4790: pure gauge gives 4 longitudinal matrices and B2=0; transverse (3,-3) gives B2=-9*k*k^T
+4799: two high frequencies at output (1,0): minor -1/1000000 ordinary product -999999/1000000
+4826: exact scalar identity; omitted terms leave C*Q*e or P**2*bx
+4810-4830: scale margins 4nu,3nu,8nu,7nu,nu/2; no time derivative of the unsmoothed speed
+== exchange_past.py ==
+4840-4854: p -> gamma for this proof: 4 -> 0, 5 -> 1/150, 8 -> 1/24
+4850: 576 normal tests; fixed boundary would fail 144 tests
+4865: all 55 residual monomials carry a field value; opposite sign doubles the derivative error
+4876/4881: zeta 11/40 L5 beam/remainder upper power -1/40 line^2 1/20 volume^2 -19/20
+4876/4881: zeta 7/8 L5 beam/remainder upper power 23/40 line^2 5/4 volume^2 1/4

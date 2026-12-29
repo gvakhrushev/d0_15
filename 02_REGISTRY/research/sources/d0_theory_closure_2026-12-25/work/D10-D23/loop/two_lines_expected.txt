@@ -1,0 +1,3 @@
+unequal noncommuting readings and all 24 permutations
+independent draws from pairs, sharp threshold 1/8 and diagonal 3/4
+early query, random stranger and actual qT sizes with and without fill

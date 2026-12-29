@@ -1,0 +1,9 @@
+infinite formal tree: only row 40 = 3h (15 at h=5), stored z and W exact, real input ratio 4
+Laurent identity (945) on 24 pairs and 16 planes
+112: original first 35 rows, six storage identities, b/16 != b/4 for b != 0
+111: first 35 rows, (956), all off-diagonal transfers and y differences
+block rotation (959): all 45 rows, arbitrary spatial pair of non-pi angles
+012: first 35 rows, even-axis storage and y2
+011: eps=0 first 35 rows, y3, trace, all of (965)
+011: b=0 first 35 rows, y3, trace, all of (965)
+axis: gamma and y3 zero, y1,y2 = -3/4 times the transverse block on w
