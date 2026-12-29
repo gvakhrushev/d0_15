@@ -7,7 +7,10 @@ from fractions import Fraction as F
 from pathlib import Path
 from math import isqrt
 import hashlib,json,csv,sys
-assert __debug__
+
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE. Verification needs assertions.")
+
 E=Path(__file__).resolve().parent
 cache=Path('05_EXPERIMENTS/_EXTERNAL_DATA_CACHE/gwosc/GWTC-v25.json')
 csvfile=E/'gw-switch-bounds.csv'

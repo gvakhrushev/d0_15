@@ -1,0 +1,8 @@
+common: right=64, states=128, generated=64, local words identical, fixed A all correction counts identical
+blocks=2 full=1216800 inactive=559104 outside=188 unequal_single_sign=219
+blocks=1 full=1222928 inactive=559104 outside=0 unequal_single_sign=0
+all 512 assignments with one sign per position: minimum anchor hits=1
+n=4 K0: first=2117/4096 second=2117/8192
+n=4 K1: first=3843/8192 second=0
+n=64 K0: first=268468233/536870912 second=268468233/1073741824
+n=64 K1: first=268369923/536870912 second=0

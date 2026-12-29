@@ -1763,6 +1763,119 @@ class AssemblyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 delivery.check_paths(key, {notice: addition, name: mode})
 
+    def test_d18_d19_requires_exact_additions_and_originals(self):
+        import gr_drafts as d
+
+        key = "december-d18-d19"
+        addition = ("000000", "100644", "A")
+        paths = dict.fromkeys(d.D18_D19, addition)
+        self.assertEqual(len(paths), 31)
+        self.assertEqual(d.check_paths(key, paths), d.D18_D19_NOTICE)
+        for path in paths:
+            rest = paths.copy()
+            del rest[path]
+            with self.subTest(missing=path), self.assertRaises(ValueError):
+                d.check_paths(key, rest)
+            with self.subTest(substitute=path), self.assertRaises(ValueError):
+                d.check_paths(key, {**rest, d.GUIDE: addition})
+            for mode in (("100644", "100644", "M"), ("000000", "120000", "A"),
+                         ("000000", "100755", "A")):
+                with self.subTest(path=path, mode=mode), self.assertRaises(ValueError):
+                    d.check_paths(key, {**paths, path: mode})
+        with self.assertRaises(ValueError):
+            d.check_paths(key, {**paths, d.guard.RESEARCH + "D0_GR_CLOSURE_CONTRACT_RU.md": addition})
+        status = {"assembly_complete": True}
+        change = dict(base="base", ref="copy", scope="GR dependency", before=status,
+                      after=status, gained=[], lost=[], reviewed_exclusions=[])
+        with patch.object(d, "receipt", return_value=("0" * 64, paths)), \
+                patch.object(d.guard, "git", return_value=d.D18_D19_ORIGINALS) as query:
+            with self.assertRaisesRegex(ValueError, "Missing the original D18"):
+                d.verify(self.root, change, key, "CONTROL-PLANE")
+            query.assert_called_once_with(self.root, "rev-list", "--max-count=1",
+                                          d.D18_D19_ORIGINALS, "--not", "copy")
+
+    def test_affine_replay_is_limited_to_three_existing_programs(self):
+        import gr_drafts as d
+
+        batch = "affine-replay"
+        edit = ("100644", "100644", "M")
+        paths = {p: edit for p in d.AFFINE_REPLAYS}
+        self.assertEqual(len(paths), 3)
+        self.assertEqual(d.check_paths(batch, paths), d.GUIDE)
+        for p in paths:
+            rest = {f: mode for f, mode in paths.items() if f != p}
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                d.check_paths(batch, rest)
+            with self.subTest(substitution=p), self.assertRaises(ValueError):
+                d.check_paths(batch, {**rest, p + ".bak": edit})
+            for mode in (("100644", "100755", "M"), ("000000", "100644", "A")):
+                with self.subTest(path=p, mode=mode), self.assertRaises(ValueError):
+                    d.check_paths(batch, {**paths, p: mode})
+        for p in (d.GUIDE, d.guard.RESEARCH + "D0_GR_CLOSURE_CONTRACT_RU.md"):
+            with self.subTest(extra=p), self.assertRaises(ValueError):
+                d.check_paths(batch, {**paths, p: edit})
+
+    def test_link_repairs_cannot_replace_files_or_edit_the_notices(self):
+        import gr_drafts as d
+
+        key = "december-links"
+        edit = ("100644", "100644", "M")
+        paths = {d.PACKAGE + "work/" + name + "_RU.md": edit for name in d.LINK_REPAIRS}
+        self.assertEqual(len(paths), 16)
+        self.assertEqual(d.check_paths(key, paths), d.B_NOTICE)
+        for p in paths:
+            other = {f: mode for f, mode in paths.items() if f != p}
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                d.check_paths(key, other)
+            with self.subTest(substitution=p), self.assertRaises(ValueError):
+                d.check_paths(key, {**other, d.PACKAGE + "work/B42/RESULT_RU.md": edit})
+            for mode in (("000000", "100644", "A"), ("100644", "120000", "T")):
+                with self.subTest(path=p, mode=mode), self.assertRaises(ValueError):
+                    d.check_paths(key, {**paths, p: mode})
+        for p in (d.B_NOTICE, d.PACKAGE + "work/B4-09/lemma3.py"):
+            with self.subTest(extra=p), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, p: edit})
+
+    def test_core_regressions_only_modify_reviewed_files(self):
+        import gr_drafts as d
+
+        batch = "core-regressions"
+        files = [d.CORE_NOTICE, d.CORE_REPORT, d.CORE_DIR + "R5CliffordFockDichotomy.lean",
+                 "04_CERTIFICATES/vp_track10_r5_selection_boundary.py",
+                 "04_CERTIFICATES/vp_track21_typed_bridges_grfinish_wiring.py",
+                 "04_CERTIFICATES/vp_track22_inhomogeneous_gr_spectral_action.py",
+                 "04_CERTIFICATES/vp_track23_einstein_maxwell_spectral_a4.py"]
+        updated = ("100644", "100644", "M")
+        paths = dict.fromkeys(files, updated)
+        self.assertEqual(d.check_paths(batch, paths), d.CORE_NOTICE)
+        for p in files:
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                d.check_paths(batch, {k: v for k, v in paths.items() if k != p})
+            for mode in (("000000", "100644", "A"), ("100644", "120000", "T"),
+                         ("100644", "100755", "M"), ("100644", "000000", "D")):
+                with self.subTest(replaced=p, mode=mode), self.assertRaises(ValueError):
+                    d.check_paths(batch, {**paths, p: mode})
+        for p in (d.TRACK_RUNNER, d.SUPPORT, d.IMPORTS, d.GUIDE, "02_REGISTRY/gr_assembly/GRFinish.lean"):
+            with self.subTest(extra=p), self.assertRaises(ValueError):
+                d.check_paths(batch, {**paths, p: updated})
+
+    def test_b42_margin_delivery_excludes_expected_results_and_operators(self):
+        import gr_drafts as d
+
+        folder = d.PACKAGE + "work/B42/"
+        key = "december-b42"
+        paths = {folder + f: ("100644", "100644", "M")
+                 for f in ("margin_near.py", "RESULT_RU.md")}
+        self.assertEqual(d.check_paths(key, paths), folder + "RESULT_RU.md")
+        for p in paths:
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                d.check_paths(key, {f: mode for f, mode in paths.items() if f != p})
+            with self.subTest(replaced=p), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, p: ("100644", "120000", "T")})
+        for p in ("near_output.txt", "symbol_check.py", "kernel_check.py"):
+            with self.subTest(changed=p), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, folder + p: ("100644", "100644", "M")})
+
     def test_cold_replay_cannot_deliver_other_calculations_or_reports(self):
         import gr_drafts as d
 
@@ -1868,6 +1981,15 @@ class AssemblyTests(unittest.TestCase):
 
     def test_friedmann_draft_preserves_sources_and_existing_checks(self):
         self.check_example_batch("core-friedmann-scaling", 8, 23, "vp_track23_einstein_maxwell_spectral_a4.py")
+
+    def test_kottler_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-kottler-flow", 8, 24, "vp_track24_friedmann_gilkey_ym.py")
+
+    def test_rnds_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-rnds-quartic", 8, 25, "vp_track25_kottler_sm_rg.py")
+
+    def test_charged_rates_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-charge-rates", 8, 26, "vp_track26_rnds_higgs_rg.py")
 
     def check_example_batch(self, batch, count, previous, script_before):
         import gr_drafts as d
