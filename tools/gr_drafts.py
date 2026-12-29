@@ -291,6 +291,12 @@ def check_paths(batch, paths):
         if paths != expected:
             raise ValueError("Only the sixteen reviewed documents may receive link fixes")
         return B_NOTICE
+    if batch == "core-prefix-arithmetic":
+        files = ("04_CERTIFICATES/vp_track28_condensed_liquid_propinquity.py",
+                 "04_CERTIFICATES/vp_track29_condensed_to_gr.py")
+        if paths != {p: ("100644", "100644", "M") for p in files}:
+            raise ValueError("Only the two reviewed Track 28 and 29 programs may change")
+        return CORE_NOTICE
     if batch == "core-regressions":
         files = (CORE_NOTICE, CORE_REPORT, CORE_DIR + "R5CliffordFockDichotomy.lean",
                  "04_CERTIFICATES/vp_track10_r5_selection_boundary.py",
@@ -319,6 +325,15 @@ def check_paths(batch, paths):
         if paths != expected:
             raise ValueError("Only the B42 margin command and its replay instructions may change")
         return folder + "RESULT_RU.md"
+    if batch == "december-checks":
+        scripts = PACKAGE + "scripts/"
+        names = ("README.md", "run.py", "test_replay.py", "lattice_modes.py",
+                 "length_test.py", "order_names.py", "order_question.py", "repaired_star.py",
+                 "repo_crosscheck.py", "retained_letters.py", "skew.py", "staggered.py",
+                 "weak_limit.py")
+        if paths != {scripts + f: ("100644", "100644", "M") for f in names}:
+            raise ValueError("Only the December runner, guide, tests and ten checks may change")
+        return scripts + "README.md"
     if batch == "december-replay":
         scripts = PACKAGE + "scripts/"
         expected = {scripts + f: ("100644", "100644", "M")

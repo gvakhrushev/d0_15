@@ -1,6 +1,8 @@
 """Compare the public Zenodo release to the frozen GWOSC file. Standard library.
 Requires network access to the public repository. Does not extract or write files.
 """
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 from pathlib import Path
 from urllib.request import urlopen, Request
 from urllib.error import HTTPError, URLError

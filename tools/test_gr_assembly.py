@@ -1865,6 +1865,31 @@ class AssemblyTests(unittest.TestCase):
             with self.subTest(extra=p), self.assertRaises(ValueError):
                 d.check_paths(key, {**paths, p: edit})
 
+    def test_prefix_arithmetic_only_updates_the_two_existing_programs(self):
+        import gr_drafts as d
+
+        batch = "core-prefix-arithmetic"
+        edit = ("100644", "100644", "M")
+        paths = {
+            "04_CERTIFICATES/vp_track28_condensed_liquid_propinquity.py": edit,
+            "04_CERTIFICATES/vp_track29_condensed_to_gr.py": edit,
+        }
+        self.assertEqual(d.check_paths(batch, paths), d.CORE_NOTICE)
+        for name in paths:
+            rest = {p: mode for p, mode in paths.items() if p != name}
+            with self.subTest(missing=name), self.assertRaises(ValueError):
+                d.check_paths(batch, rest)
+            with self.subTest(replaced=name), self.assertRaises(ValueError):
+                d.check_paths(batch, {**rest, name + ".bak": edit})
+            for mode in (("000000", "100644", "A"), ("100644", "000000", "D"),
+                         ("100644", "100755", "M"), ("100644", "120000", "T")):
+                with self.subTest(name=name, mode=mode), self.assertRaises(ValueError):
+                    d.check_paths(batch, {**paths, name: mode})
+        for extra in (d.GUIDE, d.CORE_NOTICE, d.TRACK_RUNNER, d.CORE_REPORT,
+                      d.guard.RESEARCH + "D0_GR_CLOSURE_CONTRACT_RU.md"):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                d.check_paths(batch, {**paths, extra: edit})
+
     def test_core_regressions_only_modify_reviewed_files(self):
         import gr_drafts as d
 
@@ -1951,6 +1976,34 @@ class AssemblyTests(unittest.TestCase):
         for p in ("near_output.txt", "symbol_check.py", "kernel_check.py"):
             with self.subTest(changed=p), self.assertRaises(ValueError):
                 d.check_paths(key, {**paths, folder + p: ("100644", "100644", "M")})
+
+    def test_december_checks_exclude_reports_and_require_every_existing_input(self):
+        import gr_drafts as d
+
+        batch = "december-checks"
+        scripts = d.PACKAGE + "scripts/"
+        edit = ("100644", "100644", "M")
+        names = ("README.md", "run.py", "test_replay.py", "lattice_modes.py",
+                 "length_test.py", "order_names.py", "order_question.py", "repaired_star.py",
+                 "repo_crosscheck.py", "retained_letters.py", "skew.py", "staggered.py",
+                 "weak_limit.py")
+        paths = {scripts + f: edit for f in names}
+        self.assertEqual(len(paths), 13)
+        self.assertEqual(d.check_paths(batch, paths), scripts + "README.md")
+        for name in paths:
+            rest = {p: mode for p, mode in paths.items() if p != name}
+            with self.subTest(missing=name), self.assertRaises(ValueError):
+                d.check_paths(batch, rest)
+            with self.subTest(substitute=name), self.assertRaises(ValueError):
+                d.check_paths(batch, {**rest, scripts + "expected/order_question.txt": edit})
+            for mode in (("000000", "100644", "A"), ("100644", "000000", "D"),
+                         ("100644", "100755", "M"), ("100644", "120000", "T")):
+                with self.subTest(name=name, mode=mode), self.assertRaises(ValueError):
+                    d.check_paths(batch, {**paths, name: mode})
+        for extra in (d.GUIDE, scripts + "axis.py", scripts + "frame_rows.py",
+                      scripts + "expected/axis.txt", scripts + "expected/frame_rows.txt"):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                d.check_paths(batch, {**paths, extra: edit})
 
     def test_cold_replay_cannot_deliver_other_calculations_or_reports(self):
         import gr_drafts as d
