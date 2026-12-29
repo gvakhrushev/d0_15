@@ -103,6 +103,10 @@ TRACK_BATCHES = {
         28: ("vp_track28_condensed_liquid_propinquity.py",
              ("D0.Condensed.CondensedLiquidCompleteness", "D0.Condensed.CondensedQuantumPropinquity")),
     }),
+    "core-descent-and-metrics": ((28, "vp_track28_condensed_liquid_propinquity.py"), {
+        29: ("vp_track29_condensed_to_gr.py",
+             ("D0.Condensed.CondensedEinsteinBianchi", "D0.Condensed.CondensedLorentzianDescent")),
+    }),
 }
 
 
@@ -248,6 +252,22 @@ AFFINE_REPLAYS = {
 
 
 def check_paths(batch, paths):
+    if batch == "comparison-clocks":
+        folder = guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/"
+        additions = (
+            "check_archive_clock.py", "check_order_origin.py", "check_order_stream.py",
+            "check_scene_clock.py", "check_service_clock.py", "order_stream.py",
+        )
+        revisions = (
+            "ComparisonStorage.lean", "Preparation.lean", "replay_bridge.py",
+            "LOCAL_BALANCE_RU.md", "ONE_COMPARISON_RU.md", "PRECISION_COST_RU.md",
+            "PREPARATION_RU.md", "PRICE_OF_ORDER_RU.md",
+        )
+        expected = {folder + p: ("000000", "100644", "A") for p in additions}
+        expected.update({folder + p: ("100644", "100644", "M") for p in revisions})
+        if paths != expected:
+            raise ValueError("Expected the six new files and eight clock revisions from PR 535")
+        return GUIDE
     if batch == "december-d18-d19":
         if paths != {p: ("000000", "100644", "A") for p in D18_D19}:
             raise ValueError("Only the reviewed D18 and D19 additions may be delivered")
