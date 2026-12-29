@@ -5,20 +5,20 @@ This machine-generated audit (`04_CERTIFICATES/vp_lean_depth_audit.py`) separate
 ## Honest Reading Rule
 
 - **Do not treat `670 LEAN_PROVED` as a single uniform tier.** It mixes deep constructive core modules (`D0.GRClosure.*`, `D0.Condensed.*`, spectral/probability owners) with tiny inequalities, finite selectors, conditional interface wrappers (`GRFinish.lean`), and frozen empirical-layer wrappers (`D0/Matter/PMNSSeamTopology.lean`).
-- **Defensible mathematical core for external review:** the **48** constructive core modules (`29 D0.GRClosure.*` + `19 D0.Condensed.*` [14 Track 11–25 + 5 pre-Track-11 foundational], 0 `sorry`, 0 custom axioms) plus the finite algebraic/analytic support spine.
+- **Defensible mathematical core for external review:** the **50** constructive core modules (`31 D0.GRClosure.*` + `19 D0.Condensed.*` [14 Track 11–26 + 5 pre-Track-11 foundational], 0 `sorry`, 0 custom axioms) plus the finite algebraic/analytic support spine.
 
 ## Tier Breakdown
 
 | Depth Tier | Lean Files | Theorems/Lemmas | Non-Comment Lines | Interpretation |
 |---|---:|---:|---:|---|
-| `CORE_CONSTRUCTIVE_SPINE` | 56 | 684 | 11023 | Primary constructive core (`D0.GRClosure.*`, `D0.Condensed.*`, key analytic owners) |
+| `CORE_CONSTRUCTIVE_SPINE` | 58 | 703 | 11429 | Primary constructive core (`D0.GRClosure.*`, `D0.Condensed.*`, key analytic owners) |
 | `FINITE_ALGEBRAIC_SUPPORT` | 567 | 8636 | 109324 | Non-trivial finite combinatorics, algebra, geometry, probability (`≥ 45` code lines) |
 | `ELEMENTARY_OR_TINY_CHECK` | 342 | 1311 | 8374 | Short (`< 45` code lines) algebraic identities, sign/inequality checks, or tiny wrappers |
 | `CONDITIONAL_INTERFACE_STUB` | 7 | 21 | 460 | Conditional implication wrappers passing analytic/physical inputs as fields (incl. `GRFinish.lean`) |
 | `FROZEN_EMPIRICAL_WRAPPER` | 118 | 710 | 6979 | Frozen empirical layer (`D0/Matter/*`, `D0/Cosmology/*`; excluded from core claims) |
-| **Total** | **1090** | **11362** | **136160** | `0 sorry`, `0 custom axioms` in core spine |
+| **Total** | **1092** | **11381** | **136566** | `0 sorry`, `0 custom axioms` in core spine |
 
-## Constructive Track 1–25 Core Spine (`29` `D0.GRClosure.*` + `19` `D0.Condensed.*`: `14` Track 11–25 + `5` foundational)
+## Constructive Track 1–26 Core Spine (`31` `D0.GRClosure.*` + `19` `D0.Condensed.*`: `14` Track 11–26 + `5` foundational)
 
 | Module | Code Lines | Theorems/Lemmas | `sorry` | Custom `axiom` |
 |---|---:|---:|---:|---:|
@@ -38,6 +38,7 @@ This machine-generated audit (`04_CERTIFICATES/vp_lean_depth_audit.py`) separate
 | `03_FORMALIZATION/D0/GRClosure/GRFinishWiring.lean` | 167 | 9 | 0 | 0 |
 | `03_FORMALIZATION/D0/GRClosure/GlobalSynthesis.lean` | 27 | 1 | 0 | 0 |
 | `03_FORMALIZATION/D0/GRClosure/HeatTraceWeylAsymptotics.lean` | 156 | 17 | 0 | 0 |
+| `03_FORMALIZATION/D0/GRClosure/HiggsQuarticStabilityRG.lean` | 146 | 7 | 0 | 0 |
 | `03_FORMALIZATION/D0/GRClosure/InhomogeneousLorentzianBianchi.lean` | 321 | 15 | 0 | 0 |
 | `03_FORMALIZATION/D0/GRClosure/M1InvolutiveReturn.lean` | 47 | 4 | 0 | 0 |
 | `03_FORMALIZATION/D0/GRClosure/M1RealizationBoundary.lean` | 87 | 6 | 0 | 0 |
@@ -47,6 +48,7 @@ This machine-generated audit (`04_CERTIFICATES/vp_lean_depth_audit.py`) separate
 | `03_FORMALIZATION/D0/GRClosure/R5CliffordFockDichotomy.lean` | 197 | 14 | 0 | 0 |
 | `03_FORMALIZATION/D0/GRClosure/RAW216StencilThreshold.lean` | 73 | 8 | 0 | 0 |
 | `03_FORMALIZATION/D0/GRClosure/RealizationPrototype.lean` | 120 | 6 | 0 | 0 |
+| `03_FORMALIZATION/D0/GRClosure/ReissnerNordstromDeSitterHorizons.lean` | 260 | 12 | 0 | 0 |
 | `03_FORMALIZATION/D0/GRClosure/SeeleyDeWittCurvature.lean` | 742 | 22 | 0 | 0 |
 | `03_FORMALIZATION/D0/GRClosure/SpectralActionGaugeCurvature.lean` | 120 | 10 | 0 | 0 |
 | `03_FORMALIZATION/D0/GRClosure/SpectralActionRenormFlow.lean` | 108 | 10 | 0 | 0 |

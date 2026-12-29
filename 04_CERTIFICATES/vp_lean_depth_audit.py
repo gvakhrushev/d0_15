@@ -6,7 +6,7 @@ Programmatically classifies every Lean 4 module in `03_FORMALIZATION/D0/` and
 referee is never misled by the raw aggregate count `670 LEAN_PROVED` in `claims.csv`.
 
 Tiers:
-  1. CORE_CONSTRUCTIVE_SPINE   — Non-trivial constructive Track 1–25 core modules
+  1. CORE_CONSTRUCTIVE_SPINE   — Non-trivial constructive Track 1–26 core modules
                                  (`D0/GRClosure/*`, `D0/Condensed/*`, plus key analytic
                                  core owners like `ArchiveProductSpectrumConvergence`,
                                  `EntropyCouplingKernel`, `Phi`, `MultipartiteLorentzian`).
@@ -146,7 +146,7 @@ def render_report(rows: list[dict]) -> str:
         "## Honest Reading Rule",
         "",
         "- **Do not treat `670 LEAN_PROVED` as a single uniform tier.** It mixes deep constructive core modules (`D0.GRClosure.*`, `D0.Condensed.*`, spectral/probability owners) with tiny inequalities, finite selectors, conditional interface wrappers (`GRFinish.lean`), and frozen empirical-layer wrappers (`D0/Matter/PMNSSeamTopology.lean`).",
-        f"- **Defensible mathematical core for external review:** the **{len(gr_closure) + len(condensed)}** constructive core modules (`{len(gr_closure)} D0.GRClosure.*` + `{len(condensed)} D0.Condensed.*` [{len(condensed_track)} Track 11–25 + {len(condensed_found)} pre-Track-11 foundational], 0 `sorry`, 0 custom axioms) plus the finite algebraic/analytic support spine.",
+        f"- **Defensible mathematical core for external review:** the **{len(gr_closure) + len(condensed)}** constructive core modules (`{len(gr_closure)} D0.GRClosure.*` + `{len(condensed)} D0.Condensed.*` [{len(condensed_track)} Track 11–26 + {len(condensed_found)} pre-Track-11 foundational], 0 `sorry`, 0 custom axioms) plus the finite algebraic/analytic support spine.",
         "",
         "## Tier Breakdown",
         "",
@@ -166,7 +166,7 @@ def render_report(rows: list[dict]) -> str:
 
     out.append(f"| **Total** | **{len(rows)}** | **{sum(thm_counts.values())}** | **{sum(line_counts.values())}** | `0 sorry`, `0 custom axioms` in core spine |")
     out.append("")
-    out.append(f"## Constructive Track 1–25 Core Spine (`{len(gr_closure)}` `D0.GRClosure.*` + `{len(condensed)}` `D0.Condensed.*`: `{len(condensed_track)}` Track 11–25 + `{len(condensed_found)}` foundational)")
+    out.append(f"## Constructive Track 1–26 Core Spine (`{len(gr_closure)}` `D0.GRClosure.*` + `{len(condensed)}` `D0.Condensed.*`: `{len(condensed_track)}` Track 11–26 + `{len(condensed_found)}` foundational)")
     out.append("")
     out.append("| Module | Code Lines | Theorems/Lemmas | `sorry` | Custom `axiom` |")
     out.append("|---|---:|---:|---:|---:|")
