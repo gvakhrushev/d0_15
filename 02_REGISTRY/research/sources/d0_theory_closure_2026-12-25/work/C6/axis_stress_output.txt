@@ -1,0 +1,2 @@
+Hessian in units v^T g v: KK = -1/4, 2Ky = 1, lifted dilation = -3/2
+spatial sample: v^T g v = -5
