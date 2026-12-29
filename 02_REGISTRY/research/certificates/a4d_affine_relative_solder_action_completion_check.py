@@ -380,7 +380,9 @@ delta_selector = sp.factor(S_after - S_before)
 
 check(
     "LAMBDA_SELECTOR_POLYNOMIAL",
-    delta_selector == sp.Rational(2, 3) * (lam - 1),
+    # Compare all rational coefficients, independently of factorization.
+    sp.Poly(delta_selector - sp.Rational(2, 3) * (lam - 1),
+            lam, domain=sp.QQ).is_zero,
 )
 check(
     "LAMBDA_ONE_UNIQUE_SELECTOR",
