@@ -353,7 +353,7 @@ In additive notation a subgroup containing $(x,y)\in C_2^2\times C_5$ contains $
 \sin^2\theta_{23}=\tfrac12+\tfrac12\delta_0.
 ```
 
-[Lean](../03_FORMALIZATION/D0/Matter/PMNSSeamTopology.lean#L25-L54) proves the three directions relative to $1/3,0,1/2$ from these definitions (`D0-PMNS-SEAM-TOPOLOGY-001`). The [comparison](../05_EXPERIMENTS/passport_pmns.md#comparisons-at-fixed-normal-ordering) gives $0.30547,0.02254,0.55902$ (`D0-PMNS-DELTA0-NUFIT-001`). In each of the four normal-ordering selections from NuFIT 6.0 and 6.1 all three values lie inside the individual $3\sigma$ intervals. At $1\sigma$ the reactor value misses for 6.0 IC19 without SK and the atmospheric value misses for the other three. The earlier agreement used project tolerances. These marginal tests give no joint likelihood.
+[Lean](../03_FORMALIZATION/D0/Matter/PMNSSeamTopology.lean#L25-L54) proves the three directions relative to $1/3,0,1/2$ from these definitions (`D0-PMNS-SEAM-TOPOLOGY-001`). The [comparison](../05_EXPERIMENTS/passport_pmns.md#comparisons-at-fixed-normal-ordering) gives $0.30547,0.02254,0.55902$ (`D0-PMNS-DELTA0-NUFIT-001`). In each of the [four normal-ordering selections](../05_EXPERIMENTS/calibration_references/README.md#нейтринные-углы) from NuFIT 6.0 and 6.1 all three values lie inside the individual $3\sigma$ intervals. At $1\sigma$ the reactor value misses for 6.0 IC19 without SK and the atmospheric value misses for the other three. The earlier agreement used project tolerances. These marginal tests give no joint likelihood.
 
 For the solar angle, $1/3-\delta_0/4=0.30382\ldots$ also lies within both quoted JUNO intervals. The exponent and coefficient remain choices. None of the three angles fixes the phase. To test $\delta_{\rm CP}\simeq\pi_0$ (`D0-PMNS-DELTACP-PI0-001`), specify normal ordering, the mixing convention, [the proposed angle in radians](#046π-the-structural-angle-and-its-normalization) and a tolerance on the distance modulo $2\pi$ before comparing. The prediction remains open.
 
@@ -554,7 +554,7 @@ For $R_g=m_g/m_e$ and positive $R_g,r_g,A_{EW},B_g$ consider the additional real
 =\sum_{g\in\mathcal G_\ell}\left(\log R_g-\log r_g-p_g\log A_{EW}-\log B_g\right)^2.
 ```
 
-In the coordinates $\log R_g$ the Hessian is $2I$. Each square vanishes at the unique minimizer $R_g^{D0}=r_gA_{EW}^{p_g}B_g$. For [the depth in §04.7](#047-electroweak-radial-depth-as-a-concrete-finite-variational-selector) set $A_{EW}=\lambda_Z^{D0}$ and compare the two inputs below.
+In the coordinates $\log R_g$ the Hessian is $2I$. Each square vanishes at the unique minimizer $R_g^{D0}=r_gA_{EW}^{p_g}B_g$. With the unit factors in the first row below, [a common depth](../02_REGISTRY/research/sources/d0_lepton_scale/Application.lean#L87-L108) must equal both $(R_\mu/r_\mu)^4$ and $(R_\tau/r_\tau)^3$. The first is at most $60^4$ for $R_\mu\le230$, while the second is at least $300^3>60^4$ for $R_\tau\ge3100$. Thus [the two measured ranges](../02_REGISTRY/research/sources/d0_lepton_scale/Application.lean#L32-L55) already exclude this row at every positive depth. This argument leaves the second row open. For [the depth in §04.7](#047-electroweak-radial-depth-as-a-concrete-finite-variational-selector) set $A_{EW}=\lambda_Z^{D0}$ and compare the two inputs below.
 
 | Source of the factors | $B_\mu$ | $B_\tau$ | $R_\mu$ | $R_\tau$ |
 |---|---:|---:|---:|---:|

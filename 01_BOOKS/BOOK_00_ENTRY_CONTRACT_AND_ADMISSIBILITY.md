@@ -128,7 +128,7 @@ On a finite graph the real symmetric adjacency matrix has an orthonormal eigenba
 
 Localized packets are one way to control resolution in scale and diffusion time. Their uniqueness does not follow from finite observation. The proposed UV/IR bound still requires a proof.
 
-A constrained Hamiltonian embedding is one possible comparison for active dynamics after auxiliary variables are eliminated. See `D0-CONSTRAINED-HAMILTONIAN-EMBEDDING-PASSPORT-001` for its scope.
+A constrained Hamiltonian embedding is one possible comparison for active dynamics after auxiliary variables are eliminated. For [`D0-CONSTRAINED-HAMILTONIAN-EMBEDDING-PASSPORT-001`](../03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean#L55-L107), the mirror swap squares to the identity. To infer preservation of a constraint one also needs the flow and its action on the constraint surface.
 
 For the specified [finite operators](../03_FORMALIZATION/D0/Evolution/StaticToDynamicsOwner.lean#L39-L51) the three conclusions are $JY\ne YJ$, $k$ archive circulations in term $k$ and a factor $\varphi^{-1}$ per step. A common physical clock and a continuous evolution require further argument (`D0-STATIC-TO-DYNAMICS-OWNER-001`, [Book 06 §06.8.S](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#068s-static-to-dynamics-closure)). See [the status check](../04_CERTIFICATES/vp_continuation_no_status_only_diff.py) and the [frontier](../02_REGISTRY/frontier/continuation_frontier.csv).
 

@@ -815,7 +815,7 @@ e_0\le\sum_{j=0}^{m-1} b_j\prod_{i=0}^{j-1}L_i.
 
 Substitute backwards from $e_m=0$, using one for the empty product. Carry $C_0e_0$ into the final observable comparison. For instance, two errors bounded by $b$ give $e_0\le(1+L_0)b$ even with perfect initial agreement.
 
-The actual projection, the law for these remainders and the link to a specified beta function are substantive inputs. M1 alone supplies no numerical recurrence for $g$.
+The actual projection, the law for these remainders and the link to a specified beta function are substantive inputs. M1 alone supplies no numerical recurrence for $g$. For a [specified affine law](../03_FORMALIZATION/D0/GRClosure/SpectralActionRenormFlow.lean#L98-L156), put $a_i(t)=a_i(0)+b_i t/(2\pi)$ with $b=(41/10,-19/6,-7)$. The combination $(b_2-b_3)a_1+(b_3-b_1)a_2+(b_1-b_2)a_3$ is constant for arbitrary initial values. For a common initial value and $t\ne0$, $(a_1-a_2)/(a_2-a_3)=218/115$. The [test with initial values](../04_CERTIFICATES/vp_track25_kottler_sm_rg.py#L137-L173) $(59,29,9)$ keeps the combination constant and gives a different ratio at the tested steps.
 
 ## 06.21 Claim-level RG bridge guardrail
 

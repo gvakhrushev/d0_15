@@ -1037,7 +1037,7 @@ and the carrier weak angle is
 ={{3/5}\over 1+3/5}={3\over8}.
 ```
 
-This is $1/(1+k_Y)$. The charge equations alone do not supply the common coupling. The [bare mass-ratio convention](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#047-electroweak-radial-depth-as-a-concrete-finite-variational-selector) uses $1-T_W/T_Z$. Comparison across scales needs explicit evolution and radiative corrections.
+This is $1/(1+k_Y)$. For $g_Y^2,g_2^2>0$, the value $3/8$ [forces](../03_FORMALIZATION/D0/GRClosure/SpectralActionRenormFlow.lean#L62-L96) $g_2^2=(5/3)g_Y^2$. The argument `g1sq` of `sin2ThetaW` is $g_Y^2$. In the [running law](../03_FORMALIZATION/D0/GRClosure/SpectralActionRenormFlow.lean#L98-L111), $\alpha_1=g_1^2/(4\pi)$ uses the rescaled coupling. The charge equations alone do not supply the common coupling. The [bare mass-ratio convention](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#047-electroweak-radial-depth-as-a-concrete-finite-variational-selector) uses $1-T_W/T_Z$. Comparison across scales needs explicit evolution and radiative corrections.
 
 ### 02.13.4 Electromagnetic runtime normalization
 
@@ -1072,7 +1072,7 @@ Here $\alpha_{D0}$ denotes a proposed coupling. [Book 01 §01.4a](BOOK_01_CONDEN
 | [CODATA 2018](https://physics.nist.gov/cuu/Constants/ArchiveASCII/allascii_2018.txt) | 137.035999084(21) | +6.698 × 10⁻⁸ | +3.19 |
 | [CODATA 2022](https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf#page=44) | 137.035999177(21) | −2.602 × 10⁻⁸ | −1.24 |
 
-Both editions give a standard uncertainty of $2.1\times10^{-8}$. The last column uses that uncertainty alone. Any number between the two recommended values differs from each by at most $9.3\times10^{-8}$. The [proposed future test](../04_CERTIFICATES/vp_alpha_measurement_limit.py#L6-L32) (`D0-ALPHA-MEASUREMENT-LIMIT-001`) fixes $|x-137.035999151|<9.3\times10^{-8}$. It uses the rounded centre and rejects either endpoint. The inter-edition shift supplies no uncertainty model for D0.
+Both editions give a standard uncertainty of $2.1\times10^{-8}$. The last column uses that uncertainty alone. Any value strictly between the two recommendations differs from each by less than $9.3\times10^{-8}$. The [proposed future test](../04_CERTIFICATES/vp_alpha_measurement_limit.py#L6-L32) (`D0-ALPHA-MEASUREMENT-LIMIT-001`) fixes $|x-137.035999151|<9.3\times10^{-8}$. With this rounded centre, the [open interval](../05_EXPERIMENTS/calibration_references/README.md#различающий-тест-для-следующей-редакции) runs from 137.035999058 to 137.035999244. Both historical values lie inside. The two interval endpoints fail. The inter-edition shift supplies no uncertainty model for D0.
 
 #### Consistency seam: the gluing anomaly `Δα`
 
@@ -1103,7 +1103,7 @@ In the basis $(1,\varphi)$ one has
 \Delta_\alpha=-\tfrac{156109}{5}+\tfrac{289442}{15}\varphi.
 ```
 
-Irrationality of $\varphi$ and its nonzero coefficient exclude equality. [`vp_delta_alpha_exact.py`](../04_CERTIFICATES/vp_delta_alpha_exact.py#L9-L21) checks sign and bound with $\varphi^{-16}=1597-987\varphi$. For $u=\varphi^{-3}=2\delta_0$ the [polynomial](../03_FORMALIZATION/D0/Spectral/DeltaAlphaMoment.lean#L34-L72) is
+Irrationality of $\varphi$ and its nonzero coefficient exclude equality. With $\varphi=(1+\sqrt5)/2$, the [strict bounds](../03_FORMALIZATION/D0/GRClosure/R5CliffordFockDichotomy.lean#L68-L90) follow by squaring the positive sides of $614107<274637\sqrt5$ and $144721\sqrt5<323606$. [`vp_delta_alpha_exact.py`](../04_CERTIFICATES/vp_delta_alpha_exact.py#L9-L21) checks sign and bound with $\varphi^{-16}=1597-987\varphi$. For $u=\varphi^{-3}=2\delta_0$ the [polynomial](../03_FORMALIZATION/D0/Spectral/DeltaAlphaMoment.lean#L34-L72) is
 ```math
 \alpha_{alg}^{-1}=\mu_2u^2+\mu_1u,\qquad \mu_2=2^{11}\pi_0/\varphi^2=12288/5,\qquad \mu_1=1/3,\qquad \mu_0=0.
 ```
