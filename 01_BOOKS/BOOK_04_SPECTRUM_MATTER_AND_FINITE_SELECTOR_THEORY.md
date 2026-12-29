@@ -62,11 +62,11 @@ P_{\rm sterile}:=\Delta_\alpha^2
 \approx 1.724050427851\times10^{-7}.
 ```
 
-Use $(a+b\varphi)^2=(a^2+b^2)+(2ab+b^2)\varphi$ before evaluating decimals. The [certificate](../04_CERTIFICATES/vp_neutrino_delta_alpha_norm_square.py) checks the rational coordinates. [`p_sterile_in_qphi`](../03_FORMALIZATION/D0/Spectral/AlphaFeshbachDixmierOwner.lean#L60-L75) quantifies over real coefficients and supplies these specific witnesses. Direct floating-point subtraction of the large terms loses precision. Sign blindness alone would allow a fourth power. With a reference amplitude a linear interference term is possible.
+Use $(a+b\varphi)^2=(a^2+b^2)+(2ab+b^2)\varphi$ before evaluating decimals. The [certificate](../04_CERTIFICATES/vp_neutrino_delta_alpha_norm_square.py) checks the rational coordinates of the [square in §02.13.7](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02137-laboratory-isolation-operator-lemma). [`p_sterile_in_qphi`](../03_FORMALIZATION/D0/Spectral/AlphaFeshbachDixmierOwner.lean#L60-L75) quantifies over real coefficients and supplies these specific witnesses. Direct floating-point subtraction of the large terms loses precision. Sign blindness alone would allow a fourth power. With a reference amplitude a linear interference term is possible.
 
 Multiplying by the electron rest energy of Book 03 gives a [one-mode comparison](../04_CERTIFICATES/vp_neutrino_mass_passport.py) of about $0.0881$ eV [^b04-5] [^b04-6]. This assignment (`D0-NEUTRINO-MASS-PASSPORT-001`) needs further maps to a beta-decay mass or a sum over eigenstates.
 
-The [reference energy](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units) for that comparison is $510998.9506917533$ eV. The [moment calculation](../03_FORMALIZATION/D0/Spectral/DeltaAlphaMoment.lean#L34-L72) uses given coefficients (`D0-DELTA-ALPHA-MOMENT-001`, `D0-ALPHA-MU2-FULL-LEDGER-001`). Under `ASSUMP-LINDEMANN-LNPHI` the [inverse-log obstruction](../03_FORMALIZATION/D0/Spectral/DeltaAlphaResidueBlocked.lean#L55-L69) excludes $1/\log\varphi$ from $\mathbb Q(\varphi)$ (`D0-CVFT-F1`). The [conditional residue statement](../03_FORMALIZATION/D0/Bridge/DixmierTraceBridge.lean#L14-L26) requires the operator and multiplicity identification (`D0-DIXMIER-RESIDUE-OWNER-001`). None selects a neutrino detector.
+The [reference energy](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units) for that comparison is $510998.9506917533$ eV. The [moment calculation](../03_FORMALIZATION/D0/Spectral/DeltaAlphaMoment.lean#L34-L72) uses given coefficients (`D0-DELTA-ALPHA-MOMENT-001`, `D0-ALPHA-MU2-FULL-LEDGER-001`). Under `ASSUMP-LINDEMANN-LNPHI` the [inverse-log obstruction](../03_FORMALIZATION/D0/Spectral/DeltaAlphaResidueBlocked.lean#L55-L69) excludes $1/\log\varphi$ from $\mathbb Q(\varphi)$ (`D0-CVFT-F1`). The [conditional residue statement](../03_FORMALIZATION/D0/Bridge/DixmierTraceBridge.lean#L14-L26) requires the operator and multiplicity identification (`D0-DIXMIER-RESIDUE-OWNER-001`). On [the geometric tower](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02151-finite-feshbach-and-the-profinite-tower) the partial sums are bounded while the logarithm diverges, giving zero. None of these steps selects a neutrino detector.
 
 ### Winding and charge
 
@@ -575,13 +575,13 @@ Use unrounded inputs. The second calculation sets $B_\mu=(T_W/T_Z)(1+\delta_0^3/
 
 ## 04.9 Neutrino leakage sector
 
-Assume normal ordering, a zero lightest mass and the proposed support
+Work in the mass basis with normal ordering $0=m_1<m_2<m_3$. Use $\Delta m_{ij}^2=m_i^2-m_j^2$ and the [half-gap](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0252-centered-half-gap-and-dimension-ladder) $\delta_0=(\sqrt5-2)/2$. The [leakage proposal](#0449-neutrino-as-neutral-bulk-phason-wave) assigns
 
 ```math
 {M_\nu^2\over m_3^2}=\operatorname{diag}(0,\delta_0/4,1).
 ```
 
-Hence
+Subtract the first entry from each of the other two. The ratio of the resulting splittings and the mass ratio are
 
 ```math
 {\Delta m_{21}^2\over \Delta m_{31}^2}=\delta_0/4,
@@ -589,13 +589,13 @@ Hence
 {m_2\over m_3}=\sqrt{\delta_0/4}.
 ```
 
-Thus one measured splitting sets the scale. For example, a supplied $\Delta m_{31}^2>0$ gives $m_1=0$, $m_3=\sqrt{\Delta m_{31}^2}$ and $\sum m_i=m_3(1+\sqrt{\delta_0/4})$. These are consequences of the diagonal ansatz.
+A supplied $\Delta m_{31}^2>0$ now gives $m_3=\sqrt{\Delta m_{31}^2}$ and $\sum_i m_i=m_3(1+\sqrt{\delta_0/4})$. This uses $m_1=0$. Adding the same positive constant to all three squared masses would preserve both splittings and change the sum. The diagonal ansatz also leaves the flavour basis free.
 
 ### 04.9.1 Conditional beat law
 
 In the beat proposal [^b04-94] [^b04-95], suppose two coherent amplitudes reach the same detector with frequencies $f_1=f_c$ and $f_2=f_c(1+\Delta)$. Squaring their sum gives [^b04-98]
 
-$$I(t)=|A_1|^2+|A_2|^2+2\operatorname{Re}(\overline{A_1}A_2 e^{2\pi i\Delta f_ct}).$$
+$$I(t)=\left|A_1 e^{2\pi i f_1t}+A_2 e^{2\pi i f_2t}\right|^2=|A_1|^2+|A_2|^2+2\operatorname{Re}\!\left(\overline{A_1}A_2 e^{2\pi i\Delta f_ct}\right).$$
 
 For nonzero amplitudes and $f_c>0$, the modulation frequency is $|\Delta|f_c$. Taking $\Delta=\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$ uses the **signed** Book 02 residual [^b04-96] [^b04-97]. Two expressions for a constant supply no evolution law. To establish a physical oscillation one must derive the two propagating modes, their detuning, phases as a function of energy and distance, and the flavour projections at source and detector.
 
@@ -617,7 +617,7 @@ Rank and nullity leave the relative bases free [^b04-102]. The finite Davis–Ka
 
 ### The two-step finite object
 
-Select up and down bases separately by their scores, then read one in the coordinates of the other. The proposed orientation seed is
+Select up and down bases separately by their scores, then read one in the coordinates of the other. For the proposed orientation seed use the matrix units $E_{ij}$. Take $O_I=E_{12}-E_{21}$ and cycle the indices to obtain $O_J$ and $O_K$.
 
 ```math
 O_{cyc}=O_I+O_J+O_K
@@ -629,55 +629,55 @@ O_{cyc}=O_I+O_J+O_K
 \end{pmatrix}.
 ```
 
-Use
+To test one choice, use the [zone order and inverse of §04.8](#the-operator-origin-coefficient-row), with $D_{\rm PNO}=D_\ell=\operatorname{diag}(4,3,1)$. This additional assignment gives
 
 ```math
 T_{CKM}^{D0}=O_{cyc}G_R^+D_{PNO},
 ```
 
-with polar factor
+with polar factor on the support of $(T_{CKM}^{D0})^\dagger T_{CKM}^{D0}$
 
 ```math
 U_{addr}=\operatorname{polar}(O_{cyc}G_R^+D_{PNO}).
 ```
 
-The rows of $O_{\rm cyc}$ sum to zero and a $2\times2$ minor is nonzero, so its rank is two. The product has rank at most two. A polar partial isometry is defined on the support, but an extension to a full unitary must specify its action on the kernel.
+The rows of $O_{\rm cyc}$ sum to zero and its leading $2\times2$ minor is one. Its kernel is the constant line. With $v_i=\sqrt{n_i(33-n_i)}$ and $n=(9,11,13)$, the image of $G_R^+$ is $v^\perp$, which misses that line except at zero. Thus $T=T_{CKM}^{D0}$ has rank two. The polar factor maps $(\ker T)^\perp$ onto $\operatorname{im} T$. A unitary extension must map the line through $D_{\rm PNO}^{-1}v$ onto the constant line $\ker T^\dagger$. Its phase is free.
 
 [`CKMBasisOrigin.lean`](../03_FORMALIZATION/D0/Matter/CKMBasisOrigin.lean) proves `ckm_origin_candidate_matrix_unique` and `ckm_no_free_matrix_at_fixed_basis_origin` given strict basis selections. Its concrete carrier has canonical, cyclic and reversed orderings. Scores $(0,1,2)$ and $(1,0,2)$ pick the first two. Their coordinate mismatch is a permutation.
 
-The shell example uses a different pair of frames. `D0.Geometry.TorusCore13GeometryOrigin` gives $[A_{\rm radial},D_{\rm phase}]_{01}$ equal to the nonzero minor radius. `D0.Matter.GenerationOverlapResponseOrigin` tests $O_{ij}=|(U_{\rm up}^\dagger U_{\rm down})_{ij}|^2$ against full permutation witnesses. The rotation of §04.4.4 has a multi-support row. Positivity of $F_{\rm fl}^T F_{\rm fl}$ follows for any real $F_{\rm fl}$.
+With the [cyclic choice](../03_FORMALIZATION/D0/Claims/CkmExactMatrix.lean#L20-L44), column $j$ has its one in row $j+1$ modulo three (`D0-CKM-EXACT-001`). For general unitary frames set $O_{ij}=\lvert(U_{\rm up}^\dagger U_{\rm down})_{ij}\rvert^2$. The [shell result](../03_FORMALIZATION/D0/Matter/GenerationOverlapResponseOrigin.lean#L78-L94) gives noncommuting selectors. If the frames diagonalize those selectors, a permutation response would make them the same frame up to phases and order, contradicting noncommutation. This argument requires the link to the frames. [§04.4.4](#0444-ckm-as-noncommutative-phason-holonomy) supplies a separate rotation.
 
-The $3$–$4$–$5$ and $5$–$12$–$13$ rotations give squared off-diagonal overlaps $16/25$ and $144/169$ (`D0-CKM-OVERLAP-UNDERDETERMINATION-NOGO-001`, `D0.Matter.CKMOverlapUnderdeterminationNoGo`). Orthogonality alone cannot pick between them. A comparison needs physical basis scores, a phase and permutation convention, and the renormalization map fixed before reading the data.
+For $F_{\rm fl}=I-O$, the [column tests](../03_FORMALIZATION/D0/Matter/CKMNontrivialFlavourAlgebra.lean#L61-L82) sum squares even for permutations. `D0-CKM-NONTRIVIAL-FLAVOUR-ALGEBRA-001` requires the nonpermutation test separately. The [two rotations](../03_FORMALIZATION/D0/Matter/CKMOverlapUnderdeterminationNoGo.lean) $3$–$4$–$5$ and $5$–$12$–$13$ give $O_{12}=16/25$ and $144/169$ in one-based indices (`D0-CKM-OVERLAP-UNDERDETERMINATION-NOGO-001`). A comparison needs physical basis scores, phase and permutation conventions and a renormalization map fixed before reading the data.
 
 ### Class 5 and the cost of remembering a label
 
-The unit group modulo 44 has order 20. Its subgroups have orders $1,2,4,5,10,20$. Both 1 and 5 are odd. A parity rule that keeps 1 cannot exclude 5 (`D0-CKM-CLASS5-PARITY-EXCLUSION-001`, `parity_only_does_not_witness_obligation` in `D0.Matter.CKMClass5ParityExclusion`, `vp_ckm_class5_parity_exclusion.py`).
+The unit group modulo 44 has order 20 and is isomorphic to $C_2\times C_{10}$ by reduction modulo 4 and 11. Its subgroups have orders $1,2,4,5,10,20$. Both 1 and 5 are odd. A parity rule that keeps 1 cannot exclude 5 (`D0-CKM-CLASS5-PARITY-EXCLUSION-001`, [parity test](../03_FORMALIZATION/D0/Matter/CKMClass5ParityExclusion.lean#L151), [certificate](../04_CERTIFICATES/vp_ckm_class5_parity_exclusion.py)).
 
-Among the restricted choices $\{1,5,20\}$ only the orbit of length five matches the address count. Diagonal reading accesses five of the 25 possible label pairs (`D0-CLASS5-ALIASING-001`). `D0-CKM-CLASS5-SELECTOR-OWNER-001` assigns costs $(0,1,20)$ to diagonal, partial and full-register options. `D0.Matter.class5_selector_owner` applies `selector_M1Forced` and `m1_alternative_needs_catalogue` at that score. One must still show that the diagonal rule preserves every required comparison and that these costs price all allowed realizations.
+Among the restricted choices $\{1,5,20\}$ only length five matches the address count. Diagonal reading accesses five of 25 pairs (`D0-CLASS5-ALIASING-001`). The [selector](../03_FORMALIZATION/D0/Matter/CKMClass5SelectorOwner.lean#L69-L144) prices diagonal, partial and full-register options at $(0,1,20)$ (`D0-CKM-CLASS5-SELECTOR-OWNER-001`). `selector_M1Forced` and `m1_alternative_needs_catalogue` apply at this score. The count 20 measures omitted pairs. It gives neither a storage cost in bits nor a proof that the diagonal preserves every required comparison. The physical costs and coverage of alternatives remain open.
 
 ### Three zone lines and two orbits
 
-Let $n=(9,11,13)$, $v_i=\sqrt{n_i}$, $D=\operatorname{diag}(24,22,20)$, $S_{ii}=0$, $S_{ij}=v_i v_j$ for $i\ne j$. Then $D-S=33I-vv^T$ annihilates $v$. Neither $D$ nor $S$ separately preserves its line. The spectral projectors of $D$ isolate each coordinate and $E_{ii} S E_{jj}=v_iv_j E_{ij}$ gives every off-diagonal matrix unit. Thus the generated algebra is $M_3(\mathbb C)$. Choosing Yukawa frames within it still determines the mixing.
+Let $n=(9,11,13)$, $v_i=\sqrt{n_i}$, $D=\operatorname{diag}(24,22,20)$, $S_{ii}=0$, $S_{ij}=v_i v_j$ for $i\ne j$. Here $v$ uses the zone sizes alone. Then $D-S=33I-vv^T$ annihilates $v$. Neither $D$ nor $S$ separately preserves its line. The [projectors below](#the-intrinsic-degree-frame-and-the-remaining-map) isolate each coordinate and $E_{ii} S E_{jj}=v_iv_j E_{ij}$ gives every off-diagonal matrix unit. The generated algebra is $M_3(\mathbb C)$. Choosing Yukawa frames within it still determines the mixing.
 
-The three zone lines do not come with an assignment to the two window classes or the two cycles of $P_4\oplus P_3$. A function to a two-element set has fibres. A one-dimensional kernel would require a specified rank-two linear map. The branch and window problems need an explicit common map before they can be treated as the same obligation.
+Mapping three zone lines to two window classes or to the two cycles of $P_4\oplus P_3$ requires an assignment. A set map has fibres. A one-dimensional kernel requires a rank-two linear map. Even fixed diagonal weights leave coherences free (`D0-BRANCH-CP-READOUT-NOGO-V15`). In the [two readouts](../03_FORMALIZATION/D0/Integration/V15/BranchAudit.lean#L45-L63), start at $\operatorname{diag}(1/2,1/3,1/6)$ and set the first off-diagonal pair to $1/10$. The leading two-by-two determinant remains positive at $47/300$. Both matrices are positive with trace one and the same diagonal.
 
 ## 04.11 SM-facing finite gauge decomposition
 
 ### The fixed representation and the charge equations
 
-`D0.Gauge.FrozenSMGaugeDecomposition` fixes $SU(3), SU(2), U(1)$ and one left-handed Weyl generation. In the order $(q_L,u^c,d^c,\ell_L,e^c,\nu^c)$ take
+[`D0.Gauge.FrozenSMGaugeDecomposition`](../03_FORMALIZATION/D0/Gauge/SMGaugeDecomposition.lean#L24-L43) fixes the labels $SU(3),SU(2),U(1)$ and [one generation](../03_FORMALIZATION/D0/Gauge/SMCharges.lean) of left-handed Weyl fields. In the order $(q_L,u^c,d^c,\ell_L,e^c,\nu^c)$ the charges and multiplicities are
 
 $$Y=(1/6,-2/3,1/3,-1/2,1,0),\qquad m=(6,3,3,2,1,1).$$
 
-**Global group.** For the fixed triplet, antitriplet and doublet assignments take central phases $(c,w,z)$ with $c^3=w^2=1$ and abelian weights $6Y$. The phases on the six fields are $(cwz,c^{-1}z^{-4},c^{-1}z^2,wz^{-3},z^6,1)$. They are all trivial exactly when $(c,w)=(z^2,z^3)$ and $z^6=1$ (`D0.Gauge.AlbertSMProjection.central_kernel_iff`). Even $(1,-1,-1)$ acts trivially. The comparison $12<52$ supplies no embedding into $F_4$. A proposed action on the 27 Albert coordinates must specify its own kernel.
+**Global group.** For the assumed triplet, antitriplet and doublet actions take central phases $(c,w,z)$ with $c^3=w^2=1$ and abelian weights $6Y$. The six phases are $(cwz,c^{-1}z^{-4},c^{-1}z^2,wz^{-3},z^6,1)$. All are trivial exactly when $(c,w)=(z^2,z^3)$ and $z^6=1$ ([central kernel](../03_FORMALIZATION/D0/Gauge/AlbertSMProjection.lean#L95-L134), `D0-ALBERT-SM-GAUGE-PROJECTION-001`). In particular $(1,-1,-1)$ acts trivially. The comparison $12<52$ supplies no embedding into $F_4$. An action on the 27 Albert coordinates must specify its own kernel and preserve the product (`D0-ALBERT-SM-SUBGROUP-REPRESENTATION-OWNER-001`, open).
 
-For a proposed row $X$, the three linear tests and the cubic test are
+For a proposed row of rational charges write $X$ as a column. Test the mixed gravitational, $SU(2)^2$, $SU(3)^2$ anomalies in that order, then the abelian cubic
 
-$$
-AX=0,\qquad A=\begin{pmatrix}6&3&3&2&1&1\\3&0&0&1&0&0\\2&1&1&0&0&0\end{pmatrix},\qquad C(X)=\sum_i m_i X_i^3=0.
-$$
+$$AX=0,\qquad A=\begin{pmatrix}6&3&3&2&1&1\\3&0&0&1&0&0\\2&1&1&0&0&0\end{pmatrix},\qquad C(X)=\sum_i m_i X_i^3=0.$$
 
-Direct substitution verifies $Y$ (`D0-GAUGE-MATTER-002`, `D0.Gauge.AnomalySums`, `D0-SM-ANOMALY-CANCELLATION-OWNER-001`, `D0.Matter.sm_anomaly_cancellation_owner`, `vp_sm_anomaly_cancellation_owner.py`). The frozen-ledger theorems require this assignment to remain fixed through an EFT comparison. They leave its origin from lower-level matter operators and the physical running of couplings open.
+[Direct substitution](../03_FORMALIZATION/D0/Gauge/AnomalySums.lean) verifies $Y$ (`D0-GAUGE-MATTER-002`, `D0-SM-ANOMALY-CANCELLATION-OWNER-001`, [certificate](../04_CERTIFICATES/vp_sm_anomaly_cancellation_owner.py)). [Three identical copies](../03_FORMALIZATION/D0/Matter/GenerationAnomalyPreservation.lean#L9-L32) triple the sum of any fixed function of charge (`D0-MATTER-ANOMALY-001`). The number of copies is an input. The [EFT comparison](../03_FORMALIZATION/D0/Gauge/SMGaugeDecomposition.lean#L91-L106) holds the assignment fixed. Its origin and the running of couplings remain open.
+
+**What does neutrality fix?** [`MatterRep.anomalySum`](../03_FORMALIZATION/D0/Matter/RepresentationCarrier.lean#L8-L14) is an input. The [first source](../03_FORMALIZATION/D0/Matter/GeneratedMatterSource.lean#L8-L24) is zero by definition (`D0-MATTER-SOURCE-NEUTRALITY-001`). The [localization interface](../03_FORMALIZATION/D0/Interface/MatterLocalization.lean#L6-L18) requires the source sum to equal this input (`D0-MATTER-LOCALIZATION-001`). A zero total still permits [different local sources](../03_FORMALIZATION/D0/Matter/MatterLocalizationNonuniquenessNoGo.lean#L36-L77) such as $(1,-1)$ and $(2,-2)$. Thus `D0-MATTER-LOCALIZATION-OBSERVABLE-CANONICITY-001` fixes only the total (see `D0-MATTER-LOCALIZATION-NONUNIQUENESS-NOGO-001`).
 
 ### Five fields and six fields give different problems
 
@@ -685,55 +685,55 @@ Direct substitution verifies $Y$ (`D0-GAUGE-MATTER-002`, `D0.Gauge.AnomalySums`,
 
 $$C=-18a(t-3a)(t+3a).$$
 
-Setting $6a=1$ excludes the degenerate branch. The convention $Y_{u^c}<Y_{d^c}$ selects $t=-3a$. The opposite sign exchanges the two quark singlets. See `D0-SM-HYPERCHARGE-ROW-OWNER-001`, `D0.Matter.SMHyperchargeRowOwner` and `vp_sm_hypercharge_row_owner.py`.
+Normalizing $X_{e^c}=6a=1$ excludes $a=0$. The convention $Y_{u^c}<Y_{d^c}$ selects $t=-3a$. The opposite sign exchanges the two quark singlets. See `D0-SM-HYPERCHARGE-ROW-OWNER-001`, [the row theorem](../03_FORMALIZATION/D0/Matter/SMHyperchargeRowOwner.lean#L94) and [its check](../04_CERTIFICATES/vp_sm_hypercharge_row_owner.py).
 
-**Six fields.** The minor on columns $0,1,4$ has determinant 3. Solve the linear equations with $a=X_0$, $t=X_1+a$, $s=X_4-3a$. Substitution gives
+**Six fields.** The [minor on columns $0,1,4$](../03_FORMALIZATION/D0/Matter/HyperchargeAnomalyVariety.lean#L25-L67) has determinant 3 (zero-based indices). Solve the linear equations with $a=X_0$, $t=X_1+a$, $s=X_4-3a$. Substitution gives
 
 $$X=(a,-a+t,-a-t,-3a,3a+s,3a-s),\qquad C(X)=18a(s-t)(s+t).$$
 
-All rational solutions lie on the three planes $a=0$, $s=t$ or $s=-t$, and every point on them works. See `D0.Matter.HyperchargeAnomalyVariety.six_field_classification` and the [exact test](../04_CERTIFICATES/vp_hypercharge_anomaly_variety.py) (`D0-HYPERCHARGE-ANOMALY-VARIETY-2DIM-001`). Even with $\nu^c$ neutral ($s=3a$), both singlet orders and the line $a=s=0$ survive. Summing $Y$ and its quark-singlet swap fails the cubic.
+All rational solutions lie on the three planes $a=0$, $s=t$ or $s=-t$, and every point on them works. See [`six_field_classification`](../03_FORMALIZATION/D0/Matter/HyperchargeAnomalyVariety.lean#L181) and the [exact test](../04_CERTIFICATES/vp_hypercharge_anomaly_variety.py) (`D0-HYPERCHARGE-ANOMALY-VARIETY-2DIM-001`). With $\nu^c$ neutral ($s=3a$), both singlet orders and the line $a=s=0$ survive. The sum of $Y$ and its quark-singlet swap has $(a,t,s)=(1/3,0,1)$ and fails the cubic with $C=6$.
 
-**Normalization.** If $Q=T_3+Y$ with $T_3=\pm1/2$ and a $uud$ baryon has integral charge, then $3Y_q+1/2$ is integral. The allowed $Y_q$ are odd multiples of $1/6$. Selecting the smallest positive value gives $1/6$ (`D0-SM-HYPERCHARGE-MINIMAL-DENOMINATOR-001`, `D0.Matter.HyperchargeMinimalDenominator.one_sixth_minimal`, `vp_sm_hypercharge_minimal_denominator.py`). The three-quark rule is a physical input. Counting graph zones cannot supply it.
+**Normalization.** For $Q=T_3+Y$ with $T_3=\pm1/2$, an integral charge of a $uud$ baryon requires $3Y_q+1/2\in\mathbb Z$. Hence $Y_q$ is an odd multiple of $1/6$. Selecting the smallest positive value gives $1/6$ (`D0-SM-HYPERCHARGE-MINIMAL-DENOMINATOR-001`, [`one_sixth_minimal`](../03_FORMALIZATION/D0/Matter/HyperchargeMinimalDenominator.lean#L51-L65), [certificate](../04_CERTIFICATES/vp_sm_hypercharge_minimal_denominator.py)). Both $1/6$ and $1/2$ pass integrality. The three-quark and minimum rules are extra inputs.
 
-**Choose the branch $s=-t$.** Now $X=uY+b(B-L)$ with $B-L=(1/3,-1/3,-1/3,-1,1,1)$, $a=u/6+b/3$, $t=-u/2$. The observed doublets fix $u+2b=1$. Varying $b$ adds $b(0,1,-1,0,-1,1)$ (`vp_hypercharge_bl_freedom_localized.py`). The sixth charge equals $b$, so neutrality selects the $Y$ line, including zero before normalization. [Lohitsiri and Tong, pp. 2–4](https://arxiv.org/pdf/1907.00514#page=2) use gauge conditions and quantization in the five-field case. Here gravitational cancellation was an input.
+**Choose the branch $s=-t$.** Write $X=uY+b(B-L)$ with $B-L=(1/3,-1/3,-1/3,-1,1,1)$, $a=u/6+b/3$, $t=-u/2$. Before normalization $X_{\nu^c}=b=0$ selects the entire $Y$ line, including zero. Fixing the doublets to their displayed values gives $u+2b=1$, hence [the residual](../04_CERTIFICATES/vp_hypercharge_bl_freedom_localized.py#L63-L84) $X-Y=b(0,1,-1,0,-1,1)$. Now fixing any one singlet to its displayed charge gives $X=Y$. [Lohitsiri and Tong, pp. 2–4](https://arxiv.org/pdf/1907.00514#page=2) use quantization and gauge anomalies to infer gravitational cancellation for five fields. Here we included the gravitational equation from the start.
 
 ### From graph currents to charges
 
-On $K(9,11,13)$ a spanning tree gives incidence rank 32 and cycle rank $359-32=327$. `D0.Matter.HyperchargeFlowLattice` checks the counts. The [incidence certificate](../04_CERTIFICATES/vp_hypercharge_graph_flow_owner.py) exhibits a unit minor and two maps of the same triangle current to $Y$ and $B-L$ (`D0-HYPERCHARGE-FLOW-LATTICE-001`). Selecting the physical map remains open (`D0-HYPERCHARGE-GRAPH-FLOW-OWNER-001`).
+On $K(9,11,13)$ a spanning tree gives incidence rank 32 and cycle rank $359-32=327$. Compare the [counts](../03_FORMALIZATION/D0/Matter/HyperchargeFlowLattice.lean#L25-L45) with the [unit minor and triangle](../04_CERTIFICATES/vp_hypercharge_graph_flow_owner.py#L10-L53) (`D0-HYPERCHARGE-FLOW-LATTICE-001`). On the cycle $0\to9\to20\to0$ with unit flow $j$, both $j_{0,9}Y$ and $j_{0,9}(B-L)$ pass all four anomaly tests. These maps pick an edge and an output row. The [representation](../02_REGISTRY/frontier/extension_primitives.csv) and [physical readout](../02_REGISTRY/frontier/passport_index.csv) remain open (`D0-HYPERCHARGE-GRAPH-FLOW-OWNER-001`, `D0-HYPERCHARGE-FLOW-ORIGIN-PASSPORT-001`).
 
-The [zone test](../04_CERTIFICATES/vp_hypercharge_flow_weyl_nogo.py) and [current calculation](../03_FORMALIZATION/D0/Matter/HyperchargeGraphFlowOwner.lean) distinguish a general flow from one fixed by all within-zone permutations.
+What if the readout respects the graph symmetries? The [zone test](../04_CERTIFICATES/vp_hypercharge_flow_weyl_nogo.py) and [current calculation](../03_FORMALIZATION/D0/Matter/HyperchargeGraphFlowOwner.lean#L43-L109) impose invariance under all within-zone permutations.
 
-- Vertices and symmetric edges each give at most three invariant scalar values. Directed edges give at most six. Under sign reversal five distinct nonzero charges would require ten values, since none is the negative of another. Thus no odd scalar readout works on an invariant signed current (`D0-EQUIVARIANT-HYPERCHARGE-CARRIER-001`). Conservation leaves precisely the cyclic edge weights $(13t,9t,11t)$ in zone order $9\to11\to13\to9$. The active three-space also lacks room for four independent Cartan directions.
-- Distinct zone sizes make the induced action of graph automorphisms on the zone lines trivial. For equal sizes $11,11,11$ all six zone permutations act and the quotient has spectrum $22,-11,-11$.
-- On orthonormal zone indicators the symmetric adjacency has entries $\sqrt{n_i n_j}$ off the diagonal. Its orthogonal eigenlines do not give a pair of simple $A_2$ roots at $120^\circ$. The irreducible cubic $x^3-359x-2574$ has nonsquare discriminant $6\,185\,264$. Its Galois action on roots supplies no graph symmetry exchanging distinct eigenspaces while commuting with adjacency.
+- Vertices and symmetric edges each give at most three invariant scalar values. For cyclic weights $(x,y,z)$ in the order $9\to11\to13\to9$, conservation gives $11x=13z$ and $13y=9x$, hence $(13t,9t,11t)$. Reversal adds at most three more values. The five required nonzero charges have [distinct absolute values](../03_FORMALIZATION/D0/Synthesis/EquivariantHyperchargeCarrier.lean#L127-L164). An odd scalar readout would have to realize all ten signs, which is impossible (`D0-EQUIVARIANT-HYPERCHARGE-CARRIER-001`). A different readout or a reason to break the symmetry is needed.
+- [Distinct zone sizes](../03_FORMALIZATION/D0/Foundation/GraphSpaceNoIsometry.lean#L27-L49) make the induced action on the zone lines trivial. For equal sizes $11,11,11$ all six zone permutations act and the adjacency quotient has spectrum $22,-11,-11$. On a three-dimensional unitary carrier the commuting Hermitian Cartan generators are simultaneously diagonalizable. Four independent ones would require more space.
+- On orthonormal zone indicators the symmetric adjacency has entries $\sqrt{n_i n_j}$ off the diagonal. Its orthogonal eigenlines do not give simple $A_2$ roots at $120^\circ$. The cubic $x^3-359x-2574$ has no root modulo 5 and is irreducible over $\mathbb Q$. Its discriminant $6\,185\,264$ lies strictly between $2487^2$ and $2488^2$. The Galois action on the roots supplies no graph symmetry exchanging distinct eigenspaces while commuting with adjacency.
 
-**A sufficient condition.** Supply the six states, a common charge readout through the three zone sums with zero value at zero, and a sixth state in the adjacency kernel (`ASSUMP-KERNEL-CHARGE-LOCALIZATION`). All three sums then vanish for that state, hence $b=0$ on the chosen plane (`D0-HYPERCHARGE-BL-DIRECTION-BRIDGE-001`). The [converse fails](../04_CERTIFICATES/vp_hypercharge_bl_direction_bridge.py) if one reads only the first zone and the state is supported at a single vertex in the second. Neither the physical readout nor the branch follows from the graph.
+**A sufficient condition.** Supply the [six states and one common charge readout](../03_FORMALIZATION/D0/Bridge/Assumptions/KernelChargeLocalization.lean#L15-L28) through the three zone sums, with zero value at zero. Put the sixth state in the adjacency kernel (`ASSUMP-KERNEL-CHARGE-LOCALIZATION`). Its three sums vanish, [forcing $b=0$ on the chosen plane](../03_FORMALIZATION/D0/Matter/HyperchargeBLDirectionBridge.lean#L62-L84) (`D0-HYPERCHARGE-BL-DIRECTION-BRIDGE-001`). The [converse fails](../04_CERTIFICATES/vp_hypercharge_bl_direction_bridge.py) for a probe of only the first zone on a single vertex in the second. Neither the physical readout nor the branch follows from the graph.
 <a name="majorana-frozen-scene"></a>
 
 **Does the graph require a Majorana term?** The [charge result of §04.8](#majorana-albert-charge) assumes uncompensated neutrality. It implies $2b=0$. Conversely, $b=0$ permits the term but cannot force a nonzero mass.
 
-1. The rank-four sector contains two copies of the two-dimensional representation, with square average $-1$ per copy. A separate [test of a proposed pairing](../03_FORMALIZATION/D0/Representation/RoleRealStructureNoGo.lean) uses the regular carrier with multiplicities. If a surjective $J$ sends $R_i$ into the left convolution algebra, its image commutes with $R_j$. Neither $R_i$ nor $R_i^{-1}$ does, since $ij=-ji$. Thus this $J$ cannot preserve the specified axis up to inversion. This leaves other pairing conditions open.
+1. The rank-four sector of $\mathbb C[Q_8]$ contains two copies of the two-dimensional irreducible representation. On each, two group elements square to $I$ and six to $-I$. The average of the squares is $-I/2$ and its trace is $-1$. A [separate pairing test](../03_FORMALIZATION/D0/Representation/RoleRealStructureNoGo.lean#L74-L105) assumes $J$ surjective and $JR_i=LJ$ for a left convolution $L$. If also $JR_i=R_i^{\pm1}J$, surjectivity gives $L=R_i^{\pm1}$. But $L$ commutes with $R_j$ while $R_i^{\pm1}$ does not, since $ij=-ji$. Other pairings remain open.
 2. In the 33-dimensional vertex representation, the adjacency kernel consists of vectors summing to zero on each zone. Every automorphism-invariant covector is zone-constant and annihilates this kernel. A singlet coordinate in the six-field charge space is a different object. Comparing codimensions on different spaces cannot prove or disprove the required identification.
-3. Restrictions on continuous gauge orbits using primality of 359 do not select a direction in this rational charge family.
+3. [Primality of 359](#0451-what-follows-from-the-prime-edge-count) supplies no map to a direction in this rational charge family. In the [proposed coupling](../03_FORMALIZATION/D0/Matter/HyperchargeU1MassKernelA2.lean#L29-L60), $C(Y)=0$ and $C(B-L)\ne0$ are fields of the input. The theorem returns these fields. It does not construct $C$ from currents or even assume linearity.
 
-Thus `vp_majorana_not_forced.py` illustrates limitations of these proposals. `D0-HYPERCHARGE-BL-DIRECTION-BRIDGE-001` retains the explicit charge-localization assumption. See `D0.Foundation.GraphSpaceNoIsometry` and `D0.Matter.HyperchargeU1MassKernelA2` (legacy label `D0-HYPERCHARGE-U1-MASS-KERNEL-A2`).
+The [Majorana test](../04_CERTIFICATES/vp_majorana_not_forced.py) allows both zero and nonzero mass at $b=0$. For the [algebraic coordinate test](../03_FORMALIZATION/D0/Matter/HyperchargeU1MassKernelA2.lean#L67-L71) see `D0.Matter.HyperchargeU1MassKernelA2` (legacy label `D0-HYPERCHARGE-U1-MASS-KERNEL-A2`). The [localization premise](../03_FORMALIZATION/D0/Bridge/Assumptions/KernelChargeLocalization.lean) remains explicit in `D0-HYPERCHARGE-BL-DIRECTION-BRIDGE-001`.
 
 ### Where can a gauge action live?
 
-The five roles Code, Canon, Test, History, Access form the directed cycle in `D0-DSIGMA-CANONICAL-ROLE-ADDRESS-OWNER-001` (`D0.Matter.DSigmaRoleTransitionGraph`). The $9\cdot11\cdot13=1287$ triangles form one orbit under $S_9\times S_{11}\times S_{13}$. Five distinct roles therefore cannot be identified with five distinct triangle orbits (`D0-DSIGMA-ROLE-CYCLE-CARRIER-CANONICAL-NOGO-001`, `D0.Matter.DSigmaRoleCycleCarrierNoGo`). The [role frontier](../02_REGISTRY/frontier/role_operator_frontier.csv) lists the remaining maps.
+The [given successor](../03_FORMALIZATION/D0/Matter/DSigmaRoleTransitionGraph.lean#L17-L50) cycles through Code, Canon, Test, History and Access (`D0-DSIGMA-CANONICAL-ROLE-ADDRESS-OWNER-001`). The proof checks this table. With part order fixed, the $9\cdot11\cdot13=1287$ triangles form [one orbit](../03_FORMALIZATION/D0/Matter/DSigmaRoleCycleCarrierNoGo.lean#L17-L50) under $S_9\times S_{11}\times S_{13}$. Five roles therefore cannot be identified by five triangle orbits (`D0-DSIGMA-ROLE-CYCLE-CARRIER-CANONICAL-NOGO-001`). The [role frontier](../02_REGISTRY/frontier/role_operator_frontier.csv) lists the remaining maps.
 
-For `D0-COLOUR-GENERATION-TYPED-CARRIER-NOGO-001` (`vp_colour_generation_typed_carrier_nogo.py`), two tests constrain colour.
+Two [commutant tests](../04_CERTIFICATES/vp_colour_generation_typed_carrier_nogo.py) constrain colour (`D0-COLOUR-GENERATION-TYPED-CARRIER-NOGO-001`).
 
-- On the zone lines, commuting with the simple degree operator restricts $M_3(\mathbb C)$ to the diagonal algebra of dimension three. Replacing the degrees by $24,24,20$ would leave dimension five.
-- On $\mathbb C[Q_8]$, the commutant of the left regular action has dimension eight. It cannot contain a nine-dimensional $M_3(\mathbb C)$. Supplying a colour factor in $\mathbb C^3\otimes\mathbb C^2$ enlarges the representation. These tests leave edge and feedback carriers open.
+- On the zone lines, commuting with the simple degree operator restricts $M_3(\mathbb C)$ to the diagonal algebra of dimension three. Replacing the degrees by $24,24,20$ leaves dimension $2^2+1=5$. Requiring commutation with both the original degrees and the adjacency [leaves only scalars](../03_FORMALIZATION/D0/Synthesis/IntrinsicDegreeFibreFrame.lean#L59-L83), since all off-diagonal adjacency entries are nonzero.
+- On $\mathbb C[Q_8]$, an operator commuting with all left translations is determined by the image of the identity basis vector. Sending the identity vector to any one of the eight basis vectors extends by right translation. The commutant has dimension eight and cannot contain a nine-dimensional $M_3(\mathbb C)$. Supplying a colour factor in $\mathbb C^3\otimes\mathbb C^2$ enlarges the representation. Edge and feedback carriers remain open.
 
 ### The intrinsic degree frame and the remaining map
 
-Restricting the $33\times33$
-degree operator after lifting the three intrinsic degree fibres gives exactly
-the previous `TypedRepresentationFunctor.degreeOp`
-(`D0-INTRINSIC-DEGREE-FIBRE-FRAME-001`).  Moreover its three lines are
-recovered without chosen eigenvectors by the Lagrange projectors
+Compress the $33\times33$ degree operator to the space of zone-constant functions. This [recovers](../03_FORMALIZATION/D0/Synthesis/IntrinsicDegreeFibreFrame.lean#L29-L55) `TypedRepresentationFunctor.degreeOp` (`D0-INTRINSIC-DEGREE-FIBRE-FRAME-001`).
+
+The full degree projectors have ranks $9,11,13$. In the quotient $D=\operatorname{diag}(24,22,20)$ their ranks are one.
+Each projector is a polynomial equal to one at its own degree and zero at both others.
+Interpolation gives
 
 $$
 P_{24}=\frac{(D-22I)(D-20I)}8,\quad
@@ -741,21 +741,21 @@ P_{22}=-\frac{(D-24I)(D-20I)}4,\quad
 P_{20}=\frac{(D-24I)(D-22I)}8.
 $$
 
-Lean verifies that these projectors are pairwise orthogonal, sum to $I$, reconstruct $D$ and force commuting operators to be diagonal in this frame. The terminal $Q_8$ data supply ranks $(1,4,3)$. Without a map from the graph to that carrier, different assignments of these ranks are possible. Gradings of signatures $(3,0)$ and $(2,1)$ both commute with $D$ and its projectors.
+The [projectors](../03_FORMALIZATION/D0/Synthesis/IntrinsicDegreeFibreFrame.lean#L115-L155) are pairwise orthogonal, sum to $I$ and reconstruct $D$. [Pairings](../03_FORMALIZATION/D0/Synthesis/IntrinsicDegreeFibreFrame.lean#L165-L187) with the terminal $Q_8$ ranks $(1,4,3)$ and $(4,1,3)$ both give distinct labels. Diagonal signatures $(3,0)$ and $(2,1)$ both commute with $D$. The [current grading](../03_FORMALIZATION/D0/Synthesis/IntrinsicDegreeFibreFrame.lean#L193-L244) from the [neutral and active split](../03_FORMALIZATION/D0/Integration/V15/RawZone.lean#L137-L149) has signature $(2,1)$ but fails degree compatibility (`D0-ZONE-CURRENT-001`).
 
-The same projectors give a quotient without a chosen vertex per zone (`D0-INTRINSIC-QUOTIENT-RECONSTRUCTION-001`). Let $C$ lift zone values to constant values on the corresponding fibres and let $R$ average over those fibres. Then
+The full projectors [recover the quotient](../03_FORMALIZATION/D0/Synthesis/IntrinsicQuotientReconstruction.lean#L129-L210) without choosing a vertex per zone (`D0-INTRINSIC-QUOTIENT-RECONSTRUCTION-001`). Let $C$ lift zone values to constants on the fibres and $R$ average over each fibre. Then
 
 $$
 RC=I_3,\qquad CR=P_{\rm Reynolds}.
 $$
 
-Invariant rational vertex functions are exactly $\mathbb Q[\deg]$, by interpolation on the three degrees. Compression $R(-)C$ recovers adjacency, degree, transport and the normalized Laplacian. The latter splits as
+Invariant rational vertex functions are $\mathbb Q[\deg]$ by the same interpolation. Here the [full transport](../03_FORMALIZATION/D0/Synthesis/SceneNormalizedQuotientDescent.lean#L81-L90) is $T=D_{\rm full}^{-1}A$. Its compression $RTC$ has entries $n_j/(33-n_i)$ for $i\ne j$ and zero diagonal. Use the random-walk operators $L_{\rm full}=I-T$ and $L_{\rm quot}=I-RTC$. Since $T=CR\,T\,CR$, [the decomposition](../03_FORMALIZATION/D0/Synthesis/IntrinsicQuotientReconstruction.lean#L410-L483) is
 
 $$
 L_{\rm full}=(I-CR)+C\,L_{\rm quot}\,R.
 $$
 
-This identifies the quotient and its inclusion. A physical generation assignment still requires the cross-carrier map.
+The [zone split](../03_FORMALIZATION/D0/Synthesis/ZoneIsGeneration.lean#L89-L102) (`D0-ZONE-IS-GENERATION-001`) is unique. $L_{\rm full}$ acts as the identity on the [archive](#041spine-the-rank-three-split). For the symmetric convention in [§04.8](#the-operator-origin-coefficient-row), conjugate $L_{\rm quot}$ by $\operatorname{diag}(\sqrt{n_i(33-n_i)})$ on the left and its inverse on the right. A physical generation assignment still requires the cross-carrier map.
 
 ## 04.12 QCD runtime and confinement grammar
 
