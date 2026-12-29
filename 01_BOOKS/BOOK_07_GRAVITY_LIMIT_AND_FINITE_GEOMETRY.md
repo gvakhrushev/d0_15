@@ -661,22 +661,22 @@ Until the encoding, equivalence relation and allowed patterns are specified, the
 
 ## 07.11 Finite phase and Newton calibration
 
-Compare the cycle convention of Book 04 §04.6.π with the usual radian angle. In the convention
+The [balance in §04.6.π](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#046π-the-structural-angle-and-its-normalization) sets the angular step to $\delta_0$ and uses a weight $3/5$. It gives
 
 $$
 \pi_0=\tfrac65\varphi^2
 $$
 
-the unwrapped phase difference after $N$ cycles is
+If a cycle adds $2\pi_0$ instead of $2\pi$ in the same radian units, the unwrapped phase difference after $N$ cycles is
 
 $$
 \Delta\Phi_N=2N(\pi_0-\pi).
 $$
 
-A readout modulo $2\pi$ would additionally identify phase differences separated by full turns.
-A comparison of holonomies requires the same transport, orientation and angle convention.
+Each cycle contributes about $9.6266\times10^{-5}$ radians. A readout modulo $2\pi$ identifies differences separated by full turns.
+A comparison of holonomies requires the same transport, orientation and angle convention. Merely changing the unit used to describe a full turn would produce no physical difference.
 
-The depth rule of §07.7 contains no additional phase correction.
+The [depth rule of §07.7](#077-a-depth-proposal-and-its-newton-comparison) contains no additional phase correction.
 Choosing an exponent of $\pi_0/\pi$ after looking at $G_N$ would change
 the model and use the comparison as calibration. Any new proposal would
 need a reason in the transport law and a fresh independent test.
@@ -685,55 +685,55 @@ need a reason in the transport law and a fresh independent test.
 
 ### A density of closures
 
-On a refinement level $k$, suppose we can identify a finite set of stable cycles of the fastest transitions through
-$x$. Write $\tau(P)>0$ for a period measured in ticks and let $U_k$ have positive volume. The proposal is
+Apply the [closure rate of §07.4](#closure-frequency-as-a-candidate-matter-observable) at level $k$ to a finite set of stable cycles of the fastest transitions through $x$.
+Measure their positive periods $\tau(P)$ in ticks and use a neighbourhood $U_k$ of positive volume. Count a single oriented triangle of three one-tick steps, identifying cyclic shifts. Its contribution is
 
 $$
-\varrho_k(x)=
-\frac1{\operatorname{Vol}(U_k)}
-\sum_{P\in\operatorname{Cycles}(x)}\frac1{\tau(P)}.
+\varrho_k^{\rm triangle}(x)=\frac1{3\operatorname{Vol}(U_k)}.
 $$
 
-A period-three cycle contributes $1/(3\operatorname{Vol}(U_k))$. The formula depends on whether cyclic shifts, reversed cycles and
-repetitions are counted separately. For example, counting each of three starting points on the same triangle would triple this answer.
+Counting each starting point as a separate marked cycle triples this value. If both orientations are admitted and
+distinguished, there are then six marked cycles. A detector that must start at $x$ has a different set of allowed marks.
 
 This is a rate per volume. A rest frequency on a single cycle, a spectral gap of an operator and a gravitational source have different
-definitions. Their relation would require a choice of units, dynamics and coupling to the metric. In particular the dispersion relation
+definitions. Their relation would require a choice of units, dynamics and coupling to the metric. In particular the [relativistic assignment](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#046π-the-structural-angle-and-its-normalization) with $c=\hbar=1$ gives
 
 $$
 E^2-|\mathbf p|^2=\omega_0^2
 $$
 
-in natural units uses angular frequency. For a cycle with ordinary frequency $1/\tau$ the corresponding angular
+for angular rest frequency $\omega_0$. For a cycle with ordinary frequency $1/\tau$ the corresponding angular
 frequency is $2\pi/\tau$ in the radian convention. One must fix that convention before comparing energies.
 
-The prohibition on an obligatory external catalogue alone cannot establish uniqueness. For instance a count per unit volume with each cycle
-weighted by $\tau^{-2}$ also uses only internal data. The dependence of
+The prohibition on an obligatory external catalogue alone cannot establish uniqueness. Even with the same units, a detector with an internal tick of duration $\tau_*$ could weight each cycle
+by $\tau_*/\tau(P)^2$. Doubling the period quarters that weight and halves the original one. The dependence of
 the measured response on period must decide between such observables.
 
 ### A dimensionless factor
 
-In the boundary calculation of Book 04 use
+The [earlier boundary notation](https://github.com/gvakhrushev/d0_15/blob/4f99c2c46e646d21ae5b9b0491da17bd1b094da0/01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#L342-L354) was
 
 $$
 q_{\rm mass}=(1+\delta_0^3)^{-1},\qquad q_{\rm exact}=q_{\rm mass}q_{\rm res}.
 $$
 
-At fixed $\delta_0$ the first factor is constant. Changing a set of cycles or a volume can change $\varrho_k$ while leaving
-this factor fixed. An identification would have to supply a normalization and explain which quantities are held fixed.
+[§03.19.2](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03192-solving-the-coupled-boundary-problem) gives the mass prescription. The [neutron rate in §04.13](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0413-baryon-support-and-nucleon-readout) uses $q_{\rm mass}^{14}$. In $q_{\rm exact}$, the extra factor was [supplied in a previous calculation](https://github.com/gvakhrushev/d0_15/blob/4f99c2c46e646d21ae5b9b0491da17bd1b094da0/01_BOOKS/BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#L829-L847) as $q_{\rm res}=1.0000043305576405$. [§06.12](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0612-runtime-coefficient-readout-sequence) distinguishes that calculation from the current additive seam correction.
 
-For an application to §07.0 the needed object is the variation of the
+At fixed $\delta_0$, changing the cycles or volume can change $\varrho_k$ while leaving $q_{\rm mass}$ fixed. A physical identification
+would have to supply a normalization and explain which inputs are held fixed.
+
+For an application to [§07.0](#the-two-directions-of-the-limit) the needed object is the variation of the
 matter price on the same execution. In particular, if a residual is
 a function of the fields, its derivative also enters the source. The
 scalar discrepancy in a comparison of $G$ gives no such derivative.
 
-For the particle models see Book 04. The proposed identifications of mixing, meson and dark-energy
-observables with gap labels remain open. The admissible uses of a finite certificate are summarized in Book 05.
+For the particle models see [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#044-matter-as-defects-and-gap-labeled-spectra-over-the-φ-quasicrystalline-hull). The proposed identifications of mixing, meson and dark-energy
+observables with gap labels remain open. The admissible uses of a finite certificate are summarized in [Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0510a-gap-label-certificate-discipline).
 
 ## 07.13 Einstein limit
 
-A model may assign one sign to a time direction and the opposite sign to three spatial directions.
-This specifies a Lorentzian form. The geometric action sought in that interpretation includes
+In a real basis of dimension four, give one diagonal entry the sign opposite to the other three, with all off-diagonal entries zero.
+This specifies a Lorentzian form. With $c=1$ the geometric action sought in that interpretation includes
 
 $$
 S_{\rm D0}^{\rm geom}\ \longrightarrow\
@@ -743,13 +743,13 @@ $$
 The coefficient depends on units and curvature convention. An action limit also
 requires a measure, the other surviving terms and treatment of the boundary.
 
-The conditional result of §07.0 concerns normalized equations and recovery of solutions. Identifying the action itself, including terms with
-vanishing bulk variation, is a different question. Exact solutions in a configured family give useful tests for any proposed physical identification.
+The [conditional result of §07.0](#the-two-directions-of-the-limit) concerns normalized equations and recovery of solutions. Identifying the action itself, including terms with
+vanishing bulk variation, is a different question. For example, adding a field-independent constant changes the action value without changing any first variation. Even agreement on exact solutions leaves the [off-shell variation](#0752-which-limit-would-finish-the-argument) to check.
 
 ## 07.14 Cosmology and the archive pressure
 
-Let $\Pi_N$ be the orthogonal projector onto the sector of dimension
-30 in the 33-dimensional model of Book 06. Consider the operator
+Let $\Pi_N$ project orthogonally onto the [kernel of the adjacency matrix](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#carrier-invariants-and-honest-spectrum), a sector of dimension
+30 in the 33-dimensional scene. Use the [active and archive split](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#064-activearchive-decomposition) with this [scene archive](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#081-what-an-archive-denotes). A different observer window would require its own projection. Consider the operator
 
 $$
 \mathsf P_{\rm archive}^{\rm D0}
@@ -766,14 +766,14 @@ $$
 The average over the image is smaller in magnitude by a
 factor of 30. An average over the whole space would instead
 divide the trace by 33. If the operator is used as an
-observable, the choice between total and average matters.
+observable, the choice between total and average matters. On the complementary rank-three projector, keeping the coefficient fixed would give trace $-\delta_0^8/10$ as in [§08.6](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#086-three-different-pressure-quantities).
 
 The exponent and normalization are part of the definition. To
 identify this with pressure one still needs a relation to work
 under a volume change or the spatial components of the same stress
-tensor. The sign of a trace alone cannot supply that relation.
+tensor. The sign of a trace alone cannot supply that relation. An expectation in a normalized state supported on the image equals $-\delta_0^8/30$, so the [centering used for a fluctuation model](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02222-theorem-finite-entropycoupling-macro-bridge-source) requires more input.
 
-Book 08 addresses the transfer to a cosmological prediction, a survey window and external
+[Book 08](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#083-finite-response-and-survey-comparison) addresses the transfer to a cosmological prediction, a survey window and external
 comparisons. These use additional assumptions about clocks, the background and the
 measured quantities. Keep the proposed operator fixed when testing its predictions.
 Choosing it from the observed residual would make that observation an input to the model.
@@ -783,16 +783,16 @@ Choosing it from the observed residual would make that observation an input to t
 Ask the following questions in order.
 
 1. **Geometry.** Which operation determines the finite form, its signature and scale?
-  A positive covariance and a signed form have different domains of application.
+   Compare the [covariance test](#073-line-covariance-and-the-metric-problem) with the signed reading of a displacement.
 2. **Source.** For a fixed preparation and identical allowed future tests, does dropping an old
-  address or changing a reference affect a required answer? If so, which physical operation pays for it?
+   address or changing a reference affect a required answer? If so, which physical operation pays for it?
 3. **Price.** Is all work counted once on the same history? Does
-  the variation include the response of each internal quantity?
+   the variation include the response of each internal quantity?
 4. **Equations.** Can every independent field change be tested or lifted? Which boundary data are held fixed?
 5. **Refinement.** Do the gain, norms and errors give convergence and recovery
-  for the claimed class? What happens to the finite detector threshold?
+   for the claimed class? What happens to the finite detector threshold?
 6. **Calibration.** Were the depth, phase, residual and conversion
-  to SI fixed before looking at $G$ or at the survey data?
+   to SI fixed before looking at $G$ or at the survey data?
 
 The first failed implication sets the scope of the result.
 For example, a stable heat coefficient on a chosen graph can
@@ -800,17 +800,17 @@ still be reported as a spectral calculation when the physical
 source is missing. It cannot settle the second question.
 
 For a direct check on the accepted family, compare [the actual two-step displacements](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) with the price.
-The [counterexample with a hidden internal vector](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_delivery.py) shows why the comparison still needs the independent link equations.
+The [counterexample with a hidden internal vector](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_delivery.py#L82-L112) leaves both sets of readings unchanged. Changing entry 66 from zero to $n^6$ on that flat record changes three signed response pairs, at indices 22, 29 and 36 (zero-based). Both entries at index 22 become $n/4$. The independent link equations detect a change invisible to those displacements.
 
 ## 07.16 Finding the evidence
 
-Use the [claim registry](../02_REGISTRY/claims.csv) for the current release decisions. Three entries in the earlier gravity table are current identifiers.
+Use the [claim registry](../02_REGISTRY/claims.csv) for the current release decisions. Three identifiers from the [earlier gravity table](https://github.com/gvakhrushev/d0_15/blob/4f99c2c46e646d21ae5b9b0491da17bd1b094da0/01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#L440-L458) are still current.
 
 | Claim | Evidence to read |
 |---|---|
-| `D0-METRO-002` | Book 03 and the calibration calculation for one action scale |
-| `D0-GRAV-002` | The numerical comparison at a prescribed depth in §07.7 |
-| `D0-COSMO-003` | The transfer model in Book 08 |
+| `D0-METRO-002` | [§03.19.1](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units) and the [scale check](../04_CERTIFICATES/vp_calibration_dag_and_lambda_section_rigidity_20260522.py) with a supplied electron energy |
+| `D0-GRAV-002` | [§07.7](#077-a-depth-proposal-and-its-newton-comparison) and the [comparison](../04_CERTIFICATES/vp_single_section_gravity_completion.py) at a prescribed depth |
+| `D0-COSMO-003` | [§08.7.1](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0871-a-conditional-attenuation-kernel) and the [attenuation test](../04_CERTIFICATES/vp_boundary_dark_survey_driver_kernel.py) with an input scale and a unit window |
 
 The [alias list](../02_REGISTRY/aliases.csv) also preserves the following historical references for searching older texts. They have no independent release status.
 
@@ -822,19 +822,21 @@ The [alias list](../02_REGISTRY/aliases.csv) also preserves the following histor
 | Cosmology | `D0-COSMO-001`, `D0-COSMO-004`, `D0-COSMO-005` |
 
 In particular `D0-RESOLUTION-EXACT` was a label for a kind of calculation. A reader needing a physical
-application should check the hypotheses of the individual result and the application recorded in the assembly.
+application should check the hypotheses of the individual result and the [application recorded in the assembly](../02_REGISTRY/gr_assembly/VIEW.md#obligations).
 
 ## 07.17 Where the inputs are defined
 
 | Question | Book |
 |---|---|
-| Which finite scene and which return assumptions? | 01–02 |
-| What are the action scale and price? | 03 |
-| What are the proposed matter observables? | 04 |
-| What conclusion does a check support? | 05 |
-| What remains accessible after an update? | 06 |
-| What geometry and equations follow? | 07 |
-| How is a survey observable constructed? | 08 |
+| What can the observer measure? | [00 · Admissibility](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#003-admissible-measurement-skeleton) |
+| Which finite scene and which return assumptions? | [01 · Graph](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#carrier-invariants-and-honest-spectrum) and [02 · Joint returns](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0233-forced-return-windows-and-non-post-hoc-phase-unfolding) |
+| What are the action scale and price? | [03 · Calibration](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0319-checking-the-calibration-and-the-boundary-equations) and [variation](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0325-cvft-master-bootstrap-action) |
+| What are the proposed matter observables? | [04 · Terminal modes](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#045-terminal-matter-triad) |
+| What conclusion does a check support? | [05 · Reusing a result](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#058u-reusing-an-earlier-result) |
+| What remains accessible after an update? | [06 · Observer window](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06v16-two-split-rule--medium-archive-and-observer-purification) |
+| What geometry and equations follow? | [07 · Both directions](#the-two-directions-of-the-limit) |
+| How is a survey observable constructed? | [08 · Survey comparison](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#083-finite-response-and-survey-comparison) |
+| Can curvature survive zero price response? | [09 · Wave test](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0911-curvature-with-zero-price-response) |
 
 ## 07.18 How to test a continuum interpretation
 
