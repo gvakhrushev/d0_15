@@ -984,7 +984,7 @@ Record the scheme $\mathsf S$, scale $\mu$, fields, beta functions, threshold co
 
 1. At fixed score and support, test the strict inequality against **every** other candidate. Even a tie with the proposed minimizer refutes [strict selection](../03_FORMALIZATION/D0/Matter/FiniteSelector.lean#L20-L49).
 2. At fixed bases, ordering and convention, a different matrix contradicts the transfer. To test a [permutation witness](../03_FORMALIZATION/D0/Matter/GenerationOverlapResponseOrigin.lean#L31-L38), require a single bijection of the column indices, with a one at the assigned column of each row and zeros elsewhere. Three equal rows $(1,0,0)$ pass the row count and fail this test.
-3. A support value used as a mass without a transfer, a second hidden calibration or a fit to the test data invalidates the predictive comparison. Preserve the resulting negative evidence at that scope.
+3. A support value used as a mass without a transfer, a second hidden calibration or a fit to the test data invalidates the predictive comparison. Preserve the resulting negative evidence at that scope. In the [PDG example](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#05151-pdg-strict-passport-protocol), choosing a formula after observing each mass guarantees a passing median throughout the stated interval in exact arithmetic.
 
 ## 04.22 Remaining matter operator frontiers
 
