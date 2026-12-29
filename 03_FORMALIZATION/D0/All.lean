@@ -95,7 +95,9 @@ import D0.Combinatorics.TripartiteSignatureGeneral
 import D0.Complexity.HeatTraceLyapunov
 import D0.Condensed.CoframeCovarianceTower
 import D0.Condensed.ColumnFiniteSolidTower
+import D0.Condensed.CondensedLiquidCompleteness
 import D0.Condensed.CondensedPhiVacuum
+import D0.Condensed.CondensedQuantumPropinquity
 import D0.Condensed.FiberSpectralPropinquity
 import D0.Condensed.GoldenMarkovPartition
 import D0.Condensed.GoldenRGFlow

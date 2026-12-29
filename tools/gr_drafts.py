@@ -278,6 +278,13 @@ def check_paths(batch, paths):
         # The three programs retain their Research-only docstrings. The detailed
         # notice in the guide is pinned before delivery and cannot be edited here.
         return GUIDE
+    if batch == "comparison-reserve":
+        folder = guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/"
+        files = ("PRECISION_COST_RU.md", "PRICE_OF_ORDER_RU.md",
+                 "Preparation.lean", "check_scene_clock.py")
+        if paths != {folder + p: ("100644", "100644", "M") for p in files}:
+            raise ValueError("Expected only the four late comparison revisions from PR 535")
+        return GUIDE
     if batch == "december-links":
         expected = {PACKAGE + "work/" + name + "_RU.md": ("100644", "100644", "M")
                     for name in LINK_REPAIRS}
@@ -320,6 +327,11 @@ def check_paths(batch, paths):
         if paths != expected:
             raise ValueError("Outside the four approved December replay files")
         return scripts + "README.md"
+    if batch == "book-review":
+        journal = guard.RESEARCH + "sources/d0_books_maintenance/REVIEW_RU.md"
+        if paths != {journal: ("000000", "100644", "A")}:
+            raise ValueError("Only the new book review journal from PR 532 may be delivered")
+        return GUIDE
     if batch == "december-width":
         if paths != {WIDTH_NOTICE: ("000000", "100644", "A")}:
             raise ValueError("Only the historical width notice may enter the checkout")
