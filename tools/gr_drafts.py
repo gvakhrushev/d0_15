@@ -193,7 +193,21 @@ LINK_REPAIRS = (
 )
 
 
+AFFINE_REPLAYS = {
+    guard.RESEARCH + "certificates/a4d_" + name + "_check.py"
+    for name in ("affine_relative_solder_action_completion",
+                 "affine_translation_curvature_action_completion",
+                 "checkerboard_nonlinear_lift_obstruction")
+}
+
+
 def check_paths(batch, paths):
+    if batch == "affine-replay":
+        if paths != {p: ("100644", "100644", "M") for p in AFFINE_REPLAYS}:
+            raise ValueError("Only the three pinned research replay repairs may change")
+        # The three programs retain their Research-only docstrings. The detailed
+        # notice in the guide is pinned before delivery and cannot be edited here.
+        return GUIDE
     if batch == "december-links":
         expected = {PACKAGE + "work/" + name + "_RU.md": ("100644", "100644", "M")
                     for name in LINK_REPAIRS}

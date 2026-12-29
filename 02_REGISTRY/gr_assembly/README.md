@@ -169,12 +169,27 @@ label nor a digest supplied in a PR description grants permission. The command
 | `core-kottler-flow` | `188a8cd34969cbf9949a8e7b28202fe4b592a3fe7118ecfd5ba574bf9a0c67fb` | Kottler profiles and affine running with assigned coefficients (8 paths) |
 | `core-rnds-quartic` | `ecca7b33027e31344d686774f474c34e10a0ae93b04ece5109b39637c9faf6cb` | Two charged roots and a prescribed quartic trajectory (8 paths) |
 | `december-additions` | `161119d6c92b622d349a3898bef1f9851bbc89f7bb8759b01fa82f9a2f36b377` | C3, D8 and D10 working files with a draft notice and separate replay (12 paths) |
+| `affine-replay` | `b6f0c6922484e2a1b95cc160918c9ce40c559e704514d08bba986b724eeb193d` | Repeat just the three exact computations in [#566](https://github.com/gvakhrushev/d0_15/pull/566) (3 existing programs) |
 | `december-links` | `274e9cf6b1ba6419bbc55b69eccd5c5ec010a88d2c3ec6aa5812c3e6058d6573` | Pin twelve research links and correct five line ranges in existing draft text (16 paths) |
 | `core-regressions` | `a6b903819493366e8b46e2741555620e2f355251a03b235c532caa46bce45d15` | Exact R5 bounds and numerical checks for Tracks 10, 21, 22 and 23, with their guide and inventory (7 paths) |
 | `december-b42` | `ce174c48bc358f41a9e07c3635dbe9e93abb2c3f647ed55f14f11b2fef7baf66` | Distinguish the five separate margin runs from the failing joint sample. Preserve the operators and expected output (2 paths) |
 | `december-replay` | `cde75b05f9852f89e7e217de9834379c5c672c7365033bed23107a768f0fd494` | Clean table initialization, finite comparisons, regression tests and guide. No reference outputs (4 paths) |
 | `december-width` | `b9870f69e5c7683f3cb18d22d0c74bed660a1df4ee150aacb29c27699cbd21c4` | One archive guide and the exact merge retaining three historical inputs, including seven width files |
 | `december-b409` | `b1967157b5e4003f6c6337c0dc1561ff61f90ebeabcc45f21324bf70420b8206` | B4-09 imports, finite Ricci checks and replay instructions (4 paths) |
+
+**Three finite checks in [#566](https://github.com/gvakhrushev/d0_15/pull/566).**
+
+> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+
+The [original programs](https://github.com/gvakhrushev/d0_15/tree/6b29629407edc18f62cb533cd6c3d237c77cd5c9/02_REGISTRY/research/certificates)
+failed at the selector comparison, the Lorentz square and the second spatial
+axis. The [reviewed corrections](https://github.com/gvakhrushev/d0_15/commit/133be90a70a2792ea2317b81f7ab28f1298b3fdd)
+compare rational coefficients, retain the old pair with equal Lorentz
+squares and choose the axis from the input signs. All sixteen entries
+are checked separately in each of the three planes. This calculation leaves
+cross-coupled completions and disconnected finite-amplitude branches open.
+The programs retain their research status. No application or decision of
+the accepted family changes.
 
 The Core Paper delivery adapts [the proposed supporting modules](https://github.com/gvakhrushev/d0_15/tree/3f81a30f99e5fbe094bfe963397e977c035c966d/03_FORMALIZATION/D0/GRClosure)
 on top of [the torus and coframe changes](https://github.com/gvakhrushev/d0_15/pull/523).
