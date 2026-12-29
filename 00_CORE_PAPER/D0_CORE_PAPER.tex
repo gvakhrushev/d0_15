@@ -1,0 +1,644 @@
+\documentclass[11pt,a4paper]{article}
+
+% Typography and Russian localization (LuaLaTeX / PDF Canvas compatible)
+\usepackage{fontspec}
+\usepackage{babel}
+\babelprovide[import, main]{russian}
+\babelfont{rm}{Noto Serif}
+\babelfont{sf}{Noto Sans}
+\babelfont{tt}[Scale=0.86]{DejaVu Sans Mono}
+
+% Mathematics and theorem environments
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+% Palette and spacing
+\definecolor{primary}{RGB}{22, 62, 110}
+\definecolor{accent}{RGB}{138, 43, 43}
+\definecolor{muted}{RGB}{90, 98, 108}
+\definecolor{boxbg}{RGB}{244, 247, 251}
+\definecolor{warnbg}{RGB}{253, 246, 245}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+\emergencystretch=1.5em
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={D0 Core Paper: Формально верифицированное математическое ядро и программа вывода ОТО},
+  pdfauthor={Проект теории D0}
+}
+
+% Header / Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{muted}D0 Core Paper}
+\fancyhead[R]{\footnotesize\sffamily\color{muted}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Theorem styles
+\newtheoremstyle{d0thm}
+  {8pt}{8pt}{\normalfont}{}{\bfseries\color{primary}}{.}{0.5em}{}
+\theoremstyle{d0thm}
+\newtheorem{theorem}{Теорема}[section]
+\newtheorem{proposition}[theorem]{Предложение}
+\newtheorem{lemma}[theorem]{Лемма}
+\newtheorem{corollary}[theorem]{Следствие}
+\newtheorem{definition}[theorem]{Определение}
+\newtheorem{d0boundary}[theorem]{Граница (No-Go / Open Boundary)}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Замечание}
+
+% Traceability macros
+\newcommand{\leantag}[1]{{\footnotesize\ttfamily\color{primary}\raggedright[Lean:~#1]}}
+\newcommand{\certtag}[1]{{\footnotesize\ttfamily\color{muted}\raggedright[Cert:~#1]}}
+\newcommand{\trace}[2]{\par\vspace{3pt}\noindent\begin{minipage}{\linewidth}\raggedright\leantag{#1}\par\certtag{#2}\end{minipage}}
+\newcommand{\tracelean}[1]{\par\vspace{3pt}\noindent\begin{minipage}{\linewidth}\raggedright\leantag{#1}\end{minipage}}
+\newcommand{\tracecert}[1]{\par\vspace{3pt}\noindent\begin{minipage}{\linewidth}\raggedright\certtag{#1}\end{minipage}}
+
+% Callout boxes
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{boxbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1:}\hspace{0.4em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\newcommand{\boundarybox}[2]{%
+  \vspace{6pt}\noindent\colorbox{warnbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{accent}#1:}\hspace{0.4em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+% Standard math shortcuts
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\vp}{\varphi}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\operatorname{id}}
+
+\begin{document}
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \vspace*{1.2cm}
+  {\small\textsf{\color{primary} ВХОДНОЙ ДОКУМЕНТ ДЛЯ ВНЕШНЕГО РЕЦЕНЗИРОВАНИЯ \hfill СТАТУС: \texttt{GR\_\allowbreak closed=false}}}
+  \vspace{0.5cm}
+
+  {\Huge\bfseries\color{primary} Математическое ядро теории D0 и формальная программа вывода общей теории относительности}
+
+  \vspace{0.6cm}
+  {\Large\color{muted} Компактная сводка безусловно доказанных теорем с прямой привязкой к \texttt{Lean~4.30.0} (\texttt{lake build}) и точным вычислительным сертификатам}
+
+  \vspace{1.0cm}
+  \begin{tabularx}{\linewidth}{@{}lX@{}}
+    \toprule
+    \textbf{Базовый снимок репозитория} & Коммит \texttt{e075c309c} + расширение Этапа~3 (\texttt{D0.\allowbreak GRClosure.\allowbreak R5CliffordFockDichotomy}, \texttt{vp\_\allowbreak track10\_\allowbreak r5\_\allowbreak selection\_\allowbreak audit.py}) \\
+    \textbf{Формальный верификатор} & \texttt{Lean 4.30.0} / \texttt{Lake 5.0.0} (0 \texttt{sorry}, 0 новых аксиом в модулях \texttt{D0.\allowbreak GRClosure.\allowbreak *}) \\
+    \textbf{Вычислительная база} & 10 независимых сертификатов ядра (\texttt{vp\_\allowbreak run\_\allowbreak all\_\allowbreak core\_\allowbreak tracks.py}: 9/9 PASS + \texttt{vp\_\allowbreak track10\_\allowbreak r5\_\allowbreak selection\_\allowbreak audit.py}: PASS) \\
+    \textbf{Статус вывода ОТО} & \texttt{\# GR\_\allowbreak closed=false} (сохраняется до полной континуальной PDE-инстанциации \texttt{D0.\allowbreak GRFinish.\allowbreak realization}) \\
+    \textbf{Эмпирический слой} & \textbf{ЗАМОРОЖЕН} (\texttt{BOOK\_\allowbreak 04}, \texttt{BOOK\_\allowbreak 08}, \texttt{BOOK\_\allowbreak 09}, \texttt{05\_\allowbreak EXPERIMENTS/}); 0 эмпирических подгонок в данном документе \\
+    \bottomrule
+  \end{tabularx}
+
+  \vspace{0.8cm}
+  \begin{abstract}
+    \noindent Настоящая статья представляет собой самодостаточный и строго проверяемый входной документ по математическому ядру исследовательской программы \textbf{D0}, выделенный из полного корпуса (10 книг объёмом $>1.1$~МБ, 889 записей реестра утверждений) специально для внешнего математического и теоретико-физического рецензирования. В текст включены \emph{исключительно} безусловно доказанные конечномерные, алгебраические, операторные и асимптотические результаты, снабжённые по каждой теореме буквальными ссылками на скомпилированные определения и теоремы в \texttt{Lean~4} и воспроизводимые сертификаты на \texttt{Python} (использующие точную рациональную и $\Q(\vp)$-арифметику без подгоночных параметров).
+
+    Последовательно изложены пять блоков: (1)~аксиома D0, вынужденная золотая алгебра $\Q(\vp)$, теорема Борна~2.0 и жёсткость трёхзонной сцены $K(9,11,13)$; (2)~неабелева структура $Q_8 \to \su(2)$, сигнатура $(1,3)$, разрешение корневого фронтира R1/R2/R4 и единственность размерности $D=4$ для конформной бесследовости тензора энергии-импульса Янга--Миллса с тождеством Бьянки ЭЯМ; (3)~базово-слоевое измельчение M1, точная метрика Конна в $\Q(\vp)$, динамический световой конус $c_{\mathrm{D0}}=1$, квазиинволютивный возврат и эндогенная унификация действия; (4)~формальная программа вывода ОТО: параметризованное семейство \texttt{CoreFamily} с морфизмом переносимости приборов \texttt{FamilyMorphism}, глобальная склейка Чеха-0, нелинейный подъём Ньютона--Канторовича на искривлённых сетках и точная дихотомия RAW-216 ($r_{\min}=4$, $O(h^8)$, квантование $q>6$, 4D-кофрейм Бринкманна); (5)~честная карта открытых границ, включая условия переключения \texttt{GR\_\allowbreak closed=true}, доказанную границу отбора \texttt{R5SelectionBoundary} для $(V_{11}, 6/5)$, полный реестр континуальных мостов и обоснование заморозки эмпирического слоя.
+  \end{abstract}
+
+  \vfill
+  \takeaway{Принцип научной честности и трассируемости}{Каждое пронумерованное утверждение в §§1--5 сопровождается прямой ссылкой \texttt{[Lean: ...]} и/или \texttt{[Cert: ...]}. Ни один эмпирический ориентир (CODATA, NuFIT, DESI, PDG) не используется в доказательствах ядра. Все невыведенные физические идентификации и континуальные пределы вынесены в §5 в явном виде.}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ============================================================================
+% SECTION 1
+% ============================================================================
+\section{Аксиома D0, вынужденная золотая алгебра \texorpdfstring{$\Q(\vp)$}{Q(phi)} и жёсткость сцены \texorpdfstring{$K(9,11,13)$}{K(9,11,13)}}
+
+Исходная операциональная постановка \texttt{BOOK\_\allowbreak 00}--\texttt{BOOK\_\allowbreak 01} фиксирует конечный проверяемый протокол регистрации без привлечения внешних континуальных координат или калибровочных констант. Минимальный нетривиальный акт различения задаётся бинарным расщеплением с прямым одношаговым весом $p \in (0,1)$ и возвратной ветвью, реализующей двукратное прохождение того же канала с мультипликативным весом $p^2$.
+
+\subsection{Вынужденное золотое уравнение возврата и групповая жёсткость}
+
+\begin{definition}[Золотая алгебра ядра]
+  \label{def:phi-core}
+  В \texttt{D0.\allowbreak Core.\allowbreak Phi} определяются вещественные постоянные
+  \[
+    \vp := \frac{1+\sqrt{5}}{2}, \qquad
+    \psi := \frac{1-\sqrt{5}}{2}, \qquad
+    p := \vp^{-1} = \frac{\sqrt{5}-1}{2}, \qquad
+    \delta_0 := \frac{p - p^2}{2} = \frac{1}{2\vp^3} = \frac{\sqrt{5}-2}{2}.
+  \]
+  Через $\mathrm{splitMasses}(x) := \{a + b x \in \R \mid a, b \in \Z\}$ обозначается аддитивная $\Z$-группа знаковых сравнений конечных кратностей двух исходов с весами $x$ и $1-x$.
+  \tracelean{D0.Core.Phi.phi; D0.Phi.splitMasses}
+\end{definition}
+
+\begin{theorem}[Единственность положительного корня и замыкание единицы]
+  \label{thm:phi-unique}
+  Постоянная $p = \vp^{-1} > 0$ удовлетворяет уравнению исчерпывающего двухшагового возврата
+  \[
+    p + p^2 = 1, \qquad \vp^2 = \vp + 1, \qquad \vp + \psi = 1, \qquad \vp\psi = -1.
+  \]
+  Более того, для любого $x \in \R$ с $x > 0$ из $x + x^2 = 1$ необходимо следует $x = p$.
+  \tracelean{D0.Phi.p\_\allowbreak unit\_\allowbreak closure; D0.Phi.p\_\allowbreak unique\_\allowbreak positive; D0.Core.Phi.primitive\_\allowbreak quadratic\_\allowbreak unique\_\allowbreak pos\_\allowbreak root}
+\end{theorem}
+
+\begin{proof}[Схема формального доказательства]
+  Из $x + x^2 = 1$ следует $(2x + 1)^2 = 5 = (\sqrt{5})^2$. При $x > 0$ ветвь $2x + 1 = -\sqrt{5}$ невозможна ввиду $\sqrt{5} \ge 0$, откуда однозначно $x = (\sqrt{5}-1)/2 = \vp^{-1}$.
+\end{proof}
+
+Существенно сильнее скалярного квадратного уравнения операциональная характеристика через сохранение группы знаковых сравнений при переходе внутрь более вероятной ветви (без постулирования длины возврата заранее):
+
+\begin{theorem}[Операциональная эквивалентность золотого веса]
+  \label{thm:heavy-branch-iff}
+  Пусть $x \in [1/2, 1)$. Тогда следующие три условия попарно эквивалентны:
+  \begin{enumerate}
+    \item умножение на $x$ сохраняет группу знаковых сравнений: $x \cdot \mathrm{splitMasses}(x) = \mathrm{splitMasses}(x)$;
+    \item $x^2 \in \mathrm{splitMasses}(x)$ и существует конечное детерминированное дерево чтений $u$ (\texttt{FiniteSplitEvent x u}) такое, что $x \cdot u = 1 - x$;
+    \item $x = p = \vp^{-1}$.
+  \end{enumerate}
+  Кроме того, если на конечном множестве пересечений $s$ локальные веса $w_i \in [1/2, 1)$ удовлетворяют условию~(1), то без предположения однородности их произведение равно $\prod_{i \in s} w_i = p^{|s|}$.
+  \tracelean{D0.Phi.heavy\_\allowbreak branch\_\allowbreak iff\_\allowbreak golden; D0.Phi.finite\_\allowbreak split\_\allowbreak iff\_\allowbreak golden; D0.Phi.heavy\_\allowbreak branch\_\allowbreak product}
+\end{theorem}
+
+\begin{proposition}[Квадратичное расширение $\Q(\vp)$ и операторный цикл ABCD]
+  \label{prop:galois-abcd}
+  Поле $\Q(\vp)$ имеет степень $2$ над $\Q$ (минимальный многочлен $X^2 - X - 1$) и ровно два $\Q$-автоморфизма, нетривиальный из которых переставляет $\vp \leftrightarrow \psi$. Для любых двух эндоморфизмов $T_\vp, T_\psi$ на конечном пространстве с $T_\vp + T_\psi = I$ и $T_\vp T_\psi = -I$ тождественно выполняются четыре операторных соотношения цикла \textsf{ABCD}:
+  \[
+    A_\Sigma = T_\vp + T_\psi = I, \quad
+    B_N = T_\vp T_\psi = -I, \quad
+    C_+ = T_\vp^2 - T_\vp = I, \quad
+    D_- = T_\psi^2 - T_\psi = I,
+  \]
+  а нетривиальный автоморфизм Галуа фиксирует $(A_\Sigma, B_N)$ и переставляет $C_+ \leftrightarrow D_-$.
+  \trace{D0.Algebra.GaloisPhiNontrivial; D0.Claims.VietaGaloisAbcd}{vp\_\allowbreak vieta\_\allowbreak galois\_\allowbreak abcd.py}
+\end{proposition}
+
+\subsection{Конечная единственность правила Борна~2.0}
+
+В конечномерном измерительном слое \texttt{BOOK\_\allowbreak 02 §02.22.1} вероятностное считывание выводится не из континуальной теоремы Глисона, а из линейного восстановления положительного отклика на конечном множестве эффектов.
+
+\begin{theorem}[Единственность конечного считывания Борна~2.0]
+  \label{thm:born-finite}
+  Пусть на конечном наборе исходов заданы неотрицательные отклики $r_i \ge 0$ с положительной суммой $R = \sum_i r_i > 0$. Тогда:
+  \begin{enumerate}
+    \item единственное распределение $p_i$, удовлетворяющее восстановлению отклика $p_i R = r_i$, есть $p_i = r_i / R$, причём $p_i \ge 0$ и $\sum_i p_i = 1$;
+    \item для любых двух различных положительных откликов $r_i \neq r_j$ степенной закон считывания $(r_i/r_j)^e$ ($e \in \N$) совместим с восстановлением отклика тогда и только тогда, когда $e = 1$;
+    \item в классе вещественных квадратичных форм от фазы инвариантность относительно поворота на $\pi/2$ (\texttt{QuarterTurnInvariant}) однозначно выделяет $x^2 + y^2$, тогда как сохранение симплектической площади недостаточно (сдвиг $(x,y)\mapsto(x+y,y)$ переводит $x^2+y^2$ в $5$ в точке $(1,1)$).
+  \end{enumerate}
+  \trace{D0.Core.BornFiniteEffects.finite\_\allowbreak effect\_\allowbreak born\_\allowbreak readout\_\allowbreak unique; D0.Core.BornAreaPreservationNoGo}{vp\_\allowbreak born\_\allowbreak quadratic\_\allowbreak origin.py}
+\end{theorem}
+
+\subsection{Жёсткость и спектральная реконструкция трёхзонной сцены $K(9,11,13)$}
+
+Конечная сцена взаимодействий в \texttt{BOOK\_\allowbreak 01}--\texttt{BOOK\_\allowbreak 02} задаётся полным трёхдольным графом $K(9,11,13)$ с тремя зонами $|V_9|=9$, $|V_{11}|=11$, $|V_{13}|=13$, общим числом вершин $|V|=33$, рёбер $|E|=359$ и треугольников $|T|=1287$. Ниже собраны четыре независимых теоремы жёсткости, фиксирующие $K(9,11,13)$ без свободных параметров.
+
+\begin{theorem}[Четырёхкратная жёсткость графа сцены $K(9,11,13)$]
+  \label{thm:scene-rigidity}
+  Полный трёхдольный граф $K(9,11,13)$ однозначно (с точностью до изоморфизма) выделяется каждым из следующих четырёх независимых критериев:
+  \begin{enumerate}
+    \item \emph{Центрированная лестница Люка:} в окне $[9,13]$ существует единственное число Люка $L_5 = 11$ (при нумерации $L_0=2, L_1=1, L_2=3, L_3=4, L_4=7, L_5=11, L_6=18$), и минимальная лестница с шагом $2$ без пропуска центра даёт $(9, 11, 13)$.
+    \item \emph{Плотная операторная жёсткость по рангам и прогулкам:} любой простой неориентированный граф на $n \le 33$ вершинах с $T \le 1287$ треугольниками и числом двушаговых прогулок $W = \sum_v d_v^2 \ge 15691$ (или без возвратов $U = W - 2E \ge 14973$) изоморфен $K(9,11,13)$. Аналогично, симметричная $(0,1)$-матрица с нулевой диагональю при $n=33$, $\rank A \le 3$ и $\Tr(A^2) = 718$ однозначно изоморфна матрице смежности $K(9,11,13)$ (и даёт $\Tr(A^3) = 7722$).
+    \item \emph{Обратная спектральная жёсткость верхнего лапласиана Ходжа $\Delta_2$:} для произвольного полного трёхдольного графа $K(a,b,c)$ тройка инвариантов $(D, H, M_2) = (\dim C_2, \dim\ker\Delta_2, \Tr(\Delta_2^2)) = (abc, (a-1)(b-1)(c-1), abc(a+b+c+6))$ однозначно восстанавливает мультимножество $\{a,b,c\}$ как корни кубического полинома $x^3 - Vx^2 + Ex - T$. При $(D,H,M_2)=(1287, 960, 50193)$ единственный набор корней есть $\{9,11,13\}$.
+    \item \emph{Композиционный селектор конечной стоимости:} при $P_2 = \sum (n_i/N)^2 = 371/1089$ среди всех 17 разбиений $N=33$ минимум $\sum n_i^3 = 4257$ достигается единственно на $(9,11,13)$, а оценка $U$-статистики $\rho_L < 1$ при $L \ge 3$ строго исключает любые кратные репликации $N \ge 66$.
+  \end{enumerate}
+  \trace{D0.Synthesis.WalkSceneRecognition; D0.Synthesis.DenseOperatorSceneRigidity; D0.Synthesis.TopHodgeSpectralSceneReconstruction; D0.Synthesis.ZoneCountCompleteness.finite\_\allowbreak cost\_\allowbreak selector}{vp\_\allowbreak scene\_\allowbreak triple\_\allowbreak unique.py; vp\_\allowbreak spectral\_\allowbreak scene\_\allowbreak rigidity.py}
+\end{theorem}
+
+\begin{proposition}[Точный спектр лапласиана и блочное разложение $K(9,11,13)$]
+  \label{prop:scene-spectrum}
+  Степени вершин в зонах равны $(d_9, d_{11}, d_{13}) = (24, 22, 20)$. Матрица смежности $A_K$ имеет ранг $3$ и ядро размерности $30$ (внутризонные векторы с нулевой суммой: $8 + 10 + 12 = 30$). Комбинаторный лапласиан $L = D - A_K$ имеет точный спектр
+  \[
+    \operatorname{Spec}(L) = \bigl\{\, 0^{1},\; 20^{12},\; 22^{10},\; 24^{8},\; 33^{2} \,\bigr\},
+  \]
+  а случайное блуждание $P_{\mathrm{RW}} = D^{-1} A_K$ индуцирует ортогональное (по весу степеней) разложение $\Q^{33} = A_{30} \oplus S_1 \oplus D_2$, на котором $I - P_{\mathrm{RW}} \simeq I_{30} \oplus 0 \oplus T_2$ с активным блоком $T_2 = \begin{pmatrix} 3/2 & 1/16 \\ 1/10 & 3/2 \end{pmatrix}$ и собственными значениями $\frac{3}{2} \pm \frac{\sqrt{10}}{40}$.
+  \trace{D0.VNext2.SceneLaplacianSpectrumForced; D0.Synthesis.PhasonActiveSceneConjugacy}{vp\_\allowbreak scene\_\allowbreak laplacian\_\allowbreak spectrum\_\allowbreak forced.py; vp\_\allowbreak laplacian\_\allowbreak 3x3\_\allowbreak correct.py}
+\end{proposition}
+
+% ============================================================================
+% SECTION 2
+% ============================================================================
+\section{Неабелева структура \texorpdfstring{$Q_8 \to \su(2)$}{Q8 -> su(2)}, сигнатура \texorpdfstring{$(1,3)$}{(1,3)} и единственность \texorpdfstring{$D=4$}{D=4} для бесследовости Янга--Миллса}
+
+Переход от скалярного цикла \textsf{ABCD} к неабелевой калибровочной структуре и четырёхмерной лоренцевой геометрии опирается на знаково-расширенный октет $\Omega_8 = \textsf{ABCD} \times \{+,-\}$, минимальность группы кватернионов $Q_8$ и точную конформную дихотомию для тензора энергии-импульса Янга--Миллса.
+
+\subsection{Группа кватернионов $Q_8$, алгебра $\su(2)$ и разрешение R1, R2, R4}
+
+\begin{theorem}[Неабелева структура $Q_8$ и тождество Якоби для $\su(2)$]
+  \label{thm:q8-su2}
+  Среди неабелевых групп порядка $8$ группа кватернионов $Q_8 = \{\pm 1, \pm i, \pm j, \pm k\}$ является единственной дедекиндовой группой (все подгруппы нормальны, причём $[Q_8, Q_8] = Z(Q_8) = \Phi(Q_8) = \{\pm 1\} \cong \Z_2$). В кольце целочисленных кватернионов $\mathrm{Quaternion}\;\Z$ мнимые единицы $q_I, q_J, q_K$ удовлетворяют неабелевым коммутационным соотношениям
+  \[
+    q_I q_J - q_J q_I = 2 q_K, \qquad
+    q_J q_K - q_K q_J = 2 q_I, \qquad
+    q_K q_I - q_I q_K = 2 q_J,
+  \]
+  а скобка Ли $[A, B] := AB - BA$ в любом ассоциативном кольце антисимметрична и удовлетворяет тождеству Якоби:
+  \[
+    [A, [B, C]] + [B, [C, A]] + [C, [A, B]] = 0.
+  \]
+  \trace{D0.GRClosure.Q8EYMBianchi.q8\_\allowbreak commutator\_\allowbreak ij; q8\_\allowbreak commutator\_\allowbreak jk; q8\_\allowbreak commutator\_\allowbreak ki; lieBracket\_\allowbreak antisymm; lieBracket\_\allowbreak jacobi; D0.Claims.Q8DedekindMinimality}{vp\_\allowbreak q8\_\allowbreak dedekind\_\allowbreak minimality.py; vp\_\allowbreak track2\_\allowbreak gr\_\allowbreak ym\_\allowbreak global\_\allowbreak closure.py}
+\end{theorem}
+
+Сопряжение $Q_8$-структуры с канонической парой $(D, A_K)$ на $K(9,11,13)$ конструктивно закрывает три из пяти узлов корневого операторного фронтира (\texttt{R1}, \texttt{R2}, \texttt{R4}; узел \texttt{R3} закрывается в §3, а узел \texttt{R5} исследуется в §5):
+
+\begin{theorem}[Разрешение узлов корневого фронтира R1, R2 и R4]
+  \label{thm:root-r1-r2-r4}
+  На трёхмерном зонном факторе графа $K(9,11,13)$ с матрицей степеней $D = \operatorname{diag}(24,22,20)$ и матрицей зонной смежности $B = \begin{pmatrix} 0 & 11 & 13 \\ 9 & 0 & 13 \\ 9 & 11 & 0 \end{pmatrix}$ выполняются следующие точные утверждения:
+  \begin{enumerate}
+    \item \textbf{R1 (коллапс коммутанта и циклическая фиксация ориентации):} $[D, B] \neq 0$, и внутри $M_3(\Q)$ ($\dim=9$) совместный коммутант $\dim(Z(D) \cap Z(B)) = 1$ ($\Q \cdot I_3$), что устраняет непрерывную $GL(3)/O(3)$-свободу базиса на тривиальном изотипе. Сопряжение $(V_9, V_{11}, V_{13}) \leftrightarrow (L_i, L_j, L_k)$ фиксирует ориентацию до знакопеременной группы $A_3 \subset S_3$ (контроль: на $K(11,11,11)$ имеем $\dim(Z(D_{\mathrm{eq}}) \cap Z(B_{\mathrm{eq}})) = 5$).
+    \item \textbf{R2 (строгое сжатие вероятностно-нормированного оператора):} на ортогональном дополнении $\mathbf{1}^\perp$ оператор $P_{\mathrm{RW}} = D^{-1}A_K$ имеет $30$-мерное нулевое ядро $A_{30}$ и два нетривиальных корня полинома $q(x) = x^2 + x + 39/160$, для которых $q(-4/5) > 0$, $q(-1/2) < 0$, $q(0) > 0$, откуда строгое сжатие $\rho(P_{\mathrm{RW}}|_{\mathbf{1}^\perp}) < 4/5 < 1$.
+    \item \textbf{R4 (базисно-независимое разделение ветвей $S_3$):} инвариант подобия $I_3(\sigma) := \Tr(D^2 \sigma D \sigma^{-1})$ на $\sigma \in S_3$ принимает $6$ попарно различных целых значений ($31768, 31936, 31952, 32288, 32304, 32472$) и разделяет два сопряжённых $3$-цикла $\sigma_+, \sigma_-$ точным вандермондовым хиральным зазором $(24-22)(22-20)(24-20) = 16$ (контроль: на $K(11,11,11)$ все $6$ значений схлопываются в $31944$).
+  \end{enumerate}
+  \tracecert{vp\_\allowbreak track4\_\allowbreak root\_\allowbreak frontier\_\allowbreak q8\_\allowbreak resolution.py}
+\end{theorem}
+
+\subsection{Лоренцева сигнатура \texorpdfstring{$(1,3)$}{(1,3)} и единственность \texorpdfstring{$D=4$}{D=4} для бесследовости Янга--Миллса}
+
+Разделение четырёх ролей \textsf{ABCD} на одну выделенную ось регистрации ($1 \in Q_8$) и три взаимно антикоммутирующих пространственных направления ($i, j, k \in Q_8 \leftrightarrow V_9, V_{11}, V_{13}$) фиксирует квадратичную форму сигнатуры $(1,3)$ на конечном четырёхмерном носителе (\texttt{D0.\allowbreak Claims.\allowbreak Signature31Split}, \texttt{D0.\allowbreak VNext2.\allowbreak Rank3MetricSignature}). В связке с калибровочной структурой $\su(2)$ ключевую роль в отборе размерности пространства-времени играет конформная бесследовость тензора энергии-импульса Янга--Миллса.
+
+\begin{theorem}[Единственность $D = 4$ для бесследовости Янга--Миллса]
+  \label{thm:ym-traceless-d4}
+  Пусть в размерности пространства-времени $D \in \N$ след тензора энергии-импульса поля Янга--Миллса с плотностью квадрата напряжённости $F^2 \in \R$ задаётся стандартной формулой
+  \[
+    \mathrm{ymStressTrace}(D, F^2) := F^2 - \frac{D}{4} F^2 = \left(1 - \frac{D}{4}\right) F^2.
+  \]
+  Тогда:
+  \begin{enumerate}
+    \item при $D = 4$ след тождественно равен нулю для любого $F^2 \in \R$, и в покомпонентной записи для произвольного вектора $F_2 : \mathrm{Fin}\;4 \to \R$ выполняется $\sum_{\mu=0}^{3}\!\bigl(F_2(\mu) - \tfrac{1}{4}\sum_{\nu=0}^{3} F_2(\nu)\bigr) = 0$;
+    \item для любого ненулевого поля ($F^2 \neq 0$) имеет место точная эквивалентность
+    \[
+      \mathrm{ymStressTrace}(D, F^2) = 0 \;\Longleftrightarrow\; D = 4.
+    \]
+  \end{enumerate}
+  \trace{D0.GRClosure.Q8EYMBianchi.ym\_\allowbreak traceless\_\allowbreak D4; ym\_\allowbreak traceless\_\allowbreak iff\_\allowbreak D4; ym\_\allowbreak stress\_\allowbreak trace\_\allowbreak sum\_\allowbreak D4}{vp\_\allowbreak track2\_\allowbreak gr\_\allowbreak ym\_\allowbreak global\_\allowbreak closure.py}
+\end{theorem}
+
+\begin{theorem}[Алгебраическая совместимость Бьянки системы Эйнштейна--Янга--Миллса]
+  \label{thm:eym-bianchi}
+  Пусть $V$ — вещественное векторное пространство, $\mathrm{div} : V \to_{\R} V$ — линейный оператор ковариантной дивергенции, $G, T \in V$ и $\kappa \in \R$. Если $\mathrm{div}(G) = 0$ (свёрнутое второе тождество Бьянки) и $\mathrm{div}(T) = 0$ (закон сохранения Янга--Миллса на решениях $D^\mu F_{\mu\nu}^a = 0$), то для произвольной константы связи $\kappa$ выполняется
+  \[
+    \mathrm{div}(G - \kappa T) = 0.
+  \]
+  \trace{D0.GRClosure.Q8EYMBianchi.eym\_\allowbreak bianchi\_\allowbreak compatibility}{vp\_\allowbreak track2\_\allowbreak gr\_\allowbreak ym\_\allowbreak global\_\allowbreak closure.py}
+\end{theorem}
+
+% ============================================================================
+% SECTION 3
+% ============================================================================
+\section{Базово-слоевое измельчение M1, динамическое \texorpdfstring{$c_{\mathrm{D0}} = 1$}{c\_D0 = 1} и эндогенное действие}
+
+В ранних редакциях теории (\texttt{BOOK\_\allowbreak 02 §§02.15.2, 02.15.5}) были выявлены два структурных препятствия: (i)~сырые прогулки по вершинам $K(9,11,13)$ растут как $\rho^n$ ($\rho \approx 21.8374 > \vp^4$), нарушая 4D-закон Вейля и расщепляясь на неэквивалентные правила \texttt{W}/\texttt{NB} ($15708 \neq 14990$); (ii)~диагональный оператор Дирака $D_{N+1} = D_N \oplus (N+1) I_a$ коммутирует с проектором $p_0=(1,0)$, что обращает метрику Конна в бесконечность. Оба препятствия снимаются одновременно базово-слоевой факторизацией M1.
+
+\subsection{Базово-слоевое измельчение M1 и динамический световой конус \texorpdfstring{$c_{\mathrm{D0}} = 1$}{c\_D0 = 1}}
+
+Согласно фактору по профилю будущих ответов (\texttt{D0.\allowbreak Foundation.\allowbreak VerificationCore.\allowbreak representedRecord\_\allowbreak eq\_\allowbreak iff}), вершины внутри одной зоны неразличимы за один такт смежности. Следовательно, операциональному измельчению подлежат только $4$ различимых канала ролей M1 (ось регистрации и $3$ пространственных орбиты), каждый из которых кодируется золотым языком останова $W_n^\vp$ (слова длины $n$ без подслова \texttt{11}, $|W_n^\vp| = F_{n+2}$), тогда как граф $K(9,11,13)$ остаётся фиксированным $33$-мерным внутренним слоем:
+\[
+  \mathcal{B}_n := (W_n^\vp)^4 \otimes \Q^{33}, \qquad
+  \dim_{\mathrm{base}}(n) = F_{n+2}^4 \sim \frac{\vp^8}{25}\,(\vp^n)^4, \qquad
+  \dim \mathcal{B}_n = 33\, F_{n+2}^4.
+\]
+
+\begin{theorem}[Точное $\Q(\vp)$-разбиение, инвариантность метрики Конна и $c_{\mathrm{D0}} = 1$]
+  \label{thm:m1-base-fiber}
+  На базово-слоевом измельчении $\mathcal{B}_n$ с цилиндрической мерой Перрона--Фробениуса $\mu_n(w) = \vp^{-n}$ (если $w$ оканчивается на \texttt{0}) и $\mu_n(w) = \vp^{-(n+1)}$ (если $w$ оканчивается на \texttt{1}) выполняются следующие точные утверждения:
+  \begin{enumerate}
+    \item \textbf{Точное разбиение единицы:} $\vp^{-1} + \vp^{-2} = 1$, откуда $\sum_{w \in W_n^\vp} \mu_n(w) = 1$ тождественно в $\Q(\vp)$, каноническое вложение $\iota_n : w \mapsto w0$ сохраняет левые координаты $x_{n+1}(w0) = x_n(w)$, а расстояние Громова--Хаусдорфа до $[0,1]^4$ не превосходит $\vp^{-n} \to 0$.
+    \item \textbf{Точная инвариантность спектральной дистанции Конна:} для оператора Дирака ближайших соседей с весами Перрона масштабирование оператора в $\vp^n$ раз масштабирует обратную дистанцию в $\vp^{-n}$ раз без трансцендентного дрейфа: $(d_0 \vp^{-n})\vp^n = d_0$, причём $\|[D_n^{(1)}, \pi(p_0)]\| = \vp^n > 0$ и $d_n(w_a, w_b) = |x_n(w_a) - x_n(w_b)|$.
+    \item \textbf{Динамическая скорость светового конуса $c_{\mathrm{D0}} = 1$:} при согласованном золотом шаге $\Delta x_n = \Delta x_0 \vp^{-n}$, $\Delta t_n = \Delta t_0 \vp^{-n}$ ($\Delta x_0 = \Delta t_0 > 0$) локальная скорость распространения тождественно равна $c_{\mathrm{D0}} = \Delta x_n / \Delta t_n = 1$ на каждой глубине $n$, а унитарное $Q_8$-блуждание ближайших соседей имеет строго нулевую амплитуду вне $|x - x_0| \le t$ и насыщает границу $|x - x_0| = t$.
+  \end{enumerate}
+  \trace{D0.GRClosure.M1InvolutiveReturn.golden\_\allowbreak base\_\allowbreak fiber\_\allowbreak partition; m1\_\allowbreak dynamical\_\allowbreak light\_\allowbreak cone\_\allowbreak unity; m1\_\allowbreak connes\_\allowbreak distance\_\allowbreak scaling}{vp\_\allowbreak track1\_\allowbreak m1\_\allowbreak base\_\allowbreak fiber\_\allowbreak refinement.py}
+\end{theorem}
+
+\subsection{Квазиинволютивный возврат на классе приборов M1}
+
+Для переноса условия допуска (\texttt{Admission}) за пределы одной фиксированной пары вопросов (\texttt{BOOK\_\allowbreak 07 §7.8}) требуется контроль дефекта двукратного возврата $T_h^2 - I$ на произвольном приборе класса M1.
+
+\begin{theorem}[Замыкание квазиинволютивного возврата]
+  \label{thm:quasi-involutive}
+  Пусть $E$ — нормированное кольцо с единицей ($\|1\| = 1$), $T : \N \to E$ — семейство операторов первого возврата на приборе M1, а $h, \mathrm{liftNorm} : \N \to \R$ — последовательности шага сетки и нормы правого обратного подъёма. Если существуют постоянные $C, M \ge 0$ такие, что:
+  \[
+    0 \le \mathrm{liftNorm}(n) \le M, \qquad
+    \|T(n)^2 - 1\| \le C \cdot h(n)^2 \quad (\forall n \in \N), \qquad
+    \lim_{n\to\infty} h(n) = 0,
+  \]
+  то взвешенный дефект возврата стремится к нулю:
+  \[
+    \lim_{n\to\infty} \bigl(1 + \mathrm{liftNorm}(n)\bigr)\,\|T(n)^2 - 1\| = 0.
+  \]
+  \trace{D0.GRClosure.M1InvolutiveReturn.quasi\_\allowbreak involutive\_\allowbreak return\_\allowbreak closure}{vp\_\allowbreak track2\_\allowbreak gr\_\allowbreak ym\_\allowbreak global\_\allowbreak closure.py}
+\end{theorem}
+
+\subsection{Эндогенная единственность золотой стоимости и унификация действия}
+
+В \texttt{BOOK\_\allowbreak 00 §00.3e} протокол \texttt{ActionProtocol} допускал избыточную свободу стоимостей $(c_1, c_2)$ (в частности, удвоенную пару $(2,4)$). Сертификат трека~3 устраняет эту свободу и связывает золотую стоимость, коды Крафта, когерентную интерференцию $Q_8$ и вариацию Якоби функционала $B_N = H + J$ в единую конструкцию:
+
+\begin{proposition}[Эндогенная унификация действия ядра]
+  \label{prop:endogenous-action}
+  В точной арифметике $\Q(\vp)$ и $\Q$ выполняются четыре взаимно согласованных свойства:
+  \begin{enumerate}
+    \item \textbf{Единственность золотой стоимости:} при двухшаговом возврате $c_2 = 2 c_1$ и мультипликативной нормировке выживания $b^{-c_1} + b^{-c_2} = 1$ единственное положительное решение даёт $b^{c_1} = \vp$ и безразмерные веса $w(\gamma) = \vp^{-C(\gamma)/\hbar_{\mathrm{D0}}}$ с $C(A)=1, C(B)=2$ (в единицах $\hbar_{\mathrm{D0}} = c_1$). На всех полных префиксных разрезах глубины $1 \dots 8$ сумма $\sum_\gamma p^{C(\gamma)} = 1$ точна; при фиксированной базе $\vp$ контрольная пара $(2,4)$ даёт $p^2 + p^4 = 7 - 4\vp \neq 1$, а среди всех $36$ целых пар $(c_1, c_2) \in \{1,\dots,6\}^2$ условию удовлетворяют ровно $(1,2)$ и $(2,1)$ ($34$ пары отвергнуты).
+    \item \textbf{Насыщение Крафта для счёта истории $S(\gamma) = \mathrm{Cost} - \mathrm{Info}$:} для оптимального префиксного кодирования выполняется $Z = \sum_\gamma \mu(\gamma) f_\gamma^2 = 1$ и доля раннего приёма $P_{\mathrm{early}} = (1 + pZ)^{-1} = p$, тогда как любое избыточное удорожание строго понижает $Z < 1$ и детектируется неравенством $P_{\mathrm{early}} > p$.
+    \item \textbf{Когерентная интерференция знака порядка $Q_8$ против декогеренции чётности стоимости:} на золотом расщепителе $U_\vp = \begin{pmatrix} \sqrt{p} & -p \\ p & \sqrt{p} \end{pmatrix}$ противоположные порядки ($\sigma = \pm 1$) дают отклики $(1, 0)$ против $(p^6, 4p^3)$ с контрастом $4p^3 \approx 0.94427$, тогда как промежуточное измерение чётности стоимости схлопывает оба порядка в одинаковое распределение $(p^2 + p^4, 2p^3)$ с тождественно нулевым контрастом.
+    \item \textbf{Инвариантность тепловых моментов и вариация Якоби:} для инволютивной двухпроходной эволюции $V^2 = I$ сопряжение $\Delta' = V \Delta V^{-1}$ сохраняет все моменты $\Tr(\Delta^k)$, а первая вариация $J = -\log\det(I - zF)$ точно равна $\delta J = \Tr\bigl(z(I - zF)^{-1}\delta F\bigr)$, обеспечивая инвариантность нормированного ковектора поля $\ell = \Gamma^{-1}\delta J$ при двухпроходном удвоении.
+  \end{enumerate}
+  \tracecert{vp\_\allowbreak track3\_\allowbreak endogenous\_\allowbreak action\_\allowbreak unification.py}
+\end{proposition}
+
+% ============================================================================
+% SECTION 4
+% ============================================================================
+\section[Программа вывода ОТО и дихотомия RAW-216]{Программа вывода ОТО: \texttt{CoreFamily}, Чеха-0, подъём Канторовича и дихотомия RAW-216}
+
+Центральным техническим результатом недавней формализации (\texttt{D0.\allowbreak GRClosure.\allowbreak *}, коммит \texttt{e075c309c}) является перенос ключевых механизмов вывода уравнений Эйнштейна--Янга--Миллса из прототипов в полностью скомпилированный и свободный от \texttt{sorry} код \texttt{Lean~4.30.0}.
+
+\subsection{Параметризованное семейство \texttt{CoreFamily} и переносимость приборов \texttt{FamilyMorphism}}
+
+Исходный контракт \texttt{D0.\allowbreak GRFinish.\allowbreak Family} фиксировал размерности \texttt{Fin 42} (уравнения) и \texttt{Fin 74} (пробы) для одной семьи историй. В модуле \texttt{D0.\allowbreak GRClosure.\allowbreak CoreFamily} эта конструкция обобщена на произвольные индексные типы \texttt{EqIdx}, \texttt{ProbeIdx} (позволяющие включать сектор Янга--Миллса $\su(2)$) и снабжена функториальным транспортом между приборами.
+
+\begin{definition}[Ступень линеаризации и параметризованное семейство \texttt{CoreFamily}]
+  \label{def:core-family}
+  Ступень \texttt{Stage} состоит из нормированных пространств $V, W$ над $\R$, ограниченных линейных функционалов $\mathrm{paid} : V \to_L \R$, $\mathrm{source} : W \to_L \R$, скалярного усиления $\mathrm{gain} \in \R$ и непрерывных линейных операторов $\mathrm{project} : V \to_L W$, $\mathrm{lift} : W \to_L V$, с производными функционалами
+  \[
+    \mathrm{normalized}(s) := s.\mathrm{gain}^{-1} \cdot s.\mathrm{paid}, \qquad
+    \mathrm{pull}(s) := s.\mathrm{source} \circ s.\mathrm{project}.
+  \]
+  Последовательность функционалов $u_n : V_n \to_L \R$ называется \emph{малой} (\texttt{small}), если $(1 + \|s_n.\mathrm{lift}\|)\,\|u_n\| \to 0$ при $n \to \infty$ (множитель $1 + \|\mathrm{lift}\|$ запрещает скрывать невязку за счёт роста правого обратного). Лента $t$ \emph{стационарна} (\texttt{stationary t}), если последовательность $\mathrm{normalized}(s_n)$ мала.
+  \tracelean{D0.GRClosure.Stage; D0.GRClosure.CoreFamily; D0.GRClosure.CoreFamily.small}
+\end{definition}
+
+\begin{theorem}[Обобщённое замыкание \texttt{CoreFamily.sameFamily}]
+  \label{thm:core-same-family}
+  Для произвольных типов \texttt{EqIdx}, \texttt{ProbeIdx} и любого семейства $F : \mathrm{CoreFamily}\;\mathrm{EqIdx}\;\mathrm{ProbeIdx}$, удовлетворяющего тройке обязательств \texttt{F.Limits}, \texttt{F.Admission} и \texttt{F.Work} (положительность усиления, правый обратный $\mathrm{project} \circ \mathrm{lift} = \id_W$ и малость разности $\mathrm{normalized} - \mathrm{pull}$), выполняются:
+  \begin{enumerate}
+    \item перенос стационарности: $F.\mathrm{stationary}(t) \iff F.\mathrm{small}(t, \mathrm{pull})$;
+    \item восстановление источника: $F.\mathrm{stationary}(t) \implies \lim_{n\to\infty} \|(F.\mathrm{stage}\;t\;n).\mathrm{source}\| = 0$;
+    \item полное заключение $F.\mathrm{Conclusion}$: положительность усилений, стационарность всех допущенных лент, существование неразрешимой (off-shell) нестационарной ленты, существование искривлённого решения и точная характеризация решений
+    \[
+      \forall x \in F.\mathrm{Field},\qquad
+      F.\mathrm{solves}(x) \;\Longleftrightarrow\;
+      \exists t,\; F.\mathrm{issued}(t) \wedge F.\mathrm{tends}(t, x) \wedge F.\mathrm{stationary}(t).
+    \]
+  \end{enumerate}
+  \tracelean{D0.GRClosure.CoreFamily.transfer; D0.GRClosure.CoreFamily.recoverSource; D0.GRClosure.CoreFamily.sameFamily}
+\end{theorem}
+
+\begin{theorem}[Инвариантность вывода ОТО относительно смены прибора]
+  \label{thm:family-morphism}
+  Пусть $\Phi : \mathrm{FamilyMorphism}\;F_1\;F_2$ — биективное соответствие лент и полей между двумя семействами с равномерной двусторонней эквивалентностью взвешенных норм ($C \ge 1$):
+  \[
+    C^{-1}\,\mathcal{N}_1(t, n) \;\le\; \mathcal{N}_2(\Phi.\mathrm{mapTape}(t), n) \;\le\; C\,\mathcal{N}_1(t, n),
+  \]
+  где $\mathcal{N}_k(t, n) := (1 + \|(F_k.\mathrm{stage}\;t\;n).\mathrm{lift}\|)\,\|(F_k.\mathrm{stage}\;t\;n).\mathrm{normalized}\|$. Тогда $\Phi$ сохраняет стационарность ($F_1.\mathrm{stationary}(t) \iff F_2.\mathrm{stationary}(\Phi.\mathrm{mapTape}(t))$) и переносит полное заключение:
+  \[
+    F_1.\mathrm{Conclusion} \;\Longrightarrow\; F_2.\mathrm{Conclusion}.
+  \]
+  \trace{D0.GRClosure.FamilyMorphism.transportStationary; D0.GRClosure.\allowbreak FamilyMorphism.\allowbreak transportConclusion}{vp\_\allowbreak core\_\allowbreak gr\_\allowbreak family\_\allowbreak transport.py}
+\end{theorem}
+
+\subsection{Глобальная склейка Чеха-0 по неабелеву атласу}
+
+Локальные карты с калибровочной и реперной группой $G$ (в частности, $G = SO(1,3) \times SU(2)$) склеиваются в глобальный функционал невязки без потери равномерных оценок:
+
+\begin{theorem}[Склейка Чеха-0 и глобальная перенормируемость невязки]
+  \label{thm:cech0}
+  Пусть $A : \mathrm{GaugeAtlas}\;M\;I\;G$ — атлас с покрытием $\{U_\alpha\}_{\alpha \in I}$ и коциклом перехода $g_{\alpha\beta} \in G$ ($g_{\alpha\alpha} = 1$, $g_{\alpha\beta} g_{\beta\gamma} = g_{\alpha\gamma}$). Тогда:
+  \begin{enumerate}
+    \item $g_{\beta\alpha} = g_{\alpha\beta}^{-1}$ для всех $\alpha, \beta \in I$;
+    \item для любого согласованного семейства локальных сечений $S : A.\mathrm{LocalSections}\;X$ ($g_{\alpha\beta} \cdot s_\beta(x) = s_\alpha(x)$ на $U_\alpha \cap U_\beta$) и любой $G$-инвариантной невязки $\mathrm{res} : X \to \R$, удовлетворяющей локальной оценке $\mathrm{res}(s_\alpha(x)) \le \varepsilon$ на $U_\alpha$, существует глобальная функция $\mathrm{globalRes} : M \to \R$, совпадающая с $\mathrm{res}(s_\alpha(x))$ на каждой карте и удовлетворяющая $\mathrm{globalRes}(x) \le \varepsilon$ всюду на $M$;
+    \item для скалярных (калибровочно-инвариантных) локальных функций $f_\alpha : M \to Y$, совпадающих на пересечениях, глобальная склейка $F : M \to Y$ существует и единственна.
+  \end{enumerate}
+  \trace{D0.GRClosure.GaugeAtlas.cocycle\_\allowbreak inv; cech0\_\allowbreak global\_\allowbreak residual\_\allowbreak bound; cech0\_\allowbreak scalar\_\allowbreak gluing\_\allowbreak unique}{vp\_\allowbreak track2\_\allowbreak gr\_\allowbreak ym\_\allowbreak global\_\allowbreak closure.py}
+\end{theorem}
+
+\subsection{Нелинейный подъём на искривлённых сетках и теорема Канторовича}
+
+\begin{theorem}[Восстановление через правый обратный и квадратичное сжатие Канторовича]
+  \label{thm:nonlinear-lift}
+  В модуле \texttt{D0.\allowbreak GRClosure.\allowbreak NonlinearMeshLift} доказаны три базовых аналитических механизма нелинейного подъёма на искривлённых сетках (протестированных на 4D-фонах FRW и Бринкманна):
+  \begin{enumerate}
+    \item \textbf{Операторная оценка правого обратного:} если непрерывные линейные отображения $A : V \to_L W$ и $R : W \to_L V$ удовлетворяют $A \circ R = \id_W$, то для любого функционала $\mathrm{source} : W \to_L \R$ выполняется
+    \[
+      \|\mathrm{source}\| \;\le\; \|\mathrm{source} \circ A\|\,\|R\|.
+    \]
+    \item \textbf{Критерий сжатия Ньютона--Канторовича:} если $M, L, \eta \ge 0$ и безразмерный параметр $\alpha := M L \eta < 1/2$, то фактор сжатия $q := 2\alpha$ удовлетворяет $0 \le q < 1$ и $\lim_{k\to\infty} \eta q^k = 0$.
+    \item \textbf{Телескопическое тождество дискретного $H^{-1}$-Бьянки:} для любой периодической сеточной функции $f : \N \to \R$ с $f(n) = f(0)$ сумма прямых разностей тождественно равна нулю: $\sum_{k=0}^{n-1} (f(k+1) - f(k)) = 0$ (исключающая $15$ «невидимых» чередующихся мод центральных разностей на чётных 4D-сетках).
+  \end{enumerate}
+  \trace{D0.GRClosure.curved\_\allowbreak mesh\_\allowbreak right\_\allowbreak inverse\_\allowbreak recovery; kantorovich\_\allowbreak contraction\_\allowbreak limit; forward\_\allowbreak diff\_\allowbreak periodic\_\allowbreak bianchi}{vp\_\allowbreak track5\_\allowbreak nonlinear\_\allowbreak curved\_\allowbreak mesh\_\allowbreak lift.py}
+\end{theorem}
+
+\subsection{Точная дихотомия RAW-216: порог шаблона \texorpdfstring{$r_{\min} = 4$}{r\_min = 4}, квантование \texorpdfstring{$q > 6$}{q > 6} и 4D-кофрейм Бринкманна}
+
+Узел \texttt{RAW-216} (\texttt{raw\_\allowbreak response\_\allowbreak terminal}) фиксирует критическое усиление $h^{-6}$ при переходе от сырых откликов к предельным уравнениям. В модуле \texttt{D0.\allowbreak GRClosure.\allowbreak RAW216StencilThreshold} установлена исчерпывающая дихотомия: для стандартных низкопорядковых шаблонов ($r \le 3$) задача принципиально неразрешима, тогда как при сверхсходящемся центральном шаблоне $r \ge 4$ ($O(h^8)$) она закрывается со скоростью $O(h^2)$.
+
+\begin{theorem}[Точные веса шаблона $r = 4$ и константы усечения $O(h^8)$]
+  \label{thm:stencil-r4}
+  Для центральных разностных весов полуширины $r = 4$:
+  \[
+    \bigl(c_1, c_2, c_3, c_4\bigr) = \left(\frac{4}{5},\; -\frac{1}{5},\; \frac{4}{105},\; -\frac{1}{280}\right), \qquad
+    \bigl(d_0, d_1, d_2, d_3, d_4\bigr) = \left(-\frac{205}{72},\; \frac{8}{5},\; -\frac{1}{5},\; \frac{8}{315},\; -\frac{1}{560}\right),
+  \]
+  первая производная точна на $x^1$, аннулирует моменты $x^3, x^5, x^7$ и имеет точную константу главного члена $O(h^8)$ на $x^9/9!$, равную $C_{1,8} = -1/630$; вторая производная аннулирует $x^0$, точна на $x^2/2!$, аннулирует $x^4, x^6, x^8$ и имеет точную константу главного члена $O(h^8)$ на $x^{10}/10!$, равную $C_{2,8} = -1/3150$.
+  \trace{D0.GRClosure.stencil\_\allowbreak r4\_\allowbreak first\_\allowbreak deriv\_\allowbreak exact; stencil\_\allowbreak r4\_\allowbreak second\_\allowbreak deriv\_\allowbreak exact}{vp\_\allowbreak track6\_\allowbreak raw216\_\allowbreak superconvergent\_\allowbreak lift.py}
+\end{theorem}
+
+\begin{theorem}[Точная дихотомия RAW-216, пороги квантования и 4D-кофрейм Бринкманна]
+  \label{thm:raw216-dichotomy}
+  Для центрального шаблона полуширины $r \in \N$ (порядок усечения $O(h^{2r})$) и усиления RAW-216 порядка $h^{-6}$ выполняются:
+  \begin{enumerate}
+    \item \textbf{Точный арифметический порог:} $6 < 2r \iff r \ge 4$.
+    \item \textbf{Положительная ветвь ($r \ge 4$):} для любой положительной сеточной последовательности $h_n \to 0^+$ усиленная ошибка стремится к нулю: $\lim_{n\to\infty} h_n^{2r} / h_n^6 = 0$. При $r = 4$ измельчение шага вдвое ($h \mapsto h/2$) уменьшает невязку $C h^2$ ровно в $4$ раза.
+    \item \textbf{Отрицательная ветвь (доказанный No-Go для $r \le 3$):} для всех $r \le 3$ и всех $h \in (0, 1]$ выполняется $h^{2r}/h^6 \ge 1$; ни один центральный шаблон полуширины $r \le 3$ не способен закрыть RAW-216.
+    \item \textbf{Пороги квантования $M_{\mathrm{om}} \sim n^q$:} сходимость $n^6/n^q \to 0$ на уровне $1$-струй требует $q \ge 7$ ($q > 6$), а на уровне полей (с учётом вторых производных $O(n^2)$) требует $q \ge 9$ ($q > 8$), что фиксирует порог суммарного бюджета $T > n^9$.
+    \item \textbf{Равномерная 4D-оценка кофрейма Бринкманна с лоренцевым кручением:} для любых $c, s \in \R$ с $c^2 + s^2 = 1$ выполняется $|c| + |s| \le \sqrt{2}$ (достигается при $\theta = \pi/4$), что обеспечивает равномерную оценку $\|e^{-1}\|_\infty \le \sqrt{2}$ на 4D-карте Бринкманна.
+  \end{enumerate}
+  \trace{D0.GRClosure.raw216\_\allowbreak halfwidth\_\allowbreak threshold; raw216\_\allowbreak closure\_\allowbreak of\_\allowbreak r\_\allowbreak ge\_\allowbreak 4; raw216\_\allowbreak nogo\_\allowbreak of\_\allowbreak r\_\allowbreak le\_\allowbreak 3; raw216\_\allowbreak quantization\_\allowbreak thresholds; raw216\_\allowbreak r4\_\allowbreak halving\_\allowbreak ratio; brinkmann\_\allowbreak 4d\_\allowbreak inverse\_\allowbreak coframe\_\allowbreak bound}{vp\_\allowbreak track6\_\allowbreak raw216\_\allowbreak superconvergent\_\allowbreak lift.py; vp\_\allowbreak track7a\_\allowbreak 4d\_\allowbreak raw216\_\allowbreak coframe\_\allowbreak lift.py}
+\end{theorem}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Сводка дихотомии RAW-216 по полуширине центрального шаблона $r$ и показателю квантования $q$.}
+  \label{tab:raw216}
+  \begin{tabularx}{\linewidth}{@{}lccXl@{}}
+    \toprule
+    \textbf{Режим} & \textbf{Усечение} & \textbf{RAW-216 ($h^{-6}$)} & \textbf{Асимптотика при $h \to 0^+$} & \textbf{Статус} \\
+    \midrule
+    $r = 1$ (3 точки) & $O(h^2)$ & $O(h^{-4})$ & Расходится ($\ge 1$ при $h \le 1$) & Доказанный No-Go \\
+    $r = 2$ (5 точек) & $O(h^4)$ & $O(h^{-2})$ & Расходится ($\ge 1$ при $h \le 1$) & Доказанный No-Go \\
+    $r = 3$ (7 точек) & $O(h^6)$ & $O(1)$ & Не убывает ($\ge 1$ при $h \le 1$) & Доказанный No-Go \\
+    $r = 4$ (9 точек) & $O(h^8)$ & $O(h^2)$ & Сходится к $0$; при $h/2$ падает в $4\times$ & \textbf{Минимальное закрытие} \\
+    Квантование $q \le 6$ & $O(n^{-q})$ & $O(n^{6-q})$ & Не стремится к $0$ на 1-струях & Недостаточно \\
+    Квантование $q \ge 9$ & $O(n^{-q})$ & $O(n^{8-q})$ & Сходится на полях ($T > n^9$) & \textbf{Достаточно (4D)} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ============================================================================
+% SECTION 5
+% ============================================================================
+\section{Честная карта открытых границ: \texttt{GR\_\allowbreak closed=false}, граница R5, континуальные мосты и заморозка эмпирики}
+
+Научная состоятельность программы D0 критически зависит от жёсткого разделения между тем, что уже доказано в \texttt{Lean~4}, и тем, что остаётся открытой аналитической или физической задачей. В этом разделе зафиксированы все четыре активные границы.
+
+\subsection{Что остаётся до переключения \texttt{GR\_\allowbreak closed=true}}
+
+Несмотря на полную компиляцию всех базовых модулей \texttt{D0.\allowbreak GRClosure.\allowbreak *}, в \texttt{02\_\allowbreak REGISTRY/STATUS\_\allowbreak BOARD.md} и \texttt{tools/CheckGRFinish.lean} намеренно сохранён флаг \texttt{\# GR\_\allowbreak closed=false}. Для его честного переключения в \texttt{GR\_\allowbreak closed=true} без добавления новых аксиом требуется:
+\begin{enumerate}
+  \item конструктивная инстанциация \texttt{D0.\allowbreak GRFinish.\allowbreak selected : Family} и \texttt{D0.\allowbreak GRFinish.\allowbreak realization} на нетривиально искривлённом 4D-секторе, снимающая физические посылки \texttt{Work} и \texttt{Admission} в изолированном аудите \texttt{tools/gr\_\allowbreak finish.py};
+  \item явная континуальная PDE-верификация перехода от конечных сеточных оценок Канторовича (§4.3) и $r=4$-дихотомии RAW-216 (§4.4) к гладкому пределу \texttt{Limits} на искривлённом многообразии;
+  \item формальная композиция \texttt{CoreFamily} + \texttt{M1InvolutiveReturn} + \texttt{Cech0GlobalContinuation} в закрытие корневых узлов \texttt{RAW-216} и \texttt{D0-CLOSURE} в реестре \texttt{02\_\allowbreak REGISTRY/gr\_\allowbreak assembly/VIEW.md}.
+\end{enumerate}
+
+\subsection{Дихотомия фронтира R5 и доказанная граница отбора \texttt{R5SelectionBoundary}}
+
+Узел \texttt{R5} (\texttt{D0-ALPHA-LOG-CESARO-MEASURABILITY-NOGO-001}) касается происхождения коэффициента $\mu_2 = 12288/5 = 2457.6$ в алгебраическом разложении $\alpha_{\mathrm{alg}}^{-1} = \mu_2 u^2 + \mu_1 u$ ($u = \vp^{-3}$, $\mu_1 = 1/3$) и склеечной аномалии $\Delta_\alpha = \alpha_{\mathrm{top}}^{-1} - \alpha_{\mathrm{alg}}^{-1}$. В рамках Этапа~3 проведена формальная дихотомия в \texttt{Lean~4} и аудит трёх структурных гипотез отбора пары $(V_{11}, 6/5)$ с жёстким правилом останова (\emph{stop-rule}).
+
+\begin{theorem}[Точная $\Q(\vp)$-дихотомия R5 и универсальное base-$e$ No-Go]
+  \label{thm:r5-dichotomy}
+  В модуле \texttt{D0.\allowbreak GRClosure.\allowbreak R5CliffordFockDichotomy} (без единой новой аксиомы; трансцендентность $\ln\vp$ передаётся явной гипотезой \texttt{ASSUMP-LINDEMANN-LNPHI}) доказаны:
+  \begin{enumerate}
+    \item \textbf{Универсальное base-$e$ No-Go:} при гипотезе \texttt{LindemannLnPhiAssumption} ($\ln\vp$ трансцендентно над $\Q$) ни один $\Q(\vp)$-взвешенный логарифмический след Чезаро по основанию $e$ на башне $\vp^{-3N}$ не может дать $\mu_2 = 12288/5$:
+    \[
+      \forall a, b \in \Q, \qquad
+      \frac{a + b\vp}{3 \ln\vp} \;\neq\; \frac{12288}{5}.
+    \]
+    \item \textbf{Конструктивные тождества в собственной шкале $\log_{\vp^3}$ на $\Lambda^*(V_{11})$:}
+    \[
+      \sum_{k=0}^{11} \binom{11}{k} = 2^{11} = 2048, \qquad
+      \frac{6}{5}\cdot 2^{11} = \frac{12288}{5}, \qquad
+      1 - \vp^{-3} = 2\vp^{-2}, \qquad
+      \frac{2^{11}}{1 - \vp^{-3}} = 1024\,\vp^2.
+    \]
+    \item \textbf{Точное значение и строгая локализация склеечной аномалии $\Delta_\alpha$:}
+    \[
+      \Delta_\alpha = \left(359\vp^{-2} - \vp^{-5}\right) - \left(2048\cdot\frac{6}{5}\vp^2\cdot\vp^{-8} + \frac{1}{3}\vp^{-3}\right)
+      = -\frac{156109}{5} + \frac{289442}{15}\vp,
+    \]
+    причём тождественно $\vp^{-16} = 1597 - 987\vp$ и выполнено строгое двустороннее неравенство $-\vp^{-16} < \Delta_\alpha < 0$.
+  \end{enumerate}
+  \trace{D0.GRClosure.clifford\_\allowbreak fock\_\allowbreak v11\_\allowbreak dim; intrinsic\_\allowbreak golden\_\allowbreak mu2\_\allowbreak exact; one\_\allowbreak sub\_\allowbreak phi\_\allowbreak inv\_\allowbreak cube; clifford\_\allowbreak fock\_\allowbreak geometric\_\allowbreak sum; r5\_\allowbreak delta\_\allowbreak alpha\_\allowbreak exact; r5\_\allowbreak delta\_\allowbreak alpha\_\allowbreak strict\_\allowbreak bounds; base\_\allowbreak e\_\allowbreak log\_\allowbreak cesaro\_\allowbreak nogo}{vp\_\allowbreak track7b\_\allowbreak r5\_\allowbreak clifford\_\allowbreak fock\_\allowbreak dichotomy.py}
+\end{theorem}
+
+\begin{d0boundary}[Граница отбора \texttt{R5SelectionBoundary} (Stop-Rule Этапа~3)]
+  \label{thm:r5-boundary}
+  Аудит структурных гипотез происхождения $\dim = 11$ и $w = 6/5$ из конечного ядра $K(9,11,13)$ и $Q_8$ показывает:
+  \begin{enumerate}
+    \item хотя $\Q^{V_{11}} = \ker(D - 22 I_{33})$ является каноническим собственным подпространством средней степени ($d_{11} = 22 = \bar{d}$, $\dim = 11 = L_5$), ядро M1 не вынуждает выбор полной внешней алгебры $\Lambda^*(V_{11})$ ($\dim 2048$) по сравнению с конкурирующими каноническими носителями: $\Lambda^*(V_9)$ ($512$), $\Lambda^*(V_{13})$ ($8192$), $\Lambda^{\mathrm{even}}(V_{11})$ ($1024$), $\Lambda^*(\ker(L-22I))$ ($1024$) и спинорным модулем $S(V_{11})$ ($32$);
+    \item вес $6/5$ допускает несколько неэквивалентных представлений через инварианты сцены ($d_9/d_{13} = 24/20$, $\mathrm{mult}(L=20)/\mathrm{mult}(L=22) = 12/10$, $1 + 1/\mathrm{disc}(\Q(\vp)) = 6/5$), не выделяемых M1 среди столь же естественных конкурирующих отношений ($1, 12/11, 11/10, 5/4, 13/11, 11/9$);
+    \item все перечисленные отрицательные контроли не дают $12288/5$, но при этом само уравнение $w \cdot 2^d = 12288/5$ недоопределено:
+    \[
+      \forall d \in \N,\; \exists w \in \Q,\quad w > 0 \;\wedge\; w \cdot 2^d = \frac{12288}{5}
+    \]
+    (в частности, $(9, 24/5), (10, 12/5), (11, 6/5), (12, 3/5), (13, 3/10)$).
+  \end{enumerate}
+  По правилу жёсткого останова (\emph{stop-rule}) отбор $(V_{11}, 6/5)$ \textbf{не подгоняется} и официально фиксируется как открытая проблема отбора вне контракта GR.
+  \trace{D0.GRClosure.R5SelectionBoundary}{vp\_\allowbreak track10\_\allowbreak r5\_\allowbreak selection\_\allowbreak audit.py}
+\end{d0boundary}
+
+\subsection{Континуальные мосты и расслоение внешних допущений (\texttt{assumptions.csv})}
+
+В реестре \texttt{02\_\allowbreak REGISTRY/assumptions.csv} числится $31$ явное допущение (передаваемое в \texttt{Lean} исключительно как гипотеза структур/теорем, никогда не как глобальная \texttt{axiom}). Для прозрачности рецензирования они принципиально разделяются на три непересекающихся слоя:
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Классификация 31 допущения реестра \texttt{assumptions.csv}: отделение континуальных мостов и Mathlib-долга от физико-словарных гипотез.}
+  \label{tab:assumptions}
+  \begin{tabularx}{\linewidth}{@{}lclX@{}}
+    \toprule
+    \textbf{Слой} & \textbf{Кол-во} & \textbf{Примеры идентификаторов} & \textbf{Роль относительно ядра D0} \\
+    \midrule
+    \textbf{Класс M} (классическая математика вне Mathlib~4.30) & 8 & \texttt{ASSUMP-LINDEMANN-LNPHI}, \texttt{MORDELL-E8}, \texttt{FROBENIUS-1877}, \texttt{JONES-INDEX}, \texttt{BELLISSARD-GAP-LABEL}, \texttt{ADLER-WEISS} & Известные теоремы математики; используются лишь в отдельных ветвях (например, Линдеман--Вейерштрасс для base-$e$ No-Go в R5). Модули \texttt{D0.\allowbreak GRClosure} (кроме base-$e$ No-Go) от них не зависят. \\
+    \textbf{Класс A} (аналитические мосты к континууму) & 7 & \texttt{CONNES-RECONSTRUCTION}, \texttt{RIEFFEL-GHP}, \texttt{SMOOTH-COVARIANCE}, \texttt{SMOOTH-HEATTRACE}, \texttt{LORENTZ-MACRO}, \texttt{RG-SMOOTH-INTERP}, \texttt{DIXMIER-TRACE} & Настоящие открытые континуальные пределы. На конечном/сеточном уровне частично сняты треками 1--7A (\texttt{M1InvolutiveReturn}, \texttt{NonlinearMeshLift}, \texttt{RAW216StencilThreshold}), но глобальный гладкий предел остаётся открытым. \\
+    \textbf{Класс P} (физико-словарные гипотезы и паспорта) & 16 & \texttt{TOMITA-TAKESAKI}, \texttt{COMPLEX-QM}, \texttt{M1-INFO-RECONSTRUCTION}, \texttt{VERLINDE-ENTROPIC}, \texttt{HST-EXTERNAL}, 4 космологических паспорта & Внешние физические идентификации. Провал любой из них (например, гипотезы Верлинде или космологического паспорта) \textbf{не затрагивает} математическую состоятельность ядра §§1--4. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Обоснование заморозки эмпирического слоя}
+
+\boundarybox{Заморозка эмпирики (до закрытия Этапов 1 и 4)}{Книги \texttt{BOOK\_\allowbreak 04} (спектр материи и смешивание), \texttt{BOOK\_\allowbreak 08} (космология и DESI BAO), \texttt{BOOK\_\allowbreak 09} (гравитационные волны) и каталог \texttt{05\_\allowbreak EXPERIMENTS/} заморожены и исключены из доказательной базы настоящего документа. В частности, расхождение предвычисленного значения гравитационной постоянной $G$ ($6.67003131 \times 10^{-11}$ СИ против ориентира CODATA~2022 $6.67430(15)\times 10^{-11}$, то есть $-28.46\sigma$ по одной лишь ошибке ориентира) и нелинейная октантная граница $\sin^2\theta_{23}$ подлежат строгому систематическому аудиту на Этапе~5 \emph{только после} завершения безусловного ядра и внешнего рецензирования.}
+
+% ============================================================================
+% APPENDIX A
+% ============================================================================
+\newpage
+\appendix
+\section{Сводный реестр трассируемости ядра (\texorpdfstring{\texttt{Lean~4} $\leftrightarrow$ \texttt{Python}}{Lean 4 <-> Python})}
+
+Таблица~\ref{tab:traceability} обеспечивает 100\%-ю прямую верифицируемость всех пронумерованных теорем настоящей статьи. Воспроизведение всех вычислительных сертификатов ядра выполняется одной командой в корне репозитория:
+\begin{quote}
+  \small\ttfamily
+  python3 -B -W error 04\_\allowbreak CERTIFICATES/vp\_\allowbreak run\_\allowbreak all\_\allowbreak core\_\allowbreak tracks.py \\
+  python3 -B -W error 04\_\allowbreak CERTIFICATES/vp\_\allowbreak track10\_\allowbreak r5\_\allowbreak selection\_\allowbreak audit.py
+\end{quote}
+Формальная проверка всех модулей ядра выполняется командой \texttt{lake build} в каталоге \texttt{03\_\allowbreak FORMALIZATION/} (инструментарий \texttt{leanprover/lean4:v4.30.0}).
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Полная карта трассируемости теорем Core Paper на скомпилированные модули \texttt{Lean~4} и верификационные сертификаты.}
+  \label{tab:traceability}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{}l>{\ttfamily\raggedright\arraybackslash}X>{\ttfamily\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Ссылка} & \normalfont\textbf{Модуль и теорема в Lean~4} & \normalfont\textbf{Python-сертификат} \\
+    \midrule
+    Теор.~\ref{thm:phi-unique} & D0.Phi.p\_\allowbreak unit\_\allowbreak closure; p\_\allowbreak unique\_\allowbreak positive & golden\_\allowbreak arithmetic.py \\
+    Теор.~\ref{thm:heavy-branch-iff} & D0.Phi.heavy\_\allowbreak branch\_\allowbreak iff\_\allowbreak golden; finite\_\allowbreak split\_\allowbreak iff\_\allowbreak golden & vp\_\allowbreak alpha\_\allowbreak seam\_\allowbreak form\_\allowbreak forced.py \\
+    Предл.~\ref{prop:galois-abcd} & D0.Algebra.GaloisPhiNontrivial; D0.Claims.VietaGaloisAbcd & vp\_\allowbreak vieta\_\allowbreak galois\_\allowbreak abcd.py \\
+    Теор.~\ref{thm:born-finite} & D0.Core.BornFiniteEffects.finite\_\allowbreak effect\_\allowbreak born\_\allowbreak readout\_\allowbreak unique & vp\_\allowbreak born\_\allowbreak quadratic\_\allowbreak origin.py \\
+    Теор.~\ref{thm:scene-rigidity} & D0.Synthesis.WalkSceneRecognition; TopHodgeSpectralSceneReconstruction & vp\_\allowbreak scene\_\allowbreak triple\_\allowbreak unique.py; vp\_\allowbreak spectral\_\allowbreak scene\_\allowbreak rigidity.py \\
+    Предл.~\ref{prop:scene-spectrum} & D0.VNext2.SceneLaplacianSpectrumForced; PhasonActiveSceneConjugacy & vp\_\allowbreak scene\_\allowbreak laplacian\_\allowbreak spectrum\_\allowbreak forced.py \\
+    Теор.~\ref{thm:q8-su2} & D0.GRClosure.Q8EYMBianchi.q8\_\allowbreak commutator\_\allowbreak ij; lieBracket\_\allowbreak jacobi & vp\_\allowbreak q8\_\allowbreak dedekind\_\allowbreak minimality.py \\
+    Теор.~\ref{thm:root-r1-r2-r4} & (конечный спектр и коммутант на $K(9,11,13)$) & vp\_\allowbreak track4\_\allowbreak root\_\allowbreak frontier\_\allowbreak q8\_\allowbreak resolution.py \\
+    Теор.~\ref{thm:ym-traceless-d4} & D0.GRClosure.Q8EYMBianchi.ym\_\allowbreak traceless\_\allowbreak iff\_\allowbreak D4 & vp\_\allowbreak track2\_\allowbreak gr\_\allowbreak ym\_\allowbreak global\_\allowbreak closure.py \\
+    Теор.~\ref{thm:eym-bianchi} & D0.GRClosure.Q8EYMBianchi.eym\_\allowbreak bianchi\_\allowbreak compatibility & vp\_\allowbreak track2\_\allowbreak gr\_\allowbreak ym\_\allowbreak global\_\allowbreak closure.py \\
+    Теор.~\ref{thm:m1-base-fiber} & D0.GRClosure.M1InvolutiveReturn.m1\_\allowbreak dynamical\_\allowbreak light\_\allowbreak cone\_\allowbreak unity & vp\_\allowbreak track1\_\allowbreak m1\_\allowbreak base\_\allowbreak fiber\_\allowbreak refinement.py \\
+    Теор.~\ref{thm:quasi-involutive} & D0.GRClosure.M1InvolutiveReturn.quasi\_\allowbreak involutive\_\allowbreak return\_\allowbreak closure & vp\_\allowbreak track2\_\allowbreak gr\_\allowbreak ym\_\allowbreak global\_\allowbreak closure.py \\
+    Предл.~\ref{prop:endogenous-action} & (точная $\Q(\vp)$- и $\Q$-верификация действия) & vp\_\allowbreak track3\_\allowbreak endogenous\_\allowbreak action\_\allowbreak unification.py \\
+    Теор.~\ref{thm:core-same-family} & D0.GRClosure.CoreFamily.sameFamily; recoverSource & vp\_\allowbreak core\_\allowbreak gr\_\allowbreak family\_\allowbreak transport.py \\
+    Теор.~\ref{thm:family-morphism} & D0.GRClosure.\allowbreak FamilyMorphism.\allowbreak transportConclusion & vp\_\allowbreak core\_\allowbreak gr\_\allowbreak family\_\allowbreak transport.py \\
+    Теор.~\ref{thm:cech0} & D0.GRClosure.GaugeAtlas.cech0\_\allowbreak global\_\allowbreak residual\_\allowbreak bound & vp\_\allowbreak track2\_\allowbreak gr\_\allowbreak ym\_\allowbreak global\_\allowbreak closure.py \\
+    Теор.~\ref{thm:nonlinear-lift} & D0.GRClosure.curved\_\allowbreak mesh\_\allowbreak right\_\allowbreak inverse\_\allowbreak recovery; kantorovich\_\allowbreak contraction\_\allowbreak limit & vp\_\allowbreak track5\_\allowbreak nonlinear\_\allowbreak curved\_\allowbreak mesh\_\allowbreak lift.py \\
+    Теор.~\ref{thm:stencil-r4} & D0.GRClosure.stencil\_\allowbreak r4\_\allowbreak first\_\allowbreak deriv\_\allowbreak exact; stencil\_\allowbreak r4\_\allowbreak second\_\allowbreak deriv\_\allowbreak exact & vp\_\allowbreak track6\_\allowbreak raw216\_\allowbreak superconvergent\_\allowbreak lift.py \\
+    Теор.~\ref{thm:raw216-dichotomy} & D0.GRClosure.raw216\_\allowbreak closure\_\allowbreak of\_\allowbreak r\_\allowbreak ge\_\allowbreak 4; raw216\_\allowbreak nogo\_\allowbreak of\_\allowbreak r\_\allowbreak le\_\allowbreak 3; brinkmann\_\allowbreak 4d\_\allowbreak inverse\_\allowbreak coframe\_\allowbreak bound & vp\_\allowbreak track6\_\allowbreak raw216\_\allowbreak superconvergent\_\allowbreak lift.py; vp\_\allowbreak track7a\_\allowbreak 4d\_\allowbreak raw216\_\allowbreak coframe\_\allowbreak lift.py \\
+    Теор.~\ref{thm:r5-dichotomy} & D0.GRClosure.R5CliffordFockDichotomy.base\_\allowbreak e\_\allowbreak log\_\allowbreak cesaro\_\allowbreak nogo; clifford\_\allowbreak fock\_\allowbreak geometric\_\allowbreak sum & vp\_\allowbreak track7b\_\allowbreak r5\_\allowbreak clifford\_\allowbreak fock\_\allowbreak dichotomy.py \\
+    Гран.~\ref{thm:r5-boundary} & D0.GRClosure.\allowbreak R5CliffordFockDichotomy.\allowbreak R5SelectionBoundary & vp\_\allowbreak track10\_\allowbreak r5\_\allowbreak selection\_\allowbreak audit.py \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{thebibliography}{9}
+  \bibitem{book00} Корпус теории D0: \emph{BOOK\_\allowbreak 00 — Entry Contract and Admissibility} (\texttt{01\_\allowbreak BOOKS/BOOK\_\allowbreak 00\_\allowbreak ENTRY\_\allowbreak CONTRACT\_\allowbreak AND\_\allowbreak ADMISSIBILITY.md}).
+  \bibitem{book01} Корпус теории D0: \emph{BOOK\_\allowbreak 01 — Condensed Foundations and Graph Birth} (\texttt{01\_\allowbreak BOOKS/BOOK\_\allowbreak 01\_\allowbreak CONDENSED\_\allowbreak FOUNDATIONS\_\allowbreak AND\_\allowbreak GRAPH\_\allowbreak BIRTH.md}).
+  \bibitem{book02} Корпус теории D0: \emph{BOOK\_\allowbreak 02 — Mathematical Proof Spine and Invariant Calculus} (\texttt{01\_\allowbreak BOOKS/BOOK\_\allowbreak 02\_\allowbreak MATHEMATICAL\_\allowbreak PROOF\_\allowbreak SPINE\_\allowbreak AND\_\allowbreak INVARIANT\_\allowbreak CALCULUS.md}).
+  \bibitem{book03} Корпус теории D0: \emph{BOOK\_\allowbreak 03 — Finite Action Operators and Scene Dynamics} (\texttt{01\_\allowbreak BOOKS/BOOK\_\allowbreak 03\_\allowbreak FINITE\_\allowbreak ACTION\_\allowbreak OPERATORS\_\allowbreak AND\_\allowbreak SCENE\_\allowbreak DYNAMICS.md}).
+  \bibitem{book07} Корпус теории D0: \emph{BOOK\_\allowbreak 07 — Gravity Limit and Finite Geometry} (\texttt{01\_\allowbreak BOOKS/BOOK\_\allowbreak 07\_\allowbreak GRAVITY\_\allowbreak LIMIT\_\allowbreak AND\_\allowbreak FINITE\_\allowbreak GEOMETRY.md}).
+  \bibitem{blueprint} Спецификация формализации Lean~4: \emph{LEAN\_\allowbreak CLOSURE\_\allowbreak BLUEPRINT.md} (\texttt{02\_\allowbreak REGISTRY/gr\_\allowbreak assembly/LEAN\_\allowbreak CLOSURE\_\allowbreak BLUEPRINT.md}).
+  \bibitem{status} Текущий статус верификации и границы: \emph{STATUS\_\allowbreak BOARD.md} (\texttt{02\_\allowbreak REGISTRY/STATUS\_\allowbreak BOARD.md}).
+\end{thebibliography}
+
+\end{document}
