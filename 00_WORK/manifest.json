@@ -188,7 +188,7 @@
       "id": "WRK-D0-GWOSC-SENSITIVITY",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "PLANNED",
+      "state": "IN_PROGRESS",
       "affected_claims": [
         "D0-PASSPORT-LIGO-CATALOG-001"
       ],
