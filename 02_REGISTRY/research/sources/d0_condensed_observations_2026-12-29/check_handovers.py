@@ -203,7 +203,94 @@ def old_stock(limit=11):
     return cases
 
 
+def whole_information():
+    """An exact one-visit realization, not an identification with a hold."""
+    fib = [0, 1]
+    for _ in range(164):
+        fib.append(sum(fib[-2:]))
+    require(P+P*P == ONE, "golden base")
+    for k in range(161):
+        x = scale(k)
+        require((k*(x.a+2*x.b)-2*x.b) % 5 == 0, "derivative in the integer basis")
+        require((fib[k] % 5 == 0) == (k % 5 == 0), "Fibonacci slice")
+        if k > 0:
+            require(G(fib[k+1])*scale(k) < ONE, "tight serial stock")
+    for b in range(5, 161, 5):
+        d = fib[b]//5
+        counts = {b-1: 2*d, b: fib[b+1]-3*d, b+1: 4*d, b+2: d}
+        # Unused nodes of cost j in the *actual* unequal-clock tree.
+        free = {-1: 0, 0: 1}
+        for j in range(1, b+5):
+            free[j] = free[j-1]+free[j-2]-counts.get(j, 0)
+            require(free[j] >= 0, "no oversubscribed depth")
+        require(free[b+1] == free[b+2] == 0, "all cylinders used")
+        mass = total(G(n)*scale(k) for k, n in counts.items())
+        moment = total(G(k*n)*scale(k) for k, n in counts.items())
+        require(mass == ONE and moment == G(b), "gain and probability law")
+        require(total(G(n)*scale(k-b) for k, n in counts.items()) == scale(-b),
+                "one common normalization")
+        # At peak b+1 each below-mean element would have a strictly
+        # positive irrational coefficient after scaling by phi^(b+1).
+        require(all((G(b-i)*scale(i-b-1)).b > 0 for i in range(b)), "one tick fails")
+    sample = ["A"+"".join(w) for w in product("AB", repeat=3)]
+    sample += ["B"+"".join(w) for w in product("AB", repeat=2)]
+    require([sum(length(w) == k for w in sample) for k in range(4, 8)] == [2, 5, 4, 1],
+            "twelve outcomes, one declared visit")
+    require(total(gold(w) for w in sample) == ONE, "literal sample")
+    require(total(G(length(w))*gold(w) for w in sample) == G(5), "entropy five")
+    require(G(11) < scale(-5) < G(12), "fewer than twelve cannot work")
+    # In the readiness problem both consecutive tests have full settlement.
+    for H in range(7, 36):
+        for a in range(9):
+            for t in range(24):
+                old = t+H+1+a
+                require(old % 5 or (old+1) % 5, "consecutive credits")
+    return (32, len(sample))
+
+
+def paired_laws():
+    """Same leaf law on each complete preparation. Only log Z is needed."""
+    from check_continuation import release
+    cases = 0
+    for r in (1, 3, 5, 7, 9):
+        for h in (8, 9):
+            data = []
+            for x in words(r+h):
+                y = prefix(x, r)
+                j, rest = release(y)
+                v = x[len(y):]
+                early = 4+length(y)+2*length(v)
+                timed = 2*(j+2+length(v))+length(rest)
+                last = y == "B"*((r+1)//2)
+                data.append((gold(x), G(length(x)), G(early), G(timed), G(int(last))))
+            mass = total(w for w, *_ in data)
+            H = total(w*l for w, l, *_ in data)
+            alpha = total(w*last for w, _, _, _, last in data)
+            require(mass == ONE and alpha == scale(r+1), "common archive measure")
+            require(ZERO < alpha < ONE, "both conditional comparisons exist")
+            z0 = H+H-total(w*c for w, _, c, _, _ in data)
+            z1 = H+H-total(w*c for w, _, _, c, _ in data)
+            g0, g1 = ZERO, ZERO
+            for w, l, C0, C1, last in data:
+                I0, I1 = C0-l+z0, C1-l+z1
+                require(C1-C0 == last-ONE, "measured displacement")
+                require((C1-I1)-(C0-I0) == alpha-ONE, "price contrast")
+                require(I1-I0 == last-alpha, "redistribution")
+                g0 += w*I0
+                g1 += w*I1
+                cases += 1
+            require(g0 == g1 == H, "conditional gain summed over the entire tree")
+            # Same imposed pauses on every stored answer.
+            for idle, level, free in ((0, 0, 0), (1, 2, 0), (2, 4, 0), (1, 2, 1)):
+                shift = G(level+(free-1)*idle)
+                z2 = H+H-total(w*(c+shift) for w, _, c, _, _ in data)
+                require(z0-z2 == shift, "uniform shift transmitted exactly")
+    return cases
+
+
 if __name__ == "__main__":
+    print("OK matched complete records:", paired_laws())
+    print("OK settled golden codes and explicit witness:", whole_information())
     print("OK directly priced residual witnesses:", old_obligation())
     print("OK shared-stock bounds and separate-visit control:", old_stock())
     single_error()

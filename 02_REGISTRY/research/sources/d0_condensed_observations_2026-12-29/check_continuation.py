@@ -171,11 +171,13 @@ def census():
 
 
 @lru_cache(maxsize=None)
-def linear_stage(n):
+def linear_stage(n, minimum=2):
     """Certified separation after n-1 shifts, with error 1/6 on each port."""
     require(n >= 1, "a nonempty cut")
     u = G(F(1, n))
     for steps in (2, 4, 8, 16, 32, 64, 128):
+        if steps < minimum:
+            continue
         partial = total(G(F(1, n+2*j))*scale(2*j) for j in range(1, steps+1))
         rest = G(F(1, n+2*steps+2))*scale(2*steps+1)
         lo, hi = u-partial-rest, u-partial
@@ -480,6 +482,82 @@ def tight_recovery():
     return trials
 
 
+def stored_prices(n, twice_error, gamma):
+    """A persistent error at each idle, against an arbitrary release time."""
+    k = n-1
+    gap = scale(k)*gamma
+    radius2, drift2, prices = ZERO, ZERO, []
+    require(P*gamma <= G(F(1, 3)), "zero paid gains fail after one idle")
+    for d in range(90):
+        p = scale(d)
+        gap_now = p*gap
+        old = drift2
+        drift2 = min(gap_now, radius2)
+        if d:
+            require(ZERO <= drift2-P*old <= twice_error, "opposite allowed displacements")
+        require(gap_now-drift2 == max(ZERO, gap_now-radius2), "exact residual distance")
+        require(radius2 == twice_error*(ONE-p)*scale(-2), "cumulative drift")
+        if radius2 >= gap_now:
+            require(p*(gap+twice_error*scale(-2)) <= twice_error*scale(-2),
+                    "permanent loss at the boundary")
+            return prices
+        a = 0
+        while radius2+G(F(1, 3))*scale(k+a) >= gap_now:
+            a += 1
+            require(a < 150, "undecided later resolution")
+        if prices:
+            require(a >= prices[-1]+1, "lost scale repaid")
+        prices.append(a)
+        for j in range(k+1):
+            # gamma is the last (smallest) relative separation.
+            require(radius2+G(F(1, 3))*scale(j+a) < p*scale(j)*gamma,
+                    "all earlier decisions also correct")
+        radius2 = P*radius2+twice_error
+    raise ArithmeticError("no irreversible loss within the test range")
+
+
+def retention():
+    trials, shown = 0, []
+    for n in range(7, 16):
+        for exponent in range(9, 25):
+            noise = scale(exponent)
+            levels = stored_prices(n, noise, scale(2))
+            # Both enclosures of the unknown infinite linear series must
+            # give *exactly* the same prices to certify a particular row.
+            _, lo, hi = linear_stage(n)
+            near = stored_prices(n, noise, lo)
+            far = stored_prices(n, noise, hi)
+            if near != far:
+                _, lo, hi = linear_stage(n, 24)
+                near, far = stored_prices(n, noise, lo), stored_prices(n, noise, hi)
+            require(near == far, "tight interval for the linear meter")
+            if exponent == 13 and n in (8, 9, 10, 11):
+                shown.append((n, levels, near))
+            for plan in (levels, near):
+                for rate in (0, 1):
+                    for d, gain in enumerate(plan):
+                        for left in (0, 1, 2, 5, 15):
+                            control = left+n+1+gain
+                            candidates = [(left-i)+rate*i+n+1+plan[d+i]
+                                          for i in range(min(left, len(plan)-1-d)+1)]
+                            require(min(candidates) == control, "attained remaining cost")
+                            for i, bill in enumerate(candidates):
+                                gross = left-i+rate*i
+                                credit = control-(n+1+plan[d+i])
+                                require(gross-credit == bill-control, "one actual old assignment")
+                                require(credit == left+gain-plan[d+i], "only one credit")
+                                quoted = control+gross-credit
+                                require(seats(bill+2-quoted) >= 2 > seats(bill+1-quoted),
+                                        "late verdict")
+                                for s in (0, 1, 3):
+                                    ready = plan[d+i] <= gain+(1-rate)*i+s
+                                    require(ready == (bill <= control+s), "available stock")
+                                trials += 1
+    require([row[1] for row in shown] == [[0, 2, 4], [0, 2], [0, 3], [0]], "fixed preparation")
+    require(shown[0][2] == [4], "first idle fatal for the linear meter")
+    return shown, trials
+
+
 def worked_example():
     rows = []
     for v in ("A"*7+"B", "A"*8):
@@ -512,6 +590,7 @@ def main():
     print("tight continuations and recovery", tight_recovery())
     print("linear gain jumps through position 375", linear_clock())
     print("linear late recovery", linear_recovery())
+    print("persistent errors and future work", retention())
     print("PASS: serial settlement, one pending delivery, two paid time addresses")
 
 

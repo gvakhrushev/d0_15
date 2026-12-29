@@ -1,6 +1,8 @@
 import Mathlib.MeasureTheory.Measure.MeasureSpace
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import Mathlib.Data.Real.Archimedean
+import Mathlib.NumberTheory.Real.Irrational
+import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
@@ -159,5 +161,113 @@ theorem ordinal_charge (d price tick : ℝ)
   · apply no_fixed_reserve tick
     intro n
     nlinarith [earlier n]
+
+/- The algebraic part of HANDOVERS_RU §4г. No transcendence theorem
+is used here. The input is an exact partition by integer powers of p.
+The reduction from the normalized physical prices is in the text. -/
+
+def coordinates : ℕ → ℤ × ℤ
+  | 0 => (1,0)
+  | k+1 => ((coordinates k).2, (coordinates k).1 - (coordinates k).2)
+
+theorem as_pair (p : ℝ) (root : p+p^2=1) (k : ℕ) :
+    p^k = ((coordinates k).1 : ℝ) + p * (coordinates k).2 := by
+  induction k with
+  | zero => simp [coordinates]
+  | succ k ih =>
+    rw [pow_succ, ih, coordinates]
+    simp only [Int.cast_sub]
+    linarith only [congrArg (fun t => t * ((coordinates k).2 : ℝ)) root]
+
+theorem tangent (k : ℕ) :
+    (5 : ℤ) ∣ (k : ℤ) * ((coordinates k).1 + 2*(coordinates k).2) -
+      2*(coordinates k).2 := by
+  induction k with
+  | zero => simp [coordinates]
+  | succ k ih =>
+    obtain ⟨t, ht⟩ := ih
+    refine ⟨2*t+(1-(k:ℤ))*(coordinates k).2, ?_⟩
+    rw [coordinates, Nat.cast_succ]
+    dsimp only
+    linarith only [ht]
+
+theorem separate (p : ℝ) (irr : Irrational p) (a b c : ℤ)
+    (eq : (a : ℝ) + p*b = c) : a = c ∧ b = 0 := by
+  have z : b = 0 := by
+    by_contra hn
+    apply (irr.mul_intCast hn).ne_int (c-a)
+    rw [Int.cast_sub]
+    linarith
+  rw [z, Int.cast_zero, mul_zero, add_zero] at eq
+  exact ⟨by exact_mod_cast eq, z⟩
+
+/-- A finite fully separated list may have any multiplicities. If its
+golden moment is an integer, this integer is a multiple of five. -/
+theorem five_divides {ι : Type*} [Fintype ι] (p : ℝ) (root : p+p^2=1)
+    (irr : Irrational p) (k : ι → ℕ) (h : ℤ)
+    (partition : ∑ i, p^(k i) = 1)
+    (moment : ∑ i, (k i : ℝ) * p^(k i) = (h : ℝ)) :
+    (5 : ℤ) ∣ h := by
+  let a := fun i => (coordinates (k i)).1
+  let b := fun i => (coordinates (k i)).2
+  have z : (∑ i, b i) = 0 := by
+    apply (separate p irr (∑ i, a i) (∑ i, b i) 1 ?_).2
+    simp only [as_pair p root, Finset.sum_add_distrib, ← Finset.mul_sum] at partition
+    simp only [a, b, Int.cast_sum, Int.cast_one]
+    exact partition
+  have H := separate p irr (∑ i, (k i : ℤ)*a i) (∑ i, (k i : ℤ)*b i) h (by
+    simp only [Int.cast_sum, Int.cast_mul, Int.cast_natCast, Finset.mul_sum,
+      ← Finset.sum_add_distrib]
+    rw [← moment]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [as_pair p root]
+    dsimp only [a,b]
+    ring)
+  have dvd : (5 : ℤ) ∣ ∑ i, ((k i : ℤ)*(a i + 2*b i)-2*b i) :=
+    Finset.dvd_sum fun i _ => tangent (k i)
+  have expand (i : ι) :
+      (k i : ℤ)*(a i + 2*b i)-2*b i =
+        (k i : ℤ)*a i + 2*((k i : ℤ)*b i)-2*b i := by ring
+  simp only [expand, Finset.sum_sub_distrib, Finset.sum_add_distrib,
+    ← Finset.mul_sum, H.1, H.2, z, mul_zero, add_zero, sub_zero] at dvd
+  exact dvd
+
+#print axioms five_divides
+
+/-- Compare two finite trees via their *same* complete leaf law.
+The log probabilities may be arbitrary. Their common mean information
+is the only consequence of the local gain condition needed here. -/
+theorem two_readings {ι : Type*} [Fintype ι] (w l C₀ C₁ I₀ I₁ : ι → ℝ)
+    (Z₀ Z₁ : ℝ) (mass : ∑ i, w i = 1)
+    (first : ∀ i, C₀ i - I₀ i = l i - Z₀)
+    (last : ∀ i, C₁ i - I₁ i = l i - Z₁)
+    (gain : ∑ i, w i*I₀ i = ∑ i, w i*I₁ i) (x : ι) :
+    (C₁ x-I₁ x) - (C₀ x-I₀ x) = ∑ i, w i*(C₁ i-C₀ i) := by
+  have row (i : ι) : w i*(C₁ i-C₀ i) =
+      w i*(Z₀-Z₁) + w i*I₁ i - w i*I₀ i := by
+    have e : C₁ i-C₀ i = (Z₀-Z₁) + I₁ i - I₀ i := by linarith [first i, last i]
+    rw [e]
+    ring
+  simp only [row, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.sum_mul,
+    gain, mass, first, last]
+  ring
+
+theorem same_shift {ι : Type*} [Fintype ι] (w C₀ C₁ : ι → ℝ) (d : ℝ)
+    (mass : ∑ i, w i = 1) (flat : ∀ i, C₁ i-C₀ i = d) :
+    ∑ i, w i*(C₁ i-C₀ i) = d := by
+  simp only [flat, ← Finset.sum_mul, mass, one_mul]
+
+/-- A one-tick contrast rules out simultaneously small errors in the
+two proposed bill changes and the two complete log odds. -/
+theorem contrast (x y odds₀ odds₁ truth ε η : ℝ)
+    (link : x-y = odds₀-odds₁) (hx : |x| ≤ ε) (hy : |y+1| ≤ ε)
+    (ha : |odds₀-truth| ≤ η) (hb : |odds₁-truth| ≤ η) :
+    1 ≤ 2*(ε+η) := by
+  linarith only [link, (abs_le.mp hx).1, (abs_le.mp hy).2,
+    (abs_le.mp ha).2, (abs_le.mp hb).1]
+
+#print axioms two_readings
+#print axioms contrast
 
 end D0.Handover

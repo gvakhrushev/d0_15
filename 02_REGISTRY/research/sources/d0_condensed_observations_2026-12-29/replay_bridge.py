@@ -51,7 +51,8 @@ def main():
                 file.write_bytes(subprocess.check_output(["git", "show", spec], cwd=ROOT))
                 build(file)
         for name in ("LocalBalance.lean", "BalanceBridge.lean", "ContinuationArchive.lean",
-                     "SensorBridge.lean"):
+                     "SensorBridge.lean", "Readiness.lean", "Continuation.lean",
+                     "ProspectiveReadiness.lean"):
             file = root / name
             file.write_bytes((HERE / name).read_bytes())
             build(file)

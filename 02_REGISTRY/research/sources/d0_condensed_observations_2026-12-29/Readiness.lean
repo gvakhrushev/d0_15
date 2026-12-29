@@ -1,4 +1,5 @@
 import Mathlib.Data.Real.Archimedean
+import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Topology.Compactness.Compact
 import Mathlib.Tactic.Linarith
@@ -264,5 +265,127 @@ theorem outstanding (p : ℝ) (root : p + p^2 = 1) (m : ℕ) :
   | succ m ih =>
     rw [Finset.sum_range_succ, pow_succ (p^2) m, add_assoc, mul_assoc,
       ← mul_add, step, ih]
+
+/- Irreversible storage errors. Ordinary observations can be arbitrarily
+late. Before the question, two worlds move towards each other on one
+coordinate of the retained state, staying inside its original interval. -/
+def radius (p ξ : ℝ) : ℕ → ℝ
+  | 0 => 0
+  | n+1 => p * radius p ξ n + ξ
+
+noncomputable def drift (p ξ g : ℝ) (d : ℕ) : ℝ := min (radius p ξ d) (p^d * g / 2)
+
+theorem drift_step (p ξ g : ℝ) (hp : 0 ≤ p) (hx : 0 ≤ ξ) (d : ℕ) :
+    0 ≤ drift p ξ g (d+1) - p * drift p ξ g d ∧
+    drift p ξ g (d+1) - p * drift p ξ g d ≤ ξ := by
+  have first := mul_le_mul_of_nonneg_left (min_le_left (radius p ξ d) (p^d*g/2)) hp
+  have second := mul_le_mul_of_nonneg_left (min_le_right (radius p ξ d) (p^d*g/2)) hp
+  simp only [drift, radius, pow_succ]
+  constructor
+  · apply sub_nonneg.mpr
+    exact le_min (by linarith only [first, hx]) (by linarith only [second])
+  · rcases le_total (radius p ξ d) (p^d*g/2) with h|h
+    · rw [min_eq_left h]
+      linarith only [min_le_left (p * radius p ξ d + ξ) (p^d * p * g / 2)]
+    · rw [min_eq_right h]
+      linarith only [hx, min_le_right (p * radius p ξ d + ξ) (p^d * p * g / 2)]
+
+theorem residual_gap (p ξ g : ℝ) (d : ℕ) :
+    p^d*g - 2*drift p ξ g d = max 0 (p^d*g-2*radius p ξ d) := by
+  unfold drift
+  rcases le_total (radius p ξ d) (p^d*g/2) with h|h
+  · rw [min_eq_left h, max_eq_right (by linarith)]
+  · rw [min_eq_right h, max_eq_left (by linarith)]
+    ring
+
+/-- Exact inequality for a scan with k ordinary shifts and a extra stages. -/
+def Enough (p ξ δ g : ℝ) (k d a : ℕ) : Prop :=
+  2 * (radius p ξ d + δ*p^(k+a)) < p^d*g
+
+/-- Only the residual physical separation decides whether *some* finite
+number of later boosts suffices, even without a response deadline. -/
+theorem eventually_readable (p ξ δ g : ℝ) (hp : 0 < p) (lt : p < 1)
+    (hd : 0 ≤ δ) (k d : ℕ) :
+    (∃ a, Enough p ξ δ g k d a) ↔ 2*radius p ξ d < p^d*g := by
+  constructor
+  · rintro ⟨a, h⟩
+    unfold Enough at h
+    linarith [mul_nonneg hd (pow_nonneg hp.le (k+a))]
+  · intro h
+    have small := tendsto_pow_atTop_nhds_zero_of_lt_one hp.le lt
+    have tend := (small.const_mul (δ * p^k)).eventually
+      (gt_mem_nhds (show (δ * p^k) * 0 < p^d*g/2-radius p ξ d by linarith))
+    obtain ⟨a, ha⟩ := tend.exists
+    refine ⟨a, ?_⟩
+    unfold Enough
+    rw [pow_add]
+    change δ * p^k * p^a < p^d*g/2-radius p ξ d at ha
+    linarith
+
+/-- Idling cannot reduce the residual work, even at an arbitrarily
+late delivery. The aperture lost to one idle step costs at least one gain. -/
+theorem unskip (p ξ δ g : ℝ) (hp : 0 < p) (lt : p < 1)
+    (hx : 0 ≤ ξ) (hd : 0 ≤ δ) (k d a : ℕ)
+    (edge : p*g ≤ 2*δ*p^k) (ok : Enough p ξ δ g k (d+1) a) :
+    0 < a ∧ Enough p ξ δ g k d (a-1) := by
+  unfold Enough at ok ⊢
+  rw [radius, pow_succ p d] at ok
+  cases a with
+  | zero =>
+    simp only [Nat.add_zero] at ok
+    have pos : ∀ n, 0 ≤ radius p ξ n := by
+      intro n
+      induction n with
+      | zero => exact le_rfl
+      | succ n ih => rw [radius]; exact add_nonneg (mul_nonneg hp.le ih) hx
+    have h := (mul_le_mul_of_nonneg_left edge (pow_nonneg hp.le d)).trans
+      (mul_le_of_le_one_left (by positivity) (pow_le_one₀ hp.le lt.le))
+    exfalso
+    linarith only [ok, hx, h, mul_nonneg hp.le (pos d)]
+  | succ a =>
+    rw [← Nat.add_assoc, pow_succ] at ok
+    refine ⟨Nat.succ_pos _, ?_⟩
+    simp only [Nat.add_sub_cancel]
+    apply lt_of_mul_lt_mul_left _ hp.le
+    linarith only [ok, hx]
+
+/-- Any later admissible scan pays back every intervening idle.
+The controller need not choose a cheapest scan. -/
+theorem pay_back (p ξ δ g : ℝ) (hp : 0 < p) (lt : p < 1)
+    (hx : 0 ≤ ξ) (hd : 0 ≤ δ) (k d i a : ℕ)
+    (edge : p*g ≤ 2*δ*p^k) (ok : Enough p ξ δ g k (d+i) a) :
+    ∃ b, a = i + b ∧ Enough p ξ δ g k d b := by
+  induction i generalizing a with
+  | zero => exact ⟨a, by omega, ok⟩
+  | succ i ih =>
+    obtain ⟨pos, prev⟩ := unskip p ξ δ g hp lt hx hd k (d+i) a edge ok
+    obtain ⟨b, eq, good⟩ := ih (a-1) prev
+    exact ⟨b, by omega, good⟩
+
+/-- The cost for a comparison after T more opportunities is attained
+with all holds. Any mixture which still returns the long row costs at
+least this much, even if idling consumes no work. -/
+theorem holding_bill (p ξ δ g : ℝ) (hp : 0 < p) (lt : p < 1)
+    (hx : 0 ≤ ξ) (hd : 0 ≤ δ) (k d a : ℕ) (edge : p*g ≤ 2*δ*p^k)
+    (least : ∀ b, Enough p ξ δ g k d b → a ≤ b)
+    (T i b : ℕ) (hi : i ≤ T) (works : Enough p ξ δ g k (d+i) b) :
+    T + (k+2) + a ≤ T-i + (k+2) + b := by
+  obtain ⟨c, eq, ok⟩ := pay_back p ξ δ g hp lt hx hd k d i b edge works
+  have := least c ok
+  omega
+
+/-- Two distinct physical bounds. A release at any later date is
+possible in principle, or with at most s extra work over the control. -/
+theorem reserve_boundary (p ξ δ g : ℝ) (k d a s : ℕ) :
+    Enough p ξ δ g k d (a+d+s) ↔
+      2*radius p ξ d < p^d*(g-2*δ*p^(k+a+s)) := by
+  unfold Enough
+  rw [show k+(a+d+s) = d+(k+a+s) by omega, pow_add p d]
+  constructor <;> intro h <;> linarith only [h]
+
+#print axioms residual_gap
+#print axioms eventually_readable
+#print axioms holding_bill
+#print axioms reserve_boundary
 
 end D0.PrecisionReadiness
