@@ -187,6 +187,8 @@ def check_lines():
 
 
 if __name__ == '__main__':
+    if not __debug__:
+        raise SystemExit("These checks require assertions. Run without -O or -OO.")
     check_active()
     check_projection()
     check_passive()

@@ -236,6 +236,8 @@ def check_frequency():
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("These checks require assertions. Run without -O or -OO.")
     for subdivisions in (1, 2, 4):
         check_site_and_angular(subdivisions)
     check_contacts()

@@ -148,6 +148,8 @@ def prove(A,dim=2):
 
 
 if __name__ == '__main__':
+    if not __debug__:
+        raise SystemExit("These checks require assertions. Run without -O or -OO.")
     check_symbol()
     for i,row in enumerate(targets()):
         n,m = prove(row,3 if i==3 else 2)

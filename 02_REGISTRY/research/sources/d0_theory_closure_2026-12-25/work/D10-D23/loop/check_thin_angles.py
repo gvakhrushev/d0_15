@@ -125,6 +125,8 @@ def signs():
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("These checks require assertions. Run without -O or -OO.")
     null = sp.Matrix([[1, 1, 1, 1], [-1, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])
     assert null.det() > 0 and not any((null.T*eta*null).diagonal())
     generic = sp.Matrix([[1, 1, 1, 1], [1, 2, 1, 1], [1, 1, 2, 1], [1, 1, 1, 2]])

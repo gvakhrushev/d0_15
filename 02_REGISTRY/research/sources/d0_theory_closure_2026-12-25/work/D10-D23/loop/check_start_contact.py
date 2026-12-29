@@ -144,6 +144,8 @@ def last_square():
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("These checks require assertions. Run without -O or -OO.")
     for level in (8, 12):
         endpoints(level)
     hyperplane_and_corner()
