@@ -49,6 +49,14 @@ check the remaining input.
 * [Grid coverage](../03_FORMALIZATION/D0/Condensed/TorusSpectralPropinquity.lean)
   bounds Hausdorff distance in a common metric space. Quantum convergence
   requires the appropriate algebras, state spaces and seminorms.
+  In the [comparison of grid weights](../03_FORMALIZATION/D0/Condensed/CondensedQuantumPropinquity.lean)
+  a single transfer works for all observables with the specified unit
+  bound. The estimate concerns matrix averages. Identifying the states
+  of the intended algebras and controlling the quantum distance remain open.
+* [Sequence completeness](../03_FORMALIZATION/D0/Condensed/CondensedLiquidCompleteness.lean)
+  uses a uniform bound on partial sums within each record. Uniqueness
+  concerns its coordinates. Extension to measures on profinite spaces
+  is a separate question.
 * [Coframe estimates](../03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean)
   distinguish a single stage from a tower. At a fixed point a uniform bound
   on the unweighted partial sums of positive powers forces the entries

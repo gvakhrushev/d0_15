@@ -283,6 +283,64 @@ $a+cs$ and $a+cs+A\sin(2\pi s)$ agree at each integer. Their derivatives
 there differ by $2\pi A$. A claim about a continuous derivative must
 therefore specify the interpolation law.
 
+### What converges in the sequence and grid models?
+
+**Sequences.** A [record](../03_FORMALIZATION/D0/Condensed/CondensedLiquidCompleteness.lean)
+consists of a real sequence and an upper bound for every partial sum
+of its absolute $p$-powers. For $0<p\le 1$ put
+
+$$
+d_p(u,v)=\sum_{k=0}^\infty |u_k-v_k|^p.
+$$
+
+Two records of the zero sequence with bounds zero and one are distinct
+and have distance zero. Hence $d_p$ is a pseudometric on records and a
+metric on the underlying sequences. In `pLiquid_cauchy_converges` each
+coordinate of a Cauchy sequence converges in $\mathbb R$. Passing to the
+limit first in finite sums keeps a common tail estimate for the distance
+to the limit. The limit sequence is unique. For the right shift $S$
+with zero first coordinate, $Tu=c+\varphi^{-1}Su$ scales this distance
+by $\varphi^{-p}<1$ and has a unique fixed sequence. These statements
+concern $\ell^p$. Extension along measures on general profinite spaces
+requires a further argument.
+
+**Grids.** The [finite comparison](../03_FORMALIZATION/D0/Condensed/CondensedQuantumPropinquity.lean)
+averages a matrix observable with probability weights on a nonempty
+grid. Two such averages on the same grid differ in norm by at most
+$2c_{\max}$ times the supplied horizontal Lipschitz bound. To
+transfer the weights to a grid of size $M>0$, choose one nearby target
+point for each source point and add weights with the same image. The
+same transported weights work for every observable with the specified
+bound at most one. The error is at most $\pi c_{\max}/M$
+(`stage_weights_match`).
+
+A numerical model assigns a distance to the grid indices. It sets $d(m,m)=0$
+and, for $m\ne n$, adds the two grid error bounds
+
+$$
+d(m,n)=\pi c_{\max}(10^{-m}+10^{-n}).
+$$
+
+If $c_{\max}\le C$ throughout a family, the tail with $m,n\ge N$ is
+bounded by $2\pi C\,10^{-N}$ uniformly. This uses the common bound
+alone. Conversely the uniform Cauchy property for this formula bounds
+$c_{\max}$ throughout the family. Apply it with tolerance one at two
+consecutive indices beyond the common threshold. No continuity in the
+profinite parameter enters either direction.
+
+The [target record](../03_FORMALIZATION/D0/Bridge/GromovHausdorff.lean)
+lets its constructor choose two propositions. In the example every stage
+uses the same type of observables. The chosen propositions check inequalities
+on supplied bounds and a Cauchy estimate for the index distance. The
+predicate on distances also accepts the identically zero function
+(`latremoliereBridgeMetric_zero`). With a zero Dirac field, every
+constant matrix admits a record of zero bound
+(`looseScale_constant_kernel`). To deduce
+a bound on quantum propinquity one must still specify the quantum metric
+spaces, justify the Lip-norms and bound the extent of admissible tunnels.
+[Book 07](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0752-which-limit-would-finish-the-argument)
+records this open step.
+
 ## 6. Geometry and heat coefficients with prescribed inputs
 
 **Differential identity.** [CurvedLorentzianBianchi](../03_FORMALIZATION/D0/GRClosure/CurvedLorentzianBianchi.lean)
