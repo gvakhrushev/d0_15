@@ -127,7 +127,7 @@ def snapshot(root, manifest, prs=None, offline=False):
     hold = ""
     if run(root, "git", "rev-parse", "HEAD") != refs["main"]:
         hold = "use fresh worktree at origin/main"
-    elif run(root, "git", "status", "--porcelain"):
+    elif run(root, "git", "status", "--porcelain", "--untracked-files=normal"):
         hold = "use a clean worktree"
     return queue_rows(root, manifest, prs, refs, hold)
 
@@ -150,7 +150,20 @@ def claim(root, manifest, tid, agent):
     branch = row["branch"]
     brief = (root / row["brief"]).read_text(encoding="utf-8")
     primary = field(brief, "Primary artifact")
-    run(root, "git", "switch", "-c", branch)
+    if run(root, "git", "branch", "--show-current") == branch:
+        # A moved main can interrupt pickup after switch, before start. Only
+        # retry in place on the clean live base checked above. Even a gone
+        # upstream can leave tracking configuration that push -u would replace.
+        keys = run(root, "git", "config", "--null", "--name-only", "--list").split("\0")
+        if any(f"branch.{branch}.{key}" in keys for key in ("remote", "merge", "pushremote")):
+            raise ValueError(f"{branch} already has upstream configuration")
+        gitdir = root / run(root, "git", "rev-parse", "--git-dir")
+        pending = ("MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "rebase-merge",
+                   "rebase-apply", "sequencer", "BISECT_START")
+        if any((gitdir / name).exists() for name in pending):
+            raise ValueError(f"{branch} has a Git operation in progress")
+    else:
+        run(root, "git", "switch", "-c", branch)
     # Lifecycle rechecks the live gate, including the exact branch, before writing.
     try:
         task_lifecycle.transition(tid, "start")

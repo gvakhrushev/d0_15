@@ -7,7 +7,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | Group | Files | Code lines | Theorem or lemma headers |
 |---|---:|---:|---:|
 | Files explicitly listed for checking hypotheses | 8 | 499 | 25 |
-| GRClosure, Condensed and the extra named sources | 79 | 14821 | 1046 |
+| GRClosure, Condensed and the extra named sources | 81 | 15674 | 1106 |
 | Remaining Matter and Cosmology paths | 118 | 6979 | 710 |
 | Other sources under 45 nonblank code lines | 341 | 8334 | 1307 |
 | All remaining files | 567 | 109324 | 8636 |
@@ -18,7 +18,9 @@ The groups below use file paths and a line threshold in the listed order. The de
 |---|---:|---:|
 | [CoframeCovarianceTower.lean](../03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean) | 242 | 21 |
 | [ColumnFiniteSolidTower.lean](../03_FORMALIZATION/D0/Condensed/ColumnFiniteSolidTower.lean) | 429 | 24 |
+| [CondensedLiquidCompleteness.lean](../03_FORMALIZATION/D0/Condensed/CondensedLiquidCompleteness.lean) | 493 | 28 |
 | [CondensedPhiVacuum.lean](../03_FORMALIZATION/D0/Condensed/CondensedPhiVacuum.lean) | 93 | 3 |
+| [CondensedQuantumPropinquity.lean](../03_FORMALIZATION/D0/Condensed/CondensedQuantumPropinquity.lean) | 360 | 32 |
 | [FiberSpectralPropinquity.lean](../03_FORMALIZATION/D0/Condensed/FiberSpectralPropinquity.lean) | 222 | 17 |
 | [GoldenMarkovPartition.lean](../03_FORMALIZATION/D0/Condensed/GoldenMarkovPartition.lean) | 102 | 10 |
 | [GoldenRGFlow.lean](../03_FORMALIZATION/D0/Condensed/GoldenRGFlow.lean) | 133 | 9 |

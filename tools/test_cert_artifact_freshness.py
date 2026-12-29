@@ -87,6 +87,63 @@ def check_stale_artifacts_fail() -> None:
             cert_runtime.ROOT = old_runtime_root
 
 
+def check_wave_plans() -> None:
+    """Exercise the file reader used by the three registered GW entry points."""
+    from unittest.mock import patch
+
+    import gw_protocols as gw
+
+    archive = gw.PROTOCOLS
+    with tempfile.TemporaryDirectory(prefix="d0-wave-plan-") as temp, \
+            patch.object(gw, "PROTOCOLS", Path(temp)):
+        for key, flag in (("ECHO", "delay_tuned_post_hoc"), ("HORIZON_HUM", "raw_frequency_ratio")):
+            doc = Path(temp) / f"{key}_PRE_REGISTRATION.json"
+            matrix = Path(temp) / f"{key}_NEGATIVE_CONTROL_MATRIX.csv"
+            text = (archive / doc.name).read_text(encoding="utf-8")
+            data = json.loads(text)
+            with (archive / matrix.name).open(encoding="utf-8", newline="") as f:
+                header, *rows = csv.reader(f)
+
+            def run(document=text, fields=header, controls=rows):
+                doc.write_text(document, encoding="utf-8")
+                with matrix.open("w", encoding="utf-8", newline="") as f:
+                    csv.writer(f).writerows([fields, *controls])
+                if gw.check(key) != 0:
+                    raise AssertionError(f"{key} check did not complete")
+
+            def reject(label, **changes):
+                try:
+                    run(**changes)
+                except ValueError:
+                    return
+                raise AssertionError(f"{key} accepted {label}")
+
+            run()
+            # Equivalent encodings, including an extra trailing decimal zero.
+            number = str(data["decimal"])
+            reordered = json.dumps(data, sort_keys=True).replace(number, number + "0")
+            run(reordered, header[::-1], [r[::-1] for r in rows])
+            reject("two flag values", document=text.replace("{", '{"' + flag + '":true,', 1))
+            reject("repeated header", fields=["type", *header],
+                   controls=[["calibration", *r] for r in rows])
+            reject("extra column", controls=[[*rows[0], "surplus"], *rows[1:]])
+            reject("short row", controls=[rows[0][:-1], *rows[1:]])
+            reject("changed decision", document=json.dumps({**data, "pass_fail": "always pass"}))
+            reject("changed assumptions", document=json.dumps({**data, "frozen_input": "fit to event"}))
+            altered = [r[:] for r in rows]
+            altered[0][header.index("role")] = "accept the false positive"
+            reject("inverted control", controls=altered)
+            if key == "ECHO":
+                altered = [r[:] for r in rows]
+                altered[0][header.index("expectation_at_2.2885")] = "echo required"
+                reject("inverted expectation", controls=altered)
+            close = number + "00000000000000000001"
+            if float(close) != float(number):
+                raise AssertionError("Drift case must round to the original float")
+            reject("rounded-away change", document=text.replace(number, close))
+    print("PASS_WAVE_PROPOSAL_INPUTS")
+
+
 def check_gravity_core_semantics() -> None:
     claim_rows = {
         row["claim_id"]: row
@@ -130,4 +187,5 @@ def check_gravity_core_semantics() -> None:
 if __name__ == "__main__":
     check_json_numeric_contract()
     check_stale_artifacts_fail()
+    check_wave_plans()
     check_gravity_core_semantics()
