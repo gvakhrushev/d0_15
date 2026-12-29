@@ -407,6 +407,51 @@ unit scale every dimension passes. To use this as an argument about
 physical dimension one would have to derive the term and its scaling
 on the actual records.
 
+### What can be evaluated at a zero of the radial profile?
+
+The [Kottler calculation](../03_FORMALIZATION/D0/GRClosure/DeSitterBlackHoleHorizons.lean)
+uses $A=1-2M/r-\Lambda r^2/3$ and $B=1/A$. Away from zero radius and
+the zeros of $A$, the supplied expressions give $R=4\Lambda$ and
+$K=48M^2/r^6+8\Lambda^2/3$. The limit of this scalar leaves the
+asymptotic geometry open. At $9M^2\Lambda=1$ with $M>0$, evaluate
+$A$ itself at $r=3M$. Both $A$ and $A'$ vanish and
+$A''=-2/(9M^2)<0$. This test avoids dividing by the vanishing profile.
+
+For [the charged profile](../03_FORMALIZATION/D0/GRClosure/ReissnerNordstromDeSitterHorizons.lean)
+add $Q^2/r^2$ to $A$. Set $Q=M>0$, $\Lambda=3H^2$ with $H>0$ and
+$4HM<1$. Two positive roots have the same $|A'|/2$,
+namely $H\sqrt{1-4HM}$. This equality uses the specified time coordinate.
+A global equilibrium interpretation needs more input. In the separate
+Schwarzschild case $Q=\Lambda=0$, setting $S$ to one quarter of the
+area at $2M$ and $T=|A'(2M)|/(4\pi)$ gives $T\,dS/dM=1$ and $2TS=M$.
+
+### Which conclusions depend on a common starting value?
+
+The [scale calculation](../03_FORMALIZATION/D0/GRClosure/SpectralActionRenormFlow.lean)
+keeps the heat coefficients fixed. The constant term cancels when
+subtracting the polynomial at two cutoffs. The assigned relation
+$g_Y^2=3g_2^2/5$ gives $g_Y^2/(g_Y^2+g_2^2)=3/8$ independently of
+$g_3$. The first coupling in the affine model uses the normalization
+$5g_Y^2/3$. For $a_i(t)=a_i(0)+b_it/(2\pi)$ the combination
+
+$$
+(b_2-b_3)a_1+(b_3-b_1)a_2+(b_1-b_2)a_3
+$$
+
+is constant for **any** initial values. A common initial value and the
+chosen slopes $(41/10,-19/6,-7)$ give the ratio
+$(a_1-a_2)/(a_2-a_3)=218/115$ at $t\ne0$. Constancy alone permits
+different initial values that fail the ratio test.
+
+The [quartic example](../03_FORMALIZATION/D0/GRClosure/HiggsQuarticStabilityRG.lean)
+assumes a polynomial for the rate of change of $\lambda$ at a given
+$y$. It vanishes at $\lambda=(\sqrt{5}-1)y^2/4$. Determining joint
+evolution also requires a law for $y$. At $y=0$ the displayed scalar
+solution satisfies its differential equation where its denominator is
+nonzero. For positive $\lambda_0$ this denominator vanishes at
+$2\pi^2/(3\lambda_0)$. These identities leave the physical choice of
+couplings and their evolution on D0 records open.
+
 ### What the seven examples have in common
 
 [Typed interfaces](../03_FORMALIZATION/D0/GRClosure/TypedBridgeInterfaces.lean)
