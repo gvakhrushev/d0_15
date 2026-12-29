@@ -153,7 +153,7 @@ The [Lean diagnosis](../03_FORMALIZATION/D0/Cosmology/SDEFeedbackReduction.lean#
 
 ## 08.12 From two eigenvalues to a BAO hypothesis
 
-Given a reference expansion history, write $H(z)=H_{\rm ref}(z)e^{\Theta(z)}$. The roots in the next sections are exact finite invariants. The following rule for using them in $\Theta$ is a hypothesis.
+Given a positive reference expansion rate, write $H(z)=H_{\rm ref}(z)e^{\Theta(z)}$. The roots in the next sections are exact finite invariants. The [rule for using them](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02162-s_de-finite-window-archive-transfer-shape) in $\Theta$ is a hypothesis for comparing baryon acoustic oscillation (BAO) distances. Use $z,s>-1$ and $\sigma>0$.
 
 ### 08.12.1 A log-Gaussian comparison
 
@@ -163,20 +163,22 @@ $$
 \end{aligned}
 $$
 
-Use $z_i=\varphi(\lambda_i-1)$, $\sigma_c=\delta_0$, $\sigma_r=\delta_0/\sqrt\varphi$, $A_c=\sigma_c/\sqrt5$ and $A_r=A_c(\lambda_r-1)$. The retrospective calculation in §08.48 sets $\xi_5=\varphi^{-5}$ and $\theta_0$ equal to the first two terms evaluated at zero, so $H(0)=H_{\rm ref}(0)$. This choice and the background enter the comparison explicitly.
+Use $z_i=\varphi(\lambda_i-1)$, $\sigma_c=\delta_0$, $\sigma_r=\delta_0/\sqrt\varphi$, $A_c=\sigma_c/\sqrt5$ and $A_r=A_c(\lambda_r-1)$. The [implementation](../04_CERTIFICATES/vp_desi_bao_sde_real_data.py#L25-L48) sets $\xi_5=\varphi^{-5}$ and $\theta_0=A_cG(0;z_c,\sigma_c)-A_rG(0;z_r,\sigma_r)\simeq3.28814\cdot10^{-6}$. Thus $\Theta(0)=0$ (the quantity stored as `theta_origin`) and $H(0)=H_{\rm ref}(0)$. The [distance comparison](#0848-desi-baryon-acoustic-oscillations) keeps the background and this convention fixed.
+
+The two centres are $z_c\simeq0.681100$ and $z_r\simeq0.936934$. Their ratio is $(20-\sqrt{10})/(20+\sqrt{10})\simeq0.726946$. The ratio $\lambda_c/\lambda_r=(60-\sqrt{10})/(60+\sqrt{10})\simeq0.899868$ instead compares [spectral scales](#08124-why-the-unnormalized-cubic-cannot-supply-the-same-operator). The translation by one matters even though the factor $\varphi$ cancels. Neither ratio locates the extrema of the sum of overlapping windows.
 
 ### 08.12.2 The two roots
 
-For the normalized scene Laplacian on the active plane the characteristic polynomial is
+For the [degree-normalized scene Laplacian](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02184-the-zone-matrix-m-and-its-active-spectrum) restricted to the [active plane](#08125-exact-normalized-conjugacy), the characteristic **equation** is
 
 $$
 x^2-3x+\frac{359}{160}=0,\qquad
 \lambda_c=\frac32-\frac{\sqrt{10}}{40},\qquad \lambda_r=\frac32+\frac{\sqrt{10}}{40}.
 $$
 
-Here 359 counts edges. The divisor $160=24\cdot22\cdot20/(2\cdot33)$ follows from the zone degrees (§08.12.6). Its numerical factorization $2\cdot8\cdot10$ needs no additional physical interpretation. Both roots lie in $\mathbb Q(\sqrt{10})$. A representation $\sqrt{10}=a+b\sqrt5$ with rational $a,b$ would require $2ab=0$ and $a^2+5b^2=10$, impossible over the rationals.
+Here 359 counts edges. The divisor $160=24\cdot22\cdot20/(2\cdot33)$ follows from the [zone degrees](#08126-reconstruction-from-top-hodge-data). Its factorization $2\cdot8\cdot10$ needs no additional physical interpretation. Both roots lie in $\mathbb Q(\sqrt{10})$. Writing $\sqrt{10}=a+b\sqrt5$ with rational $a,b$ would require $2ab=0$ and $a^2+5b^2=10$. Neither 10 nor 2 is a rational square, since an integer with a rational square root has an integer square root.
 
-For zones of sizes $m,m+2,m+4$ with $m>0$, substitution in §08.12.6 gives
+For zones of sizes $m,m+2,m+4$ with **positive integer** $m$, substitution in §08.12.6 gives
 
 $$
 (\lambda_r-\lambda_c)^2=
@@ -184,15 +186,17 @@ $$
 =\frac{3}{(m+1)(m+3)} .
 $$
 
-It is positive throughout this family. At $m=9$ it is $1/40$. At $m=5$ both roots are rational and at $m=29$ they lie in $\mathbb Q(\sqrt5)$. See `D0-WINDOW-SCALE-DISCRIMINANT-FORCED-001`, [Lean](../03_FORMALIZATION/D0/VNext2/WindowScaleDiscriminant.lean) and `vp_window_scale_discriminant_forced.py`.
+It is positive throughout this family, so its sign cannot encode two orientations. At $m=9$ it is $1/40$. At $m=5$ the gap is $1/4$ and at $m=29$ it is $\sqrt5/40$. See [the numerator identity and sign](../03_FORMALIZATION/D0/VNext2/WindowScaleDiscriminant.lean#L38-L78) and [the rational samples](../04_CERTIFICATES/vp_window_scale_discriminant_forced.py#L62-L91) under the historical label `D0-WINDOW-SCALE-DISCRIMINANT-FORCED-001`. The size progression is an input to this calculation.
 
 A different, skew-coupled model
 $M(\eta)=\left(\begin{smallmatrix}\lambda_c&\eta\\-\eta&\lambda_r\end{smallmatrix}\right)$
-has eigenvalues $3/2\pm\sqrt{1/160-\eta^2}$. They coalesce at $|\eta|=\sqrt{10}/40$ with a one-dimensional eigenspace. This exceptional point is conditional on the skew coupling. Equating it to a pressure derivative would require its own argument.
+has characteristic equation $(x-3/2)^2=1/160-\eta^2$. For real $\eta$, coalescence occurs at $|\eta|=\sqrt{10}/40$. The matrix $M(\eta)-(3/2)I$ then has zero determinant and a nonzero entry, hence rank one. Reversing the lower off-diagonal sign would give $1/160+\eta^2$ and no real coalescence. In `D0-CVFT-F8` the [half-gap test](../04_CERTIFICATES/vp_sde_feedback_reduction.py#L10-L22) leaves the physical coupling open. This $\eta$ is independent of the derivative ratio $\eta_N$ in [§08.11](#0811-the-window-and-the-derivative) unless a map is supplied.
 
 ### 08.12.3 What a gap label would require
 
-The [finite matrix check](../04_CERTIFICATES/vp_phason_flip_entropy_sde.py) verifies trace and determinant for `D0-QUASI008-PHASON-FLIP-ENTROPY-SDE-001`. Its interpretation as a generator of relaxation requires an evolution law. A $K_0$ label also needs a family over a specified hull, a persistent gap and a projection with a computed class or trace. `D0-SDE-K0-001` remains open.
+The [finite matrix check](../04_CERTIFICATES/vp_phason_flip_entropy_sde.py#L7-L30) verifies trace and determinant for `D0-QUASI008-PHASON-FLIP-ENTROPY-SDE-001`. In [Lean](../03_FORMALIZATION/D0/Cosmology/PhasonFlipEntropy.lean#L13-L72) the entropy proxy counts flips and the pressure proxy is the same count by definition. The identity $160\det(xI-T_2)=160x^2-480x+359$ is checked for rational $x$. The subsequent implication assumes a rational root. There is none. The real eigenvalues follow from the quadratic formula. An interpretation as relaxation rates needs an evolution law and a clock.
+
+A $K_0$ label also needs an operator family over a specified hull, a persistent gap and a projection with a computed class or trace. The [finite ring test](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0631a-gap-labeled-rg-bands) concerns a different operator. `D0-SDE-K0-001` remains open.
 
 ### 08.12.4 Why the unnormalized cubic cannot supply the same operator
 
@@ -203,7 +207,7 @@ T_2=\begin{pmatrix}3/2&1/16\\1/10&3/2\end{pmatrix},\qquad
 T_3=\begin{pmatrix}0&11&13\\9&0&13\\9&11&0\end{pmatrix}
 $$
 
-are annihilated by $P(x)=160x^2-480x+359$ and $Q(x)=x^3-359x-2574$, respectively. Their exact Bézout identity is
+have characteristic polynomials $P(x)/160$ and $Q(x)$ with $P(x)=160x^2-480x+359$ and $Q(x)=x^3-359x-2574$. The latter is the [adjacency calculation](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#where-359-is-reused). By Cayley–Hamilton, $P(T_2)=Q(T_3)=0$ on their respective spaces. Their exact Bézout identity is
 
 $$
 \begin{aligned}
@@ -213,13 +217,15 @@ $$
 \end{aligned}
 $$
 
-If $FT_2=T_3F$, multiply the identity at $T_2$ by $F$ on the left. The first term vanishes by $P(T_2)=0$ and the second by $FQ(T_2)=Q(T_3)F=0$. Thus $F=0$ over $\mathbb Q$. See `D0-SDE-CUBIC-SPECTRAL-DISJOINTNESS-001`, [concrete_owned_intertwiner_is_zero](../03_FORMALIZATION/D0/Synthesis/SDECubicSpectralDisjointness.lean).
+If $FT_2=T_3F$, multiply the identity at $T_2$ by $F$ on the left. The first term vanishes by $P(T_2)=0$ and the second by $FQ(T_2)=Q(T_3)F=0$. Thus $F=0$ over $\mathbb Q$. See [the general obstruction](../03_FORMALIZATION/D0/Synthesis/SDECubicSpectralDisjointness.lean#L121-L158) and [the two matrices](../03_FORMALIZATION/D0/Synthesis/SDECubicSpectralDisjointness.lean#L182-L230) in `D0-SDE-CUBIC-SPECTRAL-DISJOINTNESS-001`.
+
+The [numerical comparison](../04_CERTIFICATES/vp_vacuum_cubic_window.py#L50-L100) in `D0-VACUUM-CUBIC-WINDOW-001` gives $0.80787$ from the absolute values of the two negative roots of $Q$, against $0.89987$ for the two roots of $P$. Applying $z=\varphi(\lambda-1)$ directly to either negative root gives $z<-1$, outside the log window. A comparison of two cosmological models needs an independently specified transfer for each, with uncertainties and a statistic. The script tests no survey. The obstruction above concerns an exact linear intertwiner.
 
 ### 08.12.5 Exact normalized conjugacy
 
-Let $A_W=T_3$, $D_W=\operatorname{diag}(24,22,20)$ and $M=D_W^{-1}A_W$. This stochastic operator descends from the $33\times33$ adjacency by lifting three zone values to the vertices and dividing by vertex degree (`D0-SCENE-NORMALIZED-QUOTIENT-DESCENT-001`). The operator carrying the two roots is $L=I-M$.
+Let $A_W=T_3$, $D_W=\operatorname{diag}(24,22,20)$ and $M=D_W^{-1}A_W$, distinct from the skew model $M(\eta)$. Write $C_{vi}=1$ when vertex $v$ belongs to zone $i$ and zero otherwise. Counting neighbours gives $AC=CA_W$ and $D_{\rm deg}C=CD_W$. Thus $D_{\rm deg}^{-1}AC=CM$. This fixes the [stochastic operator on zone values](../03_FORMALIZATION/D0/Synthesis/SceneNormalizedQuotientDescent.lean#L168-L226) because the columns of $C$ are independent (`D0-SCENE-NORMALIZED-QUOTIENT-DESCENT-001`). The two roots belong to $L=I-M$.
 
-The stationary row is $\pi=(216,242,260)$. Its sum is $718$ and $\pi M=\pi$, so $\ker\pi$ is invariant under $L$. Use the [rational maps](../03_FORMALIZATION/D0/Synthesis/PhasonActiveSceneConjugacy.lean)
+The unnormalized stationary row is $\pi=(9\cdot24,11\cdot22,13\cdot20)=(216,242,260)$. Its sum is $718$ and $\pi M=\pi$ by detailed balance, $\pi_i M_{ij}=n_i n_j=\pi_j M_{ji}$ for $i\ne j$ with zone sizes $n_i$. Thus $\ker\pi$ is invariant under $L$. Use the [rational maps](../03_FORMALIZATION/D0/Synthesis/PhasonActiveSceneConjugacy.lean#L38-L111)
 
 $$
 X=\begin{pmatrix}-132&55\\-24&-120\\132&66\end{pmatrix},
@@ -228,26 +234,27 @@ Y=\begin{pmatrix}-31/7898&1/4308&175/47388\\
 13/3949&-2/359&9/3949\end{pmatrix}.
 $$
 
-Then $LX=XT_2$, $YX=I_2$, $XT_2Y=L$, $YLX=T_2$ and $\operatorname{im}X=\ker\pi$. The projector is
+Multiplication gives $LX=XT_2$, $YX=I_2$, $XT_2Y=L$ and $YLX=T_2$. Since $\pi X=0$ and $X$ has rank two, $\operatorname{im}X=\ker\pi$. The [projector](../03_FORMALIZATION/D0/Synthesis/PhasonActiveSceneConjugacy.lean#L114-L150) is
 
 $$
 XY=I-\frac1{718}\mathbf1\pi
 =I-\frac{160M^2+160M+39I}{359}.
 $$
 
-The active plane, its projector and the similarity class are intrinsic (`D0-PHASON-ACTIVE-SCENE-CONJUGACY-001`). Rescaling $X$ and inversely rescaling $Y$ leaves the projector unchanged. The choice of basis is free.
-Lift back to the vertices. Degree projections give the zone indicator map $C$ and averaging restriction $R$, with $RC=I_3$ and $CR=P_{\rm Reynolds}$ (`D0-INTRINSIC-QUOTIENT-RECONSTRUCTION-001`). The three pairwise annihilating projectors $I-CR$, $C(I-XY)R$ and $CXYR$ have traces 30, 1 and 2. For the full degree matrix $D_{\rm deg}$,
+For example, $(1,1,1)X=(-24,1)$, so imposing an unweighted zero sum would change the plane. $XY$ is orthogonal for the inner product weighted by $\pi$, since its kernel is the constant line. The active plane, its projector and the similarity class are intrinsic (`D0-PHASON-ACTIVE-SCENE-CONJUGACY-001`). [Replacing $X$ by $2X$](../03_FORMALIZATION/D0/Synthesis/PhasonActiveSceneConjugacy.lean#L269-L307) and $Y$ by $Y/2$ leaves the projector unchanged. A general change of basis also conjugates $T_2$.
+
+Lift back to the vertices. [Distinct degrees](../03_FORMALIZATION/D0/Synthesis/IntrinsicQuotientReconstruction.lean#L98-L200) identify the zones. Set $R=\operatorname{diag}(9,11,13)^{-1}C^\top$. Averaging within each zone gives $RC=I_3$ and $CR=P_{\rm Reynolds}$ (`D0-INTRINSIC-QUOTIENT-RECONSTRUCTION-001`). Since $D_{\rm deg}^{-1}A$ vanishes on $\ker R$, it equals $CMR$. The [three pairwise annihilating projectors](../03_FORMALIZATION/D0/Synthesis/AutomorphismHodgeSDEDecomposition.lean#L227-L310) $I-CR$, $C(I-XY)R$ and $CXYR$ have traces 30, 1 and 2. Hence
 
 $$
 I-D_{\rm deg}^{-1}A=I-CR+CXT_2YR
 \ \sim\ I_{30}\oplus0\oplus T_2 .
 $$
 
-The symmetric normalization is similar via $D_{\rm deg}^{1/2}$. The normalized archive block is the identity. On the same within-zone vectors the integer Laplacian $D_{\rm deg}-A$ has eigenvalues $24,22,20$. The two modes belong to the active plane. See `D0-AUTOMORPHISM-HODGE-SDE-DECOMPOSITION-001` and `vp_logdet_window_scale_owner.py`. Deriving them as modes of the loop pressure in §08.6.2 is the open `D0-PHASON-WZ-LOGDET-WINDOW-OWNER-001`.
+The symmetric normalization is similar via $D_{\rm deg}^{1/2}$. The normalized archive block is the identity. On the same within-zone differences the integer Laplacian $D_{\rm deg}-A$ has eigenvalues $24,22,20$ with multiplicities $8,10,12$. The two other nonconstant modes belong to the active plane. See [the factorization](../03_FORMALIZATION/D0/Synthesis/AutomorphismHodgeSDEDecomposition.lean#L481-L518) in `D0-AUTOMORPHISM-HODGE-SDE-DECOMPOSITION-001` and [the exact matrix replay](../04_CERTIFICATES/vp_logdet_window_scale_owner.py#L12-L47). Deriving these two modes from the [loop pressure](#0862-logarithmic-derivative-of-a-loop) remains open in `D0-PHASON-WZ-LOGDET-WINDOW-OWNER-001`. The [associated test](../04_CERTIFICATES/vp_phason_wz_logdet_window_owner.py#L8-L18) checks five samples of a *chosen* two-level heat sum and reports the missing map.
 
 ### 08.12.6 Reconstruction from top Hodge data
 
-For $K(a,b,c)$ with positive parts, put $V=a+b+c$, $E=ab+ac+bc$, $T=abc$ and $d_a=b+c$, with cyclic definitions for $d_b,d_c$. The three-zone normalized quotient satisfies
+For $K(a,b,c)$ with positive integer parts, put $V=a+b+c$, $E=ab+ac+bc$, $T=abc$ and $d_a=b+c$, with cyclic definitions for $d_b,d_c$. Here $V$ counts vertices. In row $a$ the two off-diagonal entries of $L$ are $-b/d_a$ and $-c/d_a$, with the same rule in the other rows. The [normalized quotient](../03_FORMALIZATION/D0/Synthesis/TopHodgeNormalizedQuotientSpectrum.lean#L137-L175) satisfies
 
 $$
 \det(xI-L)=x(x^2-3x+\delta),\qquad
@@ -256,13 +263,15 @@ $$
 
 Indeed $L\mathbf1=0$, $\operatorname{Tr}L=3$, and the sum of its principal two-by-two minors is $3-ab/(d_a d_b)-bc/(d_b d_c)-ca/(d_c d_a)=\delta$.
 
-For the top Laplacian of the tripartite clique complex let $D=\dim C_2$, $H=\dim\ker\Delta_2$ and $M_2=\operatorname{Tr}\Delta_2^2$. There are $T$ triangles. Each row has a diagonal entry 3 and $V-3$ off-diagonal entries of magnitude one, so $M_2=D(V+6)$. The kernel has dimension $(a-1)(b-1)(c-1)$. Thus
+For the [Hodge Laplacian](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#finite-cochain-complex-and-hodge-laplacian) on triangles take unit weights and orient each triangle in zone order. Put $D=\dim C_2$, $H=\dim\ker\Delta_2$ and $M_2=\operatorname{Tr}(\Delta_2^2)$. There are $T$ triangles. Each row has a diagonal entry 3 and $V-3$ off-diagonal entries of magnitude one, one for each way to change a single vertex. By symmetry $M_2=D(9+V-3)$.
+
+For each edge the boundary of a triangle array sums along the missing index, up to an overall sign. Thus $\ker\Delta_2=\ker\partial_2$ consists of arrays summing to zero along each of the three indices. Splitting each factor into constants and zero-sum vectors leaves exactly the tensor product of the three zero-sum spaces. This gives [dimension $(a-1)(b-1)(c-1)$](../03_FORMALIZATION/D0/Synthesis/TopHodgeSpectralSceneReconstruction.lean#L79-L112). Expanding this product recovers
 
 $$
 T=D,\qquad V=M_2/D-6,\qquad E=T+V-1-H.
 $$
 
-The top data recover the quadratic. For $(9,11,13)$ it has constant coefficient $359/160$ (`D0-TOP-HODGE-NORMALIZED-QUOTIENT-SPECTRUM-001`).
+For $(9,11,13)$ the triple $(D,H,M_2)=(1287,960,50193)$ gives $E=359$ and [constant coefficient $359/160$](../03_FORMALIZATION/D0/Synthesis/TopHodgeNormalizedQuotientSpectrum.lean#L241-L300) (`D0-TOP-HODGE-NORMALIZED-QUOTIENT-SPECTRUM-001`). [Omit $H$](../03_FORMALIZATION/D0/Synthesis/TopHodgeNormalizedQuotientSpectrum.lean#L335-L354) and $(2,6,6)$ and $(3,3,8)$ agree at $(D,M_2)=(72,1440)$ but have $H=25,28$ and coefficients $35/16,266/121$ respectively.
 
 There is also a degree product. For $S=ad_a+bd_b+cd_c=2E$,
 
@@ -271,23 +280,25 @@ K_{\rm high}=Vd_a^{a-1}d_b^{b-1}d_c^{c-1}
 =\delta\,\frac{d_a^a d_b^b d_c^c}{S}.
 $$
 
-This is the contribution of the all-constant and one-varying tensor sectors to the top Hodge pseudodeterminant (`D0-TOP-HODGE-KIRCHHOFF-STATIONARY-BRIDGE-001`). The deleted-vertex cofactor of the **integer** graph Laplacian has the same determinant (`D0-COMPLETE-TRIPARTITE-LAPLACIAN-COFACTOR-BRIDGE-001`). The formal calculation stops at the determinant. Counting spanning trees additionally invokes the matrix-tree theorem.
+For a triangle array, $\Delta_2$ adds the three operators that sum along one index and repeat that sum at every position of that index. A constant factor contributes its zone size and a zero-sum factor contributes zero. Thus the all-constant sector contributes the eigenvalue $V$, and variation in only the first factor gives $d_a$ with multiplicity $a-1$, with two cyclic counterparts. Their product is $K_{\rm high}$. In the [full product of positive eigenvalues](../03_FORMALIZATION/D0/Synthesis/TopHodgeKirchhoffStationaryBridge.lean#L87-L126) the sectors with two varying factors supply the remaining multiplier $a^{(b-1)(c-1)} b^{(a-1)(c-1)} c^{(a-1)(b-1)}$ (`D0-TOP-HODGE-KIRCHHOFF-STATIONARY-BRIDGE-001`). The normalized coefficient alone loses scale. [Both $(1,1,1)$ and $(2,2,2)$](../03_FORMALIZATION/D0/Synthesis/TopHodgeKirchhoffStationaryBridge.lean#L365-L378) give $\delta=9/4$ while $K_{\rm high}$ changes from 3 to 384.
+
+Delete the first vertex of the first zone from the **integer** graph Laplacian, removing its row and column. The [determinant of this minor](../03_FORMALIZATION/D0/Synthesis/CompleteTripartiteMatrixTreeBridge.lean#L439-L463) equals $K_{\rm high}$ (`D0-COMPLETE-TRIPARTITE-LAPLACIAN-COFACTOR-BRIDGE-001`). Lean uses parameters $(a-1,b-1,c-1)$ and stops at the determinant. Counting spanning trees additionally invokes the matrix-tree theorem.
 
 ## 08.13 Expansion and the equation of state
 
-Convexity in §08.6.1 is [formalized](../03_FORMALIZATION/D0/Cosmology/ArchiveConvexity.lean) in `D0-PHASON-THAWING-001`. Its [finite check](../04_CERTIFICATES/vp_phason_thawing.py) uses exact arithmetic. It does not fix a density as a function of the cosmological scale factor $a$.
+[Convexity in the index](#0861-relative-and-absolute-changes) is [formalized](../03_FORMALIZATION/D0/Cosmology/ArchiveConvexity.lean#L22-L39) in `D0-PHASON-THAWING-001`. For $0\le n\le11$ the [finite check](../04_CERTIFICATES/vp_phason_thawing.py#L10-L28) compares second differences $\varphi^{n-2}$ and $-\varphi^{-n-4}$ in exact arithmetic. Neither sequence fixes a density as a function of the cosmological scale factor $a$.
 
-For example, even **assuming** the usual separate fluid conservation law, $w=-1-\frac13\,d\log\rho/d\log a$. Put $s=\log a$ and choose $\rho=1+R=e^{\kappa V}$ with $V=V_0+s$ or $V=V_0-s$ in a small interval about $s=0$. For $V_0>0$ and $\kappa>0$ the same convex function of $V$ yields $-1-\kappa/3$ or $-1+\kappa/3$. The time orientation and density assignment matter. Even with $V$ increasing, replacing $\rho$ by its reciprocal reverses the sign of the deviation. These are controls on the inference, with no claim about which fluid is realized.
+For example, **assume** separate fluid conservation, $d\rho/d\log a=-3(\rho+p)$, with $a,\rho>0$ and units $c=1$. Then $w=p/\rho=-1-\frac13\,d\log\rho/d\log a$. Use the continuous extension $R(V)=e^{\kappa V}-1$ with $\kappa>0$. It agrees with $R_n$ at $\kappa V=n\log\varphi$. For $s=\log a$ put $\rho=\rho_0(1+R(V))$ with $\rho_0>0$. On $|s|<V_0$, choosing $V=V_0+s$ or $V=V_0-s$ gives $-1-\kappa/3$ or $-1+\kappa/3$. Even at fixed increasing $V$, choosing $\rho_0/(1+R(V))$ reverses the sign of the deviation. These are controls on the inference. They identify no particular physical fluid.
 
-The joint interpretation of an inferred $H_0$ trend, late expansion and structure growth (`D0-H0-EVOLVING-W-001`) remains open. $H(z)$ and an estimate of today's $H_0$ from a redshift subset are different quantities. State the fitted model and the other data sets when using [DESI DR2 constraints](https://arxiv.org/abs/2503.14738). The distance comparison in §08.48 removes the common scale.
+The joint interpretation of an inferred $H_0$ trend, late expansion and structure growth (`D0-H0-EVOLVING-W-001`) remains open. The [check](../04_CERTIFICATES/vp_h0_evolving_w.py#L5-L12) stops after the convexity test. $H(z)$ and an estimate of today's $H_0$ from a redshift subset are different quantities. State the fitted model and the other data sets when using [DESI DR2 constraints](https://arxiv.org/abs/2503.14738). The [distance comparison](#0848-desi-baryon-acoustic-oscillations) removes the common scale separately for each shape.
 
 ## 08.14 Matter and collapse
 
-The QCD scale in Book 04 supplies no conversion to a cosmological density. The discrete self-similarity and capacity calculations in Book 07 §§07.49–50 require a collapse solution, an abundance model and an external clock before they can support a statement about primordial black holes.
+The [QCD scale](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0412-qcd-runtime-and-confinement-grammar) supplies no conversion to a cosmological density. The [discrete self-similarity](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0749-critical-collapse-and-discrete-self-similarity) and [capacity calculations](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0750-capacity-rank-and-unitarity) require a collapse solution, an abundance model and an external clock before they can support a statement about primordial black holes.
 
 ## 08.15 Boundary conditions
 
-A given covariance, heat trace and length calibration constrain the comparison. They leave the preparation, matter variation and boundary terms of the physical gravitational action to be justified. Book 07 §07.34 summarizes what cosmology may use.
+A given covariance, heat trace and length calibration constrain the comparison. They leave the preparation, matter variation and boundary terms of the physical gravitational action to be justified. [Book 07 §07.34](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0734-what-book-08-can-use) summarizes what cosmology may use.
 
 ## 08.16 Interpreting a failed comparison
 
@@ -295,7 +306,7 @@ A failed comparison constrains the whole tested combination of operator, transfe
 
 ## 08.31.1 From a finite covariance to smooth geometry
 
-The numbering below retains the historical cross-references. A finite covariance matrix and an irrational phase increment $\varphi^{-2}$ specify neither a smooth metric nor a cosmological likelihood. The finite return denominators 44 and 710 belong to the phase construction of Book 07 §§07.23–26. A proposed continuum interpretation needs a sequence of compatible coarse measurements and convergence in a specified norm.
+The numbering retains historical cross-references. A finite covariance matrix and an irrational phase increment $\varphi^{-2}$ specify neither a smooth metric nor a cosmological likelihood. In [Book 07 §07.23](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0723-return-windows-and-residue-counts), 44 and 710 are **numerators** in $44/7$ and $710/113$ and moduli for residue counts. The [irrational rotation](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0725-irrational-rotation-and-finite-return) has no positive exact period. A [continuum interpretation](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0726-graph-distance-signature-and-the-smooth-limit) needs a sequence of compatible coarse measurements and convergence in a specified norm.
 
 ## 08.32 Choosing a Laplacian
 
