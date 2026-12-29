@@ -174,6 +174,14 @@ WIDTH_MERGE = "138f34311367dd34e9aae856a6bc237e08b9517b"
 
 
 def check_paths(batch, paths):
+    if batch == "december-replay":
+        scripts = PACKAGE + "scripts/"
+        expected = {scripts + f: ("100644", "100644", "M")
+                    for f in ("README.md", "lattice_spectrum.py", "run.py")}
+        expected[scripts + "test_replay.py"] = ("000000", "100644", "A")
+        if paths != expected:
+            raise ValueError("Outside the four approved December replay files")
+        return scripts + "README.md"
     if batch == "december-width":
         if paths != {WIDTH_NOTICE: ("000000", "100644", "A")}:
             raise ValueError("Only the historical width notice may enter the checkout")
