@@ -638,3 +638,68 @@ theorem zero_profile {U A : Type*} (q : U → List A → Bool)
 #print axioms compact_opportunity
 #print axioms zero_profile
 end D0.PaidPreparation
+
+/-! Executing a finite test of earlier entries while the paid stream
+continues. No bound on the local table size or identification of this
+atomic operation with physical hardware is asserted here. -/
+namespace D0.PaidPreparation
+open D0.Foundation.VerifiabilityNecessity D0.Foundation.EndogenousActionQuantum
+open D0.Foundation.PopperianBootstrap
+
+/-- Each tape is finite after any finite prefix. The first records port
+events and the second records the state of the finite program. -/
+def tapeTest : VerificationProtocol where
+  State := List Bool × List Bool
+  Record := List Bool × List Bool
+  Line := Bool
+  Catalogue := Unit
+  record := id
+  compare _ _ a b := decide (a ≠ b)
+
+theorem tape_correct : KillingTest tapeTest where
+  prediction_violation := ⟨([], []), ([true], []), by simp [tapeTest]⟩
+  two_witnesses := ⟨true, false, by simp [tapeTest]⟩
+  runnable := ⟨()⟩
+  verdict := by intro _ _ _ _; rfl
+
+/-- Same endpoints, two different choices of an allowed primitive.
+An intermediate event cannot be erased from the serial trace. -/
+theorem joint_or_serial (sign : Bool) (wire old next : List Bool) (changed : old ≠ next) :
+    let a := (canonicalActionProtocol tapeTest).action
+    a (wire, old) (sign :: wire, next) = 1 ∧
+    a (wire, old) (sign :: wire, old) + a (sign :: wire, old) (sign :: wire, next) = 2 := by
+  have diff : wire ≠ sign :: wire := fun h => by
+    have k := congrArg List.length h
+    simp at k
+  have h {z : List Bool} : (wire, old) ≠ (sign :: wire, z) :=
+    fun e => diff (congrArg Prod.fst e)
+  have h' : (sign :: wire, old) ≠ (sign :: wire, next) :=
+    fun e => changed (congrArg Prod.snd e)
+  simp only [canonicalActionProtocol, tapeTest]
+  norm_num [h (z := next), h (z := old), h', diff, changed]
+
+/-- Work for prefix j+1, indexed by j. Start only once its entire
+input has arrived, advance one local instruction per subsequent pair. -/
+def doneAt (steps : ℕ → ℕ) (t : ℕ) : ℕ :=
+  1 + ∑ j ∈ Finset.range t, steps j
+
+theorem serial_monitor (steps : ℕ → ℕ) (pos : ∀ i, 1 ≤ steps i) (t : ℕ)
+    (bound : ℕ) (cap : ∀ i < t, steps i ≤ bound) :
+    (∀ i, i+1 ≤ doneAt steps i ∧ doneAt steps (i+1) = doneAt steps i + steps i) ∧
+    doneAt steps t ≤ 1 + t * bound := by
+  constructor
+  · intro i
+    have le := Finset.sum_le_sum (s := Finset.range i) (fun j _ => pos j)
+    simp only [Finset.sum_const, Finset.card_range, smul_eq_mul, mul_one] at le
+    unfold doneAt
+    rw [Finset.sum_range_succ]
+    omega
+  · have le := Finset.sum_le_sum (s := Finset.range t)
+      (fun j h => cap j (Finset.mem_range.mp h))
+    simp only [Finset.sum_const, Finset.card_range, smul_eq_mul] at le
+    exact Nat.add_le_add_left le _
+
+#print axioms tape_correct
+#print axioms joint_or_serial
+#print axioms serial_monitor
+end D0.PaidPreparation

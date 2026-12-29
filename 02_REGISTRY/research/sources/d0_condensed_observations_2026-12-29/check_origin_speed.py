@@ -291,7 +291,57 @@ def fair_controls():
             if failure is None:
                 pxy += scale(length(x)+length(y))
         require(pxy == G(fib(h+1))*scale(2*h)+G(fib(h))*scale(2*h+2), "deadline law")
-    print("fair survival through 5 trials | setup counterexample | (238) from two runs, h=1..9")
+    q = G(F(2, 3), F(1, 3))
+    require(q*(ONE-G(2)*scale(4)) == P and q < ONE, "integer code weight")
+    rho = P+scale(3)*(q-P)*q*q
+    m, s, n = 32, 25, 1024
+    weight = ONE
+    for _ in range(m):
+        weight *= rho
+    require(G(40000)*(weight+scale(s)+scale(n-m*(s+2))) < ONE-rho, "observer time bound")
+    # (263a): one early terminal and a positive serial overhead on every later active word.
+    require(P*scale(2) > ZERO and scale(2)+scale(4) > ZERO, "terminal and surviving mass")
+    require(total(scale(2*length(a)) for a in "AB") == scale(2)+scale(4), "third setup")
+    print("fair survival through 5 trials | setup counterexample | (238) at h=1..9 | tail <1/40000")
+
+
+def paid_monitor():
+    # Prior AA. The first mismatching command decides against the old
+    # output. If both agree then a whole old packet cannot fund command 3.
+    # Use j paid arrivals to test prefix j, starting after the first arrival.
+    leaves = {}
+    for seq in product("AB", repeat=7):
+        long = "".join(seq)
+        ts = [tested.Trial(w, 2*length(w), 2*length(w)) for w in seq]
+        proof = tested.stream_explain("AA", ts)[0]
+        require(proof == (1 if seq[0] == "B" else 2 if seq[1] == "B" else 3),
+                "decision before extra observations")
+        arrived, stages = 1, 0
+        while True:
+            stages += 1
+            require(stages <= arrived, "monitor inspected future")
+            prefix = long[:stages]
+            arrived += stages
+            if not "AA".startswith(prefix):
+                break
+        require(stages == proof and arrived == 1+proof*(proof+1)//2, "causal stopping")
+        terminal = long[:arrived]
+        leaves[terminal] = leaves.get(terminal, ZERO)+scale(length(long))
+    require(Counter(map(len, leaves)) == {2:2, 4:4, 7:32}, "stopped depths")
+    require(total(leaves.values()) == ONE, "complete delayed cut")
+    prefixes = {w[:i] for w in leaves for i in range(len(w))}
+    require(not prefixes.intersection(leaves), "prefix-free terminal")
+    serial = set()
+    for w, prob in leaves.items():
+        cost, info = 2*length(w), length(w)
+        require(prob == scale(cost-info), "joint action at delayed decision")
+        serial.add(scale(cost-info+len(w)-1-length(w)))
+    require(len(serial) == 3, "serial action cannot use a single normalizer")
+    for u in prefixes:
+        for a in "AB":
+            mass = total(p for w, p in leaves.items() if w.startswith(u+a))
+            require(mass == scale(length(u)+length(a)), "unchanged probabilities while checking")
+    print("38 delayed terminals | 3 different serial factors | 1 joint law")
 
 
 def funding():
@@ -338,4 +388,5 @@ if __name__ == "__main__":
     histories()
     stream_controls()
     fair_controls()
+    paid_monitor()
     funding()
