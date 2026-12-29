@@ -76,6 +76,11 @@ check the remaining input.
   uses assigned moments and normalizations. The [quartic rate](../03_FORMALIZATION/D0/GRClosure/HiggsQuarticStabilityRG.lean)
   takes a prescribed polynomial as input. Neither selects physical
   parameters or a running law on the reviewed family.
+* The [charged entropy identities](../03_FORMALIZATION/D0/GRClosure/RNdSThermodynamicsExtremal.lean)
+  use specified entropy, temperature and potential. The two partial
+  derivatives require a strictly positive discriminant. The
+  [rate calculation](../03_FORMALIZATION/D0/GRClosure/TwoLoopSMBetaInvariants.lean)
+  assumes the coefficients and the sign convention for the scale variable.
 * [Clifford relations](../03_FORMALIZATION/D0/GRClosure/CliffordSpinLorentz.lean)
   specify a signature and a matrix action. Establish the group image and
   the physical macroscopic comparison before identifying a spin cover.

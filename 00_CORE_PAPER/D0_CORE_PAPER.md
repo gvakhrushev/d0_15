@@ -452,6 +452,34 @@ nonzero. For positive $\lambda_0$ this denominator vanishes at
 $2\pi^2/(3\lambda_0)$. These identities leave the physical choice of
 couplings and their evolution on D0 records open.
 
+### Where do the charge derivatives apply?
+
+In [the charged profile with $\Lambda=0$](../03_FORMALIZATION/D0/GRClosure/RNdSThermodynamicsExtremal.lean),
+set $r_+=M+\sqrt{M^2-Q^2}$. The assigned quantities
+$S=\pi r_+^2$, $T=|A'(r_+)|/(4\pi)$ and $\Phi=Q/r_+$ satisfy
+
+$$
+T\partial_M S=1,\qquad T\partial_Q S=-\Phi,\qquad 2TS+\Phi Q=M
+$$
+
+for $M>0$ and $Q^2<M^2$. The charge term is essential for $Q\ne0$.
+At $Q^2=M^2$ the double root gives $T=0$. The last identity still
+holds, while the argument for the partial derivatives no longer applies. For $Q^2>M^2$ the numerator
+$(r-M)^2+Q^2-M^2$ is positive. The absence of a positive zero in this
+profile leaves the dynamical question of cosmic censorship open.
+
+### Does a zero rate give a fixed point?
+
+In the [specified rate formulas](../03_FORMALIZATION/D0/GRClosure/TwoLoopSMBetaInvariants.lean),
+$9y^2=16g^2$ makes the rate of $y$ vanish. For $g>0$ the supplied
+two-loop polynomial for $g$ is strictly negative, so the pair is still
+moving. Separately, the one-loop equation for $x=g^2$ uses
+$t=\log(\mu/\mu_0)$. For $x_0>0$ its solution
+$x_0/(1+7x_0t/(8\pi^2))$ is positive for $t\ge0$ and tends to zero.
+At a time $t\ge0$ when $y^2=16x/9$ and the assigned rate gives $y'=0$,
+the ratio $y^2/x$ has a strictly positive derivative because $x'<0$.
+The coefficients and choice of scale variable enter as assumptions.
+
 ### What the seven examples have in common
 
 [Typed interfaces](../03_FORMALIZATION/D0/GRClosure/TypedBridgeInterfaces.lean)
