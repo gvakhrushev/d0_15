@@ -1,0 +1,33 @@
+Producing pairs (both signs, unordered): 72
+Squared length of the residue and multiplicity of each sum: [(2, 2), (3, 1)]
+d = (1, 1, 0)
+  orbit [(-1, -1, -1), (0, 0, -1), (1, 1, -1)]
+    auxiliary equations (row, Y or K, factors) [(1, 'K', [-4, 4]), (2, 'Y', [12, -24])]
+  orbit [(-1, 0, -1), (0, 1, -1), (1, -1, -1)]
+    p=pi/3 or -pi/3 minors [(9/64, -9/16), (-9/16, 9/64), (-9/8, -9/8)]
+    det / (T^6-1) = 8748 rank at 1 = 5
+  orbit [(-1, 0, 0), (0, 1, 0), (1, -1, 0)]
+    auxiliary equations (row, Y or K, factors) [(0, 'Y', [-6, 3]), (1, 'Y', [-3, 6])]
+  orbit [(-1, 0, 1), (0, 1, 1), (1, -1, 1)]
+    p=pi/3 or -pi/3 minors [(9/64, -9/16), (-9/16, 9/64), (-9/8, -9/8)]
+    det / (T^6-1) = 8748 rank at 1 = 5
+d = (1, 1, 1)
+  orbit [(-1, -1, 0), (0, 0, 1), (1, 1, -1)]
+    auxiliary equations (row, Y or K, factors) [(1, 'Y', [-12, 24]), (0, 'Y', [-24, 12])]
+  orbit [(-1, 0, -1), (0, 1, 0), (1, -1, 1)]
+    auxiliary equations (row, Y or K, factors) [(1, 'Y', [-12, 24]), (0, 'Y', [-24, 12])]
+  orbit [(-1, 0, 0), (0, 1, 1), (1, -1, -1)]
+    auxiliary equations (row, Y or K, factors) [(0, 'Y', [-24, 12]), (1, 'Y', [-12, 24])]
+  orbit [(-1, 0, 1), (0, 1, -1), (1, -1, 0)]
+    p=pi/3 or -pi/3 minors [(9/64, 9/64), (9/64, 9/64), (9/64, 9/64)]
+    det / (T^6-1) = -19683 rank at 1 = 5
+Origin T^6 = 1 K and Y [0, 0]
+Quarter T^6 = 11753/15625 - 10296*I/15625 K and Y [-3*sqrt(3), -3*sqrt(3)]
+27 residues, 48 oriented loops, both meters. First component at b, divided by t^3.
+  t           origin max     K(quarter)      Y(quarter)   Y(quarter, explicit)
+0.010000        < 1e-13         -5.8254         -5.7732         -5.7538
+0.005000        < 1e-13         -5.4957         -5.4697         -5.4652
+0.002500        < 1e-13         -5.3424         -5.3294         -5.3283
+0.001250        < 1e-13         -5.2684         -5.2619         -5.2617
+0.000625        < 1e-13         -5.2321         -5.2288         -5.2288
+  limit                       -5.196152       -5.196152       -5.196152

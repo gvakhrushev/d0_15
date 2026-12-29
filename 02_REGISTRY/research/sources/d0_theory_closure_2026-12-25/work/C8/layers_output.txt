@@ -1,0 +1,13 @@
+Small gaps: (absolute coordinates, pairs, slow phases) and counts
+[(((0, 1, 1), 2, 1), 12), (((0, 1, 2), 2, 1), 24), (((1, 1, 2), 3, 3), 24), (((1, 1, 3), 2, 2), 24), (((1, 2, 3), 2, 2), 48)]
+Primitive roots, unique signed pairs for gaps 2 through 14
+u=112 gap 0 a (0, 1, 1) b (1, 0, 1) slow (1, 1, 2) sine weights (2, -1)
+u=112 gap 1 a (-1, 1, 0) b (-1, 0, -1) slow (-2, 1, -1) sine weights (-2, 1)
+u=112 gap 1 a (1, -1, 0) b (0, -1, -1) slow (1, -2, -1) sine weights (2, -1)
+u=012 gap 0 a (-1, 0, 1) b (1, 1, 1) slow (0, 1, 2) sine weights (2, -1)
+u=012 gap 0 a (1, 0, 1) b (-1, 1, 1) slow (0, 1, 2) sine weights (-2, 1)
+Exact signed lifts: 18 older levels, 5 depths, gaps 0..8 and the entire tail
+Exact alternating-tail mean 35/4608
+Stored profile, surviving pair at gap two: u=534, max |cross|=1/128
+j=3  e=-0.007595491  K=0.015190995  full=0.007595504  quadratic=0.007595486
+j=4  e=-0.007595487  K=0.015190978  full=0.007595491  quadratic=0.007595486

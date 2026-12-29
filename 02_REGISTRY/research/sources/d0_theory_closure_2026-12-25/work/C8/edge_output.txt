@@ -1,0 +1,2 @@
+A02: raw bracket is nonzero, averaged rows vanish; detuned control is visible
+3..12 periods: fibres at 2,4,8, two/three active components and boundary cases excluded in step 1: [665760, 2400240, 95760]

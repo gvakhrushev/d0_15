@@ -1,0 +1,8 @@
+symbolic 9x9 minors: both interior and both boundary identities exact
+ranks at the vertex and midpoint: 16 and 17, each of the three projections injective at vertex
+P=1, Q=5, l=6: zero Laurent remainder; l=7 after removing X: -X**44 + 2*X**43 - X**42 + X**39 - X**38 - X**37 + X**36 - X**28 + X**27 + X**26 - X**25 + X**22 - 2*X**21 + X**20
+40 shifted grids through depth 8: odd coefficients (417), even nonzero frequencies absent
+phase signs on three numerator classes, both orderings and boundary: 108 shifts
+l = 6 checked all 512 angles, nonzero mixed mode at P=1,Q=5
+l = 7 checked all 2048 angles, nonzero mixed mode at P=1,Q=5
+physical loops, old sites and 6 projections in each sector: j=4,7,10

@@ -1,0 +1,61 @@
+# Lean source inventory for the Core Paper draft
+
+The [scanner](../04_CERTIFICATES/vp_lean_depth_audit.py) reads Lean sources under `03_FORMALIZATION/D0/` except `All.lean`, plus the separate family theorem in [GRFinish.lean](gr_assembly/GRFinish.lean). It strips comments and string literals.
+
+The groups below use file paths and a line threshold in the listed order. The declaration counts match a limited set of spellings. Use the declarations and their hypotheses for review. File length and group membership cannot establish proof quality or scientific acceptance.
+
+| Group | Files | Code lines | Theorem or lemma headers |
+|---|---:|---:|---:|
+| Files explicitly listed for checking hypotheses | 8 | 499 | 25 |
+| GRClosure, Condensed and the extra named sources | 40 | 6809 | 466 |
+| Remaining Matter and Cosmology paths | 118 | 6979 | 710 |
+| Other sources under 45 nonblank code lines | 341 | 8334 | 1307 |
+| All remaining files | 567 | 109324 | 8636 |
+
+## Sources to read alongside the draft
+
+| Module | Code lines | Theorem or lemma headers |
+|---|---:|---:|
+| [CoframeCovarianceTower.lean](../03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean) | 242 | 21 |
+| [ColumnFiniteSolidTower.lean](../03_FORMALIZATION/D0/Condensed/ColumnFiniteSolidTower.lean) | 429 | 24 |
+| [CondensedPhiVacuum.lean](../03_FORMALIZATION/D0/Condensed/CondensedPhiVacuum.lean) | 93 | 3 |
+| [GoldenMarkovPartition.lean](../03_FORMALIZATION/D0/Condensed/GoldenMarkovPartition.lean) | 102 | 10 |
+| [GoldenRGFlow.lean](../03_FORMALIZATION/D0/Condensed/GoldenRGFlow.lean) | 133 | 9 |
+| [GoldenTorusCoding.lean](../03_FORMALIZATION/D0/Condensed/GoldenTorusCoding.lean) | 190 | 21 |
+| [GoldenTorusSurjectivity.lean](../03_FORMALIZATION/D0/Condensed/GoldenTorusSurjectivity.lean) | 536 | 21 |
+| [LightLiquidFunctor.lean](../03_FORMALIZATION/D0/Condensed/LightLiquidFunctor.lean) | 189 | 11 |
+| [LightSolidLiquidBridge.lean](../03_FORMALIZATION/D0/Condensed/LightSolidLiquidBridge.lean) | 383 | 21 |
+| [LightVerificationSheaf.lean](../03_FORMALIZATION/D0/Condensed/LightVerificationSheaf.lean) | 96 | 11 |
+| [MittagLefflerCovariance.lean](../03_FORMALIZATION/D0/Condensed/MittagLefflerCovariance.lean) | 163 | 11 |
+| [OperatorNaturality.lean](../03_FORMALIZATION/D0/Condensed/OperatorNaturality.lean) | 13 | 0 |
+| [ProfiniteSupport.lean](../03_FORMALIZATION/D0/Condensed/ProfiniteSupport.lean) | 9 | 1 |
+| [ProjectiveSystem.lean](../03_FORMALIZATION/D0/Condensed/ProjectiveSystem.lean) | 9 | 0 |
+| [SolidPhi.lean](../03_FORMALIZATION/D0/Condensed/SolidPhi.lean) | 58 | 8 |
+| [TorusMeasureUniqueness.lean](../03_FORMALIZATION/D0/Condensed/TorusMeasureUniqueness.lean) | 137 | 12 |
+| [TorusSpectralPropinquity.lean](../03_FORMALIZATION/D0/Condensed/TorusSpectralPropinquity.lean) | 220 | 16 |
+| [Cech0GlobalContinuation.lean](../03_FORMALIZATION/D0/GRClosure/Cech0GlobalContinuation.lean) | 55 | 3 |
+| [CliffordSpinLorentz.lean](../03_FORMALIZATION/D0/GRClosure/CliffordSpinLorentz.lean) | 178 | 19 |
+| [CompactCoframeInfSup.lean](../03_FORMALIZATION/D0/GRClosure/CompactCoframeInfSup.lean) | 221 | 12 |
+| [CompactCurvedFamily.lean](../03_FORMALIZATION/D0/GRClosure/CompactCurvedFamily.lean) | 208 | 13 |
+| [CoreFamily.lean](../03_FORMALIZATION/D0/GRClosure/CoreFamily.lean) | 197 | 6 |
+| [Curved4DRealization.lean](../03_FORMALIZATION/D0/GRClosure/Curved4DRealization.lean) | 241 | 13 |
+| [GlobalSynthesis.lean](../03_FORMALIZATION/D0/GRClosure/GlobalSynthesis.lean) | 27 | 1 |
+| [M1InvolutiveReturn.lean](../03_FORMALIZATION/D0/GRClosure/M1InvolutiveReturn.lean) | 47 | 4 |
+| [M1RealizationBoundary.lean](../03_FORMALIZATION/D0/GRClosure/M1RealizationBoundary.lean) | 98 | 8 |
+| [NonlinearCurved4DGR.lean](../03_FORMALIZATION/D0/GRClosure/NonlinearCurved4DGR.lean) | 115 | 5 |
+| [NonlinearMeshLift.lean](../03_FORMALIZATION/D0/GRClosure/NonlinearMeshLift.lean) | 40 | 3 |
+| [Q8EYMBianchi.lean](../03_FORMALIZATION/D0/GRClosure/Q8EYMBianchi.lean) | 53 | 9 |
+| [R5CliffordFockDichotomy.lean](../03_FORMALIZATION/D0/GRClosure/R5CliffordFockDichotomy.lean) | 197 | 14 |
+| [RAW216StencilThreshold.lean](../03_FORMALIZATION/D0/GRClosure/RAW216StencilThreshold.lean) | 73 | 8 |
+| [RealizationPrototype.lean](../03_FORMALIZATION/D0/GRClosure/RealizationPrototype.lean) | 120 | 6 |
+
+## Interfaces selected for review
+
+- [03_FORMALIZATION/D0/Bridge/AdlerWeissBridge.lean](../03_FORMALIZATION/D0/Bridge/AdlerWeissBridge.lean)
+- [03_FORMALIZATION/D0/Bridge/GromovHausdorff.lean](../03_FORMALIZATION/D0/Bridge/GromovHausdorff.lean)
+- [03_FORMALIZATION/D0/Bridge/TomitaTakesakiBridge.lean](../03_FORMALIZATION/D0/Bridge/TomitaTakesakiBridge.lean)
+- [03_FORMALIZATION/D0/Geometry/ArchiveWeylDimensionVacuityNoGo.lean](../03_FORMALIZATION/D0/Geometry/ArchiveWeylDimensionVacuityNoGo.lean)
+- [03_FORMALIZATION/D0/Geometry/FiniteSpin2Dynamics.lean](../03_FORMALIZATION/D0/Geometry/FiniteSpin2Dynamics.lean)
+- [03_FORMALIZATION/D0/Gravity/CriticalCollapseDSS.lean](../03_FORMALIZATION/D0/Gravity/CriticalCollapseDSS.lean)
+- [03_FORMALIZATION/D0/Gravity/MacroEinsteinInterface.lean](../03_FORMALIZATION/D0/Gravity/MacroEinsteinInterface.lean)
+- [02_REGISTRY/gr_assembly/GRFinish.lean](../02_REGISTRY/gr_assembly/GRFinish.lean)

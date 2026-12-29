@@ -1,0 +1,16 @@
+Two inputs, oblique edge storage and the cosine transfer: exact.
+Terminal +1: actual active K and readouts including the limit identities.
+Terminal -1: actual active K and readouts including the limit identities.
+Schur complement has the wrong strict sign for either root: exact.
+Three fluxes in the oblique basis: coefficient determinant 2*s*m2^2.
+j, max of the XY difference, fourth root of mean J_h^4 divided by h^1/4.
+3 <1e-15 0.03637767
+5 <1e-15 0.04587802
+7 <1e-15 0.04877924
+9 <1e-15 0.04834261
+11 <1e-15 0.04717917
+Transverse Stored frames and all four edge products: grids 3 to 9, 400 sites per pair.
+Transverse angle: fixed K mean, joint C6 mean, joint cubic, origin at fixed K.
+3 -4.9471260542e-06 9.8875227223e-06 9.8953984279e-06 1.126915
+4 -8.1636780582e-06 1.6315546574e-05 1.6329482033e-05 4.963156
+Joint cubic at 60 terms: 1.9067756464e-05
