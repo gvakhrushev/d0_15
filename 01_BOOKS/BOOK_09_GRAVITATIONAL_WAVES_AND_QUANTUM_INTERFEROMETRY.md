@@ -170,72 +170,110 @@ The [echo target](../05_EXPERIMENTS/GWOSC_LIGO/protocols/ECHO_PRE_REGISTRATION.j
 
 ## 09.10 A scalar wave and a change in the metric source
 
-On the [two-field null solution](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77и-две-волны-материи-и-общая-кривизна) let $\Phi_a=\alpha_a u$ for a null coordinate $u$. Both scalar traces vanish and the source in the $uu$ component is $3(\alpha_0^2+\alpha_{15}^2)$. If the two readings receive weights $1+r$ and $1-r$, the change in the required curvature is
+Use signature $(+---)$ and the chart $g=2\,du\,dv+2f\,du^2-dx^2-dy^2$. Write $\Phi_a=\log\ell_a$ for $a=0,15$. The [two-field null solution](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77и-две-волны-материи-и-общая-кривизна) has $\Phi_a=\alpha_a u$. Since $g^{uu}=0$, both gradient squares vanish. With $T_a=3(d\Phi_a\otimes d\Phi_a-\tfrac12|d\Phi_a|_g^2 g)$ only the $uu$ entry of $T_0+T_{15}$ survives, equal to $3(\alpha_0^2+\alpha_{15}^2)$.
+
+**Test a change of weights.** At fixed field slopes, replacing the two unit weights by $1+r$ and $1-r$ changes the required $\operatorname{Ric}_{uu}$ by
 
 $$
  3r(\alpha_0^2-\alpha_{15}^2)=\frac{72}{1225}r
  \quad\text{for}\quad(\alpha_0,\alpha_{15})=(1/5,-1/7).
 $$
 
-This changes a null component even though the source trace stays zero. A pure metric term $Lg$ has zero trace-free part. [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0425-distinguishing-a-matter-weight-from-a-volume-term) separates the two errors with a timelike measurement. Equal absolute slopes would hide the weight error. The metric can also carry a free harmonic transverse profile. The local source comparison makes no prediction of measured detector strain without propagation and a calibrated readout.
+The source trace stays zero. A pure metric term $Lg$ has zero trace-free part. [Book 04 §04.25](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0425-distinguishing-a-matter-weight-from-a-volume-term) separates these two errors with a timelike measurement and explains why the [reviewed clock](../02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md#что-устанавливает-цену) does not leave the weights free. Equal absolute slopes would hide a weight error. A harmonic transverse addition to $f$ leaves $\Delta_{x,y}f$ fixed while its Hessian can change. Thus even a known local source leaves wave data to specify.
 
 ### Identical fields along a clock
 
-A whole worldline of two scalar readings need not decide either wave equation. In the chart of §09.11 choose $t=1+u>0$ and
+Write $E=G-T_0-T_{15}$ for the metric residual, $b=\Box_g\Phi$ for the pair of scalar residuals and $R$ for the spacetime scalar curvature. The same two scalar histories along one clock can occur with $E=0$ and different $b$. Choose $t=1+u>0$ and
 
 $$
  f=\frac{x^2+y^2}{6t^2}+2xy,\qquad
  \Phi=\frac{\sqrt{2}}3(\cos\log t,\sin\log t).
 $$
 
-The additional connection coefficient for this time-dependent profile is $\Gamma^v_{uu}=\partial_u f$. As $\partial_v f=0$, the only Ricci component is still $\operatorname{Ric}_{uu}=\Delta_{x,y} f=2/(3t^2)=3|\partial_u\Phi|^2$. Both fields solve their waves since $\sqrt{|\det g|}=1$ and $g^{\mu u}\partial_\mu=\partial_v$. This solves $E=0$ with $R=0$.
+The additional connection coefficient relative to the [time-independent profile](#0911-curvature-with-zero-price-response) is $\Gamma^v_{uu}=\partial_u f$. Its $v$ derivative vanishes, so the only nonzero Ricci component is still $\operatorname{Ric}_{uu}=\Delta_{x,y} f=2/(3t^2)=3|\partial_u\Phi|^2$. As $\sqrt{|\det g|}=1$ and $g^{\mu u}\partial_\mu=\partial_v$, each wave operator reduces to $\partial_v\partial_u\Phi_a=0$ on these fields. Hence $b=0$, $E=0$ and $R=0$.
 
-At $x=y=0$, $v=u/2$ is a unit timelike geodesic parametrized by $u$. The fields on it agree for every proper time with the [expanding circle](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#controls-with-identical-stress-or-zero-trace) at $t=1+u$. There $R=2/(3t^2)$ and $b=-\Phi/t^2$. Both clocks see the same [curvature vector of the field curve](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0426-two-wave-equations-from-the-shape-of-a-curve), $K=-9\Phi/2$. The spacetime scalar curvature distinguishes the two predictions $3b=RK$.
+At $x=y=0$ the function $f$ and its first derivatives vanish. The line $v=u/2$ there is a unit timelike geodesic with proper time $u$ up to an additive constant. Its two readings agree for every $t=1+u>0$ with those on a comoving clock in the [expanding circle example](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#controls-with-identical-stress-or-zero-trace). In that example $E=0$, $R=2/(3t^2)$ and $b=-\Phi/t^2$.
 
-At the sampled sites the [integer calculation](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_fields.py) verifies identical pairs of scales and tests all 74 signed coordinates of the null example. The smooth solution gives a test for measurement. The exact grid theorem for the shifted vacuum below has a different profile.
+Both field curves have radius $\sqrt2/3$, so their [curvature vector](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0426-two-wave-equations-from-the-shape-of-a-curve) is $K=-9\Phi/2$. The rank is one throughout each patch and $3b=RK$. Measuring $R$ distinguishes the predictions even though the clocks agree.
+
+At $n=256,1024,4096$ the [integer calculation](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_fields.py#L111-L138) checks the identical scale pairs at offsets $(-2,0,2)$ and $(-2,0,4)$ in units of $1/n$. It tests [both signs at all 74 coordinates](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_fields.py#L185-L192) of the null example. On these samples the two scalar rows vanish. The tests of the frame and internal equations allow errors less than $1/n^2$ and $1/n$, respectively. The [exact vacuum result below](#0911-curvature-with-zero-price-response) uses a different profile.
 
 ## 09.11 Curvature with zero price response
 
-Which wave could a measurement still see if all the field equations hold? In the [shifted vacuum grid](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) use
+How can a measurement see a wave when all the field equations hold? Keep the chart of §09.10 with a constant symmetric transverse Hessian,
 
 $$
  g=2\,du\,dv+2f\,du^2-|dz|^2,\quad z=(x,y),\quad
  f=\tfrac12 z^\top H z,\quad H=H^\top .
 $$
 
-The factor two multiplying $f$ matters. The nonconstant connection terms come from $\Gamma^i_{uu}=\partial_i f$ and $\Gamma^v_{ui}=\partial_i f$ for transverse $i$, with symmetry of the lower indices. Thus $R_{uiuj}=-H_{ij}$, $\operatorname{Ric}_{uu}=\operatorname{tr}H$ and $R=0$. The coframe has $du=e^0-e^1$. Consequently $R_{0203}=-H_{xy}$ in this frame. For $f=4xy$ the trace vanishes and $R_{0203}=-4$. The exact zeros of the 148 signed comparisons are compatible with nonzero tidal curvature.
+The factor two multiplying $f$ matters. The nonzero connection terms can only be $\Gamma^i_{uu}=\partial_i f$ and $\Gamma^v_{ui}=\Gamma^v_{iu}=\partial_i f$ for transverse $i$. Thus $R_{uiuj}=-H_{ij}$, $\operatorname{Ric}_{uu}=\operatorname{tr}H$ and $R=0$. Use the [coframe of (Ск44)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77з-точный-конечный-нуль-на-искривлённой-записи). Its first two forms are $e^0=dv+(f+1/2)du$ and $e^1=dv+(f-1/2)du$. Since $du=e^0-e^1$, the frame component $R_{0203}=-H_{xy}$.
+
+For the [shifted vacuum grid](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) the profile is $f=4xy$. The trace vanishes and $R_{0203}=-4$. At $h=1/n$ with $n=4^j\ge1024$, storage denominator $M=n^6$ and price denominator $T=M^2\sqrt n$, the [reviewed result](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md#6-точные-совместные-решения) gives 148 zero comparisons at each interior site of each copy. These are separate signed tests of all 74 coordinates on the specified grid and collar. Nonzero tidal curvature is compatible with every one of them.
 
 ### Remove the finite error with eighteen signed readings
 
-For this chart take constant scales, transverse unit columns and identity transports in the transverse and $v$ directions. The linear part of the $u$ transport is the null rotation $I+N+N^2/2$ from (Ск21). With $b=e_v=(1,1,0,0)^\top$ its generator satisfies $N e_u=w$, $N b=0$, $N e_i=w_i b$ for transverse $i$. Here $w$ denotes a transverse vector in the frame and $|w|^2$ its positive Euclidean square. Since $N^3=0$ the Cayley formula is exact.
+Keep this coframe, constant scales, transverse unit columns and identity transports in the transverse and $v$ directions. The linear part of the $u$ transport is the null rotation $I+N+N^2/2$ from [(Ск21)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77б-что-именно-записано-у-четырёх-предъявителей). With $b=e_v=(1,1,0,0)^\top$ now denoting a frame column, its generator satisfies $N e_u=w$, $N b=0$, $N e_i=w_i b$ for transverse $i$. Here $w$ is transverse and $|w|^2$ is its positive Euclidean square. Since $N^3=0$, expanding $(I-N/2)^{-1}(I+N/2)$ gives the stated rotation exactly.
 
-Use just three [forward two-leg readings](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) at a start. Denote their signed squares divided by $h^2$ by $q_{uv},q_{ux},q_{uy}$. After the first leg the shift divided by $h$ is $e_u+w/2+|w|^2 b/4$. The second adds either $b$ or $e_i+w_i b$. Taking the signed squares gives
+Use just three [forward two-leg readings](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) at a start. Denote their signed squares divided by $h^2$ by $q_{uv},q_{ux},q_{uy}$. The first shift divided by $h$ averages $e_u$ with its transport. It equals $e_u+w/2+|w|^2 b/4$. The second adds either $b$ or $e_i+w_i b$. With $e_u\cdot b=1$, $e_u^2=2f$, $b^2=0$ and $w\cdot e_i=-w_i$, taking the signed squares gives
 
 $$
  q_{uv}=2f+2+|w|^2/4,\quad q_{ui}=2f-1+|w|^2/4+w_i .
 $$
 
-Therefore $w_i=q_{ui}-q_{uv}+3$ and $2f=q_{uv}-2-|w|^2/4$. These equalities do not require the link to have the stationary value. Take the recovered heights at the centre, its four axial neighbours and the $+x,+y$ corner. For a quadratic $f$ the two centred second differences and the forward mixed difference give $H$ exactly. The independently extracted $w$ can now be checked against $h\nabla f$.
+Therefore [the three numbers](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/delivery.py#L65-L69) determine $w_i=q_{ui}-q_{uv}+3$ and $2f=q_{uv}-2-|w|^2/4$ without requiring $w=h\nabla f$. Use six starts in all. Take the centre, its four axial neighbours and the $+x,+y$ corner. Let $f_{ij}$ denote the height at transverse offset $(ih,jh)$. For a quadratic profile the centred second differences and the forward mixed difference give
 
-For $f=4xy+\delta x^2$ on the shifted grid, $n^2f$ and $n^2 w_i$ are integers at the specified link, where $w=h\nabla f$. The denominator $4n^4$ divides $M=n^6$ for even $n$. Storing these squares to the nearest $1/M$ loses nothing. The averaged formula of §03.27.5 without this special correction reads $f+|w|^2/8$ in place of $f$. Its transverse Hessian is $H+h^2H^2/4$. This explains the entire finite bias,
+$$
+h^2H_{xx}=f_{10}-2f_{00}+f_{-1,0},\qquad
+h^2H_{xy}=f_{11}-f_{10}-f_{01}+f_{00}.
+$$
+
+Exchange $x,y$ for $H_{yy}$. The recovered $w$ can now be tested against the centred height differences without using it as a gradient in the reconstruction.
+
+**Why storage is exact here.** In [the shifted construction](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L3240-L3261) take $x=X/(2n)$ and $y=Y/(2n)$ with odd $X,Y$. For $f=4xy+\delta x^2$, $\delta\in\{0,1\}$ and $w=h\nabla f$,
+
+$$
+4n^2 f=4XY+\delta X^2,\qquad n^2 w=(2Y+\delta X,2X).
+$$
+
+Both right-hand sides are integral. At $X=Y=\delta=1$ we have $n^2f=5/4$. Each of the three signed squares has denominator dividing $4n^4$, which divides $M=n^6$ for even $n$. Rounding to the nearest $1/M$ is exact. This [arithmetic correction](https://github.com/gvakhrushev/d0_15/blob/7d529b70bf5b4827c243f81144e829e5815d850c/02_REGISTRY/audit_2026_12_29/gravity.md#исправление-в-книге-09) covers the vacuum and the control with $\delta=1$. Only $\delta=0$ has zero transverse trace.
+
+**Bias of averaging.** In [the averaged reconstruction](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/delivery.py#L27-L38) the opposite direction cancels the term linear in $w_i$. The $uu$ entry retains $2f+|w|^2/4$. Thus the inferred height is $f+|w|^2/8$, whose Hessian for $w=hHz$ is $H+h^2H^2/4$. Since $H_{xx}=2\delta$, $H_{xy}=4$ and $H_{yy}=0$, this gives
 
 $$
  E_{uu}^{\rm averaged}=2\delta+(8+\delta^2)h^2,\qquad
  E_{uu}^{\rm corrected}=2\delta,\qquad R_{uxuy}^{\rm corrected}=-4 .
 $$
 
-[The same integer calculation](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_delivery.py) checks $\delta=0,1$ on both marks. The eighteen numbers determine this quadratic geometry. They leave the independent internal equations and the full price comparison in force.
+The mixed component before correction is $-4-2\delta h^2$. The [integer calculation](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_delivery.py#L115-L131) checks both profiles [on each mark](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_delivery.py#L149-L162). An [independent replay](https://github.com/gvakhrushev/d0_15/blob/7d529b70bf5b4827c243f81144e829e5815d850c/02_REGISTRY/audit_2026_12_29/inputs/rays.py#L61-L91) tests 2,592 six-point configurations, including the nonintegral value above. Eighteen readings suffice in this chart. The independent internal equations and full price tests still apply.
 
 ### Keep the same metric when testing the source
 
-In §09.10 take $f=2xy+\tfrac34(\alpha_0^2+\alpha_{15}^2)(x^2+y^2)$. Then $\operatorname{Ric}_{uu}=222/1225$. Both log fields are linear in $u$ and solve the wave equation. With the fields, $E=0$. Removing both gradients at the same metric adds $(222/1225)\,du\otimes du$ to $E$. In the original coframe coordinates of $W$ the two nonzero limiting readings are $-222/1225$ and $+222/1225$, in positions 1 and 5 counted from zero. Adding them would miss the error.
+For the slopes $(1/5,-1/7)$ of [§09.10](#0910-a-scalar-wave-and-a-change-in-the-metric-source) take $f=2xy+\tfrac34(\alpha_0^2+\alpha_{15}^2)(x^2+y^2)$. Now $\operatorname{Ric}_{uu}=3(1/25+1/49)=222/1225$. Both linear log fields solve their wave equations. With the fields, $E=0$. Remove both gradients and [solve the internal equations again at the same coframe](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L4598-L4625). The change in $E$ is $(222/1225)\,du\otimes du$.
 
-**A direct geodesic check.** For a timelike chord use $u$ as parameter. Then $z''=-Hz$, so the squared proper time is
+**Why two entries matter.** In the frame $du$ has column of components $l=(1,-1,0,0)^\top$. Let $e$ be the coframe matrix with frame indices on the rows, and $\eta=\operatorname{diag}(1,-1,-1,-1)$. Here $\det e=1$ and $e^{-1}\eta l=(0,1,0,0)^\top$. The [coframe response of $W$](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_geodesics.py#L133-L143) therefore changes in the limit by
+
+$$
+-\frac{222}{1225}\,l l^\top\eta e^{-\top}
+=-\frac{222}{1225}\,l(0,1,0,0).
+$$
+
+The two nonzero entries are $-222/1225$ and $+222/1225$ in positions 1 and 5 counted from zero in row order. Adding them would miss the error.
+
+**A direct geodesic check.** For a timelike geodesic in the quadratic chart, $u$ is affine and cannot be constant since $du=0$ would leave a nonpositive squared length. Use $u$ as parameter. Then $z''=-Hz$ and the squared speed is constant. Integrating it over the chord and multiplying by $\Delta u$ gives the squared proper time
 
 $$
  (\Delta s)^2=2\Delta u\,\Delta v-\Delta u\,[z^\top z']_{\rm start}^{\rm end}.
 $$
 
-Indeed the transverse integrand $z^\top H z-|z'|^2$ equals $-(z^\top z')'$. For an eigenvalue $k$ of $H$ set $S''=-kS$, $S(0)=0$, $S'(0)=1$, $C=S'$. For component endpoints $a,b$ the boundary difference is $(C(a^2+b^2)-2ab)/S$, with $C,S$ evaluated at $\Delta u$. This also covers negative $k$ via hyperbolic functions. The [calculation](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_geodesics.py) reads the transverse quadratic coefficients from the issued coframes, solves these boundary problems, and feeds only the times and field values into [Book 07 §07.56](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0756-five-geodesics-for-energy-seven-for-curvature).
+Indeed the transverse integrand $z^\top H z-|z'|^2$ equals $-(z^\top z')'$. For an eigenvalue $k$ of $H$ set $S''=-kS$, $S(0)=0$, $S'(0)=1$, $C=S'$. For endpoints $a,b$ of one component write $b=Ca+S p$ with initial derivative $p$ and evaluate $C,S$ at $\Delta u$. If $S\ne0$, then $p=(b-Ca)/S$. The final derivative is $-kSa+Cp$, so $C^2+kS^2=1$ gives the boundary difference $(C(a^2+b^2)-2ab)/S$.
 
-This checks the two signs of every response against a metric prediction. For matter, the finite residuals can be nonzero. For vacuum the price differences vanish exactly while the reconstruction from chords still has a finite-radius error. Neither calculation is a detector observation.
+For $k<0$ use $\sinh(\sqrt{-k}\,\Delta u)/\sqrt{-k}$ for $S$. For $k=0$ use $\Delta u$. For $k>0$ orient the chord so $\Delta u>0$ and stay before the first positive zero at $\pi/\sqrt k$. At that zero the same endpoint data could admit many initial derivatives or none.
+
+The [historical calculation](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_geodesics.py#L70-L130) uses nine issued coframes to fit a nonsingular transverse Hessian and translate the origin. For the two shifted profiles the eigenvalues are $\delta\pm\sqrt{\delta^2+16}$. For the two matter comparisons the fitted diagonal lies between 0 and 1 with mixed entry 2. Thus on all four profiles each eigenvalue is nonzero with magnitude below 6. Each of the [seven unit directions](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/geodesics.py#L14-L21) has $du$ between 1 and 3. At radius $2/n$ the full span in $u$ is at most $12/n$, well below $\pi/\sqrt6$ for $n\ge1024$.
+
+The script passes only squared times and field values to the [reader](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/geodesics.py#L64-L104) of [Book 07 §07.56](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0756-five-geodesics-for-energy-seven-for-curvature). In that code `E_uu` is the contraction along the first **unit timelike** direction. For a residual proportional to $du\otimes du$ the value agrees with the coordinate $uu$ coefficient since $du$ on that direction is one.
+
+On six levels the [four wave profiles](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_geodesics.py#L159-L188) account for $4\cdot6\cdot74\cdot2=3552$ signed comparisons. With matter the finite residuals can be nonzero. In the vacuum the price differences vanish exactly while the estimate from chords still has a finite-radius error. At $n=1048576$ the vacuum estimate along the first timelike direction is about $1.18\cdot10^{-9}$.
+
+**What can be concluded?** The local tidal reading distinguishes the curved vacuum from flat space. At fixed geometry, two separate source entries expose the missing gradients. Neither result gives a signal at a distant detector. That step needs the [transfer and sensitivity test](#0907-a-residual-requires-a-sensitivity-test). For the precise scope of the local result return to [Book 07 §07.57](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0757-a-worked-test-of-the-gravity-claim) and the [conditions on independent comparison in Book 00 §00.19](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#0019-independent-verification).
