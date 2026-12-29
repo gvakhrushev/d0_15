@@ -290,6 +290,8 @@ import D0.GRClosure.CoreFamily
 import D0.GRClosure.Curved4DRealization
 import D0.GRClosure.CurvedLorentzianBianchi
 import D0.GRClosure.CurvedSpectralAction
+import D0.GRClosure.CurvedSpectralActionA4
+import D0.GRClosure.EinsteinMaxwellCoupling
 import D0.GRClosure.GRFinishWiring
 import D0.GRClosure.GlobalSynthesis
 import D0.GRClosure.HeatTraceWeylAsymptotics
