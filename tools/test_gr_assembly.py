@@ -1698,6 +1698,24 @@ class AssemblyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 delivery.check_paths(key, {notice: addition, name: mode})
 
+    def test_cold_replay_cannot_deliver_other_calculations_or_reports(self):
+        import gr_drafts as d
+
+        scripts = d.PACKAGE + "scripts/"
+        paths = {scripts + f: ("100644", "100644", "M")
+                 for f in ("lattice_spectrum.py", "run.py", "README.md")}
+        paths[scripts + "test_replay.py"] = ("000000", "100644", "A")
+        key = "december-replay"
+        self.assertEqual(d.check_paths(key, paths), scripts + "README.md")
+        for p in paths:
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                d.check_paths(key, {f: mode for f, mode in paths.items() if f != p})
+            with self.subTest(replaced=p), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, p: ("100644", "120000", "T")})
+        for p in ("axis.py", "frame_rows.py", "expected/axis.txt", "expected/frame_rows.txt"):
+            with self.subTest(changed=p), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, scripts + p: ("100644", "100644", "M")})
+
     def test_width_delivery_requires_the_actual_historical_merge(self):
         import gr_drafts as d
         from unittest.mock import patch
