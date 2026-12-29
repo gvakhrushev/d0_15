@@ -1,0 +1,7 @@
+mixed Hessian: 12 nonzero pairings, all six generators connected
+n=256 sector=0 selected signs YYNYN all aggregate NO, max scaled error 1.356337e-05
+n=256 sector=15 selected signs YYNYN all aggregate NO, max scaled error 1.356337e-05
+n=4096 sector=0 selected signs YYNYN all aggregate NO, max scaled error 3.390842e-06
+n=4096 sector=15 selected signs YYNYN all aggregate NO, max scaled error 3.390842e-06
+n=65536 sector=0 selected signs YYNYN all aggregate NO, max scaled error 8.477105e-07
+n=65536 sector=15 selected signs YYNYN all aggregate NO, max scaled error 8.477105e-07
