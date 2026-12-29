@@ -2997,17 +2997,17 @@ and for the observations required after the step.
 
 ### Checking a detector along a tower
 
-Start with
-[finite observations](../03_FORMALIZATION/D0/Condensed/LightVerificationSheaf.lean)
-and check that pulling an observation to a finer stage preserves its value.
-The [column-finite matrices](../03_FORMALIZATION/D0/Condensed/ColumnFiniteSolidTower.lean)
-act on finitely supported vectors. The [module construction](../03_FORMALIZATION/D0/Condensed/LightSolidLiquidBridge.lean)
-uses a separate real bound on finite sums of absolute powers.
-[Compatible truncations](../03_FORMALIZATION/D0/Condensed/MittagLefflerCovariance.lean)
-give a sequence when that bound holds uniformly. In a continuous family,
-[descent](../03_FORMALIZATION/D0/Condensed/LightLiquidFunctor.lean)
-also uses agreement on the fibers. The physical measurement must supply
-the bound and the compatible readouts.
+Start with [finite observations](../03_FORMALIZATION/D0/Condensed/LightVerificationSheaf.lean) and check that refinement preserves each answer.
+[Column-finite matrices](../03_FORMALIZATION/D0/Condensed/ColumnFiniteSolidTower.lean) act on finitely supported vectors.
+To obtain a section of the [real sequence space](../03_FORMALIZATION/D0/Condensed/LightSolidLiquidBridge.lean) from
+[compatible truncations](../03_FORMALIZATION/D0/Condensed/MittagLefflerCovariance.lean), supply a uniform bound on sums of absolute $p$th powers. A physical readout must justify both the compatibility and the bound.
+[Descent](../03_FORMALIZATION/D0/Condensed/LightLiquidFunctor.lean) along a continuous surjection also uses agreement on the fibers.
+
+For $0<p\le1$ a real matrix has a unique [linear extension natural in the probe](../03_FORMALIZATION/D0/Condensed/SectionProbe.lean#L57-L68)
+[exactly when](../03_FORMALIZATION/D0/Condensed/SectionCriterion.lean#L207-L214) the columns have a common bound on those sums and each row tends to zero.
+For the map $(x,y)\mapsto(y,x+y)$ on consecutive pairs and its inverse, an input prefix determines the output prefix
+of the same length [exactly for even lengths](../03_FORMALIZATION/D0/Condensed/SectionOperator.lean#L125-L163).
+At length $2k+1$, zero and $e_{2k+1}$ look alike. In either direction the output at index $2k$ distinguishes them (indices start at zero).
 
 ### Which map is available?
 

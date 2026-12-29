@@ -2533,13 +2533,13 @@ actual gain and the norm of the lift. Check the forward implication
 on converging histories. In the reverse direction construct a history
 for each computable regular solution in scope.
 
-In [GRFinish](../02_REGISTRY/gr_assembly/GRFinish.lean#L182-L206),
-`D0.GRFinish.Family.sameFamily` combines [the supplied limit, admission
-and work hypotheses](../02_REGISTRY/gr_assembly/GRFinish.lean#L134-L153). The separate
-[abstract transport theorem](../03_FORMALIZATION/D0/GRClosure/CoreFamily.lean#L155-L200)
-uses inverse maps on histories and fields. It assumes preservation of issuance, convergence,
-curvature, solutions and gain positivity, with two-sided bounds on the weighted normalized price.
-To use it for new matter, supply the new equations and verify the maps.
+In [GRFinish](../02_REGISTRY/gr_assembly/GRFinish.lean#L182-L206), `D0.GRFinish.Family.sameFamily` combines [the supplied limit, admission and work hypotheses](../02_REGISTRY/gr_assembly/GRFinish.lean#L134-L153).
+The separate [abstract transport theorem](../03_FORMALIZATION/D0/GRClosure/CoreFamily.lean#L155-L200) uses inverse maps on histories and fields.
+It assumes preservation of issuance, convergence, curvature, solutions and gain positivity, with two-sided bounds on the weighted normalized price. New matter needs its own equations and verified maps.
+
+**How small must the error be?** Suppose the discrepancy between the gain-normalized price and the pulled-back source on every unit variation is bounded in magnitude by a [series tail](../00_CORE_PAPER/D0_CORE_PAPER.md#a-sufficient-estimate-for-a-finite-readout).
+With coefficients tending to zero along each row and bounded by $d_n$ on its tail, and input sums of absolute $p$th powers bounded by $B_n$ for fixed $0<p\le1$, the [operator norm of the discrepancy](../03_FORMALIZATION/D0/Condensed/SectionResidual.lean#L21-L46) is at most $d_n B_n^{1/p}$.
+For each history, $(1+\lVert L_n\rVert)d_n B_n^{1/p}\to0$ suffices for the residual estimate with lift $L_n$. The [application](../03_FORMALIZATION/D0/Condensed/SectionResidual.lean#L48-L71) still requires positive gain, the right inverse, admission and both limits.
 In the [42-component example](../03_FORMALIZATION/D0/GRClosure/Curved4DRealization.lean#L165-L190)
 the gain is one, the curvature is a label and each probe asks whether the same sequence tends to zero.
 The [finite reading](../03_FORMALIZATION/D0/GRClosure/GRFinishWiring.lean#L221-L242) illustrates a different issue rule ([original version](https://github.com/gvakhrushev/d0_15/blob/07b1c2c96407bf8a826e9abf9913e10f6ae59421/03_FORMALIZATION/D0/GRClosure/GRFinishWiring.lean#L221-L242)). A unit spike at stage one followed by zeros converges, yet violates the prescribed bound $1/(1+1)=1/2$ there. Repeating a single norm test at all 74 indices still leaves the independent measurements to be justified.
