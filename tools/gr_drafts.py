@@ -177,7 +177,21 @@ WIDTH_NOTICE = "90_ARCHIVE/d0_consolidation_2026_12_23/GR_WIDTH_RU.md"
 WIDTH_MERGE = "138f34311367dd34e9aae856a6bc237e08b9517b"
 
 
+LINK_REPAIRS = (
+    "B24/RESULT", "B4-09/B43_CHECK", "B4-09/B46_CHECK", "B4-09/FORWARD",
+    "B4-09/FOUR_FULL", "B4-09/HIDDEN", "B4-09/LARGE_STEP", "B4-09/RECODE_BOUND",
+    "B4-09/ROAD", "B4-09/SEAMS", "B55/RESULT", "C3/EXCHANGE_POWER",
+    "C6/TRANSFER_SITES", "D4/ADJACENT", "D4/RESULT", "D4/SPACE_TIME",
+)
+
+
 def check_paths(batch, paths):
+    if batch == "december-links":
+        expected = {PACKAGE + "work/" + name + "_RU.md": ("100644", "100644", "M")
+                    for name in LINK_REPAIRS}
+        if paths != expected:
+            raise ValueError("Only the sixteen reviewed documents may receive link fixes")
+        return B_NOTICE
     if batch == "core-regressions":
         files = (CORE_NOTICE, CORE_REPORT, CORE_DIR + "R5CliffordFockDichotomy.lean",
                  "04_CERTIFICATES/vp_track10_r5_selection_boundary.py",

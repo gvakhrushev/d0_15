@@ -1763,6 +1763,27 @@ class AssemblyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 delivery.check_paths(key, {notice: addition, name: mode})
 
+    def test_link_repairs_cannot_replace_files_or_edit_the_notices(self):
+        import gr_drafts as d
+
+        key = "december-links"
+        edit = ("100644", "100644", "M")
+        paths = {d.PACKAGE + "work/" + name + "_RU.md": edit for name in d.LINK_REPAIRS}
+        self.assertEqual(len(paths), 16)
+        self.assertEqual(d.check_paths(key, paths), d.B_NOTICE)
+        for p in paths:
+            other = {f: mode for f, mode in paths.items() if f != p}
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                d.check_paths(key, other)
+            with self.subTest(substitution=p), self.assertRaises(ValueError):
+                d.check_paths(key, {**other, d.PACKAGE + "work/B42/RESULT_RU.md": edit})
+            for mode in (("000000", "100644", "A"), ("100644", "120000", "T")):
+                with self.subTest(path=p, mode=mode), self.assertRaises(ValueError):
+                    d.check_paths(key, {**paths, p: mode})
+        for p in (d.B_NOTICE, d.PACKAGE + "work/B4-09/lemma3.py"):
+            with self.subTest(extra=p), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, p: edit})
+
     def test_core_regressions_only_modify_reviewed_files(self):
         import gr_drafts as d
 
