@@ -7,19 +7,27 @@ from pathlib import Path
 from cert_runtime import output_path
 from datetime import datetime, timezone
 from collections import defaultdict, deque
+from fractions import Fraction
 import math
 
+
 def max_flow_min_cut(cap: dict, source: int, sink: int, n: int) -> tuple[float, float]:
-    """Tiny Ford-Fulkerson / Edmonds-Karp for small deterministic graph. Returns (maxflow, mincut)."""
+    """Edmonds-Karp on small networks. Round once per result, at the float boundary.
+
+    A float capacity represents its exact binary value. Even the smallest
+    positive arc can be the entire flow, independently of the chosen unit.
+    """
     if n <= 0 or source == sink or not (0 <= source < n and 0 <= sink < n):
         raise ValueError("source and sink must be distinct vertices in the network")
     # Residual reverse capacity must not overwrite an input edge in the opposite direction.
-    residual = defaultdict(lambda: defaultdict(float))
+    residual = defaultdict(lambda: defaultdict(Fraction))
+    capacities = {}
     for (u, v), c in cap.items():
         if not (0 <= u < n and 0 <= v < n) or not math.isfinite(c) or c < 0:
             raise ValueError("capacities must be finite, nonnegative, and use valid vertices")
-        residual[u][v] += c
-    flow = 0.0
+        capacities[u, v] = Fraction(c)
+        residual[u][v] += capacities[u, v]
+    flow = Fraction(0)
     while True:
         parent = [-1] * n
         q = deque([source])
@@ -27,12 +35,12 @@ def max_flow_min_cut(cap: dict, source: int, sink: int, n: int) -> tuple[float, 
         while q and parent[sink] == -1:
             u = q.popleft()
             for v in range(n):
-                if parent[v] == -1 and residual[u][v] > 1e-12:
+                if parent[v] == -1 and residual[u][v] > 0:
                     parent[v] = u
                     q.append(v)
         if parent[sink] == -1:
             break
-        path_flow = float('inf')
+        path_flow = residual[parent[sink]][sink]
         v = sink
         while v != source:
             u = parent[v]
@@ -48,8 +56,11 @@ def max_flow_min_cut(cap: dict, source: int, sink: int, n: int) -> tuple[float, 
     # The final search exhausted the residual-reachable source side. Sum the
     # original directed capacities crossing this side, independently of flow.
     reachable = {v for v in range(n) if parent[v] != -1}
-    cut = sum(c for (u, v), c in cap.items() if u in reachable and v not in reachable)
-    return flow, float(cut)
+    cut = sum(c for (u, v), c in capacities.items() if u in reachable and v not in reachable)
+    if flow != cut:
+        raise AssertionError(f"exact max-flow {flow} differs from cut {cut}")
+    return float(flow), float(cut)
+
 
 def run_certificate() -> None:
     print("--- D0 FINITE FIXED-CUT CAPACITY AND 0->3 MIN-CUT CERTIFICATE ---")
