@@ -158,20 +158,6 @@
       "track": "spectra"
     },
     {
-      "id": "WRK-D0-LEPTON-SCALE",
-      "class": "WORKER",
-      "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "PLANNED",
-      "affected_claims": [
-        "D0-LEPTON-DECIMAL-MASS-RATIOS",
-        "D0-LEPTON-OBSERVABLE-BRANCH-CANONICITY-001",
-        "D0-CHARGED-LEPTON-SHELL-BRIDGE-001"
-      ],
-      "exit_condition": "\u0421\u043e\u043f\u043e\u0441\u0442\u0430\u0432\u0438\u0442\u044c \u043f\u0440\u044f\u043c\u043e\u0435 \u0447\u0442\u0435\u043d\u0438\u0435 \u043b\u0435\u043f\u0442\u043e\u043d\u043d\u044b\u0445 \u043e\u0442\u043d\u043e\u0448\u0435\u043d\u0438\u0439 \u0441 \u0438\u0437\u043c\u0435\u0440\u0435\u043d\u0438\u044f\u043c\u0438 \u0438 \u0443\u043a\u0430\u0437\u0430\u0442\u044c \u0442\u043e\u0447\u043d\u0443\u044e \u043e\u0431\u043b\u0430\u0441\u0442\u044c \u0438\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f \u043e\u0431\u0449\u0435\u0433\u043e \u043c\u0430\u0441\u0448\u0442\u0430\u0431\u0430.",
-      "brief": "00_WORK/tasks/WRK-D0-LEPTON-SCALE.md",
-      "track": "matter"
-    },
-    {
       "id": "WRK-D0-CHARGE-LOCALIZATION",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",
