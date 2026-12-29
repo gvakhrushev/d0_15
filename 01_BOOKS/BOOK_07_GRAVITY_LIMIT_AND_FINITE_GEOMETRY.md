@@ -2592,28 +2592,28 @@ For a $C^4$ lift with uniform error $O(h)$ take centred differences at spacing $
 
 ## 07.57 A worked test of the gravity claim
 
-The [study of the missing equation](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#1-d0-и-недостающее-уравнение) poses a concrete question. Suppose a history passes every comparison of mixed fluxes, every local scale test and the relative scalar equation. Is that enough to derive gravity with the two specified scalar fields? **No.** There is a smooth expanding history with exactly those properties. At unit time its energy error is $15/16$. Its two scalar errors are both $-5/8$.
+The [test introduced in Book 00](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#0018-a-worked-test-of-the-gravity-claim) asks whether the [restricted tests](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#1-d0-и-недостающее-уравнение) could suffice. Suppose a history passes all nine mixed flux comparisons, the common scale test at every loop origin and the relative scalar equation. Do the metric and both scalar equations follow? **No.** In the [expanding example](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0852-the-extra-expanding-solution) take $a=t^{3/4}$ and $\Phi_0=\Phi_{15}=-\tfrac12\log t$ for $t>0$. At $t=1$ the energy residual is $27/16-12/16=15/16$. The scalar residuals are both $-5/8$, so their difference and $4(15/16)+3(-5/8-5/8)$ vanish.
 
-There is a precise repair on smooth connected regions, once the independent link and internal equations hold. The [calculation in Book 07](#0753-which-equation-is-missing) leaves one constant. One absolute energy comparison fixes it. This example shows why the allowed operations have to be specified before concluding that a solution passes.
+On a smooth connected region, once the 32 internal and 24 common connection equations hold, [§07.53](#one-number-on-each-connected-component) leaves one constant. One independent zero energy reading fixes $C=0$. The [pair test](#one-absolute-comparison) on the extra branch instead gives $-7C=-105/16$ at $t=1$. A zero for this one combination without the other tests would allow cancellation.
 
 | Step | What would decide the issue? |
 |---|---|
 | [Identify the operation](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#1-как-проверить-вывод-ото-из-d0) | [Which holder can distinguish the histories before the deadline?](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0125-who-can-distinguish-two-histories-in-time) A final answer can arrive too late. |
 | Compare full prices | [Change the scales on the issued data](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03273-use-the-issued-centre-unchanged) and keep both sides of every independent field variation. |
 | Identify the events | [Exclude packet order and uncontrolled registration density](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points) before interpreting a graph as a spacetime sample. |
-| Check the result | With the issued record use [the two legs before a return](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return). With physical volume use [order](#0754-what-one-causal-interval-can-measure) or [clock moments](#two-clock-readings-per-event). With calibrated [geodesics](#0756-five-geodesics-for-energy-seven-for-curvature) the volume is unnecessary. |
+| Check the result | With the issued record use [the two legs before a return](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return). With a volume sample and fields use [order and duration](#0754-what-one-causal-interval-can-measure) or [clock moments](#two-clock-readings-per-event). With fields on calibrated [geodesics](#0756-five-geodesics-for-energy-seven-for-curvature) and chord times the volume is unnecessary. |
 | Try to refute it | [Change the relative payment](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0425-distinguishing-a-matter-weight-from-a-volume-term), [bend a scalar trajectory](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#controls-with-identical-stress-or-zero-trace) and [test a null source](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0910-a-scalar-wave-and-a-change-in-the-metric-source). |
 
-[Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0530-four-ways-to-reject-a-gravity-interpretation) gives the controls. In the [accepted family](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) the receiver must give the old answer on the first return. The full price tests both signs of all 74 variations, including the temporal one that rules out this expanding solution. A different apparatus would need its own derivation.
+[Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0530-four-ways-to-reject-a-gravity-interpretation) gives the controls. In the [accepted family](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) the receiver must give the old answer on the first return. The full price tests both signs of all 74 variations. To [repeat the comparison](../05_EXPERIMENTS/CausalIntervals/README.md#повторить) run `python3 -B -W error 05_EXPERIMENTS/CausalIntervals/check_price.py` from the repository root. For $n=256$ the [fixed-address test](../05_EXPERIMENTS/CausalIntervals/check_price.py#L217-L237) uses a tolerance $9/128$. Both temporal readings in the sign convention of $W$ are approximately $-0.937501$. The two readings of the first scale are about $-1.875000$ because its limiting density here is $3b_0$. Both rows fail on both sides. A different apparatus would need its own derivation.
 
-**What if the first return is inaccessible?** [Compare the two commands at the end](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#can-the-first-return-be-left-unread). A reader can tell which preparation was sent. A reader can also tell whether the commands differed on any given signed word. On wrong fields these two tests can succeed in separate trials. [The exact loss in Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-still-be-asked-after-an-exact-answer) tests whether the second question is still answerable once the first has been answered. Specifying the records that must survive a reading is part of the physics.
+**What if the first return is inaccessible?** [Compare the two commands at the end](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#can-the-first-return-be-left-unread). On separate trials a reader can identify the preparation or check the command difference on each signed input, even for wrong fields. Let $r$ be the total weight of inputs with different commands. On one apparatus without an extra tag, retaining the exact origin answer forces [an error of at least $p^2r$](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-still-be-asked-after-an-exact-answer) in one of the two target rates $0,r$, where $p=1/\varphi$. Requiring both rates exactly with that answer retained would force $r=0$. The joint requirement is an extra physical premise.
 
 ## 07.58 What the supporting examples test
 
 The [Core Paper draft](../00_CORE_PAPER/D0_CORE_PAPER.md) collects
 examples that probe individual steps of the argument. The
 [composition decision](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md)
-applies to the history in §07.0. Its 16 accepted obligations belong
+applies to the history in [§07.0](#070-from-verification-to-the-field-equations). The [16 accepted obligations](../02_REGISTRY/gr_assembly/VIEW.md) belong
 to the same family. The reviews were internal AI reviews.
 [External scientific review](../02_REGISTRY/STATUS_BOARD.md) is open.
 `GR_closed=false`.
@@ -2626,9 +2626,9 @@ to the same family. The reviews were internal AI reviews.
   gives four roles. To interpret the first as a physical time direction
   we need an observable that distinguishes it in the retained record.
 * For the coframe we specify a four-dimensional form $\eta$ and compute
-  $g=e^\top\eta e$. In the [coframe module](../03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean)
-  $\det g=-(\det e)^2$. The [spin calculation](../03_FORMALIZATION/D0/GRClosure/CliffordSpinLorentz.lean)
-  uses the opposite overall sign. A comparison has to transport the
+  $g=e^\top\eta e$. The [coframe module](../03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean#L32-L74)
+  takes $(-+++)$ and proves $\det g=-(\det e)^2$. The [spin calculation](../03_FORMALIZATION/D0/GRClosure/CliffordSpinLorentz.lean#L9-L26)
+  uses $(+---)$ as in §07.0. A comparison has to transport the
   metric and the source with the same convention.
 
 A proposed identification must say which physical variations correspond
@@ -2638,43 +2638,43 @@ eigenvalues supply no such map.
 ### Which payment and which equations?
 
 [Book 06 §06.43](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0643-which-payments-does-one-complete-delivery-determine)
-assumes an absolute bound for every resolved history. A deadline alone
+uses the absolute bound $P_w\le R_w$ for every resolved history. A deadline alone
 leaves the value of that bound open. For the admitted clock, consult
 the [two paid returns](../02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md).
 A change of clock or of the permitted observations requires testing the
 new rule on the record left by the first return.
 
-Keep both signs of all $26+48=74$ independent variations on every copy.
+Keep both signs of all $26+48=74$ independent variations on every copy in [the full comparison](#the-two-directions-of-the-limit).
 Solving $24+8=32$ internal equations leaves 16 coframe, 24 common
 connection and two matter equations. For each comparison use the
 actual gain and the norm of the lift. Check the forward implication
 on converging histories. In the reverse direction construct a history
 for each computable regular solution in scope.
 
-In [GRFinish](../02_REGISTRY/gr_assembly/GRFinish.lean),
-`D0.GRFinish.Family.sameFamily` combines the supplied limit, admission
-and work hypotheses. The separate
-[abstract transport theorem](../03_FORMALIZATION/D0/GRClosure/CoreFamily.lean)
-uses inverse maps on histories and fields. It assumes preservation of
-the solution predicate and two-sided estimates on the weighted price.
+In [GRFinish](../02_REGISTRY/gr_assembly/GRFinish.lean#L182-L206),
+`D0.GRFinish.Family.sameFamily` combines [the supplied limit, admission
+and work hypotheses](../02_REGISTRY/gr_assembly/GRFinish.lean#L134-L153). The separate
+[abstract transport theorem](../03_FORMALIZATION/D0/GRClosure/CoreFamily.lean#L155-L200)
+uses inverse maps on histories and fields. It assumes preservation of issuance, convergence,
+curvature, solutions and gain positivity, with two-sided bounds on the weighted normalized price.
 To use it for new matter, supply the new equations and verify the maps.
-In the [42-component example](../03_FORMALIZATION/D0/GRClosure/Curved4DRealization.lean)
-the probes share one convergence test. Repeating that test at 74 indices
-leaves the independent measurements to be justified.
+In the [42-component example](../03_FORMALIZATION/D0/GRClosure/Curved4DRealization.lean#L165-L190)
+the gain is one, the curvature is a label and each probe asks whether the same sequence tends to zero.
+The [finite reading](https://github.com/gvakhrushev/d0_15/blob/07b1c2c96407bf8a826e9abf9913e10f6ae59421/03_FORMALIZATION/D0/GRClosure/GRFinishWiring.lean#L221-L242) illustrates a different issue rule. A unit spike at stage one followed by zeros converges, yet violates the prescribed bound $1/(1+1)=1/2$ there. Repeating a single norm test at all 74 indices still leaves the independent measurements to be justified.
 
 ### Two checks before changing the field theory
 
-For the [quaternion calculation](../03_FORMALIZATION/D0/GRClosure/Q8EYMBianchi.lean)
-the commutator of $i$ and $j$ is $2k$. For a specified trace
+For the [quaternion calculation](../03_FORMALIZATION/D0/GRClosure/Q8EYMBianchi.lean#L17-L29)
+the additive commutator $ij-ji$ is $2k$. For the [specified trace](../03_FORMALIZATION/D0/GRClosure/Q8EYMBianchi.lean#L49-L69)
 $(1-D/4)F^2$, vanishing picks out dimension four only for $F^2\ne0$.
-The divergence calculation assumes both divergences vanish. To introduce
+The [linear divergence calculation](../03_FORMALIZATION/D0/GRClosure/Q8EYMBianchi.lean#L79-L86) assumes both divergences vanish. To introduce
 a gauge field on the same execution one must derive its independent
 equations and its contribution to the full source.
 
-For [the stencil calculation](../03_FORMALIZATION/D0/GRClosure/RAW216StencilThreshold.lean)
-an $O(h^{2r})$ error amplified by $h^{-6}$ vanishes for $r\ge4$.
+For the [stencil calculation](../03_FORMALIZATION/D0/GRClosure/RAW216StencilThreshold.lean#L36-L87)
+an $O(h^{2r})$ error amplified by $h^{-6}$ vanishes for fixed integer $r\ge4$ and $h\to0^+$. The Lean limit concerns the ratio $h^{2r}/h^6$. Applying it needs the stated bound for the actual error.
 A constant upper bound at $r=3$ is compatible with both zero and
-nonzero error. A decision about the original RAW-216 problem requires
+nonzero amplified error. A decision about the original RAW-216 problem requires
 the actual response and its designated comparator on the admitted
 refining sequence. See [§07.52](#0752-which-limit-would-finish-the-argument)
 and [the worked energy test](#0757-a-worked-test-of-the-gravity-claim)
