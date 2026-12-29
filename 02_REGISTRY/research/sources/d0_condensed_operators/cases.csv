@@ -1,0 +1,4 @@
+case,goal,uniform_columns,vanishing_rows
+identity,1,1,1
+collect,0,1,0
+growing,0,0,1

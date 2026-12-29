@@ -7,7 +7,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | Group | Files | Code lines | Theorem or lemma headers |
 |---|---:|---:|---:|
 | Files explicitly listed for checking hypotheses | 8 | 499 | 25 |
-| GRClosure, Condensed and the extra named sources | 48 | 9298 | 604 |
+| GRClosure, Condensed and the extra named sources | 69 | 12565 | 904 |
 | Remaining Matter and Cosmology paths | 118 | 6979 | 710 |
 | Other sources under 45 nonblank code lines | 341 | 8334 | 1307 |
 | All remaining files | 567 | 109324 | 8636 |
@@ -32,6 +32,25 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [OperatorNaturality.lean](../03_FORMALIZATION/D0/Condensed/OperatorNaturality.lean) | 13 | 0 |
 | [ProfiniteSupport.lean](../03_FORMALIZATION/D0/Condensed/ProfiniteSupport.lean) | 9 | 1 |
 | [ProjectiveSystem.lean](../03_FORMALIZATION/D0/Condensed/ProjectiveSystem.lean) | 9 | 0 |
+| [RecordAction.lean](../03_FORMALIZATION/D0/Condensed/RecordAction.lean) | 106 | 12 |
+| [RecordArchive.lean](../03_FORMALIZATION/D0/Condensed/RecordArchive.lean) | 200 | 25 |
+| [RecordCode.lean](../03_FORMALIZATION/D0/Condensed/RecordCode.lean) | 152 | 14 |
+| [RecordCoordinate.lean](../03_FORMALIZATION/D0/Condensed/RecordCoordinate.lean) | 113 | 18 |
+| [RecordCut.lean](../03_FORMALIZATION/D0/Condensed/RecordCut.lean) | 233 | 22 |
+| [RecordIntervals.lean](../03_FORMALIZATION/D0/Condensed/RecordIntervals.lean) | 122 | 15 |
+| [RecordLabelBudget.lean](../03_FORMALIZATION/D0/Condensed/RecordLabelBudget.lean) | 89 | 6 |
+| [RecordNoise.lean](../03_FORMALIZATION/D0/Condensed/RecordNoise.lean) | 121 | 11 |
+| [RecordProfile.lean](../03_FORMALIZATION/D0/Condensed/RecordProfile.lean) | 158 | 16 |
+| [RecordPrograms.lean](../03_FORMALIZATION/D0/Condensed/RecordPrograms.lean) | 260 | 20 |
+| [RecordStage.lean](../03_FORMALIZATION/D0/Condensed/RecordStage.lean) | 74 | 6 |
+| [RecordTower.lean](../03_FORMALIZATION/D0/Condensed/RecordTower.lean) | 192 | 26 |
+| [RecordTransfer.lean](../03_FORMALIZATION/D0/Condensed/RecordTransfer.lean) | 166 | 14 |
+| [SectionChannels.lean](../03_FORMALIZATION/D0/Condensed/SectionChannels.lean) | 74 | 4 |
+| [SectionCriterion.lean](../03_FORMALIZATION/D0/Condensed/SectionCriterion.lean) | 218 | 18 |
+| [SectionGolden.lean](../03_FORMALIZATION/D0/Condensed/SectionGolden.lean) | 196 | 21 |
+| [SectionOperator.lean](../03_FORMALIZATION/D0/Condensed/SectionOperator.lean) | 119 | 11 |
+| [SectionProbe.lean](../03_FORMALIZATION/D0/Condensed/SectionProbe.lean) | 162 | 11 |
+| [SectionResidual.lean](../03_FORMALIZATION/D0/Condensed/SectionResidual.lean) | 48 | 3 |
 | [SolidPhi.lean](../03_FORMALIZATION/D0/Condensed/SolidPhi.lean) | 58 | 8 |
 | [TorusMeasureUniqueness.lean](../03_FORMALIZATION/D0/Condensed/TorusMeasureUniqueness.lean) | 137 | 12 |
 | [TorusSpectralPropinquity.lean](../03_FORMALIZATION/D0/Condensed/TorusSpectralPropinquity.lean) | 220 | 16 |
@@ -43,9 +62,11 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [CoreFamily.lean](../03_FORMALIZATION/D0/GRClosure/CoreFamily.lean) | 197 | 6 |
 | [Curved4DRealization.lean](../03_FORMALIZATION/D0/GRClosure/Curved4DRealization.lean) | 241 | 13 |
 | [CurvedLorentzianBianchi.lean](../03_FORMALIZATION/D0/GRClosure/CurvedLorentzianBianchi.lean) | 457 | 24 |
+| [CurvedSpectralAction.lean](../03_FORMALIZATION/D0/GRClosure/CurvedSpectralAction.lean) | 143 | 12 |
 | [GRFinishWiring.lean](../03_FORMALIZATION/D0/GRClosure/GRFinishWiring.lean) | 185 | 11 |
 | [GlobalSynthesis.lean](../03_FORMALIZATION/D0/GRClosure/GlobalSynthesis.lean) | 27 | 1 |
 | [HeatTraceWeylAsymptotics.lean](../03_FORMALIZATION/D0/GRClosure/HeatTraceWeylAsymptotics.lean) | 165 | 19 |
+| [InhomogeneousLorentzianBianchi.lean](../03_FORMALIZATION/D0/GRClosure/InhomogeneousLorentzianBianchi.lean) | 321 | 15 |
 | [M1InvolutiveReturn.lean](../03_FORMALIZATION/D0/GRClosure/M1InvolutiveReturn.lean) | 47 | 4 |
 | [M1RealizationBoundary.lean](../03_FORMALIZATION/D0/GRClosure/M1RealizationBoundary.lean) | 98 | 8 |
 | [NonlinearCurved4DGR.lean](../03_FORMALIZATION/D0/GRClosure/NonlinearCurved4DGR.lean) | 115 | 5 |

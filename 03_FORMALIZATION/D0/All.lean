@@ -106,6 +106,9 @@ import D0.Condensed.LightLiquidFunctor
 import D0.Condensed.LightSolidLiquidBridge
 import D0.Condensed.LightVerificationSheaf
 import D0.Condensed.MittagLefflerCovariance
+import D0.Condensed.RecordTransfer
+import D0.Condensed.SectionOperator
+import D0.Condensed.SectionResidual
 import D0.Condensed.SolidPhi
 import D0.Condensed.TorusMeasureUniqueness
 import D0.Condensed.TorusSpectralPropinquity
@@ -289,9 +292,11 @@ import D0.GRClosure.ConnesSpectralTripleTorus
 import D0.GRClosure.CoreFamily
 import D0.GRClosure.Curved4DRealization
 import D0.GRClosure.CurvedLorentzianBianchi
+import D0.GRClosure.CurvedSpectralAction
 import D0.GRClosure.GRFinishWiring
 import D0.GRClosure.GlobalSynthesis
 import D0.GRClosure.HeatTraceWeylAsymptotics
+import D0.GRClosure.InhomogeneousLorentzianBianchi
 import D0.GRClosure.M1InvolutiveReturn
 import D0.GRClosure.M1RealizationBoundary
 import D0.GRClosure.NonlinearCurved4DGR
