@@ -81,6 +81,35 @@ private theorem attenuate (p : ℝ) (hp : 0 < p) (hlt : p < 1)
 deadline. The input bounds are on the clean old protocol and common new
 protocols. No comparison of unequal controller histories is required.
 Use W=A_n for holding and W=2*A_n when early amplification is available. -/
+theorem response_work
+    (g : Probe X I) (k : History I → Probe X I) (out : History I → History I → Bool)
+    (answer : X → Bool) (δ p : ℝ) (hp : 0 < p) (hlt : p < 1)
+    (q D M n W r reads : ℕ) (qOK : p^q ≤ δ) (dOK : p^(D+3) ≤ 2*δ)
+    (deep : M+q ≤ r)
+    (x a b : X) (t : History I)
+    (clean : Admits g 0 x t) (different : answer a ≠ answer b)
+    (old : ∀ y, y = a ∨ y = b → ∀ u v, (v :: u).IsSuffix t →
+      ∀ i, |g u x i - g u y i| ≤ (p⁻¹)^M * p^r)
+    (later : ∀ u : History I, u.length < reads →
+      ∀ i, |k t u a i - k t u b i| ≤ (p⁻¹)^(W+r) * p^n * p^(r+2))
+    (correct : ∀ y, Admits g δ y t → ∀ u : History I, u.length = reads →
+      Admits (k t) δ y u → out t u = answer y) :
+    n ≤ W + D := by
+  have replayed (y : X) (h : y = a ∨ y = b) : Admits g δ y t := by
+    apply replay g δ x y t clean
+    intro u v tail i
+    exact (old y h u v tail i).trans ((attenuate p hp hlt deep).trans qOK)
+  by_contra short
+  have late : (p⁻¹)^(W+r) * p^n * p^(r+2) ≤ 2*δ := by
+    rw [mul_assoc, ← pow_add]
+    exact (attenuate p hp hlt (a := W+r) (b := n+(r+2)) (d := D+3) (by omega)).trans dOK
+  obtain ⟨u, len, ha, hb⟩ := overlap (k t) δ a b reads (by
+    intro v h i
+    exact (later v h i).trans late)
+  have ca := correct a (replayed a (Or.inl rfl)) u len ha
+  have cb := correct b (replayed b (Or.inr rfl)) u len hb
+  exact different (ca.symm.trans cb)
+
 theorem waiting_work
     (g : Probe X I) (k : History I → Probe X I) (out : History I → History I → Bool)
     (answer : X → Bool) (δ p : ℝ) (hp : 0 < p) (hlt : p < 1)
@@ -95,20 +124,31 @@ theorem waiting_work
     (correct : ∀ y, Admits g δ y t → ∀ u : History I, u.length = r+1 →
       Admits (k t) δ y u → out t u = answer y) :
     n ≤ W + D := by
-  have replayed (y : X) (h : y = a ∨ y = b) : Admits g δ y t := by
-    apply replay g δ x y t clean
-    intro u v tail i
-    exact (old y h u v tail i).trans ((attenuate p hp hlt deep).trans qOK)
-  by_contra short
-  have late : (p⁻¹)^(W+r) * p^n * p^(r+2) ≤ 2*δ := by
-    rw [mul_assoc, ← pow_add]
-    exact (attenuate p hp hlt (a := W+r) (b := n+(r+2)) (d := D+3) (by omega)).trans dOK
-  obtain ⟨u, len, ha, hb⟩ := overlap (k t) δ a b (r+1) (by
-    intro v h i
-    exact (later v (by omega) i).trans late)
-  have ca := correct a (replayed a (Or.inl rfl)) u len ha
-  have cb := correct b (replayed b (Or.inr rfl)) u len hb
-  exact different (ca.symm.trans cb)
+  exact response_work g k out answer δ p hp hlt q D M n W r (r+1) qOK dOK deep
+    x a b t clean different old (fun u h => later u (by omega)) correct
+
+/-- The device itself chose to begin delivery at j. No correctness
+assumption at any earlier request time. Each subsequent holding tick
+can add at most one to the active count. Recovery includes any extra
+permitted gain before the distinguishing decision. -/
+theorem committed_prefix
+    (g : Probe X I) (k : History I → Probe X I) (out : History I → History I → Bool)
+    (answer : X → Bool) (δ p : ℝ) (hp : 0 < p) (hlt : p < 1)
+    (q D M j active recovery r reads elapsed held : ℕ) (qOK : p^q ≤ δ) (dOK : p^(D+3) ≤ 2*δ)
+    (deep : M+q ≤ r)
+    (before : elapsed ≤ j) (unit : active ≤ held + (j-elapsed))
+    (x a b : X) (t : History I)
+    (clean : Admits g 0 x t) (different : answer a ≠ answer b)
+    (old : ∀ y, y = a ∨ y = b → ∀ u v, (v :: u).IsSuffix t →
+      ∀ i, |g u x i - g u y i| ≤ (p⁻¹)^M * p^r)
+    (later : ∀ u : History I, u.length < reads →
+      ∀ i, |k t u a i - k t u b i| ≤ (p⁻¹)^(active+recovery+r) * p^j * p^(r+2))
+    (correct : ∀ y, Admits g δ y t → ∀ u : History I, u.length = reads →
+      Admits (k t) δ y u → out t u = answer y) :
+    elapsed ≤ held + recovery + D := by
+  have cost := response_work g k out answer δ p hp hlt q D M j (active+recovery) r reads
+    qOK dOK deep x a b t clean different old later correct
+  omega
 
 /-- A strict control at the noise value used in the two explicit machines. -/
 theorem golden_bounds (p : ℝ) (hp : 0 < p) (root : p + p^2 = 1) :
