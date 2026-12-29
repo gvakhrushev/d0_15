@@ -1859,6 +1859,26 @@ class AssemblyTests(unittest.TestCase):
             with self.subTest(extra=p), self.assertRaises(ValueError):
                 d.check_paths(batch, {**paths, p: updated})
 
+    def test_b10c_delivery_preserves_input_operators_and_replay_logs(self):
+        import gr_drafts as d
+
+        folder = d.PACKAGE + "work/"
+        key = "december-b10c"
+        edit = ("100644", "100644", "M")
+        paths = {folder + p: edit for p in ("B9/jitter.py", "B10c/tree.py", "B10c/RESULT_RU.md")}
+        paths[folder + "B10c/test_tree.py"] = ("000000", "100644", "A")
+        self.assertEqual(d.check_paths(key, paths), folder + "B10c/RESULT_RU.md")
+        for p in paths:
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                d.check_paths(key, {f: mode for f, mode in paths.items() if f != p})
+            with self.subTest(replaced=p), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, p: ("100644", "120000", "T")})
+        for p in ("B10c/tree_output.txt", "B10c/check.py", "B9/check.py", "B4-06b/check.py"):
+            with self.subTest(changed=p), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, folder + p: edit})
+        with self.assertRaises(ValueError):
+            d.check_paths(key, {**paths, folder + "B10c/test_tree.py": edit})
+
     def test_b42_margin_delivery_excludes_expected_results_and_operators(self):
         import gr_drafts as d
 
