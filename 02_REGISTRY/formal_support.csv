@@ -191,6 +191,7 @@ D0.Condensed.LightSolidLiquidBridge,D0/Condensed/LightSolidLiquidBridge.lean,EXP
 D0.Condensed.MittagLefflerCovariance,D0/Condensed/MittagLefflerCovariance.lean,EXPLICIT_SUPPORT,04_CERTIFICATES/vp_track11_light_condensed_audit.py
 D0.Condensed.GoldenMarkovPartition,D0/Condensed/GoldenMarkovPartition.lean,EXPLICIT_SUPPORT,04_CERTIFICATES/vp_track11_light_condensed_audit.py
 D0.Condensed.LightLiquidFunctor,D0/Condensed/LightLiquidFunctor.lean,EXPLICIT_SUPPORT,04_CERTIFICATES/vp_track11_light_condensed_audit.py
+D0.Condensed.SectionOperator,D0/Condensed/SectionOperator.lean,EXPLICIT_SUPPORT,02_REGISTRY/research/sources/d0_condensed_operators/HANDOFF_RU.md
 D0.Condensed.GoldenTorusCoding,D0/Condensed/GoldenTorusCoding.lean,EXPLICIT_SUPPORT,04_CERTIFICATES/vp_track11_light_condensed_audit.py
 D0.Condensed.CoframeCovarianceTower,D0/Condensed/CoframeCovarianceTower.lean,EXPLICIT_SUPPORT,04_CERTIFICATES/vp_track11_light_condensed_audit.py
 D0.Condensed.GoldenTorusSurjectivity,D0/Condensed/GoldenTorusSurjectivity.lean,EXPLICIT_SUPPORT,04_CERTIFICATES/vp_track11_light_condensed_audit.py
@@ -212,4 +213,3 @@ D0.GRClosure.Q8EYMBianchi,D0/GRClosure/Q8EYMBianchi.lean,EXPLICIT_SUPPORT,04_CER
 D0.GRClosure.R5CliffordFockDichotomy,D0/GRClosure/R5CliffordFockDichotomy.lean,EXPLICIT_SUPPORT,04_CERTIFICATES/vp_lean_depth_audit.py
 D0.GRClosure.RAW216StencilThreshold,D0/GRClosure/RAW216StencilThreshold.lean,EXPLICIT_SUPPORT,04_CERTIFICATES/vp_lean_depth_audit.py
 D0.GRClosure.RealizationPrototype,D0/GRClosure/RealizationPrototype.lean,EXPLICIT_SUPPORT,04_CERTIFICATES/vp_lean_depth_audit.py
-D0.Condensed.SectionOperator,D0/Condensed/SectionOperator.lean,EXPLICIT_SUPPORT,02_REGISTRY/research/sources/d0_condensed_operators/HANDOFF_RU.md
