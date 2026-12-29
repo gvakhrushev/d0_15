@@ -12,13 +12,13 @@ def mEW : ℕ := branchB * d13 + 13
 def DEW : ℕ := Nat.totient 710 / 8
 
 theorem lcm_abcd_v11 : qT = 44 := by
-  native_decide
+  decide
 
 theorem d13_from_return_window : d13 = 20 := by
   simp [d13, totient_44]
 
 theorem qEW_forced : qEW = 710 := by
-  native_decide
+  decide
 
 theorem ew_depth_from_omega8 : DEW = 35 := by
   simp [DEW, totient_710]
