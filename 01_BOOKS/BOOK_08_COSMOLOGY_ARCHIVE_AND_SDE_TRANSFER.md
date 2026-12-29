@@ -2,19 +2,19 @@
 
 > **Cosmological comparisons.** Keep the model, survey window, calibration and covariance fixed when comparing predictions. A parameter estimated from a survey needs an independent test before the same fit can count as evidence for an earlier derivation. See [the scope of these comparisons](../02_REGISTRY/STATUS_BOARD.md).
 
-**What is fixed?** The normalized graph Laplacian has an intrinsic two-dimensional invariant sector. The roots used in the proposed $S_{DE}$ window are its eigenvalues. A pressure, redshift or survey prediction needs further data. The [expanding solution with a wrong energy](#0852-the-extra-expanding-solution) tests the field equations before any survey fit.
+**What is fixed?** For the complete tripartite graph $K(9,11,13)$, the normalized graph Laplacian has a distinguished two-dimensional invariant sector. The roots used in the proposed $S_{DE}$ window are its eigenvalues. A pressure, redshift or survey prediction needs further data. The [expanding solution with a wrong energy](#0852-the-extra-expanding-solution) tests the field equations before any survey fit.
 
 **Standard-language guide.** A projection separates subspaces. A partial trace discards a tensor factor. A measurement returns a statistic. A phason here starts as a transverse shift of a cut-and-project window. Its dynamics and couplings require a model. See the [vocabulary](../02_REGISTRY/VOCABULARY.md).
 
 ## 08.0 Reading order
 
-* For the finite result, start with the [two-mode sector](#08122-the-two-roots), its exact change of basis in §08.12.5 and its Hodge origin in §08.12.6.
-* For observations, §§08.45–48 separate a detector diagnostic, an open CMB transfer, a failed galaxy model and a conditional distance comparison. §08.51 distinguishes these from tests of discrete redshift levels and drift.
+* For the finite result, start with the [two-mode sector](#08122-the-two-roots), its [exact change of basis](#08125-exact-normalized-conjugacy) and its [Hodge origin](#08126-reconstruction-from-top-hodge-data).
+* For observations, follow the [detector diagnostic](#0845-icecube), [open microwave-background transfer](#0846-cosmic-microwave-background), [galaxy test](#0847-sparc-rotation-curves) and [distance comparison](#0848-desi-baryon-acoustic-oscillations). The [redshift tests](#08511-two-tests-of-the-redshift-proposal) use different statistics. Check the [protocol](#0840-the-observing-protocol) before interpreting the numbers.
 * [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#070-from-verification-to-the-field-equations) derives a local Einstein system under specified conditions. Neither a successful survey comparison nor the [one-family decision](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) identifies a cosmological history for our universe.
 
 ## 08.1 What an archive denotes
 
-On $K(9,11,13)$ the adjacency matrix $A$ has a 30-dimensional kernel. This is the **scene archive**. In a measurement model the archive can instead denote the complement of a chosen readable subspace. Identify the two only after naming the projection and the map between the spaces. The integer graph Laplacian, a compressed time evolution and a feedback determinant act differently even on equally sized spaces.
+On $K(9,11,13)$ the adjacency matrix $A$ has a [30-dimensional kernel](#087-counting-visible-modes). This is the **scene archive**. In a measurement model the archive can instead denote the [complement of a readable subspace](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#064-activearchive-decomposition). Identify the two only after naming the projection and the map between the spaces. The integer graph Laplacian, a compressed time evolution and a feedback determinant act differently even on equally sized spaces.
 
 ## 08.2 What cosmology adds
 
@@ -22,38 +22,40 @@ A transfer needs an initial state, dynamics, a clock, a map to a redshift or len
 
 ## 08.3 Finite response and survey comparison
 
-First specify the support, probe and window. Next fix the response function and all parameter choices that the theory claims to predict. Record external calibrations separately. A comparison needs a release, selection, uncertainty model, baseline, statistic and an account of every fitted quantity.
+First specify the support, probe and window. Next fix the response function and all parameter choices that the theory claims to predict. Record external calibrations separately. A [comparison](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#053-standard-language-audit-rule) needs a release, selection, uncertainty model, baseline, statistic and an account of every fitted quantity.
 
 ### 08.3.1 What the formal split establishes
 
-[SurveyReproducibilitySplit](../03_FORMALIZATION/D0/Cosmology/SurveyReproducibilitySplit.lean) stores core parameters, a three-entry window and a three-entry shape. The evaluator returns the stored shape and ignores the empirical argument. Independence follows by definition. A survey record additionally carries external inputs and a likelihood equality. Its projection preserves the shape.
+[SurveyReproducibilitySplit](../03_FORMALIZATION/D0/Cosmology/SurveyReproducibilitySplit.lean#L12-L53) stores core parameters, a three-entry window and a three-entry shape. The evaluator returns the stored shape, ignoring the empirical argument. Independence follows by definition. A survey record additionally carries external inputs and an equality for the reported score. Its projection preserves the shape.
 
-The Lean manifest test means a nonempty list of strings. The promotion predicate is defined to be false. Actual reproducibility needs the file contents and a successful replay. The certificates below check hashes and numerical outputs where available.
+Check the [definitions behind that equality](../03_FORMALIZATION/D0/Cosmology/CoreShapePassportBoundary.lean#L15-L61). For a supplied shape $s_i$ the quantity called `ExternalLikelihood` is $\sum_{i=1}^3 [A_{\rm amp}(s_i z_{\rm pivot}+\gamma)-d_i]^2$. The covariance field, $H_0$ and $\Omega_m$ do not enter this sum. For example changing the covariance from $I$ to $4I$ leaves it unchanged, while a quadratic form with the inverse covariance would divide by four. The separate theorem `D0-COSMO-CORE-SHAPE-PASSPORT-BOUNDARY-001` rules out dependence on core parameters alone **if** one exhibits two empirical choices giving different answers at fixed core inputs and data.
+
+The [Lean manifest test](../03_FORMALIZATION/D0/Cosmology/SurveyReproducibilitySplit.lean#L55-L78) accepts even `[""]` because the list is nonempty. The promotion predicate is defined to be false. To reproduce a survey comparison inspect the selection, file contents and covariance used by the [numerical calculation](#0841-reproduction). A manifest alone cannot check those inputs.
 
 ## 08.4 Complement versus environment
 
-For an orthogonal projector $P$ set $Q=I-P$. Then $\mathcal H=P\mathcal H\oplus Q\mathcal H$. The compression $P\rho P$ may lose probability. A partial trace over an environment instead needs $\mathcal H=\mathcal H_S\otimes\mathcal H_E$ and preserves total trace. Neither construction alone defines backreaction.
+For an orthogonal projector $P$ set $Q=I-P$. Then $\mathcal H=P\mathcal H\oplus Q\mathcal H$. At $\rho=I/33$ the compression to the three zone constants has $\operatorname{Tr}(P\rho P)=3/33=1/11$. Keeping [both diagonal blocks](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#065-forgetting-maps-as-typed-quotients) preserves the trace. A partial trace over an environment needs a tensor decomposition $\mathcal H=\mathcal H_S\otimes\mathcal H_E$. Summing its diagonal entries sums the joint diagonal once, giving trace one for any normalized input. Neither construction alone defines backreaction.
 
 ## 08.5 From a positive operator to a distribution
 
-Let $R_N=D_N^\dagger D_N$ have finite positive trace. With effects $\Pi_a\ge0$ summing to the identity,
+Let $R_N=D_N^\dagger D_N$ have finite positive trace at a [finite stage](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#015-finite-hilbert-stage-response-and-halt). With effects $\Pi_a\ge0$ summing to the identity,
 
 $$
 p_N(a)=\frac{\operatorname{Tr}(\Pi_a R_N)}{\operatorname{Tr}R_N}
 $$
 
-is nonnegative and sums to one. If the effects omit nondetections, include the residual effect or explicitly condition on detection. A zero trace supplies no distribution.
+is nonnegative since the numerator is $\operatorname{Tr}(D_N\Pi_a D_N^\dagger)\ge0$. Summing over $a$ gives one. If only detected outcomes are listed and $\sum_a\Pi_a\le I$, add the residual effect $I-\sum_a\Pi_a$ or condition on detection by dividing by its **positive** total probability. A zero trace of $R_N$ supplies no distribution.
 
 ## 08.6 Three different pressure quantities
 
-**A proposed coefficient.** Take $\varphi=(1+\sqrt5)/2$ and $\delta_0=(\sqrt5-2)/2=1/(2\varphi^3)$. For a projector $\Pi$,
+**A proposed coefficient.** Take $\varphi=(1+\sqrt5)/2$ and $\delta_0=(\sqrt5-2)/2=1/(2\varphi^3)$. For a [projector](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0714-cosmology-and-the-archive-pressure) $\Pi$ on the scene,
 
 $$
 \mathsf P_{\rm arch}=-\frac{\delta_0^8}{30}\Pi,\qquad
 \operatorname{Tr}\mathsf P_{\rm arch}=-\frac{\operatorname{rank}\Pi}{30}\delta_0^8 .
 $$
 
-The ordinary trace equals $-\delta_0^8$ on the rank-30 projector and $-\delta_0^8/10$ on the rank-three projector. A trace normalized by the ambient dimension divides these values again. The sign and power eight are choices in this proposal.
+The ordinary trace equals $-\delta_0^8$ on the rank-30 projector and $-\delta_0^8/10$ on the rank-three projector. A trace normalized by the ambient dimension divides these values by 33. The sign and power eight are choices in this proposal. Even an observed total $\rho+p$ would leave the ratio $w=p/\rho$ undetermined. The [positive splits](../03_FORMALIZATION/D0/Integration/V15/Feshbach.lean#L157-L167) $(3,1)$ and $(1,3)$ both give four but yield $1/3$ and $3$ respectively (`D0-P1-PHYSICAL-EOS`).
 
 ### 08.6.1 Relative and absolute changes
 
@@ -63,63 +65,71 @@ $$
 A_n=A_0\varphi^{-n},\quad B_n=A_0(1-\varphi^{-n}),\quad R_n=B_n/A_n=\varphi^n-1 .
 $$
 
-The forward increments of $B_n$ are positive and decrease, while $\Delta^2R_n=\varphi^n(\varphi-1)^2>0$. Thus a relative quantity can accelerate while the absolute amount saturates. With a fixed $c_R>0$, $\Delta(c_R\Delta R_n)>0$. This proves a sign for that assigned response.
+With $\Delta f_n=f_{n+1}-f_n$ the increments $\Delta B_n=A_0\varphi^{-n}(1-\varphi^{-1})$ are positive and decrease to zero. [The second difference](../03_FORMALIZATION/D0/Cosmology/ArchiveConvexity.lean#L22-L39) is $\Delta^2 R_n=\varphi^n(\varphi-1)^2>0$. A relative quantity can accelerate while the absolute amount saturates. [Multiplying by a fixed positive coefficient](../03_FORMALIZATION/D0/IM/ArchivePressureCoupling.lean#L26-L52) gives $\Delta(c_R\Delta R_n)>0$. [Changing the sign or adding an offset](../04_CERTIFICATES/vp_archive_pressure_coupling_from_relative_acceleration.py#L11-L28) tests which choices matter to that conclusion. The index $n$ still needs a physical clock.
 
-M1 requires the distinctions needed by the specified independent tests to remain readable. An implementation may discard redundant addresses. The increase of $B_n$ requires the chosen partition. Even given monotone archive size and monotone $\Lambda$, one obtains nonnegative **increments**. Replacing $\Lambda$ by $\Lambda-C$ preserves every increment and can make the mean negative.
+[M1](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#two-uses-of-m1) requires the distinctions needed by the specified independent tests to remain readable. An implementation may discard redundant addresses. The increase of $B_n$ requires the chosen partition. Even if $\Lambda$ is nondecreasing in a growing archive size, one obtains nonnegative **increments**. On any finite interval replacing $\Lambda$ by $\Lambda-C$ preserves every increment and can make the mean negative. See [the pressure ratio](#what-fixes-a-pressure-ratio) for the role of that offset.
 
 ### 08.6.2 Logarithmic derivative of a loop
 
-For $\kappa>0$, $V\ge0$, $0<z<1$ and multiplicity $d>0$, set $r=1-e^{-\kappa V}$, $h=1-zr$ and $L=-d\log h$. Then
+For $\kappa>0$, $V\ge0$, $0<z<1$ and multiplicity $d>0$, set $r=1-e^{-\kappa V}$, $h=1-zr$ and $L=-d\log h$. Here $z$ weights loops. It is separate from the observed redshift. Since $h=1-z+z e^{-\kappa V}>0$, differentiation at fixed $z$ gives
 
 $$
 L'=\frac{d z\kappa e^{-\kappa V}}{h}>0,\qquad
 L''=-\frac{d z(1-z)\kappa^2 e^{-\kappa V}}{h^2}<0 .
 $$
 
-The limit of $L$ is $-d\log(1-z)$ and $L'$ tends to zero. This calculation uses the stated scalar dependence of every mode on $V$. For a differentiable matrix family away from poles the loop derivative is $z\operatorname{Tr}[(I-zF)^{-1}F']$ on a regular log branch. Its sign depends on $F'$.
+The limit as $V\to\infty$ is $-d\log(1-z)$ and $L'$ tends to zero. The [symbolic check](../04_CERTIFICATES/vp_logdet_second_response_and_stability.py#L19-L56) differentiates and takes both limits. Lean checks [positivity and the zero-coupling control](../03_FORMALIZATION/D0/IM/StrongLogdetPressure.lean#L25-L56) and [both signs](../03_FORMALIZATION/D0/IM/LogdetSecondResponse.lean#L25-L57) for the stated expressions. The calculation uses the same scalar dependence of each mode on $V$. For a differentiable finite matrix family the derivative of $-\log\det(I-zF)$ is $z\operatorname{Tr}[(I-zF)^{-1}F']$ on a regular log branch, by Jacobi's determinant identity. Its sign depends on $F'$.
 
-For a fixed inverse temperature $\beta>0$, the partition convention here is
+At fixed inverse temperature $\beta>0$ and fixed $z$, let $\Delta(V)$ be self-adjoint on a nonempty finite space and take $\det(I-zF(V))>0$. Use the [partition convention](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#three-sums-that-must-be-distinguished)
 
 $$
 Z=\operatorname{Tr}(e^{-\beta\Delta(V)})\det(I-zF(V))^{-1},
 \qquad \mathsf P_{\rm fb}=\beta^{-1}\partial_V\log Z .
 $$
 
-It multiplies **both** the heat and loop terms by $\beta^{-1}$. In [Book 03 §03.25](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md) the loop term has its own coefficient. Comparing full variations needs the same units, operator family and coefficient. The positive scalar loop alone cannot fix the heat contribution, total price or physical stress tensor.
+For smooth variations the trace cyclically combines all insertions of $\Delta'$ in the exponential series. Thus
+
+$$
+\mathsf P_{\rm fb}= -\frac{\operatorname{Tr}(e^{-\beta\Delta}\Delta')}{\operatorname{Tr}(e^{-\beta\Delta})}+\frac z\beta\operatorname{Tr}[(I-zF)^{-1}F'].
+$$
+
+Here $\beta^{-1}$ multiplies **both** logarithms. In [Book 03 §03.25](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0325-cvft-master-bootstrap-action) the loop logarithm has coefficient one. For a single mode take $\Delta=3V/8$, $F=1-e^{-V}$, $z=1/2$, $\beta=2$. At $V=0$ the right derivative in this section is $-3/8+1/4=-1/8$. The other convention gives $-3/8+1/2=1/8$. Matching a physical stress therefore requires the operator family, units and coefficient as well as the loop sign.
 
 ## 08.7 Counting visible modes
 
-The three zone indicators span the range of $A$. Vectors summing to zero in each zone span its kernel. Thus the ratio of dimensions is $30/3=10$ and the equally weighted shares are $1/11$ and $10/11$ (`D0-DARK-RATIO-TRANSFER-OWNER-001`).
+For a profile $v$, let $s_i$ sum the entries in zone $i$. Each output of $Av$ in that zone equals $y_i=\sum_{j\ne i}s_j$. Conversely $s_i=(\sum_j y_j)/2-y_i$. Hence the three zone indicators span the range of $A$, and its kernel consists exactly of profiles summing to zero in each zone. The [dimension ratio](../03_FORMALIZATION/D0/Cosmology/DarkArchiveTransfer.lean#L20-L37) is $30/3=10$ and the equally weighted shares are $1/11$ and $10/11$ (`D0-DARK-RATIO-TRANSFER-OWNER-001`).
 
 ### 08.7.0 What weighting changes
 
-With positive weights $a$ per active mode and $b$ per archive mode the active share is $3a/(3a+30b)$. Cross multiplication shows it is at most $1/11$ exactly when $a\le b$, with equality only at equal weights. Doubling one weight gives $1/6$ or $1/21$. Spectral heat weights need not be uniform.
+With positive weights $a$ per active mode and $b$ per archive mode the active share is $3a/(3a+30b)$. Cross multiplication shows it is at most $1/11$ exactly when $a\le b$, with equality only at equal weights. Starting with equal weights, [doubling $a$ or doubling $b$](../04_CERTIFICATES/vp_dark_archive_transfer_owner.py#L11-L23) gives $1/6$ or $1/21$, respectively. [Heat weights](#the-full-heat-average) vary with the eigenvalue. The dimensions alone give no cosmic mass fractions.
 
 ### 08.7.1 A conditional attenuation kernel
 
-Set $A(c)=1/(1+\delta_0/c)$ for $c>0$. With input $\lambda_{B,\rm act}=0.012763468417239953$, the product $\lambda_{B,\rm act}A(13)=0.012648624753253252$. For $\chi_B=-\log A(\varphi)$ the proposed $K_B(W)=\exp(-\chi_B W)$ decreases from 1 to $A(\varphi)=0.9320107332894405$ over $0\le W\le1$. The [check](../04_CERTIFICATES/vp_boundary_dark_survey_driver_kernel.py) takes the input scale as given. A survey must still supply $W$, the source distribution and the detector response.
+Write the scalar attenuation as $A(c)=1/(1+\delta_0/c)$ for $c>0$, distinct from the adjacency matrix. With the supplied $\lambda_{B,\rm act}=0.012763468417239953$ the [calculation](../04_CERTIFICATES/vp_boundary_dark_survey_driver_kernel.py#L6-L28) reports $\lambda_{B,\rm act}A(13)\simeq0.01264862475325325$ (`D0-COSMO-003`). For $\chi_B=-\log A(\varphi)>0$ the proposed $K_B(W)=\exp(-\chi_B W)$ decreases from 1 to $A(\varphi)\simeq0.9320107332894405$ over $0\le W\le1$. At $W=1/2$ its square equals $A(\varphi)$. The test uses these three points. A survey must still supply $W$, the source distribution and the detector response.
 
 ### 08.7a Local archive strain
 
-Let $L=D-A$ and $E(v)=v^\top L v$. For $Av=0$ the energy is $\sum_i d_i v_i^2$, positive unless $v=0$. Take $v=e_i-e_j$ at distinct sites in the same zone. Every zone-constant probe reads zero and a probe at $i$ reads one. The energy is 48, 44 or 40 according to the zone. These graph measurements leave the electromagnetic and metric couplings open (`D0-ARCHIVE-PHASON-METRIC-TRANSFER-OWNER-001`).
+Let $D=\operatorname{diag}(d_i)$ be the degree matrix, $L=D-A$ and $E(v)=v^\top L v$. For $Av=0$ the energy is $\sum_i d_i v_i^2$, positive unless $v=0$. Take $v=e_i-e_j$ at distinct sites in the same zone. [Every zone-constant probe](../03_FORMALIZATION/D0/Cosmology/DarkArchiveTransfer.lean#L90-L107) reads zero by dot product and a probe at $i$ reads one. The energy equals twice the zone degree, hence 48, 44 or 40 in the zones of size 9, 11 or 13. These graph measurements leave electromagnetic and metric couplings open (`D0-ARCHIVE-PHASON-METRIC-TRANSFER-OWNER-001`).
 
 ### 08.7b What must survive the first observation?
 
-Zero and $v$ above give identical $Av$ and different energies. No later processing of $Av$ can recover $E$ on all profiles. Adding linear readings $Bv$ works exactly when $\ker A\cap\ker B=\{0\}$. Necessity follows from positivity on the kernel. For sufficiency recover $v$ from the joint observation. This takes at least 30 extra rational coordinates. The [finite check](../04_CERTIFICATES/vp_dark_archive_transfer_owner.py) reads all sites except one per zone and attains the bound. [Lean](../03_FORMALIZATION/D0/Cosmology/DarkArchiveTransfer.lean) allows any decoder (`D0-COSMOLOGY-INTERNAL-TRANSFER-COMPOSITION-001`). A nonlinear instrument that measures $E$ directly falls outside this bound. Reheating, pressure, branch choice, redshift and the CMB still need compatible physical maps.
+Zero and the same-zone difference above give identical $Av$ and different energies. [No subsequent processing of $Av$](../03_FORMALIZATION/D0/Cosmology/DarkArchiveTransfer.lean#L109-L120) can recover $E$ on all profiles. Adding **linear** readings $Bv$ over $\mathbb Q$ works exactly when $\ker A\cap\ker B=\{0\}$. A nonzero joint null vector has positive energy, whereas injectivity permits recovery of $v$ itself. Thus $B$ must be injective on a 30-dimensional space. [Lean](../03_FORMALIZATION/D0/Cosmology/DarkArchiveTransfer.lean#L122-L142) allows any decoder (`D0-COSMOLOGY-INTERNAL-TRANSFER-COMPOSITION-001`).
+
+The [finite check](../04_CERTIFICATES/vp_dark_archive_transfer_owner.py#L24-L44) reads all sites except the first in each zone. Recover the omitted entry by subtracting the other entries from $s_i$. These 30 additional coordinates suffice. Omit one more and a difference of two unread sites in that zone disappears. A nonlinear instrument that measures $E$ directly falls outside this bound. Reheating, pressure, branch choice, redshift and the cosmic microwave background (CMB) still need compatible physical maps.
 
 ## 08.8 Calibration
 
-The chosen section gives $\Lambda_{\rm act}=38m_ec^2$ and $\ell_0=h/(38m_ec)$. Book 07 §07.7 follows the proposed depth to a length and a value of $G$. A cosmological fit cannot repair a discrepancy in that calibration. State the background $H(z)$, sound horizon $r_d$ and matter density used in each external test.
+The [electron calibration](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units) gives $\Lambda_{\rm act}=38m_ec^2$ and $\ell_0=h/(38m_ec)\simeq6.38503\cdot10^{-14}$ m. Here $h$ is Planck's constant and $\ell_0$ a length. The local gravity fields of [§07.0](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#070-from-verification-to-the-field-equations) use the same symbols for the mesh and a variable scale. [Book 07 §07.7](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#077-a-depth-proposal-and-its-newton-comparison) follows the proposed depth to a length and a value of $G$. A cosmological fit cannot repair a discrepancy in that calibration. State the background expansion rate $H(z)$, sound horizon $r_d$ and matter density used in each external test.
 
 ## 08.9 A proposed scalar amplitude
 
-With $\Delta\lambda=\sqrt{10}/20$ and $I_B=(\Delta\lambda)^2\delta_0^3/24$, the numerator $(1+\delta_0/4)I_B$ is about $1.76352\times10^{-6}$. The proposed normalization gives
+With the [gap](#08122-the-two-roots) $\Delta\lambda=\sqrt{10}/20$, the proposed seed is $I_B=(\Delta\lambda)^2\delta_0^3/24=\delta_0^3/960$. The numerator $(1+\delta_0/4)I_B$ is about $1.76352\times10^{-6}$. The proposed normalization gives
 
 $$
 A_s=\frac{(1+\delta_0/4)I_B}{2\cdot33\cdot13}\simeq2.05538\times10^{-9}.
 $$
 
-The [numerical check](../04_CERTIFICATES/vp_final_survey_likelihood_and_baryon_form_factor_closure_20260522.py) uses 858 as the denominator and checks the order of six supplied form-factor values. It does not derive a survey measure. Its $n_s=29/30$, $w_0=-1$ and $w_a=-\delta_0^8$ are assigned values.
+The [numerical check](../04_CERTIFICATES/vp_final_survey_likelihood_and_baryon_form_factor_closure_20260522.py#L9-L37) takes $2\cdot33\cdot13=858$ from twice the number of vertices times the size of the largest zone (`D0-COSMO-002`). It checks a range for the amplitude and positivity and nonincrease of six supplied form-factor values. It evaluates no survey likelihood. The exponent $n_s=29/30$ and the equation-of-state parameters $w_0=-1$, $w_a=-\delta_0^8$ are assigned values. The [spectral test](#why-the-mode-list-leaves-the-tilt-open) explains why the tilt needs its own argument.
 
 ## 08.10 Coefficients and observables
 
@@ -127,9 +137,19 @@ A static coefficient is a function of a finite set of inputs. A dynamic predicti
 
 ## 08.11 The window and the derivative
 
-A differentiable quantity $D(u)$ gives $S_{DE}(u)=uD'(u)$ for positive $u$. This is a logarithmic-scale derivative. The particular $D$, its normalization and its relation to the pressure in §08.6 are additional inputs.
+For a differentiable function $D(u)$ of $u>0$, define $S_{DE}(u)=dD/d\log u=uD'(u)$. The particular $D$, its normalization and its relation to [the pressure](#086-three-different-pressure-quantities) are additional inputs. This definition alone gives no map from $u$ to observed redshift.
 
-The proposed correction $F^{(2)}_N+\eta_N\partial_V F_N$ uses $\eta_N=\partial_V\operatorname{Tr}(F_N^2)/\partial_V\operatorname{Tr}F_N$. For $F_N=\operatorname{diag}(1/4,3/4)$ the diagonal tangents $(1,0)$ and $(0,1)$ give $1/2$ and $3/2$. The tangent $(1,-1)$ makes the denominator zero while the numerator is nonzero. All three curves stay within the positive contractions near the evaluation point. [The derivative test](../04_CERTIFICATES/vp_sde_feedback_reduction.py) shows why the static data cannot select a correction.
+The [earlier proposal](https://github.com/gvakhrushev/d0_15/blob/5992a8cb3a75ca1789feede4f0875129675cc0a4/01_BOOKS/BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#L1246-L1254) uses $F_N=P_N U_N^\dagger Q_N U_N P_N$ with $Q_N=I-P_N$ and an expression $F^{(2)}_N+\eta_N\partial_V F_N$. An application has to supply the first term on the same space and specify the deformation and units of $V$. The superscript $(2)$ in that proposal does not define an operator here. For a smooth deformation at fixed dimension, cyclicity gives
+
+$$
+\eta_N=\frac{\partial_V\operatorname{Tr}(F_N^2)}{\partial_V\operatorname{Tr} F_N}=\frac{2\operatorname{Tr}(F_N\,\partial_V F_N)}{\operatorname{Tr}(\partial_V F_N)},\qquad \operatorname{Tr}(\partial_V F_N)\ne0 .
+$$
+
+For a finite change $H$ of $F_N$ the numerator of the difference ratio contains the additional term $\operatorname{Tr}(H^2)$. Fix the step before comparison.
+
+At $F_N=\operatorname{diag}(1/4,3/4)$ the diagonal tangents $(1,0)$ and $(0,1)$ give $1/2$ and $3/2$. The tangent $(1,-1)$ makes the denominator zero with numerator $-1$. All three straight deformations stay within the positive contractions for step magnitude below $1/4$. Rescaling $V$ changes the correction through $\partial_V F_N$ even when $\eta_N$ stays fixed. [The derivative test](../04_CERTIFICATES/vp_sde_feedback_reduction.py#L10-L30) therefore needs more than the static spectrum.
+
+The [Lean diagnosis](../03_FORMALIZATION/D0/Cosmology/SDEFeedbackReduction.lean#L19-L73) assumes seven flags, including failure of both proposed survey tests, a nonzero trace derivative and rejection of an arbitrary kernel (`D0-CVFT-NOGO-001`). It then follows the stipulated decision rule. A failed comparison alone cannot select this correction. See [the galaxy data](#0847-sparc-rotation-curves) and [the distance data](#0848-desi-baryon-acoustic-oscillations) for the different models actually tested.
 
 ## 08.12 From two eigenvalues to a BAO hypothesis
 
