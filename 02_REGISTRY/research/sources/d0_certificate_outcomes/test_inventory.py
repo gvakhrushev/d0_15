@@ -70,7 +70,9 @@ class InventoryTests(unittest.TestCase):
     def test_new_missing_and_reclassified(self):
         self.rows.append(dict(self.row, claim_id="EXTRA"))
         report = registry(self.rows)
-        self.assertEqual(self.failures(report), [])
+        failure, = self.failures(report)
+        self.assertEqual(failure["cert"], PROGRAM)
+        self.assertIn("EXTRA", failure["runner_owners"])
         self.assertIn("EXTRA", str(report["issues"]))
         self.rows.pop()
         self.row["lean_status"] = "LEAN_PROVED"
@@ -79,6 +81,20 @@ class InventoryTests(unittest.TestCase):
         self.rows.remove(self.row)
         failure, = self.failures(registry(self.rows))
         self.assertIn("missing registry row", str(failure["issues"]))
+
+    def test_runner_owner_outside_review(self):
+        row = next(r for r in self.rows if r["claim_id"] == "D0-CKM-K0-001")
+        self.assertEqual(row["lean_status"], "OPEN")
+        old = row["python_cert"]
+        row["python_cert"] = PROGRAM
+        failed = self.failures(registry(self.rows))
+        self.assertEqual({f["cert"] for f in failed}, {PROGRAM, old})
+        self.assertTrue(all("runner owners" in str(f["issues"]) for f in failed))
+        row["python_cert"] = old
+        row["release_status"] = "CERT-CLOSED"
+        failure, = self.failures(registry(self.rows))
+        self.assertEqual(failure["cert"], old)
+        self.assertIn("release status", str(failure["issues"]))
 
     def test_shared_file_bytes(self):
         name = "vp_noncommutative_solenoid_gravity.py"

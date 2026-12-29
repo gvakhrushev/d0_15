@@ -1,19 +1,22 @@
 """Reconcile the pinned experimental references, without inferring scientific status.
 
-current_* looks up the original reference on this checkout. A changed source
-requires review even if the old target still exists. This is not a discovery
-scan for new metadata or a search of historical trees for recovery copies.
+current_* looks up the original reference on this checkout. retained tells
+whether the present document still makes the reference. Only explicitly
+pinned changes enter revised_documents, separately from the archived rows.
 """
 import csv
 import hashlib
 import io
+import json
+import re
 from collections import defaultdict
 from pathlib import Path
 
 if __package__:
-    from . import inventory as inv
+    from . import inventory as inv, updates
 else:
     import inventory as inv
+    import updates
 
 ROOT = inv.ROOT
 POINTER_PIN = "f39d63cdbd0ffe84b3d66da9bfa1ea8ba39c54248cb78ed41c8e2f330f6c0a5b"
@@ -49,6 +52,21 @@ def _local(root, relative):
             raise OSError(f"not a regular file {path}")
         raise FileNotFoundError(relative)
     return path
+
+
+ID = re.compile(r"(?<![A-Z0-9_-])D0-[A-Z0-9-]+-[0-9]{3}(?![A-Z0-9_-])")
+
+
+def _retained(row, raw):
+    if raw is None:
+        return None
+    text = raw.decode("utf-8-sig")
+    if row["kind"] == "id":
+        return row["ref"] in ID.findall(text)
+    doc = json.loads(text)
+    if row["kind"] == "module":
+        return row["ref"] in doc.get("lean_owners", [])
+    return row["ref"] == doc.get(row["note"])
 
 
 def audit(bindings, root=ROOT):
@@ -94,12 +112,15 @@ def audit(bindings, root=ROOT):
     claims = registry("claims.csv", "claim_id", {"python_cert", "lean_module"})
     aliases = registry("aliases.csv", "legacy_id", {"kind", "canonical_claim_id"})
     current = _owners(claims or {}, "python_cert")
-    hashes = {}
+    hashes, sources = {}, {}
 
     def digest(relative):
         if relative not in hashes:
             try:
-                hashes[relative] = hashlib.sha256(_local(root, relative).read_bytes()).hexdigest()
+                raw_bytes = _local(root, relative).read_bytes()
+                hashes[relative] = hashlib.sha256(raw_bytes).hexdigest()
+                if relative.endswith(".json"):
+                    sources[relative] = raw_bytes
             except FileNotFoundError:
                 hashes[relative] = None
             except OSError as error:
@@ -107,16 +128,42 @@ def audit(bindings, root=ROOT):
                 hashes[relative] = None
         return hashes[relative]
 
+    changes = updates.compare(registered, source_pins, digest)
+    issues.update(changes["issues"])
+    revised = []
+    for file, item in changes["files"].items():
+        version = item["revision"]
+        if file not in source_pins or version in {None, "snapshot"}:
+            continue
+        doc = json.loads(sources[file])
+        direct = doc.get("claim_id")
+        related = doc.get("related_claim_ids", [])
+        cert = doc.get("cert", doc.get("cert_script"))
+        for cid in ([direct] if direct else []) + related:
+            if cid not in original or cid not in (claims or {}) or cid in (aliases or {}):
+                issues.add(f"{file}: unknown or ambiguous revised claim {cid}")
+        if cert:
+            sha = registered[cert.removeprefix("04_CERTIFICATES/")]["sha256"]
+            if updates.revision(cert, sha, digest(cert)) is None:
+                issues.add(f"{file}: unrecognized certificate bytes {cert}")
+            owners = current["certificate", cert]
+            if direct not in owners or owners != old["certificate", cert]:
+                issues.add(f"{file}: revised certificate and registry owners disagree")
+        revised.append(dict(file=file, revision=version, claim_id=direct,
+                            related_claim_ids=related, certificate=cert))
+
     rows = []
     for row in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True):
         file, kind, ref = row["file"], row["kind"], row["ref"]
-        source_match = digest(file) == source_pins[file]["sha256"]
-        if not source_match:
+        source_version = updates.revision(file, source_pins[file]["sha256"], digest(file))
+        source_match = source_version is not None
+        if not source_match and file not in changes["files"]:
             issues.add(f"{file}: missing or changed source SHA-256")
+        retained = _retained(row, sources.get(file) if source_match else None)
         owners = current[kind, ref]
         if claims is not None and owners != old[kind, ref]:
             issues.add(f"{ref}: registry owners {old[kind, ref]} -> {owners}")
-        target, path, target_match = "", "", None
+        target, path, target_match, target_version = "", "", None, None
         if kind == "id":
             alias = (aliases or {}).get(ref)
             if claims is None or aliases is None:
@@ -140,7 +187,8 @@ def audit(bindings, root=ROOT):
             if row["status"] == "OK":
                 pin = (MODULE_PIN if kind == "module"
                        else registered[ref.removeprefix("04_CERTIFICATES/")]["sha256"])
-                target_match = actual == pin
+                target_version = updates.revision(row["path"], pin, actual)
+                target_match = target_version is not None
                 if not target_match:
                     issues.add(f"{ref}: missing or changed target SHA-256")
         if status != row["status"]:
@@ -150,7 +198,9 @@ def audit(bindings, root=ROOT):
             if not supplied[cid, ref.removeprefix("04_CERTIFICATES/")]:
                 issues.add(f"{ref}: inventory mismatch for {cid}")
         rows.append(dict(row, source_match=source_match, target_match=target_match,
-                         current_status=status, current_path=path, alias_target=target,
+                         source_revision=source_version, target_revision=target_version,
+                         retained=retained, current_status=status, current_path=path,
+                         alias_target=target,
                          archived_claim_ids=old[kind, ref], current_claim_ids=owners,
                          binding_claim_ids=ids))
 
@@ -170,4 +220,7 @@ def audit(bindings, root=ROOT):
         python_bindings=sum(len(r["binding_claim_ids"]) for r in certs),
         python_claims=len({cid for r in certs for cid in r["binding_claim_ids"]}),
     )
-    return dict(rows=rows, summary=summary, issues=sorted(issues))
+    return dict(rows=rows, summary=summary, issues=sorted(issues), revisions=changes,
+                revised_documents=revised, retained=sum(r["retained"] is True for r in rows),
+                retained_missing_paths=sum(r["retained"] is True and r["current_status"] == "NO_FILE"
+                                           for r in rows))

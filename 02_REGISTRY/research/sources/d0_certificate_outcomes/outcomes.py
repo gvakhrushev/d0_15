@@ -4,6 +4,7 @@ The runner saves at most 4000 characters from stdout + newline + stderr.
 No inference from individual tokens, exit codes, or separate executions.
 """
 import csv
+from hashlib import sha256
 import re
 from typing import NamedTuple
 
@@ -15,6 +16,9 @@ SDSS = "vp_phi_qso_redshift_levels_sdss_dr16q.py"
 DESI = "vp_phi_qso_redshift_levels_desi_dr1.py"
 DSS = "vp_critical_collapse_dss_echo_lattice.py"
 MINCUT = "vp_finite_mincut_holographic_entropy.py"
+# Native SKIP, rc=0, single original owner. The report does not prove which
+# executable was used. This digest identifies only the observed message.
+DSS_FIELDS_LOG = "d7b22714646e6b8a2aab02171455b6d08dbf8b7d2dad3acbabb0f2eb4c17c81e"
 
 
 class Reading(NamedTuple):
@@ -34,18 +38,20 @@ READINGS = {
     SDSS: Reading("raw_cache_missing", "skipped", "Для SDSS DR16Q нет исходного кэша."),
     DESI: Reading("raw_cache_missing", "skipped", "Для DESI DR1 нет исходного кэша."),
     DSS: Reading("manifest_only", "partial",
-                 "Проверена ссылка в локальном манифесте. Воспроизведение блокнота "
+                 "Исходная проверка ищет номер статьи в тексте манифеста. Вычисление в блокноте "
                  "пропущено. Наличие Wolfram по этому сообщению установить нельзя."),
     MINCUT: Reading("finite_example", "finite_check",
                     "Для 0→3 поток и минимальный разрез равны 0. У заданного разреза "
                     "ёмкость 4, после деления на 4 получается 1 по определению."),
     "vp_d0_redshift_drift_direct.py": Reading(
         "hashes_checked", "mixed",
-        "Отвергнут обязательный ненулевой скачок на каждой базе. Положительный "
+        "При повторном отождествлении линии отвергнут обязательный ненулевой скачок "
+        "на каждой базе. Положительный "
         "дрейф не обнаружен. При α = 0,001 непрерывная неотрицательная скорость остаётся."),
     "vp_redshift_drift_expansion_coupled.py": Reading(
         "hashes_checked", "rejected",
-        "Отвергнуты D_H/r_d = C/(1+z) и отождествление тактов. "
+        "На шести точках отвергнута модель D_H/r_d = C/(1+z). "
+        "Электронный такт несовместим с космологическим при указанном отождествлении. "
         "Тёмный отклик не проверялся. Повторно используются измерения DESI DR2."),
     "vp_core13_shell_geometry_passport.py": Reading(
         "hashes_checked", "diagnostic",
@@ -84,6 +90,7 @@ HEADER = "=== D0-GRAV-QNM-001  QNM delta0 overtone-ladder passport gate (NO-GO p
 TOKEN = "NO_GO_QNM_DELTA0_OVERTONE_LADDER"
 MODEL = "reason: missing preregistered D0 finite-depth ladder model"
 MODES = "reason: missing extracted QNM mode table"
+EMPTY = "reason: extracted QNM mode table contains no data rows"
 UNWIRED = ("reason: preregistered inputs present and schema-valid, but the production delta0 "
            "overtone-ladder comparison + negative controls (perturbed delta0, random ladder, "
            "fitted ladder, Kerr-only baseline) are not implemented in this gate")
@@ -96,15 +103,19 @@ def qnm(tail):
         return None
     reasons = tail[len(prefix):-2]
     for expected, data in ((MODEL + "\n" + MODES, "model_and_table_missing"),
-                           (MODEL, "model_missing"), (MODES, "table_missing")):
+                           (MODEL, "model_missing"), (MODES, "table_missing"),
+                           (MODEL + "\n" + EMPTY, "model_missing_and_empty_table"),
+                           (EMPTY, "empty_table")):
         if reasons == expected:
             return Reading(data, "blocked", "Нет обязательных входов для сравнения частот. "
                            "Проверка формы завершилась до сравнения с наблюдениями.")
     if reasons == UNWIRED:
         return Reading("schema_only", "not_implemented",
-                       "Код пропустил схему, но сравнение не реализовано. "
-                       "Даже пустая таблица может пройти проверку схемы.")
-    if re.fullmatch(r"reason: failed to parse (model JSON|modes CSV): [^\r\n]+", reasons):
+                       "Программа сообщила о приёме входов. Сравнения нет. "
+                       "В исходной версии тот же текст давала и пустая таблица.")
+    error = re.fullmatch(r"reason: failed to parse (?:model JSON|modes CSV): (.+)", reasons)
+    if (error and error[1].strip() and reasons.splitlines() == [reasons] and "\0" not in reasons
+            and not re.search(r"(?:^|\s)(?:PASS|SKIP|FAIL|NO_GO)(?:_|\s|:|$)", error[1])):
         return Reading("unreadable", "blocked", "Ошибка чтения входа. Сравнение не состоялось.")
     return None
 
@@ -130,13 +141,16 @@ def _parse_results(path):
             name = row["cert"]
             if not re.fullmatch(r"[A-Za-z0-9_.-]+\.py", name) or name in rows:
                 raise ValueError(f"{path}:{reader.line_num}: unknown or duplicate name {name!r}")
+            claims = row["claims"].split(";")
+            if (claims != sorted(set(claims))
+                    or any(not re.fullmatch(r"[A-Za-z0-9_.-]+", cid) for cid in claims)):
+                raise ValueError(f"{path}:{reader.line_num}: malformed runner owners")
             if not re.fullmatch(r"0|-?[1-9][0-9]{0,9}", row["returncode"]):
                 raise ValueError(f"{path}:{reader.line_num}: invalid returncode")
             rows[name] = row
     if not rows:
         raise ValueError(f"{path}: empty result set")
     return rows
-
 
 
 def interpret(reference, row):
@@ -183,6 +197,10 @@ def interpret(reference, row):
             issues.append("unknown or contradictory QNM record")
         else:
             result = parsed
+    elif name == DSS and sha256(tail.encode("utf-8")).hexdigest() == DSS_FIELDS_LOG:
+        result = Reading("citation_fields", "partial",
+                         "Отчёт сообщает о проверке полей ссылки. "
+                         "Внешний блокнот не запускался. Версия программы из CSV неизвестна.")
     elif exact:
         result = READINGS.get(name, Reading(
             "unclassified", "review_only", "См. разбор исходной строки реестра. "

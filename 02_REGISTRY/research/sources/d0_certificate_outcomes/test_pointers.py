@@ -56,8 +56,14 @@ class PointerTests(unittest.TestCase):
             self.assertTrue(r["target_match"])
         self.assertEqual(row(self.baseline, "D0-GRAV-DSS-001")["alias_target"], "")
         self.assertFalse(row(self.baseline, "D0-GRAV-FINITE-MINCUT-001")["current_claim_ids"])
-        for ref in (EH, "D0.Gravity.EchoCapacityHorizon"):
-            r = row(self.baseline, ref)
+        with (ARCHIVE / "experiment-pointers.csv").open(encoding="utf-8-sig", newline="") as f:
+            missing = [record for record in csv.DictReader(f) if record["status"] == "NO_FILE"]
+        self.assertEqual(sorted(x["kind"] for x in missing), ["certificate", "module"])
+        self.assertIn(EH, {x["ref"] for x in missing})
+        for expected in missing:
+            r = row(self.baseline, expected["ref"])
+            self.assertEqual(r["path"], expected["path"])
+            self.assertEqual(r["retained"], r["source_revision"] == "snapshot")
             self.assertEqual((r["status"], r["current_status"]), ("NO_FILE", "NO_FILE"))
             self.assertFalse(r["current_path"] or r["binding_claim_ids"] or r["current_claim_ids"])
 

@@ -29,6 +29,9 @@ class Cases(unittest.TestCase):
         ref = self.refs[name]
         return o.interpret(ref, dict(ref, **kwargs))
 
+    def current(self, name):
+        return next(b for b in self.audit["bindings"] if b["cert"] == name)
+
     def test_population_and_scopes(self):
         data = check.report()
         self.assertFalse(data["issues"])
@@ -97,6 +100,17 @@ class Cases(unittest.TestCase):
                     o.HEADER+"\n"+o.TOKEN+"\n"+o.MODEL+"\n"+o.UNWIRED+"\n\n"]:
             self.assertIsNone(o.qnm(log))
 
+    def test_qnm_reasons(self):
+        prefix = o.HEADER + "\n" + o.TOKEN + "\n"
+        for text in ["  ", "bad\u2028PASS", "bad\x85FAIL", "x\0y", "bad\nSKIP", "bad PASS_X"]:
+            log = prefix + "reason: failed to parse model JSON: " + text + "\n\n"
+            self.assertTrue(self.evaluate(o.QNM, tail=log)["issues"])
+        for text, label in [(o.EMPTY, "empty_table"),
+                            (o.MODEL + "\n" + o.EMPTY, "model_missing_and_empty_table")]:
+            record = self.evaluate(o.QNM, tail=prefix + text + "\n\n")
+            self.assertEqual((record["data"], record["verdict"]), (label, "blocked"))
+            self.assertFalse(record["issues"])
+
     def test_scope_selection(self):
         with self.assertRaises(ValueError):
             check.report(claim="D0-TRACEABILITY-STATUS-TAXONOMY-001")
@@ -113,7 +127,6 @@ class Cases(unittest.TestCase):
         both = check.report(cert="vp_carrier_not_icosahedral.py")
         self.assertEqual(both["summary"]["claims"], 1)
         self.assertEqual(len(next(iter(both["programs"].values()))["evidence"]["claims"].split(";")), 2)
-
 
     def test_native_csv(self):
         with TemporaryDirectory() as tmp:
@@ -138,6 +151,11 @@ class Cases(unittest.TestCase):
             write(row, row)
             with self.assertRaisesRegex(ValueError, "duplicate"):
                 o.load_results(path)
+            for claims in ["", " " + row["claims"], row["claims"] + " ", row["claims"] + ";",
+                           "Z;A", "A;A", "A|B", "A,B", "A; B", "foo\nbar", "A\u2028B"]:
+                write(row, dict(row, cert="other.py", claims=claims))
+                with self.subTest(claims=claims), self.assertRaises(ValueError):
+                    o.load_results(path)
             for mutation in [dict(cert="../filename.py"), dict(claims="\0"), dict(returncode=""),
                              dict(returncode=" 0"), dict(returncode="00"), dict(returncode="True")]:
                 write(dict(row, **mutation))
@@ -151,7 +169,7 @@ class Cases(unittest.TestCase):
     def test_cli(self):
         for args, code in [
             (["--cert", o.E8, "--expect", "identity"], 0),
-            (["--cert", o.QNM, "--expect", "blocked"], 0),
+            (["--cert", o.QNM, "--expect", "blocked"], int(not self.current(o.QNM)["snapshot_match"])),
             (["--cert", o.STEP, "--expect", "rejected"], 0),
             (["--cert", o.STEP, "--expect", "identity"], 1),
             (["--cert", o.DSS, "--expect", "identity"], 1),
@@ -172,7 +190,10 @@ class Cases(unittest.TestCase):
             inputs = scripts / "data"
             inputs.mkdir(parents=True)
             ref = self.refs[o.QNM]
-            for name, pin in [(o.QNM, ref["sha256"]),
+            binding = self.current(o.QNM)
+            self.assertTrue(binding["match"])
+            original = binding["snapshot_match"]
+            for name, pin in [(o.QNM, binding["current_sha256"]),
                               ("cert_runtime.py", check.dependencies.BASE["cert_runtime.py"][0])]:
                 raw = (inventory.ROOT / "04_CERTIFICATES" / name).read_bytes()
                 self.assertEqual(sha256(raw).hexdigest(), pin)
@@ -194,13 +215,21 @@ class Cases(unittest.TestCase):
                 return log
 
             self.assertEqual(run("model_and_table_missing"), ref["tail"])
-            table.write_text("", encoding="utf8")
-            run("model_missing")
+            header = ("event_id,mode_label,omega_real,omega_imag,sigma_real,sigma_imag,"
+                      "source,extraction_method\n")
+            table.write_text(header, encoding="utf8")
+            run("model_missing" if original else "model_missing_and_empty_table")
             table.unlink()
             model.write_text("bad json", encoding="utf8")
-            run("table_missing")
-            table.write_text("", encoding="utf8")
-            run("unreadable")
+            if original:
+                run("table_missing")
+            else:
+                run("unknown", 1)
+            table.write_text(header, encoding="utf8")
+            if original:
+                run("unreadable")
+            else:
+                run("unknown", 1)
             model.write_text("{}", encoding="utf8")
             bad = run("unknown", 1)
             self.assertIn("violate the frozen schema", bad)
@@ -212,10 +241,16 @@ class Cases(unittest.TestCase):
                 allowed_fit_parameters=["mass"],
                 forbidden_fit_parameters=["delta0", "generation_count", "ladder_spacing"],
             )), encoding="utf8")
-            empty = run("schema_only")
-            table.write_text("event_id,mode_label,omega_real,omega_imag,sigma_real,sigma_imag,"
-                             "source,extraction_method\nfixture,n,2,-1,1,1,test,test\n", encoding="utf8")
-            self.assertEqual(run("schema_only"), empty)
+            empty = run("schema_only" if original else "empty_table")
+            table.write_text(header + "fixture,n,2,-1,1,1,test,test\n", encoding="utf8")
+            present = run("schema_only")
+            self.assertEqual(present == empty, original)
+            for raw in ["", header + "fixture\n", header + "fixture,n,NaN,-1,0,0,test,test\n"]:
+                table.write_text(raw, encoding="utf8")
+                if original:
+                    self.assertEqual(run("schema_only"), present)
+                else:
+                    run("unknown", 1)
             table.write_text("event_id\nfixture\n", encoding="utf8")
             run("unknown", 1)
 

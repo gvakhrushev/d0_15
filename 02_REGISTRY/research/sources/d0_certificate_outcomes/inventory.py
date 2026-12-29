@@ -8,6 +8,11 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
+if __package__:
+    from . import updates
+else:
+    import updates
+
 ROOT = Path(__file__).resolve().parents[4]
 ARCHIVE = Path("02_REGISTRY/audit_2026_12_29/inputs")
 PINS = {
@@ -33,7 +38,7 @@ def _table(path, key="claim_id", pin=None):
             raise ValueError(f"{path}: invalid CSV header")
         rows = {}
         for fields in reader:
-            if len(fields) != len(header):
+            if len(fields) != len(header) or any("\0" in s for s in fields):
                 raise ValueError(f"{path}:{reader.line_num}: wrong column count")
             row = dict(zip(header, fields))
             name = row[key]
@@ -80,7 +85,7 @@ def _snapshot(root):
     encoded = json.dumps(expected, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     if hashlib.sha256(encoded.encode()).hexdigest() != ROW_PIN:
         raise ValueError("archive cannot reconstruct the original 130 registry rows")
-    return expected, list(reviews.values()), registered
+    return expected, list(reviews.values()), registered, claims
 
 
 def _paths(folder):
@@ -98,8 +103,9 @@ def _paths(folder):
 
 def _program(folder, paths, name, pin):
     issues = []
+    actual = version = None
     if not paths:
-        return [f"missing program {name}"]
+        return [f"missing program {name}"], actual, version
     if len(paths) > 1:
         locations = ", ".join(sorted(p.relative_to(folder).as_posix() for p in paths))
         issues.append(f"ambiguous program {name}: {locations}")
@@ -111,22 +117,27 @@ def _program(folder, paths, name, pin):
             if path.is_symlink() or not path.is_file():
                 issues.append(f"symlink or non-regular program {location}")
             elif pin:
-                actual = hashlib.sha256(path.read_bytes()).hexdigest()
-                if actual != pin:
+                observed = hashlib.sha256(path.read_bytes()).hexdigest()
+                if location != name:
+                    continue
+                actual = observed
+                version = updates.revision("04_CERTIFICATES/" + name, pin, actual)
+                if version is None:
                     issues.append(f"changed program {location}: SHA-256 {actual} expected {pin}")
         except OSError as error:
             issues.append(f"unreadable program {location}: {error}")
-    return issues
+    return issues, actual, version
 
 
 def inventory(root=ROOT):
     """Keep each historical pair and its expected SHA even when comparison fails.
 
-    match concerns one complete claim row and its named entry point only.
+    match concerns a complete row and an entry point at any named revision.
+    snapshot_match requires the original bytes. pointers checks whole groups.
     Dependencies, data, execution and scientific interpretation are outside it.
     """
     root = Path(root)
-    expected, reviews, registered = _snapshot(root)
+    expected, reviews, registered, all_original = _snapshot(root)
     folder = root / "04_CERTIFICATES"
     paths, common = _paths(folder)
     registry = root / "02_REGISTRY/claims.csv"
@@ -139,8 +150,14 @@ def inventory(root=ROOT):
         current = {}
     issues = list(common)
     row_issues = {}
-    program_issues = {}
+    program_issues, hashes, revisions = {}, {}, {}
     bindings = []
+    # The runner joins *all* registry owners, including those whose status
+    # falls outside this review. Both identity and release status enter classify.
+    full = defaultdict(dict)
+    for cid, row in current.items():
+        for token in TOKEN.findall(row.get("python_cert", "")):
+            full[Path(token).name][cid] = row.get("release_status")
     selected = {k for k, row in current.items() if row.get("lean_status") == STATUS}
     for ident in sorted(set(expected) | selected):
         old = expected.get(ident, {})
@@ -165,7 +182,13 @@ def inventory(root=ROOT):
                 diffs.append(f"binding {name} count {before[name]} -> {after[name]}")
             if name not in program_issues:
                 pin = registered.get(name, {}).get("sha256")
-                failures = _program(folder, paths[name], name, pin)
+                failures, hashes[name], revisions[name] = _program(folder, paths[name], name, pin)
+                if name in registered and registered[name]["direct"] == "yes":
+                    original = {cid: all_original[cid]["release_status"]
+                                for cid in registered[name]["claims"].split(";")}
+                    if original != full[name]:
+                        failures.append(f"{name}: runner owners or release status changed "
+                                        f"from {original} to {dict(sorted(full[name].items()))}")
                 program_issues[name] = failures
                 issues.extend(failures)
         row_issues[ident] = [f"{ident}: {reason}" for reason in diffs]
@@ -175,5 +198,8 @@ def inventory(root=ROOT):
         for name in old["python_cert"].split(";"):
             problems = common + row_issues[ident] + program_issues[name]
             bindings.append(dict(claim_id=ident, cert=name, sha256=registered[name]["sha256"],
-                                 match=not problems, issues=problems))
+                                 match=not problems, issues=problems,
+                                 current_sha256=hashes[name], revision=revisions[name],
+                                 runner_owners=dict(sorted(full[name].items())),
+                                 snapshot_match=not problems and revisions[name] == "snapshot"))
     return dict(bindings=bindings, issues=issues, reviews=reviews, registered=registered)

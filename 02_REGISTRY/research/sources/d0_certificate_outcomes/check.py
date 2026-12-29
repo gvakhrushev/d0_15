@@ -27,7 +27,8 @@ def report(*, results=None, claim=None, cert=None, root=inventory.ROOT):
     links = pointers.audit(pairs, root)
     issues = audit["issues"] + modules["issues"] + links["issues"]
     runner = Path(root) / "tools/run_registered_certs.py"
-    if not runner.is_file() or runner.is_symlink() or sha256(runner.read_bytes()).hexdigest() != RUNNER:
+    if (not runner.is_file() or runner.is_symlink() or runner.parent.is_symlink()
+            or sha256(runner.read_bytes()).hexdigest() != RUNNER):
         issues.append("runner changed, check classification and output format")
     owners = defaultdict(list)
     for item in pairs:
@@ -60,12 +61,17 @@ def report(*, results=None, claim=None, cert=None, root=inventory.ROOT):
         seen = outcomes.interpret(refs[name], row)
         issues.extend(f"{name}: {reason}" for reason in seen["issues"])
         drift = modules["affected"].get(name, [])
-        ok = all(p["match"] for p in pairs if p["cert"] == name)
+        per_entry = [p for p in pairs if p["cert"] == name]
+        ok = all(p["match"] for p in per_entry)
+        original = all(p["snapshot_match"] for p in per_entry)
         # The scope refers to the original version or what the file reports.
         # Never silently apply an archived interpretation to different code.
         programs[name] = dict(
             seen, owners=owners[name], expected_sha256=refs[name]["sha256"],
-            entry_and_rows_match=ok, changed_dependencies=drift,
+            runner_owners=per_entry[0]["runner_owners"],
+            entry_and_rows_match=ok, entry_and_rows_match_snapshot=original,
+            current_sha256=per_entry[0]["current_sha256"], revision=per_entry[0]["revision"],
+            changed_dependencies=drift,
             source="reported_no_execution_hash" if saved else "archive",
             evidence=({k: row[k] for k in outcomes.COLUMNS} if row else None),
         )
@@ -90,6 +96,7 @@ def report(*, results=None, claim=None, cert=None, root=inventory.ROOT):
     return dict(snapshot=SNAPSHOT, results=str(results) if saved else None,
                 population=dict(claims=len(reviews), bindings=len(pairs), programs=len(owners),
                                 matched_bindings=sum(p["match"] for p in pairs)),
+                snapshot_bindings=sum(p["snapshot_match"] for p in pairs),
                 summary=summary, programs=programs, bindings=relevant, archival_reviews=chosen_reviews,
                 dependencies=modules, experiment_pointers=links, issues=issues, auto_promote=False)
 
@@ -100,18 +107,29 @@ def render(data, show_all):
               f"Архив {data['snapshot']}")
     print(source)
     print(f"Строк {pop['claims']}, привязок {pop['bindings']}, программ {pop['programs']}. "
-          f"Совпало привязок по реестру и файлам {pop['matched_bindings']}.")
+          f"Известных привязок по реестру и файлам {pop['matched_bindings']}, "
+          f"из них исходных {data['snapshot_bindings']}.")
     print(f"Выбрано {summary['claims']} / {summary['bindings']} / {summary['programs']}. "
           f"Вне области в CSV {summary['other_csv_programs']}.")
     print("Процессы", summary["process"], "Метки запуска", summary["runner"])
     print("Разбор", summary["verdict"])
     print("Изменения импортов", data["dependencies"]["affected"])
-    print("Указатели экспериментов", data["experiment_pointers"]["summary"])
+    for item in data["dependencies"]["changed"]:
+        print(item["name"], item["expected_sha256"], "→", item["actual_sha256"])
+    links = data["experiment_pointers"]
+    print("Исходные указатели экспериментов", links["summary"])
+    print("Сохранились в документах", links["retained"],
+          "в том числе без файла", links["retained_missing_paths"])
+    for file, item in links["revisions"]["files"].items():
+        if item["revision"] != "snapshot":
+            print(file, item["expected_sha256"], "→", item["actual_sha256"], item["revision"])
     for name, p in data["programs"].items():
         if not show_all and p["verdict"] == "review_only":
             continue
         print(f"{name}  rc={p['returncode']}  {p['runner']}  {p['data']}  {p['verdict']}")
         print(" ", p["scope"])
+        if set(p["runner_owners"]) != set(p["owners"]):
+            print("  Владельцы во всём реестре", p["runner_owners"])
     if show_all:
         print("\nИсходные рецензии. Последующие повторы приведены отдельно.")
         for r in data["archival_reviews"]:
@@ -145,7 +163,8 @@ def main(argv=None):
             parser.error("--expect requires exactly one selected certificate")
         p = matches[0]
         if (p["verdict"] != args.expect or not p["exact_log"] or p["issues"]
-                or p["verdict"] == "review_only" or p["changed_dependencies"]):
+                or p["verdict"] == "review_only" or p["changed_dependencies"]
+                or not p["entry_and_rows_match_snapshot"]):
             data["issues"].append(f"cannot establish pinned record with verdict {args.expect!r}")
     if args.json:
         print(json.dumps(data, ensure_ascii=False, indent=2))
