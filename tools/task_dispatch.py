@@ -271,6 +271,10 @@ def main(argv: list[str] | None = None) -> int:
                 check_blocks(brief, "local brief")
                 check_blocks(pr.get("body") or "", f"PR #{pr['number']}")
                 stop_notice, context = gr_assembly.handoff(assembly, args.task_id) if assembly else ("", "")
+                if task and task.get("track"):
+                    agents = metadata(pr.get("body") or "", "Agent")
+                    owner = agents[0] if len(agents) == 1 else "unconfirmed"
+                    print(f"Agent: {owner}. Only the owner or an explicit successor may resume.")
                 print_execution(pr, matched_by, stop_notice)
                 print_programme_focus()
                 if assembly:
@@ -304,6 +308,12 @@ def main(argv: list[str] | None = None) -> int:
             checked = gr_assembly.launch_check(assembly, args.task_id, prs)
             if not checked["allowed"]:
                 raise ValueError("assembly launch gate: " + "; ".join(checked["reasons"]))
+        if task.get("track"):
+            from task_queue import require_start
+            require_start(root, manifest, args.task_id, prs)
+            print(f"Track: {task['track']} (unreserved). Read the brief before pickup.")
+            print(f"Pickup: python3 -B tools/task_queue.py --claim {args.task_id} --agent SESSION")
+            return 0
         print("Open execution: none (GitHub checked).")
         print("Execute GitHub-first: read the brief, start its lifecycle and open the Draft PR before substantive work.")
         print("Write the durable result and its exact parent application or remaining gap in that PR.")

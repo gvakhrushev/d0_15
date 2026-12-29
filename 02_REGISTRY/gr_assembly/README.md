@@ -116,6 +116,105 @@ Only then mark it Ready. A GR research PR with no new accepted step fails
 at Ready. A lost acceptance fails even in Draft. Reviewed exclusions remain
 visible for the next attempt. The separate scope and Lean checks still apply.
 
+### Recovery of the historical working copies in PR 488
+
+On 29 December 2026 the owner authorised removing the 2,852 redundant
+copies from the default checkout after checking their recovery. This
+[one transfer](../../tools/gr_archive.py) requires PR 488 at
+`256d3d715bcd45230117f159df82b8ba2faa845f`, the actual merge parents and
+an exact fingerprint for the deletions and three recovery guides. The
+tag `d0-recovery-20261224` must point to
+[`a66b2e734`](https://github.com/gvakhrushev/d0_15/tree/a66b2e73421a3cf476c90e0e74a32f2bb21a8a1f/90_ARCHIVE).
+The three original directories must match that tree before transfer.
+A changed path, object, file mode or guide blocks the transfer.
+
+Fetch the tag before running `python3 -B tools/test_archive_recovery.py`
+in the reduced checkout. The original files and their instructions remain
+available with `git worktree add --detach ../d0-recovered d0-recovery-20261224`.
+This decision concerns storage only. Scientific decisions stay unchanged
+and the progress measurement gains no credit.
+
+### Verified draft material
+
+A researcher can inspect supporting work on main without assigning it to an
+accepted application. The repository owner authorised this publication route
+on 29 December 2026. It applies only after the declared family is complete.
+The receipt covers a particular collection of files. It carries no scientific
+credit, changes no physical premise and leaves `GR_closed=false`.
+
+1. CONTROL checks the sources, records the original revisions, inspects the
+   scope, repeats the applicable tests and discloses any limits in a visible
+   draft notice. Keep original observations, failed runs and expected outputs.
+   Check the exact candidate against the current base. Independent scientific
+   review remains necessary for any claim about the accepted proof.
+2. Pin the reviewed file changes in this guide in a separate change **before**
+   delivery. The fingerprint is SHA-256 over the entire unabridged, NUL-delimited
+   raw Git diff, with renames disabled. It includes both object IDs and both
+   modes. See [the implementation](../../tools/gr_drafts.py). An unrelated
+   addition, a changed byte, a removal or a changed file type invalidates it.
+3. Use a CONTROL-PLANE PR with a single line such as `Draft-Material: december-b`.
+   Keep the scientific status visible in the files after merge. Before Ready run
+   the standard progress comparison and the command below with the batch name.
+   CI reads the receipt from the base of the comparison, checks the entire merge
+   result and requires identical accepted witnesses. All normal structural checks,
+   the size budget, the scientific firewall and the applicable replays still run.
+
+```sh
+python3 -B tools/gr_assembly.py progress --base origin/main
+python3 -B tools/gr_drafts.py december-b --base origin/main --ref HEAD
+```
+
+The December batches add regular files in the study of 25 December. The first
+also adds the two navigation links in the research map and the research guide.
+The [source index](../../90_ARCHIVE/d0_consolidation_2026_12_23/README.md)
+pins the original branches. These permissions exclude changes to §7, its
+replays, the two active archives, the claims and the assembly. Neither a PR
+label nor a digest supplied in a PR description grants permission. The command
+`progress --require-increase` keeps its strict meaning and fails at zero gain.
+
+| Batch | Reviewed change (SHA-256) | Contents |
+| --- | --- | --- |
+| `december-b` | `0b43411e51333bae73899e5faa390d2191b16b4becf41430c966b76bf7460fd6` | B1, B2, B4, B44-front and the original study (993 paths) |
+| `december-c` | `f4d15c57a9dd42ddd7553604692ee8dbd79a0a116e7087270e36ab5668990561` | C1 through C12 (1370 paths) |
+| `december-d` | `c6287c177b29da19b04abb97a4dfb760cea03589838b5d97739c98d3f8b2cc63` | D3, D4 and D8 through D23 (962 paths) |
+| `core-support` | `45d313b118f8eac0e8a384ea85f9a5847340fa3c934d67229c9e2b39c0684ac5` | Scoped Core Paper modules, finite tests and reading guide (37 paths) |
+| `core-grid-heat` | `c534949265304a93bb158496179b03169522d081f6d00fc065c8a43c3f45206f` | Matrix observations, heat sums, commutators and grid estimates (11 paths) |
+| `core-flrw-series` | `e897981d966e05ca60246e28db7bfb095d41d4619fd51344a9ddea4153ee8b6b` | Spatially flat FLRW calculations and a prescribed infinite heat series (8 paths) |
+| `december-b409` | `b1967157b5e4003f6c6337c0dc1561ff61f90ebeabcc45f21324bf70420b8206` | B4-09 imports, finite Ricci checks and replay instructions (4 paths) |
+
+The Core Paper delivery adapts [the proposed supporting modules](https://github.com/gvakhrushev/d0_15/tree/3f81a30f99e5fbe094bfe963397e977c035c966d/03_FORMALIZATION/D0/GRClosure)
+on top of [the torus and coframe changes](https://github.com/gvakhrushev/d0_15/pull/523).
+It adds 15 Lean files with a draft notice, 18 Python files and an inventory
+of source declarations. The two existing files may only gain the matching
+`EXPLICIT_SUPPORT` rows and generated imports. A change to the underlying
+claims, Lean proof of the reviewed family or historical evidence is outside
+this receipt. The draft has its own hypotheses for the family, the probes
+and the dynamics. Check them before using any of its lemmas.
+
+The next delivery uses [Track 18](https://github.com/gvakhrushev/d0_15/commit/d14a951819a725520564b857144cb695578c2fcd)
+and [Track 19](https://github.com/gvakhrushev/d0_15/commit/fa242b43258aca8a15892f9dc6eca66c4f229102).
+It adds four supporting modules and two finite checks. The five edits cover
+their imports, support rows, inventory, draft guide and two entries in the
+example runner. The original checks stay in place. The examples examine the
+role of the cutoff, the supplied upper bounds and the derivations. Quantum
+distance, spectral reconstruction and a physical Weyl law remain open.
+
+Track 20 has a separate receipt for two modules, their common numerical
+check and the same five index or guide files. It retains all earlier runner
+entries. The FLRW metric and the coefficients of the heat series are inputs.
+The time component detects the trace coefficient where the scalar derivative
+is nonzero. A positive constant scalar alone leaves the coefficient free.
+The large-radius density limit is distinct from the small-time expansion.
+
+The B4-09 follow-up preserves [the original B snapshot](https://github.com/gvakhrushev/d0_15/pull/518)
+and its expected outputs in Git. It restores three definitions from
+[`268ee1a19`](https://github.com/gvakhrushev/d0_15/commit/268ee1a19356577373d4750893f2abdfebaf3009)
+and checks all residuals for finiteness. Draw 167 has split signature and
+must be rejected by the Lorentzian volume check. Draw 201 completes the
+200 admissible samples. The other two comparisons retain every draw.
+This separate fingerprint covers both scripts, the local replay guide and the
+series B notice. Historical outputs and earlier caveats stay available.
+
 <a id="which-physical-step-is-still-missing"></a>
 
 ## Check the physical application

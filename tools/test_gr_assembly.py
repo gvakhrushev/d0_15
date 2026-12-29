@@ -1606,6 +1606,290 @@ class AssemblyTests(unittest.TestCase):
         self.assertIn(data["ref"], summary.read_text())
         return code, data
 
+    def test_archive_transfer_only_for_pinned_head_merge_and_tagged_bytes(self):
+        import gr_archive as archive
+
+        self.finish_fixture()
+        self.add_result("proof")
+        for ob in "ABCD":
+            self.sign(self.add_app(ob.lower(), "proof", ob))
+        self.save()
+        item = self.root / archive.DIRECTORIES[1] / "paper/GR_old.md"
+        item.parent.mkdir(parents=True)
+        item.write_text("reviewed archived bytes\n")
+        for name in archive.GUIDES:
+            p = self.root / name
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text("old location\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", "archive and complete assembly")
+        recovery = self.git("rev-parse", "HEAD").strip()
+        self.git("tag", archive.TAG.removeprefix("refs/tags/"), recovery)
+        item.unlink()
+        for name in archive.GUIDES:
+            (self.root / name).write_text("recover by tag\n")
+        self.git("commit", "-qam", "reduce checkout")
+        head = self.git("rev-parse", "HEAD").strip()
+        self.git("switch", "-qc", "current", recovery)
+        self.git("commit", "--allow-empty", "-qm", "advance main")
+        base = self.git("rev-parse", "HEAD").strip()
+        self.git("merge", "--no-ff", "-qm", "test merge", head)
+        ref = self.git("rev-parse", "HEAD").strip()
+        digest, _ = archive.gr_drafts.receipt(self.root, base, ref)
+        event = self.root / "pr.json"
+        event.write_text(json.dumps({"number": 488, "pull_request": {
+            "base": {"sha": base}, "head": {"sha": head}, "draft": False,
+            "body": "Task: `CONTROL-PLANE`"}}))
+        with patch.multiple(archive, HEAD=head, RECOVERY=recovery, DIGEST=digest, COPIES=1), \
+                patch.object(gr.gr_firewall, "ROOT", self.root.resolve()), \
+                patch.dict(os.environ, GITHUB_EVENT_PATH=str(event)):
+            code, output, _ = self.cli("progress", "--ci")
+            change = json.loads(output)
+            self.assertEqual((code, change["gate"], change["increased"]),
+                             (0, "verified archive transfer", False))
+            self.assertIn(digest, gr.gr_progress.summary(change))
+            self.assertEqual(self.cli("progress", "--base", base, "--require-increase")[0], 2)
+            task = "CONTROL-PLANE"
+            for bad in (dict(change, pr=489), dict(change, head=base), dict(change, ref=head),
+                        dict(change, base=recovery), dict(change, gained=["A"]),
+                        dict(change, after=dict(change["after"], witnesses={}))):
+                with self.assertRaises(ValueError):
+                    archive.verify(self.root, bad, task)
+            with self.assertRaises(ValueError):
+                archive.verify(self.root, change, TASK)
+            with patch.object(archive, "DIGEST", "0" * 64), self.assertRaisesRegex(ValueError, "delta"):
+                archive.verify(self.root, change, task)
+            with patch.object(archive, "RECOVERY", head), self.assertRaisesRegex(ValueError, "tagged"):
+                archive.verify(self.root, change, task)
+            # Even a trusted tag name cannot compensate for a newer copy on the base.
+            self.git("switch", "-qc", "altered", base)
+            item.write_text("new archived bytes\n")
+            self.git("commit", "-qam", "different contents")
+            newer = self.git("rev-parse", "HEAD").strip()
+            tree = self.git("rev-parse", ref + "^{tree}").strip()
+            merged = self.git("commit-tree", tree, "-p", newer, "-p", head, "-m", "merge").strip()
+            with self.assertRaisesRegex(ValueError, "tagged"):
+                archive.verify(self.root, dict(change, base=newer, ref=merged), task)
+
+    def test_draft_delivery_requires_a_prior_exact_receipt_and_gives_no_credit(self):
+        import gr_drafts as delivery
+
+        self.finish_fixture()
+        self.add_result("proof")
+        for ob in "ABCD":
+            self.sign(self.add_app(ob.lower(), "proof", ob))
+        self.save()
+        self.git("add", ".")
+        self.git("commit", "-qm", "complete test goal")
+        base = self.git("rev-parse", "HEAD").strip()
+        folder = self.root / delivery.PACKAGE
+        folder.mkdir(parents=True)
+        notice = folder / "DRAFT_C_RU.md"
+        notice.write_text(delivery.NOTICE + "\n", encoding="utf-8")
+        proof = folder / "work/C3/GR_example.md"
+        proof.parent.mkdir(parents=True)
+        proof.write_text("Source with no scientific acceptance\n")
+        self.git("add", delivery.PACKAGE)
+        self.git("commit", "-qm", "candidate")
+        change = gr.gr_progress.compare(self.root, base)
+        key = "december-c"
+        task = "CONTROL-PLANE"
+        digest, _ = delivery.receipt(self.root, base, "HEAD")
+        with self.assertRaisesRegex(ValueError, "receipt"):
+            delivery.verify(self.root, change, key, task)
+
+        # The authority lands before the material, never inside it.
+        self.git("switch", "-qc", "approved", base)
+        (self.root / delivery.GUIDE).write_text(f"| `{key}` | `{digest}` | approved delta |\n")
+        self.git("add", delivery.GUIDE)
+        self.git("commit", "-qm", "pin reviewed candidate")
+        approved = self.git("rev-parse", "HEAD").strip()
+        self.git("checkout", change["ref"], "--", delivery.PACKAGE)
+        self.git("commit", "-qm", "deliver identical candidate")
+        head = self.git("rev-parse", "HEAD").strip()
+        signed = gr.gr_progress.compare(self.root, approved)
+        self.assertEqual(delivery.verify(self.root, signed, key, task)["receipt"], digest)
+        self.assertEqual(self.progress_event(approved)[0], 2)
+        self.assertEqual(self.cli("progress", "--base", approved, "--require-increase")[0], 2)
+        event = self.root / "draft-event.json"
+        event.write_text(json.dumps({"number": 888, "pull_request": {
+            "base": {"sha": approved}, "head": {"sha": head}, "draft": False,
+            "body": f"Task: `{task}`\nDraft-Material: {key}\r\n"}}))
+        with patch.object(gr.gr_firewall, "ROOT", self.root.resolve()), patch.dict(
+                os.environ, GITHUB_EVENT_PATH=str(event)):
+            code, output, _ = self.cli("progress", "--ci")
+        data = json.loads(output)
+        self.assertEqual((code, data["gate"], data["gained"]), (0, "verified draft material", []))
+        self.assertFalse(data["scientific_promotion"])
+        self.assertFalse(data["increased"])
+        self.assertIn(digest, gr.gr_progress.summary(data))
+        for modified in (dict(signed, lost=["A"]), dict(signed, reviewed_exclusions=["r"]),
+                         dict(signed, after=dict(signed["after"], witnesses={})),
+                         dict(signed, scope="GR task"), dict(signed, base=base)):
+            with self.assertRaises(ValueError):
+                delivery.verify(self.root, modified, key, task)
+        with self.assertRaises(ValueError):
+            delivery.verify(self.root, signed, key, TASK)
+        proof.write_text("Changed after review\n")
+        self.git("add", str(proof))
+        self.git("commit", "-qm", "stale receipt")
+        with self.assertRaisesRegex(ValueError, "receipt"):
+            delivery.verify(self.root, gr.gr_progress.compare(self.root, approved), key, task)
+        notice.write_text("Undeclared status\n")
+        self.git("add", str(notice))
+        self.git("commit", "-qm", "lost boundary")
+        with self.assertRaisesRegex(ValueError, "scientific boundary"):
+            delivery.verify(self.root, gr.gr_progress.compare(self.root, approved), key, task)
+
+    def test_draft_delivery_rejects_mixed_and_ambiguous_submissions(self):
+        import gr_drafts as delivery
+
+        key = "december-b"
+        field = f"Draft-Material: {key}\n"
+        for body in (field + field, field + "draft-material: \n", "Draft-Material: ../other"):
+            with self.assertRaises(ValueError):
+                delivery.declaration(body)
+        addition = ("000000", "100644", "A")
+        notice = delivery.PACKAGE + "DRAFT_B_RU.md"
+        name = delivery.PACKAGE + "work/B1/file.py"
+        for path in (gr.gr_firewall.ARGUMENT, gr.gr_firewall.INTAKE, delivery.GUIDE,
+                     gr.gr_finish.CONSUMER, "02_REGISTRY/claims.csv", "AGENTS.md", "01_BOOKS/X.md",
+                     "tools/gr_progress.py", delivery.PACKAGE + "work/C2/file.py",
+                     delivery.PACKAGE.rstrip("/") + "_copy/file.md"):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                delivery.check_paths(key, {notice: addition, name: addition, path: addition})
+        for mode in (("100644", "000000", "D"), ("100644", "100644", "M"),
+                     ("000000", "120000", "A"), ("000000", "100755", "A")):
+            with self.assertRaises(ValueError):
+                delivery.check_paths(key, {notice: addition, name: mode})
+
+    def test_b409_replay_repair_preserves_programs_and_outputs(self):
+        import gr_drafts as d
+
+        key = "december-b409"
+        notice, levels, one = [d.B409 + name for name in ("README.md", "levels.py", "one_coord.py")]
+        edit = ("100644", "100644", "M")
+        paths = {notice: ("000000", "100644", "A"), d.B_NOTICE: edit, levels: edit, one: edit}
+        self.assertEqual(d.check_paths(key, paths), notice)
+        for p in paths:
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                d.check_paths(key, {k: v for k, v in paths.items() if k != p})
+            with self.subTest(replaced=p), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, p: ("100644", "120000", "T")})
+        for p in (d.B409 + "one_coord_output.txt", d.B409 + "window.py", d.GUIDE, d.SUPPORT):
+            with self.subTest(extra=p), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, p: edit})
+
+        before = {levels: "x = 1\nif __name__ == '__main__': run()\n",
+                  one: "y = 2\ndef ricci_check(): old()\ndef modes(): keep()\n"}
+        after = {d.B_NOTICE: d.NOTICE, levels: before[levels].replace("if __name__", "class Flat: pass\nif __name__"),
+                 one: before[one].replace("old()", "checked()")}
+        d.check_b409_sources(before.get, after.get)
+        for p, token in ((d.B_NOTICE, d.NOTICE), (levels, "x = 1"), (levels, "run()"), (one, "y = 2"), (one, "keep()")):
+            with self.subTest(changed=token), self.assertRaises(ValueError):
+                d.check_b409_sources(before.get, {**after, p: after[p].replace(token, "")}.get)
+
+    def test_grid_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-grid-heat", 11, 17, "vp_lean_depth_audit.py")
+
+    def test_flrw_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-flrw-series", 8, 19, "vp_track19_connes_latremoliere.py")
+
+    def check_example_batch(self, batch, count, previous, script_before):
+        import gr_drafts as d
+
+        addition = ("000000", "100644", "A")
+        edit = ("100644", "100644", "M")
+        paths = {p: edit for p in (d.SUPPORT, d.IMPORTS, d.CORE_REPORT, d.CORE_NOTICE, d.TRACK_RUNNER)}
+        imports, rows, commands = "", "", ""
+        for number, (script, modules) in d.TRACK_BATCHES[batch][1].items():
+            paths["04_CERTIFICATES/" + script] = addition
+            commands += f'    ("Track {number}", "{script}"),\n'
+            for module in modules:
+                file = module.replace(".", "/") + ".lean"
+                paths["03_FORMALIZATION/" + file] = addition
+                imports += "import " + module + "\n"
+                rows += f"{module},{file},EXPLICIT_SUPPORT,04_CERTIFICATES/{script}\n"
+        self.assertEqual(len(paths), count)
+        self.assertEqual(d.check_paths(batch, paths), d.CORE_NOTICE)
+        for other in d.TRACK_BATCHES.keys() - {batch}:
+            with self.subTest(other=other), self.assertRaises(ValueError):
+                d.check_paths(other, paths)
+        with self.assertRaises(ValueError):
+            d.check_paths("core-support", paths)
+        for extra in (d.GUIDE, "02_REGISTRY/claims.csv", gr.gr_firewall.ARGUMENT,
+                      gr.gr_finish.CONSUMER, d.CORE_DIR + "CoreFamily.lean",
+                      "04_CERTIFICATES/vp_lean_depth_audit.py", "tools/gr_drafts.py"):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                d.check_paths(batch, {**paths, extra: edit})
+        for p in paths:
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                d.check_paths(batch, {k: v for k, v in paths.items() if k != p})
+            for mode in (("100644", "000000", "D"), ("000000", "120000", "A"),
+                         edit if paths[p] == addition else addition):
+                with self.subTest(path=p, mode=mode), self.assertRaises(ValueError):
+                    d.check_paths(batch, {**paths, p: mode})
+
+        marker = "## Воспроизведение из корня репозитория\n"
+        runner = f'    ("Track {previous}", "{script_before}"),\n'
+        before = {d.SUPPORT: "old\n", d.IMPORTS: "import D0.A\n",
+                  d.TRACK_RUNNER: runner + "]\n", d.CORE_NOTICE: d.NOTICE + "\n" + marker + "old\n"}
+        after = {d.SUPPORT: before[d.SUPPORT] + rows, d.IMPORTS: before[d.IMPORTS] + imports,
+                 d.TRACK_RUNNER: runner + commands + "]\n",
+                 d.CORE_NOTICE: before[d.CORE_NOTICE].replace(marker, "two sections\n" + marker)}
+        d.check_track_indexes(batch, before.get, after.get)
+        for altered in ("", runner * 2):
+            with self.subTest(previous=altered), self.assertRaises(ValueError):
+                old = {**before, d.TRACK_RUNNER: before[d.TRACK_RUNNER].replace(runner, altered)}
+                d.check_track_indexes(batch, old.get, after.get)
+        for p in after:
+            for replacement in ("overwrite\n" + after[p], after[p] + "extra\n"):
+                with self.subTest(tampered=p), self.assertRaises(ValueError):
+                    d.check_track_indexes(batch, before.get, {**after, p: replacement}.get)
+        for p, changes in ((d.SUPPORT, rows), (d.IMPORTS, imports), (d.TRACK_RUNNER, commands)):
+            for line in changes.splitlines(keepends=True):
+                for altered in ("", line * 2):
+                    with self.subTest(path=p, row=line), self.assertRaises(ValueError):
+                        d.check_track_indexes(batch, before.get, {**after, p: after[p].replace(line, altered)}.get)
+
+    def test_core_support_restricts_paths_and_both_index_changes(self):
+        import gr_drafts as d
+
+        key = "core-support"
+        addition = ("000000", "100644", "A")
+        edit = ("100644", "100644", "M")
+        modules = [f"Example{i:02d}" for i in range(15)]
+        scripts = ["vp_lean_depth_audit"] + [f"vp_example{i}" for i in range(17)]
+        paths = {d.CORE_NOTICE: addition, d.CORE_REPORT: addition, d.SUPPORT: edit, d.IMPORTS: edit}
+        paths.update({d.CORE_DIR + name + ".lean": addition for name in modules})
+        paths.update({"04_CERTIFICATES/" + name + ".py": addition for name in scripts})
+        self.assertEqual(d.check_paths(key, paths), d.CORE_NOTICE)
+        for extra in (d.GUIDE, "02_REGISTRY/claims.csv", gr.gr_firewall.ARGUMENT,
+                      gr.gr_finish.CONSUMER, "tools/gr_drafts.py", "02_REGISTRY/gr_assembly/GRFinish.lean",
+                      d.CORE_DIR + "Other.lean", d.CORE_DIR + "../Other.lean", "04_CERTIFICATES/vp_extra.py"):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, extra: addition})
+        for p in paths:
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                d.check_paths(key, {k: v for k, v in paths.items() if k != p})
+            with self.subTest(replaced=p), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, p: ("000000", "120000", "A")})
+
+        before = {d.IMPORTS: "import D0.A\nimport D0.Z\n", d.SUPPORT: "old record\n"}
+        rows = "".join(f"D0.GRClosure.{m},D0/GRClosure/{m}.lean,EXPLICIT_SUPPORT,"
+                       "04_CERTIFICATES/vp_lean_depth_audit.py\n" for m in modules)
+        imports = "".join(f"import D0.GRClosure.{m}\n" for m in modules)
+        after = {d.IMPORTS: f"import D0.A\n{imports}import D0.Z\n", d.SUPPORT: before[d.SUPPORT] + rows}
+        d.check_core_indexes(paths, before.get, after.get)
+        for replacement in (rows, after[d.SUPPORT].replace("EXPLICIT_SUPPORT", "CLAIM"),
+                            after[d.SUPPORT] + rows, after[d.SUPPORT].replace("old", "new")):
+            with self.assertRaisesRegex(ValueError, "EXPLICIT_SUPPORT"):
+                d.check_core_indexes(paths, before.get, {**after, d.SUPPORT: replacement}.get)
+        for replacement in (imports, before[d.IMPORTS], after[d.IMPORTS] + imports,
+                            after[d.IMPORTS].replace("D0.A", "D0.B"), after[d.IMPORTS] + "axiom x : False\n"):
+            with self.assertRaisesRegex(ValueError, "imports"):
+                d.check_core_indexes(paths, before.get, {**after, d.IMPORTS: replacement}.get)
+
     def test_progress_covers_gr_modules_pilot_and_registered_sources_only(self):
         p = gr.gr_progress
         self.add_result()

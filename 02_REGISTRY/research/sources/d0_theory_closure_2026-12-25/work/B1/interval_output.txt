@@ -1,0 +1,4 @@
+l=5, all 1048576 pairs by length, K 4 -> 2, fresh +6; weighted changes: affine=0, increasing null=0, concave=17/2, convex<0
+l=6, all 16777216 pairs by length, K 4 -> 2, fresh +8; weighted changes: affine=0, increasing null=0, concave=40/3, convex<0
+l=7, all 268435456 pairs by length, K 4 -> 2, fresh +10; weighted changes: affine=0, increasing null=0, concave=115/6, convex<0
+l=5..256: rational cancellation and positive increment bounds; equal K without involution fails the period-two comparison

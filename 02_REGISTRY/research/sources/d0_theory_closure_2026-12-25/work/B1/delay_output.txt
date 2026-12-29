@@ -1,0 +1,10 @@
+unit controls: overlapping triples, periodic price, threshold and chord bounds, hostile removal of guards
+n=4096: exact one-sign synthesis (67 targets x 2), atom 0,+/-1; I-1 YES, I YES, I+1 NO
+  one copy: row 67 at O and B gives 1 and M H; flat valuation 0 and M H, remote change 1 and M H (both signs); extra corner: same positive unit costs 0 or 2
+  square 0,0,I,I+12 M^3; 5 x 148 signed probes: local A row 67 +/-1 -> 0, B row 70 = 3/16, uniform-slope A far from cutoff; small slope A,B: YES throughout, B row 70 = 24 M^3 units
+n=65536: exact one-sign synthesis (67 targets x 2), atom 0,+/-1; I-1 YES, I YES, I+1 NO
+  one copy: row 67 at O and B gives 1 and M H; flat valuation 0 and M H, remote change 1 and M H (both signs); extra corner: same positive unit costs 0 or 2
+  square 0,0,I,I+12 M^3; 5 x 148 signed probes: local A row 67 +/-1 -> 0, B row 70 = 3/16, uniform-slope A far from cutoff; small slope A,B: YES throughout, B row 70 = 24 M^3 units
+n=1048576: exact one-sign synthesis (67 targets x 2), atom 0,+/-1; I-1 YES, I YES, I+1 NO
+  one copy: row 67 at O and B gives 1 and M H; flat valuation 0 and M H, remote change 1 and M H (both signs); extra corner: same positive unit costs 0 or 2
+  square 0,0,I,I+12 M^3; 5 x 148 signed probes: local A row 67 +/-1 -> 0, B row 70 = 3/16, uniform-slope A far from cutoff; small slope A,B: YES throughout, B row 70 = 24 M^3 units

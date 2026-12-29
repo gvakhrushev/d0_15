@@ -1,0 +1,9 @@
+rows 74 principal ranks 28 28 28 28
+edges 200 reached 74 equality rank 73
+wedge rank 74 independent direction matrices 4
+bounded control min max 5/4 461/4
+n=4096 row 66 (location, fraction) YES (63, 0.8748620221) NO (81, 1.1247067769)
+n=65536 row 66 (location, fraction) YES (270, 0.9374893918) NO (306, 1.0624845576)
+n=1048576 row 66 (location, fraction) YES (1116, 0.9687492684) NO (1188, 1.0312491175)
+n=4096 all scalar and connection rows, maximum error 4.423851e-05
+n=65536 all scalar and connection rows, maximum error 2.765085e-06

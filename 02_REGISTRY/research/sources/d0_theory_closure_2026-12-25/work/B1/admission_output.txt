@@ -1,0 +1,8 @@
+12 orthogonal tests in each of 4 blocks, 12 outer orbits cover 48
+two edge tests, allowed anchor images [(6, 30, 1, 1)] forced coordinates 48
+n=256 31 settings, HX10 and scalar peak/threshold 0.0100461 0.375
+  {'HX10': 1, 'wave': 2, 'unit': 2, 'inner': 12, 'outer': 12, 'mixed': 2}, largest absolute K and y errors 6.42238e-06 4.703e-09, mixed margin ratio 0.999931508
+n=4096 31 settings, HX10 and scalar peak/threshold 0.000887961 0.375
+  {'HX10': 1, 'wave': 2, 'unit': 2, 'inner': 12, 'outer': 12, 'mixed': 2}, largest absolute K and y errors 6.28609e-09 2.87747e-13, mixed margin ratio 0.999999464
+n=65536 31 settings, HX10 and scalar peak/threshold 7.84854e-05 0.375
+  {'HX10': 1, 'wave': 2, 'unit': 2, 'inner': 12, 'outer': 12, 'mixed': 2}, largest absolute K and y errors 6.13909e-12 1.7564e-17, mixed margin ratio 0.999999996

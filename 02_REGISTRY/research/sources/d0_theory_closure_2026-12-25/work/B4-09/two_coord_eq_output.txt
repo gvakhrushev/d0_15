@@ -1,0 +1,4 @@
+Ric_vv: кручение в неё не входит | 0 | True
+Ric_vv = -2 s''/s - tr H0^2/4, s = sqrt(r) | 0 | True
+Ric_AB: уравнение для h с кручением | 0 | True
+Ric_vA = +-(1/2r) d_v(r h F/w) | 0 | True

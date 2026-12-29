@@ -116,6 +116,20 @@ def render_status_markdown(
     )
     lines.append("")
 
+    tracked = [t for t in tasks if t.get("track")]
+    if tracked:
+        parent = tracked[0]["parent"]
+        lines.extend([
+            "## Очередь для агентов", "",
+            f"[Цели, запуск и передача работы](tasks/{parent}.md) · "
+            "[Открытые PR](https://github.com/gvakhrushev/d0_15/pulls)", "",
+            "Живые статусы, исполнители и блокировки показывает `python3 -B tools/task_queue.py`. "
+            "На main строка остаётся PLANNED до слияния PR. Порядок внутри трека задан ниже.", "",
+            "| Трек | Задание | Состояние в этой версии |", "|---|---|---|",
+        ])
+        for t in tracked:
+            lines.append(f"| {t['track']} | [{t['id']}](tasks/{t['id']}.md) | {t['state']} |")
+        lines.append("")
     lines.append("## Repository Queue / Control Tasks")
     lines.append("")
     lines.append("| ID | Class | State | Parent | Affected Claims |")
@@ -188,6 +202,8 @@ def render_readme_block(manifest: Dict[str, Any]) -> str:
         f"- **WIP Utilization**: CONTROL: {ctrl_wip}, EXPENSIVE: {exp_wip}, WORKER: {wrk_wip}",
         f"- **Legacy Scaffolds Remaining**: {len(legacy_scaffolds)}",
         "- **Detailed Status Report**: [00_WORK/STATUS.md](00_WORK/STATUS.md)",
+        *(["- [Инструкции агентам](00_WORK/tasks/CTRL-D0-PARALLEL-PROGRAM.md) · "
+           "Живая очередь `python3 -B tools/task_queue.py`"] if any(t.get("track") for t in tasks) else []),
         README_END_MARKER,
     ]
     return "\n".join(lines)

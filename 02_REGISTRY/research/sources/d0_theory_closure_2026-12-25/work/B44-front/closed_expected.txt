@@ -1,0 +1,5 @@
+n=64, frame0 > h/256, frame <= 128h^2, edge <= 32h^2, N <= 256h^2, b <= 48h
+n=256, frame0 > h/256, frame <= 128h^2, edge <= 32h^2, N <= 256h^2, b <= 48h
+n=1024, frame0 > h/256, frame <= 128h^2, edge <= 32h^2, N <= 256h^2, b <= 48h
+Disconnected supports = 26, all 7 cuts x 2 phases pass 148 exact zero changes
+Per case: 21120 original column arrays, changed y responses precisely on crossing pairs
