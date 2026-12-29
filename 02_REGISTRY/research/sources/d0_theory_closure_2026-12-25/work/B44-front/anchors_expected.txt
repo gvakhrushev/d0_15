@@ -1,0 +1,11 @@
+Index 2. All 24 four-child paths use only even endpoints of diagonal pairs.
+Third difference with both errors, interpolation and continuation across a zero verified.
+n=64 layer=21 only rows 66 and 70 reject, both signs at -144.
+n=64 layer=22 only rows 66 and 70 reject, both signs at -72.
+n=64  3 x 96 exact S, 3 x 8 exact M, 3 x 148 decisions. Both meters 2/m pass.
+n=256 layer=85 only rows 66 and 70 reject, both signs at -576.
+n=256 layer=86 only rows 66 and 70 reject, both signs at -288.
+n=256  3 x 96 exact S, 3 x 8 exact M, 3 x 148 decisions. Both meters 2/m pass.
+n=4096 layer=1365 only rows 66 and 70 reject, both signs at -9216.
+n=4096 layer=1366 only rows 66 and 70 reject, both signs at -4608.
+n=4096  3 x 96 exact S, 3 x 8 exact M, 3 x 148 decisions. Both meters 2/m pass.

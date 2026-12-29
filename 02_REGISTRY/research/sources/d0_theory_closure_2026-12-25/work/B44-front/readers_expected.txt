@@ -1,0 +1,8 @@
+Flat. 10 independent pair slots over Q in degree 3, 1+40 powers in degree 41.
+Joint. det = 99 mod 1009, rank 81; both scalar jets have full joint rank.
+n=4096, 148 and 36 x 2 pass on all 5. Two answers 01, 01, 10, 10, 00. OR = 11110.
+n=256, degree 3. Both edits of all 74 letters and 36 x 2 pass.
+n=256, degree 41. Both edits of all 74 letters and 36 x 2 pass.
+n=256, degree 81. Both edits of all 74 letters and 36 x 2 pass.
+n=256, squared length -2. Both edits of all 74 letters and 36 x 2 pass.
+n=256, squared length 2. Both edits of all 74 letters and 36 x 2 pass.
