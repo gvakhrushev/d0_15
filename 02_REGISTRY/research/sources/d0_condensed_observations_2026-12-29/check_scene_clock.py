@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact tests of the scene clock and terminal receipts, PRICE_OF_ORDER_RU §§6к–6н."""
+"""Exact tests of the scene clock and terminal receipts, PRICE_OF_ORDER_RU §§6к–6с."""
 from dataclasses import dataclass
 from fractions import Fraction as F
 from itertools import product
@@ -374,6 +374,306 @@ def first_branch():
     print("early price order reversed at fixed terminal time")
 
 
+def suffixes():
+    # x is paid work less the length of a sealed packet. If a suffix
+    # has no negative prefix sum, an open initial group can preload it.
+    tested = positive = 0
+    for n in range(7):
+        for x in product(range(-2, 3), repeat=n):
+            level = [0]
+            for v in x:
+                level.append(level[-1]+v)
+            witness = [all(k >= s for k in level[i:]) for i, s in enumerate(level[:-1])]
+            demand = count = 0
+            for i in range(n-1, -1, -1):
+                demand = max(0, demand-x[i])
+                require(witness[i] == (demand == 0), "wrong compatibility")
+                count += witness[i]
+            require(level[-1]+demand <= 2*count, "suffix pressure")
+            positive += level[-1] > 0
+            tested += 1
+    print(f"{tested} samples with individual suffixes | {positive} positive total surpluses")
+
+
+def causal_packets(size=6):
+    # Two answers per row. A public bit is given before each decision.
+    # The finite register is the last answer. Verify that timing can be
+    # used as side information, but the unseen next timing is not needed.
+    from collections import Counter
+    from math import comb
+    from origin_test import encode_group, ticks
+
+    forms = {w: encode_group((0, 1), w) for n in range(size+1)
+             for w in product(range(2), repeat=n)}
+    codes = sorted(forms.values())
+    require(all(not b.startswith(a) for a, b in zip(codes, codes[1:])), "ambiguous header")
+    rows_for = {}
+    answers = {}
+    runs = 0
+    for signs in product(range(2), repeat=size):
+        for letters in product(range(2), repeat=size):
+            groups = [[] for _ in range(4)]
+            memory = 0
+            for s, e in zip(signs, letters):
+                groups[2*memory+s].append(e)
+                memory = e
+            rows = tuple(map(tuple, groups))
+            packet = "B"+"".join(forms[w] for w in rows)
+            require(rows_for.setdefault(packet, rows) == rows, "row collision")
+            # Multinomial upper bound on the ranks, with no logarithmic rounding.
+            for w in rows:
+                tot = len(w)
+                k = sum(w)
+                require(comb(tot, k)*k**k*(tot-k)**(tot-k) <= tot**tot,
+                        "row entropy")
+            memory = 0
+            cursor = Counter()
+            for i, s in enumerate(signs):
+                row = 2*memory+s
+                memory = rows_for[packet][row][cursor[row]]
+                cursor[row] += 1
+                require(memory == letters[i], "causal address")
+                require(answers.setdefault((packet, signs[:i+1]), memory) == memory,
+                        "future price leaked into the current response")
+            runs += 1
+    require(sum((scale(ticks(w)) for w in rows_for), G(0)) <= scale(2), "packet mass")
+    require(len(rows_for) < runs, "no test of shared packets")
+    print(f"{runs} causal histories | {len(rows_for)} packets | {len(answers)} partial observations")
+
+
+def schedule_audit(depth=128):
+    # Each threshold belongs to the phase interval on its right.
+    # Rigorous rational enclosure makes the sorting independent of floats.
+    path_count = (1, 1, 1)
+    cutoffs = []
+    totals = []
+    failed = [None]*3
+    samples = 0
+    for n in range(1, depth+1):
+        path_count = tuple(sum(SIZES[j]*path_count[j] for j in ZONES if j != i)
+                           for i in ZONES)
+        low, high = n*K[0], n*K[1]
+        m = down(low)
+        require(m == down(high), "phase outside certified interval")
+        cutoffs.append((low-m, high-m, n))
+        ordered = sorted(cutoffs)
+        require(ordered[0][0] > 0 and ordered[-1][1] < 1 and
+                all(x[1] < y[0] for x, y in zip(ordered, ordered[1:])), "ambiguous phase")
+        counts_by_total = {m: 0, m+1: 0}
+        for r, entry in enumerate(ordered):
+            if entry[-1] == n:
+                counts_by_total = {m: n-r, m+1: r+1}
+                break
+        words = set()
+        if n <= 16 or n in (32, 64, depth):
+            intervals = [(F(0), F(0), 0)]+ordered+[(F(1), F(1), 0)]
+            for x, y in zip(intervals, intervals[1:]):
+                phase = (x[1]+y[0])/2
+                sums = [clock(i, phase) for i in range(n+1)]
+                w = tuple(b-a for a, b in zip(sums, sums[1:]))
+                require(set(w) <= {6, 7}, "wrong actions")
+                words.add(w)
+            require(len(words) == n+1 and
+                    all(sum(sum(w) == d for w in words) == k for d, k in counts_by_total.items()),
+                    "nonseparating clocks")
+            samples += len(words)
+        reserve_needed = 0
+        for i in ZONES:
+            for budget, how_many in counts_by_total.items():
+                need = width(path_count[i]*how_many)-budget
+                require(width(path_count[i]) <= budget+2, "fixed clock failed")
+                if need > 2 and failed[i] is None:
+                    failed[i] = n
+                reserve_needed = max(reserve_needed, need)
+        totals.append(reserve_needed)
+        if n == 2:
+            require(counts_by_total == {12: 1, 13: 2} and
+                    path_count[0]*2 == 1004 > fib(16) == 987, "same total")
+    require(failed == [2, 3, 3], "clock obstruction")
+    print(f"{samples} mechanical words | first missed deadlines {failed} | "
+          f"joint reserve at 2,4,8,...,{depth}: {[totals[2**j-1] for j in range(1, depth.bit_length())]}")
+
+
+def past_clock(depth=64, past=512):
+    """Separate past and future cuts. Count actual timing words on the same past."""
+    from bisect import bisect_right
+
+    def cut(j):
+        lo, hi = sorted((j*K[0], j*K[1]))
+        i = down(lo)
+        require(i == down(hi), "ambiguous floor")
+        return lo-i, hi-i
+
+    bounds = {j: cut(j) for j in range(-past, depth+1)}
+    ordered = sorted(bounds, key=bounds.get)
+    require(ordered[0] == 0 and all(bounds[i][1] < bounds[j][0]
+            for i, j in zip(ordered, ordered[1:])), "overlapping timing cuts")
+    # Use only these certified ranks in the combinatorial part of the decoder.
+    ranks = {j: i for i, j in enumerate(ordered)}
+
+    def read(theta, start, end):
+        sums = []
+        for i in range(start, end+1):
+            lo, hi = sorted((i*K[0], i*K[1]))
+            require(up(lo-theta) == up(hi-theta), "timing sample outside cell")
+            sums.append(up(lo-theta))
+        return tuple(y-x for x, y in zip(sums, sums[1:]))
+
+    counts_by_start = (1, 1, 1)
+    plans = []
+    first = None
+    cells = 0
+    for n in range(1, depth+1):
+        counts_by_start = tuple(sum(SIZES[j]*counts_by_start[j] for j in ZONES if j != i)
+                                for i in ZONES)
+        future = sorted(ranks[i] for i in range(1, n+1))
+        for ell in range(past+1):
+            old = sorted(ranks[-i] for i in range(ell+1))
+            keys = [bisect_right(old, w) for w in future]
+            if len(set(keys)) == n:
+                break
+        else:
+            raise AssertionError("past too short")
+        plans.append(ell)
+        cells += ell+1
+        base = down(n*K[0])
+        # Crossing a nonterminal future cutoff in the same past interval
+        # produces two words with the same total. Both must fit the report.
+        for w in future:
+            if w == ranks[n]:
+                continue
+            total = base+(w < ranks[n])
+            required = width(2*max(counts_by_start))-total
+            require(required <= 4, "two schedules exceed bound")
+            if required > 3 and first is None:
+                first = n
+        if n == 19:
+            amount = 2*counts_by_start[0]
+            require(ranks[2] > ranks[19] and base == 121 and
+                    amount == 59_458_892_697_430_456_578_092_700 and
+                    amount > fib(125) == 59_425_114_757_512_643_212_875_125, "19-step deficit")
+            # Even a very long common past leaves two distinct answers.
+            prev, nxt = ordered[ranks[2]-1], ordered[ranks[2]+1]
+            a = (bounds[prev][1]+bounds[2][0])/2
+            b = (bounds[2][1]+bounds[nxt][0])/2
+            u, v = read(a, 0, n), read(b, 0, n)
+            require(read(a, -past, 0) == read(b, -past, 0) and
+                    sum(u) == sum(v) == base and
+                    [k for k, (x, y) in enumerate(zip(u, v), 1) if x != y] == [2, 3],
+                    "clock fork")
+        # For selected horizons reconstruct both observed parts of each
+        # joint word, independently of the ranking test.
+        if n in (2, 3, 19, depth):
+            points = sorted([*old, *future])
+            groups = {}
+            for a, b in zip(points, points[1:]+[len(ordered)]):
+                left = bounds[ordered[a]][1]
+                right = bounds[ordered[b]][0] if b < len(ordered) else F(1)
+                theta = (left+right)/2
+                previous = read(theta, -ell, 0)
+                groups.setdefault(previous, set()).add(read(theta, 0, n))
+            require(len(groups) == ell+1 and sum(map(len, groups.values())) == ell+n+1
+                    and max(map(len, groups.values())) == 2, "mistaken past refinement")
+    require(first == 19, "first four-tick obstruction")
+    print(f"{cells} past cells | first four-tick deadline {first} | "
+          f"past lengths for 2,3,19,{depth}: {[plans[i-1] for i in (2, 3, 19, depth)]}")
+
+
+def phase_receipts(depth=12, horizon=128):
+    """Count possible clock extensions and compare the same order before/after proof."""
+    from bisect import bisect_left
+
+    top = 3*horizon+depth
+    floor = [down(j*K[0]) for j in range(top+1)]
+    require(all(floor[j] == down(j*K[1]) for j in range(top+1)), "uncertain phase count")
+    lower = [i*K[0]-n for i, n in enumerate(floor)]+[F(1)]
+    upper = [i*K[1]-n for i, n in enumerate(floor)]+[F(1)]
+    last = top+1
+    rank = sorted(range(last+1), key=lower.__getitem__)
+    require(all(upper[a] < lower[b] for a, b in zip(rank, rank[1:])), "clock gap")
+    inverse = {j: k for k, j in enumerate(rank)}
+    full = []
+    prev = []
+    paths = [(1, 1, 1)]
+    for i in range(top+1):
+        prev = sorted([*prev, inverse[i]])
+        full.append(prev)
+        paths.append(tuple(sum(SIZES[j]*paths[-1][j] for j in ZONES if i != j)
+                           for i in ZONES))
+
+    def count(length, a, b):
+        return bisect_left(full[length], inverse[b])-bisect_left(full[length], inverse[a])
+
+    def old_cost(amount, modes):
+        t = width((amount+modes-1)//modes)
+        require((t == 0 or modes*fib(t) < amount) and
+                amount <= modes*fib(t+1), "old order capacity")
+        return t
+
+    def check_cells(d):
+        out = [rank[i] for i in full[d]]+[last]
+        return list(zip(out, out[1:]))
+
+    pair_counts = bills = cuts = 0
+    for d in range(depth+1):
+        for a, b in check_cells(d):
+            lo, hi = lower[b]-upper[a], upper[b]-lower[a]
+            require(0 < lo <= hi <= 1, "bad gap")
+            for n in range(1, horizon+1):
+                h = 3*n+depth
+                m = count(n+d, a, b)
+                old = count(h, a, b)
+                # The exact discrepancy is bounded by the distance between
+                # the endpoint indices, with 1 identified with index 0.
+                gap = abs((0 if b == last else b)-a)
+                for length, val in ((n+d, m), (h, old)):
+                    require(1 <= val <= length-d+1, "extension count")
+                    if gap:
+                        require((length+1)*hi-gap < val < (length+1)*lo+gap,
+                                "phase discrepancy")
+                    else:
+                        require(val == length+1, "root cell")
+                # At absolute depth d+n the worst clock is at the left end.
+                latest = floor[n+d-a]+1+floor[a]
+                allowed = floor[n+d]+1
+                require(allowed-latest == int(inverse[n+d] < inverse[a]),
+                        "released time")
+                if n <= 12:
+                    # Sample each refinement between two successive cuts.
+                    order = [rank[i] for i in full[n+d] if inverse[a] <= i < inverse[b]]+[b]
+                    durations = [clock(n+d, (upper[i]+lower[j])/2)
+                                 for i, j in zip(order, order[1:])]
+                    require(len(durations) == m and max(durations) == latest,
+                            "worst time not attained")
+                cuts += 1
+                if n in (1, 7, 16, 32, 64, horizon):
+                    for zone in ZONES:
+                        if (d == 0 and zone != 0) or (d == 1 and zone == 0):
+                            continue
+                        total = (h+1)*paths[h][0]
+                        certified = old*paths[h-d][zone]
+                        for channels in (1, 2):
+                            modes = paths[n][zone]**2*m**channels
+                            high = old_cost(total, modes)
+                            low = old_cost(certified, modes)
+                            require(low <= high, "claim increases cost")
+                            bills += 1
+    require(check_cells(1) == [(0, 1), (1, last)] and
+            check_cells(2) == [(0, 1), (1, 2), (2, last)], "first two partitions")
+    for m in range(2, top+1):
+        parent = count(m, 1, last)
+        u, v = count(m, 1, 2), count(m, 2, last)
+        require(parent == u+v and parent**2-u**2-v**2 == 2*u*v > 0, "mixed pairs")
+        pair_counts += 1
+    f, g = lower[1], upper[1]
+    require(F(2, 5) < f < g < F(41, 100) and PHI < G(F(13, 8)), "refund range")
+    require((1-g)**2*F(8, 13)-g**2-(1-2*f)**2 > F(3, 500), "additive clock model")
+    a, b = 2*f*(1-2*g)/(1-f)**2, 2*g*(1-2*f)/(1-g)**2
+    require(F(42833448, 10**8) < a < b < F(42833449, 10**8), "independent phase share")
+    print(f"{cuts} phase refinements | {bills} paired receipts | {pair_counts} mixed counts "
+          "| distinct phase pairs 42.833448% to 42.833449%")
+
+
 if __name__ == "__main__":
     windows()
     settlement()
@@ -381,3 +681,8 @@ if __name__ == "__main__":
     origin_receipts()
     stopped()
     first_branch()
+    suffixes()
+    causal_packets()
+    schedule_audit()
+    past_clock()
+    phase_receipts()

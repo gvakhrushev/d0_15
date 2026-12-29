@@ -1601,3 +1601,167 @@ theorem terminal_visit {Ω : Type*} [Fintype Ω]
 #print axioms terminal_visit
 end D0.PaidPreparation
 end
+
+/-! Fresh preparations and a single measured nonstationary path.
+The public old word is fixed separately in each trial. -/
+noncomputable section
+namespace D0.PaidPreparation
+
+/-- Compactness is used for starting a new comparison, with its own
+initial queue. It is not asserted for all unfinished reader states. -/
+theorem uniform_tail {K : Type*} [TopologicalSpace K]
+    (states : Set K) (compact : IsCompact states) (risk : ℕ → K → ℝ)
+    (mono : ∀ q ∈ states, Antitone (fun n => risk n q))
+    (ε : ℝ) (openRisk : ∀ n, IsOpen {q | risk n q < ε})
+    (eventual : ∀ q ∈ states, ∃ n, risk n q < ε) :
+    ∃ n, ∀ q ∈ states, risk n q < ε := by
+  let ok (q : K) (w : List Unit) := risk w.length q < ε
+  have has (q : K) (h : q ∈ states) : ∃ w, ok q w := by
+    obtain ⟨n, hn⟩ := eventual q h
+    exact ⟨List.replicate n (), by simpa [ok] using hn⟩
+  obtain ⟨n, all⟩ := compact_opportunity states compact ok (fun w => openRisk w.length) has
+  refine ⟨n, fun q h => ?_⟩
+  obtain ⟨w, le, hit⟩ := all q h
+  exact lt_of_le_of_lt (mono q h le) hit
+
+/-- Count compatible restarts through the end of this very sample.
+No stationarity, infinite extension, or independence of starts is required. -/
+theorem suffix_pressure (n : ℕ) (B : ℝ) (nonneg : 0 ≤ B)
+    (x pending : ℕ → ℝ)
+    (upper : ∀ i < n, x i ≤ B) (pos : ∀ i < n, 0 ≤ pending i)
+    (admit : ∀ i < n, (∀ k ≤ n-i, 0 ≤ ∑ j ∈ Finset.range k, x (j+i)) →
+      1 ≤ pending i) :
+    (∑ i ∈ Finset.range n, x i) + shortage n x ≤ B * ∑ i ∈ Finset.range n, pending i := by
+  induction n generalizing x pending with
+  | zero => simp [shortage]
+  | succ n ih =>
+    let y (k : ℕ) := x (k+1)
+    have tail := ih y (fun k => pending (k+1))
+      (fun i h => upper (i+1) (by omega)) (fun i h => pos (i+1) (by omega))
+      (fun i h cut => admit (i+1) (by omega) (fun k hk => by
+        simpa only [y, Nat.add_assoc] using cut k (by omega)))
+    have step : x 0 + shortage (n+1) x ≤ shortage n y + B * pending 0 := by
+      by_cases h : shortage (n+1) x ≤ 0
+      · have ready := admit 0 (by omega) (by
+          simpa using (shortage_iff (n+1) x 0).mp h)
+        have nn := (shortage_iff n y _).mp le_rfl 0 (Nat.zero_le _)
+        simp only [Finset.range_zero, Finset.sum_empty] at nn
+        linarith [upper 0 (by omega), mul_le_mul_of_nonneg_left ready nonneg]
+      · rw [shortage] at h ⊢
+        rw [max_eq_right (by simp only [max_le_iff, le_refl, true_and] at h
+                             exact le_of_not_ge h)]
+        change x 0 + (shortage n y - x 0) ≤ _
+        linarith [mul_nonneg nonneg (pos 0 (by omega))]
+    rw [Finset.sum_range_succ', Finset.sum_range_succ']
+    unfold y at step tail
+    linarith
+
+/-- If marks and phase are independent, a decoder using the stored
+time word can guess only as many phase classes at each mark prefix as
+it has distinct eligible reports. Here 'hit' counts the contribution
+to the probability of a correct guess, not a conditional probability. -/
+theorem phase_capacity {U : Type*} [Fintype U]
+    (p hit m : U → ℝ) (width atoms rooms : ℝ)
+    (pos : 0 ≤ width) (nn : ∀ u, 0 ≤ m u)
+    (small : ∀ u, p u ≤ width)
+    (independent : ∀ u, atoms * hit u ≤ p u * m u)
+    (capacity : (∑ u, m u) ≤ rooms) :
+    atoms * (∑ u, hit u) ≤ width * rooms := by
+  rw [Finset.mul_sum]
+  calc
+    _ ≤ ∑ u, width * m u := Finset.sum_le_sum (fun u _ =>
+      (independent u).trans (mul_le_mul_of_nonneg_right (small u) (nn u)))
+    _ ≤ width * rooms := by
+      rw [← Finset.mul_sum]
+      exact mul_le_mul_of_nonneg_left capacity pos
+
+/-- Count all receipts with a look-back included in the same budget.
+There are at most j+1 observed pasts at depth j. Each placement costs
+a factor r per step of access, in addition to the remaining message. -/
+theorem paid_past_budget (n : ℕ) (r width : ℝ)
+    (hr : 0 ≤ r) (less : r < 1) (hw : 0 ≤ width) (count : ℕ → ℝ)
+    (cost : ∀ j < n, count j ≤ width * ((j : ℝ) + 1) * r ^ j) :
+    (∑ j ∈ Finset.range n, count j) ≤ width / (1-r)^2 := by
+  have series (k : ℕ) :
+      (∑ j ∈ Finset.range k, width * ((j : ℝ) + 1) * r ^ j) * (1-r)^2 =
+        width * (1 - r ^ k * (1 + k * (1-r))) := by
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [Finset.sum_range_succ, add_mul, ih, pow_succ, Nat.cast_succ]
+      ring
+  have one : 0 < 1-r := sub_pos.mpr less
+  refine (Finset.sum_le_sum (s := Finset.range n)
+    (fun j hj => cost j (Finset.mem_range.mp hj))).trans ?_
+  rw [le_div_iff₀ (by positivity : 0 < (1-r)^2), series]
+  have rest : 0 ≤ width * (r ^ n * (1 + n * (1-r))) := by positivity
+  linarith
+
+/-- At visits to the same recorded neighbourhood, a forecast obeying
+the stated local oscillation bound is tested by the actual responses.
+All quantities are unnormalised counts except for the forecast and errors. -/
+theorem visit_forecast (n : ℕ) (visits prediction hits : ℕ → ℝ)
+    (p q ε sampling table : ℝ)
+    (localError : ∀ i < n, |visits i * (prediction i - p)| ≤ visits i * ε)
+    (observed : |∑ i ∈ Finset.range n, (hits i - visits i * prediction i)| ≤ sampling)
+    (measured : |∑ i ∈ Finset.range n, (hits i - visits i * q)| ≤ table) :
+    |(∑ i ∈ Finset.range n, visits i) * (p-q)| ≤
+      (∑ i ∈ Finset.range n, visits i) * ε + sampling + table := by
+  have osc : |∑ i ∈ Finset.range n, visits i * (prediction i - p)| ≤
+      (∑ i ∈ Finset.range n, visits i) * ε := by
+    rw [Finset.sum_mul]
+    exact (Finset.abs_sum_le_sum_abs _ _).trans
+      (Finset.sum_le_sum (fun i hi => localError i (Finset.mem_range.mp hi)))
+  have eq : (∑ i ∈ Finset.range n, visits i * (prediction i - p)) +
+      (∑ i ∈ Finset.range n, (hits i - visits i * prediction i)) +
+      (∑ i ∈ Finset.range n, visits i) * (p-q) =
+        ∑ i ∈ Finset.range n, (hits i - visits i * q) := by
+    rw [Finset.sum_mul, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl (fun i _ => by ring)
+  rw [abs_le] at osc observed measured ⊢
+  constructor <;> linarith
+
+/-- A single phase pool would split additively. At the first
+two horizons the same left cell fixes the scale. Even the largest
+permitted refund on the right cannot cover this deficit. -/
+theorem phase_split (f parent first second : ℝ)
+    (lo : 40 / 100 ≤ f) (hi : f ≤ 41 / 100)
+    (old : (1-f)^2 * (8/13) ≤ parent)
+    (young : first ≤ f^2) (last : second ≤ (1-2*f)^2) :
+    3/500 < parent - (first + second) := by
+  have a : (59/100 : ℝ)^2 ≤ (1-f)^2 := by
+    apply pow_le_pow_left₀ <;> linarith
+  have b : f^2 ≤ (41/100 : ℝ)^2 := by
+    apply pow_le_pow_left₀ <;> linarith
+  have c : (1-2*f)^2 ≤ (1/5 : ℝ)^2 := by
+    apply pow_le_pow_left₀ <;> linarith
+  linarith
+
+/-- Two independently chosen schedules split into both diagonal
+rectangles and the two distinguishable mixed rectangles. -/
+theorem phase_pairs (m k : ℕ) :
+    (m+k)^2 = m^2 + k^2 + 2*m*k := by ring
+
+/-- The leftmost cell has no possible refund. When the service
+capacity already has the required square ratio, matching weights
+on the same leaves is equivalent to no mean refund anywhere. -/
+theorem phase_refund {U : Type*} (root : U) (v w refund : U → ℝ)
+    (square : ∀ u, w u = 2 * v u - refund u)
+    (leftmost : refund root = 0) :
+    (∀ u t, w u - 2 * v u = w t - 2 * v t) ↔ ∀ u, refund u = 0 := by
+  constructor
+  · intro h u
+    linarith [h u root, square root, square u]
+  · intro h u t
+    linarith [h u, h t, square u, square t]
+
+#print axioms phase_split
+#print axioms phase_pairs
+#print axioms phase_refund
+#print axioms paid_past_budget
+#print axioms visit_forecast
+#print axioms phase_capacity
+#print axioms uniform_tail
+#print axioms suffix_pressure
+end D0.PaidPreparation
+end
