@@ -311,7 +311,7 @@ $$
 p+p^2=1.
 $$
 
-In [`cylWeight`](../03_FORMALIZATION/D0/CondensedAnchor/DetectorSupportGoldenWeight.lean#L27-L56) the letters $A,B$ are `true,false` respectively. Summing over the two extensions multiplies the parent weight by $p+p^2=1$. The trial weights $1/2,1/4$ fail this test. The product law is an input. It differs from the [variable-length code](../02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29/OBSERVATIONS_RU.md#L55-L77) $A\mapsto0,B\mapsto10$ for the same letters.
+In [`cylWeight`](../03_FORMALIZATION/D0/CondensedAnchor/DetectorSupportGoldenWeight.lean#L27-L56) the letters $A,B$ are `true,false` respectively. Summing over the two extensions multiplies the parent weight by $p+p^2=1$. The trial weights $1/2,1/4$ fail this test. The product law is an input (`D0-CONDENSED-GOLDEN-WEIGHT-ANCHOR-001`). It differs from the [variable-length code](../02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29/OBSERVATIONS_RU.md#L55-L77) $A\mapsto0,B\mapsto10$ for the same letters.
 
 ### 01.4.0 No hidden points: the inverse limit *is* the support (forced)
 
@@ -663,6 +663,8 @@ Every ratio of finite cardinalities with nonzero denominator is rational
 a different realization. Choosing $\varphi$ among irrational numbers
 takes an additional condition (`D0-PHI-HURWITZ-CLASS-CANONIZATION-001`).
 
+**Orientation of a shift.** For the Lucas numbers $L_n=\varphi^n+(-\varphi^{-1})^n$ take the sign of $\varphi^n-L_n$ as the orientation at address $n$. It is positive at odd addresses. A shift by $k$ preserves every sign [exactly for even $k$](../03_FORMALIZATION/D0/Foundation/CascadeFloorOrientationParity.lean#L33-L42) (`D0-CASCADE-FLOOR-ORIENTATION-PARITY-001`). Choosing the least positive such shift gives two. The orientation rule and the minimality requirement are separate inputs.
+
 **How many zones?** `D0-CASCADE-CARRIED-ASSEMBLY-001` adds a conjugacy-class test and a reflection
 test to the table. Each test compares particular
 objects. Counting tests does not count physical zones.
@@ -715,8 +717,7 @@ by arity must answer two questions.
 
 For example, with one history there are at
 most two arities, and with three there
-are at most four. For two histories both
-questions can be checked directly.
+are at most four. For two histories both questions can be checked directly.
 
 **Realization.** In `D0-CONCRETE-INDEPENDENT-DETECTION-REPAIR-SEMANTICS-001` and its [right-side extension](../03_FORMALIZATION/D0/Foundation/IndependentDetectionSideSymmetryBoundary.lean#L132-L155)
 the following comparisons suffice.
@@ -732,8 +733,7 @@ Start with both history bits zero. Flip the right bit while keeping the
 left fixed. This changes the last
 two answers. The left-only answer stays fixed. Flipping just the left bit instead
 has the opposite effect on the single-side tests. Both arity-one supports are
-therefore realized, and one can tell
-them apart when the sides have names.
+therefore realized, and one can tell them apart when the sides have names.
 
 **Labelled sides.** If the labels are
 physical, there are four distinct supports.
@@ -760,6 +760,14 @@ supplies a `FaithfulRepairSceneRepresentation`. With
 $q_T=44$, four roles and a dyad of size two, the capacity
 [rule](../03_FORMALIZATION/D0/Foundation/ConcreteRepairForcingCanonicity.lean#L148-L174) gives $44/4+2(r-1)$ at rank $r$, hence $9,11,13$.
 
+**Which detector rules are admitted?** Distinguish a side from a coordinate. A test might compare both sides using only the membership coordinate. The side count above tests dependence on their histories. The next count asks which coordinates a comparison uses.
+
+1. Hold the current input fixed. A candidate passes the [class test](../03_FORMALIZATION/D0/Foundation/M1ClassAdmissibility.lean#L143-L161) if its answer is identical under all external catalogues (`D0-M1-CLASS-ADMISSIBILITY-001`). For $x,y\in\{0,1\}$ and $o$ a bit on each possible input value, a truth table has $4\cdot4=16$ entries. Independence leaves $2^4=16$ possible tables, one bit per ordered input pair. In particular, [both constant answers](../03_FORMALIZATION/D0/Synthesis/DetectorM1PredicateBoundary.lean#L98-L106) pass. Thus this class predicate cannot select a unique comparison by `M1Forced` (`D0-DETECTOR-M1-PREDICATE-BOUNDARY-001`).
+2. For a table $D(o,x,y)$ independent of the catalogue $o$, evaluate at the constant-zero catalogue to get a [table on the current pair](../03_FORMALIZATION/D0/Synthesis/DetectorCatalogueFreedom.lean#L57-L86). Its lift recovers $D$. For comparison, the test $o(x)=o(y)$ at $(0,1)$ gives the bits $1,0,0,1$ for catalogues $00,01,10,11$. Complementing **all** labels leaves this equality unchanged. The criterion rules out the displayed test when the labels are supplied externally. An order computed from the current pair can still pass (`D0-DETECTOR-CATALOGUE-FREEDOM-001`).
+3. For a nonempty history space, fixing a history on each side likewise recovers a bare table from any comparison invariant under independent history changes. Lifting in either direction [identifies the two invariant classes](../03_FORMALIZATION/D0/Synthesis/DetectorLayerEquivalence.lean#L56-L83) through their common current tables (`D0-DETECTOR-LAYER-EQUIVALENCE-001`).
+4. In a three-coordinate model of membership, value and history, a nonempty support that cannot split into smaller nonempty supports is a singleton. A history-invariant comparison has [two possible primitive profiles](../03_FORMALIZATION/D0/Synthesis/TypedDetectorPrimitiveExhaustion.lean#L138-L178), membership and value. Both occur. Equality of readable histories supplies the third outside this class (`D0-TYPED-DETECTOR-PRIMITIVE-EXHAUSTION-001`).
+5. For a [physical representation](../03_FORMALIZATION/D0/Synthesis/DetectorM1ClassRepresentation.lean#L47-L72), show that admissibility agrees in both directions with class membership and that the table map is injective on admitted inputs. Then the [primitive images](../03_FORMALIZATION/D0/Synthesis/DetectorM1ClassRepresentation.lean#L134-L147) are among those two profiles (`D0-DETECTOR-M1-CLASS-REPRESENTATION-001`). Whether a particular detector has this representation depends on its available records and tests.
+
 **Why individual arities do not compose.** Take a test that returns the left history.
 Compare its output to itself. Agreement is constant, so this comparison has
 arity zero. Compare it to the right history. Agreement can change when either history
@@ -782,8 +790,7 @@ be recovered exactly, two different patterns cannot have the same record. Hence 
 counts joint records. Applying the bound requires showing
 that all these configurations can be prepared and read.
 
-**From order to circulation.** A product
-of mere frame differences around a loop
+**From order to circulation.** A product of mere frame differences around a loop
 telescopes to the identity, as in $(a^{-1}b)(b^{-1}c)(c^{-1}a)=1$. With actual edge maps $u,v,w$ the product can instead be $uvw\ne1$.
 A frame change gives $(a^{-1}ub)(b^{-1}vc)(c^{-1}wa)=a^{-1}(uvw)a$. In $S_3$ the commutator itself can
 change, while its conjugacy class is invariant
@@ -900,18 +907,11 @@ p_-=\frac12-\delta_0.
 $$
 
 Their difference is `2δ₀`. A detector reporting only
-the total mass 1 loses the asymmetry. A detector
-reporting the absolute gap can
-recover the unordered pair,
-but still needs a convention for the direct branch.
+the total mass 1 loses the asymmetry. A detector reporting the absolute gap can recover the unordered pair, but still needs a convention for the direct branch.
 
-This distinction also occurs for the
-signed roles below. The count of
-outcomes alone cannot decide which label
-was produced or how labels compose.
+This distinction also occurs for the signed roles below. The count of outcomes alone cannot decide which label was produced or how labels compose.
 
-For a direct check of the normalization
-substitute `δ₀ = (√5−2)/2`. One obtains
+For a direct check of the normalization substitute `δ₀ = (√5−2)/2`. One obtains
 `(√5−1)/2` for the direct branch and `(3−√5)/2`
 for the return, exactly as in §01.6.
 
@@ -925,7 +925,7 @@ Thus $Q(4)=1$. The branch weights alone fix only the initial gap.
 
 ### 01.7.1 Terminal two-port realization of `\{A,B,C,D\}`
 
-Suppose two distinguishable input lines each report one of the ports 3 and 4. Keep both addresses in input order and allow all pairs. Encoding $3\mapsto0,4\mapsto1$ gives the [four roles](../03_FORMALIZATION/D0/Core/DyadABCD.lean#L5-L17)
+Suppose two distinguishable input lines each report one of the ports 3 and 4. Keep both addresses in input order and allow all pairs. Encoding $3\mapsto0,4\mapsto1$ gives the [four roles](../03_FORMALIZATION/D0/Core/DyadABCD.lean#L5-L17) (`D0-ABCD-001`)
 
 $$
 A=(3,3),\qquad
@@ -943,13 +943,9 @@ $$
 In the quaternion representation of §01.7.1A let $I,J,K$ now denote the three imaginary units and $\mathrm{Id}$ the identity. Assign the representatives
 
 $$
-U_A=\mathrm{Id},
+U_A=\mathrm{Id}, \qquad U_B=I,
 \qquad
-U_B=I,
-\qquad
-U_C=J,
-\qquad
-U_D=K.
+U_C=J, \qquad U_D=K.
 $$
 
 This assigns eight signed labels. Realizing all eight as distinguishable outputs needs a preparation and a test. Counting them as sites needs the construction in §01.8.
@@ -962,7 +958,7 @@ $$
 A\mapsto 1,\qquad B\mapsto i,\qquad C\mapsto j,\qquad D\mapsto k,
 $$
 
-Extend the assignment by signs. The [typed cocycle](../03_FORMALIZATION/D0/Representation/Omega8Q8TypedBridge.lean) lists the positive axes in order $D,C,B$. To preserve multiplication and the positive choices for $B,C$, [send](../03_FORMALIZATION/D0/Representation/OrientationZoneDescentNoGo.lean) $(i,j,k)$ to $(k,j,-i)$, since $kj=-i$. Merely exchanging $i$ and $k$ reverses this product.
+Extend the assignment by signs. The [typed cocycle](../03_FORMALIZATION/D0/Representation/Omega8Q8TypedBridge.lean) lists the positive axes in order $D,C,B$. To preserve multiplication and the positive choices for $B,C$, [send](../03_FORMALIZATION/D0/Representation/OrientationZoneDescentNoGo.lean) $(i,j,k)$ to $(k,j,-i)$, since $kj=-i$. Merely exchanging $i$ and $k$ reverses this product (`D0-OMEGA8-Q8-TYPED-BRIDGE-001`).
 
 **Which group laws fit?** Suppose $G$ has at most eight elements and some $xy\ne yx$. Require each cyclic subgroup to be invariant
 under conjugation. This extra condition does not follow from M1. Given a group element, a process can compute a conjugate internally.
@@ -978,6 +974,8 @@ conjugation in $Q_8$ fixes or inverts each element. See the [proof and table map
 **Controls.** The [subgroup check](../04_CERTIFICATES/vp_q8_dedekind_minimality.py) finds three nonnormal subgroups in $S_3$ and four in the dihedral group of order eight. The cyclic group passes normality but commutes. A different test compares the square of
 a lift. In the typed product the bit for the central sign is $x^2+xy+y^2$ on $\mathbb F_2^2$ ([`typed_square`](../03_FORMALIZATION/D0/Representation/OrientationZoneDescentNoGo.lean#L193-L210)), equal to one on every nonzero pair. The split form $xy$ vanishes at $(1,0)$ (`D0-Q8-ANISOTROPY-SELECT-001`). Excluding such directions needs a separate reason.
 
+**On the eight labels.** In order $1,i,j,k,-1,-i,-j,-k$ use the mean projector $E_0$, the odd projector $E_4$ and $E_3=I-E_0-E_4$. The [rational matrix check](../03_FORMALIZATION/D0/UnifiedFiniteCore/Q8Terminal.lean#L53-L80) uses `native_decide` for idempotence, completeness, three ordered cross products and traces $1,4,3$ (`D0-Q8-TERMINAL-FOURIER-001`). Symmetry of the matrices gives the reverse products by transposition. The halt point of §01.8 changes the mean-zero subspace.
+
 ### 01.7.1B Which operations leave the same two signs?
 
 In $Q_8$ the commutator subgroup, the centre and the intersection of the maximal subgroups coincide.
@@ -986,7 +984,7 @@ $$
 [Q_8,Q_8]=Z(Q_8)=\Phi(Q_8)=\{\pm1\}.
 $$
 
-Identify $-1$ with the bit 1. Since commutators are central, multiplying either lift by a sign leaves the commutator unchanged and products in either argument add the bits. The resulting form on $Q_8/Z(Q_8)\simeq\mathbb F_2^2$ is alternating. In the basis of $i,j$, the off-diagonal entry is $a=1$ since $ij=-ji$. The [determinant](../03_FORMALIZATION/D0/Foundation/BranchSymplecticForcing.lean#L18-L34) is $-a^2=a$ (`D0-BRANCH-SYMPLECTIC-FORCING-001`). In [role coordinates](../03_FORMALIZATION/D0/Core/RoleAlternatingPairing.lean#L40-L60) the bit is 1 exactly on two distinct nonzero roles. The calculation presupposes the plane and cannot select the group.
+Identify $-1$ with the bit 1. Since commutators are central, multiplying either lift by a sign leaves the commutator unchanged and products in either argument add the bits. The resulting form on $Q_8/Z(Q_8)\simeq\mathbb F_2^2$ is alternating. In the basis of $i,j$, the off-diagonal entry is $a=1$ since $ij=-ji$. The [determinant](../03_FORMALIZATION/D0/Foundation/BranchSymplecticForcing.lean#L18-L34) is $-a^2=a$ (`D0-BRANCH-SYMPLECTIC-FORCING-001`). In [role coordinates](../03_FORMALIZATION/D0/Core/RoleAlternatingPairing.lean#L40-L60) the bit is 1 exactly on two distinct nonzero roles (`D0-ROLE-ALTERNATING-PAIRING-001`). Every permutation fixing $A$ preserves that condition [and hence the bit](../03_FORMALIZATION/D0/Core/RoleAlternatingPairing.lean#L71-L102) (`D0-CANONICAL-CROSS-ROLE-Z2-FLUX-001`). The calculation presupposes the plane and cannot select the group.
 
 | object | what it records |
 |---|---|
@@ -995,6 +993,8 @@ Identify $-1$ with the bit 1. Since commutators are central, multiplying either 
 | `\Phi(Q_8)` | The two elements common to all three maximal subgroups |
 
 For example, $ij=k$ while $ji=-k$. The sign cannot recover every word, since $i^4=1$ also represents the empty product. Each noncentral element generates one of $\langle i\rangle,\langle j\rangle,\langle k\rangle$. Two different such subgroups generate the whole group, so these three are exactly the maximal subgroups.
+
+The bit above describes a group commutator. For the [real generator matrices](../03_FORMALIZATION/D0/Geometry/QuaternionMixedCurvature.lean#L90-L102), the additive commutator $G_0G_1-G_1G_0=2G_2$ and its cyclic partners have [squared Frobenius norm](../03_FORMALIZATION/D0/Geometry/QuaternionMixedCurvature.lean#L126-L140) 16, with zero for equal indices (`D0-QUATERNION-CROSS-ROLE-COMMUTATOR-ALGEBRA-001`). A spacetime interpretation needs a connection and a transport law.
 
 ### 01.7.1C Quaternion signs and the rotation interpretation
 
@@ -1014,7 +1014,7 @@ An algebra dimension, a group order and an adjacency rank can coincide while ref
 
 ### 01.7.2 Proof cell: eight oriented terminal-role states Ω8 detector cycle
 
-**Claim within this representation.** With the product in §01.7.1A,
+**Claim within this representation.** The [cardinality statement](../03_FORMALIZATION/D0/Core/DyadABCD.lean#L15-L17) (`D0-OMEGA8-001`) gives eight labels. With the product in §01.7.1A,
 
 ```math
 \Omega_8=\{A,B,C,D\}\times\{+,-\}\ \cong\ Q_8,
@@ -1040,7 +1040,7 @@ A\mapsto(2,0),\quad B\mapsto(0,2),\quad C,D\mapsto(1,1).
 
 ## 01.8 From eight oriented terminal-role states Ω8 to V9 and construction of the finite incidence graph
 
-To record a separate halt state, extend the signed set by a point. The [finite types](../03_FORMALIZATION/D0/Core/FiniteTypes.lean#L9-L37) use $V_{11}=V_9\sqcup\mathrm{Dyad}$ and $V_{13}=V_9\sqcup\mathrm{Role}$. The graph takes **disjoint copies** of all three sets.
+To record a separate halt state, extend the signed set by a point (`D0-CAPACITY-V9-001`). The [finite types](../03_FORMALIZATION/D0/Core/FiniteTypes.lean#L9-L37) use $V_{11}=V_9\sqcup\mathrm{Dyad}$ (`D0-CAPACITY-V11-001`) and $V_{13}=V_9\sqcup\mathrm{Role}$ (`D0-CAPACITY-V13-001`). The graph takes **disjoint copies** of all three sets.
 
 $$
 V_9=\Omega_8\sqcup\{\omega_0\}.
@@ -1078,6 +1078,8 @@ $$
 
 Each square specifies the required value or difference. The minimum checks consistency of the inputs 8, 1, 2, 2. See §01.7 for the signed roles and §§01.20–22 for the proposed capacity rule. `D0-SCENE-002` is a historical label.
 
+The [Lucas defect](../03_FORMALIZATION/D0/Foundation/LucasDefectSign.lean#L51-L54) $\varphi^n-L_n=(-1)^{n+1}\varphi^{-n}$ explains the even shifts of §01.6.1c (`D0-LUCAS-DEFECT-SIGN-001`). For a different bound, let $n$ count primitive profiles and permit every binary extension of rank $1\le k\le n$. Then $9+2^k\le13$ for every allowed $k$ [exactly when $n\le2$](../03_FORMALIZATION/D0/Synthesis/DetectionSceneBoundEquivalence.lean#L103-L124) (`D0-DETECTION-SCENE-BOUND-EQUIVALENCE-001`). If history is an independent readable coordinate, the third rank gives $9+8=17$. The detector and the extension rule both matter.
+
 The [incidence rule](../03_FORMALIZATION/D0/Synthesis/CarrierForcing.lean#L13-L38) excludes every within-zone edge and includes every cross-zone edge (`D0-CARRIER-FULL-FORCING-001`). Forbidding loops at individual vertices would still allow edges between neighbours in one zone. On [three pairs](../04_CERTIFICATES/vp_carrier_full_forcing.py) the independent swaps give six unordered nonloop orbits. The 64 invariant simple graphs include eight with all cross-edges and just one of those has no internal edges. With the full rule,
 
 $$
@@ -1087,9 +1089,7 @@ $$
 For the selected scene the vertex, edge and triangle counts are
 
 $$
-|V|=33,
-\qquad
-|E|=9\cdot11+9\cdot13+11\cdot13=359,
+|V|=33, \qquad |E|=9\cdot11+9\cdot13+11\cdot13=359,
 \qquad
 |T|=9\cdot11\cdot13=1287.
 $$
@@ -1110,7 +1110,7 @@ $$
 
 ### 01.8.1 Homology reads the quotient scene, not a preferred label
 
-Take the clique complex of the complete tripartite graph. Each triangle uses one site from each part, so there is [no tetrahedron](../03_FORMALIZATION/D0/Combinatorics/Tripartite.lean#L16-L26).
+Take the clique complex of the complete tripartite graph. Each triangle uses one site from each part, so there is [no tetrahedron](../03_FORMALIZATION/D0/Combinatorics/Tripartite.lean#L16-L26) (`D0-NCG-INDEX-001`).
 The graph alone has no two-chains. Here the triangles are filled and $\partial_3=0$. Start with the top Betti
 number and vertex count. Locally $p,q,r$ denote nonnegative integers, each one less than a part size.
 
@@ -1519,7 +1519,7 @@ These three conventions specify the intended physical interpretation.
 
 ### 01.11.1 No interaction without information
 
-D0 counts an interaction as physical only if it can alter or constrain an addressable registration. A narrower [record theorem](../03_FORMALIZATION/D0/Foundation/InformationConnectivity.lean#L63-L156) applies when records copy values faithfully. An observed value fixes every value connected to it by a chain of copies. If at least two values are possible, changing the value on a disconnected component leaves the observation intact. This tests what the observer can assert. Graph connectivity in §01.8 uses a different relation.
+D0 counts an interaction as physical only if it can alter or constrain an addressable registration. A narrower [record theorem](../03_FORMALIZATION/D0/Foundation/InformationConnectivity.lean#L63-L156) (`D0-INFORMATION-CONNECTIVITY-001`) applies when records copy values faithfully. An observed value fixes every value connected to it by a chain of copies. If at least two values are possible, changing the value on a disconnected component leaves the observation intact. This tests what the observer can assert. Graph connectivity in §01.8 uses a different relation.
 
 ### 01.11.2 No information without detector/register
 
@@ -1671,7 +1671,7 @@ On Boolean supports with $n$ coordinates there are exactly [$n$ nonempty indecom
 
 In [the three-bit example](../03_FORMALIZATION/D0/Foundation/DetectionCapabilityBoundary.lean#L194-L247) (`D0-DETECTION-CAPABILITY-THIRD-HISTORY-NOGO-001`), fix membership and value on both sides. Changing just the history bit on one side reverses the answer to history equality. This third capability requires a readable bit.
 
-For an inhabited history type, [invariance under changing both histories](../03_FORMALIZATION/D0/Foundation/CurrentDataFactorization.lean#L114-L169) is equivalent to unique factorization through the current pair (`D0-CURRENT-DATA-FACTORIZATION-001`). With empty history, distinct constant comparisons on current bits have the same empty lift. For a complete execution use [FutureExecution](../03_FORMALIZATION/D0/Foundation/FutureExecution.lean#L109-L119). Its `sufficient_memory_reflects_future` requires a correct decoder for **every** allowed word and test.
+For an inhabited history type, [invariance under changing both histories](../03_FORMALIZATION/D0/Foundation/CurrentDataFactorization.lean#L114-L169) is equivalent to unique factorization through the current pair (`D0-CURRENT-DATA-FACTORIZATION-001`). With empty history, distinct constant comparisons on current bits have the same empty lift. For a complete execution use [FutureExecution](../03_FORMALIZATION/D0/Foundation/FutureExecution.lean#L109-L119). Its `sufficient_memory_reflects_future` requires a correct decoder for **every** allowed word and test. Specify which physical tests are available before applying the result.
 
 Equality and inequality have the same coordinate support. In this pair reflexivity selects equality (`D0-CURRENT-DATA-COMPARISON-CANONICITY-NOGO-001`). The [full128 application](../02_REGISTRY/research/A4D_PAID_MOMENT_FIELD_WRITER_2026_10_21.md#15-closed-physical-memory-an-internal-comparer-and-its-complete-book-source) still needs physical selection of the operations, readout and price.
 
@@ -1822,7 +1822,7 @@ This fixes the weights. It also fixes a [natural-number exponent](../03_FORMALIZ
 D0.finite_power_readout_no_alternative
 ```
 
-The conclusion at this stage is finite.
+The conclusion at this stage is finite. If $r_i$ comes from amplitudes, [the quadratic argument](../03_FORMALIZATION/D0/Core/BornQuadraticOrigin.lean#L35-L51) starts with a quadratic form. The parallelogram identity follows from its coefficients (`D0-BORN-QUADRATIC-ORIGIN-001`). The [next section](#01171a-quarter-turn-invariance-within-the-quadratic-class) tests the remaining symmetry and calibration.
 
 ```text
 nonnegative raw responses + positive total + recovery
@@ -2030,7 +2030,7 @@ There are three objects to compare. A substitution produces a word, a rotation p
 Check the following data before identifying any of the three.
 
 - For $T$ in §01.14, $(1,\lambda)$ is an eigenvector exactly when $\lambda^2+\lambda-1=0$. Its two possible slopes are $\varphi^{-1}$ and $-\varphi$.
-- Start `a→ab, b→a` at `a`. For $k\ge1$ the [4,000-letter check](../04_CERTIFICATES/vp_quasicrystal_time_sturmian.py#L19-L59) uses $f_k=\lfloor k\varphi\rfloor=(k+\lfloor\sqrt{5k^2}\rfloor)\mathbin{//}2$ with integer division. It tests $f_{k+1}-f_k-1$ as the indicator of `a`. Its complement marks `b` and equals $\lfloor(k+1)\alpha\rfloor-\lfloor k\alpha\rfloor$ since $\alpha=2-\varphi$ and $k\varphi$ is nonintegral. For every integer $m$, the [fractional parts](../03_FORMALIZATION/D0/Metrology/PhasonBragg.lean#L24-L41) of $m\alpha$ and $-m\varphi$ agree. Detecting Bragg peaks remains an experimental target (`D0-QUANT-MET-004`).
+- Start `a→ab, b→a` at `a`. For $k\ge1$ the [4,000-letter check](../04_CERTIFICATES/vp_quasicrystal_time_sturmian.py#L19-L59) uses $f_k=\lfloor k\varphi\rfloor=(k+\lfloor\sqrt{5k^2}\rfloor)\mathbin{//}2$ with integer division. It excludes periods 1 through 200 on that prefix (`D0-TIME-MODULAR-FLOW-001`) and takes $f_{k+1}-f_k-1$ as the indicator of `a`. Its complement marks `b` and equals $\lfloor(k+1)\alpha\rfloor-\lfloor k\alpha\rfloor$ since $\alpha=2-\varphi$ and $k\varphi$ is nonintegral. For every integer $m$, the [fractional parts](../03_FORMALIZATION/D0/Metrology/PhasonBragg.lean#L24-L41) of $m\alpha$ and $-m\varphi$ agree. Detecting Bragg peaks remains an experimental target (`D0-QUANT-MET-004`).
 
 Thus `b` is read when $\{k\alpha\}\in[1-\alpha,1)$. An all-time comparison must specify
 
@@ -2054,7 +2054,7 @@ The quantities `L₅`, `round(φ⁵)`, `|Tr(T⁵)|` and `|det(T⁵−I)|` all gi
 
 A matching prefix cannot establish a conjugacy. The [finite language comparison](../04_CERTIFICATES/vp_phi_sturmian_cylinder_conjugacy.py) distinguishes the Fibonacci prefix from the larger shift forbidding `bb`. The latter permits `aaa`. No image of a word without `bb` contains `aaa` under this substitution, since only `b` has a one-letter image and each image begins with `a`. Thus the obstruction persists under iteration from `a`.
 
-To compare return systems, give the domain, section, boundary convention and degree of invertibility. See [§01.21.4](#01214-growth-rate-and-symbolic-coding) for the code and [Book 06 §06.6.C](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#066c-from-steps-to-continuous-and-symbolic-descriptions) for symbolic refinement. The [joint statement about physical examples](../03_FORMALIZATION/D0/Physics/QuasicrystalPhenomenology.lean#L89-L110) uses separate data for generation labels, strain, window offset, motion cost and sector weights. It supplies no common projection onto physical patches.
+To compare return systems, give the domain, section, boundary convention and degree of invertibility. See [§01.21.4](#01214-growth-rate-and-symbolic-coding) for the code and [Book 06 §06.6.C](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#066c-from-steps-to-continuous-and-symbolic-descriptions) for symbolic refinement. The [joint statement about physical examples](../03_FORMALIZATION/D0/Physics/QuasicrystalPhenomenology.lean#L89-L110) uses separate data for generation labels, strain, window offset, motion cost and sector weights. In [the flip model](../03_FORMALIZATION/D0/Physics/PhasonFlipInertia.lean#L20-L41), `NonzeroAcceleration` already means a flip tick is supplied. The theorem gives a positive count at some step (`D0-QUASICRYSTAL-PHENOMENOLOGY-OPERATOR-ORIGIN-001`). Connecting measured acceleration to a flip and giving a common projection onto physical patches remain separate tasks.
 
 ### 01.19a.4 What the carrier checks establish
 
@@ -2104,13 +2104,13 @@ V_{11}=V_9\sqcup D_2,
 V_{13}=V_9\sqcup \mathrm{Role}.
 $$
 
-This gives $(9,11,13)$. Both extensions start from $V_9$. In a bit presentation, $d\mapsto(d,1-d)$ on the extra summand embeds the first extension into the second over $V_9$. This choice identifies no vertices of the graph. It also supplies no metric or weights for nested shells.
+This gives $(9,11,13)$. Both extensions start from $V_9$ (`D0-ZONE-TOWER-READING-FORK-001`). In a bit presentation, $d\mapsto(d,1-d)$ on the extra summand embeds the first extension into the second over $V_9$. This choice identifies no vertices of the graph. It also supplies no metric or weights for nested shells.
 
 [Check the count](../04_CERTIFICATES/vp_v1141_abcd_omega8_v9_phi_capacity.py#L18-L55) on three disjoint parts. Identifying repeated base labels across them would lose $2\cdot9$ of the 33 vertices even before identifying any extra labels.
 
 The centre of `Q₈` and its quotient by the centre have sizes 2 and 4. Identifying these with physical extension alphabets requires maps of the actual operations and tests.
 
-**Which address survives?** Start with a rotating octet and $m$ extra marks. [Summing an address marker over the cycle](../03_FORMALIZATION/D0/Core/WRecArchitecture.lean#L44-L64) gives $I$ for every starting phase, hence the mean is $I/8$. Suppose [reading this stored sum](../03_FORMALIZATION/D0/Core/WRecArchitecture.lean#L124-L152) selects one address (`ASSUMP-CLASS-RECORD-IS-ADDRESSABLE`), rotates with the phase and treats the marks as interchangeable. No octet address survives rotation. Selection therefore needs a mark. With two or more, exchanging the chosen mark with another contradicts uniqueness. [One suffices](../03_FORMALIZATION/D0/Core/WitnessForcing.lean#L88-L112) (`D0-GAP-W-WITNESS-PLUS-ONE-001`). An invariant matrix can exist without selecting an address.
+**Which address survives?** Start with a rotating octet and $m$ extra marks. [Summing an address marker over the cycle](../03_FORMALIZATION/D0/Core/WRecArchitecture.lean#L44-L64) gives $I$ for every starting phase, hence the mean is $I/8$. Suppose [reading this stored sum](../03_FORMALIZATION/D0/Core/WRecArchitecture.lean#L124-L152) selects one address (`ASSUMP-CLASS-RECORD-IS-ADDRESSABLE`), rotates with the phase and treats the marks as interchangeable. No octet address survives rotation. Selection therefore needs a mark. With two or more, exchanging the chosen mark with another contradicts uniqueness. [One suffices](../03_FORMALIZATION/D0/Core/WitnessForcing.lean#L88-L112) (`D0-GAP-W-WITNESS-PLUS-ONE-001`). An invariant matrix can exist without selecting an address. The physical need for such a selection remains open (`D0-GAP-W-COPY-CAP-M1-001`).
 
 **Which tests count?** In the [two-sided detector](../03_FORMALIZATION/D0/Synthesis/ConcretePhysicalDetectorRepresentation.lean) admissible comparisons must survive independent changes of the two histories. This assumes the histories are supplied by two independent catalogues. A compulsory readable record would change the model. The only primitive profiles are membership and value (`D0-CONCRETE-PHYSICAL-DETECTOR-REPRESENTATION-001`). The [two cuts](#how-many-messages-must-arrive-before-the-question) explain how one device can require two or four messages. [Test all continuations](#can-three-messages-be-enough) for the effect of the moves, the sign and a fixed clock. The earlier [port calculation](../03_FORMALIZATION/D0/Tower/PortPowerExhaustion.lean) assumes the full binary ladder at ranks one and two. The timing test replaces that assumption for these tasks. A [single record](#without-a-reset-or-a-group-assumption) can test the proposed moves under two short memory bounds. Which extensions are physical remains open (`D0-GAP-E-PORT-EXHAUSTION-001`).
 
@@ -2279,6 +2279,8 @@ The substitution and the circle itinerary of
 this statement to infinite words, establish the
 symbol rule at each position and fix the intercept.
 
+A different question asks how densely the [Beatty set](../03_FORMALIZATION/D0/Topology/DeloneInstance.lean#L27-L85) $\{\lfloor n\varphi\rfloor:n\in\mathbb Z\}$ meets the real line. Distinct indices give integers at least one unit apart. Given $x$, round $x/\varphi$ to $n$. Then $|x-\lfloor n\varphi\rfloor|<\varphi/2+1<2$. These are packing and covering bounds (`D0-DELONE-PHI-001`). They give no conjugacy.
+
 For a first return, specify a section of the flow and prove the first return exists on its domain. For a topological conjugacy, require a continuous bijection with continuous inverse intertwining the dynamics. A particular observation only needs to be constant on each fibre to define a function on the image.
 
 **Which bit is lost?** Take [two-sided binary words](../03_FORMALIZATION/D0/Condensed/GoldenTorusCoding.lean#L23-L49) without adjacent ones. Let $r=\varphi^{-1}$, $u=\sum_{j\ge0}w_jr^j$ and $v=\sum_{j\ge1}w_{-j}(-r)^j$. The [planar representative](../03_FORMALIZATION/D0/Condensed/GoldenTorusCoding.lean#L156-L168) of the torus code $\Pi$ is
@@ -2292,12 +2294,10 @@ The torus point itself does have a unique next point under the map in §01.21.4.
 
 ### 01.21.3 The index calculation
 
-For an inclusion $N\subseteq M$ of type $\mathrm{II}_1$ factors, assume the [Jones index theorem](https://doi.org/10.1007/BF01389127)
+For an inclusion $N\subseteq M$ of type $\mathrm{II}_1$ factors, assume the Jones index theorem ([article metadata, DOI 10.1007/BF01389127](https://api.crossref.org/works/10.1007/BF01389127), [Jones, Morrison and Snyder, Theorem 1.2](https://arxiv.org/pdf/1304.6141#page=3))
 (`ASSUMP-JONES-INDEX`). For $1\le [M:N]<4$ the possible values are
 $4\cos^2(\pi/n)$ with integer $n\ge3$.
-For the parameter $n=5$, substitute
-$\cos(\pi/5)=(1+\sqrt5)/4$ to obtain
-the index
+For the parameter $n=5$, substitute $\cos(\pi/5)=(1+\sqrt5)/4$ to obtain the index
 
 ```math
 4\cos^2(\pi/5)=\tfrac{3+\sqrt5}{2}=\varphi^2.
@@ -2350,7 +2350,7 @@ In [`vp_fibonacci_if_bratteli.py`](../04_CERTIFICATES/vp_fibonacci_if_bratteli.p
 
 A torus is connected. Distinct sequences in a finite-alphabet subshift can be separated
 by a clopen cylinder. There can be no homeomorphism of the whole torus onto this
-nontrivial shift. A [Markov partition](https://doi.org/10.1090/S0002-9947-02-03003-9) gives a symbolic coding with possible ambiguity at boundaries.
+nontrivial shift. For a hyperbolic toral automorphism and a sufficiently fine [Markov partition (Propositions 3–4)](https://arxiv.org/pdf/2106.10079#page=11), the associated shift maps continuously onto the torus with finite fibres. Two different codes for one point require a visit to the common boundary of rectangles at a time when their symbols differ. This general result concerns the shift of that partition. For a geometric construction see [the article record, DOI 10.1090/S0002-9947-02-03003-9](https://api.crossref.org/works/10.1090/S0002-9947-02-03003-9).
 
 For two symbolic presentations, conjugacy of two-sided shifts
 of finite type requires strong shift equivalence of the
@@ -2504,7 +2504,7 @@ Fix    : 0      0      (Z/2)^2  Z/5    Z/11    (Z/4)^2
 #Fix_n : 1      1      4        5      11      16
 ```
 
-The [periodic determinant](../03_FORMALIZATION/D0/Synthesis/LefschetzZoneExclusion.lean#L123-L138) is $(-1)^n-(-1)^nL_n+1$. Its absolute value is $L_n$ for odd $n$ and $L_n-2$ for even $n$. Since $T^3-I=-2T^2$ with $T$ unimodular, the third return is precisely the two-torsion. Its three nonzero points form one cycle (`D0-TORAL-LUCAS-PERIODIC-SEED-OWNER-001`). Compare the [anti-periodic count](../03_FORMALIZATION/D0/Dynamics/TraceHeatLucasCore.lean#L32-L60) $|\det(T^n+I)|$. [Neither count equals 13](../03_FORMALIZATION/D0/Synthesis/LefschetzZoneExclusion.lean#L224-L235). A sum of two anti-periodic counts equal to 13 must use 4 and 9. Both index pairs $(0,4)$ and $(3,4)$ work if zero is allowed.
+The [periodic determinant](../03_FORMALIZATION/D0/Synthesis/LefschetzZoneExclusion.lean#L123-L138) is $(-1)^n-(-1)^nL_n+1$. Its absolute value is $L_n$ for odd $n$ and $L_n-2$ for even $n$. Since $T^3-I=-2T^2$ with $T$ unimodular, the third return is precisely the two-torsion. Its three nonzero points form one cycle (`D0-TORAL-LUCAS-PERIODIC-SEED-OWNER-001`). Compare the [anti-periodic count](../03_FORMALIZATION/D0/Dynamics/TraceHeatLucasCore.lean#L32-L60) $|\det(T^n+I)|$. [Neither count equals 13](../03_FORMALIZATION/D0/Synthesis/LefschetzZoneExclusion.lean#L224-L235). A sum of two anti-periodic counts equal to 13 must use 4 and 9. This determines a value pair, leaving the levels ambiguous (`D0-LEFSCHETZ-ZONE-EXCLUSION-001`). Both index pairs $(0,4)$ and $(3,4)$ work if zero is allowed.
 
 To construct a candidate window, attach a sign to each role and take the first count above the resulting capacity (`D0-TORAL-ORIGIN-OF-QT-NONCIRCULAR-001`). The determinant describes orientation reversal. Retaining the sign as a separate bit is part of this rule.
 
