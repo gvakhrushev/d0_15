@@ -2,6 +2,7 @@
 """Validate sources and derived views. The default mode never writes files."""
 from __future__ import annotations
 import argparse
+import subprocess
 from pathlib import Path
 import csv, re, sys, collections, os
 from csv_integrity import record_width_errors
@@ -211,6 +212,13 @@ if not errors:
             print("PASS generated views")
     except (ValueError, KeyError, OSError, csv.Error) as exc:
         err(f"generated views: {exc}")
+
+if not errors:
+    inventory = [sys.executable, "-B", str(CERT / "vp_lean_depth_audit.py")]
+    if args.refresh:
+        inventory.append("--write-report")
+    if subprocess.run(inventory, cwd=ROOT).returncode:
+        err("Lean inventory failed. For stale counts run tools/validate_repo.py --refresh")
 
 print(f'claims={len(claims)} assumptions={len(assumptions)} aliases={len(aliases)} formal_support={len(support)} lean_closure={len(closure)}')
 for w in warnings[:100]: print('WARN',w)
