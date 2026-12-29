@@ -91,6 +91,10 @@ TRACK_BATCHES = {
         25: ("vp_track25_kottler_sm_rg.py",
              ("D0.GRClosure.DeSitterBlackHoleHorizons", "D0.GRClosure.SpectralActionRenormFlow")),
     }),
+    "core-rnds-quartic": ((25, "vp_track25_kottler_sm_rg.py"), {
+        26: ("vp_track26_rnds_higgs_rg.py",
+             ("D0.GRClosure.ReissnerNordstromDeSitterHorizons", "D0.GRClosure.HiggsQuarticStabilityRG")),
+    }),
 }
 
 

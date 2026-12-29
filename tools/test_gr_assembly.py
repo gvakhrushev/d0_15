@@ -1933,6 +1933,9 @@ class AssemblyTests(unittest.TestCase):
     def test_kottler_draft_preserves_sources_and_existing_checks(self):
         self.check_example_batch("core-kottler-flow", 8, 24, "vp_track24_friedmann_gilkey_ym.py")
 
+    def test_rnds_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-rnds-quartic", 8, 25, "vp_track25_kottler_sm_rg.py")
+
     def check_example_batch(self, batch, count, previous, script_before):
         import gr_drafts as d
 
