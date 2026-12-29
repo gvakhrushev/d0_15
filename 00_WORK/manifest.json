@@ -80,20 +80,6 @@
       "brief": "00_WORK/tasks/CTRL-D0-PARALLEL-PROGRAM.md"
     },
     {
-      "id": "WRK-D0-BOOKS-AND-CLEANUP",
-      "class": "WORKER",
-      "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "IN_PROGRESS",
-      "affected_claims": [
-        "D0-M1-UNIVERSALITY-001",
-        "D0-CONDENSED-GOLDEN-WEIGHT-ANCHOR-001",
-        "D0-LEAN-CORE-001"
-      ],
-      "exit_condition": "Reread and revise all ten current books, verify the status and sources of their arguments, repair navigation and obsolete passages, and document section coverage and exceptions against exact blobs.",
-      "brief": "00_WORK/tasks/WRK-D0-BOOKS-AND-CLEANUP.md",
-      "track": "books"
-    },
-    {
       "id": "WRK-D0-CONDENSED-TORUS",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",

@@ -8,8 +8,8 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 |---|---|---|---|---|---|---|
 | CONTROL | 1 | 0 | 0 | 1 | 2 | 1 / 2 |
 | EXPENSIVE | 3 | 0 | 0 | 0 | 3 | 0 / 3 |
-| WORKER | 9 | 1 | 0 | 0 | 10 | 1 / 10 |
-| **Total** | **13** | **1** | **0** | **1** | **15** | **2 / 15** |
+| WORKER | 9 | 0 | 0 | 0 | 9 | 0 / 10 |
+| **Total** | **13** | **0** | **0** | **1** | **14** | **1 / 15** |
 
 ## Очередь для агентов
 
@@ -19,7 +19,6 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 
 | Трек | Задание | Состояние в этой версии |
 |---|---|---|
-| books | [WRK-D0-BOOKS-AND-CLEANUP](tasks/WRK-D0-BOOKS-AND-CLEANUP.md) | IN_PROGRESS |
 | records | [WRK-D0-CONDENSED-TORUS](tasks/WRK-D0-CONDENSED-TORUS.md) | PLANNED |
 | operators | [WRK-D0-LIQUID-MEASURES](tasks/WRK-D0-LIQUID-MEASURES.md) | PLANNED |
 | books | [WRK-D0-MATERIALS-CLEANUP](tasks/WRK-D0-MATERIALS-CLEANUP.md) | PLANNED |
@@ -39,7 +38,6 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 | EXP-A4D-RESONANCE-DIVISOR-STRATIFICATION | EXPENSIVE | PLANNED | CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE | D0-A4D-SECOND-ORDER-ENERGY-COVARIANCE-001 |
 | WRK-D0-PROOF-ARCHITECTURE-FORMALIZATION | WORKER | PLANNED | CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE | D0-LEAN-CORE-001, D0-LEAN-BRIDGE-001 |
 | CTRL-D0-PARALLEL-PROGRAM | CONTROL | PLANNED | ROOT | - |
-| WRK-D0-BOOKS-AND-CLEANUP | WORKER | IN_PROGRESS | CTRL-D0-PARALLEL-PROGRAM | D0-M1-UNIVERSALITY-001, D0-CONDENSED-GOLDEN-WEIGHT-ANCHOR-001, D0-LEAN-CORE-001 |
 | WRK-D0-CONDENSED-TORUS | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-CONDENSED-GOLDEN-WEIGHT-ANCHOR-001, D0-LEAN-CORE-001 |
 | WRK-D0-LIQUID-MEASURES | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-LEAN-CORE-001 |
 | WRK-D0-MATERIALS-CLEANUP | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-LEAN-CORE-001, D0-M1-UNIVERSALITY-001 |
