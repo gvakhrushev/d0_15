@@ -46,6 +46,7 @@ CORE_TRACK_CERTIFICATES: list[tuple[str, str]] = [
     ("Track 23", "vp_track23_einstein_maxwell_spectral_a4.py"),
     ("Track 24", "vp_track24_friedmann_gilkey_ym.py"),
     ("Track 25", "vp_track25_kottler_sm_rg.py"),
+    ("Track 26", "vp_track26_rnds_higgs_rg.py"),
 ]
 
 
