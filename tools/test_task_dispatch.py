@@ -429,6 +429,7 @@ class QueueTests(unittest.TestCase):
         self.git("config", "user.name", "Queue Test")
         self.git("config", "user.email", "queue@example.invalid")
         self.git("config", "commit.gpgSign", "false")
+        self.git("config", "branch.autoSetupMerge", "false")
         self.git("switch", "-c", "control/test")
         self.git("init", "--bare", "-q", "../remote.git")
         self.git("remote", "add", "origin", "../remote.git")
@@ -443,9 +444,10 @@ class QueueTests(unittest.TestCase):
         self.refs["main"] = self.git("rev-parse", "HEAD")
         return life
 
-    def test_real_claim_draft_contract_collision_and_retirement(self):
-        import validate_pr_contract
+    @contextlib.contextmanager
+    def local_publication(self):
         life, q, bodies = self.setup_git(), self.q, []
+        self.git("push", "-q", "origin", "HEAD:refs/heads/main")
         invoke = q.run
 
         def local(root, *argv, **kwargs):
@@ -456,30 +458,135 @@ class QueueTests(unittest.TestCase):
             return invoke(root, *argv, **kwargs)
 
         def refs(root):
-            found = self.git("ls-remote", "origin", "refs/heads/" + self.branch)
-            return dict(self.refs, **({self.branch: found.split()[0]} if found else {}))
+            heads = self.git("ls-remote", "--heads", "origin")
+            return {ref.removeprefix("refs/heads/"): sha for sha, ref in
+                    (line.split() for line in heads.splitlines())}
 
         with patch.object(q, "open_prs", return_value=[]), patch.object(q, "remote", side_effect=refs), \
              patch.object(q, "run", side_effect=local), contextlib.redirect_stdout(io.StringIO()):
+            yield life, bodies
+
+    def test_real_claim_draft_contract_collision_and_retirement(self):
+        import validate_pr_contract
+        q = self.q
+        with self.local_publication() as (life, bodies):
             q.claim(self.root, self.manifest, self.tid, "session-1")
             sha = self.git("rev-parse", "HEAD")
             event = pr(task=self.tid, branch=self.branch)
             event.update(body=bodies[0], base={"sha": self.refs["main"]})
             event["head"]["sha"] = sha
             validate_pr_contract.validate_event({"action": "opened", "pull_request": event}, self.root)
-            self.assertEqual(refs(self.root)[self.branch], sha)
+            self.assertEqual(q.remote(self.root)[self.branch], sha)
             with self.assertRaises(ValueError):
                 q.require_start(self.root, self.manifest, self.tid)
             self.git("commit", "--allow-empty", "-qm", "competing child")
             ref = "refs/heads/" + self.branch
             with self.assertRaises(ValueError):
                 self.git("push", f"--force-with-lease={ref}:", "origin", f"HEAD:{ref}")
-            self.assertEqual(refs(self.root)[self.branch], sha)
+            self.assertEqual(q.remote(self.root)[self.branch], sha)
             for action in ("block", "resume", "retire"):
                 life.transition(self.tid, action)
             event.update(draft=False, body=bodies[0].replace("IN_PROGRESS", "REVIEW"))
             validate_pr_contract.validate_event({"action": "ready_for_review", "pull_request": event}, self.root)
             self.assertNotIn(self.tid, [t["id"] for t in life.load_manifest()["tasks"]])
+
+    def test_retry_after_main_moves_before_lifecycle_start(self):
+        q = self.q
+        with self.local_publication() as (life, bodies):
+            start = life.transition
+            new = self.git("commit-tree", "HEAD^{tree}", "-p", "HEAD", "-m", "advance main")
+
+            def advance(*args):
+                self.assertEqual(self.git("branch", "--show-current"), self.branch)
+                self.git("push", "-q", "origin", new + ":refs/heads/main")
+                start(*args)
+
+            with patch.object(life, "transition", side_effect=advance), self.assertRaisesRegex(
+                    ValueError, "fresh worktree"):
+                q.claim(self.root, life.load_manifest(), self.tid, "session-1")
+            self.assertEqual(self.git("rev-parse", "HEAD"), self.refs["main"])
+            self.assertFalse(self.git("status", "--porcelain"))
+            self.assertNotIn(self.branch, q.remote(self.root))
+            self.git("merge", "--ff-only", "origin/main")
+            q.claim(self.root, life.load_manifest(), self.tid, "session-1")
+            self.assertEqual(self.git("rev-parse", "HEAD^"), new)
+            self.assertEqual(q.remote(self.root)[self.branch], self.git("rev-parse", "HEAD"))
+            self.assertEqual(len(bodies), 1)
+            self.assertIn(f"Baseline: {new}", bodies[0])
+
+    def test_retry_rechecks_reservation_and_pr_before_writing(self):
+        q = self.q
+        with self.local_publication() as (life, bodies):
+            self.git("switch", "-c", self.branch)
+            event = pr(task=self.tid, branch=self.branch)
+            with patch.object(q, "open_prs", side_effect=[[], [event]]), self.assertRaisesRegex(
+                    ValueError, "PR #12"):
+                q.claim(self.root, life.load_manifest(), self.tid, "session-2")
+            self.git("push", "-q", "origin", "HEAD:refs/heads/" + self.branch)
+            with self.assertRaisesRegex(ValueError, "without open PR"):
+                q.claim(self.root, life.load_manifest(), self.tid, "session-2")
+            self.assertEqual(q.remote(self.root)[self.branch], self.refs["main"])
+            self.assertEqual(self.git("rev-parse", "HEAD"), self.refs["main"])
+            self.assertFalse(self.git("status", "--porcelain"))
+            self.assertFalse(bodies)
+
+    def test_retry_preserves_local_work_and_existing_branch_elsewhere(self):
+        q = self.q
+        with self.local_publication() as (life, bodies):
+            self.git("branch", self.branch)
+            with self.assertRaises(ValueError):
+                q.claim(self.root, life.load_manifest(), self.tid, "session-2")
+            self.assertEqual(self.git("branch", "--show-current"), "control/test")
+            self.git("switch", self.branch)
+            self.git("commit", "--allow-empty", "-qm", "unpublished work")
+            head = self.git("rev-parse", "HEAD")
+            with self.assertRaisesRegex(ValueError, "fresh worktree"):
+                q.claim(self.root, life.load_manifest(), self.tid, "session-2")
+            self.assertEqual(self.git("rev-parse", "HEAD"), head)
+            self.assertFalse(self.git("status", "--porcelain"))
+            self.assertNotIn(self.branch, q.remote(self.root))
+            self.assertFalse(bodies)
+
+    def test_retry_preserves_pending_merge_with_clean_index(self):
+        q = self.q
+        with self.local_publication() as (life, bodies):
+            self.git("switch", "-c", self.branch)
+            other = self.git("commit-tree", "HEAD^{tree}", "-p", "HEAD", "-m", "other work")
+            self.git("merge", "--no-ff", "--no-commit", other)
+            self.assertFalse(self.git("status", "--porcelain"))
+            with self.assertRaisesRegex(ValueError, "operation in progress"):
+                q.claim(self.root, life.load_manifest(), self.tid, "session-2")
+            self.assertEqual(self.git("rev-parse", "MERGE_HEAD"), other)
+            self.assertFalse(self.git("status", "--porcelain"))
+            self.assertNotIn(self.branch, q.remote(self.root))
+            self.assertFalse(bodies)
+
+    def test_retry_rejects_tracking_or_dirty_branch(self):
+        q = self.q
+        with self.local_publication() as (life, bodies):
+            self.git("switch", "-c", self.branch)
+            self.git("branch", "--set-upstream-to=origin/main")
+            with self.assertRaisesRegex(ValueError, "upstream"):
+                q.claim(self.root, life.load_manifest(), self.tid, "session-2")
+            self.assertEqual(self.git("rev-parse", "--abbrev-ref", "@{u}"), "origin/main")
+            self.git("config", f"branch.{self.branch}.remote", "missing")
+            with self.assertRaisesRegex(ValueError, "upstream"):
+                q.claim(self.root, life.load_manifest(), self.tid, "session-2")
+            for setting in ("merge", "remote"):
+                self.git("config", "--unset-all", f"branch.{self.branch}.{setting}")
+            self.git("config", f"branch.{self.branch}.pushRemote", "origin")
+            with self.assertRaisesRegex(ValueError, "upstream"):
+                q.claim(self.root, life.load_manifest(), self.tid, "session-2")
+            self.assertEqual(self.git("config", f"branch.{self.branch}.pushRemote"), "origin")
+            self.git("config", "status.showUntrackedFiles", "no")
+            (self.root / "notes").write_text("private")
+            with self.assertRaisesRegex(ValueError, "clean worktree"):
+                q.claim(self.root, life.load_manifest(), self.tid, "session-2")
+            self.assertEqual((self.root / "notes").read_text(), "private")
+            self.assertEqual(self.git("rev-parse", "HEAD"), self.refs["main"])
+            self.assertFalse(self.git("status", "--porcelain", "--untracked-files=no"))
+            self.assertNotIn(self.branch, q.remote(self.root))
+            self.assertFalse(bodies)
 
     def test_registration_renders_and_rolls_back_unknown_claim(self):
         import argparse

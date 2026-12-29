@@ -1,10 +1,11 @@
 """Bind the manual scope assessment to all PYTHON_CERTIFIED records at the pinned SHA.
 Execute from a clean checkout after inventory.py, formal_passports.py, passports.py.
 """
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 from pathlib import Path
 from collections import Counter
 import hashlib,csv,json
-assert __debug__
 root=Path(__file__).resolve().parent
 def read(name):
     with (root/(name+'.csv')).open(encoding='utf-8-sig',newline='') as stream:
