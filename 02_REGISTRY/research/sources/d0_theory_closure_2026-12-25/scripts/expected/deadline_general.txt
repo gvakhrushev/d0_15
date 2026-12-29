@@ -1,0 +1,13 @@
+1 random count, asymmetric pairs: 0
+  recovered from steps: True
+  friction 0 asymmetric pairs: 0
+  friction 1 asymmetric pairs: 54
+2 n 16 solution (10, 16) saw (519, 16)
+2 n 64 solution (10, 16) saw (8201, 16)
+2 n 256 solution (11, 16) saw (131083, 16)
+  two wells n 16 residual on record 0 residual of the limit q=0: 1
+  two wells n 256 residual on record 0 residual of the limit q=0: 1
+3 n 8 {'f': 16, 'c': 0, 'k': 0} 16 limit c_uv = 1 limit (f_u)^2 = 0
+3 n 64 {'f': 16, 'c': 0, 'k': 0} 16 limit c_uv = 1 limit (f_u)^2 = 0
+3 n 1024 {'f': 16, 'c': 0, 'k': 0} 16 limit c_uv = 1 limit (f_u)^2 = 0
+4 waves 8 mean of eta^{mn}f_m f_n 0.0 mean of (f_t+f_x)^2 0.5

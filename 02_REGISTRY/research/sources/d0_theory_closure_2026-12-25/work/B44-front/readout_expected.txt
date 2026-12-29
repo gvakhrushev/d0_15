@@ -1,0 +1,9 @@
+degree <= 3, variables=16, samples=969, scaled determinant mod 1009 = 620
+two nontrivial returns, individual ranks=2,2, stacked rank=4
+connected positions, readings and components on a 2^4 cube = 128
+all brackets: |f0(anchor)| > 3/2, |f0(test)| < 43, first floor > 100
+n=4096, nominal y verdicts from integer corner ticks: pass=4441896, refuse=23256
+signed integer y readings, including trials above the boundary = 144
+signed integer frame readings, including opposite-sign controls = 160
+prescribed y verdicts per origin and level = 4465152
+A single overall reversal leaves every unsigned verdict unchanged.

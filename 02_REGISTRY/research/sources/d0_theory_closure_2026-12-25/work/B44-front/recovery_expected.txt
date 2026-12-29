@@ -1,0 +1,6 @@
+one level, n 64 all 148 differences in both sectors equal to zero
+timelike n 64 rows 0 72 88 3 ceil(10^7 * error) 4893
+timelike n 256 rows 0 72 88 3 ceil(10^7 * error) 1222
+null n 64 rows 8 42 45 24 ceil(10^7 * error) 1222
+null n 256 rows 8 42 45 24 ceil(10^7 * error) 306
+single-level kernel dimension 1, two-level kernel dimension 0

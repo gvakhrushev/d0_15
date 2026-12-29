@@ -1,0 +1,5 @@
+nonzero phases without pi = 124, ranks 4 -> 5, zero phase 0
+dyadic paths = 3584, maximum depth = 3
+C2/JITTER j = 8, S/h = 15/16
+C2/JITTER j = 16, S/h = 255/16
+C2/JITTER j = 24, S/h = 4095/16

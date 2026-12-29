@@ -1,0 +1,5 @@
+flat 16 frame, 24 link, 1 scale, 4 y derivatives vanish
+rotated 16 frame, 24 link, 1 scale, 4 y derivatives vanish
+linear storage exact for real letters; affine loss / h = (0,-1,2,-1)/8
+n=4096 raw 148 identical by meter, nontrivial, all pass. Open 01 separates
+one list from S(-0,-3)-S(-1,+3): pass versus refusal at y2,y3, k=2
