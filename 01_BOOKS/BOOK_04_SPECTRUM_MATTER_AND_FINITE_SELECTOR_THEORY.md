@@ -278,15 +278,15 @@ A fourth generation requires a fourth zone only under an additional assignment r
 
 The nonzero adjacency eigenvalues are approximately $21.8374,-9.7583,-12.0791$. Their separations matter only in relation to a perturbation. A bound on subspace rotation requires a mismatch and an isolated spectral gap (`D0-CKM-DAVIS-KAHAN-GAP-BOUND-001`) [^b04-31].
 
-A degenerate 30-dimensional kernel permits arbitrary orthonormal bases, including equal bases with zero mixing. Even with the $8+10+12$ split there is no selected PMNS pattern. The CKM basis ambiguity is explicit in `D0-CKM-OVERLAP-UNDERDETERMINATION-NOGO-001`.
+For a unit $H_u$ eigenvector $x$ at $\lambda$, put $H_d=H_u+V$ with both matrices Hermitian. Let $P_d$ select the corresponding spectral cluster of $H_d$. If all omitted eigenvalues of $H_d$ are at distance at least $\gamma>0$ from $\lambda$, expansion in its eigenbasis gives $\gamma\|(I-P_d)x\|\le\|(H_d-\lambda I)x\|=\|Vx\|$. Use this [separation between the two spectra](../03_FORMALIZATION/D0/ParallelClosure/FiniteDavisKahanGapBound.lean#L52-L60). The [random trials](../04_CERTIFICATES/d0_ckm_mismatch_bound_verify.py#L32-L43) use the gap in $H_u$ alone, which can invalidate that bound. The 30-dimensional kernel permits equal bases with zero mixing even within the $8+10+12$ split. See [the CKM ambiguity](#0410-ckm-basis-selection-and-mixing) (`D0-CKM-OVERLAP-UNDERDETERMINATION-NOGO-001`) and [the separate PMNS proposal](#0455-the-units-modulo-44-and-the-cabibbo-comparison).
 
 ### 04.4.7 Window-sector fractional charges
 
-With three equal [window sectors](../03_FORMALIZATION/D0/Physics/WindowFractionalCharge.lean), selecting one or two and assigning a sign gives $\pm1/3$ or $\pm2/3$. Physical charge requires justifying the partition, normalization and sign map.
+The [signed window weight](../03_FORMALIZATION/D0/Physics/WindowFractionalCharge.lean#L22-L54) of a subset of three sectors is its cardinality divided by three, times the chosen sign. A subset of size one or two therefore gives $\pm1/3$ or $\pm2/3$. The empty and full subsets would also allow zero and $\pm1$. Physical charge requires justifying the partition, allowed subsets, normalization and sign map.
 
 ### 04.4.8 Window-offset chirality
 
-A [centered window](../03_FORMALIZATION/D0/Physics/WindowOffsetChirality.lean) preserves inversion. An offset example breaks it. Identifying this asymmetry with weak chirality requires the action on a physical representation.
+A rational interval $[c-r,c+r]$ with $r\ge0$ is [invariant under inversion](../03_FORMALIZATION/D0/Physics/WindowOffsetChirality.lean#L28-L58) exactly when $c=0$. For $c>0$ the reflection of the right endpoint lies below the left one. For $c<0$ reflect the left endpoint instead. Identifying this asymmetry with weak chirality requires the action on a physical representation.
 
 ### 04.4.9 Neutrino as neutral bulk phason wave
 
@@ -294,31 +294,31 @@ To apply §04.U to a neutrino, identify both its mode and the actual electromagn
 
 ## 04.5 Terminal matter triad
 
-The terminal model assigns three readout roles. The photon is the massless line channel with
+In the [photon model of Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#019-internal-causality-and-the-single-linetick-section), take the return $T_B^\gamma=I$, the defect $D_B^\gamma=T_B^\gamma-I$ and squared mass proportional to $\|D_B^\gamma\gamma\|^2$. With the usual energy assignment at frequency $\nu$ and $\omega=2\pi\nu$, this gives
 
 ```math
 D_B^\gamma=0,\qquad m_\gamma=0,\qquad E_\gamma=h\nu=\hbar\omega.
 ```
 
-The electron supplies the charged reference of Book 03. The proposed neutral leakage fraction is
+Use the [electron reference](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units) and the [half-gap](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0252-centered-half-gap-and-dimension-ladder) $\delta_0=(\sqrt5-2)/2$. The model proposes a neutral leakage fraction
 
 ```math
 \ell_\nu=\frac{\delta_0}{4}.
 ```
 
-The first boundary defect has the paired terminal projections
+Define the dimensionless electron factor $D_e^2=1+\delta_0/3$ used in [§04.17](#0417-photon-scattering-and-finite-resolution-comparisons). Substituting these two assignments gives
 
 ```math
 3(D_e^2-1)=4\ell_\nu=\delta_0.
 ```
 
-These relations specify the model. To apply it, show how each role is implemented and why the same boundary defect appears in both projections.
+A common physical origin for the two assignments remains to be shown. The leakage fraction $\ell_\nu\simeq0.02951$ enters [a proposed splitting ratio](#049-neutrino-leakage-sector). The [single-mode mass comparison](#a-neutral-leakage-scale) uses the much smaller $\Delta_\alpha^2$. Neither supplies an exposure or a response for the [IceCube events in Book 08](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0845-icecube) (`D0-CVFT-F5`).
 
 ### 04.5.1 What follows from the prime edge count?
 
 The scene has $9\cdot11+9\cdot13+11\cdot13=359$ edges. The number is prime. The suggested implication from primality to absence of continuous internal orbits [^b04-37] fails for a vector space on these edges. For example, rotating the plane spanned by two edge coordinates while fixing the others gives a continuous orthogonal action in dimension 359. To exclude it one must specify the structure that allowed transformations preserve.
 
-The count alone does not even determine the graph (`D0-EDGE359-SCENE-SELECTION-NOGO-001`). The triple $(7,10,17)$ also gives 359.
+The count alone does not even determine the graph (`D0-EDGE359-SCENE-SELECTION-NOGO-001`). The triple $(7,10,17)$ also gives 359, with 34 vertices. [Fixing 33 vertices as well](../03_FORMALIZATION/D0/Synthesis/Edge359SceneSelectionBoundary.lean#L70-L96) recovers $(9,11,13)$ among complete tripartite graphs with parts in increasing order.
 
 ### 04.5.2 Capacity of a single address
 
@@ -332,7 +332,7 @@ In the proposed edge space take a direct sum of a 352-dimensional bulk and cycli
 D_E(z,\lambda)=D_{\rm bulk}(z)(z^4-\lambda)(z^3-\lambda).
 ```
 
-The roots $\lambda^{1/n}\xi_n^j$ with $\xi_n=e^{2\pi i/n}$ give the two branch exponents. [Lean checks the cyclic relations](../03_FORMALIZATION/D0/Edge/RamificationFromUeEffCompanion.lean) and [Python checks the blocks](../04_CERTIFICATES/vp_ramification_edge_ueff_companion.py). The sum $352+4+3=359$ shows that they fit. Deriving their placement from the actual edge operator and assigning the exponents to $\mu,\tau$ remain separate tasks.
+Over $\mathbb C$ the roots are $\lambda^{1/n}\xi_n^j$ with $\xi_n=e^{2\pi i/n}$ and $0\le j<n$. They coalesce at zero for $\lambda=0$. [Lean checks the cycles over the rationals](../03_FORMALIZATION/D0/Edge/RamificationFromUeEffCompanion.lean#L32-L55) (`D0-EDGE-RAMIFICATION-001`). For $\lambda\ne0$ their [projective orders](../03_FORMALIZATION/D0/Edge/HolonomyRamificationSeparation.lean#L158-L165) are 4 and 3 (`D0-PROJECTIVE-TERMINAL-RETURN-ORDER-001`). [Python checks the two factors](../04_CERTIFICATES/vp_lepton_puiseux_uniqueness_obstruction.py#L17-L40) and [a shifted example](../04_CERTIFICATES/vp_ramification_edge_ueff_companion.py#L16-L27) with centres 1 and $1/2$. The sum $352+4+3=359$ leaves their physical placement and the [assignment to leptons](#048-charged-leptons-as-a-concrete-finite-variational-selector-family) open.
 
 ### 04.5.4 Fibonacci fusion and the index comparison
 
@@ -346,34 +346,34 @@ Take the return modulus $q_T=44=4\cdot11$. The Chinese remainder theorem gives
 G=(\mathbb Z/44)^\times\cong C_2\times C_{10}\cong C_2^2\times C_5,\qquad |G|=20.
 ```
 
-The three nonzero vectors of the two-primary part are permuted transitively by automorphisms. A characteristic subgroup must take all or none of this part. The order-five part is cyclic of prime order. Thus the characteristic subgroup orders are $1,4,5,20$. Element orders are instead $1,2,5,10$. The product of all units equals one by inverse pairing and the four self-inverse elements. See [Window44GroupSpectrum](../03_FORMALIZATION/D0/Claims/Window44GroupSpectrum.lean).
+In additive notation a subgroup containing $(x,y)\in C_2^2\times C_5$ contains $5(x,y)=(x,0)$ and hence $(0,y)$. Automorphisms permute the three nonzero vectors of $C_2^2$ transitively. Each primary part therefore occurs in a characteristic subgroup either in full or trivially. The possible orders are $1,4,5,20$. Element orders are $1,2,5,10$. Pairing inverses leaves the four self-inverse elements, whose product is one. [Lean checks the cardinalities, exponent and product](../03_FORMALIZATION/D0/Claims/Window44GroupSpectrum.lean#L31-L78) (`D0-WINDOW44-GROUP-SPECTRUM-001`).
 
-**Class five.** The [diagonal readout](../03_FORMALIZATION/D0/Claims/Class5Aliasing.lean) $k\mapsto(k,k)$ reaches five pairs out of 25. This loses information if the task requires independent winding and address labels and only one shared index is available. Equal set sizes alone do not require the diagonal map. [Parity](../03_FORMALIZATION/D0/Matter/CKMClass5ParityExclusion.lean) also cannot distinguish orders 1 and 5. Removing 4 and 5 leaves 1 and 20 under the proposed restrictions.
+**Class five.** The [diagonal readout](../03_FORMALIZATION/D0/Claims/Class5Aliasing.lean#L22-L55) $k\mapsto(k,k)$ reaches five of 25 winding and address pairs. If both labels can vary independently, any readout with only five values loses information. Equal set sizes alone do not require the diagonal rule. [Parity](../03_FORMALIZATION/D0/Matter/CKMClass5ParityExclusion.lean) also cannot distinguish orders 1 and 5. The reduction to $1,20$ assumes exclusions of both 4 and 5. See [§04.10](#0410-ckm-basis-selection-and-mixing) for the additional score.
 
 **Comparison.** Assigning $m_s/m_d=20$ and using the leading square-root relation gives $\sin\theta_C\simeq1/\sqrt{20}=0.22361$. Against the reference value 0.22501 in [the finite check](../04_CERTIFICATES/vp_class5_aliasing_cabibbo.py) the relative difference is about 0.62%. The group order is exact. Turning that order into a quark mass ratio needs an additional mass law.
-**Lepton mixing.** `D0-MIXING-HIERARCHY-INVERSION-001` checks the three-zone cubic. The proposed PMNS formulas use $\delta_0=(\sqrt5-2)/2$ and $\xi_5=\varphi^{-5}$ (`D0-XI5-CROSS-SECTOR-001`).
 
+**Lepton mixing.** The [three-zone cubic](../03_FORMALIZATION/D0/Claims/MixingHierarchyInversion.lean#L66-L112) $x^3-359x-2574$ has positive discriminant (`D0-MIXING-HIERARCHY-INVERSION-001`). The PMNS proposal adds the half-gap $\delta_0$ and [the same factor](../03_FORMALIZATION/D0/Synthesis/ToralCompositionSeventeen.lean#L73-L77) $\xi_5=\varphi^{-5}=\varphi^5-11$ used in the inverse coupling (`D0-XI5-CROSS-SECTOR-001`). It assigns
 ```math
 \sin^2\theta_{12}=\tfrac13-2\delta_0^2,\qquad
 \sin^2\theta_{13}=\tfrac14\varphi^{-5},\qquad
 \sin^2\theta_{23}=\tfrac12+\tfrac12\delta_0.
 ```
 
-The sign theorem for `D0-PMNS-SEAM-TOPOLOGY-001` follows from these definitions. The [reproducible PMNS comparison](../05_EXPERIMENTS/passport_pmns.md) gives 0.30547, 0.02254 and 0.55902. The published individual $3\sigma$ intervals of NuFIT 6.0 and 6.1 contain all three values for both normal-ordering selections. Each selection misses one of the three at $1\sigma$. The former stronger agreement used wider project tolerances.
+[Lean](../03_FORMALIZATION/D0/Matter/PMNSSeamTopology.lean#L25-L54) proves the three directions relative to $1/3,0,1/2$ from these definitions (`D0-PMNS-SEAM-TOPOLOGY-001`). The [comparison](../05_EXPERIMENTS/passport_pmns.md#comparisons-at-fixed-normal-ordering) gives $0.30547,0.02254,0.55902$ (`D0-PMNS-DELTA0-NUFIT-001`). In each of the four normal-ordering selections from NuFIT 6.0 and 6.1 all three values lie inside the individual $3\sigma$ intervals. At $1\sigma$ the reactor value misses for 6.0 IC19 without SK and the atmospheric value misses for the other three. The earlier agreement used project tolerances. These marginal tests give no joint likelihood.
 
-For the solar angle, $1/3-\delta_0/4=0.30382$ also lies within both quoted JUNO intervals. The exponent and coefficient remain choices. The phase conjecture $\delta_{\rm CP}\simeq\pi_0$ is `D0-PMNS-DELTACP-PI0-001`, still open.
+For the solar angle, $1/3-\delta_0/4=0.30382\ldots$ also lies within both quoted JUNO intervals. The exponent and coefficient remain choices. None of the three angles fixes the phase. To test $\delta_{\rm CP}\simeq\pi_0$ (`D0-PMNS-DELTACP-PI0-001`), specify normal ordering, the mixing convention, [the proposed angle in radians](#046π-the-structural-angle-and-its-normalization) and a tolerance on the distance modulo $2\pi$ before comparing. The prediction remains open.
 
 ## 04.6 Finite readout in matter calculations
 
-Within the calibrated quadratic family a quarter-turn invariant channel has response $x^2+y^2$ (Book 03 §03.10). For nonnegative effects $E_i(s)$ and detector weights $R(s)$ on a finite set of atoms, put
+Within the unit-calibrated quadratic family a quarter-turn invariant channel has response $x^2+y^2$ ([Book 03 §03.10](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0310-vertex-registry-and-finite-scattering-discipline)). For nonnegative rational effects $E_i(s)$ and detector weights $R(s)$ on finite outcome and atom sets, put
 
 ```math
 r_i=\sum_s E_i(s)R(s),\qquad T=\sum_i r_i.
 ```
 
-For $T>0$, the recovery equation $T P(i)=r_i$ uniquely gives $P(i)=r_i/T$. A proposed power rule $P_q(i)=r_i^q/\sum_jr_j^q$ must agree on this support if it recovers the same responses. For unequal positive responses their ratio forces $q=1$. With equal responses several powers yield the same distribution.
+For $T>0$, the recovery equation $T P(i)=r_i$ uniquely gives $P(i)=r_i/T$. The sum of the resulting probabilities is one. On the positive support a power rule $P_q(i)=r_i^q/\sum_{j:r_j>0}r_j^q$ with $q\in\mathbb N$ must give the same ratios if it recovers the original responses. For two unequal positive responses, $(r_i/r_j)^q=r_i/r_j$ forces $q=1$. Equal positive responses give the same distribution for every power. Zero-response outcomes have probability zero by recovery.
 
-[BornFiniteEffects](../03_FORMALIZATION/D0/Core/BornFiniteEffects.lean) gives the precise finite, coarse, tensor and power-rule hypotheses. A scattering or branching comparison must identify the effect frame before normalization.
+[BornFiniteEffects](../03_FORMALIZATION/D0/Core/BornFiniteEffects.lean#L120-L160) states the power test and the product hypothesis for tensor readout. The [coarse calculation](../03_FORMALIZATION/D0/Core/BornFiniteEffects.lean#L76-L118) adds responses over fibres. A scattering or branching comparison must identify the effect frame before normalization.
 
 ### 04.6.π The structural angle and its normalization
 
@@ -392,13 +392,13 @@ The proposed angular step is $\delta\theta=\rho/(\pi_0\varphi)$ [^b04-53]. Two i
 
 [The Lean implication](../03_FORMALIZATION/D0/Geometry/Pi0DiscreteAngle.lean) and `vp_pi0_discrete_angle.py` use the balance. The result belongs to $\mathbb Q(\varphi)$ [^b04-56]. Its difference from $\pi$ is about $4.81\times10^{-5}$. A curvature interpretation needs a geometry and an error law.
 
-**04.6.π.5.** Define $m_0=2\pi_0$ and $t_0=1/m_0=(5/12)\varphi^{-2}$. Their dimensionless product is one (`D0-MASS-CHAIN-001`, `vp_mass_chain_alpha.py`). In the expression of Book 02 §02.13.4,
+**04.6.π.5.** Define $m_0=2\pi_0$ and $t_0=1/m_0=(5/12)\varphi^{-2}$. Their [dimensionless product](../04_CERTIFICATES/vp_mass_chain_alpha.py#L9-L19) is one (`D0-MASS-CHAIN-001`). In [Book 02 §02.13.4](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02134-electromagnetic-runtime-normalization) this substitution gives
 
 ```math
 \mu_2=2^{11}\pi_0\varphi^{-2}=2^{10}m_0\varphi^{-2}=12288/5.
 ```
 
-This is a rewriting of `D0-DELTA-ALPHA-MOMENT-001`. Counting all subsets gives $2^{11}$. Realizing that multiplicity in a feedback trace still needs an operator (`vp_feshbach_residue_amplitudes.py`, `D0-CVFT-F1`). A proposed mass $m_0 W$ requires an independently determined winding $W$ for each state (`D0-GEN-MASS-001`).
+This rewrites `D0-DELTA-ALPHA-MOMENT-001`. Counting [all subsets of eleven bits](../04_CERTIFICATES/vp_alpha_mu2_full_ledger.py) gives $2^{11}$. Realizing that multiplicity in a feedback trace still needs an operator (`vp_feshbach_residue_amplitudes.py`, `D0-CVFT-F1`). A proposed mass $m_0 W$ requires an independently determined winding $W$ for each state. The [index proof](../03_FORMALIZATION/D0/Spectrum/BranchDefectProjectiveControls.lean#L5-L14) counts three labels (`D0-GEN-MASS-001`).
 
 **Frequency convention.** For a rest period $\tau$, ordinary frequency is $1/\tau$ and angular frequency is $2\pi/\tau$. With $c=\hbar=1$, assume $E=\gamma\omega_0$, $\mathbf p=\gamma\omega_0\mathbf v$ and $\gamma=(1-|\mathbf v|^2)^{-1/2}$. Then $E^2-|\mathbf p|^2=\omega_0^2$ [^b04-59]. This checks the relativistic assignment for a given rest frequency.
 
