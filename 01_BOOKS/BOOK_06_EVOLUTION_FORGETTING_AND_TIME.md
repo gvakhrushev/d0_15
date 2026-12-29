@@ -2220,13 +2220,13 @@ pushed forward by the code with Haar measure remains a separate step.
 **A test on a tower.** The
 [section construction](../03_FORMALIZATION/D0/Condensed/LightLiquidFunctor.lean#L246-L259)
 starts from compatible truncations with a bound. For
-[coframe covariances](../03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean#L293-L302)
+[coframe covariances](../03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean#L293-L317)
 compare two different hypotheses. If the symmetric matrices converge
 entrywise and $\det g_n\le -c^2$ with $c>0$, the bound passes to the
 limit. In a compatible tower a uniform bound on all
 partial sums of a fixed positive power of each absolute coordinate forces the new entries at each test point to tend to zero.
 At even one point where these entries realize the coframe metrics as in
-[`coframeCov_no_uniform_floor`](../03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean#L333-L345), this rules out a uniform positive
+[`coframeCov_no_uniform_floor`](../03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean#L333-L347), this rules out a uniform positive
 lower bound on $\lvert\det e_n\rvert$. Check the norm and the
 identification of the entries before using the limit estimate.
 

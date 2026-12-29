@@ -2508,7 +2508,7 @@ to the same family. The reviews were internal AI reviews.
   gives four roles. To interpret the first as a physical time direction
   we need an observable that distinguishes it in the retained record.
 * For the coframe we specify a four-dimensional form $\eta$ and compute
-  $g=e^\top\eta e$. The [coframe module](../03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean#L32-L74)
+  $g=e^\top\eta e$. The [coframe module](../03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean#L32-L77)
   takes $(-+++)$ and proves $\det g=-(\det e)^2$. The [spin calculation](../03_FORMALIZATION/D0/GRClosure/CliffordSpinLorentz.lean#L9-L26)
   uses $(+---)$ as in §07.0. A comparison has to transport the
   metric and the source with the same convention.
