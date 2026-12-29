@@ -5,13 +5,13 @@ answers and the order in which records are made. Then choose the finite comparis
 
 Three results do different work here.
 
-1. Correct comparison requires distinguishable records (§01.1). [What can the reader actually distinguish by the deadline?](#0125-who-can-distinguish-two-histories-in-time)
+1. Correct comparison requires distinguishable records ([§01.1](#011-standard-language-reading-of-the-foundation)). [What can the reader actually distinguish by the deadline?](#0125-who-can-distinguish-two-histories-in-time)
 2. A binary tower with specified direct and return weights has a unique positive
-  normalized root (§01.6). This calculation uses the composition and stopping rules.
-3. The number of zones depends on how comparisons are identified. Determining their sizes requires further data (§01.8 and §01.22a).
+   normalized root ([§01.6](#016-minimal-positive-response-closure-and-the-equation-pp21)). This calculation uses the composition and stopping rules.
+3. The number of zones depends on how comparisons are identified. Determining their sizes requires further data ([§01.8](#018-from-eight-oriented-terminal-role-states-ω8-to-v9-and-construction-of-the-finite-incidence-graph) and [§01.22a](#0122a-two-channel-origin-of-the-scene-toral-return-groups-and-typed-preparation)).
 
 **Standard-language guide.** A scene is a finite graph with its clique complex. The archive is the complementary
-subspace at a chosen readout. A tick is one operation. See [the vocabulary](../02_REGISTRY/VOCABULARY.md).
+subspace at a chosen readout in the operator model. In a coding problem the archive is an ordered record. A tick counts an operation under a specified clock rule. See [the vocabulary](../02_REGISTRY/VOCABULARY.md).
 
 [Entry conditions](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md) ·
 [Invariants](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md)
@@ -22,10 +22,10 @@ subspace at a chosen readout. A tick is one operation. See [the vocabulary](../0
 Use this book to identify the carrier, the allowed tests and the extra hypotheses needed for a particular representation.
 
 ```text
-finite/profinite support -> graph birth -> retained/traced split -> P_N,Q_N -> finite tick U_N -> Book 02 feedback operator
+profinite words -> finite comparisons -> graph -> split and step -> one-step loss
 ```
 
-At finite stage `N`:
+At a finite stage $N$, choose an orthogonal decomposition.
 
 ```text
 H_N = H_N^ret direct_sum H_N^tr,
@@ -33,7 +33,7 @@ P_N + Q_N = I,
 P_N Q_N = 0.
 ```
 
-`P_N` is the retained/readout projection. `Q_N` is the traced/archive projection. `U_N` is the finite tick. The handoff to BOOK_02 is:
+Take the orthogonal projections $P_N$ onto the retained part and $Q_N$ onto its complement. For a unitary tick $U_N$, the [loss identity in Book 00](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#0016-active-entry-contract) gives the following positive operator used in [Book 02](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md).
 
 ```text
 F_N = P_N U_N^dagger Q_N U_N P_N.
@@ -41,7 +41,7 @@ F_N = P_N U_N^dagger Q_N U_N P_N.
 
 A finite word determines a cylinder of the inverse limit. There is no prescribed spatial lattice in this construction.
 
-For a [finite effect frame](../03_FORMALIZATION/D0/Core/BornFiniteEffects.lean) with positive total response, readouts recovering that response satisfy
+In a [finite effect frame](../03_FORMALIZATION/D0/Core/BornFiniteEffects.lean#L17-L73), set $r_i=\sum_s E_i(s)d(s)$ for nonnegative rational effects and detector weights. With $R=\sum_i r_i>0$, requiring $q_i R=r_i$ fixes $q_i=r_i/R$ even for a zero channel. This uniqueness concerns the readout for a given frame. The [recovery requirement](../03_FORMALIZATION/D0/Core/BornFinite.lean#L112-L153) is essential to the following results.
 
 ```text
 D0.finite_effect_born_readout_unique
@@ -50,40 +50,40 @@ D0.finite_effect_born_no_hidden_response
 
 ## 01.1 Standard-language reading of the foundation
 
-The foundational object is a profinite support represented as a condensed set on profinite test objects:
+In the binary model we use a profinite support, represented on profinite test spaces $T$ by its continuous families. A change of parameters $T'\to T$ acts by precomposition.
 
 ```math
 S_{D0}=\varprojlim_N S_N,\qquad
 \underline S_{D0}(T)=\operatorname{Hom}_{\mathrm{cont}}(T,S_{D0}).
 ```
 
-A physical observable is not an arbitrary morphism out of this object. It is an element of an admissible subfunctor:
+For a physical application specify the admissible readouts. At the level of individual records write
 
 ```math
 \operatorname{Obs}^{D0}(S_{D0})\subset \operatorname{Obs}(S_{D0}),
 ```
 
-with finite-stage factorization, projection compatibility, a positive response operator, and a halt quotient. Thus D0 words `registration`, `readout`, `four terminal roles A,B,C,D`, and `eight oriented terminal-role states Ω8` are local names for finite instruments and quotient data on this profinite/condensed support.
+Require finite-stage factorization, projection compatibility, positive response and a halt quotient in this model. To call the family a subfunctor one must check that restriction preserves these conditions ([§01.4.1](#0141-the-d0-condensed-site-and-admissible-subfunctor)). The four roles and their eight signed versions require additional choices.
 
 ### 01.1.0 Σ as the realizability gate, not invented physics
 
 A theory using the [verification contract](../03_FORMALIZATION/D0/Foundation/VerifiabilityNecessity.lean) needs distinguishable states, records and an independently checkable verdict [^b01-1]. We first describe one way of representing these functions.
 
-**Encoding.** In a coded implementation, distinguish the objects being compared and the rules for checking them.
+**Encoding.** Suppose the reader has only the proposed codes. Here is what the reader needs to check. Another format can suffice if it supplies the same information. In this example use a well-founded **total** order. A well-founded partial order could give two incomparable minimal codes.
 
-| object type | status | fixed as code in `C*` | what breaks if unfixed (⊥M1) |
+| Object | Type | One representation in `C*` | What must be recoverable |
 |---|---|---|---|
-| inference rule | DEF/AX | code of the derivation template | proof not reproducible; "why does this follow?" needs an external oracle |
-| axiom | AX | axiom code `c_AX` | axiom and consequence indistinguishable; everything is "true by fiat" |
-| theorem | THE | theorem code `c_THE` + derivation ref | provability lost; "true as consequence" vs "written arbitrarily" indistinguishable |
-| experiment | OBS | result code `c_OBS` in frame `L_n` | not reproducible; "repeated" ≡ "learned nothing", no record to compare |
-| whole theory | SYS | code of the assertion set | two theories differing only in what is accepted cannot be told apart |
+| inference rule | DEF/AX | derivation template | how to check this step |
+| axiom | AX | axiom code `c_AX` | which premise was granted |
+| theorem | THE | theorem code `c_THE` and derivation | how the conclusion follows |
+| experiment | OBS | result code `c_OBS` in frame `L_n` | what to compare on repetition |
+| theory | SYS | rules generating the assertions, when finitely presentable | which rules and assertions are in force |
 
 The table motivates typing [^b01-2]. Within a fixed encoding, one can choose `Can(s) := min_⪯ [s]_≡` if the order is well founded. An effective choice additionally needs a way to find the minimum [^b01-3].
 
 ### 01.1.1 Σ is not a tautology (per-component bottom-reduction)
 
-Consider a comparison that can be repeated after its original input disappears. Removing a function changes what the second reader can verify.
+Consider a comparison that can be repeated after its original input disappears. Include every register still available to the reader. To test the need for a function, try removing it from this complete implementation.
 
 - **Retention.** If two required answers become one record, the same prediction cannot be checked correctly against both.
 - **Compatibility.** Different encodings need a common comparison procedure or an explicit translation.
@@ -103,20 +103,20 @@ in the following coded model [^b01-5].
 
 1. `C` — fixed **finite** alphabet of elementary symbols.
 2. `C*` — space of all finite strings over `C` (the code universe).
-3. `D_min(X) := Can(Enc(X))` chooses one representative under the specified order.
-4. `Δ : C* × C* → {0,1}` — binary distinguishability predicate, `Δ(s,t)=0` indistinguishable, `=1` distinguishable, with reflexivity `Δ(s,s)=0`.
+3. `D_min(X) := Can(Enc(X))` selects the least valid code decoding to $X$. The [presentation](../03_FORMALIZATION/D0/Foundation/VerificationCore.lean#L243-L257) requires this property for length-first lexicographic order.
+4. `Δ : C* × C* → {0,1}` tests distinguishability. It gives 0 on equal canonical forms and 1 otherwise. Thus `Δ(s,s)=0`. On valid codes the comparison must agree with the specified equivalence.
 5. `R : ℕ → 𝒫(C*)` — history (order memory); maps time step `n` to a frame `L_n`, the set of codes of objects fixed so far.
 6. `O := (Gr(R), Query_O)` gives access to the history. Specify a computable query and the distinctions it can read [^b01-6].
 
-The roles are code, canonicalization, test, history and access. Use [VerificationCore](../03_FORMALIZATION/D0/Foundation/VerificationCore.lean) to compare states by the full profile of permitted future tests. A semantic quotient alone gives no coding algorithm.
+Here “order memory” requires position tags in the frame or an ordered archive. With untagged codes, $aba$ and $abb$ give the same successive sets and different final letters. No query on that graph alone can recover the last entry. [VerificationCore](../03_FORMALIZATION/D0/Foundation/VerificationCore.lean#L354-L409) uses an **ordered list** of state and line codes with a computable lookup. The [coded theorem](../03_FORMALIZATION/D0/Foundation/VerificationCore.lean#L487-L498) takes `SigmaWitness` as input. For finite state and line types `finiteSigmaWitness` uses noncomputable enumeration. Its code operations are computable, while an effective encoder for arbitrary raw states still needs to be supplied.
 
 ### 01.1.3 The binary-fork proof method (the reusable forcing template)
 
 To test a necessity claim, try to disprove it while holding the verification task fixed [^b01-7].
 
-- **Branch A — component absent:** show the set of distinguishable objects cannot be specified or fixed (realizability violated).
-- **Branch B — component present:** show it suffices to build the model.
-- **Branch C — replacement:** test the alternative against the same observations, operations and initial data.
+- **Without the function**, exhibit the required verdict that can no longer be recovered, or the extra compulsory choice.
+- **With the function**, give an admissible implementation and check it on the same task.
+- **With a replacement**, test the alternative against the same observations, operations and initial data.
 
 A successful replacement refutes uniqueness of the implementation. It may preserve the underlying function. A single failed replacement cannot exclude an entire class.
 
@@ -137,10 +137,10 @@ For example, a detector with three outcomes can compare each recorded label with
 
 ### 01.1.6 No hidden parameters (THE 1.1.11.B)
 
-Test any proposed parameter `Y` against every admitted future program and query.
+For a state $s$ use its [whole future profile](../03_FORMALIZATION/D0/Foundation/FutureExecution.lean#L36-L84), the answers after every finite allowed word followed by every permitted test. Compare two choices of the proposed parameter `Y` at fixed remaining inputs.
 
 1. If all answers agree, the states define the same empirical class for this protocol. Storage or execution costs may still differ.
-2. If a future answer changes, the code must retain enough information to recover the distinction.
+2. If any answer changes, the code must retain the distinction. In the [two-bit example](../03_FORMALIZATION/D0/Foundation/FutureExecution.lean#L176-L238) the empty word reads the first bit and `[true]` exposes the second. Four memory states are necessary. An [uncoupled bit](../03_FORMALIZATION/D0/Foundation/VerificationCore.lean#L214-L226) leaves all these comparisons unchanged when no step or test can access it.
 
 An idle bit can become visible after a later operation [^b01-12]. Even a data type can matter if a later query distinguishes `1` from `1.0` [^b01-13]. The test applies relative to the specified operations.
 
@@ -153,7 +153,7 @@ For this coded implementation check the following.
 3. A retained history sufficient for every required future query.
 4. Access to the history at the time of comparison.
 
-We next construct one such implementation.
+We next specify the binary support. Its use for an actual verification task still requires a code and a proof that the required tests can be performed.
 ## 01.2 Role of this book
 
 [Book 00 §00.3e](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#003e-popperian-bootstrap-falsifiability-forces-the-functional-tuple) states the contract. Here we introduce finite words and a weighted model.
@@ -164,11 +164,11 @@ The construction has three stages. Each introduces assumptions that need checkin
 
 | Stage | Construction | What to check |
 |---|---|---|
-| Verification | Put the test object $S_{D0}^{\varphi}$ in the selected class $\mathcal M^{D0}\subset\mathcal M$. | Which differences can both readers test? |
-| Response | Choose $(\mathcal H_N,\mathcal D_N,R_N)$ and impose the balance law. | For the reciprocal variable $x$ the positive solution of $x^2=x+1$ fixes the half-gap $\delta_0$. Why this law? |
+| Verification | Specify the allowed readouts $\mathcal M^{D0}(S_{D0}^{\varphi})$ on the weighted support. | Which differences can both readers test? |
+| Response | Choose $(\mathcal H_N,D_N,R_N)$ and impose the balance law. | For $x=1/p$ the positive solution of $x^2=x+1$ fixes the [half-gap $\delta_0$](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#003-admissible-measurement-skeleton). Why this law? |
 | Scene | Add signs to four roles, then extend the resulting eight labels to a part of size nine. | What fixes the witness, the two further sizes and the incidences? |
 
-With the choices in §§01.7 and 01.22 the carriers are
+With the choices in §§01.7, 01.8 and [01.22a](#0122a-two-channel-origin-of-the-scene-toral-return-groups-and-typed-preparation) the carriers are
 
 $$
 \{A,B,C,D\}\times\{\pm\}\simeq\Omega_8
@@ -196,7 +196,7 @@ $$
 
 This is a size in symbols [^b01-14]. It can depend on the encoding even for identical records. A physical mass interpretation needs a separate invariant and calibration.
 
-Suppose the canonical pairing of `X` and `Y` is an admissible description of their composite. Prefixing the first code with its length gives
+Assume length-first minimization and a valid composite code consisting of a self-delimiting length field followed by the two canonical codes. Read that field, take exactly the specified number of symbols for $X$ and the remainder for $Y$. This candidate gives
 
 $$
 F_0(X\oplus Y)\le F_0(X)+F_0(Y)+|\mathrm{EncLen}(F_0(X))|,
@@ -210,13 +210,13 @@ In particular, a short program may generate a long history.
 
 Consider a law describing a link between two given states [^b01-17].
 
-A connection law is realized by a mediator `P(S,T)`: the minimal state describing the link between two given states `S` and `T` (DEF 2.2.1, owned here).
+In the binary model a mediator `P(S,T)` describes the link. To call it minimal, fix the equivalence of descriptions and the order used in DEF 2.2.1 here.
 
 Which inputs are used [^b01-18]?
 
-1. If `P` does not depend on its input, it cannot distinguish the pair `(S,T)` and so is not a connection law at all.
-2. If `P` depends on only one argument, it describes internal evolution, not a binary "between" relation.
-3. If `P` demands a third argument `U`, then at fixed `S,T` the value of `U` must be supplied separately; if `U` is not derivable from the task data and prior definitions it is an exogenous parameter, which M1 forbids (DEF-0.2.2).
+1. To distinguish some changes of the pair, `P` must be nonconstant.
+2. To detect an independent change at either endpoint, `P` must depend on both. This is a requirement on the task.
+3. If `P` also uses `U`, hold `S,T` fixed and vary `U`. A readable internal register may supply it. A compulsory choice that affects the result, lies outside the verification protocol and is unavailable internally would violate [M1](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#def-022--forcing-by-contradiction-via-exogenous-parameterization).
 
 This fixes the inputs of the binary model. It leaves the operations on those inputs open.
 
@@ -226,7 +226,7 @@ $$
 P(S,T)=S\oplus T\oplus G(S,T).
 $$
 
-On integer records take `G(S,T) = ST`. This is a finite symmetric rule with no adjustable constant. To exclude it one needs a further property, such as additivity of the mediator on pairs. In a scalar linear representation one may then write
+On integer records let $\oplus$ denote addition and $G(S,T)=ST$. The rule is symmetric and $P(1,0)=1$. But $P(1,1)=3$ whereas $P(1,0)+P(0,1)=2$. Additivity on pairs excludes it. In the scalar linear model one writes
 
 $$
 P(S,T)=aS\oplus bT.
@@ -241,7 +241,7 @@ The direct and return weights in §01.6 additionally use a multiplicative compos
 The following construction specifies address, comparison and halt before assigning an operator.
 ## 01.3 No-monopoly verification and the measurement dyad
 
-The no-monopoly task requires two separately addressable checking lines. Its detector/object diagram represents the roles used in a comparison.
+The [no-monopoly task](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#003e-popperian-bootstrap-falsifiability-forces-the-functional-tuple) requires two separately addressable checking lines. Two labels alone cannot ensure independent access to the evidence.
 
 D0 writes this as a detector/object exchange:
 
@@ -249,7 +249,7 @@ $$
 D\otimes O\longrightarrow O\oplus\mathfrak q.
 $$
 
-Here `D` denotes the detector role, `O` the object and `𝔮` a finite record available after the comparison.
+Here `D` denotes the detector role, `O` the object and `𝔮` a finite record available after comparison. The symbols for combining roles are schematic. A Hilbert-space channel would require actual input and output spaces and a map between them.
 
 For the subset of interactions designated as successful registrations we require
 
@@ -258,17 +258,17 @@ $$
 \text{information}\Rightarrow\text{detector/register}.
 $$
 
-The converse guardrail is equally important. D0 does not allow a bare information line to count as physics:
+An available string by itself carries no physical interpretation.
 
 $$
 \text{information line}\not\Rightarrow\text{physics}.
 $$
 
-Physics begins only when the information line enters a finite detector/register relation and admits a positive response functional.
+To apply this model one must connect the string to an actual finite register and specify a positive detector response.
 
 ## 01.4 Condensed/profinite support
 
-The support of the first detector is an inverse system of finite address words. Let
+The first detector uses the [binary tower](../03_FORMALIZATION/D0/Condensed/LightVerificationSheaf.lean#L48-L85) with truncation as its bonding map. Write
 
 $$
 S_n=\{A,B\}^n,
@@ -286,13 +286,13 @@ $$
 S_{D0}=\varprojlim_n S_n=\{A,B\}^{\mathbb N}.
 $$
 
-D0 does not use the ambient condensed mapping space without restriction. The physical subfunctor is the D0-admissible one:
+For the weighted support introduced below, select a class of allowed readouts
 
 $$
 \mathcal M^{D0}(S_{D0}^{\varphi})\subset \mathcal M(S_{D0}).
 $$
 
-A morphism is D0-admissible only if it is visible through finite stages, has a halt quotient, produces a positive quadratic response, respects direct/return asymmetry, and does not introduce a second hidden calibration section.
+Here $\mathcal M$ denotes the ambient mapping space. The model requires finite access, a halt quotient, positive quadratic response, direct/return asymmetry and a single calibration. These restrictions go beyond specifying the tower.
 
 The weighted detector path object is
 
@@ -311,11 +311,11 @@ $$
 p+p^2=1.
 $$
 
-For this model, summing over both extensions of a word preserves its weight. This follows from `p + p² = 1`. A particular detector can stop even when the tower admits further extensions.
+In [`cylWeight`](../03_FORMALIZATION/D0/CondensedAnchor/DetectorSupportGoldenWeight.lean#L27-L56) the letters $A,B$ are `true,false` respectively. Summing over the two extensions multiplies the parent weight by $p+p^2=1$. The trial weights $1/2,1/4$ fail this test. The product law is an input. It differs from the [variable-length code](../02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29/OBSERVATIONS_RU.md#L55-L77) $A\mapsto0,B\mapsto10$ for the same letters.
 
 ### 01.4.0 No hidden points: the inverse limit *is* the support (forced)
 
-The coordinate projections separate points of the specified inverse limit.
+The projections separate points of this inverse limit. Keep the [archive tower](../03_FORMALIZATION/D0/Geometry/ArchiveRefinementTower.lean#L12-L22) distinct. Its stage $n$ has $(n+2)^4$ points and uses [successive remainders](../03_FORMALIZATION/D0/Geometry/ArchiveRefinementTower.lean#L65-L80), while the binary stage has $2^n$ points and deletes letters. A transfer needs an explicit map of readings.
 
 **THE 01.4.0.** If `π_k(x) = π_k(y)` for every finite depth `k`, then `x = y` in `S_D0`.
 
@@ -325,14 +325,14 @@ This is an identity of coherent threads [^b01-22].
 
 Two qualifications matter in applications.
 
-1. Separation by all projections need not mean that a given detector can read them all. For restricted tests use the empirical quotient.
+1. Separation by all projections does not give a detector access to them. The family of questions “what is letter $j$?” separates all words. No fixed prefix answers the entire family. With fewer tests compare [only the required profiles](../02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29/OBSERVATIONS_RU.md#L20-L46).
 2. For convergent numerical sequences whose discrepancy is bounded by `φ⁻ᵏ` at every depth `k`, the two limits agree. An estimate at a single depth only bounds the discrepancy at that depth.
 
 The proof uses all finite projections [^b01-21]. Finitely many replay examples cannot replace that quantifier.
 
 ### 01.4.1 The D0 condensed site and admissible subfunctor
 
-The previous paragraph gives the support.  The present paragraph fixes the category-level meaning.  Let `\mathsf{ProfFin}` denote the test category of finite sets and profinite limits with continuous maps, equipped with the usual finite-cover topology.  D0 uses the condensed representative
+Use profinite spaces and continuous maps with finite jointly surjective covers. The [light version in Lean](../03_FORMALIZATION/D0/Condensed/LightVerificationSheaf.lean#L33-L85) uses countably based probes. It packages both the archive and the binary limit as sheaves, separately. The ambient functor here is
 
 $$
 \underline S_{D0}:\mathsf{ProfFin}^{op}\to\mathsf{Set},
@@ -340,15 +340,15 @@ $$
 T\mapsto\operatorname{Hom}_{\mathrm{cont}}(T,S_{D0}).
 $$
 
-At finite stage `N`, every admissible section must factor through a clopen quotient:
+At stage $N$, require a factorization in the record variable,
 
 $$
 T\times S_{D0}\longrightarrow T\times S_N\longrightarrow V_N,
 $$
 
-where `V_N` is a finite readout object or a finite-dimensional vector space assigned to the detector stage.  The full ambient condensed mapping object is too large because it contains maps with no finite halt, no positive response, and no stable terminal quotient.
+with finite discrete or finite-dimensional output $V_N$. For a continuous **discrete** reading each point has a product neighbourhood of constancy with a prefix cylinder in the record coordinate. Compactness gives a finite subcover. The largest prefix length works everywhere. See also [finite factorization](../03_FORMALIZATION/D0/CondensedAnchor/DetectorSupportGoldenWeight.lean#L129-L135) through a discrete quotient. This reasoning does not apply to an arbitrary real output.
 
-D0 therefore uses the subfunctor
+Denote the proposed family by
 
 $$
 \underline{\mathrm{Obs}}^{D0}(S_{D0}^{\varphi})(T)
@@ -356,20 +356,20 @@ $$
 \underline{\mathrm{Obs}}(S_{D0})(T)
 $$
 
-whose sections are exactly those satisfying the following descent obligations:
+For the archive, [`refineBy_eval`](../03_FORMALIZATION/D0/Condensed/LightVerificationSheaf.lean#L104-L151) preserves an already specified finite reading under repeated refinement. [Descent along a surjection](../03_FORMALIZATION/D0/Condensed/LightVerificationSheaf.lean#L158-L187) gives a unique **function** when the reading agrees on fibres. If the reading is continuous, continuity downstairs follows because the continuous surjection of compact Hausdorff spaces is a quotient map. The physical model also imposes the following conditions.
 
-1. **finite quotient:** locally on `T`, the section factors through some `S_N`;
-2. **operator lift:** the finite factor carries a channel `\mathcal D_N` on `\mathcal H_N=\mathbb C^{S_N}`;
-3. **positive response:** `R_N=\mathcal D_N^\dagger\mathcal D_N`;
-4. **projection compatibility:** refinement from `N+1` to `N` preserves the readout after applying the projection `S_{N+1}\to S_N`;
-5. **halt quotient:** the comparison has a terminal finite quotient, rather than an infinite request for metadata;
-6. **single section:** dimensionful external representatives factor through the declared D0 section, not through a hidden second scale.
+1. **Finite quotient.** Locally on $T$ the section factors through some $S_N$.
+2. **Operator lift.** Supply a linear detector map $D_N$ on inputs from $\mathcal H_N=\mathbb C^{S_N}$, with inner products fixed.
+3. **Positive response.** Use $R_N=D_N^\dagger D_N$.
+4. **Projection compatibility.** Reading at $N+1$ must reproduce the reading at $N$ composed with the projection $S_{N+1}\to S_N$ for the observable being refined.
+5. **Halt quotient.** The comparison ends with a finite answer.
+6. **Single section.** All dimensionful representatives use the same declared calibration.
 
 When applying this definition, check that changes of the test object preserve the conditions. An arbitrary continuous map need not be an admitted measurement.
 
 ## 01.4a Condensed φ-quasicrystalline support
 
-The phase model adds an irrational rotation to the profinite support.
+The phase model adds a rotation to the ordered ticks. It identifies the turn per tick with the return weight in §01.6. Here $\alpha_{D0}$ is a fraction of a turn. Book 02 §02.13.h uses the same symbol for a coupling.
 
 Use the angle
 
@@ -379,9 +379,9 @@ Use the angle
 \Delta\theta=\frac{2\pi}{\varphi^2}.
 ```
 
-Irrationality rules out an exact period. A bound on near returns is a separate approximation statement.
+A period of $q\ge1$ ticks would require $q\alpha_{D0}\in\mathbb Z$, contradicting [irrationality](../03_FORMALIZATION/D0/Geometry/HurwitzRigidPhaseGenerator.lean#L21-L41). A bound on near returns is a separate approximation statement.
 
-Given a modulus `q`, label ticks by their residue classes. To interpret a class spatially, specify the geometric readout.
+Given an integer modulus $q\ge1$, label ticks by their residue classes. A return to a class need not be an exact return of the phase. For the proposed geometry see §01.19a.
 
 ```text
 ordered ticks
@@ -392,16 +392,16 @@ ordered ticks
 -> tiling-hull patches
 ```
 
-The last two arrows require a representation. A continuum metric further needs a refinement theorem.
+The last two arrows require a representation. In `D0-HULL-001`, [Lean](../03_FORMALIZATION/D0/Claims/KTheoryGapModule.lean#L26-L49) checks weight identities. The [window test](../04_CERTIFICATES/vp_d0_tiling_hull.py) codes $\{jp\}<p$ for $0\le j<100$. This uses $p\equiv-\alpha_{D0}\pmod 1$, so reversing orientation also requires reflecting the partition with its endpoints. The prefix excludes periods 1–19 and has six length-five patches. All 72 starts with 24 further offsets available have a repeat in that window. A continuum metric further needs a refinement theorem.
 ### 01.4.2 four terminal roles A,B,C,D as a natural operator cycle over the condensed support
 
-Let `T_φ` and `T_ψ` represent the two branches. At finite stages require
+Let $T_{\varphi,N}$ and $T_{\psi,N}$ represent the two branches on the spaces of §01.5. Require the following identity for each branch.
 
 $$
 P_{N+1,N}T_{\bullet,N+1}=T_{\bullet,N}P_{N+1,N},
 $$
 
-where `P_{N+1,N}:\mathcal H_{N+1}\to\mathcal H_N` is induced by the projection of address words.  Thus the four operators
+For example, use the linear map $P_{N+1,N}:\mathcal H_{N+1}\to\mathcal H_N$ taking each word basis vector $e_{wa}$ to $e_w$. Pullback of functions goes the other way. Suppressing the stage on the right, define
 
 $$
 A_\Sigma=T_\varphi+T_\psi,
@@ -413,7 +413,7 @@ C_+=T_\varphi^2-T_\varphi,
 D_-=T_\psi^2-T_\psi
 $$
 
-commute with the same projections by substitution. Identifying these four expressions with physically necessary terminal operations requires a test for each.
+At the two stages each expression obeys the same intertwining identity. For the product, move $P_{N+1,N}$ through the first factor and then through the second. The factors need not commute. Identifying these operations with physically necessary ones requires a test for each.
 
 ## 01.5 Finite Hilbert stage, response and halt
 
@@ -435,30 +435,30 @@ $$
 \mathcal D_N:\mathcal H_N\to \mathcal H_N,
 $$
 
-with positive response
+with positive semidefinite response
 
 $$
 R_N=\mathcal D_N^\dagger\mathcal D_N.
 $$
 
-For a nonzero detector and an exhaustive orthogonal family of event projections `Π_a` the probabilities are
+For a nonzero detector and mutually orthogonal event projections $\Pi_a$ summing to $I$, normalize the response by its trace. Here $P_N(a)$ denotes a probability. The operators $P_N$ in §01.0 and $P_{N+1,N}$ in §01.4.2 act on vectors.
 
 $$
 P_N(a)=\frac{\operatorname{Tr}(\Pi_aR_N)}{\operatorname{Tr}(R_N)}.
 $$
 
-For an amplitude vector with squared moduli equal to the cylinder weights, dephasing in the word basis gives the diagonal state below. Readout probabilities use the separately specified response.
+The numerator equals $\operatorname{Tr}((\mathcal D_N\Pi_a)^\dagger\mathcal D_N\Pi_a)\ge0$. The sum is $\operatorname{Tr}(R_N)>0$. Separately, take an amplitude vector with squared moduli equal to the cylinder weights and dephase in the word basis.
 
 $$
 \rho_N=|\psi_N\rangle\langle\psi_N|,
 $$
 
 $$
-\Delta(\rho_N)=\operatorname{diag}(\mu_\varphi([w])),
+\Delta(\rho_N)=\operatorname{diag}(\mu_\varphi([w])).
 $$
-
+For comparison take $\mathcal D_N=I$ and $\Pi_w=|e_w\rangle\langle e_w|$. Then
 $$
-P_N(a)=\operatorname{Tr}(\Pi_aR_N)/\operatorname{Tr}(R_N).
+P_N(w)=2^{-N},\qquad P_1(A)=1/2\ne\mu_\varphi([A])=p.
 $$
 
 Here `Δ` denotes dephasing. It is distinct from the comparison bit in §01.1. A halt quotient specifies when further admissible refinement leaves a completed event unchanged.
@@ -467,7 +467,7 @@ Here `Δ` denotes dephasing. It is distinct from the comparison bit in §01.1. A
 
 The golden root is determined by the following detector model. Identify the composition rule and the stopping condition before using the root.
 
-The same quadratic response equation `x^2+x-1=0` that defines the finite response split also gives the time automorphism spectrum of `T = [[0,1],[1,-1]]`; the time layer uses the conjugate pair only through finite integer traces.
+The time automorphism `T = [[0,1],[1,-1]]` has characteristic polynomial $x^2+x-1$. Its eigenvalues $p$ and $-\varphi$ enter integer traces of powers. Only the positive root is a response weight. The second weight below is a product.
 
 **Finite stage.** A registration must factor through some finite quotient `S_N` of the profinite support.
 
@@ -487,7 +487,7 @@ R_N=\mathcal D_N^\dagger\mathcal D_N.
 p\cdot p=p^2.
 ```
 
-**Single halt.** Count exactly the direct and first-return alternatives. Using a longer word as a terminal event changes this assumption.
+**Single halt.** Count exactly the direct and first-return alternatives as disjoint terminal events. A length-one word and its own extension would give nested cylinders. The model needs a distinction between stopping and continuing. Using a longer word as the return changes this assumption.
 
 **Normalization.** Since the two alternatives exhaust the unit mass,
 
@@ -495,21 +495,21 @@ p\cdot p=p^2.
 p+p^2=1.
 ```
 
-The solution in the physical interval is unique. Since
+Since $f(0)=-1$ and $f(1)=1$, continuity gives a root between them. For uniqueness use
 
 ```math
 f(p)=p^2+p-1,
 \qquad
-f'(p)=2p+1>0\quad (0<p<1),
+f'(p)=2p+1>0\quad (0<p<1).
 ```
 
-there is exactly one root in `(0,1)`:
+Hence there is [exactly one root](../03_FORMALIZATION/D0/Core/Phi.lean#L51-L68) in $(0,1)$, namely
 
 ```math
 p=\frac{\sqrt5-1}{2}=\varphi^{-1}.
 ```
 
-The negative root of `p²+p−1` is `−φ`. For the reciprocal variable satisfying `x²−x−1=0` the conjugate of `φ` is
+The negative root of $p^2+p-1=0$ is $-\varphi$. For the reciprocal variable $y=1/p$, satisfying $y^2-y-1=0$, the conjugate of $\varphi$ is
 
 ```math
 \psi=1-\varphi=\frac{1-\sqrt5}{2}.
@@ -517,13 +517,13 @@ The negative root of `p²+p−1` is `−φ`. For the reciprocal variable satisfy
 
 The two weights are $p_+=\varphi^{-1}$ and $p_-=\varphi^{-2}$, with $p_++p_-=1$.
 
-**Can the length assumption be dropped?** Name the more likely outcome A. With $x=\Pr(A)$, the signed sums of the two masses form $G_x=\mathbb Z+\mathbb Zx$. If repeated trials have the same independent split, the two names AA, AB generate $xG_x$. [Book 06 §06.6.A](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#066a-step-weights-and-the-golden-split) proves that $xG_x=G_x$ selects $p$. The requirement is exact reuse of both integer comparisons. A common rational span would miss a lost factor of two.
+**Can the length assumption be dropped?** Name an outcome of maximal mass A. With $1/2\le x=\Pr(A)<1$, the signed sums of the two masses form $G_x=\mathbb Z+\mathbb Zx$. If repeated trials have the same independent split, the two names AA, AB generate $xG_x$. [Book 06 §06.6.A](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#066a-step-weights-and-the-golden-split) proves that $xG_x=G_x$ selects $p$. The requirement is exact reuse of both integer comparisons. A common rational span would miss a lost factor of two.
 
 - At $x=2-\sqrt2$, $x^2=4x-2$ gives $xG_x\subsetneq G_x$. The constant term of every element of $xG_x$ is even. The old total 1 cannot be recovered.
 - At $x=1/\sqrt2$, $2x^2=1$ gives $G_x\subsetneq xG_x$. The new mass $1/2$ has no integer representation in $G_x$. Even so the forward error can tend to zero. Write $(1-\sqrt2)^n=A_n+B_n\sqrt2$. Then $A_n$ is odd and $x^2-[(1-A_n)/2-B_nx]=(1-\sqrt2)^n/2$.
 - Dropping the choice of the larger branch admits $x=\sqrt2-1$, since $x^2=1-2x$ and $1=x(2+x)$.
 
-The number of available generators matters. For $r+r^3=1$ in $(0,1)$ the larger share $r$ preserves $\mathbb Z+\mathbb Zr+\mathbb Zr^2$ because $1/r=1+r^2$. The cubic has no rational root. For the broader problem of refining Bernoulli measures, [Akin, Dougherty, Mauldin and Yingst, Thm. 6.8](https://sites.math.unt.edu/~mauldin/papers/no142.pdf#page=47) characterize invertibility of both weights in $\mathbb Z[r]$. Here we test one branch on the original two generators.
+The number of available generators matters. For $r+r^3=1$ in $(0,1)$ the larger share $r$ preserves $\mathbb Z+\mathbb Zr+\mathbb Zr^2$ because $1/r=1+r^2$. The cubic has no rational root. For algebraic $r\in(0,1)$, [Akin, Dougherty, Mauldin and Yingst, Theorem 6.8](https://www.impan.pl/shop/en/publication/transaction/download/product/87525#page=47) relate refinability of the Bernoulli measure to invertibility of **both** weights in $\mathbb Z[r]$. Here we test one branch on the original two generators.
 
 The detector asymmetry quantum is the centered half-gap
 
@@ -531,11 +531,11 @@ The detector asymmetry quantum is the centered half-gap
 \delta_0=\frac{p_+-p_-}{2}=\frac{\sqrt5-2}{2}=\frac1{2\varphi^3}.
 ```
 
-The full gap is `φ⁻³`. Keep the factor of two when using the half-gap `δ₀`. Both identities follow by substituting the exact root. One can also test the return inside A with an actual event. Keep $x^2\in G_x$ and ask for a bounded fresh reading of conditional probability $u$ with $xu=1-x$. The first condition keeps every finite event in $G_x$ by induction. Then $1=x(1+u)$ provides the inverse. Conversely at $p$ a single fresh A works ([`finite_split_iff_golden`](../03_FORMALIZATION/D0/Phi.lean)). The cubic example above passes the event test with two fresh A's, but fails $x^2\in G_x$.
+The full gap is $\varphi^{-3}$, twice $\delta_0$. Both identities follow by substitution. To test the return inside A, keep $x^2\in G_x$ and ask for a deterministic yes/no test on finitely many fresh letters with conditional success probability $u$ such that $xu=1-x$. Starting at 0 and 1, the recursion $xv+(1-x)w$ stays in $G_x$ by the first condition. Thus $1=x(1+u)$ provides the inverse. Conversely at $p$ a single fresh A works ([`finite_split_iff_golden`](../03_FORMALIZATION/D0/Phi.lean#L138-L176)). The cubic example passes the event test with two fresh A's, but fails $x^2\in G_x$.
 
 ### 01.6.0 Which assumptions give superposition? [^b01-23]
 
-Two operations enter the calculation. We add the weights of exclusive alternatives and multiply weights along the specified return.
+In the detector model we add the weights of disjoint alternatives and multiply weights along the specified return. Neither operation entails linearity of the scalar mediator in §01.2.
 
 The binary mediator uses two inputs [^b01-24]. Its arity does not determine whether it is linear.
 
@@ -545,13 +545,13 @@ To test linearity, write an additional term [^b01-25].
 P(S,T)=S\oplus T\oplus G(S,T).
 ```
 
-As in §01.2, `G(S,T)=ST` needs no coefficient table. Within the narrower class of linear scalar maps,
+With $\oplus$ denoting addition, $G(S,T)=ST$ passes symmetry and unit calibration but fails the sum test of §01.2. To exclude it using linearity, write
 
 ```math
-P(S,T)=aS\oplus bT.
+P(S,T)=aS+bT,\qquad P(1,0)=a,\quad P(0,1)=b.
 ```
 
-symmetry fixes the ratio of the two nonzero coefficients.
+Exchanging the two inputs equates the last two values.
 
 Normalization then fixes the scale [^b01-26]. With `P(1,0)=1` one obtains `a=b=1`.
 
@@ -582,16 +582,16 @@ The same quadratic can appear in several calculations that share inputs. The [ro
 \liminf_{q\to\infty} q^2\min_{m\in\mathbb Z}\bigl|\varphi-\tfrac mq\bigr|=\frac1{\sqrt5}.
 ```
 
-The liminf does not assert the same extremum at each finite denominator.
+For the [classical liminf](https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/MarkoffFrVI.pdf), let $m$ be nearest to $q\varphi$. Then $m/q\to\varphi$ and $|(m-q\varphi)(m-q\psi)|=|m^2-mq-q^2|\ge1$. Divide by $|m/q-\psi|\to\sqrt5$ for the lower bound. Successive Fibonacci pairs $(m,q)=(F_{k+1},F_k)$ attain the limit, since $(m,q)\mapsto(m+q,m)$ negates the integer form and $F_{k+1}/F_k\to\varphi$. There is no assertion of the same extremum at each finite denominator.
 
 With `p=1/x` the continued-fraction equation becomes the balance equation. The two presentations thus share a premise.
 
-In `D0.NumberTheory.HurwitzMinimaxPhi`, `D0PhaseGeneratorAdmissible` already uses a positive response root. Extremality by itself admits an entire class of equivalent irrationals. For example, translating by an integer preserves the displayed approximation constant.
+[`D0PhaseGeneratorAdmissible`](../03_FORMALIZATION/D0/NumberTheory/HurwitzMinimaxPhi.lean#L27-L40) already uses a positive response root. The [period-one comparison](../03_FORMALIZATION/D0/NumberTheory/HurwitzMinimaxPhi.lean#L87-L159) maximizes the defined quantity $1/\sqrt{a^2+4}$ for integers $a\ge1$. The displayed liminf alone cannot choose a representative. Translating by an integer preserves it.
 
 Two variants expose the additional restrictions.
 
-- **Hurwitz and canonicalization** (`D0-PHI-HURWITZ-CLASS-CANONIZATION-001`). Among constant positive partial quotients `n`, selecting the least `n` gives 1 and discriminant 5. Taking 2 instead gives discriminant 8. Justify the ordering separately.
-- **Jones slots** (`D0-JONES-SLOT-SELECTOR-001`). Assume the below-four index regime and the corresponding index theorem. The slots `4 cos²(π/n)` start at 1, 2 and `(3+√5)/2` for `n=3,4,5`. Selecting the least irrational slot gives `φ²`.
+- **Hurwitz and canonicalization** (`D0-PHI-HURWITZ-CLASS-CANONIZATION-001`). For a constant positive partial quotient $n$, the equation $x=n+1/x$ has [discriminant](../03_FORMALIZATION/D0/NumberTheory/HurwitzClassCanonization.lean#L20-L54) $n^2+4$. The least $n$ gives 5 and the next gives 8. Justify the ordering separately.
+- **Jones slots** (`D0-JONES-SLOT-SELECTOR-001`). Assume the [index theorem for type $\mathrm{II}_1$ subfactors](https://people.math.osu.edu/penneys.2/archive/talks/PenneysUCLA2014.pdf#page=3) and index below four. The slots $4\cos^2(\pi/n)$ start at $1,2,(3+\sqrt5)/2$ for $n=3,4,5$. The [least integer $n\ge3$ with irrational slot](../03_FORMALIZATION/D0/NumberTheory/JonesSlotSelector.lean#L84-L101) is 5, giving $\varphi^2$.
 
 The below-four condition, irrationality and least-slot rule are inputs. Each application must establish them for its own operator.
 
@@ -599,13 +599,13 @@ The below-four condition, irrationality and least-slot rule are inputs. Each app
 
 Two further calculations use different data.
 
-**Phase blindness.** Start with a quadratic form on two real coordinates. Invariance under `J(x,y)=(-y,x)` and unit calibration give
+**Phase blindness.** Start with a homogeneous quadratic form on two real coordinates. Invariance under $J(x,y)=(-y,x)$ and calibration $Q(1,0)=1$ give
 
 ```math
 Q(z)=x^2+y^2.
 ```
 
-Comparing coefficients gives `a=c` and `b=0` in `ax²+bxy+cy²`. This calculation uses the quadratic ansatz. A quartic radial function is also rotation invariant. See `BornAreaPreservationNoGo` for the limit of area preservation.
+Comparing coefficients gives $a=c$ and $b=0$ in $ax^2+bxy+cy^2$. The [Lean calculation](../03_FORMALIZATION/D0/Core/BornQuadraticResponse.lean#L26-L93) uses rational coordinates and coefficients. The quadratic ansatz matters, since $(x^2+y^2)^2$ is rotation invariant too. The [shear](../03_FORMALIZATION/D0/Core/BornAreaPreservationNoGo.lean#L14-L30) $(1,1)\mapsto(2,1)$ preserves area but changes the squared norm from 2 to 5.
 
 **Fusion.** Suppose a representation supplies the rule
 
@@ -613,11 +613,11 @@ Comparing coefficients gives `a=c` and `b=0` in `ax²+bxy+cy²`. This calculatio
 \tau\otimes\tau=1\oplus\tau.
 ```
 
-The positive dimension solves $d^2=1+d$, hence $d=\varphi$. With $p=1/d$ this gives $p+p^2=1$. The integer matrix $N=\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$ realizes $N^2=I+N$ in the ring (`D0-FIBONACCI-FUSION-RING-001`). This identity supplies no associativity maps for a category.
+If dimension is additive and multiplicative with $\dim(1)=1$, the value $d=\dim(\tau)>0$ solves $d^2=1+d$, hence $d=\varphi$. With $p=1/d$ this gives $p+p^2=1$. The integer matrix $N=\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$ [realizes $N^2=I+N$](../03_FORMALIZATION/D0/Claims/FibonacciFusionRing.lean#L27-L50) in the ring (`D0-FIBONACCI-FUSION-RING-001`). This identity supplies no associativity maps for a category.
 
-A category with a third simple object falls outside a two-object problem. Excluding that carrier physically requires an argument that the allowed observations and dynamics admit no such sector.
+The [branch count](../03_FORMALIZATION/D0/Geometry/FibonacciAnyonUniqueness.lean#L94-L142) compares two declared toral branches with the two Fibonacci labels and three Ising labels. A third simple object exceeds this budget if labels must inject into the branches. A physical exclusion requires that constraint. Matching the count alone cannot classify a category.
 
-The equality $2\cos(\pi/5)=\varphi$ in `D0-E8-COLDEA-ANCHOR-001` is an identity. A measurement comparison needs an identification of the two modes, data and uncertainties. The identity cannot supply the fusion rule.
+The equality $2\cos(\pi/5)=\varphi$ in [`D0-E8-COLDEA-ANCHOR-001`](../04_CERTIFICATES/vp_e8_coldea_anchor.py) is an identity. A measurement comparison needs an identification of the two modes, data and uncertainties. The identity cannot supply the fusion rule.
 
 ### 01.6.1c Which implications survive? [^b01-29]
 
@@ -641,7 +641,7 @@ the same pair exactly when they have the same length and write count.
 A noncommuting action can distinguish the two orders. For example, the products $(12)(23)$ and $(23)(12)$
 act differently on $1$. Recovering an entire history requires more information than separating this pair.
 
-**What changes if we add a scale?** Give the first register the irrational ratio $\varphi$. Its read rule still
+**What changes if we add a scale?** In [`ScaleMemoryModel`](../03_FORMALIZATION/D0/Foundation/CascadeFullForcingSynthesis.lean#L53-L81), the ratio and update are separate fields. Choose $\varphi$ and the first register. Reading still
 forgets how many times it has been used. This is the counterexample in `D0-CASCADE-INSUFFICIENCY-CHAIN-001`.
 
 **Four tests** in `D0-CASCADE-CHAIN-SCAFFOLD-001` ([Lean](../03_FORMALIZATION/D0/Foundation/CascadeChain.lean)) compare specified rules.
@@ -653,10 +653,10 @@ forgets how many times it has been used. This is the counterexample in `D0-CASCA
 | 5→6 | Some products satisfy $ab\ne ba$ | Addition in $\mathbb Z^2$ | $S_3$ and $Q_8$ | `D0-CASCADE-FLOOR-ORDER-MEMORY-001` |
 | 6→7 | A scale outside the rationals | A ratio of finite counts | $\sqrt5$ and $\varphi$ | `D0-CASCADE-FLOOR-SCALE-RATIO-001` |
 
-**Limits of the comparison.** The second counter succeeds on the read test and fails on the order
-test. This distinguishes the two requirements. It
-leaves open whether a single change of encoding
-can satisfy both. [Book 03 §03.23.2](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03232-storing-a-value-and-an-access-mode) explains how the answer depends on the allowed operations.
+**Limits of the comparison.** The second counter passes the read test and fails the order
+test. If arbitrary storage and access are allowed, appending each operation to a word lets one read both length and order.
+The [separation of the tests](../03_FORMALIZATION/D0/Foundation/CascadeChain.lean#L76-L96) gives no general lower bound on the number of changes to an encoding.
+[Book 03 §03.23.2](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03232-storing-a-value-and-an-access-mode) explains how the answer depends on the allowed operations.
 
 Every ratio of finite cardinalities with nonzero denominator is rational
 (`D0-CASCADE-INTERLOCK-SCALE-001`). An irrational scale therefore needs
@@ -667,11 +667,11 @@ takes an additional condition (`D0-PHI-HURWITZ-CLASS-CANONIZATION-001`).
 test to the table. Each test compares particular
 objects. Counting tests does not count physical zones.
 
-To check this, let the scene have $k>0$ zones. The present premises can be interpreted at every
+To check this, let the scene have $k>0$ zones. The premises of [`PresentM1CascadeSceneModel`](../03_FORMALIZATION/D0/Foundation/M1CascadeSceneNoGo.lean#L121-L160) can be interpreted at every
 such $k$, including 2 and 4 (`D0-M1-CASCADE-SCENE-PARAMETRIC-NOGO-001`). A lower bound of three needs
 three distinguishable zones. An upper bound needs
 a way to assign every zone to a distinct one of
-three classes. The two embeddings in `D0-SCENE-COUNT-REDUCTION-001` give the exact count when supplied.
+three classes. The [two embeddings](../03_FORMALIZATION/D0/Foundation/SceneCountReduction.lean#L53-L80) in `D0-SCENE-COUNT-REDUCTION-001` give the exact count when supplied. Dropping the lower bound admits 2 and dropping the upper admits 4 ([controls](../03_FORMALIZATION/D0/Foundation/M1CascadeSceneNoGo.lean#L237-L263)).
 
 **A different counting problem.** Start with two radii
 $r_{\rm in}<r_{\rm core}$ and require closure under reflection
@@ -680,32 +680,32 @@ $r_{\rm out}=2r_{\rm core}-r_{\rm in}$. Reflection interchanges
 the extreme radii and fixes the centre. These three points
 form the least closed set containing the initial two
 (`D0-CASCADE-FLOOR-SHELL-CLOSURE-001`, `D0-CASCADE-TERMINAL-COUNT-001`).
-Applying this result requires the reflection law.
+Applying this [least-closure result](../03_FORMALIZATION/D0/Foundation/CascadeTerminalCount.lean#L28-L65) requires the reflection law. Larger closed sets are possible.
 
 **Counting distinctions in a repair task.** In `D0-M1-REPAIR-OBSERVATIONAL-QUOTIENT-001` a repair is identified by the failure it
 addresses. We distinguish a failed comparison, loss of a read history
 and loss of order. Two witnesses of the same failure give one class.
 
-Consider a proposed extra label $\theta$. The extension model disconnects it from all the current
-observers. Its value can change an outcome while
-all current readings stay fixed. In that model,
-requiring a specific value would require an outside
-catalogue. Connecting the label to an observed
-component changes the conclusion. The exclusion
-depends on which records the protocol lets us read.
+Consider a proposed extra label $\theta$ in the [extension model](../03_FORMALIZATION/D0/Foundation/M1RepairObservationalQuotient.lean#L174-L220).
+It lies outside the current grammar and protocol data. Its record component
+is disconnected from every current observer. Two admissible assignments can agree
+on all those components and differ on the new Boolean value.
+[Compelling a value](../03_FORMALIZATION/D0/Foundation/M1RepairObservationalQuotient.lean#L245-L303) in this model would require an outside catalogue.
+For an actual protocol, first exclude an internal source, including a later permitted test.
+A connection to an observed component changes the premise.
 
 On the scene built from these classes, a zone is a class. On a
 separately supplied scene we must establish the correspondence.
-In both cases Lean counts three zones once the representation
-is faithful. The size of each zone is a further question.
+In both cases [Lean](../03_FORMALIZATION/D0/Foundation/M1RepairObservationalQuotient.lean#L353-L375) counts three zones once the representation
+provides injections in both directions. The size of each zone is a further question.
 
 **What can an observer tell apart?** Consider two repetitions of
-a test. Hold the present outcomes fixed and vary the recorded
+a test. Hold the [membership and value bits](../03_FORMALIZATION/D0/Foundation/ConcreteIndependentDetectionRepairSemantics.lean#L33-L58) fixed and vary the recorded
 history on just one side. If the answer can change, the comparison
 uses that side. Call the set of used sides its support.
 
 **Counting by arity.** The arity is the size of the support.
-A budget of $b$ histories allows values from 0 through $b$
+A budget of $b$ independently variable histories gives the index set $0,\ldots,b$
 (`D0-INDEPENDENT-DETECTION-REPAIR-GRAMMAR-COMPLETENESS-001`). There are $b+1$
 possible values. A proposed classification
 by arity must answer two questions.
@@ -718,19 +718,19 @@ most two arities, and with three there
 are at most four. For two histories both
 questions can be checked directly.
 
-**Realization.** In `D0-CONCRETE-INDEPENDENT-DETECTION-REPAIR-SEMANTICS-001`
+**Realization.** In `D0-CONCRETE-INDEPENDENT-DETECTION-REPAIR-SEMANTICS-001` and its [right-side extension](../03_FORMALIZATION/D0/Foundation/IndependentDetectionSideSymmetryBoundary.lean#L132-L155)
 the following comparisons suffice.
 
 | Comparison | Support | Arity |
 |---|---|---|
-| Current membership | $\varnothing$ | 0 |
+| Test equality of current membership bits | $\varnothing$ | 0 |
 | Read the left history | $\{L\}$ | 1 |
 | Read the right history | $\{R\}$ | 1 |
 | Test equality of histories | $\{L,R\}$ | 2 |
 
-Vary the right history while keeping the
-left fixed. This can change the last
-two answers. The left-only answer stays fixed. Exchanging the two histories
+Start with both history bits zero. Flip the right bit while keeping the
+left fixed. This changes the last
+two answers. The left-only answer stays fixed. Flipping just the left bit instead
 has the opposite effect on the single-side tests. Both arity-one supports are
 therefore realized, and one can tell
 them apart when the sides have names.
@@ -738,10 +738,10 @@ them apart when the sides have names.
 **Labelled sides.** If the labels are
 physical, there are four distinct supports.
 The two single-side tests are distinct
-functions. Even an admissible comparison
-can change under exchange of the two
-arguments. Thus M1 alone gives no right to
-identify these tests (`D0-INDEPENDENT-DETECTION-SIDE-SYMMETRY-BOUNDARY-001`).
+functions. The [admissible counterexample](../03_FORMALIZATION/D0/Foundation/IndependentDetectionSideSymmetryBoundary.lean#L95-L130)
+reads only the left **membership** bit. It ignores history yet changes under exchange
+on unequal memberships. Thus the M1 class criterion alone does not impose symmetry
+(`D0-INDEPENDENT-DETECTION-SIDE-SYMMETRY-BOUNDARY-001`). Access to history is a separate extension.
 
 **Interchangeable labels.** Suppose the protocol treats the
 two names as arbitrary. A simultaneous relabelling can send
@@ -749,16 +749,16 @@ either singleton support to the other. It preserves the empty
 and full supports. The four supports now give three orbits.
 
 Two supports belong to the same orbit exactly when their
-sizes agree (`D0-CONCRETE-REPAIR-FORCING-CANONICITY-001`).
+sizes agree ([`D0-CONCRETE-REPAIR-FORCING-CANONICITY-001`](../03_FORMALIZATION/D0/Foundation/ConcreteRepairForcingCanonicity.lean#L43-L75)).
 This result concerns supports. It leaves the truth tables of comparisons separate.
 
-**Assigning shells.** The rank-preserving equivalence `RepairObservationQuotient ≃ TorusShell` sends
+**Assigning shells.** The [rank-preserving equivalence](../03_FORMALIZATION/D0/Foundation/ConcreteRepairForcingCanonicity.lean#L115-L143) `RepairObservationQuotient ≃ TorusShell` sends
 arities 0, 1 and 2 to the inner, central and outer
 shells. Each rank occurs once on each side, so the
 correspondence is unique under this requirement. It
 supplies a `FaithfulRepairSceneRepresentation`. With
 $q_T=44$, four roles and a dyad of size two, the capacity
-rule gives $44/4+2(r-1)$ at rank $r$, hence $9,11,13$.
+[rule](../03_FORMALIZATION/D0/Foundation/ConcreteRepairForcingCanonicity.lean#L148-L174) gives $44/4+2(r-1)$ at rank $r$, hence $9,11,13$.
 
 **Why individual arities do not compose.** Take a test that returns the left history.
 Compare its output to itself. Agreement is constant, so this comparison has
@@ -778,27 +778,27 @@ factors through them. Retaining the reference
 $a$ makes the change of variables reversible.
 
 If $n$ relative bits can vary independently and must all
-be recovered, a record needs at least $2^n$ states. This
+be recovered exactly, two different patterns cannot have the same record. Hence a record needs at least $2^n$ states. This
 counts joint records. Applying the bound requires showing
 that all these configurations can be prepared and read.
 
 **From order to circulation.** A product
 of mere frame differences around a loop
-telescopes to the identity. Actual edge transformations can give a nontrivial product.
-Changing the base frame conjugates that product. In $S_3$ the commutator itself can
+telescopes to the identity, as in $(a^{-1}b)(b^{-1}c)(c^{-1}a)=1$. With actual edge maps $u,v,w$ the product can instead be $uvw\ne1$.
+A frame change gives $(a^{-1}ub)(b^{-1}vc)(c^{-1}wa)=a^{-1}(uvw)a$. In $S_3$ the commutator itself can
 change, while its conjugacy class is invariant
 (`D0-CASCADE-FLOOR-DEFECT-CLOSURE-001`).
 
-`D0-CASCADE-TOPOLOGICAL-SHELL-ATTACHMENT-001` assigns the nontrivial
-closed defect a nonzero circulation around three edges. Without
+The [chosen map](../03_FORMALIZATION/D0/Foundation/ConcreteRepairForcingCanonicity.lean#L235-L260) sends the trivial class to zero and every other class to
+$(1,1,1)$ on three oriented edges. This choice supplies the chain used in `D0-CASCADE-TOPOLOGICAL-SHELL-ATTACHMENT-001`. Without
 any 2-cell the boundary map has zero image. Attaching a cell along
-this cycle fills it. One cell is
+this cycle fills it with coefficient one. [One cell](../03_FORMALIZATION/D0/Foundation/CascadeTopologicalShellAttachment.lean#L47-L96) is
 minimal for this filling task.
 
-**How the results fit together.** `D0-CASCADE-FULL-FORCING-DAG-001` collects the
-tests, the cellular construction and the selected scene. The capacity conditions can
-be checked directly. For sizes $m-d,m,m+d$, the edge deficit is $d^2$ and the triangle
-deficit is $md^2$. Requiring deficits 4 and 44 with $d\ge0$ gives $d=2$, $m=11$.
+**How the results fit together.** [`D0-CASCADE-FULL-FORCING-DAG-001`](../03_FORMALIZATION/D0/Foundation/CascadeFullForcingSynthesis.lean#L86-L166) collects the
+tests, the cellular construction and the selected scene. For a complete tripartite graph with nonempty parts of integer sizes
+$m-d,m,m+d$, compare with the balanced graph. Subtracting the pairwise products from $3m^2$ gives $d^2$. Subtracting the product of all three sizes from $m^3$ gives $md^2$ ([identities](../03_FORMALIZATION/D0/Synthesis/SceneAnisotropyCapacityWeld.lean#L44-L71)).
+The [check](../04_CERTIFICATES/vp_cascade_full_forcing_dag.py) gives $d=2,m=11$ for deficits 4 and 44 with $d\ge0$. Changing the deficits to 1 and 11 gives sizes $10,11,12$.
 
 A physical application must still justify the choice of comparisons,
 the identification of labels, the attachment rule and the
@@ -815,7 +815,7 @@ Define
 \delta^{(n+1)}=\delta_0\delta^{(n)}.
 ```
 
-Then
+By induction, using $\delta_0>0$ for the quotient,
 
 ```math
 \delta^{(n)}=\delta_0^{n+1},
@@ -823,7 +823,7 @@ Then
 \frac{\delta^{(n+1)}}{\delta^{(n)}}=\delta_0.
 ```
 
-Separately define the dimension-graded quantity
+Separately, for integer $D\ge1$, use the full gap $2\delta_0=\varphi^{-3}$ and prescribe a factor $\varphi$ per increase in dimension. This defines
 
 ```math
 Q(D)=2\delta_0\varphi^{D-1}=\varphi^{D-4}.
@@ -843,7 +843,7 @@ Q(4)=1,
 Q(5)=\varphi.
 ```
 
-The factor `2` is structural: `\delta_0` is half of the branch asymmetry, while `2\delta_0` is the full one-dimensional branch gap.
+The factor 2 converts the half-gap to the full gap. The recursion in $n$ decreases, whereas $Q(D)$ increases with $D$. Identifying either index with a physical resolution requires a map.
 
 The split is unique under §01.6. The continued-fraction and fusion interpretations use the further assumptions in §§01.6.1a–b.
 ## 01.7 Four roles of the terminal operators
