@@ -36,6 +36,12 @@ use either example on the reviewed family, identify the actual data,
 gain and equations on that family and check both limits. The examples
 leave the entries and release decisions below unchanged.
 
+For instance, two [zeros of a radial profile](../00_CORE_PAPER/D0_CORE_PAPER.md#what-can-be-evaluated-at-a-zero-of-the-radial-profile)
+give equal absolute derivatives in a chosen time coordinate. To use that
+comparison one must supply a common clock. The [affine flow](../00_CORE_PAPER/D0_CORE_PAPER.md#which-conclusions-depend-on-a-common-starting-value)
+preserves a linear combination for different initial values as well.
+Checking that invariant cannot replace a proof of common initial data.
+
 ## Single-book entries from the original review
 
 | Claim | Book | Section | Lean status | Release status | What still needs checking |
