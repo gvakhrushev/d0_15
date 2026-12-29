@@ -1,0 +1,10 @@
+32 squares, 128 positive edges once, 1024 diagonally reachable offsets [(1, 128), (3, 64), (4, 240), (5, 144), (6, 160), (7, 208), (8, 80)]
+adaptive ranks 10: [(0, 72), (5, 8)] insufficient: four rows 60 fixed choices of five 6
+generic exact angles, 21 columns, last index per side (0, 0, 0, 0)
+null exact angles, 21 columns, last index per side (0, 0, 0, 0)
+wrong-law-01 exact angles, 21 columns, last index per side (0, 0, 5, 0)
+wrong-law-23 exact angles, 21 columns, last index per side (5, 5, 0, 5)
+rank control and cancelled last edge: rejected
+29 readings n=256: target and pivot [(1, 1), (3, 0), (1, 2), (0, 1)]
+free prefixes: two exact differences, odd offset nonzero in 32 of 48 terms but zero after each four-sign sum
+D3 increment boundary: invisible alternating amount at n=1024,4096

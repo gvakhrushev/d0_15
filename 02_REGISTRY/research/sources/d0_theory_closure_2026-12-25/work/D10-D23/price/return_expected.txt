@@ -1,0 +1,4 @@
+blocks 65536 basis inputs 4194304 common order blocks 16384 changed visible pairs 6144
+unequal orders: diagonal dimension 30 matrix dimension 904
+two feeds: original error 0, premature h difference 0 or 1, returned h difference 0, sabotaged old letter error 1
+two omissions: 192 changed endpoints; 6 exact midpoints, 24 inverse columns, longitudinal responses -2 -2 -2

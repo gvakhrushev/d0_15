@@ -1,0 +1,5 @@
+tails: 240 placements, 260 ordered unimodular bases
+shears: 144 signed reductions, 5400 ordered bases, exact dual rows
+symbols: p(z)=(z-1)^12 (z+1)^4/z^8, powers 14,12,24
+stencil (8): 48 rows, 2304 edge occurrences, 448 nonzero coefficients
+parity: 30 positive-axis bases, 1860 decimation multipliers

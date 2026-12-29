@@ -1,0 +1,5 @@
+48 ordered signed loops, 24 reversal checks, 10 metric entries, 44 zero rows
+scaled residual at W3[12] = +4*sin(q)*det(G)
+two active children out of eight: exact X, A, p, z transfer
+piecewise linear interpolation: Delta0(delta_h |x0|)(0) = h
+16 normals: P(z,1,1) = (z-1)^12*(z^2-1)^4

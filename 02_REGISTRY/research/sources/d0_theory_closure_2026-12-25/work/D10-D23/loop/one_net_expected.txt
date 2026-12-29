@@ -1,0 +1,3 @@
+n=64, sites=8, sides=148, max*volume=81529/2415919104, C=0,0,d^2W,d^2W
+n=256, sites=2, sides=148, max*volume=356083/17179869184, C=0,0,d^2W,d^2W
+central column difference = 0, n*M*count/T > 1/8 in every 0j plane
