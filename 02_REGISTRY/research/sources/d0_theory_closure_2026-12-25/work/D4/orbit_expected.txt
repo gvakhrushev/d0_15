@@ -1,0 +1,9 @@
+trace reversal: 6/6
+ordinary directions and axis including arbitrary longitudinal components: exact
+one missing boost, arbitrary u: exact
+double angle: cross term xi y^t B[J,i], removed together with v
+corner before extra test, rank-one value -2
+shifted stationary two-jet 0 exact; omission of twist fails
+shifted stationary two-jet 1 exact; omission of twist fails
+shifted stationary two-jet 2 exact; omission of twist fails
+warped example: volume ratio 1/4, integral per radius -> 6*pi; exponential mass in flat space 8*pi

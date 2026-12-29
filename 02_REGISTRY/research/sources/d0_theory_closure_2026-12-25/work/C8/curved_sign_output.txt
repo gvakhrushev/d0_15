@@ -1,0 +1,16 @@
+C2 e and Phi, plus tangent K, plus tangent y: ranks 13, 22, 25 of 28.
+Lie brackets, the two curvature coefficients and orientation checked.
+C2 e and Phi, plus tangent K, plus tangent y: ranks 13, 22, 25 of 28.
+Stored vertices, both halves of all four links and flat transverse loops checked.
+48 oriented loops, both meters. hK is the derivative with respect to omega.
+ i wave       e      hK        Phi       y     frame/D    total/D
+ 4  0   0.280740 0.000016  0.000000 0.000017   1.999041  1.999041
+ 4  1   0.012697 0.277211  0.000000 0.000158   0.000000  3.994081
+ 6  0   0.276511 0.000001  0.000000 0.000001   1.999940  1.999940
+ 6  1   0.003176 0.272842  0.000000 0.000027   0.000000  3.998844
+ 8  0   0.268605 0.000000  0.000000 0.000000   1.999996  1.999996
+ 8  1   0.000794 0.265002  0.000000 0.000006   0.000000  3.999731
+10  0   0.261968 0.000000  0.000000 0.000000   2.000000  2.000000
+10  1   0.000198 0.258444  0.000000 0.000001   0.000000  3.999934
+12  0   0.257373 0.000000  0.000000 0.000000   2.000000  2.000000
+12  1   0.000050 0.253909  0.000000 0.000000   0.000000  3.999984

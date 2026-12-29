@@ -1,0 +1,14 @@
+Direct central curl N=16..256 vs (211); predicted quadratic limit 21.685737359
+j, sum of squares, maximum single sine amplitude, last four squared / 2
+ 12 19.927927307 3.141277251 7.704757768
+ 30 21.089808268 1.986917653 2.378748389
+ 60 21.402228143 1.404962946 1.107674072
+120 21.547348675 0.993458827 0.535595785
+240 21.617356078 0.702481473 0.263475385
+480 21.651746575 0.496729413 0.130684905
+Depth counts before the first pi-free node, 63 roots: [26, 19, 15, 3]
+All 28 moment rows, shift sign and spatial block (218), Phi drops out
+Three metrics, including singular spatial g-block: (220) rank 6 vs 3 at zero sine
+Varying E 0 free, test, leading norm at N=512: 0.000000 0.000000 295.932920
+Varying E 1 free, test, leading norm at N=512: 0.033960 0.031829 296.110303
+Both sectors and varying background at N=32,128,512; negative sign/omission tests

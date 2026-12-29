@@ -1,0 +1,10 @@
+boost block: all shift coefficients, pure rotations, determinant 768
+torus rank 9 rows (0, 1, 2, 3, 4, 5, 6, 7, 8) minor -1242328927200870400000000000000000/9467908595278527624388963857
+wrong zero shift hides the longitudinal edge on the first axis
+plane minors for distinct cosines: 1 + 2 polynomials
+two rotation blocks from (4): parent and eight children
+plane with repeated cosine: exact factor x^2-z^2
+active coordinates 1 rank 4 even 1 odd (2 - x**2)/x
+active coordinates 2 rank 5 even 2 - 1/x**2 odd 1/x
+active coordinates 3 rank 4 even 2 - 1/x**2 odd 1/x
+axis through depth 11 last coefficient 1258291/1024

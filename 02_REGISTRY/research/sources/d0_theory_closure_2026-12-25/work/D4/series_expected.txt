@@ -1,0 +1,20 @@
+delta 1/1000 log2 A 8002 gap per J 1
+delta 1/11 log2 A 90 gap per J 1
+delta 1/3 log2 A 26 gap per J 1
+delta 1 log2 A 10 gap per J 1
+delta 17 log2 A 42/17 gap per J 1
+two-sided kernel: nonmonotone, ratios and tails 266 sites
+series 80 106 peak lower / epsilon 19/18
+series 320 426 peak lower / epsilon 147/64
+series 2560 3413 peak lower / epsilon 1171/121
+series 81920 109226 peak lower / epsilon 18725/128
+series 5242880 6990506 peak lower / epsilon 108943/22
+series 83886080 111848106 peak lower / epsilon 38347923/676
+j 56 broad lower / epsilon 15/28 thin fraction >= 1/4096
+j 112 broad lower / epsilon 11/14 thin fraction >= 1/4096
+j 448 broad lower / epsilon 115/112 thin fraction >= 1/4096
+j 1792 broad lower / epsilon 31/28 thin fraction >= 1/4096
+j 7168 broad lower / epsilon 2029/1792 thin fraction >= 1/4096
+thin sum, seven residues; upper 4+d, total kernel mass 4
+lines by active coordinates [(1, 3), (2, 6), (3, 4)] two orders 8736
+D4 series OK

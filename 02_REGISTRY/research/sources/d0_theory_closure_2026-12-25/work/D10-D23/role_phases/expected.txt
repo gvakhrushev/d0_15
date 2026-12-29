@@ -1,0 +1,9 @@
+slots 3 one affine order connects returns, signed gap > 810 /10000 before rounding
+slots 4 one affine order connects returns, signed gap > 137 /10000 before rounding
+Q pairs 4 both packets exact 56 UR=RU True right law True all opposite True
+F four slots: fixed fallback passes, targeted fallback and three slots reject
+D pairs 4 both packets exact 56 UR=RU True right law False all opposite True
+S pairs 4 both packets exact 56 UR=RU True right law True all opposite False
+R pairs 8 both packets exact 240 UR=RU False right law True all opposite False
+C pairs 8 both packets exact 240 UR=RU True right law True all opposite False
+Kv8 all words: only even multiplicities survive, each inverse sign tested

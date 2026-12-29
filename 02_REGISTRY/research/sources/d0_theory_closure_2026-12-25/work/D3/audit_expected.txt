@@ -1,0 +1,12 @@
+Boolean tables without a kink 4 6 8 10
+h = 2^(-2), ratio to fixed tolerance (derivative,+,-) -1.880570832 -1.880399743 -1.880741836
+h = 2^(-3), ratio to fixed tolerance (derivative,+,-) -1.992210314 -1.992195352 -1.992225276
+h = 2^(-4), ratio to fixed tolerance (derivative,+,-) -1.999511808 -1.999510856 -1.999512761
+h = 2^(-5), ratio to fixed tolerance (derivative,+,-) -1.999969483 -1.999969423 -1.999969542
+h = 2^(-6), ratio to fixed tolerance (derivative,+,-) -1.999998093 -1.999998089 -1.999998096
+matching tests 2024
+basis completion bad index 2, corrected indices all 1
+n 16 change of the retained translation in units of h^3 1
+n 64 change of the retained translation in units of h^3 1
+n 256 change of the retained translation in units of h^3 1
+D3 direct checks OK

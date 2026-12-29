@@ -1,0 +1,10 @@
+R=1 ADM mass: 47557840640177510004329727905643083868656761994890443701919321456412095169775114191/559272287611303795832268529215561821122513560591733764517432571220926965599105576960
+12 decimal places, lower bound: 85035217538 / 10^12
+16 errors times 10^12, ceil 129744222 12271
+64 errors times 10^12, ceil 96 7
+256 errors times 10^12, ceil 1 1
+1024 errors times 10^12, ceil 1 1
+velocity factor 0 mass in units of original 0
+velocity factor 1/2 mass in units of original 1/4
+velocity factor 1 mass in units of original 1
+D4 mass data OK

@@ -1,0 +1,8 @@
+exact: dyadic Laurent identity and low factor 4; missing scale fails
+exact: (74), all 24 connection rows, passive form and y factor -3
+exact: oblique field needs rotation correction; corrected symbol zero
+exact: recentering on all 13 directions
+flat j=5: all row groups below 1e-6, mixed amplitude 0.0000890
+flat j=7: all row groups below 1e-6, mixed amplitude 0.0001855
+flat j=9: all row groups below 1e-6, mixed amplitude 0.0003872
+flat j=10: all row groups below 1e-6, mixed amplitude 0.0005594

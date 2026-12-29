@@ -1,0 +1,12 @@
+compact proper energy / rest mass 2.291278442617 2.310706576949
+compact focusing / dust focusing 9.165113770468 9.242826307795
+wide, n 2 proper energy / rest mass 1.000000000000 1.414213562374
+wide, n 256 proper energy / rest mass 1.000000000000 1.001958865737
+wide, n 16777216 proper energy / rest mass 1.000000000000 1.000000029803
+strictly trapped, area radius / (2m) >= 0.999132587918 0.999132587919
+L 8 N >= 17592186044416 separation OK, perturbation / q < 1/2
+L 30 N >= 2 separation OK, perturbation / q < 1/2
+8 centers ADM * 2^30 3.9976062708686376 3.9976062708686377
+8 centers binding * 2^60 11.383704233272244 11.383704233272245
+8 centers response to a change in rest mass 0.99999999469587550 0.99999999469587551
+D4 cloud OK

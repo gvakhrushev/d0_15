@@ -1,0 +1,7 @@
+cyclic axes and six independent angular tests: 18
+recovery from W, no zero leaf: [7, 7, 9, 3]
+b 191/200 min strict margin 221/119500 result 497/500
+b 993/1000 min strict margin 353/191200 result 1997/2000
+b 499/500 min strict margin 17/119500 result 9997/10000
+b 2499/2500 min strict margin 65463/4780000000 result 100001/100000
+first root between 0.4779672 and 0.4779673, tau at 239/500: 10977081/42189500

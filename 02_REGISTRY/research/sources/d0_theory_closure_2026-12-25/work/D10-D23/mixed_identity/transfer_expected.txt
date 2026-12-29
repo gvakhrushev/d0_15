@@ -1,0 +1,6 @@
+First variation: 9+3+2 arbitrary components, all three defects zero
+Doubling: all three pairs, exact polynomial identity including pi
+Stationary jet: arbitrary p, q, zeta and 9 spins, nonzero shift
+Outputs: -2 det(S) S^-1 p / rho, S^t(q+zeta/4), -3v
+Eight branches: low curl coefficient 4, storage coefficient 1
+Finite witness E_21 at (2,1,0): 1/1024 minus 0

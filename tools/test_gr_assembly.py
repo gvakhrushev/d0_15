@@ -1763,6 +1763,145 @@ class AssemblyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 delivery.check_paths(key, {notice: addition, name: mode})
 
+    def test_width_delivery_requires_the_actual_historical_merge(self):
+        import gr_drafts as d
+        from unittest.mock import patch
+
+        key = "december-width"
+        addition = ("000000", "100644", "A")
+        paths = {d.WIDTH_NOTICE: addition}
+        self.assertEqual(d.check_paths(key, paths), d.WIDTH_NOTICE)
+        for other in ({}, {d.WIDTH_NOTICE: ("100644", "100644", "M")},
+                      {d.WIDTH_NOTICE: ("000000", "120000", "A")},
+                      {**paths, d.GUIDE: addition},
+                      {**paths, "90_ARCHIVE/d0_m1_necessity_2026_12_23/tower/Tower.lean": addition}):
+            with self.subTest(paths=other), self.assertRaises(ValueError):
+                d.check_paths(key, other)
+        status = {"assembly_complete": True}
+        change = dict(base="base", ref="copy", scope="GR research", before=status,
+                      after=status, gained=[], lost=[], reviewed_exclusions=[])
+        with patch.object(d, "receipt", return_value=("a" * 64, paths)), \
+                patch.object(d.guard, "git", return_value=d.WIDTH_MERGE + "\n") as git:
+            with self.assertRaisesRegex(ValueError, "Missing the reviewed width history"):
+                d.verify(None, change, key, "CONTROL-PLANE")
+            git.assert_called_once_with(None, "rev-list", "--max-count=1", d.WIDTH_MERGE,
+                                        "--not", "copy")
+
+    def test_additional_drafts_only_allow_twelve_new_regular_files(self):
+        import gr_drafts as d
+
+        key = "december-additions"
+        add = ("000000", "100644", "A")
+        paths = {p: add for p in d.ADDITIONS}
+        self.assertEqual(len(paths), 12)
+        self.assertEqual(d.check_paths(key, paths), d.PACKAGE + "DRAFT_ADDITIONS_RU.md")
+        for p in paths:
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                d.check_paths(key, {name: add for name in paths if name != p})
+            for mode in (("100644", "100644", "M"), ("000000", "120000", "A"),
+                         ("000000", "100755", "A"), ("100644", "000000", "D")):
+                with self.subTest(path=p, mode=mode), self.assertRaises(ValueError):
+                    d.check_paths(key, {**paths, p: mode})
+        for extra in (d.GUIDE, d.PACKAGE + "DRAFT_D_RU.md", d.PACKAGE + "work/D8/OUTPUT.txt",
+                      d.PACKAGE + "work/D8/transport/GRID_RU.md", "tools/gr_drafts.py"):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, extra: add})
+
+    def test_b409_replay_repair_preserves_programs_and_outputs(self):
+        import gr_drafts as d
+
+        key = "december-b409"
+        notice, levels, one = [d.B409 + name for name in ("README.md", "levels.py", "one_coord.py")]
+        edit = ("100644", "100644", "M")
+        paths = {notice: ("000000", "100644", "A"), d.B_NOTICE: edit, levels: edit, one: edit}
+        self.assertEqual(d.check_paths(key, paths), notice)
+        for p in paths:
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                d.check_paths(key, {k: v for k, v in paths.items() if k != p})
+            with self.subTest(replaced=p), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, p: ("100644", "120000", "T")})
+        for p in (d.B409 + "one_coord_output.txt", d.B409 + "window.py", d.GUIDE, d.SUPPORT):
+            with self.subTest(extra=p), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, p: edit})
+
+        before = {levels: "x = 1\nif __name__ == '__main__': run()\n",
+                  one: "y = 2\ndef ricci_check(): old()\ndef modes(): keep()\n"}
+        after = {d.B_NOTICE: d.NOTICE, levels: before[levels].replace("if __name__", "class Flat: pass\nif __name__"),
+                 one: before[one].replace("old()", "checked()")}
+        d.check_b409_sources(before.get, after.get)
+        for p, token in ((d.B_NOTICE, d.NOTICE), (levels, "x = 1"), (levels, "run()"), (one, "y = 2"), (one, "keep()")):
+            with self.subTest(changed=token), self.assertRaises(ValueError):
+                d.check_b409_sources(before.get, {**after, p: after[p].replace(token, "")}.get)
+
+    def test_grid_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-grid-heat", 11, 17, "vp_lean_depth_audit.py")
+
+    def test_flrw_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-flrw-series", 8, 19, "vp_track19_connes_latremoliere.py")
+
+    def test_typed_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-typed-readings", 8, 20, "vp_track20_curved_bianchi_seeley_dewitt.py")
+
+    def test_radial_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-radial-action", 8, 21, "vp_track21_typed_bridges_grfinish_wiring.py")
+
+    def check_example_batch(self, batch, count, previous, script_before):
+        import gr_drafts as d
+
+        addition = ("000000", "100644", "A")
+        edit = ("100644", "100644", "M")
+        paths = {p: edit for p in (d.SUPPORT, d.IMPORTS, d.CORE_REPORT, d.CORE_NOTICE, d.TRACK_RUNNER)}
+        imports, rows, commands = "", "", ""
+        for number, (script, modules) in d.TRACK_BATCHES[batch][1].items():
+            paths["04_CERTIFICATES/" + script] = addition
+            commands += f'    ("Track {number}", "{script}"),\n'
+            for module in modules:
+                file = module.replace(".", "/") + ".lean"
+                paths["03_FORMALIZATION/" + file] = addition
+                imports += "import " + module + "\n"
+                rows += f"{module},{file},EXPLICIT_SUPPORT,04_CERTIFICATES/{script}\n"
+        self.assertEqual(len(paths), count)
+        self.assertEqual(d.check_paths(batch, paths), d.CORE_NOTICE)
+        for other in d.TRACK_BATCHES.keys() - {batch}:
+            with self.subTest(other=other), self.assertRaises(ValueError):
+                d.check_paths(other, paths)
+        with self.assertRaises(ValueError):
+            d.check_paths("core-support", paths)
+        for extra in (d.GUIDE, "02_REGISTRY/claims.csv", gr.gr_firewall.ARGUMENT,
+                      gr.gr_finish.CONSUMER, d.CORE_DIR + "CoreFamily.lean",
+                      "04_CERTIFICATES/vp_lean_depth_audit.py", "tools/gr_drafts.py"):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                d.check_paths(batch, {**paths, extra: edit})
+        for p in paths:
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                d.check_paths(batch, {k: v for k, v in paths.items() if k != p})
+            for mode in (("100644", "000000", "D"), ("000000", "120000", "A"),
+                         edit if paths[p] == addition else addition):
+                with self.subTest(path=p, mode=mode), self.assertRaises(ValueError):
+                    d.check_paths(batch, {**paths, p: mode})
+
+        marker = "## Воспроизведение из корня репозитория\n"
+        runner = f'    ("Track {previous}", "{script_before}"),\n'
+        before = {d.SUPPORT: "old\n", d.IMPORTS: "import D0.A\n",
+                  d.TRACK_RUNNER: runner + "]\n", d.CORE_NOTICE: d.NOTICE + "\n" + marker + "old\n"}
+        after = {d.SUPPORT: before[d.SUPPORT] + rows, d.IMPORTS: before[d.IMPORTS] + imports,
+                 d.TRACK_RUNNER: runner + commands + "]\n",
+                 d.CORE_NOTICE: before[d.CORE_NOTICE].replace(marker, "two sections\n" + marker)}
+        d.check_track_indexes(batch, before.get, after.get)
+        for altered in ("", runner * 2):
+            with self.subTest(previous=altered), self.assertRaises(ValueError):
+                old = {**before, d.TRACK_RUNNER: before[d.TRACK_RUNNER].replace(runner, altered)}
+                d.check_track_indexes(batch, old.get, after.get)
+        for p in after:
+            for replacement in ("overwrite\n" + after[p], after[p] + "extra\n"):
+                with self.subTest(tampered=p), self.assertRaises(ValueError):
+                    d.check_track_indexes(batch, before.get, {**after, p: replacement}.get)
+        for p, changes in ((d.SUPPORT, rows), (d.IMPORTS, imports), (d.TRACK_RUNNER, commands)):
+            for line in changes.splitlines(keepends=True):
+                for altered in ("", line * 2):
+                    with self.subTest(path=p, row=line), self.assertRaises(ValueError):
+                        d.check_track_indexes(batch, before.get, {**after, p: after[p].replace(line, altered)}.get)
+
     def test_core_support_restricts_paths_and_both_index_changes(self):
         import gr_drafts as d
 

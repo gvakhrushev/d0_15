@@ -1,0 +1,27 @@
+a b=ep+cp c=ep+bp e=bp+cp
+e 0=bm 2=cn B=am+cm C=an+bn a=bn+cm b=an c=am
+b 1=em B=am+cm a=cm c=am
+c 1=en C=an+bn a=bn b=an
+All isolated short inputs have rank three. Two distinct kernels, four axial exclusions.
+Coefficient of mixed Y in component 1 after removing W: order two 0, order three -9/8
+Uniform bound on ||F-I||: 0.02647091
+Nested samples and both half-rotations through grid 23. Profiles also near grids 32 and 64.
+i    RMS N/t^2        delta Y/(W t^3)       max third plane/t^2
+  16    2.263363862        -107.679118113             0.076017795
+  64    2.252825620         -33.246503111             0.017902114
+ 256    2.250678701         -12.079198255             0.004414351
+1024    2.250168003          -4.964236235             0.001099865
+4096    2.250041897          -2.479797775             0.000274735
+65536    2.250002617          -1.294581562             0.000017166
+1048576    2.250000164          -1.146376248             0.000001073
+16777216    2.250000010          -1.127762101             0.000000067
+268435456    2.250000001          -1.125390322             0.000000004
+27 sites for active W. Maximum original residuals, 48 loops and both meters.
+ 16   4.855788 2111.810783 0.000000 0.005865
+ 17   9.573605 6254.824551 0.000000 0.005865
+ 31   135627.302952 43849720048.000000 0.000000 5.162610
+One whole torus per grid, 48 oriented loops and both meters.
+  i  sites     full C6       (981)     e        K        Phi      y   (maxima)
+  3     27  0.00780075  0.00780073 0.007998 0.257763 0.000000 0.005868
+  4    216  0.00780033  0.00780033 0.007998 0.515552 0.000000 0.005868
+  5   1728  0.00780004  0.00780003 0.007998 1.031128 0.000000 0.005868

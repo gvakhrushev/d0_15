@@ -1,0 +1,8 @@
+Conflict: the first candidates hit a half-integer. Both directions repaired.
+height=0: distance of the new d to the old sublattice is 191 units.
+n=65536, height=0: centers within 9/(8M), 2 x 48 words sum to 0.
+64 mixed words, 64 even denominators, no half-integers. 148 sides pass.
+height=1: distance of the new d to the old sublattice is 73 units.
+n=65536, height=1: centers within 9/(8M), 2 x 48 words sum to 0.
+64 mixed words, 64 even denominators, no half-integers. 148 sides pass.
+Signed increments differ. The two central totals and all decisions agree.

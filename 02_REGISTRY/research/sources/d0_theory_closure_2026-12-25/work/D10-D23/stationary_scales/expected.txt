@@ -1,0 +1,6 @@
+doubling and line determinants exact, 26 oriented directions
+axis family, symbolic g: 27 rows vanish, y = diag(r,1,1,1)gz/2
+tangential boost equations: unique solution, z_time=0, square exact
+subdivision: c and cos(k)c retained, symbolic cycle 11, depths 0..7
+27 parent 4 children 32 rank child = rank joint = 24, choices 8
+27+first parent 3 children 24 rank child = rank joint = 24, choices 0
