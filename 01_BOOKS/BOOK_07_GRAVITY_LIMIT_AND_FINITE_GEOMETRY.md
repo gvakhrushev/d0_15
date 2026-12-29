@@ -454,33 +454,33 @@ converging sequence of scalar action values can have nonconvergent derivatives. 
 
 ## 07.6a Heat traces on a tiling hull
 
-A tiling hull supplies a family of configurations. To define a trace specify the representation, operator and measure, with a normalization such as trace per unit volume if needed. The weight identities of `D0.Claims.KTheoryGapModule` do not construct this operator or a smooth metric.
+A tiling hull supplies a family of configurations. To define a trace specify the representation, operator and measure, with a normalization such as trace per unit volume if needed. [`D0.Claims.ktheory_gap_module`](../03_FORMALIZATION/D0/Claims/KTheoryGapModule.lean#L23-L49) gives $\varphi^{-1}+\varphi^{-2}=1$, $\varphi^{-2}=1-\varphi^{-1}$ and $0<\varphi^{-1}<1$. These weight identities supply neither a heat operator nor a smooth metric.
 
-For a concrete finite calculation see §07.41. The question for §07.0 is whether the heat derivative there is the one paid for by the physical execution.
+For a concrete finite calculation see [§07.41](#three-tests-of-a-four-dimensional-grid). The question for [§07.0](#two-old-answers-on-one-clock) is whether the heat derivative there is the one paid for by the physical execution.
 
 ## 07.7 A depth proposal and its Newton comparison
 
-**BRIDGE-CALIBRATION.** The electron scale and proposed depth fix the length used here. This calculation gives no independent prediction of $G_N$. The offset is $-28.46$ reference standard uncertainties. No model uncertainty has been assigned.
+**BRIDGE-CALIBRATION** (`D0-GRAV-002`). The electron calibration and proposed depth give a value of $G_N$ conditional on both choices. Its offset is $-28.46$ reference standard uncertainties. No model uncertainty has been assigned.
 
-Let $V_i$ denote a part size, and use $|\Omega_8|=8$ and $\delta_0=(\sqrt5-2)/2$. The depth proposal is
+Let $V_i$ be the zone of size $i$, and use $|\Omega_8|=8$ and $\delta_0=(\sqrt5-2)/2$. The depth proposal is
 
 $$
-D_L=|\Omega_8|\varphi^{V_9 V_{11}}\left(1+\frac{\delta_0}{V_{13}}\right)
+D_L=|\Omega_8|\varphi^{|V_9\times V_{11}|}\left(1+\frac{\delta_0}{|V_{13}|}\right)
     =8\varphi^{99}\left(1+\frac{\delta_0}{13}\right).
 $$
 
-The exponent counts ordered pairs from the specified parts. The
+The exponent [counts ordered pairs](../04_CERTIFICATES/vp_phi99_depth_forcing.py#L5-L18) from the specified parts. The
 numerical rule additionally assumes that this count is a number of
 successive scale factors and that the terminal part supplies the
-correction. Choosing and justifying these operations matters (§07.22).
+correction. See [§07.20](#0720-the-line-index-and-the-depth) for the rank of the table and [§07.22](#0722-which-choice-produces-99) for the choice of zones.
 
-On the calibration of §07.4 set
+With the [electron scale](#si-export-and-the-single-section-discipline) of §07.4 set
 
 $$
 \ell_P^{\rm D0}=\ell_0/D_L,\qquad G_N^{\rm D0}=c^3(\ell_P^{\rm D0})^2/\hbar.
 $$
 
-**Numerical check.** Using the [2022 CODATA adjustment](https://physics.nist.gov/cuu/Constants/Table/allascii.txt) for $m_e=9.1093837139\times10^{-31}$ kg and $\hbar=h/(2\pi)$ gives
+**Numerical check.** Use the [2022 CODATA adjustment](https://physics.nist.gov/cuu/Constants/Table/allascii.txt) with $m_e=9.1093837139(28)\times10^{-31}$ kg. The exact SI inputs are $h=6.62607015\times10^{-34}$ J s and $c=299792458$ m/s. Set $\hbar=h/(2\pi)$.
 
 | Quantity | Result |
 |---|---|
@@ -491,28 +491,30 @@ $$
 | Reference $G$ | $6.67430(15)\times10^{-11}$ m³ kg⁻¹ s⁻² |
 
 The difference is $-0.063957\%$. It passes the original coarse $0.1\%$ check in
-`vp_single_section_gravity_completion.py`. The difference is also $-28.46$ times the
+[`vp_single_section_gravity_completion.py`](../04_CERTIFICATES/vp_single_section_gravity_completion.py#L32-L47). The difference is also $-28.46$ times the
 quoted standard uncertainty of the reference. This ratio describes the discrepancy. A
 statistical test of a model with uncertain inputs would require its own error budget.
+
+To isolate the electron mass input, hold $D_L$ fixed. The [combined formula](#07191-separating-the-inputs) gives $d\log G_N^{\rm D0}=-2\,d\log m_e$. The first-order relative contribution from $u(m_e)$ is $2u(m_e)/m_e\simeq6.15\times10^{-10}$. Varying only this input by one standard uncertainty changes the offset by about $2.73\times10^{-5}$ in units of the reference uncertainty.
 
 The Planck length is calculated from $G$ in the reference system, so comparisons with the length and $G$ reuse
 the same information. The calibration here makes the two proposed outputs algebraically dependent as well.
 
 **Sensitivity.** Changing the exponent by $m$ multiplies $G_N^{\rm D0}$ by $\varphi^{-2m}$
-at fixed calibration. Rescaling the adopted energy unit by a factor $s$ multiplies it by
+at fixed calibration. [Rescaling the adopted energy unit](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0316-how-a-change-of-scale-propagates) by a factor $s>0$ multiplies it by
 $s^{-2}$. Fitting either after comparison would use the reference as an input. This test leaves
 the source and the equations of §07.0 independent of the numerical agreement criterion.
 
 ## 07.8 A separate area normalization
 
-A finite probe model introduces the coefficients
+The [earlier finite probe model](https://github.com/gvakhrushev/d0_15/blob/4f99c2c46e646d21ae5b9b0491da17bd1b094da0/01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#L246-L272) proposes
 
 $$
 \beta_{\rm area}=\frac{3}{640\pi^2|E|\varphi^4},\qquad
 G_{\rm runtime}=\frac1{16\pi\kappa_B\beta_{\rm area}}.
 $$
 
-Here $|E|=359$ and $\kappa_B$ is a normalization in the model. Relating $G_{\rm runtime}$ to the SI
+Here $|E|=359$ counts graph edges and $\kappa_B\ne0$ is a normalization in the model. At fixed graph, doubling $\kappa_B$ halves $G_{\rm runtime}$. Relating this quantity to the SI
 value in §07.7 would require a rule for lengths, action and the variation with respect to the same metric.
 
 The entropy ansatz
@@ -521,15 +523,15 @@ $$
 S_{\rm D0}(R)=\tfrac14\beta_{\rm area}R^2
 $$
 
-uses $R$ in the declared units. It gives $dS_{\rm D0}/dR=\beta_{\rm area}R/2$. To obtain
-temperature one also needs an energy. For example, if $E(R)=aR$ and $T=dE/dS$ then
+uses $R>0$ in the declared units. It gives $dS_{\rm D0}/dR=\beta_{\rm area}R/2$. To obtain
+temperature at fixed other parameters one also needs an energy. For example, if $\mathcal E(R)=aR$ with $a>0$ and $T=d\mathcal E/dS$ then
 
 $$
 T(R)=2a/(\beta_{\rm area}R).
 $$
 
-The inverse radius behaviour depends on the energy assumption. If energy were proportional
-to $R^2$ instead, the same entropy formula would give a constant temperature.
+The inverse radius behaviour depends on the energy assumption. If $\mathcal E(R)=bR^2$ with $b>0$,
+the same entropy formula gives $T=4b/\beta_{\rm area}$. For the extra assumptions behind a count of boundary cells see [§07.21](#0721-boundary-counts-and-the-proposed-area-law).
 
 ## 07.9 Boundary, horizon and retained information
 
@@ -539,18 +541,18 @@ cost law. For example, for $0\le\sigma<1$ the costs $\sigma$ and
 $\sigma/(1-\sigma)$ are both increasing. Only the second diverges at saturation.
 
 To interpret a boundary as a halt, specify the task that still requires a new channel, the admissible alternative encodings and
-why the actual cost must diverge. To identify a spacetime horizon one must also control causal access to future observations.
+why the actual cost must diverge. To identify a causal horizon one must also specify the observer or destination and control which future paths can reach it.
 
-For a retained sector $\mathcal H_R$ and complement $\mathcal H_N$ the block
+For an orthogonal split into a retained sector $\mathcal H_R$ and complement $\mathcal H_N$, let $P$ project onto $\mathcal H_R$. For a unitary step $U$ the [outgoing block](#0743-where-information-crosses-a-measurement-boundary)
 
 $$
-Y:\mathcal H_R\longrightarrow\mathcal H_N
+Y=(I-P)U|_{\mathcal H_R}:\mathcal H_R\longrightarrow\mathcal H_N
 $$
 
-can move amplitude outside the readout. The full system may still be reversible. As a simple test take a swap between
+can move amplitude outside the readout. For a unit input $v\in\mathcal H_R$ the retained probability is $1-\|Yv\|^2$. The full system remains reversible. As a simple test take a swap between
 two equal spaces. A state supported on the first moves entirely to the second. The next swap restores it exactly.
 
-Book 06 distinguishes the medium split from the observer window. Any statement about
+[Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06v16-two-split-rule--medium-archive-and-observer-purification) distinguishes the medium split from the observer window. Any statement about
 loss must name the allowed later tests and the operations they can actually perform.
 
 ## 07.10 A proposed threshold for higher curvature
@@ -572,11 +574,11 @@ L>L_{\rm cut}=\ell_P^{\rm D0}/\delta_0^6.
 $$
 
 Equality at the boundary fails the strict inequality.
-See §07.19.3 for the values in the units of §07.7.
+See [§07.19.3](#07193-higher-curvature-threshold-in-si) for the values in the units of §07.7. The Lean predicate [`HigherCurvatureCutoff`](../03_FORMALIZATION/D0/Geometry/SpectralActionAdmissibility.lean#L17-L32) states positivity and the definition of the resolution.
 
 Using this criterion for actual suppression requires a relation between
-the operator error and the scale ratio, with coefficients and the
-norm of the physical comparison specified. A large error in a direction
+the operator error and the scale ratio. For a correction $b\,\eta_{\rm HC}$, its magnitude is strictly below $\mathcal I_{12}$ exactly when $L>\sqrt{|b|}\,L_{\rm cut}$. See [§07.18](#0718-how-to-test-a-continuum-interpretation) for the role of the
+norm of the physical comparison. A large error in a direction
 invisible to the detector can still affect a separate field equation.
 
 ### 07.10.1 Isotropy at second order
@@ -597,22 +599,23 @@ $$
 $$
 
 Neither uniqueness of the measure nor ergodicity is needed for this
-calculation. A sign symmetry can cancel odd moments while leaving
+calculation. The symmetry $u\mapsto-u$ cancels odd moments while allowing
 different variances along the three axes. To apply the result one needs
 the physical directions, invariant law and irreducible action on them.
 
-**A fourth-order test.** Assign mass $1/6$ to each signed coordinate axis. Signed permutations preserve this law, and
-coordinate sign flips and permutations leave no proper nonzero invariant subspace. The second moment is $I_3/3$, yet
+**A fourth-order test.** Assign mass $1/6$ to each of $\pm e_1,\pm e_2,\pm e_3$. Signed permutations preserve this law. In a nonzero invariant subspace take a vector with $i$th component nonzero. Subtracting its reflection in the $i$th coordinate gives a nonzero multiple of $e_i$.
+Permutations now give all three axes, proving irreducibility. The second moment is $I_3/3$, yet
 
 $$
 \int (v^\top u)^4\,d\mu=\tfrac13\sum_{i=1}^3 v_i^4.
 $$
 
-This gives $1/3$ on an axis and $1/9$ on the unit diagonal. The quadratic
+This gives $1/3$ at $v=e_1$ and $1/9$ at $v=(1,1,1)/\sqrt3$. The quadratic
 conclusion thus leaves orientation dependence at fourth order.
 
-`vp_d0_tiling_hull.py` checks finite windows of one rotation sequence. `vp_gap_labeling_d0_tiling_hull.py` and
-`vp_galois_lorentz_signature.py` address other properties. None establishes the required physical group action.
+**What the finite tests measure.** [One prefix of length 100](../04_CERTIFICATES/vp_d0_tiling_hull.py#L22-L42) has six distinct length-five patches. For the 72 starts with a full search window, each patch returns within 24 shifts. The [ring calculation](../04_CERTIFICATES/vp_gap_labeling_d0_tiling_hull.py#L43-L61) checks 25 spacings at size 987 against [stored labels](../02_REGISTRY/gap_labels.json). The [signature calculation](../04_CERTIFICATES/vp_galois_lorentz_signature.py#L47-L67) counts assigned signs. None of these tests supplies the physical group action.
+
+**A different residual.** On functions constant within each zone, the [adjacency cubic](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#carrier-invariants-and-honest-spectrum) is $x^3-359x-2574$. [`isotropization_residual`](../03_FORMALIZATION/D0/Foundation/IsotropizationResidual.lean#L21-L29) proves the two integer coefficients. The [root intervals](../03_FORMALIZATION/D0/Combinatorics/TripartiteSignatureGeneral.lean#L47-L63) put the positive difference between the two negative roots in $(2.3207,2.3209)$. Dividing by the absolute value of their mean gives [about 0.2126](../04_CERTIFICATES/vp_isotropization_residual.py#L19-L32). For equal part sizes 11 the polynomial factors as $(x-22)(x+11)^2$. The gap then vanishes. Converting the splitting to an observed anisotropy remains open (`D0-ISOTROPIZATION-MECH-001`, `PROOF-TARGET`).
 
 ### 07.10.2 Which coefficient is bounded?
 
@@ -626,19 +629,19 @@ $$
 
 To prove the inequality one would have to define the fourth-order term in the action and estimate it. Rescaling such a term changes its coefficient without changing the edge count or alphabet.
 
-A different bound is available in `D0-GEOM-HIGHER-CURVATURE-FLOOR-BOUND-001`. If the entries of an
-$N$-dimensional weighted Laplacian are bounded in magnitude by $B/m$ for density floor $m>0$, then
+A different bound is available in [`D0-GEOM-HIGHER-CURVATURE-FLOOR-BOUND-001`](../03_FORMALIZATION/D0/Geometry/HigherCurvatureSuppression.lean#L56-L77). Take an $N\times N$ real matrix $L$ with $N\ge1$, $|L_{ij}|\le B$ and densities $\rho_i\ge m>0$. Then
+$(L_\rho)_{ij}=L_{ij}/\sqrt{\rho_i\rho_j}$ is bounded in magnitude by $B/m$. For every integer $k\ge0$,
 
 $$
 \left|\operatorname{Tr} L_\rho^k\right|\le N^{k+1}(B/m)^k.
 $$
 
-`vp_spectral_action_eh_coefficient.py` checks powers three through five on a triangle. The bound
+This follows by [bounding each entry of the power](../03_FORMALIZATION/D0/Geometry/SpectralActionLadder.lean#L77-L93) by $N^k(B/m)^k$ and summing the $N$ diagonal entries. The [numerical check](../04_CERTIFICATES/vp_spectral_action_eh_coefficient.py#L97-L109) uses powers three through five on a triangle. The bound
 depends on size, entry scale and floor. Applying it along a refinement requires control of all three.
 
 ### 07.10.3 What a projection forgets
 
-The proposed map $Y$ from twelve dimensions to four has been associated with six binary choices. These are two different counts.
+The proposed projection $Y$ from twelve dimensions to four has been associated with six binary choices. Here $Y$ denotes a linear readout, distinct from the outgoing block of [§07.9](#079-boundary-horizon-and-retained-information).
 
 For a surjective linear map $Y:\mathbb R^{12}\to\mathbb R^4$ rank–nullity gives
 
@@ -649,10 +652,10 @@ $$
 A fibre over each output is an affine space of that dimension. Its cardinality is
 infinite. Over the binary field the analogous linear map has $2^8$ preimages per output.
 
-A count of $2^6=64$ requires six independent binary choices with all patterns
-realized and distinguished. This could follow from a specified code or a
-quotient of the hidden states. For instance two independent binary constraints
-on eight free bits would leave six. Such constraints would have to be derived.
+To justify $2^6=64$ by counting binary choices, one needs six free bits with all patterns
+realized and distinguished. A specific code could provide those bits. For
+instance let the output be the first four bits of a 12-bit word. Each of the 16 outputs has 256 preimages. Fixing the fifth and sixth bits to zero
+leaves 64 per output. A physical use requires a reason for both restrictions.
 
 Until the encoding, equivalence relation and allowed patterns are specified, the dimension change supplies no multiplier for gravity.
 
