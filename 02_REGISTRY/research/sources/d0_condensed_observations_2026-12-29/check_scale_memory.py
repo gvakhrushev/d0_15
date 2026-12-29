@@ -293,7 +293,37 @@ def single_release():
     print("single release | finite work, two policies, fixed credits and deadlines N=0..18")
 
 
+def priced_future():
+    # Old task: recover v, with no prior claim on its stopping time.
+    # The first line executes and delivers; the cold line reads the whole receipt.
+    z = scale(3)
+    require(z == square(P)*z + scale(4) and z*P == scale(4), "active completion price")
+    for n in range(19):
+        done = total(scale(2*j+4) for j in range(n))
+        require(done == z*(ONE-scale(2*n)), "hard deadline")
+        require(done + scale(2*n)*z == z, "same active price")
+        if n:
+            require(z < done + scale(2*n) < ONE, "unfinished address is different")
+            require(scale(4) == P*z and P*done < scale(4), "hard deadline biases opening")
+        for h in (0, 1, 3, 7):
+            best = ZERO
+            wrong = ZERO
+            for j in range(n):
+                for v in words(h):
+                    ell = length(v)
+                    net = 2*(j+2+ell)-ell
+                    q = scale(2*j+1+ell)
+                    back = scale(j+2+ell)
+                    require(q*z == scale(net), "net pair law")
+                    best += square(q)*scale(-net)
+                    wrong += square(back)*scale(-net)
+            require(best == scale(-3)*(ONE-scale(2*n)), "collision floor")
+            require(wrong == G(n), "one extra unit per deadline")
+    print("completion | paid content, absolute mass, pending debt and collision divergence")
+
+
 if __name__ == "__main__":
+    priced_future()
     meter()
     accounts()
     paired_blocks()

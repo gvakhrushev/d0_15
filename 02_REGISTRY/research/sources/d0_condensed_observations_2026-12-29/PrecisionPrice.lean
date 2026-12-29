@@ -145,4 +145,60 @@ theorem stopped_equality (μ f : X → ℝ) (hμ : ∀ x, 0 < μ x) (mass : ∑ 
   have hl : loss μ f ≤ 0 := nonpos_of_mul_nonpos_right h (hμ s)
   exact sub_eq_zero.mp (abs_eq_zero.mp (no_loss μ _ hμ (fun y => abs_nonneg (f y - 1)) hl x))
 
+/-- One finite test for the actual law and the net bill. u is the warm
+address capacity multiplied by the sampling probability of the old prefix,
+r is the observed conditional probability divided by the warm capacity.
+The first launch has law m. t is phi^(net charge - warm address cost).
+The second independent launch is integrated out by the collision test.
+
+On occupied (old task, new answer) rows, a is the old task's capacity
+and b is cold address capacity times residual witness capacity. The
+old rows cover their whole code. No outcome probabilities are assumed
+equal to those capacities. -/
+theorem paired_receipt {K : Type*} [Fintype K] (name : X → K)
+    (m t a b : X → ℝ) (u r : K → ℝ)
+    (hm : ∀ x, 0 < m x) (hu : ∀ k, 0 < u k) (hr : ∀ k, 0 ≤ r k)
+    (mass : ∑ x, m x = 1) (kraft : ∑ k, u k ≤ 1)
+    (push : ∀ f : K → ℝ, ∑ x, m x * f (name x) = ∑ k, u k * (r k * f k))
+    (test : ∑ x, m x * (r (name x) * max 1 (t x)) ≤ 1)
+    (hb : ∀ x, 0 < b x) (covered : 1 ≤ ∑ x, a x)
+    (witness : ∑ x, b x ≤ 1) (paid : ∀ x, a x ≤ t x * b x) :
+    (∀ k, r k = 1) ∧ (∀ x, t x = 1 ∧ a x = b x) ∧
+    (∑ k, u k) = 1 ∧ (∑ x, a x) = 1 ∧ (∑ x, b x) = 1 := by
+  have first := push (fun _ => 1)
+  simp only [mul_one, mass] at first
+  have second : ∑ k, u k * (r k * r k) ≤ 1 := by
+    rw [← push r]
+    refine le_trans (Finset.sum_le_sum fun x _ => ?_) test
+    exact mul_le_mul_of_nonneg_left
+      (le_mul_of_one_le_right (hr _) (le_max_left _ _)) (hm x).le
+  have sq : ∑ k, u k * (1 - r k - r k + r k * r k) ≤ 0 := by
+    simp only [mul_add, mul_sub, mul_one, Finset.sum_add_distrib, Finset.sum_sub_distrib]
+    linarith
+  have correct (k : K) : r k = 1 :=
+    (repeated_read u r (fun i => r i * r i) hu (fun i => (pow_two (r i)).le) sq k).1
+  simp only [correct, mul_one, one_mul] at first test
+  have clip (x : X) : t x ≤ 1 := by
+    have h : ∑ y, m y * (max 1 (t y) - 1) ≤ 0 := by
+      simp only [mul_sub, mul_one, Finset.sum_sub_distrib, mass]
+      exact sub_nonpos.mpr test
+    have h' := no_loss m _ hm (fun y => sub_nonneg.mpr (le_max_left _ _)) h x
+    exact (le_max_right _ _).trans (sub_eq_zero.mp h').le
+  have le (x : X) : a x ≤ b x :=
+    (paid x).trans (mul_le_of_le_one_left (hb x).le (clip x))
+  have eq (x : X) : a x = b x := by
+    have h : ∑ y, (1 : ℝ) * (b y - a y) ≤ 0 := by
+      simp only [one_mul, Finset.sum_sub_distrib]
+      linarith
+    exact (sub_eq_zero.mp (no_loss _ _ (fun _ => one_pos)
+      (fun y => sub_nonneg.mpr (le y)) h x)).symm
+  have bt (x : X) : 1 ≤ t x := by
+    apply le_of_mul_le_mul_right _ (hb x)
+    rw [one_mul]
+    simpa only [eq] using paid x
+  have total := Finset.sum_le_sum (s := Finset.univ) (fun x _ => le x)
+  exact ⟨correct, fun x => ⟨le_antisymm (clip x) (bt x), eq x⟩,
+    first.symm, le_antisymm (total.trans witness) covered,
+    le_antisymm witness (covered.trans total)⟩
+
 end D0.PrecisionPrice

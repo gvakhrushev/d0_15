@@ -157,4 +157,29 @@ theorem deadline_loss (p : ℝ) (root : p + p^2 = 1) (N : ℕ) :
       rw [pow_add _ _ 2, pow_succ p (n+1), ← mul_add, add_comm (p^2), root, mul_one]
     rw [add_assoc, he, ih]
 
+/-- When only the content was previously owed, waiting is charged twice.
+The completion mass at a still-active node is uniquely determined. -/
+theorem active_price (p z : ℝ) (hp : 0 < p) (root : p + p^2 = 1) :
+    (z = p^2 * z + p^4 ↔ z = p^3) ∧ p^4 / p^3 = p := by
+  have h : 1 - p^2 = p := by linarith
+  have step : z = p^2 * z + p^4 ↔ (1-p^2) * z = p^4 := by
+    rw [sub_mul, one_mul]
+    constructor <;> intro e <;> linarith
+  rw [step, h, show p^4 = p * p^3 by ring]
+  exact ⟨mul_right_inj' hp.ne', mul_div_cancel_right₀ _ (pow_ne_zero 3 hp.ne')⟩
+
+/-- Sum of completed costs before an arbitrary observation boundary
+and the cost of the remaining branch with its genuine completion weight. -/
+theorem outstanding (p : ℝ) (root : p + p^2 = 1) (m : ℕ) :
+    (∑ j ∈ Finset.range m, (p^2)^j * p^4) + (p^2)^m * p^3 = p^3 := by
+  have step : p^4 + p^2*p^3 = p^3 := by
+    calc
+      _ = (p+p^2)*p^3 := by ring
+      _ = _ := by rw [root, one_mul]
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [Finset.sum_range_succ, pow_succ (p^2) m, add_assoc, mul_assoc,
+      ← mul_add, step, ih]
+
 end D0.PrecisionReadiness

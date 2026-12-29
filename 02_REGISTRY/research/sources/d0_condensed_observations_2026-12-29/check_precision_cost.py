@@ -304,7 +304,67 @@ def calibration():
     print("calibration | mean credit, absolute scale, old CAR pair and deadline cycles")
 
 
+def paired_receipt(limit=5):
+    # A row records old name, announcement, probability, warm length, and
+    # net price. Compare two independent runs directly, then by (94).
+    def experiment(rows):
+        require(total(m for _, _, m, _, _ in rows) == ONE, "one warm input")
+        q = defaultdict(lambda: ZERO)
+        lengths = {}
+        for _, k, m, L, _ in rows:
+            q[k] += m
+            lengths[k] = L
+        score = total(m1*m2*scale(-max(L, S))
+                      for _, k1, m1, L, S in rows for _, k2, m2, _, _ in rows if k1 == k2)
+        unused = ONE-total(scale(L) for L in lengths.values())
+        defect = total(square(q[k]-scale(L))*scale(-L) for k, L in lengths.items())
+        charge = total(m*q[k]*scale(-L)*(scale(-max(0, S-L))-ONE)
+                       for _, k, m, L, S in rows)
+        require(min(unused, defect, charge) >= ZERO, "three positive losses")
+        require(score-ONE == unused+defect+charge, "exact independent-pair test")
+        return score
+
+    checked = 0
+    for h in range(limit+1):
+        for H in range(h, limit+1):
+            for a in range(h, H+2):
+                old_rows = set()
+                whole = defaultdict(list)
+                for s in words(max(a, H)):
+                    x, k, i = prefix(s, a), prefix(s, H), prefix(s, h)
+                    old_rows.add((x, k))
+                    L = length(k)-length(i)
+                    c = length(x)-length(prefix(k, min(a, H)))
+                    S = L+length(k)+c-length(x)
+                    whole[i].append((x, k, scale(length(s)-length(i)), L, S))
+                scores = [experiment(rows) for rows in whole.values()]
+                require(min(scores) >= ONE and (max(scores) == ONE) == (a >= H), "old debt")
+                covered = total(scale(length(x)) for x, _ in old_rows)
+                require((covered == ONE) == (a >= H), "one image per old name")
+                checked += len(scores)
+    # A legitimate old obligation with the same prices but fair preparations.
+    fair = [("A", "A", G(F(1, 2)), 1, 1), ("B", "B", G(F(1, 2)), 2, 2)]
+    require(experiment(fair) == G(F(1, 4))*scale(-3) > ONE, "M1 alone fails the test")
+    # Exchange old and new addresses: the uncapped version misses an error.
+    reversed_old = [("B", "A", P, 1, 0), ("A", "B", square(P), 2, 3)]
+    signed = total(square(m)*scale(-S) for _, _, m, _, S in reversed_old)
+    require(signed == ONE < experiment(reversed_old), "a discount hides an overcharge")
+    # Old code W3. In the residual code AAA uses A, all other x use Bx.
+    residual = {"AAA": "A", **{x: "B"+x for x in words(3) if x != "AAA"}}
+    require(total(scale(length(c)) for c in residual.values()) <= ONE, "legitimate suffixes")
+    missing = [("AAA", k, scale(length(k)), length(k), 2*length(k)+1-3) for k in ("A", "B")]
+    require(experiment(missing) == ONE and G(2)*scale(3) < ONE, "untested old inputs")
+    broadcast = [(k, k, scale(length(k)), length(k), 0) for k in ("A", "B")]
+    require(experiment(broadcast) == ONE, "two receivers may share one charge")
+    # Two fair preparations forced to be opposites have no equalities.
+    joint = {("A", "B"): G(F(1, 2)), ("B", "A"): G(F(1, 2))}
+    require(total(m*scale(-length(x)) for (x, y), m in joint.items() if x == y) == ZERO,
+            "dependent comparison cannot certify calibration")
+    print("paired receipts |", checked, "warm inputs, old coverage and signed controls")
+
+
 if __name__ == "__main__":
+    paired_receipt()
     cost_cuts()
     sensor_gaps()
     sensor_depths()
