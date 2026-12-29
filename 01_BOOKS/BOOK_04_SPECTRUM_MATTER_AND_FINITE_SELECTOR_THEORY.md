@@ -759,43 +759,43 @@ The [zone split](../03_FORMALIZATION/D0/Synthesis/ZoneIsGeneration.lean#L89-L102
 
 ## 04.12 QCD runtime and confinement grammar
 
-A proposed hadron mass needs a colour and support operator, a scale from Book 03, a spin, flavour and chiral transfer, and a stated comparison convention. A support gap alone is dimensionless.
+The [coupling comparison in Book 02](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02135-qcd-runtime-and-archive-scale) gives a dimensionless value at a specified scale. To predict a hadron mass we still need a colour and support operator, an energy scale, spin, flavour and chiral transfer and a comparison convention. A support gap alone gives neither confinement nor a mass in MeV.
 
 ## 04.13 Baryon support and nucleon readout
 
-The Book 02 §02.11 support value $\lambda_{B2}=3960$ and the specified shifts give
+[Book 02 §02.11.1](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02111-proof-cell-schur-complement-nucleon-core) distinguishes the unweighted gap 9 from the weighted input $\lambda_{B2}=440\cdot9=3960$. Taking $Q^2=2/3$ gives the starting value 2640. The second shift below uses $I/2640$ for the complementary resolvent. With the stated shifts,
 
 $$\lambda_{N{\rm-core}}=2640+1/72+1/1710720+2/3+\delta_0\simeq2640.79859012885.$$
 
-The [proton check](../04_CERTIFICATES/vp_proton_terminal_destructive_readout.py) compares the sum to the archived $2640.7985901288725$. The difference is below $2\times10^{-11}$. The subtraction is exact under the given counts
+The [proton check](../04_CERTIFICATES/vp_proton_terminal_destructive_readout.py#L8-L36) compares this sum with the archived $2640.7985901288725$. The difference is about $1.79\times10^{-11}$. The [terminal counts](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02112-terminal-destructive-readout-and-the-306-action-cost-theorem) agree exactly at the specified sizes (`D0-PROTON-001`)
 
 $$\Delta_{\rm readout}=\frac{3960}{13}+\frac{3960}{13\cdot20\cdot11}=18\cdot17=306.$$
 
-Thus $\lambda_p^{D0}=\lambda_{N{\rm-core}}-306\simeq2334.79859012885$. The proposed calibration gives
+Thus $\lambda_p^{D0}=\lambda_{N{\rm-core}}-306\simeq2334.79859012885$. Using [Book 03 §03.19.1](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units), take $\Lambda_{\rm act}=38m_ec^2=19.4179601262866254$ MeV and $m_pc^2=\Lambda_{\rm act}\sqrt{\lambda_p^{D0}}$. Then
 
 ```math
 m_p/m_e=38\sqrt{\lambda_p^{D0}}.
 ```
 
-`D0.Matter.neutronArchiveSiblingClaim` and `neutron_archive_sibling_no_free_alternative` use scores $(1,0,1)$ on the proton line, beta/archive sibling and neutral-leakage branch. The proposed shift on the middle branch is
+[`neutronArchiveSiblingClaim`](../03_FORMALIZATION/D0/Matter/Book04ConcreteSelectors.lean#L117-L151) gives scores $(1,0,1)$ to the proton line, beta/archive sibling and neutral-leakage branch. [`neutron_archive_sibling_no_free_alternative`](../03_FORMALIZATION/D0/Matter/Book04ConcreteSelectors.lean#L206-L212) selects the middle label at those scores. The numerical shift is another input
 
 ```math
 \lambda_n^{D0}=\lambda_p^{D0}+2\sqrt{10}+\delta_0.
 ```
 
-The resulting beta window in units of $\Lambda_{\rm act}$ is
+At the same scale $m_nc^2=\Lambda_{\rm act}\sqrt{\lambda_n^{D0}}$. The proposed beta window $Q_\beta=(m_n-m_p-m_e)c^2$ subtracts one electron rest energy. In units of $\Lambda_{\rm act}$ it is
 
 ```math
 \epsilon_\beta^{D0}=\sqrt{\lambda_n^{D0}}-\sqrt{\lambda_p^{D0}}-{1\over38}.
 ```
 
-The [lifetime check](../04_CERTIFICATES/vp_neutron_lifetime_rate_closure.py) takes $q_{\rm mass}=1/(1+\delta_0^3)$ and the law
+The [lifetime check](../04_CERTIFICATES/vp_neutron_lifetime_rate_closure.py#L10-L44) (`D0-NEUTRON-002`) uses $\Gamma_n^{D0}=1/\tau_n$, $\tau_0=h/\Lambda_{\rm act}\simeq2.129816\times10^{-22}$ s and $q_{\rm mass}=1/(1+\delta_0^3)$. It proposes the dimensionless law
 
 ```math
-\Gamma_n^{D0}\tau_0=(\epsilon_\beta^{D0})^5\delta_0^{19}q_{mass}^{14}.
+\Gamma_n^{D0}\tau_0=(\epsilon_\beta^{D0})^5\delta_0^{19}q_{\rm mass}^{14}.
 ```
 
-With the Book 03 electron calibration this yields $m_pc^2\simeq938.27105$ MeV, $Q_\beta\simeq0.78263$ MeV and $\tau_n\simeq877.87$ s. The scripts compare to the frozen $938.27208816$ MeV and $878.4$ s references. The choice of shifts, exponents and transition law still needs physical justification.
+This gives $m_pc^2\simeq938.27105$ MeV, $Q_\beta\simeq0.78263$ MeV and $\tau_n\simeq877.87$ s. The scripts compare with the frozen $938.27208816$ MeV and $878.4$ s references. Replacing 19 by 18 multiplies the lifetime by $\delta_0$, giving $103.62$ s. The check tests sensitivity to that choice. The shifts, exponents and physical transition law still need independent justification.
 
 ### 04.13.1 Full-support replacement of local finite variational selector windows
 
@@ -807,71 +807,71 @@ With the Book 03 electron calibration this yields $m_pc^2\simeq938.27105$ MeV, $
 | 306 | `Fin 613` | `protonReadout306FullSupportClaim` | `proton_readout306_full_support_no_free_alternative` |
 | 19 | `Fin 39` | `betaUnlockDepth19FullSupportClaim` | `beta_unlock_depth19_full_support_no_free_alternative` |
 
-The support includes every integer up to twice the target. The generic theorem works for any designated target. The separate combinatorial counts $280/8$, $18\cdot17$ and $2\cdot10-1$ motivate these values, but do not derive the physical score.
+The supports run from zero through twice the target. The [indicator proof](../03_FORMALIZATION/D0/Matter/Book04FullSupportSelectors.lean#L12-L31) also selects 18 on `Fin 39` if the target changes to 18. The counts $280/8$, $18\cdot17$ and $2\cdot10-1$ motivate the displayed values. The physical score remains to be derived.
 
 ## 04.14 Baryon 40/56 carriers and anonymous poles
 
-The tensor basis `Fin 3 × Fin 3 × Fin 3` has 27 ordered triples. Sorting under $S_3$ gives $\binom{5}{3}=10$ orbits. The symmetric projector kills the alternating line. See `D0.Matter.BaryonS3Symmetrizer`, `baryon_triple_carrier_card`, `sorted_triple_card_eq_ten` and `antisymmetric_line_annihilated_by_s3_symmetrizer`.
+The tensor basis `Fin 3 × Fin 3 × Fin 3` has 27 ordered triples. Each orbit under $S_3$ has one sorted representative. The three multiplicities are nonnegative and sum to three, giving $\binom{5}{3}=10$ orbits (`D0-BARYON-S3-SYM-001`, [sorted triples](../03_FORMALIZATION/D0/Matter/BaryonS3Symmetrizer.lean#L67-L89)). The [Lean cancellation](../03_FORMALIZATION/D0/Matter/BaryonS3Symmetrizer.lean#L92-L107) pairs two terms related by a transposition. Pair the six terms this way to see why the full average kills the alternating line.
 
-Adding spin and choosing separate or simultaneous symmetry gives the two projections calculated earlier in this book. The [exact signed-shift check](../04_CERTIFICATES/vp_baryon_40_56_anonymous_poles.py) gives 24 and 38 distinct finite poles in dimensions 40 and 56, respectively. The poles carry no particle names.
+Adding spin gives the [separate and simultaneous projections](#04cvftf3-which-baryon-poles) of ranks 40 and 56. For the specified signed shift the [exact check](../04_CERTIFICATES/vp_baryon_40_56_anonymous_poles.py) gives 24 and 38 distinct finite poles, respectively. The poles carry no particle names.
 
-`D0.Matter.CanPromoteBaryonMultiplet` requires a `BaryonMultipletOperator` with spin, flavour, the symmetric carrier and a transfer window for resonances (`baryon_multiplet_requires_spin_flavour_decuplet_operator`). The proton and neutron readout uses `nucleonLineOnlyBaryonOperator`. It lacks this structure (`nucleon_line_cannot_promote_full_baryon_multiplet`), so masses and widths of other baryons remain open.
+The [multiplet criterion](../03_FORMALIZATION/D0/Matter/BaryonMultipletBoundary.lean#L12-L49) `D0.Matter.CanPromoteBaryonMultiplet` requires spin and flavour resolution, the symmetric carrier and a transfer window. The record `nucleonLineOnlyBaryonOperator` deliberately omits them. Its failure identifies which data the nucleon line leaves unspecified. Other baryon masses and widths remain open.
 
 ## 04.15 Mesons and the chiral transfer
 
-The tension seed 400 in §04.4.2 enters on edges. To compare generations at a fixed edge, work on $E\times G$ and write
+In the [six-wall example](../03_FORMALIZATION/D0/Matter/Book04OperatorBoundary.lean#L45-L59) of [§04.4.2](#0442-mesons-as-phason-domain-walls) the lower operator is set to $400I_6$. More generally let $E$ index edges, $G$ generations, and $L$ the lower operator on edges. On $E\times G$ take
 
 $$
 T=\Pi\left[(L+C^\top C+V^\top V)\otimes I_G
 +I_E\otimes F^\top F\right]\Pi .
 $$
 
-Here $C$ and $V$ are the chiral and spin defects on **edges**. Only the
-flavour defect $F$ acts on generations. For rational matrices, $L\succeq0$
-and any Boolean support projector $\Pi$, [`meson_transfer_psd`](../03_FORMALIZATION/D0/Matter/MesonDefectTransferOrigin.lean) proves $T\succeq0$.
+Here $C$ and $V$ are chiral and spin defects on edges. Only $F$ acts on generations. The diagonal mask $\Pi$ retains a subset of pairs.
+For rational matrices and $L\succeq0$, each tensor summand is positive semidefinite. Testing the sum on $\Pi x$ gives $x^\top T x\ge0$
+([`meson_transfer_psd`](../03_FORMALIZATION/D0/Matter/MesonDefectTransferOrigin.lean#L89-L113), `D0-MESON-POSITIVE-DEFECT-TRANSFER-001`).
 
-For an edge-only mask, two diagonal responses differ at a common edge **iff** some edge survives and two diagonal entries of
-$F^\top F$ differ (`meson_separation_iff`). An edge lift alone fails this test. A generation-dependent mask can itself split responses.
+For an edge-only mask, at each retained edge the difference between generations $g,h$ is $(F^\top F)_{gg}-(F^\top F)_{hh}$. Hence separation occurs exactly when some edge survives and two of these diagonal entries differ
+([`meson_separation_iff`](../03_FORMALIZATION/D0/Matter/MesonDefectTransferOrigin.lean#L115-L142) applied to the squared responses). The lift of $400I_6$ alone fails this test. A generation-dependent mask could itself split responses.
 
-The [finite check](../04_CERTIFICATES/vp_meson_defect_transfer_algebra.py) uses four edges and
-three generations so swapping factors is detectable. The three retained edges give rank nine
-in this example. The test supplies neither a spectral identification nor a physical transfer
-window. The $K_0$ labels (`D0-MESON-K0-001`) and the pion, kaon and rho masses remain open.
+The [finite check](../04_CERTIFICATES/vp_meson_defect_transfer_algebra.py#L16-L59) uses four edges and three generations (`D0-MESON-DEFECT-ALGEBRA-001`). Here `C` and `F` already denote positive responses. The appropriate lemma is [`compressed_psd`](../03_FORMALIZATION/D0/Matter/MesonDefectTransferOrigin.lean#L89-L104).
+Their determinants $3849/10000$ and $8639/8000$ are nonsquares in $\mathbb Q$. Neither response is literally $B^\top B$ for a **square rational** $B$, since its determinant would be $(\det B)^2$. The spin term has an explicit rational factor.
+The diagonal difference is $(23-19)/20=1/5$. The unmasked matrix is positive definite, so retaining three edges gives rank nine. The script rejects swapped factors. The [mass criterion](../03_FORMALIZATION/D0/Matter/Book04OperatorBoundary.lean#L25-L36) additionally requires a factorization of the full operator and a transfer window.
+[Stable gap labels](#0443-meson-k0-gap-labeled-fluctuation-spectrum) (`D0-MESON-K0-001`) and the pion, kaon and rho masses remain open.
 
 ### 04.15.1 Higgs scalar projector closure
 
-Commutation with the frozen $Z$ and $X$ first eliminates the off-diagonal blocks, then equates the two diagonal blocks. For one doublet a nonzero idempotent is therefore $I_2$. With multiplicity the full commutant is $\operatorname{diag}(A,A)$ for arbitrary $A$ (`doublet_commutant`). Normalizing a constant vector also leaves the multiplicity free. For every $n>0$, entries $a/\sqrt n$ give norm $|a|$ ([`constant_norm`](../03_FORMALIZATION/D0/VNext2/HiggsAnchorProjector.lean)). The choices $n=39$ and $a=(\sqrt5-2)/2$ supply no GeV conversion. The square-face comparison is in §04.6.M1.
+For the [fixed doublet](../03_FORMALIZATION/D0/Matter/HiggsScalarProjectorConstructive.lean#L32-L77), $Z=\operatorname{diag}(1,-1)$ eliminates the off-diagonal blocks of a commuting matrix and the swap $X$ equates the diagonal blocks. With multiplicity the [commutant](../03_FORMALIZATION/D0/Claims/HiggsYukawaBlock.lean#L39-L63) consists of $\operatorname{diag}(A,A)$. An idempotent needs $A^2=A$. On a single doublet the only nonzero choice is $I_2$ (`D0-HIGGS-SCALAR-PROJECTOR-CONSTRUCTIVE-001`).
 
 ### 04.CVFT.Higgs-Yukawa section transfer
 
-For $Y:\mathcal H_R\to\mathcal H_L\otimes\mathcal H_\phi$, the block $\left(\begin{smallmatrix}0&Y^\dagger\\Y&0\end{smallmatrix}\right)$ is Hermitian. Scalar support separately requires $(I_L\otimes P_\phi)Y=Y$.
+For $Y:\mathcal H_R\to\mathcal H_L\otimes\mathcal H_\phi$, the block $\left(\begin{smallmatrix}0&Y^\dagger\\Y&0\end{smallmatrix}\right)$ is Hermitian by construction. [Left compression](../03_FORMALIZATION/D0/Claims/HiggsYukawaBlock.lean#L24-L36) by the identity on $\mathcal H_R$ and $I_L\otimes P_\phi$ on the other block leaves it fixed precisely when $(I_L\otimes P_\phi)Y=Y$ (`D0-HIGGS-YUKAWA-001`).
 
-For $Y=(1,1/2)^\top$, $\operatorname{diag}(1,0)$ fails, yet the rank-one projector $YY^\top/(Y^\top Y)$ fixes $Y$. Neither projector commutes with
-both frozen generators. [`HiggsYukawaBlock.lean`](../03_FORMALIZATION/D0/Claims/HiggsYukawaBlock.lean) separates support from gauge compatibility.
+For $Y=(1,1/2)^\top$, $\operatorname{diag}(1,0)$ fails, yet the [rank-one projection](../03_FORMALIZATION/D0/Claims/HiggsYukawaBlock.lean#L93-L111) $YY^\top/(Y^\top Y)$ fixes $Y$. Neither commutes with both generators. The [two coordinate projectors](../03_FORMALIZATION/D0/Matter/HiggsRadialInstabilityBoundary.lean#L54-L84) are exchanged by $X$. Neither commutes with $T$ of §04.16.7 (`D0-HIGGS-RADIAL-DYNAMICS-MAXIMALITY-NOGO-001`).
 
-In the rational linear section $aY+bZ$, independence of $b$ for all $a,b$ is equivalent to $Z=0$. This test leaves the choice of $Y$ and the transfer convention open. We use $\Lambda_{\rm act}=38m_ec^2$ as in Book 03.
+A normalized constant vector gives a different test. For every $n>0$, entries $a/\sqrt n$ have norm $\lvert a\rvert$ ([`constant_norm`](../03_FORMALIZATION/D0/VNext2/HiggsAnchorProjector.lean#L40-L56), `D0-EW-002`). The choices $n=39$ and $a=(\sqrt5-2)/2$ give no GeV calibration. See also the [square-face comparison](#046m1-which-assumptions-carry-the-other-interpretations).
+In the rational linear section $aY+bZ'$ the second matrix $Z'$ is a possible extra term, distinct from the doublet generator $Z$. Requiring equality to $aY$ for all $a,b$ gives $Z'=0$ at $(0,1)$. The converse is immediate. The choice of $Y$ and the transfer convention remain open. We use $\Lambda_{\rm act}=38m_ec^2$ from [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units).
 
 ## 04.16 What determines a Yukawa hierarchy?
 
-This section separates the choice of operator coefficients from the choice of shell metric. The physical identification of the generation space remains a premise.
+Separate the operator coefficients, the shell metric and the basis. Each physical identification needs a map. In particular the [two rotations of §04.10](#the-two-step-finite-object) give off-diagonal entries $12/25$ and $60/169$ in $R^\top E_{11}R$. [Fixing the projector](../03_FORMALIZATION/D0/Matter/YukawaBasisCanonicity.lean#L52-L73) by $R^\top E_{11}R=E_{11}$ forces a rational orthogonal $2\times2$ matrix to be diagonal (`D0-YUKAWA-BASIS-CANONICITY-001`). A physical principle selecting that projector is a further requirement.
 
 ### 04.16.1 Coefficient selector boundary
 
-If the operator on the 33 vertices respects within-zone permutations and commutes with adjacency, its visible block is $aI+bQ+cQ^2$ by Book 02 §02.18.4. Requiring it also to commute with the degree matrix makes it diagonal. As every off-diagonal entry of $Q$ is nonzero, all diagonal entries must then agree.
-For adjacency alone within the equivariant class, [Lean](../03_FORMALIZATION/D0/Synthesis/YukawaCommutantSpectrum.lean) applies the visible matrix to each real transport mode. With rational coefficients and $(b,c)\ne(0,0)$ the values are distinct and irrational (`D0-YUKAWA-COMMUTANT-SPECTRUM-001`). Every $(0,1,t)$ for rational $t$ passes that test (`D0-YUKAWA-QUALITATIVE-SELECTOR-NOGO-001`).
-The [inverse problem](../03_FORMALIZATION/D0/Synthesis/YukawaSpectralFiber.lean) has at most six solutions for given unordered eigenvalues (`D0-YUKAWA-SPECTRAL-FIBER-LADDER-001`). Labelling them fixes the coefficients by interpolation at three distinct roots. The data must still supply the eigenvalues.
+Let $Q$ denote the adjacency quotient **before** row normalization in [Book 02 §02.18.4](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02184-the-zone-matrix-m-and-its-active-spectrum). For a rational operator on the 33 vertices commuting with within-zone permutations and adjacency, the visible block is $aI+bQ+cQ^2$. Commutation with degrees as well [forces a scalar](#where-can-a-gauge-action-live).
+Without the degree condition the [value on a mode](../03_FORMALIZATION/D0/Synthesis/YukawaCommutantSpectrum.lean#L25-L56) of eigenvalue $x$ is $a+bx+cx^2$. For $(b,c)\ne(0,0)$ it is irrational since $x$ has degree three. Equality at distinct roots $x,y$ would force $b+c(x+y)=0$, making the third root rational. Thus all three values differ (`D0-YUKAWA-COMMUTANT-SPECTRUM-001`). [Every triple](../03_FORMALIZATION/D0/Synthesis/YukawaQualitativeSelectorNoGo.lean#L68-L94) $(0,1,t)$ for rational $t$ passes (`D0-YUKAWA-QUALITATIVE-SELECTOR-NOGO-001`).
+**Inverse problem.** The [spectral comparison](../03_FORMALIZATION/D0/Synthesis/YukawaSpectralFiber.lean#L77-L108) has at most six solutions given the unordered eigenvalues with multiplicity (`D0-YUKAWA-SPECTRAL-FIBER-LADDER-001`). Each of the six labellings fixes at most one rational triple by interpolation. Existence needs a compatible target spectrum.
 
 ### 04.16.2 Shell-metric boundary
 
-Requiring increasing order assigns $e,\mu,\tau$ to the inner, core and outer shells and then to the low, middle and high roots (`D0-CHARGED-LEPTON-SHELL-BRIDGE-001`, `D0-GENERATION-ROOT-ORDER-BRIDGE-001`). Every rational $g>0$ gives the same order for $(1,1+g,1+2g)$ (`D0-MASS-SECTOR-METRIC-UNDERDETERMINATION-001`). The [torus parameter](../03_FORMALIZATION/D0/Geometry/TorusCore13GeometryOrigin.lean) $a=1+2g$ is rational. The proposed $a=\varphi^5=5\varphi+3$ lies outside that domain. Using it exactly requires an extension to real or quadratic scalars.
+[Increasing radii](../03_FORMALIZATION/D0/Synthesis/ChargedLeptonShellBridge.lean#L51-L73) assign $e,\mu,\tau$ to the inner, core and outer shells (`D0-CHARGED-LEPTON-SHELL-BRIDGE-001`). [Preserving order](../03_FORMALIZATION/D0/Synthesis/GenerationRootOrderBridge.lean#L24-L47) then assigns the low, middle and high roots (`D0-GENERATION-ROOT-ORDER-BRIDGE-001`). Allowing either monotone orientation leaves [two choices](../03_FORMALIZATION/D0/Synthesis/MassSectorSelection.lean#L23-L34). For radii $(1,1+g,1+2g)$, [the rational parameter](../03_FORMALIZATION/D0/Synthesis/MassSectorMetricUnderdetermination.lean#L53-L82) $a=1+2g$ can be 2 or 3, giving gaps $1/2$ or 1 at the same order (`D0-MASS-SECTOR-METRIC-UNDERDETERMINATION-001`). Choosing $a=\varphi^5=5\varphi+3$ requires extending the scalar field and independently fixing the gap (`D0-PRIM-WINDING-METRIC-001`).
 
 ### 04.16.3 Joint completion boundary
 
-The qualitative profile and radial order are jointly constant across the product of the two families (`D0-MASS-SECTOR-COMPLETION-NOGO-001`). Determining both requires information sensitive to both, possibly from the same physical functional.
+On the product of non-scalar coefficient triples and positive rational gaps, the tests for equality, rationality and radial order give the [same answers](../03_FORMALIZATION/D0/Synthesis/MassSectorCompletionNoGo.lean#L136-L166) (`D0-MASS-SECTOR-COMPLETION-NOGO-001`). A unique selection must be sensitive to each factor when the other is fixed. Both dependencies could come from the same physical functional.
 
 ### 04.16.4 Nonlinear transfer requirement
 
-An affine function of the radii has zero second difference. The assigned exponents $(0,1/4,1/3)$ have second difference $-1/6$. A direct affine transfer fails for every $g>0$ (`D0-AFFINE-SHELL-READOUT-NOGO-001`).
+An affine function of the radii has zero second difference. The [assigned exponents](#the-operator-origin-coefficient-row) $(0,1/4,1/3)$ have second difference $1/3-2/4=-1/6$. A [direct affine transfer](../03_FORMALIZATION/D0/Synthesis/AffineShellReadoutNoGo.lean) fails for every $g>0$ (`D0-AFFINE-SHELL-READOUT-NOGO-001`).
 
 ### 04.16.5 Unique minimal transfer
 
@@ -879,31 +879,31 @@ Set $u=(r-1)/g$. The three coordinates $0,1,2$ give the unique interpolant of de
 
 $$ P(u)=u/3-u^2/12. $$
 
-The nonzero second difference proves minimal degree two (`D0-CANONICAL-PUISEUX-SHELL-TRANSFER-001`). Adding $u(u-1)(u-2)R(u)$ for any polynomial $R$ leaves all three samples unchanged. A dynamical derivation must explain the interpolation rule or predict the three samples directly.
+The nonzero second difference proves minimal degree two. A difference of two such fits has three zeros and degree at most two, so it vanishes ([uniqueness](../03_FORMALIZATION/D0/Synthesis/CanonicalPuiseuxShellTransfer.lean#L105-L127), `D0-CANONICAL-PUISEUX-SHELL-TRANSFER-001`). Adding $u(u-1)(u-2)R(u)$ for any polynomial $R$ leaves all samples unchanged. A dynamical derivation must explain the interpolation rule or predict the samples directly.
 
 ### 04.16.6 Saturation law
 
-The identity $P(2)-P(u)=(u-2)^2/12$ puts the maximum at two. The increments $1/4$ and $1/12$ have ratio three (`D0-PUISEUX-TRANSFER-SATURATION-001`). This concerns exponents only.
+The [identity](../03_FORMALIZATION/D0/Synthesis/PuiseuxTransferSaturation.lean#L32-L78) $P(2)-P(u)=(u-2)^2/12$ puts the maximum at two. The increments $1/4$ and $1/12$ have ratio three (`D0-PUISEUX-TRANSFER-SATURATION-001`). This concerns exponents only.
 
 ### 04.16.7 Yukawa overlap and scalar-sector boundary
 
-**Overlap.** The [three-shell matrix](../03_FORMALIZATION/D0/Matter/YukawaShellOverlapMatrix.lean) of `D0-YUKAWA-SHELL-OVERLAP-MATRIX-001` is $M=\left(\begin{smallmatrix}0&1&0\\1&0&1\\0&1&0\end{smallmatrix}\right)$. `D0.Matter.yukawa_shell_overlap_scaffold` checks symmetry and a nonzero adjacent entry. Equal outer rows and a leading minor of $-1$ give **rank two** (`D0.Matter.yukawa_shell_rank`).
+**Overlap.** The [shell matrix](../03_FORMALIZATION/D0/Matter/YukawaShellOverlapMatrix.lean#L39-L66) $M=\left(\begin{smallmatrix}0&1&0\\1&0&1\\0&1&0\end{smallmatrix}\right)$ has equal outer rows and a leading minor $-1$, hence rank two (`D0-YUKAWA-SHELL-OVERLAP-MATRIX-001`). The [polynomial](../04_CERTIFICATES/vp_yukawa_shell_overlap_matrix.py) $x(x^2-2)$ gives eigenvalues $0,\pm\sqrt2$ and singular values $0,\sqrt2,\sqrt2$. A separate shell factor ensures commutation with the scalar projector. Keep $M$ fixed and exchange $1/4$ and $1/3$ in the [mass readout](#what-the-shell-resolvent-determines). Both ratios change at fixed coefficients and depth greater than one. The [spectrum](../04_CERTIFICATES/vp_lepton_yukawa_hierarchy_owner.py) leaves the assignment open (`D0-LEPTON-YUKAWA-HIERARCHY-OWNER-001`).
 
-The diagonal trace form $\sum_i a_i b_i c_i$ is symmetric and nondegenerate on real triples (`D0-ALBERT-TRILINEAR-INVARIANT-001`). With diagonal frame projectors $E_i$, the [real matrix calculation](../03_FORMALIZATION/D0/Matter/AlbertYukawaIntertwiner.lean) gives $\operatorname{Tr}(E_i M E_j)=0$ and $\operatorname{Tr}(E_i M E_j M)=M_{ij} M_{ji}=M_{ij}$ (`D0-ALBERT-TO-YUKAWA-INTERTWINER-001`). The last equality uses symmetric binary entries. In general this product loses the sign of a real symmetric coupling.
+The [trace form on the diagonal](../03_FORMALIZATION/D0/Algebra/AlbertTrilinearInvariant.lean#L61-L104) $\sum_i a_i b_i c_i$ is symmetric. Setting $b=c=e_i$ recovers $a_i$, proving nondegeneracy (`D0-ALBERT-TRILINEAR-INVARIANT-001`). With coordinate projectors $E_i$ the [real calculation](../03_FORMALIZATION/D0/Matter/AlbertYukawaIntertwiner.lean#L125-L140) gives $\operatorname{Tr}(E_i M E_j)=0$ since the diagonal of $M$ vanishes, and $\operatorname{Tr}(E_i M E_j M)=M_{ij} M_{ji}=M_{ij}$ (`D0-ALBERT-TO-YUKAWA-INTERTWINER-001`). The last equality uses symmetric binary entries. In general the product loses the sign of a real symmetric coupling.
 
-The polynomial $x(x^2-2)$ gives eigenvalues $0,\pm\sqrt2$ (`vp_yukawa_shell_overlap_matrix.py`). Acting on a separate shell factor ensures commutation with the scalar projector. The singular values alone cannot give three distinct positive masses (`D0-LEPTON-YUKAWA-HIERARCHY-OWNER-001`).
+**Charge.** In the [Yukawa test](../03_FORMALIZATION/D0/ParallelClosure/CrossGate.lean#L24-L40) use right-handed quarks, hence $X_{u_R}=-X_{u^c}$ and $X_{d_R}=-X_{d^c}$ from [§04.11](#the-fixed-representation-and-the-charge-equations). Both residuals $X_q-X_{u_R}+X_H$ and $X_q-X_{d_R}-X_H$ vanish for $Y$ with $X_H=1/2$ and for $B-L$ with $X_H=0$. Linearity preserves this for the entire plane with the corresponding Higgs charge (`D0-CKM-YUKAWA-KERNEL-CROSSGATE-001`). Setting $X_H=1$ at fixed quark hypercharges fails.
 
-**Stationarity.** Let $f$ be differentiable, $1-zf>0$ and $z\ne0$. [`scalarFeedback_deriv`](../03_FORMALIZATION/D0/Matter/Book04OperatorBoundary.lean) gives the derivative and `D0.Matter.higgs_logdet_scalar_sector_stationary` the zero test.
+**Stationarity.** Let $f$ be real differentiable, $1-zf>0$ and $z\ne0$. Use [`scalarFeedback_deriv`](../03_FORMALIZATION/D0/Matter/Book04OperatorBoundary.lean#L107-L116) for the derivative. The [rational zero test](../03_FORMALIZATION/D0/Matter/HiggsLogdetStationary.lean#L138-L145) uses a nonzero denominator (`D0-HIGGS-LOGDET-STATIONARY-POTENTIAL-001`).
 
 $$ S=-2\log(1-zf),\qquad S'=\frac{2zf'}{1-zf},\qquad S'=0\iff f'=0.$$
 
-For $f=a\theta+b\theta^2$ the quadratic coefficient of $S$ is $z^2a^2+2zb$. More generally, **any** real potential $U$ has a unique unrestricted profile $f=(1-\exp(-U/2))/z$ (`scalarFeedback_profile`).
+For $f=\theta/(1+\theta^2)$ at $z=1/3$ both $\theta=-1$ and $1$ are stationary. For $f=a\theta+b\theta^2$ the quadratic coefficient of $S$ is $z^2a^2+2zb$. More generally, [`scalarFeedback_profile`](../03_FORMALIZATION/D0/Matter/Book04OperatorBoundary.lean#L118-L139) shows that **any** real potential $U$ has a unique unrestricted profile $f=(1-\exp(-U/2))/z$ on the positive logarithm domain.
 
-At $z=1/3$, both $U=\theta^2$ and $U=(\theta^2-v^2)^2$ are stationary at zero with opposite curvatures for $v>0$ (`vp_higgs_logdet_stationary.py`). To predict symmetry breaking we must derive a restricted physical profile and its stable minima independently of the desired potential.
+Fix $z=1/3$ and the same doublet projector $I_2$. The [two potentials](../04_CERTIFICATES/vp_higgs_logdet_stationary.py#L39-L54) $U=\theta^2$ and $U=(\theta^2-v^2)^2$ are stationary at zero. Their curvatures there are $2$ and $-4v^2$ for $v>0$. The minima occur at zero in the first case and at $\pm v$ in the second. Fixing the sign or the nonzero radius requires an independent restriction on the physical profile (`D0-PRIM-HIGGS-SSB-SIGN-001`).
 
-**Orbit.** For $T=\left(\begin{smallmatrix}0&1\\1&-1\end{smallmatrix}\right)$, $T^2$ has determinant one and trace three. Its larger eigenvalue exceeds one, so $T$ has infinite integral order. Modulo 44 the order is 30 (`D0-HIGGS-RETURN-QUOTIENT-ACTION-OWNER-001`). Thus $T^{44}\ne I$. Comparing entries shows $TQ=QT$ exactly for $Q=aI+bT$. Since $T^2=I-T$, this includes every polynomial in $T$.
-Of these $44^2$ matrices, [eight are idempotent](../04_CERTIFICATES/vp_higgs_condensation_present_core_maximality_nogo.py). Each is fixed under $Q_n=T^nQ_0T^{-n}$ (`D0-HIGGS-PHASON-ORBIT-TRIVIAL-NOGO-001`). The chosen $\operatorname{diag}(1,0)$ has 30 distinct conjugates. `D0.Matter.HiggsCondensationPresentCoreMaximalityNoGo` (`D0-HIGGS-CONDENSATION-PRESENT-CORE-MAXIMALITY-NOGO-001`) excludes the polynomial route.
-The [condensation question](../02_REGISTRY/frontier/higgs_phason_frontier.csv) (`D0-HIGGS-PHASON-CONDENSATION-OWNER-001`) needs an independently justified noncommuting action, the order-parameter equation and stability. The geometry (`D0-TORUS-CORE13-GEOMETRY-001`) and scalar projector supply no vacuum expectation value.
+**Orbit.** For $T=\left(\begin{smallmatrix}0&1\\1&-1\end{smallmatrix}\right)$, $T^2$ has determinant one and trace three. Its larger eigenvalue exceeds one, so $T$ has infinite integral order. Modulo 44 the [order is 30](../03_FORMALIZATION/D0/Matter/HiggsReturnQuotientAction.lean#L20-L32) (`D0-HIGGS-RETURN-QUOTIENT-ACTION-OWNER-001`). Check $T^{30}=I$ and exclude exponents $15,10,6$, hence every proper divisor. In particular $T^{44}\ne I$.
+Over $\mathbb Z/44$, comparing entries gives $TQ=QT$ exactly for $Q=aI+bT$. Since $T^2=I-T$, this includes every polynomial in $T$. Of the $44^2$ matrices [eight are idempotent](../04_CERTIFICATES/vp_higgs_condensation_present_core_maximality_nogo.py). All are fixed under $Q_n=T^nQ_0T^{-n}$ (`D0-HIGGS-PHASON-ORBIT-TRIVIAL-NOGO-001`). The [polynomial obstruction](../03_FORMALIZATION/D0/Matter/HiggsCondensationPresentCoreMaximalityNoGo.lean#L16-L34) concerns this conjugation route (`D0-HIGGS-CONDENSATION-PRESENT-CORE-MAXIMALITY-NOGO-001`).
+Choosing $Q_0=\operatorname{diag}(1,0)$ gives [30 distinct idempotents](../04_CERTIFICATES/vp_higgs_phason_orbit_nontriviality.py#L18-L28). Already $Q_1=\left(\begin{smallmatrix}0&0\\1&1\end{smallmatrix}\right)$ is nonsymmetric. This calculation uses inverse conjugation in a residue ring. The [condensation question](../02_REGISTRY/frontier/higgs_phason_frontier.csv) (`D0-HIGGS-PHASON-CONDENSATION-OWNER-001`) still needs a physical action, an equation for the order parameter, stability and calibration. The geometry (`D0-TORUS-CORE13-GEOMETRY-001`) and the scalar projector supply no vacuum expectation value.
 
 ## 04.17 Photon scattering and finite resolution comparisons
 
