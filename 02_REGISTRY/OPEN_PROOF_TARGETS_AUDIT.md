@@ -20,6 +20,22 @@ statement in `notes`, then inspect the named declarations, assumptions
 and calculation before using a result. The [book index](book_claim_coverage.csv)
 and [assumption index](ASSUMPTIONS_STRATIFICATION.md) help locate the inputs.
 
+## Applying a model calculation to a proof target
+
+The heat-trace entry in the table below illustrates the distinction.
+The [series calculation](../00_CORE_PAPER/D0_CORE_PAPER.md#which-spectral-information-survives-the-limit)
+supplies three coefficients at a fixed positive radius. Applying them to
+an archive requires identifying the operator and controlling the joint
+refinement and small-time limit. For a gravitational source the comparison
+must also cover the first variation. [Book 07, §07.6](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#076-geometric-heat-trace-and-einstein-interface)
+explains why convergence of scalar values is insufficient.
+
+The [fluid and charged examples](../00_CORE_PAPER/D0_CORE_PAPER.md#what-changes-when-a-source-is-specified)
+start with their own clocks, metric profiles and source formulas. To
+use either example on the reviewed family, identify the actual data,
+gain and equations on that family and check both limits. The examples
+leave the entries and release decisions below unchanged.
+
 ## Single-book entries from the original review
 
 | Claim | Book | Section | Lean status | Release status | What still needs checking |

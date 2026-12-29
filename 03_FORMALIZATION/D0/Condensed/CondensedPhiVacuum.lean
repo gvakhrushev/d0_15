@@ -35,7 +35,7 @@ def PhiVacuumStage.depth : PhiVacuumStage -> Nat
 /-- Finite stage cardinality of the condensed phi-vacuum stage carrier. -/
 theorem phi_vacuum_stage_card_eq_two :
     Fintype.card PhiVacuumStage = 2 := by
-  native_decide
+  rfl
 
 /-- Condensed phi-vacuum support as finite return quotient data. -/
 structure CondensedPhiVacuum where
