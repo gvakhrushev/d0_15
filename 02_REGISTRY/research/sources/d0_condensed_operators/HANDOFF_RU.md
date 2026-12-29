@@ -45,3 +45,58 @@ python3 -B tools/lean_task_build.py narrow D0.Condensed.SectionCriterion
 Один аргумент `block_rows`, `block_columns` и `IsExtension.block_read` работает для любого повторяющегося блока $2\times 2$. Применяя его к `goldenShiftSolidOp` и `goldenShiftSolidOpInv`, получаем `golden_existsUnique`. На паре $2k,2k+1$ действуют исходные `catMap` и `catMapInv`, то есть $(x,y)\mapsto(y,x+y)$ и $(x,y)\mapsto(y-x,x)$. Это равенства `IsExtension.golden_pair` и `IsExtension.inverse_pair` на произвольном сечении. Отсюда `golden_compositions` ссылается на обе двумерные тождественные композиции из #516.
 
 Для обоих направлений `golden_bounds` даёт $2B$. Уже при длине два столбец с номером 1 у прямого действия и с номером 0 у обратного имеет две координаты с модулем 1. По `golden_sharp` и `IsExtension.bound_iff` меньший множитель недопустим.
+
+## Какая запись нужна после склейки
+
+Главный модуль [SectionOperator.lean](../../../../03_FORMALIZATION/D0/Condensed/SectionOperator.lean) экспортирует `forward` и `backward`. `golden_finite` связывает их с двумя исходными операциями на конечных векторах, `golden_inverse` — на всех сечениях.
+
+Пусть $x_n:T\to\mathbb R^n$ непрерывны, согласованы при усечении и **дана** граница $B\ge0$ суммы $p$-степеней для всех $n,t$. Берём в точности `lightLiquid_functorial_gluing` из #516. По `glue_eval` и `glue_bound` получаем все его срезы и ту же границу. `golden_gluing` даёт для обоих операторов $G$ оценку $2B$ и
+
+$$
+P_{2n}G(\operatorname{glue}x)(t)=G_n(x_{2n}(t)).
+$$
+
+Равенство проверяется по каждой паре $k<n$. В правой части `stagePair` читает две координаты непосредственно из $x_{2n}(t)$. Так снята предпосылка существования согласованного оператора с контролем суммы на выходе. Существование входной границы из совместимости не следует. Например, конечные записи из одних единиц совместимы, их суммы равны длинам.
+
+Замена параметра $S\to T$ оставляет доступными все координаты. `IsExtension.glue_natural` даёт равенство после такой замены для любой матрицы с продолжением. Усечение до $N$ скрывает координаты с номерами $\ge N$. По `golden_cut_iff` точный выход той же длины определяется входом **тогда и только тогда**, когда $N$ чётно, для каждой из двух карт. При $N=2k+1$ два входа $0,e_N$ совпадают до $N$, а ответы на позиции $2k$ равны $0$ и $1$ соответственно (`odd_cut_witness`). Случай $k=0$ проверяет $P_1$. Разрешение читать более длинный вход было бы дополнительным условием опыта.
+
+## Внешние сопоставления
+
+В [лекциях П. Шольце по совместной работе с Д. Клаузеном, предложение 2.3](https://people.mpim-bonn.mpg.de/scholze/Condensed.pdf#page=11) используются пучки с конечными совместно сюръективными покрытиями. Здесь используются профинитные пробы со счётной базой (`LightProfinite.{0}`) и исходный предпучок сечений. Тест сходящейся последовательностью законен уже на этом сайте. Для единственности мы явно выводим предел из допустимого семейства усечений. Общая теорема о полном вложении топологических пространств не нужна.
+
+В [определении 5.1 solid](https://www.math.uni-bonn.de/people/scholze/Condensed.pdf#page=32) продолжаются карты с профинитной базы через завершённый свободный объект над $\mathbb Z$. В [Analytic Geometry, определение 6.3 и теорема 6.5](https://people.mpim-bonn.mpg.de/scholze/Analytic.pdf#page=33) фигурируют ограниченные стадии вещественных мер и продолжение по Дираку для показателей $0<q<p$. У (10) другие входы и выходы. Реализовано линейное действие на вещественных сечениях с заменой пробы. Из этого отдельно не выводятся солидность, универсальное свойство $p$-liquid или выбор физического прибора.
+
+## Воспроизведение
+
+При сверке с [#523](https://github.com/gvakhrushev/d0_15/commit/932f42a52515eaab348b990d83f80f5854812a12) исходные `LightLiquidFunctor`, `LightSolidLiquidBridge` и `ColumnFiniteSolidTower` из #516 и раздел об операторах #521 совпадают с закреплёнными входами. Изменения в башне метрик не использованы как предпосылки.
+
+Из корня дерева с Lean 4.30.0
+
+```sh
+python3 -B tools/lean_task_build.py narrow D0.Condensed.SectionOperator
+python3 -B tools/generate_lean_views.py --check
+python3 -B tools/validate_repo.py
+python3 -B tools/lean_task_build.py final
+```
+
+Единственная собственная строка в `formal_support.csv` подключает главный модуль через `D0.All`. После сборки для проверки аксиом
+
+```sh
+cd 03_FORMALIZATION
+lake env lean --stdin <<'LEAN'
+import D0.Condensed.SectionOperator
+#print axioms D0.Condensed.sectionOperator_existsUnique_iff
+#print axioms D0.Condensed.SectionOperator.golden_gluing
+#print axioms D0.Condensed.SectionOperator.golden_cut_iff
+LEAN
+```
+
+Вывод Lean
+
+```text
+'D0.Condensed.sectionOperator_existsUnique_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.SectionOperator.golden_gluing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.SectionOperator.golden_cut_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Те же зависимости проверены для `IsExtension.stability`, обоих отказов, `golden_finite`, `golden_sharp`, `golden_inverse` и `IsExtension.glue_natural`. Область результата — математический перенос. Вывод цены, закон продолжения, подстановка в ОТО и изменение научных статусов за её пределами.
