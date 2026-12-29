@@ -1,0 +1,22 @@
+{
+  "constants": 39427,
+  "direct_links": 164809,
+  "named": 2910,
+  "shared_names": 52,
+  "rows_sharing": 74,
+  "head_theorems": {
+    "constant": 2257,
+    "refl": 88,
+    "let": 437,
+    "field": 44,
+    "applied_arg": 19,
+    "arg": 6,
+    "other": 1
+  },
+  "pairs": 649,
+  "overlap_conceptual": 11,
+  "total_conceptual": 112,
+  "pairs_onto_prop": 616,
+  "pairs_prop_target": 45,
+  "pairs_prop_open": 11
+}

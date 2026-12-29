@@ -7,7 +7,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | Group | Files | Code lines | Theorem or lemma headers |
 |---|---:|---:|---:|
 | Files explicitly listed for checking hypotheses | 8 | 499 | 25 |
-| GRClosure, Condensed and the extra named sources | 40 | 6809 | 466 |
+| GRClosure, Condensed and the extra named sources | 48 | 9298 | 604 |
 | Remaining Matter and Cosmology paths | 118 | 6979 | 710 |
 | Other sources under 45 nonblank code lines | 341 | 8334 | 1307 |
 | All remaining files | 567 | 109324 | 8636 |
@@ -19,10 +19,12 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [CoframeCovarianceTower.lean](../03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean) | 242 | 21 |
 | [ColumnFiniteSolidTower.lean](../03_FORMALIZATION/D0/Condensed/ColumnFiniteSolidTower.lean) | 429 | 24 |
 | [CondensedPhiVacuum.lean](../03_FORMALIZATION/D0/Condensed/CondensedPhiVacuum.lean) | 93 | 3 |
+| [FiberSpectralPropinquity.lean](../03_FORMALIZATION/D0/Condensed/FiberSpectralPropinquity.lean) | 222 | 17 |
 | [GoldenMarkovPartition.lean](../03_FORMALIZATION/D0/Condensed/GoldenMarkovPartition.lean) | 102 | 10 |
 | [GoldenRGFlow.lean](../03_FORMALIZATION/D0/Condensed/GoldenRGFlow.lean) | 133 | 9 |
 | [GoldenTorusCoding.lean](../03_FORMALIZATION/D0/Condensed/GoldenTorusCoding.lean) | 190 | 21 |
 | [GoldenTorusSurjectivity.lean](../03_FORMALIZATION/D0/Condensed/GoldenTorusSurjectivity.lean) | 536 | 21 |
+| [LatremoliereBridgePropinquity.lean](../03_FORMALIZATION/D0/Condensed/LatremoliereBridgePropinquity.lean) | 291 | 16 |
 | [LightLiquidFunctor.lean](../03_FORMALIZATION/D0/Condensed/LightLiquidFunctor.lean) | 189 | 11 |
 | [LightSolidLiquidBridge.lean](../03_FORMALIZATION/D0/Condensed/LightSolidLiquidBridge.lean) | 383 | 21 |
 | [LightVerificationSheaf.lean](../03_FORMALIZATION/D0/Condensed/LightVerificationSheaf.lean) | 96 | 11 |
@@ -37,9 +39,13 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [CliffordSpinLorentz.lean](../03_FORMALIZATION/D0/GRClosure/CliffordSpinLorentz.lean) | 178 | 19 |
 | [CompactCoframeInfSup.lean](../03_FORMALIZATION/D0/GRClosure/CompactCoframeInfSup.lean) | 221 | 12 |
 | [CompactCurvedFamily.lean](../03_FORMALIZATION/D0/GRClosure/CompactCurvedFamily.lean) | 208 | 13 |
+| [ConnesSpectralTripleTorus.lean](../03_FORMALIZATION/D0/GRClosure/ConnesSpectralTripleTorus.lean) | 180 | 19 |
 | [CoreFamily.lean](../03_FORMALIZATION/D0/GRClosure/CoreFamily.lean) | 197 | 6 |
 | [Curved4DRealization.lean](../03_FORMALIZATION/D0/GRClosure/Curved4DRealization.lean) | 241 | 13 |
+| [CurvedLorentzianBianchi.lean](../03_FORMALIZATION/D0/GRClosure/CurvedLorentzianBianchi.lean) | 457 | 24 |
+| [GRFinishWiring.lean](../03_FORMALIZATION/D0/GRClosure/GRFinishWiring.lean) | 185 | 11 |
 | [GlobalSynthesis.lean](../03_FORMALIZATION/D0/GRClosure/GlobalSynthesis.lean) | 27 | 1 |
+| [HeatTraceWeylAsymptotics.lean](../03_FORMALIZATION/D0/GRClosure/HeatTraceWeylAsymptotics.lean) | 165 | 19 |
 | [M1InvolutiveReturn.lean](../03_FORMALIZATION/D0/GRClosure/M1InvolutiveReturn.lean) | 47 | 4 |
 | [M1RealizationBoundary.lean](../03_FORMALIZATION/D0/GRClosure/M1RealizationBoundary.lean) | 98 | 8 |
 | [NonlinearCurved4DGR.lean](../03_FORMALIZATION/D0/GRClosure/NonlinearCurved4DGR.lean) | 115 | 5 |
@@ -48,6 +54,8 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [R5CliffordFockDichotomy.lean](../03_FORMALIZATION/D0/GRClosure/R5CliffordFockDichotomy.lean) | 197 | 14 |
 | [RAW216StencilThreshold.lean](../03_FORMALIZATION/D0/GRClosure/RAW216StencilThreshold.lean) | 73 | 8 |
 | [RealizationPrototype.lean](../03_FORMALIZATION/D0/GRClosure/RealizationPrototype.lean) | 120 | 6 |
+| [SeeleyDeWittCurvature.lean](../03_FORMALIZATION/D0/GRClosure/SeeleyDeWittCurvature.lean) | 742 | 22 |
+| [TypedBridgeInterfaces.lean](../03_FORMALIZATION/D0/GRClosure/TypedBridgeInterfaces.lean) | 247 | 10 |
 
 ## Interfaces selected for review
 

@@ -1,0 +1,47 @@
+{
+  "modules": 1056,
+  "module_counts": {
+    "constants": 39427,
+    "private": 4040,
+    "theorem": 24031,
+    "depends_native": 3279,
+    "native_axioms": 1972,
+    "unresolved": 36
+  },
+  "modules_with_native": 112,
+  "modules_depending_on_native": 185,
+  "passes": {
+    "kernel-all": {
+      "KERNEL_OK": 1871,
+      "TIME": 100,
+      "DIFFERENT_OR_STUCK": 1
+    },
+    "kernel-more": {
+      "KERNEL_OK": 64,
+      "TIME": 36,
+      "DIFFERENT_OR_STUCK": 1
+    }
+  },
+  "all": {
+    "KERNEL_OK": 1935,
+    "TIME": 36,
+    "ALTERNATIVE_PROOF": 1
+  },
+  "mapped": {
+    "TIME": 21,
+    "KERNEL_OK": 370,
+    "ALTERNATIVE_PROOF": 1
+  },
+  "consumers": {
+    "links": 361,
+    "declarations": 355,
+    "claims": 125,
+    "core": 82
+  },
+  "consumers_unresolved": {
+    "links": 67,
+    "declarations": 63,
+    "claims": 28,
+    "core": 18
+  }
+}
