@@ -62,6 +62,20 @@ jobs:
       - name: Install certificate dependencies
         run: pip install -r requirements.txt
 
+      - name: Check D0 audit evidence and replay changed inputs
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          AUDIT: 02_REGISTRY/audit_2026_12_29
+        run: |
+          set -euo pipefail
+          python -I -B "$AUDIT/test_replay.py" AuditInventory
+          if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]] ||
+              ! git diff --quiet "$BASE" HEAD -- "$AUDIT/inputs" "$AUDIT/SHA256SUMS" \
+                "$AUDIT/test_replay.py" "$AUDIT/.gitattributes" 02_REGISTRY/claims.csv \
+                requirements.txt .github/workflows/guards.yml; then
+            python -I -B "$AUDIT/test_replay.py" ReplayTests
+          fi
+
       - name: Validate sources, book links, claim scope and generated views
         run: python tools/validate_repo.py
 

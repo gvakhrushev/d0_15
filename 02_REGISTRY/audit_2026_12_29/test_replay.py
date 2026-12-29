@@ -17,6 +17,24 @@ COMMANDS = (("jacobian_verify.py",), ("gw_switch.py", "--verify"), ("warp_verify
 GENERATORS = ("controlled_wall.py", "degree_jacobian.py")
 
 
+class AuditInventory(unittest.TestCase):
+    def test_archive(self):
+        root = INPUTS.parent
+        chapters = [p for p in root.glob("*.md") if p.name != "README.md"]
+        files = [p for p in INPUTS.rglob("*") if p.is_file()
+                 and "__pycache__" not in p.parts and not p.name.startswith(".")]
+        self.assertEqual((len(chapters), len(files)), (9, 250))
+        # Compute the file list from the evidence, not from untrusted paths
+        # in the checksum file. Detect missing and repeated entries as well.
+        expected = []
+        for path in chapters + files:
+            self.assertFalse(path.is_symlink(), path)
+            name = path.relative_to(root).as_posix()
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            expected.append(f"{digest}  {name}")
+        self.assertCountEqual((root / "SHA256SUMS").read_text().splitlines(), expected)
+
+
 class ReplayTests(unittest.TestCase):
     def invoke(self, command, *flags):
         return subprocess.run([sys.executable, "-I", "-B", *flags, *command],
