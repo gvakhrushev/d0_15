@@ -8,11 +8,13 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 PROJECT = ROOT / "03_FORMALIZATION"
-RECORDS = "716d9043acd57778ba743eafaab21c9d2729e6e2"
-OPERATORS = "ea84a2bdff2e532c83a20ae918c28aacd462eb4c"
+RECORDS = "3e6a9089306902fc1f93d0feca1671dc1b9368fc"
+OPERATORS = "e646f5b84f354a58465f78f04fbf0882209d7722"
 INPUTS = [
     (RECORDS, ("RecordProfile", "RecordArchive", "RecordCut", "RecordCode",
-               "RecordCoordinate", "RecordIntervals", "RecordTower", "RecordPrograms")),
+               "RecordCoordinate", "RecordIntervals", "RecordTower", "RecordPrograms",
+               "RecordAction", "RecordStage", "RecordNoise", "RecordLabelBudget",
+               "RecordTransfer")),
     (OPERATORS, ("SectionProbe", "SectionCriterion", "SectionChannels")),
 ]
 
@@ -48,7 +50,7 @@ def main():
                 spec = sha + ":03_FORMALIZATION/D0/Condensed/" + file.name
                 file.write_bytes(subprocess.check_output(["git", "show", spec], cwd=ROOT))
                 build(file)
-        for name in ("LocalBalance.lean", "BalanceBridge.lean"):
+        for name in ("LocalBalance.lean", "BalanceBridge.lean", "SensorBridge.lean"):
             file = root / name
             file.write_bytes((HERE / name).read_bytes())
             build(file)
