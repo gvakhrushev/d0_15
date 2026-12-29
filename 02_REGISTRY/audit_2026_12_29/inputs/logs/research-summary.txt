@@ -1,0 +1,9 @@
+status {'PASS': 445, 'FAIL': 6, 'TIMEOUT': 13}
+outcome {'Прошёл': 445, 'Форма записи': 1, 'Ошибочный пример': 1, 'Ошибочный шаблон': 1, 'Прошёл при повторе': 13, 'Численная неустойчивость': 1, 'Прошёл с иным таймером': 2}
+issue {'': 445, 'EXPRESSION': 1, 'WITNESS': 1, 'AXIS': 1, 'TIMEOUT': 13, 'ROUNDOFF': 1, 'ABORT_WALL': 2}
+commit {'1cc7a6992de75eafaacb1e1072604421b3f9aca2': 463, '0be0e3be90b038198ca012874499b51638d44c06': 1}
+problem {'no': 460, 'yes': 4}
+timeout_seconds {180: 397, 1200: 15, 480: 1, 900: 6, 600: 23, 1800: 6, 300: 2, 360: 1, 1500: 3, 420: 1, 240: 9}
+Modes 78 {'historical_book_inputs': 25, 'historical_pilot_inputs': 43, 'historical_receipt_inputs': 33, 'historical_input': 12, 'HEAD_BLOB_RECEIPT_REPLAY_NOT_CURRENT_SOURCE_PROOF': 1, 'SYMPY_GROUND_TYPES=python': 1, 'isolated_lean_cache': 1, 'PINNED_F4_EXACT_MEMOIZATION': 1}
+Original elapsed sum (worker seconds) 39061.361
+Retries [('a4d_joint_one_d_residual_germs_check.py', 792.797), ('a4d_native_field_inverse_check.py', 224.824), ('a4d_q0_joint_order3_obstruction_check.py', 1590.45), ('a4d_q0_stationary_sheet_stress_check.py', 412.986), ('a4d_resolved_curved_stationary_e2_conformal_free_tangent_affine4_check.py', 143.306), ('a4d_resolved_curved_stationary_e2_controlled_normal_gate_check.py', '410.367'), ('a4d_resolved_curved_stationary_e2_remaining_slots_affine4_check.py', 341.798), ('a4d_resolved_curved_stationary_e2_stationarity_deg_reduce_check.py', '738.494'), ('a4d_resolved_curved_stationary_e2_support7_affine_order3_check.py', 416.546), ('a4d_resolved_curved_stationary_e2_support7_main_branch_check.py', 1662.718), ('a4d_star_translation_onshell_constraint_symmetry_check.py', 113.602), ('a4d_two_shear_subprincipal_pullback_check.py', 136.02), ('a4d_ward_diagonal_smith_check.py', 200.473), ('a4d_y232_amplitude_exception_root_check.py', 2160.127), ('a4d_y_curved_joint_torsion_census_check.py', 255.668)]

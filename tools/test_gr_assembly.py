@@ -1763,6 +1763,37 @@ class AssemblyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 delivery.check_paths(key, {notice: addition, name: mode})
 
+    def test_d18_d19_requires_exact_additions_and_originals(self):
+        import gr_drafts as d
+
+        key = "december-d18-d19"
+        addition = ("000000", "100644", "A")
+        paths = dict.fromkeys(d.D18_D19, addition)
+        self.assertEqual(len(paths), 31)
+        self.assertEqual(d.check_paths(key, paths), d.D18_D19_NOTICE)
+        for path in paths:
+            rest = paths.copy()
+            del rest[path]
+            with self.subTest(missing=path), self.assertRaises(ValueError):
+                d.check_paths(key, rest)
+            with self.subTest(substitute=path), self.assertRaises(ValueError):
+                d.check_paths(key, {**rest, d.GUIDE: addition})
+            for mode in (("100644", "100644", "M"), ("000000", "120000", "A"),
+                         ("000000", "100755", "A")):
+                with self.subTest(path=path, mode=mode), self.assertRaises(ValueError):
+                    d.check_paths(key, {**paths, path: mode})
+        with self.assertRaises(ValueError):
+            d.check_paths(key, {**paths, d.guard.RESEARCH + "D0_GR_CLOSURE_CONTRACT_RU.md": addition})
+        status = {"assembly_complete": True}
+        change = dict(base="base", ref="copy", scope="GR dependency", before=status,
+                      after=status, gained=[], lost=[], reviewed_exclusions=[])
+        with patch.object(d, "receipt", return_value=("0" * 64, paths)), \
+                patch.object(d.guard, "git", return_value=d.D18_D19_ORIGINALS) as query:
+            with self.assertRaisesRegex(ValueError, "Missing the original D18"):
+                d.verify(self.root, change, key, "CONTROL-PLANE")
+            query.assert_called_once_with(self.root, "rev-list", "--max-count=1",
+                                          d.D18_D19_ORIGINALS, "--not", "copy")
+
     def test_affine_replay_is_limited_to_three_existing_programs(self):
         import gr_drafts as d
 

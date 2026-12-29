@@ -1,0 +1,37 @@
+epsilon_basis_multiplicative 256 products, 16 coordinates in Q(sqrt(3))
+psi_basis_multiplicative 256 products, 16 coordinates in Q(sqrt(3))
+clifford8_relations 64 anticommutators 16x16
+clifford_monomial_tr_zero 255 nonempty products
+witt_car_aa 16 anticommutators 16x16 over Z[i]
+witt_car_a_adag 16 anticommutators 16x16 over Z[i]
+witt_car_adag_adag 16 anticommutators 16x16 over Z[i]
+vac_proj0_nonzero P00=64, P^2=256P
+clifford_single_gauge_sector_owner [T3,B]=-8B, B nonzero
+a8_chain_not_unimodular det=9
+e8_gram_unimodular det=1
+firstCartanHodge_augmented_minor_det_ne_zero det=-2143489/153090
+adj31_equivariant 371 ordered within-zone swaps, all 1089 entries
+lap_equivariant 371 ordered within-zone swaps, all 1089 entries
+PiF_mul_Q_eq_zero all 1089 entries, integer numerators
+Q_mul_PiF_eq_zero all 1089 entries, integer numerators
+Lq_mul_PiF_entry all 1089 entries, integer numerators
+PiF_mul_self_entry all 1089 entries, integer numerators
+sceneBoundary2_mulVec_one 1287 triangle boundaries on 359 oriented edges
+fullStationaryWeight_stationary degree row fixed, denominator 1320
+fullTransport_row_stochastic 33 sums, nonnegative entries
+edge_reversal_detailed_balance all 1089 vertex pairs
+endpoint_average_left_inverse C1*Jt=I on 718 histories
+one_step_history_forgetting_eq_fullTransport C1*Js=T on 718 histories
+car_mixed_anticommutator_int 16 CAR identities on 16 Fock states
+dressedSkew_commutes_majorana 16 commutators on 16 Fock states
+carEnd_lie_int 256 Lie brackets on 16 Fock states
+regular_multiplicative 64 products of 8x8 Q8 matrices
+block5_mul_inv 23x23 right inverse over Q[i]
+inv_mul_block5 23x23 left inverse over Q[i]
+reconstruct_rows5 24x34 reconstruction over Q[i]
+block7_mul_inv 23x23 right inverse over Q[i]
+inv_mul_block7 23x23 left inverse over Q[i]
+reconstruct_rows7 24x34 reconstruction over Q[i]
+schurCoeff_eq_neg_half_einstein 1000 quadratic coefficients, three controls (1, 1/4, 1/2)
+bianchiCoeff_zero 800 cubic coefficients via k^T G^up
+Exact cross-checks: 36

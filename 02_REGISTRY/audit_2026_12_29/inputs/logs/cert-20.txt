@@ -1,0 +1,1 @@
+PASS vp_track20_curved_bianchi_seeley_dewitt: 4D FLRW curved Lorentzian Bianchi (c=-1/2 forced on bounce R'(1)=-6) + S^4_r Dirac heat-trace Seeley-DeWitt a_2 = -(32π^2/3)r^2 ≠ 0 (flat-limit density -4/r^2 → 0); 0 sorry, 0 custom axioms.
