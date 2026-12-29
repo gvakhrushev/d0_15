@@ -1,4 +1,4 @@
-"""Finite controls for RESULT_RU.md §§5–18. Run with python3 -B -W error.
+"""Finite controls for RESULT_RU.md §§5–22. Run with python3 -B -W error.
 
 Exact Q(phi) tests use the repository arithmetic. Matrix and entropy checks
 use floating point. No finite test computes an infimum over tunnels.
@@ -482,6 +482,194 @@ def formula_bounds():
         print(f"{fixed(lo)} < {name} < {fixed(hi)}")
 
 
+def fair_at_deadline():
+    from itertools import product
+    from vp_golden_readout_symmetrization import deadline_counts
+
+    P3 = powphi(-3)
+    # Costs due in full before observing the next letter, as in Book 01.
+    cut = ["A", "B"]
+    for limit in range(2, 15):
+        cost = {w: len(w)+w.count("B") for w in cut}
+        mass = [powphi(-cost[w]) for w in cut]
+        counts = [sum(t == i for t in cost.values()) for i in (limit-1, limit)]
+        require(counts == [fib[limit], fib[limit-1]] and sum(counts) == len(cut),
+                "full-work cut")
+        refusal = add(*(scale(n % 2, powphi(-i))
+                        for n, i in zip(counts, (limit-1, limit))))
+        require(refusal == powphi(-3*(limit//3)), "paired columns")
+        if limit <= 5:
+            fair = []
+            for labels in product(range(3), repeat=len(cut)):
+                sums = [(0, 0)]*3
+                for label, z in zip(labels, mass):
+                    sums[label] = add(sums[label], z)
+                if sums[1] == sums[2]:
+                    require(not positive(sub(refusal, sums[0])), "better fair signs")
+                    if positive(sums[1]):
+                        fair.append(sums[0])
+            if limit == 2:
+                require(not fair, "no pair")
+            if limit == 3:
+                require(fair == [P3, P3], "both sign conventions")
+        if limit == 12:
+            require(mass.count(powphi(-12)) >= 2, "sharp twelve-step bound")
+        cut = [s for w in cut for s in ((w+"A", w+"B") if cost[w] < limit else (w,))]
+    require(deadline_counts([(1, -1), (1, -1), (-1, 2)])[0] == 3, "Book 03 cut")
+    for limit in range(2, 200):
+        leftover = add(scale(fib[limit] % 2, powphi(1-limit)),
+                       scale(fib[limit-1] % 2, powphi(-limit)))
+        require(leftover == powphi(-3*(limit//3)), "Fibonacci parity")
+    require(mul(powphi(-2), P3) == powphi(-5)
+            and sub(powphi(-2), powphi(-5)) == scale(2, powphi(-4))
+            and positive(sub(powphi(-5), powphi(-8))), "two different detectors")
+    require(mul(powphi(-5), scale(2, powphi(-12))) == scale(2, powphi(-17)),
+            "two independent sign atoms")
+    print("Signs: exhaustive assignments through work 5, cuts through 14, parity to 199")
+
+
+def scene_comparisons():
+    from itertools import product
+    from scene_history import edges, zone
+
+    zones = [[i for i, z in enumerate(zone) if z == h] for h in range(3)]
+    oriented = [(i, j) for i, j in edges if (zone[j]-zone[i]) % 3 == 1]
+    index = {e: t for t, e in enumerate(oriented)}
+    faces = list(product(*zones))
+    count, dim = len(faces), len(oriented)
+    require((count, dim) == (1287, 359), "registered graph")
+    incidence = np.zeros((33, dim), dtype=np.int64)
+    for l, (i, j) in enumerate(oriented):
+        incidence[i, l], incidence[j, l] = -1, 1
+    boundary = np.array([[index[i, j], index[j, k], index[k, i]] for i, j, k in faces])
+    require(not np.any(incidence[:, boundary].sum(axis=2)), "boundary of triangle")
+    v = np.bincount(boundary.ravel(), minlength=dim)
+    require(list(v) == [(13, 9, 11)[zone[i]] for i, j in oriented], "seam vector")
+    require(not np.einsum("ij,j->i", incidence, v).any()
+            and int(np.sum(v*v)) == 42471 and (v[boundary].sum(axis=1) == 33).all(),
+            "invariant conserved seam")
+    diff = np.zeros((dim, 8), dtype=np.int64)
+    for l, (i, j) in enumerate(oriented):
+        u = i if zone[i] == 0 else j
+        if zone[u] == 0:
+            r = zones[0].index(u)
+            if r < 8:
+                diff[l, r] = v[l]
+            else:
+                diff[l] = -v[l]
+    require(not mm(incidence, diff).any() and np.linalg.matrix_rank(diff) == 8,
+            "rank-eight control")
+    gram = mm(incidence.T, incidence)
+    require(np.linalg.matrix_rank(incidence) == 32, "gauge dimension")
+    return zones, faces, index, boundary, gram, v
+
+
+def port_return():
+    # The actual first beam splitter, then the controlled operation (24).
+    first = np.eye(5)
+    first[:2, :2] = [[math.sqrt(p), -p], [p, math.sqrt(p)]]
+    f = np.array([0., 0., p, p, p**1.5])
+    swap_vector = np.eye(5)[1]-f
+    second = np.eye(5)-np.outer(swap_vector, swap_vector)
+    q = np.diag([0., 1., 1., 1., 0.])
+    for seam, mult in ((False, 358), (True, 1)):
+        u = mm(second, first) if seam else first
+        close(mm(u.T, u), np.eye(5), "full unitary")
+        expected = p*p-(p**5 if seam else 0)
+        close(mm(mm(u.T, q), u)[0, 0], expected, "effect")
+        if seam:
+            close(u[:, 0]**2, [p, 0, p**4, p**4, p**5], "absolute signs and refusal")
+        for t in (0., 0.31, math.pi, 2*math.pi):
+            ret = mm(mm(u.T, np.eye(5)+(np.exp(1j*t)-1)*q), u)[:, 0]
+            close(ret[0], 1+(np.exp(1j*t)-1)*expected, "compressed return")
+            close(mult*np.sum(abs(ret-np.eye(5)[:, 0])**2)/2,
+                  mult*expected*(1-math.cos(t)), "weighted discrepancy")
+    print("Port: all five output labels and coherent return on both invariant blocks")
+
+
+def current_exchange():
+    from itertools import combinations
+    zones, faces, index, boundary, gram, v = scene_comparisons()
+    n, dim = len(faces), len(v)
+    sizes = tuple(map(len, zones))
+    w = p**2*np.eye(dim)-p**5*np.outer(v, v)/42471
+    close(mm(w, gram), p**2*gram, "wrong gauge directions")
+    q = np.linalg.eigh(gram)[1][:, :327]
+    close(mm(gram, q), np.zeros_like(q), "transverse basis")
+    close(np.trace(mm(q.T, mm(w, q))), 327*p*p-p**5, "quotient trace")
+
+    def average(x, fixed):
+        y = x.reshape(sizes+x.shape[1:])
+        for axis in range(3):
+            if axis != fixed:
+                y = (y.sum(axis=axis, keepdims=True)-y)/(sizes[axis]-1)
+        return y.reshape(x.shape)
+
+    def price(theta, i):
+        z = np.exp(1j*theta)
+        return np.mean(1-z.real)+(1-np.vdot(z, average(z, i)).real/n)/2
+
+    t, s = 0.21, -0.57
+    for col in range(dim):
+        touched = np.any(boundary == col, axis=1)
+        theta = t+s*touched
+        expected = 1-math.cos(t)+touched.mean()*(math.cos(t)-math.cos(t+s)+1-math.cos(s))
+        for i in (0, 1):
+            close(price(theta, i), expected, "one edge on uniform background")
+
+    # Work in units H/b0. Build the Hessian from the actual loop sums,
+    # then solve its gauge-fixed field equation for two integral currents.
+    c = np.zeros((n, dim))
+    c[np.arange(n)[:, None], boundary] = 1
+    require(np.linalg.matrix_rank(c) == 327, "all phases modulo gradients")
+    i0, j0, k0 = faces[0]
+    z = np.array([(i == i0)-(i == zones[0][1]) for i, j, k in faces], dtype=float)
+    j = np.stack([c[0], np.einsum("f,fe->e", z, c)], axis=1)
+    close(mm(gram, j), np.zeros_like(j), "two conserved sources")
+    sector_dims = [d-1 for d in sizes]
+    sectors = [a for r in range(3) for a in combinations(range(3), r)]
+    readings = []
+    for i in (0, 1):
+        mix = 2*c-average(c, i)
+        h = np.zeros((dim, dim))
+        for edge in boundary.T:
+            np.add.at(h, edge, mix/n)
+        close(h, h.T, "symmetric response")
+        close(mm(h, gram), np.zeros_like(gram), "gauge null directions")
+        # Add B^T B only to fix the solution on gradients, check the
+        # unmodified equations afterwards.
+        sol = np.linalg.solve(h+gram, j)
+        close(mm(h, sol), j, "original equations")
+        reading = (j*sol).sum(axis=0)
+        readings.append(reading)
+        theory = {a: 2-math.prod(-F(1, sector_dims[t]) for t in a if t != i)
+                  for a in sectors}
+        exact = sum(F(math.prod(sector_dims[t] for t in a))/theory[a] for a in sectors)
+        require(exact == (F(6857133, 41825), F(13314573, 81175))[i], "unit loop")
+        close(reading, [float(exact), n*np.sum(z*z)*(1 if i == 0 else 8/17)],
+              "unit exchange and contrast")
+        # Identify all seven coefficients from (29) and (30).
+        single = [index[i0, j0], index[j0, k0], index[k0, i0]]
+        uniform = np.zeros(dim)
+        uniform[boundary[:, 0]] = 1.
+        fitted = {(): np.einsum("i,ij,j->", uniform, h, uniform)}
+        for a in range(3):
+            g = sizes[a]**2*sizes[a-1]*sizes[(a+1) % 3]
+            fitted[(a,)] = (g*h[single[a], single[a-1]]-fitted[()])/sector_dims[a]
+        for a in range(3):
+            b = (a+1) % 3
+            r, u = sector_dims[a], sector_dims[b]
+            base = fitted[()]+r*fitted[(a,)]+u*fitted[(b,)]
+            diag = (sizes[a]*sizes[b])**2*h[single[a], single[a]]
+            fitted[tuple(sorted((a, b)))] = (diag-base)/(r*u)
+        close([fitted[a] for a in sectors], [float(theory[a]) for a in sectors],
+              "three mixed tests recover quadratic operator")
+    close(readings[1][1]/readings[0][1], 8/17, "response ratio")
+    print("Gauge: 1287 triangles, 359 single-edge curves sampled, 327 physical directions")
+    print("Unit loop b0*j.H+.j: %.10f vs %.10f, second current ratio 8/17" %
+          (readings[0][0], readings[1][0]))
+
+
 if __name__ == "__main__":
     words_and_weights()
     gns()
@@ -492,3 +680,6 @@ if __name__ == "__main__":
     exact_charge_gap()
     phase_response()
     formula_bounds()
+    fair_at_deadline()
+    port_return()
+    current_exchange()
