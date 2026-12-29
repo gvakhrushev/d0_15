@@ -1,5 +1,7 @@
 # BOOK 06 — Evolution, Forgetting, and Time
 
+[Shared notation for $p,L,A,W,\delta_0$](../02_REGISTRY/VOCABULARY.md#golden-constants-and-recurring-symbols)
+
 How much of the past must survive for the next comparison? The answer depends on the
 tests allowed between two observations. We will see two procedures with the same
 final channel that can be distinguished by a single intermediate operation (§06.6.B). It matters for the price of a history in Book 03 and for [selecting causal events](#0641-which-clock-events-can-count-as-points).
@@ -1157,7 +1159,7 @@ By polarization $B^\top L_{N+1}B=L_N$. This equality compares quadratic forms. T
 
 ## 06.34 Refinement seam as archive forgetting boundary
 
-**Which projection?** Write $L=n+2$. The flat map reduces modulo $L^4$. Each fibre has at most six points since $(L+1)^4\le6L^4$. Coordinate reduction modulo $L$ on four roles sends all $2^4$ choices of $0,L$ to zero. [No injection](../03_FORMALIZATION/D0/Geometry/ArchiveFlatProductBondingNoGo.lean) of the fine product into the flat level commutes with these projections, even with arbitrary coarse labels (`D0-ARCHIVE-FLAT-PRODUCT-BONDING-NOGO-001`).
+**Which projection?** Write $L=n+2$ with $n\ge2$, so $L\ge4$. The flat map reduces modulo $L^4$. Each fibre has at most six points since $(L+1)^4\le6L^4$ for $L\ge2$ (it fails at $L=1$, which the depth hypothesis excludes). Coordinate reduction modulo $L$ on four roles sends all $2^4$ choices of $0,L$ to zero. [No injection](../03_FORMALIZATION/D0/Geometry/ArchiveFlatProductBondingNoGo.lean) of the fine product into the flat level commutes with these projections, even with arbitrary coarse labels (`D0-ARCHIVE-FLAT-PRODUCT-BONDING-NOGO-001`).
 
 **Complete histories.** A positive coordinate has only one lift. Each of the four coordinates eventually stays fixed, so there are only countably many compatible addresses. For the flat record start at $n=2$, put $j=(n+2)^2+1$ and keep the label $x$ until $j$. At $j+1$ choose $x$ or $x+(j+2)^4$. Both fit because $(j+3)^4-(j+2)^4\ge(n+2)^4$. Each projects back to $x$. Restart at $n=j+1$. Reading the upper or lower choice recovers every bit. Thus flat histories are [uncountable](../03_FORMALIZATION/D0/Geometry/ArchiveTwoLimitSeparation.lean). The [original proof](../02_REGISTRY/research/A4D_NATIVE_ARCHIVE_RECORD_BRIDGE.md#2-explicit-quotient-and-section-of-the-actual-archive-tower) separates site addresses from fields on sites.
 
@@ -1416,6 +1418,12 @@ Tr((Delta_T)^m) = Tr(T^(2m)) = L_(2m)
 For $\Delta_T=T^2$ the even traces are power moments. The heat trace itself is $\operatorname{tr}e^{-u\Delta_T}=e^{-u\varphi^2}+e^{-u\varphi^{-2}}$. Its $m$-th derivative at zero is $(-1)^mL_{2m}$.
 
 This identifies exactly where the Lucas sequence enters the heat calculation. The odd trace at the fifth iterate instead enters the address calculation in §06.37.1.[^b06-48]
+## 06.38 What does a trace determine?
+
+The ladder of §06.37.3 records traces. A change of basis preserves each trace, so it cannot identify a particular labelled rewrite in §06.39. That comparison needs the words and the allowed moves.
+
+The word *archive* also depends on the observation. In §06.4 it names a complementary sector. In §06.24 a kernel describes which information survives forgetting. In §06.40 the scalar $B_t$ counts accumulated transfers. A total alone does not specify the kernel or recover a lost label.
+
 ## 06.39 Phason flips and finite rewrite inertia
 
 In `D0.Physics.PhasonFlipInertia` a moving defect carries an optional
@@ -1736,67 +1744,8 @@ A [transfer of a quarter unit](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU
 Refinement must preserve earlier handovers. [The joint argument](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) retains the internal equations and the boundary terms. Equality on one cyclic projection could hide a different full response.
 
 For physical time [the displacement before the return](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) matters. The count of administrative steps does not supply that duration.
-at the end of this book is essential when using either a monotone archive amount or a purified readout.
 
-## Sources and earlier formulations
-
-The numbered references identify the earlier statements that motivated the
-constructions. Their hypotheses and present scope are specified in the
-corresponding sections above. See also the [shared vocabulary](../02_REGISTRY/VOCABULARY.md) and the [claims registry](../02_REGISTRY/claims.csv).
-
-[^b06-3]: GOLDEN THE II.1.1, BRIDGE II.1.2
-[^b06-4]: GOLDEN DEF II.1.3, THE II.1.4, COR II.1.4.A
-[^b06-5]: GOLDEN REM II.1.10, COR II.1.11, DEF II.1.12, LEM II.1.13
-
-[^b06-6]: GOLDEN THE 3.2.A, BOOK-I-ARCHITECTURE
-[^b06-7]: GOLDEN COR 3.2.A.1, BOOK-I-ARCHITECTURE
-[^b06-10]: GOLDEN THE 6.1.2, BOOK-III-SPECTRUM (contradiction argument)
-
-[^b06-11]: GOLDEN DEF 54.2 / THE 54.1, BOOK-VI-EXTENSIONS
-[^b06-12]: GOLDEN REM 54.3/54.4, BOOK-VI-EXTENSIONS
-
-[^b06-15]: GOLDEN BOOK-VI-EXTENSIONS THE 77.1 + COR 77.2
-[^b06-16]: GOLDEN BOOK-VI-EXTENSIONS COR 77.2
-[^b06-17]: BOOK-00-ENTRY-CONTRACT-AND-ADMISSIBILITY 00.2A
-
-[^b06-22]: D0-CKM-INTERFACE-ITERATION-REPORT §32, verified n=1..10
-[^b06-23]: BOOK_06 §06.2/§06.8a and GOLDEN REM 51.6, BOOK-VI-EXTENSIONS
-[^b06-24]: D0-CKM-INTERFACE-ITERATION-REPORT §33
-[^b06-25]: BOOK_06 Theorem 06.2E
-
-[^b06-26]: GOLDEN LEM II.3.APPX8.4.2, BOOK-II-MECHANISM
-[^b06-27]: GOLDEN LEM II.3.APPX8.4.2, BOOK-II-MECHANISM
-[^b06-28]: GOLDEN THE II.3.APPX8.5.2, BOOK-II-MECHANISM
-
-[^b06-29]: GOLDEN CHK II.3.APPX8.5.2A, BOOK-II-MECHANISM
-[^b06-30]: GOLDEN LEM II.2.LEG18.0.2
-[^b06-31]: GOLDEN DEF II.2.LEG18.1.1 + LEM II.2.LEG18.1.1.A
-[^b06-32]: GOLDEN THE II.2.LEG18.1.1.D
-
-[^b06-33]: GOLDEN COR II.2.LEG18.1.1.E
-[^b06-34]: GOLDEN REM 11.dS.A. The spectrum gives the derivative of the logarithm.
-[^b06-35]: GOLDEN THE II.2.LEG18.1.2 + VER II.2.LEG18.1.3
-[^b06-36]: D0-RESEARCH-ADDENDUM-cosmology-sterile-2D §A with `04_CERTIFICATES/vp_time_2d_pisot.py`, `PASS_TIME_2D_PISOT`
-
-[^b06-37]: D0-RESEARCH-ADDENDUM §A, earlier proposal about regularity of the partition
-[^b06-38]: D0-RESEARCH-ADDENDUM §A with `04_CERTIFICATES/vp_signature_31_split.py`, `PASS_SIGNATURE_31_SPLIT`, and `04_CERTIFICATES/vp_galois_lorentz_signature.py`
-[^b06-40]: GOLDEN THE 61.10
-
-[^b06-41]: GOLDEN THE 61.10
-[^b06-43]: D0-SIGNATURE-31-SPLIT-001
-[^b06-44]: D0-SIGNATURE-31-SPLIT-001 and  D0-TIME-2D-PISOT-001
-
-[^b06-45]: GOLDEN BOOK_06 06.36A/06.36B Discrete Lorentz Factor, Finite Holographic Self-Reading Principle
-[^b06-46]: GOLDEN THE 36, 40
-[^b06-47]: GOLDEN THE 36, Book 02 §02.13.4 and Book 01.
-
-[^b06-48]: GOLDEN THE 40.
-[^b06-49]: GOLDEN THE 1.x via v17 BOOK_06 §06.6.
-[^b06-50]: GOLDEN THE — D0-TIME-2D-PISOT-001, dossier §VI.1.
-
-[^b06-51]: GOLDEN dossier §VI.1.
-[^b06-52]: GOLDEN THE — D0-TORAL-AUTOMORPHISM-GALOIS-BALANCE-001, dossier §III.1.
-[^b06-53]: GOLDEN THE 9.5.1 "RG as illusion", BOOK-III-SPECTRUM §III.1.H.
+The observer may change which tests are available while the medium continues to evolve. The distinction between the medium split and the observer split in [§06.V16](#06v16-two-split-rule--medium-archive-and-observer-purification) is essential when using either a monotone archive amount or a purified readout.
 
 ## 06.V16-TWO-SPLIT-RULE — medium archive and observer purification
 
@@ -2087,3 +2036,63 @@ $$
 Consequently a stage with no increase in the number of occupied names is a permutation with unit transmission. If the initial mass is one and each binary split uses one codeword of integer length per transition, $p^a+p^b=p^m$ forces the child lengths to be $m+1,m+2$. Both exceed $m$ and $2p^{m+2}<p^m$. This argument neither determines the order of the two letters nor covers a split into packets of codewords.
 
 Multiplying every amplitude at a stage by the same factor below one leaves a normalized report unchanged. The absolute bound can then fail. Also, when paths interfere, a reported terminal name need not resolve them. The [balance with a common output](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/FLOW_RU.md#3-если-несколько-путей-дают-один-результат) specifies the extra evidence needed from the credits. The [two experiments in Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price) retain their own calibration. Neither experiment requires recording the path during coherent transfer.
+
+## Sources and earlier formulations
+
+The numbered references identify the earlier statements that motivated the
+constructions. Their hypotheses and present scope are specified in the
+corresponding sections above. See also the [shared vocabulary](../02_REGISTRY/VOCABULARY.md) and the [claims registry](../02_REGISTRY/claims.csv).
+
+[^b06-3]: GOLDEN THE II.1.1, BRIDGE II.1.2
+[^b06-4]: GOLDEN DEF II.1.3, THE II.1.4, COR II.1.4.A
+[^b06-5]: GOLDEN REM II.1.10, COR II.1.11, DEF II.1.12, LEM II.1.13
+
+[^b06-6]: GOLDEN THE 3.2.A, BOOK-I-ARCHITECTURE
+[^b06-7]: GOLDEN COR 3.2.A.1, BOOK-I-ARCHITECTURE
+[^b06-10]: GOLDEN THE 6.1.2, BOOK-III-SPECTRUM (contradiction argument)
+
+[^b06-11]: GOLDEN DEF 54.2 / THE 54.1, BOOK-VI-EXTENSIONS
+[^b06-12]: GOLDEN REM 54.3/54.4, BOOK-VI-EXTENSIONS
+
+[^b06-15]: GOLDEN BOOK-VI-EXTENSIONS THE 77.1 + COR 77.2
+[^b06-16]: GOLDEN BOOK-VI-EXTENSIONS COR 77.2
+[^b06-17]: BOOK-00-ENTRY-CONTRACT-AND-ADMISSIBILITY 00.2A
+
+[^b06-22]: D0-CKM-INTERFACE-ITERATION-REPORT §32, verified n=1..10
+[^b06-23]: BOOK_06 §06.2/§06.8.M and GOLDEN REM 51.6, BOOK-VI-EXTENSIONS (historical label §06.8a)
+[^b06-24]: D0-CKM-INTERFACE-ITERATION-REPORT §33
+[^b06-25]: BOOK_06 §06.8.F, Feshbach–Schur archive-circulation delay (historical label Theorem 06.2E)
+
+[^b06-26]: GOLDEN LEM II.3.APPX8.4.2, BOOK-II-MECHANISM
+[^b06-27]: GOLDEN LEM II.3.APPX8.4.2, BOOK-II-MECHANISM
+[^b06-28]: GOLDEN THE II.3.APPX8.5.2, BOOK-II-MECHANISM
+
+[^b06-29]: GOLDEN CHK II.3.APPX8.5.2A, BOOK-II-MECHANISM
+[^b06-30]: GOLDEN LEM II.2.LEG18.0.2
+[^b06-31]: GOLDEN DEF II.2.LEG18.1.1 + LEM II.2.LEG18.1.1.A
+[^b06-32]: GOLDEN THE II.2.LEG18.1.1.D
+
+[^b06-33]: GOLDEN COR II.2.LEG18.1.1.E
+[^b06-34]: GOLDEN REM 11.dS.A. The spectrum gives the derivative of the logarithm.
+[^b06-35]: GOLDEN THE II.2.LEG18.1.2 + VER II.2.LEG18.1.3
+[^b06-36]: D0-RESEARCH-ADDENDUM-cosmology-sterile-2D §A with `04_CERTIFICATES/vp_time_2d_pisot.py`, `PASS_TIME_2D_PISOT`
+
+[^b06-37]: D0-RESEARCH-ADDENDUM §A, earlier proposal about regularity of the partition
+[^b06-38]: D0-RESEARCH-ADDENDUM §A with `04_CERTIFICATES/vp_signature_31_split.py`, `PASS_SIGNATURE_31_SPLIT`, and `04_CERTIFICATES/vp_galois_lorentz_signature.py`
+[^b06-40]: GOLDEN THE 61.10
+
+[^b06-41]: GOLDEN THE 61.10
+[^b06-43]: D0-SIGNATURE-31-SPLIT-001
+[^b06-44]: D0-SIGNATURE-31-SPLIT-001 and  D0-TIME-2D-PISOT-001
+
+[^b06-45]: GOLDEN BOOK_06 §06.36A Discrete Lorentz Factor and §06.36.1 signature calculation (historical label 06.36B)
+[^b06-46]: GOLDEN THE 36, 40
+[^b06-47]: GOLDEN THE 36, Book 02 §02.13.4 and Book 01.
+
+[^b06-48]: GOLDEN THE 40.
+[^b06-49]: GOLDEN THE 1.x via v17 BOOK_06 §06.6.
+[^b06-50]: GOLDEN THE — D0-TIME-2D-PISOT-001, dossier §VI.1.
+
+[^b06-51]: GOLDEN dossier §VI.1.
+[^b06-52]: GOLDEN THE — D0-TORAL-AUTOMORPHISM-GALOIS-BALANCE-001, dossier §III.1.
+[^b06-53]: GOLDEN THE 9.5.1 "RG as illusion", BOOK-III-SPECTRUM §III.1.H.

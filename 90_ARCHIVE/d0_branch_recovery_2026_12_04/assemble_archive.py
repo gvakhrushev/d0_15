@@ -8,8 +8,27 @@ import io
 import json
 from pathlib import Path, PurePosixPath
 import tarfile
+import subprocess
 
 ROOT = Path(__file__).resolve().parent
+
+SNAPSHOT = "a66b2e73421a3cf476c90e0e74a32f2bb21a8a1f"
+
+
+def historical_bytes(path: Path) -> bytes:
+    try:
+        return path.read_bytes()
+    except FileNotFoundError:
+        relative = path.relative_to(ROOT).as_posix()
+        if not relative.startswith(("chunks/", "snapshots/")):
+            raise
+        name = path.relative_to(ROOT.parents[1]).as_posix()
+        result = subprocess.run(["git", "cat-file", "blob", f"{SNAPSHOT}:{name}"],
+                                cwd=ROOT, stdout=subprocess.PIPE)
+        if result.returncode:
+            raise FileNotFoundError(f"Cannot read {name}. Run git fetch origin tag d0-recovery-20261224")
+        return result.stdout
+
 
 def read_archive(label: str) -> bytes:
     manifest = json.loads((ROOT / "chunk_manifest.json").read_text(encoding="utf-8"))
@@ -21,7 +40,7 @@ def read_archive(label: str) -> bytes:
         name = item["name"]
         if Path(name).name != name or not name.startswith(label + ".part"):
             raise ValueError("unsafe chunk name: " + name)
-        data = (ROOT / "chunks" / name).read_bytes()
+        data = historical_bytes(ROOT / "chunks" / name)
         if len(data) != item["bytes"] or hashlib.sha256(data).hexdigest() != item["sha256"]:
             raise ValueError("chunk verification failed: " + name)
         chunks.append(data)
@@ -48,7 +67,7 @@ def git_blob(data: bytes) -> str:
 
 
 def read_snapshot(path: Path, expected: str) -> bytes:
-    data = path.read_bytes()
+    data = historical_bytes(path)
     if git_blob(data) == expected:
         return data
     # A checkout can expand LF to CRLF (notably *.ps1). Only the original
