@@ -14,6 +14,8 @@ Finite checks cover the following cases.
    - Numerical Fibonacci decay recurrence g(n+2) + g(n+1) = g(n) (residual < 1e-15)
    - Uniform finite-stage p-liquid partial-sum bound sum_{n<N} |g(n)|^p <= 1 / (1 - (phi^-1)^p)
      at p = 0.5 and p = 1.0 for N = 1..200.
+3. Contrast constant and decaying coframes, check a stationary vector and
+   torus grid rounding, and compare integer samples of distinct smooth curves.
 """
 
 from __future__ import annotations
@@ -171,6 +173,42 @@ def main() -> int:
             "theorem coframeCovTower_lim1_vanishes",
             "theorem coframeCov_gluing_matrix_isSymm",
             "theorem coframeCov_gluing_natural",
+            "theorem coframeCov_stage_det",
+            "theorem coframeCov_constant_example",
+            "theorem coframeCov_gluing_lorentzian_nondegenerate",
+            "theorem lorentzian_limit_det_le_neg_sq",
+            "theorem LightLiquidSection.tendsto_zero",
+            "theorem coframeCov_no_uniform_floor",
+        ],
+    )
+    check_lean_file(
+        "03_FORMALIZATION/D0/Condensed/TorusMeasureUniqueness.lean",
+        [
+            "theorem volume_translated_lines_eq_zero",
+            "theorem volume_unitSquareBoundary_eq_zero",
+            "theorem torusCode_openUnitSquare_eq_iff",
+            "theorem parryArea_stationary_markov",
+            "theorem parryArea_stationary_unique",
+        ],
+    )
+    check_lean_file(
+        "03_FORMALIZATION/D0/Condensed/TorusSpectralPropinquity.lean",
+        [
+            "theorem lip_zero_iff_const",
+            "theorem lip_leibniz",
+            "theorem torus4_grid_lip_approx",
+            "theorem torus4_grid_hausdorff_le",
+            "theorem torus4_two_grids_hausdorff_le",
+            "theorem torus4_grid_hausdorff_tendsto_zero",
+        ],
+    )
+    check_lean_file(
+        "03_FORMALIZATION/D0/Condensed/GoldenRGFlow.lean",
+        [
+            "theorem goldenRG_affine_beta_exact",
+            "theorem goldenRG_periodic_aliasing_nogo",
+            "theorem goldenRG_prescribed_derivative",
+            "theorem goldenRG_semigroup_unique",
         ],
     )
 
@@ -235,6 +273,35 @@ def main() -> int:
         s_next = sum(w[n] * (r ** n) for n in range(N + 1))
         s_shift = sum(w[n + 1] * (r ** n) for n in range(N))
         assert abs(s_next - (w[0] + r * s_shift)) < 1e-14
+
+    # 5. e_n = a_n I gives |det e_n| = a_n^4, |g_ii| = a_n^2.
+    # Compare the two hypotheses at p=1 using exact dyadic fractions.
+    from fractions import Fraction
+    for length in (2, 8, 32):
+        fixed = [Fraction(1)] * length
+        decay = [Fraction(1, 2**n) for n in range(length)]
+        assert min(a**4 for a in fixed) == 1 and sum(a**2 for a in fixed) == length
+        assert sum(a**2 for a in decay) <= Fraction(4, 3)
+        assert min(a**4 for a in decay) == Fraction(1, 16 ** (length - 1))
+
+    # 6. Check both stationarity equations and a normalized nonstationary control.
+    x, y = 1 / (1 + r * r), r * r / (1 + r * r)
+    assert abs(x + y - 1) < 1e-15 and abs(x * r + y - x) < 1e-15
+    assert abs(x * r * r - y) < 1e-15 and 0.5 * r * r < 0.5
+
+    # 7. Negative coordinates, the seam, ties and the one-point grid.
+    for size in (1, 2, 3, 7, 16):
+        for j in range(-4 * size, 4 * size + 1):
+            a = j / (2 * size)
+            k = round(size * a) % size
+            chord = 2 * abs(math.sin(math.pi * (a - k / size)))
+            assert chord <= math.pi / size + 1e-14
+
+    # 8. Sampling hides the sine term. Derivatives still differ at every sample.
+    for k in range(-4, 5):
+        a = math.tau * k
+        assert abs(math.sin(a)) < 1e-14
+        assert math.tau * math.cos(a) > 6
 
     print(
         f"PASS Track 11 LightCondensed + MittagLeffler + GoldenMarkovPartition audit "
