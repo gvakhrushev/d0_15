@@ -99,6 +99,14 @@ TRACK_BATCHES = {
         27: ("vp_track27_rn_thermo_qcd_rg.py",
              ("D0.GRClosure.RNdSThermodynamicsExtremal", "D0.GRClosure.TwoLoopSMBetaInvariants")),
     }),
+    "core-condensed-metrics": ((27, "vp_track27_rn_thermo_qcd_rg.py"), {
+        28: ("vp_track28_condensed_liquid_propinquity.py",
+             ("D0.Condensed.CondensedLiquidCompleteness", "D0.Condensed.CondensedQuantumPropinquity")),
+    }),
+    "core-descent-and-metrics": ((28, "vp_track28_condensed_liquid_propinquity.py"), {
+        29: ("vp_track29_condensed_to_gr.py",
+             ("D0.Condensed.CondensedEinsteinBianchi", "D0.Condensed.CondensedLorentzianDescent")),
+    }),
 }
 
 
@@ -215,6 +223,26 @@ D18_D19 = {
 }
 
 
+OBSERVATIONS_535 = {
+    guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/" + name
+    for name in (
+        "HANDOVERS_RU.md", "LOCAL_BALANCE_RU.md", "ONE_COMPARISON_RU.md", "PRECISION_COST_RU.md",
+        "PREPARATION_RU.md", "PRICE_OF_ORDER_RU.md", "READINESS_RU.md", "SCALE_MEMORY_RU.md",
+        "ArchiveReadiness.lean", "BalanceBridge.lean", "ComparisonLaw.lean",
+        "ComparisonMemory.lean", "ComparisonOrigin.lean", "ComparisonStorage.lean",
+        "Continuation.lean", "ContinuationArchive.lean", "Handover.lean", "LocalBalance.lean",
+        "PrecisionPrice.lean", "Preparation.lean", "PriceCalibration.lean",
+        "ProspectiveReadiness.lean", "Readiness.lean", "SensorBridge.lean",
+        "check_balance.py", "check_comparison_memory.py", "check_continuation.py",
+        "check_handovers.py", "check_identification.py", "check_old_comparison.py",
+        "check_order_price.py", "check_origin_speed.py", "check_precision_cost.py",
+        "check_preparation.py", "check_scale_memory.py", "measure_comparison.py", "origin_test.py",
+        "replay_bridge.py",
+        "comparison_trials.csv", "register_trials.csv",
+    )
+}
+
+
 AFFINE_REPLAYS = {
     guard.RESEARCH + "certificates/a4d_" + name + "_check.py"
     for name in ("affine_relative_solder_action_completion",
@@ -224,6 +252,22 @@ AFFINE_REPLAYS = {
 
 
 def check_paths(batch, paths):
+    if batch == "comparison-clocks":
+        folder = guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/"
+        additions = (
+            "check_archive_clock.py", "check_order_origin.py", "check_order_stream.py",
+            "check_scene_clock.py", "check_service_clock.py", "order_stream.py",
+        )
+        revisions = (
+            "ComparisonStorage.lean", "Preparation.lean", "replay_bridge.py",
+            "LOCAL_BALANCE_RU.md", "ONE_COMPARISON_RU.md", "PRECISION_COST_RU.md",
+            "PREPARATION_RU.md", "PRICE_OF_ORDER_RU.md",
+        )
+        expected = {folder + p: ("000000", "100644", "A") for p in additions}
+        expected.update({folder + p: ("100644", "100644", "M") for p in revisions})
+        if paths != expected:
+            raise ValueError("Expected the six new files and eight clock revisions from PR 535")
+        return GUIDE
     if batch == "december-d18-d19":
         if paths != {p: ("000000", "100644", "A") for p in D18_D19}:
             raise ValueError("Only the reviewed D18 and D19 additions may be delivered")
@@ -233,6 +277,13 @@ def check_paths(batch, paths):
             raise ValueError("Only the three pinned research replay repairs may change")
         # The three programs retain their Research-only docstrings. The detailed
         # notice in the guide is pinned before delivery and cannot be edited here.
+        return GUIDE
+    if batch == "comparison-reserve":
+        folder = guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/"
+        files = ("PRECISION_COST_RU.md", "PRICE_OF_ORDER_RU.md",
+                 "Preparation.lean", "check_scene_clock.py")
+        if paths != {folder + p: ("100644", "100644", "M") for p in files}:
+            raise ValueError("Expected only the four late comparison revisions from PR 535")
         return GUIDE
     if batch == "december-links":
         expected = {PACKAGE + "work/" + name + "_RU.md": ("100644", "100644", "M")
@@ -249,6 +300,10 @@ def check_paths(batch, paths):
         if paths != {p: ("100644", "100644", "M") for p in files}:
             raise ValueError("Only the R5 proofs, four checks, guide and inventory may change")
         return CORE_NOTICE
+    if batch == "comparison-archive":
+        if paths != {p: ("000000", "100644", "A") for p in OBSERVATIONS_535}:
+            raise ValueError("Only the forty reviewed additions from PR 535 may be delivered")
+        return GUIDE
     if batch == "december-b10c":
         work = PACKAGE + "work/"
         expected = {work + f: ("100644", "100644", "M")
@@ -272,6 +327,11 @@ def check_paths(batch, paths):
         if paths != expected:
             raise ValueError("Outside the four approved December replay files")
         return scripts + "README.md"
+    if batch == "book-review":
+        journal = guard.RESEARCH + "sources/d0_books_maintenance/REVIEW_RU.md"
+        if paths != {journal: ("000000", "100644", "A")}:
+            raise ValueError("Only the new book review journal from PR 532 may be delivered")
+        return GUIDE
     if batch == "december-width":
         if paths != {WIDTH_NOTICE: ("000000", "100644", "A")}:
             raise ValueError("Only the historical width notice may enter the checkout")
