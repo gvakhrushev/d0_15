@@ -1,4 +1,4 @@
-import D0.Condensed.SectionProbe
+import D0.Condensed.SectionCriterion
 
 /-!
 # Linear transfer on D0 sections
