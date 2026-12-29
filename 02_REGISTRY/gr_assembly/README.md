@@ -164,6 +164,16 @@ python3 -B tools/gr_assembly.py progress --base origin/main
 python3 -B tools/gr_drafts.py december-b --base origin/main --ref HEAD
 ```
 
+**Clocks, order and retained comparisons in [#535](https://github.com/gvakhrushev/d0_15/pull/535).**
+
+> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+
+The [second snapshot](https://github.com/gvakhrushev/d0_15/tree/b02037bd58afb75ab28657960ee69df6a6aa4667/02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29)
+uses the exact earlier files from [#598](https://github.com/gvakhrushev/d0_15/pull/598).
+It checks how a common clock and separate clocks affect the cost of recording order.
+The comparisons assume access to the chosen records. Deriving that access
+from M1 and supplying a physical clock remain open.
+
 The December batches add regular files in the study of 25 December. The first
 also adds the two navigation links in the research map and the research guide.
 The [source index](../../90_ARCHIVE/d0_consolidation_2026_12_23/README.md)
@@ -188,6 +198,7 @@ label nor a digest supplied in a PR description grants permission. The command
 | `core-rnds-quartic` | `ecca7b33027e31344d686774f474c34e10a0ae93b04ece5109b39637c9faf6cb` | Two charged roots and a prescribed quartic trajectory (8 paths) |
 | `core-charge-rates` | `68830db807acc9ddc7b5a5424be7d9e9a5d44aab2b26c9b89c1e52206be6a92d` | Charged entropy derivatives and prescribed running rates (8 paths) |
 | `december-additions` | `161119d6c92b622d349a3898bef1f9851bbc89f7bb8759b01fa82f9a2f36b377` | C3, D8 and D10 working files with a draft notice and separate replay (12 paths) |
+| `comparison-clocks` | `2f025a24fabc371b94795c292046f004c76a0becbf65382bcd76f9a3c34e968e` | Clock and order checks in [PR 535](https://github.com/gvakhrushev/d0_15/pull/535) after [PR 598](https://github.com/gvakhrushev/d0_15/pull/598), six additions and eight revisions |
 | `december-d18-d19` | `5e2b766435acde52ca4e87b3df583933754ea16979dc7216e3e5f288f45a7b5c` | D18 and D19 [original history](https://github.com/gvakhrushev/d0_15/commit/7621042d20d584ad1a559f29506fade9b1ca5848) and [verified delivery](https://github.com/gvakhrushev/d0_15/pull/571) (11 notes, 9 checks, 9 records, runner and notice) |
 | `affine-replay` | `b6f0c6922484e2a1b95cc160918c9ce40c559e704514d08bba986b724eeb193d` | Repeat just the three exact computations in [#566](https://github.com/gvakhrushev/d0_15/pull/566) (3 existing programs) |
 | `december-links` | `274e9cf6b1ba6419bbc55b69eccd5c5ec010a88d2c3ec6aa5812c3e6058d6573` | Pin twelve research links and correct five line ranges in existing draft text (16 paths) |
