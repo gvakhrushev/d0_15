@@ -2325,42 +2325,49 @@ For example, $8(d_{+i}+d_{-i})=25E_{00}+9E_{ii}$. Sum over $i$ and use $\sum_i E
 
 ## 07.55 Testing the field equations on the same events
 
-Choose the test from the available observations. The field equations in §07.53 refer to one frame, one pair of fields and the same centre. A synthetic interval or a clock computed from a fitted metric can check an identity. A physical test needs its own observations and calibration.
+Choose the test from the available observations. The [field equations in §07.53](#0753-which-equation-is-missing) refer to one frame, one pair of fields and the same centre. A synthetic interval or a clock computed from a fitted metric can check an identity. A physical test needs its own observations and calibration. For each comparison below, use the same fields and physical units as the price test.
+
+| Available observations | What they test |
+|---|---|
+| Event order and a duration | [Four-chain consistency](#the-event-test-comes-first) before interpreting curvature |
+| Pairs, fields and measured central field values in ten directions | [The metric and two scalar equations](#ten-fitted-directions-and-three-independent-checks) with three additional checks |
+| Spatial volume and area | [The geometric part of the energy](#check-the-same-energy-with-a-spatial-boundary) |
+| Two squared proper times per event, fields and volume weights | [Energy, trace and both waves](#two-clock-readings-per-event) in one direction |
 
 ### The event test comes first
 
-The [order test in Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0642-a-test-using-only-the-event-order) checks whether a sampling model is plausible before estimating curvature. It has a further use on a curved background. Set $d_4=(1-705600 f_4)/\tau^2$ with the same proper duration as in §07.54. Substitution of $k=4$ in the [small-diamond expansion](https://arxiv.org/pdf/1212.0631#page=9) gives
+Use the [order test in Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0642-a-test-using-only-the-event-order) before estimating curvature. For $N\ge4$ each strict four-chain has a unique central pair, so $C_4=\sum_{i\prec j}p_i q_j$. Put $f_4=C_4/(N)_4$ and $d_4=(1-705600 f_4)/\tau^2$. With [the same normalization](#what-a-sample-must-represent) and errors $o(\tau^2)$ on all three fractions, substituting $k=4$ in the [small-diamond expansion](https://arxiv.org/pdf/1212.0631#page=9) gives
 
 $$
  d_4=(28R+108R_{uu})/1485+o(1),\qquad 70d_2-84d_3+33d_4=o(1).
 $$
 
-The second equation eliminates **both** curvatures. To check it, form the three deficits before division. Their weighted sum must be $o(\tau^2)$ under the sampling assumptions of §07.54. On the 225-event example that sum is $-191180/8251$. A single noisy interval cannot establish the limiting rate.
+The second equation eliminates **both** curvatures. Test the combination before division, $70(1-20f_2)-84(1-2100f_3)+33(1-705600f_4)$. It must be $o(\tau^2)$ and its numerator can be computed even without a calibrated duration. On the 225-event example the first two terms vanish. The last gives $-191180/8251$. A single noisy interval cannot establish the limiting rate.
 
-An [independent integration](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_interval.py) fixes the second event $X$ in a four-chain. The first event lies in its past interval, the last two form an ordered pair in its future interval. The weight is $F_-F_+^2/20$ with $F_+$ the future volume fraction. In a unit flat diamond the cross moments of the earlier and later endpoints of an ordered pair are $-3/140$ for time and $1/105$ for one spatial coordinate. These follow by averaging each coordinate of the earlier point times the corresponding conditional midpoint of the later point. Retaining these terms in the product of four volume densities gives the displayed coefficients for a general quadratic conformal density.
+An [independent integration](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_interval.py#L181-L209) fixes the second event $X$ in a four-chain. The first lies in its past interval. The last two form an ordered pair in its future interval. With the [fractions $F_\pm$](#three-averages-of-the-same-two-fields), the weight is $F_-F_+^2/20$. Its mean is $1/705600$. For an ordered pair in the unit flat diamond, the conditional mean of the second event given the first is halfway from the first to the future tip. Thus the cross moments are the averages of $20 F_+t(t+1/2)/2$ and $20 F_+r^2/6$, respectively $-3/140$ for time and $1/105$ for one spatial coordinate. These terms enter the product of four volume densities. For a quadratic conformal density rotational symmetry leaves only the temporal and spatial traces of the quadratic part and the two corresponding squares of the linear part. The test checks those four coefficients separately.
 
 ### Ten fitted directions and three independent checks
 
-For the original [ten-direction construction](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#10-десять-направлений-и-три-контроля), use the rest direction and the nine boosts of §07.54. Keep the last three directions outside the fit. With separately measured geodesic centres use these normalized readings
+In the [ten-direction construction](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#10-десять-направлений-и-три-контроля), start with the rest direction, then the [nine boosts](#nine-directions-and-four-checks). Keep the last three directions outside the fit. These checks are independent of the fitting equations but can share events with them. For each direction measure the field values $\Phi_c$ at the geodesic centre separately. Average over the interior events with the volume law of §07.54 to obtain
 
 $$
  P=315d_2/2,\qquad D=\langle|\Phi-\Phi_c|^2\rangle/\tau^2,\qquad
  A_a=\langle\Phi_a-\Phi_{a,c}\rangle/\tau^2 .
 $$
 
-Here $D$ denotes the quadratic reading, distinct from the field difference in §07.53. At leading order these are evaluations of symmetric tensors. [The flat second moments](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#8-две-проверки-на-тех-же-событиях) give $D=J/20-g\operatorname{tr}_gJ/30$ and $A_a=\nabla^2\Phi_a/40-g b_a/60$. Moreover $P=3\operatorname{Ric}+g R$. Write $M$ for the inverse of the ten-row matrix with columns $2u^i u^j$ for $i<j$ and $(u^i)^2$ on the diagonal. Write $e$ for the column of the components of $\eta$ in that order. The trace row is
+Here $D$ denotes the quadratic reading, distinct from the field difference in §07.53. At leading order each value is a contraction with $u\otimes u$. The [flat second moments](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#8-две-проверки-на-тех-же-событиях) give tensors $D=J/20-g\operatorname{tr}_gJ/30$ and $A_a=\nabla^2\Phi_a/40-g b_a/60$. The pair tensor is $P=3\operatorname{Ric}+g R$. Use the [ordered columns](../90_ARCHIVE/d0_closure_2026_12_22/d0_research_checks.py#L57-L87) $01,02,03,12,13,23,00,11,22,33$ in the matrix with entries $2u^i u^j$ for $i<j$ and $(u^i)^2$ on the diagonal. Its determinant is $2460375/941192$. Let $M$ be its inverse and $e_\eta$ the column of metric entries of $\eta$ in that order. The trace row is
 
 $$
- L=e^\top M=(28/3,-8/9,-8/9,-8/9,-8/9,-8/9,-8/9,0,0,0).
+ L=e_\eta^\top M=(28/3,-8/9,-8/9,-8/9,-8/9,-8/9,-8/9,0,0,0).
 $$
 
-To [test the field equations directly](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#13-прямая-проверка-полевых-уравнений), apply the following matrices to the ten measured values before estimating the error,
+For the [direct field test](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#13-прямая-проверка-полевых-уравнений), let bold symbols on the right denote columns of ten measured values. The column of independent components of $E$ and the scalar residuals are given in the limit by
 
 $$
- E=(M/3-5eL/42)P+(-60M+6eL)D,\qquad b_a=-24L A_a
+ \mathbf E=(M/3-5e_\eta L/42)\mathbf P+(-60M+6e_\eta L)\mathbf D,\qquad b_a=-24L\mathbf A_a .
 $$
 
-in the limit. The trace of $P$ is $7R$ and that of $D$ is $-\operatorname{tr}_g J/12$, which proves both coefficients in the metric formula. The following are the absolute row sums of the [composed maps](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_interval.py).
+Indeed the traces of the three tensors $P,D,A_a$ are $7R$, $-\operatorname{tr}_g J/12$ and $-b_a/24$. Thus $G=P/3-5g\operatorname{tr}_g P/42$ and $3(J-g\operatorname{tr}_g J/2)=60D-6g\operatorname{tr}_g D$. Take the absolute row sums **after** [composing the maps](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_interval.py#L125-L156) to obtain
 
 | Entry of $E$ | Error multiplier for $P$ | Error multiplier for $D$ |
 |---|---:|---:|
@@ -2369,26 +2376,33 @@ in the limit. The trace of $P$ is $7R$ and that of $D$ is $-\operatorname{tr}_g 
 | $ii$ | $187/189$ | $228$ |
 | $ij$, $0<i<j$ | $188/135$ | $752/3$ |
 
-For independent componentwise error bounds, multiply the two entries by their respective bounds and add. Each row is sharp for that error model by choosing the input signs to match the coefficients. The wave multiplier is $352$. Include sampling and centring errors before applying the table. With coordinate endpoints $\pm T u/2$, the geodesic equation gives the coordinate midpoint shift $T^2\Gamma(u,u)/8+o(T^2)$. Dropping it changes a limiting wave by a finite amount, as in [the straight-field test](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#9-одна-метрика-разные-уравнения).
+For independently variable componentwise errors bounded by $\epsilon_P,\epsilon_D$, multiply the two entries by the respective bounds and add. Each row is sharp in that model by choosing input signs to match its coefficients. The wave multiplier is $24(28/3+6\cdot8/9)=352$. Include sampling and centring errors in the normalized inputs. With coordinate endpoints $\pm Tu/2$, the geodesic equation gives the coordinate shift $T^2\Gamma(u,u)/8+o(T^2)$ of the true midpoint. A field error of that order survives division by $\tau^2$ when $\tau/T\to1$, as in the [straight-field test](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#почему-важна-середина).
 
 ### Check the same energy with a spatial boundary
 
-Form a small spatial ball by exponentiating the plane orthogonal to $u$ at the event. Let $r$ be the radius of a Euclidean ball of **the same volume**. For the area difference $\delta A$ from that ball, [Jacobson, Eqs. (5)–(7)](https://arxiv.org/pdf/1505.04753#page=2) gives $G_{uu}=-15\delta A/(4\pi r^4)+o(1)$. Consequently
+Form a small spatial ball by exponentiating the plane orthogonal to $u$ at the event. Let $r$ be the radius of a Euclidean ball of **the same volume** and $\delta A=A_{\rm physical}-4\pi r^2$. In four spacetime dimensions [Jacobson, (5)–(7)](https://arxiv.org/pdf/1505.04753#page=2) gives $G_{uu}=-15\delta A/(4\pi r^4)+o(1)$. As $r,\tau\to0$ at the same centre, with area error $o(r^4)$ and the accuracy of §07.54,
 
 $$
  \frac{\delta A}{\pi r^4}+21(5d_3-11d_2)=o(1),\qquad
  E_{uu}=-\frac{15\delta A}{4\pi r^4}-\frac{405v_1+315v_2}{13}+o(1).
 $$
 
-The first identity uses $G_{uu}=315(5d_3-11d_2)/4+o(1)$. The second follows from the two field variances in §07.54. Fix the area unit independently of the metric equation. This is a geometric check. A [balance law](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#12-почему-равновесие-требует-основания) between energy and entropy would need separate physical evidence.
+The first identity uses $G_{uu}=R_{uu}-R/2=315(5d_3-11d_2)/4+o(1)$. The second uses $3(J_{uu}-\operatorname{tr}_g J/2)=(405v_1+315v_2)/13+o(1)$ from [the two field variances](#three-averages-of-the-same-two-fields). Fix the area and volume units independently of the field equation. A [balance law](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#12-почему-равновесие-требует-основания) between energy and entropy needs separate physical evidence.
 
-For a spatially flat expanding metric with $a(1)=1$ and $H=\dot a(1)$, a radial spacelike geodesic of length $s$ has $t''(0)=-H$ and $a(t)^2 x'=1$. Thus the areal radius $a(t)x=s-H^2s^3/6+O(s^5)$ and integration gives $r=s-H^2s^3/15+O(s^5)$. The equal-volume comparison returns $3H^2$. Using the geodesic radius $s$ directly returns $5H^2$, while an intrinsic ball on the flat constant-time slice gives zero. These are different surfaces and comparisons.
+**[Equal volume versus equal radius.](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_interval.py#L212-L231)** In a spatially flat expanding metric with $a(1)=1$ and $H=\dot a(1)$, a radial spacelike geodesic of length $s$ starts with $t'(0)=0$, $t''(0)=-H$ and has $a(t)^2 x'=1$. Then $a(t)=1-H^2s^2/2+O(s^4)$ and $x=s+H^2s^3/3+O(s^5)$. The areal radius is $a(t)x=s-H^2s^3/6+O(s^5)$. Integrating its squared value against $4\pi\,ds$ gives
+
+$$
+ \frac{4\pi r^3}{3}=4\pi\left(\frac{s^3}{3}-\frac{H^2s^5}{15}\right)+O(s^7),\qquad
+ r=s-H^2s^3/15+O(s^5).
+$$
+
+This yields $\delta A=-4\pi H^2s^4/5+O(s^6)$ and recovers $3H^2$. Using $4\pi s^2$ as the reference area gives $5H^2$. An intrinsic ball on the flat constant-time slice has zero area deficit.
 
 ### Two clock readings per event
 
-There is a shorter test when clocks supply more than the order in §07.54. It uses the same physical volume and fields. For each event record the **squared geodesic proper times** $a$ from the past tip and $b$ to the future tip in a common unit. A route with waiting time measures something else.
+There is a shorter test when clocks supply more than the order in §07.54. It uses the same physical volume and fields. For each event record the **squared geodesic proper times** $a$ from the past tip and $b$ to the future tip in a common unit. A route with waiting time can give a different reading. See [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#sampling-two-clock-readings) for the accuracy needed to use a sample.
 
-Take a volume average $\langle\cdot\rangle$ in the diamond. For calibrated cells use their positive volumes. Set
+Take a volume average $\langle\cdot\rangle$ in the diamond. For calibrated cells weight each event by its positive volume. Require $\mu>0$. Here $L$ sets a time scale, separate from the trace row above. Set
 
 $$
  \begin{aligned}
@@ -2398,9 +2412,9 @@ $$
  \end{aligned}
 $$
 
-Use weights $1$ and $s$ in turn. Let $m_0,m_1$ be the two vector means of $\Phi$ and $V_0,V_1$ the corresponding mean squared deviations, summed over both fields. Divide each weighted sum by its own mass. Keep the variances in their original units.
+Multiply the volume weights by $1$ and $s$ in turn. Let $m_0,m_1$ be the two vector means of $\Phi$ and $V_0,V_1$ the corresponding mean squared deviations, summed over both fields. Divide each weighted sum by its own mass. Keep these variances in their original units, before division by $L^2$.
 
-**One pass suffices.** For duration $\tau\to0$ and a smooth common centre,
+**One pass suffices to compute the statistics.** [The implementation](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/interval.py#L274-L314) accumulates the two masses, field sums and squares, and the volume-weighted sums of $a^2+b^2$ and $ab$. For a smooth centre and $\tau\to0$ the volume integrals give
 
 $$
  \begin{aligned}
@@ -2410,11 +2424,11 @@ $$
  \end{aligned}
 $$
 
-These formulas do not use the event graph, the field at the centre or an independently supplied tip separation. On the reduced family of §07.53, $60(15x-3y-V_1)/L^2$ tends to $C e^{2\Sigma}$. Its negative is the limiting temporal density $d$ in §07.54. The zero test concerns this **ratio**. The numerator alone tends to zero even on the extra branch. A fixed common change of squared time unit rescales the three estimates together. Different units on the two arms spoil the test.
+These formulas need no event graph, field at the centre or separately supplied tip separation. For sampled data a sufficient accuracy is $o(\tau^2)$ in $x,y,V_0,V_1,m_1-m_0$ and $o(1)$ relative error in $L^2$ compared with their volume values. Individual finite samples need their own error bounds. On the [reduced family](#one-number-on-each-connected-component), $60(15x-3y-V_1)/L^2$ tends to $C e^{2\Sigma}$. Its negative is the limiting temporal density $d$ for $W$ in §07.54. The numerator alone tends to zero even on the extra branch. Multiplying both squared times by the same fixed $c>0$ multiplies $L^2$ by $c$ and divides each estimate by $c$. Two different factors can change $x$ and $y$ themselves.
 
 ### Where the constants come from
 
-Use the same $(+---)$ convention as in §07.54. Work in normal coordinates at the past tip, rescaled by $\tau$. The future tip is $(1,0)$ and $X=(t,\mathbf z)$, $r=|\mathbf z|$. Put $A=t^2-r^2$, $B=(1-t)^2-r^2$ and $U=\operatorname{Ric}(u,u)$. For orientation see the [small diamond expansion](https://arxiv.org/pdf/hep-th/0703098#page=3) and [the coordinate expansion of the world function, §III](https://arxiv.org/pdf/1204.0794#page=7). The following moments weight individual events.
+Use the same $(+---)$ convention as in §07.54. Work in normal coordinates at the past tip, rescaled by $\tau$. The future tip is $(1,\mathbf 0)$ and $X=(t,\mathbf z)$, $r=|\mathbf z|$. Put $A=t^2-r^2$, $B=(1-t)^2-r^2$ and $U=\operatorname{Ric}(u,u)$ with $u$ parallel along the central geodesic. Compare [Gibbons and Solodukhin, (5)–(8)](https://arxiv.org/pdf/hep-th/0703098#page=3), where a timelike tangent has negative norm squared. In our signature $a,b$ are positive for timelike separation and each is **twice** [Synge's world function](https://arxiv.org/pdf/1204.0794#page=7) computed with our metric. The following calculation weights individual events.
 
 With the curvature at the past tip we have
 
@@ -2426,9 +2440,9 @@ $$
  \end{aligned}
 $$
 
-The radial geodesic from the past tip is straight. For the other segment insert the normal metric expansion on the straight line to the future tip. The quadratic curvature term is constant there by antisymmetry. Deflecting the segment by $O(\tau^2)$ in the rescaled coordinates changes its energy only at higher order. In an angular average $R_{i0j0}z^iz^j$ gives $-Ur^2/3$.
+The radial geodesic from the past tip is straight. For the other segment insert the normal metric expansion on the straight line to the future tip. The quadratic curvature term is constant there by antisymmetry. The first variation of the flat energy with fixed endpoints vanishes, so a deflection of order $\tau^2$ in the rescaled coordinates contributes only at higher order. In the angular average $z^iz^j$ becomes $r^2\delta^{ij}/3$. Since $\sum_i R_{i0i0}=-U$, the curvature correction to $B$ averages to $\tau^2Ur^2/9$.
 
-For a flat average $[\,\cdot\,]$ over $r<\min(t,1-t)$ use $96r^2\,dr\,dt$. In the table $T=[ft^2]/[f]$, $D=[fr^2]/(3[f])$. The last column is the additional coefficient of $U\tau^2$ in the integral divided by $[f]$.
+For a flat average $[\,\cdot\,]$ over $0<t<1$, $0<r<\min(t,1-t)$ use $96r^2\,dr\,dt$ after angular averaging. In the table $T=[ft^2]/[f]$, $D=[fr^2]/(3[f])$. The last column is the additional coefficient of $U\tau^2$ in the integral divided by $[f]$.
 
 | Flat weight $f$ | $[f]$ | $T$ | $D$ | Boundary or clock |
 |---|---:|---:|---:|---:|
@@ -2437,13 +2451,13 @@ For a flat average $[\,\cdot\,]$ over $r<\min(t,1-t)$ use $96r^2\,dr\,dt$. In th
 | $A^2$ | $1/20$ | $16/35$ | $2/105$ | $1/9$ |
 | $AB$ | $1/60$ | $37/140$ | $3/140$ | $1/12$ |
 
-For $f=A^k$, the future cone moves radially by $\tau^2 U(1-t)/18$ on average. Its contribution is
+For $f=A^k$ with $k=0,1,2$, the future cone $B=0$ has radial derivative $-2(1-t)$ for $t>1/2$. The mean displacement is therefore $\tau^2 U(1-t)/18$. Since $A=2t-1$ there, the coefficient in the last column is
 
 $$
  \frac{16}{3[f]}\int_{1/2}^{1}(1-t)^3(2t-1)^k\,dt .
 $$
 
-Moving the intersection of the two cones gives no first variation because the two radii agree there. For $AB$ the integrand vanishes on the cone. The change inside gives $[Ar^2]/(9[AB])$ instead. The volume element adds $(DR-(T+D)U)/6$ in each row. Divide by the volume, subtracting $R/180+U/30$ from the relative coefficient. Reversing the two tips gives the same second-order coefficients. Transporting the curvature to the centre costs $O(\tau^3)$ in these equations.
+Moving the intersection of the cones gives no first variation because the two radii agree there. For $AB$ the integrand vanishes on the cone. The change inside gives $[Ar^2]/(9[AB])$. The volume element adds $(DR-(T+D)U)/6$ in each row. For example, at weight one the total is $R/180-U/20+U/12=R/180+U/30$. Divide by the actual volume, subtracting that coefficient. Reversing the two tips gives the same second-order coefficients. Transporting the curvature to the centre costs $O(\tau^3)$ in these equations. [Exact integration](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_clocks.py#L48-L75) gives
 
 $$
  \begin{aligned}
@@ -2453,22 +2467,22 @@ $$
  \end{aligned}
 $$
 
-Thus $2520x/L^2\to4U-R$ and $1260y/L^2\to R+3U$. At the midpoint, the flat time and single spatial second moments are $(1/60,1/30)$ for the ordinary average and $(1/40,1/40)$ for the $s$ average. In midpoint normal coordinates the metric, cone and dimensionless weights first change at order $\tau^2$. Normalization cancels the constant field and reflection kills the flat linear term. Subtracting the two Taylor means leaves $\tau^2\Box_g\Phi/240+O(\tau^3)$. For $J=\sum_a d\Phi_a\otimes d\Phi_a$,
+Expanding the denominators gives $2520x/L^2\to4U-R$ and $1260y/L^2\to R+3U$. Hence $U=(360x+180y)/L^2+o(1)$ and $R=(720y-1080x)/L^2+o(1)$. At the midpoint the flat time and single spatial second moments are $(1/60,1/30)$ for the ordinary average and $(1/40,1/40)$ for the $s$ average. The latter follows from $[s/\tau^2]=1/6$ and $[(s/\tau^2)(t-1/2)^2]=[(s/\tau^2)(z^1)^2]=1/240$ in flat space. In midpoint normal coordinates the metric, cone and dimensionless weights first change at order $\tau^2$. Normalization cancels the constant field and reflection kills the flat linear term. The coefficient of $H_a(u,u)$ is $1/40$ in both means. The wave coefficient changes from $-1/60$ to $-1/80$, leaving $m_1-m_0=\tau^2\Box_g\Phi/240+O(\tau^3)$. For $J=\sum_a d\Phi_a\otimes d\Phi_a$,
 
 $$
  L^2J_{uu}=80V_1-60V_0+O(\tau^3),\qquad
  L^2\operatorname{tr}_g J=120(V_1-V_0)+O(\tau^3).
 $$
 
-In particular the matter energy uses only $V_1$. Substitution into $E=G-3(J-g\,\operatorname{tr}_gJ/2)$ proves all three formulas. The nine directions of §07.54 still recover the tensor.
+In particular $3(J_{uu}-\operatorname{tr}_g J/2)=60V_1/L^2+o(1)$. Substitute into $E=G-3(J-g\,\operatorname{tr}_gJ/2)$ and use $\lambda=(-R+3\operatorname{tr}_gJ)/4$. The [nine directions plus one trace](#nine-directions-and-four-checks) still recover the tensor.
 
 ### Comparing one issued record with its price
 
 If the actual durations are unavailable, the regular lift itself gives a **geometric prediction**. This comparison checks whether the price and the indicated metric give the same source. It cannot establish how physical influences travel between events.
 
-Use the four [issued columns and both scales](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77б-что-именно-записано-у-четырёх-предъявителей) on the same mesh as the price. Form $g_h=e_h^t\eta e_h$, $\Phi_{a,h}=\log\ell_{a,h}$ and give each cell weight $h^4|\det e_h|$. Equivalently, if the four displacements of (Ск21) are available, division by $h$ gives the columns up to $O(h)$ since the bounded linear transports differ from identity by $O(h)$. Do not assign one cell to every encoding of a name.
+Use the four [issued columns and both scales](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77б-что-именно-записано-у-четырёх-предъявителей) on the same mesh as the price. Form $g_h=e_h^\top\eta e_h$, $\Phi_{a,h}=\log\ell_{a,h}$ and give each cell weight $h^4|\det e_h|$. If only the four forward displacements of (Ск21) are available, divide by $h$. The result averages a column and its transported neighbour, differing from the central column by $O(h)$ for a regular lift with bounded $\omega$ and smooth positive scales. Count each physical cell once, including when it has several encodings.
 
-Suppose the fields converge uniformly to a regular $C^3$ centre with error $O(h)$ on a fixed interior patch. Around the price reading $c$ choose tips $c\pm\rho u/2$ in a time-oriented chart with timelike time covector. Here $u$ is unit timelike at $c$. The geodesic midpoint differs from $c$ by $O(\rho^2)$ and $\tau/\rho\to1$. For a segment from $z$ to $z+d$ let $m=z+d/2$ and $A=\Gamma_c(d,d)$, with the Levi-Civita coefficients of the smooth metric. For $|d|=O(\rho)$ use the signed squared interval
+Suppose the fields approach a regular $C^3$ field with uniform error $O(h)$ on a fixed interior patch and with the inverse metric bounded. Around the price reading $c$ choose tips $c\pm\rho u/2$ in a time-oriented chart with timelike time covector. Here $u$ is unit timelike at $c$. The geodesic midpoint differs from $c$ by $O(\rho^2)$ and $\tau/\rho\to1$. For a segment within $O(\rho)$ of $c$ from $z$ to $z+d$ let $m=z+d/2$ and $A=\Gamma_c(d,d)$, using the Levi-Civita coefficients of the smooth metric. For $|d|=O(\rho)$ approximate the signed squared interval by
 
 $$
  \mathcal S(z,z+d)=
@@ -2477,7 +2491,7 @@ $$
 
 To see the correction, parametrize the straight segment by $m+td$, $|t|\le1/2$. Simpson integration of its metric energy has error $O(\rho^5)$. The geodesic equation with fixed endpoints adds $\delta(t)=A(1/4-t^2)/2+O(\rho^3)$ in $C^1$. Integrating by parts, the first change in energy is $-2\int g_c(A,\delta)=-g_c(A,A)/6+O(\rho^5)$. The velocity square adds $g_c(A,A)/12+O(\rho^5)$. The sum gives the stated formula even close to a null direction.
 
-Take the nearest available metric values and estimate the first derivatives at $c$ by centred differences over distance $\rho$. The error in $\Gamma_c$ is $O(\rho^2+h/\rho)$. The resulting squared intervals have absolute errors $O(\rho^5+h\rho^2)$. In a box containing the diamond, keep the cells between the tip times with both squared intervals positive.
+Estimate the first derivatives at $c$ by centred differences over distance $\rho$ using the nearest available metric values. Taylor truncation contributes $O(\rho^2)$ and the grid error contributes $O(h/\rho)$ to $\Gamma_c$. In the quadratic correction this latter error is multiplied by $O(\rho^4)$. The leading term has error $O(h\rho^2)$ from the metric. Thus the absolute errors in squared intervals are $O(\rho^5+h\rho^2)$ for $h/\rho\to0$. In a box containing the diamond, keep the cells between the tip times with both squared intervals positive.
 
 After rescaling by $\rho$ the uncertain part of a cone has relative volume $O(\rho^3+h)$. Indeed at fixed time the squared interval has radial derivative of order $r$ near the cone, while the volume factor is $r^2$. Equivalently one can integrate a strip of width $O(\rho^3+h)$ in $r^2$ in normal coordinates at its tip. Grid cells straddling the boundary contribute $O(h/\rho)$ more. The same bound controls ordinary quadrature of the smooth scaled moments. Their limiting denominators are nonzero. After division by $L^2$ the total error in the three estimates is
 
@@ -2485,9 +2499,11 @@ $$
                   O(\rho+h/\rho^3).
 $$
 
-For example $\rho=h^{1/4}$ suffices. This reasoning uses no field equation. On the regular stationary internal section, [§03.27](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0327-applying-the-action-to-gravity) independently gives the signed temporal density $-E(u,u)$ in the aligned frame and the scalar densities $3\Box_g\Phi_a/\ell_a$ per unit volume. Compare each sign before averaging and include the measured gain. On the extra branch the clock estimate stays away from zero while the old tolerance $9/(8\sqrt n)$ vanishes. An error tending to zero suffices to exclude any fixed nonzero limit. Certifying acceptance at a particular finite resolution would need a quantitative error smaller than the available margin.
+Require $\rho\to0$ and $h=o(\rho^3)$. For example $\rho=h^{1/4}$ makes both displayed terms of order $h^{1/4}$. This geometric estimate uses no field equation. Matching the price also requires [regularity of the issued derivatives](#can-the-same-record-be-used-on-every-finer-grid) and the stationary internal section. Then [§03.27](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0327-applying-the-action-to-gravity) gives the limiting temporal density $-E(u,u)$ for $W$ in the aligned frame and the scalar densities $3\Box_g\Phi_a/\ell_a$ per unit volume. Compare each sign before averaging and include the actual gain. On the extra branch the energy stays away from zero while the first-return tolerance $9/(8\sqrt n)$ vanishes. This rules out any fixed nonzero limiting response. Certifying acceptance at a given resolution needs a quantitative error smaller than the available margin.
 
-In [the joint calculation](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_clocks.py) the homogeneous profiles allow radial integration. One route reads interpolated columns and fields on the issued grid. In this test the values are rounded to $h^6$, so even a centred difference over one mesh step suffices. The other solves the geodesic boundary problem in conformal time. At $\rho=1/256$ on the extra branch, the two energy readings are $0.93750259$ and $0.93750161$. The signed temporal price gives $0.93750000$ after changing sign. Omitting the bending term gives $-2.64844$. Dropping the metric volume in the proper time chart gives $-17.62502$. The [code and data format](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md) distinguish the two clock readings from the order measurement.
+In [the joint calculation](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_clocks.py#L246-L292) the homogeneous profiles allow radial integration. Take $n=m^4$, $\rho=1/m$, $m=8,16,\ldots,256$ doubling each time. [One route](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_clocks.py#L189-L243) reads interpolated columns and fields on the issued grid. Here the values are rounded to $h^6$, so a centred difference over one mesh step suffices. [The other](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_clocks.py#L140-L186) solves the geodesic boundary problem in conformal time. The program compares all $4\cdot6\cdot74\cdot2=3552$ signed responses separately to each prediction.
+
+At $\rho=1/256$ on the extra branch the two energy readings are $0.93750259$ and $0.93750161$. The temporal row for $W$ is negative. The program displays the negative of the two sides' mean, $+0.93750000$, in the price convention. Omitting the bending term gives $-2.64844$. Omitting the metric volume gives $-17.62502$ in cosmic time and $-27.18752$ in conformal time. The [data format](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md) distinguishes the two clock readings from the order measurement.
 
 ## 07.56 Five geodesics for energy, seven for curvature
 
@@ -2499,9 +2515,9 @@ $$
  v_0=(1,0,0,0),\qquad v_1,\ldots,v_4=(2,x,y,xy),\quad x,y\in\{1,-1\}.
 $$
 
-Use the order $(+,+),(+,-),(-,+),(-,-)$. For $i<j$ let $D_{ij}(t)$ be the **squared** proper time on the geodesic from $\exp_o(-t v_i)$ to $\exp_o(t v_j)$. The path through $o$ would take exactly $2t$ and lose the signal. Use the same rays at $t=r$ and $t=r/2$. For context see [Brewin, §9](https://arxiv.org/pdf/0903.2087#page=11) for the length expansion and [Puetzfeld, Obukhov and Lämmerzahl](https://arxiv.org/pdf/1805.10673) for a clock experiment using a reference frame.
+Use the order $(+,+),(+,-),(-,+),(-,-)$. For $i<j$ let $D_{ij}(t)$ be the **squared** proper time on the direct timelike geodesic from $\exp_o(-t v_i)$ to $\exp_o(t v_j)$, for small positive $t$. The broken path through $o$ would take exactly $2t$ and lose the signal. Use the same rays at $t=r$ and $t=r/2$. See [Brewin, §9](https://arxiv.org/pdf/0903.2087#page=11) for the length expansion and [Puetzfeld, Obukhov and Lämmerzahl](https://arxiv.org/pdf/1805.10673) for a different clock experiment using a reference frame.
 
-**Cancel the relative velocity.** In the convention of §07.55 put $K_{ij}=R(v_i,v_j,v_i,v_j)$. In normal coordinates the straight segment has displacement $t(v_i+v_j)$. The quadratic metric correction along it is constant after contraction, by antisymmetry. Bending first changes its energy at order $t^6$ since the displacement of the curve is $O(t^3)$ and the flat segment is stationary. Thus
+**Eliminate the quadratic term.** In the convention of §07.55 put $K_{ij}=R(v_i,v_j,v_i,v_j)$. In normal coordinates the straight segment has displacement $t(v_i+v_j)$. The quadratic metric correction along it is constant after contraction, by antisymmetry. Bending first changes its energy at order $t^6$ since the displacement of the curve is $O(t^3)$ and the flat segment is stationary. Thus
 
 $$
  \begin{aligned}
@@ -2511,7 +2527,7 @@ $$
  \end{aligned}
 $$
 
-The third line checks the directions. In a smooth metric averaging the two assignments of the past and future rays cancels the fifth-order term by reflection. Each squared time needs absolute error $o(r^4)$ for the curvature limit. [A coherent error can escape both controls](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#when-no-volume-sample-is-available).
+The last two lines use different combinations of the same readings. A term $a_5 t^5$ in $D_{ij}$ contributes $-7a_5r/2$ to the estimate of $K_{ij}$ and $-a_5 r^3/12$ to the check of the Gram matrix. In a smooth metric averaging the two assignments of the past and future rays cancels this odd term by reflection. An absolute error at most $\delta$ in each squared time changes the curvature estimate by at most $20\delta/r^4$. Thus $\delta=o(r^4)$ suffices without assuming cancellations. [Coherent errors](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#when-no-volume-sample-is-available) can survive both the Gram check and the extra chord below.
 
 **Contract before solving for components.** With $w_0=5$ and $w_i=-1/4$ for $1\le i\le4$,
 
@@ -2519,14 +2535,14 @@ $$
  \sum_{i=0}^4 w_i v_i v_i^\top=\eta^{-1}.
 $$
 
-The four sign vectors sum to zero and their outer products sum to $4I_3$. Consequently $U=\operatorname{Ric}(v_0,v_0)=\sum_{j=1}^4 w_jK_{0j}$ and $R=2\sum_{i<j\le4} w_iw_j K_{ij}$. For the two-component field $F_i(t)=\Phi(\exp_o(t v_i))$ use
+The four spatial sign vectors sum to zero and their outer products sum to $4I_3$. Consequently $U=\operatorname{Ric}(v_0,v_0)=\sum_{j=1}^4 w_jK_{0j}$ and $R=2\sum_{i<j\le4} w_iw_j K_{ij}$. For the two-component field $F_i(t)=\Phi(\exp_o(t v_i))$ use
 
 $$
  q_i=\frac{F_i(r)-F_i(-r)}{2r},\qquad
  H_i=\frac{4[F_i(r)+F_i(-r)-F_i(r/2)-F_i(-r/2)]}{3r^2}.
 $$
 
-Then $q_i\to d\Phi(v_i)$ and $H_i\to\nabla^2\Phi(v_i,v_i)$ by Taylor expansion. Field errors $o(r^2)$ suffice. Let $j=\sum_{i=0}^4 w_i |q_i|^2$. With $U,R$ estimated from the chord data,
+Then $q_i\to d\Phi(v_i)$ and $H_i\to\nabla^2\Phi(v_i,v_i)$ since the central curve is geodesic. For smooth fields the leading Taylor errors are $r^2 F_i'''(0)/6$ and $5r^2 F_i^{(4)}(0)/48$. Field errors $o(r^2)$ suffice for both limits. Let $j=\sum_{i=0}^4 w_i |q_i|^2$. With $U,R$ estimated from the chord data,
 
 $$
  \begin{aligned}
@@ -2536,21 +2552,30 @@ $$
  \end{aligned}
 $$
 
-Thus twenty squared chord times and twenty pairs of field values suffice for the three tests at each radius. With the hypotheses of §07.53 this fixes the same remaining constant. No central field value is needed.
+At each outer radius [the reader](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/geodesics.py#L64-L104) takes ten chords with squared times in order $(r,r/2)$ and five field histories with pairs in order $(-r,-r/2,r/2,r)$. These twenty squared times and twenty field pairs give the energy, trace and two wave estimates without a sample at $o$. Under [the reduced equations of §07.53](#one-number-on-each-connected-component) the limiting $E_{00}$ vanishes exactly when $C=0$. Its numerical conversion $C=e^{-2\Sigma(o)} E_{00}$ also needs the field normalization. Take the limit of the nearby field values in the chosen normalization. Additive offsets would cancel in $q_i,H_i$.
 
-**Why five?** For unrestricted scalar fields, even in flat space a quadratic form can vanish on all sampled rays and have nonzero metric trace unless their outer products span the inverse metric in linear combination. With four rays such a combination of full rank would require an invertible matrix $V$ of tangents and $\eta^{-1}=V\operatorname{diag}(w)V^\top$. Inverting forces the four directions to be mutually orthogonal. Two timelike directions cannot be orthogonal. This lower bound applies to field values confined to the chosen geodesics.
+**Why five?** In flat space let the field be $x^\top H x/2$ with arbitrary symmetric $H$. The readings on a ray depend only on the pairing of $H$ with $v_i v_i^\top$. If their span misses $\eta^{-1}$, a linear functional vanishing on that span but nonzero on $\eta^{-1}$ supplies an $H$ indistinguishable from zero on all the rays with nonzero metric trace. With four rays, a full-rank combination $\eta^{-1}=V\operatorname{diag}(w)V^\top$ would require an invertible matrix $V$ of tangents. Inversion gives $V^\top\eta V=\operatorname{diag}(w)^{-1}$. Two timelike directions cannot be orthogonal. The lower bound applies to unrestricted scalar fields observed only on the chosen geodesics.
 
-**Noise at a fixed boost.** Suppose every unit future direction satisfies $v^0\le2$, and each directional Hessian has independent absolute error at most $\epsilon$. The five weights give trace error at most $6\epsilon$. No choice of such directions improves this worst case for arbitrary symmetric Hessians. Indeed $H=\operatorname{diag}(1,-5/3,-5/3,-5/3)$ has $H(v,v)=1-2|\mathbf v|^2/3\in[-1,1]$ but metric trace six. The inputs $\pm\epsilon H$ can both yield an all-zero observed list. The bound concerns directional Hessian errors after differentiation. Raw clock and field errors still require the separate estimates above.
+**Noise at a fixed boost.** Suppose every unit future direction satisfies $v^0\le2$, and each directional Hessian has a separately variable absolute error of at most $\epsilon$. The five weights give trace error at most $6\epsilon$. No choice of such directions improves this worst case for arbitrary symmetric Hessians. Indeed $H=\operatorname{diag}(1,-5/3,-5/3,-5/3)$ has $H(v,v)=1-2|\mathbf v|^2/3\in[-1,1]$ but metric trace six. The inputs $\pm\epsilon H$ can both yield an all-zero observed list. The bound concerns directional Hessian errors after differentiation. Raw clock and field errors still require the separate estimates above.
 
-**The full tensor.** Add $v_5=(3,2,2,0)$ and $v_6=(3,0,2,2)$. Form the six coordinates $z=v_i\wedge v_j$ in lexicographic order $01,02,03,12,13,23$. Each reading gives $z^\top\mathcal R z=K_{ij}$ for the symmetric curvature matrix on bivectors. Take the twenty pairs except $56$ and append
+**The full tensor.** Add $v_5=(3,2,2,0)$ and $v_6=(3,0,2,2)$. Form the six coordinates $z=v_i\wedge v_j$ in lexicographic order $01,02,03,12,13,23$. Each reading gives $z^\top\mathcal R z=K_{ij}$ for the symmetric curvature matrix on bivectors. In [the reference implementation](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/geodesics.py#L14-L45) take the twenty pairs except $56$ in lexicographic order and append the first Bianchi identity
 
 $$
  R_{0123}-R_{0213}+R_{0312}=0 .
 $$
 
-On the lexicographic upper triangle use $z_a^2$ on the diagonal and $2z_a z_b$ off it. The [exact determinant](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_geodesics.py) has magnitude $2^{54}3^5 11^3$. The omitted chord now tests the result. Six rays give at most fifteen such sectional coefficients for twenty independent components. Seven are minimal for this recovery from the leading pair coefficients.
+On the lexicographic upper triangle use $z_a^2$ on the diagonal and $2z_a z_b$ off it. The [exact determinant](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_geodesics.py#L16-L51) is $2^{54}3^5 11^3$. The omitted chord now tests the result. Six rays give at most fifteen sectional coefficients for twenty independent components. Seven are minimal for recovery from the leading pair coefficients alone.
 
-Contract $\mathcal R$ for Ricci. Each field differential is the limit of $\sum_{i=0}^4 w_i(\eta v_i) q_i^\top$ in columns. This gives all of $E$ and retains the curvature invisible to it. See [the wave with vanishing price response](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0911-curvature-with-zero-price-response).
+[Contract](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/geodesics.py#L49-L61) using $\operatorname{Ric}_{ij}=\sum_a\eta^{aa}R_{aiaj}$, reversing the sign for each reversed index pair. The two field differentials are the limiting columns of $\sum_{i=0}^4 w_i(\eta v_i) q_i^\top$. This gives all of $E$ and retains the curvature invisible to it. See [the wave with vanishing price response](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0911-curvature-with-zero-price-response).
+
+**Which chord to hold out?** Suppose the errors in the extracted $K_{ij}$ can vary separately within $[-\epsilon,\epsilon]$. For each choice $k$ of test chord, delete row $k$ from the matrix $S$ of all 21 sectional readings and append the Bianchi row. Take the first twenty columns $B_k$ of the resulting inverse. The maximum absolute row sum of $B_k$ bounds the amplification in the 21 upper-triangular entries. The absolute row sum of $S_{k,:}B_k$ gives the multiplier for the predicted chord. Both bounds are sharp by choosing the signs of the errors.
+
+| Test chord | Tensor multiplier | Prediction multiplier |
+|---|---:|---:|
+| $56$ in the reference reader | $509/33$ | $1184/3$ |
+| $01$ in the [alternative fit](https://github.com/gvakhrushev/d0_15/blob/06571e4068a61c5a9a53fd63dd07d11090b6a9c6/02_REGISTRY/audit_2026_12_29/inputs/rays.py#L38-L60) | $3701/484$ | $824/363$ |
+
+Add $\epsilon$ to the prediction bound for the error in the held-out measurement itself. Among [all 21 choices](https://github.com/gvakhrushev/d0_15/blob/06571e4068a61c5a9a53fd63dd07d11090b6a9c6/02_REGISTRY/audit_2026_12_29/inputs/rays.json), $01$ uniquely minimizes both multipliers for this basis and error model. This comparison concerns fits with a single omitted chord. It gives no optimality for correlated clock errors or different rays. All these tests measure the same relation $cS=0$ up to scale, since $S$ has rank 20. For example [adding](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_geodesics.py#L53-L67) $t^4(g(v_i,v_j)^2-1)/3$ to every flat squared time leaves the Gram check and the extra chord exact but gives $E=-3\eta$ for constant fields. An isolated extra $r^4$ in the outer reading of the held-out chord changes its measured minus predicted value by $-4$.
 
 ### Predicting the times from a grid
 
@@ -2561,7 +2586,9 @@ $$
  \big[2\Gamma_c(v,A)-(\partial_v\Gamma)_c(v,v)\big]+O(t^4).
 $$
 
-For a $C^4$ lift with uniform error $O(h)$ take centred differences at spacing $r$ to compute $\Gamma,\partial\Gamma$. For $h=o(r^3)$ their errors are $O(r^2+h/r)$ and $O(r^2+h/r^2)$. Hence the endpoint error is $O(r^4+rh)$. Using [the segment formula](#comparing-one-issued-record-with-its-price) gives error $O(r^5+hr^2)$ in the squared time. Thus $r=h^{1/4}$ suffices. The [replay](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md#пять-или-семь-геодезических) uses the issued integers and compares each sign before any averaging of the price. Times predicted this way test the computation. A physical comparison needs independently observed times.
+For a $C^4$ lift with uniform error $O(h)$ take centred differences at spacing $r$ to compute $\Gamma,\partial\Gamma$. For $h=o(r^3)$ their errors are $O(r^2+h/r)$ and $O(r^2+h/r^2)$. Multiplying by $t^2$ and $t^3$ and allowing $O(h)$ in $v$ gives endpoint error $O(r^4+rh)$. The [segment formula](#comparing-one-issued-record-with-its-price) then gives error $O(r^5+hr^2)$ in the squared time. Thus $r=h^{1/4}$ suffices.
+
+[The replay](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md#пять-или-семь-геодезических) uses $m=256,1024,\ldots,262144$ increasing by factors of four. For [five grid profiles](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_geodesics.py#L219-L260) take $n=m^4$, $r=1/m$ and average the two time assignments. For [four wave profiles](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_geodesics.py#L159-L190) take $n=4m$, $r=2/n$ with [separately computed geodesics](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_geodesics.py#L70-L130). Compare [both signed price responses](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_geodesics.py#L133-L156) separately on each of 74 coordinates. Among these $9\cdot6\cdot148=7992$ comparisons the largest error at the last level is about $1.37\cdot10^{-7}$. In vacuum the price rows vanish exactly while the estimated $E_{00}$ is still about $1.18\cdot10^{-9}$. This tests the calculation. A physical comparison needs independently observed times.
 
 ## 07.57 A worked test of the gravity claim
 
