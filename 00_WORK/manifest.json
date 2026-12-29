@@ -110,7 +110,7 @@
       "id": "WRK-D0-BOOKS-AND-CLEANUP",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "PLANNED",
+      "state": "IN_PROGRESS",
       "affected_claims": [
         "D0-M1-UNIVERSALITY-001",
         "D0-CONDENSED-GOLDEN-WEIGHT-ANCHOR-001",
