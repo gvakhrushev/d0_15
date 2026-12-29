@@ -109,6 +109,7 @@ import D0.Condensed.LatremoliereBridgePropinquity
 import D0.Condensed.LightLiquidFunctor
 import D0.Condensed.LightSolidLiquidBridge
 import D0.Condensed.LightVerificationSheaf
+import D0.Condensed.MeasureKernel
 import D0.Condensed.MittagLefflerCovariance
 import D0.Condensed.RecordTransfer
 import D0.Condensed.SectionOperator
