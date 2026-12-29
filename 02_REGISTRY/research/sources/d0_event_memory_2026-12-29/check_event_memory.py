@@ -644,7 +644,7 @@ def quarter_examples():
     return checked
 
 
-def return_by_incoming():
+def return_by_incoming(relaxed=False):
     """Count all balanced transition multiplicities of up to three states.
     Test every initial state by propagation of words without a return.
     """
@@ -652,9 +652,13 @@ def return_by_incoming():
     for m in range(1,4):
         rows = [r for r in product(range(5),repeat=m) if sum(r) == 4]
         for table in product(rows,repeat=m):
-            if not all(sum(col) == 4 for col in zip(*table)):
-                continue
+            counts = tuple(map(sum,zip(*table)))
             for root in range(m):
+                if relaxed:
+                    if any(counts[j] > 4 for j in range(m) if j != root):
+                        continue
+                elif any(z != 4 for z in counts):
+                    continue
                 alive = [int(j == root) for j in range(m)]
                 total = list(map(F,alive))
                 for n in range(1,4*m-2):
@@ -668,12 +672,73 @@ def return_by_incoming():
     return cases
 
 
+def tape_locality():
+    """Forward and backward verification, same tick collisions, both input labellings."""
+    checked = 0
+    for swap in (False,True):
+        rows = (((0,0),(0,1),(1,0),(2,0)),
+                ((1,1),(2,1),(3,1),(3,2)),
+                ((0,2),(2,2),(0,1),(1,2)) if swap else
+                ((0,2),(0,1),(2,2),(1,2)))
+        assert len({row[2][0] for row in rows}) == 3
+        outputs = Counter(edge for row in rows for edge in row)
+        assert len(outputs) == 11 and outputs[0,1] == 2
+        assert [sum(t == i for row in rows for z,t in row) for i in range(3)] == [3,5,4]
+
+        def run(word):
+            state,hit = 0,False
+            tape = []
+            for x in word:
+                z,state = rows[state][x]
+                tape.append(z)
+                hit |= state == 0
+            return tuple(tape),state,hit
+
+        def restore(tape,state):
+            word = []
+            for i in reversed(range(len(tape))):
+                possible = (1,2) if 3 in tape[:i] else (0,1)
+                (state,x), = [(s,x) for s in possible for x in range(4)
+                              if rows[s][x] == (tape[i],state)]
+                word.append(x)
+            assert state == 0
+            return tuple(reversed(word))
+
+        for n in range(1,8):
+            by_tape = {}
+            hit = 0
+            for word in product(range(4),repeat=n):
+                tape,state,reached = run(word)
+                old_states = by_tape.setdefault(tape,set())
+                assert state not in old_states
+                old_states.add(state)
+                assert restore(tape,state) == word
+                hit += int(reached)
+                checked += 1
+            assert 4*hit == 3*4**n
+            for tape,states in by_tape.items():
+                assert states <= ({1,2} if 3 in tape else {0,1})
+                assert len({rows[s][x] for s in states for x in range(4)}) == 4*len(states)
+            if n == 2:
+                assert by_tape[0,0] == {0,1} and by_tape[0,3] == {1,2}
+        for k in range(6):
+            old = (0,0)+(0,)*k
+            other = (1,3)+(0,)*k
+            assert run(old)[1] == 0 and run(other)[1] == 2
+            a,t,_ = run(old+(1,))
+            b,u,_ = run(other+(2 if swap else 1,))
+            assert a != b and a[2:] == b[2:] == (0,)*(k+1) and t == u == 1
+    return checked
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so the assertions are enabled.")
     controls()
+    print("tape, independent reverse reading: inputs =", tape_locality())
     print("quarter boundary and zero return: inputs =", quarter_examples())
     print("balanced transition tables with initial state =", return_by_incoming())
+    print("noninitial column bound: cases =", return_by_incoming(relaxed=True))
     print("growing archive: input words =", growing_archive())
     print("reset machines: total, mixed times, sharp =", reset_machines(8))
     print("late reading: encoders checked =", late_pair_checks())
