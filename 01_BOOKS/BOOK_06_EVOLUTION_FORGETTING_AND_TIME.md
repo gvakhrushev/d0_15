@@ -1858,27 +1858,31 @@ The observer may change which tests are available while the medium continues to 
 
 ## 06.V16-TWO-SPLIT-RULE — medium archive and observer purification
 
-In the medium split of §06.40, $B_n=A_0(1-\varphi^{-n})$ gives $B_{n+1}-B_n=p^2 A_n\ge0$ for $A_0\ge0$. An observer gaining access to more degrees of freedom may see entropy fall while $B_n$ grows.
+In the medium split of [§06.40](#0640-time-as-completed-trace-production), $B_0=0$ and $B_n=A_0(1-\varphi^{-n})$ give $B_{n+1}-B_n=p^2 A_n\ge0$ for $A_0\ge0$. An observer gaining access to more degrees of freedom may see entropy fall while $B_n$ grows. For example, a single qubit of the pure pair $(|00\rangle+|11\rangle)/\sqrt2$ has density $I/2$ and entropy $\log 2$. Access to the entire pair gives entropy zero. This example changes the accessible subsystem. No equality between that entropy and $B_n$ has been assumed.
 
-**What changes for the observer?** For nested orthogonal projections $\Pi\le P$, set $F(P)=PU^\dagger(I-P)UP$ as in Book 00. The difference $P-\Pi$ is itself an orthogonal projection (`D0-QUANT-MET-002`). With $V=(P-\Pi)U\Pi$,
+**What changes for the observer?** In finite dimension let $\Pi,P$ be orthogonal projections with $\Pi P=P\Pi=\Pi$. For the same step $U$ set $F(P)=PU^\dagger(I-P)UP$ as in [Book 00 §00.17](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#0017-self-substrate-trace-and-informational-mechanics). The [difference](../03_FORMALIZATION/D0/Metrology/PSDPurification.lean#L21-L33) $P-\Pi$ is an orthogonal projection (`D0-QUANT-MET-002`). With $V=(P-\Pi)U\Pi$,
 
 $$
 F(\Pi)-\Pi F(P)\Pi=V^\dagger V\succeq0.
 $$
 
-The traces agree exactly when $V=0$ ([proof](../03_FORMALIZATION/D0/Metrology/QuantumLimits.lean), `D0-QUANT-MET-001`). A state sent outside both windows can have nonzero leakage in both and zero difference. [Compare the three permutations](../04_CERTIFICATES/vp_quantum_metrology_limits.py).
-For any $\lambda$ with $F(P)-\lambda P\succeq0$, the trace after compression by $\Pi$ stays nonnegative. A flux value of $p^2$ needs an independent calibration (`D0-QUANT-MET-003`).
+Compare the two leakages on the **same input space**. Their trace difference is $\sum_{ij}|V_{ij}|^2$, zero exactly when $V=0$ ([proof](../03_FORMALIZATION/D0/Metrology/QuantumLimits.lean#L21-L51), `D0-QUANT-MET-001`). This identity holds for every matrix $U$. In the [three permutation tests](../04_CERTIFICATES/vp_quantum_metrology_limits.py#L66-L84), $\Pi$ and $P$ retain the first 3 and 15 coordinates, respectively. Swapping coordinate 0 with coordinate 3 raises the leakage on shrinking the window by one. Swapping 0 with 15 sends it outside both windows and leaves their compressed traces equal to one. The identity step gives zero for both.
+For real $\lambda$ with $F(P)-\lambda P\succeq0$, [compression](../03_FORMALIZATION/D0/Metrology/Phi2Flux.lean#L24-L38) gives $\operatorname{Tr}(\Pi F(P)\Pi)\ge\lambda\operatorname{Tr}\Pi$. With $U=I$ and $P\ne0$ no positive $\lambda$ meets the premise. A sector bound at $p^2$ needs independent calibration (`D0-QUANT-MET-003`).
 
-Changing the observer also requires a map preserving histories and tests. An old bit and an independent fresh flag of the same frequency $k$ [disagree with probability](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1194-L1198) $2k(1-k)$. Read the old event across all its continuations.
+Changing the observer also requires a map preserving histories and tests. An old bit and an independent fresh flag of the same frequency $k$ [disagree with probability](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1194-L1198) $k(1-k)+(1-k)k=2k(1-k)$. The old event must remain readable across its continuations.
 
-A Page curve for a specified subsystem needs a state, an evolution and a sequence of observer windows.
+A [Page curve for a specified subsystem](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0750-capacity-rank-and-unitarity) needs a state, an evolution and a sequence of observer windows. [Comparing windows at different times](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#09v16-windowed-channel-sign) requires a transport. Nesting at one time gives no sign for such a change.
 
 ## 06.spectral. Which site weights preserve the differential?
 
-At depth $N$ let $L=N+2$, let $U_r$ translate by one in role $r$ on $(\mathbb Z/L)^4$, and let $c_r^\dagger$ create that role in the 16-component exterior fibre. The [forward operator](../03_FORMALIZATION/D0/Geometry/ArchiveCubicalDifferential.lean)
-$d=L\sum_r c_r^\dagger(U_r-I)$ raises degree by one. Its square vanishes because the translations commute and the creation operators anticommute (`D0-ARCHIVE-CUBICAL-COBOUNDARY-001`).
+**Sites and labels.** At depth $N\ge0$ let $L=N+2$. The [number of sites](../03_FORMALIZATION/D0/Geometry/ArchiveModeExponent.lean#L13-L38) is $L^4$ because this model uses a product over four roles (`D0-ARCHIVE-MODE-EXPONENT-001`, `D0-ARCHIVE-ROLE-PHASE-GROUP-001`). The dimension count alone does not choose a spacetime metric.
 
-Suppose $w(x)>0$ everywhere and set $s=\sqrt w$, $d_w=s\,d$. **Then $d_w^2=0$ exactly for constant $w$.** A constant factor commutes with $d$. Otherwise some edge $x\to x+e_a$ changes $s$, since the role steps generate the carrier. Choose $b\ne a$ and put a unit scalar at $x+e_a$, zero elsewhere. The two orders of creation give the following coefficient at $x$.
+For the [four cyclic coordinates](../03_FORMALIZATION/D0/Geometry/ArchiveRolePhaseGroup.lean#L36-L56) on $(\mathbb Z/L)^4$ write $(U_r f)(x)=f(x+e_r)$, with $e_r$ a unit step in role $r$. Let $c_r^\dagger$ create that role in the [16-component exterior fibre](../03_FORMALIZATION/D0/Geometry/ArchiveCARFockCarrier.lean#L16-L32). The [forward operator](../03_FORMALIZATION/D0/Geometry/ArchiveCubicalDifferential.lean#L348-L365)
+$d=L\sum_r c_r^\dagger(U_r-I)$ [raises degree by one](../03_FORMALIZATION/D0/Geometry/ArchiveCubicalDifferential.lean#L433-L438). Its [square vanishes](../03_FORMALIZATION/D0/Geometry/ArchiveCubicalDifferential.lean#L497-L512) because the shifts commute and the creation operators anticommute (`D0-ARCHIVE-CUBICAL-COBOUNDARY-001`).
+
+Each label specifies a subset of the four roles. The counts by degree are $1,4,6,4,1$ (`D0-ARCHIVE-CAR-FOCK-CARRIER-001`). The [identification with cubical cell types](../03_FORMALIZATION/D0/Geometry/ArchiveCubicalCochainCarrier.lean#L34-L60) (`D0-ARCHIVE-CUBICAL-COCHAIN-CARRIER-001`) uses the same four Boolean coordinates. Its five Betti numbers are supplied as constants. The kernel calculation below uses the operator.
+
+Suppose $w(x)>0$ everywhere and let $s$ multiply every degree by $\sqrt{w(x)}$ at the output site. Put $d_w=s\,d$. **Then $d_w^2=0$ exactly for constant $w$.** A constant factor commutes with $d$. Otherwise some edge $x\to x+e_a$ changes $s$, since the role steps generate the carrier. Choose $b\ne a$ and put a unit scalar at $x+e_a$, zero elsewhere. The [two orders of creation](../03_FORMALIZATION/D0/Geometry/ArchiveWeightedExterior.lean#L103-L127) give the following coefficient at $x$.
 
 $$
 (d_w^2\psi)_{\{a,b\}}(x)
@@ -1886,18 +1890,18 @@ $$
  \varepsilon_{ab}\in\{-1,1\}.
 $$
 
-The sign is fixed by the order of occupied roles. In the [two-site-per-role control](../02_REGISTRY/research/sources/d0_weighted_leakage_2026_11_27/RESULT_STRUCTURAL_RU.md) the differences omit $L$, so the value $-1$ there corresponds to $-4$ here. The [all-level proof](../03_FORMALIZATION/D0/Geometry/ArchiveWeightedExterior.lean) uses the same scalar probe and the full CAR operator (`D0-ARCHIVE-NAIVE-WEIGHTED-CAR-DEGREE-LEAKAGE-NOGO-001`). This test excludes one placement of a variable factor. Changing the inner product while holding $d$ fixed preserves nilpotency. Which metric and physical law to use remains a separate question.
+The sign is positive when $a$ precedes $b$ in the chosen role order and negative otherwise. In the [two-site-per-role control](../02_REGISTRY/research/sources/d0_weighted_leakage_2026_11_27/RESULT_STRUCTURAL_RU.md#L28-L61), $a=A$, $b=B$, $s(0)=1$ and $s(e_A)=2$. The differences there omit $L$, so the value $-1$ corresponds to $-4$ here. The [all-level proof](../03_FORMALIZATION/D0/Geometry/ArchiveWeightedExterior.lean#L131-L155) uses the full operator with the canonical anticommutation relations (CAR) (`D0-ARCHIVE-NAIVE-WEIGHTED-CAR-DEGREE-LEAKAGE-NOGO-001`). The test concerns this placement of a variable factor. Changing the inner product while holding $d$ fixed preserves nilpotency.
 
 ### Which operator has sixteen copies?
 
-Fix counting measure on the same cycle product. For the [Hodge operator](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDirac.lean) $D_H=d+d^\ast$, where the forward difference includes $L$, the [square](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDiracSquare.lean) is
+Fix counting measure on the same cycle product. For the [Hodge operator](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDirac.lean#L49-L66) $D_H=d+d^\ast$, where the forward difference includes $L$, the [square](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDiracSquare.lean#L570-L586) is
 
 $$
 D_H^2=\Delta_{\rm or}\otimes I_{16},\qquad
 \Delta_{\rm or}=L^2\sum_r(2I-U_r-U_r^{-1}).
 $$
 
-The cross terms cancel by the anticommutation relations. The sixteen occupancy labels are independent copies **for the square**. Each scalar difference must vanish on a zero mode, and the role steps generate every site. Hence the [kernel](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDiracKernel.lean#L319-L368) consists of constant sections with one amplitude per label. Its dimension is 16 at every level.
+The cross terms cancel by the [anticommutation relations](../03_FORMALIZATION/D0/Geometry/ArchiveCARRelations.lean#L274-L291) (`D0-ARCHIVE-CAR-RELATIONS-001`). The sixteen occupancy labels give independent copies **for the square**. Indeed $\|D_H\psi\|_2^2=L^2\sum_r\|(U_r-I)\psi\|_2^2$. On a zero mode each difference must vanish, and the role steps generate every site. Hence the [kernel](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDiracKernel.lean#L319-L368) consists of constant sections with one amplitude per label. Its dimension is 16 at every level.
 
 Exponentiation commutes with the map $M\mapsto M\otimes I_{16}$. Taking the [matrix trace](../03_FORMALIZATION/D0/Geometry/ArchiveLatremoliereTorusInstantiation.lean#L37-L90) gives
 
@@ -1905,58 +1909,64 @@ $$
 \operatorname{Tr} e^{-uD_H^2}=16\operatorname{Tr} e^{-u\Delta_{\rm or}}.
 $$
 
-Only the trace divided by the fibre dimension equals the scalar trace in §06.1.1, with the same Laplacian and units. Lean uses three [integer anticommutators](../03_FORMALIZATION/D0/Geometry/ArchiveCARRelations.lean#L136-L150) checked by `native_decide`. The [matrix check](../04_CERTIFICATES/vp_archive_car_dirac_square.py) independently constructs every entry at $L=2,3,4$ and changes one creation sign together with its adjoint.
+Divide by the fibre dimension to recover the **unnormalized scalar** trace of [§06.1.1](#0611-heat-trace-operator-and-the-ut-bridge), using the same oriented Laplacian and units. Dividing by $16L^4$ instead gives its per-site average. Lean uses three [integer anticommutators](../03_FORMALIZATION/D0/Geometry/ArchiveCARRelations.lean#L136-L150) checked by `native_decide`. The [matrix check](../04_CERTIFICATES/vp_archive_car_dirac_square.py) independently constructs every entry at $L=2,3,4$ and changes one creation sign together with its adjoint.
 
 Two conventions can change the result.
 
-* **Edges.** At $L=2$ the two neighbours coincide. The oriented difference counts both directions. Its Laplacian is twice the simple graph Laplacian with the same edge weight $L^2$. For $L\ge3$ there are two distinct neighbours in each direction pair.
+* **Edges.** At $L=2$ the two neighbours coincide. The oriented difference counts both directions. Its Laplacian is twice the simple graph Laplacian with the same edge weight $L^2$. The [earlier cycle definition](../03_FORMALIZATION/D0/Geometry/ArchiveNaturalTwistedDirac.lean#L64-L84) assigns diagonal 1 per unscaled axis at $L=2$, while $(U-I)^\ast(U-I)=2(I-U)$ has diagonal 2. `D0-ARCHIVE-NATURAL-TWISTED-DIRAC-OWNER-001` proves the adjoint sign for the differences. For $L\ge3$ there are two distinct neighbours in each direction pair.
 * **Hopping.** The [hopping matrix](../03_FORMALIZATION/D0/Geometry/ArchiveCARDirac.lean#L74-L115) couples each distinct neighbour with coefficient $L/2$ and Clifford generator $\Gamma_r$. At $L=2$ it is $\sum_r U_r\otimes\Gamma_r$. The shifts commute and square to $I$, so the Clifford relations give $D_{\rm hop}^2=4I$. Its kernel is zero. This rules out transferring the preceding square, kernel or heat identity to both operators.
 
-The register keeps the original questions under `D0-ARCHIVE-CAR-DIRAC-OWNER-001`, `D0-ARCHIVE-CAR-DIRAC-SQUARE-001`, `D0-ARCHIVE-CAR-ZERO-MODE-OWNER-001`, `D0-ARCHIVE-DIRAC-HEATTRACE-MULTIPLICITY-001` and `D0-ARCHIVE-SPECTRAL-TRACE-MULTIPLICITY-GUARD-001`.
+At $L=2$ this comparison can be made on all $16\cdot16=256$ basis states. On a character $x\mapsto(-1)^{k\cdot x}$ each nonzero bit of $k$ contributes $8(1-(-1))=16$ to $\Delta_{\rm or}$. Thus $D_H^2$ has eigenvalues $16j$ with multiplicities $16\binom4j$ for $0\le j\le4$. Its heat trace is $16(1+e^{-16u})^4$, while the hopping square gives $256e^{-4u}$. The first tends to 16 as $u\to\infty$ and the second to zero.
 
-On fields constant along role $A$, the first sine and cosine on the three remaining axes give a [proved subspace](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDiracShell.lean) for $D_H^2$. Its eigenvalue is $(2L\sin(\pi/L))^2$. Its real dimension is $6\cdot16=96$ for $L\ge3$, and 48 at $L=2$ where the sine terms vanish. The frequency tends to $2\pi$. This one shell leaves open a decomposition into four continuum spinor copies (`D0-ARCHIVE-CAR-SPECTRUM-AMPLIFICATION-001`).
+**Scope of the declarations.** [Symmetry of hopping](../03_FORMALIZATION/D0/Geometry/ArchiveCARDirac.lean#L460-L466) and [symmetry of Hodge](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDirac.lean#L275-L281) apply to the respective matrices (`D0-ARCHIVE-CAR-DIRAC-OWNER-001`). The [declared numbers](../03_FORMALIZATION/D0/Geometry/ArchiveCARDirac.lean#L468-L489) alone cannot identify a kernel. The [trace convention](../03_FORMALIZATION/D0/Geometry/ArchiveLatremoliereTorusInstantiation.lean#L95-L105) (`D0-ARCHIVE-SPECTRAL-TRACE-MULTIPLICITY-GUARD-001`) distinguishes normalized and full fibres. Keep the broader questions `D0-ARCHIVE-CAR-DIRAC-SQUARE-001`, `D0-ARCHIVE-CAR-ZERO-MODE-OWNER-001` and `D0-ARCHIVE-DIRAC-HEATTRACE-MULTIPLICITY-001` at `PROOF-TARGET`.
 
-For convergence of the whole geometry one would need a common comparison, the corresponding distance and an estimate for this sequence. The finite dimension and kernel checks (`D0-ARCHIVE-LATREMOLIERE-TORUS-INSTANTIATION-001`) supply only part of that input. If the distances of stages $L,M$ to the same limit are bounded by $C/L,C/M$, the [triangle inequality](../03_FORMALIZATION/D0/Geometry/ArchiveConcreteSpectralPropinquity.lean) gives $C(1/L+1/M)$ between them. Obtaining the stage bounds remains open (`D0-ARCHIVE-CONCRETE-SPECTRAL-PROPINQUITY-001`). See Book 07 §07.52 for the extra condition on spectral windows.
+On fields constant along role $A$, the first sine and cosine on the three remaining axes span a [subspace for $D_H^2$](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDiracShell.lean#L388-L394) of eigenvalue $(2L\sin(\pi/L))^2$. Its real dimension is [$6\cdot16=96$ for $L\ge3$](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDiracShell.lean#L607-L614) and [48 at $L=2$](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDiracShell.lean#L685-L690) where the sine terms vanish. Only three of the four one-bit characters above are constant along $A$. The [frequency tends to $2\pi$](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDiracShell.lean#L48-L80). This one shell leaves open a decomposition of the first-order operator into four continuum spinor copies (`D0-ARCHIVE-CAR-SPECTRUM-AMPLIFICATION-001`).
+
+For convergence of the whole geometry one would need a common comparison, the corresponding distance and an estimate for this sequence. The [dimension and kernel checks](../03_FORMALIZATION/D0/Geometry/ArchiveLatremoliereTorusInstantiation.lean#L23-L27) (`D0-ARCHIVE-LATREMOLIERE-TORUS-INSTANTIATION-001`) supply only part of that input. If the distances of stages $L,M$ to the same limit are bounded by $C/L,C/M$ for $C\ge0$, the [triangle inequality](../03_FORMALIZATION/D0/Geometry/ArchiveConcreteSpectralPropinquity.lean#L26-L37) gives $C(1/L+1/M)$ between them. Obtaining the stage bounds remains open (`D0-ARCHIVE-CONCRETE-SPECTRAL-PROPINQUITY-001`). See [Book 07 §07.52](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0752-which-limit-would-finish-the-argument) for the extra condition on spectral windows.
 
 ### Which weight or projection is being used?
 
-With the products $B_S$ of §06.34, let $m_r=2$ at $x_r=0$ and $1$ elsewhere. The scalar and one-form Gram diagonals give $\mu=\prod_r m_r$ and $c_r=\mu/m_r$. Thus $g_{rr}=\mu/c_r=m_r$ is unchanged by every transverse shift (`D0-ARCHIVE-TENSOR-RG-METRIC-MEASURE-001`, `D0-ARCHIVE-TENSOR-SEAM-CROSS-ROLE-CURVATURE-NOGO-001`). This excludes cross-coordinate variation of that component.
+With the products $B_S$ of [§06.34](#0634-refinement-seam-as-archive-forgetting-boundary), let $m_r=2$ at $x_r=0$ and $1$ elsewhere. The scalar and one-form Gram diagonals give $\mu=\prod_r m_r$ and $c_r=\mu/m_r$ (here $c_r$ denotes conductance). Thus $g_{rr}=\mu/c_r=m_r$ is [unchanged by every transverse shift](../03_FORMALIZATION/D0/Geometry/ArchiveTensorSeamCrossRoleNoGo.lean#L26-L65) (`D0-ARCHIVE-TENSOR-RG-METRIC-MEASURE-001`, `D0-ARCHIVE-TENSOR-SEAM-CROSS-ROLE-CURVATURE-NOGO-001`). This excludes cross-coordinate variation of that component for these products.
 
-For an invertible symmetric positive weight $W$, keep $d$ fixed and use $W^{-1}d^\ast W$ for its adjoint. Its square vanishes by cancellation of the middle $WW^{-1}$. The [weighted operator calculation](../02_REGISTRY/research/certificates/a4d_native_weighted_dirac_boundary.lean#L175-L261) proves the square and symmetry for the corresponding pairing. The earlier `D0-ARCHIVE-WEIGHTED-HODGE-DIRAC-001` declaration alone counts degrees and sectors. The [Lorentzian example](../02_REGISTRY/research/A4D_NATIVE_WEIGHTED_DIRAC_BOUNDARY.md) falls outside the positive setting.
+**Changing the pairing.** Given an invertible real linear map $W$ on all cochains, keep $d$ fixed and put $\delta_W=W^{-1}d^\ast W$. Then $\delta_W^2=W^{-1}(d^\ast)^2 W=0$ and $(d+\delta_W)^2=d\delta_W+\delta_Wd$. For the pairing $\langle u,v\rangle_W=\langle u,Wv\rangle$, [adjointness and the square](../02_REGISTRY/research/certificates/a4d_native_weighted_dirac_boundary.lean#L174-L221) need invertibility. If $W$ is symmetric, [the sum is symmetric](../02_REGISTRY/research/certificates/a4d_native_weighted_dirac_boundary.lean#L223-L261) for this pairing. Positive definiteness of $W$ gives an inner product. If $W$ also preserves each degree, then $\delta_W$ lowers degree by one and the square preserves degree.
 
-For a different comparison, normalize the copied vertex by $1/\sqrt2$ at **both** copies. Keep the zero-extension of edges. The resulting map $J$ is isometric. With symmetric fine operator $D$ and $T=(I-JJ^\top)DJ$,
+The earlier [`D0-ARCHIVE-WEIGHTED-HODGE-DIRAC-001` declaration](../03_FORMALIZATION/D0/Geometry/ArchiveWeightedHodgeDirac.lean#L30-L48) counts degrees and sectors and checks a Boolean set to true. The [direct Lorentzian example](../02_REGISTRY/research/A4D_NATIVE_WEIGHTED_DIRAC_BOUNDARY.md#4-direct-flat-lorentz-binding-on-the-owned-carrier) has nonconstant null modes. Its indefinite pairing gives no positive Hilbert norm.
+
+**Changing the comparison.** Normalize the copied vertex by $1/\sqrt2$ at **both** copies. Keep the zero-extension of edges. The map $J$ is isometric in counting measure. With symmetric fine operator $D$ and $T=(I-JJ^\top)DJ$, the complementary projection is idempotent, so
 
 $$
 J^\top D^2J-(J^\top DJ)^2=T^\top T.
 $$
 
-This measures the part of $DJ$ outside the retained space (`D0-REFINEMENT-EXTRINSIC-CURVATURE-001`). On the unscaled oriented cycle take $D=\partial+\partial^\top$ on vertices and edges. The last edge sees equal endpoint values. For coarse edge amplitudes $e$, the two copies of vertex zero receive $-e_0$ and $e_{L-1}$. Their discarded difference has amplitude $(e_0+e_{L-1})/\sqrt2$. The Gram matrix is the projector on this unit row.
+This measures the part of $DJ$ outside the retained space ([`D0-REFINEMENT-EXTRINSIC-CURVATURE-001`](../03_FORMALIZATION/D0/Geometry/ArchiveExtrinsicRGCurvature.lean#L18-L53)). On the unscaled oriented cycle take $D=\partial+\partial^\top$ on vertices and edges. The new last edge sees equal endpoint values. For coarse edge amplitudes $e$, the copies of vertex zero at positions $0,L$ receive $-e_0,e_{L-1}$, respectively. Projecting onto the unit vector from the first copy to the last gives $(e_0+e_{L-1})/\sqrt2$. Thus $T^\top T$ is the projector on the corresponding unit row for $L\ge2$.
 
-Its rank and trace are one. For a sum of four such terms, each tensored with three identities of size $2L$, the trace is $4(2L)^3$ and the mean diagonal is $2/L$. [Lean](../03_FORMALIZATION/D0/Geometry/ArchiveExtrinsicRGCurvature.lean) proves the compression identity, the rank and the product calculation. [Exact finite checks](../04_CERTIFICATES/vp_archive_graded_rg_extrinsic_curvature.py) construct the cycle projector (`D0-ARCHIVE-1D-RG-EXTRINSIC-CURVATURE-001`). Identifying the four-term sum with a physical curvature still needs a derivation.
+Its rank and trace are one. For a sum of four such terms, each tensored with three identities of size $2L$, the trace is $4(2L)^3$ and the mean diagonal is $2/L$. [Lean](../03_FORMALIZATION/D0/Geometry/ArchiveExtrinsicRGCurvature.lean#L55-L101) starts this calculation with the specified endpoint row. [Exact cycle checks](../04_CERTIFICATES/vp_archive_graded_rg_extrinsic_curvature.py#L93-L132) use $B(B^\top B)^{-1}B^\top=JJ^\top$ for the raw copy $B$ and construct the projector at $L=2,3,4,5,10$ (`D0-ARCHIVE-1D-RG-EXTRINSIC-CURVATURE-001`). The changed column is a vertex column whose discarded part vanishes. Identifying the four-term sum with a physical curvature still needs a derivation.
 
 ### Which operators act on the 16 labels?
 
-Each site carries four binary occupations. [Permuting roles](../03_FORMALIZATION/D0/Geometry/RoleFockPermutation.lean) acts on these labels with the sign of the induced permutation of occupied roles. Omitting the sign already fails for a transposition. If the **full** matrix algebra on the labels acts unitally in characteristic zero, the dimension is a multiple of 16. Indeed the [diagonal matrix units](../03_FORMALIZATION/D0/Geometry/ArchiveCARAssociativeEnvelope.lean) have equal traces by cyclicity, and their sum is the identity. This argument requires the full algebra. It says nothing about minimality for the four Clifford generators alone.
+[Permuting roles](../03_FORMALIZATION/D0/Geometry/RoleFockPermutation.lean#L967-L975) acts on the four occupation bits with the sign of the induced permutation of occupied roles. Exchanging two occupied roles reverses the order of their creation. The [unsigned transposition](../04_CERTIFICATES/vp_archive_car_permutation_canonicity.py#L38-L46) misses that minus sign (`D0-ARCHIVE-CAR-PERMUTATION-CANONICITY-001`). Parity assigns $(-1)^j$ to a label with $j$ occupied roles, giving eight of each sign. Since each hop flips one bit, parity carries a [hopping eigenvector](../03_FORMALIZATION/D0/Geometry/ArchiveCARDirac.lean#L422-L452) at $\lambda$ to one at $-\lambda$ (`D0-ARCHIVE-CAR-PARITY-SPECTRUM-001`).
 
-Keeping only vertices and oriented edges changes the answer. Put $m=L^4$. The incidence map $B$ from $m$ vertices to $4m$ edges kills exactly the constants, so $B$ and $B^\top$ have rank $m-1$. The [truncated operator](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeDiracZeroModePollutionNoGo.lean) sends $(u,v)$ to $(B^\top v,Bu)$. Its nullity is $5m-2(m-1)=3m+2$, already 50 at $L=2$.
+If the **full** matrix algebra on the labels acts unitally on a finite-dimensional space over a field of characteristic zero, the dimension is a multiple of 16. Indeed the [diagonal matrix units](../03_FORMALIZATION/D0/Geometry/ArchiveCARAssociativeEnvelope.lean#L231-L254) act by projections of equal trace since $\operatorname{Tr}(E_{ij}E_{ji})=\operatorname{Tr}(E_{ji}E_{ij})$. Their sum is the identity (`D0-ARCHIVE-CAR-CLASS-MINIMALITY-001`). This argument does not settle minimality for the four Clifford generators alone.
+
+Keeping only vertices and oriented edges changes the answer. Put $m=L^4$. The [incidence map](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeDiracZeroModePollutionNoGo.lean#L44-L61) $B$ from $m$ vertices to $4m$ edges kills exactly the constants, so $B$ and $B^\top$ have rank $m-1$. The [truncated operator](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeDiracZeroModePollutionNoGo.lean#L79-L107) sends $(u,v)$ to $(B^\top v,Bu)$. Its nullity is $5m-2(m-1)=3m+2$, already 50 at $L=2$ (`D0-ARCHIVE-TRUNCATED-01-HODGE-ZERO-MODE-POLLUTION-NOGO-001`).
 
 ### How close is the corrected multiplier?
 
-Use the full real $D=D_H$ with counting measure. Let $P$ [average each label](../03_FORMALIZATION/D0/Geometry/ArchiveCanonicalZeroModeProjector.lean) over the sites. On constants $D+P$ is the identity. On their orthogonal complement it is invertible. Hence the [pseudoinverse](../03_FORMALIZATION/D0/Geometry/ArchiveDiracPseudoinverse.lean) $D^+=(D+P)^{-1}-P$ satisfies $D^+D=DD^+=I-P$.
+Use the full real $D=D_H$ with counting measure. Let $P$ [average each label](../03_FORMALIZATION/D0/Geometry/ArchiveCanonicalZeroModeProjector.lean#L24-L40) over the sites. It is the [orthogonal projection onto the kernel](../03_FORMALIZATION/D0/Geometry/ArchiveCanonicalZeroModeProjector.lean#L80-L91) (`D0-ARCHIVE-CANONICAL-ZERO-MODE-PROJECTOR-001`). On constants $D+P$ is the identity. On their orthogonal complement it equals the invertible restriction of $D$. Hence the [pseudoinverse](../03_FORMALIZATION/D0/Geometry/ArchiveDiracPseudoinverse.lean#L42-L66) $D^+=(D+P)^{-1}-P$ satisfies $D^+D=DD^+=I-P$ (`D0-ARCHIVE-DIRAC-PSEUDOINVERSE-OWNER-001`).
 
-Write $\pi(f)$ for multiplication by a real site function. In $[D,\pi(f)]u$ each shift $x\mapsto y$ contributes a signed $L(f(y)-f(x))u(y,t)$, where $t$ flips the occupation of that role. Define $G(f)u$ by evaluating $u(x,t)$ instead. The [remainder](../03_FORMALIZATION/D0/Geometry/ArchivePseudoinverseTwist.lean) $E=[D,\pi(f)]-G(f)$ then vanishes on constants. Thus
+Write $\pi(f)$ for multiplication by a real site function. In [one row](../03_FORMALIZATION/D0/Geometry/ArchivePseudoinverseTwist.lean#L18-L33) of $[D,\pi(f)]u$ each role contributes a signed $L(f(y)-f(x))u(y,t)$, where $t$ flips that occupation. The neighbour is $y=x+e_r$ for an occupied output role and $x-e_r$ otherwise. Define $G(f)u$ by evaluating $u(x,t)$ instead. The [remainder](../03_FORMALIZATION/D0/Geometry/ArchivePseudoinverseTwist.lean#L87-L112) $E=[D,\pi(f)]-G(f)$ then vanishes on constants. Thus $EP=0$, and the [algebraic identity](../03_FORMALIZATION/D0/Geometry/PseudoinverseTwistAlgebra.lean#L28-L53) (`D0-ARCHIVE-PSEUDOINVERSE-TWIST-ALGEBRA-001`) gives
 
 $$
 \rho(f)=\pi(f)+ED^+,\qquad D\pi(f)-\rho(f)D=G(f)+EP=G(f).
 $$
 
-Let $K$ bound $L|f(y)-f(x)|$ on every edge. Cauchy–Schwarz on the four terms per row and the energy identity for $D^2$ give $L^2\|Eu\|_2^2\le 4K^2\|Du\|_2^2$. Substitute $D^+u$ to get $\|\rho(f)-\pi(f)\|_{2\to2}\le 2K/L$. This tends to zero for uniformly bounded $K$.
+Let $K$ bound $L|f(y)-f(x)|$ on every edge. Cauchy–Schwarz on the four terms per row and the energy identity for $D^2$ give [the estimate](../03_FORMALIZATION/D0/Geometry/ArchivePseudoinverseTwist.lean#L172-L210) $L^2\|Eu\|_2^2\le 4K^2\|Du\|_2^2$. Substitute $D^+u$ and use $\|(I-P)u\|_2\le\|u\|_2$ to get $\|\rho(f)-\pi(f)\|_{2\to2}\le 2K/L$. This [tends to zero](../03_FORMALIZATION/D0/Geometry/ArchivePseudoinverseTwist.lean#L243-L265) for uniformly bounded $K$.
 
-The identity does **not** imply multiplicativity. For $f=1_{\{x_A=0\}}$, [integer matrix products](../04_CERTIFICATES/vp_archive_pseudoinverse_twist.py) give $\rho(f)^2\ne\rho(f)$ at $L=2,3$, although $f^2=f$. See `D0-ARCHIVE-PSEUDOINVERSE-TWIST-OWNER-001` and `D0-ARCHIVE-TWIST-DISPLACEMENT-BOUND-001` for the scope of the two positive results.
+The identity does **not** imply multiplicativity. For $f=1_{\{x_A=0\}}$, [integer matrix products](../04_CERTIFICATES/vp_archive_pseudoinverse_twist.py#L67-L87) give $\rho(f)^2\ne\rho(f)$ at $L=2,3$, although $f^2=f$. Across levels this indicator has least bound $K=L$, so the uniform estimate does not imply decay for this sequence. See `D0-ARCHIVE-PSEUDOINVERSE-TWIST-OWNER-001` and `D0-ARCHIVE-TWIST-DISPLACEMENT-BOUND-001` for the two positive results.
 
 ### 06.spectral.1 What converges under fresh sampling?
 
-Keep the same oriented difference $\Delta_{\rm or}$ and put $\Theta_L(u)=\operatorname{Tr} e^{-u\Delta_{\rm or}}$. On each new grid sample the same integer frequency $k\in\mathbb Z^4$ by reduction modulo $L$. This choice differs from copying the first vertex in §06.33. The [Fourier calculation](../03_FORMALIZATION/D0/Geometry/ArchiveProductSpectrumConvergence.lean) gives
+Keep the same oriented difference $\Delta_{\rm or}$ and put $\Theta_L(u)=\operatorname{Tr} e^{-u\Delta_{\rm or}}$. On each new grid sample the same integer frequency $k\in\mathbb Z^4$ by [reduction modulo $L$](../03_FORMALIZATION/D0/Geometry/ArchiveProductSpectrumConvergence.lean#L115-L128). This choice differs from copying the first vertex in [§06.34](#0634-refinement-seam-as-archive-forgetting-boundary). The [Fourier calculation](../03_FORMALIZATION/D0/Geometry/ArchiveProductSpectrumConvergence.lean#L62-L86) gives
 
 $$
 \lambda_L(k)=4L^2\sum_r\sin^2(\pi k_r/L),\qquad
@@ -1964,9 +1974,9 @@ $$
 \frac{4\pi^4}{3L^2}\sum_r k_r^4.
 $$
 
-Indeed $0\le x^2-\sin^2 x\le x^4/3$ follows for $x\ge0$ from $x-x^3/6\le\sin x\le x$ and extends by symmetry. The bound is useful for fixed $k$. It grows with $k$, so summation needs another estimate.
+For $x\ge0$, $|\sin x|\le x$ and $1-\cos x\le x^2/2$ give $0\le x-\sin x\le x^3/6$ by integration. Multiply by $0\le x+\sin x\le 2x$ to obtain $0\le x^2-\sin^2 x\le x^4/3$, valid also for negative $x$ by symmetry. The bound grows with $k$, so convergence for fixed $k$ alone cannot justify summation.
 
-Fourier inversion gives every mode with its multiplicity. The trace factors as
+[Fourier inversion](../03_FORMALIZATION/D0/Geometry/ArchiveProductSpectrumConvergence.lean#L233-L255) gives every mode with its multiplicity. The scalar trace factors as
 
 $$
 \Theta_L(u)=\left(\sum_{j=0}^{L-1} e^{-4uL^2\sin^2(\pi j/L)}\right)^4
@@ -1975,17 +1985,27 @@ $$
 \qquad(u>0).
 $$
 
-Choose the representatives $-L/2<m\le L/2$, counting the even endpoint once. The chord bound for sine gives $4L^2\sin^2(\pi m/L)\ge16m^2$. Extend each summand by zero outside this interval. The summable bound $e^{-16u m^2}$ permits the limit. The full Hodge square carries sixteen copies at every level and in this limit.
+Choose the representatives $-L/2<m\le L/2$, counting the even endpoint once. The chord bound $\sin y\ge2y/\pi$ on $[0,\pi/2]$ gives $4L^2\sin^2(\pi m/L)\ge16m^2$. Extend each summand by zero outside this interval. The summable bound $e^{-16u m^2}$ permits the [fixed-time limit](../03_FORMALIZATION/D0/Geometry/ArchiveProductSpectrumConvergence.lean#L349-L364). The full Hodge square carries sixteen copies at every level and in this limit.
 
-**The order matters.** Poisson summation gives
+**The order matters.** [Poisson summation](../03_FORMALIZATION/D0/Geometry/ArchiveProductSpectrumConvergence.lean#L367-L402) gives
+
 $$
 u^2\Theta(u)=\frac{1}{16\pi^2}\left(\sum_{m\in\mathbb Z} e^{-m^2/(4u)}\right)^4
 \ \longrightarrow\ \frac{1}{16\pi^2}
 \qquad(u\downarrow0).
 $$
-Only the zero term survives in the last sum. For fixed $L$ the finite trace tends to $L^4$ and $u^2\Theta_L(u)\to0$. The two iterated limits differ (`D0-ARCHIVE-PRODUCT-SPECTRUM-CONVERGENCE-001`).
 
-Assigning eigenvalues by list position gives $K+1$ values at or below each integer $0\le K<L^4$ (`D0-ARCHIVE-ENUMERATION-SPECTRUM-WEYL4-NOGO-001`). It cannot replace the oriented difference. The flat heat limit establishes no curved response, signature or compatibility of the transported record with the sampled modes. See [Book 07 §07.41](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0741-from-heat-traces-to-a-finite-response).
+Only the zero term survives in the last sum. For [fixed $L$](../03_FORMALIZATION/D0/Geometry/ArchiveProductSpectrumConvergence.lean#L405-L418) the finite trace tends to $L^4$ and $u^2\Theta_L(u)\to0$. The two iterated limits differ (`D0-ARCHIVE-PRODUCT-SPECTRUM-CONVERGENCE-001`).
+
+**Taking both limits together.** For $u=u_L\downarrow0$ and $L\to\infty$, write $c_L=u_LL^2$. A [separate calculation](https://github.com/gvakhrushev/d0_15/blob/06571e4068a61c5a9a53fd63dd07d11090b6a9c6/02_REGISTRY/audit_2026_12_29/sectors.md#L156-L168) distinguishes three scales for the scalar trace.
+
+1. If $c_L\to0$, then $0\le u_L^2\Theta_L(u_L)\le c_L^2\to0$.
+2. If $c_L\to c$ with $0<c<\infty$, divide the one-dimensional sum by $L$. Its summands converge uniformly as functions of $j/L$ on $[0,1]$. The Riemann sum gives $u_L^2\Theta_L(u_L)\to c^2(\int_0^1 e^{-4c\sin^2(\pi x)}\,dx)^4$.
+3. If $c_L\to\infty$, use $x=m\sqrt{u_L}$ in the centred representatives above. The mesh $h=\sqrt{u_L}$ tends to zero and the half-width $\sqrt{c_L}/2$ diverges. The exponent $-4c_L\sin^2(\pi x/\sqrt{c_L})$ tends uniformly on compact intervals to $-4\pi^2x^2$. For $R>h$, the chord bound controls the two tails of the sum multiplied by $h$ by $2\int_{R-h}^\infty e^{-16x^2}\,dx$. The scaled sum thus tends to $\int_{\mathbb R}e^{-4\pi^2x^2}\,dx=1/(2\sqrt\pi)$. Its fourth power gives $1/(16\pi^2)$.
+
+At $u=1/L^2$ the second case gives about $0.009058735$, compared with $0.006332574$ in the third. [Finite checks](https://github.com/gvakhrushev/d0_15/blob/06571e4068a61c5a9a53fd63dd07d11090b6a9c6/02_REGISTRY/audit_2026_12_29/inputs/spectrum.py#L34-L53) sample these scalings. The Lean limits cited above fix one parameter at a time.
+
+**Which spectrum?** [Assigning eigenvalues by list position](../03_FORMALIZATION/D0/Geometry/ArchiveEnumerationSpectrumWeyl4NoGo.lean#L25-L57) gives $K+1$ values at or below each integer $0\le K<L^4$ (`D0-ARCHIVE-ENUMERATION-SPECTRUM-WEYL4-NOGO-001`). At $L=2$ that list ends at 15, below the first positive oriented eigenvalue 16. The [scene inventory](../03_FORMALIZATION/D0/Continuum/PhysicalSceneSpectralTowerInventory.lean#L43-L82) unfolds the pullback of an equality kernel and compares two lists of multiplicities of lengths four and five (`D0-PHYSICAL-SCENE-SPECTRAL-TOWER-INVENTORY-001`). It supplies no identification of the physical tower. The flat heat limit establishes no curved response, signature or compatibility of the transported record with the sampled modes. See [Book 07 §07.41](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0741-from-heat-traces-to-a-finite-response).
 
 ## 06.41 Which clock events can count as points?
 
