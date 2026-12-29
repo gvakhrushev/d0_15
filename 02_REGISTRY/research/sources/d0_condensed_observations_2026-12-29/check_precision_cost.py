@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+"""Exact controls for PRECISION_COST_RU.md. All comparisons in Z[p]."""
+from collections import defaultdict
+from functools import lru_cache
+from itertools import combinations, product
+from math import factorial
+
+from check_observations import Golden as G, ZERO, ONE, R as P, PHI, tape as code, check as require
+
+
+def total(xs):
+    return sum(xs, ZERO)
+
+
+def square(x):
+    return x * x
+
+
+def absolute(x):
+    return max(x, -x)
+
+
+@lru_cache(maxsize=None)
+def scale(n):
+    if n == 0:
+        return ONE
+    if n < 0:
+        return PHI * scale(n+1)
+    return P * scale(n-1)
+
+
+def length(w):
+    return len(w) + w.count("B")
+
+
+def prefix(w, h):
+    bits = code(w)[:h]
+    out = []
+    while bits:
+        if bits[0] == "0":
+            out.append("A")
+            bits = bits[1:]
+        else:
+            require(len(bits) == 1 or bits[1] == "0", "invalid tape")
+            out.append("B")
+            bits = bits[2:]
+    return "".join(out)
+
+
+@lru_cache(maxsize=None)
+def words(h):
+    if h <= 0:
+        return frozenset({""})
+    return frozenset(a+v for a, price in (("A", 1), ("B", 2))
+                     for v in words(h-price))
+
+
+def cost_cuts(limit=12):
+    require(P + square(P) == ONE == P*PHI, "clock")
+    fib = [0, 1]
+    for _ in range(limit+1):
+        fib.append(sum(fib[-2:]))
+    # Stop at this node, use only one branch, or offer both branches.
+    capacity = [1, 1]
+    for _ in range(limit):
+        capacity.append(max(1, capacity[-1], capacity[-2], sum(capacity[-2:])))
+    mean, cases = [], 0
+    for H in range(limit+1):
+        leaves = words(H)
+        require(len(leaves) == fib[H+2], (H, "distinct profiles"))
+        require(total(scale(length(v)) for v in leaves) == ONE, (H, "Kraft"))
+        require(sum(length(v) == H+1 for v in leaves) == fib[H], "crossings")
+        require(max(map(length, leaves)) == (H+1 if H else 0), (H, "maximum"))
+        if H:
+            require(capacity[H] < len(leaves) == capacity[H+1], "minimax")
+        mean.append(total(G(length(v))*scale(length(v)) for v in leaves))
+        require(mean[H] == G(H)+G(fib[H])*scale(H+1), (H, "mean"))
+        if H:
+            require(mean[H]-mean[H-1] == ONE-G((-1)**H)*scale(2*H), "one step")
+        for h in range(H+1):
+            ledger, groups = ZERO, defaultdict(set)
+            for k in leaves:
+                i = prefix(k, h)
+                require(k.startswith(i), "old answers")
+                suffix = k[len(i):]
+                groups[i].add(suffix)
+                L, R, I = length(suffix), length(k), length(k)
+                step = L + R - I
+                require(step == length(k) - length(i), "joint receipt")
+                require(step == 2*R-length(i)-I, "symmetric cost")
+                require(scale(length(i))*scale(step) == scale(length(k)), "law")
+                ledger = ledger + G(step)*scale(length(k))
+                cases += 1
+            require(groups.keys() == words(h), "no missing old answer")
+            require(ledger == mean[H]-mean[h], "total price")
+            for i, tails in groups.items():
+                d = max(0, H-length(i))
+                require(tails == words(d), ("conditional cut", h, H, i))
+                avg = total(G(length(v))*scale(length(v)) for v in tails)
+                require(avg == mean[d], (d, "conditional mean"))
+    print(f"h=0..{limit} | {cases} nested deliveries | minimax, mean, joins, carry")
+
+
+def sensor_gaps(n=10):
+    # Independently enumerate every length-n string allowed by the bit grammar.
+    bits = ["".join(w) for w in product("01", repeat=n) if "11" not in "".join(w)]
+    require(set(bits) == {code(w)[:n] for w in words(n)}, "grammar")
+    for linear in (False, True):
+        den = factorial(n) if linear else 1
+        a = [G(8*den//(k+1) if linear else 1)*scale(k) for k in range(n)]
+        def channel(w, c):
+            return total(a[j] for j in range(c, n, 2) if w[j] == "1")
+        points = [(channel(w, 0), channel(w, 1)) for w in bits]
+        smallest = [None]*n
+        for i, j in combinations(range(len(bits)), 2):
+            k = next(t for t in range(n) if bits[i][t] != bits[j][t])
+            dist = max(absolute(x-y) for x, y in zip(points[i], points[j]))
+            if smallest[k] is None or dist < smallest[k]:
+                smallest[k] = dist
+        for k in range(n):
+            gap = a[k] - total(a[k+2::2])
+            require(smallest[k] == gap, (linear, k, "exact finite extremum"))
+            # The remaining same-parity tail is at most u_k*p^(j-1).
+            j = k+2*len(a[k::2])
+            lower = gap - a[k]*scale(j-1-k)
+            require(lower >= (ONE-P)*a[k], "infinite lower bound")
+            if not linear:
+                require(lower == (ONE-P)*a[k], "constant row")
+    print(f"gap | {len(bits)} words | {len(bits)*(len(bits)-1)//2} pairs per instrument")
+
+
+def sensor_depths():
+    # Bound both infinite gaps from outside. The printed threshold is certified.
+    n = 46
+    den = factorial(n)
+    for linear in (False, True):
+        def coefficient(k):
+            return G(8*den//(k+1) if linear else den)
+        a = [coefficient(k)*scale(k) for k in range(n)]
+        out = []
+        for power in (1, 2, 3, 4, 6):
+            h = 0
+            for k in range(n):
+                j = k+2*len(a[k::2])
+                upper = a[k] - total(a[k+2::2])
+                lower = upper - coefficient(k)*scale(j-1)
+                if G(10**power)*lower > G(2*den):
+                    h += 1
+                else:
+                    require(G(10**power)*upper <= G(2*den), "indeterminate threshold")
+                    break
+            require(h < n, "depth outside test")
+            out.append(h)
+        print(("linear" if linear else "clip") + f" | noise=10^(-1,-2,-3,-4,-6) | h={out}")
+
+
+
+def parity_control():
+    # First calculate the four independently wired rows, then compare to (6).
+    mu_pair = [P, square(P)]
+    tests = 0
+    for f1, f2 in product([scale(k) for k in range(-2, 4)], repeat=2):
+        for prior in ([ONE, ONE], mu_pair, [G(3), G(8)]):
+            rows = [total(w * (f if a else ONE) * (f if b else ONE)
+                          for w, f in zip(prior, [f1, f2]))
+                    for a, b in product((0, 1), repeat=2)]
+            gap = rows[0] - rows[1] - rows[2] + rows[3]
+            require(gap == prior[0]*square(ONE-f1)+prior[1]*square(ONE-f2), "square")
+            require((gap == ZERO) == (f1 == ONE == f2), "positive support")
+            tests += 1
+    # Fair input. Ordinary cap is tight, and the single-read check misses it.
+    fA, fB = [G(2)*x for x in mu_pair]
+    require(fA+fB == G(2), "one read")
+    excess = square(G(2)*P-ONE)
+    twice = square(fA)+square(fB)
+    require(twice == G(2)*(ONE+excess) > G(2), "two reads")
+    # At read two, discount each f by 1/(1+excess). Clear that denominator.
+    wrong_repeat = (G(2)-G(2)*(fA+fB))*(ONE+excess) + twice
+    require(wrong_repeat == ZERO and fA != ONE, "nonrepeatable collision")
+    require(ONE+excess < G(2), "second credit is still positive")
+    require(G(2)*square(P) < ONE, "claiming c=I on B exceeds the cap")
+    require(P > square(P) and P+square(P) == ONE, "unoriented pair")
+
+    # Sparse extra work for the pure full-address test. At h=12
+    # a large legal integer surcharge can be checked without real powers.
+    h = 12
+    n = next(j for j in range(1000) if G(j)*scale(h) >= ONE)
+    f, a = scale(n), scale(h)
+    num, denom = a*square(ONE-f), G(4)*(ONE-a)+a*square(ONE+f)
+    require(G(1000)*num < denom and G(n)*a >= ONE, "small test, large work")
+    print(f"parity | {tests} comparisons | fair and changing-credit controls "
+          f"| rare charge {n} at h={h}")
+
+
+def prospective_control():
+    # One old paid STOP with probability p, otherwise issue W_2.
+    leaves = sorted(words(2))
+    before = [P] + [square(P)*scale(length(x)) for x in leaves]
+    require(total(before) == ONE, "all preparations")
+    same, count = [], 0
+    for adjustments in product(range(-2, 3), repeat=len(leaves)):
+        e = (0,) + adjustments
+        signs = [G((x > 0)-(x < 0)) for x in e]
+        f = [scale(x) for x in e]
+        weights = [u*r for u, r in zip(before, f)]
+        Z = total(weights)
+        require(Z > ZERO, "positive normalizer")
+        num = total((Z*u-v)*s for u, v, s in zip(before, weights, signs))
+        U = total(u*absolute(r-ONE) for u, r in zip(before, f))
+        bias = total(u*s for u, s in zip(before, signs))
+        require(num == U+bias*(Z-ONE), "signed identity")
+        require(num >= (ONE-absolute(bias))*U >= before[0]*U, "stopped comparison")
+        two_tv_Z = total(absolute(Z*u-v) for u, v in zip(before, weights))
+        require(two_tv_Z <= G(2)*U, "variation")
+        if num < before[0]*Z:
+            require(U*(before[0]*Z-num) <= num, "stable recovery")
+            for t in (1, 2):
+                tail = total(u for u, charge in zip(before, e) if abs(charge) >= t)
+                require(tail*(before[0]*Z-num)*(ONE-scale(t)) <= num, "price tail")
+        if all(x >= 0 for x in e):
+            require(Z <= ONE and ((Z == ONE) == (max(e) == 0)), "early flag")
+        if num == ZERO:
+            same.append(e)
+        count += 1
+    require(same == [(0, 0, 0, 0)], "unique zero")
+    # The first delivery swaps A,B. Scalar total passes even with wrong odds.
+    require(P*scale(1) + square(P)*scale(-1) == ONE, "swapped total")
+    require((P-square(P)) - (square(P)-P) > ZERO, "sign sees a swap")
+    # Equal charge on all histories cancels in every normalized conditional.
+    shifted = [P*u for u in before]
+    require(total(shifted) != total(before) and
+            all(v*total(before) == u*total(shifted) for u, v in zip(before, shifted)),
+            "normalization")
+    print(f"continuation | {count} signed price tables | equality only at zero "
+          "| orientation and missing-stop controls")
+
+
+def adaptive_control(limit=6):
+    # Every possible cut of a small binary tree with costs A=1, B=2.
+    @lru_cache(maxsize=None)
+    def subtrees(d):
+        if d <= 0:
+            return (("",),)
+        out = [("",)]
+        for left, right in product(subtrees(d-1), subtrees(d-2)):
+            out.append(tuple("A"+w for w in left) + tuple("B"+w for w in right))
+        return tuple(out)
+    checked = 0
+    for leaves in subtrees(limit):
+        require(total(scale(length(v)) for v in leaves) == ONE, "adaptive cut")
+        checked += 1
+    print(f"adaptive | {checked} stopping rules on W_{limit} | conserved total")
+
+
+if __name__ == "__main__":
+    cost_cuts()
+    sensor_gaps()
+    sensor_depths()
+    parity_control()
+    prospective_control()
+    adaptive_control()
