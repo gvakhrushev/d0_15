@@ -1940,6 +1940,30 @@ class AssemblyTests(unittest.TestCase):
             with self.subTest(extra=other), self.assertRaises(ValueError):
                 d.check_paths(key, {**paths, other: ("100644", "100644", "M")})
 
+    def test_m1_jump_keeps_the_previous_ledger_and_limits_new_inputs(self):
+        import gr_drafts as d
+
+        folder = d.PACKAGE + "work/D8/M1/"
+        key = "december-m1-jump"
+        edit, new = ("100644", "100644", "M"), ("000000", "100644", "A")
+        paths = {folder + p: edit for p in ("M1_LEDGER_RU.md", "check_m1.py", "replay.txt")}
+        paths[folder + "check_jump_profile.py"] = new
+        paths[folder + "check_paid_lift.py"] = new
+        self.assertEqual(d.check_paths(key, paths), d.GUIDE)
+        for path, change in paths.items():
+            partial = paths.copy()
+            del partial[path]
+            with self.subTest(missing=path), self.assertRaises(ValueError):
+                d.check_paths(key, partial)
+            for mode in (edit if change == new else new, ("100644", "000000", "D"),
+                         (change[0], "100755", change[2]), (change[0], "120000", change[2])):
+                with self.subTest(path=path, mode=mode), self.assertRaises(ValueError):
+                    d.check_paths(key, {**paths, path: mode})
+        for other in (d.GUIDE, d.guard.RESEARCH + "D0_GR_CLOSURE_CONTRACT_RU.md",
+                      d.PACKAGE + "work/D8/check_record.py", folder + "other.py"):
+            with self.subTest(extra=other), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, other: edit})
+
     def test_b10c_delivery_preserves_input_operators_and_replay_logs(self):
         import gr_drafts as d
 
