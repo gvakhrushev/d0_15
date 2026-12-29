@@ -1,4 +1,4 @@
-import D0.Condensed.RecordProfile
+import D0.Condensed.RecordArchive
 
 /-!
 # D0 record transfer
