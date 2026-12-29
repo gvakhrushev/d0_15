@@ -70,6 +70,12 @@ def transition(task_id: str, action: str) -> None:
     if action == "start":
         if state != "PLANNED":
             raise LifecycleError(f"start requires PLANNED, got {state}")
+        if task.get("track"):
+            from task_queue import require_start
+            try:
+                require_start(ROOT, manifest, task_id, check_branch=True)
+            except (ValueError, KeyError) as exc:
+                raise LifecycleError(str(exc)) from exc
         if "A4D" in task_id or (ROOT / "02_REGISTRY/gr_assembly/contract.json").is_file():
             import gr_assembly
             import task_dispatch
