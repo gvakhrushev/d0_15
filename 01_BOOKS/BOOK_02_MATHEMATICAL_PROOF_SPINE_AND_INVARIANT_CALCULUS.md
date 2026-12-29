@@ -222,9 +222,9 @@ Use `1/m ≤ 1/(M+1)` and sum the geometric series to get
 |T_M(z,F)|\le {\operatorname{rank}(F)\over M+1}{a^{M+1}\over 1-a}.
 ```
 
-The weaker `rank(P)` suffices in either bound. The [finite tail check](../04_CERTIFICATES/vp_cvft_uv_feedback_tail_bound_refined_REFORGED.py) also tests a proposed noise floor $\delta_0^{12}$. A series may converge while its tail at a specified order exceeds that floor.
+The weaker `rank(P)` suffices in either bound. The two tests in `D0-CVFT-F4` use finite matrices. For example, a common rank bound and $a\le a_*<1$ suffice for the displayed tails to vanish uniformly. The [finite tail check](../04_CERTIFICATES/vp_cvft_uv_feedback_tail_bound_refined_REFORGED.py) also tests a proposed noise floor $\delta_0^{12}$. A series may converge while its tail at a specified order exceeds that floor.
 
-**Which poles?** A nonzero eigenvalue $\lambda$ gives a pole at $z=1/\lambda$ for $(I-zF)^{-1}$, hence only positive real poles. For $U_{\rm eff}$ the same reciprocal rule uses its eigenvalues, which may be nonreal. The [compressed test](../04_CERTIFICATES/vp_cvft_ueff_pole_discipline_REFORGED.py) quotes the eigenvalue itself in the variable of $(wI-U_{\rm eff})^{-1}$. To see why singular values cannot replace eigenvalues, cycle $e_1\to e_2\to e_3\to e_1$ and retain the first two. The compression squares to zero, yet $F|_K=\operatorname{diag}(0,1)$. The Gram series has a pole at 1 and the compressed series is a polynomial. A physical resonance also needs a probe coupled to that mode.
+**Which poles?** A nonzero eigenvalue $\lambda$ gives a pole at $z=1/\lambda$ for $(I-zF)^{-1}$, hence only positive real poles. For $U_{\rm eff}$ the same reciprocal rule uses its eigenvalues, which may be nonreal. The [compressed test](../04_CERTIFICATES/vp_cvft_ueff_pole_discipline_REFORGED.py) quotes the eigenvalue itself in the variable of $(wI-U_{\rm eff})^{-1}$. To see why singular values cannot replace eigenvalues, cycle $e_1\to e_2\to e_3\to e_1$ and retain the first two. The compression squares to zero, yet $F|_K=\operatorname{diag}(0,1)$. Thus $(I-zF)^{-1}$ has a pole at 1 while $(I-zU_{\rm eff})^{-1}=I+zU_{\rm eff}$ is a polynomial. A physical resonance also needs a probe coupled to that mode.
 
 ## 02.K K-theory / Gap Labeling proof spine
 
@@ -615,7 +615,7 @@ Here `Λ_act=38` is shorthand in electron rest-energy units. With units restored
 
 ## 02.8 Universal quadratic readout
 
-The [rational calculation](../03_FORMALIZATION/D0/Core/BornQuadraticResponse.lean#L26-L93) in §02.7A.1 uses the same coefficient comparison as the real one in [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#01171a-quarter-turn-invariance-within-the-quadratic-class). Positivity alone would also permit fourth powers. Here we choose a linear amplitude map and its quadratic response
+The [rational calculation](../03_FORMALIZATION/D0/Core/BornQuadraticResponse.lean#L26-L93) in §02.7A.1 uses the same coefficient comparison as the real one in [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#01171a-quarter-turn-invariance-within-the-quadratic-class). For a homogeneous quadratic, invariance under $(x,y)\mapsto(-y,x)$ equates the two diagonal coefficients and kills the mixed term. Unit response at $(1,0)$ fixes the common coefficient to one (`D0-FOUND-004`). Even with this calibration and symmetry, $(x^2+y^2)^2$ also works outside the quadratic class. Here we choose a linear amplitude map and its quadratic response
 
 ```math
 R=\mathcal D^\dagger\mathcal D.
@@ -1279,7 +1279,7 @@ The ratio fixes only a relative scale. In [Book 03](BOOK_03_FINITE_ACTION_OPERAT
 ## 02.15 Archive pressure and spectral transfer
 
 Fix the static coefficient, the operator $L_D$, the window defining the shape $S_{\rm DE}$ and the transfer $\mathcal T$ from that shape to the measured quantity. [Book 08](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0810-coefficients-and-observables) asks which normalizations survive that transfer.
-
+For example, the [golden language](#02152-bratteli-refinement-and-the-finite-dirac-compatible-leg) excludes `11`. Its incidence matrix `[[1,1],[1,0]]` fixes a positive profile but leaves the choice of operator in this chain open.
 $$
 C_{\rm static}^{D0}\to L_D\to\operatorname{Spec}(L_D)\to S_{\rm DE}(u)\to\mathcal T_{\mathcal O}^{D0}\to\mathcal O_{\rm obs}.
 $$
@@ -1292,7 +1292,7 @@ For a matrix $M$ with block rows $(A,B)$ and $(C,D)$ and $z$ outside the spectru
 On the [proposed tower](../03_FORMALIZATION/D0/Spectral/AlphaProfiniteSpectralTower.lean#L64-L98), $2^{11}\sum_{N\ge0}\varphi^{-3N}=1024\varphi^2$ since $1-\varphi^{-3}=2\varphi^{-2}$ (`D0-ALPHA-PROFINITE-SPECTRAL-TOWER-OWNER-001`). The partial sums through $M$ are bounded and $\log(1+2^{11}(M+1))\to\infty$, giving [limit zero](../03_FORMALIZATION/D0/Spectral/AlphaProfiniteTowerNoGo.lean#L58-L88) for their ratio (`D0-ALPHA-PROFINITE-TOWER-NOGO-001`).
 ### 02.15.2 Bratteli refinement and the finite Dirac-compatible leg
 
-For binary words forbidding `11` the continuation matrix is `[[1,1],[1,0]]`. Its [positive normalized profile](../03_FORMALIZATION/D0/Algebra/FibonacciPerronTraceCanonicity.lean#L46-L55) solves $x+y=rx$, $x=ry$, $x+y=1$. Thus $r^2=r+1$ and [uniquely](../03_FORMALIZATION/D0/Algebra/FibonacciPerronTraceCanonicity.lean#L105-L116) $r=\varphi$, $(x,y)=(p,p^2)$ with $p=\varphi^{-1}$ (`D0-BRATTELI-FIBONACCI-REFINEMENT-OWNER-001`, `D0-PERRON-SCALE-FLOW-OWNER-001`). Using this eigenvalue as a spectral scale is a further choice (`D0-CANONICAL-RENORMALIZATION-SPECTRAL-TOWER-001`).
+For binary words forbidding `11` the continuation matrix is `[[1,1],[1,0]]`. Its [positive normalized profile](../03_FORMALIZATION/D0/Algebra/FibonacciPerronTraceCanonicity.lean#L46-L55) solves $x+y=rx$, $x=ry$, $x+y=1$. Thus $r^2=r+1$ and [uniquely](../03_FORMALIZATION/D0/Algebra/FibonacciPerronTraceCanonicity.lean#L105-L116) (`D0-FIBONACCI-PERRON-PROFILE-CANONICITY-001`) $r=\varphi$, $(x,y)=(p,p^2)$ with $p=\varphi^{-1}$ (`D0-BRATTELI-FIBONACCI-REFINEMENT-OWNER-001`, `D0-PERRON-SCALE-FLOW-OWNER-001`). Using this eigenvalue as a spectral scale is a further choice (`D0-CANONICAL-RENORMALIZATION-SPECTRAL-TOWER-001`).
 
 **A compatible tower on words.** Split the words of length $N+1$ by their last digit. The block sizes start at $(a,b)=(1,1)$ and grow to $(a+b,a)$. On $H_N=\mathbb C^a\oplus\mathbb C^b$ let $A_N=M_a(\mathbb C)\oplus M_b(\mathbb C)$ act blockwise. Appending 0 to every word fills the next first block. Only words ending in 0 can append 1. Choose
 
@@ -1300,7 +1300,7 @@ $$
 \iota_N(A,B)=(\operatorname{diag}(A,B), A),\qquad J_N x=(x,0),\qquad D_0=0,\qquad D_{N+1}=D_N\oplus (N+1)I_a.
 $$
 
-The inclusion preserves multiplication, adjoint and identity. Block multiplication gives $J_N^*J_N=I$, $\iota_N(T)J_N=J_NT$ and $D_{N+1}J_N=J_ND_N$. At every step the previous spectrum is retained and the new eigenvalue has multiplicity $a$. The dimensions $2,3,5,8,13$ belong to the **word spaces**. The algebra and faithful finite trace GNS dimensions are $2,5,13,34,89$.
+The inclusion preserves multiplication, adjoint and identity. Block multiplication gives $J_N^*J_N=I$, $\iota_N(T)J_N=J_NT$ and $D_{N+1}J_N=J_ND_N$. At every step the previous spectrum is retained and the new eigenvalue has multiplicity $a$. The dimensions $2,3,5,8,13$ belong to the **word spaces**. The algebra and faithful finite trace GNS dimensions are $2,5,13,34,89$. The [first four levels](../03_FORMALIZATION/D0/VNext/AFD0LaplacianComparisonNoGo.lean#L27-L32) skip 33 (`D0-VNEXT-ISOMETRIC-DIRAC-TOWER-NOGO-001`). The all-level argument follows in §02.15.3.
 
 On the completion of the union along $J_N$ the diagonal operator with domain $\sum_k k^2\|x_k\|^2<\infty$ in grade coordinates is self-adjoint. Its resolvent at $i$ is compact by truncation since each grade is finite and $|k-i|^{-1}\to0$. For $T\in A_N$ the next commutator is $[D_N,T]\oplus0$. Thus every element of the algebraic union preserves the domain and has a bounded commutator. The representations are faithful at each stage and preserve the operator norm.
 
@@ -1317,32 +1317,42 @@ Compare three operations separately. We can eliminate a zone of the graph, compr
 **Between carriers.** Order the 33 eigenvalues $d_i$ of $L$ increasingly. For a single isometry $V$ into this space take the proposed spectrum $\mu$ of $V^*LV$ to be the first $k$ entries of $0,c\varphi^2,c\varphi^2,c\varphi^2,c\varphi^4,\ldots$ with $c>0$. Interlacing requires $d_i\le\mu_i\le d_{i+33-k}$. For $k\ge5$ the second and fifth entries require $20/\varphi^2\le c\le33/\varphi^4$, impossible since $20\varphi^2>33$. For $k\le4$ choose the zero mode and up to three modes at 20, so $c=20/\varphi^2$ works. [This check](../04_CERTIFICATES/vp_vnext2_scene_spectral_lift_interlacing_nogo.py#L31-L74) leaves open a completely positive map using a larger space.
 
 **Spectrum.** For a zero-sum vector supported in zone $i$, the adjacency term vanishes and $L$ acts by $33-n_i$. For a vector constant within each zone, $(Lx)_v=33x_v-\sum_w x_w$. Thus the constant line gives zero and the two remaining zone-constant modes give 33. The [five bands](../03_FORMALIZATION/D0/VNext2/SceneLaplacianSpectrumForced.lean#L41-L64) are `0¹,20¹²,22¹⁰,24⁸,33²` (`D0-SCENE-LAPLACIAN-SPECTRUM-FORCED-001`, `D0.VNext2.SceneLaplacianSpectrumForced`, [`vp_scene_laplacian_spectrum_forced.py`](../04_CERTIFICATES/vp_scene_laplacian_spectrum_forced.py)).
-
-**Dimension.** In §02.15.2 the algebra $M_a\oplus M_b$ at level $n$ has dimension $a^2+b^2=F_{n+2}^2+F_{n+1}^2=F_{2n+3}$, [never 33](../03_FORMALIZATION/D0/VNext/AFD0LaplacianComparisonNoGo.lean#L69-L88). Subtracting one gives $\sum_{j=1}^{n+1}F_{2j}$ by telescoping. [Strict growth](../03_FORMALIZATION/D0/VNext2/SceneDimEvenFibonacci.lean#L22-L44) gives 33 only at $n=3$ (`D0-SCENE-DIM-EVEN-FIBONACCI-FORCING-001`, `vp_scene_dim_even_fibonacci_forcing.py`). The increments $1,3,8,21$ differ from the five Laplacian multiplicities. For the assumptions see [the routes](../02_REGISTRY/forcing_routes.json) and [Book 01 §01.19a.4](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0119a4-what-the-carrier-checks-establish).
-
-**Scale.** [`D0.VNext2.CanonicalDiracCovariance`](../03_FORMALIZATION/D0/VNext2/CanonicalDiracCovariance.lean#L16-L43) assumes the step ratio $\varphi$. Iteration gives $\lambda_N=\lambda_0\varphi^N$, leaving $\lambda_0$ free. For $\lambda_0\ne0$ the ratio is independent of the base value (`vp_vnext2_canonical_dirac_covariance_owner.py`). The choice of a history carrier and a map intertwining its operators remains open (`D0-VNEXT2-SCENE-DIRAC-COVARIANCE-OWNER-001`, `D0-VNEXT-ISOMETRIC-DIRAC-TOWER-OWNER-001`).
+- An [anchor comparison](../03_FORMALIZATION/D0/VNext/AFSceneAnchorDimensionAudit.lean#L41-L47) confronts 33 vertices with $5^2+3^2=34$ matrix coordinates (`D0-VNEXT-33-SCENE-ANCHOR-OWNER-001`). Subtracting one only matches total dimensions.
+- **Dimension.** In §02.15.2 the algebra $M_a\oplus M_b$ at level $n$ has dimension $a^2+b^2=F_{n+2}^2+F_{n+1}^2=F_{2n+3}$, [never 33](../03_FORMALIZATION/D0/VNext/AFD0LaplacianComparisonNoGo.lean#L69-L88). Subtracting one gives $\sum_{j=1}^{n+1}F_{2j}$ by telescoping. [Strict growth](../03_FORMALIZATION/D0/VNext2/SceneDimEvenFibonacci.lean#L22-L44) gives 33 only at $n=3$ (`D0-SCENE-DIM-EVEN-FIBONACCI-FORCING-001`, `vp_scene_dim_even_fibonacci_forcing.py`). The increments $1,3,8,21$ differ from the five Laplacian multiplicities. For the assumptions see [the routes](../02_REGISTRY/forcing_routes.json) and [Book 01 §01.19a.4](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0119a4-what-the-carrier-checks-establish).
+- An affine change of the four spectral values for these increments yields at most four distinct values. No scale matches the five scene bands [under this identification](../04_CERTIFICATES/vp_vnext_joint_dirac_scale_selection.py) (`D0-VNEXT-JOINT-DIRAC-SCALE-SELECTION-OWNER-001`).
+- **Scale.** [`D0.VNext2.CanonicalDiracCovariance`](../03_FORMALIZATION/D0/VNext2/CanonicalDiracCovariance.lean#L16-L43) assumes the step ratio $\varphi$. Iteration gives $\lambda_N=\lambda_0\varphi^N$, leaving $\lambda_0$ free. For $\lambda_0\ne0$ the ratio is independent of the base value (`vp_vnext2_canonical_dirac_covariance_owner.py`). Counting paths gives [ratios](../04_CERTIFICATES/vp_vnext2_scene_native_scale_cocycles.py) $7854/359$ or $7495/359$ from one edge to two, depending on the rule in §02.15.5 (`D0-VNEXT2-DIRAC-COVARIANCE-MAXIMALITY-NOGO-001`). They measure growth of counts only. The choice of a history carrier and a map intertwining its operators remains open (`D0-VNEXT2-SCENE-DIRAC-COVARIANCE-OWNER-001`, `D0-VNEXT-ISOMETRIC-DIRAC-TOWER-OWNER-001`).
 
 ### 02.15.4 AF/GNS tower and its formal boundary
 
-**Finite trace.** [FibonacciAFTower](../03_FORMALIZATION/D0/Algebra/FibonacciAFTower.lean#L37-L57) records the initial algebra dimensions `2,5,13,34,89`, two scalar identities and the square of the incidence matrix (`D0-FIBONACCI-AF-TOWER-OWNER-001`). For §02.15.2 use ordinary matrix traces and set $\tau_N(A,B)=\varphi^{-N}(p\operatorname{Tr}A+p^2\operatorname{Tr}B)$. Since $p+p^2=1$ and $p=\varphi^{-1}$, substitution gives $\tau_{N+1}(\operatorname{diag}(A,B),A)=\tau_N(A,B)$. Normalization follows from $\tau_0(1,1)=1$. Both weights are positive, so $\tau_N(T^*T)$ is a squared norm. The inclusion preserves it by multiplication, adjoint and trace preservation. [`gns_refinement_isometry`](../03_FORMALIZATION/D0/VNext/PerronGNSTower.lean#L20-L28) and `D0.VNext.PerronGNSTower.perron_gns_tower_owner` state the trace-form identity for real-valued functions with the indicated hypotheses (`D0-VNEXT-AF-GNS-ISOMETRY-OWNER-001`).
+* **Finite trace.** [FibonacciAFTower](../03_FORMALIZATION/D0/Algebra/FibonacciAFTower.lean#L37-L57) records the initial algebra dimensions `2,5,13,34,89`, two scalar identities and the square of the incidence matrix (`D0-FIBONACCI-AF-TOWER-OWNER-001`). For §02.15.2 use ordinary matrix traces and set $\tau_N(A,B)=\varphi^{-N}(p\operatorname{Tr}A+p^2\operatorname{Tr}B)$. Since $p+p^2=1$ and $p=\varphi^{-1}$, substitution gives $\tau_{N+1}(\operatorname{diag}(A,B),A)=\tau_N(A,B)$. Normalization follows from $\tau_0(1,1)=1$. Both weights are positive, so $\tau_N(T^*T)$ is a squared norm. The inclusion preserves it by multiplication, adjoint and trace preservation. [`gns_refinement_isometry`](../03_FORMALIZATION/D0/VNext/PerronGNSTower.lean#L20-L28) and `D0.VNext.PerronGNSTower.perron_gns_tower_owner` state the trace-form identity for real-valued functions with the indicated hypotheses (`D0-VNEXT-AF-GNS-ISOMETRY-OWNER-001`).
 
-**Limit.** A tower needs compatible inclusions and traces. For block weights $(\varphi^{a-3})^n$ with natural $a$, [the series](../03_FORMALIZATION/D0/Spectral/SubcriticalTraceClass.lean#L40-L66) converges exactly for $a\le2$. At $a=3$ every term is one. Applying this to an operator requires its multiplicities and singular values. Residue normalization (`D0-ALPHA-FESHBACH-DIXMIER-OWNER-001`), scale choice (`D0-VNEXT-MARTINGALE-DIRAC-OWNER-001`) and dimension matching (`D0-VNEXT-DIRAC-LAPLACIAN-COMPATIBILITY-OWNER-001`) remain separate checks.
+* **Limit.** A tower needs compatible inclusions and traces. For block weights $(\varphi^{a-3})^n$ with natural $a$, [the series](../03_FORMALIZATION/D0/Spectral/SubcriticalTraceClass.lean#L40-L66) converges exactly for $a\le2$. At $a=3$ every term is one (`D0-SUBCRITICAL-TRACE-CLASS-001`). Applying this to an operator requires its multiplicities and singular values. Residue normalization (`D0-ALPHA-FESHBACH-DIXMIER-OWNER-001`), scale choice (`D0-VNEXT-MARTINGALE-DIRAC-OWNER-001`) and dimension matching (`D0-VNEXT-DIRAC-LAPLACIAN-COMPATIBILITY-OWNER-001`) remain separate checks.
 
-**The 34-to-33 proposal.** The [two-block equation](../03_FORMALIZATION/D0/VNext/AFReductionExhaustion.lean#L44-L61) $a^2+b^2=34$ with integers $a\ge b\ge1$ gives $(5,3)$. Keeping the two traceless blocks and one central line leaves $24,8,1$ dimensions. The line alone [excludes every permutation](../03_FORMALIZATION/D0/VNext/AFOneDimensionalReductionClassification.lean) of $9,11,13$ (`D0-VNEXT-AF-ONE-DIMENSIONAL-REDUCTION-CLASSIFICATION-001`). Separately the [spectral lists](../03_FORMALIZATION/D0/VNext/AFD0SpectralInvariantComparison.lean#L31-L56) have four and five bands (`D0-VNEXT-AF-D0-SPECTRAL-COMPRESSION-OWNER-001`). These tests exclude identifications preserving the respective decompositions (`D0-VNEXT-33-SCENE-ANCHOR-NOGO-001`).
-
+* **The 34-to-33 proposal.** The [two-block equation](../03_FORMALIZATION/D0/VNext/AFReductionExhaustion.lean#L44-L61) $a^2+b^2=34$ with integers $a\ge b\ge1$ gives $(5,3)$. Keeping the two traceless blocks and one central line leaves $24,8,1$ dimensions. More generally none of $9,11,13$ equals 1 or $d^2-1$ for integral $d$, [excluding every reduction of this form](../03_FORMALIZATION/D0/VNext/AFReductionExhaustion.lean#L98-L125) (`D0-AF-REDUCTION-EXHAUSTION-001`). The line alone [excludes every permutation](../03_FORMALIZATION/D0/VNext/AFOneDimensionalReductionClassification.lean) of $9,11,13$ (`D0-VNEXT-AF-ONE-DIMENSIONAL-REDUCTION-CLASSIFICATION-001`, `D0-VNEXT-CANONICAL-XI-ANCHOR-OWNER-001`). Separately the [spectral lists](../03_FORMALIZATION/D0/VNext/AFD0SpectralInvariantComparison.lean#L31-L56) have four and five bands (`D0-VNEXT-AF-D0-SPECTRAL-COMPRESSION-OWNER-001`). These tests exclude identifications preserving the respective decompositions (`D0-VNEXT-33-SCENE-ANCHOR-NOGO-001`).
+* The directed-edge checks labelled §02.15.4 in [the finite tests](../04_CERTIFICATES/vp_vnext2_scene_native_maximality.py) use the walks and measures of [§02.15.5](#02155-what-an-endpoint-forgets).
 ### 02.15.5 What an endpoint forgets
 
-**Which paths?** A family of valid walks on the 33 vertices that contains all singletons and edges and is closed under concatenation gives [all walks](../03_FORMALIZATION/D0/VNext2/ScenePathHistoryCanonicity.lean#L135-L155) (W). Equivalently for extension decisions, [endpoint locality and agreement on singletons](../03_FORMALIZATION/D0/Extensions/SceneEndpointLocalRefinement.lean#L54-L86) suffice. Excluding immediate returns (NB) needs the previous vertex. Counting by the middle vertex gives [depth-two totals](../03_FORMALIZATION/D0/VNext2/SceneNativeRefinementClassification.lean#L17-L34) $\sum_v d_v^2=15708$ and $\sum_v d_v(d_v-1)=14990$. The difference is the 718 directed edges, also $\operatorname{Tr}L$ (`D0-VNEXT2-SCENE-FINGERPRINT-OWNER-001`, `D0-VNEXT2-SCENE-NATIVE-REFINEMENT-NOGO-001`).
+**Which paths?** A family of valid walks on the 33 vertices that contains all singletons and edges and is closed under concatenation gives [all walks](../03_FORMALIZATION/D0/VNext2/ScenePathHistoryCanonicity.lean#L135-L155) (W). For extension decisions [endpoint locality and agreement with adjacency on singletons](../03_FORMALIZATION/D0/Extensions/SceneEndpointLocalRefinement.lean#L54-L86) suffice. Excluding immediate returns (NB) needs the previous vertex. Counting by the middle vertex gives [depth-two totals](../03_FORMALIZATION/D0/VNext2/SceneNativeRefinementClassification.lean#L17-L34) $\sum_v d_v^2=15708$ and $\sum_v d_v(d_v-1)=14990$. The difference counts all 718 directed edges, also $\operatorname{Tr}L$ (`D0-VNEXT2-SCENE-FINGERPRINT-OWNER-001`, `D0-VNEXT2-SCENE-NATIVE-REFINEMENT-NOGO-001`).
 
-**Which mass?** For W choose the [positive Perron profile](../03_FORMALIZATION/D0/VNext2/ScenePerronTraceCanonicity.lean#L353-L364). The unique positive root of $\rho^3=359\rho+2574$ exceeds 20 since the cubic minus its right side is negative at 20. Give a walk of length $n$ ending at $v$ in a part of size $s$ mass $\rho^{-n}r_v$, where $r_v=1/(\rho+s)$. Clearing denominators in $\sum_{s=9,11,13}s/(\rho+s)=1$ recovers the cubic. The sum over neighbors is $1-sr_v=\rho r_v$, so the children split the parent's mass exactly.
+**Which mass?** For W choose the [positive Perron profile](../03_FORMALIZATION/D0/VNext2/ScenePerronTraceCanonicity.lean#L353-L364). For $\rho>0$ the equation $\rho^2=359+2574/\rho$ compares a strictly increasing function with a strictly decreasing one. They cross once, above 20. Give a walk of length $n$ ending at $v$ in a part of size $s$ mass $\rho^{-n}r_v$, where $r_v=1/(\rho+s)$. Clearing denominators in $\sum_{s=9,11,13}s/(\rho+s)=1$ recovers $\rho^3=359\rho+2574$. The sum over neighbors is $1-sr_v=\rho r_v$, so the children split the parent's mass exactly.
 
 **How many modes?** Summing those weights over all $N_n$ paths gives one. Hence $(\rho+9)\rho^n\le N_n\le(\rho+13)\rho^n$. Since $\varphi^4=3\varphi+2<20$, [the ratio](../03_FORMALIZATION/D0/Continuum/SceneHistoryWeyl4Compatibility.lean#L100-L125) $N_n/(\varphi^n)^4$ diverges. Assigning a mode to every path at this scale violates the four-dimensional count. A different scale or a reduction needs its own justification.
 
-**Which tests?** On [directed edges](../04_CERTIFICATES/scene_history.py) set $Jg(u,v)=g(v)$ and let $C$ average incoming edges uniformly. [Then $CJ=I$](../03_FORMALIZATION/D0/VNext2/SceneEndpointReynoldsExpectation.lean#L79-L109). Let $P$ average vertex neighbors and $U$ average allowed successors $(v,w)$ under W or NB. Under NB each neighbor survives $d_v-1$ of $d_v$ incoming edges and receives weight $1/(d_v-1)$ when allowed. Thus $CUJ=P$ for both. Only W has $UJ=JP$. At $(u,v)$ take $g$ to indicate $u$. NB gives 0 instead of $1/d_v$. Inserting $I=JC+(I-JC)$ gives $CU^2J-P^2=CU(I-JC)UJ$.
+**Which tests?** On [directed edges](../04_CERTIFICATES/scene_history.py) set $Jg(u,v)=g(v)$ and let $C$ average incoming edges uniformly. [Then $CJ=I$ for the endpoint lift](../03_FORMALIZATION/D0/VNext2/SceneEndpointReynoldsExpectation.lean#L79-L109). Let $P$ average vertex neighbors and $U$ average allowed successors $(v,w)$ under W or NB. Under NB each neighbor survives $d_v-1$ of $d_v$ incoming edges and receives weight $1/(d_v-1)$ when allowed. Thus $CUJ=P$ for both. Only W has $UJ=JP$. At $(u,v)$ take $g$ to indicate $u$. NB gives 0 instead of $1/d_v$. Inserting $I=JC+(I-JC)$ gives $CU^2J-P^2=CU(I-JC)UJ$.
 
-Start at a vertex in the part of size 9. Under W [two uniform steps](../04_CERTIFICATES/vp_vnext2_scene_spectral_intertwining.py) return with probability $(11/22+13/20)/24=23/480$. Counting [whole walks uniformly](../03_FORMALIZATION/D0/VNext2/SceneHistoryPerronTrace.lean#L65-L104) gives $24/(11\cdot22+13\cdot20)=12/251$. NB gives zero, a [memory correction](../04_CERTIFICATES/vp_vnext2_scene_native_feshbach_lift.py) of $-23/480$ to the two-step diagonal. A full reduced resolvent still requires a transfer (`D0-VNEXT2-SCENE-FESHBACH-LIFT-OWNER-001`).
+Start at a vertex in the part of size 9. Under W [two uniform steps](../04_CERTIFICATES/vp_vnext2_scene_spectral_intertwining.py) return with probability $(11/22+13/20)/24=23/480$. Counting [whole walks uniformly](../03_FORMALIZATION/D0/VNext2/SceneHistoryPerronTrace.lean#L65-L104) gives $24/(11\cdot22+13\cdot20)=12/251$. NB gives zero, a [memory correction](../04_CERTIFICATES/vp_vnext2_scene_native_feshbach_lift.py) of $-23/480$ to the two-step diagonal. With this preparation the identity after one step fails to extend to all words, a limitation of the kind tested in [§02.3](#023-proof-ownership-rule). A full reduced resolvent still requires a transfer (`D0-VNEXT2-SCENE-FESHBACH-LIFT-OWNER-001`).
 
-**Which average?** [Support, symmetry within each fibre and normalization](../03_FORMALIZATION/D0/VNext2/GenericEndpointExpectationCanonicity.lean#L44-L56) force the uniform weights for a finite surjection. Without symmetry, [condition on the same endpoint](../04_CERTIFICATES/vp_vnext2_endpoint_conditional_expectation.py). An incoming neighbor has degree 22 with probability $11/24$ under uniform edges and $(11/22)/(11/22+13/20)=10/23$ under uniform origins followed by a uniform step. Under NB the next degree-22 probability changes from $11/24$ to $(11-10/23)/23=243/529$ (`D0-VNEXT2-SCENE-XI-INTERTWINER-OWNER-001`). These tests leave the physical clock and measure open.
+**Which average?** [Support, symmetry within each fibre and normalization](../03_FORMALIZATION/D0/VNext2/GenericEndpointExpectationCanonicity.lean#L44-L56) force each rational weight on a fibre of size $m$ to equal $1/m$ for a finite surjection. Without full fibre symmetry, [condition on the same endpoint](../04_CERTIFICATES/vp_vnext2_endpoint_conditional_expectation.py). Given an endpoint in the part of size nine, the preceding vertex has degree 22 with probability $11/24$ under uniform edges and $(11/22)/(11/22+13/20)=10/23$ under uniform origins followed by a uniform step. Under NB the next degree-22 probability changes from $11/24$ to $(11-10/23)/23=243/529$ (`D0-VNEXT2-SCENE-XI-INTERTWINER-OWNER-001`). These tests leave the physical clock and measure open.
+
+| Input varied or kept fixed | Evidence and its limit |
+|---|---|
+| Closure under joining versus extension based on the endpoint | [`D0-SCENE-PATH-COMPOSITION-CANONICITY-001`](../03_FORMALIZATION/D0/VNext2/ScenePathHistoryCanonicity.lean#L138-L155) uses the joining rule. [`D0-SCENE-ENDPOINT-LOCAL-REFINEMENT-001`](../03_FORMALIZATION/D0/Extensions/SceneEndpointLocalRefinement.lean#L66-L86) uses locality. Either argument admits the return $0\to9\to0$. |
+| Symmetry under relabelling within each part | W and NB respect [the same generators](../04_CERTIFICATES/vp_vnext2_scene_native_refinement_category.py) (`D0-VNEXT2-SCENE-NATIVE-REFINEMENT-OWNER-001`). Their [counts differ](../03_FORMALIZATION/D0/VNext2/SceneNativeRefinementClassification.lean#L28-L40) (`D0-VNEXT2-TRIPARTITE-PATH-TOWER-OWNER-001`). |
+| Per-vertex mass versus path count | [`D0-SCENE-PERRON-TRACE-CANONICITY-001`](../03_FORMALIZATION/D0/VNext2/ScenePerronTraceCanonicity.lean#L329-L364) normalizes the positive profile. [`D0-SCENE-HISTORY-WEYL4-COMPATIBILITY-001`](../03_FORMALIZATION/D0/Continuum/SceneHistoryWeyl4Compatibility.lean#L100-L125) tests growth at the specified scale. |
+| One uniform average | [`D0-SCENE-ONE-STEP-HISTORY-TRANSPORT-001`](../03_FORMALIZATION/D0/VNext2/SceneEndpointReynoldsExpectation.lean#L71-L121) recovers a vertex reading. [`D0-ENDPOINT-REYNOLDS-EXPECTATION-CANONICITY-001`](../03_FORMALIZATION/D0/VNext2/GenericEndpointExpectationCanonicity.lean#L142-L145) specifies the symmetry selecting this average. |
+| Same compressed step, different histories | [`D0-VNEXT2-SCENE-SPECTRAL-LIFT-OWNER-001`](../04_CERTIFICATES/vp_vnext2_scene_spectral_intertwining.py) tests intertwining. [`D0-SCENE-HISTORY-PERRON-TRACE-001`](../03_FORMALIZATION/D0/VNext2/SceneHistoryPerronTrace.lean#L56-L104) separates sampling walks from sampling steps. The finite counts here use `native_decide`. |
+| Same endpoint, different prior weights | [`D0-VNEXT2-ENDPOINT-CONDITIONAL-EXPECTATION-OWNER-001`](../04_CERTIFICATES/vp_vnext2_endpoint_conditional_expectation.py) compares incoming laws. [`D0-VNEXT2-XI-MAXIMALITY-NOGO-001`](../04_CERTIFICATES/vp_vnext2_tripartite_scene_xi_intertwiner.py) checks their effect on the next step. |
+| Physical interpretation | [`D0-VNEXT2-SCENE-NATIVE-MAXIMALITY-OWNER-001`](../04_CERTIFICATES/vp_vnext2_scene_native_maximality.py) tests two-step memory and prior weights. The [text check](../04_CERTIFICATES/vp_vnext2_no_false_physical_promotion.py) for `D0-VNEXT2-SCENE-NATIVE-CLOSURE-BOUNDARY-001` only flags listed phrases. A physical transfer still requires a derivation. |
 
 ## 02.16 Archive/cosmology proof cells
 
@@ -1504,12 +1514,12 @@ This identifies three subgroups of the specified group. Interpreting the central
 
 The icosian construction and the finite Gram calculation use different inputs. Keep their conclusions separate.
 
-**External construction (`D0-ICOSIAN-E8-CARRIER-001`).** See [Wilson, §3.6](https://webspace.maths.qmul.ac.uk/r.a.wilson/pubs_files/E8notes2.pdf#page=10).
+**External construction (`D0-ICOSIAN-E8-CARRIER-001`).** See [Wilson, §3.6, indexed notes](https://webspace.maths.qmul.ac.uk/r.a.wilson/pubs_files/E8notes2.pdf#page=10) and [Baez, pp. 4–5](https://arxiv.org/pdf/1712.06436#page=4).
 
-1. The binary icosahedral group `2I` consists of [120 unit quaternions](https://webspace.maths.qmul.ac.uk/r.a.wilson/pubs_files/E8notes2.pdf#page=7) with coordinates in $\mathbb Q(\sqrt5)$.
-2. It contains the binary tetrahedral group `2T` and hence `Q₈`. Its quotient by `{±1}` is `A₅`.
+1. The binary icosahedral group `2I` consists of [120 unit quaternions](https://arxiv.org/pdf/1712.06436#page=4) with coordinates in $\mathbb Q(\sqrt5)$.
+2. The double cover gives `2I/{±1} ≅ A₅`. The inverse image of a point stabilizer $A_4\subset A_5$ is a binary tetrahedral subgroup `2T` containing `Q₈`. Compare [Wilson, p. 7](https://webspace.maths.qmul.ac.uk/r.a.wilson/pubs_files/E8notes2.pdf#page=7).
 3. The [four generators in equation (7)](https://arxiv.org/pdf/0709.1341#page=4) form a matrix of determinant $1/4$ over $\mathbb Q(\sqrt5)$. Their span over $\mathbb Z[\varphi]$ therefore has rank eight over $\mathbb Z$ with two basis elements $b,\varphi b$ per generator $b$.
-4. In Wilson's convention put $\sigma=\varphi^{-1}$ and $N(a+b\sigma)=a$ for rational $a,b$. For $q$ with coordinates $a_i+b_i\sigma$, $\sigma^2=1-\sigma$ gives $N(q\bar q)=\sum_i(a_i^2+b_i^2)$. The 120 units above and their multiples by $\sigma$ have value one. Double this quadratic form for squared root length two. A proof via lattice classification must still verify evenness and unimodularity in an integral basis.
+4. In Wilson's convention put $\sigma=\varphi^{-1}$ and $N(a+b\sigma)=a$ for rational $a,b$. In the [coordinates of Baez](https://arxiv.org/pdf/1712.06436#page=5) this reads $N(x+y\sqrt5)=x+y$ since $\sqrt5=1+2\sigma$. For $q$ with coordinates $a_i+b_i\sigma$, $\sigma^2=1-\sigma$ gives $N(q\bar q)=\sum_i(a_i^2+b_i^2)$. The 120 units above and their multiples by $\sigma$ have value one. Double this quadratic form for squared root length two. A proof via lattice classification must still verify evenness and unimodularity in an integral basis.
 
 None of the inclusions specifies which group or lattice describes the detector.
 
@@ -1535,23 +1545,18 @@ The number eight plays several roles. Each occurrence answers a different questi
 
 - **Integer doubles.** Begin with $\mathbb Z$ and double by the [product of Book 04 §04.8](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#048-charged-leptons-as-a-concrete-finite-variational-selector-family). The rank
   after $k$ steps is $2^k$. Define $q$ by squaring at level zero and adding the two squares at each double.
-  The [integer theorem](../03_FORMALIZATION/D0/Algebra/D0InternalDimensionSelector.lean#L71-L120) proves $q(xy)=q(x)q(y)$ for all octonion coordinates by polynomial expansion. It holds at earlier stages by $x\mapsto(x,0)$.
+  The [integer theorem](../03_FORMALIZATION/D0/Algebra/D0InternalDimensionSelector.lean#L71-L120) (`D0-HURWITZ-INTERNAL-DIMENSION-SELECTOR-001`) proves $q(xy)=q(x)q(y)$ for all octonion coordinates by polynomial expansion. It holds at earlier stages by $x\mapsto(x,0)$.
   Since $q(x)>0$ away from zero, no such stage has zero divisors. At rank 16 the [nonzero factors](../03_FORMALIZATION/D0/Algebra/SedenionTower.lean#L81-L101) $e_1+e_{10}$ and $e_4-e_{15}$ multiply to zero. The same inclusion preserves that pair at every later stage.
-  Thus norm composition and absence of zero divisors [both select](../03_FORMALIZATION/D0/Algebra/D0InternalDimensionSelector.lean#L124-L151) precisely ranks $1,2,4,8$ **in this tower**. At
+  Thus norm composition and absence of zero divisors [both select](../03_FORMALIZATION/D0/Algebra/D0InternalDimensionSelector.lean#L124-L151) precisely ranks $1,2,4,8$ **in this tower** ([regularity](../03_FORMALIZATION/D0/Algebra/HurwitzLocalBoundary.lean#L32-L55), `D0-HURWITZ-LOCAL-BOUNDARY-001`). At
   rank eight, $(e_1e_2)e_4\ne e_1(e_2e_4)$ rules out a [faithful multiplicative map](../03_FORMALIZATION/D0/Algebra/D0InternalDimensionSelector.lean#L197-L203) into any associative matrix algebra.
 - **Real algebras.** [HurwitzLocalBoundary](../03_FORMALIZATION/D0/Algebra/HurwitzLocalBoundary.lean#L58-L71) formulates the dimension question for arbitrary real unital bilinear products preserving the
-  Euclidean norm. The [classification](https://arxiv.org/pdf/math/0105155#page=5) is external. The other [Hurwitz theorem](../03_FORMALIZATION/D0/NumberTheory/EXTERNAL_BACKGROUND_HURWITZ_MINIMAX.md) in §02.32 concerns continued fractions.
+  Euclidean norm. The [classification](https://arxiv.org/pdf/math/0105155#page=5) is external (`D0-EXTERNAL-BACKGROUND-HURWITZ-GLOBAL-CLASSIFICATION-001`). The other [Hurwitz theorem](../03_FORMALIZATION/D0/NumberTheory/EXTERNAL_BACKGROUND_HURWITZ_MINIMAX.md) in §02.32 concerns continued fractions.
 - **Periodicity.** [Real Clifford algebras](https://arxiv.org/pdf/math/0105155#page=12) repeat after eight generators up to a matrix factor. For compact spaces, [Bott periodicity](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/husemoller.pdf#page=162) gives period eight for real K-theory and two for complex K-theory.
 - **Quaternion subgroups.** The orders in §02.18.2 are 8, 24 and 120.
 - **Lattices.** Classification of positive definite even unimodular lattices of rank eight is used externally (`ASSUMP-MORDELL-E8`).
 - **Triality.** The [outer automorphisms](https://arxiv.org/pdf/math/0105155#page=16) permuting the three outer nodes of the `D₄` diagram exchange the vector and two half-spin representations of `Spin(8)`.
 
-The finite checks in `D0-DIM8-NETWORK-001`
-([DimensionEightNetwork](../03_FORMALIZATION/D0/Synthesis/DimensionEightNetwork.lean#L41-L100), [`vp_dim8_network.py`](../04_CERTIFICATES/vp_dim8_network.py)) include `8=2·4`, the tower
-indices `3,5,15`, the `E₈` Gram test, the three
-legs of a given `D₄` diagram and $3!=6$. These
-checks use the displayed numbers. They do not
-prove periodicity, classification or triality.
+The finite checks in `D0-DIM8-NETWORK-001` ([DimensionEightNetwork](../03_FORMALIZATION/D0/Synthesis/DimensionEightNetwork.lean#L41-L100), [`vp_dim8_network.py`](../04_CERTIFICATES/vp_dim8_network.py)) include `8=2·4`, the tower indices `3,5,15`, the `E₈` Gram test, the three legs of a given `D₄` diagram and $3!=6$. These checks use the displayed numbers. They do not prove periodicity, classification or triality.
 
 **Limits of the comparison**
 
@@ -1561,8 +1566,7 @@ prove periodicity, classification or triality.
    (`D0-COMPACTNESS-DEF-FORCING-001`). Identifying the first radius with a physical threshold needs [additional assumptions](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#07511-which-radius). The rank calculation supplies no radius.
 3. The Leech lattice has rank 24. It cannot be identified by dimension with a 30-dimensional kernel.
 
-Four quaternion coordinates over $\mathbb Q(\sqrt5)$ give eight rational coordinates. To obtain a lattice one also needs
-an integral module and a form, as in §02.18.2.
+Four quaternion coordinates over $\mathbb Q(\sqrt5)$ give eight rational coordinates. To obtain a lattice one also needs an integral module and a form, as in §02.18.2.
 
 ### 02.18.4 The zone matrix `M` and its active spectrum
 
@@ -1574,14 +1578,21 @@ Q=A_W=\mathbf1n^\top-\operatorname{diag}n=
 M=D_W^{-1}Q=\begin{pmatrix}0&11/24&13/24\\9/22&0&13/22\\9/20&11/20&0\end{pmatrix}.
 $$
 For $Q$ the cubic $x^3-359x-2574$ takes residues $1,3,1,1,4$ at $0,1,2,3,4$ modulo 5. Monicity excludes rational roots. As [self-adjointness with weights $n_i$](../03_FORMALIZATION/D0/Spectral/TransportSelfAdjoint.lean#L16-L27) shows, the three roots are real.
-For each root $x$, [clearing denominators](../03_FORMALIZATION/D0/Spectral/TransportClosedForm.lean#L36-L69) gives $\sum_i n_i/(n_i+x)=1$. Hence the entries $1/(n_i+x)$ give a nonzero eigenvector (`D0-TRANSPORT-CLOSED-FORM-001`).
-[One root](../03_FORMALIZATION/D0/Synthesis/TransportFieldNoGolden.lean#L46-L82) generates a field of degree three over $\mathbb Q$. A quadratic subfield would require two to divide three (`D0-TRANSPORT-FIELD-NO-GOLDEN-001`). The [splitting field](../03_FORMALIZATION/D0/Synthesis/TransportCubicGaloisS3.lean#L280-L294) has degree six and Galois group $S_3$. For $d=5,10$ both $d$ and $6185264d$ are nonsquares, where $6185264=2^4\cdot193\cdot2003$ is the discriminant. The [sign argument](../03_FORMALIZATION/D0/Synthesis/TransportCubicGaloisS3.lean#L337-L472) then excludes $\sqrt d$ even from this larger field.
+For each root $x$, [clearing denominators](../03_FORMALIZATION/D0/Spectral/TransportClosedForm.lean#L36-L69) gives $\sum_i n_i/(n_i+x)=1$. None of $-9,-11,-13$ is a root. Hence the entries $1/(n_i+x)$ give a nonzero eigenvector (`D0-TRANSPORT-CLOSED-FORM-001`).
+[One root](../03_FORMALIZATION/D0/Synthesis/TransportFieldNoGolden.lean#L46-L82) generates a field of degree three over $\mathbb Q$. A quadratic subfield would require two to divide three (`D0-TRANSPORT-FIELD-NO-GOLDEN-001`). Conversely the cubic root [cannot lie in $\mathbb Q(\sqrt5)$](../03_FORMALIZATION/D0/Spectral/TransportNotGolden.lean#L79-L97), since three would have to divide two (`D0-TRANSPORT-NOT-GOLDEN-001`).
+
+**What can be recovered from the cubic?** For $K(a,b,c)$ put $V=a+b+c$, $E=ab+bc+ca$, $T=abc$. Expanding the determinant gives $x^3-Ex-2T$. The [pairs](../03_FORMALIZATION/D0/Synthesis/TransportSpectrumBlindness.lean#L51-L73) $(3,10,20)$ and $(4,5,30)$ share $(E,T)=(290,600)$ with $V=33,39$ (`D0-TRANSPORT-SPECTRUM-BLINDNESS-NOGO-001`). At $(359,1287)$ the [ordered positive integer triple](../03_FORMALIZATION/D0/Synthesis/SceneInvariantOverdetermination.lean#L68-L98) is unique.
+The [generic identities](../03_FORMALIZATION/D0/Synthesis/GenericSceneCalculus.lean#L50-L77) give $V-E+T=1+(a-1)(b-1)(c-1)$, a difference of $2E$ between the two walk counts of [§02.15.5](#02155-what-an-endpoint-forgets), and moments $T,3T,T(V+6)$ of orders zero to two for the [unweighted top Hodge operator](../03_FORMALIZATION/D0/Topology/GenericTripartiteTopHodgeSpectrum.lean#L259-L282) (`D0-GENERIC-SCENE-CALCULUS-001`). Thus this last moment separates the example pair.
+
+**Three roots together.** Irreducibility and the action on the roots give [degree three or six](../03_FORMALIZATION/D0/Synthesis/TransportCubicGalois.lean#L111-L119) (`D0-TRANSPORT-CUBIC-GALOIS-CONFINEMENT-001`). The [discriminant](../03_FORMALIZATION/D0/Synthesis/TransportSplittingFieldObstruction.lean#L120-L125) $\Delta=6185264=2^4\cdot193\cdot2003$ is nonsquare (`D0-TRANSPORT-SPLITTING-FIELD-NOGO-001`). The Vandermonde product squares to $\Delta$ and changes sign under odd permutations. Its quadratic field forces the degree to be even. The [splitting field](../03_FORMALIZATION/D0/Synthesis/TransportCubicGaloisS3.lean#L280-L294) therefore has degree six and Galois group $S_3$.
+Its only quadratic subfield is fixed by the unique subgroup of order three, so it is $\mathbb Q(\sqrt\Delta)$. For $d=5,10$ both $d$ and $d\Delta$ are nonsquares. The [sign argument](../03_FORMALIZATION/D0/Synthesis/TransportCubicGaloisS3.lean#L337-L472) excludes $\sqrt d$ even from the splitting field (`D0-TRANSPORT-CUBIC-GALOIS-S3-001`).
+
+**Comparing sectors.** The square classes of $5,10,386579$ are independent. Odd valuation at 193 excludes products involving the last factor. Parity at 2 and then 5 excludes the others. The [separate sign changes](../03_FORMALIZATION/D0/Synthesis/SectorFieldIndependence.lean#L632-L671) (`D0-SECTOR-FIELD-INDEPENDENCE-001`) give [all eight rational automorphisms](../03_FORMALIZATION/D0/Synthesis/SectorGaloisClosure.lean#L151-L158) of the field generated by their square roots (`D0-SECTOR-GALOIS-CLOSURE-001`).
+In this order the [assigned rows](../03_FORMALIZATION/D0/Synthesis/FiveSectorFieldLedger.lean#L70-L97) for electromagnetism, dark energy and geometry are the three unit vectors. Gravity has zero row and mass repeats geometry. The [kernel](../03_FORMALIZATION/D0/Synthesis/FiveSectorFieldLedger.lean#L216-L239) of the map from five rational weights is spanned by the gravity vector and the difference of geometry and mass (`D0-FIVE-SECTOR-FIELD-LEDGER-001`). This computation uses those assignments and supplies no physical coupling.
 
 **How many parameters survive?** Work over $\mathbb Q$. Within-zone permutations preserve the constant vectors in each zone and their zero-sum complements. Commuting with all these permutations allows an arbitrary $3\times3$ block on the zone constants
 and a scalar on each zero-sum space (`D0-EQUIVARIANT-MATRIX-STRUCTURE-001`). Indeed, off-diagonal zone blocks are constant and each diagonal block has constant diagonal and constant off-diagonal entries.
-Commuting with adjacency also requires the first block to commute with $Q$. Such a map is determined by its value on $e_0$ because the columns $e_0,Qe_0,Q^2e_0$ have determinant $-162$.
-A unique $aI+bQ+cQ^2$ has this same value and commutes with $Q$. The dimension drops from $9+3=12$ to $3+3=6$
-([Lean](../03_FORMALIZATION/D0/Spectral/JointCommutant.lean#L255-L278), `D0-SCENE-JOINT-COMMUTANT-SIX-001`).
+Commuting with adjacency also requires the first block to commute with $Q$. Such a map is determined by its value on $e_0$ because the columns $e_0,Qe_0,Q^2e_0$ have determinant $-162$. A unique $aI+bQ+cQ^2$ has this same value and commutes with $Q$. The dimension drops from $9+3=12$ to $3+3=6$ ([Lean](../03_FORMALIZATION/D0/Spectral/JointCommutant.lean#L255-L278), `D0-SCENE-JOINT-COMMUTANT-SIX-001`).
 
 **After normalization.** $M$ has unit row sums. Its trace is zero and determinant $39/160$, giving [characteristic polynomial](../03_FORMALIZATION/D0/Spectral/ZoneMatrixSpectrum.lean#L67-L84) $(x-1)(x^2+x+39/160)$. The eigenvalues are
 $1,-1/2\pm\sqrt{10}/40$ (`D0-LAPLACIAN-SPECTRUM-FIX-001`, [`vp_laplacian_3x3_correct.py`](../04_CERTIFICATES/vp_laplacian_3x3_correct.py)). Row normalization changes the operator and its field of eigenvalues.
@@ -1610,10 +1621,7 @@ Hence $\operatorname{im}X=\ker\pi$ and $Y(I-M)X=T_2$. The [conjugacy](../03_FORM
 (`D0-PHASON-ACTIVE-SCENE-CONJUGACY-001`). Replacing $X,Y$ by $2X,Y/2$ preserves all five identities. For $Q$ in place of $I-M$ [every rational intertwiner vanishes](../03_FORMALIZATION/D0/Synthesis/PhasonActiveSceneConjugacy.lean#L319-L333).
 [Book 08](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0812-from-two-eigenvalues-to-a-bao-hypothesis) still needs dynamics for pressure and redshift.
 
-**Keeping the previous vertex.** Work over the reals with $m=359$ edges and $n=33$ vertices. Here $n$ is a count.
-On the $2m$ directed edges let $J$ reverse each orientation, and let $S,T$ sum
-over tails and heads. Then $SJ=T$, $ST^\top=A$ and $TT^\top=D$. Give a reversal
-weight $t$ and every other permitted continuation weight one. With $h=1-t$, put
+**Keeping the previous vertex.** Work over the reals with $m=359$ edges and $n=33$ vertices. Here $n$ is a count. On the $2m$ directed edges let $J$ reverse each orientation, and let $S,T$ sum over tails and heads. Then $SJ=T$, $ST^\top=A$ and $TT^\top=D$. Give a reversal weight $t$ and every other permitted continuation weight one. With $h=1-t$, put
 
 $$
 B_t=T^\top S-hJ,\qquad
@@ -1628,8 +1636,7 @@ $$
  \det\!\left(I-uA+h u^2(D-hI)\right).
 $$
 
-**Proof.** Put $r=hu$ and $f=1-r^2$. The second factor on the left has determinant
-$\det(I-uB_t)$ by eliminating its bottom right identity block. Multiply as shown.
+**Proof.** Put $r=hu$ and $f=1-r^2$. The second factor on the left has determinant $\det(I-uB_t)$ by eliminating its bottom right identity block. Multiply as shown.
 
 $$
 \begin{pmatrix}I&0\\-S(I-rJ)&fI\end{pmatrix}
@@ -1640,19 +1647,12 @@ $$
 Each reversal pair contributes $f$ to $\det(I+rJ)$. Cancel $f^n$ in the polynomial identity before evaluation, so the result
 includes $r=\pm1$. The [polynomial proof](../03_FORMALIZATION/D0/Integration/V15/Feshbach.lean#L86-L123) of `bartholdi` needs paired orientations, $SJ=T$ and $m\ge n$ over an integral domain (`D0-SCENE-BARTHOLDI-TYPED-001`).
 
-**Why the kernel has one extra dimension.** The two restrictions of $\Phi$ to the
-$J=\pm1$ subspaces reduce to unsigned and signed incidence. In the unsigned case a left
-null vector must change sign across each edge, so a triangle forces zero throughout
-the connected graph. In the signed case only constants remain. The ranks are $33,32$.
+**Why the kernel has one extra dimension.** The two restrictions of $\Phi$ to the $J=\pm1$ subspaces reduce to unsigned and signed incidence. In the unsigned case a left null vector must change sign across each edge, so a triangle forces zero throughout the connected graph. In the signed case only constants remain. The ranks are $33,32$.
 
 The images of the two restrictions lie in disjoint subspaces $(x,x)$ and $(x,-x)$. Thus $\operatorname{rank}\Phi=65$ and $\ker\Phi$ splits into $326$ symmetric and $327$ antisymmetric dimensions. There $B_t=-hJ$. The kernel
-determinant is $f^{326}(1-hu)$. The missing line in the vertex pair is tested by $(\mathbf1^\top,-\mathbf1^\top)$,
-a left eigenvector of $H_t$ with eigenvalue $h$. It contributes exactly the same extra factor. The
-[endpoint check](../04_CERTIFICATES/vp_xi_operator_family.py) verifies both counts (`D0-XI-OPERATOR-FAMILY-001`).
+determinant is $f^{326}(1-hu)$. The missing line in the vertex pair is tested by $(\mathbf1^\top,-\mathbf1^\top)$, a left eigenvector of $H_t$ with eigenvalue $h$. It contributes exactly the same extra factor. The [endpoint check](../04_CERTIFICATES/vp_xi_operator_family.py) verifies both counts (`D0-XI-OPERATOR-FAMILY-001`).
 
-**What the weight changes.** At $t=0$ immediate return is forbidden. At $t=1$ the
-determinant reduces to $\det(I-uA)$. At $t=\varphi^{-1}$ one has $h=t^2$. The
-[finite check](../04_CERTIFICATES/vp_scene_bartholdi_typed.py#L73-L101) compares the coefficients of the six
+**What the weight changes.** At $t=0$ immediate return is forbidden. At $t=1$ the determinant reduces to $\det(I-uA)$. At $t=\varphi^{-1}$ one has $h=t^2$. The [finite check](../04_CERTIFICATES/vp_scene_bartholdi_typed.py#L73-L101) compares the coefficients of the six
 edge types with the three-zone determinant for free $t$. The [full matrix tests](../04_CERTIFICATES/vp_scene_bartholdi_typed.py#L115-L155) use selected evaluations modulo primes. This identity cannot choose the weight.
 
 ## 02.19 What the proposed exponents count
@@ -2412,7 +2412,7 @@ A full comparison has $B=0$. Conversely, if $B=0$, nonadjacent vertices have ide
 ### When rank is available
 
 For symmetric binary $A$ over $\mathbb Q$ with zero diagonal, [DenseOperatorSceneRigidity](../03_FORMALIZATION/D0/Synthesis/DenseOperatorSceneRigidity.lean#L101-L136) uses $n=33$, $\operatorname{rank}A\le3$ and $\operatorname{tr}(A^2)=718$. The 359 edges exceed $33^2/4$, forcing a triangle. Its invertible block $B=J-I$ has $B^{-1}=J/2-I$ for the all-ones matrix $J$. Rank three gives $A_{ij}=v_i^\top B^{-1}v_j$ for the three anchor entries $v_i$. The diagonal condition reads $s_i^2/2-s_i=0$ with $s_i=\sum_k(v_i)_k$. Each nonisolated site misses one anchor. The formula joins precisely sites missing different anchors.
-This is the equality case of [Akbari, Cameron and Khosrovshahi, Corollary 8, p. 11, indexed preprint](https://maths.qmul.ac.uk/~pjc/preprints/ranksign.pdf#page=11), allowing isolates. The live PDF could not be retrieved directly. The rank argument above is self-contained. But 32 active sites give at most $\lfloor32^2/3\rfloor=341$ edges. Thus all 33 sites participate and [the two counts](../03_FORMALIZATION/D0/Synthesis/SceneInvariantOverdetermination.lean#L47-L51) fix the sizes. Lean gives the isomorphism and $\operatorname{tr}(A^3)=7722$ without `ASSUMP-SMITH-ONE-POSITIVE`. [Deleting one edge](../04_CERTIFICATES/vp_spectral_scene_rigidity.py#L260-L285) between the 12-parts of $K(12,12,9)$ preserves both traces at rank five.
+This is the equality case of [Akbari, Cameron and Khosrovshahi, Corollary 8, p. 11, indexed preprint](https://maths.qmul.ac.uk/~pjc/preprints/ranksign.pdf#page=11), allowing isolates. The argument above works directly from the matrix. With at most 32 active sites the three parts give at most $\lfloor32^2/3\rfloor=341$ edges. Thus all 33 sites participate and [the two counts](../03_FORMALIZATION/D0/Synthesis/SceneInvariantOverdetermination.lean#L47-L51) fix the sizes. Lean gives the isomorphism and $\operatorname{tr}(A^3)=7722$ without `ASSUMP-SMITH-ONE-POSITIVE`. [Deleting one edge](../04_CERTIFICATES/vp_spectral_scene_rigidity.py#L260-L285) between the 12-parts of $K(12,12,9)$ preserves both traces at rank five.
 
 **Reproduction.** Run [the script](../04_CERTIFICATES/vp_spectral_scene_rigidity.py) without arguments for all 33,867 labelled graphs on one to six sites and the controls. The first query below returns only $9,11,13$. The second reads a simple adjacency in JSON (replace `-` by a file path for another input). The zero-based `witness` is `[0,1,2]`, an edge and a site adjacent to neither endpoint. Such a triple rules out the profile interpretation.
 
@@ -2604,7 +2604,7 @@ $$
 \log\det(I-zP_NU_N^\dagger Q_NU_NP_N)
 \right]=0.
 $$
-Here the determinant contributes $z\operatorname{Tr}(G_N\delta F_N)$ at fixed $\beta,z$. In $\beta^{-1}\log Z_N$ its contribution is divided by $\beta$. The two tests agree at $\beta=1$. Neither supplies the remaining work or the finite signed comparisons of a physical history.
+Here the determinant contributes $z\operatorname{Tr}(G_N\delta F_N)$ at fixed $\beta,z$. In $\beta^{-1}\log Z_N$ its contribution is divided by $\beta$. The two tests agree at $\beta=1$. At $\beta=2$ the [one-mode example](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0862-logarithmic-derivative-of-a-loop) has opposite signs. The [rank example](../04_CERTIFICATES/vp_master_bootstrap_and_volume_derivative.py#L139-L207) also distinguishes a finite step from either endpoint response. Neither supplies the remaining work or the finite signed comparisons of a physical history.
 
 ## 02.41 Self-substrate trace identity and fractal tick
 
@@ -2624,7 +2624,7 @@ $$
 
 ### Fractal Tick Fixed Point
 
-Set $p=\varphi^{-1}$. Suppose $\Pi_\tau\le P_N$ is an orthogonal clock projector with the first compression below. Compress $F_N=P_N-U_{\rm eff}^\dagger U_{\rm eff}$ with $U_{\rm eff}=P_NU_NP_N$ to obtain the second,
+Set $p=\varphi^{-1}$. Suppose $\Pi_\tau\le P_N$ is an orthogonal clock projector with the prescribed compression $\Pi_\tau F_N\Pi_\tau=p^2\Pi_\tau$. Compress $F_N=P_N-U_{\rm eff}^\dagger U_{\rm eff}$ with $U_{\rm eff}=P_NU_NP_N$ to obtain the second,
 
 $$
 \Pi_\tau F_N\Pi_\tau=p^2\Pi_\tau,
