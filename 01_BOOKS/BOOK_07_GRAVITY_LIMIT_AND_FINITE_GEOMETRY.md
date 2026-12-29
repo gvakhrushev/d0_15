@@ -1770,7 +1770,7 @@ d(x_k,x_m)\le C\delta_0^k\frac{1-\delta_0^{m-k}}{1-\delta_0}
 \le\frac{C\delta_0^k}{1-\delta_0}.
 $$
 
-This gives the Cauchy property and, in a complete space, the same tail bound to the limit (`D0-GHP-GOLDEN-CAUCHY-BOUND-001`, `D0-GHP-GOLDEN-CAUCHY-SEQUENCE-001`, `D0-GOLDEN-PSEUDOMETRIC-CAUCHY-OWNER-001`). `D0-GROMOV-HAUSDORFF-DEQUARANTINE-001` is withdrawn. `D0-LATREMOLIERE-QUANTUM-PROPINQUITY-TARGET-001` requires actual stage algebras, Lip-norms, admissible comparisons and a distance bound (`ASSUMP-RIEFFEL-GHP`).
+This gives the Cauchy property and, in a complete space, the same tail bound to the limit (`D0-GHP-GOLDEN-CAUCHY-BOUND-001`, `D0-GHP-GOLDEN-CAUCHY-SEQUENCE-001`, `D0-GOLDEN-PSEUDOMETRIC-CAUCHY-OWNER-001`). `D0-GROMOV-HAUSDORFF-DEQUARANTINE-001` is withdrawn. `D0-LATREMOLIERE-QUANTUM-PROPINQUITY-TARGET-001` requires actual stage algebras, Lip-norms, admissible comparisons and a distance bound (`ASSUMP-RIEFFEL-GHP`). In the [grid example](../00_CORE_PAPER/D0_CORE_PAPER.md#what-converges-in-the-sequence-and-grid-models) the sum of two grid error bounds already gives a Cauchy estimate. Its interpretation as a bound for the intended quantum metric spaces requires a separate proof.
 
 **Spectral windows.** Even $D=\mathrm{diag}(-1,1)$ and $D+aI$ have spectra at most $a$ apart for $0<a\le1$, yet clipping to $[-1,1]$ leaves $\{-1,1\}$ and $\{-1+a\}$ at distance $2-a$. The [Lean estimate and counterexample](../03_FORMALIZATION/D0/Continuum/SpectralPropinquityContinuityBridge.lean) explain the extra hypothesis in `D0-SPECTRAL-PROPINQUITY-CONTINUITY-BRIDGE-001`. A bound on the distance between the two nonempty windows by $C$ times the stage distance must itself be proved.
 
