@@ -6,22 +6,22 @@ Three questions separate a finite calculation from a particle prediction.
 2. **What selects the state?** Give the admissible alternatives and a score fixed before comparison. Show why this score applies.
 3. **What is measured?** Supply the map to an observable and the calibration. [Two scalar fields](#0425-distinguishing-a-matter-weight-from-a-volume-term) illustrate when a relative weight can be measured. [Three pairs of readings](#0426-two-wave-equations-from-the-shape-of-a-curve) test both waves on a regular field curve.
 
-For example, the two cycles of lengths four and three give two exponents. Assigning them to three particles still needs another datum (§04.8). A degree count alone cannot supply it.
+For example, the two cycles of lengths four and three give two exponents. Assigning them to three particles still needs another datum ([§04.8](#048-charged-leptons-as-a-concrete-finite-variational-selector-family)). A degree count alone cannot supply it.
 
-**Standard-language guide.** A carrier is the state space, a selector chooses a minimizer, and a passport states the assumptions for comparison with data. See the [vocabulary](../02_REGISTRY/VOCABULARY.md), [claims](../02_REGISTRY/claims.csv) and [explicit assumptions](../02_REGISTRY/assumptions.csv).
+**Standard-language guide.** A carrier is the state space, a selector chooses a minimizer, and a passport states the assumptions for comparison with data. See the [vocabulary](../02_REGISTRY/VOCABULARY.md), [claims](../02_REGISTRY/claims.csv) and [explicit assumptions](../02_REGISTRY/assumptions.csv). The [16 open tests for this book](../02_REGISTRY/REVIEW_TESTS.md#книга-04) give alternatives to check before fitting data.
 
 ## 04.0 Active matter sector law
 
-A proposed matter mode satisfies a terminal condition and lies near a pole of the feedback resolvent.
+For a proposed matter mode, test the terminal condition and the magnitude of the feedback factor on a unit vector $\psi_j$. To test proximity to a pole of $(I-zF_N)^{-1}$ also retain the phase.
 
 ```text
 F_N psi_j = r_j psi_j
-|z r_j| approx 1
+|z r_j| approx 1  (magnitude only)
 P_term psi_j = psi_j
 R_N = D_N^dagger D_N
 ```
 
-Here $F_N$ measures leakage, $P_{\rm term}$ selects the terminal space and $R_N$ is the detector response of Book 02. Fix a tolerance for proximity to a pole before evaluating candidates.
+With $L=(I-P)UP$ on the retained subspace, [Book 03 §03.3.2](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0332-the-closed-feedback-action-component) gives $F_N=L^\dagger L$ and $0\le r_j\le1$. For $r_j>0$ the feedback pole is at $z=1/r_j$. To probe it use $0<\lvert1-zr_j\rvert\le\epsilon$ with $0<\epsilon<1$ fixed beforehand. The magnitude test alone accepts $zr_j=-1$ where the denominator is 2. $P_{\rm term}$ selects the terminal space. The [detector response](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#020-active-mathematical-spine) $R_N$ equals $F_N$ for $D_N=L$ and need not do so for other detectors.
 
 ### Resonance law
 
@@ -33,15 +33,15 @@ U_{\rm eff}\psi=\lambda\psi,\qquad
 E=\arg\lambda\pmod{2\pi},\quad \Gamma=-\log|\lambda|\ge0.
 ```
 
-Here $E$ is a phase per tick. The amplitude decays by $e^{-\Gamma}$ and the squared norm by $e^{-2\Gamma}$ per step on this mode. Assigning physical energy and width requires a clock and conventions.
+The compression is contractive, so $\lvert\lambda\rvert\le1$. Here $E$ is a phase per tick. The amplitude decays by $e^{-\Gamma}$ and the squared norm by $e^{-2\Gamma}$ per step on this mode. Assigning physical energy and width requires a clock and conventions.
 
-For a block Hamiltonian a different reduction eliminates $Q=I-P$ at a spectral parameter $E$ off the spectrum of $H_{QQ}$.
+For a block Hamiltonian, $E$ below denotes a spectral parameter outside the spectrum of $H_{QQ}$, where $Q=I-P$. In $H\psi=E\psi$ solve $Q\psi=(E-H_{QQ})^{-1}H_{QP}P\psi$. Substitution into the retained equation gives $H_{\rm eff}(E)P\psi=E P\psi$ with
 
 ```math
 H_{\rm eff}(E)=H_{PP}+H_{PQ}(E-H_{QQ})^{-1}H_{QP}.
 ```
 
-Read poles from the appropriate resolvent. A large feedback response alone does not specify a complex resonance.
+Read poles from the [specified resolvent](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02cvftv5-refined-feedback-bounds-and-compressed-pole-discipline). The same eigenmode gives $1/\lambda$ for $(I-zU_{\rm eff})^{-1}$ and $\lambda$ for $(zI-U_{\rm eff})^{-1}$. A large leakage response alone does not specify a complex resonance.
 
 ### A neutral leakage scale
 
@@ -52,7 +52,7 @@ Book 02 defines a signed difference [^b04-7].
 =-156109/5+(289442/15)\varphi\approx-0.0004152168623564.
 ```
 
-The nonzero coefficient of the irrational $\varphi$ proves that the difference is nonzero. The exact bounds are $-\varphi^{-16}<\Delta_\alpha<0$ (`D0-DELTA-ALPHA-EXACT-001`, `D0-DELTA-ALPHA-SEAM-CLOSED-001`).
+The nonzero coefficient of the irrational $\varphi$ proves that the difference is nonzero. The [exact bounds](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0213h-seam-closure-holonomy-the-closure-holonomy-law) are $-\varphi^{-16}<\Delta_\alpha<0$ (`D0-DELTA-ALPHA-EXACT-001`, `D0-DELTA-ALPHA-SEAM-CLOSED-001`).
 
 For an isolated amplitude equal to this difference, a unit quadratic detector gives [^b04-4]
 
@@ -62,11 +62,11 @@ P_{\rm sterile}:=\Delta_\alpha^2
 \approx 1.724050427851\times10^{-7}.
 ```
 
-Use [exact coordinates](../04_CERTIFICATES/vp_neutrino_delta_alpha_norm_square.py) here. Direct floating-point subtraction of the two large terms loses precision. Sign blindness alone would also allow a fourth power. With a reference amplitude a linear interference term is possible.
+Use $(a+b\varphi)^2=(a^2+b^2)+(2ab+b^2)\varphi$ before evaluating decimals. The [certificate](../04_CERTIFICATES/vp_neutrino_delta_alpha_norm_square.py) checks the rational coordinates. [`p_sterile_in_qphi`](../03_FORMALIZATION/D0/Spectral/AlphaFeshbachDixmierOwner.lean#L60-L75) quantifies over real coefficients and supplies these specific witnesses. Direct floating-point subtraction of the large terms loses precision. Sign blindness alone would allow a fourth power. With a reference amplitude a linear interference term is possible.
 
 Multiplying by the electron rest energy of Book 03 gives a [one-mode comparison](../04_CERTIFICATES/vp_neutrino_mass_passport.py) of about $0.0881$ eV [^b04-5] [^b04-6]. This assignment (`D0-NEUTRINO-MASS-PASSPORT-001`) needs further maps to a beta-decay mass or a sum over eigenstates.
 
-The coefficient calculation (`D0-DELTA-ALPHA-MOMENT-001`, `D0-ALPHA-MU2-FULL-LEDGER-001`), the inverse-log obstruction (`D0-CVFT-F1`) and conditional residue extraction (`D0-DIXMIER-RESIDUE-OWNER-001`) have different hypotheses. None selects a neutrino detector.
+The [reference energy](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units) for that comparison is $510998.9506917533$ eV. The [moment calculation](../03_FORMALIZATION/D0/Spectral/DeltaAlphaMoment.lean#L34-L72) uses given coefficients (`D0-DELTA-ALPHA-MOMENT-001`, `D0-ALPHA-MU2-FULL-LEDGER-001`). Under `ASSUMP-LINDEMANN-LNPHI` the [inverse-log obstruction](../03_FORMALIZATION/D0/Spectral/DeltaAlphaResidueBlocked.lean#L55-L69) excludes $1/\log\varphi$ from $\mathbb Q(\varphi)$ (`D0-CVFT-F1`). The [conditional residue statement](../03_FORMALIZATION/D0/Bridge/DixmierTraceBridge.lean#L14-L26) requires the operator and multiplicity identification (`D0-DIXMIER-RESIDUE-OWNER-001`). None selects a neutrino detector.
 
 ### Winding and charge
 
@@ -87,13 +87,13 @@ On $\mathbb Z[\varphi]$, one integer map is the sum over the two real embeddings
 \operatorname{Tr}(\varphi^k)=L_k=\varphi^k+\psi^k,\qquad \psi=-1/\varphi.
 ```
 
-The recurrence $L_{k+2}=L_{k+1}+L_k$ with $L_0=2,L_1=1$ gives $1,3,4,7,11,18$ for $k=1,\ldots,6$. Its first prime entries are 3, 7 and 11. For the toral matrix of Book 03 the signed trace is $(-1)^k L_k$.
+The recurrence $L_{k+2}=L_{k+1}+L_k$ with $L_0=2,L_1=1$ gives $1,3,4,7,11,18$ for $k=1,\ldots,6$. For positive indices the first primes are 3, 7 and 11. For the [toral matrix of Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0323-k91113-torus-shell-interpretation) the eigenvalues are $-\varphi,-\psi$, giving the signed trace $(-1)^k L_k$. The field norm $N(a+b\varphi)=a^2+ab-b^2$ has $N(1)=1$. Even $2N$ agrees with the trace at 1 but gives $-2$ at $\varphi$.
 
 To prove uniqueness, specify the class of maps. Conjugation-invariant additive maps to $\mathbb Z$ with $f(1)=2$ satisfy $2f(\varphi)=f(\varphi)+f(1-\varphi)=2$. Additivity then gives $f(a+b\varphi)=2a+b$, the trace. Without additivity the norm is another internal integer map [^b04-12]. Using primes from the sequence as mixing denominators is a further model choice.
 
 ### Supports and selectors
 
-For a three-dimensional shell the tensor cube has dimension 27. Averaging permutations over $S_3$ projects onto symmetric tensors. Its image has dimension $\binom{5}{3}=10$ by counting unordered triples. Physical spin, flavour and masses require further assignments (§04.14).
+Over $\mathbb C$, for a three-dimensional shell the tensor cube has dimension 27. Averaging permutations over $S_3$ projects onto symmetric tensors. Its image has dimension $\binom{5}{3}=10$ by counting unordered triples. The choice of shell and detector still requires a representation of the physical states (`D0-FINITE-SPECTRAL-TRIPLE-REPRESENTATION-PASSPORT-001`). See [§04.14](#0414-baryon-4056-carriers-and-anonymous-poles) for spin and flavour.
 
 | Question | Finite result |
 |---|---|
@@ -104,27 +104,27 @@ For a three-dimensional shell the tensor cube has dimension 27. Averaging permut
 
 #### What remains free
 
-**Representation.** On $\mathbb C^{33}$ the three zone constants form a trivial component of multiplicity three. Each zero-sum zone gives a separate component. This gives the commutant $M_3(\mathbb C)\oplus\mathbb C^3$, of dimension $9+1+1+1=12$ (`D0-RAW-READOUT-CATEGORY-001`, `D0-RAW-COMMUTANT-WEDDERBURN-001`). Its block structure uses the action on the zones.
+**Representation.** On $\mathbb C^{33}$ use the graph automorphisms of $K(9,11,13)$. The three zone constants form a trivial component of multiplicity three. Each zero-sum zone gives one standard component of dimension 8, 10 or 12. In a nonzero invariant subspace of such a component choose a nonzero vector and exchange two unequal coordinates. Subtracting the result produces a multiple of a coordinate difference. Its orbit spans the zero-sum space, proving irreducibility. Distinct dimensions separate the three components. Thus the commutant is $M_3(\mathbb C)\oplus\mathbb C^3$ with [block dimensions](../03_FORMALIZATION/D0/Extensions/RawCommutantWedderburn.lean#L28-L54) $9+1+1+1=12$ (`D0-RAW-READOUT-CATEGORY-001`, `D0-RAW-COMMUTANT-WEDDERBURN-001`).
 
 Each graph automorphism preserves degree. Vertices of the same degree have identical neighbours, so all permutations within each part are possible. For an ordered pair, its two part labels and the equality of its entries determine its orbit. There are three diagonal classes, three off-diagonal classes within parts and six across parts. A commuting matrix is constant on each orbit, giving the same dimension 12. The [finite check](../04_CERTIFICATES/vp_raw_self_reading_actual_aut_group.py) generates the action on all $33^2$ ordered pairs.
 
-On the multiplicity space the full rational matrix algebra has dimension 9 (`D0-REPRESENTATION-RECONSTRUCTION-MAXIMALITY-NOGO-001`). Commuting with $\operatorname{diag}(24,22,20)$ leaves the [three independent diagonal entries](../03_FORMALIZATION/D0/Representation/TypedRepresentationFunctor.lean). A different question is how many matrix units commute with a grading of signature $(p,q)$. The count including the three simple summands is $p^2+q^2+3$. It takes values 8 and 12 on $p+q=3$, and [two signatures agree in count precisely up to exchange](../03_FORMALIZATION/D0/Representation/CompletionResidualCollapse.lean) (`D0-POSTCORE-REPRESENTATION-EXTENSION-NOGO-001`).
+On the multiplicity space the full rational matrix algebra has dimension 9 (`D0-REPRESENTATION-RECONSTRUCTION-MAXIMALITY-NOGO-001`). Commuting with $\operatorname{diag}(24,22,20)$ leaves the [three independent diagonal entries](../03_FORMALIZATION/D0/Representation/TypedRepresentationFunctor.lean#L48-L98), since each off-diagonal entry is killed by a nonzero degree difference. In a grading eigenbasis with $p$ positive and $q$ negative signs, a matrix unit commutes with the grading exactly when its two signs agree. The count including the three simple summands is $p^2+q^2+3$. It takes values 8 and 12 on $p+q=3$, and [two signatures agree in count precisely up to exchange](../03_FORMALIZATION/D0/Representation/CompletionResidualCollapse.lean) (`D0-POSTCORE-REPRESENTATION-EXTENSION-NOGO-001`).
 
-**Which symmetry?** A rational involution commuting with the degree operator has three diagonal signs. Permuting them preserves the count. Requiring the operator itself to be fixed under every permutation leaves only $\pm I$, both with count 12. [The proof](../03_FORMALIZATION/D0/Extensions/GradingNeutralCurrentConstruction.lean) uses `degree_commutant_diagonal` and `compatible_diagonal_signs` (`D0-GRADING-NEUTRAL-CURRENT-MAXIMALITY-NOGO-001`). Graph automorphisms already fix each part constant, so the extra permutations need their own justification.
+**Which symmetry?** The [minimum 8](../03_FORMALIZATION/D0/Extensions/GradingMinimalCompletion.lean#L15-L40) occurs at both $(2,1)$ and $(1,2)$. Choosing this count as an objective and identifying the two minima remain open (`D0-GRADING-MINIMAL-COMPLETION-SELECTION-001`). If [both signs are required](../03_FORMALIZATION/D0/Synthesis/RepresentationAndCirculationCanonicity.lean#L54-L72), every remaining signature gives 8 without minimization. A rational involution commuting with the degree operator has three diagonal signs. Permuting them preserves the count. Requiring the operator itself to be fixed under every permutation leaves only $\pm I$, both with count 12. [The proof](../03_FORMALIZATION/D0/Extensions/GradingNeutralCurrentConstruction.lean) uses `degree_commutant_diagonal` and `compatible_diagonal_signs` (`D0-GRADING-NEUTRAL-CURRENT-MAXIMALITY-NOGO-001`). Graph automorphisms already fix each part constant, so the extra permutations need their own justification.
 
-**Lepton branches.** A four-cycle and a three-cycle have joint order 12 and no fixed point on the seven-element set. Their orbit indicators are fixed vectors. Reading one value per orbit gives only two labels for three generations (`D0-LEPTON-BRANCH-SELECTOR-MAXIMALITY-NOGO-001`, `D0-POSTCORE-LEPTON-SELECTOR-MAXIMALITY-NOGO-001`). See [the cardinality proof](../03_FORMALIZATION/D0/Extensions/LeptonBranchFixingNoGo.lean), `vp_lepton_branch_fixing_operator_nogo.py` and `D0-LEPTON-BRANCH-FIXING-OPERATOR-OWNER-001`.
+**Lepton branches.** A permutation consisting of a four-cycle and a disjoint three-cycle has order 12 and no fixed point on the seven-element set. Their orbit indicators are fixed vectors. Reading one value per orbit gives only two labels for three generations (`D0-LEPTON-BRANCH-SELECTOR-MAXIMALITY-NOGO-001`, `D0-POSTCORE-LEPTON-SELECTOR-MAXIMALITY-NOGO-001`). See [the cardinality proof](../03_FORMALIZATION/D0/Extensions/LeptonBranchFixingNoGo.lean), `vp_lepton_branch_fixing_operator_nogo.py` and `D0-LEPTON-BRANCH-FIXING-OPERATOR-OWNER-001`.
 
-The [mean traces](../03_FORMALIZATION/D0/Representation/TypedRepresentationFunctorClassification.lean) of squared left translations on $E_0,E_4,E_3$ are $1,-2,3$. Counting the negative sector in the $q$ slot gives $(2,1)$ and counting it in the $p$ slot reverses the pair. Neither `D0-CANONICAL-SELF-READING-FUNCTOR-001` nor `D0-RAW-SELF-READING-EXTRACTIONS-001` selects this convention. `D0-X5` supplies $(2,1)$ under `D0-X5-G` (`D0-X5-GRADING-CONTRACT-001`) and $(0,1/4,1/3)$ under `D0-X5-LEPTON-CONTRACT-001`.
+In $Q_8$ two elements square to $1$ and six to $-1$. On the ordered terminal sectors $E_0,E_4,E_3$ the corresponding trace triples are $(1,4,3)$ and $(1,-4,3)$. Their [weighted means](../03_FORMALIZATION/D0/Representation/TypedRepresentationFunctorClassification.lean#L39-L64) are $(1,-2,3)$. Counting the negative sector in the $q$ slot gives $(2,1)$ and counting it in the $p$ slot reverses the pair. The count cannot recover this [orientation](../03_FORMALIZATION/D0/Representation/CompletionResidualCollapse.lean#L32-L55) (`D0-COMPLETION-RESIDUAL-COLLAPSE-001`). Neither `D0-CANONICAL-SELF-READING-FUNCTOR-001` nor `D0-RAW-SELF-READING-EXTRACTIONS-001` selects this convention. The additional inputs in `D0-X5` supply $(2,1)$ under `D0-X5-G` (`D0-X5-GRADING-CONTRACT-001`) and $(0,1/4,1/3)$ under `D0-X5-LEPTON-CONTRACT-001`.
 
 ## 04.U Matter as defects and gap-labeled spectra of the φ-quasicrystal hull
 
-Which probes can see a proposed neutral phason? On the 33-site scene, let $v$ be a rational profile in the adjacency kernel. Its sum in each zone vanishes. A linear reading $\sum_i c_i v_i$ vanishes for every such $v$ exactly when the coefficients $c_i$ are constant in each zone. Sufficiency follows by summing per zone. For necessity, use $v=e_i-e_j$ inside one zone. Its reading is $c_i-c_j$ ([proof](../03_FORMALIZATION/D0/Matter/NeutrinoPhasonWaves.lean)).
+Which probes can see a proposed neutral phason? On the 33-site scene, let $v$ be a rational profile in the adjacency kernel. Its sum in each zone vanishes by [the kernel criterion](../03_FORMALIZATION/D0/Spectral/DarkArchiveStructure.lean#L55-L79). A linear reading $\sum_i c_i v_i$ vanishes for every such $v$ exactly when the coefficients $c_i$ are constant in each zone. Sufficiency follows by summing per zone. For necessity, use $v=e_i-e_j$ inside one zone. Its reading is $c_i-c_j$ ([`archive_invisible_iff`](../03_FORMALIZATION/D0/Matter/NeutrinoPhasonWaves.lean#L22-L73)).
 
-[Book04OperatorBoundary](../03_FORMALIZATION/D0/Matter/Book04OperatorBoundary.lean) separates three questions. Which multiplet contains the nucleon line? Can a generation-blind Hodge term with tension seed 400 distinguish meson channels? Which scalar projector preserves the Yukawa leg?
+[The three operator tests](../03_FORMALIZATION/D0/Matter/Book04OperatorBoundary.lean#L142-L155) identify insufficient data. The nucleon line alone does not supply a multiplet. The generation-blind lower Hodge lift with tension seed 400 cannot distinguish the required meson channels. A scalar transfer needs a projector that preserves the Yukawa leg.
 
 ## 04.1 Role of the matter book
 
-Books 01–03 supply a scene, response calculus and action proposals. To make a matter comparison, specify the operator acting on the support. Here are three proposed uses (`D0-CVFT-005`).
+Books 01–03 supply a scene, response calculus and action proposals. To make a matter comparison, specify the operator acting on the support. The sector projection programme remains open (`D0-CVFT-001B`). The three proposed uses below share the [historical label](../02_REGISTRY/aliases.csv#L22) `D0-CVFT-005`.
 
 | Sector | Space to examine | Further question |
 |---|---|---|
@@ -132,7 +132,7 @@ Books 01–03 supply a scene, response calculus and action proposals. To make a 
 | meson | defects on one-cochains | How does the wall fluctuation reach the detector? |
 | baryon | permutation sectors of a tensor cube | Which transfer has the proposed poles? |
 
-Use $F=PU^\dagger QUP$ for leakage, $R=D^\dagger D$ for readout and an effective transfer for complex resonances. Even if two of the operators happen to coincide, show that their domains and calibrations agree.
+Use $F=PU^\dagger QUP$ for leakage, $R=D^\dagger D$ for readout and an effective transfer for complex resonances. Before identifying two operators, compare their domains and calibrations. A choice of transfer must specify the retained subspace and clock.
 
 ### 04.1.SPINE The rank-three split
 
@@ -143,7 +143,7 @@ A|_{\mathcal R}=\begin{pmatrix}0&11&13\\9&0&13\\9&11&0\end{pmatrix},
 \qquad \det(A|_{\mathcal R})=2\cdot9\cdot11\cdot13=2574.
 ```
 
-Thus the image equals $\mathcal R$. The orthogonal complement is the direct sum of three zero-sum subspaces of dimensions 8, 10 and 12. Adjacency kills each, giving $\dim\ker A=30$.
+Thus the image equals $\mathcal R$. The orthogonal complement is the direct sum of three zero-sum subspaces of dimensions 8, 10 and 12. Adjacency kills each, giving $\dim\ker A=30$ (`D0-SCENE-DARK-ARCHIVE-STRUCTURE-001`). Inside $\mathcal R$ there is a different [one plus two split](../03_FORMALIZATION/D0/Integration/V15/RawZone.lean#L108-L149) (`D0-ZONE-NEUTRAL-ACTIVE-SPLIT-001`). With $D_W=\operatorname{diag}(24,22,20)$ the commutator $C=[D_W,A\vert_{\mathcal R}]$ kills $(143,-234,99)^\top$ and $-C^2/2840$ projects onto the complementary plane in the metric $\operatorname{diag}(9,11,13)$. This neutral line lies in the image of $A$.
 
 For transport $J(x)=Ax$ these 30 directions are invisible [^b04-15]. A spectral trace can still count them. For example, $\operatorname{Tr}e^{-tA^2}$ includes 30 terms equal to one. Calling them dark matter would require specifying which physical detectors and interactions continue to miss them.
 
@@ -155,17 +155,17 @@ For a different count, suppose each of the five coordinates independently has or
 
 ### 04.CVFT.F3 Which baryon poles?
 
-For the three-dimensional shell, let $P_\sigma$ permute tensor factors. The average $\Pi=\frac16\sum_{\sigma\in S_3}P_\sigma$ projects the 27 ordered triples onto the ten symmetric states. For a transfer $PUP$ compressed by an isometry $B$ onto a chosen image, set
+For the three-dimensional shell, let $P_\sigma$ permute tensor factors. The average $\Pi=\frac16\sum_{\sigma\in S_3}P_\sigma$ projects the 27 ordered triples onto the ten symmetric states. In the [finite test](../04_CERTIFICATES/vp_cvft_baryon_s3_scaffold.py) (`D0-CVFT-F3`), choose a transfer $PUP$. Let $B$ have orthonormal columns spanning the chosen image, so $B^\dagger B=I$ on the smaller space. Set
 
 ```math
 C=B^\dagger PUPB,\qquad q(\zeta)=\det(I-\zeta C).
 ```
 
-A nonzero eigenvalue $\lambda$ gives a resolvent pole at $1/\lambda$. A zero eigenvalue gives none at finite $\zeta$. Padding the matrix with the discarded complement would add artificial zero eigenvalues. For a detector matrix element, test whether the pole survives projection.
+A nonzero eigenvalue $\lambda$ gives a resolvent pole at $1/\lambda$. A zero eigenvalue gives none at finite $\zeta$. Padding the matrix with the discarded complement would add artificial zero eigenvalues. For a detector matrix element, test whether the singular part survives projection. For example, the second coordinate misses the pole at $1$ of $C=\operatorname{diag}(1,0)$.
 
 ### 04.CVFT.F3b Two spin and flavour projections
 
-Give each slot a three-state flavour and a two-state spin. In dimension $6^3=216$ one can permute spin and flavour independently or together.
+Give each slot a three-state flavour and a two-state spin. In dimension $6^3=216$ group all three flavour indices first, then the three spin indices. Apply permutations independently or together.
 
 ```math
 \Pi_{40}=\Pi^{\rm flavour}_{S_3}\otimes\Pi^{\rm spin}_{S_3},
@@ -173,31 +173,31 @@ Give each slot a three-state flavour and a two-state spin. In dimension $6^3=216
 \Pi_{56}=\frac16\sum_\sigma P_\sigma^{\rm flavour}\otimes P_\sigma^{\rm spin}.
 ```
 
-The first rank is $10\cdot4=40$. The second is $\binom{8}{3}=56$. Independent symmetry implies simultaneous symmetry, so $\Pi_{56}\Pi_{40}=\Pi_{40}=\Pi_{40}\Pi_{56}$. This leaves 16 mixed states. Orthogonal projection and unitary evolution are contractions. A strict estimate on any subspace requires loss of norm for each of its nonzero vectors.
+The first rank is $10\cdot4=40$. The second is $\binom{8}{3}=56$. Independent symmetry implies simultaneous symmetry, so $\Pi_{56}\Pi_{40}=\Pi_{40}=\Pi_{40}\Pi_{56}$. The difference $\Pi_{56}-\Pi_{40}$ is therefore a rank-16 orthogonal projector. [Lean](../03_FORMALIZATION/D0/Matter/BaryonSpinFlavourRanks.lean#L20-L41) counts sorted triples (`D0-CVFT-F3B`). The [matrix check](../04_CERTIFICATES/vp_cvft_baryon_spin_flavour_40_56.py) tests the projections. Orthogonal projection and unitary evolution are contractions. A strict estimate on any subspace requires loss of norm for each of its nonzero vectors.
 
 ### 04.CVFT.F3c The example and its physical scope
 
-The Core-13 model identifies the three flavour axes with $|9\rangle,|11\rangle,|13\rangle$. The [pole calculation](../04_CERTIFICATES/vp_baryon_40_56_anonymous_poles.py) uses $P=I$ and the signed shift $U_{i,i+1\bmod216}=-1$ for $3\mid i$ and $+1$ otherwise. This is a test operator. For the orbit indicator matrix $M$, $D=M^\top M$ is diagonal. The normalized basis $B=MD^{-1/2}$ gives a matrix similar to $D^{-1}M^\top UM$. The latter has rational entries, so one can compute the polynomial exactly, even though the compression is nonsymmetric.
+The Core-13 model identifies the three flavour axes with $|9\rangle,|11\rangle,|13\rangle$. The [pole calculation](../04_CERTIFICATES/vp_baryon_40_56_anonymous_poles.py) uses $P=I$ and the signed shift $U_{i,i+1\bmod216}=-1$ for $3\mid i$ and $+1$ otherwise. Number the states from 0 in lexicographic order with the eight spin triples varying fastest. This ordering is part of the test operator. For the orbit indicator matrix $M$, $D=M^\top M$ is diagonal. For $B=MD^{-1/2}$ and $K=M^\top UM$, $B^\dagger UB=D^{1/2}(D^{-1}K)D^{-1/2}$. The matrix $D^{-1}K$ has rational entries, so one can compute the polynomial exactly, even though the compression is nonsymmetric.
 
 | Image dimension | Zero multiplicity | Degree of $q$ | Distinct finite poles |
 |---:|---:|---:|---:|
 | 40 | 12 | 28 | 24 |
 | 56 | 12 | 44 | 38 |
 
-These counts apply to the stated shift (`D0-BARYON-POLES-001`). A physical assignment needs the evolution, state labels, scale and width convention fixed independently of any mass ordering.
+Reverse the coefficients of the characteristic polynomial to get $q$. Its degree is the image dimension minus the algebraic multiplicity at zero. The [degree of its square-free part](../04_CERTIFICATES/vp_baryon_40_56_anonymous_poles.py#L67-L92) counts distinct finite poles. These counts apply to the stated shift (`D0-BARYON-POLES-001`). A physical assignment needs the evolution, state labels, scale and width convention fixed independently of any mass ordering.
 
 ## 04.2 The theorem owners used by this book
 
-Use these files to check the hypotheses of a result before applying it.
+Use these files to check the hypotheses of a result before applying it. In particular the Born calculation takes a positive total response. To obtain a squared amplitude, the quadratic form, phase symmetry and unit calibration enter separately.
 
 | Question | Source |
 |---|---|
 | Which probabilities are fixed? | [Finite Born rule](../03_FORMALIZATION/D0/Core/BornFinite.lean) and [quadratic calibration](../03_FORMALIZATION/D0/Core/BornQuadraticResponse.lean) |
 | What makes a minimizer unique? | [StrictSelectorCertificate](../03_FORMALIZATION/D0/Matter/FiniteSelector.lean), [Book04SelectorClaim](../03_FORMALIZATION/D0/Matter/Book04Selectors.lean), [terminal examples](../03_FORMALIZATION/D0/Matter/Book04ConcreteSelectors.lean) |
 | What follows from the choice of bases? | [CKM mismatch](../03_FORMALIZATION/D0/Matter/CKMBasisMismatch.lean), [generation selector](../03_FORMALIZATION/D0/Matter/GenerationSelectorOrigin.lean), [overlap response](../03_FORMALIZATION/D0/Matter/GenerationOverlapResponseOrigin.lean) |
-| What changes with the number of copies? | [Multiplicity](../03_FORMALIZATION/D0/Matter/GenerationMultiplicity.lean), [anomaly preservation](../03_FORMALIZATION/D0/Matter/GenerationAnomalyPreservation.lean), [stress coupling](../03_FORMALIZATION/D0/Matter/ArchiveStressCoupling.lean) |
+| What changes with the number of copies? | [Multiplicity](../03_FORMALIZATION/D0/Matter/GenerationMultiplicity.lean), [anomaly preservation](../03_FORMALIZATION/D0/Matter/GenerationAnomalyPreservation.lean), [archive stress](../03_FORMALIZATION/D0/Matter/ArchiveStressCoupling.lean#L8-L45) proportional to the anomaly sum and zero when it vanishes |
 | Which data are missing for a mass? | [Operator boundaries](../03_FORMALIZATION/D0/Matter/Book04OperatorBoundary.lean), [meson transfer](../03_FORMALIZATION/D0/Matter/MesonDefectTransferOrigin.lean) |
-| Which finite gauge examples are available? | [Seam obstruction](../03_FORMALIZATION/D0/Gauge/NonAbelianSeamObstructionGap.lean) and [tick and exchange](../03_FORMALIZATION/D0/Matter/TickS3BaryonAsymmetry.lean) |
+| Which finite gauge examples are available? | [Nonnegative squared commutator](../03_FORMALIZATION/D0/Gauge/NonAbelianSeamObstructionGap.lean#L22-L40) and [different interface weights with the same sum](../03_FORMALIZATION/D0/Matter/TickS3BaryonAsymmetry.lean#L28-L48) |
 
 ### The spectral operator the matter book reads from
 
@@ -223,17 +223,17 @@ Thus $160\lambda_\pm^2-480\lambda_\pm+359=0$ (`D0-SCENE-ACTIVE-EIGENVALUES-001`,
 
 ## 04.3 What a selector proves
 
-On a finite set $X$ suppose $s(x_*)<s(x)$ for each $x\ne x_*$. A second minimizer would violate that inequality. The proof fixes the minimizer **given the score and support**. To explain a physical selection, derive both from the admissible preparation. Then identify how the selected mode is read.
+On a finite set $X$ suppose $s(x_*)<s(x)$ for each $x\ne x_*$. A second minimizer would violate that [strict inequality](../03_FORMALIZATION/D0/Matter/FiniteSelector.lean#L26-L46). For instance, on $0,\ldots,2R$ the [midpoint](../03_FORMALIZATION/D0/Claims/Book04Selectors.lean#L16-L36) is the only zero of $(2x-2R)^2$ (`D0-BOOK04-SELECTORS-001`). The [three radius formulas](../03_FORMALIZATION/D0/Matter/Book04CombinatorialSelectorOrigins.lean#L11-L54) give $35,18\cdot17,2\cdot10-1$ (`D0-BOOK04-SELECTORS-002`). The proof fixes the minimizer **given the score and support**. To explain a physical selection, derive both from the admissible preparation. Then identify how the selected mode is read.
 
-For a basis mismatch the same distinction applies twice. Selecting two bases gives an overlap matrix. Its response, the observable derived from that response and the data used to test it have separate assumptions.
+For a basis mismatch the same distinction applies twice. For two ordered orthonormal bases the overlap has entries $\langle u_i,v_j\rangle$. The [selector example](../03_FORMALIZATION/D0/Matter/GenerationOverlapResponseOrigin.lean#L73-L96) establishes noncommutation. Numerical entries still require the bases. Its response, the observable derived from that response and the data used to test it have separate assumptions.
 
 ## 04.4 Matter as defects and gap-labeled spectra over the φ-quasicrystalline hull
 
-The model treats a phason as a change in the internal position of a cut-and-project window. This interpretation needs a link between the hull and the actual detector.
+The model treats a phason as a change in the internal position of a cut-and-project window. This interpretation needs a link between the hull and the actual detector. The [search over five operators](../04_CERTIFICATES/vp_canonical_operator_search.py) (`D0-CANONICAL-OP-001`) declares which choices are missing. In the [Lean model](../03_FORMALIZATION/D0/Spectrum/GenerationSpectralRays.lean#L12-L34) `isCanonical` is false by definition for these five (`D0-GENERATION-RAYS-001`). This leaves other operators untested.
 
 ### 04.4.1 Phason-mode generations and baryon S3
 
-[PhasonStrainGenerations](../03_FORMALIZATION/D0/Matter/PhasonStrainGenerations.lean) takes the three shell labels as modes. Their ordered triples number 27 and their sorted triples 10. [GenerationMultiplicity](../03_FORMALIZATION/D0/Matter/GenerationMultiplicity.lean) uses a three-element branch index and replicates charges over it (`D0-MATTER-REP-001`).
+[PhasonStrainGenerations](../03_FORMALIZATION/D0/Matter/PhasonStrainGenerations.lean) takes the three shell labels as modes. Their ordered triples number 27 and their sorted triples 10 (`D0-QUASI002-PHASON-STRAIN-GENERATIONS-BARYON-001`). Separately, the [projective line over $\mathbb F_2$](../03_FORMALIZATION/D0/Spectrum/BranchDefectProjectiveGeneration.lean#L33-L53) has three rays because all three nonzero vectors represent distinct rays. The given defect action cycles them (`D0-GEN-INDEX-001`). Equal counts alone do not identify these two sets. [GenerationMultiplicity](../03_FORMALIZATION/D0/Matter/GenerationMultiplicity.lean) uses a three-element branch index and replicates charges over it (`D0-MATTER-REP-001`).
 
 **Does a budget give three independently?** The proposed ratio [^b04-28] is $I_n=L_n/(9n)$. The Lucas recurrence gives
 
@@ -242,29 +242,29 @@ The model treats a phason as a change in the internal position of a cut-and-proj
 | $L_n$ | 76 | 123 | 521 | 843 | 1364 | 2207 | 3571 |
 | $I_n$ | 0.938 | 1.367 | 4.453 | 6.690 | 10.104 | 15.326 | 23.340 |
 
-The budget $L_n\le9n$ first fails at 10. A threshold of ten in the ratio would give 15, but would require its own explanation. This test supplies no independent count of generations.
+For $n\ge1$ the budget $L_n\le9n$ first fails at 10. The first eight terms are $1,3,4,7,11,18,29,47$. A threshold of ten in the ratio would give 15, but would require its own explanation. This test supplies no independent count of generations.
 
-**Orbit averages.** [The 30 adjacent swaps](../03_FORMALIZATION/D0/Foundation/InvariantMinimal.lean) connect each zone and preserve degree. [InvariantGenerationBridge](../03_FORMALIZATION/D0/Claims/InvariantGenerationBridge.lean) sums over each orbit and divides by its size. This gives the same idempotent of trace three as averaging by zone. Book 01 §01.8 explains which observable algebras must contain its image (`D0-P-INVARIANT-MINIMAL-001`). Identifying the three lines with physical generations still requires a map (`D0-INVARIANT-GENERATION-BRIDGE-001`).
+**Orbit averages.** [The 30 adjacent swaps](../03_FORMALIZATION/D0/Foundation/InvariantMinimal.lean) connect each zone and preserve degree. [InvariantGenerationBridge](../03_FORMALIZATION/D0/Claims/InvariantGenerationBridge.lean) sums over each orbit and divides by its size. The two matrices agree entrywise since the orbit of each vertex is exactly its zone. Squaring preserves each zone average. Each block contributes its size times its reciprocal to the trace, giving three. Book 01 §01.8 explains which observable algebras must contain its image (`D0-P-INVARIANT-MINIMAL-001`). Identifying the three lines with physical generations still requires a map (`D0-INVARIANT-GENERATION-BRIDGE-001`).
 
 ### 04.4.2 Mesons as phason domain walls
 
-[The wall model](../03_FORMALIZATION/D0/Matter/MesonPhasonDomainWalls.lean) uses ordered pairs of different shell labels. There are six. Replication over the generation index gives 18. The proposed lower Hodge value 400 is a tension seed. The fluctuation operator still needs a strain profile and boundary conditions.
+[The wall model](../03_FORMALIZATION/D0/Matter/MesonPhasonDomainWalls.lean) uses ordered pairs of different shell labels. There are $3\cdot2=6$. Replication over the three-element generation index gives [18 wall and generation pairs](../03_FORMALIZATION/D0/Matter/MesonPhasonDomainWalls.lean#L38-L56). The proposed lower Hodge value 400 is a tension seed. The fluctuation operator still needs a strain profile and boundary conditions.
 
 ### 04.4.3 Meson K0 Gap-Labeled fluctuation spectrum
 
-The [finite example](../04_CERTIFICATES/vp_phason_domain_wall_mesons.py) adds a sine profile to the Dirichlet chain of length 50. Its 44 spacings above 0.05 depend on this operator and threshold. To establish a stable gap, identify the operator family on the hull and track a spectral projection under refinement. Computing its topological label is open (`D0-MESON-K0-001`).
+The [finite example](../04_CERTIFICATES/vp_phason_domain_wall_mesons.py) uses a Dirichlet chain with diagonal $2+\sin(\pi j/49)$ for $0\le j<50$ and adjacent entries $-1$. The run gives 44 spacings above 0.05. The check requires at least one and compares the first level against a flat profile at the same seed 400. To establish a stable gap, identify the operator family on the hull and track a spectral projection under refinement. Computing its topological label is open (`D0-MESON-K0-001`).
 
-[The golden gap arithmetic](../03_FORMALIZATION/D0/Claims/KTheoryGapModule.lean) proves $p+p^2=1$ and $0<p<1$. [The interface](../03_FORMALIZATION/D0/Matter/KTheoryGapLabeling.lean) stores flags in a canonical structure. Neither constructs the missing spectral projection. A mass assignment would need a further transfer.
+[The golden gap arithmetic in $p=\varphi^{-1}$](../03_FORMALIZATION/D0/Claims/KTheoryGapModule.lean) proves $p+p^2=1$ and $0<p<1$. [The interface](../03_FORMALIZATION/D0/Matter/KTheoryGapLabeling.lean) stores flags in a canonical structure. Neither constructs the missing spectral projection. A mass assignment would need a further transfer.
 
 ### 04.4.4 CKM as noncommutative phason holonomy
 
-The [finite holonomy example](../03_FORMALIZATION/D0/Matter/CKMPhasonHolonomy.lean) starts with a radial adjacency and a diagonal drift. The commutator entry $(0,1)$ is $(a-1)/2$ for outer radius $a>1$. Separately the transport is given by
+The [finite holonomy example](../03_FORMALIZATION/D0/Matter/CKMPhasonHolonomy.lean) starts with a radial adjacency and a diagonal drift. In the [rational model](../03_FORMALIZATION/D0/Geometry/TorusCore13GeometryOrigin.lean#L70-L99) the drift diagonal is $(1,(a+1)/2,a)$ with $a>1$. Unit hopping between the first two sites gives commutator entry $(0,1)$ equal to $(a+1)/2-1=(a-1)/2$. Separately the transport is given by
 
 ```math
 U=\frac15\begin{pmatrix}3&4&0\\-4&3&0\\0&0&5\end{pmatrix}.
 ```
 
-Its rows are orthonormal and the first row of the squared response is $(9/25,16/25,0)$. This supplies a non-permutation example. The commutator alone does not select the angle.
+Its rows are orthonormal and the first row of the entrywise squared response is $(9/25,16/25,0)$. This supplies a non-permutation example. The commutator alone does not select the angle.
 
 The three interfaces form a triangle with cycle rank $3-3+1=1$ [^b04-29]. Identifying this cycle with the phase in the [three-angle CKM convention](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-ckm-matrix.pdf) requires a map to a complex mixing matrix. The static ratio $M_{ij}={\rm shared}/\sqrt{{\rm cap}_i{\rm cap}_j}$ gives a proposed comparison. A poor fit would exclude that choice alone.
 
@@ -272,7 +272,7 @@ A fourth generation requires a fourth zone only under an additional assignment r
 
 ### 04.4.5 CKM K-class and oriented CP area
 
-[The finite check](../04_CERTIFICATES/vp_ckm_phason_holonomy_k0.py) distinguishes loop reversal from CP violation. For the real $U$ above, the imaginary part of $U_{11}U_{22}\overline{U_{12}U_{21}}$ vanishes. Also, $\operatorname{Tr}[A,D]=0$ for all finite matrices. Neither a sign assigned to a reversal nor this trace computes a nonzero CP area. Constructing the proposed K-class and its physical readout remains open (`D0-CKM-K0-001`, §04.10).
+[The finite check](../04_CERTIFICATES/vp_ckm_phason_holonomy_k0.py) distinguishes loop reversal from CP violation. For a unitary three-family matrix the [area of a unitarity triangle](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-ckm-matrix.pdf#page=2) is half the magnitude of the Jarlskog invariant. In this convention $U_{11},U_{22}$ denote the first two diagonal entries. For the real $U$ above, the imaginary part of $U_{11}U_{22}\overline{U_{12}U_{21}}$ vanishes. Also, $\operatorname{Tr}[A,D]=0$ for all finite matrices. Neither a sign assigned to a reversal nor this trace computes a nonzero CP area. Constructing the proposed K-class and its physical readout remains open (`D0-CKM-K0-001`, §04.10).
 
 ### 04.4.6 CKM↔PMNS hierarchy inversion from rank-nullity
 
