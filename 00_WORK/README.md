@@ -24,6 +24,12 @@ with the checked base. At Ready a GR research PR must gain at least one
 mandatory obligation and lose none. Keep its proof, independent decision
 and final application in the same PR. Other PRs have no growth requirement.
 
+[Verified draft material](../02_REGISTRY/gr_assembly/README.md#verified-draft-material)
+has a separate delivery check after completion of the fixed GR goal. It requires
+the exact change to be pinned on the base, an explicit draft notice and
+unchanged scientific acceptance. The full proof rule still applies to any
+research outside those deliveries.
+
 For mixed PRs the research part determines whether growth is required.
 Book edits alone receive the informational comparison. A new experimental
 driver importing `check_gr_execution` also brings the GR check into scope,

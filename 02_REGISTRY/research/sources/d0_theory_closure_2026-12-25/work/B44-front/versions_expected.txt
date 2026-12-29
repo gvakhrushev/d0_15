@@ -1,0 +1,13 @@
+Record both signs, all 48 ordered squares, exact and rounded
+Rough both signs, all 48 ordered squares, exact and rounded
+n=64 child recursion and signed pair: error after parity <= 64 h^(5/2)
+Record n=64 depth=16: max absolute error <= 1 h^(9/2)
+Rough n=64 depth=16: max absolute error <= 1 h^(9/2)
+n=256 child recursion and signed pair: error after parity <= 64 h^(5/2)
+Record n=256 depth=64: max absolute error <= 1 h^(9/2)
+Rough n=256 depth=64: max absolute error <= 1 h^(9/2)
+n=1024 child recursion and signed pair: error after parity <= 64 h^(5/2)
+Record n=1024 depth=256: max absolute error <= 1 h^(9/2)
+Rough n=1024 depth=256: max absolute error <= 1 h^(9/2)
+signed cancellations=48
+n=1024 both 148 zero, shifts zero, k=5: pass/fail, k=6: pass/pass
