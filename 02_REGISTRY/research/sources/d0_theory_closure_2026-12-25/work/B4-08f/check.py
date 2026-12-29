@@ -70,4 +70,4 @@ if __name__ == '__main__':
         R = Record(3, 8, 8**6, 2**k); v = rows(R, (1, 0, 0, 1, 2, 0, 1, 2, 1), (0, 1, 2), np.random.default_rng(5), 0)[1]
         ref = v if ref is None else ref; print(f'   T = 2^{k}: сдвиг {abs(v-ref):.1e}, n^2/T = {64/2**k:.1e}')
     print('3) обратимость U -> (tr U) I - U, наименьшее |собственное число|:', [(N, round(float(np.abs(np.linalg.eigvals(np.outer(np.eye(N).ravel(), np.eye(N).ravel())-np.eye(N*N))).min()), 6)) for N in (4, 9, 16)])
-    print('4) ширина T для порога N_D n^(N+4)/T при N_D ~ n^N: показатель 2N+4:', {N: 2*N+4 for N in (4, 9, 16)})
+    print('4) ширина T для порога N_D n^8/T при N_D ~ n^N: показатель N+8:', {N: N+8 for N in (4, 9, 16)})
