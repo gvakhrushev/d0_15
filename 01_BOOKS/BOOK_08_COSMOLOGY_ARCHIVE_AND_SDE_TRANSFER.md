@@ -737,19 +737,47 @@ This constrains a difference under the proposed mapping. The algebra does not ca
 
 ### 08.51.4 Local pressure, capacity and density
 
-Adopt a unit step and $\kappa>0$. Then
+Let $\theta_n(x)$ denote the local expansion rate at site $x$ and step $n$. For feedback and capacity pressures at that step, adopt the [unit-step update](../03_FORMALIZATION/D0/Gravity/LocalPressureCapacityDynamics.lean#L28-L51) with one $\kappa>0$,
 
 $$
 \theta_{n+1}(x)=\theta_n(x)+\kappa[P_{\rm fb}(x)-P_{\rm cap}(x)] .
 $$
 
-Balance preserves any current rate. Reversal from $\theta_n>0$ requires $P_{\rm cap}-P_{\rm fb}>\theta_n/\kappa$. The update permits unequal local accelerations (`D0-LOCAL-PRESSURE-CAPACITY-DYNAMICS-001`).
+Balance preserves any current rate. For $\theta_n>0$ a capacity excess slows expansion. It stops expansion in one step at $P_{\rm cap}-P_{\rm fb}=\theta_n/\kappa$ and [reverses it](../03_FORMALIZATION/D0/Gravity/LocalPressureCapacityDynamics.lean#L61-L99) above that value. Two sites have equal increments exactly when their pressure differences agree (`D0-LOCAL-PRESSURE-CAPACITY-DYNAMICS-001`). The rule gives no map from a density to either pressure.
 
-For $\rho_{\max}>0$ the two values $(\rho_{\max},\rho_{\max}/2)$ respect a ceiling and differ. Homogeneity follows from saturation everywhere. The black-hole condition of Book 07 concerns total boundary capacity and gives no such pointwise assertion (`D0-PACKING-LIMIT-HOMOGENEITY-NOGO-001`).
+**A ceiling.** For $\rho_{\max}>0$, the pair $(\rho_{\max},\rho_{\max}/2)$ respects a common ceiling and is inhomogeneous. [Lean](../03_FORMALIZATION/D0/Gravity/LocalPressureCapacityDynamics.lean#L107-L137) uses $(0,1)$ under the ceiling 1 and proves homogeneity assuming saturation **everywhere** (`D0-PACKING-LIMIT-HOMOGENEITY-NOGO-001`). The [boundary comparison](../03_FORMALIZATION/D0/Dynamics/TraceHeatCapacityGravity.lean#L30-L49) underlying [black-hole saturation](../03_FORMALIZATION/D0/Dynamics/TraceHeatCapacityGravity.lean#L67-L77) compares one region's heat content with its boundary capacity. It supplies no pointwise density. See [§07.50](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0750-capacity-rank-and-unitarity) for the normalization.
+
+**How an inhomogeneity grows in one model.** On $N>0$ sites the [entropy flow](../03_FORMALIZATION/D0/Cosmology/EntropyArchiveFlow.lean#L18-L32) preserves mass and homogeneity. This fixes homogeneous inputs as in [§08.37](#0837-results-available-for-a-transfer) (`D0-COSMO-ENTROPY-FLOW-FIXED-POINT-001`). The fixed-point proof needs only the two preservation laws. To test stability one must specify an update.
+
+For a nonzero [zero-sum mode](../03_FORMALIZATION/D0/Cosmology/ZeroMeanModes.lean#L14-L51) $v$ there is a negative component as well as a positive one (`D0-COSMO-ZERO-MEAN-UNDERDENSE-001`). If $Lv=\mu v$ and the linear step on that mode is $I+c\eta L$, then
+
+$$
+v+c\eta Lv=(1+c\eta\mu)v,\qquad \lambda=1+c\eta\mu>1\quad(c,\eta,\mu>0).
+$$
+
+The [eigenvector identity](../03_FORMALIZATION/D0/Cosmology/LinearizedEntropyFlow.lean#L6-L18) and the [chosen plus sign](../03_FORMALIZATION/D0/Cosmology/EntropyJacobianSign.lean#L6-L24) are the content of `D0-COSMO-JACOBIAN-INSTABILITY-001` and `D0-COSMO-JACOBIAN-SIGN-001`. To apply this to the exponential update of §08.37 at density $c\mathbf1$, take a linear score operator $G$. For input $c\mathbf1+\epsilon v$, the weights $u_i=\rho_i e^{s_i}$ have derivative $v+c\eta Gv$. Differentiating $Mu/\sum_i u_i$ subtracts the mean of that derivative, giving $v+c\eta(Gv-\overline{Gv}\mathbf1)$. The displayed multiplier applies if $Gv=\mu v$. The choice of $G$ matters.
+
+For a negative component $v_i$ the three linear densities $c+v_i\lambda^j$, $j=-1,0,1$, stay positive if $c+v_i\lambda>0$. Their reciprocals then have [positive second difference](../03_FORMALIZATION/D0/Cosmology/TransientAcceleration.lean#L52-L70) (`D0-COSMO-TRANSIENT-ACCELERATION-001`). Yet $c+v_i\lambda^k$ eventually falls below [any fixed real bound](../03_FORMALIZATION/D0/Cosmology/InstabilitySaturation.lean#L6-L38), since $\lambda^k\ge1+k(\lambda-1)$ (`D0-COSMO-INSTABILITY-SATURATION-001`). Thus a positive trajectory must depart from that exact geometric law. This argument leaves the subsequent mechanism open.
+
+**Check the matrix.** The [cycle experiment](../04_CERTIFICATES/vp_archive_friedmann_instability.py#L57-L107) uses $I+0.1L$ with the cycle Laplacian. The [printed line mentioning $L^+$](../04_CERTIFICATES/vp_archive_friedmann_instability.py#L258-L265) refers to a different operator. At level 8 there are ten sites. The alternating vector has eigenvalue 4 for $L$ and $1/4$ for its pseudoinverse. The multipliers are $1.4$ and $1.025$. With $c=1$ the code sets the initial underdensity to $1/(2\lambda)=5/14$. This gives the triple $(73/98,9/14,1/2)$ with reciprocal second difference $152/657$.
+
+The [30 updates](../04_CERTIFICATES/vp_archive_friedmann_instability.py#L122-L168) on cycles of sizes $7,10,15,23$ use a floor of $0.1$ with mass correction. The reported `saturation_idx` is the first sampled index with an absolute gap above $0.01$ between corrected and linear density at one site. The test of [ten positive coefficients](../04_CERTIFICATES/vp_archive_friedmann_instability.py#L169-L175) uses only the linear multiplier. A gap does not establish return to homogeneity.
+
+**Which lower bound?** The [flow record](../03_FORMALIZATION/D0/Cosmology/EntropyArchiveFlow.lean#L21-L25) allows the floor to depend on the input. For example, on two sites send $(x,y)$ to $(x/2,y+x/2)$ if $0<x<y$ and leave it unchanged otherwise. This preserves mass, homogeneity and positivity. From $(1,2)$ the smaller component tends to zero.
+
+Now require a single $b>0$ with $\rho_{k,i}\ge b$ for every step and site. The [volume estimate](../03_FORMALIZATION/D0/Cosmology/ArchiveVolumeBounds.lean#L25-L58) gives
+
+$$
+V_k=\frac1N\sum_i\frac1{\rho_{k,i}}\le\frac1b.
+$$
+
+Hence $\Delta^2 V_k\ge\epsilon>0$ cannot hold forever. Summing twice would give $V_k\ge V_0+k\Delta V_0+\epsilon k(k-1)/2$ (`D0-COSMO-VOLUME-FLOOR-BOUND-001`). The second difference can still be positive at every step. At two sites take densities $1\pm(1+2^k)^{-1/2}$. The lower bound $1-1/\sqrt2$ holds for $k\ge0$ and $V_k=1+2^{-k}$ gives $\Delta^2 V_k=2^{-k-2}$.
+
+For the weighted matrix $A$ of §08.37, a constant diagonal $L_{ii}=d\ne0$ gives [$V_k=\operatorname{Tr}A/(Nd)$](../03_FORMALIZATION/D0/Geometry/ConformalLaplacianTrace.lean#L39-L59) at that step (`D0-COSMO-CONFORMAL-TRACE-001`). The trace here is of $A$ itself. Converting this statistic to a physical volume or the acceleration of the local pressure model needs a separate measurement law.
 
 ### 08.51.5 What a second measurement adds
 
-The local representation assumes all three equalities
+The [local representation](../03_FORMALIZATION/D0/Bridge/LocalRaychaudhuriRepresentation.lean#L76-L96) on a set of sites supplies $\kappa>0$, real fields and three pointwise equalities,
 
 $$
 \kappa P_{\rm cap}=\theta^2/3+\sigma^2+F_{\rm matter},\quad
@@ -757,19 +785,21 @@ $$
 a_{\rm measured}=\kappa(P_{\rm fb}-P_{\rm cap}).
 $$
 
-Eliminating the pressures gives $a_{\rm measured}=\omega^2+D_{\rm archive}-\theta^2/3-\sigma^2-F_{\rm matter}$. The substitutions are the content of `D0-LOCAL-RAYCHAUDHURI-REPRESENTATION-001`. A physical realization must justify each equality, its units and the time step.
+Substitution gives $a_{\rm measured}=\omega^2+D_{\rm archive}-\theta^2/3-\sigma^2-F_{\rm matter}$ ([proof](../03_FORMALIZATION/D0/Bridge/LocalRaychaudhuriRepresentation.lean#L106-L114), `D0-LOCAL-RAYCHAUDHURI-REPRESENTATION-001`). Here $\sigma^2$ and $\omega^2$ denote the supplied shear and vorticity terms. The record types each as a real number. A physical realization must justify their values, all three equalities, the units and the time step.
 
-A measured difference $D-F$ is invariant under $(D,F)\mapsto(D+g,F+g)$. Thus the difference alone cannot identify $D$. Measuring $F$ independently would give $D=(D-F)+F$ (`D0-NET-RESPONSE-DARK-DECOMPOSITION-NOGO-001`). This is why using the same BAO residual twice cannot establish a dark response.
+Put $F=\theta^2/3+\sigma^2+F_{\rm matter}$ and $D=D_{\rm archive}$. With $\omega^2$ independently known, the net reading is $a_{\rm measured}-\omega^2=D-F$. For unrestricted fields it is unchanged under $(D,F)\mapsto(D+g,F+g)$. On any nonempty set, $(0,0)$ and $(1,1)$ as pairs of constant fields give the same net reading, so [no universal recovery of $D$](../03_FORMALIZATION/D0/Bridge/LocalRaychaudhuriRepresentation.lean#L183-L235) from it is possible (`D0-NET-RESPONSE-DARK-DECOMPOSITION-NOGO-001`).
+
+An independent measurement of $F$ fixes $D$ by [addition](../03_FORMALIZATION/D0/Bridge/LocalRaychaudhuriRepresentation.lean#L238-L248). Starting from acceleration alone, [the recovery formula](../03_FORMALIZATION/D0/Bridge/LocalRaychaudhuriRepresentation.lean#L162-L170) needs $F-\omega^2$ or enough independent data to compute it. Counting the same BAO residual twice supplies no second measurement.
 
 ## 08.V16-REMNANT-LIFETIME-GUARDRAIL
 
-The partition in §08.6.1 has $\Delta B_n>0$, $\Delta^2B_n<0$, $\Delta^2R_n>0$. The loop in §08.6.2 has $L'>0$ and $L''<0$ in its stated domain (`D0-IM-COSMO-003` and `D0-IM-COSMO-004`). Inverting the relative ratio and introducing a positive energy scale gives
+The [partition](#0861-relative-and-absolute-changes) has $\Delta B_n>0$, $\Delta^2B_n<0$ and $\Delta^2R_n>0$. The [scalar loop](#0862-logarithmic-derivative-of-a-loop) has $L'>0$ and $L''<0$ in its stated domain (`D0-IM-COSMO-003` and `D0-IM-COSMO-004`). These signs do not determine a stopping event. Prescribe a relative threshold $R_*\ge0$ and assign a time $h/\Lambda_{\rm act}$ per step with $\Lambda_{\rm act}>0$. Continuous interpolation gives
 
 $$
 n_*=\log(1+R_*)/\log\varphi,\qquad \tau_*=n_*h/\Lambda_{\rm act}.
 $$
 
-[Book 07 §07.44](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0744-from-a-fixed-split-to-a-history) explains the missing mass evolution and clock calibration. Choosing $n_*$ from a desired lifetime would fit the answer. `REMNANT-LIFETIME-PASSPORT-TARGET` remains open.
+The first integer step with $R_n\ge R_*$ is $\lceil n_*\rceil$. For $R_*=1$ it is 2, since $R_1<1<R_2$. [Book 07 §07.44](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0744-from-a-fixed-split-to-a-history) explains the missing mass evolution and calibration to retarded time. Choosing $R_*$ from a desired lifetime would fit the answer. [`REMNANT-LIFETIME-PASSPORT-TARGET`](../02_REGISTRY/research/D0_V16_ARCHITECTURE_CHANNEL_DYNAMICS_SYNTHESIS.md#L139-L156) remains open.
 
 ## 08.52 The extra expanding solution
 
