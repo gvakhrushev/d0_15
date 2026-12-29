@@ -1596,50 +1596,49 @@ This tests the inference from a local cost to a uniform bound. Deriving the addi
 
 ## 07.34 What Book 08 can use
 
-The finite trace identities, bounds and controlled examples give checks for candidate cosmological operators. A comparison with data needs a background, a physical redshift law, an observation window, uncertainties and a specified likelihood. A trace or an uncalibrated ratio does not determine a survey amplitude or the present expansion rate.
+The [finite traces](#076-geometric-heat-trace-and-einstein-interface) constrain candidate cosmological operators. To compare with a survey, [Book 08 §08.3](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#083-finite-response-and-survey-comparison) needs a background, a physical redshift law, an observation window, uncertainties and a specified likelihood. For example, a table of ratios $H(z)/H_0$ is unchanged when all rates are multiplied by the same positive constant. Recovering $H_0$ in physical units needs a [calibration](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#088-calibration).
 
 ## 07.35 The transverse-traceless sector
 
-A transverse-traceless (TT) mode is a symmetric perturbation satisfying a specified transversality condition and zero trace in a specified metric. The words *specified* matter here.
+A transverse-traceless (TT) mode is a symmetric perturbation satisfying a transversality condition and zero trace. Which trace and which direction does the test use?
 
-[FiniteSpin2](../03_FORMALIZATION/D0/Geometry/FiniteSpin2.lean) uses a rational symmetric matrix, ordinary diagonal trace and a supplied transversality predicate. The input `FiniteWeakFieldQuotient` contains representatives and proofs of reconstruction and of the two annihilation statements. The following theorems extract these properties.
+The [abstract mode of §07.5](#a-finite-tt-mode) uses a rational symmetric matrix, ordinary trace and a supplied transversality predicate. [`FiniteWeakFieldQuotient`](../03_FORMALIZATION/D0/Geometry/FiniteSpin2.lean#L64-L74) stores representatives and three propositions together with proofs. Check their meaning on the chosen fields before applying the following results.
 
-- `finite_weak_field_quotient_yields_tt_representative`
-- `finite_gauge_trace_quotient_closed`
-- `finite_conserved_stress_spin2_coupling_closed`
-- `finite_trace_mode_removed_from_spin2_carrier`
+- [`finite_weak_field_quotient_yields_tt_representative`](../03_FORMALIZATION/D0/Geometry/FiniteSpin2.lean#L77-L82) reads the three properties of the supplied TT representative.
+- [`finite_gauge_trace_quotient_closed`](../03_FORMALIZATION/D0/Geometry/FiniteSpin2.lean#L85-L91) returns the reconstruction and two annihilation statements.
+- [`finite_conserved_stress_spin2_coupling_closed`](../03_FORMALIZATION/D0/Geometry/FiniteSpin2.lean#L94-L102) combines both annihilations with the TT properties.
+- [`finite_trace_mode_removed_from_spin2_carrier`](../03_FORMALIZATION/D0/Geometry/FiniteSpin2.lean#L105-L108) gives its zero ordinary trace.
 
-**An independent trace condition.** For the Lorentzian conventions of §07.38 take $T=\operatorname{diag}(0,0,1,1)$. It satisfies $T\eta k=0$, yet $\operatorname{Tr}(T\eta)=-2$. Transversality alone does not eliminate the trace. A scalar Poisson response gives neither the quotient nor the physical stress map.
+**Two independent restrictions.** For the [signed convention of §07.38](#0738-the-explicit-four-role-projector) take $T=\operatorname{diag}(0,0,1,1)$. It satisfies $T\eta k=T\eta u=0$, yet $\operatorname{Tr}(T\eta)=-2$. Conversely $kk^\top$ is transverse with zero signed trace because $k^\top\eta k=0$, yet $kk^\top\eta u=k$. Its ordinary trace is two. Neither the time condition nor the trace condition can be dropped from this concrete definition. A scalar Poisson response supplies no physical map to this space.
 
 ## 07.36 What fixes the tick ratio?
 
-[FiniteCausalTickSection](../03_FORMALIZATION/D0/Bridge/InternalConeSpeed.lean) assumes that the line tick and time tick are both equal to one positive section tick. Dividing them gives one, also after a common positive rescaling. This is `finite_causal_tick_section_cone_speed_eq_one`.
+[`FiniteCausalTickSection`](../03_FORMALIZATION/D0/Bridge/InternalConeSpeed.lean#L43-L71) equates both the line tick and the time tick to the same positive rational section tick. Their ratio is one (`finite_causal_tick_section_cone_speed_eq_one`), also after a [common positive rescaling](../03_FORMALIZATION/D0/Bridge/InternalConeSpeed.lean#L77-L94). Rescaling only the line tick by two would change the ratio to two and violate one of the inputs.
 
-`D0.Bridge.FiniteLorentzTickGaugeClosure` combines this equality with `roleSignature = (1,3)`. Its export lemmas distinguish that ordered pair from $(4,0)$ and $(2,2)$. To turn a tick ratio into a signal speed, an evolution must carry a disturbance a specified distance per tick and constrain faster propagation.
+[`FiniteLorentzTickGaugeClosure`](../03_FORMALIZATION/D0/Bridge/TickGaugeLorentz.lean#L14-L52) combines this equality with `roleSignature = (1,3)`. The [sign assignment](../03_FORMALIZATION/D0/Algebra/RoleSignature.lean#L10-L26) gives $+1$ to A and $-1$ to B, C and D. Counting the signs [excludes the pairs](../03_FORMALIZATION/D0/Algebra/LorentzNoGo.lean#L5-L20) $(4,0)$ and $(2,2)$ under this assignment. To turn a tick ratio into a signal speed, an evolution must carry a disturbance a specified distance per tick and constrain faster propagation.
 
 ## 07.37 What the dynamics theorem takes as input
 
-[FiniteSpin2Dynamics](../03_FORMALIZATION/D0/Geometry/FiniteSpin2Dynamics.lean) includes a function from TT modes to TT modes. It also requires proofs of the propagation equation, unique coupling, the two-polarization interpretation and exclusion of scalar and vector ghosts. `finite_spin2_dynamics_closed` collects the four supplied proofs. To apply it one must state those predicates for a physical evolution and discharge them.
+[`FiniteSpin2Dynamics`](../03_FORMALIZATION/D0/Geometry/FiniteSpin2Dynamics.lean#L7-L24) includes a function from TT modes to TT modes. It requires propositions and proofs for the propagation equation, unique coupling, the two-polarization interpretation and exclusion of scalar and vector ghosts. [`finite_spin2_dynamics_closed`](../03_FORMALIZATION/D0/Geometry/FiniteSpin2Dynamics.lean#L49-L54) collects those four proofs. The types alone allow all four propositions to be `True`. A physical application must state them for the actual evolution and discharge them.
 
 An identity map and a zero map both preserve a linear TT subspace. They have quite different predictions for a second observation. The image condition cannot select a propagation equation.
 
-
 ## 07.38 The explicit four-role projector
 
-In [FiniteSpin2WaveOperator](../03_FORMALIZATION/D0/Geometry/FiniteSpin2WaveOperator.lean) use the four-coordinate conventions
+In [`FiniteSpin2WaveOperator`](../03_FORMALIZATION/D0/Geometry/FiniteSpin2WaveOperator.lean#L12-L33) the coordinates are ordered as time, $x,y,z$. Use
 
 $$
 \eta=\operatorname{diag}(1,-1,-1,-1),\qquad k=(1,1,0,0)^\top,\qquad u=(1,0,0,0)^\top.
 $$
 
-The two polarizations vanish outside the last two coordinates. There their matrices are
+For a symmetric $h$, the [three conditions](../03_FORMALIZATION/D0/Geometry/FiniteSpin2WaveOperator.lean#L62-L84) are $\operatorname{Tr}(h\eta)=0$, $h\eta k=0$ and $h\eta u=0$. The last condition kills column zero. The middle one equates columns zero and one. Symmetry removes the corresponding rows. The remaining $y,z$ block must have ordinary trace zero, so it is a linear combination of
 
 $$
 e_+=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
 e_\times=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
 $$
 
-For $\langle A,B\rangle=\operatorname{Tr}(A\eta B\eta)$ the two are orthogonal with squared norm two. Hence
+For $\langle A,B\rangle=\operatorname{Tr}(A\eta B\eta)$ these matrices are [orthogonal with squared norm two](../03_FORMALIZATION/D0/Geometry/FiniteSpin2WaveOperator.lean#L116-L146). This pairing is positive on their span but indefinite on all symmetric matrices. The symmetric matrix with just two unit entries at $(0,1),(1,0)$ has self-pairing $-2$. Given any map $L$ on symmetric matrices, define
 
 $$
 \Pi h=\tfrac12\langle e_+,h\rangle e_+
@@ -1647,31 +1646,44 @@ $$
 W_L(h)=\Pi L(\Pi h).
 $$
 
-`PiTT4` is idempotent and kills the trace direction $\eta$ and the gauge directions $k\xi^\top+\xi k^\top$. Its image is TT. For `WTT4`, vanishing on those inputs also uses $L(0)=0$. Nonnegative energy requires positivity of $L$ on the TT sector. Taking $L=-I$ gives energy $-2$ on $e_+$ while preserving that sector.
+The coefficients are $(h_{22}-h_{33})/2$ and $h_{23}$. Thus [`PiTT4`](../03_FORMALIZATION/D0/Geometry/FiniteSpin2WaveOperator.lean#L160-L198) is idempotent with precisely the TT image described above. The coefficients vanish on [the trace direction and the gauge directions](../03_FORMALIZATION/D0/Geometry/FiniteSpin2WaveOperator.lean#L201-L230) $\eta$ and $k\xi^\top+\xi k^\top$.
 
-The exact test `vp_finite_spin2_wave_operator_concrete.py` checks all ten basis elements of symmetric four-by-four matrices. Its positive energy example uses $L=I$, so $W_I=\Pi$. It tests no spatial or temporal propagation.
+On every such input $W_L$ returns $\Pi L(0)$. The [Lean lemmas for `WTT4`](../03_FORMALIZATION/D0/Geometry/FiniteSpin2WaveOperator.lean#L239-L263) assume $L(0)=0$. The exact condition for vanishing is $\Pi L(0)=0$. A constant map with value $\eta$ satisfies this condition and one with value $e_+$ fails it.
+
+By [self-adjointness of the projector](../03_FORMALIZATION/D0/Geometry/FiniteSpin2WaveOperator.lean#L265-L282), $\langle h,W_L(h)\rangle=\langle\Pi h,L(\Pi h)\rangle$. Nonnegativity therefore requires a separate sign condition on the TT sector. Taking $L=-I$ gives $-2$ on $e_+$ while preserving that sector. The [coupling identity](../03_FORMALIZATION/D0/Geometry/FiniteSpin2WaveOperator.lean#L299-L315) for stress uses an input already of the form $a e_++b e_\times$.
+
+The [exact test](../04_CERTIFICATES/vp_finite_spin2_wave_operator_concrete.py#L123-L163) checks the projector on all ten basis elements of symmetric four-by-four matrices. Its positive energy example uses $L=I$, so $W_I=\Pi$. For [Book 09 §09.02](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0902-a-traceless-stretch), applying the coefficients above to the spatial diagonal $(2,-1,-1)$ gives zero, while $(-1,2,-1)$ gives $3e_+/2$. The [two orientations](../04_CERTIFICATES/vp_finite_spin2_wave_operator_concrete.py#L175-L189) test sensitivity to direction. Neither evolves a signal.
 
 ## 07.39 Counting polarizations
 
-The explicit projector has rank two and kernel dimension eight (`D0-SPIN2-001`). The two matrices above are linearly independent, and every output is a linear combination of them. The corresponding component arithmetic is $10-8=2$.
+The [statement for `D0-SPIN2-001`](../03_FORMALIZATION/D0/Claims/Spin2TT.lean#L28-L54) tests the displayed matrices, distinguishes them up to sign and checks $10-8=2$. Linear independence follows from the two independent entries $h_{22}$ and $h_{23}$ in the TT block. Thus the projector has rank two and kernel dimension eight. Equivalently, fixing column zero gives four constraints, column one adds three after symmetry, and the transverse trace adds one.
 
-`D0.Geometry.FiniteSpin2DOF` evaluates the supplied massless count $d(d-3)/2$ at $d=4$. To interpret the eight removed dimensions as gauge and constraints in a particular dynamics one needs its equations and a proof of independence of the reductions. The four gauge generators and one trace generator alone span at most five dimensions.
+[`FiniteSpin2DOF`](../03_FORMALIZATION/D0/Geometry/FiniteSpin2DOF.lean#L7-L23) evaluates the supplied massless count $d(d-3)/2$ at $d=4$. The four gauge generators and one trace generator span just five dimensions here. Indeed in $k\xi^\top+\xi k^\top+c\eta=0$, entry $(2,2)$ gives $c=0$, entry $(0,0)$ gives $\xi_0=0$, and row zero then gives $\xi=0$. Interpreting the full reduction dynamically requires the equations and independence of the physical constraints.
+
 <a name="0740-entropic-archive-to-macro-einstein-interface"></a>
 ## 07.40 Capacity, flux and a macroscopic interpretation
 
-[EntropicArchiveInterface](../03_FORMALIZATION/D0/Gravity/EntropicArchiveInterface.lean) uses symmetric nonnegative edge weights. A region $S$ has cut capacity
+[`EntropicArchiveInterface`](../03_FORMALIZATION/D0/Gravity/EntropicArchiveInterface.lean#L12-L32) uses symmetric nonnegative rational edge weights. A region $S$ has cut capacity
 
 $$
 C(\partial S)=\frac14\sum_{i\in S,j\notin S}w_{ij}.
 $$
 
-Nonnegativity and symmetry of the graph Laplacian follow at the indicated scope. Zero net flux at each vertex implies zero total flux. The tension energy result uses the supplied sign hypotheses (`D0-GRAVITY-ENTROPIC-ARCHIVE-001`). The divisor four is in the definition.
+The divisor four is in the definition. The [formal statements](../03_FORMALIZATION/D0/Gravity/EntropicArchiveInterface.lean#L45-L69) include nonnegativity of the capacity and symmetry of the matrix $L$. Under this definition $L_{ii}=\sum_j w_{ij}$ and $L_{ij}=-w_{ij}$ off the diagonal. Pairing the two orientations gives
 
-In `D0-MINCUT-001` the only positive directed arcs are $0\to2$ and $1\to3$, each of capacity two. The cut from $\{0,1\}$ counts both, while the cut from $\{0,2\}$ to its complement costs zero and separates 0 from 3. The latter realizes the minimum.
+$$
+x^\top Lx=\sum_{i<j}w_{ij}(x_i-x_j)^2+\sum_i w_{ii}x_i^2\ge0.
+$$
 
-`D0-FOURCOLOR-HORIZON-CAPACITY-001` and `vp_fourcolor_horizon_capacity.py` compare $K_4$ with the scene. Four pairwise adjacent vertices require four colours. The scene has a three-colouring (§07.21). These results do not select the entropy normalization.
+Thus $L$ is positive semidefinite, though an off-diagonal entry can be negative. The row sum at $i$ is $w_{ii}$. To use a constant zero mode as in [§07.32](#0732-the-missing-mode-in-the-poisson-equation), set the diagonal weights to zero. A one-vertex graph with $w_{00}=1$ has capacity zero and $L=(1)$.
 
-`D0-GRAVITY-MACRO-EINSTEIN-INTERFACE-001` packages finite hypotheses (§07.18). The missing physical step is to derive the same action and source that enter the independent equations of §07.0.
+For an [antisymmetric flux](../03_FORMALIZATION/D0/Gravity/EntropicArchiveInterface.lean#L78-L97) the total over all ordered pairs vanishes already by cancellation. Local conservation is stronger. A unit transfer from one vertex to another gives net fluxes $1,-1$. A unit circulation around the [four-cycle](../04_CERTIFICATES/vp_entropic_archive_gravity.py#L59-L86) gives zero at each vertex. The cut around two consecutive vertices has weight two and capacity $1/2$. The [tension energy](../03_FORMALIZATION/D0/Gravity/EntropicArchiveInterface.lean#L100-L119) is capacity times a supplied nonnegative pressure (`D0-GRAVITY-ENTROPIC-ARCHIVE-001`).
+
+The [directed cut of §07.21](#0721-boundary-counts-and-the-proposed-area-law) (`D0-MINCUT-001`) uses raw capacities. The vertex sets $\{0,1\}$ and $\{0,2\}$ there give four and zero. Those arc weights are asymmetric, so one cannot substitute them into this graph record.
+
+For `D0-FOURCOLOR-HORIZON-CAPACITY-001` the [colouring check](../04_CERTIFICATES/vp_fourcolor_horizon_capacity.py#L12-L24) rules out all $3^4$ assignments of three colours on $K_4$. The scene admits three colours and contains the triangle $(0,9,20)$. Neither chromatic number fixes the capacity per edge.
+
+The [entropic gravity assumption](../03_FORMALIZATION/D0/Bridge/VerlindeEntropicBridge.lean#L13-L25) supplies the relation between the two physical responses. `D0-GRAVITY-MACRO-EINSTEIN-INTERFACE-001` packages the finite hypotheses of [§07.18](#0718-how-to-test-a-continuum-interpretation). Applying the construction of [§07.0](#070-from-verification-to-the-field-equations) to such a graph would require a map preserving the physical source, action variation and independent equations.
 
 ## 07.41 From heat traces to a finite response
 
