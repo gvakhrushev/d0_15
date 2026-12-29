@@ -11,7 +11,12 @@ ROOT = HERE.parents[3]
 PROJECT = ROOT / "03_FORMALIZATION"
 ARCHIVE = ROOT / "02_REGISTRY/audit_2026_12_29/inputs/ChargeLocalization.lean"
 SOURCE = HERE / "Application.lean"
+FLT = PROJECT / ".lake/packages/mathlib/Mathlib/NumberTheory/FLT"
 PINS = {
+    PROJECT / "lean-toolchain": "54727eec5cba149c18842e6deb5c41b369d66455c93ce135d7d5347c782b2325",
+    PROJECT / "lake-manifest.json": "4ed211000f753c64c6b1fc155970f6b28c9500763f1ad520d8762ae165ac24fa",
+    FLT / "Basic.lean": "4007b6455eea58863e8842355d4ae8c2a38b7cc3d6b2dcbc6ef68f697beeb42c",
+    FLT / "Three.lean": "93096837382e572977abeb7e5338f6f449e78fd61b5b1c8bf94ffe55e531a689",
     ARCHIVE: "9c8f4732753c40e157baea4a403807bd110e678f32afcb2d58b1a0ea3f011b98",
     PROJECT / "D0/Spectral/DarkArchiveStructure.lean":
         "042180da9d6478b68392ade034a24e784aad7c140249384c15ed01c8416b8bde",
@@ -32,6 +37,7 @@ PINS = {
 }
 
 NAMES = [
+    "fermatLastTheoremFor_iff_rat", "fermatLastTheoremThree",
     "D0Audit.Charge.independent_localization_iff_neutral", "D0Audit.Charge.on_chosen_plane",
     "D0.Matter.HyperchargeBLDirectionBridge.hypercharge_of_zone_localization",
     "D0.Matter.matter_localization_observable_canonicity_owner",
@@ -41,6 +47,8 @@ coefficients fixed_plane selected free_b_forced free_a_not_forced no_single_prep
 single_sample single_sample_first two_neutral_candidates normalized_alternative outside_plane
 one_reading uniform alt_charged drop_kernel drop_zero drop_sixth spill_profile first_is_weaker
 sign_iff three_readings sign_test calibrated sign_without_neutrality
+rational_cube neutral_anomalies candidates separates_iff calibrated_reduced
+record_canonicity three_values_insufficient sign_record
 """.split()]
 
 HEADER = """import Application
@@ -56,6 +64,10 @@ example (X : Charges) (s : States) (r : Probe)
     (ha : D0.Matter.HyperchargeAnomalyVariety.AnomalyFree X)
     (hf : Fits s r X) (hn : X 0 = 1 / 6) :
     measured s r 0 * measured s r 1 < 0 ↔ X = Yhc := calibrated ha hf hn
+example {s : States} {r : Probe} {X : Charges}
+    (h2 : su2 X = 0) (h3 : su3 X = 0) (hc : cubic X = 0)
+    (hf : Fits s r X) (hn : X 0 = 1/6) :
+    measured s r 1 < 0 ↔ X = Yhc := calibrated_reduced h2 h3 hc hf hn
 """
 BAD = "example : Fits (tagged Yhc) first (combo 2 0) := two_neutral_candidates.2.2.1\n"
 

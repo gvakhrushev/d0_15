@@ -1,4 +1,5 @@
 import ChargeLocalization
+import Mathlib.NumberTheory.FLT.Three
 import D0.Foundation.ObservableCompletionCanonicity
 
 /-!
@@ -357,5 +358,142 @@ theorem sign_without_neutrality :
   refine ⟨combo (1/3) (1/3), combo_anomaly_free .., ?_⟩
   norm_num [combo, Yhc, bMinusL, D0.Matter.HyperchargeAnomalyVariety.Y,
     D0.Matter.HyperchargeFlowLattice.bMinusL]
+
+/- Which tests are independent after a neutral sixth reading?
+   The carrier in the consumer is rational. This step uses it essentially. -/
+
+theorem rational_cube {x y z : ℚ} (h : x^3 + y^3 = z^3) : x + y = z := by
+  have inj : Function.Injective (fun x : ℚ => x ^ 3) := Odd.pow_injective (by decide : Odd 3)
+  by_cases hx : x = 0
+  · rw [hx, zero_add]
+    exact inj (by simpa [hx] using h)
+  by_cases hy : y = 0
+  · rw [hy, add_zero]
+    exact inj (by simpa [hy] using h)
+  by_cases hz : z = 0
+  · have e : x = -y := by
+      apply inj
+      change x ^ 3 = (-y)^3
+      rw [hz] at h
+      linarith
+    rw [e, neg_add_cancel, hz]
+  exact ((fermatLastTheoremFor_iff_rat.mp fermatLastTheoremThree) x y z hx hy hz h).elim
+
+/-- Recover the gravitational equation before calling the six-field classification. -/
+theorem neutral_anomalies {X : Charges} (hn : X 5 = 0) :
+    AnomalyFree X ↔ su2 X = 0 ∧ su3 X = 0 ∧ cubic X = 0 := by
+  refine ⟨fun h => h.2, ?_⟩
+  rintro ⟨h2, h3, hc⟩
+  refine ⟨?_, h2, h3, hc⟩
+  change 3 * X 0 + X 3 = 0 at h2
+  change 2 * X 0 + X 1 + X 2 = 0 at h3
+  have hl : X 3 = -3 * X 0 := by linarith
+  have hd : X 2 = -2 * X 0 - X 1 := by linarith
+  have sum : (4 * X 0 + X 1)^3 + (2 * X 0 - X 1)^3 = (X 4)^3 := by
+    norm_num [cubic, D0.Matter.HyperchargeFlowLattice.cubicSum,
+      D0.Matter.HyperchargeFlowLattice.mult, hn, hd, hl] at hc
+    linarith
+  have he := rational_cube sum
+  norm_num [D0.Matter.HyperchargeFlowLattice.gravSum,
+    D0.Matter.HyperchargeFlowLattice.mult, hn, hd, hl]
+  linarith
+
+/-- Every such candidate can be localized with independent states.
+    No carrier or readout is assumed to select the labels in advance. -/
+def Candidate (X : Charges) : Prop :=
+  su2 X = 0 ∧ su3 X = 0 ∧ cubic X = 0 ∧ X 0 = 1/6 ∧ Free X
+
+theorem candidates (X : Charges) : Candidate X ↔ X = Yhc ∨ X = swapped := by
+  constructor
+  · rintro ⟨h2, h3, hc, hq, free⟩
+    have hn := (free_iff X).mp free
+    have hf := (neutral_anomalies hn).mpr ⟨h2, h3, hc⟩
+    obtain ⟨q, t, s, rfl, h⟩ :=
+      (D0.Matter.HyperchargeAnomalyVariety.six_field_classification _).mp hf
+    change q = 1/6 at hq
+    change 3*q-s = 0 at hn
+    have hs : s = 1/2 := by linarith
+    rcases h with h0 | hsame | hother
+    · exfalso
+      linarith
+    · right
+      rw [← hsame, hq, hs]
+      rfl
+    · left
+      have ht : t = -1/2 := by linarith
+      rw [hq, ht, hs]
+      funext i
+      fin_cases i <;> norm_num [sixCharges, Yhc, D0.Matter.HyperchargeAnomalyVariety.Y]
+  · rintro (rfl | rfl)
+    · obtain ⟨_, h2, h3, hc⟩ := Y_anomaly_free
+      exact ⟨h2, h3, hc, rfl, (free_iff _).mpr rfl⟩
+    · obtain ⟨_, h2, h3, hc⟩ := outside_plane.1
+      exact ⟨h2, h3, hc, rfl, (free_iff _).mpr (by norm_num [swapped, sixCharges])⟩
+
+/-- A criterion for any proposed retained record, including a constant or an
+    unordered record. Physical access to a separating observation is extra. -/
+theorem separates_iff {O : Type} (observe : Charges → O) :
+    (∀ X Z, Candidate X → Candidate Z → observe X = observe Z → X = Z) ↔
+    observe Yhc ≠ observe swapped := by
+  constructor
+  · intro all_same eq
+    have h := all_same Yhc swapped ((candidates _).mpr (.inl rfl))
+      ((candidates _).mpr (.inr rfl)) eq
+    have bad := congrFun h 1
+    norm_num [swapped, sixCharges, Yhc, D0.Matter.HyperchargeAnomalyVariety.Y] at bad
+  · intro diff X Z hx hz eq
+    rcases (candidates X).mp hx with rfl | rfl <;> rcases (candidates Z).mp hz with rfl | rfl
+    · rfl
+    · exact (diff eq).elim
+    · exact (diff eq.symm).elim
+    · rfl
+
+/-- Feed the weaker input directly to the proof for an actual fixed detector. -/
+theorem calibrated_reduced {s : States} {r : Probe} {X : Charges}
+    (h2 : su2 X = 0) (h3 : su3 X = 0) (hc : cubic X = 0)
+    (fit : Fits s r X) (hq : X 0 = 1/6) :
+    measured s r 1 < 0 ↔ X = Yhc := by
+  obtain ⟨hk, hz, he⟩ := (fits_iff ..).mp fit
+  have hn := (congrFun he 5).trans ((uniform _).mp hk r hz)
+  have hf := (neutral_anomalies hn).mpr ⟨h2, h3, hc⟩
+  rw [← calibrated hf fit hq, ← congrFun he 0, hq]
+  constructor <;> intro h <;> linarith
+
+
+/-- Condition on the actual retained record. The fibre is inhabited by X.
+    This is the M1 question for the *labelled array*, not for its total. -/
+theorem record_canonicity {O : Type} (observe : Charges → O) :
+    (∀ X, Candidate X → M1Forced
+      (CompletionForcesReadout (fun Z => Candidate Z ∧ observe Z = observe X) id) X) ↔
+    observe Yhc ≠ observe swapped := by
+  rw [← separates_iff]
+  constructor
+  · intro canonical X Z hx hz eq
+    exact (canonical Z hz).forced X ⟨hx, eq⟩
+  · intro sep X hx
+    exact constant_readout_m1_forced _ id X ⟨hx, rfl⟩
+      (fun Z h => sep Z X h.1 hx h.2)
+
+/-- Reusing the doublet and neutral singlet readings leaves both completions. -/
+theorem three_values_insufficient :
+    ¬ ∃ out, M1Forced (CompletionForcesReadout
+      (fun X => Candidate X ∧ X 3 = Yhc 3 ∧ X 5 = 0) id) out := by
+  apply distinct_readouts_no_m1_forced _ id (a := Yhc) (b := swapped)
+  · exact ⟨(candidates _).mpr (.inl rfl), rfl, rfl⟩
+  · exact ⟨(candidates _).mpr (.inr rfl), outside_plane.2.2.1,
+      by norm_num [swapped, sixCharges]⟩
+  · intro h
+    have e := congrFun h 1
+    norm_num [swapped, sixCharges, Yhc, D0.Matter.HyperchargeAnomalyVariety.Y] at e
+
+def negativeFirstSinglet (X : Charges) : Bool := decide (X 1 < 0)
+
+/-- A one-bit observation which meets the separation test. -/
+theorem sign_record (X : Charges) (hx : Candidate X) :
+    M1Forced (CompletionForcesReadout
+      (fun Z => Candidate Z ∧ negativeFirstSinglet Z = negativeFirstSinglet X) id) X :=
+  (record_canonicity negativeFirstSinglet).mpr (by
+    norm_num [negativeFirstSinglet, Yhc, D0.Matter.HyperchargeAnomalyVariety.Y,
+      swapped, sixCharges]) X hx
 
 end D0Audit.Charge.Application
