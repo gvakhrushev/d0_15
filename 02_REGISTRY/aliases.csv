@@ -3,7 +3,7 @@ D0-ACTION-001,LEGACY_BOOK_LABEL,,BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_
 D0-ARCHIVE-WEYL-INTERFACE-VACUITY-NOGO-001,CANONICAL_TARGET,D0-ARCHIVE-WEYL-DIMENSION-VACUITY-NOGO-001,BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md:1106,Interface vacuity alias for archive Weyl dimension no-go.
 D0-BARYON-001,LEGACY_BOOK_LABEL,,BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md:1430,Historical book label without an independent release status.
 D0-BARYON-002,LEGACY_BOOK_LABEL,,BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md:1431,Historical book label without an independent release status.
-D0-BH-CAP-NOGO-001,LEGACY_BOOK_LABEL,,BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md:1880,Historical book label without an independent release status.
+D0-BH-CAP-NOGO-001,LEGACY_BOOK_LABEL,,BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md:1918,Historical book label without an independent release status.
 D0-BOUND-001,LEGACY_BOOK_LABEL,,BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md:1418,Historical book label without an independent release status.
 D0-CARRIER-001,LEGACY_BOOK_LABEL,,BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md:1438,Historical book label without an independent release status.
 D0-CARRIER-002,LEGACY_BOOK_LABEL,,BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md:1439,Historical book label without an independent release status.
@@ -28,11 +28,11 @@ D0-FOUND-003,LEGACY_BOOK_LABEL,,BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md:492,
 D0-GAUGE-001,LEGACY_BOOK_LABEL,,BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md:1423,Historical book label without an independent release status.
 D0-GRAV-001,LEGACY_BOOK_LABEL,,BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md:1445,Historical book label without an independent release status.
 D0-GRAV-003,LEGACY_BOOK_LABEL,,BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md:1447,Historical book label without an independent release status.
-D0-GRAV-DSS-001,LEGACY_BOOK_LABEL,,BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md:1863,Historical book label without an independent release status.
-D0-GRAV-DSS-002,LEGACY_BOOK_LABEL,,BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md:1863,Historical book label without an independent release status.
-D0-GRAV-DSS-003,LEGACY_BOOK_LABEL,,BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md:1863,Historical book label without an independent release status.
-D0-GRAV-DSS-004,LEGACY_BOOK_LABEL,,BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md:1863,Historical book label without an independent release status.
-D0-GRAV-DSS-NOGO-001,LEGACY_BOOK_LABEL,,BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md:1863,Historical book label without an independent release status.
+D0-GRAV-DSS-001,LEGACY_BOOK_LABEL,,BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md:1899,Historical book label without an independent release status.
+D0-GRAV-DSS-002,LEGACY_BOOK_LABEL,,BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md:1899,Historical book label without an independent release status.
+D0-GRAV-DSS-003,LEGACY_BOOK_LABEL,,BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md:1899,Historical book label without an independent release status.
+D0-GRAV-DSS-004,LEGACY_BOOK_LABEL,,BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md:1899,Historical book label without an independent release status.
+D0-GRAV-DSS-NOGO-001,LEGACY_BOOK_LABEL,,BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md:1899,Historical book label without an independent release status.
 D0-HADRON-001,LEGACY_BOOK_LABEL,,BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md:1432,Historical book label without an independent release status.
 D0-HYPERCHARGE-U1-MASS-KERNEL-A2,LEGACY_BOOK_LABEL,,BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md:719,Module label for the conditional U(1) kernel calculation.
 D0-ICOSIAN-E8-CARRIER-001,LEGACY_BOOK_LABEL,,BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md:1507,Historical book label without an independent release status.

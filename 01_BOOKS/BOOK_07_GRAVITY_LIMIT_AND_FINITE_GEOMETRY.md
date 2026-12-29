@@ -1781,13 +1781,13 @@ For the original scene, [Book 08 §08.12.4](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TR
 
 ## 07.42 A model with an invisible archive coordinate
 
-[ArchivePhasonDarkMatter](../03_FORMALIZATION/D0/Physics/ArchivePhasonDarkMatter.lean) defines the electromagnetic response of the archive coordinate to be zero. Given positive strain energy it constructs a metric response equal to that energy. These are the assumptions behind `archive_phason_strain_em_dark_metric_visible`.
+[ArchivePhasonDarkMatter](../03_FORMALIZATION/D0/Physics/ArchivePhasonDarkMatter.lean#L10-L27) assigns zero electromagnetic response to an archive displacement and sets the metric response equal to its strain energy. The [conclusion](../03_FORMALIZATION/D0/Physics/ArchivePhasonDarkMatter.lean#L39-L45) requires strictly positive energy. A constant field would have zero energy with the difference rule below.
 
-In `vp_archive_phason_dark_matter.py` the values $(0,1/3,4/3,2)$ give differences $(1/3,1,2/3)$ and squared energy $14/9$. Adding this to $5/2$ gives $73/18$, while projection onto the active coordinate leaves its reading unchanged. A physical application requires independent derivations of both couplings and a comparison with other sources.
+In [`vp_archive_phason_dark_matter.py`](../04_CERTIFICATES/vp_archive_phason_dark_matter.py) the values $(0,1/3,4/3,2)$ give differences $(1/3,1,2/3)$ and energy (sum of squared differences) $14/9$. Adding this to $5/2$ gives $73/18$, while projection onto the active coordinate leaves its reading unchanged. A physical application requires independent derivations of both couplings and a comparison with other sources.
 
 ## 07.43 Where information crosses a measurement boundary
 
-Let $P$ be an orthogonal projection onto the retained subspace of a finite Hilbert space, $Q=I-P$ and $U$ a unitary step. On the input side the support of $QUP$ is $(\ker QUP)^\perp$. It identifies directions that can transfer amplitude out of the retained subspace. For a unit vector $v$ in $P$ the lost squared norm is $\|QUPv\|^2$. A nonzero block need not affect every input or erase any particular message.
+Let $P$ be an orthogonal projection onto the retained subspace of a finite Hilbert space, $Q=I-P$ and $U$ a unitary step. On the input side the support of $QUP$ is $(\ker QUP)^\perp$. It identifies directions that can transfer amplitude out of the retained subspace. For a unit vector $v$ with $Pv=v$ the lost squared norm is $\|QUPv\|^2$. A nonzero block need not affect every input or erase any particular message.
 
 Set $A=PUP$. The two positive operators for outward and return transitions are
 
@@ -1796,24 +1796,43 @@ F_P=(QUP)^\dagger QUP=P-A^\dagger A,\qquad
 F_Q^{\rm emit}=(PUQ)^\dagger PUQ.
 $$
 
-Their traces agree. Indeed $PUQU^\dagger P=P-AA^\dagger$, so both traces equal $\operatorname{rank}P-\|A\|_F^2$. This rules out a net direction from a single unrestricted trace comparison. Individual states can still give different transfer probabilities.
+Their traces agree. Indeed $PUQU^\dagger P=P-AA^\dagger$, so both traces equal $\operatorname{rank}P-\|A\|_F^2$. This rules out a net direction from a single unrestricted trace comparison. The [one-step test](../02_REGISTRY/research/certificates/d0_v16_one_tick_balance_two_split_check.py) includes unequal ranks and a nonunitary control. For example, a nonunitary matrix with sole nonzero entry $U_{21}=1$ on a two-dimensional space with $P$ projecting onto the first coordinate gives traces one and zero.
+
+In [the two rotations](../04_CERTIFICATES/vp_measurement_horizon_equivalence.py#L5-L17) each retained axis mixes with its own archive axis by $\pi/4$. Thus $QUP$ has rank two and $F_P=P/2$. Its top eigenvalue is $1/2$ and its trace is one. [`D0-GRAV-004`](../03_FORMALIZATION/D0/Gravity/MeasurementHorizonEquivalence.lean#L24-L55) proves the scalar identities for $s=\sqrt2/2$. Neither this eigenvalue nor the cut capacity in [§07.41](#0741-from-heat-traces-to-a-finite-response) identifies a causal horizon.
 
 ## 07.44 From a fixed split to a history
 
-To combine local boundaries, first specify the shared space, projections and overlap rules. Counting an overlapping support twice changes the apparent capacity. A choice of local cuts alone gives neither a common observer nor a physical horizon. In the proposed saturation model the occupied fraction approaches one and the cost of extension diverges. Each is a dynamical hypothesis.
+To combine local boundaries, first specify the shared space, projections and overlap rules. Counting an overlapping support twice changes the apparent capacity. [A choice of local cuts](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06v16-two-split-rule--medium-archive-and-observer-purification) alone gives neither a common observer nor a physical horizon. In the proposed saturation model the occupied fraction approaches one and the cost of extension diverges. Each is a dynamical hypothesis.
 
-A [two-time comparison and its limits](../02_REGISTRY/research/MEMO_D0_V16_SEAM_PURIFICATION_SECTION_MAP.md) illustrate what extra data can change. The selected history gives a normalized difference $1183/5475$ even though each full tick balances. For a remnant of mass $M_0$ and purification time $\tau_C$, the same analysis still needs two functions on the history $x$,
+The [two-time test](../02_REGISTRY/research/D0_V16_MOVING_SPLIT_CHANNEL_SIGN.md#2-frozen-carrier-and-windows) keeps two rank-two windows. Only the first rotation changes. Its squared sine goes from $9/25$ to $16/25$, while the second contributes $25/169$ at both times. Compare the earlier outward trace $a=2146/4225$ with the later return trace $b=3329/4225$. Then $(b-a)/(a+b)=1183/5475$ although each full step balances. Dividing both traces by two leaves this ratio unchanged. At $a=b=0$ the [code](../02_REGISTRY/research/certificates/d0_v16_moving_split_channel_sign_check.py#L72-L118) returns zero by convention. See [Book 09](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#09v16-windowed-channel-sign) for the reversed comparison.
+
+**Which mass and which clock?** Let $x$ collect the dimensionless history and window data. With one energy scale $\Lambda_{\rm act}$ the [mass and time factors](../02_REGISTRY/research/MEMO_D0_V16_SEAM_PURIFICATION_SECTION_MAP.md#5-rank-one-factorization-lemma) take the form
 
 $$
 M_0=(\Lambda_{\rm act}/c^2)\,\mu(x),\qquad
 \tau_C=(h/\Lambda_{\rm act})\,b_{\rm Bondi}(x).
 $$
 
-`EXP-D0-V16-SEAM-PURIFICATION-SECTION-MAP` found that the stated inputs leave both functions undetermined. The external comparison $\tau_C\ge(4/\alpha)M_0^4/\hbar^{3/2}$ in the cited conventions can only be made afterwards. Solving it backwards would put the target into the calibration.
+Multiplying either dimensionless function by $\varphi$ preserves the units and positivity. `EXP-D0-V16-SEAM-PURIFICATION-SECTION-MAP` [leaves both choices open](../02_REGISTRY/research/certificates/d0_v16_seam_purification_section_nogo_check.py). [Book 08](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#08v16-remnant-lifetime-guardrail) gives an internal time. Comparing it with the purification duration $\tau_C$ requires a map to retarded time at future null infinity.
+
+In [Bianchi et al., pp. 4–5, (15)–(21)](https://arxiv.org/pdf/2605.03922#page=4), $M_0$ is the **initial black hole mass**. The mass and radiation entropy at the start of purification are $M_C$ and $S_C$. For spherical evaporation in their conformal vacuum family, assume $G=c=1$, $M_C>0$ and vanishing final Bondi mass and radiation entropy. Then the redshift exponent $k(u)$ satisfies $\int_0^{\tau_C}k^2\,du=M_C/(\alpha\hbar)$ and $\int_0^{\tau_C}k\,du=-S_C/(4\pi\alpha)$, with $\alpha>0$ set by the radiation fields. Cauchy–Schwarz gives
+
+$$
+\tau_C\ge\frac{\hbar S_C^2}{16\pi^2\alpha M_C}.
+$$
+
+With the paper's Planck mass and leading thermal entropy $M_C=\sqrt{\hbar}$ and $S_C=8\pi M_0^2/\hbar$ this gives $\tau_C\ge 4M_0^4/(\alpha\hbar^{3/2})$. Using the bound to set either calibration would make the comparison circular.
 
 ## 07.45 What the emission operator can measure
 
-For a normalized incoming archive mode $\psi_{\ell,\omega}$, a transmission probability is $\langle\psi_{\ell,\omega},F_Q^{\rm emit}\psi_{\ell,\omega}\rangle$. It lies in $[0,1]$ because $PUQ$ is a contraction. For an input projector $\Pi$ within $Q$, $\operatorname{Tr}(\Pi F_Q^{\rm emit})=\|PUQ\Pi\|_F^2$ sums this quantity over an orthonormal basis of that subspace. To measure output along an axis one would instead insert the axis projection on the output side. A jet model still needs an axis, occupations, transport, energy and time calibration.
+For a unit input $\psi_{\ell,\omega}$ in the archive, $\langle\psi_{\ell,\omega},F_Q^{\rm emit}\psi_{\ell,\omega}\rangle$ is a transmission probability in $[0,1]$ since $PUQ$ is a contraction. For [`D0-GRAV-006`](../03_FORMALIZATION/D0/Gravity/HorizonJetAndBaryonPole.lean#L23-L38) the real Gram matrix is positive semidefinite for **any** $U$ and orthogonal projector $P$. Dropping unitarity and taking twice the swap of one retained and one archive axis gives a value of four on that archive axis. Positivity alone does not give the upper bound.
+
+For an orthogonal projector $\Pi$ within $Q$, $\operatorname{Tr}(\Pi F_Q^{\rm emit})=\|PUQ\Pi\|_F^2$ sums transmission over any orthonormal basis of this **input** subspace. The following two choices specify how the incident channels are weighted.
+
+- In [the rotation example](../04_CERTIFICATES/vp_optical_jet_backreaction.py#L5-L21) the two rank-one readings are $\sin^2(0.7)$ and $\sin^2(0.2)$. [`D0-GRAV-005`](../03_FORMALIZATION/D0/Gravity/OpticalJetBackreaction.lean#L29-L39) uses the ordering of nonnegative sines. Interchanging the angles reverses the inequality.
+- [`D0-HORIZON-JET-001`](../03_FORMALIZATION/D0/Gravity/HorizonJetAndBaryonPole.lean#L40-L53) gives orthogonal masks for coordinates three and four. For the [QR example](../04_CERTIFICATES/vp_horizon_jet_axis_observable.py#L30-L68), the last two orthonormal columns are, up to signs, $(3,-4,-1,2)/\sqrt{30}$ and $(0,1,-2,1)/\sqrt6$. Squaring their first two components and summing gives $5/6$ and $1/6$. The capacity mask does not enter either sum.
+
+To measure output along an axis insert its projector **after** $PUQ$. The [unit swap](../04_CERTIFICATES/vp_horizon_emission_conjugate_feedback.py#L10-L19) gives certain return for one input. `D0-CVFT-F2` remains open. A physical jet still needs an axis, occupations, transport, energy and time calibration.
 
 ### Gauge generators at the same boundary
 
@@ -1823,50 +1842,69 @@ $$
 \|[P,g]\|_F^2=2\|QgP\|_F^2.
 $$
 
-The algebraic decomposition in `D0.VNext2.GaugeBoundaryCommutator` and the finite checks `vp_gauge_boundary_commutator_obstruction.py` and `vp_gauge_boundary_commutator_theorem.py` support `D0-CVFT-F6`. In a basis adapted to the $20+13$ split, one crossing entry of magnitude at least one gives a lower bound of two. Rescaling $g$ by a small positive real removes any uniform floor without that normalization. The continuum mass gap remains a separate question.
+The [block identity](../03_FORMALIZATION/D0/VNext2/GaugeBoundaryCommutator.lean#L35-L56) follows by expansion over a commutative ring. The norm calculation above uses orthogonal $P$ and Hermitian $g$. For `D0-CVFT-F6` see [`vp_gauge_boundary_commutator_obstruction.py`](../04_CERTIFICATES/vp_gauge_boundary_commutator_obstruction.py) and [`vp_gauge_boundary_commutator_theorem.py`](../04_CERTIFICATES/vp_gauge_boundary_commutator_theorem.py). In an orthonormal basis adapted to the $20+13$ split, one crossing entry of magnitude at least one gives a lower bound of two. Rescaling $g$ by $\epsilon>0$ scales the squared norm by $\epsilon^2$, so a uniform floor needs a normalization. The continuum mass gap remains a separate question.
 
 ## 07.46 A laboratory comparison
 
-The [dusty-plasma experiment](https://doi.org/10.1063/5.0310772) discussed in Book 06 offers a way to distinguish attraction near the beam periphery from clearing in the core. Testing an analogous rule here requires a map from the local force balance to a specified transition probability. The analogy alone predicts neither a jet nor its power.
+The [dusty-plasma experiment](https://doi.org/10.1063/5.0310772) discussed in [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#an-experimental-analogy) offers a way to distinguish attraction near the beam periphery from clearing in the core. Testing an analogous rule here requires a map from the local force balance to a specified transition probability. The analogy alone predicts neither a jet nor its power.
 
 ## 07.47 Three different order tests
 
-1. In the four-dimensional example of Book 02 §02.9A and Book 06, $[J,Y]e_1=-e_3$. A record that separates the outputs detects the order. Which order preserves a required history depends on the later tests.
-2. If a fold is instead $Y:V_{12}\to V_4$, the comparison is $J_4Y-YJ_{12}$. Both localizations must be defined. A six-bit address has 64 possibilities, which supplies neither of those maps. Claims of a unique admissible order or time arrow need independent evidence.
-3. The cyclic shift and phase in `D0-SOLENOID-001` have a rank-one boundary defect for the specified irrational winding. The numerical comparison in Book 02 §02.36 (`D0-SOLENOID-GRAVITY-001`) finds no eigenvalue one of $D^2$ within $10^{-10}$, whereas the projector of §07.38 fixes a plane. An identification at this scale would need an explicit map carrying the operator and source.
+1. In the four-dimensional example of [Book 02 §02.9A](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#029a-the-holographic-commutator-jy-and-the-symplectic-origin-of-ħ) and [Book 06 §06.8.S](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#068s-static-to-dynamics-closure), $[J,Y]e_1=-e_3$. A record that separates the outputs detects the order. Which order preserves a required history depends on the later tests.
+2. If a fold is instead $Y:V_{12}\to V_4$, the comparison is $J_4Y-YJ_{12}$. Both endomorphisms $J_d:V_d\to V_d$ must be specified for $d=4,12$. A six-bit address has 64 possibilities, which supplies neither of those maps. Claims of a unique admissible order or time arrow need independent evidence.
+3. [Book 02 §02.34](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0234-master-evolution-and-φ-quasicrystal-proof-spine) locates the defect of the cyclic shift and phase (`D0-SOLENOID-001`) at the wrap, with entry $1-q^{16}$ for $q=\exp(2\pi i/\varphi)$. The same section [tests $D^2$ for $D=U+U^*+V+V^*$](../04_CERTIFICATES/vp_noncommutative_solenoid_gravity.py#L43-L62) for `D0-SOLENOID-GRAVITY-001`. The nearest eigenvalue to one is about $0.94918$ away. The projector of [§07.38](#0738-the-explicit-four-role-projector) fixes a plane, so an injective intertwiner on it would need two independent eigenvectors at one. This numerical test concerns the specified normalization.
 
 ## 07.48 Merger mass loss in a fixed catalog
 
-Write $m=m_1+m_2$, $\eta=m_1m_2/m^2$ and $\chi=\chi_{\rm eff}$. The catalog comparison uses the same source-frame mass units throughout. The estimated loss fraction is $y=1-m_f/m$. The proposed predictor is
+Write $m=m_1+m_2$, $\eta=m_1m_2/m^2$ and $\chi=\chi_{\rm eff}$. Here $m_1,m_2$ and $m_f$ are the two component masses and the final mass, all source-frame estimates in solar masses. The catalog loss fraction is estimated by $y_A=1-m_f/m$. The proposed predictor uses $k=1/\varphi$ in
 
 $$
-\xi=\eta\left[\frac38+\varphi^{-1}(4\eta-1)+\frac{\chi}{8}+\frac{\chi^2}{3}\right],
+\xi=\eta\left[\frac38+k(4\eta-1)+\frac{\chi}{8}+\frac{\chi^2}{3}\right],
 \qquad \widehat y=1-\sqrt{1-\xi},\qquad 0\le\xi<1.
 $$
 
-The [GWOSC snapshot of 18 December 2026](https://zenodo.org/records/25386521) contains 492 events in `GWTC/GWTC.json`. Require three reported masses, spin and at least one of the search fields `p_astro` and `far`. This leaves 324 records. The existing binary black hole proxy also requires both components at least three solar masses and a nonnegative catalog loss. These last two cuts remove seven and two records respectively.
+**Domain.** For $0<\eta\le1/4$ and $|\chi|\le1$ the upper bound $\xi\le5/24$ follows by dropping the nonpositive $k$ term. Completing the square gives
 
-| Predictor on the same 315 events | Root mean square error in loss fraction |
-|---|---:|
-| Displayed coefficients | 0.007446 |
-| Set the coefficient of $4\eta-1$ to zero | 0.009421 |
-| Constant sample mean | 0.009504 |
+$$
+\frac38+\frac\chi8+\frac{\chi^2}3=\frac{93}{256}+\frac13\left(\chi+\frac3{16}\right)^2.
+$$
 
-The formula beats both controls on the restricted sample. On all 324 complete records it **fails** the domain check for GW190814, GW191219_163120 and GW200210_092254. The [summary](../05_EXPERIMENTS/GWOSC/ligo_current_mass_defect_summary.json) also reports the older convention that filled absent spins with zero and omitted the search-field requirement. None of the coefficients were adjusted here.
+Thus for $k=1/\varphi$, nonnegative $\xi$ for **every** allowed spin is equivalent to $\eta\ge(1-93\varphi/256)/4$. At spin zero the threshold is $(1-3\varphi/8)/4$. For example, masses 30 and 3 with zero spin give $\eta=10/121$ and $\xi\simeq-0.00320043$. Even a nonnegative observed loss cannot put this prediction in the domain.
 
-`D0-PASSPORT-LIGO-CATALOG-001` remains open for physical validation. The inputs and final mass are related catalog estimates. The comparison ignores their joint uncertainty and provides no independent measurement of emitted energy. See the [data and replay instructions](../05_EXPERIMENTS/GWOSC/README.md).
+**Selection.** The [GWOSC snapshot of 18 December 2026](https://zenodo.org/records/25386521) has 492 events in [the specified GWTC table](../05_EXPERIMENTS/GWOSC/gwosc_manifest.json). In [test order](../04_CERTIFICATES/vp_ligo_merger_mass_defect_current_catalog.py#L85-L126), 145 lack a mass, another 13 lack spin and a further 10 have neither `p_astro` nor `far`. Zero counts as a reported search statistic. Of the 324 complete records the binary black hole proxy excludes seven with a component below three solar masses and two more with $y_A<0$. This last cut uses the response itself.
+
+On these [315 rows](../05_EXPERIMENTS/GWOSC/ligo_current_mass_defect_results.csv) the fixed formula beats both original controls under $y_A$, namely $k=0$ and the sample mean. With all 324 complete records $\xi<0$ for GW190814_211039-v3, GW191219_163120-v1 and GW200210_092254-v1. All three are among the [seven low-mass exclusions](../05_EXPERIMENTS/GWOSC/ligo_current_mass_defect_anomalies.csv). The [summary](../05_EXPERIMENTS/GWOSC/ligo_current_mass_defect_summary.json) separately reports 338 rows under the older convention of filling absent spins with zero and omitting the search-field requirement.
+
+**Sensitivity to the mass estimate.** Keep the 315 event IDs, $\eta$, spin and predictions fixed. Change only the loss estimate to $y_B=1-m_f/M$, using `total_mass_source` for $M$. This changes the response on 248 rows. The following [independent recalculation](https://github.com/gvakhrushev/d0_15/blob/7d529b70bf5b4827c243f81144e829e5815d850c/02_REGISTRY/audit_2026_12_29/inputs/gw_sensitivity.py#L16-L52) adds $1/2$ as a control after inspecting the data. Each column gives $\sqrt{\sum_i(\widehat y_i-y_i)^2/315}$ for the indicated response.
+
+| Predictor on the same 315 events | RMSE with $y_A$ | RMSE with $y_B$ |
+|---|---:|---:|
+| $k=1/\varphi$ | 0.00744592 | 0.00437048 |
+| $k=1/2$ | 0.00757238 | 0.00379452 |
+| $k=0$ | 0.00942130 | 0.00421144 |
+| Mean of that column’s response ($0.0420149$, $0.0448091$) | 0.00950438 | 0.00616063 |
+
+With $y_B$, $1/2$ has the lower error of the first two in [each of the five releases](https://github.com/gvakhrushev/d0_15/blob/7d529b70bf5b4827c243f81144e829e5815d850c/02_REGISTRY/audit_2026_12_29/inputs/gw_sensitivity.json#L729-L819). If the selection is also repeated with $y_B$, both excluded negative values become positive, giving 317 events. For GW200308_173609-v1, $m=84$, $m_f=88$ and $M=92$, so the sign changes. Distinct summaries of the same underlying parameters can differ. Even the median of a sum need not equal the sum of the medians.
+
+How many individual changes from $y_A$ to $y_B$ reverse the first two rows? Write $p,q$ for their predictions. For each event the difference of squared errors is $(p-q)(p+q-2y)$. Sort the increases of that difference, largest first, and compare their sum with the absolute gap in total squared errors. The four largest together fall short of the original gap by more than $7.47\times10^{-5}$. Five suffice to reverse the total. The [interval check](https://github.com/gvakhrushev/d0_15/blob/7d529b70bf5b4827c243f81144e829e5815d850c/02_REGISTRY/audit_2026_12_29/inputs/gw_switch.py#L63-L125) and [witnesses](https://github.com/gvakhrushev/d0_15/blob/7d529b70bf5b4827c243f81144e829e5815d850c/02_REGISTRY/audit_2026_12_29/inputs/gw-switch.json) use the catalog decimals as exact inputs. This measures sensitivity to the convention without assigning uncertainties to the masses.
+
+**Replay.** Follow the [data instructions](../05_EXPERIMENTS/GWOSC/README.md). The default command probes availability. Use `--mode clean_BBH_run --fetch --check` to compare both tables and the summary. With the verified input present, `--mode all_catalog_run` exits with code 1 for the domain failures above. `D0-PASSPORT-LIGO-CATALOG-001` remains open. A physical comparison needs joint uncertainties, a selection and loss rule fixed in advance and independent evidence of radiated energy.
+
+**Ringdown is a separate test.** [Book 09 §09.06](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0906-replaying-the-score-table) replays six events on a grid of scores. The catalog and that grid supply neither a preregistered overtone model nor a table of extracted quasinormal modes for `D0-GRAV-QNM-001`. The [Lean implication](../03_FORMALIZATION/D0/Gravity/BoundaryRelaxationSpectrum.lean#L28-L41) extracts these requirements from a conjunction. Its [mode list](../03_FORMALIZATION/D0/Gravity/BoundaryRelaxationSpectrum.lean#L14-L18) reads diagonal entries. A swap matrix has zero diagonal and eigenvalues $\pm1$. The [check](../04_CERTIFICATES/vp_qnm_delta0_overtone_ladder.py#L170-L206) reports `NO_GO` with exit code zero. Even with both inputs it lacks the comparison and controls.
 
 ## 07.49 Critical collapse and discrete self-similarity
 
 The [large-dimensional Einstein–massless-scalar analysis](https://arxiv.org/abs/2601.14358) constructs solutions periodic in logarithmic scale and studies restrictions on the profiles. A recurrence of readouts could be compared with such a period only after identifying a scale coordinate and a map to the readout. A null surface in the solution has no assigned D0 capacity.
 
-`D0-CRITICAL-COLLAPSE-001` checks a citation. [CriticalCollapseDSS](../03_FORMALIZATION/D0/Gravity/CriticalCollapseDSS.lean) constructs a record with period one and truth-valued fields set to `True`. It imposes no scalar field equation. The historical labels `D0-GRAV-DSS-001`, `D0-GRAV-DSS-002`, `D0-GRAV-DSS-003`, `D0-GRAV-DSS-004` and `D0-GRAV-DSS-NOGO-001` name the recurrence, horizon, filter, periodic interpretation and monotonicity questions. They do not establish a universal birth mechanism for black holes.
+[`D0-CRITICAL-COLLAPSE-001`](../04_CERTIFICATES/vp_critical_collapse_dss_echo_lattice.py#L51-L61) checks that the [manifest](../05_EXPERIMENTS/CriticalCollapseDSS/dss_prl2026_manifest.json) mentions the arXiv identifier. [CriticalCollapseDSS](../03_FORMALIZATION/D0/Gravity/CriticalCollapseDSS.lean#L33-L59) constructs a record with period one and truth-valued fields set to `True`. It imposes no scalar field equation. The historical labels `D0-GRAV-DSS-001`, `D0-GRAV-DSS-002`, `D0-GRAV-DSS-003`, `D0-GRAV-DSS-004` and `D0-GRAV-DSS-NOGO-001` name the recurrence, horizon, filter, periodic interpretation and monotonicity questions. They do not establish a universal birth mechanism for black holes.
+
+**Exponent and compactness.** The [numerical study in continuous dimension](https://arxiv.org/abs/2602.10185) gives critical exponents $0.373961$ and $0.41322$ in dimensions four and five. [`D0-PACKING-LIMIT-001`](../04_CERTIFICATES/vp_packing_limit_probe.py#L43-L72) checks that these values straddle $3/8$. The two values alone do not establish monotonicity or a large-dimension limit. For instance, continuing the second by $3/8+(0.41322-3/8)/(D-4)$ for $D\ge5$ would have limit $3/8$. This illustrates the logical gap without proposing a collapse solution. The [initial compactness bound](#0751-initial-compactness-and-a-possible-reflector) concerns a different quantity.
 
 ## 07.50 Capacity, rank and unitarity
 
-**Boundary normalization.** Give each group of four cells one capacity unit. For $N=A/a_0$ cells, the resulting quantity is $N/4$ (`D0-BH-CAPACITY-A4-001`). At five cells that is $5/4$, whereas there is only one complete group. A four-letter alphabet would also permit $4^N$ independent strings and maximum Shannon entropy $N\log4$. A choice of normalization and an area calibration precede a physical area law.
+**Boundary normalization.** Give each group of four cells one capacity unit. For $N=A/a_0$ cells, the resulting quantity is $N/4$ ([`D0-BH-CAPACITY-A4-001`](../03_FORMALIZATION/D0/Gravity/BlackHoleCapacityA4.lean#L16-L20), [`vp_black_hole_capacity_a4_witness.py`](../04_CERTIFICATES/vp_black_hole_capacity_a4_witness.py)). At five cells that is $5/4$, whereas there is only one complete group. A four-letter alphabet would also permit $4^N$ independent strings and maximum Shannon entropy $N\log4$. A choice of normalization and an area calibration precede a physical area law.
 
-**Rank.** Let $H=H_A\oplus H_E$, $\dim H=D>0$, $\dim H_A=a$. An off-diagonal map has rank at most
+**Rank.** Let $H=H_A\oplus H_E$, $\dim H=D>0$, $\dim H_A=a$. A **single** block $B:H_E\to H_A$ has image dimension at most the dimension of either space. Mapping the first $\min(a,D-a)$ basis vectors to distinct basis vectors and the rest to zero attains the bound. A matrix with both off-diagonal blocks can have higher rank, as the swap on two lines shows. For one block the maximum is
 
 $$
 r(a)=\min(a,D-a)=D/2-|a-D/2|.
@@ -1874,12 +1912,12 @@ $$
 
 The largest normalized value is $\lfloor D/2\rfloor/D$. For $D=33$ it is $16/33$ at both 16 and 17. This elementary profile is sometimes called a finite Page curve here. [Page's entropy calculation](https://arxiv.org/abs/gr-qc/9305007) uses a tensor product and a distribution of pure states. No subsystem entropy follows from the direct-sum dimensions.
 
-- `D0-PAGE-CURVE-FINITE-RANK-OWNER-001`, `D0.Gravity.PageCurveFiniteRankOwner` and `vp_page_curve_finite_rank_owner.py` give the dimension bounds.
-- `D0-PAGE-TURNING-POINT-RANK-THEOREM-001`, `D0.Gravity.PageTurningPointRank` and `vp_page_turning_point_rank.py` deal with the maximum.
+- [`D0-PAGE-CURVE-FINITE-RANK-OWNER-001`](../03_FORMALIZATION/D0/Gravity/PageCurveFiniteRankOwner.lean#L26-L38) and [`vp_page_curve_finite_rank_owner.py`](../04_CERTIFICATES/vp_page_curve_finite_rank_owner.py) bound the minimum by both dimensions.
+- [`D0-PAGE-TURNING-POINT-RANK-THEOREM-001`](../03_FORMALIZATION/D0/Gravity/PageTurningPointRank.lean#L70-L78) gives the maximum at integer division by two. Reflection $a\mapsto D-a$ gives the second optimizer for odd $D$. See [`vp_page_turning_point_rank.py`](../04_CERTIFICATES/vp_page_turning_point_rank.py).
 
-**Reversibility.** The Lean statement `information_unitarity_owner` uses $D=a+e$ as a hypothesis. On a fixed space a permutation, a dilation and a many-to-one projection can all leave the ambient dimension unchanged. Only the first of these three examples preserves inner products (`D0-BLACK-HOLE-INFORMATION-UNITARITY-OWNER-001`, `vp_black_hole_information_unitarity_owner.py`). Loss to an inaccessible sector is compatible with a globally unitary operator when that operator is supplied. The label `D0-BH-CAP-NOGO-001` carries no separate proof.
+**Reversibility.** The Lean statement [`information_unitarity_owner`](../03_FORMALIZATION/D0/Gravity/PageCurveFiniteRankOwner.lean#L71-L76) uses $D=a+e$ as a hypothesis with $e=\dim H_E$. In [`vp_black_hole_information_unitarity_owner.py`](../04_CERTIFICATES/vp_black_hole_information_unitarity_owner.py) a cyclic shift, $2I$ and a map fixing all basis vectors except the second, which it sends to the first, all act on the same eight-dimensional space. Only the shift preserves inner products (`D0-BLACK-HOLE-INFORMATION-UNITARITY-OWNER-001`). Loss to an inaccessible sector is compatible with a globally unitary operator when that operator is supplied. The label `D0-BH-CAP-NOGO-001` carries no separate proof.
 
-**Coupling.** In `vp_horizon_feshbach_radiation_owner.py` the example $3\times30$ block has a minor $13/120$ and rank three. The third column and the Frobenius norm bound its squared operator norm between $10/9$ and $5269/3600$. Hence this example cannot serve unchanged as $PUQ$ in §07.45 (`D0-HORIZON-FESHBACH-RADIATION-OWNER-001`). A coupling in a generator and a subblock of a unitary step have different constraints. The physical spectrum still needs `ASSUMP-HAWKING-SPECTRUM`.
+**Coupling.** In [`vp_horizon_feshbach_radiation_owner.py`](../04_CERTIFICATES/vp_horizon_feshbach_radiation_owner.py) the example $3\times30$ block has a minor $13/120$ and rank three. The third column and the Frobenius norm bound its squared operator norm between $10/9$ and $5269/3600$. Hence this example cannot serve unchanged as $PUQ$ in [§07.45](#0745-what-the-emission-operator-can-measure) (`D0-HORIZON-FESHBACH-RADIATION-OWNER-001`). A coupling in a generator and a subblock of a unitary step have different constraints. [Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#geometry-time-and-external-observables) uses `ASSUMP-HAWKING-SPECTRUM` as a label for the missing physical spectrum. It has no entry in the [assumption ledger](../02_REGISTRY/assumptions.csv).
 
 ## 07.51 Initial compactness and a possible reflector
 
