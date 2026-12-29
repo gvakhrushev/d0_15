@@ -2,11 +2,17 @@
 
 > **Research draft.** `GR_closed=false`. This reading guide grants no scientific acceptance.
 
-This revision of the [proposed paper](https://github.com/gvakhrushev/d0_15/blob/3b162c2f9b1b9a0f0543385dbc21a6a36104d020/00_CORE_PAPER/D0_CORE_PAPER.md)
-asks which comparisons survive a change of apparatus. The key estimate
-weights the error in the measured price by the cost of lifting a variation.
-The supporting examples show how a small unweighted error, a repeated
-reading or a bound with the wrong sign can miss a physical requirement.
+**Abstract.** Which comparisons survive a change of apparatus?
+Given a verified representation, equality of represented records is
+equivalent to agreement on all admitted future tests. For a family of
+linearized measurements with a right inverse, a vanishing weighted norm
+of the gain-normalized price implies a vanishing source if the error
+between this normalized price and the pulled-back source also vanishes
+at the scale of the lift.
+We illustrate how to check that bound from a truncated series and why
+an unweighted error can be misleading. The torus coding, the FLRW metric
+and the sphere spectrum enter separate models. Their selection from the
+same finite records remains open.
 
 The [status board](../02_REGISTRY/STATUS_BOARD.md) records the decision
 for one family of paid histories. All 16 accepted obligations belong to
@@ -14,17 +20,52 @@ that family. The internal AI reviews, the conditional theorem in
 [GRFinish.lean](../02_REGISTRY/gr_assembly/GRFinish.lean) and external
 scientific review have different roles. External review is still open.
 The [supporting modules](../03_FORMALIZATION/D0/GRClosure/README.md)
-use their own types and hypotheses.
+use their own types and hypotheses. The table identifies what each
+part of this revision of the [proposed paper](https://github.com/gvakhrushev/d0_15/blob/3b162c2f9b1b9a0f0543385dbc21a6a36104d020/00_CORE_PAPER/D0_CORE_PAPER.md) establishes.
+
+| Result | Examples | Scope |
+| --- | --- | --- |
+| Verification and representation | §§1, 5. Future profiles and golden coding | A specified protocol or a chosen symbolic system |
+| Conditional transport | §§2, 4. Price, lift, mesh and chart estimates | The hypotheses include the comparison maps or the bounds needed to use them |
+| Algebraic identities | §§3, 6. Quaternion brackets, matrix traces, commutators and curvature polynomials | Relations in specified rings, modules and differential algebras |
+| Analysis and geometry | §§5–6. Covering the torus, contracted Bianchi identity and heat asymptotics | Proofs for the stated coding, metric family and spectral series |
 
 ## 1. Which information survives a step?
 
 An independent observer must be able to repeat the required comparison
-from the preparation, permitted operations and retained record. In
+from the preparation, permitted operations and retained record. Fix a
+preparation and let a question consist of a finite word of permitted
+actions followed by a test. With a verification of this empirical theory
+as input, `verified_answers_iff` in
+[RecordProfile](../03_FORMALIZATION/D0/Condensed/RecordProfile.lean)
+applies [VerificationCore](../03_FORMALIZATION/D0/Foundation/VerificationCore.lean).
+Two represented records coincide exactly when every such question gives
+the same answer. For a continuous surjection from a compact space to a
+Hausdorff space, `continuous_readout_iff` gives a practical test. A
+continuous answer has a unique continuous decoder precisely when it is
+constant on each fibre of the retained data.
+
+A concrete instance is [the archive reader](../03_FORMALIZATION/D0/Condensed/RecordTransfer.lean).
+For a known budget $h\ge2$, put $r=1/\varphi$. Assume deletion of the first
+letter agrees with the shift on the visible suffix. With closed coordinate
+error $\varepsilon\ge0$ and one exact bit, the answers to all finite
+programs can be recovered precisely when $2\varepsilon<r^{h+1}$ (`archive_sharp_bit`).
+At equality three distinct cuts can share a noisy coordinate value.
+A bit can distinguish only two. This result concerns the specified observations and
+budget. It leaves open the cost of reading that bit.
+
+The smaller record `M1VerificationSystem` in
 [M1RealizationBoundary](../03_FORMALIZATION/D0/GRClosure/M1RealizationBoundary.lean)
-the two readers can use the same function. The finite step in
-`finite_step_erases_reading` erases a distinction visible before the
-step. Agreement of the readers alone thus leaves a concrete test for an
-application. Which record lets the second observer recover that distinction?
+allows the two readers to use the same function. Its involutive return
+preserves that reading. Its separate forward step is unrestricted.
+In `finite_step_erases_reading` two states give different readings and
+then become identical. On the plane, `contractive_step_mulVec` identifies
+a step with determinant $1/4$. Even the integer identity matrix of
+determinant one fixes two distinct integer vectors. These examples limit
+what follows from the smaller record. They leave the requirements of
+independent preparation and retained comparison under full M1 open.
+The torus, its integer automorphism and any fixed-point restriction need
+their own justification.
 
 The golden partition $\varphi^{-1}+\varphi^{-2}=1$ follows from
 $\varphi^2=\varphi+1$. In
@@ -67,20 +108,73 @@ histories and fields, preservation of issuance, convergence, curvature,
 solutions and positivity of the gain, and two-sided bounds on the
 weighted normalized price. These data transport the conclusion.
 A physical application still has to identify the actual gain, norm, full
-source, clock and work on the same history. Compare all 42 equations,
-all 74 coordinates, both signs and both limits with the
+source, clock and work on the same history. Compare all 74 coordinates
+in both signs, the 32 internal equations, the remaining 42 equations
+and both limits with the
 [reviewed composition](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md).
 The [42-component example](../03_FORMALIZATION/D0/GRClosure/Curved4DRealization.lean)
 repeats a convergence predicate across probe indices. Matching the index
 counts alone cannot supply the physical comparisons.
 
-## 3. Algebra and the missing applications
+### A sufficient estimate for a finite readout
+
+The theorem [`D0.Condensed.SectionOperator.work_of_row_error`](../03_FORMALIZATION/D0/Condensed/SectionResidual.lean)
+uses `row_error` from [SectionCriterion](../03_FORMALIZATION/D0/Condensed/SectionCriterion.lean)
+to supply the `residual` field of `CoreFamily.Work`. Fix one history and
+$0<\alpha\le1$.
+Suppose that on **every** unit vector $v\in V_n$ the absolute error
+$|e_n(v)|$ is at most the magnitude of the tail after $N_n$ terms of a series
+$\sum_j a_{nj}x_{nj}(v)$. Assume $a_{nj}\to0$ as $j\to\infty$ at fixed $n$,
+$|a_{nj}|\le d_n$ for $j\ge N_n$, and
+$\sum_{j<m}|x_{nj}(v)|^\alpha\le B_n$ for every $m$ and every such $v$,
+with $B_n,d_n\ge0$. The lemma `row_error` bounds each tail uniformly.
+Taking the operator norm gives
+
+$$
+(1+\lVert L_n\rVert)\lVert e_n\rVert
+\le (1+\lVert L_n\rVert)d_n B_n^{1/\alpha}.
+$$
+
+If the right side tends to zero for every history, this supplies the
+residual estimate. Together with positive gains and the right-inverse
+identities, this gives `Work`. The call to `CoreFamily.sameFamily` still
+requires `Admission` and `Limits` for that same family. See
+`sameFamily_of_row_error` for the full application.
+
+For instance, with $\alpha=1$ and weights bounded by
+$8/(j+1)$ as in [SectionChannels](../03_FORMALIZATION/D0/Condensed/SectionChannels.lean),
+it suffices that $(1+\lVert L_n\rVert)B_n/(N_n+1)\to0$.
+
+The scale matters even for one row. On the real line take $N_n=n$,
+$x_{nj}(v)=v$ at $j=n$ and zero elsewhere, and $a_{nj}=8/(j+1)$.
+For $|v|\le1$ we may take $B_n=1$. Set $P_n=1/(n+1)$, $L_n=n+1$,
+$u_n=0$ and $s_n=-8$, again writing maps by their coefficients.
+The tail equals $e_n(v)=8v/(n+1)$. It vanishes uniformly on the unit
+ball, yet the weighted error tends to eight and the source stays
+nonzero.
+
+Why fix the readout independently? Take $\alpha=1$, $N_n=1$ and let the
+only nonzero terms be $a_{n1}=1$ and $x_{n1}(v)=e_n(v)$. Taking $d_n=1$
+and $B_n=\lVert e_n\rVert$ now turns the proposed rate into the very
+residual estimate we wanted to prove. A physical application needs a
+bound from the allowed observations and the cost of the cut on the same
+preparation. That step remains open.
+
+Row decay is a sufficient input to the section theorem used here. For
+a scalar tail bound alone, bounded tail coefficients suffice by absolute
+summability of the input. For example the constant row $a_j=1$ admits
+that bound although its coefficients never decay.
+
+## 3. Algebraic identities and their limits
 
 * [Q8EYMBianchi](../03_FORMALIZATION/D0/GRClosure/Q8EYMBianchi.lean)
   computes $[i,j]=2k$ and its cyclic analogues. For the trace expression
   $(1-D/4)F^2$, vanishing forces $D=4$ when $F^2\ne0$. For $F^2=0$
   any dimension passes this test. The divergence identity for a linear
   combination takes the two vanishing divergences as inputs.
+  Specifically, `eym_bianchi_compatibility` uses linearity of a map
+  $V\to V$. Constructing the curvature, the stress tensor and a conserved
+  Yang–Mills source on the physical fields remains a separate task.
 * [CliffordSpinLorentz](../03_FORMALIZATION/D0/GRClosure/CliffordSpinLorentz.lean)
   checks a determinant, the kernel $\{\pm I\}$ and Clifford relations.
   Surjectivity onto the intended Lorentz group needs a separate argument.
@@ -90,6 +184,14 @@ counts alone cannot supply the physical comparisons.
   separates the calculation with a fixed factor $1/5$ from the freedom
   to rescale a rational factor. An arithmetic identity alone leaves the
   selection of that normalization open.
+* [ConnesSpectralTripleTorus](../03_FORMALIZATION/D0/GRClosure/ConnesSpectralTripleTorus.lean)
+  checks $\gamma_5$ identities, a matrix norm estimate and the vanishing
+  of a double commutator by the Leibniz rule. In
+  `nonconstant_zero_commutator` all four derivations vanish, so even a
+  function distinguishing two points has zero commutator. Recovering
+  distance still requires an analytic construction, including a
+  representation and a self-adjoint Dirac operator with compact
+  resolvent on $L^2(\mathbb T^4,\mathbb C^4)$.
 
 ## 4. What a mesh estimate controls
 
@@ -117,11 +219,40 @@ needs a lower bound or a failure on an admissible input. The original
 RAW-216 question remains open.
 
 [NonlinearCurved4DGR](../03_FORMALIZATION/D0/GRClosure/NonlinearCurved4DGR.lean)
-gives another useful control. A residual equal to $-1$ satisfies an upper
-bound of zero. The lemma `glued_nonnegative_residual_tendsto` adds
+combines three estimates in `nonlinear_curved_4d_kantorovich_closure`.
+For a specified linear projection and a uniform right inverse bound
+$K$, the source norm is at most $K$ times its pullback norm. Given
+$L,\eta\ge0$ and $KL\eta<1/2$, the geometric sequence
+$\eta(2KL\eta)^k$ tends to zero. The mesh factor above vanishes for
+$r\ge4$. To apply this to an actual Newton iteration one would need
+the nonlinear field operator, a bound on the variation of its Fréchet
+derivative and an estimate connecting its iterates to this sequence.
+
+A signed residual equal to $-1$ satisfies an upper bound of zero.
+The lemma `glued_nonnegative_residual_tendsto` adds
 nonnegativity to obtain pointwise convergence. Chart compatibility is
 itself an input. An application must establish the bound for the
 residual actually used in the physical equations.
+
+### From recorded coframes to charts
+
+There is a direct use of `D0.Condensed` inside `D0.GRClosure`.
+For a given coframe $E$ and $|\det E|\ge c>0$,
+[coframeMetric_det_le_neg_sq](../03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean)
+gives $\det(E^\mathsf{T}\eta E)=-(\det E)^2\le-c^2$ with
+$\eta=\operatorname{diag}(-1,1,1,1)$. The theorem
+`global_lorentzian_metric_gluing` uses this estimate and symmetry to
+glue a unique matrix field on a covered set, assuming the local metrics
+agree on overlaps. Smooth coordinates and a law selecting the coframes
+from the records remain additional inputs.
+
+A tempting way to supply those coframes fails. At a single test point,
+a compatible tower of metric entries with uniformly bounded unweighted
+sums of positive powers has entries tending to zero. Its determinants
+then tend to zero. The theorem `coframeCov_no_uniform_floor` excludes a
+common $c>0$ for that tower. The stagewise result `coframeCov_stage_det`
+avoids this incompatibility by using the realized metric at one stage
+without summing over stages.
 
 ## 5. Coding, grids and interpolation
 
@@ -138,6 +269,12 @@ The [four-dimensional grids](../03_FORMALIZATION/D0/Condensed/TorusSpectralPropi
 approximate the embedded torus within $\pi/L$ in Hausdorff distance for
 $L>0$. A quantum metric comparison would require a construction for the
 operator algebras and the specified seminorms.
+In [FiberSpectralPropinquity](../03_FORMALIZATION/D0/Condensed/FiberSpectralPropinquity.lean)
+one observable admits two records with bounds zero and one.
+In [LatremoliereBridgePropinquity](../03_FORMALIZATION/D0/Condensed/LatremoliereBridgePropinquity.lean)
+a matrix observable with the specified bound at most one admits a grid
+approximation within $\pi c_{\max}/L$. For varying positive grid sizes
+this upper bound vanishes exactly when $c_{\max}/L\to0$.
 
 [GoldenRGFlow](../03_FORMALIZATION/D0/Condensed/GoldenRGFlow.lean)
 fixes a continuous positive scale given its multiplicative law and unit
@@ -146,7 +283,151 @@ $a+cs$ and $a+cs+A\sin(2\pi s)$ agree at each integer. Their derivatives
 there differ by $2\pi A$. A claim about a continuous derivative must
 therefore specify the interpolation law.
 
-## 6. How to review this draft
+## 6. Geometry and heat coefficients with prescribed inputs
+
+**Differential identity.** [CurvedLorentzianBianchi](../03_FORMALIZATION/D0/GRClosure/CurvedLorentzianBianchi.lean)
+takes a positive, three times differentiable scale factor $a(t)$ and
+sets $g=\operatorname{diag}(-1,a^2,a^2,a^2)$. Spatial derivatives vanish
+by definition. The module computes the connection and curvature and
+proves $\nabla^\mu G_{\mu\nu}=0$ for this spatially flat FLRW family
+(`einstein_covDiv_zero`). For $\mathrm{Ric}+cRg$ the time component
+of the divergence is $(c+1/2)R'$. At $a=1+t^2$ and $t=1$ it vanishes
+exactly at $c=-1/2$. For $a=e^{Ht}$ with $H>0$, one obtains
+$G=-3H^2g$ and $R=12H^2$, so every $c$ passes the same test
+(`deSitter_perturbed_time_zero`). Deriving the homogeneous metric and
+its time coordinate from a preparation remains open.
+
+### What changes when a source is specified?
+
+For a [diagonal fluid](../03_FORMALIZATION/D0/GRClosure/EinsteinFriedmannCosmology.lean)
+let $H=\dot a/a$ and write $\lambda$ for the cosmological constant.
+With the normalization of `satisfiesFriedmann_iff` the component
+equations at one time reduce to
+
+$$
+3H^2=\rho+\lambda,\qquad -2\ddot a/a-H^2=p-\lambda.
+$$
+
+At $\lambda=0$ and $\rho>0$, acceleration is equivalent to
+$p/\rho<-1/3$. The continuity equation $\dot\rho+3H(\rho+p)=0$
+uses the field equations at **all** times. Changing the slope of
+$\rho$ while keeping its value fixed at a single time preserves both
+displayed equations there. It changes the proposed continuity test.
+The power-law examples simply insert values for $H$ and $\ddot a/a$
+at positive times.
+
+In the [static radial model](../03_FORMALIZATION/D0/GRClosure/InhomogeneousLorentzianBianchi.lean)
+the mixed Ricci components and radial divergence are specified by
+formulas. The proof differentiates one reduced component and checks
+the cancellation. For the Schwarzschild profiles it obtains three
+vanishing Einstein components and $K=48M^2/r^6$ for the prescribed
+curvature expression. The limit $K\to0$ by itself leaves the
+asymptotic conditions on the metric to be checked.
+
+The [charged example](../03_FORMALIZATION/D0/GRClosure/EinsteinMaxwellCoupling.lean)
+sets $A=1-2M/r+Q^2/r^2$ and $B=1/A$. At $r\ne0$ and $A\ne0$ the three
+computed components agree with the supplied source entries
+$(-Q^2,-Q^2,Q^2)/r^4$. With $Q\ne0$ this fixes the multiplier in the
+time component $G^t{}_t=\kappa T^t{}_t$ to one. Doubling $T$ would
+give $\kappa=1/2$. At $Q=0$ that component cannot determine the
+multiplier. Deriving the source from an electromagnetic field and
+checking Maxwell's equations remain separate steps.
+
+### Which spectral information survives the limit?
+
+**Small-time asymptotics.** At fixed finite cutoff the scaled heat sum
+in [HeatTraceWeylAsymptotics](../03_FORMALIZATION/D0/GRClosure/HeatTraceWeylAsymptotics.lean)
+tends to zero as $t\to0$. A different calculation in
+[SeeleyDeWittCurvature](../03_FORMALIZATION/D0/GRClosure/SeeleyDeWittCurvature.lean)
+starts with the infinite series
+
+$$
+H_r(t)=\frac43\sum_{n\ge0}(n^3-n)e^{-tn^2/r^2},\qquad r>0.
+$$
+
+The proof of `dirac_S4_seeley_dewitt_a2` uses Euler–Maclaurin estimates
+on the cubic and linear terms to obtain
+
+$$
+\lim_{t\downarrow0}\frac{(4\pi t)^2H_r(t)-(32\pi^2/3)r^4}{t}
+=-\frac{32\pi^2}{3}r^2.
+$$
+
+The coefficient per unit volume is $-4/r^2$ and tends to zero at large
+radius. The eigenvalues and multiplicities enter the definition of the
+series. Identifying them with a geometric spectrum and recovering that
+spectrum from finite observations require separate arguments.
+
+**A second subtraction.** Write $a_0=(32\pi^2/3)r^4$ and
+$a_2=-(32\pi^2/3)r^2$. Keeping $r$ fixed, a
+[fifth-order Euler–Maclaurin estimate](../03_FORMALIZATION/D0/GRClosure/CurvedSpectralActionA4.lean)
+yields
+
+$$
+\lim_{t\downarrow0}
+\frac{(4\pi t)^2H_r(t)-a_0-a_2t}{t^2}=a_4=\frac{88\pi^2}{45}.
+$$
+
+A [finite check](../04_CERTIFICATES/vp_track23_einstein_maxwell_spectral_a4.py)
+illustrates the sensitivity to time and precision. At $r=1$ the
+absolute error in this quotient is about $2.59\times10^{-3}$ at
+$t=10^{-3}$ and $2.59\times10^{-7}$ at $t=10^{-7}$. The program uses
+40 significant digits for the subtraction. The proof controls the
+infinite series.
+
+Multiply the sphere series by the [finite sum](../03_FORMALIZATION/D0/GRClosure/CurvedSpectralAction.lean)
+$\sum_{j=1}^{16}\exp(-t\mu_j^2)$ and put $S_k=\sum_j\mu_j^k$.
+The next two coefficients after $16a_0$ are
+
+$$
+16a_2-a_0 S_2,\qquad 16a_4-a_2 S_2+\tfrac12 a_0 S_4.
+$$
+
+For example, $(1,1)$ and $(\sqrt2,0)$ padded with zeros have the
+same $S_2=2$ and different $S_4$ (two and four). The later coefficient
+distinguishes them. The three-term action is defined using these
+coefficients. On the line $\mu=\varphi\mu_0$ with $\mu_0\ne0$ and
+$f_0>0$ the resulting quartic has a negative minimum precisely when
+$f_2\Lambda^2>f_0/r^2$. At equality the only minimizer is zero.
+This calculation leaves open an operator realization, a remainder
+bound for a full action and a physical interpretation of $\varphi$.
+
+**Polynomial checks.** The [curvature calculation](../03_FORMALIZATION/D0/GRClosure/SpectralActionGaugeCurvature.lean)
+reproduces $a_4$ by inserting the prescribed invariants and volume of
+the sphere. The decomposition into Euler and Weyl terms holds for
+arbitrary scalar inputs (`gilkey_dirac_integrand_polynomial`).
+No Einstein condition is needed for that algebra. Evaluating a
+normalized density to two still requires a separate topological
+argument to identify it with the Euler characteristic.
+
+The same module adds $F^2/12$ by definition. For a nonzero term and
+$q>0$, $q\ne1$, invariance under the chosen rescaling
+by $q^{D-4}$ is equivalent to $D=4$. With a vanishing term or
+unit scale every dimension passes. To use this as an argument about
+physical dimension one would have to derive the term and its scaling
+on the actual records.
+
+### What the seven examples have in common
+
+[Typed interfaces](../03_FORMALIZATION/D0/GRClosure/TypedBridgeInterfaces.lean)
+give seven separate witnesses. An estimate placed in a free proposition
+field named `metricEqualsSpectrum` still proves just that estimate.
+The [scale parameter](../03_FORMALIZATION/D0/Bridge/Assumptions/SmoothInterpolation.lean)
+now has type $\mathbb Z\to\mathbb R$. The earlier, implicitly generalized
+type would have supplied a function from the unit type to the empty type.
+The corrected interface admits the affine example in
+`typedGoldenRGFlow_affine_readout`.
+
+[Finite readings](../03_FORMALIZATION/D0/GRClosure/GRFinishWiring.lean)
+encode a norm comparison that has already been made. At a fixed stage
+each of the 74 indices and both signs returns the same bit
+(`stage_questions_identical`). A sequence with a single unit spike at
+stage one converges to zero and is stationary, yet violates the new
+bound $1/(n+1)$ at that stage (`finite_spike_separates_issuance`).
+Replacing convergence by all the finite bounds therefore changes
+which histories the example admits.
+
+## 7. How to review this draft
 
 From the repository root, run the finite examples and the Lean checks
 separately. Keep assertions enabled.
@@ -155,6 +436,7 @@ separately. Keep assertions enabled.
 python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py
 python3 -B tools/lean_task_build.py final
 python3 -B tools/gr_assembly.py finish --lean --base origin/main
+python3 -B tools/gr_assembly.py finish --require-closed
 ~~~
 
 The [source inventory](../02_REGISTRY/LEAN_DEPTH_CLASSIFICATION.md) locates

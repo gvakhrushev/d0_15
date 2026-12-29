@@ -65,6 +65,9 @@ jobs:
       - name: Validate sources, book links, claim scope and generated views
         run: python tools/validate_repo.py
 
+      - name: Replay the Core Paper examples with assertions enabled
+        run: python -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py
+
       - name: Formalization debt non-growth
         run: python tools/formalization_debt_audit.py --check
 
