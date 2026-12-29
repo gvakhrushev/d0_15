@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Focused dispatch regressions; all GitHub calls are mocked and read-only."""
+"""Focused dispatch regressions; GitHub calls are mocked, Git writes use local test repos."""
 from __future__ import annotations
 
 import contextlib
@@ -347,6 +347,156 @@ class DispatchTests(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("reconcile before launching", err)
         self.assertNotIn("Execute GitHub-first", out)
+
+
+
+class QueueTests(unittest.TestCase):
+    """Real temporary Git refs, simulated GitHub publishing and live metadata."""
+    def setUp(self):
+        import task_queue as q
+        self.q = q
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = pathlib.Path(tmp.name) / "work"
+        (self.root / "00_WORK/tasks").mkdir(parents=True)
+        self.manifest = dict(schema="d0-work/1", limits=dict(CONTROL=2, WORKER=3, EXPENSIVE=1),
+                             tasks=[{"id": q.PARENT, "class": "CONTROL", "state": "PLANNED",
+                                     "parent": "ROOT", "affected_claims": [], "exit_condition": "integrate"}])
+        for key, track in (("A", "records"), ("B", "books"), ("C", "records")):
+            tid, branch, path = self.brief(key)
+            self.manifest["tasks"].append(dict(id=tid, **{"class": "WORKER"}, state="PLANNED",
+                                               parent=q.PARENT, brief=path, track=track,
+                                               exit_condition="complete result", affected_claims=["X"]))
+        self.tid, self.branch, _ = self.brief("A")
+        self.refs = {"main": "a" * 40}
+
+    def brief(self, key):
+        tid, branch = "WRK-D0-" + key, "wrk/d0-" + key.lower()
+        path = f"00_WORK/tasks/{tid}.md"
+        text = (f"# {tid}\nRepository: {dispatch.REPO}\nBranch: {branch}\nBase: main\n"
+                f"Primary artifact: {key}.md\nParent: {self.q.PARENT}\nClass: WORKER\n"
+                "Execution: GitHub-first\n")
+        for title in ("Why delegated", "GitHub execution contract", "Chat handoff"):
+            text += f"## {title}\nAn independent acceptance check with a named counterexample.\n"
+        (self.root / path).write_text(text)
+        return tid, branch, path
+
+    def live(self, *prs):
+        return self.q.queue_rows(self.root, self.manifest, list(prs), self.refs)
+
+    def test_fronts_and_capacity_include_unlisted_review(self):
+        self.assertEqual([r["available"] for r in self.live()["rows"]], [True, True, False])
+        self.manifest["limits"]["WORKER"] = 2
+        old = pr(21, "WRK-RETIRED", "REVIEW", False, "wrk/old")
+        view = self.live(old)
+        self.assertEqual([r["available"] for r in view["rows"]], [True, False, False])
+        self.assertEqual(view["other_prs"][0]["number"], 21)
+        self.manifest["tasks"].pop(1)
+        self.assertTrue(self.live()["rows"][-1]["available"])
+
+    def test_branch_only_and_active_pr_hold_the_lane(self):
+        self.refs[self.branch] = "b" * 40
+        self.assertIn("without open PR", self.live()["rows"][0]["reason"])
+        for lifecycle in ("IN_PROGRESS", "BLOCKED", "REVIEW"):
+            p = pr(2, self.tid, lifecycle, lifecycle != "REVIEW", self.branch)
+            p["body"] += "Agent: session-1\nBlocker: input\n"
+            board = self.live(p)
+            self.assertEqual(board["worker_wip"], 1)
+            self.assertEqual(board["rows"][0]["pr"]["agent"], "session-1")
+            self.assertEqual(board["rows"][0]["pr"]["lifecycle"], lifecycle)
+            self.assertEqual([r["available"] for r in board["rows"]], [False, True, False])
+        self.assertFalse(any(r["available"] for r in self.live(p, p)["rows"]))
+
+    def test_offline_wrong_base_and_changed_tree_never_launch(self):
+        q = self.q
+        with patch.object(q, "open_prs", return_value=[]) as github, patch.object(q, "remote", return_value=self.refs):
+            self.assertFalse(any(r["available"] for r in q.snapshot(self.root, self.manifest, offline=True)["rows"]))
+            github.assert_not_called()
+            for output in (["b" * 40], [self.refs["main"], " M unrelated"]):
+                with patch.object(q, "run", side_effect=output), self.assertRaises(ValueError):
+                    q.require_start(self.root, self.manifest, self.tid)
+
+    def git(self, *args):
+        return self.q.run(self.root, "git", *args)
+
+    def setup_git(self):
+        import task_lifecycle as life
+        root = self.root
+        (root / "02_REGISTRY").mkdir()
+        (root / "02_REGISTRY/claims.csv").write_text("claim_id,release_status\nX,TEST\n")
+        (root / "02_REGISTRY/assumptions.csv").write_text("id\n")
+        self.git("init", "-q")
+        self.git("config", "user.name", "Queue Test")
+        self.git("config", "user.email", "queue@example.invalid")
+        self.git("config", "commit.gpgSign", "false")
+        self.git("switch", "-c", "control/test")
+        self.git("init", "--bare", "-q", "../remote.git")
+        self.git("remote", "add", "origin", "../remote.git")
+        for key, val in (("ROOT", root), ("MANIFEST", root / self.q.MANIFEST)):
+            handle = patch.object(life, key, val)
+            handle.start()
+            self.addCleanup(handle.stop)
+        life.write_manifest(self.manifest)
+        life.render_views()
+        self.git("add", ".")
+        self.git("commit", "-qm", "initial")
+        self.refs["main"] = self.git("rev-parse", "HEAD")
+        return life
+
+    def test_real_claim_draft_contract_collision_and_retirement(self):
+        import validate_pr_contract
+        life, q, bodies = self.setup_git(), self.q, []
+        invoke = q.run
+
+        def local(root, *argv, **kwargs):
+            if argv[0] == "gh":
+                self.assertIn("--draft", argv)
+                bodies.append(argv[argv.index("--body") + 1])
+                return "local PR"
+            return invoke(root, *argv, **kwargs)
+
+        def refs(root):
+            found = self.git("ls-remote", "origin", "refs/heads/" + self.branch)
+            return dict(self.refs, **({self.branch: found.split()[0]} if found else {}))
+
+        with patch.object(q, "open_prs", return_value=[]), patch.object(q, "remote", side_effect=refs), \
+             patch.object(q, "run", side_effect=local), contextlib.redirect_stdout(io.StringIO()):
+            q.claim(self.root, self.manifest, self.tid, "session-1")
+            sha = self.git("rev-parse", "HEAD")
+            event = pr(task=self.tid, branch=self.branch)
+            event.update(body=bodies[0], base={"sha": self.refs["main"]})
+            event["head"]["sha"] = sha
+            validate_pr_contract.validate_event({"action": "opened", "pull_request": event}, self.root)
+            self.assertEqual(refs(self.root)[self.branch], sha)
+            with self.assertRaises(ValueError):
+                q.require_start(self.root, self.manifest, self.tid)
+            self.git("commit", "--allow-empty", "-qm", "competing child")
+            ref = "refs/heads/" + self.branch
+            with self.assertRaises(ValueError):
+                self.git("push", f"--force-with-lease={ref}:", "origin", f"HEAD:{ref}")
+            self.assertEqual(refs(self.root)[self.branch], sha)
+            for action in ("block", "resume", "retire"):
+                life.transition(self.tid, action)
+            event.update(draft=False, body=bodies[0].replace("IN_PROGRESS", "REVIEW"))
+            validate_pr_contract.validate_event({"action": "ready_for_review", "pull_request": event}, self.root)
+            self.assertNotIn(self.tid, [t["id"] for t in life.load_manifest()["tasks"]])
+
+    def test_registration_renders_and_rolls_back_unknown_claim(self):
+        import argparse
+        life, q = self.setup_git(), self.q
+        tid, _, _ = self.brief("D")
+        args = argparse.Namespace(enqueue=tid, track="books", affected=["INVALID"], goal="extend")
+        with patch.object(q, "open_prs", return_value=[]), patch.object(q, "remote", return_value=self.refs), \
+             contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(ValueError, "nonexistent claim"):
+                q.enqueue(self.root, life.load_manifest(), args)
+            self.assertFalse(self.git("diff", "--name-only"))
+            args.affected = ["X"]
+            q.enqueue(self.root, life.load_manifest(), args)
+            self.assertIn(tid, (self.root / "00_WORK/STATUS.md").read_text())
+            self.assertFalse(q.queue_rows(self.root, life.load_manifest(), [], self.refs)["rows"][-1]["available"])
+            with self.assertRaisesRegex(ValueError, "already registered"):
+                q.enqueue(self.root, life.load_manifest(), args)
 
 
 if __name__ == "__main__":
