@@ -36,23 +36,23 @@ The same split supports three different questions.
 | How much leaves the retained subspace? | `F_N` | full step and split |
 | What amplitude remains? | `U_eff = P_N U_N P_N` | same step and split |
 
-Unitarity gives `U_eff† U_eff + F_N = P_N`. Indeed, insert `P_N + Q_N = I` between the two factors of
-`U_N† U_N`. This identity fixes the loss for a given step.
-It leaves the choice of step and active projection open.
+Unitarity gives `U_eff† U_eff + F_N = P_N`. Insert `P_N + Q_N = I` between the two factors of `U_N† U_N`. This identity fixes the loss once the step and projection are given.
 
-A detector that measures the lost amplitude can take `D_N = Q_N U_N P_N`. With
-another detector, check the equality before identifying its readout with the loss.
+A detector that measures the lost amplitude can take `D_N = Q_N U_N P_N`. For another detector, check the equality before identifying its response with the loss.
 
-A physical use also needs the record that selects the split, the
-operations that implement the step and the cost of those operations.
+A physical use needs the record that selects the split, the operations that implement the step and their cost. Feedback pressure `β⁻¹ ∂_V log Z_N` also requires an ensemble and a variable `V`.
 
-Feedback pressure `β⁻¹ ∂_V log Z_N` additionally requires a specified ensemble and a variable `V`. The three operators alone supply neither.
+**Does agreement fix the metric?** On the complete tripartite graph $K(9,11,13)$ let $B_+$ [sum incident edge values](../03_FORMALIZATION/D0/Geometry/SignlessSignedCommonCarrier.lean#L90-L101) at each vertex. Let $W$ weight edges between parts $AB,AC,BC$ by [three positive rationals](../03_FORMALIZATION/D0/Gravity/A1RieszMismatch.lean#L96-L118), respectively. Then $B_+ W^{-1}$ vanishes on $\ker B_+$ [exactly for equal weights](../03_FORMALIZATION/D0/Gravity/A1RieszMismatch.lean#L610-L622).
 
-A finite theorem has its own scope. Translating it to an observable adds a separate obligation. Under the seven conditions of `D0-BRIDGE-COMPRESSION-001` ([Book 05 §05.6](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#056-status-vocabulary)), a specified comparison may be `PASSPORT-CLOSED`. Missing internal results remain `PROOF-TARGET`. The protocol calls a comparison without a fixed object or test `INACTIVE-BRIDGE`.
+On the cycle $a,b,a',c,a$ with $a,a'\in A$ distinct, $b\in B$ and $c\in C$, use successive edge values $1,-1,1,-1$ and zero elsewhere. Each vertex sum is zero. With weights $(1,2,3)$ the sum at $a$ after inverse weighting is $1-1/2=1/2$. The correct two-line protocol in §00.3e can [coexist with weights $(1,2,3)$](../03_FORMALIZATION/D0/Foundation/M1RieszRepresentationGap.lean#L318-L349). Agreement of the readers leaves this choice open (`D0-M1-RIESZ-REPRESENTATION-GAP-001`).
 
-Read [claims](../02_REGISTRY/claims.csv) for release scope and [assumptions](../02_REGISTRY/assumptions.csv) for named inputs. A book heading carries no independent status.
+**Testing uniqueness.** Fix the admitted completions, record $r$ and observable $o$. On **realized** records a unique decoder exists exactly when $r(x)=r(y)$ implies $o(x)=o(y)$. One pair with the same record and different answers defeats every decoder, even after further forgetting. The [proof](../03_FORMALIZATION/D0/Extensions/CompletionAdmissibility.lean#L17-L54) chooses a preimage, so computable access requires more (`D0-COMPLETION-ADMISSIBILITY-001`).
 
-**Testing uniqueness.** Fix the admitted completions, record $r$ and observable $o$. On **realized** records a unique decoder exists exactly when $r(x)=r(y)$ implies $o(x)=o(y)$. One pair with the same record and different answers defeats every decoder, even after further forgetting. The [proof](../03_FORMALIZATION/D0/Extensions/CompletionAdmissibility.lean#L17-L54) chooses a preimage, so computable access requires more. The observable may have one answer even when several completions give it (`D0-COMPLETION-ADMISSIBILITY-001`).
+Fix one such record. On its nonempty set of completions the answer is [forced exactly when it is constant](../03_FORMALIZATION/D0/Foundation/ObservableCompletionCanonicity.lean#L86-L121). To recover a unique completion from that answer, show also that the observable separates completions. The bit and the padded bit in the opening example have the same value (`D0-OBSERVABLE-COMPLETION-CANONICITY-001`).
+
+[Book 05 §05.6](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#056-status-vocabulary) gives seven conditions for `PASSPORT-CLOSED` (`D0-BRIDGE-COMPRESSION-001`). Missing internal results remain `PROOF-TARGET`. Without a fixed object or test the comparison is `INACTIVE-BRIDGE`. Read [claims](../02_REGISTRY/claims.csv) for release scope and [assumptions](../02_REGISTRY/assumptions.csv) for named inputs. A heading carries no independent status.
+
+[§00.3e](#003e-popperian-bootstrap-falsifiability-forces-the-functional-tuple) proves injectivity for states the test must distinguish. [Book 01 §01.6.1c](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0161c-which-implications-survive) asks which further choices a detector needs.
 
 **Example.** In $K(9,11,13)$ degrees distinguish the three parts. Within each part permutations are free. Thus ordered pairs have nine [classes of distinct vertices plus three diagonals](../03_FORMALIZATION/D0/SelfReading/RawSceneGraph.lean#L64-L99) (`D0-RAW-SCENE-GRAPH-001`, `D0-SELF-READING-NO-STIPULATION-001`). The [raw calculation](../03_FORMALIZATION/D0/SelfReading/RawCanonicalSelfReadingFunctor.lean#L15-L27) leaves the action on morphisms open (`D0-RAW-CANONICAL-SELF-READING-FUNCTOR-001`).
 
@@ -163,7 +163,7 @@ Neither test alone gives a transition law. In the golden model, the particular n
 
 ### Method: forcing-by-contradiction, not enumeration
 
-[M1Forced](../03_FORMALIZATION/D0/Foundation/M1Predicate.lean) requires a witness `a` satisfying a predicate and a proof that every witness equals `a`. Specify the predicate independently of the answer.
+[M1Forced](../03_FORMALIZATION/D0/Foundation/M1Predicate.lean#L34-L69) requires a witness `a` satisfying a predicate `P` and a proof that every witness equals `a` (`D0-M1-PREDICATE-001`). Specify `P` independently of the answer. Here `RequiresExternalCatalogue P b` means $\neg P(b)$. For the physical inference identify the compulsory external choice and the verdict it changes.
 
 - A search can prove a finite result if it covers the whole stated domain. Finding a good candidate in a larger class leaves uniqueness open.
 - For a reductio, assume an alternative and show that every such alternative violates a named requirement. See [DEF-0.2.2](#def-022--forcing-by-contradiction-via-exogenous-parameterization).
@@ -175,7 +175,7 @@ Check where the assumptions enter.
 - Torus loops commute in the fundamental group. A test sensitive to order needs additional structure.
 - The ladder 9, 11, 13 uses a specified inventory, centre and step. §00.3d records the arithmetic.
 
-For each claim, ask which test would fail under an alternative and whether the alternatives considered exhaust the declared class.
+For each claim, ask which test would fail under an alternative and whether the alternatives exhaust the class. For a finite device reading its own records, even a reset raises this question. With fixed initial memory, an injective evolution sending every input to one target must [retain the input in memory](../03_FORMALIZATION/D0/Representation/PreparationMemoryBound.lean#L9-L24). The allowed later tests determine which distinctions remain accessible ([Book 03 §03.26.2](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03262-ports-and-interaction-from-the-source-operators)).
 
 ### The Finite Holographic Self-Reading Principle
 
@@ -235,28 +235,28 @@ p+p^2=1.
 Taking the positive root and **identifying the scale ratio with the inverse direct weight** gives
 
 ```math
-p=\frac{\sqrt5-1}{2}=\varphi^{-1},
-\qquad
-x=\frac1p=\varphi,
-\qquad
-\varphi^2=\varphi+1.
+p=\frac{\sqrt5-1}{2}=\varphi^{-1},\qquad
+x=\frac1p=\varphi,\qquad \varphi^2=\varphi+1.
 ```
 
-[Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#066a-step-weights-and-the-golden-split) recovers these weights without specifying a return length by requiring the larger share to preserve the group of signed comparisons in both directions. [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-precisely-must-the-two-probabilities-be-known) treats finite precision. [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-fresh-letters-reconstruct) gives the minimum work for a fair choice with no fixed deadline. Its [channel comparison](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#when-can-the-same-processor-meet-a-deadline) separates a finite number of states from a fixed work limit. The corresponding half-difference is
+**Physical distinction.** Fix the observable, the records available for comparison and the operations that produce them. To price the distinction, specify the work of those operations and the conversion to cost units. The scale identity alone supplies none of these inputs.
+
+[Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#066a-step-weights-and-the-golden-split) recovers these weights without fixing a return length by requiring the larger share to preserve the group of signed comparisons in both directions. [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-precisely-must-the-two-probabilities-be-known) treats finite precision.
+[Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-fresh-letters-reconstruct) gives the minimum work for a fair choice with no fixed deadline. Its [channel comparison](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#when-can-the-same-processor-meet-a-deadline) separates finite state capacity from a fixed work limit. The half-difference of the weights is
 
 ```math
 \delta_0=\frac{\varphi^{-1}-\varphi^{-2}}{2}=\frac{\sqrt5-2}{2}.
 ```
 
-Positive-root uniqueness uses the stated equation. Applying this price to a physical comparison requires its actual operations and normalization.
+For the positive root $p$, use $p^2=1-p$. The half-difference is $p-\tfrac12$.
 
 ### 00.3a Exact verification forces orthogonal registration supports
 
-For density operators $\tau_x$ suppose one two-input effect $0\le C\le I$ reports inequality without error on independently prepared pairs. For $x\ne y$ the expectation of $C$ on $\tau_x\otimes\tau_x$ is zero, as is that of $I-C$ on $\tau_y\otimes\tau_x$. Positivity places their supports in the zero and unit eigenspaces of $C$. Taking the same nonzero vector from the second factor gives (`D0-VERIFIABLE-REGISTRATION-ORTHOGONALITY-001`)
+For density operators $\tau_x$, suppose the **same** effect $0\le C\le I$ reports inequality without error on every independently prepared pair. Fix $x\ne y$. On $\tau_x\otimes\tau_x$ the expectation of $C$ is zero, and on $\tau_y\otimes\tau_x$ that of $I-C$ is zero. A positive operator of zero expectation annihilates the support, since the squared norm after applying its square root vanishes on each occupied eigenvector. The product supports thus lie in orthogonal eigenspaces of $C$. Take $u\in\operatorname{supp}\tau_x$ and $v\in\operatorname{supp}\tau_y$. Compare $u\otimes w$ and $v\otimes w$ for a fixed unit vector $w\in\operatorname{supp}\tau_x$. Their inner product is $\langle u,v\rangle$, hence
 $$
 \operatorname{supp}(\tau_x) \perp \operatorname{supp}(\tau_y)\qquad\text{for all }x \ne y.
 $$
-Counting memory needs other inputs. One construction omitting the middle sector counts $2\cdot8+12+2=30$ dimensions. A coherent channel with one copy of each archive counts $1+8+10+12=31$ ([Book 02 §02.34c](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0234c-covariant-active-archive-channels-memory-dimension-31-and-degree-preservation)). Orthogonality alone gives neither minimum.
+This proves `D0-VERIFIABLE-REGISTRATION-ORTHOGONALITY-001` under the stated comparison rule. The [finite check](../04_CERTIFICATES/vp_verifiable_registration_metric_closure.py#L138-L147) counts $2\cdot8+12+2=30$ dimensions in a construction omitting the middle archive and $1+8+10+12=31$ in a coherent channel using one copy of each ([Book 02 §02.34c](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0234c-covariant-active-archive-channels-memory-dimension-31-and-degree-preservation)). Neither minimum follows from orthogonality alone.
 
 ### 00.3b Symmetrizing the golden source: exact price and parity uniqueness
 
@@ -286,19 +286,19 @@ For `T ∈ GL₂(ℤ)`, unit first and second return counts give determinant −
 
 ## 00.3e Popperian bootstrap: falsifiability forces the functional tuple
 
-The [formal comparison](../03_FORMALIZATION/D0/Foundation/PopperianBootstrap.lean) specifies exactly what counts as a refuting test in this argument.
+An [operational verification](../03_FORMALIZATION/D0/Foundation/VerifiabilityNecessity.lean#L291-L325) represents a theory's observational quotient by the states of a correct protocol (`D0-VERIFIABILITY-CLASS-001`). Two microscopic configurations that no required test distinguishes can already represent the same state.
 
-In `D0-POPPERIAN-BOOTSTRAP-001`, `KillingTest P` has four inputs.
+The [refuting test](../03_FORMALIZATION/D0/Foundation/PopperianBootstrap.lean#L36-L93) `KillingTest P` in `D0-POPPERIAN-BOOTSTRAP-001` has four inputs.
 1. Two distinct states can represent prediction and violation.
 2. Two distinct observation lines are available.
 3. The catalogue type is inhabited. A single dummy value suffices.
 4. For every line and catalogue, comparison of recorded states returns precisely their inequality bit.
 
-From these inputs the Lean file proves the following.
-- `killingTest_iff_contract` translates between two formulations of the same requirements.
-- `killingTest_forces_functional_tuple` gives the functional roles. In particular the record is injective and the verdict is catalogue invariant.
-- `no_killingTest_single_line` uses the two-line requirement. Distinct line labels alone give no causal independence theorem.
-- `alternative_burden` applies within this definition. `killing_test_does_not_fix_line_card` and `killing_test_does_not_fix_record_card` exhibit different implementations.
+`killingTest_iff_contract` identifies these requirements with the verification contract. Here is what follows.
+- **Retention.** If $x\ne y$ gave the same record, comparing $(x,y)$ and $(y,y)$ would demand opposite bits from identical inputs. Thus [recording is injective](../03_FORMALIZATION/D0/Foundation/VerifiabilityNecessity.lean#L97-L110). Together with distinction and comparison this gives `killingTest_forces_functional_tuple` (`D0-VERIFIABILITY-FORCES-FUNCTIONAL-TUPLE-001`).
+- **Catalogue.** Both answers at fixed $(x,y)$ equal its inequality bit for any choice of catalogue ([proof](../03_FORMALIZATION/D0/Foundation/VerifiabilityNecessity.lean#L112-L129), `D0-M1-AS-VERIFIABILITY-NECESSITY-001`). Hence the roles and catalogue invariance [follow together](../03_FORMALIZATION/D0/Foundation/VerifiabilityNecessity.lean#L342-L369) without a second axiom (`D0-M1-REGRESS-CLOSURE-VIA-VERIFIABILITY-001`). This leaves uniqueness of an implementation open.
+- **Repetition.** `no_killingTest_single_line` uses the two-line premise. Prove causal independence separately. All lines give the same table. To recover the line as well, [memory must distinguish every line](../03_FORMALIZATION/D0/Foundation/VerifiabilityNecessity.lean#L137-L207). Storing the label attains the finite bound (`D0-INDEPENDENT-VERIFICATION-PROVENANCE-ARCHIVE-001`).
+- **Counting.** A complete vocabulary [costs three](../03_FORMALIZATION/D0/Foundation/VerifiabilityNecessity.lean#L399-L472) when cost counts distinct roles. A second word for comparison adds zero (`D0-OPERATIONAL-MDL-ROLE-MINIMALITY-001`). By [`alternative_burden`](../03_FORMALIZATION/D0/Foundation/PopperianBootstrap.lean#L99-L101) every protocol admitting this test has the tuple. [Different implementations](../03_FORMALIZATION/D0/Foundation/PopperianBootstrap.lean#L163-L180) vary the number of lines or records (`killing_test_does_not_fix_line_card`, `killing_test_does_not_fix_record_card`).
 
 [EndogenousActionQuantum](../03_FORMALIZATION/D0/Foundation/EndogenousActionQuantum.lean) (`D0-ENDOGENOUS-ACTION-QUANTUM-001`) adds `ActionProtocol`.
 - `endogenous_action_quantum_minimal` uses the unit floor in `action_nontrivial`. Every cost profile at or above it is allowed, with arbitrary nonnegative excess on each ordered pair of distinct states. A lower bound need never be paid exactly, as when every change costs two.
@@ -333,16 +333,16 @@ In the example below take $X=M$, the outcome space, and $S=S_{D0}$ with the prod
 
 Require finite factorization, φ self-return, quadratic response, a single scale section, stationarity, an archive/active split and a way to test the prediction. To obtain a subfunctor, check stability under the specified changes of test space.
 
-These are restrictions of the model. A claim of physical necessity requires a separate argument for each restriction.
+**Stationarity example.** If a real matrix commutes with a finite permutation shift, its diagonal is [constant on each orbit](../03_FORMALIZATION/D0/Topology/ArchiveShiftTopology.lean#L46-L72). A single orbit gives equality everywhere. The identity shift commutes even with $\operatorname{diag}(1,2)$. A physical use must identify the shift and prove commutation (`D0-GATE-STATIONARITY-OWNER-001`). Each other restriction also needs a justification in the application.
 
 ## 00.4a D0 vacuum as condensed φ-quasicrystalline tiling hull
 
-The tiling interpretation requires a geometric realization of the weighted record space.
+The [condensed support](../03_FORMALIZATION/D0/Condensed/CondensedPhiVacuum.lean#L77-L104) and [physical readout](../03_FORMALIZATION/D0/Physics/QuasicrystalPhenomenology.lean#L19-L48) agree on four fields. The moduli are 44 and 710, the terminal branch count is 20 and the depth is 35. The support also counts 280 units modulo 710. Compare the [finite calculation](../04_CERTIFICATES/vp_condensed_phi_vacuum_cut_project.py) (`D0-CONDENSED-PHI-VACUUM-CUT-PROJECT-001`).
 
-A proposed cut-and-project map must specify the window and prove which observations
-it preserves. A smooth spacetime limit requires additional convergence estimates.
+A tiling interpretation requires a geometric realization of the weighted record space.
+A cut-and-project map must specify its window and preserve the observations used in the argument.
 
-Neither a bare binary sequence nor its probability measure supplies that map.
+A bare sequence and its probability measure leave that map open. A smooth spacetime limit requires additional convergence estimates.
 
 ## 00.5 Terminal alphabet and scene orientation
 
@@ -427,11 +427,11 @@ State the domains so the displayed products make sense. Calling the dressing map
 
 ## 00.8 Proof ownership and promotion discipline
 
-D0 separates proof, calculation and comparison.  A certificate can verify arithmetic, finite matrices, dependency graphs and tolerances.  It does not by itself prove uniqueness of the selected expression.
+A certificate can verify arithmetic, matrices and tolerances. Different rules may give the same number. Hence $\text{proof of selection}\ne\text{certificate of calculation}$.
 
-```math
-\text{proof of selection}\ne\text{certificate of calculation}.
-```
+The [A–J table](../02_REGISTRY/frontier/closure_frontier.csv) names scopes, open inputs and tests. The [checker](../04_CERTIFICATES/vp_total_closure_board.py) follows the references and compares fields with the registry (`D0-TOTAL-CLOSURE-PROGRAM-001`).
+
+[Lean](../03_FORMALIZATION/D0/Verification/TotalClosureBoundary.lean#L30-L58) proves that its fixed list has length ten with distinct labels. A separate theorem checks that four kinds occur (`D0-TOTAL-CLOSURE-BOUNDARY-001`). Neither result discharges the physical inputs.
 
 ### The admissible proof protocol
 
@@ -656,7 +656,7 @@ For the [BAO example](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md), separate t
 
 ## 00.12 Bridge austerity
 
-A physical comparison requires a map with a specified domain. Examples have different levels of support.
+A physical comparison requires a map with a specified domain. The [joint interpretation](../03_FORMALIZATION/D0/Bridge/InterpretationSpine.lean#L173-L244) packages renormalization, spectral, cosmological and gauge readouts. It uses one **supplied calibration record** for $H_0,G_N,\Lambda$, leaving the dimensionless core unchanged. [Smooth interpolation and the limit restriction](../03_FORMALIZATION/D0/Bridge/InterpretationSpine.lean#L280-L292) enter as hypotheses. Comparison with measurements is external (`D0-INTERPRETATION-SPINE-001`).
 
 - Standard Model and QFT: dressing and operator-comparison languages after finite support and response are fixed.
 - The [gravity application](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) carries one paid history through the joint equations and both directions of the refinement limit.
