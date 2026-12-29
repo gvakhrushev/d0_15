@@ -1,5 +1,7 @@
 """Direct check of primary phi grid in pdg_density, using separate code and fixed seed.
 The reference frequencies are properties of illustrative controls, not physical p-values."""
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 import numpy as np,json,math,runpy,contextlib,io
 from pathlib import Path
 with contextlib.redirect_stdout(io.StringIO()):p=runpy.run_path(str(Path(__file__).with_name('pdg_control.py')))

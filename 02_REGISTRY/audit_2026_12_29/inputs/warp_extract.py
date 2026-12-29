@@ -3,12 +3,13 @@ Requires the original source. Uses its physical stencil builder, not its
 elimination, minors or verdict. Bounds degrees as in the source (four links).
 Run from the pinned D0 checkout with Python 3.11+, SymPy and python-flint.
 """
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 import sys, hashlib, json, subprocess, math
 from pathlib import Path
 from flint import fmpz_poly as P
 from fractions import Fraction as Q
 from functools import lru_cache
-assert __debug__
 base=Path('02_REGISTRY/research/certificates').resolve()
 src=base/'a4d_y232_designated_warp_amplitude_generic_check.py'
 assert hashlib.sha256(src.read_bytes()).hexdigest()=='8d234c28cc734d4f8dcafd56255ebdbbe550ec878b09a61721ba4e8507aae66c'
