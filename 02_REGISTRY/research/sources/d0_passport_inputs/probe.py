@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import sysconfig
 import tempfile
 
 from bridge import versions
@@ -42,6 +43,7 @@ def run(folder, program, traced):
     cmd = [sys.executable, "-I", "-S", "-B"] + (["-c", TRACE] if traced else []) + [program]
     p = subprocess.run(cmd, cwd=folder, capture_output=True, timeout=30)
     err = p.stderr.decode().replace(str(folder), "<scratch>")
+    err = err.replace(sysconfig.get_path("stdlib"), "<stdlib>")
     events = []
     if traced:
         err, mark, tail = err.rpartition("OPEN_EVENTS ")
@@ -182,6 +184,22 @@ def audit(full=False):
     return out
 
 
+def reference():
+    """The full trace retains version-specific tracebacks and raw open flags."""
+    data = json.loads(REFERENCE.read_text())
+    for item in data["cases"]:
+        stderr = item.pop("stderr")
+        attempts = item.pop("opens")
+        require((stderr.rstrip().splitlines() or [""])[-1] == item["last_error"],
+                "recorded traceback drift")
+        require(attempts[0][:2] == [item["program"], "r"], "source trace absent")
+        require([p for p, m, _ in attempts if p not in (item["program"], "<string>")
+                 and m == "r"] == item["reads"], "inconsistent trace")
+        key = item["stdout_sha256"]
+        require(digest(data["stdout"][key].encode()) == key, "inconsistent transcript")
+    return data
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
@@ -190,7 +208,7 @@ def main():
     args = parser.parse_args()
     result = audit(args.full)
     if args.compare:
-        require(result == json.loads(REFERENCE.read_text()), "input or observation drift")
+        require(result == reference(), "input or observation drift")
         print("Identical cases:", len(result["cases"]))
     else:
         print(json.dumps(result, indent=2, ensure_ascii=False, sort_keys=True))
