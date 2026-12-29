@@ -329,8 +329,8 @@ $$
 \frac{\delta_{-(n+1)}}{\delta_{-n}}=\delta_0.
 $$
 
-Their geometric decay ensures that every positive
-threshold is reached after a finite number of steps.
+Their geometric decay ensures that the level falls below every positive
+threshold in finitely many steps. This does not require a level to equal the threshold.
 
 **DEF 54.2.** For the chosen internal threshold take
 
@@ -349,22 +349,30 @@ Applied directly to $Q_N/Q_0=\varphi^{-N}$ for $Q_0>0$, the same
 threshold gives $N=16$. A universal ultraviolet cutoff or a bound
 on the history length would require further identifications.
 
-**Endpoint storage versus process storage.** For the recorded golden channel let $c=p-p^2$. The $n$-step
-endpoint Choi matrix has eigenvalues $(1\pm c^{n-1})/2$, each twice. Its rank is 2 at $n=1$ and 4 thereafter.
-With all intermediate interventions allowed, the memoryless process has Choi operator $J(\Phi)^{\otimes n}$,
-up to a permutation of factors. The one-step $J$ is a rank-two projector. The process rank is $2^n$.
+**Endpoint storage versus process storage.** A step of [§03.26.4](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03264-golden-transfer-into-retained-correlations) applies $G=\left(\begin{smallmatrix}\sqrt p&-p\\p&\sqrt p\end{smallmatrix}\right)$ to a qubit and copies the output basis label coherently into a fresh blank bit. If the record is inaccessible, the local channel $\Phi$ keeps just the diagonal of $G\rho G^\dagger$. Put $Z=\operatorname{diag}(1,-1)$, $M=G^\dagger ZG$ and $c=p-p^2=p^3$. After $n\ge1$ steps with no interventions,
 
-A pure implementation retaining every purifying register needs environment dimension at least $2^n$ by the Schmidt rank, attained by
-retaining one fresh bit per step. With dimension $D$, the normalized Choi trace-distance error obeys $\epsilon\ge\max(0,1-D/2^n)$.
-Indeed a rank-$D$ support captures at most $D/2^n$ of the normalized projector. Measuring that support gives the bound. This concerns
+$$
+\Phi^n(\rho)=\tfrac12\big(\operatorname{Tr}(\rho)I+c^{n-1}\operatorname{Tr}(M\rho)Z\big).
+$$
+
+The first step gives the diagonal contrast $\operatorname{Tr}(M\rho)$. On a diagonal input each subsequent step multiplies the contrast by $c$.
+
+Use the unnormalized Choi matrix $J(\Lambda)=\sum_{ij}E_{ij}\otimes\Lambda(E_{ij})$ with matrix units $E_{ij}$. Then $J(\Phi^n)=(I\otimes I+c^{n-1}M^{\mathsf T}\otimes Z)/2$. Since $M^{\mathsf T}$ and $Z$ each have eigenvalues $1,-1$, the endpoint eigenvalues are $(1\pm c^{n-1})/2$, each twice. The rank is 2 at $n=1$ and 4 thereafter.
+
+With every input and output accessible to interventions, feed one half of a fresh maximally entangled pair into each slot and retain the outputs. For independent uses the unnormalized process matrix is $J(\Phi)^{\otimes n}$,
+up to permutation of factors. The one-step $J(\Phi)$ is a rank-two projector, so the process matrix has rank $2^n$ and trace $2^n$.
+
+A closed implementation from a pure preparation with no discarded records needs final purifying dimension at least $2^n$ by Schmidt rank. Retaining one fresh bit per step attains it. For the trace distance $\epsilon=\tfrac12\|\omega-\widetilde\omega\|_1$ between the target and simulated **normalized** process matrices,
+a purifying dimension $D$ gives $\operatorname{rank}\widetilde\omega\le D$, hence $\epsilon\ge\max(0,1-D/2^n)$.
+Indeed the support projector of $\widetilde\omega$ accepts it with probability one and accepts $\omega$ with probability at most $D/2^n$. Measuring it gives the bound. This concerns
 retained purifications with the full intervention interface. A device allowed to reset its registers has different storage requirements.
 
-Two schedules have the same two-step endpoint. A SWAP
-with a prepared register between steps separates
-their final probabilities by $(c-c^2)/2=(5\sqrt5-11)/2$.
+**A separating experiment.** In chronological order use $(\Phi,\mathrm{id},\Phi)$ or $(\mathrm{id},\Phi,\Phi)$. Both use three slots and give $\Phi^2$ at the endpoint. After slot one swap the system with a register prepared in the zero basis state.
+The first schedule then applies one copy of $\Phi$ to that state, the second applies two. Their probabilities of a final zero differ by
+$(c-c^2)/2=(5\sqrt5-11)/2\simeq0.09017$.
 The auxiliary register retains the prior state.
-[GoldenProcessContext.lean](../03_FORMALIZATION/D0/Representation/GoldenProcessContext.lean) treats the separating
-context. [The exact calculation](../04_CERTIFICATES/process_memory_verify.py) checks the circuit and endpoint polynomial.
+[GoldenProcessContext.lean](../03_FORMALIZATION/D0/Representation/GoldenProcessContext.lean#L13-L63) proves the distinction in Bloch coordinates.
+[The exact calculation](../04_CERTIFICATES/process_memory_verify.py#L20-L90) checks the circuit and endpoint polynomial. It uses a 16-dimensional space for the system, two record bits and the auxiliary bit.
 
 These are different tests of memory. The bound for general $n$ uses the
 product form of the process and purification. A physical application
@@ -374,30 +382,30 @@ on the device. It also has to relate $n$ to any refinement depth.
 ### 06.6.C From steps to continuous and symbolic descriptions
 
 **Continuous envelope.** For $A_0>0$, a positive continuous $A$ on $\mathbb R$ with $A(1)=A_0/\varphi$ and $A(s+t)=A(s)A(t)/A_0$ has $\log(A/A_0)$ continuous and additive. Its value at one fixes $A(s)=A_0e^{-s\log\varphi}$
-(`env_unique`, `env_cocycle` and `env_restricts_to_ladder` in `D0.IM.ContinuumFromFractalTick`, `D0-PHI-LADDER-SEMIGROUP-001`, `vp_phi_ladder_semigroup.py`). Multiplication by $e^{\sin(2\pi s)}$ preserves all integer samples but changes $A(1/4)^2/(A_0 A(1/2))$ from $1$ to $e^2$. A smooth spacetime limit is a separate problem (`D0-SMOOTH-MANIFOLD-PASSPORT-001`).
+([`env_unique`, `env_cocycle` and `env_restricts_to_ladder`](../03_FORMALIZATION/D0/IM/ContinuumFromFractalTick.lean#L61-L102) in `D0.IM.ContinuumFromFractalTick`, `D0-PHI-LADDER-SEMIGROUP-001`). The [finite check](../04_CERTIFICATES/vp_phi_ladder_semigroup.py) tests the recurrence through 16 ticks. Multiplication by $e^{\sin(2\pi s)}$ preserves all integer samples but changes $A(1/4)^2/(A_0 A(1/2))$ from $1$ to $e^2$. A [smooth limit](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0726-graph-distance-signature-and-the-smooth-limit) requires separate evidence (`D0-SMOOTH-MANIFOLD-PASSPORT-001`).
 
 **What is unique?** Put $S=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$. For $\pi=(x,y)$ with $x+y=1$, the equation $\pi S=\varphi\pi$ gives
-$1=\varphi x$ and hence $\pi=(p,p^2)$ (`D0-PHI-CYLINDER-TRACE-UNIQUE-001`, `vp_phi_cylinder_trace_unique.py`). Two different symbolic spaces use this matrix.
+$1=\varphi x$ and hence $\pi=(p,p^2)$ (`D0-PHI-CYLINDER-TRACE-UNIQUE-001`, [`vp_phi_cylinder_trace_unique.py`](../04_CERTIFICATES/vp_phi_cylinder_trace_unique.py)). Two different symbolic spaces use this matrix.
 
 1. As an adjacency matrix $S$ forbids `bb`. The shift preserves the point mass at the constant word `a` and the uniform measure on the period-two orbit `ab`. Mix them with weights $1-2p^2$ and $2p^2$. The mixture has letter frequencies $(p,p^2)$ and gives `aaa` mass $1-2p^2>0$.
 2. As an incidence matrix $S$ counts letters of $\sigma(a)=ab$, $\sigma(b)=a$. The Fibonacci word contains neither `bb` nor `aaa`. Each `b` is the end of `ab`,
-  and three consecutive `a` would require consecutive single-letter images of `b`. Here the frequencies follow from the growth of $S^n$ on the letter counts.
+  and `aaa` would require at least the first two letters to be single-letter images of consecutive `b`s. Here letter counts transform by $S$, whose dominant eigenvalue is $\varphi$ and other eigenvalue is $-p$. Dividing by word length gives limiting frequencies $(p,p^2)$.
 
-For the **two-sided Fibonacci substitution hull** $X_\varphi$, $S^2>0$ gives primitivity. [Damanik, Theorem 2.21](https://arxiv.org/pdf/math/0509197#page=9) gives
+For the **two-sided Fibonacci substitution hull** $X_\varphi$, the positivity of all entries of $S^2$ gives primitivity. [Damanik, Theorem 2.21](https://arxiv.org/pdf/math/0509197#page=9) gives
 minimality and unique ergodicity. The irrational limiting letter frequencies exclude a finite orbit as the whole hull. Minimality then excludes every periodic orbit. The
-shift is free. Therefore [the crossed-product trace correspondence](https://pages.uoregon.edu/ncp/Courses/SeoulCrossedProducts/Lecture3/Lecture3_Print.pdf) yields a
-unique trace on $C(X_\varphi)\rtimes\mathbb Z$. This is the external step in `D0-PHI-CSTAR-PASSPORT-001`. The larger shift in item 1 has multiple invariant measures.
+shift is a minimal homeomorphism on an infinite compact metric space. [Phillips, Tracial states and invariant measures](https://pages.uoregon.edu/ncp/Courses/SeoulCrossedProducts/Lecture3/Lecture3_Print.pdf#page=16) identifies tracial states of the crossed product with invariant probability measures by restriction. Thus there is a
+unique **tracial state** on $C(X_\varphi)\rtimes\mathbb Z$. This is the external step in `D0-PHI-CSTAR-PASSPORT-001`. [The program](../04_CERTIFICATES/vp_phi_cstar_passport.py#L37-L61) checks registry entries and wording. The larger shift in item 1 has multiple invariant measures.
 
 **Which codings agree?** For $w_n=\sigma^n(a)$ we have $w_0=a$, $w_1=ab$, $w_{n+1}=w_nw_{n-1}$ for $n\ge1$ since $\sigma^n(b)=\sigma^{n-1}(a)$. Thus substitution
-and concatenation give the same nested prefixes at every depth (`D0-PHI-STURMIAN-PROFINITE-CODE-CONJUGACY-001`, `vp_phi_sturmian_profinite_code_conjugacy.py`).
-The independent integer-floor comparison in `D0-PHI-STURMIAN-CYLINDER-CONJUGACY-001` (`vp_phi_sturmian_cylinder_conjugacy.py`) checks 4181 letters
-and $L+1$ distinct factors for $1\le L\le11$. The geometric Markov partition of `D0-ADLER-WEISS-PARTITION-OWNER-001` concerns a different system.
+and concatenation give the same nested prefixes at every depth (`D0-PHI-STURMIAN-PROFINITE-CODE-CONJUGACY-001`, [`vp_phi_sturmian_profinite_code_conjugacy.py`](../04_CERTIFICATES/vp_phi_sturmian_profinite_code_conjugacy.py)).
+The independent integer-floor comparison in `D0-PHI-STURMIAN-CYLINDER-CONJUGACY-001` ([`vp_phi_sturmian_cylinder_conjugacy.py`](../04_CERTIFICATES/vp_phi_sturmian_cylinder_conjugacy.py)) checks 4181 letters
+and $L+1$ distinct factors for $1\le L\le11$. The [geometric Markov partition](#0630a1-toral-markov-coding-and-its-boundary) concerns a different system. The [formal statement](../03_FORMALIZATION/D0/Bridge/AdlerWeissBridge.lean#L18-L30) for `D0-ADLER-WEISS-PARTITION-OWNER-001` takes both the entropy and coding witnesses as inputs.
 
-**Matching the archive.** `D0-STURMIAN-REFINEMENT` needs a map between the substitution levels and the archive refinements (`PRIM-STURMIAN-REFINEMENT-OWNER`). The following checks narrow the possible identifications (`D0-STURMIAN-REFINEMENT-DISCHARGE-NOGO-001`, `vp_sturmian_refinement_discharge_nogo.py`).
+**Matching the archive.** [`D0-STURMIAN-REFINEMENT`](../03_FORMALIZATION/D0/Integration/V15/Refinement.lean#L78-L84) gives a determinant and a trace. It still needs a map between the substitution levels and the archive refinements (`PRIM-STURMIAN-REFINEMENT-OWNER`). The following checks narrow the possible identifications (`D0-STURMIAN-REFINEMENT-DISCHARGE-NOGO-001`, [`vp_sturmian_refinement_discharge_nogo.py`](../04_CERTIFICATES/vp_sturmian_refinement_discharge_nogo.py)).
 
 - The normalized scene roots of $160x^2-480x+359$ are $3/2\pm\sqrt{10}/40$ (historical label `D0-WINDOW-SCALE-DISCRIMINANT-FORCED-001`). Neither belongs to $\mathbb Q(\sqrt5)$. Indeed $\sqrt{10}=a+b\sqrt5$
-  with rational $a,b$ would give $ab=0$ and either $a^2=10$ or $b^2=2$. Yet their product $359/160$ and a companion matrix are rational. The product lies strictly between $\varphi$ and $\varphi^2$.
-- The matrix $T$ below has trace $-1$ and $S$ has trace $+1$, so they are not similar. Both reverse orientation and $S=T^{-1}$. They have the same periodic point counts on the torus.
+  with rational $a,b$ would give $ab=0$ and either $a^2=10$ or $b^2=2$. Yet the roots have rational product $359/160$ and are realized by $\left(\begin{smallmatrix}0&-359/160\\1&3\end{smallmatrix}\right)$. The product lies strictly between $\varphi$ and $\varphi^2$, excluding every integer power of $\varphi$.
+- The [matrix $T$](#068-normalized-discrete-evolution-step-operator) has trace $-1$ and $S$ has trace $+1$, so they are not similar. Both reverse orientation and $S=T^{-1}$. For every positive $m$, $S^m$ and $T^m$ fix the same points on the torus.
 
 These obstructions exclude the proposed scalar match and forward similarity. They leave other maps open.
 
@@ -409,22 +417,22 @@ $$
 \ell_0^{\rm D0}=1,\qquad \tau_0^{\rm D0}=1,\qquad c_{\rm D0}=\ell_0^{\rm D0}/\tau_0^{\rm D0}=1.
 $$
 
-Book 03 assigns a laboratory duration $\tau_{\rm SI}=h/(38m_ec^2)$ using its cycle count and mass calibration. Book 07 considers the gravitational application. Neither unit convention selects an order.
+[Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units) assigns a laboratory duration $\tau_{\rm SI}=h/(38m_ec^2)$ using its cycle count and mass calibration. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#077-a-depth-proposal-and-its-newton-comparison) considers the gravitational application. Neither unit convention selects an order.
 
 ### What can select an arrow?
 
 Consider three proposed mechanisms.
 
-1. **Noncommutation**. With column vectors $JY$ applies $Y$ first. The two orders differ on a specified input (§06.8.S). Both products are deterministic. A test that accepts only one must be justified on the actual record.
-2. **Fusion.** Under $\tau\otimes\tau=1\oplus\tau$, the object $\tau$ has dimension $\varphi>1$ and no tensor inverse in the Fibonacci
+1. **Noncommutation.** With column vectors $JY$ applies $Y$ first. The two orders differ on a specified input ([§06.8.S](#068s-static-to-dynamics-closure)). Both products are deterministic. A test that accepts only one must be justified on the actual record.
+2. **Fusion.** Under [the Fibonacci rule](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0161b-quadratic-response-and-fibonacci-fusion) $\tau\otimes\tau=1\oplus\tau$, the positive dimension satisfies $d^2=1+d$ and hence $d=\varphi>1$. An invertible simple object has dimension one, so $\tau$ has no tensor inverse in the Fibonacci
   category. Its incidence matrix $S$ still has an integral inverse. To infer an irreversible state update specify a channel and what information is discarded.
-3. **Hyperbolicity.** The toral map $T$ expands in one direction and contracts in another. The inverse does the same with the directions exchanged. A stable direction alone cannot select the time orientation.
+3. **Hyperbolicity.** The toral map $T$ expands in one direction and contracts in another. Its inverse exchanges the roles of the stable and unstable lines. A stable line alone cannot select the time orientation.
 
 The [review of proposed routes](../02_REGISTRY/forcing_routes.json) concerns these inferences. For a direction supplied by coarse-graining one has to specify the test algebra, initial conditions, admissible operations and entropy inequality.
 
 ## 06.8 Normalized discrete evolution step operator
 
-Define the integer toral automorphism
+Define the integer toral automorphism $x\mapsto Tx\bmod\mathbb Z^2$ on $\mathbb R^2/\mathbb Z^2$ by
 
 $$
 T=\begin{pmatrix}0&1\\1&-1\end{pmatrix},\qquad
@@ -432,29 +440,39 @@ T=\begin{pmatrix}0&1\\1&-1\end{pmatrix},\qquad
 \operatorname{spec}(T)=\{\varphi^{-1},-\varphi\}.
 $$
 
-It preserves volume in absolute value. The signed trace is $\operatorname{Tr}(T^n)=(-1)^n L_n$ with $L_0=2,L_1=1$. See `toral_volume_conservation_square` and `trace_T_pow_eq_signed_lucas`.
+Its determinant has absolute value one, so it preserves Haar probability. The signed trace is $\operatorname{Tr}(T^n)=(-1)^n L_n$ with $L_0=2$, $L_1=1$ and $L_{n+2}=L_{n+1}+L_n$. See [`toral_volume_conservation_square`](../03_FORMALIZATION/D0/Dynamics/ToralAutomorphism.lean#L23-L40) and [`trace_T_pow_eq_signed_lucas`](../03_FORMALIZATION/D0/Dynamics/ToralAutomorphism.lean#L88-L110) (`D0-TORAL-AUTOMORPHISM-GALOIS-BALANCE-001`).
 
 ### 06.8.W Determinant and orientation
 
-By Vieta's formula the product of the eigenvalues is $-1$, equal to $B=\varphi\psi$ in Book 01. Thus $\det(T^n)=(-1)^n$. The least positive orientation-preserving power is $T^2$ with eigenvalues $\varphi^{-2},\varphi^2$. Every even power also preserves orientation.
+By Vieta's formula the product of the eigenvalues is $-1$, equal to [the scalar $\varphi\psi$](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#017-four-roles-of-the-terminal-operators) with $\psi=-1/\varphi$. Thus $\det(T^n)=(-1)^n$. The least positive orientation-preserving power is $T^2$ with eigenvalues $\varphi^{-2},\varphi^2$.
+
+**What returns after two ticks?** For integer bilinear forms, $T^{\mathsf T}BT=B$ implies $B=0$. The [two-tick equation](../03_FORMALIZATION/D0/Dynamics/TwoTickSymplectic.lean#L93-L135) gives
+
+$$
+ (T^2)^{\mathsf T}BT^2=B\quad\Longleftrightarrow\quad
+ B=\begin{pmatrix}-a&a-b\\ b&a\end{pmatrix},\qquad a,b\in\mathbb Z.
+$$
+
+For $(a,b)=(0,-1)$ this gives the standard alternating form. For $(2,1)$ it gives a symmetric form of determinant $-5$. [One tick negates both](../03_FORMALIZATION/D0/Dynamics/TwoTickSymplectic.lean#L11-L48). In [rational coordinates](../03_FORMALIZATION/D0/Dynamics/TwoTickSymplectic.lean#L137-L163) the two-tick map is $(q,r)\mapsto(q-r,-q+2r)$, giving $q_{j+2}=3q_{j+1}-q_j$ when $j$ counts pairs of ticks (`D0-TWO-TICK-SYMPLECTIC-GENERATOR-001`). Interpreting these as physical position and momentum requires a separate identification.
 
 ### 06.8.M Toral time and the external modular-flow bridge (Tomita-Takesaki)
 
-[Modular theory](https://people.math.ethz.ch/~sibecker/modular.pdf) associates a one-parameter automorphism group to a von Neumann algebra with a faithful normal state. For a full matrix algebra with invertible density
+[Pillet, Theorem 6 and Definition 7](https://pillet.univ-tln.fr/data/pdf/Tomita-Takesaki_theory.pdf#page=2) gives the modular automorphism group for a von Neumann algebra with a faithful normal state. For a full matrix algebra with invertible density
 $\rho$, one convention gives $\sigma_s(O)=\rho^{is}O\rho^{-is}$. The maximally mixed state yields the identity flow. A projection or a subsystem split alone guarantees neither a faithful state nor nontrivial modular motion.
 
-For real $s$, the map $\sigma_s$ preserves the Hilbert–Schmidt norm in this example. It cannot act on a finite invariant linear subspace with
-an eigenvalue of modulus $\varphi$. Identifying $T^n$ with physical time needs a representation, state, clock and comparison map. See §06.30a.
+In a basis diagonalizing $\rho$, each matrix unit $E_{ij}$ acquires the factor $(\rho_i/\rho_j)^{is}$ of modulus one. Hence for real $s$, $\sigma_s$ preserves the Hilbert–Schmidt norm. It cannot act on a finite invariant linear subspace with
+an eigenvalue of modulus $\varphi$. The [Lean implication](../03_FORMALIZATION/D0/Bridge/TomitaTakesakiBridge.lean#L13-L25) takes the identification with time as input. Applying it to $T^n$ needs a representation, state, clock and comparison map. See [§06.30a](#field-degree-state-space-and-signature) for the distinction from a discrete modular group.
 
 ### 06.8.K Entropy of the memory-torus automorphism
 
-For normalized Haar measure, the [entropy formula for toral automorphisms](https://ems.press/content/book-chapter-files/27393#page=8) sums $\log|\lambda|$ over the expanding eigenvalues, with multiplicity. Thus $h_{\rm KS}(T)=\log\varphi$. The same holds for $T^{-1}$. The proposed $I_f$ in Book 09 needs a transfer to an observed frequency statistic.
+For normalized Haar measure, [Example 4.2](https://ems.press/content/book-chapter-files/27393#page=8) sums $\log|\lambda|$ over the expanding eigenvalues, with multiplicity. Thus $h_{\rm KS}(T)=\log\varphi$ nats per iteration. The same holds for $T^{-1}$. The [proposed spacing $I_f$](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0905-which-quantity-would-be-tested) needs a transfer to an observed frequency statistic.
+
 <a name="068f-phenomenological-time-as-the-feshbach-schur-archive-circulation-delay"></a>
 ### 06.8.F The Feshbach–Schur archive-circulation delay
 
-Take complementary projections $P_N,Q_N$ of ranks 3 and 30. The direct
-block is $P_N U_N P_N$. Eliminating the $Q_N$ variable in a linear
-fixed-point equation at spectral parameter one gives the following operator when the indicated inverse exists on the complement.
+Take complementary orthogonal projections $P_N,Q_N$ of ranks 3 and 30 on the stated finite space. The direct
+block is $P_N U_N P_N$. In the equation $U_N(x+y)=x+y$ take $x=P_N x$, $y=Q_N y$. The second row gives $(I-Q_NU_NQ_N)y=Q_NU_NP_Nx$. If the left operator is invertible on the complement,
+substitution in the first row gives $\mathcal W_{\rm eff}x=x$, where
 
 ```math
 \mathcal W_{\mathrm{eff}}
@@ -470,7 +488,9 @@ For $\rho(Q_N U_N Q_N)<1$ the finite-dimensional Neumann series converges and gi
 + \sum_{k=0}^{\infty} (P_N U_N Q_N)\,(Q_N U_N Q_N)^{k}\,(Q_N U_N P_N).
 ```
 
-The exponent $k$ counts internal factors $Q_N U_N Q_N$. Including entrance and exit, each summand in the series contains $k+2$ applications of $U_N$. At $k=0$ it is $P_NU_NQ_NU_NP_N$. The direct block $P_N U_N P_N$ stands outside the sum. A test at $U_N=-I$ separates invertibility of $I-Q_N U_N Q_N$ from convergence of the uncompressed Neumann series on the archive.
+The exponent $k$ counts internal factors $Q_N U_N Q_N$. Including entrance and exit, each summand in the series contains $k+2$ applications of $U_N$. At $k=0$ it is $P_NU_NQ_NU_NP_N$. The direct block stands outside the sum. For $U_N=-I$ the inverse on the archive is $I/2$ but the archive series alternates. The coupling blocks vanish in that example, so the series **after compression** is still defined.
+
+For a nonzero excursion let $U_N$ exchange one active basis vector with one archive vector and act as $I$ on the remaining active vectors and $-I$ on the remaining archive. The exchanged component returns on the second application. Its contribution is entirely in $k=0$. The other archive modes keep the full archive spectral radius at one. [Five exact permutation tests](../04_CERTIFICATES/vp_feshbach_schur_time_delay_owner.py) check the direct and return terms separately.
 
 For a density $\rho_N$ on the active subspace, the one-step probability of entering the complement is
 
@@ -478,7 +498,7 @@ For a density $\rho_N$ on the active subspace, the one-step probability of enter
 \Delta B_N(\rho_N) = \operatorname{Tr}(F_N\,\rho_N),
 ```
 
-with $F_N=(Q_N U_N P_N)^\dagger (Q_N U_N P_N)$ for unitary $U_N$. This nonnegative outgoing weight does not subtract possible returns. Accumulating it as a history requires a record of each event.
+with $F_N=(Q_N U_N P_N)^\dagger (Q_N U_N P_N)$ for unitary $U_N$. Indeed [§05.27](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0527-cvft-operator-admissibility) gives $0\le F_N\le P_N$. This outgoing weight does not subtract possible returns. Accumulating it as a history requires a record of each event.
 
 ### Finite graph dynamics and the normalized step
 
@@ -488,12 +508,12 @@ $$
 M=D^{-1/2}AD^{-1/2},\qquad \rho(M)=1.
 $$
 
-Indeed $M$ is similar to the stochastic matrix $D^{-1}A$, which fixes the constant vector and has infinity norm one. Symmetry gives $\|M\|_2=1$. For [the paid return](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1356-L1408) this argument would require a map establishing $\rho(T)=1$ on the same clock. Rescaling $T$ first can erase the very cost factor under investigation.
+Indeed $M$ is similar to the stochastic matrix $D^{-1}A$, which fixes the constant vector and has infinity norm one. Symmetry gives $\|M\|_2=1$. The [archived paid return](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1356-L1408) denotes the actual weighted step by $T$, a different operator from the torus matrix above. Transferring the normalization would require proving spectral radius one on the same clock. Rescaling first can erase the very cost factor under investigation.
 
 For a route $\gamma$ and an isometry
 
 ```math
-\mathcal U_\gamma^{D0}:
+\mathcal U_\gamma:
 \mathcal H_{active}(a)\longrightarrow\mathcal H_{active}(b),
 ```
 
@@ -505,26 +525,36 @@ P(b|a,\gamma)=
 {\operatorname{Tr}(R_a)}.
 ```
 
+The numerator lies between zero and $\operatorname{Tr}R_a$ by the effect bounds, cyclicity and $\mathcal U_\gamma^\dagger\mathcal U_\gamma=I$. For a sum of probabilities equal to one, use a complete family of effects on the same output state.
+
 ## 06.8.S Static-to-dynamics closure
 
-[StaticToDynamicsOwner.lean](../03_FORMALIZATION/D0/Evolution/StaticToDynamicsOwner.lean) combines three finite statements
-(`D0-STATIC-TO-DYNAMICS-OWNER-001`, `vp_static_to_dynamics_owner.py`). Applying them to one physical evolution requires identifying the state, update, readout and clock.
+[StaticToDynamicsOwner.lean](../03_FORMALIZATION/D0/Evolution/StaticToDynamicsOwner.lean#L43-L58) combines three finite statements
+(`D0-STATIC-TO-DYNAMICS-OWNER-001`, [`vp_static_to_dynamics_owner.py`](../04_CERTIFICATES/vp_static_to_dynamics_owner.py)). Applying them to one physical evolution requires identifying the state, update, readout and clock.
 
 **I. Order.** With column convention $Je_0=e_1$, $Je_1=e_2$, $Je_2=Je_3=0$, and $Ye_2=Ye_3=e_3$, $Ye_0=Ye_1=0$, we get $J^3=0$, $Y^2=Y$ and $[J,Y]e_1=-e_3$.
-Thus measuring the last coordinate separates the orders on this input (`D0-JY-NONCOMMUTATIVE-ORDER-OBSTRUCTION-001`, `vp_jy_noncommutative_order_obstruction.py`).
+Thus measuring the last coordinate separates the orders on this input ([`D0-JY-NONCOMMUTATIVE-ORDER-OBSTRUCTION-001`](../03_FORMALIZATION/D0/Evolution/JYNoncommutativeOrderObstruction.lean#L62-L78), [`vp_jy_noncommutative_order_obstruction.py`](../04_CERTIFICATES/vp_jy_noncommutative_order_obstruction.py)). The projection $Y$ is oblique. It sends two different basis vectors to the same vector.
 
-An independent binary selector assigns costs 0 and 1 to the ordered and commuting policies. It selects the first at those costs
+An [independent binary selector](../03_FORMALIZATION/D0/Evolution/JYNoncommutativeOrderObstruction.lean#L169-L178) assigns costs 0 and 1 to the ordered and commuting policies. It selects the first at those costs
 (`D0-TIME-ARROW-ORDERED-SELF-READOUT-001`). Deriving this cost or a universal obstruction on other carriers remains open (`JY-UNIVERSAL-COMMUTING-READOUT-OBSTRUCTION`).
 
-**II. Delay.** The Lean structure `ArchivePathTerm` stores $k$. Both `archiveCirculations` and `tickIndex` read that field (`D0-FESHBACH-SCHUR-TIME-DELAY-OWNER-001`, `D0-ARCHIVE-NEUMANN-TICK-OWNER-001`). The return series in §06.8.F requires $\rho(QUQ|_Q)<1$ and counts $k+2$ uses of $U$ per excursion. The two projections belong to the chosen medium split. The formal statement about the index alone has no convergence estimate.
+**II. Delay.** The [Lean structure `ArchivePathTerm`](../03_FORMALIZATION/D0/Evolution/FeshbachSchurTimeDelayOwner.lean#L69-L95) stores $k$. Both `archiveCirculations` and `tickIndex` read that field (`D0-FESHBACH-SCHUR-TIME-DELAY-OWNER-001`, `D0-ARCHIVE-NEUMANN-TICK-OWNER-001`). For the full archive Neumann series in [§06.8.F](#068f-the-feshbachschur-archive-circulation-delay) require $\rho(QUQ|_{\operatorname{ran}Q})<1$. Each excursion uses $U$ exactly $k+2$ times. The formal identity on indices alone supplies no convergence estimate or physical duration.
 
-**III. Weight.** If the split $p_k+p_k^2=1$ governs each step $A_{k+1}=p_k A_k$ with $0<p_k<1$, then $A_k=A_0\varphi^{-k}$ (`repeated_split`, `D0-PHI-FRACTAL-TICK-DYNAMICS-OWNER-001`). Section 06.6.C gives its continuous envelope (`D0-CONTINUOUS-TIME-SEMIGROUP-ENVELOPE-001`, `D0-IM-003`). `D0-DYNAMICS-NOT-PRIMITIVE-CERT-CLOSED-001` extracts I and the recurrence from their conjunction. Applying the split to every actual return remains open.
+**III. Weight.** If the split $p_k+p_k^2=1$ governs each step $A_{k+1}=p_k A_k$ with $0<p_k<1$, then $A_k=A_0\varphi^{-k}$ ([`repeated_split`](../03_FORMALIZATION/D0/Evolution/PhiFractalTickDynamics.lean#L16-L37), `D0-PHI-FRACTAL-TICK-DYNAMICS-OWNER-001`). [Section 06.6.C](#066c-from-steps-to-continuous-and-symbolic-descriptions) specifies the assumptions determining its continuous envelope (`D0-CONTINUOUS-TIME-SEMIGROUP-ENVELOPE-001`, `D0-IM-003`). `D0-DYNAMICS-NOT-PRIMITIVE-CERT-CLOSED-001` extracts the commutator inequality and the recurrence for `ladderAmount` from the conjunction. Applying the split to every actual return remains open.
 
-**Hamiltonian comparison.** An [embedding with auxiliary variables and a constraint](https://www.nature.com/articles/s41567-026-03317-0) can reproduce specified nonreciprocal dynamics. Identifying these variables with the archive would require a map preserving the constraint and observed motion (`D0-FESHBACH-CONSTRAINT-SUBMANIFOLD-BRIDGE-001`, `D0-FLOQUET-NONRECIPROCAL-DYNAMICS-BRIDGE-001`).
+**Hamiltonian comparison.** [Shi, Moessner, Alert and Bukov](https://www.nature.com/articles/s41567-026-03317-0) give an embedding for specified nonreciprocal interactions using auxiliary variables and a constraint. See also [the preprint](https://arxiv.org/abs/2505.05246). The [formal comparisons](../03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean#L82-L106) give $3+3-3=3$ and record that the archive has **not** been identified with the auxiliary variables (`D0-FESHBACH-CONSTRAINT-SUBMANIFOLD-BRIDGE-001`). The statement used for `D0-FLOQUET-NONRECIPROCAL-DYNAMICS-BRIDGE-001` is $J_{\rm symp}^2=-I$. The [integration check](../04_CERTIFICATES/vp_static_dynamics_hamiltonian_bridge_integration.py#L30-L53) compares registry entries and source text (`D0-STATIC-DYNAMICS-HAMILTONIAN-BRIDGE-INTEGRATION-001`).
 
-**Heat observable.** The mean spectral value $E(u)=-\partial_u\log H(u)$ depends on which modes enter $H$ (`D0-REHEATING-ENERGY-BUDGET-OWNER-001`).
+**Which motion preserves the constraint?** In a canonical pair $(q,r)$, the swap fixes $r=q$ and squares to the identity. Yet the symplectic flow $(q,r)\mapsto(q+tr,r)$ of $H=r^2/2$ moves $(1,1)$ off the diagonal at $t\ne0$. Even requiring preservation leaves the motion open. In three pairs set $H(q,r)=(r-q)\cdot V(q)$ for a smooth vector field $V$. Hamilton's equations give
 
-Book 08 uses the combinatorial scene Laplacian, excluding the zero mode before normalizing the proposed covariance. Its weighted mean lies in $[20,33]$ (`D0-REHEATING-PHASON-INITIAL-DATA-OWNER-001`). Including the constant mode would change the large-$u$ limit to zero.
+$$
+ \dot q=V(q),\qquad \frac{d}{dt}(r-q)=-DV(q)^{\mathsf T}(r-q).
+$$
+
+Thus $r=q$ persists on the interval of existence both for $V(q)=q$ and for $V(q)=-q$. The standard symplectic form vanishes on pairs of tangent vectors $(u,u),(v,v)$. [These controls](https://github.com/gvakhrushev/d0_15/blob/06571e4068a61c5a9a53fd63dd07d11090b6a9c6/02_REGISTRY/audit_2026_12_29/inputs/formal_passports.py#L67-L84) test the finite implications. A particular driven system needs its own Hamiltonian, preparation and map to the measured step.
+
+**Heat observable.** The mean spectral value $E(u)=-\partial_u\log H(u)$ depends on which modes enter $H$ ([`D0-REHEATING-ENERGY-BUDGET-OWNER-001`](../03_FORMALIZATION/D0/Cosmology/ReheatingEnergyBudgetOwner.lean#L58-L66)).
+
+[Book 08 §08.49](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0849-rank-heat-and-the-cmb-proxy) uses the combinatorial scene Laplacian. With all modes and heat weights, $E(0)=718/33$ and $E(u)\to0$ as $u\to\infty$. For the proposed covariance the constant mode is removed before normalization. Its mean is $718/32$ at zero and tends to 20 under those weights. The [finite bound](../03_FORMALIZATION/D0/Cosmology/PhasonInitialCovariance.lean#L67-L75) uses positive weights on the nonzero levels and gives $[20,33]$ (`D0-REHEATING-PHASON-INITIAL-DATA-OWNER-001`).
 
 ## 06.9 Phase transport and quantum emergence
 
