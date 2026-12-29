@@ -80,7 +80,7 @@ To preserve full referee-level transparency, we separate what is proved from wha
 ## 6. Reproducibility Commands
 
 ```bash
-# 1. Compile all 27 D0.GRClosure + 14 Track 11–24 D0.Condensed Lean 4 modules (+ 5 foundational D0.Condensed = 46 total; 0 errors, 0 warnings, 0 sorry)
+# 1. Compile all 29 D0.GRClosure + 14 Track 11–25 D0.Condensed Lean 4 modules (+ 5 foundational D0.Condensed = 48 total; 0 errors, 0 warnings, 0 sorry)
 cd 03_FORMALIZATION
 lake build D0.GRClosure.CoreFamily D0.GRClosure.M1InvolutiveReturn \
   D0.GRClosure.Q8EYMBianchi D0.GRClosure.Cech0GlobalContinuation \
@@ -96,6 +96,7 @@ lake build D0.GRClosure.CoreFamily D0.GRClosure.M1InvolutiveReturn \
   D0.GRClosure.CurvedSpectralAction D0.GRClosure.EinsteinMaxwellCoupling \
   D0.GRClosure.CurvedSpectralActionA4 D0.GRClosure.EinsteinFriedmannCosmology \
   D0.GRClosure.SpectralActionGaugeCurvature \
+  D0.GRClosure.DeSitterBlackHoleHorizons D0.GRClosure.SpectralActionRenormFlow \
   D0.Condensed.LightVerificationSheaf D0.Condensed.ColumnFiniteSolidTower \
   D0.Condensed.LightSolidLiquidBridge D0.Condensed.MittagLefflerCovariance \
   D0.Condensed.GoldenMarkovPartition D0.Condensed.LightLiquidFunctor \
@@ -104,7 +105,7 @@ lake build D0.GRClosure.CoreFamily D0.GRClosure.M1InvolutiveReturn \
   D0.Condensed.TorusSpectralPropinquity D0.Condensed.GoldenRGFlow \
   D0.Condensed.FiberSpectralPropinquity D0.Condensed.LatremoliereBridgePropinquity
 
-# 2. Run all 25 core Python certificates under strict warnings (pure Python 3 stdlib)
+# 2. Run all 26 core Python certificates under strict warnings (pure Python 3 stdlib)
 cd ..
 python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py
 python3 -B -W error 04_CERTIFICATES/vp_assumptions_stratification_audit.py
@@ -131,7 +132,7 @@ python3 -B tools/validate_repo.py
 
 ---
 
-## 7. Universal Verification Facade, Corpus Hygiene & Tracks 11–24
+## 7. Universal Verification Facade, Corpus Hygiene & Tracks 11–25
 
 1. **Universal logic entry (`BOOK_00 §00.0`):** Independent repeatable verification by at least two independent verifiers without a hidden external oracle (two-detector coincidence as in LIGO; independent proof checking as in Perelman's proof) is stated cleanly before any D0-specific notation.
 2. **Priority-1 hygiene (`02_REGISTRY/INTERNAL_CATALOG_AUDIT.md`, `02_REGISTRY/LEGACY_CROSSWALK.md`):** Target-fit selector modules (`Book04ConcreteSelectors`, `Book04FullSupportSelectors`, `Book04CoefficientOrigin`, `CKMBasisOrigin`) and interface stubs (`MacroEinsteinInterface`, `FiniteSpin2Dynamics`, `CriticalCollapseDSS`) are explicitly excluded from `Proof Spine` / `Theorem Owners`; `S_fb` is separated from quadratic constraint penalties; `SICalibrationClosure` is named `External Unit Convention Map`; obsolete archive dumps (`90_ARCHIVE/`, `02_REGISTRY/research/`) and internal AI self-review dashboards (`gr_assembly` reviews/orchestration) are removed from the active tree; and 310 legacy footnotes are centralized in `LEGACY_CROSSWALK.md`.
@@ -165,7 +166,7 @@ python3 -B tools/validate_repo.py
    - `D0.Condensed.GoldenRGFlow` (`ASSUMP-RG-SMOOTH-INTERP`): proves multiplicative semigroup uniqueness on $\mathbb{R}$ (`goldenRG_semigroup_unique`), exact smooth-vs-discrete $\beta$-function agreement on affine flows (`goldenRG_affine_beta_exact`), and the sharp periodic-aliasing no-go `g_A(s) = g_0 + c s + A sin(2π s)` (`goldenRG_periodic_aliasing_nogo`).
 9. **Track 17 — Referee Hardening: Lean Depth Audit, M1 Independence Boundary & Repository De-bloating (`vp_lean_depth_audit.py`, `02_REGISTRY/LEAN_DEPTH_CLASSIFICATION.md`):**
    - `D0.GRClosure.M1RealizationBoundary`: proves by explicit finite dissipative (`finiteDissipativeM1`), linear contractive (`dissipativeLinearM1`, $\det = 1/4 \ne \pm 1$), and $\mathrm{GL}_2(\mathbb{Z})$ identity (`identity_gl2z_violates_unique_fix`) counterexamples that M1 + involutive return ($V^2 = I$) does **not** logically force $(\mathbb{T}^2, \mathrm{GL}_2(\mathbb{Z}), |\det|=1, \#\mathrm{Fix}_1=1)$ (`m1_does_not_force_torus_gl2z`).
-   - `vp_lean_depth_audit.py` / `02_REGISTRY/LEAN_DEPTH_CLASSIFICATION.md`: programmatically separates all 1,088 Lean files into honest depth tiers (`CORE_CONSTRUCTIVE_SPINE`, `FINITE_ALGEBRAIC_SUPPORT`, `ELEMENTARY_OR_TINY_CHECK`, `CONDITIONAL_INTERFACE_STUB`, `FROZEN_EMPIRICAL_WRAPPER`) so external reviewers never misread the aggregate `670 LEAN_PROVED` count.
+   - `vp_lean_depth_audit.py` / `02_REGISTRY/LEAN_DEPTH_CLASSIFICATION.md`: programmatically separates all 1,090 Lean files into honest depth tiers (`CORE_CONSTRUCTIVE_SPINE`, `FINITE_ALGEBRAIC_SUPPORT`, `ELEMENTARY_OR_TINY_CHECK`, `CONDITIONAL_INTERFACE_STUB`, `FROZEN_EMPIRICAL_WRAPPER`) so external reviewers never misread the aggregate `670 LEAN_PROVED` count.
 10. **Track 18 — Noncommutative 16-State CAR Fiber Propinquity & 4D Torus Heat-Trace Weyl Scaling (`vp_track18_noncomm_propinquity_heattrace.py`):**
    - `D0.Condensed.FiberSpectralPropinquity` (`ASSUMP-RIEFFEL-GHP` / Category D): constructs the noncommutative 16-state CAR/Clifford fiber algebra $C(\mathbb{T}^4, M_{16}(\mathbb{C}))$ equipped with the Frobenius ring norm (`Matrix.frobeniusNormedRing`) and composite Rieffel Lip-norm combining horizontal spatial Lipschitz variation with vertical internal commutator $\|[D_F, a(x)]\|_F$; proves exact commutator Leibniz (`matComm_mul`, `norm_matComm_mul_le`), exact kernel characterization (`ncLipNorm_zero_iff_const_and_commutes`), full noncommutative Leibniz (`fiber_mul_ncLipNorm_le`), quantitative 4D grid approximation $\le L_{\rm NC}\pi/L$ and Cauchy convergence (`fiber_torus4_grid_approx`, `fiber_stage_cauchy_bound`, `fiber_propinquity_tendsto_zero`), and the sharp non-abelian negative control (`spatially_const_noncommuting_witness`: spatially constant elements with $[D_F, A] \ne 0$ have strictly positive Lip-norm).
    - `D0.GRClosure.HeatTraceWeylAsymptotics` (`ASSUMP-SMOOTH-HEATTRACE` / Class A): proves exact 4D torus heat-trace factorization (`heat4D_eq_pow_four`), 16-state CAR zero-mode persistence (`heatCAR_eq_sixteen_mul`, `heatCAR_ge_sixteen`, `heatCAR_tendsto_sixteen`) vs. the zero-mode-removed negative control (`heatCARNoZero_tendsto_zero`), strict monotonicity (`heatCAR_strictAnti`), uniqueness of $D = 4$ Weyl scaling (`weyl_dimension_unique_four`), finite-truncation tail domination (`heat1D_tail_sum_le`), and constructive instantiation of `D0.Bridge.HeatTraceWeylAssumptions` (`heatTraceWeyl_witness`).
@@ -187,3 +188,6 @@ python3 -B tools/validate_repo.py
 16. **Track 24 — Coupled Dynamic 4D Einstein–Friedmann Cosmology & Gilkey–Vassilevich Gauss–Bonnet / Yang–Mills $a_4$ Curvature (`vp_track24_friedmann_gilkey_ym.py`):**
    - `D0.GRClosure.EinsteinFriedmannCosmology`: extends `CurvedLorentzianBianchi` to coupled dynamic 4D FLRW Einstein–Friedmann cosmology with perfect fluid $(\rho(t), p(t))$ and cosmological constant $\Lambda$, proving `satisfiesFriedmann_iff` ($3H^2 = \rho + \Lambda$, $-(2\ddot a/a + H^2) = p - \Lambda$), `fluidT_trace_eq` ($T^\mu_\mu = -\rho + 3p$), `fluidT_covDiv_zero`, `friedmann_continuity_from_bianchi` ($\dot\rho + 3H(\rho + p) = 0$), `friedmann_acceleration_eq` ($\ddot a/a = -\frac{1}{6}(\rho + 3p) + \Lambda/3$), `friedmann_ricciScalar_eq_trace` ($R = 4\Lambda - T^\mu_\mu$), `acceleration_iff_eos_lt_neg_third` ($\ddot a > 0 \iff w = p/\rho < -1/3$ for $\Lambda=0, \rho>0$), exact power-law solutions (`powerLaw_friedmann_exact`, `radiation_era_conformal_flat` with $\alpha=1/2, w=1/3, T^\mu_\mu=0, R=0$, `matter_era_exact` with $\alpha=2/3, w=0, R=\rho>0, \ddot a<0$), and two negative controls (`dust_cannot_accelerate`, `flat_friedmann_unique_density`).
    - `D0.GRClosure.SpectralActionGaugeCurvature`: connects `CurvedSpectralActionA4.a4S4` ($88\pi^2/45$) to 4D Gilkey–Vassilevich curvature invariants and Yang–Mills gauge curvature, proving `ricciSqS4` ($36/r^4$), `riemannSqS4` ($24/r^4$), conformal flatness `weylSqS4_zero` ($C^2=0$), Euler–Gauss–Bonnet density `eulerDensityS4_eq` ($\mathcal{E}=24/r^4$), exact Chern–Gauss–Bonnet theorem `chern_gauss_bonnet_S4` ($\chi(S^4_r) = \frac{1}{32\pi^2}\mathcal{E}\mathrm{Vol}(S^4_r) = 2$), `gilkey_dirac_integrand_eq_euler_weyl` ($11\mathcal{E} - 18C^2$), `a4S4_eq_gilkey_gauss_bonnet` ($a_4(S^4_r) = \frac{11}{360}\cdot 32\pi^2\chi(S^4_r) = 88\pi^2/45$), `a4ProductWithGauge_four_sector_decomp` (Gauss–Bonnet + Higgs–curvature + Higgs quartic + $+\frac{1}{12}F^2$ Yang–Mills term), and unique $D=4$ conformal scale invariance `ym_spectral_action_scale_invariant_iff_D4`.
+17. **Track 25 — 4D Schwarzschild–de Sitter (Kottler) Horizons, Nariai Limit, Black Hole First Law & Spectral Action GUT / One-Loop SM RG Flow (`vp_track25_kottler_sm_rg.py`):**
+   - `D0.GRClosure.DeSitterBlackHoleHorizons`: extends `InhomogeneousLorentzianBianchi` to 4D Schwarzschild–de Sitter (Kottler) spacetime $f(r)=1-2M/r-(\Lambda/3)r^2$ via Mathlib `deriv`, proving $G^\mu_\nu+\Lambda\delta^\mu_\nu=0$, $R=4\Lambda$, exact Kretschmann scalar $K(r)=48M^2/r^6+\frac{8}{3}\Lambda^2$, asymptotic de Sitter floor $K(r)\to\frac{8}{3}\Lambda^2$, exact Nariai extremal double root ($9M^2\Lambda=1, r_N=3M \implies f=f'=\kappa=0$), Schwarzschild black hole thermodynamics ($T_H\,dS/dM=1$, Smarr formula $2T_HS=M$), and negative controls (`kottler_nonzero_lambda_violates_vacuum`, `super_nariai_no_static_region`: $9M^2\Lambda>1 \implies f(r)<0$ for all $r>0$).
+   - `D0.GRClosure.SpectralActionRenormFlow`: extends `SpectralActionGaugeCurvature` with the Chamseddine–Connes cutoff scaling hierarchy $S(\Lambda)=f_4\Lambda^4a_0+f_2\Lambda^2a_2+f_0a_4$, exact GUT unification ($g_3^2=g_2^2=\frac{5}{3}g_1^2=12\pi^2/f_0$, $\sin^2\theta_W=3/8$), exact one-loop Standard Model RG invariant $S_{123}$ and unification ratio $(\alpha_1^{-1}-\alpha_2^{-1})/(\alpha_2^{-1}-\alpha_3^{-1})=218/115$ for $b=(41/10,-19/6,-7)$, and negative controls (`nonunified_violates_weinberg_3_8`, `perturbed_beta_breaks_rg_invariant`).
