@@ -42,6 +42,12 @@ comparison one must supply a common clock. The [affine flow](../00_CORE_PAPER/D0
 preserves a linear combination for different initial values as well.
 Checking that invariant cannot replace a proof of common initial data.
 
+The [charged profile](../00_CORE_PAPER/D0_CORE_PAPER.md#where-do-the-charge-derivatives-apply)
+gives a criterion for zeros at positive radius. A claim about formation
+under evolution requires control of solutions from admissible initial
+data. Likewise, a [vanishing component of a rate](../00_CORE_PAPER/D0_CORE_PAPER.md#does-a-zero-rate-give-a-fixed-point)
+leaves the evolution of the other variables to check.
+
 ## Single-book entries from the original review
 
 | Claim | Book | Section | Lean status | Release status | What still needs checking |
