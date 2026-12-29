@@ -1,0 +1,364 @@
+"""Exact finite checks for the event comparison proof. Python 3.9+, stdlib."""
+from collections import Counter
+from fractions import Fraction as F
+from itertools import combinations, product
+from math import comb
+
+
+def profile(weights):
+    """Class of every proper event, including separate words of equal mass."""
+    masks = range(1, (1 << len(weights)) - 1)
+    mass = [sum(w for i, w in enumerate(weights) if (m >> i) & 1) for m in masks]
+    # Row of comparisons to every possible later event.
+    rows = {tuple(x == y for y in mass) for x in mass}
+    assert len(rows) == len(set(mass))
+    return len(rows)
+
+
+def options(a, b, c, d):
+    """Rows HH, HL, LH, LL. Try both branches before fixing a split."""
+    return profile([c+d, a, b]), profile([a+b, c, d])
+
+
+def audit_tables(bound):
+    tested = passed = exceptional = 0
+    for n in range(4, bound+1):
+        for u, v, w in combinations(range(1, n), 3):
+            a, b, c, d = u, v-u, w-v, n-w
+            x, y = a+b, a+c
+            if 2*x < n or 2*y < n:
+                continue
+            tested += 1
+            ij, ji = options(a,b,c,d), options(a,c,b,d)
+            if 4 not in ij or 4 not in ji:
+                continue
+            assert 2*x != n and 2*y != n
+            # The next gate excludes a tied marginal after the chosen split.
+            if (ij[0] != 4 or a == b) and (ij[1] != 4 or c == d):
+                continue
+            if (ji[0] != 4 or a == c) and (ji[1] != 4 or b == d):
+                continue
+            assert ij[0] == ji[0] == 4
+            assert (ij[1] != 4 or c == d) and (ji[1] != 4 or b == d)
+            passed += 1
+            hi, lo = max(x,y), min(x,y)
+            assert a == n-lo and 2*a > hi
+            if hi == lo:
+                assert 3*hi < 2*n
+            else:
+                exceptional += 1
+                assert 3*hi > 2*n and lo == 2*(n-hi)
+    assert passed > exceptional > 0
+    return tested, passed, exceptional
+
+
+def finite_law(n):
+    # u_s = F_(2n+2-s)/F_(2n+2) keeps all needed ratios strictly positive.
+    fib = [0, 1]
+    for _ in range(2*n+1):
+        fib.append(sum(fib[-2:]))
+    u = [fib[2*n+2-s] for s in range(2*n+1)]
+    assert all(u[s] == u[s+1]+u[s+2] for s in range(2*n-1))
+    assert all(z > 0 for z in u)
+    assert sum(comb(n,k)*u[n+k] for k in range(n+1)) == u[0]
+    assert u[0]*u[2] != u[1]**2
+    # A partial history with a heavier and b lighter outcomes costs a+2b.
+    # Exchangeability reduces the two orders and all unused pairs to this table.
+    for k in range(n-1):
+        for b in range(k+1):
+            s = k+b
+            assert u[s+1] > u[s+2]
+            pair = (u[s+2],u[s+3],u[s+3],u[s+4])
+            assert sum(pair) == u[s] and options(*pair)[0] == 4
+    if n <= 8:
+        # Also form all 3^n histories from fully specified words independently.
+        words = list(product((0,1), repeat=n))
+        masses = {w: u[n+sum(w)] for w in words}
+        counts = Counter()
+        for w in words:
+            for h in product(*[(None,bit) for bit in w]):
+                counts[h] += masses[w]
+        assert len(counts) == 3**n
+        for h, m in counts.items():
+            assert m == u[h.count(0)+2*h.count(1)]
+            for i,j in combinations([r for r,b in enumerate(h) if b is None], 2):
+                def read(a,b):
+                    v = list(h)
+                    v[i],v[j] = a,b
+                    return counts[tuple(v)]
+                table = [read(a,b) for a,b in product((0,1), repeat=2)]
+                assert sum(table) == m
+                assert options(*table)[0] == 4
+                assert options(table[0],table[2],table[1],table[3])[0] == 4
+    lo, hi = interval(n)
+    y = F(u[1],u[0])
+    assert lo < y < hi and lo**2+lo < 1 < hi**2+hi
+    assert hi-lo == F(1,lo.denominator*hi.denominator)
+    return y,lo,hi
+
+
+def interval(n):
+    lo, hi = F(1,2), F(2,3)
+    for _ in range(n-3):
+        lo, hi = 1/(1+hi), 1/(1+lo)
+    return lo, hi
+
+
+def robust(n):
+    """One common hidden choice, then independent trials at the chosen bias."""
+    eps, kappa = F(1,1000), F(1,10)
+    p0, p1 = F(6179,10000), F(6182,10000)
+
+    def word(h,l):
+        return (p0**h*(1-p0)**l + p1**h*(1-p1)**l)/2
+
+    def count(values, gap):
+        # Greedy cover by intervals of length gap. The left endpoints
+        # simultaneously witness a packing with all distances > gap.
+        left = []
+        for x in sorted(values):
+            if not left or x > left[-1]+gap:
+                left.append(x)
+        return len(left)
+
+    assert word(2,0) > word(1,0)**2
+    states = 0
+    for size in range(n-1):
+        for h in range(size+1):
+            l = size-h
+            mass = word(h,l)
+            a,b,c,d = [word(h+k,l+2-k)/mass for k in (2,1,1,0)]
+            assert min(a,b,c,d) >= kappa and a+b+c+d == 1
+            row = [a,b,c+d]
+            vals = row + [1-w for w in row]
+            assert count(vals,eps) <= 4 and count(vals,kappa/2) >= 4
+            if n-size >= 4:
+                lo,hi = interval(n-size)
+                assert lo-F(6,5)*eps <= a+b <= hi+F(6,5)*eps
+            states += 1
+    lo,hi = interval(n)
+    assert hi-lo+F(6,5)*eps < F(123,100000)
+    # Enclose p by rational bisection, then certify whole-word errors
+    # without evaluating an irrational number in floating point.
+    a,b = F(1,2), F(2,3)
+    for _ in range(60):
+        c = (a+b)/2
+        if c+c*c < 1:
+            a = c
+        else:
+            b = c
+    for k in range(1,n-2):
+        lo,hi = interval(n-k+1)
+        for l in range(k+1):
+            w = word(k-l,l)
+            bound = 2**l*k*(hi-lo+F(6,5)*eps)
+            assert max(abs(w-v**(k+l)) for v in (a,b)) <= bound
+    assert count([F(1,2), F(1,4), F(3,4)], kappa/2) == 3
+    return states, word(2,0)-word(1,0)**2
+
+
+def controls():
+    # p^2,p^2,p^3 in Z[p] have coordinates (1,-1),(1,-1),(-1,2).
+    # Subset sums represented exactly as pairs, no rounding.
+    leaves = [(1,-1),(1,-1),(-1,2)]
+    assert {tuple(sum(v[k] for v in s) for k in (0,1))
+            for n in (1,2) for s in combinations(leaves,n)} == {
+                (1,-1),(-1,2),(2,-2),(0,1)}
+    assert profile([1,1,1,1,1]) == 4
+    assert all(profile([1,1,1,1,k]) > 4 for k in (2,3,4))
+    assert options(1,1,1,1) == (3,3)  # fair, if the bound were only "at most"
+    # A hidden fair choice between iid biases 2/5 and 4/5 passes every root pair.
+    # Condition on H and test again. Both splits now fail.
+    def mixture(h):
+        return [sum(a**(h+k)*(5-a)**(2-k) for a in (2,4)) for k in (2,1,1,0)]
+    assert options(*mixture(0))[0] == 4
+    assert 4 not in options(*mixture(1))
+    assert profile([0,2,3]) == 4  # a zero-probability leaf spoofs the count
+    assert options(4,2,2,1)[0] != 4  # iid 2/3
+    assert options(3,1,1,3)[0] != 4  # tied one-point marginals
+
+
+def verify_lines():
+    # One common preparation, one reader lists paths, the other counts fibres.
+    words = tuple(product((0,1), repeat=2))
+    seen = []
+    for read in (lambda x: x[0], lambda x: x[0] | x[1]):
+        for branch in (1,0):
+            counts = Counter(0 if read(i) != branch else 1 + (read(j) != branch)
+                             for i,j in product(words, repeat=2))
+            x = sum(read(i) == branch for i in words)
+            w = (4*(4-x), x*x, x*(4-x))
+            assert tuple(counts[i] for i in range(3)) == w
+            m = [sum(counts[i] for i in range(3) if (test >> i)&1)
+                 for test in range(1,7)]
+            # The second reader can compare two sums independently on each input.
+            for u,v in product(range(1,7), repeat=2):
+                diff = sum(w[k]*(((u >> k)&1)-((v >> k)&1)) for k in range(3))
+                assert (m[u-1] == m[v-1]) == (diff == 0)
+            seen.append(profile(w))
+    assert seen == [3,3,6,6]
+    return seen
+
+
+def triple_control():
+    pairs = []
+    after = []
+    for a,b,c,d in [(9,6,3,3),(10,5,4,2)]:
+        table = {w: (a,b,c,d)[sum(w)] for w in product((0,1), repeat=3)}
+        assert sum(table.values()) == 39
+        for i,j in product(range(3), repeat=2):
+            if i == j:
+                continue
+            q = [sum(n for w,n in table.items() if (w[i],w[j]) == e)
+                 for e in product((0,1), repeat=2)]
+            assert q == [15,9,9,6] and options(*q)[0] == 4
+            pairs.append(q)
+        after.append(options(a,b,c,d))
+    assert after == [(4,4),(6,6)]
+    return pairs[0], after
+
+
+def masses_in_ring(items):
+    # Each mass a+b*p is represented by (a,b), p^2=1-p and p irrational.
+    return tuple(map(sum, zip(*items)))
+
+
+def conditional_check(depth):
+    def power(k):
+        a,b = 1,0
+        for _ in range(k):
+            a,b = b,a-b
+        return a,b
+
+    def cut(leaves):
+        terms = [masses_in_ring(s) for k in (1,2) for s in combinations(leaves,k)]
+        return len(set(terms))
+
+    n = depth+1
+    delta = power(2*n+2)
+    old = {w: power(n+sum(w)) for w in product((0,1), repeat=n)}
+    new = {w: (a+(-1)**sum(w)*delta[0], b+(-1)**sum(w)*delta[1])
+           for w,(a,b) in old.items()}
+    assert masses_in_ring(new.values()) == masses_in_ring(old.values()) == (1,0)
+    # Every proper marginal follows by summing a table with one position omitted.
+    for i in range(n):
+        for w in product((0,1), repeat=depth):
+            keys = [w[:i]+(b,)+w[i:] for b in (0,1)]
+            assert masses_in_ring(old[k] for k in keys) == masses_in_ring(new[k] for k in keys)
+    seen = []
+    for tab in (old,new):
+        a,b,c,d = [tab[(0,)*(n-2)+w] for w in product((0,1), repeat=2)]
+        assert masses_in_ring([a,b,c,d]) == power(n-2)
+        # A common positive denominator cannot change equality of masses.
+        seen.append((cut([masses_in_ring([c,d]),a,b]),
+                     cut([masses_in_ring([a,b]),c,d])))
+    assert seen == [(4,6),(6,6)]
+    return seen
+
+
+def memory_after_split():
+    def archive(w):
+        # On the three leaves L, HH, HL compare total and retained portions.
+        signatures = set()
+        for m in range(1,7):
+            def part(indices):
+                return masses_in_ring([w[i] for i in indices if (m >> i)&1] + [(0,0)])
+            signatures.add((part(range(3)), part((1,2))))
+        return len({s[0] for s in signatures}),len(signatures)
+    golden = archive(((1,-1),(1,-1),(-1,2)))
+    fair = archive(((2,0),(1,0),(1,0)))
+    assert (golden,fair) == ((4,6),(3,4))
+    return golden,fair
+
+
+def low_capacity():
+    # Build all permutations of the two possible leaf multisets at T <= 3.
+    # Scale by 12. The common child is the intersection of the selected events.
+    from itertools import permutations
+    choices = {(r+s,r) for vals in [(4,4,4),(6,3,3)]
+               for _,r,s in permutations(vals)}
+    both = {(u,v,r) for (u,r),(v,t) in product(choices,repeat=2)
+            if r == t and r > u+v-12}
+    assert both == {(6,6,3)}
+    return both
+
+
+def copy_refresh():
+    """Enumerate independent two-bit instructions. Compare to the closed pair law."""
+    cases = 0
+    for d in range(1,8):
+        paths = Counter()
+        for first in (0,1):
+            for instructions in product(range(4), repeat=d):
+                last = first
+                for code in instructions:
+                    if code >= 2:  # otherwise carry the previous sign
+                        last = code % 2
+                paths[first,last] += 1
+        k = 2**d
+        for s,t in product((0,1), repeat=2):
+            assert 2*paths[s,t] == k*(k+(1 if s == t else -1))
+        for order in (False,True):
+            for s in (0,1):
+                w = [0,0,0]
+                for (i,j),count in paths.items():
+                    if order:
+                        i,j = j,i
+                    w[0 if i != s else 1+(j != s)] += count
+                assert profile(w) == 5 and 2*w[0] == sum(w)
+                cases += 1
+    # Conditional on the last revealed sign, the next two positions.
+    assert options(9,3,1,3) == (6,6)
+    return cases
+
+
+def no_fair_after_any_event():
+    """Independently test masses of all old events and fair splits of every union."""
+    cases = 0
+    for n in range(2,6):
+        for w in product(range(1,5), repeat=n):
+            mass = [sum(w[i] for i in range(n) if a >> i & 1) for a in range(1 << n)]
+            fair = any(2*mass[sub] == mass[total]
+                       for total in range(1,len(mass)) for sub in range(1,total)
+                       if sub & total == sub)
+            assert fair == (len(set(mass)) != len(mass))
+            if not fair:
+                assert profile(w) == (1 << n)-2
+            if n == 3:
+                # Two bits require a tie between leaves; a fair union then exists.
+                assert (profile(w) <= 4) == (len(set(w)) < 3)
+            cases += 1
+    return cases
+
+
+def or_no_half():
+    """Bit s of 'possible' marks an attainable mass numerator s on the OR tape."""
+    for n in range(1,10):
+        possible = 1
+        for k in range(n+1):
+            for _ in range(comb(n,k)):
+                possible |= possible << (3**k)
+        assert possible.bit_length() == 4**n+1
+        assert not ((possible >> (4**n//2)) & 1)
+    return n
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run without -O so the assertions are enabled.")
+    controls()
+    print("copy or refresh: ordered choices checked =", copy_refresh())
+    print("conditional balance: weight tables =", no_fair_after_any_event())
+    print("OR tests without half through depth", or_no_half())
+    print("first bit, OR (two splits each) =", verify_lines())
+    print("same pair, two conditional profiles =", triple_control())
+    print("total and retained, golden and fair =", memory_after_split())
+    print("at most three classes, denominator 12 =", sorted(low_capacity()))
+    for depth in range(2,11):
+        conditional_check(depth)
+    print("indistinguishable marginals checked at depths 2 to 10")
+    print("pair tables, survivors, unequal survivors =", audit_tables(42))
+    print("noise check: states and covariance =", robust(12))
+    for size in (4, 5, 8, 12, 24, 64):
+        y, lo, hi = finite_law(size)
+        print(f"N={size}: {lo} < {y} < {hi}, width={hi-lo}")
