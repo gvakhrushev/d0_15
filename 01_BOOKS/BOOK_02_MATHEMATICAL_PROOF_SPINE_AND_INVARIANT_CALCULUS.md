@@ -736,9 +736,9 @@ Restricted tests may identify distinct underlying states. A readout descends to 
 
 **Scope.** This readout uses a finite observation window.
 
-**Support.**  The support is the finite admissible detector ladder after the φ halt quotient.
+**Support.** The support is the finite admissible detector ladder after the φ halt quotient.
 
-**Runtime/window.**  A finite runtime readout is read over the four-step active window
+**Runtime/window.** A finite runtime readout is read over the four-step active window
 
 ```math
 u_{k+1}=\delta_0u_k,\qquad k=0,1,2,3,
@@ -806,7 +806,7 @@ so the first active nucleon block is
 \lambda_0=Q^2\lambda_{B2}=2640.
 ```
 
-**Finite operator.**  The degenerate gap space has dimension
+**Finite operator.** The degenerate gap space has dimension
 
 ```math
 (V_{11}-1)(V_{13}-1)=120,

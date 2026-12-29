@@ -46,7 +46,7 @@ Use the statement that matches the question.
 3. To apply a transferred theorem to the physical process, establish
   its hypotheses on the same preparation, retained record and clock.
 
-The review of one GR family checks step 3 under A–D. A new task needs its own application.
+The conditional GR interface (`02_REGISTRY/gr_assembly/GRFinish.lean`) checks step 3 under supplied hypotheses A–D for one family; a new task needs its own realization.
 For instance, a code reproducing today's bit may discard the order of yesterday's operations.
 If a future test asks about that order, the code already fails step 1.
 
@@ -171,7 +171,7 @@ The fusion object above is non-invertible. To infer irreversible evolution one m
 ### Carried objects and the feedback layer
 
 The toral model uses an integer automorphism T. Its return counts and traces are inputs to comparisons with other sectors.
-Observable sectors are represented by standard finite objects over this support: positive measurement outcomes, defect classes, holonomies, domain-wall operators, K0 gap labels and boundary-capacity saturation.  When a finite sector is split into retained and traced-out parts, the downstream closed-vacuum feedback layer may form the derived return-defect operator
+Observable sectors are represented by standard finite objects over this support: positive measurement outcomes, defect classes, holonomies, domain-wall operators, K0 gap labels and boundary-capacity saturation. When a finite sector is split into retained and traced-out parts, the downstream closed-vacuum feedback layer may form the derived return-defect operator
 
 ```math
 F_N=P_NU_N^\dagger Q_NU_NP_N,\qquad Q_N=I-P_N.
@@ -401,11 +401,11 @@ A Standard-Model comparison uses a typed dressing functor, not a hidden fit:
 \mathcal P_{name}.
 ```
 
-The functor may apply ordinary radiative, renormalization and naming conventions.  It may not change the D0 support operator, choose a post-hoc permutation, or introduce a second mass/action scale.
+The functor may apply ordinary radiative, renormalization and naming conventions. It may not change the D0 support operator, choose a post-hoc permutation, or introduce a second mass/action scale.
 
 ## 00.8 Proof ownership and promotion discipline
 
-D0 separates proof, calculation and comparison.  A certificate can verify arithmetic, finite matrices, dependency graphs and tolerances.  It does not by itself prove uniqueness of the selected expression.
+D0 separates proof, calculation and comparison. A certificate can verify arithmetic, finite matrices, dependency graphs and tolerances. It does not by itself prove uniqueness of the selected expression.
 
 ```math
 \text{proof of selection}\ne\text{certificate of calculation}.
@@ -444,7 +444,7 @@ For a minimality claim, fix the task, alternatives, cost and conditions for a ti
 ```text
 (A) assume an equivalent description of smaller complexity, or of other structure;
 (B) show it either violates M1 (introduces an obligatory selection super-structure / catalog)
-    or contradicts the canonization rule (canonical ordering rule; historical reference in [LEGACY_CROSSWALK.md](../02_REGISTRY/LEGACY_CROSSWALK.md));
+    or contradicts the canonization rule (canonical ordering rule; see 02_REGISTRY/LEGACY_CROSSWALK.md);
 (C) conclude the chosen description is minimal-canonical.
 ```
 
@@ -623,7 +623,7 @@ For the BAO/S_DE example see [Book 08](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFE
 
 ## 00.12 Bridge austerity
 
-All external bridges are typed.  The following are downstream applications of finite readout, not new foundations:
+All external bridges are typed. The following are downstream applications of finite readout, not new foundations:
 
 - Standard Model and QFT: dressing and operator-comparison languages after finite support and response are fixed.
 - The gravity application carries one paid history through the joint equations and both directions of the refinement limit.
@@ -635,7 +635,7 @@ No bridge may introduce a hidden second anchor, a target-table fit, a new free f
 
 ## 00.13 Constructive formalization and EFT-matching discipline
 
-D0 uses finite and profinite constructions as the normative layer of the theory.  Physical claims are not allowed to depend on an uncomputable continuum object, on an unrestricted choice principle, or on a hidden infinite regulator.  The continuum language used by established physics is therefore treated as a comparison and evolution language, not as the primitive source of a D0 invariant.
+D0 uses finite and profinite constructions as the normative layer of the theory. Physical claims are not allowed to depend on an uncomputable continuum object, on an unrestricted choice principle, or on a hidden infinite regulator. The continuum language used by established physics is therefore treated as a comparison and evolution language, not as the primitive source of a D0 invariant.
 
 The constructive hierarchy is:
 
@@ -646,7 +646,7 @@ proof object
 > external numerical comparison protocol
 ```
 
-A proof object owns the theorem.  A certificate evaluates a finite invariant or a finite operator identity.  A comparison protocol compares the resulting invariant with an external convention, experiment, table or renormalization scheme.  This separation is part of the anti-numerology firewall: a floating-point comparison cannot replace a proof object, and a proof object cannot be demoted into a fit.
+A proof object owns the theorem. A certificate evaluates a finite invariant or a finite operator identity. A comparison protocol compares the resulting invariant with an external convention, experiment, table or renormalization scheme. This separation is part of the anti-numerology firewall: a floating-point comparison cannot replace a proof object, and a proof object cannot be demoted into a fit.
 
 ### CORE and BRIDGE: the admissibility split is forced, not a style choice
 
@@ -686,7 +686,7 @@ Specify the scheme `𝕊`, comparison scale `μ` and action section `Λ_act`. Es
 Reuse the [vocabulary](../02_REGISTRY/VOCABULARY.md) when translating to another sector.
 ## 00.14 Rosetta stone for standard physics language
 
-D0 uses finite-registration terminology because its primitive object is a finite detector record rather than a continuum Lagrangian.  For external communication these terms must always be translated into standard mathematical and physical language before a result is presented as a bridge claim.
+D0 uses finite-registration terminology because its primitive object is a finite detector record rather than a continuum Lagrangian. For external communication these terms must always be translated into standard mathematical and physical language before a result is presented as a bridge claim.
 
 | D0 term | Standard mathematical/physical reading | Status warning |
 |---|---|---|
@@ -717,7 +717,7 @@ An improvement resolves a concrete ambiguity. For a finite selector, identify it
 | Where do two bills differ? | With one tariff and readable ordered endpoints, a changed bill implies a changed endpoint at one of the two positions. | An unknown tariff. |
 | Did a continuation disappear? | An executable word with a finite stopping point loses at least one continuation after its first execution. | Positive cost alone allows all commands to remain executable. |
 
-**A total does not determine the first payment.** Keep three distinct represented states $x,y,z$ and the same archive of $x\to y\to z$. One symmetric tariff charges 2 then 1. Another charges 1 then 2. Both respect the unit floor and give the same total 3. A decoder using only the archive and this total must give the same answer in both cases and hence fails for one. See no_tariff_free_decoder.
+**A total does not determine the first payment.** Keep three distinct represented states $x,y,z$ and the same archive of $x\to y\to z$. One symmetric tariff charges 2 then 1. Another charges 1 then 2. Both respect the unit floor and give the same total 3. A decoder using only the archive and this total must give the same answer in both cases and hence fails for one. Thus no tariff-free decoder can separate these two schedules from the archive and total alone.
 
 A way to measure an integer balance $B$ is to ask whether at least $k$ common units remain. Success at $k=B$ and failure at $k=B+1$ fix the threshold.
 For a comparison of two runs this requires the same unit, an actual stock and access to the two tests at each relevant time. [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0619-integrated-causal-information-invariants) explains why the extra tests matter.

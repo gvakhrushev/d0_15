@@ -64,7 +64,7 @@ The five structural results of this book — the distinguishability tuple $\Sigm
 
 **Why one carrier holds both timing cuts.** A single cycle has two causal instants at which the writer can commit a message to the holder: *after* the query is fixed (only the 1-bit answer is needed: 2 messages) or *before* the query is fixed (the full distinguishable row of the two-bit role table must survive: 4 messages). Together with the rotation-invariant halt shell $V_9=\Omega_8\sqcup\{\omega_0\}$, these two operational cuts generate the three shells $(9,11,13)$ on one unified carrier.
 
-**Honest physical boundary.** Each implication in the table above is proved in Lean at its stated operational hypotheses. What remains outside M1 alone — and is tracked as the physical-realization obligation connecting Book 01 to Books 03, 06, and 07 — is demonstrating that a concrete physical apparatus implements exact integer scale-reuse, full left-translation access on $\Omega_8$, and both timing cuts on the same clock.
+**Honest physical boundary.** Each implication in the table above is proved in Lean at its stated operational hypotheses. What remains outside M1 alone — and is tracked as the physical-realization obligation connecting Book 01 to Books 03, 06, and 07 — is demonstrating that a concrete physical apparatus implements exact integer scale-reuse, full left-translation access on $\Omega_8$, and both timing cuts on the same clock. In addition, [M1RealizationBoundary.lean](../03_FORMALIZATION/D0/GRClosure/M1RealizationBoundary.lean) (`m1_does_not_force_torus_gl2z`) formally proves via explicit finite dissipative, linear contractive ($\det = 1/4$), and identity counterexamples that M1 + involutive return ($V^2 = I$) does not logically force $(\mathbb{T}^2, \mathrm{GL}_2(\mathbb{Z}), |\det|=1, \#\mathrm{Fix}_1=1)$; restricting to that toral family is an explicit model-selection postulate.
 
 ## 01.1 Standard-language reading of the foundation
 
@@ -928,7 +928,7 @@ This is the active `\varphi`-ladder relation used downstream.
 
 ### 01.7.1 Terminal two-port realization of `\{A,B,C,D\}`
 
-The physical two-port detector gives a terminal representation of the same four-role cycle.  For two inputs and two outputs there are four terminal registration roles:
+The physical two-port detector gives a terminal representation of the same four-role cycle. For two inputs and two outputs there are four terminal registration roles:
 
 $$
 A=(3,3),\qquad
@@ -1206,7 +1206,7 @@ recovers exactly three parts up to permutation. Applying this test
 to a physical scene requires independent reasons for both products.
 
 The same spectral triple also determines the normalized dynamics on the
-three quotient cells.  For a positive complete-tripartite scene write
+three quotient cells. For a positive complete-tripartite scene write
 
 $$
 V=a+b+c,\qquad E=ab+ac+bc,\qquad T=abc
@@ -1224,7 +1224,7 @@ VE-T=(a+b)(a+c)(b+c)>0.
 $$
 
 Since the top-Hodge data recover $V,E,T$, they therefore recover the whole
-active characteristic polynomial, not just the scene cardinalities.  For
+active characteristic polynomial, not just the scene cardinalities. For
 $(D,H,M_2)=(1287,960,50193)$ the active product is
 
 $$
@@ -1245,7 +1245,7 @@ The previous control pair remains destructive at this stronger level:
 $K(2,6,6)$ and $K(3,3,8)$ have active products $35/16$ and $266/121$.
 Thus omitting $H$ changes the dynamics even when $D$ and $M_2$ agree.
 
-There is a deeper cross-dimensional product law.  Put
+There is a deeper cross-dimensional product law. Put
 
 $$
 d_a=b+c,\qquad d_b=a+c,\qquad d_c=a+b,\qquad
@@ -1253,7 +1253,7 @@ S=ad_a+bd_b+cd_c=2E
 $$
 
 and let $\delta$ be the second characteristic coefficient of $L$, hence
-the product of its two nonzero eigenvalues.  The complete top-Hodge
+the product of its two nonzero eigenvalues. The complete top-Hodge
 eigenbasis splits its positive pseudodeterminant into a low factor and
 
 $$
@@ -1361,7 +1361,7 @@ RC=I_3,\qquad CR=P_{\rm Reynolds}.
 $$
 
 Compression by $R(-)C$ recovers the already-owned quotient adjacency,
-degree, random walk and normalized Laplacian.  At full-scene level,
+degree, random walk and normalized Laplacian. At full-scene level,
 
 $$
 L_{\rm full}=(I-CR)+C\,L_{\rm quot}\,R,
@@ -1383,16 +1383,16 @@ force the active coefficient $359/160$
 active similarity class are canonical; a basis on the active plane and
 physical names for the degree fibres are not.
 
-There is also a sharp orientation boundary.  Within-zone relabelings act on
+There is also a sharp orientation boundary. Within-zone relabelings act on
 the actual integral top-homology lattice
 
 $$
 H_2\!\left(K(9,11,13);\mathbb Z\right)\cong\mathbb Z^{960}
 $$
 
-by pullback of 2-chains.  In the explicit octahedral basis the action matrix is
+by pullback of 2-chains. In the explicit octahedral basis the action matrix is
 the triple Kronecker product of the three augmentation-zero permutation
-actions.  Its determinant is
+actions. Its determinant is
 
 $$
 \det(A)^{10\cdot12}\,
@@ -1405,7 +1405,7 @@ determinant is $\pm1$, while all three exponents are even
 (`D0-SCENE-TOP-HOMOLOGY-ORIENTATION-TRIVIAL-001`, Lean
 `D0.Topology.SceneTopHomologyOrientation.scene_topHomologyAction_det_one`).
 The determinant line of $H_2$ is therefore trivial; it cannot be a hidden
-source of the D0 orientation bit.  This is not true for every tripartite
+source of the D0 orientation bit. This is not true for every tripartite
 complex: the formal negative control $K(2,2,2)$ has a one-zone swap acting
 with determinant $-1$.  The no-go is specific to the parity of
 $(8,10,12)$, not an artefact of the construction.
@@ -1727,7 +1727,7 @@ The foundational detector stage carries two finite proof cells.
 
 ### 01.17.1 Finite-frame Born 2.0: effects, coarse-graining and tensor consistency
 
-The detector-stage Born rule is stated at the finite-effect level, not as a two-channel or raw-list normalization.  A finite D0 readout consists of:
+The detector-stage Born rule is stated at the finite-effect level, not as a two-channel or raw-list normalization. A finite D0 readout consists of:
 
 ```text
 finite outcome support I
@@ -1755,7 +1755,7 @@ For a family of orthogonal event projections summing to the identity the corresp
 P_N(a)=\frac{\operatorname{Tr}(\Pi_aR_N)}{\operatorname{Tr}(R_N)}
 ```
 
-is the matrix presentation of the finite-effect sum.  The Lean owner is
+is the matrix presentation of the finite-effect sum. The Lean owner is
 
 ```text
 D0.finite_effect_born_readout_unique
@@ -1775,13 +1775,13 @@ If `π : I -> K` groups fine outcomes under one label `k`, add their responses b
 r_k^{coarse}=\sum_{i:\,\pi(i)=k}r_i.
 ```
 
-The coarse probability must be the normalized aggregate response.  The Lean owner is
+The coarse probability must be the normalized aggregate response. The Lean owner is
 
 ```text
 D0.finite_coarse_born_readout_unique
 ```
 
-Therefore a calculation cannot normalize before and after coarse-graining using different hidden rules.  The same finite response object controls both levels.
+Therefore a calculation cannot normalize before and after coarse-graining using different hidden rules. The same finite response object controls both levels.
 
 Tensor/product readout is treated the same way.  Once a finite product response over `I x K` is frozen, the joint probability assignment is unique:
 
@@ -1795,7 +1795,7 @@ A nonlinear or power readout, for example a rule of the form `p_i ∝ r_i^q`, is
 p_i\sum_jr_j=r_i.
 ```
 
-At fixed response this collapses pointwise to the Born weight.  If it differs anywhere, it is not a D0 readout.  The Lean owner is
+At fixed response this collapses pointwise to the Born weight. If it differs anywhere, it is not a D0 readout. The Lean owner is
 
 ```text
 D0.finite_power_readout_no_alternative
@@ -1871,7 +1871,7 @@ D0.finite_amplitude_born_readout_unique
 D0.finite_amplitude_born_no_alternative
 ```
 
-The closure is therefore stronger than finite normalization.  D0 has the chain
+The closure is therefore stronger than finite normalization. D0 has the chain
 
 ```text
 finite phase quadrature
