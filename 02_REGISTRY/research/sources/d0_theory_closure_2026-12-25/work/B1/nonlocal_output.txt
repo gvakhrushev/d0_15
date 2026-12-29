@@ -1,0 +1,3 @@
+n=4096 index=63 both signs, reference 0.8748620221 YES, cubic before YES, cubic after 0.9671326260 YES
+n=65536 index=270 both signs, reference 0.9374893918 YES, cubic before YES, cubic after 1.0363652261 NO
+n=1048576 index=1116 both signs, reference 0.9687492684 YES, cubic before YES, cubic after 1.0709220428 NO

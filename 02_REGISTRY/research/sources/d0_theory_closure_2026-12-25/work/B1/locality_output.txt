@@ -1,0 +1,6 @@
+12 impulses x 12 independently prescribed channels, reconstructed entries 11760 largest integer edge magnitude 42
+two-impulse test: unit frame 0 shifted frame 31/1024 after one correction 0
+nonlinear boundary density: before/after 4 4
+clock n=16, sum H/b 0.0302734338911, h^2 times raw price response 0.00378417923639
+clock n=64, sum H/b 0.0302734375018, h^2 times raw price response 0.00378417968772
+clock n=256, sum H/b 0.0302734375, h^2 times raw price response 0.0037841796875

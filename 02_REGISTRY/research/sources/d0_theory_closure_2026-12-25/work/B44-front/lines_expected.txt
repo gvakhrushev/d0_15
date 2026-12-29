@@ -1,0 +1,5 @@
+Lorentz Gram: both types of nonsingular triples, all 4 diagonal placements
+3 candidate triples: cofactor identities; all coordinate normals null, sum gives 2/3
+Two-sided products: 1,4,16,64 edges, triangular weights sum to m^2
+4 groups of 7: adaptive column first, 6 fixed afterwards. Both moments zero
+Sparse levels: disjoint blocks, s=9..96. Error sum < 4/3 * 2^(-s), count exponent 5/2

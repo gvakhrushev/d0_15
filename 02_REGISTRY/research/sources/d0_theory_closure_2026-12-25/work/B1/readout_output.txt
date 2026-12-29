@@ -1,0 +1,24 @@
+HX10: gradient-pair orbit 8; reference internal rank 56; U=Lw checked
+symmetric entries 2080 free after Lorentz generators 42
+linear span of generator images including inputs: A 48 A,B 64
+indices A [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 40, 41, 42, 43, 44, 45, 46, 47, 48, 51, 66, 67, 68, 69, 70, 71, 73]
+indices B [16, 17, 18, 19, 20, 22, 27, 41, 43, 46]
+internal coefficients 39 norm of inverse on scaled data 17 additional metric rank 4 total 43
+after fixed stationary section and measured metric coupling: 27
+reduced indices A [16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 40, 41, 42, 43, 44, 45, 47, 48, 68, 69, 73]
+reduced indices B [19, 20, 27, 41, 43, 46]
+pure scalar signs before internal reduction: three independent columns checked
+full limiting inverse norm 88/5
+known contribution to four raw e rows divided by s^2 ['0', '-1', '-1', '2']
+HX10 n=256 max 0.0056509741 threshold 0.0703125
+midpoint inverse norm 17.0000000000, total 17.6007324666
+n=256 max residuals: 112 input rows 1.1921e-07, 39 coefficients 2.0415e-07, 4 remaining 9.6872e-08
+reduced 27 max error 7.30156e-08
+HX10 n=1024 max 0.0014127372 threshold 0.03515625
+midpoint inverse norm 17.0000000000, total 17.6001831083
+n=1024 max residuals: 112 input rows 7.4506e-09, 39 coefficients 1.2759e-08, 4 remaining 6.0538e-09
+reduced 27 max error 4.56348e-09
+HX10 n=4096 max 0.00035318421 threshold 0.017578125
+midpoint inverse norm 17.0000000000, total 17.6000457765
+n=4096 max residuals: 112 input rows 4.6566e-10, 39 coefficients 7.9745e-10, 4 remaining 3.7835e-10
+reduced 27 max error 2.85218e-10
