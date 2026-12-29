@@ -139,7 +139,7 @@ A static coefficient is a function of a finite set of inputs. A dynamic predicti
 
 For a differentiable function $D(u)$ of $u>0$, define $S_{DE}(u)=dD/d\log u=uD'(u)$. The particular $D$, its normalization and its relation to [the pressure](#086-three-different-pressure-quantities) are additional inputs. This definition alone gives no map from $u$ to observed redshift.
 
-The [earlier proposal](https://github.com/gvakhrushev/d0_15/blob/5992a8cb3a75ca1789feede4f0875129675cc0a4/01_BOOKS/BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#L1246-L1254) uses $F_N=P_N U_N^\dagger Q_N U_N P_N$ with $Q_N=I-P_N$ and an expression $F^{(2)}_N+\eta_N\partial_V F_N$. An application has to supply the first term on the same space and specify the deformation and units of $V$. The superscript $(2)$ in that proposal does not define an operator here. For a smooth deformation at fixed dimension, cyclicity gives
+The [earlier proposal](https://github.com/gvakhrushev/d0_15/blob/5992a8cb3a75ca1789feede4f0875129675cc0a4/01_BOOKS/BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#L1246-L1255) uses $F_N=P_N U_N^\dagger Q_N U_N P_N$ with $Q_N=I-P_N$ and an expression $F^{(2)}_N+\eta_N\partial_V F_N$. An application has to supply the first term on the same space and specify the deformation and units of $V$. The superscript $(2)$ in that proposal does not define an operator here. For a smooth deformation at fixed dimension, cyclicity gives
 
 ```math
 \eta_N=\frac{\partial_V\operatorname{Tr}(F_N^2)}{\partial_V\operatorname{Tr} F_N}=\frac{2\operatorname{Tr}(F_N\,\partial_V F_N)}{\operatorname{Tr}(\partial_V F_N)},\qquad \operatorname{Tr}(\partial_V F_N)\ne0 .
@@ -799,7 +799,7 @@ The [partition](#0861-relative-and-absolute-changes) has $\Delta B_n>0$, $\Delta
 n_*=\log(1+R_*)/\log\varphi,\qquad \tau_*=n_*h/\Lambda_{\rm act}.
 ```
 
-The first integer step with $`R_n\ge R_*`$ is $`\lceil n_*\rceil`$. For $`R_*=1`$ it is 2, since $`R_1<1<R_2`$. [Book 07 §07.44](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0744-from-a-fixed-split-to-a-history) explains the missing mass evolution and calibration to retarded time. Choosing $`R_*`$ from a desired lifetime would fit the answer. [`REMNANT-LIFETIME-PASSPORT-TARGET`](../02_REGISTRY/research/D0_V16_ARCHITECTURE_CHANNEL_DYNAMICS_SYNTHESIS.md#L139-L156) remains open.
+The first integer step with $`R_n\ge R_*`$ is $`\lceil n_*\rceil`$. For $`R_*=1`$ it is 2, since $`R_1<1<R_2`$. [Book 07 §07.44](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0744-from-a-fixed-split-to-a-history) explains the missing mass evolution and calibration to retarded time. Choosing $`R_*`$ from a desired lifetime would fit the answer. [`REMNANT-LIFETIME-PASSPORT-TARGET`](../02_REGISTRY/research/D0_V16_ARCHITECTURE_CHANNEL_DYNAMICS_SYNTHESIS.md#L133-L156) remains open.
 
 ## 08.52 The extra expanding solution
 

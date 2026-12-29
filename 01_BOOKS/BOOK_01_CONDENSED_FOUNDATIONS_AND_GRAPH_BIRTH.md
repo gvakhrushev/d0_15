@@ -311,7 +311,7 @@ $$
 p+p^2=1.
 $$
 
-In [`cylWeight`](../03_FORMALIZATION/D0/CondensedAnchor/DetectorSupportGoldenWeight.lean#L27-L56) the letters $A,B$ are `true,false` respectively. Summing over the two extensions multiplies the parent weight by $p+p^2=1$. The trial weights $1/2,1/4$ fail this test. The product law is an input (`D0-CONDENSED-GOLDEN-WEIGHT-ANCHOR-001`). It differs from the [variable-length code](../02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29/OBSERVATIONS_RU.md#L55-L77) $A\mapsto0,B\mapsto10$ for the same letters.
+In [`cylWeight`](../03_FORMALIZATION/D0/CondensedAnchor/DetectorSupportGoldenWeight.lean#L27-L56) the letters $A,B$ are `true,false` respectively. Summing over the two extensions multiplies the parent weight by $p+p^2=1$. The trial weights $1/2,1/4$ fail this test. The product law is an input (`D0-CONDENSED-GOLDEN-WEIGHT-ANCHOR-001`). It differs from the [variable-length code](../02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29/OBSERVATIONS_RU.md#L55-L82) $A\mapsto0,B\mapsto10$ for the same letters.
 
 ### 01.4.0 No hidden points: the inverse limit *is* the support (forced)
 
