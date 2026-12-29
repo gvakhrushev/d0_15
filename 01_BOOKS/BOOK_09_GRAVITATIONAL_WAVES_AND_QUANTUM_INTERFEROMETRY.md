@@ -75,14 +75,14 @@ The [saved search proposal](../05_EXPERIMENTS/GWOSC_LIGO/protocols/HORIZON_HUM_P
 
 **One physical step or a change of scale?** For $x,x_0>0$ and $\lambda>1$, a discrete scale symmetry $S(\lambda x)=S(x)$ gives a period $\ln\lambda$ in $\ln(x/x_0)$, as in $\cos(2\pi\ln(x/x_0)/\ln\lambda)$. It need not be the shortest period. Fix the observable and decide which peaks are consecutive before testing a step of size $\ln\varphi$. For any observed ratio $r>1$, choosing $X(x)=(x/x_0)^{\ln\varphi/\ln r}$ afterwards gives $X(rx)/X(x)=\varphi$. Compare [the freedom in choosing a clock window](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#a-detector-protocol).
 
-**A calibration example from magnetoresistance.** Divide the larger field magnitude by the smaller at successive peaks. A golden step in field would require $r=\varphi$. In inverse magnetic length, proportional to $\sqrt B$, it would require $r=\varphi^2$. [Wang et al. (2018), p. 4](https://doi.org/10.1126/sciadv.aau5096) report about $0.50$ **decades** in bulk ZrTe$_5$. Thus $r\simeq10^{0.50}=\sqrt{10}$ and the natural log spacing is about $1.15$.
+**A calibration example from magnetoresistance.** Divide the larger field magnitude by the smaller at successive peaks. A golden step in field would require $r=\varphi$. In inverse magnetic length, proportional to $\sqrt B$, it would require $r=\varphi^2$. [Wang et al. (2018), p. 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC6214643/#sec6) (DOI `10.1126/sciadv.aau5096`) report about $0.50$ **decades** in bulk ZrTe$_5$. Thus $r\simeq10^{0.50}=\sqrt{10}$ and the natural log spacing is about $1.15$.
 
 The [replay](../04_CERTIFICATES/vp_dsi_experimental.py#L15-L29) (`D0-DSI-EXPERIMENTAL-001`) starts from rounded field ratios derived from full widths of Fourier peaks at half maximum.
 
 | Source | Sample | Reported ranges for $r$ in the same order |
 |---|---|---|
-| [Wang et al., Fig. 2D and discussion](https://pmc.ncbi.nlm.nih.gov/articles/PMC6214643/) | Bulk ZrTe$_5$, s6, s7, s9 | $[2.30,4.00]$, $[2.38,5.80]$, $[2.4,5.30]$ |
-| [Wang et al.](https://doi.org/10.1093/nsr/nwz110), [Fig. 2d, p. 916](https://ira.lib.polyu.edu.hk/bitstream/10397/82222/1/Wang_Magneto-Oscillations_Discrete-Scale_Topological.pdf#page=3) | HfTe$_5$, combined | $[2.5,5.9]$ |
+| [Wang et al., Fig. 2D and discussion](https://pmc.ncbi.nlm.nih.gov/articles/PMC6214643/#F2) | Bulk ZrTe$_5$, s6, s7, s9 | $[2.30,4.00]$, $[2.38,5.80]$, $[2.4,5.30]$ |
+| Wang et al. (DOI `10.1093/nsr/nwz110`), [Fig. 2d, p. 916](https://ira.lib.polyu.edu.hk/bitstream/10397/82222/1/Wang_Magneto-Oscillations_Discrete-Scale_Topological.pdf#page=3) | HfTe$_5$, combined | $[2.5,5.9]$ |
 | [Liu et al., Fig. 2d](https://www.nature.com/articles/s41535-020-00290-6#Fig2) and [Fig. 3b](https://www.nature.com/articles/s41535-020-00290-6#Fig3) | ZrTe$_5$ flakes s1, s2 | $[2.58,5.98]$, $[1.45,3.61]$ |
 
 The largest lower endpoint comes from s1 and the smallest upper endpoint from s2. Their intersection with the other four ranges is $[2.58,3.61]$. It contains $\varphi^2$ and many other ratios. Only the thin flake s2 admits $\varphi$. These widths give no confidence level or test of universality.

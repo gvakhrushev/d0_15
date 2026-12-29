@@ -711,14 +711,14 @@ The [one-sided 99.9% upper limit](../05_EXPERIMENTS/reports/redshift_drift_direc
 
 ### 08.51.3 Drift and expansion together
 
-For one observer clock impose both the constant-rate interpolation and the FLRW relation $\dot z=(1+z)H_0-H(z)$. [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#eliminating-the-si-rate-against-expansion) shows why the [equality of the two drifts](../03_FORMALIZATION/D0/Bridge/RedshiftExpansionArchiveCoupling.lean#L43-L70) is an input (`D0-REDSHIFT-DRIFT-EXPANSION-COUPLING-001`). For $z\ge0$ and positive expansion,
+For one observer clock impose both the constant-rate interpolation and the FLRW relation $\dot z=(1+z)H_0-H(z)$. [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#eliminating-the-si-rate-against-expansion) shows why the [equality of the two drifts](../03_FORMALIZATION/D0/Bridge/RedshiftExpansionArchiveCoupling.lean#L43-L70) is an input (`D0-REDSHIFT-DRIFT-EXPANSION-COUPLING-001`). On the observed range $z>0$ take $H(z)>0$ and a common sound horizon $r_d>0$. Then
 
 $$
 \frac{H(z)}{1+z}=H_0-\rho\log\varphi,\qquad
 \frac{D_H}{r_d}=\frac{C}{1+z},\qquad C=\frac{c}{r_d(H_0-\rho\log\varphi)}.
 $$
 
-Thus $\varphi$ disappears from the shape fitted with free $C$. Extending both laws to zero with $H(0)=H_0$ also forces $\rho=0$. The finite-redshift comparison needs no such normalization.
+Thus $\varphi$ disappears from the shape fitted with free $C$. The Lean premise `sameDrift` ranges over every real $z$. It does not identify $H(0)$ with $H_0$. If the two laws apply at zero and $H(0)=H_0$, they give $0=\rho\log\varphi$, hence $\rho=0$. The six positive redshifts alone cannot test this normalization.
 
 The [D0-RDEC-01 protocol](../05_EXPERIMENTS/COUPLED_REDSHIFT_EXPANSION/D0_RDEC_01_PROTOCOL.md#frozen-inputs-and-statistic) uses the drift verdict and the same six radial measurements as [§08.51.1](#08511-two-tests-of-the-redshift-proposal). Only the six distances enter this $\chi^2$. Replace the step vector by $g_i=1/(1+z_i)$ in the fit. [The result](../05_EXPERIMENTS/reports/redshift_drift_expansion_coupled.md#3-real-data-verdict) is $C=31.78441\pm0.19922$ and $\chi^2=132.01316$ on five degrees of freedom ($p\simeq8.90\times10^{-27}$). The first five measurements alone give $C=33.42512\pm0.24718$ and $p\simeq0.179$. The [held-out residual](../04_CERTIFICATES/vp_redshift_drift_expansion_coupled.py#L143-L172) at $z=2.33$ is $-11.21$ standard deviations, including calibration uncertainty. Rejection of this coupled model depends on the Lyman-$\alpha$ point in the same survey (`D0-REDSHIFT-DRIFT-EXPANSION-COUPLED-PASSPORT-001`).
 
