@@ -7,7 +7,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | Group | Files | Code lines | Theorem or lemma headers |
 |---|---:|---:|---:|
 | Files explicitly listed for checking hypotheses | 8 | 499 | 25 |
-| GRClosure, Condensed and the extra named sources | 77 | 14547 | 1019 |
+| GRClosure, Condensed and the extra named sources | 79 | 14821 | 1046 |
 | Remaining Matter and Cosmology paths | 118 | 6979 | 710 |
 | Other sources under 45 nonblank code lines | 341 | 8334 | 1307 |
 | All remaining files | 567 | 109324 | 8636 |
@@ -79,11 +79,13 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [Q8EYMBianchi.lean](../03_FORMALIZATION/D0/GRClosure/Q8EYMBianchi.lean) | 53 | 9 |
 | [R5CliffordFockDichotomy.lean](../03_FORMALIZATION/D0/GRClosure/R5CliffordFockDichotomy.lean) | 247 | 19 |
 | [RAW216StencilThreshold.lean](../03_FORMALIZATION/D0/GRClosure/RAW216StencilThreshold.lean) | 73 | 8 |
+| [RNdSThermodynamicsExtremal.lean](../03_FORMALIZATION/D0/GRClosure/RNdSThermodynamicsExtremal.lean) | 182 | 18 |
 | [RealizationPrototype.lean](../03_FORMALIZATION/D0/GRClosure/RealizationPrototype.lean) | 120 | 6 |
 | [ReissnerNordstromDeSitterHorizons.lean](../03_FORMALIZATION/D0/GRClosure/ReissnerNordstromDeSitterHorizons.lean) | 273 | 17 |
 | [SeeleyDeWittCurvature.lean](../03_FORMALIZATION/D0/GRClosure/SeeleyDeWittCurvature.lean) | 742 | 22 |
 | [SpectralActionGaugeCurvature.lean](../03_FORMALIZATION/D0/GRClosure/SpectralActionGaugeCurvature.lean) | 123 | 11 |
 | [SpectralActionRenormFlow.lean](../03_FORMALIZATION/D0/GRClosure/SpectralActionRenormFlow.lean) | 116 | 11 |
+| [TwoLoopSMBetaInvariants.lean](../03_FORMALIZATION/D0/GRClosure/TwoLoopSMBetaInvariants.lean) | 92 | 9 |
 | [TypedBridgeInterfaces.lean](../03_FORMALIZATION/D0/GRClosure/TypedBridgeInterfaces.lean) | 247 | 10 |
 
 ## Interfaces selected for review
