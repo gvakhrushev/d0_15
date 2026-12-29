@@ -80,7 +80,7 @@ To preserve full referee-level transparency, we separate what is proved from wha
 ## 6. Reproducibility Commands
 
 ```bash
-# 1. Compile all 16 D0.GRClosure + 13 Track 11/13/14/15/16/17/18 LightCondensed Lean 4 modules (0 errors, 0 warnings, 0 sorry)
+# 1. Compile all 19 D0.GRClosure + 14 Track 11–20 D0.Condensed Lean 4 modules (+ 5 foundational D0.Condensed = 38 total; 0 errors, 0 warnings, 0 sorry)
 cd 03_FORMALIZATION
 lake build D0.GRClosure.CoreFamily D0.GRClosure.M1InvolutiveReturn \
   D0.GRClosure.Q8EYMBianchi D0.GRClosure.Cech0GlobalContinuation \
@@ -90,7 +90,8 @@ lake build D0.GRClosure.CoreFamily D0.GRClosure.M1InvolutiveReturn \
   D0.GRClosure.CompactCurvedFamily D0.GRClosure.NonlinearCurved4DGR \
   D0.GRClosure.CliffordSpinLorentz D0.GRClosure.M1RealizationBoundary \
   D0.GRClosure.R5CliffordFockDichotomy D0.GRClosure.HeatTraceWeylAsymptotics \
-  D0.GRClosure.ConnesSpectralTripleTorus \
+  D0.GRClosure.ConnesSpectralTripleTorus D0.GRClosure.CurvedLorentzianBianchi \
+  D0.GRClosure.SeeleyDeWittCurvature \
   D0.Condensed.LightVerificationSheaf D0.Condensed.ColumnFiniteSolidTower \
   D0.Condensed.LightSolidLiquidBridge D0.Condensed.MittagLefflerCovariance \
   D0.Condensed.GoldenMarkovPartition D0.Condensed.LightLiquidFunctor \
@@ -99,7 +100,7 @@ lake build D0.GRClosure.CoreFamily D0.GRClosure.M1InvolutiveReturn \
   D0.Condensed.TorusSpectralPropinquity D0.Condensed.GoldenRGFlow \
   D0.Condensed.FiberSpectralPropinquity D0.Condensed.LatremoliereBridgePropinquity
 
-# 2. Run all 19 core Python certificates under strict warnings (pure Python 3 stdlib)
+# 2. Run all 21 core Python certificates under strict warnings (pure Python 3 stdlib)
 cd ..
 python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py
 python3 -B -W error 04_CERTIFICATES/vp_assumptions_stratification_audit.py
@@ -112,6 +113,8 @@ python3 -B -W error 04_CERTIFICATES/vp_track15_core_closure.py
 python3 -B -W error 04_CERTIFICATES/vp_track16_class_a_bridges.py
 python3 -B -W error 04_CERTIFICATES/vp_lean_depth_audit.py
 python3 -B -W error 04_CERTIFICATES/vp_track18_noncomm_propinquity_heattrace.py
+python3 -B -W error 04_CERTIFICATES/vp_track19_connes_latremoliere.py
+python3 -B -W error 04_CERTIFICATES/vp_track20_curved_bianchi_seeley_dewitt.py
 
 # 3. Verify repository integrity, status board, and GRFinish Lean audit
 python3 -B tools/check_status_board.py
@@ -120,7 +123,7 @@ python3 -B tools/validate_repo.py
 
 ---
 
-## 7. Universal Verification Facade, Corpus Hygiene & Tracks 11–18
+## 7. Universal Verification Facade, Corpus Hygiene & Tracks 11–20
 
 1. **Universal logic entry (`BOOK_00 §00.0`):** Independent repeatable verification by at least two independent verifiers without a hidden external oracle (two-detector coincidence as in LIGO; independent proof checking as in Perelman's proof) is stated cleanly before any D0-specific notation.
 2. **Priority-1 hygiene (`02_REGISTRY/INTERNAL_CATALOG_AUDIT.md`, `02_REGISTRY/LEGACY_CROSSWALK.md`):** Target-fit selector modules (`Book04ConcreteSelectors`, `Book04FullSupportSelectors`, `Book04CoefficientOrigin`, `CKMBasisOrigin`) and interface stubs (`MacroEinsteinInterface`, `FiniteSpin2Dynamics`, `CriticalCollapseDSS`) are explicitly excluded from `Proof Spine` / `Theorem Owners`; `S_fb` is separated from quadratic constraint penalties; `SICalibrationClosure` is named `External Unit Convention Map`; obsolete archive dumps (`90_ARCHIVE/`, `02_REGISTRY/research/`) and internal AI self-review dashboards (`gr_assembly` reviews/orchestration) are removed from the active tree; and 310 legacy footnotes are centralized in `LEGACY_CROSSWALK.md`.
@@ -154,10 +157,13 @@ python3 -B tools/validate_repo.py
    - `D0.Condensed.GoldenRGFlow` (`ASSUMP-RG-SMOOTH-INTERP`): proves multiplicative semigroup uniqueness on $\mathbb{R}$ (`goldenRG_semigroup_unique`), exact smooth-vs-discrete $\beta$-function agreement on affine flows (`goldenRG_affine_beta_exact`), and the sharp periodic-aliasing no-go `g_A(s) = g_0 + c s + A sin(2π s)` (`goldenRG_periodic_aliasing_nogo`).
 9. **Track 17 — Referee Hardening: Lean Depth Audit, M1 Independence Boundary & Repository De-bloating (`vp_lean_depth_audit.py`, `02_REGISTRY/LEAN_DEPTH_CLASSIFICATION.md`):**
    - `D0.GRClosure.M1RealizationBoundary`: proves by explicit finite dissipative (`finiteDissipativeM1`), linear contractive (`dissipativeLinearM1`, $\det = 1/4 \ne \pm 1$), and $\mathrm{GL}_2(\mathbb{Z})$ identity (`identity_gl2z_violates_unique_fix`) counterexamples that M1 + involutive return ($V^2 = I$) does **not** logically force $(\mathbb{T}^2, \mathrm{GL}_2(\mathbb{Z}), |\det|=1, \#\mathrm{Fix}_1=1)$ (`m1_does_not_force_torus_gl2z`).
-   - `vp_lean_depth_audit.py` / `02_REGISTRY/LEAN_DEPTH_CLASSIFICATION.md`: programmatically separates all 1,078 Lean files into honest depth tiers (`CORE_CONSTRUCTIVE_SPINE`, `FINITE_ALGEBRAIC_SUPPORT`, `ELEMENTARY_OR_TINY_CHECK`, `CONDITIONAL_INTERFACE_STUB`, `FROZEN_EMPIRICAL_WRAPPER`) so external reviewers never misread the aggregate `670 LEAN_PROVED` count.
+   - `vp_lean_depth_audit.py` / `02_REGISTRY/LEAN_DEPTH_CLASSIFICATION.md`: programmatically separates all 1,080 Lean files into honest depth tiers (`CORE_CONSTRUCTIVE_SPINE`, `FINITE_ALGEBRAIC_SUPPORT`, `ELEMENTARY_OR_TINY_CHECK`, `CONDITIONAL_INTERFACE_STUB`, `FROZEN_EMPIRICAL_WRAPPER`) so external reviewers never misread the aggregate `670 LEAN_PROVED` count.
 10. **Track 18 — Noncommutative 16-State CAR Fiber Propinquity & 4D Torus Heat-Trace Weyl Scaling (`vp_track18_noncomm_propinquity_heattrace.py`):**
    - `D0.Condensed.FiberSpectralPropinquity` (`ASSUMP-RIEFFEL-GHP` / Category D): constructs the noncommutative 16-state CAR/Clifford fiber algebra $C(\mathbb{T}^4, M_{16}(\mathbb{C}))$ equipped with the Frobenius ring norm (`Matrix.frobeniusNormedRing`) and composite Rieffel Lip-norm combining horizontal spatial Lipschitz variation with vertical internal commutator $\|[D_F, a(x)]\|_F$; proves exact commutator Leibniz (`matComm_mul`, `norm_matComm_mul_le`), exact kernel characterization (`ncLipNorm_zero_iff_const_and_commutes`), full noncommutative Leibniz (`fiber_mul_ncLipNorm_le`), quantitative 4D grid approximation $\le L_{\rm NC}\pi/L$ and Cauchy convergence (`fiber_torus4_grid_approx`, `fiber_stage_cauchy_bound`, `fiber_propinquity_tendsto_zero`), and the sharp non-abelian negative control (`spatially_const_noncommuting_witness`: spatially constant elements with $[D_F, A] \ne 0$ have strictly positive Lip-norm).
    - `D0.GRClosure.HeatTraceWeylAsymptotics` (`ASSUMP-SMOOTH-HEATTRACE` / Class A): proves exact 4D torus heat-trace factorization (`heat4D_eq_pow_four`), 16-state CAR zero-mode persistence (`heatCAR_eq_sixteen_mul`, `heatCAR_ge_sixteen`, `heatCAR_tendsto_sixteen`) vs. the zero-mode-removed negative control (`heatCARNoZero_tendsto_zero`), strict monotonicity (`heatCAR_strictAnti`), uniqueness of $D = 4$ Weyl scaling (`weyl_dimension_unique_four`), finite-truncation tail domination (`heat1D_tail_sum_le`), and constructive instantiation of `D0.Bridge.HeatTraceWeylAssumptions` (`heatTraceWeyl_witness`).
 11. **Track 19 — Connes 4D Torus Spectral Triple & Latrémolière Curved-Bundle Quantum Propinquity (`vp_track19_connes_latremoliere.py`):**
    - `D0.GRClosure.ConnesSpectralTripleTorus` (`ASSUMP-CONNES-RECONSTRUCTION` / Class A): constructs the 4D chirality grading $\gamma_5$ (`gamma5_sq`, `gamma5_anticomm_dirac`), proves the exact first-order condition $[[D, a], b] = 0$ on the 4D differential algebra `DiffAlg4` (`diffAlg4_first_order`), Frobenius regularity bound (`commutator_frobenius_bound`), constructive instantiation of `D0.Bridge.ConnesReconstruction` (`connesReconstruction_witness`), and the sharp negative control that a second-order operator violates the Connes first-order condition (`second_order_violates_connes_first_order`).
    - `D0.Condensed.LatremoliereBridgePropinquity` (`ASSUMP-RIEFFEL-GHP` / Category D): formalizes Latrémolière `QuantumBridge`, curved/deformed 16-state CAR fiber bundles `CurvedFiberBundle`, explicit stage-to-continuum and Cauchy bridge-length bounds (`curved_fiber_stage_bridge_length`, `curved_fiber_cauchy_bridge`), golden-refinement convergence along $L_k = 10^k$ (`golden_refinement_bridge_tendsto_zero`), and the sharp degenerate-metric blow-up negative control (`degenerate_metric_bridge_blowup`).
+12. **Track 20 — Curved 4D Lorentzian Differential Bianchi & Round 4-Sphere Seeley–DeWitt Curvature Coefficient $a_2$ (`vp_track20_curved_bianchi_seeley_dewitt.py`):**
+   - `D0.GRClosure.CurvedLorentzianBianchi`: formalizes genuine curved 4D Lorentzian FLRW differential geometry via Mathlib `deriv` (metric, Christoffel symbols, Ricci tensor, scalar curvature $R$, Einstein tensor $G_{\mu\nu}$), proves positive constant curvature on 4D de Sitter spacetime ($R = 12 H^2 > 0$, `deSitter_scalarCurvature`), proves the exact contracted differential Bianchi identity $\nabla^\mu G_{\mu\nu} = 0$ (`flrw_einstein_covDiv_zero`), and proves the sharp bounce negative control $a(t) = 1 + t^2$ at $t = 1$ forcing the unique Einstein coefficient $c = -1/2$ (`unique_einstein_coefficient_from_bounce`).
+   - `D0.GRClosure.SeeleyDeWittCurvature` (`ASSUMP-SMOOTH-HEATTRACE` / Class A): evaluates the curved 4-sphere $S^4_r$ Dirac heat trace $Z_{S^4}(r,t) = \frac{4}{3}\sum_{n=0}^\infty (n^3 - n)e^{-(t/r^2)n^2}$ via the 3rd-order Euler–Maclaurin Peano formula (`dirac_S4_heatTrace_asymptotic`), proves the exact non-zero Seeley–DeWitt Einstein–Hilbert coefficient $a_2(S^4_r) = -\frac{32\pi^2}{3} r^2 = -\frac{1}{3} R(S^4_r)\mathrm{Vol}(S^4_r) \ne 0$ (`s4_seeleyDeWitt_a2_eq_einsteinHilbert`, `s4_seeleyDeWitt_a2_ne_zero`), and establishes the sharp flat-limit negative control $a_2(S^4_r)/\mathrm{Vol}(S^4_r) = -4/r^2 \to 0$ as $r \to \infty$ (`s4_seeleyDeWitt_a2_density_tendsto_zero`).

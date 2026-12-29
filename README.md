@@ -14,10 +14,10 @@ An external reviewer does **not** need to read 10 books, 889 claim IDs, or any e
 # 1. Read the self-contained core synthesis (English, ~150 lines)
 cat 00_CORE_PAPER/D0_CORE_PAPER.md
 
-# 2. Run all 19 core Python certificates (pure Python 3 stdlib — no venv/sympy needed)
+# 2. Run all 21 core Python certificates (pure Python 3 stdlib — no venv/sympy needed)
 python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py
 
-# 3. Compile all 31 constructive Track 1–19 Lean 4 modules (0 errors, 0 warnings, 0 sorry)
+# 3. Compile all 33 Track 1–20 constructive Lean 4 modules (+ 5 foundational D0.Condensed.* = 38 total; 0 errors, 0 warnings, 0 sorry)
 cd 03_FORMALIZATION
 lake build \
   D0.GRClosure.CoreFamily D0.GRClosure.M1InvolutiveReturn \
@@ -28,7 +28,8 @@ lake build \
   D0.GRClosure.CompactCurvedFamily D0.GRClosure.NonlinearCurved4DGR \
   D0.GRClosure.CliffordSpinLorentz D0.GRClosure.M1RealizationBoundary \
   D0.GRClosure.R5CliffordFockDichotomy D0.GRClosure.HeatTraceWeylAsymptotics \
-  D0.GRClosure.ConnesSpectralTripleTorus \
+  D0.GRClosure.ConnesSpectralTripleTorus D0.GRClosure.CurvedLorentzianBianchi \
+  D0.GRClosure.SeeleyDeWittCurvature \
   D0.Condensed.LightVerificationSheaf D0.Condensed.ColumnFiniteSolidTower \
   D0.Condensed.LightSolidLiquidBridge D0.Condensed.MittagLefflerCovariance \
   D0.Condensed.GoldenMarkovPartition D0.Condensed.LightLiquidFunctor \
@@ -47,10 +48,10 @@ python3 -B tools/check_status_board.py
 
 ## Honest Scope & Explicit Boundaries
 
-1. **Formalization depth (do not over-read `670 LEAN_PROVED`):** The aggregate `claims.csv` count (`670 LEAN_PROVED`) mixes deep constructive proofs with tiny inequalities, conditional interface wrappers (`02_REGISTRY/gr_assembly/GRFinish.lean`), and frozen empirical wrappers (`D0/Matter/PMNSSeamTopology.lean`). See the machine-checked breakdown in [`02_REGISTRY/LEAN_DEPTH_CLASSIFICATION.md`](02_REGISTRY/LEAN_DEPTH_CLASSIFICATION.md) (`vp_lean_depth_audit.py`). The defensible mathematical core for external review is the **29-module constructive Track 1–18 spine** (`16 D0.GRClosure.*` + `13 D0.Condensed.*`, 0 `sorry`, 0 custom axioms).
+1. **Formalization depth (do not over-read `670 LEAN_PROVED`):** The aggregate `claims.csv` count (`670 LEAN_PROVED`) mixes deep constructive proofs with tiny inequalities, conditional interface wrappers (`02_REGISTRY/gr_assembly/GRFinish.lean`), and frozen empirical wrappers (`D0/Matter/PMNSSeamTopology.lean`). See the machine-checked breakdown in [`02_REGISTRY/LEAN_DEPTH_CLASSIFICATION.md`](02_REGISTRY/LEAN_DEPTH_CLASSIFICATION.md) (`vp_lean_depth_audit.py`). The defensible mathematical core for external review is the **38-module constructive core spine** (`19 D0.GRClosure.*` + `19 D0.Condensed.*` [14 Track 11–20 + 5 pre-Track-11 foundational], 0 `sorry`, 0 custom axioms).
 2. **M1 independence boundary (`D0.GRClosure.M1RealizationBoundary`):** M1 + involutive return ($V^2 = I$) does **not** logically force a smooth 2-torus $\mathbb{T}^2$, linearity in $\mathrm{GL}_2(\mathbb{Z})$, area preservation $|\det| = 1$, or fixed-point sterility $\#\mathrm{Fix}_1 = 1$. `M1RealizationBoundary.lean` proves this directly by explicit finite dissipative, linear contractive ($\det = 1/4$), and identity counterexamples; restricting to $(\mathbb{T}^2, \mathrm{GL}_2(\mathbb{Z}), |\det|=1)$ is an explicit model-selection postulate.
-3. **Continuum GR status (`GR_closed=false`):** While Tracks 1–18 formalize curved 4D `CoreFamily` realizations, analytical Neumann inf-sup bounds, nonlinear Kantorovich + RAW-216 closure, multi-chart Lorentzian atlas gluing, $\mathrm{Cl}(1,3)$ / $\mathrm{SL}(2,\mathbb{C})\xrightarrow{2:1}\mathrm{SO}^+(1,3)$, quantitative 4D torus and noncommutative 16-state CAR fiber propinquity ($\le L_{\rm NC}\pi/L$), 4D CAR heat-trace Weyl scaling, and functorial $\lim^1=0$ covariance towers, the general continuum PDE limit on arbitrary smooth 4D Lorentzian manifolds remains open (`02_REGISTRY/ASSUMPTIONS_STRATIFICATION.md`, 7 Class A bridges; `02_REGISTRY/OPEN_PROOF_TARGETS_AUDIT.md`).
-4. **Quarantined frozen empirical layer (excluded from core claims):** `05_EXPERIMENTS/`, `BOOK_04`, `BOOK_08`, and `BOOK_09` (including Newton's $G$ at $-28.46\sigma$, PMNS passports, and $\alpha^{-1}$ formulas) are **frozen** and **excluded** from the defended claims of the mathematical core. None of the 31 Lean core modules or 20 core Python certificates depend on them.
+3. **Continuum GR status (`GR_closed=false`):** While Tracks 1–20 formalize curved 4D `CoreFamily` realizations, analytical Neumann inf-sup bounds, nonlinear Kantorovich + RAW-216 closure, multi-chart Lorentzian atlas gluing, $\mathrm{Cl}(1,3)$ / $\mathrm{SL}(2,\mathbb{C})\xrightarrow{2:1}\mathrm{SO}^+(1,3)$, curved 4D FLRW differential Bianchi identity ($\nabla^\mu G_{\mu\nu}=0$), curved $S^4_r$ Dirac Seeley–DeWitt Einstein–Hilbert coefficient $a_2(S^4_r) = -\frac{32\pi^2}{3} r^2 \ne 0$, 4D torus Connes spectral triple, quantitative 4D torus and noncommutative 16-state CAR fiber / curved-bundle Latrémolière propinquity, 4D CAR heat-trace Weyl scaling, and functorial $\lim^1=0$ covariance towers, the general continuum PDE limit on arbitrary smooth 4D Lorentzian manifolds remains open (`02_REGISTRY/ASSUMPTIONS_STRATIFICATION.md`, 7 Class A bridges; `02_REGISTRY/OPEN_PROOF_TARGETS_AUDIT.md`).
+4. **Quarantined frozen empirical layer (excluded from core claims):** `05_EXPERIMENTS/`, `BOOK_04`, `BOOK_08`, and `BOOK_09` (including Newton's $G$ at $-28.46\sigma$, PMNS passports, and $\alpha^{-1}$ formulas) are **frozen** and **excluded** from the defended claims of the mathematical core. None of the 38 Lean core modules or 21 core Python certificates depend on them.
 5. **Cleanup of obsolete artifacts:** Legacy session dumps (`90_ARCHIVE/`, `02_REGISTRY/research/`) and internal AI self-review dashboards (`gr_assembly` reviews/orchestration) have been removed from the active tree (preserved only in git history) to eliminate self-review ambiguity and cognitive overhead. Only `02_REGISTRY/gr_assembly/GRFinish.lean` is retained as a conditional Lean reference.
 
 ---
@@ -73,7 +74,7 @@ python3 -B tools/check_status_board.py
     - [Book 09 — Gravitational Waves and Quantum Interferometry](01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md) *(frozen)*
 - `02_REGISTRY/` — machine-audited registries (`claims.csv`, `assumptions.csv`, `formal_support.csv`, `ASSUMPTIONS_STRATIFICATION.md`, `LEAN_DEPTH_CLASSIFICATION.md`, `OPEN_PROOF_TARGETS_AUDIT.md`, `STATUS_BOARD.md`, `VOCABULARY.md`).
 - `03_FORMALIZATION/` — Lean 4.30.0 / Mathlib 4.30 formalization (`D0/GRClosure/`, `D0/Condensed/`, and supporting finite-math modules).
-- `04_CERTIFICATES/` — verification scripts; start with `vp_run_all_core_tracks.py` (`20/20 PASS`, stdlib only).
+- `04_CERTIFICATES/` — verification scripts; start with `vp_run_all_core_tracks.py` (`21/21 PASS`, stdlib only).
 - `05_EXPERIMENTS/` — frozen empirical passports and optional causal-interval checks. Running `05_EXPERIMENTS/CausalIntervals/check_interval.py` or `check_price.py` requires installing `requirements.txt` (`sympy`) inside a virtual environment:
   ```bash
   python3 -m venv .venv && source .venv/bin/activate
