@@ -171,7 +171,7 @@ The proposed physical score counts traversals and visits, including repetitions.
 S(\gamma):=\sum_{i=1}^{N} C_i-\sum_{i=0}^{N} I_i,\qquad C_i=\operatorname{Cost}(e_i),\quad I_i=\operatorname{Info}(v_i).
 ```
 
-Use one clock for generation, retention, settings, failed attempts and comparison. A binary choice need not leave a readable bit. M1 allows comparison without a compulsory external catalogue. If $r$ flags the initial record, $3\mathbf1_{u\ne v}+r(v)-r(u)$ preserves every closed bill. Leaving costs 2 and returning at least 4 [even with two lines](../90_ARCHIVE/d0_strategy_2026_12_21/D0PaidReturn.lean#L95-L120). [Prepaid stock](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1711-L1734) allows bills $(3,1)$ for net purchases $(2,0)$ or $(3,-1)$.
+Use one clock for generation, retention, settings, failed attempts and comparison. A binary choice need not leave a readable bit. M1 allows comparison without a compulsory external catalogue. If $r$ flags the initial record, $3\mathbf1_{u\ne v}+r(v)-r(u)$ preserves every closed bill. Leaving costs 2 and returning at least 4 [even with two lines](../90_ARCHIVE/d0_strategy_2026_12_21/D0PaidReturn.lean#L95-L122). [Prepaid stock](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1711-L1734) allows bills $(3,1)$ for net purchases $(2,0)$ or $(3,-1)$.
 
 **Count each join once.** If the two segments include the same visit to $v$, then $S(\gamma_2\circ\gamma_1)=S(\gamma_1)+S(\gamma_2)+\operatorname{Info}(v)$. The product rule in §03.3.0 therefore needs a boundary convention. With $k_i=2C_i-I_{i-1}-I_i$ we get $2S=\sum_i k_i-I_0-I_N$. For $\Delta a=a_{00}+a_{11}-a_{01}-a_{10}$ this gives $2\Delta S=\sum_i\Delta k_i-\Delta I_0-\Delta I_N$. In the [two-step return](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1841-L1861), the bills each contribute $-1$, the join information $-2$ and the endpoints zero to the mixed difference. Hence $\Delta S=0$, or [equal increments](../90_ARCHIVE/d0_strategy_2026_12_21/D0PaidReturn.lean#L429-L441) $S_{10}-S_{00}=S_{11}-S_{01}$. A common command charge remains invisible to this test.
 
@@ -208,7 +208,7 @@ A residual $r_k$ computed from the projection $\pi_{k+1\to k}$ needs a bound in 
 
 ### 03.3.1 A finite test of order dependence
 
-In the [four-state example](../03_FORMALIZATION/D0/Evolution/JYNoncommutativeOrderObstruction.lean#L59-L96) a shift $J$ and an oblique projection $Y$ give
+In the [four-state example](../03_FORMALIZATION/D0/Evolution/JYNoncommutativeOrderObstruction.lean#L59-L101) a shift $J$ and an oblique projection $Y$ give
 
 ```math
 [J,Y]e_1=JYe_1-YJe_1=0-e_3.
@@ -237,7 +237,7 @@ On the branch with $S_{\rm fb}(0)=0$ and $|z|\rho(F_N)<1$, expand each eigenvalu
 
 [Book 06 §06.8.S](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#068s-static-to-dynamics-closure) separates a delay index from elapsed time (`D0-STATIC-TO-DYNAMICS-OWNER-001`). For a complete unitary tick, inserting $P_N+Q_N=I$ into $Q_NU_NU_N^\dagger Q_N$ gives $LL^\dagger=Q_N-(Q_NU_NQ_N)(Q_NU_NQ_N)^\dagger$. See [the real matrix identity](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L679-L691). The nonzero eigenvalues of $LL^\dagger$ and $L^\dagger L$ are the same squared singular values with multiplicity. At fixed split the delayed block fixes the determinant even if the complete delivery is ambiguous. The heat term still needs its own calculation.
 
-**Constrained Hamiltonian comparison.** [`D0-NONRECIPROCAL-ACTIVE-DYNAMICS-FORMALISM-BRIDGE-001`](../03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean#L51-L109) checks dimensions $3+3-3=3$, a mirror involution and $J_{\rm symp}^2=-I$. The auxiliary triple differs from the 30-dimensional archive. An embedding of the actual flow would also have to preserve the constraint.
+**Constrained Hamiltonian comparison.** [`D0-NONRECIPROCAL-ACTIVE-DYNAMICS-FORMALISM-BRIDGE-001`](../03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean#L49-L109) checks dimensions $3+3-3=3$, a mirror involution and $J_{\rm symp}^2=-I$. The auxiliary triple differs from the 30-dimensional archive. An embedding of the actual flow would also have to preserve the constraint.
 
 ## 03.4 From a scene to a finite test
 
@@ -856,19 +856,19 @@ D0.Geometry.SpectralActionLadder.higher_powers_floor_bounded
 ```
 
 **Logarithmic trace.** The [polynomial in Book 02](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#L1106-L1112) has coefficients $(0,1/3,12288/5)$ (`D0-DELTA-ALPHA-MOMENT-001`, `D0-ALPHA-MU2-FULL-LEDGER-001`). The last equals $2048\cdot6/5$ when all eleven bits switch independently and each subset is counted once at weight $6/5$. Realizing these coefficients as trace moments is a separate problem.
-A summable sequence has bounded partial sums. With 2048 values per level through level $K$, division by $\log(1+2048(K+1))$ therefore gives [limit zero](../03_FORMALIZATION/D0/Spectral/AlphaProfiniteTowerNoGo.lean#L40-L86) (`D0-ALPHA-PROFINITE-TOWER-NOGO-001`). The [conditional residue theorem](../03_FORMALIZATION/D0/Bridge/DixmierTraceBridge.lean#L13-L26) takes both a candidate and recovery of the multiplicity as inputs (`D0-DIXMIER-RESIDUE-OWNER-001`, `ASSUMP-DIXMIER-TRACE`). The application `D0-ALPHA-FESHBACH-DIXMIER-OWNER-001` remains open. See the [alpha frontier](../02_REGISTRY/frontier/alpha_dixmier_frontier.csv).
+A summable sequence has bounded partial sums. With 2048 values per level through level $K$, division by $\log(1+2048(K+1))$ therefore gives [limit zero](../03_FORMALIZATION/D0/Spectral/AlphaProfiniteTowerNoGo.lean#L40-L88) (`D0-ALPHA-PROFINITE-TOWER-NOGO-001`). The [conditional residue theorem](../03_FORMALIZATION/D0/Bridge/DixmierTraceBridge.lean#L13-L26) takes both a candidate and recovery of the multiplicity as inputs (`D0-DIXMIER-RESIDUE-OWNER-001`, `ASSUMP-DIXMIER-TRACE`). The application `D0-ALPHA-FESHBACH-DIXMIER-OWNER-001` remains open. See the [alpha frontier](../02_REGISTRY/frontier/alpha_dixmier_frontier.csv).
 
 **Growth assumption.** Weight each entry at level $N$ by $\varphi^{-3N}$. If the multiplicity is at most $C\varphi^{aN}$, the level sum is bounded by $C(\varphi^{a-3})^N$. For natural $a\le2$ the [majorant is summable](../03_FORMALIZATION/D0/Spectral/AlphaPresentCoreMaximalityNoGo.lean#L30-L65). At $a=3$ its ratio equals one (`D0-ALPHA-PRESENT-CORE-MAXIMALITY-NOGO-001`). An upper bound alone at that exponent leaves convergence undecided.
 
-[The critical example](../03_FORMALIZATION/D0/Spectral/PerronPhi3Carrier.lean#L36-L62), `D0-PERRON-PHI3-STRUCTURAL-CRITICALITY-001`, multiplies a real weight $\varphi^{3N}$ by $c\varphi^{-3N}$ with $c>0$. For $N>0$ the weight is irrational. Application to singular values needs an actual operator and integer multiplicities with controlled growth.
+[The critical example](../03_FORMALIZATION/D0/Spectral/PerronPhi3Carrier.lean#L36-L64), `D0-PERRON-PHI3-STRUCTURAL-CRITICALITY-001`, multiplies a real weight $\varphi^{3N}$ by $c\varphi^{-3N}$ with $c>0$. For $N>0$ the weight is irrational. Application to singular values needs an actual operator and integer multiplicities with controlled growth.
 - Each level contributes $c$, hence the partial sums diverge.
 - For $M_K=\sum_{N=0}^K\varphi^{3N}$ we have $\log(1+M_K)/(K+1)\to3\log\varphi$.
-- The [logarithmic average](../03_FORMALIZATION/D0/Spectral/PerronPhi3Carrier.lean#L161-L191) $c(K+1)/\log(1+M_K)$ tends to $y$ exactly when $c=3y\log\varphi$ (`logCesaroPhi3_tendsto_iff`). This follows by uniqueness of the limit $c/(3\log\varphi)$.
+- The [logarithmic average](../03_FORMALIZATION/D0/Spectral/PerronPhi3Carrier.lean#L161-L192) $c(K+1)/\log(1+M_K)$ tends to $y$ exactly when $c=3y\log\varphi$ (`logCesaroPhi3_tendsto_iff`). This follows by uniqueness of the limit $c/(3\log\varphi)$.
 
 At $c=1$ the coefficient is less than one since $\log\varphi\ge 1-1/\varphi>1/3$ (`D0-ALPHA-LOG-CESARO-MEASURABILITY-NOGO-001`). Setting $c=3\mu_2\log\varphi$ [calibrates the answer](../03_FORMALIZATION/D0/Spectral/PerronPhi3Carrier.lean#L195-L208) (`perron_phi3_calibration_is_normalized`). This is why the proposed derivation `D0-PERRON-PHI3-CARRIER-OWNER-001` was withdrawn. `D0-PERRON-PHI3-NORMALIZATION-ORIGIN-001` asks for an independent derivation of $c$.
 
 **Withdrawn proposal (`D0-SOLID-PHI-CYCLOTOMIC-TRACE-001`, DEPRECATED).**
-The [finite observations](../03_FORMALIZATION/D0/Condensed/LightVerificationSheaf.lean) and [column-finite operators](../03_FORMALIZATION/D0/Condensed/ColumnFiniteSolidTower.lean) in [Book 01 §01.26](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#checking-a-detector-along-a-tower) have separate analytic hypotheses. The [Milnor shift](../03_FORMALIZATION/D0/Condensed/MittagLefflerCovariance.lean#L52-L68) is onto for surjective bonding maps. To recover a [real sequence](../03_FORMALIZATION/D0/Condensed/LightSolidLiquidBridge.lean) from finite truncations one also needs compatibility and a [uniform bound on sums of absolute powers](../03_FORMALIZATION/D0/Condensed/MittagLefflerCovariance.lean#L197-L221). The earlier [arithmetic check](../03_FORMALIZATION/D0/Condensed/SolidPhi.lean)
+The [finite observations](../03_FORMALIZATION/D0/Condensed/LightVerificationSheaf.lean) and [column-finite operators](../03_FORMALIZATION/D0/Condensed/ColumnFiniteSolidTower.lean) in [Book 01 §01.26](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#checking-a-detector-along-a-tower) have separate analytic hypotheses. The [Milnor shift](../03_FORMALIZATION/D0/Condensed/MittagLefflerCovariance.lean#L52-L68) is onto for surjective bonding maps. To recover a [real sequence](../03_FORMALIZATION/D0/Condensed/LightSolidLiquidBridge.lean) from finite truncations one also needs compatibility and a [uniform bound on sums of absolute powers](../03_FORMALIZATION/D0/Condensed/MittagLefflerCovariance.lean#L197-L225). The earlier [arithmetic check](../03_FORMALIZATION/D0/Condensed/SolidPhi.lean)
 (`D0-ZPHI-ARITHMETIC-OWNER-001`) checks operations on integer pairs and the positive constant.
 The legacy name [`solid_phi_cyclotomic_trace_owner`](../03_FORMALIZATION/D0/Condensed/SolidPhi.lean#L83-L117) refers to that calculation. The rational number $\mu_2$ is defined there.
 
@@ -912,7 +912,7 @@ T=\begin{pmatrix}0&1\\1&-1\end{pmatrix},\qquad
 \operatorname{spec}(T)=\{\varphi^{-1},-\varphi\}.
 ```
 
-The characteristic polynomial is $x^2+x-1$. Starting at $t_0=2$ and $t_1=-1$, compute $t_{n+2}=t_n-t_{n+1}$ for $t_n=\operatorname{Tr}(T^n)$. See [the signed Lucas identity](../03_FORMALIZATION/D0/Dynamics/MasterEvolutionTheorem.lean#L94-L109).
+The characteristic polynomial is $x^2+x-1$. Starting at $t_0=2$ and $t_1=-1$, compute $t_{n+2}=t_n-t_{n+1}$ for $t_n=\operatorname{Tr}(T^n)$. See [the signed Lucas identity](../03_FORMALIZATION/D0/Dynamics/MasterEvolutionTheorem.lean#L94-L118).
 
 | $n$ | $\operatorname{Tr}(T^n)$ | Proposed use of the magnitude |
 |---:|---:|---|
@@ -1180,15 +1180,15 @@ Store 16 stage labels, including a final idle slot, and advance by $W=\sum_c |c+
 
 Every product of common port maps `diag(A,A)` and mixers `[[aI,−pI],[pI,aI]]` commutes with `[[0,−I],[I,0]]`. Since $Z$ fails this test, neither $Z$ nor its square root $X$ can be synthesized from [these operations](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L91-L148). Replacing local $i$ by global $i$ throughout gives weight $4p^3$ on the second port for [both stored programs](../04_CERTIFICATES/order_memory_control_verify.py#L115-L165). The [clock](../03_FORMALIZATION/D0/Representation/FiniteProtocolClock.lean#L22-L82) assumes the preparation and commands.
 
-**Which observation must survive?** For port weights alone, [`X Y X` and `Y X X`](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L1039-L1064) give $Y$ and $ZY$. The common $Y$ commutes with the mixer and preserves both norms. Appending [`Y Y Y`](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L1093-L1118) gives the full operators $I,Z$. [Six letters are minimal](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L1319-L1374) for that pair with equal counts using only $X,Y$. These shorter programs change the history and clock. For a reversible reset with a fixed initial archive, suppose the final state outside the archive is the same for both programs. Then [the archive must distinguish them](../03_FORMALIZATION/D0/Representation/PreparationMemoryBound.lean#L9-L24) ([§03.26.2](#03262-ports-and-interaction-from-the-source-operators)).
+**Which observation must survive?** For port weights alone, [`X Y X` and `Y X X`](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L1039-L1064) give $Y$ and $ZY$. The common $Y$ commutes with the mixer and preserves both norms. Appending [`Y Y Y`](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L1093-L1118) gives the full operators $I,Z$. [Six letters are minimal](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L1319-L1375) for that pair with equal counts using only $X,Y$. These shorter programs change the history and clock. For a reversible reset with a fixed initial archive, suppose the final state outside the archive is the same for both programs. Then [the archive must distinguish them](../03_FORMALIZATION/D0/Representation/PreparationMemoryBound.lean#L9-L24) ([§03.26.2](#03262-ports-and-interaction-from-the-source-operators)).
 
 ### 03.26.2 Ports and interaction from the source operators
 
-Use the three zone values $v=(v_0,v_1,v_2)$ and [the matrices](../03_FORMALIZATION/D0/Integration/V15/RawZone.lean#L50-L85) $D=\operatorname{diag}(24,22,20)$, $G=\operatorname{diag}(9,11,13)$ and $A$ with rows $(0,11,13),(9,0,13),(9,11,0)$. Set $K=[D,A]$, $P=-K^2/2840$, $E_{24}=(D-22I)(D-20I)/8$, $R=PE_{24}P/\operatorname{tr}(PE_{24}P)$ and $Q=P-R$. The denominator is $567/710$. Here $R,Q$ are the two rank-one $G$-orthogonal ports **within** $P$. The input port has $Qv=((11v_1+26v_2)/63)q$ for $q=(0,1,2)$.
+Use the three zone values $v=(v_0,v_1,v_2)$ and [the matrices](../03_FORMALIZATION/D0/Integration/V15/RawZone.lean#L50-L86) $D=\operatorname{diag}(24,22,20)$, $G=\operatorname{diag}(9,11,13)$ and $A$ with rows $(0,11,13),(9,0,13),(9,11,0)$. Set $K=[D,A]$, $P=-K^2/2840$, $E_{24}=(D-22I)(D-20I)/8$, $R=PE_{24}P/\operatorname{tr}(PE_{24}P)$ and $Q=P-R$. The denominator is $567/710$. Here $R,Q$ are the two rank-one $G$-orthogonal ports **within** $P$. The input port has $Qv=((11v_1+26v_2)/63)q$ for $q=(0,1,2)$.
 
 The reflection $Z=I-2R$ preserves $G$ and the neutral sector, and $ZKZ=-K$. In an orthonormal frame on the plane, every reflection reverses the quarter-turn $J$, so $Z(aI+bJ)Z=aI-bJ$. The [degree 22 and 20 controls](../04_CERTIFICATES/order_memory_source_verify.py#L105-L122) also reverse the flow. The maximum-degree rule selects one frame.
 
-On scene times spin, $H_{\rm int}=R\otimes L_i$ is metric-skew and $H_{\rm int}^2=-R\otimes I$. Thus $X=I+H_{\rm int}+H_{\rm int}^2=(I-R)\otimes I+R\otimes L_i$. The columns of $B=[q,Kq/\sqrt{2840}]$ satisfy $B^\top GB=63I$. In this frame $X$ restricts to the local gate of §03.26.1. A [realignment minor](../03_FORMALIZATION/D0/Representation/SourcePortPreparation.lean#L130-L147) is $5657/8946$, whereas such minors vanish for a product $M\otimes N$.
+On scene times spin, $H_{\rm int}=R\otimes L_i$ is metric-skew and $H_{\rm int}^2=-R\otimes I$. Thus $X=I+H_{\rm int}+H_{\rm int}^2=(I-R)\otimes I+R\otimes L_i$. The columns of $B=[q,Kq/\sqrt{2840}]$ satisfy $B^\top GB=63I$. In this frame $X$ restricts to the local gate of §03.26.1. A [realignment minor](../03_FORMALIZATION/D0/Representation/SourcePortPreparation.lean#L130-L149) is $5657/8946$, whereas such minors vanish for a product $M\otimes N$.
 
 Retaining both branches gives $Q^\top GQ+(I-Q)^\top G(I-Q)=G$. Under injective complete dynamics a reset to one state must leave an injective archive record. Also, product dynamics with a fixed detector input leaves that detector independent of the system input. These facts require retention and interaction under the stated tasks. They leave the choice of interaction open.
 
@@ -1210,7 +1210,7 @@ With $\delta_0=(p-p^2)/2$, the golden identity gives $2\delta_0=p^3$. Consequent
 order-sign detector weights are $(4\delta_0^2,8\delta_0)$. Independently, the squared-entry
 kernel of the golden gate preserves total diagonal weight and multiplies its
 difference by $2\delta_0$. Iteration requires diagonal inputs at every step. See
-[`D0.Representation.GoldenRelativeChannel`](../03_FORMALIZATION/D0/Representation/GoldenRelativeChannel.lean#L15-L44).
+[`D0.Representation.GoldenRelativeChannel`](../03_FORMALIZATION/D0/Representation/GoldenRelativeChannel.lean#L15-L50).
 
 Here $G$ is the two-port golden gate and $X,Y,Z$ denote Pauli matrices. Reversible recording of its output into a blank bit uses the orthogonal matrix
 $`W=\mathrm{CNOT}\,(G\otimes I)`$. For an input density matrix $(I+xX+yY+zZ)/2$ with $x^2+y^2+z^2\le1$, set
@@ -1226,7 +1226,7 @@ For general inputs the origin and $(x,y,z)=(c,0,s)$ both give $z'=0$ but have $C
 These squares measure contrast. Identifying them with entropy or cosmological matter fractions would require a separate argument.
 
 [GoldenCoherentMemory](../03_FORMALIZATION/D0/Representation/GoldenCoherentMemory.lean) proves orthogonality and the reconstruction identities.
-[GoldenCoherentReadout](../03_FORMALIZATION/D0/Representation/GoldenCoherentReadout.lean#L53-L69) exhibits the two inputs with equal local readings.
+[GoldenCoherentReadout](../03_FORMALIZATION/D0/Representation/GoldenCoherentReadout.lean#L53-L72) exhibits the two inputs with equal local readings.
 [The matrix check](../04_CERTIFICATES/relational_coherent_verify.py) tests
 the complex Pauli readouts, partial trace and five successive recordings.
 
@@ -1671,7 +1671,7 @@ $$
 
 Take a last leaf. We have $I_{K-2}>0$ and $I_{K-1}=I_K=0$. Its answer cannot occur at $K-1$ by move 1. The estimate forces a double occurrence at $K-3$, hence $I_{K-4}=0$ by move 2. Since $I_{K-2}\le I_{K-3}+I_{K-4}$ and $I_{K-3}\le I_{K-4}+I_{K-5}$, both $I_{K-3}$ and $I_{K-5}$ are positive.
 
-There are therefore at least two leaves at $K-1$, with distinct answers by move 2. Neither answer occurs at $K$ or $K-2$ by move 1, and each occurs at most once at $K-4$. Both have $S_{K-1}>2p^3$. Their union has $S_K<-4p^4<-2p^3$, contradicting the same cut bound. [Lean](../03_FORMALIZATION/D0/Representation/GoldenAddress.lean#L585-L602) checks this implication for $D\ge3$ from the integer cut, slot counts and the three local restrictions (`GoldenAddress.deadline_bound`).
+There are therefore at least two leaves at $K-1$, with distinct answers by move 2. Neither answer occurs at $K$ or $K-2$ by move 1, and each occurs at most once at $K-4$. Both have $S_{K-1}>2p^3$. Their union has $S_K<-4p^4<-2p^3$, contradicting the same cut bound. [Lean](../03_FORMALIZATION/D0/Representation/GoldenAddress.lean#L585-L658) checks this implication for $D\ge3$ from the integer cut, slot counts and the three local restrictions (`GoldenAddress.deadline_bound`).
 
 **An unbounded wait cannot improve the mean.** Let $W$ be the work of a rule with finite mean. Keep all decisions of cost below $k\ge D$. Both the target and the mass already allocated to an answer fit the cut at costs $k,k+1$. Their difference $r$ belongs to $\mathbb Z[p]$. Its conjugate under $p\mapsto-\varphi$ satisfies $|r'|\le2\varphi^{2k}$, since each of the two original conjugates has magnitude at most $\max(F_{k+1}\varphi^k,F_k\varphi^{k+1})\le\varphi^{2k}$. For $r>0$ the nonzero integer norm gives $r\ge p^{2k}/2$. Thus $r/p^{2k+2}$ exceeds one and its conjugate has magnitude below one. For $z=r/p^{2k+2}=a+bp$ this gives $b=(z-z')/\sqrt5>0$ and $a=(\varphi z+pz')/\sqrt5>0$. Both are integers since $p^{-1}=1+p$. Zero remainders take no slots.
 
@@ -1844,7 +1844,7 @@ Omit the levels in $H$ and put $S_k=\sum_{t\le k,\ t\notin H} e_t$. Inductively 
 * At a retained level any negative $e_k$ is paid for by $S_{k-1}\ge e_{k-1}-1\ge-e_k$. The new upper bound follows from $S_{k-1}\ge0$.
 * At an omitted level the preceding level was retained. Hence $e_k\le e_{k-2}+e_{k-1}\le S_{k-2}+1+e_{k-1}=S_k+1$, with the starting bound used at $j$.
 
-Summing over the labels gives $\sum_{k\le m} I_k\ge\sum_{k\le m}(b_k)_+$ for **every** $m$. On omitted levels only $I_k\ge0$ is needed. Summation by parts preserves the bound for any decreasing nonnegative weights, in particular $\mu p^k$. [Lean](../03_FORMALIZATION/D0/Representation/GoldenAddress.lean#L199-L263) verifies the inequalities from the cut and count conditions (`split_masked_sum`, `address_prefix_minimum` and `address_weighted_minimum`). The [independent finite check](../04_CERTIFICATES/vp_golden_readout_symmetrization.py#L452-L501) generates trees from the root and label allocations separately through cost 8. It compares 127,807 feasible pairs of count lists, including all 695 requested lists.
+Summing over the labels gives $\sum_{k\le m} I_k\ge\sum_{k\le m}(b_k)_+$ for **every** $m$. On omitted levels only $I_k\ge0$ is needed. Summation by parts preserves the bound for any decreasing nonnegative weights, in particular $\mu p^k$. [Lean](../03_FORMALIZATION/D0/Representation/GoldenAddress.lean#L199-L277) verifies the inequalities from the cut and count conditions (`split_masked_sum`, `address_prefix_minimum` and `address_weighted_minimum`). The [independent finite check](../04_CERTIFICATES/vp_golden_readout_symmetrization.py#L452-L501) generates trees from the root and label allocations separately through cost 8. It compares 127,807 feasible pairs of count lists, including all 695 requested lists.
 
 ### The work of choosing a question
 
@@ -1867,7 +1867,7 @@ More generally, take the leaves of any finite full binary tree with at least one
 | $aa,ab,b$ | 3 | $\mu(1+p)=\sqrt5$ |
 | $a,ba,bb$ | 4 | $\mu(1+p^2)=5p^2$ |
 
-The first split costs $\mu$ in expectation and leaves only two targets. At least one child must split again, costing another $\mu$ times its probability. At deadline three splitting $b$ would require $bb$ of cost four, so one must split $a$. At any later integer deadline splitting that less probable child attains the unrestricted minimum. [Lean](../03_FORMALIZATION/D0/Synthesis/FutureQuestions.lean#L670-L677) verifies the count for arbitrary menus, [exact work](../03_FORMALIZATION/D0/Synthesis/FutureQuestions.lean#L780-L786) and the [two attained bounds](../03_FORMALIZATION/D0/Synthesis/FutureQuestions.lean#L893-L925) (`menu_minimum`, `exact_work`, `price_of_four`, `attained`). The four-state task uses independent letters to choose the question. Sending the message, retaining the old name and executing the requested physical moves may carry separate costs.
+The first split costs $\mu$ in expectation and leaves only two targets. At least one child must split again, costing another $\mu$ times its probability. At deadline three splitting $b$ would require $bb$ of cost four, so one must split $a$. At any later integer deadline splitting that less probable child attains the unrestricted minimum. [Lean](../03_FORMALIZATION/D0/Synthesis/FutureQuestions.lean#L670-L677) verifies the count for arbitrary menus, [exact work](../03_FORMALIZATION/D0/Synthesis/FutureQuestions.lean#L780-L812) and the [two attained bounds](../03_FORMALIZATION/D0/Synthesis/FutureQuestions.lean#L893-L925) (`menu_minimum`, `exact_work`, `price_of_four`, `attained`). The four-state task uses independent letters to choose the question. Sending the message, retaining the old name and executing the requested physical moves may carry separate costs.
 
 ### How many readings identify the law?
 
@@ -1940,7 +1940,7 @@ keep the inputs visible.
 These checks leave the application of the complete cost and information
 law to a given physical task to be justified.
 
-**Evidence for [§03.25](#0325-cvft-master-bootstrap-action).** The [split](../03_FORMALIZATION/D0/Dynamics/InternalFeedbackResolvent.lean#L36-L43) gives a positive slot count. Lean also checks [list length](../03_FORMALIZATION/D0/Cosmology/FeedbackPartitionFunction.lean#L16-L30) and combines supplied conditions on the [source](../03_FORMALIZATION/D0/Cosmology/FeedbackPartitionFunction.lean#L38-L42) and [pressure](../03_FORMALIZATION/D0/Cosmology/FiniteFeedbackEquationOfState.lean#L17-L22). The [six finite tests](../04_CERTIFICATES/vp_closed_vacuum_feedback_full_wave.py) illustrate the feedback model. The variation itself uses the trace calculation in §03.25 and [Jacobi’s formula](#030-active-actionvariation-layer).
+**Evidence for [§03.25](#0325-cvft-master-bootstrap-action).** The [split](../03_FORMALIZATION/D0/Dynamics/InternalFeedbackResolvent.lean#L36-L45) gives a positive slot count. Lean also checks [list length](../03_FORMALIZATION/D0/Cosmology/FeedbackPartitionFunction.lean#L16-L31) and combines supplied conditions on the [source](../03_FORMALIZATION/D0/Cosmology/FeedbackPartitionFunction.lean#L38-L45) and [pressure](../03_FORMALIZATION/D0/Cosmology/FiniteFeedbackEquationOfState.lean#L17-L22). The [six finite tests](../04_CERTIFICATES/vp_closed_vacuum_feedback_full_wave.py) illustrate the feedback model. The variation itself uses the trace calculation in §03.25 and [Jacobi’s formula](#030-active-actionvariation-layer).
 
 The [rank example](../04_CERTIFICATES/vp_master_bootstrap_and_volume_derivative.py#L142-L207) adds one leaking direction with $x=zp^2$ at $z=1/4$. Integrating $x/(1-tx)$ from $t=0$ to $1$ gives $-\log(1-x)$, strictly between $x$ and $x/(1-x)$. The interpolation concerns the feedback eigenvalue. An interpolation of the endpoint projectors by their average fails idempotence. A common multiplier $-\log(1-x)/x$ converts the left response to the exact increment for nested steps adding identical modes. The alternative rank-three endpoint reverses the loop increment and fails the golden compression test. See also [Book 08 §08.49](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0849-rank-heat-and-the-cmb-proxy).
 

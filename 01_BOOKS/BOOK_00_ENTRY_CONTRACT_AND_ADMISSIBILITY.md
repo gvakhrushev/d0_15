@@ -42,21 +42,21 @@ A detector that measures the lost amplitude can take `D_N = Q_N U_N P_N`. For an
 
 A physical use needs the record that selects the split, the operations that implement the step and their cost. Feedback pressure `β⁻¹ ∂_V log Z_N` also requires an ensemble and a variable `V`.
 
-**Does agreement fix the metric?** On the complete tripartite graph $K(9,11,13)$ let $B_+$ [sum incident edge values](../03_FORMALIZATION/D0/Geometry/SignlessSignedCommonCarrier.lean#L90-L101) at each vertex. Let $W$ weight edges between parts $AB,AC,BC$ by [three positive rationals](../03_FORMALIZATION/D0/Gravity/A1RieszMismatch.lean#L96-L118), respectively. Then $B_+ W^{-1}$ vanishes on $\ker B_+$ [exactly for equal weights](../03_FORMALIZATION/D0/Gravity/A1RieszMismatch.lean#L610-L622).
+**Does agreement fix the metric?** On the complete tripartite graph $K(9,11,13)$ let $B_+$ [sum incident edge values](../03_FORMALIZATION/D0/Geometry/SignlessSignedCommonCarrier.lean#L90-L101) at each vertex. Let $W$ weight edges between parts $AB,AC,BC$ by [three positive rationals](../03_FORMALIZATION/D0/Gravity/A1RieszMismatch.lean#L96-L118), respectively. Then $B_+ W^{-1}$ vanishes on $\ker B_+$ [exactly for equal weights](../03_FORMALIZATION/D0/Gravity/A1RieszMismatch.lean#L610-L630).
 
 On the cycle $a,b,a',c,a$ with $a,a'\in A$ distinct, $b\in B$ and $c\in C$, use successive edge values $1,-1,1,-1$ and zero elsewhere. Each vertex sum is zero. With weights $(1,2,3)$ the sum at $a$ after inverse weighting is $1-1/2=1/2$. The correct two-line protocol in §00.3e can [coexist](../03_FORMALIZATION/D0/Foundation/M1RieszRepresentationGap.lean#L318-L349) with weights $`(1,2,3)`$. Agreement of the readers leaves this choice open (`D0-M1-RIESZ-REPRESENTATION-GAP-001`).
 
 **Testing uniqueness.** Fix the admitted completions, record $r$ and observable $o$. On **realized** records a unique decoder exists exactly when $r(x)=r(y)$ implies $o(x)=o(y)$. One pair with the same record and different answers defeats every decoder, even after further forgetting. The [proof](../03_FORMALIZATION/D0/Extensions/CompletionAdmissibility.lean#L17-L54) chooses a preimage, so computable access requires more (`D0-COMPLETION-ADMISSIBILITY-001`).
 
-Fix one such record. On its nonempty set of completions the answer is [forced exactly when it is constant](../03_FORMALIZATION/D0/Foundation/ObservableCompletionCanonicity.lean#L86-L121). To recover a unique completion from that answer, show also that the observable separates completions. The bit and the padded bit in the opening example have the same value (`D0-OBSERVABLE-COMPLETION-CANONICITY-001`).
+Fix one such record. On its nonempty set of completions the answer is [forced exactly when it is constant](../03_FORMALIZATION/D0/Foundation/ObservableCompletionCanonicity.lean#L86-L124). To recover a unique completion from that answer, show also that the observable separates completions. The bit and the padded bit in the opening example have the same value (`D0-OBSERVABLE-COMPLETION-CANONICITY-001`).
 
 [Book 05 §05.6](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#056-status-vocabulary) gives seven conditions for `PASSPORT-CLOSED` (`D0-BRIDGE-COMPRESSION-001`). Missing internal results remain `PROOF-TARGET`. Without a fixed object or test the comparison is `INACTIVE-BRIDGE`. Read [claims](../02_REGISTRY/claims.csv) for release scope and [assumptions](../02_REGISTRY/assumptions.csv) for named inputs. A heading carries no independent status.
 
 [§00.3e](#003e-popperian-bootstrap-falsifiability-forces-the-functional-tuple) proves injectivity for states the test must distinguish. [Book 01 §01.6.1c](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0161c-which-implications-survive) asks which further choices a detector needs.
 
-**Example.** In $K(9,11,13)$ degrees distinguish the three parts. Within each part permutations are free. Thus ordered pairs have nine [classes of distinct vertices plus three diagonals](../03_FORMALIZATION/D0/SelfReading/RawSceneGraph.lean#L64-L99) (`D0-RAW-SCENE-GRAPH-001`, `D0-SELF-READING-NO-STIPULATION-001`). The [raw calculation](../03_FORMALIZATION/D0/SelfReading/RawCanonicalSelfReadingFunctor.lean#L15-L27) leaves the action on morphisms open (`D0-RAW-CANONICAL-SELF-READING-FUNCTOR-001`).
+**Example.** In $K(9,11,13)$ degrees distinguish the three parts. Within each part permutations are free. Thus ordered pairs have nine [classes of distinct vertices plus three diagonals](../03_FORMALIZATION/D0/SelfReading/RawSceneGraph.lean#L64-L101) (`D0-RAW-SCENE-GRAPH-001`, `D0-SELF-READING-NO-STIPULATION-001`). The [raw calculation](../03_FORMALIZATION/D0/SelfReading/RawCanonicalSelfReadingFunctor.lean#L15-L27) leaves the action on morphisms open (`D0-RAW-CANONICAL-SELF-READING-FUNCTOR-001`).
 
-The [four comparisons](../03_FORMALIZATION/D0/Extensions/CanonicalSelfReadingFunctor.lean#L34-L60) concern grading, walks, clocks and exponents under separate assumptions (`D0-CANONICAL-SELF-READING-FUNCTOR-001`). They leave open whether one functor satisfies all constraints. In [the E1–E5 check](../04_CERTIFICATES/vp_postcore_nogo_strength.py), E5 excludes a target for one limit by an inequality. Only E1–E4 compare alternatives (`D0-TWO-COMPLETION-NOGO-STRENGTH-001`).
+The [four comparisons](../03_FORMALIZATION/D0/Extensions/CanonicalSelfReadingFunctor.lean#L34-L61) concern grading, walks, clocks and exponents under separate assumptions (`D0-CANONICAL-SELF-READING-FUNCTOR-001`). They leave open whether one functor satisfies all constraints. In [the E1–E5 check](../04_CERTIFICATES/vp_postcore_nogo_strength.py), E5 excludes a target for one limit by an inequality. Only E1–E4 compare alternatives (`D0-TWO-COMPLETION-NOGO-STRENGTH-001`).
 
 `D0-X5-EXTENSION-001` supplies [five optional slots](../03_FORMALIZATION/D0/Extensions/X5/Base.lean#L14-L34). Check the laws used in each example. [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#040-active-matter-sector-law) treats the choice of grading (G) and lepton labels (L), [06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#060-active-timeevolution-sector-law) the history rule (H), [08](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0851-from-a-window-to-a-measurement) the common sector (P1) and the coordinate for comparison (P2).
 
@@ -147,7 +147,7 @@ to answer a particular question must be demonstrated.
 
 The question is which features every implementation of a declared verification task must share.
 
-- **M1** excludes a decision that requires a privileged external catalogue. The [formal test](../03_FORMALIZATION/D0/Foundation/M1ClassAdmissibility.lean#L38-L50) holds the candidate fixed and compares its **outputs** for every pair of catalogue values.
+- **M1** excludes a decision that requires a privileged external catalogue. The [formal test](../03_FORMALIZATION/D0/Foundation/M1ClassAdmissibility.lean#L38-L51) holds the candidate fixed and compares its **outputs** for every pair of catalogue values.
 - **M1+** uses a canonical representative `Can(S)` when the equivalence class and an effective ordering are supplied.
 
 A theory can share this verification structure while having its own state space and dynamical law. Reusing its results requires the interpretation in §00.0.
@@ -288,7 +288,7 @@ For `T ∈ GL₂(ℤ)`, unit first and second return counts give determinant −
 
 An [operational verification](../03_FORMALIZATION/D0/Foundation/VerifiabilityNecessity.lean#L291-L325) represents a theory's observational quotient by the states of a correct protocol (`D0-VERIFIABILITY-CLASS-001`). Two microscopic configurations that no required test distinguishes can already represent the same state.
 
-The [refuting test](../03_FORMALIZATION/D0/Foundation/PopperianBootstrap.lean#L36-L93) `KillingTest P` in `D0-POPPERIAN-BOOTSTRAP-001` has four inputs.
+The [refuting test](../03_FORMALIZATION/D0/Foundation/PopperianBootstrap.lean#L36-L94) `KillingTest P` in `D0-POPPERIAN-BOOTSTRAP-001` has four inputs.
 1. Two distinct states can represent prediction and violation.
 2. Two distinct observation lines are available.
 3. The catalogue type is inhabited. A single dummy value suffices.
@@ -296,14 +296,14 @@ The [refuting test](../03_FORMALIZATION/D0/Foundation/PopperianBootstrap.lean#L3
 
 `killingTest_iff_contract` identifies these requirements with the verification contract. Here is what follows.
 - **Retention.** If $x\ne y$ gave the same record, comparing $(x,y)$ and $(y,y)$ would demand opposite bits from identical inputs. Thus [recording is injective](../03_FORMALIZATION/D0/Foundation/VerifiabilityNecessity.lean#L97-L110). Together with distinction and comparison this gives `killingTest_forces_functional_tuple` (`D0-VERIFIABILITY-FORCES-FUNCTIONAL-TUPLE-001`).
-- **Catalogue.** Both answers at fixed $(x,y)$ equal its inequality bit for any choice of catalogue ([proof](../03_FORMALIZATION/D0/Foundation/VerifiabilityNecessity.lean#L112-L129), `D0-M1-AS-VERIFIABILITY-NECESSITY-001`). Hence the roles and catalogue invariance [follow together](../03_FORMALIZATION/D0/Foundation/VerifiabilityNecessity.lean#L342-L369) without a second axiom (`D0-M1-REGRESS-CLOSURE-VIA-VERIFIABILITY-001`). This leaves uniqueness of an implementation open.
-- **Repetition.** `no_killingTest_single_line` uses the two-line premise. Prove causal independence separately. All lines give the same table. To recover the line as well, [memory must distinguish every line](../03_FORMALIZATION/D0/Foundation/VerifiabilityNecessity.lean#L137-L207). Storing the label attains the finite bound (`D0-INDEPENDENT-VERIFICATION-PROVENANCE-ARCHIVE-001`).
-- **Counting.** A complete vocabulary [costs three](../03_FORMALIZATION/D0/Foundation/VerifiabilityNecessity.lean#L399-L472) when cost counts distinct roles. A second word for comparison adds zero (`D0-OPERATIONAL-MDL-ROLE-MINIMALITY-001`). By [`alternative_burden`](../03_FORMALIZATION/D0/Foundation/PopperianBootstrap.lean#L99-L101) every protocol admitting this test has the tuple. [Different implementations](../03_FORMALIZATION/D0/Foundation/PopperianBootstrap.lean#L163-L180) vary the number of lines or records (`killing_test_does_not_fix_line_card`, `killing_test_does_not_fix_record_card`).
+- **Catalogue.** Both answers at fixed $(x,y)$ equal its inequality bit for any choice of catalogue ([proof](../03_FORMALIZATION/D0/Foundation/VerifiabilityNecessity.lean#L112-L129), `D0-M1-AS-VERIFIABILITY-NECESSITY-001`). Hence the roles and catalogue invariance [follow together](../03_FORMALIZATION/D0/Foundation/VerifiabilityNecessity.lean#L342-L370) without a second axiom (`D0-M1-REGRESS-CLOSURE-VIA-VERIFIABILITY-001`). This leaves uniqueness of an implementation open.
+- **Repetition.** `no_killingTest_single_line` uses the two-line premise. Prove causal independence separately. All lines give the same table. To recover the line as well, [memory must distinguish every line](../03_FORMALIZATION/D0/Foundation/VerifiabilityNecessity.lean#L137-L209). Storing the label attains the finite bound (`D0-INDEPENDENT-VERIFICATION-PROVENANCE-ARCHIVE-001`).
+- **Counting.** A complete vocabulary [costs three](../03_FORMALIZATION/D0/Foundation/VerifiabilityNecessity.lean#L399-L486) when cost counts distinct roles. A second word for comparison adds zero (`D0-OPERATIONAL-MDL-ROLE-MINIMALITY-001`). By [`alternative_burden`](../03_FORMALIZATION/D0/Foundation/PopperianBootstrap.lean#L99-L101) every protocol admitting this test has the tuple. [Different implementations](../03_FORMALIZATION/D0/Foundation/PopperianBootstrap.lean#L163-L180) vary the number of lines or records (`killing_test_does_not_fix_line_card`, `killing_test_does_not_fix_record_card`).
 
 [EndogenousActionQuantum](../03_FORMALIZATION/D0/Foundation/EndogenousActionQuantum.lean) (`D0-ENDOGENOUS-ACTION-QUANTUM-001`) adds `ActionProtocol`.
 - `endogenous_action_quantum_minimal` uses the unit floor in `action_nontrivial`. Every cost profile at or above it is allowed, with arbitrary nonnegative excess on each ordered pair of distinct states. A lower bound need never be paid exactly, as when every change costs two.
 - `subquantum_collapse` says a threshold detector returns false for `0 < s < 1`. It does not identify the underlying transition with the identity.
-- `relative_action_scale_invariant` preserves ratios under common positive rescaling. It leaves the return price open. Even two agreeing lines can admit a forward cost of 2 and a least return cost of 4 with all closed bills unchanged. See [the counterexample](../90_ARCHIVE/d0_strategy_2026_12_21/D0PaidReturn.lean#L95-L120) and Book 03 §03.3.0a.
+- `relative_action_scale_invariant` preserves ratios under common positive rescaling. It leaves the return price open. Even two agreeing lines can admit a forward cost of 2 and a least return cost of 4 with all closed bills unchanged. See [the counterexample](../90_ARCHIVE/d0_strategy_2026_12_21/D0PaidReturn.lean#L95-L122) and Book 03 §03.3.0a.
 
 ## 00.4 Condensed/profinite placement
 
@@ -585,7 +585,7 @@ representations `V, Δ₊, Δ₋`. Identifying them with three
 fermion families would require maps of representations and
 observables. A shared count does not give those maps.
 
-**Compactness.** [`D0-COMPACTNESS-DEF-FORCING-001`](../03_FORMALIZATION/D0/Gravity/CompactnessLimit.lean#L61-L67)
+**Compactness.** [`D0-COMPACTNESS-DEF-FORCING-001`](../03_FORMALIZATION/D0/Gravity/CompactnessLimit.lean#L61-L68)
 compares $1/2$ at radius $2m$ with $3/8$ at radius $8m/3$. The arithmetic $3/|\Omega_8|=3/8$
 supplies no radius. Neither the count nor the Weinberg–Witten theorem selects the
 [initial or final compactness](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#07511-which-radius) of a physical star.
@@ -748,7 +748,7 @@ An improvement resolves a concrete ambiguity. For a finite selector, identify it
 |---|---|---|
 | Did the state change? | A finite continuation and test with different answers. For `TheoryVerification` of the future profiles and `ActionProtocol` this is equivalent to [positive cost](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidExistence.lean#L16-L36) between the represented states. | The amount above the unit floor. |
 | Where do two bills differ? | With one tariff and a `SigmaWitness` giving readable ordered endpoints, a changed bill implies a changed endpoint at [one of the two positions](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidTrace.lean#L44-L60). | An unknown tariff. |
-| Did a continuation disappear? | An executable word with a [finite stopping point](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidFutures.lean#L29-L41) loses at least one continuation after its first execution. | Positive cost alone allows all commands to remain executable. |
+| Did a continuation disappear? | An executable word with a [finite stopping point](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidFutures.lean#L29-L42) loses at least one continuation after its first execution. | Positive cost alone allows all commands to remain executable. |
 
 **A total does not determine the first payment.** Keep three distinct represented states $x,y,z$ and the same archive of $x\to y\to z$. One symmetric tariff charges 2 then 1. Another charges 1 then 2. Both respect the unit floor and give the same total 3. A decoder using only the archive and this total must give the same answer in both cases and hence fails for one. See [no_tariff_free_decoder](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidTrace.lean#L61-L82).
 
