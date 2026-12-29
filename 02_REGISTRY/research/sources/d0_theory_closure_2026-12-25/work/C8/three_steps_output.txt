@@ -1,0 +1,17 @@
+27 group angles: exactly one retained alias each. Factors 2 and 4.
+Stored frame, both meters and rotation products through 17 refinements
+Growing offset with physical period three. Norms at a few vertices.
+ j    |F(h)-F(0)|/t   |F(3h)-F(0)|/t   |N(h)|/t^2  |G_d(0)|/t^2
+  8      10.4081773         2.9615966     25.193493      9.00000
+ 16       9.6620765         0.8531403     24.574598      9.00000
+ 32       9.5589627         0.3681031     23.972446      9.00000
+ 48       9.5334420         0.2364225     23.773295      9.00000
+ 64       9.5213564         0.1744190     23.674491      9.00000
+ 96       9.5096018         0.1145538     23.576357      9.00000
+144       9.5019160         0.0756822     23.511373      9.00000
+216       9.4968493         0.0501754     23.468272      9.00000
+Complete period and 48 oriented loops, both meters
+  j  sites       full C6        (981)       max|gy|
+  1    216   0.00772770   0.00772738     0.006029
+  2   1728   0.00770765   0.00770757     0.006027
+  3  13824   0.00769919   0.00769917     0.006027

@@ -1,0 +1,6 @@
+111: all four signs in (182) and the transverse column elimination
+All 28 zero-frequency rows, general g: exact. The omitted W3 term changes z to 4z
+011: both Schur rows exact, including general shift
+111,113: K pair signs, mixed column and tangent term agree with the direct symbol
+Two branches: rank 3 before, rank 6 after high rows for all 5 directions x 3 metrics
+Quadratic forms: compatible and incompatible families, signs on all incident planes

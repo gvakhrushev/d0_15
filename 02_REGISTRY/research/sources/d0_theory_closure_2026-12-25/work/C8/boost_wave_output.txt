@@ -1,0 +1,13 @@
+Torsion 0. Spatial Ricci in the coframe: [0, 0, 2*L**2]
+Zero frequency. H(C,Y)=0 in 24 angular rows. Whole rank: 28
+Pure boost: N=0, nonzero passive W g W rho.
+Both sides of zero: 37 nodes, y and e unchanged, four links within 2 h^(4/3).
+ i   <u^2>     <up>   rms step
+ 6  1.15020  1.10718  0.25020
+10  0.96823  0.93944  0.20216
+14  0.88487  0.87196  0.16797
+18  0.88244  0.88006  0.13778
+ i   quadratic error   curvature error     max angle    max y
+ 6        0.00084955        0.12557480      0.745336  0.36907
+10        0.00001347        0.04633324      0.759553  0.37676
+14        0.00000051        0.01874010      0.731308  0.36278
