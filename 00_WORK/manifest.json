@@ -303,7 +303,7 @@
       "id": "WRK-D0-CALIBRATION-REFERENCES",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "PLANNED",
+      "state": "IN_PROGRESS",
       "affected_claims": [
         "D0-ALPHA-MEASUREMENT-LIMIT-001",
         "D0-PMNS-DELTA0-NUFIT-001",
