@@ -4,10 +4,12 @@
 No imports from the reference computation. A point is a pair modulo Z^2.
 Only the checker knows the source block and the actual measurement error.
 """
+from csv import DictReader
 from dataclasses import dataclass
 from functools import lru_cache, total_ordering
 from itertools import combinations, product
 from math import gcd, isqrt
+from pathlib import Path
 
 
 def check(ok, *context):
@@ -209,6 +211,19 @@ def half_distance(h):
     check({v, w} <= candidates(h, t, mid, eps), 'missed ambiguity', h)
 
 
+def criteria(edges):
+    """Compare explicit tag assignments with the separately enumerated graph."""
+    with Path(__file__).with_name('criteria.csv').open(encoding='utf-8', newline='') as stream:
+        for row in DictReader(stream):
+            t = row['case']
+            check(len(t) == 8 and t.isdigit(), t)
+            valid = all(t[i] != t[j] for i, j in edges)
+            first = len(set(t[:6])) == 6
+            last = t[6] not in t[:4]+t[5] and t[7] not in t[:5]+t[6]
+            check([int(valid), int(first), int(last)] ==
+                  [int(row[k]) for k in ('goal', 'first_six_distinct', 'last_two_avoid_conflicts')], t)
+
+
 def check_all():
     check({(m, n) for m, n, _, _ in SHIFTS} ==
           {(0, 0), (0, 1), (0, -1), (-1, 0), (1, 0), (1, 1), (-1, -1)}, 'shifts')
@@ -242,6 +257,7 @@ def check_all():
         if h == 4:
             check(set(combinations(range(8), 2)) - edges.keys() == {(4, 6), (5, 7)}, 'h=4')
             check((0, 2) in edges, 'parity')
+            criteria(edges)
             for i, j in combinations(range(6), 2):
                 m, n, point = edges[i, j]
                 merged = candidates(h, i, point, ZERO) | candidates(h, j, point, ZERO)
