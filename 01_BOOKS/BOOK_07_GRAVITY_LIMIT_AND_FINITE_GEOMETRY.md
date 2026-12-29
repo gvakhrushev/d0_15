@@ -1401,7 +1401,7 @@ A physical application must derive the variations or show their cancellation in 
 
 ## 07.32 The missing mode in the Poisson equation
 
-Let $L$ be the Laplacian of a connected cycle. The equation for a potential $\phi$ and a source $\rho$ is
+Use the [unscaled simple cycle](../04_CERTIFICATES/vp_archive_seam_curvature_action.py#L33-L41) with $N=n+2$ vertices and unit conductances. At $N=2$ this means a single undirected edge. The equation for a real potential $\phi$ and a prescribed scalar source $\rho$ is
 
 $$
 L\phi=\rho.
@@ -1412,48 +1412,50 @@ squared edge differences, so any null vector is constant by connectivity. Since
 $L$ is symmetric, its image is exactly the zero-sum space. Thus a solution exists
 precisely when $\sum_i\rho_i=0$, and any two solutions differ by a constant.
 
-The Lean statements `poisson_requires_neutral_source` and `poisson_solution_unique_mod_constant` give necessity and uniqueness
-modulo constants (`D0-ARCHIVE-WEAK-FIELD-001`). The latter compares two solutions $\phi_1$ and $\phi_2$ for the **same** source.
+The Lean statements [`poisson_requires_neutral_source`](../03_FORMALIZATION/D0/Geometry/ArchivePoissonEquation.lean#L12-L34) and [`poisson_solution_unique_mod_constant`](../03_FORMALIZATION/D0/Geometry/ArchivePoissonEquation.lean#L108-L126) give necessity and uniqueness
+modulo constants (`D0-ARCHIVE-WEAK-FIELD-001`). The latter takes neutrality and two solutions for the **same** source as inputs. Existence above follows from $\operatorname{im}L=(\ker L^\top)^\perp$.
 
-**Stationarity.** In [ScalarPoissonReduction](../03_FORMALIZATION/D0/Interface/ScalarPoissonReduction.lean) the test is
+**Stationarity.** Differentiating $\frac12\phi^\top L\phi-\rho^\top\phi$ on the fixed-mean hyperplane gives the [scalar test](../03_FORMALIZATION/D0/Interface/ScalarPoissonReduction.lean#L7-L18)
 
 $$
 \langle L\phi-\rho,\eta\rangle=0
 \quad\text{for every }\eta\text{ with }\mathbf1^\top\eta=0.
 $$
 
-Testing with $e_i-e_j$ makes the residual constant. Summing it gives $-\sum_i\rho_i$. Consequently
-`scalar_stationarity_implies_archive_poisson` requires the additional
+Testing with $e_i-e_j$ makes the residual constant. Summing it gives $-\sum_i\rho_i$. Thus stationarity alone solves the equation with $\rho$ replaced by $\rho-\mathbf1(\sum_i\rho_i)/N$. For the original equation
+[`scalar_stationarity_implies_archive_poisson`](../03_FORMALIZATION/D0/Interface/ScalarPoissonReduction.lean#L82-L108) requires the additional
 hypothesis `NeutralSource ρ` (`D0-ARCHIVE-SCALAR-REDUCTION-001`).
 
 To see the need for this hypothesis take $\rho=e_0$. Solving for the centred source $e_0-\mathbf1/N$
 leaves residual $-\mathbf1/N$ in the original equation. This residual passes every zero-sum test.
 
-For $\rho=e_0-e_j$ fix the gauge $\sum_i\phi_i=0$. The two paths of lengths $j$ and $N-j$ act in parallel, giving
+**A test with two point sources.** For $\rho=e_0-e_j$, $1\le j<N$, fix $\sum_i\phi_i=0$. At $N\ge3$ the two paths from $0$ to $j$ have lengths $j$ and $N-j$. The interior equation makes the potential drop constant per edge along each path. If the total drop is $d$, the equation at zero gives $d/j+d/(N-j)=1$. Hence
 
 $$
 \phi^\top L\phi=\phi_0-\phi_j=\frac{j(N-j)}{N}.
 $$
 
-`vp_archive_weak_field_poisson.py` checks this value, the gauge, the
-residual and the unbalanced control. Its point pair is supplied directly.
+At $N=2$ the single edge instead gives $d=1$. Counting two parallel edges would give $1/2$. This distinction also affects the [first nonzero eigenvalue](#07332-minimal-plaquette-and-the-gauge-mass-gap).
+
+The [Poisson check](../04_CERTIFICATES/vp_archive_weak_field_poisson.py#L38-L81) uses $j=\lfloor N/2\rfloor$ at [levels](../04_CERTIFICATES/vp_archive_weak_field_poisson.py#L206-L235) $n=2,3,5,8,13,21$. The added matrix $\mathbf1\mathbf1^\top/N$ acts as the identity on constants and as zero on centred vectors. It fixes the gauge after the neutrality check.
+The [unbalanced control](../04_CERTIFICATES/vp_archive_weak_field_poisson.py#L111-L131) measures the residual against the original source. A physical reduction would still have to produce the point pair and the scalar action.
 
 ## 07.33 What can be combined?
 
-The finite calculations answer several different questions. The following
-references indicate which statements can
-be used without another identification.
+To apply a result, start with the space of perturbations and check its inputs. In the last two rows use the
+[weighted operator](../03_FORMALIZATION/D0/Geometry/ConformalLaplacianTrace.lean#L14-L19) $\Delta=W L W$ with $W_{ii}=1/\sqrt{\rho_i}$ and zero off-diagonal entries. Here $\rho_i$ are **positive weights**.
+They cannot be a neutral Poisson source on a nonempty graph.
 
 | Input | Consequence | Lean or book reference |
 |---|---|---|
-| Fixed lifts and one varying coarse operator | Exact quadratic expansion | `D0.seam_action_variation_quadratic_expansion`, §07.30 |
-| Symmetric, zero-sum tests | A conserved representative gives the same pairing | §07.31 |
-| Zero-sum source and scalar stationarity | Cycle Poisson equation | §07.32 |
-| Matrix $M$ in the vector model | Nonnegativity of the trace of $M^\top M$ | `D0.Bridge.vector_operator_origin_closed_proof` |
-| Capacity construction in the edge model | Symmetry of the corresponding core matrix | `D0.Bridge.edge_stiffness_origin_closed_proof` |
-| Weak-field quotient and its proofs | Properties of its TT representative | `D0.Geometry.FiniteSpin2`, §07.35 |
-| Symmetric matrix | Diagonal and off-diagonal terms of the trace square | `D0.Geometry.HeatTraceA2Decomposition.heat_trace_sq_exact_decomposition` |
-| Entry bound and positive density floor | Absolute trace bounds | `D0.Geometry.HigherCurvatureSuppression.higher_curvature_suppression_by_floor` |
+| One varying coarse operator at fixed lift and finer operator | Exact quadratic expansion | [`D0.seam_action_variation_quadratic_expansion`](../03_FORMALIZATION/D0/Geometry/ArchiveVariation.lean#L74-L86), [§07.30](#0730-variation-of-one-seam-and-of-the-total-action) |
+| All symmetric tests with zero row sums | Unique symmetric conserved representative with the same work | [§07.31](#0731-which-stress-is-visible-to-a-variation) |
+| Neutral source and scalar stationarity | Cycle Poisson equation | [§07.32](#0732-the-missing-mode-in-the-poisson-equation) |
+| Real square matrix $M$ | $\operatorname{Tr}(M^\top M)\ge0$ | [`D0.Bridge.vector_operator_origin_closed_proof`](../03_FORMALIZATION/D0/Bridge/OperatorOriginIndex.lean#L14-L17) and [its statement](../03_FORMALIZATION/D0/Matter/VectorOperatorOrigin.lean#L58-L66) |
+| Real square matrix $B$ | Symmetry of the core $BB^\top$ | [`D0.Bridge.edge_stiffness_origin_closed_proof`](../03_FORMALIZATION/D0/Bridge/OperatorOriginIndex.lean#L19-L23) and [its statement](../03_FORMALIZATION/D0/Geometry/EdgeStiffnessOrigin.lean#L86-L93) |
+| Weak-field quotient with a TT representative | Symmetry, zero trace and the supplied transversality property | [`FiniteSpin2.lean`](../03_FORMALIZATION/D0/Geometry/FiniteSpin2.lean#L64-L82), [§07.35](#0735-the-transverse-traceless-sector) |
+| Symmetric $L$ and positive weights | Diagonal terms and twice the unordered off-diagonal sum in $\operatorname{Tr}(\Delta^2)$ | [`heat_trace_sq_exact_decomposition`](../03_FORMALIZATION/D0/Geometry/HeatTraceA2Decomposition.lean#L15-L30), [§07.6](#076-geometric-heat-trace-and-einstein-interface) |
+| Nonempty finite space, entry bound on $L$ and positive density floor | Absolute bound on $\operatorname{Tr}(\Delta^k)$ for integer $k\ge0$ | [`higher_curvature_suppression_by_floor`](../03_FORMALIZATION/D0/Geometry/HigherCurvatureSuppression.lean#L63-L77) |
 
 An application needs a map between the rows. In particular the scalar
 potential, an edge conductance and a
@@ -1464,33 +1466,35 @@ comparison of their variations under
 the same change of physical inputs.
 
 The numerical coefficient of a heat expansion also depends on the
-heat variable and scale. For example, replacing $L$ by $aL$ replaces
-$\Theta(u)$ by $\Theta(au)$. A ratio measured on the spectrum in one
+heat variable and scale. For example, replacing $L$ by $aL$ at fixed weights, $a>0$, replaces
+$\Theta(u)$ by $\Theta(au)$. The coefficient of $u^k$ is then multiplied by $a^k$. A ratio measured on the spectrum in one
 normalization has to be converted before comparison with another spectrum.
 
-`DimensionlessCoreTraces` and `ExternalSICalibration`
-separate finite ratios such as $a_0/a_2$ for
-$a_2\ne0$ from a calibrated $c_0/c_2$. Giving such a
-ratio does not determine $H_0$, $G_N$ or $\Lambda$.
+[`DimensionlessCoreTraces` and `ExternalSICalibration`](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean#L5-L35) store separate inputs. The calibrated action is $c_0 a_0+c_2 a_2$.
+One may form $a_0/a_2$ for $a_2\ne0$ and $c_0/c_2$ for $c_2\ne0$.
+The function `derive_physical_observables` copies $H_0$, $G_N$ and $\Lambda$ from the calibration record.
+Neither ratio fixes those fields.
 
 Two historical proposals below illustrate why compatibility
 across levels matters. Neither a classification of all possible
 spatial topologies nor an independent resolution of a gauge theory
-mass gap is needed to use the exact curved family in §07.0.
+mass gap is needed to use the [curved family in §07.0](#070-from-verification-to-the-field-equations).
 
 ### 07.33.1 Does an inverse system have a spherical limit?
 
 **Question.** The proposed D0-3-manifold consists of finite triangulated stages
-$T_k$ with compatible bonding maps. A proposed test of simple connectivity
+$T_k$ with continuous bonding maps $p_k:T_{k+1}\to T_k$. Here $T_k$ means the geometric realization with its topology. Its inverse limit consists of sequences with $p_k(x_{k+1})=x_k$, with the subspace topology from the product. A proposed test of simple connectivity
 asks for certificates contracting every edge loop at sufficiently fine stages,
 compatible with the projections. What follows about the limit?
 
-First distinguish a three-dimensional complex from a
+**Which limit?** The [archive projection](../03_FORMALIZATION/D0/Geometry/ArchiveRefinementTower.lean#L65-L82) reduces an index modulo the number of modes. With surjective maps and nonempty stages, [choosing preimages](../03_FORMALIZATION/D0/Geometry/ArchiveRefinementTower.lean#L141-L168) produces a coherent sequence. If the stages are finite discrete sets, two distinct sequences are separated by a coordinate cylinder that is both open and closed. A nontrivial connected sphere cannot result in that topology. The [internal bound](../04_CERTIFICATES/vp_smooth_manifold_internal_limit.py) on a geometric series does not identify a smooth limit either. See [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#what-survives-repeated-refinement) for the record being retained.
+
+For geometric realizations, distinguish a three-dimensional complex from a
 closed three-manifold. A complex can have singular
 links. A triangulated three-ball is simply connected
 but has a boundary. For a *closed, connected, simply
 connected three-manifold*, the [Poincaré theorem](https://www.claymath.org/millennium/poincare-conjecture/)
-gives a sphere. An application at each finite stage
+gives a space homeomorphic to $S^3$. Here [closed](https://www.claymath.org/wp-content/uploads/2022/06/poincare.pdf#page=1) means compact without boundary. An application at each finite stage
 requires the manifold and closedness hypotheses.
 
 Even when every stage is the same triangulated $S^3$, the bonding
@@ -1506,16 +1510,16 @@ The second example is excluded if the contract requires
 surjections. Its purpose is to identify the role of bonding
 hypotheses. It does not dismiss a stronger contract containing them.
 
-Information in higher-dimensional cycles also need not be visible to a loop test. For
-example, a degree-two self-map of $S^3$ can be made by suspending the degree-two circle map
-twice. The resulting map is onto and its action on top homology is multiplication by two.
-Iterated compositions have degree $2^j$ after
+**What if the maps are onto?** Consider continuous bonding maps. Write a point on $S^3$ as $(z,y)\in\mathbb C\times\mathbb R^2$ with $|z|^2+\|y\|^2=1$. Keep $y$ fixed and send $z$ to $z^2/|z|$ for $z\ne0$ and $0$ to $0$.
+The modulus stays fixed, giving continuity at $z=0$. At positive modulus this map doubles the angle.
+Every such target has two preimages with positive local orientation, so the map is onto and has degree two.
+The induced map on top homology multiplies by two. Iterated compositions have degree $2^j$ after
 $j$ steps. No stage has a noncontractible loop.
 
-An argument based only on loops would assign the same reading to that
-tower and the identity tower. The map on top homology records their
-difference. Both bonding rules have short internal descriptions. The
-absence of an external catalogue cannot by itself make them equivalent.
+The inverse limit in this example fails even local connectedness away from $z=0$. Restrict $y$ to an open disk inside the unit disk and the initial angle to a short open arc.
+Each successive angle has two continuous inverse branches over each previous choice. Thus this open set of sequences is a product of the disk, the arc and an infinite binary sequence space. Fixing any finite list of choices gives an open cylinder. Every connected subset has a single binary sequence, but no such fibre contains a neighbourhood.
+Both towers have simply connected stages. This comparison tests stagewise loop data and surjectivity only.
+It does not assert compatible choices of all the proposed contractions or a simplicial self-map on one fixed triangulation.
 
 To use a proposed $\kappa$-stability criterion, specify
 what the tests preserve, which bonding maps are allowed
@@ -1536,49 +1540,59 @@ positive minimum when nonempty. The open step is a lower bound on a
 Hamiltonian spectrum, including a uniform comparison if the scene
 is refined. A positive cost for one plaquette is insufficient.
 
+**What a plaquette measures.** The [six assignments of the three nonzero roles](../03_FORMALIZATION/D0/Geometry/SpatialCrossRoleFluxCanonicity.lean#L114-L147) all give the Boolean flux $i\ne j$ on spatial axes. This fixes a readout under relabelling. It leaves the transport and its energy to be specified.
+
 The proposal uses a symmetry of outgoing labels invisible
-to the local tests. A path has a group-valued transport
-$q(\gamma)$. A loop with $q(\ell)\ne1$ can carry a detectable
-excitation if the chosen tests distinguish that holonomy.
+to the local tests. For a group-valued transport
+$q(\gamma)$, a loop with $q(\ell)\ne1$ can carry a detectable
+excitation if the chosen tests distinguish that holonomy. A change of basis conjugates the loop at its base. A gauge-invariant test must therefore agree on conjugate elements.
+
+In the [link convention](../03_FORMALIZATION/D0/Geometry/ArchiveChainConnection.lean#L25-L37), $U_r(x)$ maps the fibre at $x+r$ to the fibre at $x$. The two [path products](../03_FORMALIZATION/D0/Geometry/ArchiveChainCurvature.lean#L22-L39) $A=U_r(x)U_s(x+r)$ and $B=U_s(x)U_r(x+s)$ both start at $x+r+s$. The difference $F=A-B$ changes endpoints, while $P=AB^{-1}$ acts at $x$. This gives $F=(P-I)B$ by [composition](../03_FORMALIZATION/D0/Geometry/ArchiveChainCurvature.lean#L84-L113). For the constant [shear links](../03_FORMALIZATION/D0/Geometry/ArchiveChainCurvature.lean#L148-L158), $F=\operatorname{diag}(1,-1)$ and $P=\left(\begin{smallmatrix}3&-1\\1&0\end{smallmatrix}\right)$. A nonidentity $P$ can still [preserve a given bilinear form](../03_FORMALIZATION/D0/Geometry/A4DPathCovariantHodge.lean#L86-L123).
+
+With the link fibre separate from the exterior algebra, [the square of the covariant differential](../03_FORMALIZATION/D0/Geometry/ArchiveCovariantCubicalDifferential.lean#L421-L425) contains the transport commutators. In particular $[d\iota+\iota d,d]=\iota d^2-d^2\iota$ by expansion. Dropping the right side needs a justification. The [centred generator on five sites](../03_FORMALIZATION/D0/Geometry/ArchiveCartanLinkNoGo.lean#L41-L62) can reach distance two where a variation of one link cannot. For the [shift variation](../03_FORMALIZATION/D0/Geometry/A4DCrossedDerivationIntegrability.lean#L256-L261) at period at least three, preserving the cycle relation requires zero sums around each cycle. Preserving commuting shifts also requires [equal mixed increments](../03_FORMALIZATION/D0/Geometry/A4DCrossedDerivationIntegrability.lean#L331-L336). These are compatibility tests for a specified transport.
+
+**From cost to energy.**
 
 Take positive step weights $W_{\rm ext}=\varphi^{-1}$
 and $W_{\rm int}=\varphi^{-2}$. For a nonempty cycle
 charged additively, with no subtraction, the cost is at
-least the smaller weight. Three further questions arise.
+least the [smaller weight](../03_FORMALIZATION/D0/Gauge/MassGapCostQuantum.lean#L24-L45). In the [two commutator tests](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#finite-arithmetic-and-physical-identification), the value $2$ is a squared norm at fixed generators. In [one calculation](../04_CERTIFICATES/vp_nonabelian_seam_gap.py#L35-L50) the commutator is $\operatorname{diag}(-1,1)$. The reported `gap_proxy` is a fallback $0.1$ for a zero off-diagonal entry. It gives no bound on an eigenvalue. The [rescaling test](../04_CERTIFICATES/vp_gauge_mass_gap_plaquette.py#L26-L39) illustrates the need to fix admissible generators too. Three questions remain.
 
 1. Is every physical excitation detected by such a loop?
-  Test-invisible modes require a specified quotient.
+   Test-invisible modes require a specified quotient.
 2. Does the comparison with vacuum retain a positive difference?
-  Two distinct cycles of equal cost can have different holonomies.
+   Two distinct cycles of equal cost can have different holonomies.
 3. How does the action difference compare with the excitation energy of the actual Hamiltonian?
 
-For the third step the proposed inequality is
+For the third step define $\Delta S_{\min}$ as a lower bound on the excess action of all allowed excitations over the vacuum. Identifying it with the cost of one step requires a separate argument. The proposed inequality for $c>0$ is
 
 $$
 E_1-E_0\ \ge\ c\,\Delta S_{\min}>0.
 $$
 
-Here $E_1$ must mean the lowest level above the full ground space. A bound uniform over a sequence of
+In a finite spectrum $E_0$ is the ground energy and $E_1$ the lowest level strictly above the full ground space, when such a level exists. A bound uniform over a sequence of
 systems requires fixed units and a positive lower bound
 on $c\,\Delta S_{\min}$ independent of resolution.
 
-The feedback and commutator calculation in Book 04 and the scope of
-`GAUGE-BOUNDARY-LAW` in Book 05 concern loss, return or exclusion
+The [commutator and leakage calculation in Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#04cvftgauge-boundary-commutator-obstruction) and the
+[two resolvents in Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0527-cvft-operator-admissibility) concern loss, return and the location
 of specified poles. Absence of a selected pole does not bound every
 excitation energy. A comparison of the two operators is required.
 
-A finite test of the logical implication is useful. Keep the step cost fixed and vary the size of
+**A size test.** Keep the step cost fixed and vary the size of
 a simple cycle. Then the smallest nonzero eigenvalue
 can decrease even while the local rule is unchanged.
 
-For the unit cycle Laplacian multiplied by $w=\varphi^{-2}$, Fourier modes give
+On a simple cycle with $N\ge3$ let $L$ be the unit Laplacian. Acting with $wL$, $w=\varphi^{-2}$, on $e^{2\pi i k j/N}$ at site $j$ gives the multiplier $w(2-2\cos(2\pi k/N))$. The lowest nonconstant modes have $k=\pm1$ modulo $N$. Thus
 
 $$
 \lambda_1(N)=4w\sin^2(\pi/N)>0,\qquad
 \lambda_1(N)\longrightarrow0.
 $$
 
-This is a test of the inference from positive local cost to a uniform spectral bound. A gauge Hamiltonian could have additional constraints. Deriving and using them is the unresolved step. The [continuum Yang–Mills problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) also requires a construction of the quantum theory.
+At $N=2$ a single edge gives $2w$ instead of $4w$. Even for large $N$, changing the operator to $N^2 w L$ changes the limit of the gap to $4\pi^2 w$. A comparison must specify which length and energy scales stay fixed.
+
+This tests the inference from a local cost to a uniform bound. Deriving the additional constraints for a gauge Hamiltonian remains open here. The [continuum Yang–Mills problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) requires a nontrivial quantum theory on $\mathbb R^4$ for each compact simple gauge group. The [spectral condition](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf#page=6) excludes spectrum in some interval $(0,\Delta)$ above the vacuum after setting $E_0=0$. It does not require an eigenvalue at the upper endpoint.
 
 ## 07.34 What Book 08 can use
 
