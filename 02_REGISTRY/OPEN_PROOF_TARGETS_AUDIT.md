@@ -30,6 +30,14 @@ refinement and small-time limit. For a gravitational source the comparison
 must also cover the first variation. [Book 07, §07.6](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#076-geometric-heat-trace-and-einstein-interface)
 explains why convergence of scalar values is insufficient.
 
+The [grid model](../00_CORE_PAPER/D0_CORE_PAPER.md#what-converges-in-the-sequence-and-grid-models)
+gives a concrete instance of the record named in
+`D0-LATREMOLIERE-QUANTUM-PROPINQUITY-TARGET-001`. Its two proposition
+fields are choices. In this instance two distinct indices have the same
+type of observables and strictly positive assigned distance. To use the
+estimate for quantum propinquity, construct admissible comparisons and
+bound their extent for the intended algebras.
+
 The [fluid and charged examples](../00_CORE_PAPER/D0_CORE_PAPER.md#what-changes-when-a-source-is-specified)
 start with their own clocks, metric profiles and source formulas. To
 use either example on the reviewed family, identify the actual data,
