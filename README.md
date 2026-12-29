@@ -6,7 +6,7 @@ Two observers inside one system want to independently verify the same fact witho
 
 **Current theoretical focus:** closing the core forcedness spine (Books 00–03, Book 06) and connecting it directly to the General Relativity derivation (Book 07). Empirical and phenomenological modules ([Books 04, 08, 09](#books) and [05_EXPERIMENTS](05_EXPERIMENTS/README.md)) are **frozen** until the core and GR derivation are structurally complete.
 
-**Verified core synthesis:** [D0 Core Paper](00_CORE_PAPER/D0_CORE_PAPER.md) summarizes the 13 compiled `D0.GRClosure.*` modules and 10 compiled Track 11/13/14/15 `D0.Condensed.*` (`Mathlib.Condensed.Light`) modules (Lean 4.30.0, 0 `sorry`), cross-checked by 16/16 core certificates via `python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py`.
+**Verified core synthesis:** [D0 Core Paper](00_CORE_PAPER/D0_CORE_PAPER.md) summarizes the 14 compiled `D0.GRClosure.*` modules and 12 compiled Track 11/13/14/15/16 `D0.Condensed.*` (`Mathlib.Condensed.Light`) modules (Lean 4.30.0, 0 `sorry`), cross-checked by 17/17 core certificates via `python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py`.
 
 **[Карта доказательства на русском](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md)**
  · [Десять книг в одном аргументе](02_REGISTRY/frontier/D0_RESEARCH_MONOGRAPH.md)

@@ -80,7 +80,7 @@ To preserve full referee-level transparency, we separate what is proved from wha
 ## Reproducibility Commands
 
 ```bash
-# 1. Compile all 13 D0.GRClosure + 10 Track 11/13/14/15 LightCondensed Lean 4 modules (0 errors, 0 warnings, 0 sorry)
+# 1. Compile all 14 D0.GRClosure + 12 Track 11/13/14/15/16 LightCondensed Lean 4 modules (0 errors, 0 warnings, 0 sorry)
 cd 03_FORMALIZATION
 lake build D0.GRClosure.CoreFamily D0.GRClosure.M1InvolutiveReturn \
   D0.GRClosure.Q8EYMBianchi D0.GRClosure.Cech0GlobalContinuation \
@@ -88,14 +88,15 @@ lake build D0.GRClosure.CoreFamily D0.GRClosure.M1InvolutiveReturn \
   D0.GRClosure.GlobalSynthesis D0.GRClosure.RealizationPrototype \
   D0.GRClosure.Curved4DRealization D0.GRClosure.CompactCoframeInfSup \
   D0.GRClosure.CompactCurvedFamily D0.GRClosure.NonlinearCurved4DGR \
-  D0.GRClosure.R5CliffordFockDichotomy \
+  D0.GRClosure.CliffordSpinLorentz D0.GRClosure.R5CliffordFockDichotomy \
   D0.Condensed.LightVerificationSheaf D0.Condensed.ColumnFiniteSolidTower \
   D0.Condensed.LightSolidLiquidBridge D0.Condensed.MittagLefflerCovariance \
   D0.Condensed.GoldenMarkovPartition D0.Condensed.LightLiquidFunctor \
   D0.Condensed.GoldenTorusCoding D0.Condensed.CoframeCovarianceTower \
-  D0.Condensed.GoldenTorusSurjectivity D0.Condensed.TorusMeasureUniqueness
+  D0.Condensed.GoldenTorusSurjectivity D0.Condensed.TorusMeasureUniqueness \
+  D0.Condensed.TorusSpectralPropinquity D0.Condensed.GoldenRGFlow
 
-# 2. Run all 16 core Python certificates under strict warnings
+# 2. Run all 17 core Python certificates under strict warnings
 cd ..
 python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py
 python3 -B -W error 04_CERTIFICATES/vp_assumptions_stratification_audit.py
@@ -105,6 +106,7 @@ python3 -B -W error 04_CERTIFICATES/vp_track12_curved_4d_realization.py
 python3 -B -W error 04_CERTIFICATES/vp_track13_compact_infsup_and_condensed.py
 python3 -B -W error 04_CERTIFICATES/vp_track14_core_advancement.py
 python3 -B -W error 04_CERTIFICATES/vp_track15_core_closure.py
+python3 -B -W error 04_CERTIFICATES/vp_track16_class_a_bridges.py
 
 # 3. Verify repository integrity, status board, and GRFinish Lean audit
 python3 -B tools/check_status_board.py
@@ -113,7 +115,7 @@ python3 -B tools/validate_repo.py
 
 ---
 
-## 7. Universal Verification Facade, Corpus Hygiene, Track 11 (`LightCondensed`), Track 12 (`Curved4DRealization`), Track 13, Track 14 & Track 15
+## 7. Universal Verification Facade, Corpus Hygiene, Track 11 (`LightCondensed`), Track 12 (`Curved4DRealization`), Track 13, Track 14, Track 15 & Track 16
 
 1. **Universal logic entry (`BOOK_00 §00.0`):** Independent repeatable verification by at least two independent verifiers without a hidden external oracle (two-detector coincidence as in LIGO; independent proof checking as in Perelman's proof) is stated cleanly before any D0-specific notation.
 2. **Priority-1 hygiene (`02_REGISTRY/INTERNAL_CATALOG_AUDIT.md`, `02_REGISTRY/LEGACY_CROSSWALK.md`, `90_ARCHIVE/millennium_legacy/`):** Target-fit selector modules (`Book04ConcreteSelectors`, `Book04FullSupportSelectors`, `Book04CoefficientOrigin`, `CKMBasisOrigin`) and interface stubs (`MacroEinsteinInterface`, `FiniteSpin2Dynamics`, `CriticalCollapseDSS`) are explicitly excluded from `Proof Spine` / `Theorem Owners`; `S_fb` is separated from quadratic constraint penalties; `SICalibrationClosure` is named `External Unit Convention Map`; 5 millennium sections are archived; and 310 legacy footnotes are centralized in `LEGACY_CROSSWALK.md`.
@@ -141,3 +143,7 @@ python3 -B tools/validate_repo.py
    - `D0.Condensed.TorusMeasureUniqueness`: proves 2D Lebesgue measure zero (`MeasureTheory.volume`) for affine lines and the countable Adler–Weiss boundary union (`volume_adlerWeissBoundaryLines_eq_zero`, `volume_unitSquare_boundary_eq_zero`), interior uniqueness (`torusCode_interior_unique`), and exact Parry–Haar rectangle area conservation and Markov stationarity (`parryArea_add`, `parryArea_stationary_markov`).
    - `D0.Condensed.CoframeCovarianceTower` (Part 5): proves uniform non-degenerate Lorentzian limit preservation (`|det e_n| ≥ c > 0` ⇒ `det g_∞ ≤ -c² < 0`, `lorentzian_limit_det_le_neg_sq`).
    - `D0.GRClosure.R5CliffordFockDichotomy` (Part 6): proves sharp fiber-scale invariance (`r5_v7_fiber_scale_invariance`) and the $V_7$ selection no-go (`r5_v7_selection_nogo`).
+8. **Track 16 — Class A Analytic-Bridge Core Closures: `Cl(1,3)`/`SL(2,ℂ)` Spin Double Cover, Quantitative 4D Torus Spectral Propinquity & Golden RG Flow Boundary (`vp_track16_class_a_bridges.py`):**
+   - `D0.GRClosure.CliffordSpinLorentz` (`ASSUMP-LORENTZ-MACRO`): constructs the Pauli Hermitian map `hermVec` with $\det X(v) = t^2 - x^2 - y^2 - z^2$ (`hermVec_det`), proves $\mathrm{SL}(2,\mathbb{C})$ preservation of the Minkowski quadratic form (`sl2c_preserves_minkowski_quad`) and orthochronous future cone (`sl2c_orthochronous`: $\operatorname{Tr}(AA^\dagger) \ge 2$), proves the exact 2-to-1 double-cover kernel $\{\pm I\}$ (`sl2c_double_cover_kernel`), and verifies the 4×4 Dirac–Clifford anticommutation relations $\{\gamma_\mu, \gamma_\nu\} = 2\eta_{\mu\nu} I_4$ (`dirac_clifford_anticomm`).
+   - `D0.Condensed.TorusSpectralPropinquity` (`ASSUMP-RIEFFEL-GHP` / Category D): constructs the 4D continuum torus embedding and $L$-stage grid `grid4 L`, proves the quantitative Hausdorff covering reach $\le \pi / L$ (`torus4_grid_hausdorff_reach`), Rieffel Lip-norm vanishing-iff-constant and Leibniz inequality (`lip_zero_iff_const`, `lip_leibniz`), Monge–Kantorovich grid approximation (`torus4_grid_lip_approx`), and explicit Cauchy convergence $\pi(1/L + 1/M) \to 0$ (`torus4_stage_propinquity_bound`, `torus4_propinquity_tendsto_zero`).
+   - `D0.Condensed.GoldenRGFlow` (`ASSUMP-RG-SMOOTH-INTERP`): proves multiplicative semigroup uniqueness on $\mathbb{R}$ (`goldenRG_semigroup_unique`), exact smooth-vs-discrete $\beta$-function agreement on affine flows (`goldenRG_affine_beta_exact`), and the sharp periodic-aliasing no-go `g_A(s) = g_0 + c s + A sin(2π s)` (`goldenRG_periodic_aliasing_nogo`).

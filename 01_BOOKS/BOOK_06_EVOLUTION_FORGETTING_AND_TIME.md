@@ -1122,7 +1122,7 @@ The slope between adjacent samples in logarithmic scale is
 β_φ(g_k) = (g_{k+1}-g_k)/(-log φ).
 ```
 
-For $g_k=g_0+ck$ the slope is $-c/\log\varphi$. Many smooth interpolants pass through the samples with different derivatives there. A comparison with a continuous theory needs an interpolation law, field content, scheme and thresholds fixed in advance.
+For $g_k=g_0+ck$ the slope is $-c/\log\varphi$. Many smooth interpolants pass through the samples with different derivatives there: [GoldenRGFlow.lean](../03_FORMALIZATION/D0/Condensed/GoldenRGFlow.lean) (`vp_track16_class_a_bridges.py`) formalizes both the multiplicative semigroup uniqueness (`goldenRG_semigroup_unique`) and the sharp periodic-aliasing obstruction $g_A(s)=g_0+cs+A\sin(2\pi s)$ (`goldenRG_periodic_aliasing_nogo`), which agrees at every integer stage $k\in\mathbb Z$ while shifting the smooth $\beta$-function by $-2\pi A/\log\varphi$. A comparison with a continuous theory needs an interpolation law, field content, scheme and thresholds fixed in advance.
 
 ## 06.31a Gap-labeled RG bands
 
@@ -1821,7 +1821,7 @@ The register keeps the original questions under `D0-ARCHIVE-CAR-DIRAC-OWNER-001`
 
 On fields constant along role $A$, the first sine and cosine on the three remaining axes give a [proved subspace](../03_FORMALIZATION/D0/Geometry/ArchiveHodgeCARDiracShell.lean) for $D_H^2$. Its eigenvalue is $(2L\sin(\pi/L))^2$. Its real dimension is $6\cdot16=96$ for $L\ge3$, and 48 at $L=2$ where the sine terms vanish. The frequency tends to $2\pi$. This one shell leaves open a decomposition into four continuum spinor copies (`D0-ARCHIVE-CAR-SPECTRUM-AMPLIFICATION-001`).
 
-For convergence of the whole geometry one would need a common comparison, the corresponding distance and an estimate for this sequence. The finite dimension and kernel checks (`D0-ARCHIVE-LATREMOLIERE-TORUS-INSTANTIATION-001`) supply only part of that input. If the distances of stages $L,M$ to the same limit are bounded by $C/L,C/M$, the [triangle inequality](../03_FORMALIZATION/D0/Geometry/ArchiveConcreteSpectralPropinquity.lean) gives $C(1/L+1/M)$ between them. Obtaining the stage bounds remains open (`D0-ARCHIVE-CONCRETE-SPECTRAL-PROPINQUITY-001`). See Book 07 §07.52 for the extra condition on spectral windows.
+For convergence of the whole geometry one would need a common comparison, the corresponding distance and an estimate for this sequence. The finite dimension and kernel checks (`D0-ARCHIVE-LATREMOLIERE-TORUS-INSTANTIATION-001`) supply only part of that input. For the commutative 4D torus grid $(\mathbb Z/L)^4 \to \mathbb T^4$, [TorusSpectralPropinquity.lean](../03_FORMALIZATION/D0/Condensed/TorusSpectralPropinquity.lean) (`vp_track16_class_a_bridges.py`) proves the explicit Hausdorff covering reach $\le \pi/L$ (`torus4_grid_hausdorff_reach`), the Rieffel Lip-norm Leibniz inequality (`lip_leibniz`), Monge–Kantorovich grid approximation (`torus4_grid_lip_approx`), and Cauchy convergence $\pi(1/L+1/M) \to 0$ (`torus4_stage_propinquity_bound`, `torus4_propinquity_tendsto_zero`), instantiating the [triangle inequality](../03_FORMALIZATION/D0/Geometry/ArchiveConcreteSpectralPropinquity.lean) with $C=\pi$; extending these stage bounds to the full 16-state noncommutative quantum propinquity remains open (`D0-ARCHIVE-CONCRETE-SPECTRAL-PROPINQUITY-001`). See Book 07 §07.52 for the extra condition on spectral windows.
 
 ### Which weight or projection is being used?
 
