@@ -455,28 +455,28 @@ For `D0-PASSPORT-DESI-BAO-001`, see the [scope of the numerical check](../04_CER
 
 ## 08.49 Rank, heat and the CMB proxy
 
-If $V_N=\operatorname{rank}P_N$, a change of rank is an integer. To subtract $F_{N+1}$ and $F_N$, first transport them to one space. The difference quotient needs division by $\Delta V_N$ unless the step is one. A constant rank gives no such quotient. For a smooth interpolation avoiding poles, the finite change of $-\log\det(I-zF)$ is the integral of the derivative in §08.6.2. Substituting a finite difference into its value at the initial point is a linear approximation.
+If $V_N=\operatorname{rank}P_N$, a change of rank is an integer. To subtract $F_{N+1}$ and $F_N$, first transport them to one space. The difference quotient needs division by $\Delta V_N$ unless the step is one. A constant rank gives no such quotient. For a smooth interpolation avoiding poles with a continuous log branch, the finite change of $-\log\det(I-zF)$ is the integral of the [derivative](#0862-logarithmic-derivative-of-a-loop). For example, if $z=1/2$ and one eigenvalue moves from 0 to $1/2$, its contribution changes by $\log(4/3)$. The derivative at zero times the step gives only $1/4$.
 
 ### Two graphs
 
-Compare 33 isolated vertices with $K(9,11,13)$. [Counting components](../04_CERTIFICATES/vp_connectivity_threshold_owner.py) gives 33 and 1. Isolating a vertex in the second graph gives two. The disconnected stages still have well-defined projectors and ranks. Propagation between components requires a connection.
+Compare 33 isolated vertices with $K(9,11,13)$. [Counting components](../04_CERTIFICATES/vp_connectivity_threshold_owner.py#L15-L44) gives 33 and 1. Isolating one vertex in the second graph gives two. The graph Laplacian has a constant null vector per component, by the same energy test as in [§08.36](#0836-the-poisson-compatibility-condition). Disconnected stages still have well-defined projectors and ranks. Diffusion under this Laplacian cannot transfer a signal between components because every power is block diagonal.
 
-The [formal transition](../03_FORMALIZATION/D0/Cosmology/ReheatingPercolationOwner.lean) takes the two connectivity flags as assumptions or assigns them directly (`D0-COSMOLOGY-CONNECTIVITY-THRESHOLD-OWNER-001`, `D0-REHEATING-PERCOLATION-OWNER-001`). The comparison supplies no transition rate or cosmological onset and excludes no spacetime singularity. A physical energy balance and clock remain open (`D0-INFLATIONLESS-EARLY-UNIVERSE-OWNER-001`).
+The [formal transition](../03_FORMALIZATION/D0/Cosmology/ReheatingPercolationOwner.lean#L39-L63) takes the two connectivity flags as assumptions or assigns them directly (`D0-COSMOLOGY-CONNECTIVITY-THRESHOLD-OWNER-001`, `D0-REHEATING-PERCOLATION-OWNER-001`). The comparison supplies no transition rate or cosmological onset and excludes no spacetime singularity. A physical energy balance and clock [remain open](../04_CERTIFICATES/vp_inflationless_early_universe_owner.py#L2-L10) (`D0-INFLATIONLESS-EARLY-UNIVERSE-OWNER-001`).
 
 ### The full heat average
 
-Use the integer graph Laplacian. The diagonal example `D0-ARCHIVE-LAPLACIAN-001` and the normalized operator of §08.12.5 have other spectra. A [full eigenbasis](../04_CERTIFICATES/vp_reheating_heat_trace_jump.py) consists of the constant vector, within-zone differences and two independent zero-sum zone-constant vectors. The latter have eigenvalue 33. The zero multiplicity changes from 33 to 1 while total multiplicity stays 33 (`D0-REHEATING-HEAT-TRACE-JUMP-001`). For the connected graph,
+Use the [integer graph Laplacian](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0741-from-heat-traces-to-a-finite-response). The [diagonal example](../03_FORMALIZATION/D0/Geometry/ArchiveLaplacianProperties.lean#L14-L46) `D0-ARCHIVE-LAPLACIAN-001` and the [normalized operator](#08125-exact-normalized-conjugacy) have other spectra. A [full eigenbasis](../04_CERTIFICATES/vp_reheating_heat_trace_jump.py#L17-L53) consists of the constant vector, within-zone differences and two independent zone-constant vectors of total vertex sum zero. The latter have eigenvalue 33. [Lean compares the supplied lists](../03_FORMALIZATION/D0/Cosmology/ReheatingHeatTraceJump.lean#L114-L126) (`D0-REHEATING-HEAT-TRACE-JUMP-001`). The zero multiplicity drops from 33 to 1 while total multiplicity stays 33. For the connected graph, with dimensionless heat parameter $u\ge0$,
 
 $$
 H(u)=1+12e^{-20u}+10e^{-22u}+8e^{-24u}+2e^{-33u},\qquad
 E(u)=-\partial_u\log H(u).
 $$
 
-Under probabilities proportional to $m_\lambda e^{-u\lambda}$, $E$ is the mean of $\lambda$ and $E'=-\operatorname{Var}_u(\lambda)$. For finite $u\ge0$ it decreases strictly from $718/33$ toward zero. For the edgeless graph $H=33$ and $E=0$. These are dimensionless averages.
+With probabilities $p_\lambda=m_\lambda e^{-u\lambda}/H$, $E=\sum_\lambda p_\lambda\lambda$ is the mean eigenvalue. Since $p'_\lambda=p_\lambda(E-\lambda)$, $E'=-\operatorname{Var}_u(\lambda)$. The variance is positive at finite $u$ because at least two distinct levels retain positive weight. Thus $E$ decreases strictly from $718/33$ toward zero. For the edgeless graph $H=33$ and $E=0$. Relating $u$ to a [clock](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0611-heat-trace-operator-and-the-ut-bridge) is an extra step.
 
-[HeatTraceEnergyFunctional](../03_FORMALIZATION/D0/Cosmology/HeatTraceEnergyFunctional.lean) defines the ratio and evaluates it at the two endpoint weight vectors. [ReheatingEnergyBudgetOwner](../03_FORMALIZATION/D0/Cosmology/ReheatingEnergyBudgetOwner.lean) proves the bounds for positive weights. See `D0-REHEATING-HEATTRACE-ENERGY-FUNCTIONAL-001` and `D0-REHEATING-ENERGY-BUDGET-OWNER-001`. The [shared check](../04_CERTIFICATES/vp_reheating_energy_budget_owner.py) compares both derivatives numerically.
+[HeatTraceEnergyFunctional](../03_FORMALIZATION/D0/Cosmology/HeatTraceEnergyFunctional.lean#L38-L65) defines the ratio and evaluates it at the all-one and all-zero weight vectors for the positive modes. The constant mode keeps weight one. [ReheatingEnergyBudgetOwner](../03_FORMALIZATION/D0/Cosmology/ReheatingEnergyBudgetOwner.lean#L31-L66) gives $0<E<33$ for arbitrary positive weights on the four positive levels. See `D0-REHEATING-HEATTRACE-ENERGY-FUNCTIONAL-001` and `D0-REHEATING-ENERGY-BUDGET-OWNER-001`. The [shared check](../04_CERTIFICATES/vp_reheating_energy_budget_owner.py#L25-L51) tests centred differences of $\log H$ and $E$ at $u=0.1$ with step $10^{-6}$.
 
-The [threshold calculation](../03_FORMALIZATION/D0/Cosmology/InflationlessThresholdEnergyOwner.lean) uses no inflaton parameter (`D0-INFLATIONLESS-THRESHOLD-ENERGY-OWNER-001`). The theorem named `D0-REHEATING-NO-INFLATON-NOGO-001` evaluates $718/33$. It establishes no physical exclusion of an inflaton.
+The [threshold calculation](../03_FORMALIZATION/D0/Cosmology/InflationlessThresholdEnergyOwner.lean#L19-L36) uses no inflaton parameter (`D0-INFLATIONLESS-THRESHOLD-ENERGY-OWNER-001`). The theorem registered under `D0-REHEATING-NO-INFLATON-NOGO-001` evaluates $718/33$. It establishes no physical exclusion of an inflaton.
 
 ### What changes when the zero mode is removed
 
@@ -487,48 +487,70 @@ $$
 E=(1-1/H)\rho_\varphi,\qquad \rho_\varphi(0)=718/32 .
 $$
 
-This [choice of initial covariance](../03_FORMALIZATION/D0/Cosmology/PhasonInitialCovariance.lean) gives a normalized mean in $[20,33]$ (`D0-REHEATING-PHASON-INITIAL-DATA-OWNER-001`, `D0-PHASON-INITIAL-COVARIANCE-OWNER-001`). With $t=e^{-u}$ the share of the lowest mode is $12/(12+10t^2+8t^4+2t^{13})$. Its deficit from one is at most $5t^2/3$, and $0\le\rho_\varphi-20\le13t^2/2$ (`D0-FIEDLER-RELAXATION-LIMIT-001`). This mean approaches 20 while the full mean approaches zero.
+This [choice of weights](../03_FORMALIZATION/D0/Cosmology/PhasonInitialCovariance.lean#L20-L37) gives a [normalized mean](../03_FORMALIZATION/D0/Cosmology/PhasonInitialCovariance.lean#L62-L76) in $[20,33]$ (`D0-REHEATING-PHASON-INITIAL-DATA-OWNER-001`, `D0-PHASON-INITIAL-COVARIANCE-OWNER-001`). Write $t=e^{-u}$. Cancel $t^{20}$ before taking the limit. The remaining denominator is $Z_+=12+10t^2+8t^4+2t^{13}$. The lowest positive level has share $12/Z_+$ and
+
+$$
+1-\frac{12}{Z_+}\le\frac{20t^2}{12},\qquad
+0\le\rho_\varphi-20=\frac{20t^2+32t^4+26t^{13}}{Z_+}\le\frac{78t^2}{12}.
+$$
+
+These [bounds](../03_FORMALIZATION/D0/Cosmology/FiedlerRelaxationLimit.lean#L134-L171) use $0\le t\le1$ and $Z_+\ge12$ (`D0-FIEDLER-RELAXATION-LIMIT-001`). The conditional mean tends to 20 while the full mean tends to zero. Substituting zero for every positive-mode weight before cancellation gives the undefined ratio $0/0$.
 
 ### Why the mode list leaves the tilt open
 
-At $\lambda=0,20,22,24,33$ the cumulative counts divided by 33 are $(1,13,23,31,33)/33$. For $k>0$ define the proxies
+At $\lambda=0,20,22,24,33$ the cumulative counts divided by 33 are $(1,13,23,31,33)/33$. For $k>0$ and positive weights held fixed when varying $k$, define the proxies
 
 $$
 P(k)=\sum_\lambda \frac{w_\lambda}{k^2+\lambda},\qquad T(k)=\frac{kP'(k)}{P(k)}.
 $$
 
-Using all modes with multiplicities gives the [exact checks](../04_CERTIFICATES/vp_cmb_ns_laplacian_ids.py) in `D0-CMB-NS-LAPLACIAN-IDS-OWNER-001`.
+Using all modes with multiplicities gives the [exact checks](../04_CERTIFICATES/vp_cmb_ns_laplacian_ids.py#L10-L39) in [`D0-CMB-NS-LAPLACIAN-IDS-OWNER-001`](../03_FORMALIZATION/D0/Cosmology/CMBLaplacianIDS.lean#L170-L194). Here $P$ denotes a finite power proxy. A common positive rescaling of its weights cancels in $T$.
 
 | $k$ | $P(k)$ | $T(k)$ |
 |---:|---:|---:|
 | 1 | $163196/68425$ | $-29795504237/33500058900$ |
 | 2 | $19857/13468$ | $-119488232/200575557$ |
 
-After dropping zero, the three weightings $(12,10,8,2)$, $(12,5,2,1)$ and $(2,4,8,12)$ also give distinct slopes at $k=1$ (`D0-CMB-NS-SMOOTHING-UNDETERMINED-NOGO-001` and `D0-CMB-CANONICAL-SMOOTHING-MAXIMALITY-NOGO-001`). They are arbitrary positive weights.
+After dropping zero, the [three weightings](../03_FORMALIZATION/D0/Cosmology/CMBCanonicalSmoothingMaximalityNoGo.lean#L27-L44) $(12,10,8,2)$, $(12,5,2,1)$ and $(2,4,8,12)$ give slopes approximately $-0.08757,-0.09068,-0.07489$ at $k=1$ (`D0-CMB-NS-SMOOTHING-UNDETERMINED-NOGO-001` and `D0-CMB-CANONICAL-SMOOTHING-MAXIMALITY-NOGO-001`). These are positive weights. Only the first set has been used here as a heat weighting, at $u=0$. The proposed [smoothing coordinate](../03_FORMALIZATION/D0/Cosmology/SymTFTSmoothingNoGo.lean#L33-L78) $u_*=\log(\varphi^2/(1+\varphi^2))/20$ is negative, outside the chosen heat domain. Fixing weights also leaves $k$ to be fixed (`D0-SYMTFT-SMOOTHING-UNDERDETERMINATION-NOGO-001`).
 
-Even the [actual heat family](../02_REGISTRY/research/sources/d0_cmb_heat_window_2026_11_26/RESULT_RU.md) with $w_\lambda=m_\lambda e^{-u\lambda}$ varies at fixed $q=k^2>0$. Normalize $p_\lambda\propto w_\lambda/(q+\lambda)$ and set $f_\lambda=1/(q+\lambda)$. Then $\partial_u T=2q\operatorname{Cov}_p(f,\lambda)<0$ since $f$ decreases strictly and the spectrum has multiple levels. At $q=20$, $u=\log 2$ and $2\log 2$ give $-0.9895693$ and $-0.9975500$.
+Use the [heat family](../02_REGISTRY/research/sources/d0_cmb_heat_window_2026_11_26/RESULT_RU.md) $w_\lambda=m_\lambda e^{-u\lambda}$ on the **positive levels**. At fixed $q=k^2>0$, let $f_\lambda=1/(q+\lambda)$ and $p_\lambda=w_\lambda f_\lambda/P(k)$. Differentiating first in $k$ at fixed $u$ gives $T=-2q\sum p_\lambda f_\lambda$. Varying $u$ now gives
+
+$$
+\partial_u T=2q\operatorname{Cov}_p(f,\lambda)
+=q\sum_{i,j}p_i p_j(f_i-f_j)(\lambda_i-\lambda_j)<0 .
+$$
+
+Each term is nonpositive and distinct levels give strict inequality at finite $u$. At $q=20$ every positive level has $-2q f_\lambda\ge-1$, with equality only at 20. Thus $T>-1$ for finite $u$ and $T\to-1$ as $u\to\infty$. At $u=\log 2$ cancel $2^{-20}$ to get relative weights $(12,5/2,1/2,1/4096)$. The [exact rational evaluations](../02_REGISTRY/research/sources/d0_cmb_heat_window_2026_11_26/CMBPivotExact.lean#L14-L34) at $\log 2$ and $2\log 2$ give $-0.9895693$ and $-0.9975500$ to seven decimals.
+
+**Restore the constant mode.** The same derivative is negative. At $q=20$ the full value at $u=0$ is $-2459791592/2421187923<-1$. At $u=\log 2$ it is [about $-1.99999285$](https://github.com/gvakhrushev/d0_15/blob/7d529b70bf5b4827c243f81144e829e5815d850c/02_REGISTRY/audit_2026_12_29/inputs/signals.py#L6-L18), and the limit is $-2$ because the zero mode keeps unit weight. This distinction matters even for the sign of $T+1$. None of these finite evaluations derives the [assigned primordial index](#089-a-proposed-scalar-amplitude).
 
 ### A scale choice and a transfer obstruction
 
-The Fiedler eigenvalue is 20, with multiplicity 12. [The freeze-out definition](../03_FORMALIZATION/D0/Cosmology/CMBFiedlerFreezeout.lean) sets $k_*^2=20$ (`D0-CMB-FIEDLER-FREEZEOUT-OWNER-001`). For **any** one-mode kernel proportional to $1/(q+\lambda)$ the nonzero prefactor cancels, leaving $T=-2q/(q+\lambda)$. At $q=\lambda>0$ this is always $-1$. At $\lambda=20,q=40$ it is $-4/3$ (`D0-FIEDLER-HODGE-PROJECTION-001`, `D0-FIEDLER-TILT-TAUTOLOGY-NOGO-001`).
+The smallest positive eigenvalue is 20 with multiplicity 12. The [freeze-out definition](../03_FORMALIZATION/D0/Cosmology/CMBFiedlerFreezeout.lean#L19-L39) sets $q_*=k_*^2=20$ (`D0-CMB-FIEDLER-FREEZEOUT-OWNER-001`). For a [single level](../03_FORMALIZATION/D0/Cosmology/FiedlerHodgeProjection.lean#L49-L95) with nonzero constant prefactor, $P\propto1/(q+\lambda)$ gives $T=-2q/(q+\lambda)$. At $q=\lambda>0$ this is **always** $-1$. At $\lambda=20,q=40$ it is $-4/3$ ([proof](../03_FORMALIZATION/D0/Cosmology/FiedlerTiltTautologyNoGo.lean#L26-L72), [samples](../04_CERTIFICATES/vp_fiedler_tilt_tautology_nogo.py#L7-L23), `D0-FIEDLER-HODGE-PROJECTION-001`, `D0-FIEDLER-TILT-TAUTOLOGY-NOGO-001`). Matching $q$ with an eigenvalue selects the answer by construction.
 
-There is a separate obstruction even with a fixed scale. Let $Q$ here be the zone-average projector, $\Pi_F$ the Fiedler projector and $P$ a measurement with $P=PQ$. The Fiedler vectors sum to zero in each zone, so $Q\Pi_F=\Pi_FQ=0$. For every rational scene matrix $T$ equivariant under the zone permutations, $PT\Pi_F=0$. The [formal statement](../03_FORMALIZATION/D0/Cosmology/PhasonTransferMaximalityNoGo.lean) uses this symmetry and target condition. A different carrier dimension alone would not forbid a map. See `D0-FIEDLER-PROJECTOR-OPERATOR-001`, `D0-CMB-FIEDLER-ACTIVE-SECTOR-DISJOINTNESS-001`, `D0-CMB-EQUIVARIANT-PHASON-CURVATURE-TRANSFER-NOGO-001` and `D0-CMB-PHASON-TRANSFER-MAXIMALITY-NOGO-001`.
+There is a separate obstruction even with a fixed scale. Write $Q=CR$ for zone averaging as in [§08.12.5](#08125-exact-normalized-conjugacy). The [Fiedler projector](../03_FORMALIZATION/D0/Cosmology/FiedlerProjectorOperator.lean#L47-L99) $\Pi_F$ acts as $I_{13}-\mathbf1\mathbf1^\top/13$ on the largest zone and vanishes elsewhere. It has trace 12 and $L_{\rm integer}\Pi_F=20\Pi_F$ (`D0-FIEDLER-PROJECTOR-OPERATOR-001`). Each output has zero sum within every zone, hence [$Q\Pi_F=\Pi_FQ=0$](../03_FORMALIZATION/D0/Cosmology/FiedlerActiveSectorDisjointness.lean#L49-L63) (`D0-CMB-FIEDLER-ACTIVE-SECTOR-DISJOINTNESS-001`).
+
+Here $T$ denotes a linear transfer, separate from the scalar slope. Let $T,P$ be rational scene matrices with $T$ commuting with [each within-zone swap](../03_FORMALIZATION/D0/Synthesis/EquivariantSeamNoGo.lean#L52-L54) and $P=PQ$. The swaps generate the zone permutation group. Averaging over that group gives $Q$, so $QT=TQ$ and $PT\Pi_F=PQT\Pi_F=PTQ\Pi_F=0$. The [proof](../03_FORMALIZATION/D0/Cosmology/EquivariantPhasonCurvatureTransferNoGo.lean#L86-L138) applies to the adjacency and integer Laplacian. The [combined statement](../03_FORMALIZATION/D0/Cosmology/PhasonTransferMaximalityNoGo.lean#L81-L92) also distinguishes two carrier dimensions. Dimension alone would not exclude a transfer (`D0-CMB-EQUIVARIANT-PHASON-CURVATURE-TRANSFER-NOGO-001`, `D0-CMB-PHASON-TRANSFER-MAXIMALITY-NOGO-001`).
+
+Test the assumptions on $v=e_i-e_j$ for two distinct sites of the largest zone, so $\Pi_Fv=v$. With $P=T=I$ the signal survives, but $P\ne PQ$. With $P=Q$ and $T=\mathbf1 v^\top$, the signal becomes $2\mathbf1$, but $T$ distinguishes the two sites. Finally, averaging the **squares** of the components gives $2/13$ in that zone. The last rule respects permutations and is nonlinear. Each example changes a premise. None specifies how a detector measures a scalar perturbation.
 
 ### 08.COSMOLOGY-CLOSURE What is missing
 
-The [cosmology register](../02_REGISTRY/frontier/cosmology_frontier.csv) tracks the proposal `D0-COSMOLOGY-REHEATING-TO-CMB-CLOSURE-001`. A physical prediction needs a source and clock, an independently justified transfer to observed scalar perturbations, and an evaluation and smoothing rule. `D0-CMB-IDS-SMOOTHING-OWNER-001` and `D0-CMB-PHASON-SPECTRUM-OWNER-001` remain open. The counterexamples exclude uniqueness from the listed inputs. They leave room for a selection rule justified by additional physics.
+The [cosmology register](../02_REGISTRY/frontier/cosmology_frontier.csv#L21-L32) tracks the proposal `D0-COSMOLOGY-REHEATING-TO-CMB-CLOSURE-001`. A physical prediction needs a source and clock, an independently justified transfer to observed scalar perturbations, and an evaluation and smoothing rule. `D0-CMB-IDS-SMOOTHING-OWNER-001` and `D0-CMB-PHASON-SPECTRUM-OWNER-001` remain open. The [test](../04_CERTIFICATES/vp_cmb_phason_spectrum_owner.py#L2-L10) reports the missing transfer after checking the finite spectrum. A selection rule must explain the choices before a [microwave-background comparison](#0846-cosmic-microwave-background).
 
 ## 08.50 Averaging over the terminal roles
 
-For $\Omega_8=\{A,B,C,D\}\times\{+,-\}$ consider
+For the [four roles](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03231-four-roles-and-the-abcd-label) and two signs, let $\Omega_8=\{A,B,C,D\}\times\{+,-\}$. For eight endomorphisms $P_\omega$ on the same finite space as $F_N$ consider
 
 $$
 \mathcal E_\Omega=\frac18\sum_{\omega\in\Omega_8}P_\omega F_N P_\omega^\dagger .
 $$
 
-A symmetry that permutes these summands fixes the average. If the maps are unitary it also preserves the trace. Spatial isotropy requires an action on physical directions. The profile $B(s)=B_0+A_0(1-e^{-s\log\varphi})$ is the continuum version of the chosen partition in §08.6.1, with an initial offset.
+A symmetry permuting these summands leaves their sum unchanged. If all $P_\omega$ are unitary, cyclicity gives $\operatorname{Tr}\mathcal E_\Omega=\operatorname{Tr} F_N$. The symbols $P_\omega$ need not denote orthogonal projections. Eight copies of $\operatorname{diag}(1,0)$ with $F_N=I_2$ would give trace one instead of two. Spatial isotropy requires an action on physical directions.
 
-The dusty-plasma comparison in Book 07 §07.46 illustrates dependence on the observing medium. Any laboratory measurement needs its own frozen protocol and off-source controls. It cannot supply a cosmological source.
+For $s\ge0$ the profile $B(s)=B_0+A_0(1-e^{-s\log\varphi})$ extends the [chosen partition](#0861-relative-and-absolute-changes) with an initial offset. Its derivative $A_0\log\varphi\,\varphi^{-s}$ is positive and tends to zero when $A_0>0$. Assigning a time to $s$ remains separate from averaging over roles.
+
+The [dusty-plasma comparison](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0746-a-laboratory-comparison) illustrates dependence on the observing medium. A laboratory measurement needs its own frozen protocol and off-source controls. It cannot supply a cosmological source.
 
 ## 08.51 From a window to a measurement
 
