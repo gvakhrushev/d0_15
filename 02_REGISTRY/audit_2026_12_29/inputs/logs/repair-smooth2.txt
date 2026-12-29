@@ -1,0 +1,7 @@
+Lean (version 4.30.0, arm64-apple-darwin24.6.0, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+BridgeAssumption.SmoothInterpolationAssumptions.scale : BridgeAssumption.SmoothInterpolationAssumptions → Int → Real
+'D0Audit.Repair.repaired_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0Audit.Repair.geometric_from_corrected_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0Audit.Repair.corrected_package' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0Audit.Repair.arbitrary_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK patched type, downstream compilation and nonempty geometric witness

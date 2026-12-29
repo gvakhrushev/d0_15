@@ -1,0 +1,7 @@
+h=4 | 40320 orders | infimum 46 | closed midpoint collisions at zero slack
+h=31,32,33 | late-bit control | first midpoint collision at 32 for this pair
+scalar | h=1..12 | 984 full noise boxes and stopped profiles
+linear | h=1..12 | 984 full noise boxes and stopped profiles
+clip | h=1..12 | 984 full noise boxes and stopped profiles
+continuous | h=1..12 | 984 full noise boxes and stopped profiles
+m=2 | required span > 6 by h=100 | m=3 | span <= 6 | 984 noisy rectangles

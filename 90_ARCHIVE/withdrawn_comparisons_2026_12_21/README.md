@@ -13,5 +13,5 @@ The [partition-function fixture](../../05_EXPERIMENTS/VacuumFeedback/feedback_pa
 
 ## Model sources
 
-- [Historical D0-COSMO-004 matter fraction](../d0_branch_recovery_2026_12_04/snapshots/archive-d0v15-main/05_CERTS/ported_legacy_primary/D0-COSMO-004/vp_cosmological_full_likelihood.py#L49-L54)
-- [Original SPARC response and criteria](../d0_branch_recovery_2026_12_04/snapshots/archive-d0v15-main/05_CERTS/vp_archive_phason_halo_passport.py)
+- [Historical D0-COSMO-004 matter fraction](https://github.com/gvakhrushev/d0_15/blob/a66b2e73421a3cf476c90e0e74a32f2bb21a8a1f/90_ARCHIVE/d0_branch_recovery_2026_12_04/snapshots/archive-d0v15-main/05_CERTS/ported_legacy_primary/D0-COSMO-004/vp_cosmological_full_likelihood.py#L49-L54)
+- [Original SPARC response and criteria](https://github.com/gvakhrushev/d0_15/blob/a66b2e73421a3cf476c90e0e74a32f2bb21a8a1f/90_ARCHIVE/d0_branch_recovery_2026_12_04/snapshots/archive-d0v15-main/05_CERTS/vp_archive_phason_halo_passport.py)

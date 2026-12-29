@@ -1,0 +1,7 @@
+Two exact Cayley rotations: six generators and v*a^t, projection verified
+ j   tau(3h)*j^1.5   raw/w   projected/w   aligned residual/t^2
+ 16      2.0668     0.7466      0.2233           0.00050
+ 32      1.7213     0.8259      0.2003           0.00020
+ 64      1.6013     1.0354      0.1903           0.00011
+128      1.5487     1.3690      0.1856           0.00006
+256      1.5239     1.8606      0.1833           0.00004

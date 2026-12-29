@@ -1,0 +1,9 @@
+column determinant 2*(s0 + 2*s1 + 4*s2)**4
+cubic Vandermonde and all three differences OK
+3 signed partial sums 26
+4 signed partial sums 80
+parity histories 79 OK
+cusp 2/5 sup exponent 2/5 sixth-mean exponent 17/30
+cusp 1/4 sup exponent 1/4 sixth-mean exponent 5/12
+dyadic edge extension, primal and passive, normalized weights OK
+D4 column checks OK

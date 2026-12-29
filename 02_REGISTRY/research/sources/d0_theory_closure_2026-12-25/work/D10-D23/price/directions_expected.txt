@@ -1,0 +1,11 @@
+Q8 rho 3/32 one order 3/32
+D8 rho 3/32 one order 3/32
+S3 rho 0 one order 1/12
+H3 rho 0 one order 1/64
+seven directions 24/343 24/343
+Q8 fixed question on four routings: [(3, 1, 2)]
+H3 fixed question on four routings: [(3, 1, 2)]
+three-column counts [(1, 96), (3, 320), (5, 96)]
+same zero question, rho 3/32 0
+old thresholds L 16 block ratio 3/32 ordinary corrections 12582912
+old thresholds L 32 block ratio 3/32 ordinary corrections 201326592

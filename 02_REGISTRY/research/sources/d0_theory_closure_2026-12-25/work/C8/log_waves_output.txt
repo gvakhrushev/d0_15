@@ -1,0 +1,6 @@
+D = 3 old terms = 1152 one fine lift per frequency, repeated labels allowed
+D = 7 old terms = 8640 one fine lift per frequency, repeated labels allowed
+D = 15 old terms = 48384 one fine lift per frequency, repeated labels allowed
+Two minimal powers: exact determinant, one orientation alone loses rank
+18 active W columns: same block for different phases, three exact nonsingular tests
+Equal tails cancel. Coefficient (171), physical rows in both sectors and old samples: j=6,8,10

@@ -1,0 +1,7 @@
+passive entry 5: 51 exact jets, including all spatial shears
+passive entry 7: 51 exact jets, including all spatial shears
+j=4: max high 6.000000, L4 3.827989, squared difference 22.267579
+j=8: max high 10.000000, L4 3.556771, squared difference 12.644472
+j=11: max high 15.454343, L4 3.345129, squared difference 11.077965
+j=3, retained row with changed column at 512 sites, mean -7.39850064e-09
+j=4, retained row with changed column at 4096 sites, mean -1.22094824e-08

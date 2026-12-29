@@ -1,0 +1,8 @@
+Exact storage at four nested levels, knot formula for all six rows
+Staggered pair: mean squares 1, 9/128, 49/16384, 225/2097152
+Exact Fourier identities at 7490 triples with nonzero components
+Small-angle restricted inverse: W3 signs (+,-,-)/4, mixed z3 block zero
+Primitive direction polynomial, y tests of ranks 6 and 3, cubic pole controls
+128 sites: signed loop derivatives agree with free rows (numerical)
+Aligned pair: exact knot cancellation and both full loop sectors below 1e-12
+Two active strips: 11008 nonzero brackets with zero active column

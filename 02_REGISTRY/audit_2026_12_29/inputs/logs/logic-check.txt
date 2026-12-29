@@ -1,0 +1,4 @@
+Checking D0GRExecution.lean
+Checking GRFinish.lean
+Checking LogicalScope.lean
+'D0Audit.arbitrary_decidable_predicate' depends on axioms: [propext, Classical.choice, Quot.sound]

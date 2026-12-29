@@ -1,0 +1,6 @@
+Pfaffian, 4D dual and reconstruction up to sign: five frames OK
+four bases, 16 directed systems: rank 16 with metric, 10 from metric alone
+endpoint equality with signed inverse, determinant and 24 minors: OK
+mark 0 N error < h^2/125; without shift correction > h/6
+mark 1 N error < h^2/125; without shift correction > h/6
+alternating frame: both layers 148/148, mismatch (-E02 + 16 E03)/257

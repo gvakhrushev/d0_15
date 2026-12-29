@@ -1,0 +1,12 @@
+axis 0 det, adj, last scalar 7/64 -21/2048 1/864
+axis 1 det, adj, last scalar 67/512 53/1024 -3551/508032
+axis 2 det, adj, last scalar 11/512 3/1024 -11/169344
+axis 0 det, adj, last scalar 1 -59 59/25
+axis 1 det, adj, last scalar -2 -37 -74/25
+axis 2 det, adj, last scalar -3 -31 -93/25
+Passive symbol at a free frequency. Ranks 12, 13 and 14 out of 18.
+All longitudinal columns cancel. Negative control: even sites alone fail.
+ i     stored K       even part      peak angle     peak y
+ 6    0.0624161      0.03850887       0.5365344   0.2498752
+10    0.0624987      0.00234308       0.5035754   0.2369888
+14    0.0625000      0.00014984       0.4885275   0.2300780
