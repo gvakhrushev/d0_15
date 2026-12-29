@@ -107,18 +107,6 @@
       "track": "records"
     },
     {
-      "id": "WRK-D0-LIQUID-MEASURES",
-      "class": "WORKER",
-      "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "IN_PROGRESS",
-      "affected_claims": [
-        "D0-LEAN-CORE-001"
-      ],
-      "exit_condition": "Formalize the natural zero-total-mass tower equivalence in Lean and supply a separate analytic justification of (11) and the p-liquid extension, with its exact external hypotheses.",
-      "brief": "00_WORK/tasks/WRK-D0-LIQUID-MEASURES.md",
-      "track": "operators"
-    },
-    {
       "id": "WRK-D0-MATERIALS-CLEANUP",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",
