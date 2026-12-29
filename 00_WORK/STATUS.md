@@ -8,8 +8,8 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 |---|---|---|---|---|---|---|
 | CONTROL | 1 | 0 | 0 | 1 | 2 | 1 / 2 |
 | EXPENSIVE | 3 | 0 | 0 | 0 | 3 | 0 / 3 |
-| WORKER | 16 | 1 | 0 | 0 | 17 | 1 / 10 |
-| **Total** | **20** | **1** | **0** | **1** | **22** | **2 / 15** |
+| WORKER | 16 | 0 | 0 | 0 | 16 | 0 / 10 |
+| **Total** | **20** | **0** | **0** | **1** | **21** | **1 / 15** |
 
 ## Очередь для агентов
 
@@ -34,7 +34,6 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 | passports | [WRK-D0-CERTIFICATE-OUTCOMES](tasks/WRK-D0-CERTIFICATE-OUTCOMES.md) | PLANNED |
 | cosmology | [WRK-D0-BAO-VALIDATION](tasks/WRK-D0-BAO-VALIDATION.md) | PLANNED |
 | cosmology | [WRK-D0-DRIFT-BOUND](tasks/WRK-D0-DRIFT-BOUND.md) | PLANNED |
-| constants | [WRK-D0-CALIBRATION-REFERENCES](tasks/WRK-D0-CALIBRATION-REFERENCES.md) | IN_PROGRESS |
 
 ## Repository Queue / Control Tasks
 
@@ -61,7 +60,6 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 | WRK-D0-CERTIFICATE-OUTCOMES | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-TRACEABILITY-STATUS-TAXONOMY-001, D0-GRAV-QNM-001 |
 | WRK-D0-BAO-VALIDATION | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-PHI-STEP-H-DESI-DR2-001 |
 | WRK-D0-DRIFT-BOUND | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-DIRECT-REDSHIFT-DRIFT-PASSPORT-001, D0-REDSHIFT-DRIFT-EXPANSION-COUPLED-PASSPORT-001 |
-| WRK-D0-CALIBRATION-REFERENCES | WORKER | IN_PROGRESS | CTRL-D0-PARALLEL-PROGRAM | D0-ALPHA-MEASUREMENT-LIMIT-001, D0-PMNS-DELTA0-NUFIT-001, D0-BRIDGE-SI-CALIBRATION-BOUNDARY-001 |
 
 ## Registry Health & Metrics
 
