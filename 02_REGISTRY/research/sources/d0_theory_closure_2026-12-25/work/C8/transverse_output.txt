@@ -1,0 +1,9 @@
+Five plane normals cover 12 of 13 wave lines, only a omitted
+450 regular angles: both lifts retained; four with an extra 111 plane
+Exact masks on five superposed bivariate arrays and one line; isolated spike detected
+ j   (527)/eps^2   K/t^2    y/t^2
+ 16    0.39949   0.000261   0.000122
+ 32    0.37136   0.000129   0.000062
+ 64    0.36470   0.000067   0.000034
+128    0.36441   0.000038   0.000020
+256    0.36600   0.000023   0.000013

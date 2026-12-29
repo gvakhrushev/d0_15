@@ -1,0 +1,6 @@
+four-X: names=8, calls=4, sign=1, sources=[0, 1, 2, 3]
+four-D: names=8, calls=4, sign=1, sources=[0, 1, 2, 3]
+seven: names=32, calls=7, sign=1, sources=[0]
+active=156, occupied=48, det=(16,32), R_B=1216976, R_empty=559104, rank=7/6, signed=12
+six: names=128, calls=6, sign=0, sources=[0, 1]
+swap: names=64, calls=6, sign=0, sources=[]

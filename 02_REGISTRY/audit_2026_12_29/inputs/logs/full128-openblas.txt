@@ -1,0 +1,16 @@
+1.26.4 openblas64
+Traceback (most recent call last):
+  File "<audit>/main/02_REGISTRY/research/sources/d0_primary_full128_information_source_2026-10-20/check_primary_full128_information_source.py", line 190, in <module>
+    print(json.dumps(run(args.eta, args.fd_step), sort_keys=True, indent=2))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<audit>/main/02_REGISTRY/research/sources/d0_primary_full128_information_source_2026-10-20/check_primary_full128_information_source.py", line 152, in run
+    require(abs(sum(row[key] for row in results[1:5]) - results[0][key]) < 3e-13,
+  File "<audit>/main/02_REGISTRY/research/sources/d0_primary_full128_information_source_2026-10-20/primary_full128_helper.py", line 34, in require
+    raise ArithmeticError(message)
+ArithmeticError: four genuine coframe directions sum to the uniform source
+Traceback (most recent call last):
+  File "<audit>/main/02_REGISTRY/research/certificates/a4d_primary_full128_information_source_check.py", line 81, in <module>
+    main()
+  File "<audit>/main/02_REGISTRY/research/certificates/a4d_primary_full128_information_source_check.py", line 58, in main
+    raise subprocess.CalledProcessError(run.returncode, run.args)
+subprocess.CalledProcessError: Command '['<audit>/main/../venv/bin/python', '-B', '-W', 'error', '<audit>/main/02_REGISTRY/research/sources/d0_primary_full128_information_source_2026-10-20/check_primary_full128_information_source.py']' returned non-zero exit status 1.

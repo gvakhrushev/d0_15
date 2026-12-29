@@ -1,0 +1,8 @@
+origins=8  same_ternary=yes  two_difference_test=yes  X,D=yes  XOR_sign=yes
+n=4  W/h^4=1016079/2097152  h*d_K(W)/h^4=3843/8192  order_only=0
+n=8  W/h^4=266342463/536870912  h*d_K(W)/h^4=64515/131072  order_only=0
+n=16  W/h^4=1097365196785/2199023255552  h*d_K(W)/h^4=1044483/2097152  order_only=0
+n=64  T=n^12*sqrt(n)  raw K: both exceed 9/64; restricted both zero
+n=64  W/h^4=18444492342632116481/36893488147419103232  h*d_K(W)/h^4=268369923/536870912  order_only=0
+n=256  T=n^12*sqrt(n)  raw K: both exceed 9/128; restricted both zero
+n=256  W/h^4=38685331080325912781004801/77371252455336267181195264  h*d_K(W)/h^4=68718428163/137438953472  order_only=0

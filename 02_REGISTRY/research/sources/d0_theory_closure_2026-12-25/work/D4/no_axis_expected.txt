@@ -1,0 +1,4 @@
+stationary null chart: Ric_uv and all three Ric_ab, K=-|p|^2
+covector bracket (Kb,-Ka): dc=4cp, d^2 c=8c^2, reversed sign rejected
+null Killing norm: screen curl absent -> no free term; unit curl leaves 2
+static optical radius: gradient identity and radial curvature for all m != 0

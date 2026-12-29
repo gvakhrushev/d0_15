@@ -1,0 +1,17 @@
+Exact common multiplier for all three branches: (X Z-Y^2)/((Y-X)(Z-Y))
+Both signs: 4 child bases invertible, three-step matrix M* M = 3 I
+12^3 random data: true three-axis operator and old-site transfer, including both pi branches
+Hostile control: exact retained period-three mask with zero residual and no common modulus
+Exact storage and linear readout of all passive components checked on four grids
+Exact full C6 limit for BASE: 9875/1048576
+j=4 all nodes, full C6 0.009417539   quadratic 0.009417534
+j=5 all nodes, full C6 0.009417535   quadratic 0.009417534
+j    alpha*j^2  beta*j^2   min delta/Hscale    residual*j^5.5
+ 64    1.000000   0.125000         0.276758       1.071604e+00
+ 80    1.562500   1.111803         0.225567       2.039623e-09
+112    1.914062   0.094491         0.297968       7.026065e-01
+128    1.000000   0.088388         0.301407       1.045077e+00
+160    1.562500   1.079057         0.274422       4.654445e-19
+224    1.914062   0.066815         0.311568       6.927595e-01
+256    1.000000   0.062500         0.313238       1.032280e+00
+Separated changes and the lower floor checked for 3996 levels

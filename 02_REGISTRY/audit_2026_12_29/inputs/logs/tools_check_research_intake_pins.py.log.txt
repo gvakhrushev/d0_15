@@ -1,0 +1,2 @@
+PASS 868 historical source pins and 3 unapplied patch pins
+SCOPE: byte preservation only; research statuses and GR remain unchanged

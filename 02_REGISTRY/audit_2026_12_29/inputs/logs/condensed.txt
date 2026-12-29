@@ -1,0 +1,5 @@
+Archive section | 16 raw words | non-composite modulo control OK
+Cost cuts 1..18, last size 6765 | raw lengths 1..10 | actions 1..8 | closed noise thresholds OK
+Full two-sided torus | h=1..10 | 6-clique at h=4 and 6-label decoder OK
+Golden block and inverse | p=1 | zero mass, escaping mass and diagonal controls OK
+Finite checks only. No physical admission or Lean proof inferred.

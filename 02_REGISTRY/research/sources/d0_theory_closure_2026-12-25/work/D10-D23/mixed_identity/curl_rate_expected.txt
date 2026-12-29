@@ -1,0 +1,5 @@
+two scales: (2), (3), (7), including factor 2 in the curl
+whole stencil: all Laurent coefficients for 2, 4, 8
+24 angular coefficients, full stationary first jet, trace 2U
+sigma 29707/314125 eta* 1812127/74817875 margin 1/10000
+signed charts 56 alternating mode without finer tests -4

@@ -1,0 +1,2 @@
+Checked 2970 declaration references in 731 rows with Lean modules.
+Checked 31 assumptions, 29 named uses, 26 conditional claim links.

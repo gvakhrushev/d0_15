@@ -1,0 +1,2 @@
+'D0Audit.Lepton.no_common_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0Audit.Lepton.incompatible_with_box' depends on axioms: [propext, Classical.choice, Quot.sound]

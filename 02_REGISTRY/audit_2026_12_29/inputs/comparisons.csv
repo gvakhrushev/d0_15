@@ -1,0 +1,79 @@
+﻿claim,related,evidence,source_line
+D0-COMPACTNESS-DEF-FORCING-001,D0-SCENE-001,"Substitution of 8m/3 gives compactness 3/8. The scene supplies a proposed reading of the numbers, not the choice of radius.",8
+D0-CONSTRAINED-HAMILTONIAN-EMBEDDING-PASSPORT-001,D0-BRIDGE-COMPRESSION-001,The embedding is an example of a formalism passport. The dimension and matrix checks do not depend on the reporting rule.,18
+D0-CANONICAL-SELF-READING-FUNCTOR-001,D0-TWO-COMPLETION-NOGO-STRENGTH-001,Counting dimensions and pair labels does not require a theorem about the strength of negative evidence.,28
+D0-COMPLEX-QM-FORCING-001,D0-M1-INFO-RECONSTRUCTION-001,The reconstruction and the exclusion of a particular real model have different tensor and measurement assumptions.,43
+D0-SCENE-001,D0-FOUND-001,Graph counts use the supplied sizes. They do not require a root of the balance equation.,48
+D0-SCENE-001,D0-Q8-DEDEKIND-MINIMALITY-001,Relabelling the eight signs or changing their multiplication leaves the three part sizes and the scene counts intact.,53
+D0-OMEGA8-CENTER-001,D0-Q8-DEDEKIND-MINIMALITY-001,The centre calculation takes the quaternion table as input. The selection theorem is needed only to justify choosing that table.,58
+D0-FROBENIUS-DIVISION-3D-001,D0-Q8-DEDEKIND-MINIMALITY-001,The Hamilton relations and imaginary rank are direct coordinate identities. They do not require a finite-group selector.,63
+D0-QUASICRYSTAL-CARRIER-FORCING-001,D0-LATTICE-FINITENESS-BRIDGE-001,A substitution matrix fixes a growth rate without selecting a lattice. The lattice test addresses a proposed realization.,68
+D0-QUASICRYSTAL-PROJECTION-001,D0-QUASICRYSTAL-CARRIER-FORCING-001,Failure of the proposed icosahedral identification is a symmetry obstruction. The substitution identity concerns a different carrier.,73
+D0-UNITY-SPLIT-SPACETIME-001,D0-RANK3-CAUSAL-CONE-FORCING-001,The half-gap and the two toral roots determine no causal cone. A four-argument form is a separate input.,78
+D0-FIBONACCI-ANYON-UNIQUENESS-001,D0-FOUND-001,Comparing two declared branch counts requires no positive-root theorem. A two-label budget still needs justification.,83
+D0-ISING-ANYON-EXCLUSION-001,D0-FOUND-001,Three labels cannot inject into two. A polynomial of degree two supplies no bound on the number of labels.,88
+D0-JONES-INDEX-PHI-001,D0-FIBONACCI-ANYON-UNIQUENESS-001,The trigonometric identity at slot five holds without identifying an anyon or selecting a fusion rule.,93
+D0-DETECTION-QUADRATIC-001,D0-TOWER-STOP-NOEXT-001,The two constructors are declared. Exclusion of a fourth zone cannot justify this declaration.,98
+D0-GAP-E-PORT-EXHAUSTION-001,D0-DETECTION-QUADRATIC-001,The port argument assumes a two-profile bound. Algebraic reduction of powers does not bound the number of accessible queries.,103
+D0-GAP-W-WITNESS-PLUS-ONE-001,D0-SCENE-001,The invariant-address test is made before choosing the graph. The proposed size nine cannot be its premise.,108
+D0-SCENE-TRIPLE-UNIQUE-001,D0-TOWER-STOP-NOEXT-001,The triple calculation describes the selected three sizes. Excluding all further extensions is a different claim.,113
+D0-FIBONACCI-IF-FORCING-001,D0-ADLER-WEISS-PARTITION-OWNER-001,Equality of growth factors follows from the two spectra. A genuine itinerary correspondence additionally requires admissible boundary coding.,118
+D0-GRAV-002,D0-HBAR-SYMPLECTIC-CAPACITY-MECH-LIMIT-001,The numerical conversion uses calibrated constants. A symplectic derivation of an action unit is a separate physical question.,123
+D0-DIM8-NETWORK-001,D0-Q8-DEDEKIND-MINIMALITY-001,"The index products for orders 8, 24 and 120 do not require a proof that the order-eight group must be quaternionic.",128
+D0-ALPHA-HOLONOMY-LINEAR-FORM-001,D0-BARYON-ASYMMETRY-DELTA0-001,The square-zero shear identity uses no baryon observable. Identifying its coefficient with an asymmetry is an open application.,138
+D0-Q8-SIN-CHANNEL-001,D0-Q8-DEDEKIND-MINIMALITY-001,The sine entry is computed for a chosen two-dimensional rotation. The abstract group classification does not identify that readout.,143
+D0-ALPHA-MU2-FULL-LEDGER-001,D0-DELTA-ALPHA-MOMENT-001,The toggle count at fixed weight and the spectral moment test are separate candidates for the same normalization.,183
+D0-ALPHA-PROFINITE-SPECTRAL-TOWER-OWNER-001,D0-ALPHA-FESHBACH-RESIDUE-FINITE-SUM-001,The profinite ansatz is an alternative to the finite polynomial. It requires its own spectral realization.,193
+D0-INDUCTIVE-SPECTRAL-TRIPLE-OWNER-001,D0-ARCHIVE-LIGHTPROFINITE-001,An inverse limit provides the downward maps. A choice of upward word embeddings requires an additional rule.,208
+D0-VNEXT-DIRAC-LAPLACIAN-COMPATIBILITY-OWNER-001,D0-VNEXT-AF-GNS-ISOMETRY-OWNER-001,The whole-level dimension test already fails before the trace-preserving isometry is used. A GNS isometry alone implies no metric compatibility.,223
+D0-BSD-RANK-PASSPORT-001,D0-KERNEL-ZONE-SPLIT-001,The scene gives an example of kernel dimension. This is no transport of a graph-rank calculation to the arithmetic passport.,253
+D0-ALPHA-PROFINITE-TOWER-NOGO-001,D0-DELTA-ALPHA-MOMENT-001,The vanishing logarithmic mean holds independently of any proposed positive finite moment.,263
+D0-ALPHA-PROFINITE-TOWER-NOGO-001,D0-ALPHA-MU2-FULL-LEDGER-001,The geometric series converges regardless of the number of accessible binary records. The ledger supplies a comparison target.,268
+D0-VNEXT-MARTINGALE-DIRAC-OWNER-001,D0-VNEXT-FESHBACH-TOWER-COMPATIBILITY-OWNER-001,A family of increasing scales can be exhibited before testing a Feshbach comparison. Compatibility is needed for the later interpretation.,278
+D0-PMNS-SEAM-TOPOLOGY-001,D0-MIXING-HIERARCHY-INVERSION-001,The PMNS test and the inversion proposal both use assigned directions. An inverted assignment alone gives no mixing measurement.,293
+D0-INVARIANT-GENERATION-BRIDGE-001,D0-MATTER-REP-001,A three-label generation type and the rank-three invariant subspace have the same dimension. Equality of those dimensions provides no map.,298
+D0-GRADING-NEUTRAL-CURRENT-MAXIMALITY-NOGO-001,D0-RAW-COMMUTANT-WEDDERBURN-001,The grading count already varies on a fixed rank-three block. The commutant decomposition locates one application of the block.,308
+D0-LEPTON-BRANCH-FIXING-OPERATOR-OWNER-001,D0-RAW-COMMUTANT-WEDDERBURN-001,The four-cycle and three-cycle have two orbits irrespective of a decomposition of the scene commutant.,313
+D0-LEPTON-INDIRECT-COEFFICIENT-OWNER-001,D0-BARE-GRAPH-DECIMAL-NOGO-001,Failure of eight graph expressions motivates an indirect calculation. It does not logically require that all derivations be indirect.,333
+D0-LEPTON-FINITE-GREEN-RESOLVENT-OWNER-001,D0-LEPTON-INDIRECT-COEFFICIENT-OWNER-001,The finite resolvent can be checked directly. It is an ingredient of the proposed coefficient construction.,343
+D0-SM-HYPERCHARGE-ROW-OWNER-001,D0-HYPERCHARGE-ANOMALY-VARIETY-2DIM-001,The five-field row is solved in its own charge space. A statement about a six-field solution plane cannot establish uniqueness there.,388
+D0-GEN-MASS-001,D0-MASS-CHAIN-001,The finite generation index does not require the proposed dimensional mass chain. The latter leaves the particle windings open.,393
+D0-NEUTRINO-MASS-PASSPORT-001,D0-DELTA-ALPHA-SEAM-CLOSED-001,The mass estimate uses the residual itself. The upper bound on its magnitude is a cross-check and does not determine the estimate.,403
+D0-ALPHA-FESHBACH-RESIDUE-FINITE-SUM-001,D0-GENERATIVE-DYNAMICS-001,The finite polynomial can be evaluated directly. A resemblance to a resolvent expansion supplies no generating dynamics.,423
+D0-PHASON-WZ-FINITE-SEQUENCE-SCAFFOLD-001,D0-IM-COSMO-002,The ratio uses a first difference. A second-difference pressure with an independent coupling would be a different law.,443
+D0-PHASON-PRESSURE-EOS-SCAFFOLD-001,D0-IM-COSMO-001,The definition p/ρ with ρ nonzero is independent of the choice of an energy sequence.,448
+D0-PHASON-PRESSURE-EOS-SCAFFOLD-001,D0-PHASON-WZ-KERNEL-ONLY-NOGO-001,Defining a ratio requires two inputs. The kernel counterexample tests whether those inputs can be inferred from dimension.,453
+D0-PHASON-WZ-CPL-PASSPORT-001,D0-PHASON-WDE-SIGN-NORMALIZATION-OWNER-001,The synthetic CPL test does not implement a physical transport of the algebraic sign change to redshift.,468
+D0-PHI-CSTAR-PASSPORT-001,D0-BRIDGE-COMPRESSION-001,The reporting rule limits what a passport may claim. It supplies no trace or dynamical system.,498
+D0-STATIC-TO-DYNAMICS-OWNER-001,D0-PHI-LADDER-SEMIGROUP-001,The discrete adjacent-weight identity is independent of how the sequence is interpolated in continuous time.,548
+D0-SM-HYPERCHARGE-ROW-OWNER-001,D0-SM-ANOMALY-CANCELLATION-OWNER-001,Checking one charge assignment against the anomalies cannot prove uniqueness. A uniqueness claim needs the other solution branches.,558
+D0-ADLER-WEISS-INTERNAL-CONSTRUCTION-001,D0-LUCAS-VORONOI-MARKOV-PARTITION-001,Integer matrix similarity does not require a Voronoi partition. A symbolic itinerary at a boundary still needs a convention.,573
+D0-TORAL-TIME-MARKOV-CONJUGACY-001,D0-LUCAS-VORONOI-MARKOV-PARTITION-001,Connectedness obstructs conjugacy to the raw symbolic space regardless of the proposed cell boundaries.,578
+D0-ISING-ANYON-EXCLUSION-001,D0-FIBONACCI-ANYON-UNIQUENESS-001,The injection test requires the size two and three label sets. It uses no uniqueness result for the Fibonacci rule.,588
+D0-PERRON-SCALE-FLOW-OWNER-001,D0-BRATTELI-FIBONACCI-REFINEMENT-OWNER-001,The scale ratio of the defined powers follows by multiplication. A physical realization on a Bratteli refinement would need further data.,593
+D0-CONTINUOUS-TIME-SEMIGROUP-ENVELOPE-001,D0-PHI-FRACTAL-TICK-DYNAMICS-OWNER-001,The exponential restriction and semigroup identity are valid for the specified interpolation. Identifying its argument with paid ticks is extra.,638
+D0-DYNAMICS-NOT-PRIMITIVE-CERT-CLOSED-001,D0-PHI-FRACTAL-TICK-DYNAMICS-OWNER-001,The combined theorem obtains its step ratio from the discrete conjunction. The separate connector proposes how to read that ratio.,653
+D0-DYNAMICS-NOT-PRIMITIVE-CERT-CLOSED-001,D0-TIME-ARROW-ORDERED-SELF-READOUT-001,The theorem uses the commutator inequality directly. It proves no time orientation and does not require an arrow postulate.,658
+D0-REHEATING-PHASON-INITIAL-DATA-OWNER-001,D0-REHEATING-ENERGY-BUDGET-OWNER-001,The initial-data calculation excludes the zero mode. It uses a different normalization from the full energy budget.,668
+D0-GENERATIVE-DYNAMICS-001,D0-DELTA-ALPHA-EXACT-001,The finite lifting defect is computed on a three-site path. Equating it with the coupling residual requires a map.,673
+D0-GENERATIVE-DYNAMICS-001,D0-ARCHIVE-NEUMANN-TICK-OWNER-001,Failure of the indicated lift to intertwine is independent of the number of internal resolvent factors.,678
+D0-RANK3-CAUSAL-CONE-FORCING-001,D0-SIGNATURE-31-SPLIT-001,Evaluating the stipulated Minkowski form needs no graph or toral split. Neither count selects its signs.,683
+D0-TIME-MODULAR-FLOW-OWNER-001,D0-TIME-2D-PISOT-001,The modular group of a faithful state does not require the toral return. Equality of the flows remains an application question.,693
+D0-TORAL-TIME-MARKOV-CONJUGACY-001,D0-ADLER-WEISS-INTERNAL-CONSTRUCTION-001,A topological obstruction to raw conjugacy does not rely on constructing a symbolic model. Boundary identifications change the target space.,703
+D0-MODULAR-TIME-FLAVOR-001,D0-PMNS-SEAM-TOPOLOGY-001,The order of a projective matrix modulo five can be computed without any PMNS assignment. A physical identification is separate.,728
+D0-RAW-HISTORY-CATEGORY-001,D0-SCENE-HISTORY-REFINEMENT-RULE-OWNER-001,The raw interface lacks cross-stage data. A distinct extension can supply a refinement rule without being required by that record.,733
+D0-SMOOTH-MANIFOLD-PASSPORT-001,D0-BRIDGE-COMPRESSION-001,The passport convention governs the status of the interpretation. It implies none of the analytic hypotheses.,763
+D0-COMPACTNESS-LIMIT-001,D0-RANK3-CAUSAL-CONE-FORCING-001,The value 3/8 follows from the stipulated relations on the nonzero branch. Its identification with a scene ratio is additional.,783
+D0-POSTCORE-HISTORY-REFINEMENT-MAXIMALITY-NOGO-001,D0-SCENE-NATIVE-MULTISCALE-TOWER-NOGO-001,The minimum successor inequality for two unweighted path rules does not require the separate Rayleigh quotient test.,808
+D0-SCENE-NATIVE-MULTISCALE-TOWER-NOGO-001,D0-VNEXT2-SCENE-NATIVE-REFINEMENT-NOGO-001,The spectral radius bound on the full adjacency uses the average degree and holds independently of a choice of history rule.,813
+D0-WINDOW44-TOTIENT-M1-001,D0-WINDOW44-GROUP-SPECTRUM-001,Computing the unit group size modulo 44 does not require a selection of group representations. Reading the count as a physical window is extra.,818
+D0-HODGE-LINKS-001,D0-SPECTRAL-EINSTEIN-001,Signed and unsigned incidence kernels can be computed without fixing an Einstein response. Their different dimensions constrain a possible identification.,828
+D0-HORIZON-FESHBACH-RADIATION-OWNER-001,D0-PAGE-CURVE-FINITE-RANK-OWNER-001,A minor of a 3 by 30 block is independent of the rank profile for a split budget. A radiation channel needs a separate evolution law.,833
+D0-PHASON-INITIAL-COVARIANCE-OWNER-001,D0-REHEATING-ENERGY-BUDGET-OWNER-001,A normalized covariance depends on its own choice of modes and weights. The energy bound alone cannot specify it.,873
+D0-REHEATING-PHASON-INITIAL-DATA-OWNER-001,D0-PHASON-FORCING-001,The weighted positive-mode mean can be bounded without identifying a mode with a physical phason.,878
+D0-CMB-FIEDLER-FREEZEOUT-OWNER-001,D0-REHEATING-HEAT-TRACE-JUMP-001,Finding the positive spectral gap only requires the connected spectrum. A transition of the heat trace cannot supply a freeze-out law.,883
+D0-PHASON-WZ-TRANSFER-OWNER-001,D0-PHASON-PRESSURE-EOS-SCAFFOLD-001,Spectral incompatibility is established before defining a pressure-to-energy ratio on a common sector.,903
+D0-PHASON-WZ-CPL-PASSPORT-001,D0-PHASON-WZ-FINITE-SEQUENCE-SCAFFOLD-001,The synthetic CPL check is independent of the finite sequence until an actual redshift map connects them.,928
+D0-PHASON-COORDINATE-FUNCTOR-OWNER-001,D0-PHASON-PRESSURE-ENERGY-MAXIMALITY-NOGO-001,The coordinate ambiguity persists even if an energy law is granted. A spectral mismatch and a missing redshift map are separate obstructions.,933
+D0-ARCHIVE-CONTRACTION-NOGO-001,D0-PHASON-WZ-LOGDET-WINDOW-OWNER-001,The integer archive Laplacian has radius 24 regardless of the logarithmic determinant window. The projected evolution needs its own contraction test.,948
+D0-ARCHIVE-PHASON-METRIC-TRANSFER-OWNER-001,D0-PHASON-FORCING-001,Counting a transverse coordinate does not imply zero electromagnetic coupling or a gravitational response. Both require an actual probe.,953

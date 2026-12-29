@@ -1,0 +1,11 @@
+six frame directions, 45 rows, arbitrary g, wrong sign detected
+fixed frame det g -1 M -1358954496 symmetric control nonzero
+fixed frame det g -251 M -85294487723524247305322496 symmetric control nonzero
+fixed frame det g -630 M -53528954492529483448320000000 symmetric control nonzero
+alpha 1/2 s 1/18 active angular iterations 2
+alpha 1/3 s 1/27 active angular iterations 3
+alpha 1/10 s 1/90 active angular iterations 6
+alpha 1/100 s 1/900 active angular iterations 51
+alpha 1/10000 s 1/90000 active angular iterations 5001
+positive contraction 2*r**2 + 3*z**2/8
+Hodge projection: 26 nonzero frequencies with exact phases

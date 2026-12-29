@@ -1,0 +1,5 @@
+diagonal, shifted, tilted: passive values 6, passive equation 6, spatial readout I_9
+same-site form: positive diagonals 1,5 but mixed value -4
+three-axis parity: exact central adjoint; unfiltered cross alias 1, full mean 0
+3 axes, 64 cells, two sectors: relative errors 7.92e-05 4.95e-06 3.09e-07
+same transverse grid: cancellation exact; wrong grid and one bad axial value detected

@@ -1,0 +1,20 @@
+Exact two screen vectors and common null vector. xi_2 = -sqrt(1057)/32
+Two axial symbols, eight parity choices, and all missing y components.
+All four old links from the two new links, both signs and the stored frame.
+Each half-axis, coefficients via c: [1.0, 0.0, 0.0, 0.5]
+One interval through zero, raw endpoint discrepancy: -0.0009765625
+ i  lam   signs  max total   error mean   max omega   max y
+ 6    0    11     12.18486    0.0010017    2.15257    0.63726
+ 6    1    11      6.38288    0.0445435    2.13964    0.63726
+ 6    0    10      3.42545    0.0004341    1.12135    0.31311
+ 6    0    01      3.42590    0.0001420    1.03135    0.34184
+ 6    1    00      6.85047    0.0003051    0.00046    0.00000
+ 8    0    11     12.18542    0.0004697    2.14983    0.63726
+ 8    1    11      6.15996    0.0005201    2.14144    0.63726
+10    0    11     12.18546    0.0001164    2.13907    0.63726
+10    1    11      6.10448    0.0001195    2.13160    0.63726
+12    0    11     12.18546    0.0000290    2.13001    0.63726
+12    1    11      6.09062    0.0000292    2.12288    0.63726
+12    0    10      3.42531    0.0000136    1.10652    0.31311
+12    0    01      3.42531    0.0000000    1.02573    0.34184
+12    1    00      6.85061    0.0000000    0.00000    0.00000

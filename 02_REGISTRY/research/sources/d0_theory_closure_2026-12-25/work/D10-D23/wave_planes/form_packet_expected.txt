@@ -1,0 +1,3 @@
+core [0, -1, 0, 1, 0] a^2*r/h 1/256
+packet rejected 0 of 148 families []
+dropped rejected 12 of 148 families ['K']

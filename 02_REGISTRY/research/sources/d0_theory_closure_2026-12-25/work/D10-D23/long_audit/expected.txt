@@ -1,0 +1,4 @@
+C2 frame and unit: E*s and trace checked
+24 C2 angular rows: tensor equation (6) checked
+trace source: correction (u-x) = -4 lambda s, zero at lambda=0
+24 algebraic inverse identities: arbitrary symmetric G, lambda, s, c, a, z
