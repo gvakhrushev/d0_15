@@ -194,3 +194,4 @@ D0.Condensed.LightLiquidFunctor,D0/Condensed/LightLiquidFunctor.lean,EXPLICIT_SU
 D0.Condensed.GoldenTorusCoding,D0/Condensed/GoldenTorusCoding.lean,EXPLICIT_SUPPORT,04_CERTIFICATES/vp_track11_light_condensed_audit.py
 D0.Condensed.CoframeCovarianceTower,D0/Condensed/CoframeCovarianceTower.lean,EXPLICIT_SUPPORT,04_CERTIFICATES/vp_track11_light_condensed_audit.py
 D0.Condensed.GoldenTorusSurjectivity,D0/Condensed/GoldenTorusSurjectivity.lean,EXPLICIT_SUPPORT,04_CERTIFICATES/vp_track11_light_condensed_audit.py
+D0.Condensed.RecordTransfer,D0/Condensed/RecordTransfer.lean,EXPLICIT_SUPPORT,02_REGISTRY/research/sources/d0_condensed_records/PROOF_RU.md
