@@ -1,0 +1,6 @@
+nonzero parities with z3=1, metric pairs covered
+pi axis 0 free link 1 48 loops zero on both modes, column ranks [0, 2, 1, 1]
+pi axis 1 free link 0 48 loops zero on both modes, column ranks [2, 0, 1, 1]
+x=1/3 sign 1 forced G22=G23=G33=0
+x=1/3 sign -1 forced G22=G23=G33=0
+smooth elimination of Z_i (x_b-x_j), both axes

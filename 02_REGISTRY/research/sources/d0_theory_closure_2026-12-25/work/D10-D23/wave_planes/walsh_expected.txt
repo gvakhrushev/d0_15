@@ -1,0 +1,8 @@
+central differences at two steps, Y signs, missing coarse term: OK
+8 signs, determinant, opposite pairs, transfer on both parities: OK
+one small coordinate: +-- has factor 1+x_c/x_a, not 1-x_c/x_a
+111 product, cosine difference, common projector on both steps: OK
+16 normals, 120 pairs, shared upper branches: 011 012 111 113 123 135
+transfer (1, 2, 3) limits 20 -64; residual 45
+transfer (1, 3, 5) limits 20 -64; residual 45
+123: uniform distance in units of pi >= 1/1920 and terminal exponent positive

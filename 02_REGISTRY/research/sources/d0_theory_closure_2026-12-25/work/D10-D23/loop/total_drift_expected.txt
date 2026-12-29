@@ -1,0 +1,6 @@
+h=x^2: symbolic coefficients 0 through 5 cancel, both differences required
+Dirichlet inverse: both endpoints and bounded first difference OK
+GAPS 0 148 OK, unit steps and 2 x 48 derivatives match; D in unit bins [0, -1]
+GAPS 1 148 OK, unit steps and 2 x 48 derivatives match; D in unit bins [239, 831]
+PARITY 0 148 OK, unit steps and 2 x 48 derivatives match; D in unit bins [0, -1]
+PARITY 1 148 OK, unit steps and 2 x 48 derivatives match; D in unit bins [239, 831]

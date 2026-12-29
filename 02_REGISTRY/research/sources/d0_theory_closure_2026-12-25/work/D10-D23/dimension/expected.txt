@@ -1,0 +1,12 @@
+schedule d 4 T/(n^(d+8) sqrt(n)) 1 false 8/3 cap 9/128 pulse 1/96
+schedule d 9 T/(n^(d+8) sqrt(n)) 2835 false 64/9 cap 9/128 pulse 1/96
+joint matching 4096 tables; pairwise 2, jointly 3
+MARK paths 20 of 48
+profile 1 n 256 rho 1/96 U2 positive K -128 omega -1/2
+profile 1 n 1024 rho 1/192 U2 positive K -512 omega -1/2
+profile 2 n 256 rho 1/96 U2 positive K 1 omega 1/256
+profile 2 n 1024 rho 1/192 U2 positive K 1 omega 1/1024
+flat n 1024 one sign 0.25 one plane -16.0
+wave 1 n 4096 largest quota used 0.50864564 n |mark-full/2| 0.00000000
+wave 3 n 16384 largest quota used 0.22114949 n |mark-full/2| 8.92268705
+wave 3 n 65536 largest quota used 0.10949124 n |mark-full/2| 8.96568259

@@ -1,0 +1,8 @@
+F_12 = F_13 = -1/16, F_23 = -1/8, trace = 0, D_12 = -1/8
+CORNERS: 10 refusals at 10/9, 384 exact boundary passes
+DIAL: 2 refusals at 35/32, old light 148 passes, BOTH z=-1, max ratio x10^6 ceiling 1
+curved n 256 x0 0 rejected of 148 4 -> 0
+flat n 256 x0 0 rejected of 148 0 -> 4
+curved n 1024 x0 0 rejected of 148 12 -> 0
+flat n 1024 x0 0 rejected of 148 0 -> 12
+curved n 1024 x0 1/32 rejected of 148 12 -> 0
