@@ -1,0 +1,6 @@
+n=256 old e00/threshold 1.25000027939 target 1.25 max metric ratio error 2.7955e-07 rejected 8
+n=4096 old e00/threshold 1.12500000022 target 1.125 max metric ratio error 2.2101e-10 rejected 8
+n=65536 old e00/threshold 1.0625 target 1.0625 max metric ratio error 1.9251e-13 rejected 8
+n=1048576 old e00/threshold 1.03125 target 1.03125 max metric ratio error 1.771e-16 rejected 8
+n=16777216 old e00/threshold 1.015625 target 1.015625 max metric ratio error 1.6775e-19 rejected 8
+n=268435456 old e00/threshold 1.0078125 target 1.0078125 max metric ratio error 1.6131e-22 rejected 8
