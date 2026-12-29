@@ -1,5 +1,9 @@
 """Exercise the published replay checks on isolated copies, including both E(2) inputs."""
+import ast
+import csv
+import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -11,6 +15,24 @@ INPUTS = Path(__file__).resolve().parent / "inputs"
 COMMANDS = (("jacobian_verify.py",), ("gw_switch.py", "--verify"), ("warp_verify.py",),
             ("control_support.py",))
 GENERATORS = ("controlled_wall.py", "degree_jacobian.py")
+
+
+class AuditInventory(unittest.TestCase):
+    def test_archive(self):
+        root = INPUTS.parent
+        chapters = [p for p in root.glob("*.md") if p.name != "README.md"]
+        files = [p for p in INPUTS.rglob("*") if p.is_file()
+                 and "__pycache__" not in p.parts and not p.name.startswith(".")]
+        self.assertEqual((len(chapters), len(files)), (9, 250))
+        # Compute the file list from the evidence, not from untrusted paths
+        # in the checksum file. Detect missing and repeated entries as well.
+        expected = []
+        for path in chapters + files:
+            self.assertFalse(path.is_symlink(), path)
+            name = path.relative_to(root).as_posix()
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            expected.append(f"{digest}  {name}")
+        self.assertCountEqual((root / "SHA256SUMS").read_text().splitlines(), expected)
 
 
 class ReplayTests(unittest.TestCase):
@@ -49,6 +71,61 @@ class ReplayTests(unittest.TestCase):
                     self.assertNotEqual(result.returncode, 0)
                     self.assertIn("without -O", result.stderr)
                     self.assertEqual(result.stdout, "")
+
+    def test_historical_assertions_cannot_be_silently_disabled(self):
+        for script in sorted(INPUTS.glob("*.py")):
+            tree = ast.parse(script.read_bytes(), filename=script.name)
+            if not any(isinstance(node, ast.Assert) for node in ast.walk(tree)):
+                continue
+            with self.subTest(script=script.name):
+                # Check the stop before running a copy. An "assert __debug__"
+                # is itself removed by the optimizer.
+                stops = [i for i, node in enumerate(tree.body)
+                         if isinstance(node, ast.If) and ast.unparse(node.test) == "not __debug__"
+                         and isinstance(node.body[0], ast.Raise)]
+                self.assertEqual(len(stops), 1)
+                for node in tree.body[:stops[0]]:
+                    if isinstance(node, (ast.Import, ast.ImportFrom)):
+                        continue
+                    if isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant):
+                        continue
+                    # native_exact.py also defines three local paths/constants.
+                    self.assertEqual(script.name, "native_exact.py")
+                    self.assertIsInstance(node, ast.Assign)
+                if script.name in GENERATORS or any(c[0] == script.name for c in COMMANDS):
+                    continue  # Covered by the file-specific tests above.
+                with tempfile.TemporaryDirectory() as folder:
+                    path = Path(folder) / script.name
+                    shutil.copyfile(script, path)
+                    for flag in ("-O", "-OO"):
+                        result = subprocess.run(
+                            [sys.executable, "-I", "-B", flag, path.name], cwd=folder,
+                            text=True, capture_output=True, timeout=60)
+                        self.assertEqual(result.returncode, 1, result.stderr)
+                        self.assertRegex(result.stderr.splitlines()[-1], r"-O|[Aa]ssertions")
+                        self.assertEqual(result.stdout, "")
+                    self.assertEqual(list(Path(folder).iterdir()), [path])
+                    self.assertEqual(path.read_bytes(), script.read_bytes())
+
+    def test_inherited_optimization_cannot_publish_review_without_certificates(self):
+        # Mirror all seven review inputs, but deliberately omit 04_CERTIFICATES.
+        for name in ("python_reviews.py", "claims.csv", "formal-passports.csv",
+                     "passports.csv", "registered.csv", "python-tests.txt"):
+            shutil.copyfile(INPUTS / name, self.folder / name)
+        registry = self.folder / "02_REGISTRY" / "claims.csv"
+        registry.parent.mkdir()
+        shutil.copyfile(INPUTS.parents[1] / "claims.csv", registry)
+        report = self.folder / "python-reviews.csv"
+        for level in ("1", "2"):
+            with self.subTest(level=level):
+                result = subprocess.run(
+                    [sys.executable, "-B", "-S", "python_reviews.py"], cwd=self.folder,
+                    env={**os.environ, "PYTHONOPTIMIZE": level}, text=True,
+                    capture_output=True, timeout=30)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn("without -O", result.stderr)
+                self.assertEqual(result.stdout, "")
+                self.assertFalse(report.exists())
 
     def test_e2_valid_replay_is_portable(self):
         original = (INPUTS / "logs/controlled-wall.txt").read_text()
@@ -108,6 +185,61 @@ class ReplayTests(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn("AssertionError", result.stderr)
                 self.assertEqual(result.stdout, "")
+
+    def test_unambiguous_integer_witnesses(self):
+        # Python equality identifies 1 with true and can hide rounding of a
+        # non-integral number. A repeated key also hides the first value.
+        for name, command, before, after in [
+            ("gw-switch.json", COMMANDS[1], '"minimum":52', '"minimum":0,"minimum":52'),
+            ("gw-switch.json", COMMANDS[1], '"minimum":52', '"minimum":52.000000000000000001'),
+            ("gw-switch.json", COMMANDS[1], '"minimum":1,', '"minimum":true,'),
+            ("warp-dual.json", COMMANDS[2], '"power":7', '"power":6,"power":7'),
+            ("warp-dual.json", COMMANDS[2], '"power":7', '"power":7.000000000000000001'),
+            ("warp-dual.json", COMMANDS[2], '[[1,[', '[[true,['),
+        ]:
+            with self.subTest(name=name, change=after):
+                data = json.loads((INPUTS / name).read_bytes())
+                raw = json.dumps(data, separators=(",", ":"))
+                self.assertIn(before, raw)
+                (self.folder / name).write_text(raw.replace(before, after, 1))
+                result = self.invoke(command)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("AssertionError", result.stderr)
+                self.assertEqual(result.stdout, "")
+
+    def test_exchange_endpoints_and_change_the_report_digest(self):
+        # Neither event occurs in a k=0 witness. Exchanging all four
+        # endpoints leaves the totals, minima, margins and witnesses intact.
+        table = self.folder / "gw-switch-bounds.csv"
+        report = self.folder / "gw-switch.json"
+        data = json.loads(report.read_bytes())
+        with table.open(newline="") as f:
+            rows = list(csv.reader(f))
+        a, b = [r for r in rows if r[1] == "0" and r[0] in
+                ("GW190408_181802-v2", "GW190413_052954-v2")]
+        self.assertNotEqual(a[2:], b[2:])
+        a[2:], b[2:] = b[2:], a[2:]
+        with table.open("w", newline="") as f:
+            csv.writer(f).writerows(rows)
+        data["bounds_sha256"] = hashlib.sha256(table.read_bytes()).hexdigest()
+        report.write_text(json.dumps(data))
+        result = self.invoke(COMMANDS[1])
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("unexpected event endpoints", result.stderr)
+        self.assertEqual(result.stdout, "")
+
+    def test_equivalent_witnesses(self):
+        report = self.folder / "gw-switch.json"
+        report.write_text(json.dumps(json.loads(report.read_bytes()), sort_keys=True))
+        gw = self.invoke(COMMANDS[1])
+        self.assertEqual(gw.returncode, 0, gw.stderr)
+        # The polynomial witness may be scaled and rows supplied in any order.
+        dual = json.loads((self.folder / "warp-dual.json").read_bytes())
+        dual["scale"] *= 2
+        dual["rows"] = [[i, [2*x for x in row]] for i, row in reversed(dual["rows"])]
+        (self.folder / "other.json").write_text(json.dumps(dual, sort_keys=True))
+        result = self.invoke(("warp_verify.py", "other.json"))
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_changed_or_missing_evidence(self):
         def bad_determinant(data):

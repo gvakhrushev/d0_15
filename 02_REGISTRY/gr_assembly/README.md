@@ -184,6 +184,7 @@ label nor a digest supplied in a PR description grants permission. The command
 
 | Batch | Reviewed change (SHA-256) | Contents |
 | --- | --- | --- |
+| `comparison-reserve` | `3ab1cb62b72e15ade31cb14d7d8bbeeb6c64ee512c3bbc436a9893c375ad10b4` | Four revisions on late comparisons in [PR 535](https://github.com/gvakhrushev/d0_15/pull/535) following [PR 609](https://github.com/gvakhrushev/d0_15/pull/609) |
 | `december-b` | `0b43411e51333bae73899e5faa390d2191b16b4becf41430c966b76bf7460fd6` | B1, B2, B4, B44-front and the original study (993 paths) |
 | `december-c` | `f4d15c57a9dd42ddd7553604692ee8dbd79a0a116e7087270e36ab5668990561` | C1 through C12 (1370 paths) |
 | `december-d` | `c6287c177b29da19b04abb97a4dfb760cea03589838b5d97739c98d3f8b2cc63` | D3, D4 and D8 through D23 (962 paths) |
@@ -204,11 +205,15 @@ label nor a digest supplied in a PR description grants permission. The command
 | `december-d18-d19` | `5e2b766435acde52ca4e87b3df583933754ea16979dc7216e3e5f288f45a7b5c` | D18 and D19 [original history](https://github.com/gvakhrushev/d0_15/commit/7621042d20d584ad1a559f29506fade9b1ca5848) and [verified delivery](https://github.com/gvakhrushev/d0_15/pull/571) (11 notes, 9 checks, 9 records, runner and notice) |
 | `affine-replay` | `b6f0c6922484e2a1b95cc160918c9ce40c559e704514d08bba986b724eeb193d` | Repeat just the three exact computations in [#566](https://github.com/gvakhrushev/d0_15/pull/566) (3 existing programs) |
 | `december-links` | `274e9cf6b1ba6419bbc55b69eccd5c5ec010a88d2c3ec6aa5812c3e6058d6573` | Pin twelve research links and correct five line ranges in existing draft text (16 paths) |
+| `core-prefix-arithmetic` | `e1c061de3e8b1577610148188f221b4c2a87e4b7d7c2e7eedf7c27d766531dc3` | Preserve coordinate differences and matrix rank in the finite examples of Tracks 28 and 29 (2 existing programs) |
 | `core-regressions` | `a6b903819493366e8b46e2741555620e2f355251a03b235c532caa46bce45d15` | Exact R5 bounds and numerical checks for Tracks 10, 21, 22 and 23, with their guide and inventory (7 paths) |
 | `comparison-archive` | `d88fea7b0e0c85552f2217abde4c3bccace38fb44ea4f8f831d79007f879b8a8` | Preparation, observation and comparison from [PR 535](https://github.com/gvakhrushev/d0_15/pull/535), first reviewed snapshot (40 additions) |
+| `december-m1-jump` | `e1d66f238bc31088b65baaf03d8d83c7439133f57700865568f52f07977fb7b8` | D8 §§32–40 and their replay in [PR 625](https://github.com/gvakhrushev/d0_15/pull/625) |
 | `december-b10c` | `62186cc1a790adac9837937ed063c7b01fa7621f2aeaa2e395a7b42b3deec900` | Check the B10c continuation after SVD failure, close the B9 input file and test the solver. Preserve all original logs (4 paths) |
 | `december-b42` | `ce174c48bc358f41a9e07c3635dbe9e93abb2c3f647ed55f14f11b2fef7baf66` | Distinguish the five separate margin runs from the failing joint sample. Preserve the operators and expected output (2 paths) |
+| `december-checks` | `c54f45ae4f785074df60db56f86a2c7b59cfc9481db6096f7a1d9041e35fdc66` | Protect 13 assertions in ten programs and check the December runner, its tests and guide. Keep all 48 reference reports unchanged (13 paths) |
 | `december-replay` | `cde75b05f9852f89e7e217de9834379c5c672c7365033bed23107a768f0fd494` | Clean table initialization, finite comparisons, regression tests and guide. No reference outputs (4 paths) |
+| `book-review` | `f263970f347e82748c67afcad54b73d4917cd0f47536333da2b6f0f7454e8f66` | Reading journal for books 00–09 from [PR 532](https://github.com/gvakhrushev/d0_15/pull/532) (one addition) |
 | `december-width` | `b9870f69e5c7683f3cb18d22d0c74bed660a1df4ee150aacb29c27699cbd21c4` | One archive guide and the exact merge retaining three historical inputs, including seven width files |
 | `december-b409` | `b1967157b5e4003f6c6337c0dc1561ff61f90ebeabcc45f21324bf70420b8206` | B4-09 imports, finite Ricci checks and replay instructions (4 paths) |
 
@@ -237,6 +242,16 @@ cross-coupled completions and disconnected finite-amplitude branches open.
 The programs retain their research status. No application or decision of
 the accepted family changes.
 
+**Reading journal for books 00–09.**
+
+> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+
+The [journal](https://github.com/gvakhrushev/d0_15/blob/d5f3d2f65a37bf00bce3bcc3b16206042046df13/02_REGISTRY/research/sources/d0_books_maintenance/REVIEW_RU.md)
+records the checks and cites the scripts used in the shared GR argument.
+Its reproduction steps refer to the [reviewed books](https://github.com/gvakhrushev/d0_15/tree/9d85f3e9546a9a8e4b007e080796cf6603119607/01_BOOKS).
+The receipt covers only this journal. The books, coverage tables and task
+retirement remain with the original worker in [#532](https://github.com/gvakhrushev/d0_15/pull/532).
+
 The Core Paper delivery adapts [the proposed supporting modules](https://github.com/gvakhrushev/d0_15/tree/3f81a30f99e5fbe094bfe963397e977c035c966d/03_FORMALIZATION/D0/GRClosure)
 on top of [the torus and coframe changes](https://github.com/gvakhrushev/d0_15/pull/523).
 It adds 15 Lean files with a draft notice, 18 Python files and an inventory
@@ -260,6 +275,28 @@ entries. The FLRW metric and the coefficients of the heat series are inputs.
 The time component detects the trace coefficient where the scalar derivative
 is nonzero. A positive constant scalar alone leaves the coefficient free.
 The large-radius density limit is distinct from the small-time expansion.
+
+**Two paid passes and the jump profile in [#625](https://github.com/gvakhrushev/d0_15/pull/625).**
+
+> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+
+The [D8 snapshot](https://github.com/gvakhrushev/d0_15/tree/553b955cee3900f70f3114be12d154c07415ab8e/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1)
+adds two finite checks and extends the ledger, its runner and its transcript.
+The first 46 lines of the transcript are unchanged. The additional ten
+lines test finite examples. The radius in (84) assumes a common label
+before the coordinate is requested. The two passes in §36 can agree for
+different spans. The bound in (95) requires a nonnegative harmonic reading.
+Applying (87) still requires a link to the actual transfer.
+
+**Reserve for a late comparison in [#535](https://github.com/gvakhrushev/d0_15/pull/535).**
+
+> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+
+The [third snapshot](https://github.com/gvakhrushev/d0_15/tree/92f93506ec6b2d574a1e2c94c0306b16a84ca183/02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29)
+updates two notes, one Lean file and one finite check from [#609](https://github.com/gvakhrushev/d0_15/pull/609).
+In §6т, equations (102)–(109) assume the right to request a late comparison
+and a common reserve that can be carried forward. Whether M1 supplies these
+conditions remains open.
 
 The B4-09 follow-up preserves [the original B snapshot](https://github.com/gvakhrushev/d0_15/pull/518)
 and its expected outputs in Git. It restores three definitions from

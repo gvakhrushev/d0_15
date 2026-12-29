@@ -278,12 +278,25 @@ def check_paths(batch, paths):
         # The three programs retain their Research-only docstrings. The detailed
         # notice in the guide is pinned before delivery and cannot be edited here.
         return GUIDE
+    if batch == "comparison-reserve":
+        folder = guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/"
+        files = ("PRECISION_COST_RU.md", "PRICE_OF_ORDER_RU.md",
+                 "Preparation.lean", "check_scene_clock.py")
+        if paths != {folder + p: ("100644", "100644", "M") for p in files}:
+            raise ValueError("Expected only the four late comparison revisions from PR 535")
+        return GUIDE
     if batch == "december-links":
         expected = {PACKAGE + "work/" + name + "_RU.md": ("100644", "100644", "M")
                     for name in LINK_REPAIRS}
         if paths != expected:
             raise ValueError("Only the sixteen reviewed documents may receive link fixes")
         return B_NOTICE
+    if batch == "core-prefix-arithmetic":
+        files = ("04_CERTIFICATES/vp_track28_condensed_liquid_propinquity.py",
+                 "04_CERTIFICATES/vp_track29_condensed_to_gr.py")
+        if paths != {p: ("100644", "100644", "M") for p in files}:
+            raise ValueError("Only the two reviewed Track 28 and 29 programs may change")
+        return CORE_NOTICE
     if batch == "core-regressions":
         files = (CORE_NOTICE, CORE_REPORT, CORE_DIR + "R5CliffordFockDichotomy.lean",
                  "04_CERTIFICATES/vp_track10_r5_selection_boundary.py",
@@ -296,6 +309,15 @@ def check_paths(batch, paths):
     if batch == "comparison-archive":
         if paths != {p: ("000000", "100644", "A") for p in OBSERVATIONS_535}:
             raise ValueError("Only the forty reviewed additions from PR 535 may be delivered")
+        return GUIDE
+    if batch == "december-m1-jump":
+        folder = PACKAGE + "work/D8/M1/"
+        edits = ("M1_LEDGER_RU.md", "check_m1.py", "replay.txt")
+        expected = {folder + p: ("100644", "100644", "M") for p in edits}
+        for script in ("check_jump_profile.py", "check_paid_lift.py"):
+            expected[folder + script] = ("000000", "100644", "A")
+        if paths != expected:
+            raise ValueError("Expected only the M1 jump argument, checks and replay in D8")
         return GUIDE
     if batch == "december-b10c":
         work = PACKAGE + "work/"
@@ -312,6 +334,15 @@ def check_paths(batch, paths):
         if paths != expected:
             raise ValueError("Only the B42 margin command and its replay instructions may change")
         return folder + "RESULT_RU.md"
+    if batch == "december-checks":
+        scripts = PACKAGE + "scripts/"
+        names = ("README.md", "run.py", "test_replay.py", "lattice_modes.py",
+                 "length_test.py", "order_names.py", "order_question.py", "repaired_star.py",
+                 "repo_crosscheck.py", "retained_letters.py", "skew.py", "staggered.py",
+                 "weak_limit.py")
+        if paths != {scripts + f: ("100644", "100644", "M") for f in names}:
+            raise ValueError("Only the December runner, guide, tests and ten checks may change")
+        return scripts + "README.md"
     if batch == "december-replay":
         scripts = PACKAGE + "scripts/"
         expected = {scripts + f: ("100644", "100644", "M")
@@ -320,6 +351,11 @@ def check_paths(batch, paths):
         if paths != expected:
             raise ValueError("Outside the four approved December replay files")
         return scripts + "README.md"
+    if batch == "book-review":
+        journal = guard.RESEARCH + "sources/d0_books_maintenance/REVIEW_RU.md"
+        if paths != {journal: ("000000", "100644", "A")}:
+            raise ValueError("Only the new book review journal from PR 532 may be delivered")
+        return GUIDE
     if batch == "december-width":
         if paths != {WIDTH_NOTICE: ("000000", "100644", "A")}:
             raise ValueError("Only the historical width notice may enter the checkout")

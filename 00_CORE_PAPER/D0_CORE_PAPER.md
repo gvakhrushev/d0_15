@@ -254,6 +254,53 @@ common $c>0$ for that tower. The stagewise result `coframeCov_stage_det`
 avoids this incompatibility by using the realized metric at one stage
 without summing over stages.
 
+### When do local metric readings give one continuous field?
+
+Let $\pi:S\to T$ be an effective epimorphism of light profinite spaces.
+The [metric descent argument](../03_FORMALIZATION/D0/Condensed/CondensedLorentzianDescent.lean)
+starts with a continuous invertible coframe $E$ on $S$. The readings
+$g=E^\mathsf{T}\eta E$ descend uniquely when they agree at any two points
+over the same point of $T$. This comparison concerns $g$ itself.
+For instance $E$ and $-E$ give the same matrix. Since
+$\det g=-(\det E)^2$, compactness gives a uniform gap from zero.
+
+**Which operators enter the comparison?** The original hypothesis
+`hmatch` in `condensed_lorentzian_core_family_closure` compares each lift
+with a member of every bounded family $R$. Taking the zero family and
+the bound zero forces the norm of each lift to vanish. A weaker
+comparison suffices. Restrict the families to right inverses
+$P_tR_t=I$. A uniform bound on those inverses then controls the lifts
+and hence the lifted residual when the supplied residual vanishes in
+the limit (`condensed_lorentzian_estimates_of_right_inverse_match`). One must still exhibit $P$, the right inverses and the
+comparison for the physical data. The geometric decay estimate also
+takes its own constants as inputs.
+
+**Two indices matter.** In the [symmetric perturbation model](../03_FORMALIZATION/D0/Condensed/CondensedEinsteinBianchi.lean)
+ten sequences specify the independent entries of a symmetric matrix.
+Let $m$ index a Cauchy sequence of perturbations and fix a coordinate $n$.
+If $g_0$ is symmetric and $\det(g_0+u_m(n))\le -c^2$ with the same $c>0$
+for all $m$, continuity of the determinant preserves the bound at the
+limit. A negative determinant at each finite step alone would allow a
+singular limit. For instance $\operatorname{diag}(-1/(m+1),1,1,1)$
+has determinant tending to zero.
+
+Now fix a perturbation $u$ and let $n$ tend to infinity. All ten entries
+of $u(n)$ tend to zero, so the determinant tends to $\det g_0$. There
+exists a perturbation with $\det(g_0+u(n))\le -c^2$ at every $n$ exactly
+when $\det g_0\le -c^2$. The zero perturbation proves sufficiency.
+In particular a zero background cannot support such a gap. The fixed
+point for the ten component
+shifts solves a prescribed recurrence. Identifying that recurrence with
+a field equation requires a separate derivation.
+
+For a continuous family of Kottler parameters the model applies the
+radial identities pointwise at nonzero radii where the profile is nonzero.
+If $9M(t)^2\Lambda(t)<1$ everywhere, compactness makes the gap uniform.
+For the separate FLRW time-component test, one sampled nonzero derivative
+of the scalar curvature forces the trace coefficient to equal $-1/2$.
+If every sampled derivative vanishes, every coefficient passes. The
+earlier bounce at time one supplies a single decisive sample.
+
 ## 5. Coding, grids and interpolation
 
 The [two-sided coding](../03_FORMALIZATION/D0/Condensed/GoldenTorusCoding.lean)
@@ -282,6 +329,64 @@ step. Couplings sampled at integers admit an ambiguity. The functions
 $a+cs$ and $a+cs+A\sin(2\pi s)$ agree at each integer. Their derivatives
 there differ by $2\pi A$. A claim about a continuous derivative must
 therefore specify the interpolation law.
+
+### What converges in the sequence and grid models?
+
+**Sequences.** A [record](../03_FORMALIZATION/D0/Condensed/CondensedLiquidCompleteness.lean)
+consists of a real sequence and an upper bound for every partial sum
+of its absolute $p$-powers. For $0<p\le 1$ put
+
+$$
+d_p(u,v)=\sum_{k=0}^\infty |u_k-v_k|^p.
+$$
+
+Two records of the zero sequence with bounds zero and one are distinct
+and have distance zero. Hence $d_p$ is a pseudometric on records and a
+metric on the underlying sequences. In `pLiquid_cauchy_converges` each
+coordinate of a Cauchy sequence converges in $\mathbb R$. Passing to the
+limit first in finite sums keeps a common tail estimate for the distance
+to the limit. The limit sequence is unique. For the right shift $S$
+with zero first coordinate, $Tu=c+\varphi^{-1}Su$ scales this distance
+by $\varphi^{-p}<1$ and has a unique fixed sequence. These statements
+concern $\ell^p$. Extension along measures on general profinite spaces
+requires a further argument.
+
+**Grids.** The [finite comparison](../03_FORMALIZATION/D0/Condensed/CondensedQuantumPropinquity.lean)
+averages a matrix observable with probability weights on a nonempty
+grid. Two such averages on the same grid differ in norm by at most
+$2c_{\max}$ times the supplied horizontal Lipschitz bound. To
+transfer the weights to a grid of size $M>0$, choose one nearby target
+point for each source point and add weights with the same image. The
+same transported weights work for every observable with the specified
+bound at most one. The error is at most $\pi c_{\max}/M$
+(`stage_weights_match`).
+
+A numerical model assigns a distance to the grid indices. It sets $d(m,m)=0$
+and, for $m\ne n$, adds the two grid error bounds
+
+$$
+d(m,n)=\pi c_{\max}(10^{-m}+10^{-n}).
+$$
+
+If $c_{\max}\le C$ throughout a family, the tail with $m,n\ge N$ is
+bounded by $2\pi C\,10^{-N}$ uniformly. This uses the common bound
+alone. Conversely the uniform Cauchy property for this formula bounds
+$c_{\max}$ throughout the family. Apply it with tolerance one at two
+consecutive indices beyond the common threshold. No continuity in the
+profinite parameter enters either direction.
+
+The [target record](../03_FORMALIZATION/D0/Bridge/GromovHausdorff.lean)
+lets its constructor choose two propositions. In the example every stage
+uses the same type of observables. The chosen propositions check inequalities
+on supplied bounds and a Cauchy estimate for the index distance. The
+predicate on distances also accepts the identically zero function
+(`latremoliereBridgeMetric_zero`). With a zero Dirac field, every
+constant matrix admits a record of zero bound
+(`looseScale_constant_kernel`). To deduce
+a bound on quantum propinquity one must still specify the quantum metric
+spaces, justify the Lip-norms and bound the extent of admissible tunnels.
+[Book 07](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0752-which-limit-would-finish-the-argument)
+records this open step.
 
 ## 6. Geometry and heat coefficients with prescribed inputs
 

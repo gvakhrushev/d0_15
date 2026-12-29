@@ -1865,6 +1865,31 @@ class AssemblyTests(unittest.TestCase):
             with self.subTest(extra=p), self.assertRaises(ValueError):
                 d.check_paths(key, {**paths, p: edit})
 
+    def test_prefix_arithmetic_only_updates_the_two_existing_programs(self):
+        import gr_drafts as d
+
+        batch = "core-prefix-arithmetic"
+        edit = ("100644", "100644", "M")
+        paths = {
+            "04_CERTIFICATES/vp_track28_condensed_liquid_propinquity.py": edit,
+            "04_CERTIFICATES/vp_track29_condensed_to_gr.py": edit,
+        }
+        self.assertEqual(d.check_paths(batch, paths), d.CORE_NOTICE)
+        for name in paths:
+            rest = {p: mode for p, mode in paths.items() if p != name}
+            with self.subTest(missing=name), self.assertRaises(ValueError):
+                d.check_paths(batch, rest)
+            with self.subTest(replaced=name), self.assertRaises(ValueError):
+                d.check_paths(batch, {**rest, name + ".bak": edit})
+            for mode in (("000000", "100644", "A"), ("100644", "000000", "D"),
+                         ("100644", "100755", "M"), ("100644", "120000", "T")):
+                with self.subTest(name=name, mode=mode), self.assertRaises(ValueError):
+                    d.check_paths(batch, {**paths, name: mode})
+        for extra in (d.GUIDE, d.CORE_NOTICE, d.TRACK_RUNNER, d.CORE_REPORT,
+                      d.guard.RESEARCH + "D0_GR_CLOSURE_CONTRACT_RU.md"):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                d.check_paths(batch, {**paths, extra: edit})
+
     def test_core_regressions_only_modify_reviewed_files(self):
         import gr_drafts as d
 
@@ -1915,6 +1940,30 @@ class AssemblyTests(unittest.TestCase):
             with self.subTest(extra=other), self.assertRaises(ValueError):
                 d.check_paths(key, {**paths, other: ("100644", "100644", "M")})
 
+    def test_m1_jump_keeps_the_previous_ledger_and_limits_new_inputs(self):
+        import gr_drafts as d
+
+        folder = d.PACKAGE + "work/D8/M1/"
+        key = "december-m1-jump"
+        edit, new = ("100644", "100644", "M"), ("000000", "100644", "A")
+        paths = {folder + p: edit for p in ("M1_LEDGER_RU.md", "check_m1.py", "replay.txt")}
+        paths[folder + "check_jump_profile.py"] = new
+        paths[folder + "check_paid_lift.py"] = new
+        self.assertEqual(d.check_paths(key, paths), d.GUIDE)
+        for path, change in paths.items():
+            partial = paths.copy()
+            del partial[path]
+            with self.subTest(missing=path), self.assertRaises(ValueError):
+                d.check_paths(key, partial)
+            for mode in (edit if change == new else new, ("100644", "000000", "D"),
+                         (change[0], "100755", change[2]), (change[0], "120000", change[2])):
+                with self.subTest(path=path, mode=mode), self.assertRaises(ValueError):
+                    d.check_paths(key, {**paths, path: mode})
+        for other in (d.GUIDE, d.guard.RESEARCH + "D0_GR_CLOSURE_CONTRACT_RU.md",
+                      d.PACKAGE + "work/D8/check_record.py", folder + "other.py"):
+            with self.subTest(extra=other), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, other: edit})
+
     def test_b10c_delivery_preserves_input_operators_and_replay_logs(self):
         import gr_drafts as d
 
@@ -1952,6 +2001,34 @@ class AssemblyTests(unittest.TestCase):
             with self.subTest(changed=p), self.assertRaises(ValueError):
                 d.check_paths(key, {**paths, folder + p: ("100644", "100644", "M")})
 
+    def test_december_checks_exclude_reports_and_require_every_existing_input(self):
+        import gr_drafts as d
+
+        batch = "december-checks"
+        scripts = d.PACKAGE + "scripts/"
+        edit = ("100644", "100644", "M")
+        names = ("README.md", "run.py", "test_replay.py", "lattice_modes.py",
+                 "length_test.py", "order_names.py", "order_question.py", "repaired_star.py",
+                 "repo_crosscheck.py", "retained_letters.py", "skew.py", "staggered.py",
+                 "weak_limit.py")
+        paths = {scripts + f: edit for f in names}
+        self.assertEqual(len(paths), 13)
+        self.assertEqual(d.check_paths(batch, paths), scripts + "README.md")
+        for name in paths:
+            rest = {p: mode for p, mode in paths.items() if p != name}
+            with self.subTest(missing=name), self.assertRaises(ValueError):
+                d.check_paths(batch, rest)
+            with self.subTest(substitute=name), self.assertRaises(ValueError):
+                d.check_paths(batch, {**rest, scripts + "expected/order_question.txt": edit})
+            for mode in (("000000", "100644", "A"), ("100644", "000000", "D"),
+                         ("100644", "100755", "M"), ("100644", "120000", "T")):
+                with self.subTest(name=name, mode=mode), self.assertRaises(ValueError):
+                    d.check_paths(batch, {**paths, name: mode})
+        for extra in (d.GUIDE, scripts + "axis.py", scripts + "frame_rows.py",
+                      scripts + "expected/axis.txt", scripts + "expected/frame_rows.txt"):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                d.check_paths(batch, {**paths, extra: edit})
+
     def test_cold_replay_cannot_deliver_other_calculations_or_reports(self):
         import gr_drafts as d
 
@@ -1969,6 +2046,28 @@ class AssemblyTests(unittest.TestCase):
         for p in ("axis.py", "frame_rows.py", "expected/axis.txt", "expected/frame_rows.txt"):
             with self.subTest(changed=p), self.assertRaises(ValueError):
                 d.check_paths(key, {**paths, scripts + p: ("100644", "100644", "M")})
+
+    def test_book_review_receipt_does_not_cover_the_worker_or_the_books(self):
+        import gr_drafts as d
+
+        path = "02_REGISTRY/research/sources/d0_books_maintenance/REVIEW_RU.md"
+        key = "book-review"
+        add = ("000000", "100644", "A")
+        self.assertEqual(d.check_paths(key, {path: add}), d.GUIDE)
+        with self.assertRaises(ValueError):
+            d.check_paths(key, {})
+        for mode in (("100644", "100644", "M"), ("000000", "120000", "A"),
+                     ("000000", "100755", "A"), ("100644", "000000", "D")):
+            with self.subTest(mode=mode), self.assertRaises(ValueError):
+                d.check_paths(key, {path: mode})
+        for other in ("00_WORK/manifest.json", "00_WORK/tasks/WRK-D0-BOOKS-AND-CLEANUP.md",
+                      "01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md",
+                      "02_REGISTRY/claims.csv", "02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md",
+                      path.replace("REVIEW_RU.md", "README.md")):
+            with self.subTest(replaced=other), self.assertRaises(ValueError):
+                d.check_paths(key, {other: add})
+            with self.subTest(extra=other), self.assertRaises(ValueError):
+                d.check_paths(key, {path: add, other: ("100644", "100644", "M")})
 
     def test_width_delivery_requires_the_actual_historical_merge(self):
         import gr_drafts as d
@@ -2013,6 +2112,30 @@ class AssemblyTests(unittest.TestCase):
                       d.PACKAGE + "work/D8/transport/GRID_RU.md", "tools/gr_drafts.py"):
             with self.subTest(extra=extra), self.assertRaises(ValueError):
                 d.check_paths(key, {**paths, extra: add})
+
+    def test_retained_reserve_requires_four_existing_regular_files(self):
+        import gr_drafts as d
+
+        folder = d.guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/"
+        key = "comparison-reserve"
+        edit = ("100644", "100644", "M")
+        paths = {folder + name: edit for name in (
+            "PRECISION_COST_RU.md", "PRICE_OF_ORDER_RU.md", "Preparation.lean",
+            "check_scene_clock.py")}
+        self.assertEqual(d.check_paths(key, paths), d.GUIDE)
+        for path in paths:
+            partial = paths.copy()
+            del partial[path]
+            with self.subTest(missing=path), self.assertRaises(ValueError):
+                d.check_paths(key, partial)
+            for mode in (("000000", "100644", "A"), ("100644", "000000", "D"),
+                         ("100644", "120000", "M"), ("100644", "100755", "M")):
+                with self.subTest(path=path, mode=mode), self.assertRaises(ValueError):
+                    d.check_paths(key, {**paths, path: mode})
+        for other in (d.GUIDE, "00_WORK/manifest.json", folder + "ComparisonStorage.lean",
+                      folder + "check_jump_descent.py"):
+            with self.subTest(extra=other), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, other: edit})
 
     def test_b409_replay_repair_preserves_programs_and_outputs(self):
         import gr_drafts as d

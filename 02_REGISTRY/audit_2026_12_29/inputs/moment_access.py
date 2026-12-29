@@ -2,13 +2,14 @@
 Exact piecewise integration and zero-error decoding for an adversarial interval.
 Run with unoptimized Python 3.11+. Writes a JSON trace to stdout.
 """
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 from fractions import Fraction as Q
 from itertools import product
 from math import comb
 from collections import Counter
 from bisect import bisect_left, bisect_right
 import json
-assert __debug__
 D=((1,2,6),(0,4,5))
 def moments(points):
     return [sum(d**r for d in points) for r in range(4)]
