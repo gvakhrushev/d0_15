@@ -1,6 +1,6 @@
 # Проверка B46: малый шаг букв
 
-**Ответ.** Теорема [B46](https://github.com/gvakhrushev/d0_15/blob/52929b137/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/B46/RESULT_RU.md) верна **после исправления шага 3**. В нём пропущен один случай, исправление ниже. Входов оно не добавляет.
+**Ответ.** Теорема [B46](https://github.com/gvakhrushev/d0_15/blob/52929b137796544a75a4cac9625c7f68675639ae/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/B46/RESULT_RU.md) верна **после исправления шага 3**. В нём пропущен один случай, исправление ниже. Входов оно не добавляет.
 
 | Место | Итог |
 | --- | --- |
