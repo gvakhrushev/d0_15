@@ -95,11 +95,17 @@ import D0.Combinatorics.TripartiteSignatureGeneral
 import D0.Complexity.HeatTraceLyapunov
 import D0.Condensed.CoframeCovarianceTower
 import D0.Condensed.ColumnFiniteSolidTower
+import D0.Condensed.CondensedADMHamiltonianGR
 import D0.Condensed.CondensedEinsteinBianchi
+import D0.Condensed.CondensedGeodesicRaychaudhuri
+import D0.Condensed.CondensedKerrNewmanBH
 import D0.Condensed.CondensedLiquidCompleteness
+import D0.Condensed.CondensedLorentzianCausalWave
 import D0.Condensed.CondensedLorentzianDescent
 import D0.Condensed.CondensedPhiVacuum
+import D0.Condensed.CondensedPositiveEnergyADM
 import D0.Condensed.CondensedQuantumPropinquity
+import D0.Condensed.CondensedSpectralActionGravity
 import D0.Condensed.FiberSpectralPropinquity
 import D0.Condensed.GoldenMarkovPartition
 import D0.Condensed.GoldenRGFlow
@@ -110,6 +116,9 @@ import D0.Condensed.LightLiquidFunctor
 import D0.Condensed.LightSolidLiquidBridge
 import D0.Condensed.LightVerificationSheaf
 import D0.Condensed.MittagLefflerCovariance
+import D0.Condensed.OperatorNaturality
+import D0.Condensed.ProfiniteSupport
+import D0.Condensed.ProjectiveSystem
 import D0.Condensed.RecordTransfer
 import D0.Condensed.SectionOperator
 import D0.Condensed.SectionResidual
