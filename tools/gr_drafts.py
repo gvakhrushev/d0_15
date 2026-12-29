@@ -151,7 +151,23 @@ def check_b409_sources(old, new):
         raise ValueError("Only the Ricci check may change in one_coord.py")
 
 
+ADDITIONS_NOTICE = PACKAGE + "DRAFT_ADDITIONS_RU.md"
+ADDITIONS = {
+    ADDITIONS_NOTICE, PACKAGE + "replay_additions.py",
+    *(PACKAGE + "work/C3/" + name for name in (
+        "EXCHANGE_BEAT_RU.md", "EXCHANGE_BEAT_RAYS_RU.md", "EXCHANGE_BEAT_TRANSPORT_RU.md",
+        "EXCHANGE_BEAT_READ_RU.md", "exchange_beat.py")),
+    *(PACKAGE + "work/D8/" + name for name in ("GRID_RU.md", "check_grid.py")),
+    *(PACKAGE + "work/D10-D23/roles/" + name for name in (
+        "PRICE_SUPPORT_RU.md", "check_price_support.py", "price_support_expected.txt")),
+}
+
+
 def check_paths(batch, paths):
+    if batch == "december-additions":
+        if paths != {p: ("000000", "100644", "A") for p in ADDITIONS}:
+            raise ValueError("Outside the fixed C3, D8 and D10 additions")
+        return ADDITIONS_NOTICE
     if batch == "december-b409":
         notice = B409 + "README.md"
         edit = ("100644", "100644", "M")

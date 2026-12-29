@@ -1763,6 +1763,26 @@ class AssemblyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 delivery.check_paths(key, {notice: addition, name: mode})
 
+    def test_additional_drafts_only_allow_twelve_new_regular_files(self):
+        import gr_drafts as d
+
+        key = "december-additions"
+        add = ("000000", "100644", "A")
+        paths = {p: add for p in d.ADDITIONS}
+        self.assertEqual(len(paths), 12)
+        self.assertEqual(d.check_paths(key, paths), d.PACKAGE + "DRAFT_ADDITIONS_RU.md")
+        for p in paths:
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                d.check_paths(key, {name: add for name in paths if name != p})
+            for mode in (("100644", "100644", "M"), ("000000", "120000", "A"),
+                         ("000000", "100755", "A"), ("100644", "000000", "D")):
+                with self.subTest(path=p, mode=mode), self.assertRaises(ValueError):
+                    d.check_paths(key, {**paths, p: mode})
+        for extra in (d.GUIDE, d.PACKAGE + "DRAFT_D_RU.md", d.PACKAGE + "work/D8/OUTPUT.txt",
+                      d.PACKAGE + "work/D8/transport/GRID_RU.md", "tools/gr_drafts.py"):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, extra: add})
+
     def test_b409_replay_repair_preserves_programs_and_outputs(self):
         import gr_drafts as d
 
