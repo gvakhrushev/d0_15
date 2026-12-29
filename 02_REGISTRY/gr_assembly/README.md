@@ -160,6 +160,7 @@ label nor a digest supplied in a PR description grants permission. The command
 | `december-c` | `f4d15c57a9dd42ddd7553604692ee8dbd79a0a116e7087270e36ab5668990561` | C1 through C12 (1370 paths) |
 | `december-d` | `c6287c177b29da19b04abb97a4dfb760cea03589838b5d97739c98d3f8b2cc63` | D3, D4 and D8 through D23 (962 paths) |
 | `core-support` | `45d313b118f8eac0e8a384ea85f9a5847340fa3c934d67229c9e2b39c0684ac5` | Scoped Core Paper modules, finite tests and reading guide (37 paths) |
+| `core-grid-heat` | `c534949265304a93bb158496179b03169522d081f6d00fc065c8a43c3f45206f` | Matrix observations, heat sums, commutators and grid estimates (11 paths) |
 
 The Core Paper delivery adapts [the proposed supporting modules](https://github.com/gvakhrushev/d0_15/tree/3f81a30f99e5fbe094bfe963397e977c035c966d/03_FORMALIZATION/D0/GRClosure)
 on top of [the torus and coframe changes](https://github.com/gvakhrushev/d0_15/pull/523).
@@ -169,6 +170,14 @@ of source declarations. The two existing files may only gain the matching
 claims, Lean proof of the reviewed family or historical evidence is outside
 this receipt. The draft has its own hypotheses for the family, the probes
 and the dynamics. Check them before using any of its lemmas.
+
+The next delivery uses [Track 18](https://github.com/gvakhrushev/d0_15/commit/d14a951819a725520564b857144cb695578c2fcd)
+and [Track 19](https://github.com/gvakhrushev/d0_15/commit/fa242b43258aca8a15892f9dc6eca66c4f229102).
+It adds four supporting modules and two finite checks. The five edits cover
+their imports, support rows, inventory, draft guide and two entries in the
+example runner. The original checks stay in place. The examples examine the
+role of the cutoff, the supplied upper bounds and the derivations. Quantum
+distance, spectral reconstruction and a physical Weyl law remain open.
 
 <a id="which-physical-step-is-still-missing"></a>
 

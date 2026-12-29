@@ -58,15 +58,57 @@ def check_core_paths(paths):
     return CORE_NOTICE
 
 
+GRID_RUNNER = "04_CERTIFICATES/vp_run_all_core_tracks.py"
+GRID_TRACKS = {
+    18: ("vp_track18_noncomm_propinquity_heattrace.py",
+         ("D0.Condensed.FiberSpectralPropinquity", "D0.GRClosure.HeatTraceWeylAsymptotics")),
+    19: ("vp_track19_connes_latremoliere.py",
+         ("D0.Condensed.LatremoliereBridgePropinquity", "D0.GRClosure.ConnesSpectralTripleTorus")),
+}
+
+
+def check_grid_paths(paths):
+    """Exactly four new modules, two new checks and five reviewed projections."""
+    addition = ("000000", "100644", "A")
+    expected = {p: ("100644", "100644", "M")
+                for p in (SUPPORT, IMPORTS, CORE_REPORT, CORE_NOTICE, GRID_RUNNER)}
+    for script, modules in GRID_TRACKS.values():
+        expected["04_CERTIFICATES/" + script] = addition
+        for name in modules:
+            expected["03_FORMALIZATION/" + name.replace(".", "/") + ".lean"] = addition
+    if paths != expected:
+        raise ValueError("Outside the reviewed grid and heat examples")
+    return CORE_NOTICE
+
+
+def check_grid_indexes(old, new):
+    check_module_indexes([(name, script) for script, names in GRID_TRACKS.values()
+                          for name in names], old, new)
+    rows = "".join(f'    ("Track {i}", "{script}"),\n' for i, (script, _) in GRID_TRACKS.items())
+    anchor = '    ("Track 17", "vp_lean_depth_audit.py"),\n'
+    runner = old(GRID_RUNNER)
+    if runner.count(anchor) != 1 or new(GRID_RUNNER) != runner.replace(anchor, anchor + rows):
+        raise ValueError("Only the two reviewed checks may be added to the runner")
+    # Preserve the previous text on both sides of the new sections.
+    start, marker, end = old(CORE_NOTICE).partition("## Воспроизведение из корня репозитория\n")
+    notice = new(CORE_NOTICE)
+    if not marker or not notice.startswith(start) or not notice.endswith(marker + end):
+        raise ValueError("The original draft guide must be preserved")
+
+
 def check_core_indexes(paths, old, new):
     names = sorted(Path(p).stem for p in paths if p.startswith(CORE_DIR) and p.endswith(".lean"))
-    rows = "".join(f"D0.GRClosure.{name},D0/GRClosure/{name}.lean,EXPLICIT_SUPPORT,"
-                   "04_CERTIFICATES/vp_lean_depth_audit.py\n" for name in names)
+    check_module_indexes([("D0.GRClosure." + name, "vp_lean_depth_audit.py") for name in names], old, new)
+
+
+def check_module_indexes(entries, old, new):
+    rows = "".join(f'{name},{name.replace(".", "/")}.lean,EXPLICIT_SUPPORT,'
+                   f'04_CERTIFICATES/{script}\n' for name, script in entries)
     if new(SUPPORT) != old(SUPPORT) + rows:
         raise ValueError("Only the new EXPLICIT_SUPPORT rows may be appended")
     # Keep existing lines byte-for-byte, including order. The generated-view
     # validator checks the position of the additional imports in All.lean.
-    imports = {f"import D0.GRClosure.{name}\n" for name in names}
+    imports = {f"import {name}\n" for name, _ in entries}
     lines = new(IMPORTS).splitlines(keepends=True)
     if (sorted(s for s in lines if s in imports) != sorted(imports)
             or "".join(s for s in lines if s not in imports) != old(IMPORTS)):
@@ -76,6 +118,8 @@ def check_core_indexes(paths, old, new):
 def check_paths(batch, paths):
     if batch == "core-support":
         return check_core_paths(paths)
+    if batch == "core-grid-heat":
+        return check_grid_paths(paths)
     if batch not in {"december-b", "december-c", "december-d"}:
         raise ValueError("Unknown draft delivery")
     series = batch[-1].upper()
@@ -108,6 +152,8 @@ def verify(root, change, batch, task):
     old, new = guard.GitTree(root, base), guard.GitTree(root, ref)
     if batch == "core-support":
         check_core_indexes(paths, old, new)
+    if batch == "core-grid-heat":
+        check_grid_indexes(old, new)
     if NOTICE not in new(notice).splitlines():
         raise ValueError("The material must state the scientific boundary")
     # An intake PR can neither grant its own permission nor alter the gate.

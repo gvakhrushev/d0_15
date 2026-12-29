@@ -1698,6 +1698,57 @@ class AssemblyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 delivery.check_paths(key, {notice: addition, name: mode})
 
+    def test_grid_draft_preserves_sources_and_existing_checks(self):
+        import gr_drafts as d
+
+        batch = "core-grid-heat"
+        addition = ("000000", "100644", "A")
+        edit = ("100644", "100644", "M")
+        paths = {p: edit for p in (d.SUPPORT, d.IMPORTS, d.CORE_REPORT, d.CORE_NOTICE, d.GRID_RUNNER)}
+        imports, rows, commands = "", "", ""
+        for number, (script, modules) in d.GRID_TRACKS.items():
+            paths["04_CERTIFICATES/" + script] = addition
+            commands += f'    ("Track {number}", "{script}"),\n'
+            for module in modules:
+                file = module.replace(".", "/") + ".lean"
+                paths["03_FORMALIZATION/" + file] = addition
+                imports += "import " + module + "\n"
+                rows += f"{module},{file},EXPLICIT_SUPPORT,04_CERTIFICATES/{script}\n"
+        self.assertEqual(len(paths), 11)
+        self.assertEqual(d.check_paths(batch, paths), d.CORE_NOTICE)
+        with self.assertRaises(ValueError):
+            d.check_paths("core-support", paths)
+        for extra in (d.GUIDE, "02_REGISTRY/claims.csv", gr.gr_firewall.ARGUMENT,
+                      gr.gr_finish.CONSUMER, d.CORE_DIR + "CoreFamily.lean",
+                      "04_CERTIFICATES/vp_lean_depth_audit.py", "tools/gr_drafts.py"):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                d.check_paths(batch, {**paths, extra: edit})
+        for p in paths:
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                d.check_paths(batch, {k: v for k, v in paths.items() if k != p})
+            for mode in (("100644", "000000", "D"), ("000000", "120000", "A"),
+                         edit if paths[p] == addition else addition):
+                with self.subTest(path=p, mode=mode), self.assertRaises(ValueError):
+                    d.check_paths(batch, {**paths, p: mode})
+
+        marker = "## Воспроизведение из корня репозитория\n"
+        runner = '    ("Track 17", "vp_lean_depth_audit.py"),\n'
+        before = {d.SUPPORT: "old\n", d.IMPORTS: "import D0.A\n",
+                  d.GRID_RUNNER: runner + "]\n", d.CORE_NOTICE: d.NOTICE + "\n" + marker + "old\n"}
+        after = {d.SUPPORT: before[d.SUPPORT] + rows, d.IMPORTS: before[d.IMPORTS] + imports,
+                 d.GRID_RUNNER: runner + commands + "]\n",
+                 d.CORE_NOTICE: before[d.CORE_NOTICE].replace(marker, "two sections\n" + marker)}
+        d.check_grid_indexes(before.get, after.get)
+        for p in after:
+            for replacement in ("overwrite\n" + after[p], after[p] + "extra\n"):
+                with self.subTest(tampered=p), self.assertRaises(ValueError):
+                    d.check_grid_indexes(before.get, {**after, p: replacement}.get)
+        for p, changes in ((d.SUPPORT, rows), (d.IMPORTS, imports), (d.GRID_RUNNER, commands)):
+            for line in changes.splitlines(keepends=True):
+                for altered in ("", line * 2):
+                    with self.subTest(path=p, row=line), self.assertRaises(ValueError):
+                        d.check_grid_indexes(before.get, {**after, p: after[p].replace(line, altered)}.get)
+
     def test_core_support_restricts_paths_and_both_index_changes(self):
         import gr_drafts as d
 
