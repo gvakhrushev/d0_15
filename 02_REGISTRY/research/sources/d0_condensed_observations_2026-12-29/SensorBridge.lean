@@ -1,4 +1,4 @@
-import D0.Condensed.RecordTransfer
+import ContinuationArchive
 import D0.Condensed.SectionChannels
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -451,6 +451,60 @@ theorem last_position {F : Family 1} (hf : Probe F) (n : ℕ) {ε : ℝ} (he : 0
   exact ⟨fun h => h n (Nat.lt_succ_self _), fun h j hj =>
     h.trans_le (gap_decreases hf (Nat.le_of_lt_succ hj))⟩
 
+/-- Dropping the known letters of the genuine archive is a map on the
+archive itself. It does not extract a fresh measurement from an old one. -/
+theorem residual (y : List Bool) (x : D0.Foundation.D0Continuum) (s : History)
+    (hx : beta x = prepend y s) : beta (liftDrop^[y.length] x) = s := by
+  induction y generalizing x with
+  | nil => simpa [prepend] using hx
+  | cons a y ih =>
+    rw [List.length_cons, Function.iterate_succ_apply]
+    exact ih (liftDrop x) (by rw [liftDrop_law, hx, prepend, drop_put])
+
+/-- All the original commands, with y known at the cut. The only new
+measurement is on the shifted archive, on the original two ports. -/
+def OldAnswers (F : Family 1) (y : List Bool) (h : ℕ) (ε : ℝ) : Prop :=
+  ∃ g : Pair → Commands → Answer, ∀ (x : D0.Foundation.D0Continuum) s a,
+    beta x = prepend y s → within F ε (beta (liftDrop^[y.length] x)) a →
+      ∀ w, g a w = (archiveSource liftDrop).profile (D0.CondensedAnchor.weightExp y+h,x) w ()
+
+theorem old_iff (F : Family 1) (y : List Bool) (h : ℕ) (ε : ℝ) :
+    OldAnswers F y h ε ↔ Solves F h ε := by
+  rw [solves_iff]
+  constructor
+  · rintro ⟨g, hg⟩
+    refine ⟨fun a => (Function.invFun play (g a)).drop y.length, ?_⟩
+    intro s a ha
+    obtain ⟨x, hx⟩ := D0.ContinuationArchive.realize y s
+    have old : g a = play (y ++ cut h s) := by
+      funext w
+      rw [hg x s a hx (by rwa [residual y x s hx]) w,
+        archive_source_profile liftDrop liftDrop_law, source_play,
+        hx, D0.ContinuationArchive.join]
+    dsimp only
+    rw [old, Function.leftInverse_invFun play_injective (y ++ cut h s),
+        List.drop_left]
+  · rintro ⟨D, hD⟩
+    refine ⟨fun a => play (y ++ D a), ?_⟩
+    intro x s a hx ha w
+    dsimp only
+    rw [residual y x s hx] at ha
+    rw [hD s a ha, archive_source_profile liftDrop liftDrop_law, source_play,
+      hx, D0.ContinuationArchive.join]
+
+def relativeGap (F : Family 1) (k : ℕ) : ℝ := gap F k / (8 * r^k)
+
+/-- One measurement with input-equivalent error (8/6) p^(k+a).
+This is a threshold for all old programs, before choosing a scan policy. -/
+theorem gain_iff {F : Family 1} (hf : Probe F) (y : List Bool) (k a : ℕ) :
+    OldAnswers F y (k+1) (8 / 6 * r^(k+a)) ↔ r^a < 3 * relativeGap F k := by
+  have pos := pow_pos r_pos k
+  have he : 0 ≤ 8 / 6 * r^(k+a) := by have := r_pos; positivity
+  rw [old_iff, last_position hf _ he, relativeGap, ← mul_div_assoc,
+      lt_div_iff₀ (by positivity), pow_add]
+  constructor <;> intro h <;> linarith only [h]
+
+#print axioms gain_iff
 #print axioms fixed_noise_iff
 #print axioms one_instrument
 #print axioms read_archive

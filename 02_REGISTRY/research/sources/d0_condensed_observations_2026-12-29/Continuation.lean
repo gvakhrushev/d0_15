@@ -152,6 +152,23 @@ theorem line_and_verdict (h r y v e : ℤ)
   dsimp only
   omega
 
+/-- Compare old and new accounts on one calibrated scan of the suffix.
+A short cut always admits the four independent replies. A long one can
+do so exactly at an early overshoot with a gain jump and a prior A. -/
+theorem scan_and_verdict (h r y v e a b : ℤ)
+    (early : r ≤ y ∧ y ≤ r+1)
+    (whole : r+h ≤ y+v ∧ y+v ≤ r+h+1)
+    (edge : e = 0 ∨ (e = 1 ∧ y = r+1))
+    (stage : b ≤ a ∧ a ≤ b+1) (same : y = r → b = a) :
+    let budget := 2*(h+1)+r+3+a+2
+    let issued := y+2*v+3+e+b
+    let old := y+v+b
+    issued - old = v+3+e ∧ issued+2 ≤ budget ∧
+      (issued+4 ≤ budget ↔ y+v = r+h ∨ (y = r+1 ∧ b+1 = a ∧ e = 0)) ∧
+      (e = 1 ∧ y+v = r+h+1 → budget-issued = 2+(a-b)) := by
+  dsimp only
+  omega
+
 theorem four_answers : seats 3 0 < 4 ∧ 4 ≤ seats 4 0 := by decide
 
 /-- For a genuinely common normalization, the old odds are preserved
@@ -255,5 +272,6 @@ theorem two_ticks :
 #print axioms first_letter
 #print axioms integer_fibre
 #print axioms line_and_verdict
+#print axioms scan_and_verdict
 
 end D0.Continuation

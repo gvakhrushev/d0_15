@@ -50,8 +50,8 @@ def main():
                 spec = sha + ":03_FORMALIZATION/D0/Condensed/" + file.name
                 file.write_bytes(subprocess.check_output(["git", "show", spec], cwd=ROOT))
                 build(file)
-        for name in ("LocalBalance.lean", "BalanceBridge.lean", "SensorBridge.lean",
-                     "ContinuationArchive.lean"):
+        for name in ("LocalBalance.lean", "BalanceBridge.lean", "ContinuationArchive.lean",
+                     "SensorBridge.lean"):
             file = root / name
             file.write_bytes((HERE / name).read_bytes())
             build(file)

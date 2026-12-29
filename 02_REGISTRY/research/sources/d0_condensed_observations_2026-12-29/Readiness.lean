@@ -109,6 +109,32 @@ theorem masked_response
   have cb := correct b right u len hb
   exact different (ca.symm.trans cb)
 
+/-- A missed hold and a missing stage of the variable linear scan consume
+the same resource. The previous stage b still has overlapping noise boxes.
+The bound may use the tight first word alone, with arbitrary later probes. -/
+theorem scan_recovery (g : Probe X I) (out : History I → Bool)
+    (answer : X → Bool) (δ p γ : ℝ) (hp : 0 < p) (hlt : p < 1)
+    (hδ : 0 ≤ δ) (k b loss available reads : ℕ) (last : γ ≤ p^b * (2*δ))
+    (x y : X) (different : answer x ≠ answer y)
+    (gain : ∀ u : History I, u.length < reads → Admits g δ x u → ∀ i,
+      |g u x i - g u y i| ≤ (p⁻¹)^(k+available) * p^(k+loss) * γ)
+    (correct : ∀ z, ∀ u : History I, u.length = reads → Admits g δ z u →
+      out u = answer z) :
+    loss + (b+1) ≤ available := by
+  by_contra bad
+  have h : (p⁻¹)^(k+available) * p^(k+loss) * γ ≤ 2*δ := by
+    calc
+      _ ≤ (p⁻¹)^(k+available) * p^(k+loss) * (p^b * (2*δ)) :=
+        mul_le_mul_of_nonneg_left last (by positivity)
+      _ = ((p⁻¹)^(k+available) * p^(k+loss+b)) * (2*δ) := by rw [pow_add]; ring
+      _ ≤ p^0 * (2*δ) := mul_le_mul_of_nonneg_right (attenuate p hp hlt (by omega))
+        (by positivity)
+      _ = _ := by simp
+  obtain ⟨u, len, hx, hy⟩ := overlap_on_left g δ x y reads (by
+    intro v hv a i
+    exact (gain v hv a i).trans h)
+  exact different ((correct x u len hx).symm.trans (correct y u len hy))
+
 theorem response_work
     (g : Probe X I) (k : History I → Probe X I) (out : History I → History I → Bool)
     (answer : X → Bool) (δ p : ℝ) (hp : 0 < p) (hlt : p < 1)

@@ -2,6 +2,7 @@
 """Exact checks for the settlement and commitment arguments. No sampling."""
 from collections import Counter, defaultdict
 from fractions import Fraction as F
+from functools import lru_cache
 from itertools import combinations_with_replacement, product
 
 from check_precision_cost import G, ONE, P, ZERO, length, prefix, require, scale, total, words
@@ -169,6 +170,108 @@ def census():
     return trials
 
 
+@lru_cache(maxsize=None)
+def linear_stage(n):
+    """Certified separation after n-1 shifts, with error 1/6 on each port."""
+    require(n >= 1, "a nonempty cut")
+    u = G(F(1, n))
+    for steps in (2, 4, 8, 16, 32, 64, 128):
+        partial = total(G(F(1, n+2*j))*scale(2*j) for j in range(1, steps+1))
+        rest = G(F(1, n+2*steps+2))*scale(2*steps+1)
+        lo, hi = u-partial-rest, u-partial
+        a = 0
+        while scale(a) >= G(3)*hi:
+            a += 1
+        if scale(a) < G(3)*lo:
+            require(lo <= hi <= u and scale(a) < G(3)*lo, "both ports separate")
+            if a:
+                require(G(3)*hi <= scale(a-1), "previous gain still ambiguous")
+            return a, lo, hi
+    raise ArithmeticError(("gap enclosure undecided", n))
+
+
+def linear_clock():
+    """One fresh linear reader on the actual suffix, for every admission decision."""
+    jumps, previous = [], 0
+    for n in range(1, 376):
+        a, lo, hi = linear_stage(n)
+        require(0 <= a-previous <= 1, "gain ladder")
+        if a > previous:
+            jumps.append(n)
+        previous = a
+        # When n is the penultimate test, prepay the terminal level.
+        for target in {a, linear_stage(n+1)[0]}:
+            unit = G(F(1, n))
+            zero_ceiling = scale(-target)*(unit-lo)+G(F(1, 6))
+            one_floor = scale(-target)*unit-G(F(1, 6))
+            require(zero_ceiling < one_floor, "open interval for the comparator")
+            require(scale(-target)*unit < G(3), "bounded leading coefficient")
+    require(jumps == [3, 4, 5, 8, 11, 17, 25, 38, 59, 92, 146, 234, 375], "jump positions")
+    # Uniform bound for a >= 12. Check endpoints preceding the analytic tail.
+    phi = ONE+P
+    require(G(3)*scale(10) < G(F(1, 40)), "Lucas remainder")
+    require(G(F(523, 100)) < G(2)*phi*phi < G(F(21, 4)), "first moment")
+    require(G(4)*(ONE+P+P)*phi*phi < G(24), "second moment")
+    require(F(523, 100)*(1-F(6, 374))-F(24, 374) > 5+F(1, 40), "strict lower end")
+    lucas = [2, 1]
+    for k in range(2, 52):
+        lucas.append(sum(lucas[-2:]))
+        require(G(lucas[k]) == scale(-k)+G((-1)**k)*scale(k), "Lucas rounding")
+        if k >= 10:
+            first = 3*lucas[k]+6
+            require(linear_stage(first-1)[0] == k+2 and linear_stage(first)[0] == k+3,
+                    "integer crossing")
+    return jumps
+
+
+def linear_recovery():
+    cases = 0
+    for h in (8, 9, 11, 17, 24, 25, 37, 38, 374, 375):
+        budget = linear_stage(h)[0]
+        for end in (0, 1):
+            m = h-end
+            a, lo, hi = linear_stage(m)
+            for misses in range(6):
+                for free in range(3):
+                    saved = budget-a
+                    extra = budget+free-misses
+                    if misses <= saved+free:
+                        require(scale(extra) < G(3)*lo, "last comparison possible")
+                    else:
+                        require(G(3)*hi <= scale(extra), "same two reports possible")
+                    cases += 1
+    return cases
+
+
+def linear_row(r, h, y, v, w, j, cost):
+    """Compare both complete bills and tell the verdict from its provenance."""
+    over = length(y)-r
+    a = linear_stage(h)[0]
+    scan = linear_stage(h-over)[0]
+    jump = a-linear_stage(h-1)[0]
+    stock = 2*(h+1)+r+3+a+2
+    old = length(y+v)+scan
+    gross = 2*(j+2+length(v))+scan
+    credit = old-length(w)
+    due = cost+scan
+    last = int(2*j > r)
+    long_row = length(y+v)-r-h
+    require(gross-credit == due-old == length(v)+3+last, "one cancelled scan")
+    reserve = stock-due
+    require(reserve == 4+over*(1+jump)-2*long_row-last, "what remains")
+    require(seats(reserve) >= 2, "verdict guaranteed")
+    more = over and jump and not last
+    require((seats(reserve) >= 4) == (not long_row or bool(more)), "source of verdict")
+    if last:
+        require(seats(reserve-jump) >= 2, "possible late paid recovery")
+        if long_row:
+            require(reserve == 2+jump, "one missed hold exactly at a crossing")
+    if y == "B"*((r-1)//2)+"A":
+        require(reserve == 4-2*long_row and due+1 == 4+2*length(v)+r+scan,
+                "same two anchor rows")
+        require(seats(stock-(old+h+4)) < 4, "cannot retain line after equalization")
+
+
 def full_profile(r, h):
     """All old addresses, including unaligned holder changes."""
     require(h >= 2 and r > 0 and r % 2, "scope")
@@ -199,6 +302,7 @@ def full_profile(r, h):
         outputs.add(actual)
         cost = length(actual) + j+2+length(v)
         require(cost <= limit, "one common clock")
+        linear_row(r, h, y, v, w, j, cost)
         direct = 4+2*length(v)+length(y)
         require(cost+1 == direct+int(j == d+1), "one tick pays for the final answer")
         # A second input of the same cost with the other first letter.
@@ -406,6 +510,8 @@ def main():
     print("verdict codes, stocks and ordinal trials", public_verdict())
     print("positive integer completion tables", hidden_totals())
     print("tight continuations and recovery", tight_recovery())
+    print("linear gain jumps through position 375", linear_clock())
+    print("linear late recovery", linear_recovery())
     print("PASS: serial settlement, one pending delivery, two paid time addresses")
 
 
