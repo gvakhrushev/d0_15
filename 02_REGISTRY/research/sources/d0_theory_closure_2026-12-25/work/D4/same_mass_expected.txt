@@ -1,0 +1,8 @@
+both fields: flux, null transport and its derivative, lapse, integrals OK
+k 4 dilation exponent 72 j 10 dilute center integer 2048
+k 8 dilation exponent 80 j 11 dilute center integer 2048
+k 12 dilation exponent 88 j 12 dilute center integer 2048
+k 20 dilation exponent 104 j 14 dilute center integer 2048
+k 40 dilation exponent 144 j 19 dilute center integer 2048
+strict estimates, affine completeness, both interior numerators OK
+D4 equal ADM and dispersion OK

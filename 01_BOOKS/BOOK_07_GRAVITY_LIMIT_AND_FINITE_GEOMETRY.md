@@ -7,7 +7,7 @@ spectrum, a heat trace and a first variation. A physical source requires the las
 
 ## 07.0 From verification to the field equations
 
-The [full proof](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) specifies a task with its holders, connections, widths and deadlines. The [reviewed application](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) uses that same family throughout. To test a step, use the [evidence index](../02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) and [assembly](../02_REGISTRY/gr_assembly/VIEW.md#obligations). M1 does not select these devices for every observer.
+The [full proof](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) specifies a task with its holders, connections, widths and deadlines. The [reviewed application](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) uses that same family throughout. To test a step, use the [evidence index](../02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) and [assembly](../02_REGISTRY/gr_assembly/VIEW.md#obligations). M1 does not select these devices for every observer. [The supporting examples](#0758-what-the-supporting-examples-test) show which parts of this comparison require additional data.
 
 ### Two earlier results with specified sources
 
@@ -101,7 +101,7 @@ quantum metric convergence theorem. A spectral comparison by itself leaves the p
 
 ### Distinguish tolerance from equality
 
-At resolution $k$ one may report two numbers as close when $|a_k-b_k|\le\varphi^{-k}$.[^b07-3] This relation
+At resolution $k$ one may report two numbers as close when $|a_k-b_k|\le\varphi^{-k}$. This relation
 is reflexive and symmetric. It fails transitivity even on sequences with entries in $\mathbb Q(\varphi)$. Take
 
 $$
@@ -115,20 +115,20 @@ error estimate or a rate of convergence carries additional quantitative informat
 
 ### From an edge cost to a distance
 
-On a finite connected undirected graph with positive edge costs $J_k(e)$ define [^b07-4]
+On a finite connected undirected graph with positive edge costs $J_k(e)$ define
 $$
 d_k(u,v)=\min_{\gamma:u\to v}\sum_{e\in\gamma}J_k(e),\qquad
-s_k^2(u,v)=d_k(u,v)^2 .
+s_k^2(u,v)=d_k(u,v)^2.
 $$
 
 Removing cycles cannot raise cost. There are finitely many simple paths. Reversal gives symmetry and concatenation gives the triangle inequality for $d_k$. Zero costs can identify distinct vertices and directed costs can break symmetry.
 
 ### When does a quadratic metric follow?
 
-The square of a path metric need not be a quadratic form.[^b07-5] On a square lattice with unit horizontal and vertical steps the path distance from the origin is $|x|+|y|$. For $u=(1,0)$ and $v=(0,1)$ the parallelogram identity would require
+The square of a path metric need not be a quadratic form. On a square lattice with unit horizontal and vertical steps the path distance from the origin is $|x|+|y|$. For $u=(1,0)$ and $v=(0,1)$ the parallelogram identity would require
 
 $$
-d(0,u+v)^2+d(0,u-v)^2=2d(0,u)^2+2d(0,v)^2 .
+d(0,u+v)^2+d(0,u-v)^2=2d(0,u)^2+2d(0,v)^2.
 $$
 
 The sides are eight and four. Refining the same grid with scaled costs preserves this discrepancy at the indicated points. No external catalogue is needed to implement that
@@ -136,7 +136,7 @@ graph. A limit with an inner product requires additional structure such as a nor
 
 ### How a reference enters a curvature statistic
 
-For a nonempty finite family $\mathcal U_{k,m}$ of connected neighbourhoods on $m$ vertices, compare the lengths of their canonical descriptions.[^b07-6]
+For a nonempty finite family $\mathcal U_{k,m}$ of connected neighbourhoods on $m$ vertices, compare the lengths of their canonical descriptions.
 
 $$
 \mathcal F_{k,m}=\operatorname*{arg\,min}_{U\in\mathcal U_{k,m}}|D_{\min}(U)|.
@@ -144,9 +144,9 @@ $$
 
 Finiteness gives at least one minimizer. Two different canonical strings can have the same length. A unique code for each object therefore allows several minimizers. For a reference based on
 this prescription one must show either that the relevant value is the same on all minimizers or
-that an admissible rule breaks ties. Stability under refinement is an additional assertion.[^b07-7]
+that an admissible rule breaks ties. Stability under refinement is an additional assertion.
 
-Given a reference density $\rho^{\rm ref}_{k,m}$, define the edge-density difference [^b07-8]
+Given a reference density $\rho^{\rm ref}_{k,m}$, define the edge-density difference
 
 $$
 K_k(x)=\rho_k(U_k(x))-\rho^{\rm ref}_{k,m},\qquad
@@ -168,7 +168,7 @@ of a continuum geometry requires a comparison theorem with a specified scaling, 
 
 ### Which dimension is being measured?
 
-Define a spectral diagnostic for a nonnegative generator by [^b07-9]
+Define a spectral diagnostic for a nonnegative generator by
 
 $$
 d_s(u)=-2u\frac{d}{du}\log\operatorname{tr}e^{-uL}.
@@ -222,7 +222,7 @@ For $a=|z|\rho(F)<1$ the Neumann series for $(I-zF)^{-1}$ converges. For a posit
 semidefinite $F$ of rank $r$ the log determinant tail after order $M\ge0$ obeys
 
 $$
-|T_M|\le r\sum_{j>M}a^j/j\le\frac{r\,a^{M+1}}{(M+1)(1-a)} .
+|T_M|\le r\sum_{j>M}a^j/j\le\frac{r\,a^{M+1}}{(M+1)(1-a)}.
 $$
 
 Comparing the error with a prescribed tolerance such as $\delta_0^{12}$ is different from establishing convergence. If the upper bound is too large,
@@ -255,13 +255,13 @@ The common causal section in Book 06 uses a single positive tick. In normalized 
 Equality of the two readings implies the displayed ratio. A maximal
 propagation speed would also require a locality bound on the dynamics,
 saturation by allowed signals and control
-of the ratios under refinement.[^b07-10]
+of the ratios under refinement.
 Choosing units alone cannot establish any of those properties.
 
 ### A clock made of closed paths
 
 Suppose a graph path returns to its starting vertex using steps of maximal
-allowed speed.[^b07-11] For a path $P$ with $m$ equal step durations
+allowed speed. For a path $P$ with $m$ equal step durations
 $\Delta t$ the measured period is $\tau(P)=m\Delta t$. In the proposed convention of nine subdivisions per unit interval this gives $m/9$.
 
 Three requirements are distinct.
@@ -275,38 +275,38 @@ cycle has no assigned period under this definition. Book 01 §01.9 separately di
 
 ### Closure frequency as a candidate matter observable
 
-On a neighbourhood $U_k(x)$ of positive volume choose a finite family of cycles with positive periods and define [^b07-12]
+On a neighbourhood $U_k(x)$ of positive volume choose a finite family of cycles with positive periods and define
 
 $$
 \varrho_k(x)=\frac1{\operatorname{Vol}(U_k(x))}
-     \sum_{P\in\operatorname{Cycles}(x)}\frac1{\tau(P)} .
+     \sum_{P\in\operatorname{Cycles}(x)}\frac1{\tau(P)}.
 $$
 
-For the same count and volume, decreasing one period increases the readout.[^b07-13] The units are frequency per volume. Converting into energy density via $h$ or mass density via $h/c^2$ would apply a stated physical dictionary.
+For the same count and volume, decreasing one period increases the readout. The units are frequency per volume. Converting into energy density via $h$ or mass density via $h/c^2$ would apply a stated physical dictionary.
 
 **Why the counting rule matters.** If one primitive cycle of period $\tau$ is admitted with every positive repetition, the contribution through repetition $m$ is
 
 $$
-\frac1{\tau\operatorname{Vol}(U_k(x))}\sum_{j=1}^m\frac1j .
+\frac1{\tau\operatorname{Vol}(U_k(x))}\sum_{j=1}^m\frac1j.
 $$
 
 This diverges as $m$ grows on a graph of fixed size. Counting only primitive returns, imposing a deadline or weighting
 histories can change the result. These prescriptions need a reason tied to the actual detector and available time.
 
-There is a further distinction between assigning an energy to a return and deriving inertial or gravitational response.[^b07-14]
+There is a further distinction between assigning an energy to a return and deriving inertial or gravitational response.
 A response depends on which variables are varied. For example, at fixed cycle set, varying both the volume $V$ and periods gives
 
 $$
-d\varrho=-\varrho\,dV/V-V^{-1}\sum_P d\tau(P)/\tau(P)^2 .
+d\varrho=-\varrho\,dV/V-V^{-1}\sum_P d\tau(P)/\tau(P)^2.
 $$
 
 A rule for changes of the cycle set is needed at transitions. Section 07.12 compares matter readouts and §07.48 concerns a different, observational mass difference.
 
 ### What a neighbour count can test
 
-Section 07.2 defines a computable contrast $K_k$ between two neighbourhoods.[^b07-15] A hypothesis $K_k=f(\varrho_k)$ first needs to show
+Section 07.2 defines a computable contrast $K_k$ between two neighbourhoods. A hypothesis $K_k=f(\varrho_k)$ first needs to show
 that equal $\varrho_k$ gives equal $K_k$ on the relevant class. Even
-imposing $f(0)=0$ allows both $f(x)=a x$ and $f(x)=a x+b x^2$.[^b07-16]
+imposing $f(0)=0$ allows both $f(x)=a x$ and $f(x)=a x+b x^2$.
 
 The scalar response also loses tensor information. The [Brinkmann examples](../02_REGISTRY/research/A4D_VSI_LOVELOVK_TWO_WITNESS_UNIVERSAL_GR_SYNTHESIS_2026_10_20.md) have vanishing polynomial scalar curvature
 invariants even when curvature is nonzero. A scalar match could miss the wave entirely. Parallel
@@ -332,7 +332,7 @@ energy unit in the same convention is
 \Lambda_{act}=\frac{h}{\tau_0}=38m_ec^2,
 ```
 
-In a different, general interface, [`SICalibrationClosure.lean`](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean)
+For the conversion to SI units, [`SICalibrationClosure.lean`](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean)
 separates `DimensionlessCoreTraces` from `ExternalSICalibration`.
 Its function `derive_physical_observables` copies
 $H_0,G_N,\Lambda$ from the supplied calibration
@@ -355,7 +355,7 @@ is a Gram matrix. Its symmetry is useful for constructing perturbations. A trans
 
 The following constructions can coexist. An equality between them would require maps of states, weights and multiplicities.
 
-**Diagram sum.** For a finite family of diagrams with dimensionless scores $A(\Gamma)$ take [^b07-18]
+**Diagram sum.** For a finite family of diagrams with dimensionless scores $A(\Gamma)$ take
 
 $$
 \mathcal Z_k=\sum_{\Gamma}\varphi^{-A(\Gamma)}.
@@ -364,12 +364,12 @@ $$
 **Spectral expression.** A different object uses $Z_{\rm heat}=\operatorname{Tr}e^{-\beta\Delta}$ and $F=(QUP)^\dagger QUP$. The product $Z_{\rm heat}\det(I-zF)^{-1}$ has a log equal to
 $\log Z_{\rm heat}-\log\det(I-zF)$. In Book 03 §03.25 the factor $\beta^{-1}$ multiplies only $\log Z_{\rm heat}$. To exponentiate that full action one needs $Z_{\rm heat}^{1/\beta}\det(I-zF)^{-1}$.
 
-An internal loop in a diagram may be mapped to a cycle in a record.[^b07-19] Such a correspondence has to preserve the weight and the work of carrying the record. Equality of a few final responses leaves the cost of performing a comparison undetermined.
+An internal loop in a diagram may be mapped to a cycle in a record. Such a correspondence has to preserve the weight and the work of carrying the record. Equality of a few final responses leaves the cost of performing a comparison undetermined.
 
-**Geometry sum.** If refinement produces a finite set $\mathfrak G_k$ of weighted graphs, one can also form [^b07-20]
+**Geometry sum.** If refinement produces a finite set $\mathfrak G_k$ of weighted graphs, one can also form
 
 $$
-\mathcal Z_k^{\rm QG}=\sum_{(G,J)\in\mathfrak G_k}\varphi^{-A(G,J)} .
+\mathcal Z_k^{\rm QG}=\sum_{(G,J)\in\mathfrak G_k}\varphi^{-A(G,J)}.
 $$
 
 Specify the treatment of relabellings before counting. A sum over graphs still depends on the generation rule and action. A derivation of a TT covariance or a gravitational source from this sum remains open.
@@ -397,7 +397,7 @@ controlled relation between mesh size and heat time. Taking $u\to0$ at one fixed
 The Lorentzian target, in units $c=1$, contains the term
 
 $$
-S_{\rm EH}=\frac1{16\pi G}\int_M R\sqrt{-\det g}\,d^4x .
+S_{\rm EH}=\frac1{16\pi G}\int_M R\sqrt{-\det g}\,d^4x.
 $$
 
 To infer it from the finite action one must justify the metric signature, coefficient, boundary terms and the limit of variations, including matter and the feedback term. Even a
@@ -428,7 +428,7 @@ correction. Choosing and justifying these operations matters (§07.22).
 On the calibration of §07.4 set
 
 $$
-\ell_P^{\rm D0}=\ell_0/D_L,\qquad G_N^{\rm D0}=c^3(\ell_P^{\rm D0})^2/\hbar .
+\ell_P^{\rm D0}=\ell_0/D_L,\qquad G_N^{\rm D0}=c^3(\ell_P^{\rm D0})^2/\hbar.
 $$
 
 **Numerical check.** Using the [2022 CODATA adjustment](https://physics.nist.gov/cuu/Constants/Table/allascii.txt) for $m_e=9.1093837139\times10^{-31}$ kg and $\hbar=h/(2\pi)$ gives
@@ -519,7 +519,7 @@ For $\ell_P^{\rm D0},\delta_0>0$ monotonicity gives
 $$
 \eta_{\rm HC}(L)<\mathcal I_{12}
 \quad\Longleftrightarrow\quad
-L>L_{\rm cut}=\ell_P^{\rm D0}/\delta_0^6 .
+L>L_{\rm cut}=\ell_P^{\rm D0}/\delta_0^6.
 $$
 
 Equality at the boundary fails the strict inequality.
@@ -533,7 +533,7 @@ invisible to the detector can still affect a separate field equation.
 ### 07.10.1 Isotropy at second order
 
 Let $\mu$ be an invariant probability measure on a configuration space $\mathcal X$. Suppose a group acts orthogonally on
-$\mathbb R^3$ by $R_g$ and a measurable direction map $u:\mathcal X\to S^2$ satisfies $u(gx)=R_g u(x)$.[^b07-23] Define
+$\mathbb R^3$ by $R_g$ and a measurable direction map $u:\mathcal X\to S^2$ satisfies $u(gx)=R_g u(x)$. Define
 
 $$
 \Sigma=\int_{\mathcal X}u(x)u(x)^\top\,d\mu(x).
@@ -556,7 +556,7 @@ the physical directions, invariant law and irreducible action on them.
 coordinate sign flips and permutations leave no proper nonzero invariant subspace. The second moment is $I_3/3$, yet
 
 $$
-\int (v^\top u)^4\,d\mu=\tfrac13\sum_{i=1}^3 v_i^4 .
+\int (v^\top u)^4\,d\mu=\tfrac13\sum_{i=1}^3 v_i^4.
 $$
 
 This gives $1/3$ on an axis and $1/9$ on the unit diagonal. The quadratic
@@ -568,7 +568,7 @@ conclusion thus leaves orientation dependence at fourth order.
 ### 07.10.2 Which coefficient is bounded?
 
 For the complete tripartite graph with parts $9,11,13$, there are $33$ vertices and $9\cdot11+9\cdot13+11\cdot13=359$
-edges. Squaring the size of the four-letter alphabet gives $16$. This explains the arithmetic of a proposed ceiling [^b07-24]
+edges. Squaring the size of the four-letter alphabet gives $16$. This explains the arithmetic of a proposed ceiling
 
 $$
 |c_4|\ \stackrel{?}{\le}\ \frac{16\cdot359}{33}\delta_0^{12}
@@ -589,7 +589,7 @@ depends on size, entry scale and floor. Applying it along a refinement requires 
 
 ### 07.10.3 What a projection forgets
 
-The proposed map $Y$ from twelve dimensions to four has been associated with six binary choices.[^b07-25] These are two different counts.
+The proposed map $Y$ from twelve dimensions to four has been associated with six binary choices. These are two different counts.
 
 For a surjective linear map $Y:\mathbb R^{12}\to\mathbb R^4$ rank–nullity gives
 
@@ -601,7 +601,7 @@ A fibre over each output is an affine space of that dimension. Its cardinality i
 infinite. Over the binary field the analogous linear map has $2^8$ preimages per output.
 
 A count of $2^6=64$ requires six independent binary choices with all patterns
-realized and distinguished.[^b07-26] This could follow from a specified code or a
+realized and distinguished. This could follow from a specified code or a
 quotient of the hidden states. For instance two independent binary constraints
 on eight free bits would leave six. Such constraints would have to be derived.
 
@@ -634,12 +634,12 @@ need a reason in the transport law and a fresh independent test.
 ### A density of closures
 
 On a refinement level $k$, suppose we can identify a finite set of stable cycles of the fastest transitions through
-$x$.[^b07-28] Write $\tau(P)>0$ for a period measured in ticks and let $U_k$ have positive volume.[^b07-29] The proposal is
+$x$. Write $\tau(P)>0$ for a period measured in ticks and let $U_k$ have positive volume. The proposal is
 
 $$
 \varrho_k(x)=
 \frac1{\operatorname{Vol}(U_k)}
-\sum_{P\in\operatorname{Cycles}(x)}\frac1{\tau(P)} .
+\sum_{P\in\operatorname{Cycles}(x)}\frac1{\tau(P)}.
 $$
 
 A period-three cycle contributes $1/(3\operatorname{Vol}(U_k))$. The formula depends on whether cyclic shifts, reversed cycles and
@@ -685,7 +685,7 @@ This specifies a Lorentzian form. The geometric action sought in that interpreta
 
 $$
 S_{\rm D0}^{\rm geom}\ \longrightarrow\
-\frac1{16\pi G_N}\int R\sqrt{-\det g}\,d^4x .
+\frac1{16\pi G_N}\int R\sqrt{-\det g}\,d^4x.
 $$
 
 The coefficient depends on units and curvature convention. An action limit also
@@ -701,7 +701,7 @@ Let $\Pi_N$ be the orthogonal projector onto the sector of dimension
 
 $$
 \mathsf P_{\rm archive}^{\rm D0}
-=-\frac{\delta_0^8}{30}\Pi_N .
+=-\frac{\delta_0^8}{30}\Pi_N.
 $$
 
 Its two eigenvalues are zero on the three-dimensional complement
@@ -794,7 +794,7 @@ organized by the number of derivatives and a retained
 comparison measures the difference from its leading term. In a fixed norm write the observable variation as
 
 $$
-F_L=F_L^{(2)}+E_L .
+F_L=F_L^{(2)}+E_L.
 $$
 
 One way to use the threshold in §07.10 would be to establish a bound of the form
@@ -819,7 +819,7 @@ divergence-free tensor preserves both properties. Multiplication by a constant a
 zero-background condition, derivative restrictions and a normalization can therefore carry essential information.
 
 The formal result [MacroEinsteinInterface](../03_FORMALIZATION/D0/Gravity/MacroEinsteinInterface.lean)
-combines properties of a supplied finite witness. Its output field `higherCurvatureCut`
+derives a finite trace identity from the positive weights and symmetric matrix of its witness. Its output field `higherCurvatureCut`
 is set to `M.secondOrder`. The field `ttStressCoupling` is set to `M.finiteCutCompatible`.
 The names in the output record do not provide an estimate on $E_L$ or a physical coupling.
 
@@ -877,7 +877,7 @@ For an independently specified change in terminal transmission, replace $13$ in 
 
 $$
 \frac{G(r)}{G(13)}
-=\left(\frac{1+\delta_0/13}{1+\delta_0/r}\right)^2 .
+=\left(\frac{1+\delta_0/13}{1+\delta_0/r}\right)^2.
 $$
 
 This expression isolates the proposed terminal correction. It varies even though the number of active
@@ -936,12 +936,12 @@ Use $n_{\rm pair}$ for the count and $D_L$ for the full multiplier in §07.7. Th
 Dividing $A_{\rm D0}$ oriented elementary units into independent groups of four gives $A_{\rm D0}/4$ groups. This assumes a partition, a unit of capacity per group
 and divisibility by four. A four-letter alphabet can also encode two binary digits per letter. The alphabet by itself does not specify the entropy of a boundary state.
 
-**Cut proposal.**[^b07-32] Distinguish the capacity of one chosen cut, the minimum capacity
+**Cut proposal.** Distinguish the capacity of one chosen cut, the minimum capacity
 for given terminals and the entropy of a reduced state. On the four-vertex example in
 `vp_finite_mincut_holographic_entropy.py`, the specified cut has capacity four. For the original
 source and sink the minimum is zero. The graph differs from the scene $K(9,11,13)$. See §07.40.
 
-**Colour proposal.**[^b07-33] The three parts of the scene give a proper colouring
+**Colour proposal.** The three parts of the scene give a proper colouring
 with three colours. Choosing a vertex from each part gives a triangle, which requires
 three. Hence the exact chromatic number is three (`D0-SCENE-CHROMATIC-THREE-NOGO-001`).
 An upper bound of four for a planar map cannot force a minimum of four on this scene.
@@ -949,7 +949,7 @@ An upper bound of four for a planar map cannot force a minimum of four on this s
 **Conditional value.** The calculation in `vp_black_hole_capacity_a4_witness.py` uses the four-role normalization to obtain
 
 $$
-S_{\rm D0}^{\rm BH}=A_{\rm D0}/4 .
+S_{\rm D0}^{\rm BH}=A_{\rm D0}/4.
 $$
 
 The relation to horizon entropy requires a map from geometric area to independent states, the logarithm convention and a physical
@@ -988,7 +988,7 @@ A vertex in the part of size 13 has degree $d_{13}=9+11=20$. The unit count agre
 
 $$
 |(\mathbb Z/44)^\times|
-=44(1-1/2)(1-1/11)=20 .
+=44(1-1/2)(1-1/11)=20.
 $$
 
 This is `D0-WINDOW44-TOTIENT-M1-001`, checked by `vp_window44_totient_m1.py`. For the group decomposition see
@@ -1003,7 +1003,7 @@ For the electroweak convention define the pair
 
 $$
 q_{\rm EW}=2\cdot5(2\cdot33+5)=710,\qquad
-m_{\rm EW}=5d_{13}+13=113 .
+m_{\rm EW}=5d_{13}+13=113.
 $$
 
 The ratio is close to a full turn in radians. The two useful error measures differ,
@@ -1135,7 +1135,7 @@ $$
 &=\|C\|_{\rm HS}^2
   -2\varepsilon\langle C,BD\rangle
   +\varepsilon^2\|BD\|_{\rm HS}^2,\\
-G&=-2B^\top C .
+G&=-2B^\top C.
 \end{aligned}
 $$
 
@@ -1147,7 +1147,7 @@ The distinction between a single step and the whole action matters. In a sum $\s
 with $C_n=L_{n+1}B_n-B_nL_n$, an interior $L_n$ occurs twice. With all lifts fixed its gradient is
 
 $$
-2C_{n-1}B_{n-1}^\top-2B_n^\top C_n .
+2C_{n-1}B_{n-1}^\top-2B_n^\top C_n.
 $$
 
 At the endpoints keep only the relevant term and respect the boundary conditions. If a lift also varies, differentiate both
@@ -1161,7 +1161,7 @@ $T$ solves the variational equation exactly when $T=HSH$. This allows $T\ne G$.
 
 ### What would make the source physical?
 
-The proposed scalar law for a curvature defect $K$ and closure density $\varrho$ is $K=a\varrho$.[^b07-34] A
+The proposed scalar law for a curvature defect $K$ and closure density $\varrho$ is $K=a\varrho$. A
 possible argument assumes that the observable depends only on the density, adds on separated systems and is
 continuous as a function of density. Additivity for nonnegative real arguments then gives linearity, first for
 rationals and then by continuity. This still leaves the
@@ -1170,7 +1170,7 @@ factor $a$ and the identification of the observables.
 The seam is a matrix on a specified refinement. The density
 in §07.12 counts weighted cycles per volume. An equality
 between a matrix variation and a physical stress cannot follow
-by replacing both with a scalar called curvature.[^b07-35]
+by replacing both with a scalar called curvature.
 
 To test such an equality, construct the source independently of the seam gradient on
 the same preparation. Compute its work against each admissible local perturbation.
@@ -1188,16 +1188,16 @@ source, boundary and linearization of the complete action.
 ### What the proposed clock identity assumes
 
 One interpretation of the cycle weight in §07.12 identifies the inverse
-period with a rest frequency.[^b07-36] To compare clocks, take a unit
+period with a rest frequency. To compare clocks, take a unit
 tick in a chosen frame. Suppose the external displacement $\Delta x$ and an
-internal displacement $\Delta s$ satisfy the quadratic budget [^b07-37]
+internal displacement $\Delta s$ satisfy the quadratic budget
 
 $$
-\|\Delta x\|^2+\|\Delta s\|^2=1 .
+\|\Delta x\|^2+\|\Delta s\|^2=1.
 $$
 
 With $v=\|\Delta x\|$ and internal time increment
-$\Delta\tau=\|\Delta s\|$ this gives [^b07-38]
+$\Delta\tau=\|\Delta s\|$ this gives
 
 $$
 \Delta\tau=\sqrt{1-v^2},\qquad
@@ -1210,7 +1210,7 @@ increments $\sqrt{1-v_j^2}$. Substitution of an average velocity
 into the square root generally gives a different answer.
 
 The formula uses orthogonality, the quadratic budget and the reading of the internal
-displacement as time.[^b07-39] Keeping the same two labels while imposing an additive budget
+displacement as time. Keeping the same two labels while imposing an additive budget
 $\|\Delta x\|+\|\Delta s\|=1$ instead gives $1-v$. For instance at $v=3/5$ the two answers are
 $4/5$ and $2/5$. Distinguishing the two clocks
 requires more than the existence of separate labels.
@@ -1221,7 +1221,7 @@ $$
 E=\gamma\omega_0,\qquad \mathbf p=\gamma\omega_0\mathbf v
 $$
 
-give the identity [^b07-40]
+give the identity
 
 $$
 E^2-\|\mathbf p\|^2
@@ -1231,10 +1231,10 @@ $$
 A relation among numbers in one frame does not specify how two
 readers transform their observations. A proof of covariance would
 also require a transformation law for the clock, periods, counting
-of cycles and volume element appearing in the density.[^b07-41]
+of cycles and volume element appearing in the density.
 
 For refinement one must specify how a coarse tick is represented by fine
-ticks.[^b07-42] Even when their total external displacement agrees, a pair of opposite
+ticks. Even when their total external displacement agrees, a pair of opposite
 motions can have less accumulated internal time than a pair at rest. Applying
 the same rule independently at each resolution does not prove compatibility.
 
@@ -1260,19 +1260,19 @@ requires edge support. Both discard the skew part.
 $$
 G=\begin{pmatrix}1&-1\\0&0\end{pmatrix}
 \quad\Longrightarrow\quad
-S\mathbf1=(1/2,-1/2)^\top .
+S\mathbf1=(1/2,-1/2)^\top.
 $$
 
 There is a simple orthogonal projection onto the whole symmetric zero-row-sum space. With $N$ vertices put
 
 $$
-H=I-\frac1N\mathbf1\mathbf1^\top,\qquad T=HSH .
+H=I-\frac1N\mathbf1\mathbf1^\top,\qquad T=HSH.
 $$
 
 Then $T=T^\top$ and $T\mathbf1=0$. Since $HDH=D$, cyclicity of the trace gives
 
 $$
-\langle T,D\rangle=\langle S,HDH\rangle=\langle G,D\rangle .
+\langle T,D\rangle=\langle S,HDH\rangle=\langle G,D\rangle.
 $$
 
 When $G\mathbf1=0$, the scalar $\mathbf1^\top S\mathbf1$ is
@@ -1303,7 +1303,7 @@ Check the actual transport as well. For $Q(t)=I+tG+t^2K/2$ the [second derivativ
 Let $L$ be the Laplacian of a connected cycle. The equation for a potential $\phi$ and a source $\rho$ is
 
 $$
-L\phi=\rho .
+L\phi=\rho.
 $$
 
 The constant vector is in the kernel. Conversely, $\phi^\top L\phi$ is the sum of
@@ -1318,7 +1318,7 @@ modulo constants (`D0-ARCHIVE-WEAK-FIELD-001`). The latter compares two solution
 
 $$
 \langle L\phi-\rho,\eta\rangle=0
-\quad\text{for every }\eta\text{ with }\mathbf1^\top\eta=0 .
+\quad\text{for every }\eta\text{ with }\mathbf1^\top\eta=0.
 $$
 
 Testing with $e_i-e_j$ makes the residual constant. Summing it gives $-\sum_i\rho_i$. Consequently
@@ -1382,7 +1382,7 @@ mass gap is needed to use the exact curved family in §07.0.
 **Question.** The proposed D0-3-manifold consists of finite triangulated stages
 $T_k$ with compatible bonding maps. A proposed test of simple connectivity
 asks for certificates contracting every edge loop at sufficiently fine stages,
-compatible with the projections.[^b07-43] What follows about the limit?
+compatible with the projections. What follows about the limit?
 
 First distinguish a three-dimensional complex from a
 closed three-manifold. A complex can have singular
@@ -1420,7 +1420,7 @@ To use a proposed $\kappa$-stability criterion, specify
 what the tests preserve, which bonding maps are allowed
 and the comparison between stages. Prove the asserted
 pro-homotopy equivalence or homeomorphism in the specified
-category.[^b07-44] A sufficient special case for a
+category. A sufficient special case for a
 homeomorphism is a tower of spheres whose bonding maps are
 all homeomorphisms. The first coordinate then determines
 a unique coherent lift, continuous in each coordinate.
@@ -1454,7 +1454,7 @@ least the smaller weight. Three further questions arise.
 For the third step the proposed inequality is
 
 $$
-E_1-E_0\ \ge\ c\,\Delta S_{\min}>0 .
+E_1-E_0\ \ge\ c\,\Delta S_{\min}>0.
 $$
 
 Here $E_1$ must mean the lowest level above the full ground space. A bound uniform over a sequence of
@@ -1466,7 +1466,7 @@ The feedback and commutator calculation in Book 04 and the scope of
 of specified poles. Absence of a selected pole does not bound every
 excitation energy. A comparison of the two operators is required.
 
-A finite test of the logical implication is useful.[^b07-45] Keep the step cost fixed and vary the size of
+A finite test of the logical implication is useful. Keep the step cost fixed and vary the size of
 a simple cycle. Then the smallest nonzero eigenvalue
 can decrease even while the local rule is unchanged.
 
@@ -1474,10 +1474,10 @@ For the unit cycle Laplacian multiplied by $w=\varphi^{-2}$, Fourier modes give
 
 $$
 \lambda_1(N)=4w\sin^2(\pi/N)>0,\qquad
-\lambda_1(N)\longrightarrow0 .
+\lambda_1(N)\longrightarrow0.
 $$
 
-This is a test of the inference from positive local cost to a uniform spectral bound. A gauge Hamiltonian could have additional constraints. Deriving and using them is the unresolved step. The [continuum Yang–Mills problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) also requires a construction of the quantum theory.[^b07-46]
+This is a test of the inference from positive local cost to a uniform spectral bound. A gauge Hamiltonian could have additional constraints. Deriving and using them is the unresolved step. The [continuum Yang–Mills problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) also requires a construction of the quantum theory.
 
 ## 07.34 What Book 08 can use
 
@@ -1514,7 +1514,7 @@ An identity map and a zero map both preserve a linear TT subspace. They have qui
 In [FiniteSpin2WaveOperator](../03_FORMALIZATION/D0/Geometry/FiniteSpin2WaveOperator.lean) use the four-coordinate conventions
 
 $$
-\eta=\operatorname{diag}(1,-1,-1,-1),\qquad k=(1,1,0,0)^\top,\qquad u=(1,0,0,0)^\top .
+\eta=\operatorname{diag}(1,-1,-1,-1),\qquad k=(1,1,0,0)^\top,\qquad u=(1,0,0,0)^\top.
 $$
 
 The two polarizations vanish outside the last two coordinates. There their matrices are
@@ -1575,14 +1575,14 @@ For symmetric edge data $h_{ij}$ with zero diagonal and positive vertex weights 
 $$
 S_{A2}=2\sum_{\{i,j\}}\frac{h_{ij}^2}{\rho_i\rho_j},\qquad
 M_{ij}=\frac{h_{ij}}{\rho_i\rho_j},\quad
-D_M=\operatorname{diag}(M\mathbf1),\quad L_M=D_M-M .
+D_M=\operatorname{diag}(M\mathbf1),\quad L_M=D_M-M.
 $$
 
 The derivative for each **unordered** edge is $4M_{ij}$. Put these values in both off-diagonal positions of a symmetric matrix $G_{A2}$. Its pairing on unordered edges counts each entry once. The full Frobenius pairing would need a factor $1/2$. With divergence defined by row sums,
 
 $$
 G_{A2}=4D_M-4L_M=4D_M-2\,\mathrm{einsteinResponse}(L_M),
-\qquad \mathrm{einsteinResponse}(L)=2L .
+\qquad \mathrm{einsteinResponse}(L)=2L.
 $$
 
 The latter has zero row sums (`D0-SPECTRAL-EINSTEIN-001`). At unit edge and vertex weights the former has row sums $96,88,80$ on the three parts, totalling $2872$. This equals four times the total degree, so the vector cannot be the neutral scalar source in §07.32. Each entry is $16C(\partial\{j\})$ in the convention of §07.40.
@@ -1590,7 +1590,7 @@ The latter has zero row sums (`D0-SPECTRAL-EINSTEIN-001`). At unit edge and vert
 The only diagonal subtraction cancelling those sums is $4D_M$. Even allowing any matrix $T$ with $T\mathbf1=0$ leaves a lower bound. On a degree-24 vertex the row sum of the difference is 96, so
 
 $$
-\|G_{A2}-T\|_{\max}\ge96/33=32/11 .
+\|G_{A2}-T\|_{\max}\ge96/33=32/11.
 $$
 
 This is `D0-A2-EINSTEIN-DIVERGENCE-OBSTRUCTION-NOGO-001` on this scene and with this divergence. For positive weights the more general identity is
@@ -1609,7 +1609,7 @@ For $G=2L$, $\operatorname{Tr}G=1436$. Removing trace **along $L$** gives zero b
 
 $$
 G_0=G-\frac{\operatorname{Tr}G}{32}H,\qquad
-\|G_0\|_{\rm HS}^2=4(15708+718)-1436^2/32=2527/2 .
+\|G_0\|_{\rm HS}^2=4(15708+718)-1436^2/32=2527/2.
 $$
 
 `vp_hodge_links_carrier_nogo.py` compares the two projections. The [A-GRAV review](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L14) withdrew the projection-independent claim. The representation question in `D0-HODGE-LINKS-001` remains open. In particular a map to the two polarizations of §07.38 needs frame or symmetry data. A nonzero traceless matrix on vertices supplies no such map.
@@ -1643,7 +1643,7 @@ Set $A=PUP$. The two positive operators for outward and return transitions are
 
 $$
 F_P=(QUP)^\dagger QUP=P-A^\dagger A,\qquad
-F_Q^{\rm emit}=(PUQ)^\dagger PUQ .
+F_Q^{\rm emit}=(PUQ)^\dagger PUQ.
 $$
 
 Their traces agree. Indeed $PUQU^\dagger P=P-AA^\dagger$, so both traces equal $\operatorname{rank}P-\|A\|_F^2$. This rules out a net direction from a single unrestricted trace comparison. Individual states can still give different transfer probabilities.
@@ -1681,8 +1681,8 @@ The [dusty-plasma experiment](https://doi.org/10.1063/5.0310772) discussed in Bo
 
 ## 07.47 Three different order tests
 
-1. In the four-dimensional example of Book 02 §02.9A and Book 06, $[J,Y]e_1=-e_3$. A record that separates the outputs detects the order. Which order preserves a required history depends on the later tests.[^b07-47]
-2. If a fold is instead $Y:V_{12}\to V_4$, the comparison is $J_4Y-YJ_{12}$. Both localizations must be defined. A six-bit address has 64 possibilities, which supplies neither of those maps.[^b07-48] Claims of a unique admissible order or time arrow need independent evidence.[^b07-49][^b07-50]
+1. In the four-dimensional example of Book 02 §02.9A and Book 06, $[J,Y]e_1=-e_3$. A record that separates the outputs detects the order. Which order preserves a required history depends on the later tests.
+2. If a fold is instead $Y:V_{12}\to V_4$, the comparison is $J_4Y-YJ_{12}$. Both localizations must be defined. A six-bit address has 64 possibilities, which supplies neither of those maps. Claims of a unique admissible order or time arrow need independent evidence.
 3. The cyclic shift and phase in `D0-SOLENOID-001` have a rank-one boundary defect for the specified irrational winding. The numerical comparison in Book 02 §02.36 (`D0-SOLENOID-GRAVITY-001`) finds no eigenvalue one of $D^2$ within $10^{-10}$, whereas the projector of §07.38 fixes a plane. An identification at this scale would need an explicit map carrying the operator and source.
 
 ## 07.48 Merger mass loss in a fixed catalog
@@ -1691,7 +1691,7 @@ Write $m=m_1+m_2$, $\eta=m_1m_2/m^2$ and $\chi=\chi_{\rm eff}$. The catalog comp
 
 $$
 \xi=\eta\left[\frac38+\varphi^{-1}(4\eta-1)+\frac{\chi}{8}+\frac{\chi^2}{3}\right],
-\qquad \widehat y=1-\sqrt{1-\xi},\qquad 0\le\xi<1 .
+\qquad \widehat y=1-\sqrt{1-\xi},\qquad 0\le\xi<1.
 $$
 
 The [GWOSC snapshot of 18 December 2026](https://zenodo.org/records/25386521) contains 492 events in `GWTC/GWTC.json`. Require three reported masses, spin and at least one of the search fields `p_astro` and `far`. This leaves 324 records. The existing binary black hole proxy also requires both components at least three solar masses and a nonnegative catalog loss. These last two cuts remove seven and two records respectively.
@@ -1754,7 +1754,7 @@ The nonzero root is $3/8$ (`D0-COMPACTNESS-LIMIT-001`, `vp_gravastar_compactness
 The quotient on zone constants has $B_{ij}=n_j$ for $i\ne j$ and zero diagonal, where $n=(9,11,13)$. For $W=\operatorname{diag}(n)$, $WB=B^\top W$. Thus $W^{1/2}BW^{-1/2}$ is symmetric with real spectrum. Its characteristic polynomial is
 
 $$
-x^3-\sum_{i<j}n_i n_j\,x-2n_1n_2n_3=x^3-359x-2574 .
+x^3-\sum_{i<j}n_i n_j\,x-2n_1n_2n_3=x^3-359x-2574.
 $$
 
 The discriminant is $6\,185\,264$. Each of $-12.0791,-9.7583,21.8374$ lies within $0.00005$ of a root. The [proof](../03_FORMALIZATION/D0/Combinatorics/TripartiteSignatureGeneral.lean) evaluates the determinant and checks a change of sign across each rounding interval. The intervals are disjoint, so they account for the entire cubic (`D0-RANK3-CUBIC-SYMMETRIC-FUNCTIONS-001`, `vp_rank3_cubic_symmetric_functions.py`, `D0-RANK3-METRIC-TRANSPORT-001`, `vp_rank3_metric_transport.py`). At equal sizes $n_i=s$ the polynomial factors as $(x-2s)(x+s)^2$. The signs also follow from the quadratic form in Book 06 §06.36.1.
@@ -1786,7 +1786,7 @@ Convergence of the metric alone leaves the matter source undetermined. Even two 
 In [§7.7ж.5](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж5-первая-проверка-единичного-шага), take the one group with $c=f=1$ and $d=\pm1$. Its two yes counts differ by $\Delta K_*/16$. There are $G=576qD_2(16T)^3 N_D$ rows for $N_D$ starting sites, $q$ copies and $D_2=3432$ paths. Pair equal answers and place any unmatched answers at distinct last marks. [Lean checks both directions](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L2874-L3025). At $h=1/n$, $M=n^6$ the exact test is
 
 $$
-|\Delta K_*|\le16G \quad\Longleftrightarrow\quad r=\frac{n^8|\Delta K_*|}{32qD_2(2T)^4}\le73728\,N_D\,n^8/T .
+|\Delta K_*|\le16G \quad\Longleftrightarrow\quad r=\frac{n^8|\Delta K_*|}{32qD_2(2T)^4}\le73728\,N_D\,n^8/T.
 $$
 
 At fixed entrance charge, $r$ is the absolute price change divided by the gain on one copy, $h^4$ and the step $1/M$. Use $K=h\omega$ on links. With $n=4^j$, $T=n^{12}\sqrt n$ and a fixed interior box, the bound is $O(\sqrt h)$.
@@ -2278,90 +2278,98 @@ $$
 
 For a $C^4$ lift with uniform error $O(h)$ take centred differences at spacing $r$ to compute $\Gamma,\partial\Gamma$. For $h=o(r^3)$ their errors are $O(r^2+h/r)$ and $O(r^2+h/r^2)$. Hence the endpoint error is $O(r^4+rh)$. Using [the segment formula](#comparing-one-issued-record-with-its-price) gives error $O(r^5+hr^2)$ in the squared time. Thus $r=h^{1/4}$ suffices. The [replay](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md#пять-или-семь-геодезических) uses the issued integers and compares each sign before any averaging of the price. Times predicted this way test the computation. A physical comparison needs independently observed times.
 
+## 07.57 A worked test of the gravity claim
+
+The [study of the missing equation](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#1-d0-и-недостающее-уравнение) poses a concrete question. Suppose a history passes every comparison of mixed fluxes, every local scale test and the relative scalar equation. Is that enough to derive gravity with the two specified scalar fields? **No.** There is a smooth expanding history with exactly those properties. At unit time its energy error is $15/16$. Its two scalar errors are both $-5/8$.
+
+There is a precise repair on smooth connected regions, once the independent link and internal equations hold. The [calculation in Book 07](#0753-which-equation-is-missing) leaves one constant. One absolute energy comparison fixes it. This example shows why the allowed operations have to be specified before concluding that a solution passes.
+
+| Step | What would decide the issue? |
+|---|---|
+| [Identify the operation](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#1-как-проверить-вывод-ото-из-d0) | [Which holder can distinguish the histories before the deadline?](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0125-who-can-distinguish-two-histories-in-time) A final answer can arrive too late. |
+| Compare full prices | [Change the scales on the issued data](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03273-use-the-issued-centre-unchanged) and keep both sides of every independent field variation. |
+| Identify the events | [Exclude packet order and uncontrolled registration density](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points) before interpreting a graph as a spacetime sample. |
+| Check the result | With the issued record use [the two legs before a return](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return). With physical volume use [order](#0754-what-one-causal-interval-can-measure) or [clock moments](#two-clock-readings-per-event). With calibrated [geodesics](#0756-five-geodesics-for-energy-seven-for-curvature) the volume is unnecessary. |
+| Try to refute it | [Change the relative payment](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0425-distinguishing-a-matter-weight-from-a-volume-term), [bend a scalar trajectory](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#controls-with-identical-stress-or-zero-trace) and [test a null source](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0910-a-scalar-wave-and-a-change-in-the-metric-source). |
+
+[Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0530-four-ways-to-reject-a-gravity-interpretation) gives the controls. In the [accepted family](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) the receiver must give the old answer on the first return. The full price tests both signs of all 74 variations, including the temporal one that rules out this expanding solution. A different apparatus would need its own derivation.
+
+**What if the first return is inaccessible?** [Compare the two commands at the end](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#can-the-first-return-be-left-unread). A reader can tell which preparation was sent. A reader can also tell whether the commands differed on any given signed word. On wrong fields these two tests can succeed in separate trials. [The exact loss in Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-still-be-asked-after-an-exact-answer) tests whether the second question is still answerable once the first has been answered. Specifying the records that must survive a reading is part of the physics.
+
+## 07.58 What the supporting examples test
+
+The [Core Paper draft](../00_CORE_PAPER/D0_CORE_PAPER.md) collects
+examples that probe individual steps of the argument. The
+[composition decision](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md)
+applies to the history in §07.0. Its 16 accepted obligations belong
+to the same family. The reviews were internal AI reviews.
+[External scientific review](../02_REGISTRY/STATUS_BOARD.md) is open.
+`GR_closed=false`.
+
+### Three different uses of a sign
+
+* The tripartite quotient acts on three zone constants. Its eigenvalues
+  have one positive and two negative signs by [§07.51.3](#07513-which-quadratic-form).
+* A rule assigning one role to registration and three to return labels
+  gives four roles. To interpret the first as a physical time direction
+  we need an observable that distinguishes it in the retained record.
+* For the coframe we specify a four-dimensional form $\eta$ and compute
+  $g=e^\top\eta e$. In the [coframe module](../03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean)
+  $\det g=-(\det e)^2$. The [spin calculation](../03_FORMALIZATION/D0/GRClosure/CliffordSpinLorentz.lean)
+  uses the opposite overall sign. A comparison has to transport the
+  metric and the source with the same convention.
+
+A proposed identification must say which physical variations correspond
+to the roles and how they transform the price. The signs of the three
+eigenvalues supply no such map.
+
+### Which payment and which equations?
+
+[Book 06 §06.43](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0643-which-payments-does-one-complete-delivery-determine)
+assumes an absolute bound for every resolved history. A deadline alone
+leaves the value of that bound open. For the admitted clock, consult
+the [two paid returns](../02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md).
+A change of clock or of the permitted observations requires testing the
+new rule on the record left by the first return.
+
+Keep both signs of all $26+48=74$ independent variations on every copy.
+Solving $24+8=32$ internal equations leaves 16 coframe, 24 common
+connection and two matter equations. For each comparison use the
+actual gain and the norm of the lift. Check the forward implication
+on converging histories. In the reverse direction construct a history
+for each computable regular solution in scope.
+
+In [GRFinish](../02_REGISTRY/gr_assembly/GRFinish.lean),
+`D0.GRFinish.Family.sameFamily` combines the supplied limit, admission
+and work hypotheses. The separate
+[abstract transport theorem](../03_FORMALIZATION/D0/GRClosure/CoreFamily.lean)
+uses inverse maps on histories and fields. It assumes preservation of
+the solution predicate and two-sided estimates on the weighted price.
+To use it for new matter, supply the new equations and verify the maps.
+In the [42-component example](../03_FORMALIZATION/D0/GRClosure/Curved4DRealization.lean)
+the probes share one convergence test. Repeating that test at 74 indices
+leaves the independent measurements to be justified.
+
+### Two checks before changing the field theory
+
+For the [quaternion calculation](../03_FORMALIZATION/D0/GRClosure/Q8EYMBianchi.lean)
+the commutator of $i$ and $j$ is $2k$. For a specified trace
+$(1-D/4)F^2$, vanishing picks out dimension four only for $F^2\ne0$.
+The divergence calculation assumes both divergences vanish. To introduce
+a gauge field on the same execution one must derive its independent
+equations and its contribution to the full source.
+
+For [the stencil calculation](../03_FORMALIZATION/D0/GRClosure/RAW216StencilThreshold.lean)
+an $O(h^{2r})$ error amplified by $h^{-6}$ vanishes for $r\ge4$.
+A constant upper bound at $r=3$ is compatible with both zero and
+nonzero error. A decision about the original RAW-216 problem requires
+the actual response and its designated comparator on the admitted
+refining sequence. See [§07.52](#0752-which-limit-would-finish-the-argument)
+and [the worked energy test](#0757-a-worked-test-of-the-gravity-claim)
+for two examples of evidence a limit can lose.
+
 ## Sources for the historical notation
 
-The following labels locate earlier derivations and proposals. The hypotheses in the text control their use.
-
-[^b07-3]: GOLDEN DEF II.4.APPX5.14.0, THE II.4.APPX5.14.3
-
-[^b07-4]: GOLDEN DEF II.4.APPX5.15
-
-[^b07-5]: GOLDEN THE II.4.APPX5.15.0b
-
-[^b07-6]: GOLDEN DEF II.4.APPX5.16.3
-
-[^b07-7]: GOLDEN LEM II.4.APPX5.16.3b
-
-[^b07-8]: GOLDEN DEF II.4.APPX5.16A, THE II.4.APPX5.16A.4
-
-[^b07-9]: GOLDEN CHK 21.K.2, DEF 21.K.1
-
-[^b07-10]: GOLDEN COR II.4.APPX5.21.C
-
-[^b07-11]: GOLDEN DEF II.4.APPX5.21
-
-[^b07-12]: GOLDEN THE II.4.APPX5.22.3
-
-[^b07-13]: GOLDEN THE II.4.APPX5.22.3, micro-example II.4.APPX5.21.EX1
-
-[^b07-14]: GOLDEN DEF II.4.APPX5.21, THE II.4.APPX5.22.3, COR II.4.APPX5.21.C
-
-[^b07-15]: GOLDEN THE II.4.APPX5.16A.4
-
-[^b07-16]: GOLDEN THE II.4.APPX5.23.1
-
-[^b07-18]: GOLDEN DEF II.3.10
-
-[^b07-19]: GOLDEN LEM II.3.12
-
-[^b07-20]: GOLDEN DEF II.3.15
-
-[^b07-23]: v17 IR-Lorentz Hull-Pushforward Lock, `SCHUR-LOCKED`
-
-[^b07-24]: v17 IR-Lorentz Hull-Pushforward Lock
-
-[^b07-25]: GOLDEN DEF 75.1, BOOK VI Extensions §75
-
-[^b07-26]: GOLDEN LEM 75.2, BOOK VI Extensions §75
-
-[^b07-28]: GOLDEN COR II.4.7, BOOK-II-MECHANISM
-
-[^b07-29]: GOLDEN DEF II.4.4
-
-[^b07-32]: GOLDEN THE 7.6, v17 BOOK_07 §07.8
-
-[^b07-33]: GOLDEN THE 07.8B, v17 BOOK_07 §07.8B
-
-[^b07-34]: GOLDEN THE II.4.APPX5.23.1
-
-[^b07-35]: GOLDEN THE II.4.APPX5.23.B1
-
-[^b07-36]: GOLDEN THE II.4.APPX5.22.3. For the conditional definition see §07.4.
-
-[^b07-37]: GOLDEN DEF II.4.SR.2
-
-[^b07-38]: GOLDEN DEF II.4.SR.3, DEF II.4.SR.4
-
-[^b07-39]: GOLDEN THE II.4.SR.5
-
-[^b07-40]: GOLDEN COR II.4.SR.6
-
-[^b07-41]: GOLDEN DEF II.4.SR.2–4, THE II.4.SR.5, COR II.4.SR.6
-
-[^b07-42]: GOLDEN REM II.4.SR.1.PROSYS
-
-[^b07-43]: GOLDEN THE 25.1.1
-
-[^b07-44]: GOLDEN BRIDGE 25.B
-
-[^b07-45]: GOLDEN THE 26.1.1
-
-[^b07-46]: GOLDEN BRIDGE 26.B
-
-[^b07-47]: GOLDEN THE 77.1, the proposed order of J and Y.
-
-[^b07-48]: GOLDEN DEF 75.1 / LEM 75.2
-
-[^b07-49]: GOLDEN THE 77.1
-
-[^b07-50]: GOLDEN COR 77.2, proposed inference about the direction of time.
+The [crosswalk](../02_REGISTRY/LEGACY_CROSSWALK.md#book-07) lists
+the manuscript references. The [evidence index](../02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md)
+tracks the revisions of the argument used in §07.0.

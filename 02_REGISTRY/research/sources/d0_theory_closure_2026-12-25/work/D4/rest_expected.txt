@@ -1,0 +1,5 @@
+exact local wave: Ric=3 du^2, trace 0, both scalar equations, weak loss
+mode: real magnetic divergence form, eigenvalue +omega^2, angular sign caught
+ADM: linear stationary Ricci flux, sign and trace verified
+two Killing fields: quotient Ricci identity and both null roots
+null chart: Ric(v,a)=W''/2, derivative of Ric(v,u)=H'''/2 after W''=0

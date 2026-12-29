@@ -1,0 +1,21 @@
+{
+  "accepted": {
+    "constitutive": true,
+    "gr_architectural_closure": true,
+    "gr_operational_realization": true,
+    "positive_gr": true
+  },
+  "assembly_complete": true,
+  "conditional_consumer": "D0.GRFinish.Family.sameFamily",
+  "frontier": [],
+  "goal": "GR",
+  "progress": {
+    "accepted": 16,
+    "percent": 100.0,
+    "required": 16
+  },
+  "quantifier": "one admitted family",
+  "scientific_promotion": false,
+  "scope": "02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md",
+  "stop": true
+}

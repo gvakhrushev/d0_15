@@ -310,7 +310,7 @@ live assignments. The block below is generated from the branch manifest.
 <!-- D0-WORK-STATUS:BEGIN -->
 ### Work Queue & Control Plane
 
-- **Tracked Queue/Control Tasks**: CONTROL: 2, EXPENSIVE: 3, WORKER: 6 (Total: 11)
+- **Tracked Queue/Control Tasks**: CONTROL: 2, EXPENSIVE: 3, WORKER: 17 (Total: 22)
 - **Runtime Execution**: see open GitHub pull requests; PR number = execution ID
 - **WIP Utilization**: CONTROL: 1/2, EXPENSIVE: 0/3, WORKER: 0/10
 - **Legacy Scaffolds Remaining**: 0

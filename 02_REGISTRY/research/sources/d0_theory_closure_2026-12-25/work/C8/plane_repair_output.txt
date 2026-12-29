@@ -1,0 +1,8 @@
+C2 angular and passive reading, axial minor: -3*g23**2*g33**2
+Four children with unequal parent cosines. Determinant: 192*(p - q)*(p + q)/((p - 2)**2*(p + 2)**2)
+Axis at 2pi/3, minus child for R=1: -5/4. R=-2 gives (0,1).
+Two axes in the rational background: 16/39 35/71
+ i    store/h^(4/3)     angle       y       background  same-amplitude y   quadratic
+ 9      0.0845601     0.936305   0.339091    0.02172907     0.002673104    0.0111696
+12      0.0851744     0.820446   0.394438    0.01061218     0.001351945    0.0056503
+15      0.0853302     0.811338   0.389926    0.00528504     0.000677906    0.0028334

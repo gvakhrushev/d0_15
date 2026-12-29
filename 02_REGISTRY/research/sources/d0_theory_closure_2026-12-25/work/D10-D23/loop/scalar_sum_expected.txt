@@ -1,0 +1,4 @@
+sech: polynomials of orders 1..8, simple real roots inside (-1,1)
+cell beginning at 1/32: chosen even layer 2098 distance < 1/8
+height 0 five stencils, 2 x 48 central words, zero totals, 148/148 each; error in either orientation x 10^9 rounded up 46
+height 1 five stencils, 2 x 48 central words, zero totals, 148/148 each; error in either orientation x 10^9 rounded up 92

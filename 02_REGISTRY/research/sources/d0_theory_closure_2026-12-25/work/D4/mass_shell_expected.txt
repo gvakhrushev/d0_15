@@ -1,0 +1,8 @@
+shell: radial constraints and scalar integrability to degree 8 OK
+shell 64 threshold 9/64 max e ell K y 0.0769324 0.0123625 1.31915 0.00499497 rejected 12 of 148
+shell 256 threshold 9/128 max e ell K y 0.0083489 0.000795491 0.349877 0.000317425 rejected 12 of 148
+shell 1024 threshold 9/256 max e ell K y 0.000536065 4.98064e-05 0.0866645 1.9859e-05 rejected 12 of 148
+shell 4096 threshold 9/512 max e ell K y 3.35598e-05 3.11324e-06 0.0215938 1.24126e-06 rejected 4 of 148
+shell 16384 threshold 9/1024 max e ell K y 2.09771e-06 1.94579e-07 0.00539362 7.75793e-08 rejected 0 of 148
+shell 65536 threshold 9/2048 max e ell K y 1.31107e-07 1.21612e-08 0.0013481 4.84871e-09 rejected 0 of 148
+D4 mass transition layer OK

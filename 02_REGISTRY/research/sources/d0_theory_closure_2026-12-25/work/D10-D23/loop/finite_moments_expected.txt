@@ -1,0 +1,6 @@
+Quarter cancellation exact on all three legs. Ric_uu=3/16, T_uu=3/64, kappa=4.
+J=512..7075: 372 stages, 371 joins including 4 changes of generation.
+n=4096, k=32, angle change=1/8: 2x148 sides, 2x96 S, 8 products of four children, beta/8 < max error/h < beta.
+n=65536, k=128, angle change=1/16: 2x148 sides, 2x96 S, 8 products of four children, beta/8 < max error/h < beta.
+n=1048576, k=512, angle change=1/32: 2x148 sides, 2x96 S, 8 products of four children, beta/8 < max error/h < beta.
+Without both corrections: [(22, 29, 31, 36, 38, 46, 53, 55, 60, 62), (22, 29, 31, 36, 38, 46, 53, 55, 60, 62)]

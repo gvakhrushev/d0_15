@@ -1,0 +1,5 @@
+GWOSC Event Portal Snapshots 2026-12-18 v25 10.5281/zenodo.25386521
+https://zenodo.org/records/25386521/files/IGWN-GWOSC-snapshot-2026-12-18.tar
+Archive 23091200 bytes bae8d73ee39296f40c680bb5a1eb7c0405415a558d5d95271e2de86b596b3800 md5:ad399f3df4fc2ce0193a2362a195b5c4
+snapshot-2026-12-18/GWTC/GWTC.json 928693 bytes 781bb3c1811dddc342f093c9f8ee803a78e7f21e894410d6ac328907fa28371a
+Byte-for-byte cache match, 492 events

@@ -1,0 +1,4 @@
+'Audit21.changed_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit21.original_consumer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit21.all_from_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit21.no_decoder' depends on axioms: [propext, Classical.choice, Quot.sound]

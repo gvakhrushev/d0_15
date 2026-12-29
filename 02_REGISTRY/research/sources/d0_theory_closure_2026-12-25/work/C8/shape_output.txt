@@ -1,0 +1,20 @@
+45 exact cancellations, sqrt(3) z = [8, -3, -5, 0] sqrt(3) K3 residual before adding the waves = [0, 0, -6, 0, 3/4, 21/4]
+4 W3[03]+z0, coefficients of sqrt(3) L: +8 parent, -8 every child.
+Free six passive rows at all nine nodes. Rank before/after probing L: 10 10
+Frozen leading terms of the tails, maxima in units eps^3:
+6 15.261678 9.872435 11.460126 2.666882
+8 15.240774 9.834817 11.338935 2.688366
+10 15.235948 9.824030 11.307466 2.693586
+Full infinite tails and product of both half-edges, grids 3 through 25.
+Free cofactors near zero, RMS divided by t_j^2:
+3 1.6345871
+8 1.7144701
+32 1.6501080
+128 1.6382679
+512 1.6354957
+Limit 1.6345871
+One whole torus per grid, 48 orientations and both meters.
+  i  sites     full C6       (981)     e        K        Phi      y   (maxima)
+  3     27  0.01997527  0.01997588 0.022994 0.523001 0.000000 0.045955
+  4    216  0.01997922  0.01997938 0.040980 1.054138 0.000000 0.046294
+  5   1728  0.01998172  0.01998176 0.076811 2.122973 0.000000 0.046442

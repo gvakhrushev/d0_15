@@ -1,0 +1,4 @@
+noncommuting rotations: (687),(688) exact, both wrong signs rejected
+sparse block 29 horizontal increments < 100 * 2^(-m/20)
+sparse block 125 horizontal increments < 100 * 2^(-m/20)
+sparse block 725 horizontal increments < 100 * 2^(-m/20)

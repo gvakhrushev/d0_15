@@ -1,0 +1,9 @@
+displacement lattice indices: 2 2 2 2 2 2
+no minus on 3: 3583 minus on 3: 512 of which graph leaves a component: 23
+scalar zero sets: {'H': 35, 'L': 4, 'O': 1}
+odd gaps 1 9 200: scaled bound < 3/2
+BLIND 1 -4 0 -4
+BLIND -1 0 -4 -4
+STATIC phase 0 axes below -2 1 2
+STATIC phase 1 axes below -2 2 3
+STATIC phase 2 axes below -2 1 3

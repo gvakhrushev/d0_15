@@ -1,0 +1,1 @@
+TRACK 19 PASS: Connes spectral triple axioms on T^4 & Latremoliere curved-bundle bridge propinquity verified.

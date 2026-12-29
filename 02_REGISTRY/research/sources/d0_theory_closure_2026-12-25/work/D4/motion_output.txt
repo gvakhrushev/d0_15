@@ -1,0 +1,4 @@
+areal minus isotropic pure gauge, flux 8*pi, zero spatial pressure
+17 boosts with proper time weight: unit mass shell and continuity
+R=9M: M*Omega=1/27, rate^2=2/3, half frequency rejected
+two-sided exterior Schwarzschild interval contains |t|<=2/eps

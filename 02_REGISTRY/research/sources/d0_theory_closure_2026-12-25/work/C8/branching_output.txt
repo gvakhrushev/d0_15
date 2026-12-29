@@ -1,0 +1,17 @@
+depth 0 terms 1 absolute 1.00000 signed 1.00000
+depth 1 terms 4 absolute 0.86123 signed 0.38971
+depth 2 terms 16 absolute 1.09471 signed 0.60046
+depth 3 terms 64 absolute 1.47360 signed 0.90874
+depth 5 terms 1024 absolute 2.43466 signed 1.69725
+depth 7 terms 16384 absolute 3.51276 signed 2.56977
+depth 9 terms 262144 absolute 4.71532 signed 3.51856
+stored sites, products, both sectors and 48 orientations, including g11=0
+j=3 loop 0.000088759944 mixed 0.000088772150
+j=4 loop 0.000093433557 mixed 0.000096272931
+j=5 loop 0.000073176128 mixed 0.000091375146
+j=6 loop 0.000058649610 mixed 0.000088666804
+j=36 grouped linear 0.000096327395 sine error at most 1.30967e-06
+j=48 grouped linear 0.000096328023 sine error at most 3.19744e-10
+j=64 grouped linear 0.000096328033 sine error at most 4.87891e-15
+limiting mean 0.000096328033
+16 exact tests of two-axis recovery from the first two links

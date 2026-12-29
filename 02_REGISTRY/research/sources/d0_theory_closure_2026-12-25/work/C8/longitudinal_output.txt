@@ -1,0 +1,14 @@
+One-level tuning of K and y: -1/9, -3/11. Lift defects: -5/4, (6-5*sqrt(3))/12
+Signed ordered pairs by power of the small angle: [(1, 144), (2, 48)]
+Frame, scale and meter agree at retained sites on 22 lifts
+ k lift     jump in tuned (K,y) / jump without tuning, sampled adjacent sites
+ 4   0     < 1/6
+ 4   1     > 2
+ 8   0     < 1/6
+ 8   1     > 2
+16   0     < 1/6
+16   1     > 2
+Linked, all sites, both sectors and 48 orientations
+ j        e term        K term       full C6     quadratic
+ 3  -0.007812713   0.015625440   0.007812727   0.007812708
+ 4  -0.007812709   0.015625422   0.007812713   0.007812708

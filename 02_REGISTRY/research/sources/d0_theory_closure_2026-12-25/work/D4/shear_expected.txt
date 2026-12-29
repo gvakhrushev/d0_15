@@ -1,0 +1,14 @@
+e30 leading 1 -1/2 -1/2 1/2 1/2
+e30 leading 2 -1/2 1/2 1/2 -1/2
+stationary 64 order 0 failed per 148 0 0 0 0 max n^2 S 2
+stationary 64 order 1 failed per 148 2 6 2 6 e30 -0.500000007 -0.500000007 0.500000007 0.500000007
+stationary 64 order 2 failed per 148 6 2 6 2 e30 -0.500000007 0.500000007 0.500000007 -0.500000007
+stationary 256 order 0 failed per 148 0 0 0 0 max n^2 S 2
+stationary 256 order 1 failed per 148 2 6 2 6 e30 -0.5 -0.5 0.5 0.5
+stationary 256 order 2 failed per 148 6 2 6 2 e30 -0.5 0.5 0.5 -0.5
+stationary 1024 order 0 failed per 148 0 0 0 0 max n^2 S 2
+stationary 1024 order 1 failed per 148 2 6 2 6 e30 -0.5 -0.5 0.5 0.5
+stationary 1024 order 2 failed per 148 6 2 6 2 e30 -0.5 0.5 0.5 -0.5
+flat cubic 256 four sites all 592 pass, max / tolerance 2.439e-11
+flat cubic 1024 four sites all 592 pass, max / tolerance 1.8023e-14
+D4 shear OK

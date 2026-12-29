@@ -1,0 +1,15 @@
+three line witnesses: identities in the phase, axis for symbolic g
+shifts 11 parities 8 axis powers 7 weights 396
+parity: root sin = 0, each child has 3 nonzero sines
+period 3, f 1 sum of two spaces 7
+period 3, f 2 sum of two spaces 9
+period 3, f 3 sum of two spaces 8
+zero shift: axis sum 5 < 6
+torus sites 9 columns 18 rank 18
+one row: children and all 21 21
+plane 0 sites 5 columns 10 rank 10
+plane 11 sites 5 columns 10 rank 10
+line 1 first 7 / 9, second 21 / 21
+axis without active boost on first edge 15 / 21
+line 2 first 9 / 9, second 21 / 21
+line 3 first 9 / 9, second 21 / 21

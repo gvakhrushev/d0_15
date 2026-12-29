@@ -1,0 +1,5 @@
+https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-026-10616-2/MediaObjects/41586_2026_10616_MOESM2_ESM.xlsx HTTPError HTTP Error 503: Backend is unhealthy
+https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-026-10616-2/MediaObjects/41586_2026_10616_MOESM3_ESM.xlsx HTTPError HTTP Error 503: Backend is unhealthy
+https://zenodo.org/api/records/25386521 200 10632 ab35837c7c7575b371e0c2e3e284a5c96210ad8e03de919d02520ffdba4a25fc unconfirmed https://zenodo.org/api/records/25386521 b'{"created": "2026-12-18T18:01:31.754283+00:00", "modified'
+https://api.datacite.org/dois/10.5281/zenodo.25386521 200 20656 93f294d50eda3bde6127a746f0fdd4ff7390ab096acf4642cc768a67d09b108d unconfirmed https://api.datacite.org/dois/10.5281/zenodo.25386521 b'{"data":{"id":"10.5281/zenodo.25386521","type":"dois","at'
+https://doi.org/10.5281/zenodo.25386521 200 120378 c8f40c51374ccdccb8e7b40669c1540eb661d68b0a2e003975435983de926e92 unconfirmed https://zenodo.org/records/25386521 b'\n\n\n<!DOCTYPE html>\n<html class="season-christmas" lang="e'

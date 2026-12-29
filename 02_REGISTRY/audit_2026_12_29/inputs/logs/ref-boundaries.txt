@@ -1,0 +1,4 @@
+'D0Audit.issued_iff_zero_given_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0Audit.compact_issued_iff_zero_given_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0Audit.invisible_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0Audit.constant_with_nonzero_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+Exact three symbols, both axial factorizations and all four transverse shifts.
+Exact two minors on both probes, including arbitrary longitudinal shear of the tangent columns.
+Actual three nested resolutions in (1711), seven directions with zeros and equal magnitudes.
+Input-side (1714) and the R sublattice agree. Reversing the coefficient order changes the result.
+Only two levels with direction (2,-1): unaveraged 3, 0 and averaged 0, 0.
+Two independent inputs with exact storage: unaveraged 1, 0, 0 and averaged 0, 0, 0.

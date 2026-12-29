@@ -1,0 +1,7 @@
+shifted frame, g00=0: 28 invertible, scalar Schur complement positive
+single grid: scalar checkerboard invisible, forward difference nonzero
+common root scale, passive rotation and flux cutoff: exact
+signed variation before orientation weight: -2 -3
+projected inverse across rank drop: exact and bounded
+alternating levels: root liminf 0, weighted liminf 8/63
+sparse spikes: weighted liminf 0, full compactness absent
