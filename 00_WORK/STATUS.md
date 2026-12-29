@@ -8,8 +8,8 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 |---|---|---|---|---|---|---|
 | CONTROL | 1 | 0 | 0 | 1 | 2 | 1 / 2 |
 | EXPENSIVE | 3 | 0 | 0 | 0 | 3 | 0 / 3 |
-| WORKER | 16 | 1 | 0 | 0 | 17 | 1 / 10 |
-| **Total** | **20** | **1** | **0** | **1** | **22** | **2 / 15** |
+| WORKER | 16 | 0 | 0 | 0 | 16 | 0 / 10 |
+| **Total** | **20** | **0** | **0** | **1** | **21** | **1 / 15** |
 
 ## Очередь для агентов
 
@@ -20,7 +20,6 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 | Трек | Задание | Состояние в этой версии |
 |---|---|---|
 | books | [WRK-D0-BOOKS-AND-CLEANUP](tasks/WRK-D0-BOOKS-AND-CLEANUP.md) | PLANNED |
-| records | [WRK-D0-CONDENSED-TORUS](tasks/WRK-D0-CONDENSED-TORUS.md) | IN_PROGRESS |
 | operators | [WRK-D0-LIQUID-MEASURES](tasks/WRK-D0-LIQUID-MEASURES.md) | PLANNED |
 | books | [WRK-D0-MATERIALS-CLEANUP](tasks/WRK-D0-MATERIALS-CLEANUP.md) | PLANNED |
 | operators | [WRK-D0-COFRAME-INCREMENTS](tasks/WRK-D0-COFRAME-INCREMENTS.md) | PLANNED |
@@ -47,7 +46,6 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 | WRK-D0-PROOF-ARCHITECTURE-FORMALIZATION | WORKER | PLANNED | CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE | D0-LEAN-CORE-001, D0-LEAN-BRIDGE-001 |
 | CTRL-D0-PARALLEL-PROGRAM | CONTROL | PLANNED | ROOT | - |
 | WRK-D0-BOOKS-AND-CLEANUP | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-M1-UNIVERSALITY-001, D0-CONDENSED-GOLDEN-WEIGHT-ANCHOR-001, D0-LEAN-CORE-001 |
-| WRK-D0-CONDENSED-TORUS | WORKER | IN_PROGRESS | CTRL-D0-PARALLEL-PROGRAM | D0-CONDENSED-GOLDEN-WEIGHT-ANCHOR-001, D0-LEAN-CORE-001 |
 | WRK-D0-LIQUID-MEASURES | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-LEAN-CORE-001 |
 | WRK-D0-MATERIALS-CLEANUP | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-LEAN-CORE-001, D0-M1-UNIVERSALITY-001 |
 | WRK-D0-COFRAME-INCREMENTS | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-LEAN-CORE-001, D0-LEAN-BRIDGE-001 |
