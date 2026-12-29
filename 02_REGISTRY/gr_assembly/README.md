@@ -159,6 +159,16 @@ label nor a digest supplied in a PR description grants permission. The command
 | `december-b` | `0b43411e51333bae73899e5faa390d2191b16b4becf41430c966b76bf7460fd6` | B1, B2, B4, B44-front and the original study (993 paths) |
 | `december-c` | `f4d15c57a9dd42ddd7553604692ee8dbd79a0a116e7087270e36ab5668990561` | C1 through C12 (1370 paths) |
 | `december-d` | `c6287c177b29da19b04abb97a4dfb760cea03589838b5d97739c98d3f8b2cc63` | D3, D4 and D8 through D23 (962 paths) |
+| `core-support` | `45d313b118f8eac0e8a384ea85f9a5847340fa3c934d67229c9e2b39c0684ac5` | Scoped Core Paper modules, finite tests and reading guide (37 paths) |
+
+The Core Paper delivery adapts [the proposed supporting modules](https://github.com/gvakhrushev/d0_15/tree/3f81a30f99e5fbe094bfe963397e977c035c966d/03_FORMALIZATION/D0/GRClosure)
+on top of [the torus and coframe changes](https://github.com/gvakhrushev/d0_15/pull/523).
+It adds 15 Lean files with a draft notice, 18 Python files and an inventory
+of source declarations. The two existing files may only gain the matching
+`EXPLICIT_SUPPORT` rows and generated imports. A change to the underlying
+claims, Lean proof of the reviewed family or historical evidence is outside
+this receipt. The draft has its own hypotheses for the family, the probes
+and the dynamics. Check them before using any of its lemmas.
 
 <a id="which-physical-step-is-still-missing"></a>
 
