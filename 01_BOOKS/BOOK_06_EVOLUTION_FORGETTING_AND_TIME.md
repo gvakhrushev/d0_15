@@ -1,5 +1,7 @@
 # BOOK 06 — Evolution, Forgetting, and Time
 
+[Shared notation for $p,L,A,W,\delta_0$](../02_REGISTRY/VOCABULARY.md#golden-constants-and-recurring-symbols)
+
 How much of the past must survive for the next comparison? The answer depends on the
 tests allowed between two observations. We will see two procedures with the same
 final channel that can be distinguished by a single intermediate operation (§06.6.B). It matters for the price of a history in Book 03 and for [selecting causal events](#0641-which-clock-events-can-count-as-points).
@@ -15,7 +17,6 @@ Three orders enter the discussion.
 
 The [vocabulary](../02_REGISTRY/VOCABULARY.md) distinguishes a complement, a discarded subsystem
 and a quotient. The same distinctions apply to the term *archive* throughout this book.
-
 
 ## 06.0 Active time/evolution sector law
 
@@ -49,9 +50,18 @@ a specified family of tests. A restriction to a subalgebra, a
 partial trace over a tensor factor and a map between scales are
 different operations. Identify the map before asking what it preserves.
 
+**Canonical disambiguation of *archive* in Book 06.** Because the word *archive* appears in four distinct mathematical roles across the D0 corpus, keep the following four objects strictly separate whenever a theorem or calculation is cited:
+
+| Sense | Mathematical object | Primary owner | What it does **not** automatically supply |
+|---|---|---|---|
+| 1. Complementary subspace | $\mathcal H_{\rm archive}=\mathcal H_{\rm active}^\perp$ ($\Pi_{\rm active}+\Pi_{\rm archive}=I$) | §06.4, `BOOK_01` §01.0 | A tensor-product factorization or partial-trace entropy |
+| 2. Forgetting / coupling kernel | Dephasing map $\Delta(\rho_N)$ or max-entropy kernel $K_N^*$ | §06.5, §06.24 | Recovery of erased labels without a joint isometry |
+| 3. Accumulated scalar transfer | $B_t=(1-p^t)A_0$ under repeated golden split $A_{t+1}=pA_t$ | §06.40 | Microscopic operator structure or physical dark-sector identification |
+| 4. Scene adjacency kernel | 30-dimensional $\ker A$ of $K(9,11,13)$ ($\operatorname{rank}A=3$) | §06.34a, `BOOK_01` §01.20 | Nonzero active–archive coupling without a separate step operator $U_N$ |
+
 ### 06.1.1 Heat-trace operator and the u↔t bridge
 
-For a finite positive semidefinite Laplacian $L$ with eigenvalues $\lambda_i$, write [^b06-3]
+For a finite positive semidefinite Laplacian $L$ with eigenvalues $\lambda_i$, write
 
 $$
 H(u)=\operatorname{Tr}(e^{-uL})=\sum_i e^{-u\lambda_i},\qquad u\ge0 .
@@ -79,7 +89,7 @@ in Book 03 refers to a physical duration. Using it here would require a justifie
 
 ### 06.1.2 Information time and the arrow as heat-trace monotonicity
 
-For $N$ vertices define [^b06-4]
+For $N$ vertices define
 
 $$
 P_{\rm return}(u)=H(u)/N,\qquad I(u)=-\log P_{\rm return}(u).
@@ -110,7 +120,7 @@ connected graph. For an effective dimension use $d_s(u)=2uI'(u)$. A relation to 
 
 ### 06.1.3 Spectral asymmetry of gluing and the closure defect
 
-Book 02 computes the signed difference [^b06-5]
+Book 02 computes the signed difference
 $\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$ with
 $\alpha_{\rm top}^{-1}=359/\varphi^2-\varphi^{-5}$.
 An interpretation by failed returns needs a separate path ensemble.
@@ -180,10 +190,10 @@ $$
 h_\gamma(n)=\Delta(c_n,\mathrm{Hol}_\gamma(c_n)).
 $$
 
-**THE 06.2.A [^b06-6].** If $h_\gamma(n)=0$ for every admissible preparation, the tests cannot tell a run of $\gamma$ from the reference that leaves that state unchanged. This follows immediately from the definition
+**THE 06.2.A.** If $h_\gamma(n)=0$ for every admissible preparation, the tests cannot tell a run of $\gamma$ from the reference that leaves that state unchanged. This follows immediately from the definition
 of $\Delta$. A task that requires that distinction rules out this situation. If the frame quotient already identifies all states with identical test results, a return in that same quotient has $h=0$ by definition.
 
-**COR 06.2.A.1 [^b06-7].** To remember order using the final state alone, some preparation must give distinguishable outputs for $\mathrm{Hol}_1\mathrm{Hol}_2$ and
+**COR 06.2.A.1.** To remember order using the final state alone, some preparation must give distinguishable outputs for $\mathrm{Hol}_1\mathrm{Hol}_2$ and
 $\mathrm{Hol}_2\mathrm{Hol}_1$. Thus the two maps on the full retained state cannot commute on that input. A nonzero commutator on unobserved coordinates is insufficient.
 
 A bit flipped on each run already detects a single return. Selecting a torus, its shells or a puncture needs further structure. For gravity the
@@ -290,7 +300,7 @@ for every $k$ in the intended sequence.
 
 ### 06.6.A Step weights and the golden split
 
-**Two ways to specify the split [^b06-10].** Take $W_{\rm ext}=x$, $W_{\rm int}=1-x$, $1/2\le x<1$. If a write costs two repetitions of the same weight, $1-x=x^2$ and the [unique positive root](../03_FORMALIZATION/D0/Phi.lean#L7-L18) is $p=\varphi^{-1}$. Below we leave the return length free.
+**Two ways to specify the split.** Take $W_{\rm ext}=x$, $W_{\rm int}=1-x$, $1/2\le x<1$. If a write costs two repetitions of the same weight, $1-x=x^2$ and the [unique positive root](../03_FORMALIZATION/D0/Phi.lean#L7-L18) is $p=\varphi^{-1}$. Below we leave the return length free.
 
 **What must survive a prefix?** Keep signed differences between finite sums of the two masses. They form $G_x=\mathbb Zx+\mathbb Z(1-x)=\mathbb Z+\mathbb Zx$. Repeat the split independently after the larger outcome. The two new masses $x^2,x(1-x)$ generate $xG_x$. Allow the same comparisons in both directions, with the original unit. This means $xG_x=G_x$. Comparing masses by subtraction does not create a negative probability.
 
@@ -321,7 +331,7 @@ $$
 Their geometric decay ensures that every positive
 threshold is reached after a finite number of steps.
 
-**DEF 54.2 [^b06-11].** For the chosen internal threshold take
+**DEF 54.2.** For the chosen internal threshold take
 
 $$
 \varepsilon^2=\varphi^{-16}\approx 4.531038537848\times10^{-4},
@@ -333,7 +343,7 @@ $\delta_0^4\approx0.00019410$, so $\kappa=3$. Equivalently,
 multiplying the two comparisons by $\varphi^{16}$
 gives $\varphi^7/8>1$ and $\varphi^4/16<1$.
 
-This is a stopping rule on the specified ladder [^b06-12].
+This is a stopping rule on the specified ladder.
 Applied directly to $Q_N/Q_0=\varphi^{-N}$ for $Q_0>0$, the same
 threshold gives $N=16$. A universal ultraviolet cutoff or a bound
 on the history length would require further identifications.
@@ -404,7 +414,7 @@ Book 03 assigns a laboratory duration $\tau_{\rm SI}=h/(38m_ec^2)$ using its cyc
 
 Consider three proposed mechanisms.
 
-1. **Noncommutation** [^b06-15] [^b06-16]. With column vectors $JY$ applies $Y$ first. The two orders differ on a specified input (§06.8.S). Both products are deterministic. A test that accepts only one must be justified on the actual record.
+1. **Noncommutation**. With column vectors $JY$ applies $Y$ first. The two orders differ on a specified input (§06.8.S). Both products are deterministic. A test that accepts only one must be justified on the actual record.
 2. **Fusion** [^b06-17]. Under $\tau\otimes\tau=1\oplus\tau$, the object $\tau$ has dimension $\varphi>1$ and no tensor inverse in the Fibonacci
   category. Its incidence matrix $S$ still has an integral inverse. To infer an irreversible state update specify a channel and what information is discarded.
 3. **Hyperbolicity.** The toral map $T$ expands in one direction and contracts in another. The inverse does the same with the directions exchanged. A stable direction alone cannot select the time orientation.
@@ -429,7 +439,7 @@ By Vieta's formula the product of the eigenvalues is $-1$, equal to $B=\varphi\p
 
 ### 06.8.M Toral time and the external modular-flow bridge (Tomita-Takesaki)
 
-[Modular theory](https://people.math.ethz.ch/~sibecker/modular.pdf) associates a one-parameter automorphism group to a von Neumann algebra with a faithful normal state [^b06-23]. For a full matrix algebra with invertible density
+[Modular theory](https://people.math.ethz.ch/~sibecker/modular.pdf) associates a one-parameter automorphism group to a von Neumann algebra with a faithful normal state. For a full matrix algebra with invertible density
 $\rho$, one convention gives $\sigma_s(O)=\rho^{is}O\rho^{-is}$. The maximally mixed state yields the identity flow. A projection or a subsystem split alone guarantees neither a faithful state nor nontrivial modular motion.
 
 For real $s$, the map $\sigma_s$ preserves the Hilbert–Schmidt norm in this example. It cannot act on a finite invariant linear subspace with
@@ -786,18 +796,18 @@ A different field content or running law changes the comparison. Identify these 
 
 ### What would establish the correspondence?
 
-**A diagram and a path** [^b06-26]. Grouping finite histories by their loop count and vertices gives combinatorial data. A field-theory loop also has a measure,
+**A diagram and a path**. Grouping finite histories by their loop count and vertices gives combinatorial data. A field-theory loop also has a measure,
 propagators, momentum constraints, symmetries and signs. Derive those weights before identifying the two sums. A cycle count alone determines neither mass nor charge.
 
-**A cutoff and a limit** [^b06-27]. A fixed finite sum of finite terms converges. Uniform
+**A cutoff and a limit**. A fixed finite sum of finite terms converges. Uniform
 estimates are a different matter. Even $\sum_{j=1}^N 1/j$ grows without bound as $N$ increases.
 At fixed size also exclude a singular inverse before using a resolvent. A finite resolution
 $\kappa_k$ regulates only the quantities for which a bound at that resolution has been shown.
 
-**Scale dependence** [^b06-28]. A fine-to-coarse projection $\pi_{k+1\to k}$ may assign unresolved cycles to parameters at the lower level. Define
+**Scale dependence**. A fine-to-coarse projection $\pi_{k+1\to k}$ may assign unresolved cycles to parameters at the lower level. Define
 the effective parameters by requiring agreement on the retained observables and check that this prescription is consistent across successive steps.
 
-For example, consider [^b06-29]
+For example, consider
 
 $$
 g(k)=\pi_{k+1\to k}(g(k+1))+r_k .
@@ -951,6 +961,8 @@ bounds below noise at one input. This [counterexample](../03_FORMALIZATION/D0/Pr
 
 ## 06.27 Lepton magnetic moment as RG/forgetting bridge
 
+*Status: Frozen empirical cross-reference. Phenomenological evaluation in `05_EXPERIMENTS/LEPTON_GM2_PASSPORT/` is frozen until the theoretical core and GR closure are complete; the bridge schema below is retained for structural continuity.*
+
 The lepton anomalous magnetic moment $a_\ell=(g_\ell-2)/2$ is an observable. Intermediate parameters, matching and truncation of the [reference calculation](https://arxiv.org/abs/2505.21476) can depend on scheme and scale. Write the proposed additional contribution as
 
 $$
@@ -989,7 +1001,7 @@ on a circle and a heat parameter are four different operations.
 
 ### Which scale is used?
 
-In the heat calculation [^b06-30] we choose $u=\varepsilon^2 t=\varphi^{-16}t$ as in §06.1. A
+In the heat calculation we choose $u=\varepsilon^2 t=\varphi^{-16}t$ as in §06.1. A
 diffusion can naturally involve the square of a length step, but multiplying its generator by a
 positive constant changes the clock rate without changing the eigenvectors. This choice therefore
 needs a normalization rule. Section 06.30a below tests the effect of the generator normalization.
@@ -1004,7 +1016,7 @@ $$
 D(u)=1-\frac{1}{N}\sum_i e^{-u\widehat\lambda_i}.
 $$
 
-For a diffusion this is a mean return deficit. On a connected finite graph it tends to $1-1/N$ even though every vertex is reachable. To combine independent spatial and scene diffusions use a **tensor product** with commuting lifted generators [^b06-31],
+For a diffusion this is a mean return deficit. On a connected finite graph it tends to $1-1/N$ even though every vertex is reachable. To combine independent spatial and scene diffusions use a **tensor product** with commuting lifted generators,
 
 $$
 G_{\rm fib}=G_{\rm space}\otimes I+I\otimes(\varepsilon^2 G_{\rm scene}),
@@ -1023,23 +1035,23 @@ A direct sum of generators on two separate spaces would give a sum of unnormaliz
 
 ### Heat-trace time and direction of diffusion
 
-Taking the negative logarithm gives [^b06-32]
+Taking the negative logarithm gives
 
 $$
 I_{\mathrm{fib}}(t)=I_{\mathrm{space}}(t)+I_{\mathrm{scene}}(\varepsilon^2 t).
 $$
 
-Both summands are nondecreasing for nonnegative times [^b06-33]. This supplies a monotone diagnostic once the direction of diffusion is specified. Matching that direction to the order of retained records is a further step.
+Both summands are nondecreasing for nonnegative times. This supplies a monotone diagnostic once the direction of diffusion is specified. Matching that direction to the order of retained records is a further step.
 
-For one generator, differentiate the finite sum directly [^b06-34],
+For one generator, differentiate the finite sum directly,
 
 $$
 d_S(t)=2t\frac{\sum_i \widehat\lambda_i\,e^{-t\widehat\lambda_i}}{\sum_i e^{-t\widehat\lambda_i}}.
 $$
 
-For a fixed finite spectrum $d_S(t)\to0$ as $t\downarrow0$. A four-dimensional Weyl law needs an actual family and a limit. [The old interface](../03_FORMALIZATION/D0/Geometry/ArchiveWeylDimensionVacuityNoGo.lean) accepts every tower because its fields store propositions, even `False`, without proofs (`D0-ARCHIVE-WEYL-DIMENSION-VACUITY-NOGO-001`, formerly `D0-ARCHIVE-WEYL-INTERFACE-VACUITY-NOGO-001`).
+For a fixed finite spectrum $d_S(t)\to0$ as $t\downarrow0$. A four-dimensional Weyl law needs an actual family and a limit. **Recorded `NO-GO` audit entry:** [ArchiveWeylDimensionVacuityNoGo](../03_FORMALIZATION/D0/Geometry/ArchiveWeylDimensionVacuityNoGo.lean) documents why the old interface was vacuous—its fields stored propositions, even `False`, without proofs (`D0-ARCHIVE-WEYL-DIMENSION-VACUITY-NOGO-001`, formerly `D0-ARCHIVE-WEYL-INTERFACE-VACUITY-NOGO-001`). It carries no active theorem role.
 
-**Reproducing the four thresholds** [^b06-35]. Take $L_{\rm norm}$ on $K(9,11,13)$ with eigenvalues $0$, $1$ repeated 30 times and $3/2\pm\sqrt{10}/40$ (`D0-SCENE-ACTIVE-EIGENVALUES-001`). Solve $D(\varepsilon^2 t)=\kappa$ by monotone bisection. The last column recovers the historical table.
+**Reproducing the four thresholds**. Take $L_{\rm norm}$ on $K(9,11,13)$ with eigenvalues $0$, $1$ repeated 30 times and $3/2\pm\sqrt{10}/40$ (`D0-SCENE-ACTIVE-EIGENVALUES-001`). Solve $D(\varepsilon^2 t)=\kappa$ by monotone bisection. The last column recovers the historical table.
 
 | Threshold $\kappa$ | $G_{\rm scene}=L_{\rm norm}$ | $G_{\rm scene}=\varphi^{-1}L_{\rm norm}$ |
 |---|---:|---:|
@@ -1157,7 +1169,7 @@ By polarization $B^\top L_{N+1}B=L_N$. This equality compares quadratic forms. T
 
 ## 06.34 Refinement seam as archive forgetting boundary
 
-**Which projection?** Write $L=n+2$. The flat map reduces modulo $L^4$. Each fibre has at most six points since $(L+1)^4\le6L^4$. Coordinate reduction modulo $L$ on four roles sends all $2^4$ choices of $0,L$ to zero. [No injection](../03_FORMALIZATION/D0/Geometry/ArchiveFlatProductBondingNoGo.lean) of the fine product into the flat level commutes with these projections, even with arbitrary coarse labels (`D0-ARCHIVE-FLAT-PRODUCT-BONDING-NOGO-001`).
+**Which projection?** Write $L=n+2$ with $n\ge2$, so $L\ge4$. The flat map reduces modulo $L^4$. Each fibre has at most six points since $(L+1)^4\le6L^4$ for $L\ge2$ (it fails at $L=1$, which the depth hypothesis excludes). Coordinate reduction modulo $L$ on four roles sends all $2^4$ choices of $0,L$ to zero. [No injection](../03_FORMALIZATION/D0/Geometry/ArchiveFlatProductBondingNoGo.lean) of the fine product into the flat level commutes with these projections, even with arbitrary coarse labels (`D0-ARCHIVE-FLAT-PRODUCT-BONDING-NOGO-001`).
 
 **Complete histories.** A positive coordinate has only one lift. Each of the four coordinates eventually stays fixed, so there are only countably many compatible addresses. For the flat record start at $n=2$, put $j=(n+2)^2+1$ and keep the label $x$ until $j$. At $j+1$ choose $x$ or $x+(j+2)^4$. Both fit because $(j+3)^4-(j+2)^4\ge(n+2)^4$. Each projects back to $x$. Restart at $n=j+1$. Reading the upper or lower choice recovers every bit. Thus flat histories are [uncountable](../03_FORMALIZATION/D0/Geometry/ArchiveTwoLimitSeparation.lean). The [original proof](../02_REGISTRY/research/A4D_NATIVE_ARCHIVE_RECORD_BRIDGE.md#2-explicit-quotient-and-section-of-the-actual-archive-tower) separates site addresses from fields on sites.
 
@@ -1176,7 +1188,7 @@ and zero on the new ones. Its absolute error against fresh sampling is **one at 
 
 For $B_S$ the counting Gram trace is $L^k(L+1)^{4-k}$ per sector. At $L=2$ the sum is **625**. Dividing each trace by $L^k$ gives **256** in total. For $\widehat B_S$ the factor is $c^{2k}$ instead and the total is **50625/16** (`D0-ARCHIVE-REFINEMENT-HODGE-WEIGHTS-001`).
 
-Identifying $\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$ in `D0-DELTA-ALPHA-EXACT-001` with a statistic of $C_N$ would require a map, units and sign convention.[^b06-40] Inferring a time direction from M1 requires a separate argument.[^b06-41]
+Identifying $\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$ in `D0-DELTA-ALPHA-EXACT-001` with a statistic of $C_N$ would require a map, units and sign convention. Inferring a time direction from M1 requires a separate argument.
 
 ### 06.34a Four finite calculations for a proposed dynamics
 
@@ -1302,7 +1314,7 @@ u4   = (1,0,0,0)
 ```
 
 These inputs satisfy $\eta_4(k_4,k_4)=0$ and $\eta_4(u_4,u_4)=1$.
-The calculation is dimensionless and independent of $G_N$.
+The calculation is dimensionless and independent of $G_N$. For the unified derivation linking the $(1,3)$ role assignment, $Q_8$ registration-return asymmetry, the rank-3 tripartite quotient of $K(9,11,13)$, and the gravitational coframe, see [Book 07 §07.0a](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#070a-core-to-gr-unification-from-φ-q_8-and-k91113-to-13-geometry-and-field-equations).
 
 ### 06.36A Lorentz factor under a quadratic budget
 
@@ -1327,7 +1339,7 @@ $$
 Then $F^\top J F=J$, while $F^\top F\ne I$. The initially orthogonal unit vectors become $(1,0)$ and $(1,1)$. This shear
 preserves area and changes both the angle and the length of the second vector. The example is included in `vp_signature_31_split.py`.
 
-One would therefore have to justify a quadratic norm, a unit budget and a clock reading proportional to the residual length on the actual process. The formula for $\gamma$ is conditional on that choice.[^b06-45]
+One would therefore have to justify a quadratic norm, a unit budget and a clock reading proportional to the residual length on the actual process. The formula for $\gamma$ is conditional on that choice.
 
 **Cross-checks for gravity.** Book 07 uses the tick convention
 and the selected $\eta_4$ in separate constructions.
@@ -1366,7 +1378,7 @@ explain its relation to the integer $11$. They require no choice of SI length or
 
 For positive odd $n$, the Lucas number $L_n=\varphi^n+(-\varphi^{-1})^n$ is the integer part of
 $\varphi^n$ because $0<\varphi^{-n}<1$. At the fifth
-power this gives the following exact equality.[^b06-46]
+power this gives the following exact equality.
 
 ```text
 phi^5 = 11 + phi^-5         (L_5 = 11)
@@ -1375,7 +1387,7 @@ xi5  := phi^-5 = phi^5 - 11 = phi^5 - L_5
 
 This same integer occurs as a part size of the graph and the magnitude of the signed trace at the fifth iterate. The equality of the numbers is independent of how we interpret the graph or torus.
 
-In Book 02 the proposed topological inverse coupling uses this difference.[^b06-47]
+In Book 02 the proposed topological inverse coupling uses this difference.
 
 ```text
 alpha_top^-1 = 359/phi^2 - (phi^5 - 11) = 359/phi^2 - xi5
@@ -1415,7 +1427,13 @@ Tr((Delta_T)^m) = Tr(T^(2m)) = L_(2m)
 
 For $\Delta_T=T^2$ the even traces are power moments. The heat trace itself is $\operatorname{tr}e^{-u\Delta_T}=e^{-u\varphi^2}+e^{-u\varphi^{-2}}$. Its $m$-th derivative at zero is $(-1)^mL_{2m}$.
 
-This identifies exactly where the Lucas sequence enters the heat calculation. The odd trace at the fifth iterate instead enters the address calculation in §06.37.1.[^b06-48]
+This identifies exactly where the Lucas sequence enters the heat calculation. The odd trace at the fifth iterate instead enters the address calculation in §06.37.1.
+## 06.38 What does a trace determine?
+
+The ladder of §06.37.3 records traces. A change of basis preserves each trace, so it cannot identify a particular labelled rewrite in §06.39. That comparison needs the words and the allowed moves.
+
+The word *archive* also depends on the observation. In §06.4 it names a complementary sector. In §06.24 a kernel describes which information survives forgetting. In §06.40 the scalar $B_t$ counts accumulated transfers. A total alone does not specify the kernel or recover a lost label.
+
 ## 06.39 Phason flips and finite rewrite inertia
 
 In `D0.Physics.PhasonFlipInertia` a moving defect carries an optional
@@ -1458,7 +1476,7 @@ For $A_0>0$, the active amount stays positive and $t=\log(A_0/A_t)/\log\varphi$.
 
 ### What fixes the fraction
 
-In the detector model of Book 01 the condition $p+p^2=1$ has the unique positive solution $\varphi^{-1}$.[^b06-49] Applying this fraction at every tick requires that each step realizes the same detector rule. An initial split by itself does not impose the later updates.
+In the detector model of Book 01 the condition $p+p^2=1$ has the unique positive solution $\varphi^{-1}$. Applying this fraction at every tick requires that each step realizes the same detector rule. An initial split by itself does not impose the later updates.
 
 In particular, for an arbitrary sequence $p_j\in[0,1]$ one can transfer $(1-p_j)A_j$ to the archive while conserving the same total. The retained amount then involves $\prod_{j<t}p_j$. Recovering the stated law at every positive step needs $p_j=p$.
 
@@ -1637,6 +1655,8 @@ $$
 
 ### Eliminating the SI rate against expansion
 
+*Status: Frozen empirical cross-reference. The DESI DR2 retrospective fit below belongs to the frozen applied layer (`05_EXPERIMENTS/`); the internal integer-depth identity above is independent of it.*
+
 Combine the drift equations $\dot z=(1+z)H_0-H(z)$ in FLRW and
 $\dot z=\rho\log\varphi\,(1+z)$ in the constant-rate interpolation. They imply
 
@@ -1666,14 +1686,14 @@ $$
 
 This constructs an automorphism of the lattice $\mathbb Z[p]$. Passing to the
 quotient of its real coordinate plane by the integer lattice gives a toral
-realization.[^b06-50] A scalar positive sequence $A_n=p^n A_0$ uses exactly the
+realization. A scalar positive sequence $A_n=p^n A_0$ uses exactly the
 same number without introducing that coordinate plane as a physical dimension.
 
 The degree therefore fixes the dimension of this rational multiplication representation. It leaves the interpretation of a physical clock open. In particular,
 
 - The stable eigendirection contracts forward and expands backward. The inverse map is also a valid lattice automorphism.
 - A coding must account for the boundary of a geometric partition (§06.30a). Hyperbolicity
-  alone provides no one-to-one identification with raw symbolic sequences.[^b06-51]
+  alone provides no one-to-one identification with raw symbolic sequences.
 - No assertion about the last invariant torus of a perturbed mechanical system is needed to construct the
   clock. That question would require a Hamiltonian, a perturbation family and a criterion of persistence.
 
@@ -1682,7 +1702,7 @@ distinguishable on the retained output, including future operations. The field d
 
 ### Quantities indexed by toral iterates
 
-The signed trace and determinant follow for every $n\ge0$ from the two eigenvalues (§06.37.3).[^b06-52]
+The signed trace and determinant follow for every $n\ge0$ from the two eigenvalues (§06.37.3, `D0-TORAL-AUTOMORPHISM-GALOIS-BALANCE-001`).
 
 $$
 \operatorname{tr}(T^n)=(-1)^n L_n,\qquad
@@ -1700,7 +1720,7 @@ the entropy per iterate to a measured frequency pattern requires a map from iter
 ### Can finite resolution explain a running coupling?
 
 The scene has 359 undirected edges. Coarse observation can merge distinguishable edge labels. To predict an effective
-coupling, specify the observation map and the function of the projected graph that the experiment measures.[^b06-53]
+coupling, specify the observation map and the function of the projected graph that the experiment measures.
 
 For example, a bound
 
@@ -1715,6 +1735,8 @@ To compare this proposal with running in a field theory, one would need to recov
 on matter content and thresholds. The example in §06.31 gives a discrete slope for specified samples. It cannot predict those samples.
 
 ### An experimental analogy
+
+*Status: Frozen empirical cross-reference. Dusty-plasma phenomenology (`D0-DUSTY-PLASMA-001`) is frozen until the theoretical core and GR closure are complete.*
 
 In [Vasiliev and Vasilieva's dusty-plasma experiment](https://doi.org/10.1063/5.0310772) the response of particles to an electron beam depends on
 the operating regime. The proposed comparison treats the beam as a probe
@@ -1736,67 +1758,8 @@ A [transfer of a quarter unit](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU
 Refinement must preserve earlier handovers. [The joint argument](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) retains the internal equations and the boundary terms. Equality on one cyclic projection could hide a different full response.
 
 For physical time [the displacement before the return](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) matters. The count of administrative steps does not supply that duration.
-at the end of this book is essential when using either a monotone archive amount or a purified readout.
 
-## Sources and earlier formulations
-
-The numbered references identify the earlier statements that motivated the
-constructions. Their hypotheses and present scope are specified in the
-corresponding sections above. See also the [shared vocabulary](../02_REGISTRY/VOCABULARY.md) and the [claims registry](../02_REGISTRY/claims.csv).
-
-[^b06-3]: GOLDEN THE II.1.1, BRIDGE II.1.2
-[^b06-4]: GOLDEN DEF II.1.3, THE II.1.4, COR II.1.4.A
-[^b06-5]: GOLDEN REM II.1.10, COR II.1.11, DEF II.1.12, LEM II.1.13
-
-[^b06-6]: GOLDEN THE 3.2.A, BOOK-I-ARCHITECTURE
-[^b06-7]: GOLDEN COR 3.2.A.1, BOOK-I-ARCHITECTURE
-[^b06-10]: GOLDEN THE 6.1.2, BOOK-III-SPECTRUM (contradiction argument)
-
-[^b06-11]: GOLDEN DEF 54.2 / THE 54.1, BOOK-VI-EXTENSIONS
-[^b06-12]: GOLDEN REM 54.3/54.4, BOOK-VI-EXTENSIONS
-
-[^b06-15]: GOLDEN BOOK-VI-EXTENSIONS THE 77.1 + COR 77.2
-[^b06-16]: GOLDEN BOOK-VI-EXTENSIONS COR 77.2
-[^b06-17]: BOOK-00-ENTRY-CONTRACT-AND-ADMISSIBILITY 00.2A
-
-[^b06-22]: D0-CKM-INTERFACE-ITERATION-REPORT §32, verified n=1..10
-[^b06-23]: BOOK_06 §06.2/§06.8a and GOLDEN REM 51.6, BOOK-VI-EXTENSIONS
-[^b06-24]: D0-CKM-INTERFACE-ITERATION-REPORT §33
-[^b06-25]: BOOK_06 Theorem 06.2E
-
-[^b06-26]: GOLDEN LEM II.3.APPX8.4.2, BOOK-II-MECHANISM
-[^b06-27]: GOLDEN LEM II.3.APPX8.4.2, BOOK-II-MECHANISM
-[^b06-28]: GOLDEN THE II.3.APPX8.5.2, BOOK-II-MECHANISM
-
-[^b06-29]: GOLDEN CHK II.3.APPX8.5.2A, BOOK-II-MECHANISM
-[^b06-30]: GOLDEN LEM II.2.LEG18.0.2
-[^b06-31]: GOLDEN DEF II.2.LEG18.1.1 + LEM II.2.LEG18.1.1.A
-[^b06-32]: GOLDEN THE II.2.LEG18.1.1.D
-
-[^b06-33]: GOLDEN COR II.2.LEG18.1.1.E
-[^b06-34]: GOLDEN REM 11.dS.A. The spectrum gives the derivative of the logarithm.
-[^b06-35]: GOLDEN THE II.2.LEG18.1.2 + VER II.2.LEG18.1.3
-[^b06-36]: D0-RESEARCH-ADDENDUM-cosmology-sterile-2D §A with `04_CERTIFICATES/vp_time_2d_pisot.py`, `PASS_TIME_2D_PISOT`
-
-[^b06-37]: D0-RESEARCH-ADDENDUM §A, earlier proposal about regularity of the partition
-[^b06-38]: D0-RESEARCH-ADDENDUM §A with `04_CERTIFICATES/vp_signature_31_split.py`, `PASS_SIGNATURE_31_SPLIT`, and `04_CERTIFICATES/vp_galois_lorentz_signature.py`
-[^b06-40]: GOLDEN THE 61.10
-
-[^b06-41]: GOLDEN THE 61.10
-[^b06-43]: D0-SIGNATURE-31-SPLIT-001
-[^b06-44]: D0-SIGNATURE-31-SPLIT-001 and  D0-TIME-2D-PISOT-001
-
-[^b06-45]: GOLDEN BOOK_06 06.36A/06.36B Discrete Lorentz Factor, Finite Holographic Self-Reading Principle
-[^b06-46]: GOLDEN THE 36, 40
-[^b06-47]: GOLDEN THE 36, Book 02 §02.13.4 and Book 01.
-
-[^b06-48]: GOLDEN THE 40.
-[^b06-49]: GOLDEN THE 1.x via v17 BOOK_06 §06.6.
-[^b06-50]: GOLDEN THE — D0-TIME-2D-PISOT-001, dossier §VI.1.
-
-[^b06-51]: GOLDEN dossier §VI.1.
-[^b06-52]: GOLDEN THE — D0-TORAL-AUTOMORPHISM-GALOIS-BALANCE-001, dossier §III.1.
-[^b06-53]: GOLDEN THE 9.5.1 "RG as illusion", BOOK-III-SPECTRUM §III.1.H.
+The observer may change which tests are available while the medium continues to evolve. The distinction between the medium split and the observer split in [§06.V16](#06v16-two-split-rule--medium-archive-and-observer-purification) is essential when using either a monotone archive amount or a purified readout.
 
 ## 06.V16-TWO-SPLIT-RULE — medium archive and observer purification
 
@@ -2087,3 +2050,37 @@ $$
 Consequently a stage with no increase in the number of occupied names is a permutation with unit transmission. If the initial mass is one and each binary split uses one codeword of integer length per transition, $p^a+p^b=p^m$ forces the child lengths to be $m+1,m+2$. Both exceed $m$ and $2p^{m+2}<p^m$. This argument neither determines the order of the two letters nor covers a split into packets of codewords.
 
 Multiplying every amplitude at a stage by the same factor below one leaves a normalized report unchanged. The absolute bound can then fail. Also, when paths interfere, a reported terminal name need not resolve them. The [balance with a common output](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/FLOW_RU.md#3-если-несколько-путей-дают-один-результат) specifies the extra evidence needed from the credits. The [two experiments in Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price) retain their own calibration. Neither experiment requires recording the path during coherent transfer.
+
+### 06.43.1 Operational derivation of no-amplification from M1 and the first-return deadline
+
+The delivery-balance inequality $P_w \le R_w$ is not an external optimality postulate (`optimal` is not an independent premise of the dynamics). It is forced by two operational requirements already owned by Books 00–03:
+
+1. **No unbilled probability source (M1).** Each stage must pay for its delivered transitions from the prefix-code budget $\sum_e r_e \le 1$ and the endpoint credit bounds $s_i \ge \mu_i$, $u_k \ge \mu'_k$ (established without re-normalization by the early-receipt stop in [Book 03 §03.27](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price)). Exceeding $R_w$ on an occupied history $w$ would require either an unbilled external weight (an exogenous catalogue forbidden by M1) or a hidden re-normalization that discards refusals.
+2. **First-return accountability before $V^2=I$.** On a two-pass clock where the second pass restores the input ($V^2=I$), an error or unbilled detour that is only checked after $V^2=I$ disappears ([Book 01 §01.25](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0125-who-can-distinguish-two-histories-in-time)). Enforcing the absolute weight bound $P_w \le R_w$ on the resolved record *before* the second pass forces $\mathbb E_P\log(P_w/R_w)\le 0$. Because every summand in the identity above — $D(\mu_0\Vert\nu)$, $I(E;H\mid i)$, $2D(q\Vert r)$, $H(E\mid k)$, and $\mathbb E_P\log\tfrac{s_i u_k}{\mu_i\mu'_k}$ — is individually nonnegative, each must vanish identically. Thus Markovianity, exact credit matching ($r_e=q_e=\mu'_k=u_k$, $s_i=\mu_i$), and the golden binary split lengths $(m+1,m+2)$ are forced by contradiction against M1 and the first-return deadline, without invoking an ad-hoc variational optimality assumption.
+
+### 06.43.2 Coherent-interference extension (trace-preserving instrument form)
+
+When intermediate paths are not recorded and can interfere coherently, replace the classical resolved-history distribution $P_w$ by a finite quantum instrument $\{\mathcal E_x\}$ with Kraus operators $K_x$ satisfying the trace-nonincreasing no-amplification bound $\sum_x K_x^\dagger K_x \le I$ (with equality when refusals are included explicitly as an outcome). Let $\rho_{\rm out} = \sum_x K_x \rho_{\rm in} K_x^\dagger$ be the post-stage state and $\sigma_{\rm paid}$ the paid reference state induced by the stage credits and prefix weights.
+
+- **Resolved-branch reduction.** On any decohered or projectively read history branch $w$, $\operatorname{Tr}(K_w \rho_{\rm in} K_w^\dagger) \le R_w$ reduces identically to the classical inequality $P_w \le R_w$ of §06.43.
+- **Interfering-branch balance.** When multiple paths interfere into a single terminal outcome $x$, path-level $H(E\mid k)$ is replaced by the quantum relative entropy $D(\rho_{\rm out}\Vert\sigma_{\rm paid}) \ge 0$ (monotonic under completely positive trace-preserving coarse-graining). Coherent transfer preserves unit transmission without recording the path precisely when the early-receipt test and coherent recombination test of [Book 03 §03.27](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price) jointly force $Z\ge 1$ and $\rho=0$.
+
+## Sources and earlier formulations
+
+The numbered references identify the earlier statements that motivated the
+constructions. Their hypotheses and present scope are specified in the
+corresponding sections above. See also the [shared vocabulary](../02_REGISTRY/VOCABULARY.md) and the [claims registry](../02_REGISTRY/claims.csv).
+
+[^b06-17]: BOOK-00-ENTRY-CONTRACT-AND-ADMISSIBILITY 00.2A
+
+[^b06-22]: D0-CKM-INTERFACE-ITERATION-REPORT §32, verified n=1..10
+[^b06-24]: D0-CKM-INTERFACE-ITERATION-REPORT §33
+[^b06-25]: BOOK_06 §06.8.F, Feshbach–Schur archive-circulation delay (historical label Theorem 06.2E)
+
+[^b06-36]: D0-RESEARCH-ADDENDUM-cosmology-sterile-2D §A with `04_CERTIFICATES/vp_time_2d_pisot.py`, `PASS_TIME_2D_PISOT`
+
+[^b06-37]: D0-RESEARCH-ADDENDUM §A, earlier proposal about regularity of the partition
+[^b06-38]: D0-RESEARCH-ADDENDUM §A with `04_CERTIFICATES/vp_signature_31_split.py`, `PASS_SIGNATURE_31_SPLIT`, and `04_CERTIFICATES/vp_galois_lorentz_signature.py`
+
+[^b06-43]: D0-SIGNATURE-31-SPLIT-001
+[^b06-44]: D0-SIGNATURE-31-SPLIT-001 and  D0-TIME-2D-PISOT-001

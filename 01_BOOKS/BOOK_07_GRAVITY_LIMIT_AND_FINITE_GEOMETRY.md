@@ -7,7 +7,7 @@ spectrum, a heat trace and a first variation. A physical source requires the las
 
 ## 07.0 From verification to the field equations
 
-The [full proof](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) specifies a task with its holders, connections, widths and deadlines. The [reviewed application](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) uses that same family throughout. To test a step, use the [evidence index](../02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) and [assembly](../02_REGISTRY/gr_assembly/VIEW.md#obligations). M1 does not select these devices for every observer.
+The [full proof](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) specifies a task with its holders, connections, widths and deadlines. The [one-family composition proof](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) uses that same family throughout. To test a step, use the [evidence index](../02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) and [assembly](../02_REGISTRY/gr_assembly/VIEW.md#obligations). M1 does not select these devices for every observer.
 
 ### Two earlier results with specified sources
 
@@ -77,6 +77,105 @@ For example, a reflection model at $R/M=8/3$ gives $\tau_{\rm echo}/M=2/3+4\log(
 
 A different test uses $I_f=\log\varphi$ (`D0-HORIZON-HUM-TRANSFER-OBSERVABLE-OWNER-001`, `D0.Gravity.HorizonHumTransfer`). The algebra gives $0<I_f<1$ and $2I_f=\log(\varphi+1)$. `D0-HORIZON-HUM-EMPIRICAL-PASSPORT-001` requires a transfer-corrected residual. Neither target is a detection.
 
+## 07.0a Core-to-GR Unification: From φ, Q_8, and K(9,11,13) to (1,3) Geometry and Field Equations
+
+Book 01 ([§01.0a](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#010a-unified-self-verifying-cycle-protocol-from-m1-to-φ-q_8-and-k91113)) derives the constructive core $(\varphi, Q_8, K(9,11,13))$ from M1 by forcedness-by-contradiction, and Book 06 ([§§06.43.1–06.43.2](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06431-operational-derivation-of-no-amplification-from-m1-and-the-first-return-deadline)) closes the delivery-balance seam without external optimality postulates. This section states explicitly how that core connects to the $(1,3)$ Lorentzian signature, consolidates the mathematics of the one-family GR derivation, and isolates the exact mathematical obligations needed to lift the conditional closure (`GR_closed=false` in `GRFinish.lean`) to a core-carried theorem.
+
+### 1. Unifying the three $(1,3)$ structures via registration-return asymmetry
+
+Across Books 01, 06, and 07, three separate $(1,3)$ signatures appear: the assigned role signature $(+1,-1,-1,-1)$ on $(A,B,C,D)$ (§07.36), the inertia $(1,k-1,0)=(1,2,0)$ of the tripartite quotient of $K(9,11,13)$ (§07.51.3, [Book 06 §06.36.1](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06361-graph-rank-toral-evolution-and-metric-signature)), and the 4-frame $\eta=\operatorname{diag}(1,-1,-1,-1)$ in the field equations (§07.0). Inside the self-verifying cycle protocol, these are not three unrelated conventions; they reflect one structural asymmetry between *completed registration* and *spatial distinction*:
+
+| Core object | Registration axis (sign $+1$) | Three distinction axes (signs $-1,-1,-1$) | Formalized owner |
+|---|---|---|---|
+| Terminal roles $(A,B,C,D)$ and $Q_8$ | Role $A$ ($1\in Q_8$): unit section $T_\varphi+T_\psi=I$, irreversible completed-registration index | Roles $B,C,D$ ($i,j,k\in Q_8$): three noncommutative order-memory axes ($ij=k$, $i^2=j^2=k^2=-1$) | `BOOK_01` §01.0a, `D0.Algebra.RoleSignature` |
+| Scene carrier $K(9,11,13)$ | Perron-positive total degree direction ($\lambda_1\approx 21.8374>0$) | Rank-3 zone quotient ($V_9,V_{11},V_{13}$) carrying 3 spatial distinction classes and negative orthogonal modes | `D0.Combinatorics.MultipartiteLorentzian`, `TripartiteSignatureGeneral` |
+| Coframe / metric $g=e^\top\eta e$ | Temporal column $e^0$ aligned with the first-return clock tick | Three spatial columns $e^1,e^2,e^3$ spanned by transverse displacements | §07.0, §07.36, §07.38 |
+
+**What this unifies and what remains a dynamical obligation.** Identifying role $A$ ($1\in Q_8$) with the completed-registration index and roles $(B,C,D)$ ($i,j,k\in Q_8$) with the three spatial distinction classes aligns the algebraic $1+3$ split of $Q_8$ with the $3$-zone support of $K(9,11,13)$ and gives a canonical reason for signature $(1,3)$ rather than $(4,0)$ or $(2,2)$: only $(1,3)$ separates the positive-square identity section ($1^2=+1$) from the three negative-square order-memory generators ($i^2=j^2=k^2=-1$). In [Book 02 §02.15.6](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02156-m1-basefiber-refinement-exact-isometric-connes-metric-and-dynamical-light-cone) (`vp_track1_m1_base_fiber_refinement.py`), factoring the operational refinement into the 4-role golden base $(W_n^\varphi)^4$ carrying the fixed 33-dimensional local scene fiber $K(9,11,13)$ resolves the R3 Weyl-4 divergence, supplies an exact $\mathbb Q(\varphi)$-isometric finite Connes metric converging to the flat 4D chart $[0,1]^4$, and establishes a dynamical nearest-neighbor causal light cone ($c_{\rm D0}=1$). What remains an explicit curved-spacetime obligation (Track 2) is promoting this flat base–fiber chart to curved Lorentzian coframes $e$ with $Q_8$-carried gauge connections and closing the analytic right-inverse lift $A_h R_h=I$ globally.
+
+### 2. Consolidated one-family GR derivation (pure mathematical spine)
+
+On the admitted two-pass clock family ([one-family composition proof](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md), [paid-return analysis](../02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md)), the passage from finite registration costs to the continuum field equations proceeds in five exact steps:
+
+1. **Early-receipt and coherent calibration ($\gamma=1$).** Stopping on receipt at handover $e$ without discarding refusals gives $p/(p+p^2 Z)\le p\Rightarrow Z\ge 1$. Coherent recombination with zero error and zero refusal fixes the transfer weight $w=\gamma i_k$; combining this with the prefix-code work bound yields
+
+$$
+0\le \log Z=\sum_x \mu_x \log f_x^2 = \sum_{t,x}\mu_x\bigl(2\log(r_t/\mu_x)-\log(s_t/\mu_x)-\log(u_t/\mu_x)\bigr)\le 0,
+$$
+
+forcing $\gamma=1$ and unit transmission on every occupied transition ([Book 03 §03.27](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price), [Book 06 §06.43](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0643-which-payments-does-one-complete-delivery-determine)).
+2. **Two-pass clock and heat-mode preservation.** Each working address executes two paid passes $V=WF^{-1}C_*FW$ with $V^2=I$, preserving the $425D'_{\le k}$ heat modes by conjugation. After the first $W$, delayed exits per pass on a working address $\beta$ equal $2(N^2-N)+(2l-4)(N-K_*)$ ($m_c=33$, $l>2$, $D_2=3432$). Counting both passes gives the total bill
+
+$$
+\mathcal B'_{\le k}=H'_{\le k}+J'_{0,\le k}-2\sum_{r\le k}\Gamma_r\sum_\alpha\widehat{\mathcal W}_{r,\alpha},
+\qquad \Xi'_k=2P_{<k}\Gamma_k,
+\qquad \Gamma_h=32h^{-2}m_c j(1)(2l-4)q D_2(2T)^4>0.
+$$
+
+3. **First-return deadline and $O(\sqrt h)$ threshold.** Because $V^2=I$ erases an error after the second pass, the old holder must verify its letter at the first actual return after $V$. The single-bit row-packing bound $|a_0-a_1|\le G$ forces $|\Delta K_*|\le 16G$ with $G=576qD_2(16T)^3N_D$, yielding the normalized residual threshold $73728\,N_D n^8/T$ (equal to $9/(8\sqrt n)$ for $N_D=(n/16)^4$, $M=n^6$, $T=\sqrt n\,M^2$). Earlier releases remain readable with total contamination decaying as $O(n_k^{-52})$.
+4. **Exact $74\to 32+42$ variational reduction.** At each free site and incident link, 74 coordinates vary independently ($16$ coframe $e$, $2$ scales $\ell_a$ for $a\in\{0,15\}$, $8$ internal vectors $y_a$, and $2\times 24$ link connections $K_a$). Changing variables to the mean connection $\Omega$, half-difference $X$, $v_a=-ge^{-1}y_a/4$, and $w_a=d\log\ell_a$: the 32 internal equations force $X=0$ and $v_a=-w_a$. The remaining 42 equations decompose into 24 torsion-free connection equations $D_\Omega e=0$, 16 coframe equations (6 frame-rotation identities plus 10 symmetric metric equations, with $\delta e=\chi e/2$ closing the conformal trace $\lambda=0$), and 2 scalar wave equations $\Box_g\Phi_a=0$, giving
+
+$$
+D_\Omega e=0,\qquad G_{\mu\nu}=3\sum_{a\in\{0,15\}}\bigl(d\Phi_a\otimes d\Phi_a-\tfrac12 g\,|d\Phi_a|_g^2\bigr),\qquad \Box_g\Phi_a=0.
+$$
+
+5. **Both limit directions.** With a bounded right-inverse lift $A_h R_h=I$ ($\|R_h\|\le C$), the direct limit proves **soundness** (every convergent regular family of records obeying the first-return bound satisfies the 42 continuum equations), and the reverse limit proves **$\kappa$-recovery** (every computable regular solution in scope lifts to a sequence of rounded records passing all finite tests, with exact curved-vacuum zeros exhibited for $f=4xy$ at $n=4^j\ge 1024$).
+
+### 3. Apparatus-invariance, M1-forced first-return, and general $m$-field reduction
+
+Three structural barriers that previously confined `GRFinish.lean` (`Family.sameFamily`) to one fixed apparatus and two scalar masks $\{0,15\}$ are removed at the algebraic and operational-transport level (checked with negative controls in [vp_core_gr_family_transport.py](../04_CERTIFICATES/vp_core_gr_family_transport.py)):
+
+1. **M1-forced first-return universality on involutive cycles ($V^2=I$).** Let any finite self-verifying cycle apparatus act on its register carrier by an involutive two-pass evolution $V$ ($V^2=I$: forward registration followed by carrier-restoring return). Any single-pass error $\delta$ commuting with $V$ and satisfying $\delta^2=I$ is strictly detected after pass 1 ($V$) yet completely erased after pass 2 ($V^2=I$), making the faulty and reference post-$V^2$ future profiles identical (`F.profile s_1 = F.profile s_0`). By `VerificationCore.representedRecord_eq_iff`, no later internal test can distinguish them without an external oracle, contradicting M1. Hence **every** involutive two-pass self-verifying apparatus is forced to verify its old distinction at the first return, and by `D0GRExecution.first_reading_iff` its finite single-bit pairing obeys $|L|\le |R|+|T|$ and $|R|\le |L|+|T|$ universally across all finite slot layouts. (Negative control: a non-involutive cycle $V^3=I$ retains discrepancies at pass 2; skipping the first return on $V^2=I$ renders nonzero pass-1 errors invisible.)
+2. **Functorial apparatus transport (`FamilyMorphism`) beyond `Family.sameFamily`.** Generalize `D0.GRFinish.Family` to `CoreFamily(EqIdx, ProbeIdx)` with arbitrary equation and probe index types. Define an admissible operational transport $\Phi: F\to G$ (the GR-level analogue of `TheoryTransfer.Interpretation`) by a field equivalence $\psi: F.\mathrm{Field}\simeq G.\mathrm{Field}$ preserving `curved` and `solves`, a tape correspondence preserving `tends`, `issued`, `liftCandidate`, and first-return readings, and stage-level bounded linear intertwining maps satisfying:
+   - positive gain scaling $g_G(t,n)=\lambda_{t,n}g_F(t,n)$ with $\lambda_{t,n}>0$ (independent of field variations at each comparison),
+   - bounded lift-norm distortion $1+\|R_G(t,n)\|\le C_t(1+\|R_F(t,n)\|)$,
+   - right-inverse compatibility $A_G R_G = I_{W_G}$ and equivalent source norms, and
+   - asymptotically vanishing weighted transport discrepancy $(1+\|R_G(t,n)\|)\,\varepsilon_{\rm trans}(t,n)\to 0$.
+   Then `Conclusion` (positive gain, soundness, off-shell non-stationarity, nonempty curved sector, and $\kappa$-recovery) transfers functorially from $F$ to $G$ without re-proving `sameFamily`. (Negative controls: if $\|R_G(n)\|$ grows at the same rate as $1/\text{error}$, the weighted residual stays bounded away from zero and soundness fails; if $\lambda_{t,n}$ depends on the field, differentiating the quotient adds a spurious covector shift $-\alpha B/g_F$.)
+3. **General $m$-field matter-sector reduction ($m\ge 1$, arbitrary positive couplings $c_a>0$).** Replacing the two fixed scalar masks $\{0,15\}$ by $m\ge 1$ independent core-carried scalar records $\Phi_a=\log\ell_a$ with positive delivery weights $c_a>0$ (each normalized to $\gamma_a=1$ by [Book 06 §06.43.1](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06431-operational-derivation-of-no-amplification-from-m1-and-the-first-return-deadline)) gives $N_{\rm var}(m)=64+5m$ independent variations ($16$ coframe, $48$ connections $\Omega,X$, $m$ scales $\ell_a$, $4m$ internal vectors $y_a$). Eliminating the $N_{\rm int}(m)=24+4m$ internal equations ($X=0$, $v_a=-w_a$) leaves exactly $N_{\rm cont}(m)=40+m$ continuum equations ($D_\Omega e=0$, 16 coframe equations, and $m$ wave equations $\Box_g\Phi_a=0$), recovering $74=32+42$ at $m=2$. Writing $C_{\rm tot}=\sum_{a=1}^m c_a$, $R_*=4\lambda+\sum_{a=1}^m c_a b_a$, $\bar b=\frac{1}{C_{\rm tot}}\sum_{a=1}^m c_a b_a$, and $\tilde\Sigma=\frac{2}{C_{\rm tot}}\sum_{a=1}^m c_a\Phi_a$, contracted Bianchi yields the exact general-$m$ obstruction identity generalizing §07.53:
+
+$$
+d\bigl(e^{-2\tilde\Sigma}\lambda\bigr)
+= -e^{-2\tilde\Sigma}\Bigl(\operatorname{div}_g S + \tfrac12 R_*\,d\tilde\Sigma + \sum_{a=1}^m c_a(b_a-\bar b)\,d\Phi_a\Bigr).
+$$
+
+   Consequently, for **every** $m\ge 1$, vanishing of the traceless tensor $S=0$, local scale identity $R_*=0$, and the $m-1$ relative currents $b_a=\bar b$ reduces the entire $40+m$ system to a single constant $C$ per connected component ($E=Ce^{2\tilde\Sigma}g$, $b_a=-\frac{4}{C_{\rm tot}}Ce^{2\tilde\Sigma}$), fixed to $C=0$ by one timelike energy reading $E(u,u)=0$ or one scalar counter.
+4. **$Q_8\to\mathfrak{su}(2)$ non-Abelian gauge sector (Einstein–Scalar–Yang–Mills) and $D=4$ conformal tracelessness.** The three imaginary quaternion generators $(L_i, L_j, L_k)$ of $Q_8$ satisfy $[L_I, L_J]=2\varepsilon_{IJK}L_K$ and $\operatorname{Tr}(L_I^\top L_J)=4\delta_{IJ}$, carrying a $d_G=3$ non-Abelian $\mathfrak{su}(2)$ gauge sector (and more generally any compact gauge algebra of dimension $d_G\ge 0$). Adding $4d_G$ gauge potentials $A_\mu^I$ and $6d_G$ first-order auxiliary antisymmetric variables $P_{\mu\nu}^I$ gives exact variational counts
+
+$$
+N_{\rm var}(m,d_G)=64+5m+10d_G,\qquad
+N_{\rm int}(m,d_G)=24+4m+6d_G,\qquad
+N_{\rm cont}(m,d_G)=40+m+4d_G,
+$$
+
+   recovering $74=32+42$ at $(2,0)$ and yielding $104=50+54$ for $(m,d_G)=(2,3)$. First-order variation algebraically eliminates $P_{\mu\nu}^I=F_{\mu\nu}^I=\partial_\mu A_\nu^I-\partial_\nu A_\mu^I+2g_{\rm YM}(A_\mu\times A_\nu)^I$, leaving the $4d_G$ Yang–Mills equations $J^{\rm YM,\alpha}_I:=D_\mu F^{\mu\alpha}_I=0$. Crucially, the Yang–Mills stress-energy trace $g^{\mu\nu}T^{\rm YM}_{\mu\nu}=(1-D/4)\operatorname{Tr}(F_{\alpha\beta}F^{\alpha\beta})$ vanishes identically **if and only if $D=4$** (verified with nonzero $D=3,5$ negative controls in [vp_track2_gr_ym_global_closure.py](../04_CERTIFICATES/vp_track2_gr_ym_global_closure.py)). Hence in $D=4$ the local scale residual $R_*=4\lambda+\sum_{a=1}^m c_a b_a$ is unchanged by the gauge sector, and the exact non-Abelian Bianchi identity $D_{[\alpha}F_{\beta\gamma]}=0$ yields $\nabla^\mu T^{\rm YM}_{\mu\nu}=F_{\nu\alpha}^I J^{\rm YM,\alpha}_I$ and the generalized Einstein–Scalar–Yang–Mills contracted Bianchi identity:
+
+$$
+d\bigl(e^{-2\tilde\Sigma}\lambda\bigr)
+= -e^{-2\tilde\Sigma}\Bigl(\operatorname{div}_g S + \tfrac12 R_*\,d\tilde\Sigma + \sum_{a=1}^m c_a(b_a-\bar b)\,d\Phi_a + c_{\rm YM} F_{\bullet\alpha}^I J^{\rm YM,\alpha}_I\Bigr).
+$$
+
+   Thus $S=0$, $R_*=0$, $b_a=\bar b$, and $J^{\rm YM}=0$ again collapse the entire $40+m+4d_G$ system to the single constant $C$ per connected component (negative control: nonzero $J^{\rm YM}$ injects a nonvanishing Lorentz-force term $F_{\bullet\alpha}^I J^{\rm YM,\alpha}_I$ that breaks constancy of $e^{-2\tilde\Sigma}\lambda$).
+5. **Quasi-involutive clocks ($V_h^2=I+\varepsilon_h M_h$) and uniform block-Schur right-inverse lift ($A_h R_h=I$).** Relaxing exact involutivity to $V_h^2=I+\varepsilon_h M_h$ preserves $O(1)$ pass-1 error detection while bounding pass-2 erasure drift by $O(\varepsilon_h)$. On the reduced block-decomposed probe operator $A_h=[I+hB_1\mid hB_2]$ along $n=4^j$, the explicit block-Schur right inverse $R_h=[(I+hB_1)^{-1};0]$ satisfies $A_h R_h=I$ identically with uniform bound $\|R_h\|_\infty\le C_{\rm unif}$, so $(1+\|R_h\|_\infty)(Ch+\delta_h+\varepsilon_h)\to 0$ whenever $\varepsilon_h=o(1)$ (negative control: genuinely non-involutive clocks with $\varepsilon_h=\Theta(1)$ keep the weighted transport residual bounded away from zero and block `FamilyMorphism` transport).
+6. **Global causal chart continuation (Čech-0 cocycle propagation).** On any connected atlas $\{U_\alpha\}$ of overlapping causal charts where reduced EYM stationarity yields $q_\alpha=e^{-2\tilde\Sigma_\alpha}\lambda_\alpha=C_\alpha$ and positive overlap transitions satisfy $C_\beta=\kappa_{\alpha\beta}C_\alpha$ ($\kappa_{\alpha\beta}>0$, $\kappa_{\alpha\beta}\kappa_{\beta\gamma}=\kappa_{\alpha\gamma}$), a single interior calibration $C_{\alpha_0}=0$ forces $C_\alpha=0$ path-independently across the entire connected atlas, with finite-diameter stability $O(\eta_0+\eta)$ under overlap discrepancies $\eta$. (Negative controls in [vp_track2_gr_ym_global_closure.py](../04_CERTIFICATES/vp_track2_gr_ym_global_closure.py): a disconnected two-component atlas leaves $C=15/16$ free on the uncalibrated component; a broken cocycle with loop holonomy $\ne 1$ rejects nonzero consistent propagation.)
+7. **Nonlinear curved-mesh right-inverse lift, Newton–Kantorovich $\kappa$-recovery, forward-difference Bianchi control, and the exact RAW-216 scaling boundary.** Verified with exact rational algebra and negative controls in [vp_track5_nonlinear_curved_mesh_lift.py](../04_CERTIFICATES/vp_track5_nonlinear_curved_mesh_lift.py):
+   - *Curved-mesh right-inverse $A'_h R'_h=I_{42}$:* On the full 74-to-42 physical coordinate map of [§7.7ж](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) (eqs. Ск39–41), the explicit lift $R'_h$ ($\delta y_a=0$, $\delta\ell_a=\ell_a\delta\Phi_a$, $\delta K_{ai}=h(\delta\Omega_i-\tfrac12\sum_b\delta(C_e(v_b))_i)$) satisfies $A'_h R'_h=I_{42}$ identically across $n\in\{16,64,256,1024\}$ on both the curved FRW Einstein–Two-Scalar background ($e=\operatorname{diag}(1,t^{1/3},t^{1/3},t^{1/3})$, $(\Phi_0,\Phi_{15})=(1,7)\log(t)/15$, exact balance $3(1^2+7^2)/15^2=2/3$, uniform $\|R'_h\|_\infty\le 1.208$) and the non-diagonal nonlinear Brinkmann pp-wave coframe (exact zero 5-point transverse stencil truncation on degree $\le 3$ harmonic $W$, uniform $\|R'_h\|_\infty\le 4/3$). Simultaneous $1/M$-rounding ($t=h^3$, $M=n^6$, $T=n^{12}$) yields $O(h^2)$ probe error and $O(h)$ total residual ($0.001953$ at $n=1024$). (Negative control: degenerate coframe $e_\epsilon=\operatorname{diag}(1,\epsilon,\epsilon,\epsilon)$ at $\epsilon=10^{-3}$ blows up $\|R'_h\|_\infty$ to $10689.55$, confirming compact nondegeneracy $|\det e|\ge c_0>0$ is essential.)
+   - *Quantitative Newton–Kantorovich nonlinear $\kappa$-recovery:* On the coupled nonlinear discrete curved FRW Einstein–Scalar boundary-value system over $[1.0,1.5]$, the sampled smooth solution $U_0=\Pi_h U_{\rm sm}$ satisfies $\alpha_h=C_0^2 L_2\|\mathcal F_h(U_0)\|_\infty\approx 2.91\times 10^{-4}\ll 1/2$ at $N=64$ ($C_0=\|J_h^{-1}\|_\infty\approx 0.03422$, $\|\mathcal F_h(U_0)\|_\infty\approx 1.95\times 10^{-6}$), certifying a unique exact nonlinear discrete zero $U_h^*$ within $r_-\approx 6.67\times 10^{-8}$ (actual $\|U_h^*-U_0\|_\infty\approx 2.98\times 10^{-8}$, residual $5.04\times 10^{-12}$, $O(h^2)$ halving ratios $4.000, 3.998$). (Negative control: a rough $O(h)$ alternating perturbation $\delta_j=0.05h(-1)^j$ drives $\alpha_h\approx 3806.2\gg 1/2$ and breaks nonlinear recovery.)
+   - *Discrete forward-difference $H^{-1}$ Bianchi control:* On periodic 4D grids $(\mathbb Z/n\mathbb Z)^4$ ($n\in\{4,6,8\}$), forward differences $D_\mu^+$ obey the exact Parseval identity $\|D^+ q\|_{-1,h}=\|q-\bar q\|_{2,h}$ ([Book 02 §02.42](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0242-which-difference-detects-a-missing-mode)) with **0** invisible non-constant modes, closing discrete Bianchi stability for $q=e^{-2\tilde\Sigma}\lambda$. (Negative control: centered differences $D_\mu^0$ annihilate all $2^4-1=15$ alternating checkerboard modes on every even $n$.)
+   - *Exact RAW-216 scaling boundary theorem:* Over $h^{-4}$ sites, the unnormalized RAW-216 functional $h^{-2}\|\Xi_h-\Xi_{\rm sm}\|_{\rm raw,1}$ ([§5](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#5-исходный-raw-contract-остаётся-отдельным)) scales exactly as $c\,h^{p-6}$ for pointwise $O(h^p)$ error: $p=2$ passes the $\kappa$-topology $O(\sqrt h)$ first-return budget ($9.54\times 10^{-7}\ll 0.03516$ at $n=1024$) yet diverges as $n^4=1024^4$ in RAW-216; $p=6$ ($M=n^6$ rounding) remains identically constant $O(1)$; only strictly $o(h^6)$ ($p>6$) vanishes in RAW-216. This cleanly separates nonlinear curved-mesh $\kappa$-closure from the strictly stronger RAW-216 contract.
+8. **Exact RAW-216 stencil/quantization no-go boundary and constructive $O(h^8)$ superconvergent curved-mesh lift.** Verified in exact rational (`Fraction`) and 50-digit (`Decimal`) arithmetic with three negative controls in [vp_track6_raw216_superconvergent_lift.py](../04_CERTIFICATES/vp_track6_raw216_superconvergent_lift.py):
+   - *Exact minimal stencil radius $r_{\min}=4$ (9-point, $p=8$) and quantization thresholds:* Solving the exact Vandermonde systems for symmetric 1st- and 2nd-derivative stencils of radius $r\in\{1,2,3,4\}$ yields strictly nonzero leading truncation constants $(C^{(1)}_{2r},C^{(2)}_{2r})=(1/6,1/12)$, $(-1/30,-1/90)$, $(1/140,1/560)$, and $(-1/630,-1/3150)$. Hence on any generic smooth curved background, every symmetric stencil with $r\le 3$ yields unnormalized RAW-216 residual $\Omega(h^{2r-6})\ge\Omega(1)$ (diverging as $O(N^4), O(N^2)$ for $r=1,2$ and flooring at $\Theta(1)$ for $r=3$). Independently, jet-level quantization $M=n^q$ floors RAW-216 at $\Theta(n^{6-q})$ (requiring $q>6$, e.g. $M=n^8$), field-level quantization before $D^{(2)}_{8,h}$ floors RAW-216 at $\Theta(n^{8-q})$ (requiring $q>8$, e.g. $M=n^{10}$), and the realization threshold $T=n^s$ with $t_{\rm step}=h^3$ requires $s>9$ (e.g. $T=n^{16}$). Thus the original $r=1, M=n^6$ apparatus has a proved RAW-216 no-go obstruction on curved fields, whereas the upgraded $r=4$ ($c=[4/5,-1/5,4/105,-1/280]$, $d_0=-205/72$, $d=[8/5,-1/5,8/315,-1/560]$), $M_{\rm jet}=n^8$ ($M_{\rm fld}=n^{10}$), $T=n^{16}$ apparatus drives all RAW-216 contributions strictly to zero as $O(h^2)$ without changing the physical source, fitting $\tau$, or weakening the norm.
+   - *50-digit nonlinear curved FRW $O(h^8)$ BVP and Newton–Kantorovich recovery:* On the fixed curved FRW Einstein–Two-Scalar domain $[1.125,1.375]$ with 4-point smooth collar, the $r=4$ stencil gives RAW-216 truncation decay $2.607\times 10^{-3}\to 6.441\times 10^{-4}\to 1.606\times 10^{-4}$ (halving ratios $4.048, 4.012$). Quantitative Newton–Kantorovich certification holds with $\alpha_{\rm NK}\in\{5.31\times 10^{-14}, 6.63\times 10^{-16}, 5.40\times 10^{-17}\}\ll 1/2$ across $N_{\rm dom}\in\{16,32,48\}$, yielding an exact nonlinear discrete zero $U_h^*$ (2 Newton steps, residual $\le 1.84\times 10^{-45}$) within $\|U_h^*-U_{\rm sm}\|_\infty\in\{2.54\times 10^{-17}, 8.81\times 10^{-20}, 3.31\times 10^{-21}\}$ (empirical convergence order $8.173, 8.098$) and vanishing RAW-216 solution defect $1.75\times 10^{-6}\to 3.88\times 10^{-7}\to 1.66\times 10^{-7}$.
+   - *Negative controls:* (A) $r=1,2,3$ on the same curved FRW box yield $32\to 64$ RAW-216 growth factors $15.998, 3.999, 0.999$ (never vanishing); (B) $r=4$ paired with old $M_{\rm jet}=n^6$ (or field $M_{\rm fld}=n^8$) still floors RAW-216 at $\Theta(1)$ ($32.00$ and $1078.3$, respectively), proving stencil order and quantization exponent are independently necessary; (C) a $C^6$-only perturbation (discontinuous 7th derivative) drops $D^{(2)}_{8,h}$ below $O(h^6)$ and makes RAW-216 diverge as $\Omega(N)$ (growth factor $2.000$), confirming $C^{10}$ smoothness is necessary for $O(h^8)$ RAW-216 closure.
+   - *Full 4D curved coframe/connection tensor-product verification:* Verified in 50-digit arithmetic in [vp_track7a_4d_raw216_coframe_lift.py](../04_CERTIFICATES/vp_track7a_4d_raw216_coframe_lift.py) on a genuinely 4D curved, local-$SO(2)$ Lorentz-twisted Brinkmann Einstein–Two-Scalar spacetime depending on all four coordinates $(u,v,x,y)$ (non-polynomial transverse harmonic profile $W(u,x,y)=0.1e^x\cos y\cos u$, exact coframe nondegeneracy $\|e^{-1}\|_\infty=\sqrt 2$). All 24 Cartan torsion equations, all 16 Cartan–Einstein equations, and both scalar wave equations vanish at $O(h^8)$ under the 4D tensor-product $r=4$ stencil, driving the 4D RAW-216 functional strictly to zero as $O(h^2)$ ($7.728\times 10^{-6}\to 1.933\times 10^{-6}\to 4.835\times 10^{-7}$, halving ratios $3.9971, 3.9993$). Negative controls confirm 4D $r=1,2,3$ growth factors $16.000, 4.000, 1.000$, $M_{\rm om}=n^7$ flooring at $\Theta(1)$ ($139.85$), and non-harmonic source perturbation $\delta H=0.05x^2$ diverging as $O(N^6)$ (growth $64.00$).
+
+### 4. Remaining irreducible obligations for unconditional `GR_closed=true`
+
+With the structural transport, $Q_8\to\mathfrak{su}(2)$ EYM Bianchi reduction, nonlinear curved-mesh right-inverse lift $A'_h R'_h=I_{42}$, Newton–Kantorovich $\kappa$-recovery, forward-difference $H^{-1}$ Bianchi control, global Čech-0 chart continuation, and both the 1D FRW BVP and full 4D curved coframe/connection RAW-216 $r=4$ ($O(h^8)$) closures in place, `GR_closed` remains `false` in the Lean assembly (`GRFinish.lean`) until the following concrete formal obligation (and apparatus-level upgrade choice) is discharged:
+
+1. **RAW-216 analytic status (closed in 1D BVP and full 4D curved coframe/connection; apparatus upgrade required).** By §07.0a.3 item 8 (`vp_track6_raw216_superconvergent_lift.py`, `vp_track7a_4d_raw216_coframe_lift.py`), the separate 216-component raw contract ([§07.0](#the-two-directions-of-the-limit)) is **provably unattainable** on generic curved backgrounds within the original $r=1, M=n^6$ apparatus, and is **analytically closed** ($O(h^2)\to 0$ with fixed physical source and unweakened norm) on $C^{10}$ 4D curved coframe/connection backgrounds by upgrading the discrete lift to the 4D tensor-product $r=4$ ($O(h^8)$) 9-point stencil with $M_{\rm jet}=n^8$ ($M_{\rm om}\ge n^8$, $M_{\rm fld}=n^{10}$) and $T=n^{16}$.
+2. **Continuum PDE instantiation of `GRFinish.realization` on smooth 4D Lorentzian manifolds.** The algebraic/structural core — `CoreFamily`, `FamilyMorphism`, the $Q_8\to\mathfrak{su}(2)$ EYM contracted Bianchi identity, global Čech-0 continuation, the RAW-216 $r\ge 4, q>6$ theorem, the unconditional 42-component sheared Brinkmann realization (`curved4D_realization`, [Curved4DRealization.lean](../03_FORMALIZATION/D0/GRClosure/Curved4DRealization.lean), [vp_track12_curved_4d_realization.py](../04_CERTIFICATES/vp_track12_curved_4d_realization.py)), and the analytical Neumann right-inverse perturbation and compact curved-coframe uniform inf-sup bound with degeneracy blow-up negative control (`compact_coframe_uniform_rightInverse`, `compact_coframe_work_residual`, `brinkmann4D_degenerate_lift_blowup`, [CompactCoframeInfSup.lean](../03_FORMALIZATION/D0/GRClosure/CompactCoframeInfSup.lean), [vp_track13_compact_infsup_and_condensed.py](../04_CERTIFICATES/vp_track13_compact_infsup_and_condensed.py)) — is compiled in Lean 4 across 11 modules in `03_FORMALIZATION/D0/GRClosure/` (0 `sorry`), and the projective $\lim^1=0$ covariance gluing layer (including its functorial `LightProfinite` sheaf lift) targeting `ASSUMP-SMOOTH-COVARIANCE` is compiled in [MittagLefflerCovariance.lean](../03_FORMALIZATION/D0/Condensed/MittagLefflerCovariance.lean) and [LightLiquidFunctor.lean](../03_FORMALIZATION/D0/Condensed/LightLiquidFunctor.lean). Discharging `GR_closed=false` requires proving the global continuum PDE uniform inf-sup estimate on general smooth 4D Lorentzian manifolds and instantiating the remaining Class-A analytic bridges into `GRFinish.realization`.
+
 ## 07.1 Standard reading of finite gravity language
 
 A *line covariance* summarizes variation of a line or edge probe. A *depth* counts applications of a specified refinement. An *archive boundary* depends on the retained subspace and its coupling to the complement. A partial trace additionally requires a subsystem decomposition.
@@ -101,7 +200,7 @@ quantum metric convergence theorem. A spectral comparison by itself leaves the p
 
 ### Distinguish tolerance from equality
 
-At resolution $k$ one may report two numbers as close when $|a_k-b_k|\le\varphi^{-k}$.[^b07-3] This relation
+At resolution $k$ one may report two numbers as close when $|a_k-b_k|\le\varphi^{-k}$. This relation
 is reflexive and symmetric. It fails transitivity even on sequences with entries in $\mathbb Q(\varphi)$. Take
 
 $$
@@ -115,7 +214,7 @@ error estimate or a rate of convergence carries additional quantitative informat
 
 ### From an edge cost to a distance
 
-On a finite connected undirected graph with positive edge costs $J_k(e)$ define [^b07-4]
+On a finite connected undirected graph with positive edge costs $J_k(e)$ define
 $$
 d_k(u,v)=\min_{\gamma:u\to v}\sum_{e\in\gamma}J_k(e),\qquad
 s_k^2(u,v)=d_k(u,v)^2 .
@@ -125,7 +224,7 @@ Removing cycles cannot raise cost. There are finitely many simple paths. Reversa
 
 ### When does a quadratic metric follow?
 
-The square of a path metric need not be a quadratic form.[^b07-5] On a square lattice with unit horizontal and vertical steps the path distance from the origin is $|x|+|y|$. For $u=(1,0)$ and $v=(0,1)$ the parallelogram identity would require
+The square of a path metric need not be a quadratic form. On a square lattice with unit horizontal and vertical steps the path distance from the origin is $|x|+|y|$. For $u=(1,0)$ and $v=(0,1)$ the parallelogram identity would require
 
 $$
 d(0,u+v)^2+d(0,u-v)^2=2d(0,u)^2+2d(0,v)^2 .
@@ -136,7 +235,7 @@ graph. A limit with an inner product requires additional structure such as a nor
 
 ### How a reference enters a curvature statistic
 
-For a nonempty finite family $\mathcal U_{k,m}$ of connected neighbourhoods on $m$ vertices, compare the lengths of their canonical descriptions.[^b07-6]
+For a nonempty finite family $\mathcal U_{k,m}$ of connected neighbourhoods on $m$ vertices, compare the lengths of their canonical descriptions.
 
 $$
 \mathcal F_{k,m}=\operatorname*{arg\,min}_{U\in\mathcal U_{k,m}}|D_{\min}(U)|.
@@ -144,9 +243,9 @@ $$
 
 Finiteness gives at least one minimizer. Two different canonical strings can have the same length. A unique code for each object therefore allows several minimizers. For a reference based on
 this prescription one must show either that the relevant value is the same on all minimizers or
-that an admissible rule breaks ties. Stability under refinement is an additional assertion.[^b07-7]
+that an admissible rule breaks ties. Stability under refinement is an additional assertion.
 
-Given a reference density $\rho^{\rm ref}_{k,m}$, define the edge-density difference [^b07-8]
+Given a reference density $\rho^{\rm ref}_{k,m}$, define the edge-density difference
 
 $$
 K_k(x)=\rho_k(U_k(x))-\rho^{\rm ref}_{k,m},\qquad
@@ -168,7 +267,7 @@ of a continuum geometry requires a comparison theorem with a specified scaling, 
 
 ### Which dimension is being measured?
 
-Define a spectral diagnostic for a nonnegative generator by [^b07-9]
+Define a spectral diagnostic for a nonnegative generator by
 
 $$
 d_s(u)=-2u\frac{d}{du}\log\operatorname{tr}e^{-uL}.
@@ -255,13 +354,13 @@ The common causal section in Book 06 uses a single positive tick. In normalized 
 Equality of the two readings implies the displayed ratio. A maximal
 propagation speed would also require a locality bound on the dynamics,
 saturation by allowed signals and control
-of the ratios under refinement.[^b07-10]
+of the ratios under refinement.
 Choosing units alone cannot establish any of those properties.
 
 ### A clock made of closed paths
 
 Suppose a graph path returns to its starting vertex using steps of maximal
-allowed speed.[^b07-11] For a path $P$ with $m$ equal step durations
+allowed speed. For a path $P$ with $m$ equal step durations
 $\Delta t$ the measured period is $\tau(P)=m\Delta t$. In the proposed convention of nine subdivisions per unit interval this gives $m/9$.
 
 Three requirements are distinct.
@@ -275,14 +374,14 @@ cycle has no assigned period under this definition. Book 01 §01.9 separately di
 
 ### Closure frequency as a candidate matter observable
 
-On a neighbourhood $U_k(x)$ of positive volume choose a finite family of cycles with positive periods and define [^b07-12]
+On a neighbourhood $U_k(x)$ of positive volume choose a finite family of cycles with positive periods and define
 
 $$
 \varrho_k(x)=\frac1{\operatorname{Vol}(U_k(x))}
      \sum_{P\in\operatorname{Cycles}(x)}\frac1{\tau(P)} .
 $$
 
-For the same count and volume, decreasing one period increases the readout.[^b07-13] The units are frequency per volume. Converting into energy density via $h$ or mass density via $h/c^2$ would apply a stated physical dictionary.
+For the same count and volume, decreasing one period increases the readout. The units are frequency per volume. Converting into energy density via $h$ or mass density via $h/c^2$ would apply a stated physical dictionary.
 
 **Why the counting rule matters.** If one primitive cycle of period $\tau$ is admitted with every positive repetition, the contribution through repetition $m$ is
 
@@ -293,7 +392,7 @@ $$
 This diverges as $m$ grows on a graph of fixed size. Counting only primitive returns, imposing a deadline or weighting
 histories can change the result. These prescriptions need a reason tied to the actual detector and available time.
 
-There is a further distinction between assigning an energy to a return and deriving inertial or gravitational response.[^b07-14]
+There is a further distinction between assigning an energy to a return and deriving inertial or gravitational response.
 A response depends on which variables are varied. For example, at fixed cycle set, varying both the volume $V$ and periods gives
 
 $$
@@ -304,9 +403,9 @@ A rule for changes of the cycle set is needed at transitions. Section 07.12 comp
 
 ### What a neighbour count can test
 
-Section 07.2 defines a computable contrast $K_k$ between two neighbourhoods.[^b07-15] A hypothesis $K_k=f(\varrho_k)$ first needs to show
+Section 07.2 defines a computable contrast $K_k$ between two neighbourhoods. A hypothesis $K_k=f(\varrho_k)$ first needs to show
 that equal $\varrho_k$ gives equal $K_k$ on the relevant class. Even
-imposing $f(0)=0$ allows both $f(x)=a x$ and $f(x)=a x+b x^2$.[^b07-16]
+imposing $f(0)=0$ allows both $f(x)=a x$ and $f(x)=a x+b x^2$.
 
 The scalar response also loses tensor information. The [Brinkmann examples](../02_REGISTRY/research/A4D_VSI_LOVELOVK_TWO_WITNESS_UNIVERSAL_GR_SYNTHESIS_2026_10_20.md) have vanishing polynomial scalar curvature
 invariants even when curvature is nonzero. A scalar match could miss the wave entirely. Parallel
@@ -332,8 +431,8 @@ energy unit in the same convention is
 \Lambda_{act}=\frac{h}{\tau_0}=38m_ec^2,
 ```
 
-In a different, general interface, [`SICalibrationClosure.lean`](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean)
-separates `DimensionlessCoreTraces` from `ExternalSICalibration`.
+In a separate **External Unit Convention Map** ([`SICalibrationClosure.lean`](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean), not a dynamical closure theorem),
+the interface separates `DimensionlessCoreTraces` from `ExternalSICalibration`.
 Its function `derive_physical_observables` copies
 $H_0,G_N,\Lambda$ from the supplied calibration
 and forms a weighted trace combination. Calling it cannot predict those three constants.
@@ -355,7 +454,7 @@ is a Gram matrix. Its symmetry is useful for constructing perturbations. A trans
 
 The following constructions can coexist. An equality between them would require maps of states, weights and multiplicities.
 
-**Diagram sum.** For a finite family of diagrams with dimensionless scores $A(\Gamma)$ take [^b07-18]
+**Diagram sum.** For a finite family of diagrams with dimensionless scores $A(\Gamma)$ take
 
 $$
 \mathcal Z_k=\sum_{\Gamma}\varphi^{-A(\Gamma)}.
@@ -364,9 +463,9 @@ $$
 **Spectral expression.** A different object uses $Z_{\rm heat}=\operatorname{Tr}e^{-\beta\Delta}$ and $F=(QUP)^\dagger QUP$. The product $Z_{\rm heat}\det(I-zF)^{-1}$ has a log equal to
 $\log Z_{\rm heat}-\log\det(I-zF)$. In Book 03 §03.25 the factor $\beta^{-1}$ multiplies only $\log Z_{\rm heat}$. To exponentiate that full action one needs $Z_{\rm heat}^{1/\beta}\det(I-zF)^{-1}$.
 
-An internal loop in a diagram may be mapped to a cycle in a record.[^b07-19] Such a correspondence has to preserve the weight and the work of carrying the record. Equality of a few final responses leaves the cost of performing a comparison undetermined.
+An internal loop in a diagram may be mapped to a cycle in a record. Such a correspondence has to preserve the weight and the work of carrying the record. Equality of a few final responses leaves the cost of performing a comparison undetermined.
 
-**Geometry sum.** If refinement produces a finite set $\mathfrak G_k$ of weighted graphs, one can also form [^b07-20]
+**Geometry sum.** If refinement produces a finite set $\mathfrak G_k$ of weighted graphs, one can also form
 
 $$
 \mathcal Z_k^{\rm QG}=\sum_{(G,J)\in\mathfrak G_k}\varphi^{-A(G,J)} .
@@ -410,6 +509,8 @@ A tiling hull supplies a family of configurations. To define a trace specify the
 For a concrete finite calculation see §07.41. The question for §07.0 is whether the heat derivative there is the one paid for by the physical execution.
 
 ## 07.7 A depth proposal and its Newton comparison
+
+**BRIDGE-CALIBRATION.** The electron scale and proposed depth fix the length used here. This calculation gives no independent prediction of $G_N$. The offset is $-28.46$ reference standard uncertainties. No model uncertainty has been assigned.
 
 Let $V_i$ denote a part size, and use $|\Omega_8|=8$ and $\delta_0=(\sqrt5-2)/2$. The depth proposal is
 
@@ -531,7 +632,7 @@ invisible to the detector can still affect a separate field equation.
 ### 07.10.1 Isotropy at second order
 
 Let $\mu$ be an invariant probability measure on a configuration space $\mathcal X$. Suppose a group acts orthogonally on
-$\mathbb R^3$ by $R_g$ and a measurable direction map $u:\mathcal X\to S^2$ satisfies $u(gx)=R_g u(x)$.[^b07-23] Define
+$\mathbb R^3$ by $R_g$ and a measurable direction map $u:\mathcal X\to S^2$ satisfies $u(gx)=R_g u(x)$. Define
 
 $$
 \Sigma=\int_{\mathcal X}u(x)u(x)^\top\,d\mu(x).
@@ -566,7 +667,7 @@ conclusion thus leaves orientation dependence at fourth order.
 ### 07.10.2 Which coefficient is bounded?
 
 For the complete tripartite graph with parts $9,11,13$, there are $33$ vertices and $9\cdot11+9\cdot13+11\cdot13=359$
-edges. Squaring the size of the four-letter alphabet gives $16$. This explains the arithmetic of a proposed ceiling [^b07-24]
+edges. Squaring the size of the four-letter alphabet gives $16$. This explains the arithmetic of a proposed ceiling
 
 $$
 |c_4|\ \stackrel{?}{\le}\ \frac{16\cdot359}{33}\delta_0^{12}
@@ -587,7 +688,7 @@ depends on size, entry scale and floor. Applying it along a refinement requires 
 
 ### 07.10.3 What a projection forgets
 
-The proposed map $Y$ from twelve dimensions to four has been associated with six binary choices.[^b07-25] These are two different counts.
+The proposed map $Y$ from twelve dimensions to four has been associated with six binary choices. These are two different counts.
 
 For a surjective linear map $Y:\mathbb R^{12}\to\mathbb R^4$ rank–nullity gives
 
@@ -599,7 +700,7 @@ A fibre over each output is an affine space of that dimension. Its cardinality i
 infinite. Over the binary field the analogous linear map has $2^8$ preimages per output.
 
 A count of $2^6=64$ requires six independent binary choices with all patterns
-realized and distinguished.[^b07-26] This could follow from a specified code or a
+realized and distinguished. This could follow from a specified code or a
 quotient of the hidden states. For instance two independent binary constraints
 on eight free bits would leave six. Such constraints would have to be derived.
 
@@ -632,7 +733,7 @@ need a reason in the transport law and a fresh independent test.
 ### A density of closures
 
 On a refinement level $k$, suppose we can identify a finite set of stable cycles of the fastest transitions through
-$x$.[^b07-28] Write $\tau(P)>0$ for a period measured in ticks and let $U_k$ have positive volume.[^b07-29] The proposal is
+$x$. Write $\tau(P)>0$ for a period measured in ticks and let $U_k$ have positive volume. The proposal is
 
 $$
 \varrho_k(x)=
@@ -816,8 +917,8 @@ They leave choices. For a metric connection, adding $\Lambda g$ with constant $\
 divergence-free tensor preserves both properties. Multiplication by a constant also preserves them. A
 zero-background condition, derivative restrictions and a normalization can therefore carry essential information.
 
-The formal result [MacroEinsteinInterface](../03_FORMALIZATION/D0/Gravity/MacroEinsteinInterface.lean)
-combines properties of a supplied finite witness. Its output field `higherCurvatureCut`
+**Status: `INTERFACE-STUB` (excluded from `Proof Spine`).** [MacroEinsteinInterface](../03_FORMALIZATION/D0/Gravity/MacroEinsteinInterface.lean)
+merely repackages fields of a caller-supplied witness. Its output field `higherCurvatureCut`
 is set to `M.secondOrder`. The field `ttStressCoupling` is set to `M.finiteCutCompatible`.
 The names in the output record do not provide an estimate on $E_L$ or a physical coupling.
 
@@ -934,12 +1035,12 @@ Use $n_{\rm pair}$ for the count and $D_L$ for the full multiplier in §07.7. Th
 Dividing $A_{\rm D0}$ oriented elementary units into independent groups of four gives $A_{\rm D0}/4$ groups. This assumes a partition, a unit of capacity per group
 and divisibility by four. A four-letter alphabet can also encode two binary digits per letter. The alphabet by itself does not specify the entropy of a boundary state.
 
-**Cut proposal.**[^b07-32] Distinguish the capacity of one chosen cut, the minimum capacity
+**Cut proposal.** Distinguish the capacity of one chosen cut, the minimum capacity
 for given terminals and the entropy of a reduced state. On the four-vertex example in
 `vp_finite_mincut_holographic_entropy.py`, the specified cut has capacity four. For the original
 source and sink the minimum is zero. The graph differs from the scene $K(9,11,13)$. See §07.40.
 
-**Colour proposal.**[^b07-33] The three parts of the scene give a proper colouring
+**Colour proposal.** The three parts of the scene give a proper colouring
 with three colours. Choosing a vertex from each part gives a triangle, which requires
 three. Hence the exact chromatic number is three (`D0-SCENE-CHROMATIC-THREE-NOGO-001`).
 An upper bound of four for a planar map cannot force a minimum of four on this scene.
@@ -1058,7 +1159,6 @@ uses the complementary frequency $\varphi^{-1}=1-\alpha$.
 Its prefix checks return windows. A proof about an infinite
 symbolic readout would also have to specify its partition.
 
-
 ## 07.26 Graph distance, signature and the smooth limit
 
 The four matrices in `D0-CARRIER-003` satisfy $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I$ with the chosen convention $\eta=\operatorname{diag}(1,-1,-1,-1)$. The role count alone leaves the choice of sign open. The following distance calculation is positive.
@@ -1159,7 +1259,7 @@ $T$ solves the variational equation exactly when $T=HSH$. This allows $T\ne G$.
 
 ### What would make the source physical?
 
-The proposed scalar law for a curvature defect $K$ and closure density $\varrho$ is $K=a\varrho$.[^b07-34] A
+The proposed scalar law for a curvature defect $K$ and closure density $\varrho$ is $K=a\varrho$. A
 possible argument assumes that the observable depends only on the density, adds on separated systems and is
 continuous as a function of density. Additivity for nonnegative real arguments then gives linearity, first for
 rationals and then by continuity. This still leaves the
@@ -1168,7 +1268,7 @@ factor $a$ and the identification of the observables.
 The seam is a matrix on a specified refinement. The density
 in §07.12 counts weighted cycles per volume. An equality
 between a matrix variation and a physical stress cannot follow
-by replacing both with a scalar called curvature.[^b07-35]
+by replacing both with a scalar called curvature.
 
 To test such an equality, construct the source independently of the seam gradient on
 the same preparation. Compute its work against each admissible local perturbation.
@@ -1186,16 +1286,16 @@ source, boundary and linearization of the complete action.
 ### What the proposed clock identity assumes
 
 One interpretation of the cycle weight in §07.12 identifies the inverse
-period with a rest frequency.[^b07-36] To compare clocks, take a unit
+period with a rest frequency. To compare clocks, take a unit
 tick in a chosen frame. Suppose the external displacement $\Delta x$ and an
-internal displacement $\Delta s$ satisfy the quadratic budget [^b07-37]
+internal displacement $\Delta s$ satisfy the quadratic budget
 
 $$
 \|\Delta x\|^2+\|\Delta s\|^2=1 .
 $$
 
 With $v=\|\Delta x\|$ and internal time increment
-$\Delta\tau=\|\Delta s\|$ this gives [^b07-38]
+$\Delta\tau=\|\Delta s\|$ this gives
 
 $$
 \Delta\tau=\sqrt{1-v^2},\qquad
@@ -1208,7 +1308,7 @@ increments $\sqrt{1-v_j^2}$. Substitution of an average velocity
 into the square root generally gives a different answer.
 
 The formula uses orthogonality, the quadratic budget and the reading of the internal
-displacement as time.[^b07-39] Keeping the same two labels while imposing an additive budget
+displacement as time. Keeping the same two labels while imposing an additive budget
 $\|\Delta x\|+\|\Delta s\|=1$ instead gives $1-v$. For instance at $v=3/5$ the two answers are
 $4/5$ and $2/5$. Distinguishing the two clocks
 requires more than the existence of separate labels.
@@ -1219,7 +1319,7 @@ $$
 E=\gamma\omega_0,\qquad \mathbf p=\gamma\omega_0\mathbf v
 $$
 
-give the identity [^b07-40]
+give the identity
 
 $$
 E^2-\|\mathbf p\|^2
@@ -1229,10 +1329,10 @@ $$
 A relation among numbers in one frame does not specify how two
 readers transform their observations. A proof of covariance would
 also require a transformation law for the clock, periods, counting
-of cycles and volume element appearing in the density.[^b07-41]
+of cycles and volume element appearing in the density.
 
 For refinement one must specify how a coarse tick is represented by fine
-ticks.[^b07-42] Even when their total external displacement agrees, a pair of opposite
+ticks. Even when their total external displacement agrees, a pair of opposite
 motions can have less accumulated internal time than a pair at rest. Applying
 the same rule independently at each resolution does not prove compatibility.
 
@@ -1375,12 +1475,12 @@ across levels matters. Neither a classification of all possible
 spatial topologies nor an independent resolution of a gauge theory
 mass gap is needed to use the exact curved family in §07.0.
 
-### 07.33.1 Does an inverse system have a spherical limit?
+### 07.33.1 Finite inverse-system compatibility note (Poincaré analogy archived)
 
 **Question.** The proposed D0-3-manifold consists of finite triangulated stages
 $T_k$ with compatible bonding maps. A proposed test of simple connectivity
 asks for certificates contracting every edge loop at sufficiently fine stages,
-compatible with the projections.[^b07-43] What follows about the limit?
+compatible with the projections. What follows about the limit?
 
 First distinguish a three-dimensional complex from a
 closed three-manifold. A complex can have singular
@@ -1418,7 +1518,7 @@ To use a proposed $\kappa$-stability criterion, specify
 what the tests preserve, which bonding maps are allowed
 and the comparison between stages. Prove the asserted
 pro-homotopy equivalence or homeomorphism in the specified
-category.[^b07-44] A sufficient special case for a
+category. A sufficient special case for a
 homeomorphism is a tower of spheres whose bonding maps are
 all homeomorphisms. The first coordinate then determines
 a unique coherent lift, continuous in each coordinate.
@@ -1426,7 +1526,7 @@ a unique coherent lift, continuous in each coordinate.
 The proposed conclusion for the wider class remains
 open. It has no role in the physical source equation.
 
-### 07.33.2 Minimal plaquette and the gauge mass gap
+### 07.33.2 Finite plaquette lower bound (Yang–Mills mass-gap analogy archived)
 
 **Proof target.** A finite set of positive cycle costs has a
 positive minimum when nonempty. The open step is a lower bound on a
@@ -1464,7 +1564,7 @@ The feedback and commutator calculation in Book 04 and the scope of
 of specified poles. Absence of a selected pole does not bound every
 excitation energy. A comparison of the two operators is required.
 
-A finite test of the logical implication is useful.[^b07-45] Keep the step cost fixed and vary the size of
+A finite test of the logical implication is useful. Keep the step cost fixed and vary the size of
 a simple cycle. Then the smallest nonzero eigenvalue
 can decrease even while the local rule is unchanged.
 
@@ -1475,7 +1575,7 @@ $$
 \lambda_1(N)\longrightarrow0 .
 $$
 
-This is a test of the inference from positive local cost to a uniform spectral bound. A gauge Hamiltonian could have additional constraints. Deriving and using them is the unresolved step. The [continuum Yang–Mills problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) also requires a construction of the quantum theory.[^b07-46]
+This is a test of the inference from positive local cost to a uniform spectral bound. A gauge Hamiltonian could have additional constraints. Deriving and using them is the unresolved step. The [continuum Yang–Mills problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) also requires a construction of the quantum theory.
 
 ## 07.34 What Book 08 can use
 
@@ -1502,10 +1602,9 @@ A transverse-traceless (TT) mode is a symmetric perturbation satisfying a specif
 
 ## 07.37 What the dynamics theorem takes as input
 
-[FiniteSpin2Dynamics](../03_FORMALIZATION/D0/Geometry/FiniteSpin2Dynamics.lean) includes a function from TT modes to TT modes. It also requires proofs of the propagation equation, unique coupling, the two-polarization interpretation and exclusion of scalar and vector ghosts. `finite_spin2_dynamics_closed` collects the four supplied proofs. To apply it one must state those predicates for a physical evolution and discharge them.
+**Status: `INTERFACE-STUB` (excluded from `Proof Spine`).** [FiniteSpin2Dynamics](../03_FORMALIZATION/D0/Geometry/FiniteSpin2Dynamics.lean) is a trivial interface bundling a caller-supplied map from TT modes to TT modes. It also requires proofs of the propagation equation, unique coupling, the two-polarization interpretation and exclusion of scalar and vector ghosts. `finite_spin2_dynamics_closed` collects the four supplied proofs. To apply it one must state those predicates for a physical evolution and discharge them.
 
 An identity map and a zero map both preserve a linear TT subspace. They have quite different predictions for a second observation. The image condition cannot select a propagation equation.
-
 
 ## 07.38 The explicit four-role projector
 
@@ -1679,8 +1778,8 @@ The [dusty-plasma experiment](https://doi.org/10.1063/5.0310772) discussed in Bo
 
 ## 07.47 Three different order tests
 
-1. In the four-dimensional example of Book 02 §02.9A and Book 06, $[J,Y]e_1=-e_3$. A record that separates the outputs detects the order. Which order preserves a required history depends on the later tests.[^b07-47]
-2. If a fold is instead $Y:V_{12}\to V_4$, the comparison is $J_4Y-YJ_{12}$. Both localizations must be defined. A six-bit address has 64 possibilities, which supplies neither of those maps.[^b07-48] Claims of a unique admissible order or time arrow need independent evidence.[^b07-49][^b07-50]
+1. In the four-dimensional example of Book 02 §02.9A and Book 06, $[J,Y]e_1=-e_3$. A record that separates the outputs detects the order. Which order preserves a required history depends on the later tests.
+2. If a fold is instead $Y:V_{12}\to V_4$, the comparison is $J_4Y-YJ_{12}$. Both localizations must be defined. A six-bit address has 64 possibilities, which supplies neither of those maps. Claims of a unique admissible order or time arrow need independent evidence.
 3. The cyclic shift and phase in `D0-SOLENOID-001` have a rank-one boundary defect for the specified irrational winding. The numerical comparison in Book 02 §02.36 (`D0-SOLENOID-GRAVITY-001`) finds no eigenvalue one of $D^2$ within $10^{-10}$, whereas the projector of §07.38 fixes a plane. An identification at this scale would need an explicit map carrying the operator and source.
 
 ## 07.48 Merger mass loss in a fixed catalog
@@ -1708,7 +1807,7 @@ The formula beats both controls on the restricted sample. On all 324 complete re
 
 The [large-dimensional Einstein–massless-scalar analysis](https://arxiv.org/abs/2601.14358) constructs solutions periodic in logarithmic scale and studies restrictions on the profiles. A recurrence of readouts could be compared with such a period only after identifying a scale coordinate and a map to the readout. A null surface in the solution has no assigned D0 capacity.
 
-`D0-CRITICAL-COLLAPSE-001` checks a citation. [CriticalCollapseDSS](../03_FORMALIZATION/D0/Gravity/CriticalCollapseDSS.lean) constructs a record with period one and truth-valued fields set to `True`. It imposes no scalar field equation. The historical labels `D0-GRAV-DSS-001`, `D0-GRAV-DSS-002`, `D0-GRAV-DSS-003`, `D0-GRAV-DSS-004` and `D0-GRAV-DSS-NOGO-001` name the recurrence, horizon, filter, periodic interpretation and monotonicity questions. They do not establish a universal birth mechanism for black holes.
+**Status: `INTERFACE-STUB` (excluded from `Proof Spine`).** `D0-CRITICAL-COLLAPSE-001` checks a citation only. [CriticalCollapseDSS](../03_FORMALIZATION/D0/Gravity/CriticalCollapseDSS.lean) is a placeholder stub constructing a record with period one and truth-valued fields set to `True`. It imposes no scalar field equation. The historical labels `D0-GRAV-DSS-001`, `D0-GRAV-DSS-002`, `D0-GRAV-DSS-003`, `D0-GRAV-DSS-004` and `D0-GRAV-DSS-NOGO-001` name the recurrence, horizon, filter, periodic interpretation and monotonicity questions. They do not establish a universal birth mechanism for black holes.
 
 ## 07.50 Capacity, rank and unitarity
 
@@ -1790,7 +1889,7 @@ $$
 At fixed entrance charge, $r$ is the absolute price change divided by the gain on one copy, $h^4$ and the step $1/M$. Use $K=h\omega$ on links. With $n=4^j$, $T=n^{12}\sqrt n$ and a fixed interior box, the bound is $O(\sqrt h)$.
 
 * **Recovery.** The 74 densities of a lifted computable regular solution are $O(h)$ or smaller in both directions. Use the literal code with $\gamma=1$. Rounding eventually fits the bound.
-* **Necessity.** At every free site and link keep **both** signs on every copy. When summed against bounded tests with quadrature weight $h^4$ and averaged over copies, the bound tends to zero since $74 N_D h^4=O(1)$. The [review](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) also accounts for heat, old responses and the norm of the right inverse. Only then eliminate 32 of the 74 rows.
+* **Necessity.** At every free site and link keep **both** signs on every copy. When summed against bounded tests with quadrature weight $h^4$ and averaged over copies, the bound tends to zero since $74 N_D h^4=O(1)$. The [one-family composition proof](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) also accounts for heat, old responses and the norm of the right inverse. Only then eliminate 32 of the 74 rows.
 
 [Replay](../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L4087-L4135) both signs at $n=64,256$ with $N_D=(n/16)^4$. The respective bounds are $9/64$ and $9/128$. The two-field wave passes. Removing matter while keeping the metric fails rows 1 and 5. The affine counterexample fails row 66. With $T=n^{12}$ the bound would be $9/8$, missing that counterexample. Indices start at zero.
 
@@ -2276,90 +2375,24 @@ $$
 
 For a $C^4$ lift with uniform error $O(h)$ take centred differences at spacing $r$ to compute $\Gamma,\partial\Gamma$. For $h=o(r^3)$ their errors are $O(r^2+h/r)$ and $O(r^2+h/r^2)$. Hence the endpoint error is $O(r^4+rh)$. Using [the segment formula](#comparing-one-issued-record-with-its-price) gives error $O(r^5+hr^2)$ in the squared time. Thus $r=h^{1/4}$ suffices. The [replay](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md#пять-или-семь-геодезических) uses the issued integers and compares each sign before any averaging of the price. Times predicted this way test the computation. A physical comparison needs independently observed times.
 
+## 07.57 A worked test of the gravity claim
+
+The [study of the missing equation](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#1-d0-и-недостающее-уравнение) poses a concrete question. Suppose a history passes every comparison of mixed fluxes, every local scale test and the relative scalar equation. Is that enough to derive gravity with the two specified scalar fields? **No.** There is a smooth expanding history with exactly those properties. At unit time its energy error is $15/16$. Its two scalar errors are both $-5/8$.
+
+There is a precise repair on smooth connected regions, once the independent link and internal equations hold. The [calculation in Book 07](#0753-which-equation-is-missing) leaves one constant. One absolute energy comparison fixes it. This example shows why the allowed operations have to be specified before concluding that a solution passes.
+
+| Step | What would decide the issue? |
+|---|---|
+| [Identify the operation](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#1-как-проверить-вывод-ото-из-d0) | [Which holder can distinguish the histories before the deadline?](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0125-who-can-distinguish-two-histories-in-time) A final answer can arrive too late. |
+| Compare full prices | [Change the scales on the issued data](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03273-use-the-issued-centre-unchanged) and keep both sides of every independent field variation. |
+| Identify the events | [Exclude packet order and uncontrolled registration density](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points) before interpreting a graph as a spacetime sample. |
+| Check the result | With the issued record use [the two legs before a return](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return). With physical volume use [order](#0754-what-one-causal-interval-can-measure) or [clock moments](#two-clock-readings-per-event). With calibrated [geodesics](#0756-five-geodesics-for-energy-seven-for-curvature) the volume is unnecessary. |
+| Try to refute it | [Change the relative payment](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0425-distinguishing-a-matter-weight-from-a-volume-term), [bend a scalar trajectory](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#controls-with-identical-stress-or-zero-trace) and [test a null source](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0910-a-scalar-wave-and-a-change-in-the-metric-source). |
+
+[Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0530-four-ways-to-reject-a-gravity-interpretation) gives the controls. In the [accepted family](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) the receiver must give the old answer on the first return. The full price tests both signs of all 74 variations, including the temporal one that rules out this expanding solution. A different apparatus would need its own derivation.
+
+**What if the first return is inaccessible?** [Compare the two commands at the end](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#can-the-first-return-be-left-unread). A reader can tell which preparation was sent. A reader can also tell whether the commands differed on any given signed word. On wrong fields these two tests can succeed in separate trials. [The exact loss in Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-still-be-asked-after-an-exact-answer) tests whether the second question is still answerable once the first has been answered. Specifying the records that must survive a reading is part of the physics.
+
 ## Sources for the historical notation
 
-The following labels locate earlier derivations and proposals. The hypotheses in the text control their use.
-
-[^b07-3]: GOLDEN DEF II.4.APPX5.14.0, THE II.4.APPX5.14.3
-
-[^b07-4]: GOLDEN DEF II.4.APPX5.15
-
-[^b07-5]: GOLDEN THE II.4.APPX5.15.0b
-
-[^b07-6]: GOLDEN DEF II.4.APPX5.16.3
-
-[^b07-7]: GOLDEN LEM II.4.APPX5.16.3b
-
-[^b07-8]: GOLDEN DEF II.4.APPX5.16A, THE II.4.APPX5.16A.4
-
-[^b07-9]: GOLDEN CHK 21.K.2, DEF 21.K.1
-
-[^b07-10]: GOLDEN COR II.4.APPX5.21.C
-
-[^b07-11]: GOLDEN DEF II.4.APPX5.21
-
-[^b07-12]: GOLDEN THE II.4.APPX5.22.3
-
-[^b07-13]: GOLDEN THE II.4.APPX5.22.3, micro-example II.4.APPX5.21.EX1
-
-[^b07-14]: GOLDEN DEF II.4.APPX5.21, THE II.4.APPX5.22.3, COR II.4.APPX5.21.C
-
-[^b07-15]: GOLDEN THE II.4.APPX5.16A.4
-
-[^b07-16]: GOLDEN THE II.4.APPX5.23.1
-
-[^b07-18]: GOLDEN DEF II.3.10
-
-[^b07-19]: GOLDEN LEM II.3.12
-
-[^b07-20]: GOLDEN DEF II.3.15
-
-[^b07-23]: v17 IR-Lorentz Hull-Pushforward Lock, `SCHUR-LOCKED`
-
-[^b07-24]: v17 IR-Lorentz Hull-Pushforward Lock
-
-[^b07-25]: GOLDEN DEF 75.1, BOOK VI Extensions §75
-
-[^b07-26]: GOLDEN LEM 75.2, BOOK VI Extensions §75
-
-[^b07-28]: GOLDEN COR II.4.7, BOOK-II-MECHANISM
-
-[^b07-29]: GOLDEN DEF II.4.4
-
-[^b07-32]: GOLDEN THE 7.6, v17 BOOK_07 §07.8
-
-[^b07-33]: GOLDEN THE 07.8B, v17 BOOK_07 §07.8B
-
-[^b07-34]: GOLDEN THE II.4.APPX5.23.1
-
-[^b07-35]: GOLDEN THE II.4.APPX5.23.B1
-
-[^b07-36]: GOLDEN THE II.4.APPX5.22.3. For the conditional definition see §07.4.
-
-[^b07-37]: GOLDEN DEF II.4.SR.2
-
-[^b07-38]: GOLDEN DEF II.4.SR.3, DEF II.4.SR.4
-
-[^b07-39]: GOLDEN THE II.4.SR.5
-
-[^b07-40]: GOLDEN COR II.4.SR.6
-
-[^b07-41]: GOLDEN DEF II.4.SR.2–4, THE II.4.SR.5, COR II.4.SR.6
-
-[^b07-42]: GOLDEN REM II.4.SR.1.PROSYS
-
-[^b07-43]: GOLDEN THE 25.1.1
-
-[^b07-44]: GOLDEN BRIDGE 25.B
-
-[^b07-45]: GOLDEN THE 26.1.1
-
-[^b07-46]: GOLDEN BRIDGE 26.B
-
-[^b07-47]: GOLDEN THE 77.1, the proposed order of J and Y.
-
-[^b07-48]: GOLDEN DEF 75.1 / LEM 75.2
-
-[^b07-49]: GOLDEN THE 77.1
-
-[^b07-50]: GOLDEN COR 77.2, proposed inference about the direction of time.
+All historical manuscript provenance notes (`GOLDEN`, `v17`, `CVFT.v5`) have been moved to [02_REGISTRY/LEGACY_CROSSWALK.md](../02_REGISTRY/LEGACY_CROSSWALK.md).

@@ -5,28 +5,17 @@ import D0.CondensedAnchor.DetectorSupportGoldenWeight
 /-!
 # D0.Condensed.SolidPhi
 
-Condensed Mathematics and Solid $\mathbb{Z}[\varphi]^\blacksquare$ module structure.
-Topological cyclic homology and finite cyclotomic trace representation of $\mu_2$.
+Elementary arithmetic module for the golden integer ring $\mathbb{Z}[\varphi] = \mathbb{Z}[x]/(x^2 - x - 1)$
+and rational consistency identities.
 
-In `D0.Spectral.AlphaPresentCoreMaximalityNoGo` (NO-GO), it was proved that within the classical
-Banach space framework, present-core spectral towers have logarithmic Cesàro / Dixmier trace 0,
-because their trace sums belong to $\mathcal{L}^1$, making it impossible to directly extract
-$\mu_2 = 12288/5$ without an external cutoff or an unforced carrier.
-
-Following Clausen, Scholze (Condensed Mathematics, 2020-2023) and Efimov (Nuclear modules, 2024):
-1. The golden integer ring $\mathbb{Z}[\varphi] = \mathbb{Z}[x]/(x^2 - x - 1)$ is endowed with the solid
-   condensed ring structure $\mathbb{Z}[\varphi]^\blacksquare$.
-2. In the quasi-abelian category of solid modules, the projective inverse limit
-   $\varprojlim S_N$ preserves exactness and nuclearity without losing topological information.
-3. The cyclotomic trace $\mathrm{trc} : K(\mathbb{Z}[\varphi]) \to TC(\mathbb{Z}[\varphi])$ computes
-   topological cyclic residues over the sphere spectrum $\mathbb{S}$.
-4. The moment $\mu_2 = 12288/5$ emerges as an exact rational cyclotomic index of the endomorphism
-   spectrum of the condensed golden quasi-crystal, without requiring singular divergence in $\mathcal{L}^{1,\infty}$.
-
-This module formalizes:
-- The golden integer ring structure $\mathbb{Z}[\varphi]$.
-- The solid module consistency relations for the golden projective tower.
-- The rational cyclotomic trace invariant matching $\mu_2 = 12288/5$.
+*Audit note (Stage V):* This earlier file does **not** import `Mathlib.Condensed` and proves only
+elementary arithmetic identities over `ZPhi`. For the genuine compiled `Mathlib.Condensed.Light`
+formalization (`LightProfinite`, `LightCondSet`, two-verifier `EffectiveEpi` descent, the
+column-finite solid operator ring `ColFinMat ZPhi`, and the explicit `light solid` vs `p-liquid`
+boundary), see:
+- `D0.Condensed.LightVerificationSheaf`
+- `D0.Condensed.ColumnFiniteSolidTower`
+- `D0.Condensed.LightSolidLiquidBridge`
 -/
 
 namespace D0.Condensed.SolidPhi

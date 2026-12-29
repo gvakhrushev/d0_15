@@ -1,32 +1,28 @@
 # D0 — Finite Verification Theory
 
-Two observers inside one system want to check the same fact. Which distinctions
-must the system retain so that either observer can check it again? D0 starts
-with this question and studies how far the resulting constraints determine a
-physical theory.
+**[Scientific status · GR_closed=false](02_REGISTRY/STATUS_BOARD.md)**
+
+Two observers inside one system want to independently verify the same fact without relying on a hidden external catalogue (M1). Which distinctions, scaling laws, order-memory structures, and finite carriers are forced by contradiction so that either observer can check the fact again? D0 starts from this single question and develops the resulting constraints toward a complete physical theory.
+
+**Current theoretical focus:** closing the core forcedness spine (Books 00–03, Book 06) and connecting it directly to the General Relativity derivation (Book 07). Empirical and phenomenological modules ([Books 04, 08, 09](#books) and [05_EXPERIMENTS](05_EXPERIMENTS/README.md)) are **frozen** until the core and GR derivation are structurally complete.
+
+**Verified core synthesis:** [D0 Core Paper](00_CORE_PAPER/D0_CORE_PAPER.md) summarizes the 11 compiled `D0.GRClosure.*` modules and 7 compiled Track 11/13 `D0.Condensed.*` (`Mathlib.Condensed.Light`) modules (Lean 4.30.0, 0 `sorry`), cross-checked by 14/14 core certificates via `python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py`.
 
 **[Карта доказательства на русском](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md)**
  · [Десять книг в одном аргументе](02_REGISTRY/frontier/D0_RESEARCH_MONOGRAPH.md)
+ · [Core Paper](00_CORE_PAPER/D0_CORE_PAPER.md)
  · [Books](#books) · [Results](#find-a-result) · [Checks](#reproduce-a-result)
- · [Working in the repository](AGENTS.md)
 
-## When the GR derivation is finished
+## Status of the GR derivation
 
 **Для одной семьи получены локальные уравнения Эйнштейна с двумя скалярными полями.**
 [Краткий вывод на русском](02_REGISTRY/frontier/D0_RESEARCH_MONOGRAPH.md#4-как-получить-уравнения-эйнштейна-на-одной-семье-записей)
 ведёт от прежнего ответа к полной цене и обоим пределам.
-[Две исходные работы](90_ARCHIVE/d0_closure_2026_12_22/README.md)
-и [проверки по данным](05_EXPERIMENTS/CausalIntervals/README.md) показывают,
-как обнаружить лишнее решение, которое пропускает сокращённая система.
-
-The [assembly](02_REGISTRY/gr_assembly/VIEW.md) accepts **one admitted family**
-under [A–D](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md).
-All 16 obligations have pinned decisions. Run
-`python3 -B tools/gr_assembly.py finish --require-closed` to check the scope
-and the stop rule. The [reviews](02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md)
-apply to the same preparation, records and clock. They are internal AI reviews
-under a shared Git account. The [Lean theorem](02_REGISTRY/gr_assembly/GRFinish.lean)
-checks the implication from the physical and analytic assumptions.
+[Полный контракт вывода](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md)
+и [сборка ОТО](02_REGISTRY/gr_assembly/VIEW.md) фиксируют текущую границу:
+все 16 обязательств закрыты для одного допущенного семейства под условиями
+[A–D](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md),
+а [теорема в Lean](02_REGISTRY/gr_assembly/GRFinish.lean) проверяет импликацию от физических и аналитических предпосылок. Общий флаг остаётся `GR_closed=false` до снятия ограничения на одно семейство и прямой связки вывода ОТО с ядром ($\varphi$, $Q_8$, $K(9,11,13)$).
 
 The [current percentage](02_REGISTRY/gr_assembly/VIEW.md) counts mandatory GR
 obligations with independently accepted applications. Each PR shows its change.
@@ -147,22 +143,32 @@ optimality remains an input. The general flag stays `GR_closed=false`.
 <a name="3-the-10-book-derivation-chain-from-admissibility-to-interferometry"></a>
 ## Books
 
-For the shortest route to the local equations, read **00 → 01 → 02 → 03 → 07**.
-Use 06 when the clock or memory changes. The final two books separate models
-from observational tests.
+For the theoretical spine, read **00 → 01 → 02 → 03 → 06 → 07**. Book 05 documents formalization and registry discipline; Books 04, 08, and 09 belong to the frozen empirical/applied layer.
 
-| Book | Question to take to the evidence |
+### Active Theoretical Core
+
+| Book | Focus |
 |---|---|
-| [00 · Admissibility](01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md) | Which alternatives must a claim exclude, with which tests? |
-| [01 · From records to a graph](01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md) | What additional counting and return conditions select a finite scene? |
-| [02 · Invariants and transfer](01_BOOKS/BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md) | Which statements survive a change of representation? |
-| [03 · Operators and action](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md) | Which variables enter the full price and which ones can vary? |
-| [04 · Matter and selectors](01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md) | When does a finite spectrum identify a physical observable? |
-| [05 · Evidence](01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md) | What does each proof, certificate or data record establish? |
-| [06 · Memory and time](01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md) | What is lost on forgetting, and when can a clock be identified? |
-| [07 · Geometry and gravity](01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md) | Which field equations, sources, norms and limits have been obtained? |
-| [08 · Cosmology](01_BOOKS/BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md) | Which predictions survive a comparison on the original measurements? |
-| [09 · Waves and interferometry](01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md) | Which detector tests can be reproduced from the retained data? |
+| [00 · Admissibility](01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md) | M1, proof by contradiction, and the minimal verification contract |
+| [01 · From records to a graph](01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md) | Forcedness spine: $\Sigma$, $\varphi$ ($xG_x=G_x$), $Q_8$, $V_9$, and $K(9,11,13)$ |
+| [02 · Invariants and transfer](01_BOOKS/BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md) | Representation-independent invariants on the finite scene |
+| [03 · Operators and action](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md) | Finite action, price balance, and deadline constraints |
+| [06 · Memory and time](01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md) | Ordered histories, forgetting quotients, and delivery balance |
+| [07 · Geometry and gravity](01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md) | Local Einstein equations, finite geometry, and continuum limits |
+
+### Formalization & Registry
+
+| Book | Focus |
+|---|---|
+| [05 · Verification discipline](01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md) | Formalization rules, claim statuses, and certificate standards |
+
+### Frozen Empirical & Applied Layer (Pending Core & GR Closure)
+
+| Book | Status & Scope |
+|---|---|
+| [04 · Matter and selectors](01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md) | **Frozen** — matter-sector readouts and SM comparisons |
+| [08 · Cosmology](01_BOOKS/BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md) | **Frozen** — cosmological models and survey comparisons |
+| [09 · Waves and interferometry](01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md) | **Frozen** — gravitational-wave and detector comparisons |
 
 ## Find a result
 

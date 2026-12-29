@@ -16,51 +16,26 @@ excludes a compulsory outside list of answers. [Vocabulary](../02_REGISTRY/VOCAB
 | What does the verification contract imply? | [The protocol and its counterexamples](#003e-popperian-bootstrap-falsifiability-forces-the-functional-tuple) |
 | What makes a solution unique? | [Proof by contradiction](#method-forcing-by-contradiction-not-enumeration) and §00.8 |
 | Where does a physical model enter? | [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md) builds one support. [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md) assigns dynamics. |
-| What does the GR result cover? | [One admitted family](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#070-from-verification-to-the-field-equations) gives a local Einstein system with two scalar fields. [Test the missing energy equation](#0018-a-worked-test-of-the-gravity-claim) and [check the scope of acceptance](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0513-current-inherited-priority-gates). |
+| What does the GR result cover? | [One admitted family](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#070-from-verification-to-the-field-equations) gives a local Einstein system with two scalar fields. [Test the missing energy equation](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0757-a-worked-test-of-the-gravity-claim) and [check the scope of acceptance](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0513-current-inherited-priority-gates). |
 
-## 00.16 Active entry contract
+## 00.0 Universal principle of independent verification
 
-D0 starts with verification. Its finite model represents successive records by finite projections of a profinite support. Given an orthogonal split into a retained subspace and its complement, and a unitary step, the model defines the positive operator
+Before any specific physical model, symmetry group, or dynamical law is chosen, any testable theory obeys one minimal logical requirement: **a claim is verifiable only if at least two independent verifiers can check the same distinction without relying on a secret external catalogue of answers.**
 
-```text
-F_N = P_N U_N^dagger Q_N U_N P_N
-```
+If only a single author or single unrepeatable instrument declares an outcome, no finite test separates a real regularity from random noise or post-hoc fitting. In practice this is the same operational boundary that separates a reproducible result from an untestable assertion across both experiment and mathematics:
 
-with `Q_N = I − P_N`. It measures the loss of squared norm from the retained subspace in one step.
+- **Two-detector coincidence (e.g., LIGO gravitational-wave detection):** a transient signal in one interferometer cannot distinguish a passing wave from local seismic or instrumental noise; independent registration at a second separated detector is the minimum needed to verify that the event is not a private artifact.
+- **Independent proof checking (e.g., verification of Perelman's proof of the Poincaré conjecture):** a mathematical claim enters established knowledge only when independent readers can reproduce every inferential step from the explicit record without consulting the author's private intuition.
 
-The same split supports three different questions.
+Three immediate consequences follow purely from this logic, before any D0-specific notation (`M1`, finite scenes, or physical bridges) is introduced:
 
-| Question | Operator | Required input |
-|---|---|---|
-| How strongly does the detector respond? | `R_N = D_N† D_N` | detector map and normalization |
-| How much leaves the retained subspace? | `F_N` | full step and split |
-| What amplitude remains? | `U_eff = P_N U_N P_N` | same step and split |
+1. **Preservation of distinctions:** two states that must yield different verdicts under a future test cannot collapse to identical retained records.
+2. **At least two independent verifiers / channels:** one verifier cannot audit its own blind spots; repeatable verification requires an independent second check on the retained record.
+3. **No hidden external oracle:** no unstated lookup table, private calibration key, or external answer sheet may be smuggled in to decide agreement; every input used by a test must be declared explicitly in the record.
 
-Unitarity gives `U_eff† U_eff + F_N = P_N`. Indeed, insert `P_N + Q_N = I` between the two factors of
-`U_N† U_N`. This identity fixes the loss for a given step.
-It leaves the choice of step and active projection open.
+In the rest of this corpus, this universal logical gate is formalized first as a finite verification contract (Book 00), then specialized to a concrete finite combinatorial support (Book 01) and candidate dynamical models (Books 02–09). Empirical physical bridges remain explicitly separated as open research hypotheses rather than logical consequences of the verification gate alone.
 
-A detector that measures the lost amplitude can take `D_N = Q_N U_N P_N`. With
-another detector, check the equality before identifying its readout with the loss.
-
-A physical use also needs the record that selects the split, the
-operations that implement the step and the cost of those operations.
-
-Feedback pressure `β⁻¹ ∂_V log Z_N` additionally requires a specified ensemble and a variable `V`. The three operators alone supply neither.
-
-A finite theorem has its own scope. Translating it to an observable adds a separate obligation. Under the seven conditions of `D0-BRIDGE-COMPRESSION-001` (Book 05 §05.6), a fully specified comparison may be `PASSPORT-CLOSED`. Missing internal results remain `PROOF-TARGET`. A comparison without a fixed object or test stays `INACTIVE-BRIDGE`.
-
-Read [claims](../02_REGISTRY/claims.csv) for release scope and [assumptions](../02_REGISTRY/assumptions.csv) for named inputs. A book heading carries no independent status.
-
-**Testing uniqueness.** Freeze the admission conditions, retained record and observable. On realized records, a unique decoder exists exactly when equal records always give equal answers. One admissible pair with equal records and different answers excludes every decoder, even after further forgetting. [Proof](../03_FORMALIZATION/D0/Extensions/CompletionAdmissibility.lean) (`D0-COMPLETION-ADMISSIBILITY-001`). This does not classify all completions. E1–E5 state their scope separately (`D0-TWO-COMPLETION-NOGO-STRENGTH-001`). Four outputs remain undetermined by the partial functor (`D0-CANONICAL-SELF-READING-FUNCTOR-001`).
-
-**Example.** On K(9,11,13), the pair-orbit count 12 follows from the partition (`D0-RAW-SCENE-GRAPH-001`, `D0-SELF-READING-NO-STIPULATION-001`). The raw construction remains partial (`D0-RAW-CANONICAL-SELF-READING-FUNCTOR-001`).
-
-Five cases illustrate the limits. G gives the Wedderburn decomposition with a grading ambiguity. H admits several towers. L needs a row operator. P1 lacks a common sector. P2 is an external comparison.
-
-`D0-X5-EXTENSION-001` defines five optional contracts. Cite the contracts used, the concrete examples and any proof of their laws. [Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md) distinguishes the records from those proofs.
-
-## 00.0 Publication entry status
+### Publication entry status
 
 Use the statement that matches the question.
 
@@ -305,6 +280,8 @@ From these inputs the Lean file proves the following.
 - `subquantum_collapse` says a threshold detector returns false for `0 < s < 1`. It does not identify the underlying transition with the identity.
 - `relative_action_scale_invariant` preserves ratios under common positive rescaling. It leaves the return price open. Even two agreeing lines can admit a forward cost of 2 and a least return cost of 4 with all closed bills unchanged. See [the counterexample](../90_ARCHIVE/d0_strategy_2026_12_21/D0PaidReturn.lean#L95-L120) and Book 03 §03.3.0a.
 
+**Closing the excess-cost freedom under M1 survival normalization.** The `(2, 4)` excess above survives only when `ActionProtocol` checks closed-loop bills without enforcing exhaustive survival normalization on open branch cuts. Requiring (i) additive operational cost $C(\gamma_1\gamma_2)=C(\gamma_1)+C(\gamma_2)$ with unit floor $c_1>0$, (ii) multiplicative survival $w(s+t)=w(s)w(t)>0$ with exhaustive branch normalization $w(c_1)+w(c_2)=1$, and (iii) M1 two-use return additivity ($c_2=2c_1$, invariant under `TheoryTransfer.Interpretation`) uniquely fixes the dimensionless cost ratio and base up to a single universal action quantum $\hbar_{\rm D0}:=c_1>0$: $c_1=\hbar_{\rm D0}$, $c_2=2\hbar_{\rm D0}$, $w(\gamma)=\varphi^{-C(\gamma)/\hbar_{\rm D0}}$ (checked with exact $\mathbb Q(\varphi)$ unit partitions through cut depth 8 and negative controls rejecting `(2, 4)` at base $\varphi$ with $p^2+p^4=7-4\varphi\ne 1$ and all 34 non-$(1,2)$ integer pairs in [vp_track3_endogenous_action_unification.py](../04_CERTIFICATES/vp_track3_endogenous_action_unification.py)). See [Book 03 §03.3.0a](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0330a-action-is-assembly-cost-not-an-imported-functional) for the unified derivation linking this cost law to the history score $S(\gamma)$, coherent phase interference, and the feedback-heat functional $\mathcal B_N=H+J$.
+
 ## 00.4 Condensed/profinite placement
 
 The binary model uses a product measure on infinite records. A finite test reads a finite projection.
@@ -466,7 +443,7 @@ For a minimality claim, fix the task, alternatives, cost and conditions for a ti
 ```text
 (A) assume an equivalent description of smaller complexity, or of other structure;
 (B) show it either violates M1 (introduces an obligatory selection super-structure / catalog)
-    or contradicts the canonization rule (DEF 0.5.x ordering, owner GOLDEN §0.5);
+    or contradicts the canonization rule (canonical ordering rule; historical reference in [LEGACY_CROSSWALK.md](../02_REGISTRY/LEGACY_CROSSWALK.md));
 (C) conclude the chosen description is minimal-canonical.
 ```
 
@@ -620,18 +597,7 @@ They label spectra of frozen operators.
 
 ## 00.10 Benchmark closure table
 
-The entries below reproduce model outputs and proposed comparisons. The input column describes the proposed protocol. It does not certify independence, current observational agreement or full pipeline replay.
-
-| Object | D0 status | Readout/observable-transfer role | External comparison role | Used as input? |
-|---|---|---:|---|---|
-| electron full cycle | section dictionary | `Λ_act=38 m_e c^2` | SI unit section | yes, section only |
-| neutron lifetime | proposed single-section transfer | `877.8706191589381 s` | bottle/beam lifetime | no |
-| `M_Z` | bare EW radial readout | `91180.882562 MeV` | pole/RG dressing | no |
-| `M_W` | bare EW ratio readout | `80359.420522 MeV` | pole/RG dressing | no |
-| `m_μ/m_e` | lepton generation readout | `206.769987111730` | PDG mass comparison | no |
-| scalar amplitude | survey comparison protocol | `2.0553825512209827×10^-9` | CLASS/CAMB likelihood | no |
-| Newton coupling | Planck-shadow bridge | `G_N^{D0}` | CODATA stress test | no |
-| Born probabilities | calibrated quadratic response | finite trace ratio | QM/QFT comparison | no |
+Book 00 states the universal entry contract and admissibility discipline without mixing in numerical physical hypotheses. The working benchmark status ledger (electron unit section, neutron lifetime, `M_Z`, `M_W`, `m_μ/m_e`, scalar amplitude, `G_N^{D0}`, and Born trace ratios) has been relocated to [Book 05 §05.31](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0531-working-benchmark-status-ledger-relocated-from-book-00-0010), where each entry carries its explicit verification status (`CALIBRATION`, `OPEN BRIDGE`, `FALSIFIED-BRIDGE`, or `CORE-FORMALIZED`).
 
 ## 00.11 Spectrum before transfer
 
@@ -738,7 +704,7 @@ D0 uses finite-registration terminology because its primitive object is a finite
 
 For comparison with another theory, specify the carrier, observable and units on both sides.
 
-## 00.23 Theory-improvement rule: no decorative layer
+## 00.14a Theory-improvement rule: no decorative layer
 
 An improvement resolves a concrete ambiguity. For a finite selector, identify its candidate set and explain how a tie is excluded. In Book 04, uniqueness of a CKM matrix at a fixed origin leaves the origin to be selected. In Book 07, a spin-2 quotient leaves the nonlinear dynamics to be derived.
 
@@ -767,6 +733,48 @@ There is no guarantee that the test is already in the retained record, that perf
 or that the work is proportional to the number of bits read.
 For the effect of adding one bit see [Book 03 §03.3.0a](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L164-L176).
 
+## 00.16 Active entry contract
+
+D0 starts with verification. Its finite model represents successive records by finite projections of a profinite support. Given an orthogonal split into a retained subspace and its complement, and a unitary step, the model defines the positive operator
+
+```text
+F_N = P_N U_N^dagger Q_N U_N P_N
+```
+
+with `Q_N = I − P_N`. It measures the loss of squared norm from the retained subspace in one step.
+
+The same split supports three different questions.
+
+| Question | Operator | Required input |
+|---|---|---|
+| How strongly does the detector respond? | `R_N = D_N† D_N` | detector map and normalization |
+| How much leaves the retained subspace? | `F_N` | full step and split |
+| What amplitude remains? | `U_eff = P_N U_N P_N` | same step and split |
+
+Unitarity gives `U_eff† U_eff + F_N = P_N`. Indeed, insert `P_N + Q_N = I` between the two factors of
+`U_N† U_N`. This identity fixes the loss for a given step.
+It leaves the choice of step and active projection open.
+
+A detector that measures the lost amplitude can take `D_N = Q_N U_N P_N`. With
+another detector, check the equality before identifying its readout with the loss.
+
+A physical use also needs the record that selects the split, the
+operations that implement the step and the cost of those operations.
+
+Feedback pressure `β⁻¹ ∂_V log Z_N` additionally requires a specified ensemble and a variable `V`. The three operators alone supply neither.
+
+A finite theorem has its own scope. Translating it to an observable adds a separate obligation. Under the seven conditions of `D0-BRIDGE-COMPRESSION-001` (Book 05 §05.6), a fully specified comparison may be `PASSPORT-CLOSED`. Missing internal results remain `PROOF-TARGET`. A comparison without a fixed object or test stays `INACTIVE-BRIDGE`.
+
+Read [claims](../02_REGISTRY/claims.csv) for release scope and [assumptions](../02_REGISTRY/assumptions.csv) for named inputs. A book heading carries no independent status.
+
+**Testing uniqueness.** Freeze the admission conditions, retained record and observable. On realized records, a unique decoder exists exactly when equal records always give equal answers. One admissible pair with equal records and different answers excludes every decoder, even after further forgetting. [Proof](../03_FORMALIZATION/D0/Extensions/CompletionAdmissibility.lean) (`D0-COMPLETION-ADMISSIBILITY-001`). This does not classify all completions. E1–E5 state their scope separately (`D0-TWO-COMPLETION-NOGO-STRENGTH-001`). Four outputs remain undetermined by the partial functor (`D0-CANONICAL-SELF-READING-FUNCTOR-001`).
+
+**Example.** On K(9,11,13), the pair-orbit count 12 follows from the partition (`D0-RAW-SCENE-GRAPH-001`, `D0-SELF-READING-NO-STIPULATION-001`). The raw construction remains partial (`D0-RAW-CANONICAL-SELF-READING-FUNCTOR-001`).
+
+Five cases illustrate the limits. G gives the Wedderburn decomposition with a grading ambiguity. H admits several towers. L needs a row operator. P1 lacks a common sector. P2 is an external comparison.
+
+`D0-X5-EXTENSION-001` defines five optional contracts. Cite the contracts used, the concrete examples and any proof of their laws. [Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md) distinguishes the records from those proofs.
+
 ## 00.17 Self-substrate trace and informational mechanics
 
 D0 assumes no external vacuum, no external observer and no background arena. Motion is the production of an internal trace by the same finite substrate that continues to evolve. A detector is an internal terminal readout node; an observer is not a primitive.
@@ -788,21 +796,3 @@ F_N=(Q_NU_NP_N)^\dagger(Q_NU_NP_N).
 $$
 
 This identity quantifies leakage into the complement. A recorded event needs a readable trace, and a later test may require additional memory. [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md) develops the finite representation. [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md) considers what survives repeated steps.
-
-## 00.18 A worked test of the gravity claim
-
-The [study of the missing equation](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#1-d0-и-недостающее-уравнение) poses a concrete question. Suppose a history passes every comparison of mixed fluxes, every local scale test and the relative scalar equation. Is that enough to derive gravity with the two specified scalar fields? **No.** There is a smooth expanding history with exactly those properties. At unit time its energy error is $15/16$. Its two scalar errors are both $-5/8$.
-
-There is a precise repair on smooth connected regions, once the independent link and internal equations hold. The [calculation in Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) leaves one constant. One absolute energy comparison fixes it. This example shows why the allowed operations have to be specified before concluding that a solution passes.
-
-| Step | What would decide the issue? |
-|---|---|
-| [Identify the operation](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#1-как-проверить-вывод-ото-из-d0) | [Which holder can distinguish the histories before the deadline?](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0125-who-can-distinguish-two-histories-in-time) A final answer can arrive too late. |
-| Compare full prices | [Change the scales on the issued data](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03273-use-the-issued-centre-unchanged) and keep both sides of every independent field variation. |
-| Identify the events | [Exclude packet order and uncontrolled registration density](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points) before interpreting a graph as a spacetime sample. |
-| Check the result | With the issued record use [the two legs before a return](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return). With physical volume use [order](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure) or [clock moments](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#two-clock-readings-per-event). With calibrated [geodesics](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0756-five-geodesics-for-energy-seven-for-curvature) the volume is unnecessary. |
-| Try to refute it | [Change the relative payment](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0425-distinguishing-a-matter-weight-from-a-volume-term), [bend a scalar trajectory](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#controls-with-identical-stress-or-zero-trace) and [test a null source](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0910-a-scalar-wave-and-a-change-in-the-metric-source). |
-
-[Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0530-four-ways-to-reject-a-gravity-interpretation) gives the controls. In the [accepted family](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) the receiver must give the old answer on the first return. The full price tests both signs of all 74 variations, including the temporal one that rules out this expanding solution. A different apparatus would need its own derivation.
-
-**What if the first return is inaccessible?** [Compare the two commands at the end](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#can-the-first-return-be-left-unread). A reader can tell which preparation was sent. A reader can also tell whether the commands differed on any given signed word. On wrong fields these two tests can succeed in separate trials. [The exact loss in Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-still-be-asked-after-an-exact-answer) tests whether the second question is still answerable once the first has been answered. Specifying the records that must survive a reading is part of the physics.
