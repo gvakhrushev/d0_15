@@ -1859,6 +1859,33 @@ class AssemblyTests(unittest.TestCase):
             with self.subTest(extra=p), self.assertRaises(ValueError):
                 d.check_paths(batch, {**paths, p: updated})
 
+    def test_comparison_snapshot_excludes_earlier_inputs_and_ongoing_work(self):
+        import gr_drafts as d
+
+        key = "comparison-archive"
+        add = ("000000", "100644", "A")
+        paths = dict.fromkeys(d.OBSERVATIONS_535, add)
+        folder = d.guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/"
+        self.assertEqual(len(paths), 40)
+        self.assertTrue(all(p.startswith(folder) for p in paths))
+        self.assertEqual(d.check_paths(key, paths), d.GUIDE)
+        for path in paths:
+            partial = paths.copy()
+            del partial[path]
+            with self.subTest(missing=path), self.assertRaises(ValueError):
+                d.check_paths(key, partial)
+            with self.subTest(renamed=path), self.assertRaises(ValueError):
+                d.check_paths(key, {**partial, folder + "next.lean": add})
+            for mode in (("100644", "100644", "M"), ("000000", "120000", "A"),
+                         ("000000", "100755", "A"), ("100644", "000000", "D")):
+                with self.subTest(path=path, mode=mode), self.assertRaises(ValueError):
+                    d.check_paths(key, {**paths, path: mode})
+        for other in ("README.md", "00_WORK/manifest.json", "00_WORK/STATUS.md",
+                      "00_WORK/tasks/CTRL-D0-PARALLEL-PROGRAM.md", folder + "OBSERVATIONS_RU.md",
+                      folder + "check_readout.py", d.guard.RESEARCH + "D0_GR_CLOSURE_CONTRACT_RU.md"):
+            with self.subTest(extra=other), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, other: ("100644", "100644", "M")})
+
     def test_b10c_delivery_preserves_input_operators_and_replay_logs(self):
         import gr_drafts as d
 

@@ -215,6 +215,26 @@ D18_D19 = {
 }
 
 
+OBSERVATIONS_535 = {
+    guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/" + name
+    for name in (
+        "HANDOVERS_RU.md", "LOCAL_BALANCE_RU.md", "ONE_COMPARISON_RU.md", "PRECISION_COST_RU.md",
+        "PREPARATION_RU.md", "PRICE_OF_ORDER_RU.md", "READINESS_RU.md", "SCALE_MEMORY_RU.md",
+        "ArchiveReadiness.lean", "BalanceBridge.lean", "ComparisonLaw.lean",
+        "ComparisonMemory.lean", "ComparisonOrigin.lean", "ComparisonStorage.lean",
+        "Continuation.lean", "ContinuationArchive.lean", "Handover.lean", "LocalBalance.lean",
+        "PrecisionPrice.lean", "Preparation.lean", "PriceCalibration.lean",
+        "ProspectiveReadiness.lean", "Readiness.lean", "SensorBridge.lean",
+        "check_balance.py", "check_comparison_memory.py", "check_continuation.py",
+        "check_handovers.py", "check_identification.py", "check_old_comparison.py",
+        "check_order_price.py", "check_origin_speed.py", "check_precision_cost.py",
+        "check_preparation.py", "check_scale_memory.py", "measure_comparison.py", "origin_test.py",
+        "replay_bridge.py",
+        "comparison_trials.csv", "register_trials.csv",
+    )
+}
+
+
 AFFINE_REPLAYS = {
     guard.RESEARCH + "certificates/a4d_" + name + "_check.py"
     for name in ("affine_relative_solder_action_completion",
@@ -249,6 +269,10 @@ def check_paths(batch, paths):
         if paths != {p: ("100644", "100644", "M") for p in files}:
             raise ValueError("Only the R5 proofs, four checks, guide and inventory may change")
         return CORE_NOTICE
+    if batch == "comparison-archive":
+        if paths != {p: ("000000", "100644", "A") for p in OBSERVATIONS_535}:
+            raise ValueError("Only the forty reviewed additions from PR 535 may be delivered")
+        return GUIDE
     if batch == "december-b10c":
         work = PACKAGE + "work/"
         expected = {work + f: ("100644", "100644", "M")
