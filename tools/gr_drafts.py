@@ -58,37 +58,46 @@ def check_core_paths(paths):
     return CORE_NOTICE
 
 
-GRID_RUNNER = "04_CERTIFICATES/vp_run_all_core_tracks.py"
-GRID_TRACKS = {
-    18: ("vp_track18_noncomm_propinquity_heattrace.py",
-         ("D0.Condensed.FiberSpectralPropinquity", "D0.GRClosure.HeatTraceWeylAsymptotics")),
-    19: ("vp_track19_connes_latremoliere.py",
-         ("D0.Condensed.LatremoliereBridgePropinquity", "D0.GRClosure.ConnesSpectralTripleTorus")),
+TRACK_RUNNER = "04_CERTIFICATES/vp_run_all_core_tracks.py"
+# Each batch pins the preceding runner entry as well as the permitted new entries.
+TRACK_BATCHES = {
+    "core-grid-heat": ((17, "vp_lean_depth_audit.py"), {
+        18: ("vp_track18_noncomm_propinquity_heattrace.py",
+             ("D0.Condensed.FiberSpectralPropinquity", "D0.GRClosure.HeatTraceWeylAsymptotics")),
+        19: ("vp_track19_connes_latremoliere.py",
+             ("D0.Condensed.LatremoliereBridgePropinquity", "D0.GRClosure.ConnesSpectralTripleTorus")),
+    }),
+    "core-flrw-series": ((19, "vp_track19_connes_latremoliere.py"), {
+        20: ("vp_track20_curved_bianchi_seeley_dewitt.py",
+             ("D0.GRClosure.CurvedLorentzianBianchi", "D0.GRClosure.SeeleyDeWittCurvature")),
+    }),
 }
 
 
-def check_grid_paths(paths):
-    """Exactly four new modules, two new checks and five reviewed projections."""
+def check_track_paths(batch, paths):
+    """Only the named modules, their checks and five reviewed index or guide edits."""
+    _, tracks = TRACK_BATCHES[batch]
     addition = ("000000", "100644", "A")
     expected = {p: ("100644", "100644", "M")
-                for p in (SUPPORT, IMPORTS, CORE_REPORT, CORE_NOTICE, GRID_RUNNER)}
-    for script, modules in GRID_TRACKS.values():
+                for p in (SUPPORT, IMPORTS, CORE_REPORT, CORE_NOTICE, TRACK_RUNNER)}
+    for script, modules in tracks.values():
         expected["04_CERTIFICATES/" + script] = addition
         for name in modules:
             expected["03_FORMALIZATION/" + name.replace(".", "/") + ".lean"] = addition
     if paths != expected:
-        raise ValueError("Outside the reviewed grid and heat examples")
+        raise ValueError("Outside the reviewed example files")
     return CORE_NOTICE
 
 
-def check_grid_indexes(old, new):
-    check_module_indexes([(name, script) for script, names in GRID_TRACKS.values()
+def check_track_indexes(batch, old, new):
+    (number, script), tracks = TRACK_BATCHES[batch]
+    check_module_indexes([(name, script) for script, names in tracks.values()
                           for name in names], old, new)
-    rows = "".join(f'    ("Track {i}", "{script}"),\n' for i, (script, _) in GRID_TRACKS.items())
-    anchor = '    ("Track 17", "vp_lean_depth_audit.py"),\n'
-    runner = old(GRID_RUNNER)
-    if runner.count(anchor) != 1 or new(GRID_RUNNER) != runner.replace(anchor, anchor + rows):
-        raise ValueError("Only the two reviewed checks may be added to the runner")
+    rows = "".join(f'    ("Track {i}", "{script}"),\n' for i, (script, _) in tracks.items())
+    anchor = f'    ("Track {number}", "{script}"),\n'
+    runner = old(TRACK_RUNNER)
+    if runner.count(anchor) != 1 or new(TRACK_RUNNER) != runner.replace(anchor, anchor + rows):
+        raise ValueError("Only the reviewed checks may be added to the runner")
     # Preserve the previous text on both sides of the new sections.
     start, marker, end = old(CORE_NOTICE).partition("## Воспроизведение из корня репозитория\n")
     notice = new(CORE_NOTICE)
@@ -144,8 +153,8 @@ def check_paths(batch, paths):
         return notice
     if batch == "core-support":
         return check_core_paths(paths)
-    if batch == "core-grid-heat":
-        return check_grid_paths(paths)
+    if batch in TRACK_BATCHES:
+        return check_track_paths(batch, paths)
     if batch not in {"december-b", "december-c", "december-d"}:
         raise ValueError("Unknown draft delivery")
     series = batch[-1].upper()
@@ -178,8 +187,8 @@ def verify(root, change, batch, task):
     old, new = guard.GitTree(root, base), guard.GitTree(root, ref)
     if batch == "core-support":
         check_core_indexes(paths, old, new)
-    if batch == "core-grid-heat":
-        check_grid_indexes(old, new)
+    if batch in TRACK_BATCHES:
+        check_track_indexes(batch, old, new)
     if batch == "december-b409":
         check_b409_sources(old, new)
     if NOTICE not in new(notice).splitlines():

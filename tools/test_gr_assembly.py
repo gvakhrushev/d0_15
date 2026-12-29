@@ -1725,14 +1725,19 @@ class AssemblyTests(unittest.TestCase):
                 d.check_b409_sources(before.get, {**after, p: after[p].replace(token, "")}.get)
 
     def test_grid_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-grid-heat", 11, 17, "vp_lean_depth_audit.py")
+
+    def test_flrw_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-flrw-series", 8, 19, "vp_track19_connes_latremoliere.py")
+
+    def check_example_batch(self, batch, count, previous, script_before):
         import gr_drafts as d
 
-        batch = "core-grid-heat"
         addition = ("000000", "100644", "A")
         edit = ("100644", "100644", "M")
-        paths = {p: edit for p in (d.SUPPORT, d.IMPORTS, d.CORE_REPORT, d.CORE_NOTICE, d.GRID_RUNNER)}
+        paths = {p: edit for p in (d.SUPPORT, d.IMPORTS, d.CORE_REPORT, d.CORE_NOTICE, d.TRACK_RUNNER)}
         imports, rows, commands = "", "", ""
-        for number, (script, modules) in d.GRID_TRACKS.items():
+        for number, (script, modules) in d.TRACK_BATCHES[batch][1].items():
             paths["04_CERTIFICATES/" + script] = addition
             commands += f'    ("Track {number}", "{script}"),\n'
             for module in modules:
@@ -1740,8 +1745,11 @@ class AssemblyTests(unittest.TestCase):
                 paths["03_FORMALIZATION/" + file] = addition
                 imports += "import " + module + "\n"
                 rows += f"{module},{file},EXPLICIT_SUPPORT,04_CERTIFICATES/{script}\n"
-        self.assertEqual(len(paths), 11)
+        self.assertEqual(len(paths), count)
         self.assertEqual(d.check_paths(batch, paths), d.CORE_NOTICE)
+        for other in d.TRACK_BATCHES.keys() - {batch}:
+            with self.subTest(other=other), self.assertRaises(ValueError):
+                d.check_paths(other, paths)
         with self.assertRaises(ValueError):
             d.check_paths("core-support", paths)
         for extra in (d.GUIDE, "02_REGISTRY/claims.csv", gr.gr_firewall.ARGUMENT,
@@ -1758,22 +1766,26 @@ class AssemblyTests(unittest.TestCase):
                     d.check_paths(batch, {**paths, p: mode})
 
         marker = "## Воспроизведение из корня репозитория\n"
-        runner = '    ("Track 17", "vp_lean_depth_audit.py"),\n'
+        runner = f'    ("Track {previous}", "{script_before}"),\n'
         before = {d.SUPPORT: "old\n", d.IMPORTS: "import D0.A\n",
-                  d.GRID_RUNNER: runner + "]\n", d.CORE_NOTICE: d.NOTICE + "\n" + marker + "old\n"}
+                  d.TRACK_RUNNER: runner + "]\n", d.CORE_NOTICE: d.NOTICE + "\n" + marker + "old\n"}
         after = {d.SUPPORT: before[d.SUPPORT] + rows, d.IMPORTS: before[d.IMPORTS] + imports,
-                 d.GRID_RUNNER: runner + commands + "]\n",
+                 d.TRACK_RUNNER: runner + commands + "]\n",
                  d.CORE_NOTICE: before[d.CORE_NOTICE].replace(marker, "two sections\n" + marker)}
-        d.check_grid_indexes(before.get, after.get)
+        d.check_track_indexes(batch, before.get, after.get)
+        for altered in ("", runner * 2):
+            with self.subTest(previous=altered), self.assertRaises(ValueError):
+                old = {**before, d.TRACK_RUNNER: before[d.TRACK_RUNNER].replace(runner, altered)}
+                d.check_track_indexes(batch, old.get, after.get)
         for p in after:
             for replacement in ("overwrite\n" + after[p], after[p] + "extra\n"):
                 with self.subTest(tampered=p), self.assertRaises(ValueError):
-                    d.check_grid_indexes(before.get, {**after, p: replacement}.get)
-        for p, changes in ((d.SUPPORT, rows), (d.IMPORTS, imports), (d.GRID_RUNNER, commands)):
+                    d.check_track_indexes(batch, before.get, {**after, p: replacement}.get)
+        for p, changes in ((d.SUPPORT, rows), (d.IMPORTS, imports), (d.TRACK_RUNNER, commands)):
             for line in changes.splitlines(keepends=True):
                 for altered in ("", line * 2):
                     with self.subTest(path=p, row=line), self.assertRaises(ValueError):
-                        d.check_grid_indexes(before.get, {**after, p: after[p].replace(line, altered)}.get)
+                        d.check_track_indexes(batch, before.get, {**after, p: after[p].replace(line, altered)}.get)
 
     def test_core_support_restricts_paths_and_both_index_changes(self):
         import gr_drafts as d
