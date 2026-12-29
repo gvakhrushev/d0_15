@@ -803,9 +803,9 @@ The first integer step with $R_n\ge R_*$ is $\lceil n_*\rceil$. For $R_*=1$ it i
 
 ## 08.52 The extra expanding solution
 
-A vanishing contribution at **every** loop origin, vanishing mixed fluxes and a conserved relative scalar current can coexist with the wrong energy. This is a check on the local equations of [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing). It has no fitted dark-energy parameter.
+The **limiting** density can vanish at every loop origin while the energy equation fails. Use [Book 07 §07.53](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) on a smooth connected region with signature $(+---)$ after the 32 internal and 24 common connection equations. Here $E$ is the metric residual, $\lambda=\operatorname{tr}_g E/4$, $S=E-\lambda g$, $\Phi_a=\log\ell_a$ for $a=0,15$, $b_a=\Box_g\Phi_a$ and $b_\pm=b_0\pm b_{15}$. Write $\Sigma=\Phi_0+\Phi_{15}$ and $D=\Phi_0-\Phi_{15}$. In this section $w$ denotes the origin density in the convention of $W$, so $-2w=4\lambda+3b_+$. It is separate from the pressure ratio of §08.51. The restricted tests are $S=w=b_-=0$. The target requires $E=0$ and both $b_a=0$.
 
-For $t>0$ use [spatially flat slices](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#8-вселенная-которая-проходит-тест) with scale factor $a=t^{3/4}$ and $\Phi_0=\Phi_{15}=-\tfrac12\log t$. Write $H=\dot a/a$. In an orthonormal frame,
+For $t>0$ use [spatially flat slices](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#8-вселенная-которая-проходит-тест) with scale factor $a=t^{3/4}$ and $\Phi_0=\Phi_{15}=-\tfrac12\log t$. Thus $H=\dot a/a=3/(4t)$, $|\dot\Phi|^2=1/(2t^2)$ and $b_a=\ddot\Phi_a+3H\dot\Phi_a$. In an orthonormal frame all off-diagonal entries vanish and, without summing over $i$,
 
 $$
  \begin{aligned}
@@ -815,21 +815,37 @@ $$
  \end{aligned}
 $$
 
-Thus $S=0$, $b_-=0$, and $2w=-4\lambda-3b_+=0$. The same factor in the energy and scalar errors gives $C=15/16$. At $t=1$ the initial energy comparison already separates $27/16$ from $12/16$. The [integer comparison](../05_EXPERIMENTS/CausalIntervals/check_price.py) tests both signs of the original coordinates. Its sign convention is that of $W$. At $n=256$ it gives about $-0.937501$ for $e^0{}_0$ and $-1.875000$ for $\ell_0$. The origin density in the [original resolution](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#13-проверка-по-74-показаниям-d0) has magnitude below $9\times10^{-7}$. At the [fixed old address](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03274-which-old-address-would-fail-first) both signs fail. At $n=16,64,256$ the unmatched suffix reaches respectively 3, 6, 13 interior marks for the time column and 6, 13, 26 for the first scalar.
+Therefore $E=\lambda g$, $b_-=0$ and $4\lambda+3b_+=0$. The [remaining constant](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#one-number-on-each-connected-component) is $C=e^{-2\Sigma}\lambda=15/16$. Already at $t=1$ the two sides of the energy equation are $27/16$ and $12/16$. There is no fitted dark-energy parameter.
 
-This example also tests the [field curve formula](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0426-two-wave-equations-from-the-shape-of-a-curve). At $t=1$ the tangent is $V=(-1/2,-1/2)$, the bend vanishes and $d\lambda/dt=-15/8$. Hence $3b=-\dot\lambda V/|V|^2=(-15/8,-15/8)$. On the $n=4096$ grid, using both sides of the temporal column at three starts predicts $-1.87500077$ for each component before consulting the scalar rows.
+**Two resolutions in the replay.** With $M=n^6$, $T=n^{12}$, the [integer comparison](../05_EXPERIMENTS/CausalIntervals/check_price.py#L174-L202) matches $5\cdot6\cdot74\cdot2=4440$ responses across five profiles, six grids, 74 original coordinates and two sides. The [origin density](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#13-проверка-по-74-показаниям-d0) on the extra branch is about $-8.49\times10^{-7}$ at $n=256$. The finite value approaches zero.
 
-The [two-leg measurement](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) gives $E_{00}=0.937499999741$ at $n=65536$ on either mark for this branch. The temporal price density tends to $-15/16$ in the sign of $W$. The first-return tolerance tends to zero. This is why the branch passes the restricted identities and eventually fails the full experiment.
+The [first-return test](../05_EXPERIMENTS/CausalIntervals/check_price.py#L217-L236) takes $T=n^{12}\sqrt n$ on the three grids below, with tolerance $9/(8\sqrt n)$. At $n=256$, both sides give about $-0.937501$ on $e^0{}_0$ and $-1.875000$ on $\ell_0$ in the sign of $W$. For the full price divided by the positive gain, reverse the signs. Both magnitudes exceed $9/128$. At the [fixed old address](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03274-which-old-address-would-fail-first), the unmatched suffix reaches the following numbers of interior marks on **each** side.
+
+| $n$ | Time column | First scalar |
+|---:|---:|---:|
+| 16 | 3 | 6 |
+| 64 | 6 | 13 |
+| 256 | 13 | 26 |
+
+The four diagonal frame entries and two scalar entries fail on these grids. Equalities between the two implementations at the earlier resolution do not establish a limit at the later one.
+
+**Recovering the scalar response.** Apply the [field curve formula](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#proof-and-the-missing-parallel-component) with $E=\lambda g$ throughout the patch. At $t=1$ the field velocity is $V=(-1/2,-1/2)$, the bend vanishes and $\dot\lambda=-15/8$. Thus $3b=-\dot\lambda V/|V|^2=(-15/8,-15/8)$. The [pinned calculation](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_fields.py#L141-L160) uses the two scales at three starts, recovering $\lambda$ at each from the temporal response and the spatial determinant. At $n=4096$ each side predicts $-1.87500077$ for each component before comparison with the scalar rows.
+
+**Measuring the energy instead.** The [two-leg measurement](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) uses the unchanged deliveries. At $n=65536$ the [separate reconstructions](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_delivery.py#L149-L174) give $E_{00}=0.937499999741$ to the displayed precision on either mark. The limiting temporal response of $W$ at the centre is $-E_{00}=-15/16$, whereas the first-return tolerance tends to zero. This explains the failure under the [full test](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0757-a-worked-test-of-the-gravity-claim). The three restricted equations alone would keep this branch.
 
 ### Controls with identical stress or zero trace
 
-At $a=t^{1/3}$ put $v=\log t$, $c=\sqrt2/3$. Compare the histories $c(1,v)$ and $c(\cos v,\sin v)$. Their values and first derivatives agree at $t=1$. Their kinetic tensors agree for every $t$. Both solve the metric equations. For homogeneous fields $\Box_g=t^{-2}\partial_v^2$ in this background. The straight history solves both wave equations. The circle gives $b=-\Phi/t^2$, with $\Phi\cdot b=-2/9$ at the centre. The common fixed rotation in the price calculation preserves this scalar. The [same circular readings on another clock](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#identical-fields-along-a-clock) can have different spacetime gradients.
+At $a=t^{1/3}$ put $v=\log t$, $c=\sqrt2/3$. Compare the histories $c(1,v)$ and $c(\cos v,\sin v)$. Their values and first derivatives agree at $t=1$. For either history $|\dot\Phi|^2=c^2/t^2$ and spatial gradients vanish. Hence $3H^2=\tfrac32|\dot\Phi|^2=1/(3t^2)$ and the spatial residuals vanish too. Both solve the metric equations. On homogeneous fields $\Box_g=\partial_t^2+t^{-1}\partial_t=t^{-2}\partial_v^2$. The line solves both wave equations. The circle gives $b=-\Phi/t^2$, with $\Phi\cdot b=-2/9$ at the centre. The [fixed rotation](../90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py#L75-L86) preserves this scalar. Compare [the two field conventions](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#comparing-the-two-field-conventions) in logarithmic coordinates. [Identical circular readings along a clock](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#identical-fields-along-a-clock) can also occur with different spacetime gradients.
 
-At $a=\sqrt t$ with constant fields, $b=0$ and $w=0$ while $E_{00}=3/(4t^2)$ and $E_{ii}=1/(4t^2)$. Three coordinate normals see no mixed defect. The tilted section in §07.53 detects it. For a spatial test take $e=\operatorname{diag}(1,f,f,1)$ with $\log f=-3(x^2+y^2)/64$ and $\Phi=(x/4,y/4)$. The transverse curvature $-\Delta\log f=3/16$ matches the two spatial gradients. This example detects a wrong sign in the rotation coordinates which purely temporal data can miss.
+At $a=\sqrt t$ with constant fields, $b=0$ and $w=0$ while $E_{00}=3/(4t^2)$ and $E_{ii}=1/(4t^2)$. Three coordinate normals see no mixed defect. The [tilted section](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#nine-mixed-readings) detects $E_{00}+E_{ii}=1/t^2$.
+
+For the [spatial test](../90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py#L49-L63) take $e=\operatorname{diag}(1,f,f,1)$ with $\log f=-3(x^2+y^2)/64$ and $\Phi=(x/4,y/4)$. The coordinate components $\operatorname{Ric}_{xx}=\operatorname{Ric}_{yy}=-(\partial_x^2+\partial_y^2)\log f=3/16$ match $3\partial_i\Phi\cdot\partial_i\Phi$ for $i=x,y$. The Gaussian curvature of the spatial two-metric is $3/(16 f^2)$. [Omitting the sign conversion](../05_EXPERIMENTS/CausalIntervals/check_price.py#L127-L135) for rotations changes at least one of the [48 connection rows at $n=16$](../05_EXPERIMENTS/CausalIntervals/check_price.py#L197-L200).
 
 ### Why the relative current matters
 
-If only $S=w=0$ is known, then $d(e^{-2\Sigma}\lambda)=-\tfrac32e^{-2\Sigma}b_-\,dD$. Wherever $dD\ne0$, write $q=e^{-2\Sigma}\lambda=F(D)$ locally. This [leaves a function free](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#10-если-не-проверять-отношение-мерок). For $F(D)=kD$, $k\ne0$, take homogeneous initial data $H=1$, $\Sigma=D=\dot D=0$, $\dot\Sigma=2$. With $u=\dot\Sigma$ and $v=\dot D$ solve
+With only $S=w=0$, the [divergence identity](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#one-number-on-each-connected-component) gives $dq=-\tfrac32 e^{-2\Sigma}b_-\,dD$ for $q=e^{-2\Sigma}\lambda$. Where $dD\ne0$, use $D$ as a coordinate. Derivatives along its level sets vanish, so $q=F(D)$ locally and $b_-=-\tfrac23 e^{2\Sigma}F'(D)$. The function need not be common to disconnected patches.
+
+For [a local counterexample](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#10-если-не-проверять-отношение-мерок) prescribe $\lambda=k e^{2\Sigma}D$ with $k\ne0$. On spatially flat homogeneous slices set $\dot\Sigma=u$, $\dot D=v$ and start with $H=1$, $\Sigma=D=v=0$, $u=2$. Here $dD=0$ initially. The following smooth system specifies the evolution directly, without dividing by $v$,
 
 $$
  \dot H=-3(u^2+v^2)/4,\qquad
@@ -837,10 +853,21 @@ $$
  \dot v=-3Hv-2ke^{2\Sigma}/3 .
 $$
 
-Differentiation preserves $3H^2-3(u^2+v^2)/4-\lambda=0$. Hence the initial energy is correct but $\ddot D=-2k/3$ initially. [The analytic check](../90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py) verifies the constraint. The extra branch, the circle and this example have different causes. A fit to an expansion curve alone cannot decide among the corresponding equations.
+The [symbolic check](../90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py#L286-L305) verifies propagation of the initial constraint. Indeed $\dot\lambda=2u\lambda+k e^{2\Sigma}v$, so
+
+$$
+\frac{d}{dt}\left(3H^2-\tfrac34(u^2+v^2)\right)
+=6H\dot H-\tfrac32(u\dot u+v\dot v)=\dot\lambda .
+$$
+
+Thus $E_{00}=\lambda$ and $E_{ii}=-\lambda$ by the equation for $\dot H$. Also $b_+=\dot u+3Hu=-4\lambda/3$, so $S=w=0$ persists. Yet $b_-=\dot v+3Hv=-2ke^{2\Sigma}/3$. The initial energy is correct and $\ddot D=-2k/3$ already at that instant.
+
+The extra expanding branch fails the energy equation. Bending the line into a circle preserves the stress and changes the wave equations. This last example passes the initial energy test but fails the relative current test. An expansion curve alone cannot choose among these equations.
 
 ## Sources and scope
 
-The compatibility entry `vp_cmb_ns_smoothing_undetermined_nogo.py` runs the shared check in §08.49. Count that result once. The [coordinate check](../04_CERTIFICATES/vp_phason_archive_capacity_redshift.py) tests the additional identity $\varphi z w=1+z$ and samples both ends of the domain.
+The [compatibility entry](../04_CERTIFICATES/vp_cmb_ns_smoothing_undetermined_nogo.py) runs the [shared calculation](#0849-rank-heat-and-the-cmb-proxy) once per invocation. Count it once as evidence. In [§08.51](#what-fixes-a-pressure-ratio), the [coordinate check](../04_CERTIFICATES/vp_phason_archive_capacity_redshift.py#L8-L20) tests $\varphi z w=1+z$ for $n=1,\ldots,16$ and samples the small positive times $1/2,1/5,1/10,1/20$. The [large-time check](../04_CERTIFICATES/vp_phason_wz_explicit_function.py#L50-L54) uses $s=60$. Limits require the formula.
 
-[^b08-8]: See `D0-QUASI007-MESON-PHASON-DOMAIN-WALLS-001` and `D0-QUASI009-CKM-PHASON-HOLONOMY-001` in Book 04, and the transfer matrix in §08.12.3. The three finite models do not compute the proposed topological labels.
+Continue to [Book 09](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0900-three-kinds-of-evidence) for the distinction between a response, a detector and a comparison with data.
+
+[^b08-8]: See [the wall model](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0442-mesons-as-phason-domain-walls) (`D0-QUASI007-MESON-PHASON-DOMAIN-WALLS-001`), [the oriented loop](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0445-ckm-k-class-and-oriented-cp-area) (`D0-QUASI009-CKM-PHASON-HOLONOMY-001`) and [the transfer matrix](#08123-what-a-gap-label-would-require). The three finite models do not compute the proposed topological labels.
