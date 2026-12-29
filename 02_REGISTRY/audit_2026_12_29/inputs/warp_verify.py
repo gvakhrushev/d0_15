@@ -46,13 +46,19 @@ assert sum(map(abs,u))==64 and sum(a!=0 for a in u)==46
 assert dot(w)==[[0,0,0]]*98+[[0,16,0]]
 assert 6*64==24*16
 # A degree-five row vector covers the entire large-t tail.
-data=json.loads((Path(sys.argv[1]) if len(sys.argv)>1 else E/'warp-dual.json').read_text())
+def unique(pairs):
+    result=dict(pairs)
+    assert len(result)==len(pairs), 'duplicate JSON key'
+    return result
+data=json.loads((Path(sys.argv[1]) if len(sys.argv)>1 else E/'warp-dual.json').read_text(),
+                object_pairs_hook=unique)
 v=[[0]*6 for i in range(136)]
 for i,row in data['rows']:
-    assert 0<=i<136 and not any(v[i]) and len(row)==6 and any(row)
+    assert type(i)==int and 0<=i<136 and not any(v[i]) and len(row)==6 and any(row)
     assert all(type(a)==int for a in row)
     v[i]=row
-k=data['scale'];assert type(k)==int and k>0 and data['power']==7
+k=data['scale'];assert type(k)==int and k>0
+assert type(data['power'])==int and data['power']==7
 assert dot(v)==[[0]*8]*98+[[0]*7+[k]]
 S=sum(abs(a) for row in v for a in row)
 assert S<34*k and 6*34==204

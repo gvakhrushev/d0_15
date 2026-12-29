@@ -2,6 +2,8 @@
 Run from the Track 21 checkout. Usage: python3 -B article_imports.py BASELINE_ROOT.
 If all 40 modules of Track 21 have been built locally, run ArticleAudit.lean directly instead.
 """
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 import subprocess,sys,os,json,pathlib,tempfile,hashlib,re
 from pathlib import Path
 other=Path(sys.argv[1]).resolve()

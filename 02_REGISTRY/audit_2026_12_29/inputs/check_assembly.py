@@ -1,4 +1,6 @@
 """Read-only audit. Run at the pinned repository root, optionally passing an output folder."""
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 from pathlib import Path
 import csv, hashlib, json, subprocess, sys, collections, functools
 R=Path('02_REGISTRY/gr_assembly')

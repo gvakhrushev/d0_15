@@ -1,12 +1,14 @@
 """Audit the 17 PASSPORT-CLOSED references. Isolated input changes, unedited executables.
 Test only the named Python certificate. No claim about other project validators.
 """
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 from pathlib import Path
 import hashlib,csv,json,subprocess,tempfile,sys,io
 import sympy as s
 E=Path(__file__).resolve().parent
 sha='1cc7a6992de75eafaacb1e1072604421b3f9aca2'
-assert __debug__ and subprocess.check_output(['git','rev-parse','HEAD']).decode().strip()==sha
+assert subprocess.check_output(['git','rev-parse','HEAD']).decode().strip()==sha
 def at(name):
     data=subprocess.check_output(['git','show',sha+':'+name])
     assert Path(name).read_bytes()==data,name

@@ -87,6 +87,26 @@ TRACK_BATCHES = {
         24: ("vp_track24_friedmann_gilkey_ym.py",
              ("D0.GRClosure.EinsteinFriedmannCosmology", "D0.GRClosure.SpectralActionGaugeCurvature")),
     }),
+    "core-kottler-flow": ((24, "vp_track24_friedmann_gilkey_ym.py"), {
+        25: ("vp_track25_kottler_sm_rg.py",
+             ("D0.GRClosure.DeSitterBlackHoleHorizons", "D0.GRClosure.SpectralActionRenormFlow")),
+    }),
+    "core-rnds-quartic": ((25, "vp_track25_kottler_sm_rg.py"), {
+        26: ("vp_track26_rnds_higgs_rg.py",
+             ("D0.GRClosure.ReissnerNordstromDeSitterHorizons", "D0.GRClosure.HiggsQuarticStabilityRG")),
+    }),
+    "core-charge-rates": ((26, "vp_track26_rnds_higgs_rg.py"), {
+        27: ("vp_track27_rn_thermo_qcd_rg.py",
+             ("D0.GRClosure.RNdSThermodynamicsExtremal", "D0.GRClosure.TwoLoopSMBetaInvariants")),
+    }),
+    "core-condensed-metrics": ((27, "vp_track27_rn_thermo_qcd_rg.py"), {
+        28: ("vp_track28_condensed_liquid_propinquity.py",
+             ("D0.Condensed.CondensedLiquidCompleteness", "D0.Condensed.CondensedQuantumPropinquity")),
+    }),
+    "core-descent-and-metrics": ((28, "vp_track28_condensed_liquid_propinquity.py"), {
+        29: ("vp_track29_condensed_to_gr.py",
+             ("D0.Condensed.CondensedEinsteinBianchi", "D0.Condensed.CondensedLorentzianDescent")),
+    }),
 }
 
 
@@ -177,7 +197,143 @@ WIDTH_NOTICE = "90_ARCHIVE/d0_consolidation_2026_12_23/GR_WIDTH_RU.md"
 WIDTH_MERGE = "138f34311367dd34e9aae856a6bc237e08b9517b"
 
 
+LINK_REPAIRS = (
+    "B24/RESULT", "B4-09/B43_CHECK", "B4-09/B46_CHECK", "B4-09/FORWARD",
+    "B4-09/FOUR_FULL", "B4-09/HIDDEN", "B4-09/LARGE_STEP", "B4-09/RECODE_BOUND",
+    "B4-09/ROAD", "B4-09/SEAMS", "B55/RESULT", "C3/EXCHANGE_POWER",
+    "C6/TRANSFER_SITES", "D4/ADJACENT", "D4/RESULT", "D4/SPACE_TIME",
+)
+
+
+D18_D19_NOTICE = PACKAGE + "DRAFT_D18_D19_RU.md"
+D18_D19_ORIGINALS = "7621042d20d584ad1a559f29506fade9b1ca5848"
+D18_D19 = {
+    D18_D19_NOTICE, PACKAGE + "replay_d18_d19.py",
+    PACKAGE + "work/D10-D23/loop/PURE_SLICE_RU.md",
+    PACKAGE + "work/D10-D23/wave_planes/FORM_WALL_RU.md",
+} | {
+    PACKAGE + f"work/D10-D23/{group}/{file}"
+    for group, cases in (
+        ("loop", ("angle_pair", "start_contact", "thin_angles", "rare_ends")),
+        ("wave_planes", ("short_block", "form_active", "form_addresses",
+                         "form_removal", "pair_contact")),
+    )
+    for name in cases
+    for file in (name.upper() + "_RU.md", f"check_{name}.py", f"{name}_expected.txt")
+}
+
+
+OBSERVATIONS_535 = {
+    guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/" + name
+    for name in (
+        "HANDOVERS_RU.md", "LOCAL_BALANCE_RU.md", "ONE_COMPARISON_RU.md", "PRECISION_COST_RU.md",
+        "PREPARATION_RU.md", "PRICE_OF_ORDER_RU.md", "READINESS_RU.md", "SCALE_MEMORY_RU.md",
+        "ArchiveReadiness.lean", "BalanceBridge.lean", "ComparisonLaw.lean",
+        "ComparisonMemory.lean", "ComparisonOrigin.lean", "ComparisonStorage.lean",
+        "Continuation.lean", "ContinuationArchive.lean", "Handover.lean", "LocalBalance.lean",
+        "PrecisionPrice.lean", "Preparation.lean", "PriceCalibration.lean",
+        "ProspectiveReadiness.lean", "Readiness.lean", "SensorBridge.lean",
+        "check_balance.py", "check_comparison_memory.py", "check_continuation.py",
+        "check_handovers.py", "check_identification.py", "check_old_comparison.py",
+        "check_order_price.py", "check_origin_speed.py", "check_precision_cost.py",
+        "check_preparation.py", "check_scale_memory.py", "measure_comparison.py", "origin_test.py",
+        "replay_bridge.py",
+        "comparison_trials.csv", "register_trials.csv",
+    )
+}
+
+
+AFFINE_REPLAYS = {
+    guard.RESEARCH + "certificates/a4d_" + name + "_check.py"
+    for name in ("affine_relative_solder_action_completion",
+                 "affine_translation_curvature_action_completion",
+                 "checkerboard_nonlinear_lift_obstruction")
+}
+
+
 def check_paths(batch, paths):
+    if batch == "comparison-clocks":
+        folder = guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/"
+        additions = (
+            "check_archive_clock.py", "check_order_origin.py", "check_order_stream.py",
+            "check_scene_clock.py", "check_service_clock.py", "order_stream.py",
+        )
+        revisions = (
+            "ComparisonStorage.lean", "Preparation.lean", "replay_bridge.py",
+            "LOCAL_BALANCE_RU.md", "ONE_COMPARISON_RU.md", "PRECISION_COST_RU.md",
+            "PREPARATION_RU.md", "PRICE_OF_ORDER_RU.md",
+        )
+        expected = {folder + p: ("000000", "100644", "A") for p in additions}
+        expected.update({folder + p: ("100644", "100644", "M") for p in revisions})
+        if paths != expected:
+            raise ValueError("Expected the six new files and eight clock revisions from PR 535")
+        return GUIDE
+    if batch == "december-d18-d19":
+        if paths != {p: ("000000", "100644", "A") for p in D18_D19}:
+            raise ValueError("Only the reviewed D18 and D19 additions may be delivered")
+        return D18_D19_NOTICE
+    if batch == "affine-replay":
+        if paths != {p: ("100644", "100644", "M") for p in AFFINE_REPLAYS}:
+            raise ValueError("Only the three pinned research replay repairs may change")
+        # The three programs retain their Research-only docstrings. The detailed
+        # notice in the guide is pinned before delivery and cannot be edited here.
+        return GUIDE
+    if batch == "comparison-reserve":
+        folder = guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/"
+        files = ("PRECISION_COST_RU.md", "PRICE_OF_ORDER_RU.md",
+                 "Preparation.lean", "check_scene_clock.py")
+        if paths != {folder + p: ("100644", "100644", "M") for p in files}:
+            raise ValueError("Expected only the four late comparison revisions from PR 535")
+        return GUIDE
+    if batch == "december-links":
+        expected = {PACKAGE + "work/" + name + "_RU.md": ("100644", "100644", "M")
+                    for name in LINK_REPAIRS}
+        if paths != expected:
+            raise ValueError("Only the sixteen reviewed documents may receive link fixes")
+        return B_NOTICE
+    if batch == "core-prefix-arithmetic":
+        files = ("04_CERTIFICATES/vp_track28_condensed_liquid_propinquity.py",
+                 "04_CERTIFICATES/vp_track29_condensed_to_gr.py")
+        if paths != {p: ("100644", "100644", "M") for p in files}:
+            raise ValueError("Only the two reviewed Track 28 and 29 programs may change")
+        return CORE_NOTICE
+    if batch == "core-regressions":
+        files = (CORE_NOTICE, CORE_REPORT, CORE_DIR + "R5CliffordFockDichotomy.lean",
+                 "04_CERTIFICATES/vp_track10_r5_selection_boundary.py",
+                 "04_CERTIFICATES/vp_track21_typed_bridges_grfinish_wiring.py",
+                 "04_CERTIFICATES/vp_track22_inhomogeneous_gr_spectral_action.py",
+                 "04_CERTIFICATES/vp_track23_einstein_maxwell_spectral_a4.py")
+        if paths != {p: ("100644", "100644", "M") for p in files}:
+            raise ValueError("Only the R5 proofs, four checks, guide and inventory may change")
+        return CORE_NOTICE
+    if batch == "comparison-archive":
+        if paths != {p: ("000000", "100644", "A") for p in OBSERVATIONS_535}:
+            raise ValueError("Only the forty reviewed additions from PR 535 may be delivered")
+        return GUIDE
+    if batch == "december-b10c":
+        work = PACKAGE + "work/"
+        expected = {work + f: ("100644", "100644", "M")
+                    for f in ("B9/jitter.py", "B10c/tree.py", "B10c/RESULT_RU.md")}
+        expected[work + "B10c/test_tree.py"] = ("000000", "100644", "A")
+        if paths != expected:
+            raise ValueError("Only the B10c replay, input reader, tests and draft note may change")
+        return work + "B10c/RESULT_RU.md"
+    if batch == "december-b42":
+        folder = PACKAGE + "work/B42/"
+        expected = {folder + f: ("100644", "100644", "M")
+                    for f in ("RESULT_RU.md", "margin_near.py")}
+        if paths != expected:
+            raise ValueError("Only the B42 margin command and its replay instructions may change")
+        return folder + "RESULT_RU.md"
+    if batch == "december-checks":
+        scripts = PACKAGE + "scripts/"
+        names = ("README.md", "run.py", "test_replay.py", "lattice_modes.py",
+                 "length_test.py", "order_names.py", "order_question.py", "repaired_star.py",
+                 "repo_crosscheck.py", "retained_letters.py", "skew.py", "staggered.py",
+                 "weak_limit.py")
+        if paths != {scripts + f: ("100644", "100644", "M") for f in names}:
+            raise ValueError("Only the December runner, guide, tests and ten checks may change")
+        return scripts + "README.md"
     if batch == "december-replay":
         scripts = PACKAGE + "scripts/"
         expected = {scripts + f: ("100644", "100644", "M")
@@ -186,6 +342,11 @@ def check_paths(batch, paths):
         if paths != expected:
             raise ValueError("Outside the four approved December replay files")
         return scripts + "README.md"
+    if batch == "book-review":
+        journal = guard.RESEARCH + "sources/d0_books_maintenance/REVIEW_RU.md"
+        if paths != {journal: ("000000", "100644", "A")}:
+            raise ValueError("Only the new book review journal from PR 532 may be delivered")
+        return GUIDE
     if batch == "december-width":
         if paths != {WIDTH_NOTICE: ("000000", "100644", "A")}:
             raise ValueError("Only the historical width notice may enter the checkout")
@@ -234,6 +395,9 @@ def verify(root, change, batch, task):
     base, ref = change["base"], change["ref"]
     digest, paths = receipt(root, base, ref)
     notice = check_paths(batch, paths)
+    if batch == "december-d18-d19" and guard.git(
+            root, "rev-list", "--max-count=1", D18_D19_ORIGINALS, "--not", ref).strip():
+        raise ValueError("Missing the original D18 and D19 checks before the mode guards")
     if batch == "december-width" and guard.git(
             root, "rev-list", "--max-count=1", WIDTH_MERGE, "--not", ref).strip():
         raise ValueError("Missing the reviewed width history and original inputs")

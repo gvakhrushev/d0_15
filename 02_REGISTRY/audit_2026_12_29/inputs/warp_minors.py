@@ -2,11 +2,12 @@
 Run after warp_extract.py, or on the included system. No import of source D0 code.
 No field arithmetic at any exceptional root. No numerical thresholds.
 """
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 import hashlib,json,math,sys
 from pathlib import Path
 from flint import fmpz_mat as M, fmpz_poly as P
 from functools import reduce
-assert __debug__
 here=Path(__file__).resolve().parent
 src=here/'warp-system.json'
 system=json.loads(src.read_text())
