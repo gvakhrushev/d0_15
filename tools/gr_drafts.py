@@ -163,7 +163,17 @@ ADDITIONS = {
 }
 
 
+WIDTH_NOTICE = "90_ARCHIVE/d0_consolidation_2026_12_23/GR_WIDTH_RU.md"
+# This exact commit retains the three historical parents, including the seven
+# original width files. Copying the page alone cannot deliver the programs.
+WIDTH_MERGE = "138f34311367dd34e9aae856a6bc237e08b9517b"
+
+
 def check_paths(batch, paths):
+    if batch == "december-width":
+        if paths != {WIDTH_NOTICE: ("000000", "100644", "A")}:
+            raise ValueError("Only the historical width notice may enter the checkout")
+        return WIDTH_NOTICE
     if batch == "december-additions":
         if paths != {p: ("000000", "100644", "A") for p in ADDITIONS}:
             raise ValueError("Outside the fixed C3, D8 and D10 additions")
@@ -208,6 +218,9 @@ def verify(root, change, batch, task):
     base, ref = change["base"], change["ref"]
     digest, paths = receipt(root, base, ref)
     notice = check_paths(batch, paths)
+    if batch == "december-width" and guard.git(
+            root, "rev-list", "--max-count=1", WIDTH_MERGE, "--not", ref).strip():
+        raise ValueError("Missing the reviewed width history and original inputs")
     old, new = guard.GitTree(root, base), guard.GitTree(root, ref)
     if batch == "core-support":
         check_core_indexes(paths, old, new)
