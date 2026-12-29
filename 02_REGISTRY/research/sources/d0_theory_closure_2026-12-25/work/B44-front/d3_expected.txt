@@ -1,0 +1,5 @@
+n=64 cut=9/64 S=0 old=flat=148 zeros shear_e22_each_sign=1/2,-1/2,-1/2,1/2
+n=256 cut=9/128 S=0 old=flat=148 zeros shear_e22_each_sign=1/2,-1/2,-1/2,1/2
+n=1024 cut=9/256 S=0 old=flat=148 zeros shear_e22_each_sign=1/2,-1/2,-1/2,1/2
+flat C^(1,1/3), k=5, slope/cut at n=2^42,2^48: 8/9,16/9
+A2 full recoded verdict from 36 probes: FAIL (counterexample verified)
