@@ -178,6 +178,15 @@ WIDTH_MERGE = "138f34311367dd34e9aae856a6bc237e08b9517b"
 
 
 def check_paths(batch, paths):
+    if batch == "core-regressions":
+        files = (CORE_NOTICE, CORE_REPORT, CORE_DIR + "R5CliffordFockDichotomy.lean",
+                 "04_CERTIFICATES/vp_track10_r5_selection_boundary.py",
+                 "04_CERTIFICATES/vp_track21_typed_bridges_grfinish_wiring.py",
+                 "04_CERTIFICATES/vp_track22_inhomogeneous_gr_spectral_action.py",
+                 "04_CERTIFICATES/vp_track23_einstein_maxwell_spectral_a4.py")
+        if paths != {p: ("100644", "100644", "M") for p in files}:
+            raise ValueError("Only the R5 proofs, four checks, guide and inventory may change")
+        return CORE_NOTICE
     if batch == "december-b42":
         folder = PACKAGE + "work/B42/"
         expected = {folder + f: ("100644", "100644", "M")
