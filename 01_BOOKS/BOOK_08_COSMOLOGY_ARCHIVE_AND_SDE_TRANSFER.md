@@ -658,34 +658,82 @@ $$
 
 For a pair, the internal prediction holds exactly when $C_e=C_o$. In the [count model](../03_FORMALIZATION/D0/Cosmology/PhaseCycleFrequencyRealization.lean#L197-L231) this is equivalent to $N_e/\bar W_e=N_o/\bar W_o$. Equal counts and equal normalized windows suffice. Doubling both at the observer also preserves the ratio.
 
-Without a calibration law, even at $e=0,o=1$ any $r>0$ is possible. Take [readings](../03_FORMALIZATION/D0/Cosmology/PhysicalRedshiftDetectionPassport.lean#L238-L256) $(r,1)$ or [unit counts](../03_FORMALIZATION/D0/Cosmology/PhaseCycleFrequencyRealization.lean#L233-L255) with gate durations $(1,r)$ (`D0-RAW-DOUBLE-DETECTION-REDSHIFT-NOGO-001`, `D0-RAW-CYCLE-WINDOW-REDSHIFT-NOGO-001`). A telescope must independently realize the proposed protocol. For several records with increasing pairs and one nondecreasing calibration, [Book 09 §09.05](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0905-which-quantity-would-be-tested) gives the least relative error in a common step compatible with their order.
+Without a calibration law, even at $e=0,o=1$ any $r>0$ is possible. Take [readings](../03_FORMALIZATION/D0/Cosmology/PhysicalRedshiftDetectionPassport.lean#L238-L256) $(r,1)$ or [unit counts](../03_FORMALIZATION/D0/Cosmology/PhaseCycleFrequencyRealization.lean#L233-L255) with gate durations $(1,r)$ (`D0-RAW-DOUBLE-DETECTION-REDSHIFT-NOGO-001`, `D0-RAW-CYCLE-WINDOW-REDSHIFT-NOGO-001`). A telescope must independently realize the proposed protocol. [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#a-finite-cycle-counter-with-a-chosen-window) gives the counter and its finite checks. For several records with increasing pairs and one nondecreasing calibration, [Book 09 §09.05](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0905-which-quantity-would-be-tested) gives the least relative error in a common step compatible with their order.
 
 ### 08.51.1 Two tests of the redshift proposal
 
-[PHI-P_DESI_01](../05_EXPERIMENTS/DESI/PHI_P_DESI_01_PROTOCOL.md) specifies a one-sided binomial test, conditional on counts in two equal-width regions of $x=\log_\varphi(1+z)$. At $n=1,2,3$, compare $|x-n|\le0.01$ to $0.01<|x-n|\le0.02$. The criterion requires a pooled $p<0.001$ and a positive excess at every level.
+**Object counts.** At the fixed levels $n=1,2,3$ of $x=\log_\varphi(1+z)$, compare $\lvert x-n\rvert\le0.01$ to $0.01<\lvert x-n\rvert\le0.02$. The regions have equal total widths in $x$. [PHI-P_DESI_01](../05_EXPERIMENTS/DESI/PHI_P_DESI_01_PROTOCOL.md#leg-a--desi-dr1-qso-level-excess-test) takes the conditional probability of falling in the core to be $1/2$ under its local null. With pooled core and adjacent counts $K,B$, the [one-sided tail](../04_CERTIFICATES/qso_levels.py#L22-L51) is
+
+$$
+p=2^{-(K+B)}\sum_{j=K}^{K+B}\binom{K+B}{j}.
+$$
+
+The [decision](../04_CERTIFICATES/qso_levels.py#L95-L103) requires $p<0.001$ **and** a positive excess at every level. Equal widths alone cannot correct for variations in selection or redshift density.
 
 | Survey | Sample | Core | Adjacent | One-sided $p$ |
 |---|---:|---:|---:|---:|
-| [DESI DR1](https://data.desi.lbl.gov/doc/releases/dr1/) MAIN/DARK, unique targets | 1,497,382 | 29,083 | 28,549 | 0.0132016 |
-| [SDSS DR16Q](https://cdsarc.cds.unistra.fr/viz-bin/cat/VII/289), finite positive redshifts | 750,404 | 14,662 | 14,629 | 0.4258404 |
+| [DESI DR1](https://data.desi.lbl.gov/doc/releases/dr1/) final `Z`, MAIN/DARK, unique targets | 1,497,382 | 29,083 | 28,549 | 0.0132016 |
+| [SDSS DR16Q](https://www.sdss4.org/dr17/algorithms/qso_catalog/) finite positive redshifts | 750,404 | 14,662 | 14,629 | 0.4258404 |
 
-Neither survey meets the criterion (`D0-PHI-QSO-LEVEL-EXCESS-DESI-001`, `D0-PHI-QSO-LEVEL-REPLICATION-SDSS-001`). The second catalogue contains 750,414 unique identifiers. Overlap between surveys was not removed. DESI's alternative `Z_QN` estimator has a smaller pooled $p$ but a deficit at the first level on the same spectra. The [report](../05_EXPERIMENTS/reports/phi_redshift_real_data.md) gives counts by level and estimator. A local binomial null makes no correction for selection structure.
+Neither survey meets the criterion (`D0-PHI-QSO-LEVEL-EXCESS-DESI-001`, `D0-PHI-QSO-LEVEL-REPLICATION-SDSS-001`).
 
-The separate **retrospective** claim $H(z)=H_0\varphi^{-\lfloor x\rfloor}$ predicts $D_H/r_d=C\varphi^{\lfloor x\rfloor}$. Fit one positive scale using the covariance submatrix for the six radial DR2 measurements. Steps $(0,1,1,1,1,2)$ give $\chi^2=7631.137391$ on five degrees of freedom. Dropping one bin at a time leaves $\chi^2\ge988.47$ on four. This rejects the conventional Hubble-rate reading (`D0-PHI-STEP-H-DESI-DR2-001`). The internal frequency theorem and the smooth shape comparison in §08.48 make different statements.
+* The [DESI selection](../04_CERTIFICATES/vp_phi_qso_redshift_levels_desi_dr1.py#L39-L85) keeps finite positive `Z` with `ZWARN=0`, prioritizing minimum finite `ZERR` and then file order per `TARGETID`. Core minus adjacent counts are $(166,240,128)$. Doubling the width changes the pooled excess to a deficit. On the same spectra the [alternative `Z_QN` estimator](../05_EXPERIMENTS/reports/phi_redshift_real_data.md#redshift-estimator-control) gives $p\simeq0.00009245$ but differences $(-310,823,378)$. It fails the sign condition.
+* [SDSS](../04_CERTIFICATES/vp_phi_qso_redshift_levels_sdss_dr16q.py#L18-L62) gives $(-46,12,67)$ after filtering 750,414 unique identifiers. The two surveys may share objects. The [VizieR mirror](https://vizier.cfa.harvard.edu/viz-bin/VizieR?-source=VII/289) check verifies sorted identifier and redshift rows, including missing values, against the [mirror digest](../05_EXPERIMENTS/DESI/phi_qso_sdss_dr16q_manifest.json). It leaves byte identity with the first response unverified.
+
+**Timing.** The [record](../05_EXPERIMENTS/DESI/phi_p_desi_01_preregistration.json) dates the freeze to 31 August 2026 and states that it preceded access to QSO values. The catalogue was already public. The protocol, record and both catalogue verdicts enter the available history together in the [10 September commit](https://github.com/gvakhrushev/d0_15/commit/e57b8fb69cfd05c244184fe99e45bfb6fed40ba5). This history cannot establish the order of access.
+
+**Radial distances.** Separately, the [retrospective step model](../05_EXPERIMENTS/DESI/PHI_P_DESI_01_PROTOCOL.md#leg-b--desi-dr2-bao-step-h-test) sets $H(z)=H_0\varphi^{-\lfloor x\rfloor}$. With $D_H=c/H(z)$ and a single sound horizon $r_d>0$ it predicts $D_H/r_d=C\varphi^{\lfloor x\rfloor}$. Take the six `DH_over_rs` entries $y$ and corresponding covariance submatrix $V$ from the [DR2 inputs](../05_EXPERIMENTS/DESI/phi_step_h_desi_dr2_manifest.json). For the step vector $(0,1,1,1,1,2)$ let $g_i=\varphi^{\lfloor x_i\rfloor}$. Minimizing the weighted squared residual over one scale gives
+
+$$
+\widehat C=\frac{g^\top V^{-1}y}{g^\top V^{-1}g},\qquad
+\chi^2=(y-\widehat Cg)^\top V^{-1}(y-\widehat Cg).
+$$
+
+The [fit](../04_CERTIFICATES/vp_phi_step_h_desi_dr2.py#L88-L134) gives $\widehat C=4.66112$ and $\chi^2=7631.137391$ on five degrees of freedom. Refitting after dropping each bin and its covariance row and column gives a minimum of $988.47788$ on four degrees of freedom. This rejects the conventional Hubble-rate reading under the stated likelihood (`D0-PHI-STEP-H-DESI-DR2-001`). The internal frequency theorem and the smooth shape comparison in [§08.48](#0848-desi-baryon-acoustic-oscillations) have different hypotheses. [Replay all three comparisons](../05_EXPERIMENTS/reports/phi_redshift_real_data.md#scope-and-replay).
 
 ### 08.51.2 Repeated observations
 
-The retrospective [D0-RD-01 test](../05_EXPERIMENTS/reports/redshift_drift_direct.md) uses ten GBT H I systems and one ESPRESSO sightline. A second reduction of that sightline is a correlated control. On every baseline one forward tick would change redshift by at least $(\varphi-1)(1+z)$. Even the smallest ratio of that jump to the absolute observed change plus five standard errors exceeds $5.10\times10^4$.
+The [retrospective D0-RD-01 comparison](../05_EXPERIMENTS/REDSHIFT_DRIFT/D0_RD_01_PROTOCOL.md) uses published measurements. The [table](../05_EXPERIMENTS/REDSHIFT_DRIFT/direct_redshift_drift_measurements.csv) combines ten GBT H I systems from [Darling, Table 1](https://arxiv.org/abs/1211.4585) with one ESPRESSO Lyman-$\alpha$ sightline from [Trost et al., §§2 and 4](https://arxiv.org/abs/2603.02318). The latter row uses $z=3.57$ for absorption, distinct from the quasar's emission redshift $3.962$. Count the pixel estimate once. The likelihood reduction of the same spectra is a correlated control. The [source manifest](../05_EXPERIMENTS/REDSHIFT_DRIFT/d0_rd_01_manifest.json) pins both articles.
 
-With an additional interpolation $1+z(t)=(1+z_0)\varphi^{\rho t}$ the common drift is $c\dot z/(1+z)=c\rho\log\varphi$. The unconstrained estimate is $-4.9321\pm1.8889$ m/s/year. There is no detected positive drift. The boundary test of $\rho\ge0$ gives $p=0.004513$, above $0.001$. The one-sided 99.9% upper limit is $6.2742\times10^{-9}$ tick/year (`D0-DIRECT-REDSHIFT-DRIFT-PASSPORT-001`).
+**At least one forward tick.** Identify the same system across epochs and assume the internal jump law acts without compensation on its observed redshift. For a baseline $\Delta t$ in years the [test](../04_CERTIFICATES/vp_d0_redshift_drift_direct.py#L137-L157) compares the smallest jump with a five-error envelope,
+
+$$
+\frac{(\varphi-1)(1+z)}{(\lvert\dot z_{\rm obs}\rvert+5\sigma_{\dot z})\Delta t}.
+$$
+
+The smallest ratio is about 51,023 for B0218+357. For ESPRESSO the [exposure span](https://github.com/gvakhrushev/d0_15/blob/7d529b70bf5b4827c243f81144e829e5815d850c/02_REGISTRY/audit_2026_12_29/inputs/drift_control.py#L38-L46) is 792.79463464 days, within 0.015 s of the stored value. The combined epochs are 1.96 years apart. The respective ratios are $4.02\times10^6$ and $4.45\times10^6$. The literal jump fails on every registered baseline. The comparison places no such requirement on an interval with zero completed ticks.
+
+**Continuous alternative.** Let $t$ be in years and $\rho\ge0$ in ticks per year. The additional choice $1+z(t)=(1+z_0)\varphi^{\rho t}$ gives a common velocity drift $A=c\dot z/(1+z)=c\rho\log\varphi$. Using the published velocity-drift column, independent Gaussian errors and inverse-variance weights, the unrestricted estimate is $-4.9321\pm1.8889$ metres per second per year. The [fit](../04_CERTIFICATES/vp_d0_redshift_drift_direct.py#L159-L181) gives $\chi^2=11.0173$ on ten degrees of freedom. There is no detected positive drift. For testing $A\ge0$ against negative drift the boundary tail $\Phi(\widehat A/\sigma_A)=0.004513$ exceeds $0.001$, where $\Phi$ is the standard normal distribution function.
+
+The [one-sided 99.9% upper limit](../05_EXPERIMENTS/reports/redshift_drift_direct.md#verdict) on the rate is $(\widehat A+\Phi^{-1}(0.999)\sigma_A)/(c\log\varphi)=6.2742\times10^{-9}$ tick per year (`D0-DIRECT-REDSHIFT-DRIFT-PASSPORT-001`). For positive rates the corresponding lower limit on duration is 159.38 million years.
+
+**Sensitivity.** The absorber `0738+313_A` carries 57.09% of the weight. [Omitting it](https://github.com/gvakhrushev/d0_15/blob/7d529b70bf5b4827c243f81144e829e5815d850c/02_REGISTRY/audit_2026_12_29/inputs/drift_control.py#L47-L61) changes the estimate to $-0.4514\pm2.8836$, the boundary tail to $0.4378$ and the duration limit to 17.05 million years. All [eleven single omissions](https://github.com/gvakhrushev/d0_15/blob/7d529b70bf5b4827c243f81144e829e5815d850c/02_REGISTRY/audit_2026_12_29/inputs/drift_control.json) preserve the decision at $0.001$. The primary fit retains all eleven rows.
 
 ### 08.51.3 Drift and expansion together
 
-Add the FLRW relation $\dot z=(1+z)H_0-H(z)$ to the constant-rate interpolation. It requires $H(z)/(1+z)$ constant, hence $D_H/r_d=C/(1+z)$. The shape is independent of $\varphi$.
+For one observer clock impose both the constant-rate interpolation and the FLRW relation $\dot z=(1+z)H_0-H(z)$. [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#eliminating-the-si-rate-against-expansion) shows why the [equality of the two drifts](../03_FORMALIZATION/D0/Bridge/RedshiftExpansionArchiveCoupling.lean#L43-L70) is an input (`D0-REDSHIFT-DRIFT-EXPANSION-COUPLING-001`). For $z\ge0$ and positive expansion,
 
-[The D0-RDEC-01 joint test](../05_EXPERIMENTS/reports/redshift_drift_expansion_coupled.md) gives $C=31.78441\pm0.19922$ and $\chi^2=132.01316$ on five degrees of freedom. The first five measurements alone give $p\simeq0.179$. Their prediction misses the $z=2.33$ Lyman-alpha point by $11.21$ standard deviations. The six-point rejection depends on that last measurement (`D0-REDSHIFT-DRIFT-EXPANSION-COUPLED-PASSPORT-001`).
+$$
+\frac{H(z)}{1+z}=H_0-\rho\log\varphi,\qquad
+\frac{D_H}{r_d}=\frac{C}{1+z},\qquad C=\frac{c}{r_d(H_0-\rho\log\varphi)}.
+$$
 
-Rescaling the duration preserves the internal ratios (`D0-REDSHIFT-SI-TICK-CALIBRATION-NOGO-001`). Under §08.51.2 the tick duration would exceed $2.36\times10^{37}$ times $h/(38m_ec^2)$. The electron cycle cannot directly set that clock. Substituting $1-f_{\rm arch}$ for $1/(1+z)$ is an algebraic identity. No independent dark measurement instantiates `MeasuredDarkResponseRepresentation`.
+Thus $\varphi$ disappears from the shape fitted with free $C$. Extending both laws to zero with $H(0)=H_0$ also forces $\rho=0$. The finite-redshift comparison needs no such normalization.
+
+The [D0-RDEC-01 protocol](../05_EXPERIMENTS/COUPLED_REDSHIFT_EXPANSION/D0_RDEC_01_PROTOCOL.md#frozen-inputs-and-statistic) uses the drift verdict and the same six radial measurements as [§08.51.1](#08511-two-tests-of-the-redshift-proposal). Only the six distances enter this $\chi^2$. Replace the step vector by $g_i=1/(1+z_i)$ in the fit. [The result](../05_EXPERIMENTS/reports/redshift_drift_expansion_coupled.md#3-real-data-verdict) is $C=31.78441\pm0.19922$ and $\chi^2=132.01316$ on five degrees of freedom ($p\simeq8.90\times10^{-27}$). The first five measurements alone give $C=33.42512\pm0.24718$ and $p\simeq0.179$. The [held-out residual](../04_CERTIFICATES/vp_redshift_drift_expansion_coupled.py#L143-L172) at $z=2.33$ is $-11.21$ standard deviations, including calibration uncertainty. Rejection of this coupled model depends on the Lyman-$\alpha$ point in the same survey (`D0-REDSHIFT-DRIFT-EXPANSION-COUPLED-PASSPORT-001`).
+
+**If the rate varies.** For the [variable-rate relation](../03_FORMALIZATION/D0/Bridge/RedshiftExpansionArchiveCoupling.lean#L115-L135), set $X(z)=(1+z)D_H/r_d$. Then $(r_d/c)\log\varphi\,\rho(z)=H_0r_d/c-1/X(z)$. The [retrospective check](https://github.com/gvakhrushev/d0_15/blob/7d529b70bf5b4827c243f81144e829e5815d850c/02_REGISTRY/audit_2026_12_29/inputs/drift_control.py#L62-L86) uses a common $r_d$ and the diagonal radial covariance. For six Gaussian means the joint region with sum of squared standardized errors at most 25 has outside probability $e^{-25/2}(1+25/2+25^2/8)<0.000342$. Here all six means are being bounded without fitting $C$.
+
+Write $x=X(0.934)$ and $y=X(2.33)$. The estimates and their errors are $34.11865\pm0.38882$ and $28.74305\pm0.33654$. Applying Cauchy–Schwarz to the deviations bounds the error in $x-y$ by $5\sqrt{\sigma_x^2+\sigma_y^2}$. With the [unrounded inputs](https://github.com/gvakhrushev/d0_15/blob/7d529b70bf5b4827c243f81144e829e5815d850c/02_REGISTRY/audit_2026_12_29/inputs/DriftBound.lean#L13-L68) this gives $x-y>2.79$ and the separate bounds $0<x<36.2$, $0<y<30.5$. Throughout the region
+
+$$
+\frac{r_d}{c}\log\varphi\,\big(\rho(0.934)-\rho(2.33)\big)=
+\frac{x-y}{xy}>\frac1{400}.
+$$
+
+This constrains a difference under the proposed mapping. The algebra does not calibrate $H_0r_d/c$ or fix the two signs separately. The Gaussian assumptions and observational inputs are external to the linked proof.
+
+**Clock and response.** [Rescaling the duration](../03_FORMALIZATION/D0/Bridge/RedshiftSITickCalibrationNoGo.lean#L39-L77) preserves internal ratios (`D0-REDSHIFT-SI-TICK-CALIBRATION-NOGO-001`). For $\rho>0$ the primary duration limit in [§08.51.2](#08512-repeated-observations) exceeds $2.36\times10^{37}$ times the [electron time](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units) $h/(38m_ec^2)$. See [the conversion](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#calibrating-the-tick-in-seconds). This rules out identifying those ticks under that interpolation. Finally $1-z/(1+z)=1/(1+z)$. Interpreting the substituted fraction as a measured dark response would require [`MeasuredDarkResponseRepresentation`](../03_FORMALIZATION/D0/Bridge/RedshiftExpansionArchiveCoupling.lean#L96-L113) (`D0-EXPANSION-DARK-RESPONSE-COUPLING-001`). The [manifest](../05_EXPERIMENTS/COUPLED_REDSHIFT_EXPANSION/d0_rdec_01_manifest.json) supplies no independent measurement of it.
 
 ### 08.51.4 Local pressure, capacity and density
 
