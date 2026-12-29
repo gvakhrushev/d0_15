@@ -8,8 +8,8 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 |---|---|---|---|---|---|---|
 | CONTROL | 1 | 0 | 0 | 1 | 2 | 1 / 2 |
 | EXPENSIVE | 3 | 0 | 0 | 0 | 3 | 0 / 3 |
-| WORKER | 8 | 0 | 0 | 0 | 8 | 0 / 10 |
-| **Total** | **12** | **0** | **0** | **1** | **13** | **1 / 15** |
+| WORKER | 7 | 0 | 0 | 0 | 7 | 0 / 10 |
+| **Total** | **11** | **0** | **0** | **1** | **12** | **1 / 15** |
 
 ## Очередь для агентов
 
@@ -25,7 +25,6 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 | books | [WRK-D0-MATERIALS-CLEANUP](tasks/WRK-D0-MATERIALS-CLEANUP.md) | PLANNED |
 | operators | [WRK-D0-COFRAME-INCREMENTS](tasks/WRK-D0-COFRAME-INCREMENTS.md) | PLANNED |
 | matter | [WRK-D0-CHARGE-LOCALIZATION](tasks/WRK-D0-CHARGE-LOCALIZATION.md) | PLANNED |
-| passports | [WRK-D0-CERTIFICATE-OUTCOMES](tasks/WRK-D0-CERTIFICATE-OUTCOMES.md) | PLANNED |
 
 ## Repository Queue / Control Tasks
 
@@ -43,7 +42,6 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 | WRK-D0-MATERIALS-CLEANUP | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-LEAN-CORE-001, D0-M1-UNIVERSALITY-001 |
 | WRK-D0-COFRAME-INCREMENTS | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-LEAN-CORE-001, D0-LEAN-BRIDGE-001 |
 | WRK-D0-CHARGE-LOCALIZATION | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-HYPERCHARGE-BL-DIRECTION-BRIDGE-001, D0-MATTER-LOCALIZATION-OBSERVABLE-CANONICITY-001 |
-| WRK-D0-CERTIFICATE-OUTCOMES | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-TRACEABILITY-STATUS-TAXONOMY-001, D0-GRAV-QNM-001 |
 
 ## Registry Health & Metrics
 
