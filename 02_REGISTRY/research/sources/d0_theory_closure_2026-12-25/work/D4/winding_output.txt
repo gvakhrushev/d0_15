@@ -1,0 +1,16 @@
+axial current, trace, all momentum rows, gradient, tensor norm, winding: exact
+charge-preserving perturbation: two exact coefficients, missing cross term detected
+Q8: two orders of the same letters, all axes, signs and start names
+independent count on 78 bits 0.005067 0.005349
+|J| = |Q| 0.00520043839840607 0.00520043839840608
+gradient I 0.14709778022251221 0.14709778022251222
+limit R M 0.07614910931045914 0.07614910931045915
+limit |J| / (R M) 0.06829283291028314 0.06829283291028315
+M at R=4 0.018582438182 0.023377738695
+|J| / M^2 9.515573 15.060333
+M at R=16 0.004746591688 0.004827139041
+|J| / M^2 223.182603 230.821473
+M at R=256 0.000297454204 0.000297474016
+|J| / M^2 58768.131624 58775.960270
+M at R=1024 0.000074364313 0.000074364624
+|J| / M^2 940388.245543 940396.074903

@@ -1,0 +1,5 @@
+Fixed source: graph bounds at N=5,6 are 4,7 edges. All 15 exceptional graphs have two disjoint missing edges.
+Quaternion and dihedral groups: 3/32 at every source. Seven occupied pairs in Q8 x C2: 24/343 at identity.
+Direct b' counts: 1/32 to 5/32, first larger value 98/625, gap 11/20000.
+Full register, zero d, sizes 4,5,6: 3/4,84/125,7/9. Both sign tests agree.
+All three side choices: 512 triples each, 192 active each. Both +--- and +++- occur. Two negative squares alone do not force the form.

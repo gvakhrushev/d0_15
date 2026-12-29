@@ -1,0 +1,8 @@
+C2. Free variables a, p, d, o, f. Minor: 3*g33**4 Projected 12 component: -2*d*det(A)/g33.
+Common wave. m, Gamma, all 4 readings zero. Quadratic = -tr(D adj(U)).
+Before perturbation: det(A)=60025/65536, g33*det(U)=8575/144.
+Two children for each surviving component at r=1/2: (3/2, -1/2)
+ i    storage    h_frame      y        projected   backgr.   C6-even   trace    odd-error
+ 8   2.127293   1.029047  0.091026    0.068919  0.081666  0.000043   2.0000    2.186e-06
+11   2.203923   0.610039  0.073125    0.033383  0.041153  0.000001   2.0000    3.287e-08
+14   2.205469   0.313485  0.040319    0.016103  0.020616  0.000000   2.0000    5.093e-10

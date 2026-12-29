@@ -1,0 +1,8 @@
+zoom exponent 6 = 0, 4 = -1/4
+distance from either endpoint > 5*lambda*J/24 up to rounding
+alpha 1/256 coarse H/r h/H tail m 257/131072 511/524288 513/524288 1539/524288 257
+alpha 1/14 coarse H/r h/H tail m 15/392 27/1568 29/1568 87/1568 15
+alpha 1/3 coarse H/r h/H tail m 2/9 5/72 7/72 7/24 4
+alpha 7/16 coarse H/r h/H tail m 161/512 175/2048 273/2048 819/2048 3
+alpha 1/2 coarse H/r h/H tail m 3/8 3/32 5/32 15/32 3
+price: sum of normalized alpha errors <= b/(1-2^(-a))

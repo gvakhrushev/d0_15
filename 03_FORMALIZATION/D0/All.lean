@@ -96,10 +96,12 @@ import D0.Complexity.HeatTraceLyapunov
 import D0.Condensed.CoframeCovarianceTower
 import D0.Condensed.ColumnFiniteSolidTower
 import D0.Condensed.CondensedPhiVacuum
+import D0.Condensed.FiberSpectralPropinquity
 import D0.Condensed.GoldenMarkovPartition
 import D0.Condensed.GoldenRGFlow
 import D0.Condensed.GoldenTorusCoding
 import D0.Condensed.GoldenTorusSurjectivity
+import D0.Condensed.LatremoliereBridgePropinquity
 import D0.Condensed.LightLiquidFunctor
 import D0.Condensed.LightSolidLiquidBridge
 import D0.Condensed.LightVerificationSheaf
@@ -283,9 +285,13 @@ import D0.GRClosure.Cech0GlobalContinuation
 import D0.GRClosure.CliffordSpinLorentz
 import D0.GRClosure.CompactCoframeInfSup
 import D0.GRClosure.CompactCurvedFamily
+import D0.GRClosure.ConnesSpectralTripleTorus
 import D0.GRClosure.CoreFamily
 import D0.GRClosure.Curved4DRealization
+import D0.GRClosure.CurvedLorentzianBianchi
+import D0.GRClosure.GRFinishWiring
 import D0.GRClosure.GlobalSynthesis
+import D0.GRClosure.HeatTraceWeylAsymptotics
 import D0.GRClosure.M1InvolutiveReturn
 import D0.GRClosure.M1RealizationBoundary
 import D0.GRClosure.NonlinearCurved4DGR
@@ -294,6 +300,8 @@ import D0.GRClosure.Q8EYMBianchi
 import D0.GRClosure.R5CliffordFockDichotomy
 import D0.GRClosure.RAW216StencilThreshold
 import D0.GRClosure.RealizationPrototype
+import D0.GRClosure.SeeleyDeWittCurvature
+import D0.GRClosure.TypedBridgeInterfaces
 import D0.Gauge.AlbertSMProjection
 import D0.Gauge.AnomalySums
 import D0.Gauge.BianchiResidual

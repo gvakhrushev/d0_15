@@ -1,0 +1,17 @@
+0 35298 7777044 13
+1 -773808 8171084 13
+2 3031182 4642074 13
+0 -2161800375/1125899906842624 -7914836475/70368744177664 13
+1 0 0 13
+2 331508177/70368744177664 -1977304693/35184372088832 13
+Factored the first determinant for a free symmetric metric.
+Three exact minors imply the second rank under the first condition.
+36 unmasked rows, arbitrary axial angle, including y and the limit at pi.
+All 12 transverse lifts. Axial divisibility and three failed shortcuts.
+Exact central derivative and cosine on three rectangular lattices.
+N after deleting 03 and the last column: -309729/134217728 95211/2107
+Stored rank-two mixture. Trace: 5117175/8388608 active row: 8575/65536
+ i       link/h^3    full error    angle       y
+ 6      0.0110417    0.0007568    0.430227    0.167055
+10      0.0110403    0.0000486    0.430232    0.156892
+14      0.0110402    0.0000031    0.430233    0.149693

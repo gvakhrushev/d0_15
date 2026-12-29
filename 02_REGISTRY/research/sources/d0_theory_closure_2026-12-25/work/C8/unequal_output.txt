@@ -1,0 +1,7 @@
+Both sectors and all 24 connection entries: mixed term, storage and controls OK
+j= 4 amplitude=1.35355339
+j= 8 amplitude=1.09754516
+j=10 amplitude=1.04900857
+j=20 amplitude=1.00153398
+j=31 amplitude=1.00002397
+Four coefficients: levels 4..31; complete FFT grids 16,32,64; mean-square bound 4

@@ -1,0 +1,773 @@
+--- check_dimension.py ---
+affine n=64 d=4 fixed=4/3 box=4/3
+affine n=64 d=5 fixed=2/75 box=1/150
+n=64 d=2..9 both signs; null + refusal compatible only with d=4
+affine n=256 d=4 fixed=8/3 box=8/3
+affine n=256 d=5 fixed=4/75 box=1/300
+n=256 d=2..9 both signs; null + refusal compatible only with d=4
+--- check_calibration.py ---
+96 coefficients, ranks 47 80 92 95 96; off-plane addition detected only with mixed projectors
+interpolation nodes=5625 downward closed
+original 148 secants per preparation, cases=80 y-error<=32/n^4
+--- check_twotests.py ---
+64 old 67 -8/9 8/9
+64 A 68 -8/9 8/9
+64 B 67 -8/9 8/9
+64 old 67 -4/3 4/3
+64 A 68 -4/3 4/3
+64 B 67 -4/3 4/3
+256 old 67 -8/9 8/9
+256 A 68 -8/9 8/9
+256 B 67 -8/9 8/9
+256 old 67 -4/3 4/3
+256 A 68 -4/3 4/3
+256 B 67 -4/3 4/3
+--- check_orientation.py ---
+768 rational raw y cancellations; all 6 planes, 4 corners, both loop orders, both K profiles
+both signs of original y readings on 24 non-flat corner preparations
+--- check_symbol.py ---
+loops=48 Laurent variables=4 metric entries=10 rows=41x5 joined=74x9 exact
+controls: cos=1/3 rank=8 T4=17/81; zero rank=8; pi hides F; missing loop detected
+--- check_sparse.py ---
+48 signed orders: identities (1),(3), rectangle for m=2,4,6,16 verified in formal first order
+levels (3, 6, 12, 24, 48, 96, 192, 384, 768) 16 times right slopes 1/4 1/2 3/4 1 3/4 1/2 1/4 0
+levels (3, 5, 9, 17, 33, 65, 129, 257, 513) 16 times right slopes 1/8 1/4 3/8 1/2 5/8 3/4 7/8 1
+--- check_shear.py ---
+n=64 layer=1 c=1 power=1 K31=-32 omega31=-1/2 y67=0 rejected=[31, 38, 55, 62]
+n=64 layer=0 c=1 power=2 K31=1 omega31=1/64 y67=-1/512 rejected=[31, 38, 55, 62]
+n=64 layer=2 c=3 power=1 K31=0 omega31=0 y67=3/16 rejected=[67, 71]
+n=256 layer=1 c=1 power=1 K31=-128 omega31=-1/2 y67=0 rejected=[31, 38, 55, 62]
+n=256 layer=0 c=1 power=2 K31=1 omega31=1/256 y67=-1/2048 rejected=[31, 38, 55, 62]
+n=256 layer=2 c=3 power=1 K31=0 omega31=0 y67=3/16 rejected=[67, 71]
+n=1024 layer=2 c=1 power=1 K31=0 omega31=0 y67=1/16 rejected=[67, 71]
+four bases, 60 local preparations, each with 148 integer comparisons
+--- check_record.py ---
+dimension n=64 k=-1..5 both signs; sole pass 66 at k=3; 67/slots=16/9
+contrasts n=64 all j=1,2,3 both signs: row 66 fails then passes
+cusp n=64 all 148 pass; max/slots=0; S/h=2
+affine n=64 missed=66 both signs; S=0
+dimension n=256 k=-1..5 both signs; sole pass 66 at k=3; 67/slots=32/9
+contrasts n=256 all j=1,2,3 both signs: row 66 fails then passes
+cusp n=256 all 148 pass; max/slots=0; S/h=2
+affine n=256 missed=66 both signs; S=0
+vacuum n=64 missed=[] both signs; 0<S/h^2<64
+vacuum n=256 missed=[] both signs; 0<S/h^2<64
+material n=64 missed=[] both signs; 0<S/h^2<64
+material n=256 missed=[] both signs; 0<S/h^2<64
+removed n=64 missed=[1, 5] both signs; 0<S/h^2<64
+removed n=256 missed=[1, 5] both signs; 0<S/h^2<64
+straight products 1:4 checked on both rulers and both orientations
+--- check_cone.py ---
+cone: 128 endpoint cases, det>=7/4, |e|<=7, |inverse|<=4
+cone: exact storage of affine steps, both curls, nonzero second difference through j=48
+cone: same developed position 15/16, different q_xx=25,49; eight positive right angles
+cone n=64: 25 x 148 signs pass, max/cap < 162258/10^12, unrounded shear |row 67|=2, rejected=[16, 38, 40, 62, 67, 71]
+cone n=256: 25 x 148 signs pass, max/cap < 867/10^12, unrounded shear |row 67|=2, rejected=[16, 38, 40, 62, 67, 71]
+cone n=1024: 25 x 148 signs pass, max/cap < 2/10^12, unrounded shear |row 67|=32, rejected=[16, 38, 40, 62, 67, 71]
+--- check_sheets.py ---
+one old receipt: V12=-2/5,2/7; opposite bits with the same c,f and initial bit
+cone n=64 affine rows 68,66,69 both signs, |signal|/cap=125/144
+cone n=64 affine rows 68,66,69 both signs, |signal|/cap=125/96
+cone n=256 affine rows 68,66,69 both signs, |signal|/cap=125/144
+cone n=256 affine rows 68,66,69 both signs, |signal|/cap=125/96
+cone n=1024 affine rows 68,66,69 both signs, |signal|/cap=125/144
+cone n=1024 affine rows 68,66,69 both signs, |signal|/cap=125/96
+--- check_vanish.py ---
+two K blocks: mean ranks 4+4, alternating rank 0; trace=3, resonance ranks 8/9 -> 5/5
+both null orientations: [V_r,V_t]=0; Q=(p^2+q^2)/2+3(f^2+g^2)
+n=64: alternating pair 148 signs pass, max normalized=0; one-site change first seen from adjacent node, both sides (7, 7)
+n=256: alternating pair 148 signs pass, max normalized=0; one-site change first seen from adjacent node, both sides (7, 7)
+--- check_static.py ---
+all 74 projected letters exact at depths 1,3,7; direct old T without projection: 41375483600448537298782 41375483599964764800856
+n=16 slope=0: phases 0,1,2; 148 signs; max/cap=0
+n=16 slope=1: phases 0,1,2; 148 signs; max/cap=0.0139719645
+n=64 slope=0: phases 0,1,2; 148 signs; max/cap=0
+n=64 slope=1: phases 0,1,2; 148 signs; max/cap=0.00173674689
+n=256 slope=0: phases 0,1,2; 148 signs; max/cap=0
+n=256 slope=1: phases 0,1,2; 148 signs; max/cap=0.000217018856
+n=1024 slope=0: phases 0,1,2; 148 signs; max/cap=0
+n=1024 slope=1: phases 0,1,2; 148 signs; max/cap=2.71267749e-05
+n=64 phase=0 same metric/scales with temporal rotation removed: rejects [[16, 17, 18, 40, 41, 42], [16, 17, 18, 40, 41, 42]]
+n=64 phase=1 same metric/scales with temporal rotation removed: rejects [[16, 17, 18, 40, 41, 42], [16, 17, 18, 40, 41, 42]]
+n=64 phase=2 same metric/scales with temporal rotation removed: rejects [[16, 17, 18, 40, 41, 42], [16, 17, 18, 40, 41, 42]]
+n=64 phase=0 shear, |y_time|=3/16 up to 48/n^4: rejects [[66, 70], [66, 70]]
+n=64 phase=1 shear, |y_time|=3/16 up to 48/n^4: rejects [[66, 70], [66, 70]]
+n=64 phase=2 shear, |y_time|=3/8 up to 48/n^4: rejects [[66, 70], [66, 70]]
+n=256 phase=0 shear, |y_time|=3/16 up to 48/n^4: rejects [[66, 70], [66, 70]]
+n=256 phase=1 shear, |y_time|=3/16 up to 48/n^4: rejects [[66, 70], [66, 70]]
+n=256 phase=2 shear, |y_time|=3/8 up to 48/n^4: rejects [[66, 70], [66, 70]]
+conserved n=64 all phases pass, max/cap=0.00173674689
+conserved n=256 all phases pass, max/cap=0.000217018856
+conserved n=1024, phase=0, shear rejects [[66, 70], [66, 70]]
+conserved n=1024, phase=1, shear rejects [[66, 70], [66, 70]]
+conserved n=1024, phase=2, shear rejects [[66, 70], [66, 70]]
+conserved n=1024 all phases pass, max/cap=2.71267749e-05
+n=1024 basis 1: both time probes, absolute phase numerators (2, 1, 1) over 16
+n=1024 basis 2: both time probes, absolute phase numerators (0, 0, 0) over 16
+n=1024 basis 3: both time probes, absolute phase numerators (7, 5, 2) over 16
+both rulers, both signs: M,G retention <=16/n^6, flat exact; S>=3
+--- check_static_law.py ---
+three unimodular changes: signed phase sums and direction derivatives coincide; last kernel (-1,9,5)
+all 16 metric equations: residual 0mu=0 and ij=(9 delta_ij-6) beta^2/f^2; divergence=-6 wave(Phi) dPhi
+from Levi-Civita connection: 2 f^8 Ric00=9 beta^2, 2 f^5 wave(Phi)=-3 beta^2
+all 16 metric equations: residual=diag(-3/f^6,-3/f^2,3,3) beta^2, divergence=wave(Phi)=0
+two metrics x 3 phases: 24 angular zeros each; all 48 shifts; shear coefficients (-3,-3,6) and (2,-1,-1)
+--- check_straight.py ---
+endpoint identity exact; static angular gap 2; cone longitudinal gaps 175/148 7/5 175/148 7/5
+48 loops: mixed derivatives K, y versus 16 D and phi, exact Laurent identity
+two rulers: 3 metrics x 4 supports, ranks 42/42; omit straight 38; all pi 33
+--- check_words.py ---
+Q8: compatible pairs of side rules 343, same-address 8, full 2, Sk19 8192
+Sk18-24: 4096 signed fillings, totals 7808 and 3072; unequal W N=427989744 perm=35065740 det=4538 changes=820909210
+Q16: all pairs differ but only 5/7 on the same address; Q8 x C2: 6/7; extra memory: 8 roles, all pairs
+post-loss event (4): Q8 3/32, D8 1/32 (without swap 3/32), Q8 x C2 3/64
+--- check_area.py ---
+weighted recoveries 171
+48 oriented loops: exact mixed angular symbol, including edge reversal
+mixed and null metric: Hessian 24, coefficient -4; derivative ranks 16,16
+4 nested children: frame, affine shift, L2 energy identities on 5460 edges
+n=64: 3 x 148 sides pass, all affine loops identical, S/h=256/259
+n=256: 3 x 148 sides pass, all affine loops identical, S/h=1024/1029
+n=1024: 3 x 148 sides pass, all affine loops identical, S/h=16384/4109
+--- check_blind.py ---
+48 loops: K matrices zero at 16 offsets, y coefficients exact; inverse=0
+48 loops: K matrices zero at 16 offsets, y coefficients exact; inverse=1
+shear: time boost -4 b^2; shift f b^2 (0,-4,-2,-2)
+16 components: vacuum G01=-8/f^2 G00=12/f^2; null profile G=2(q'^2-q'') du^2, box=0
+n=64: 16 x 148 sides pass; shear fails both signs 67,71; R,M kept 1:2 and 1:4, shift gap > h/5
+n=256: 16 x 148 sides pass; shear fails both signs 67,71; R,M kept 1:2 and 1:4, shift gap > h/5
+n=1024: 16 x 148 sides pass; shear fails both signs 67,71; R,M kept 1:2 and 1:4, shift gap > h/5
+--- check_one_name.py ---
+M2 nilpotent, ranks of ad and its powers: 2 1 0
+M2..M7 dimensions invisible to X and to (X,Y): s and 1; M3 trace witness 1
+M3 adaptive menu q=5: 15625 preparations (9225 distinct), two q-valued counters cover at most 6250
+At scale 1/32 only 5103 outputs, maximum multiplicity 7
+M3 X+Y/32: 19683 inputs decoded uniquely at denominator 1024
+Signed groups: square sums [2, 2, 2, -2], Q8 reconstruction for all 16 basis pairs
+--- check_energy.py ---
+Sk39: both lightlike charts, all polynomial coefficients agree; ranks 24 and 28
+48 loops: all 96 nonzero scalar coefficients of -8 D_i P_l on positive edges agree
+S: exact norm identity including overlaps, squared energy ratio 7/8 on even support
+n=64: 125 old sites x 3 axes, exact central curl, 888 signed outcomes passed
+n=256: 125 old sites x 3 axes, exact central curl, 888 signed outcomes passed
+n=1024: 125 old sites x 3 axes, exact central curl, 888 signed outcomes passed
+--- check_path.py ---
+0 0 {'tables': 3}
+0 1 {'tables': 3}
+1 0 {'tables': 3, 'need_other': 2}
+1 1 {'tables': 343, 'survive': 2, 'need_last': 26, 'missing_axis_example': 1, 'inactive_example': 1, 'need_active': 4, 'missing_side_example': 1, 'need_two_sides': 4}
+--- check_rectangles.py ---
+Strips: 4 noncommuting path lengths and all entries of the transported variation agree
+S: all nine covariance coefficients agree, disjoint sources, weak multiplier 1/121
+Concentrating array: h sum |b|^2=507/8192 at n=64; limiting derivative energy 9/8
+Dense array: 16 Ricci components, G00(0)=1/968, T00(0)=0
+n=64: both arrays, 432 old nodes; 8 exact edge stars; 1184 signed answers passed
+n=256: both arrays, 432 old nodes; 8 exact edge stars; 1184 signed answers passed
+n=1024: both arrays, 432 old nodes; 8 exact edge stars; 1184 signed answers passed
+--- check_flat_double.py ---
+Eight signed phases: all coefficients for arbitrary b, a, c agree before imposing the ODE
+48 affine paths, all 45 independent responses of one ruler agree exactly.
+n=64, eight 148-tests, peak/gain=0.002661962, threshold=0.140625
+n=256, eight 148-tests, peak/gain=0.00057585075, threshold=0.0703125
+n=1024, eight 148-tests, peak/gain=0.00013903923, threshold=0.03515625
+n=262144, control=0, missed=[[], []]
+n=262144, control=1, missed=[[1, 5, 22, 46], [1, 5, 22, 46]]
+n=262144, control=2, missed=[[22, 46], [22, 46]]
+n=262144, control=3, missed=[[22, 29, 31, 36, 38, 46, 53, 55, 60, 62], [22, 29, 31, 36, 38, 46, 53, 55, 60, 62]]
+--- check_scalar.py ---
+n=64 all 888 probes passed, trace-free parts zero, lost sign costs 2
+n=256 all 888 probes passed, trace-free parts zero, lost sign costs 2
+n=1024 all 888 probes passed, trace-free parts zero, lost sign costs 2
+--- check_scalar_alias.py ---
+Child basis size 20 first remainder degree 4, second remainder 0
+Parent ideal is the unit ideal, pairs [(x0, x1), (x0, x2), (x0, x3), (x1, x2)]
+--- check_bianchi.py ---
+shifted exterior product: both product rules exact, premature removal of shifts rejected
+trace=False, shape=(256, 90), exact nullity=0
+trace=True, shape=(256, 126), exact nullity=20
+--- check_impulse_identities.py ---
+48 ordered signed loops: 16 frame, 24 spin and 4 inlet identities exact per ruler
+Only J01, X1/01, X2/02, X3/03 and inlet 0 can have nonzero coefficients
+--- check_impulse.py ---
+n=64, 65 sites x 148 original comparisons, max/threshold=0.0076090495
+n=64, calibrated products and children exact checks, integrated transverse pulse=1/4
+n=1024, 19 sites x 148 original comparisons, max/threshold=0.0077590942
+n=1024, calibrated products and children exact checks, integrated transverse pulse=1/4
+n=65536, 19 sites x 148 original comparisons, max/threshold=0.0078057316
+n=65536, calibrated products and children exact checks, integrated transverse pulse=1/4
+n=65536, t=2, omit correction 1, both sides reject [22, 29, 31, 46, 53, 55]
+n=65536, t=1, omit correction 2, both sides reject [1, 5]
+--- check_impulse_shear.py ---
+n=64 null-step row (2, 1), both refuse coordinate 15, half-difference/gain=8
+n=64 null-step row (1, 2), both refuse coordinate 15, half-difference/gain=-8
+n=64 null-step row (-2, 1), both refuse coordinate 15, half-difference/gain=-8
+n=64 null-step row (1, -2), both refuse coordinate 15, half-difference/gain=8
+n=1024 null-step row (2, 1), both refuse coordinate 15, half-difference/gain=128
+n=1024 null-step row (1, 2), both refuse coordinate 15, half-difference/gain=-128
+n=1024 null-step row (-2, 1), both refuse coordinate 15, half-difference/gain=-128
+n=1024 null-step row (1, -2), both refuse coordinate 15, half-difference/gain=128
+n=65536 null-step row (2, 1), both refuse coordinate 15, half-difference/gain=8192
+n=65536 null-step row (1, 2), both refuse coordinate 15, half-difference/gain=-8192
+n=65536 null-step row (-2, 1), both refuse coordinate 15, half-difference/gain=-8192
+n=65536 null-step row (1, -2), both refuse coordinate 15, half-difference/gain=8192
+--- check_signal.py ---
+M2, d=4: 48 signed loops, Y factor 4, scalar coefficient 6
+H, d=4: 48 signed loops, Y factor 4, scalar coefficient 6
+H plus R, d=5: 80 signed loops, Y factor 6, scalar coefficient 12
+M3, d=9: 288 signed loops, Y factor 14, scalar coefficient 56
+four spatial axes: 16 directions, E[s]=4/3, E[s^2]=8/5, signed centred moment=-8/45
+signed test on [0,3]: M(P1)=61/60, M(P16)=1.18894781
+three spatial axes: retarded front, all directional moments through order 64
+--- check_point.py ---
+paired null variables: 4*(2k+3)*tail=1, mass=1, var=1/92
+j=20 exact seed: refusals=[[64, 65], [64, 65]], other max/slots=0.11589934 log error<1e-15
+j=20 exact front: refusals=[[], []], other max/slots=1.02504005e-06
+j=44 wide seed: refusals=[[64, 65], [64, 65]], other max/slots=0.00184008965 log error<1e-15
+j=44 wide front: refusals=[[], []], other max/slots=6.08294098e-09
+j=112 wide seed: refusals=[[64, 65], [64, 65]], other max/slots=6.91317403e-12 log error<1e-15
+j=112 wide front: refusals=[[], []], other max/slots=2.28534679e-17
+j=44 remove both y at the front: both signs reject [16, 17, 22, 25, 29, 31, 38, 39, 40, 41, 46, 49, 53, 55, 62, 63]
+--- check_charge.py ---
+M2 frame det=4, G'=-2D; launcher polynomial jets at 1 exact through m=1,2,5,16,32
+M2 j=20 seed: thresholds=148, refusals=[[64, 65], [64, 65]], other max/slots=0.11589934
+M2 j=20 front: thresholds=148, refusals=[[], []], other max/slots=1.96448183e-06
+--- check_rosen.py ---
+F and F^2 exact moments at 16 and 256 pieces: 4/7, 2/7, 7292/42987, 544/1323, 272/1323
+partition variation at 1,16,256,4096 periods: 2,4,8,16
+n=256: 740 signed comparisons pass, max/slots=0.0010695651, concentrated energy=2
+n=1024: 740 signed comparisons pass, max/slots=0.00093425875, concentrated energy=2
+remove spin on both rulers, rejected [[29, 31, 36, 38, 53, 55, 60, 62], [29, 31, 36, 38, 53, 55, 60, 62]]
+n=4096: 740 signed comparisons pass, max/slots=0.00044454538, concentrated energy=2
+n=16384: 740 signed comparisons pass, max/slots=0.00065737211, concentrated energy=2
+n=65536: 740 signed comparisons pass, max/slots=0.00032655598, concentrated energy=2
+--- check_burnett.py ---
+period 2: 0 signed walks with equal positive parity energies
+period 4: 0 signed walks with equal positive parity energies
+period 6: 6 signed walks with equal positive parity energies
+period 8: 32 signed walks with equal positive parity energies
+period 10: 110 signed walks with equal positive parity energies
+period 12: 366 signed walks with equal positive parity energies
+mean energy=3/32, G00=3/16, scalar source=0
+n=256: 888 pass, max/slots=0.00195311465, six-layer mean squared return/h=0.0937502158
+n=1024: 888 pass, max/slots=0.000976562176, six-layer mean squared return/h=0.0937500136
+n=4096: 888 pass, max/slots=0.00048828124, six-layer mean squared return/h=0.0937500009
+n=4096: omit second-order term, rejected [[1, 5], [1, 5]]
+n=16384: 888 pass, max/slots=0.000244140625, six-layer mean squared return/h=0.0937500001
+n=16384: omit second-order term, rejected [[1, 5], [1, 5]]
+--- check_circle_identities.py ---
+48 signed loops: all independent rows agree for arbitrary 2x2 transverse frame and null rotations
+phase identities: skew=0, C1^2=1-2ac+a^2, C2/C0=1+2a(1-c^2)/C1^2
+--- check_circle.py ---
+limiting G00=2*kappa^2= 9/32
+n=256, L=1: 444 pass, max/slots=2.5748417e-05, L^2*|delta p_2(0)|^2=0.281661987
+n=256, L=4: 444 pass, max/slots=1.73058144e-05, L^2*|delta p_2(0)|^2=0.144574883
+n=256, L=16: 444 pass, max/slots=1.72031504e-05, L^2*|delta p_2(0)|^2=0.147916967
+n=256, L=64: 444 pass, max/slots=1.76253049e-05, L^2*|delta p_2(0)|^2=0.177358834
+n=1024, L=1: 444 pass, max/slots=1.28743177e-05, L^2*|delta p_2(0)|^2=0.281352997
+omit compensating rotation: [[27, 51], [27, 51]]
+n=1024, L=5: 444 pass, max/slots=8.62675535e-06, L^2*|delta p_2(0)|^2=0.142578336
+omit compensating rotation: [[27, 51], [27, 51]]
+n=1024, L=32: 444 pass, max/slots=8.58745295e-06, L^2*|delta p_2(0)|^2=0.144093155
+omit compensating rotation: [[27, 51], [27, 51]]
+n=1024, L=204: 444 pass, max/slots=8.72822403e-06, L^2*|delta p_2(0)|^2=0.167958325
+omit compensating rotation: [[27, 51], [27, 51]]
+n=4096, L=1: 444 pass, max/slots=6.43715422e-06, L^2*|delta p_2(0)|^2=0.281275749
+n=4096, L=8: 444 pass, max/slots=4.2998907e-06, L^2*|delta p_2(0)|^2=0.141385169
+n=4096, L=64: 444 pass, max/slots=4.29200917e-06, L^2*|delta p_2(0)|^2=0.142315669
+n=4096, L=512: 444 pass, max/slots=4.31985066e-06, L^2*|delta p_2(0)|^2=0.156163747
+n=16384, L=1: 444 pass, max/slots=3.21857714e-06, L^2*|delta p_2(0)|^2=0.281256437
+n=16384, L=11: 444 pass, max/slots=2.14794436e-06, L^2*|delta p_2(0)|^2=0.140987627
+n=16384, L=128: 444 pass, max/slots=2.14578972e-06, L^2*|delta p_2(0)|^2=0.141459612
+n=16384, L=1489: 444 pass, max/slots=2.15321213e-06, L^2*|delta p_2(0)|^2=0.151425291
+--- check_stored_temporal.py ---
+raw 48
+K 24 exact
+E 16 exact
+Y 4 exact
+--- check_stored_transfer.py ---
+active 0 three-component exact lifts and old values checked through age seven
+active 1 three-component exact lifts and old values checked through age seven
+first unrestricted lift 0 1 energy 21 ratio 95/112 all later ratios 7/8
+first unrestricted lift 1 1 energy 27 ratio 83/96 all later ratios 7/8
+first unrestricted lift 1 2 energy 276 ratio 643/736 all later ratios 7/8
+orders of frequency products and opposite parity verified
+--- check_stored_wave.py ---
+phase 0 frequencies 78 orbits 26 rational rank 120 denominator 31920 rows 30720 exact residual zero
+j 16 five full issued stars, peak/slots < 1/40
+no correction [[3, 7, 17, 18, 19, 20, 23, 24, 25, 26, 28, 34, 39, 41, 42, 43, 44, 47, 48, 49, 50, 52, 58, 63], [3, 7, 17, 18, 19, 20, 23, 24, 25, 26, 28, 34, 39, 41, 42, 43, 44, 47, 48, 49, 50, 52, 58, 63]]
+phase 1 frequencies 78 orbits 26 rational rank 120 denominator 31920 rows 30720 exact residual zero
+j 17 five full issued stars, peak/slots < 1/40
+no correction [[2, 6, 17, 18, 19, 20, 23, 24, 25, 26, 28, 33, 34, 41, 42, 43, 44, 47, 48, 49, 50, 52, 57, 58], [2, 6, 17, 18, 19, 20, 23, 24, 25, 26, 28, 33, 34, 41, 42, 43, 44, 47, 48, 49, 50, 52, 57, 58]]
+--- check_resonance.py ---
+48 words, Laurent coefficients verified 240
+All 164 origin couplings agree in a non-diagonal frame
+Common and relative ranks [(35, 29), (36, 29), (36, 29), (36, 29), (35, 29)]
+Null counterexample of order 3 28 32
+Three nonzero sines, first coefficient and D(4-7D) exact
+--- check_regular.py ---
+56 distinct degrees below 181; metric, curvature, connection and wave exact
+64 (0, 0, 0, 0) 148 comparisons, peak < 1/25 of threshold, storage < h^3/60
+64 (4, -2, 0, 0) 148 comparisons, peak < 1/25 of threshold, storage < h^3/60
+64 after removing both fields and changing the internal solution [[0, 1, 4, 5], [0, 1, 4, 5]]
+256 (0, 0, 0, 0) 148 comparisons, peak < 1/25 of threshold, storage < h^3/60
+256 (16, -8, 0, 0) 148 comparisons, peak < 1/25 of threshold, storage < h^3/60
+256 after removing both fields and changing the internal solution [[0, 1, 4, 5], [0, 1, 4, 5]]
+1024 (0, 0, 0, 0) 148 comparisons, peak < 1/25 of threshold, storage < h^3/60
+1024 (64, -32, 0, 0) 148 comparisons, peak < 1/25 of threshold, storage < h^3/60
+1024 after removing both fields and changing the internal solution [[0, 1, 4, 5], [0, 1, 4, 5]]
+--- check_critical.py ---
+old digit: m=4,16,36,100 critical moment 4; lower moments decay
+4 frames: constant angular rank 24, Schur 3G/4, full rank 28; deleted row 27
+one exact order-3 resonance on a Lorentz matrix: angular-origin rank 26
+two monomials: reverse divisors [36, 16, 4] orders after tests 3,3,1
+alternant recursion verified as polynomials, including powers 1,4,16
+64 -> 2304 148 signs, peak < 1/25 of threshold, 8 products within h^2
+2304 -> 36864 148 signs, peak < 1/25 of threshold, 8 products within h^2
+36864 -> 147456 148 signs, peak < 1/25 of threshold, 8 products within h^2
+147456 after removing both scalar fields: [[0, 1, 4, 5], [0, 1, 4, 5]]
+--- check_diagonal_counter.py ---
+48 Cayley charts, stored frame, original angles, products, no adjacent defects on a face passed.
+64 8 stars, 1184 signed probes, peak < 1/75000000 of threshold
+256 8 stars, 1184 signed probes, peak < 1/75000000 of threshold
+9216 8 stars, 1184 signed probes, peak < 1/75000000 of threshold
+4951760157141521099596496896 8 stars, 1184 signed probes, peak < 1/75000000 of threshold
+one angle altered [[25, 26, 27, 31, 32, 33, 39], [25, 26, 27, 31, 32, 33, 39]]
+--- check_subcritical.py ---
+4 Laurent identities for arbitrary carrier frequency; old phases match mod 13
+four coordinates, trace-free span rank 15, trace added rank 16
+pure temporal output cancels; 7 complex systems rank 30, 560 rational residuals zero
+281474976710656 3 stars, 444 comparisons, peak < 1/80000 of threshold
+without correction: 10 frame rows and all 48 angles rejected on both sides
+18446744073709551616 3 stars, 444 comparisons, peak < 1/80000 of threshold
+without correction: 10 frame rows and all 48 angles rejected on both sides
+--- check_longitudinal.py ---
+4 Lorentz matrices: tensor, trace and 24 angular equations; 20 exact substitutions
+all 15 active sets on each matrix: 60 independent difference and 60 common ranks
+--- check_addresses.py ---
+65536 words, sum 1, disjoint intervals, shifted digits, lengths [(16, 772), (17, 64764)]
+64 levels by induction: flat length 512 distinguished old lines at most 489
+--- check_three.py ---
+Clifford products and all projection identities: exact
+Fourth-order coefficient and cubic syzygy test: exact
+Full three probes, every two-probe deletion, diagonal and mixed frames: exact
+Second moment versus occupied residue fraction: exact
+45+29 rows, common ranks 36 / 38 / 39, relative rank 29, two stationary forms: exact
+Cusp, 1332 signed integer checks, worst fraction 2.399855401111977e-09
+Centered blocks, three integer levels and all three diverging fourth moments: exact
+--- check_golden.py ---
+slots=3 Vx=0 wrong returns=7 gap>=81682/10^6 before rounding
+slots=3 Vx=1 wrong returns=7 gap>=81682/10^6 before rounding
+slots=3 Vx=2 wrong returns=5 gap>=81682/10^6 before rounding
+slots=4 Vx=1 wrong returns=34 gap>=13732/10^6 before rounding
+slots=4 Vx=2 wrong returns=27 gap>=13732/10^6 before rounding
+slots=3 pairings=15 surviving anchor checks=960 all checks=2
+slots=4 pairings=15 surviving anchor checks=960 all checks=2
+extra memory: 8 roles, 4096 starts; post-loss central generator fails both tests
+--- check_trap.py ---
+Transfer of both moments, including m=4,16,36,64,100,256: exact
+Four martingales, three signed sums and three-active-axis reduction for all nine derangements: exact
+Hessian, J_2, Schur complement and ranks 28/122 for diagonal, mixed and null-coordinate frames: exact
+--- check_direction.py ---
+Q8: 105 pairings, 256 marks, 2 tables, each with 80 marks below 1/6, 16 exact
+fixed binary readers: loss 4/16 on each of 64 trials, 4 settings, 8 distinct names
+Dic3: 72 paths, 3 marks exact, bit loss 4/24, max qubit loss (2-sqrt(3))/4
+Dic4: 128 paths, zero errors with a mark chosen after seeing the path
+--- check_average.py ---
+Sharp endpoints of the two finite intervals: 24, 10
+Counterexample n = 16 square and exchange errors 1/4 1/7
+Counterexample n = 32 square and exchange errors 1/8 1/15
+Counterexample n = 128 square and exchange errors 1/32 1/63
+Counterexample n = 512 square and exchange errors 1/128 1/255
+Q8 exhaustive, 256 bits x 105 pairings, 16 colorings x 2 exact tables
+Negative eigenspace of the exchange operator, exact compression at all eight addresses
+--- check_sharp.py ---
+All ordered multiplications, signatures, right continuations and probes verified.
+Anchored cost = 2/15 mean contrast off anchor = 14/15
+--- check_orders.py ---
+S3 3 pairs, 144 tests, empty return True inverse True sign False post False
+S3 3 pairs, 144 tests, empty return True inverse False sign False post False
+S3 3 pairs, 144 tests, empty return True inverse False sign False post False
+S3 3 pairs, 144 tests, empty return True inverse False sign False post False
+S3 3 pairs, 144 tests, empty return True inverse True sign False post False
+S3 3 pairs, 144 tests, empty return True inverse False sign False post False
+S3 3 pairs, 144 tests, empty return True inverse False sign False post False
+S3 3 pairs, 144 tests, empty return True inverse False sign False post False
+S3 3 pairs, 144 tests, empty return True inverse True sign False post False
+Q8 4 pairs, 384 tests, empty return True inverse True sign True post True
+Q8 4 pairs, 384 tests, empty return True inverse True sign True post True
+D8 4 pairs, 384 tests, empty return False inverse False sign True post True
+A4 6 pairs, 1440 tests, empty return False inverse False sign False post True
+A4, post-loss opposite partners, all names separated, both base returns pass the immediate bit
+--- check_pair.py ---
+extension n 16 tests 112 inverse False max error 0 mean 0
+extension n 32 tests 480 inverse False max error 1/2 mean 1/30
+extension n 48 tests 1104 inverse False max error 1/2 mean 1/23
+dicyclic n 12 tests 60 inverse True max error 1/6 mean 1/15
+quaternion n 8 tests 24 inverse True max error 0 mean 0
+quaternion n 8 tests 24 inverse True max error 0 mean 0
+--- check_after.py ---
+Q8: 48 double readings, 16 exact bits, one surviving pairing, loss flags both zero at D=1
+Dic3: 120 double readings, optimum 1/15, attaining bits 36, qubit (2-sqrt(3))/10
+--- check_active.py ---
+Q8: classes=4, center=2, minimum=0, edge occurrences=192
+dihedral: classes=4, center=2, minimum=2/3, edge occurrences=192
+Dic3: classes=6, center=2, minimum=1/9, edge occurrences=864
+Q8 x C2: classes=4, center=4, minimum=0, edge occurrences=1536
+512 signatures, 8 classes, 7 shifts on every signature, shortest odd walk = 7
+--- check_one_question.py ---
+Q8: each of 8 fixed questions, 48/512 flips = 3/32, active=192
+dihedral: each of 8 fixed questions, 16/512 flips = 1/32, active=192
+Dic3: each of 12 fixed questions, 144/1728 flips = 1/12, active=864
+A4: each of 12 fixed questions, 144/1728 flips = 1/12, active=1152
+Q8 x C2: each of 16 fixed questions, 192/4096 flips = 3/64, active=1536
+Q8: all eight graphs recover four pairs, threshold midpoint 17/192
+--- check_center.py ---
+coherent      Pi = 25165824  Omega = 256  R_B = 511704832  R_0 = 201326592
+shift         Pi =        0  Omega =   0  R_B = 536870912  R_0 = 201326592
+one_colour    Pi = 12582912  Omega = 256  R_B = 524287744  R_0 = 201326592
+two_colours   Pi = 12582912  Omega =   0  R_B = 524288000  R_0 = 201326592
+uniform       Pi = 12582912  Omega = 128  R_B = 524287872  R_0 = 201326592
+Exact checks passed.
+--- check_refusal.py ---
+Q8                       d=4 P= 24 reject reject reject
+D8                       d=4 P= 24 reject reject reject
+S3 x C2                  d=6 P=108 pass pass pass
+Q8 x C2                  d=8 P=192 pass pass pass
+two Q8 triples           d=6 P= 48 pass pass reject
+central shift            d=4 P=  0 pass pass pass
+Q8 and three A4 names    d=7 P= 28 reject pass reject
+Exact checks passed.
+--- check_polar.py ---
+Ordered pair threshold, Q8 count vectors 108900 exact 6 next 14 ties 48
+S3 noncentral negative and order three, minimum scores [32, 16]
+n 64 integer above the boundary 25165825 raw excess 20705239040371691362304267586831076357353326916511159665487572671397888
+n 64 five preparations x 148 sides. Two at or below, three strictly above, only 66 fails.
+n 256 integer above the boundary 6442450945 raw excess 782221814912442657127083144349201213843763863167719520244277932552082419109121295174424592384
+n 256 five preparations x 148 sides. Two at or below, three strictly above, only 66 fails.
+n 1024 integer above the boundary 1649267441665 raw excess 29551504647295859409209280075107710353809804452849085000961220053184291328622907958560699691163686730604970992730112
+n 1024 five preparations x 148 sides. Two at or below, three strictly above, only 66 fails.
+--- check_four_torus.py ---
+Sec. 1, Schur contractions, null cases, Sec. 2 response (13), exact tests
+Sec. 2, resultants in the fixed-axis proof
+j=1, k=-1 -7*h*u**2 + 5*h*u + u**2*z**2 + 23*u**2 - 25*u + 7 lower bounds (43*u**2 - 30*u + 3)/4 -(u - 1)*(13*u + 3)/4
+j=k=-1, resultant u**6*(4*u**2 - 10*u - 3)*(6300*u**6 - 26310*u**5 + 35881*u**4 - 19038*u**3 + 3003*u**2 + 230*u - 3) mod 2 u**14
+j=k=-1, resultant 4*u**2*(4*u**2 - 10*u - 3)*(12*u**2 - 14*u + 3) mod 2 u**6
+Sec. 5, generalized time-axis case, non-diagonal Schur determinant
+--- check_four_symbols.py ---
+Exact angular, metric and Schur identities [2/3, 0, 0, 0] q= 224/1521
+Exact angular, metric and Schur identities [1, -2, 0, 0] q= -466/2025
+Exact angular, metric and Schur identities [2/5, 1/2, -1, 3] q= -60709/1703025
+Exact angular, metric and Schur identities [2/3, 0, 0, 0] q= 0
+--- check_four_singular.py ---
+pencil identities
+singular pole, null q, two second order coefficients
+singular pole, q<0, all six second order coefficients
+contacts 1,1: det factor -2*r*(p - 1)*(p + 1)*(c**2 + 2*c - 5)
+denominator in 1,0 test 4*r**2*(c - 1)**2*(c**2 - 3)*(c*r - 2*c + r)
+cyclotomic test, degree 16, leading coefficient 11
+--- check_four_rank.py ---
+coupled 3 ranks [19, 45, 74, 109, 148, 193, 235] nonzero {(4, 0, 0): '1'}
+coupled 5 ranks [38, 90, 148, 218, 296, 386, 470] nonzero {(4, 0, 0, 1): '1'}
+fixed 3 ranks [17, 31, 59, 87, 119, 181, 308] nonzero {(0, 0, 0, 0): '1'}
+fixed 5 ranks [34, 62, 118, 174, 238, 362, 616] nonzero {(0, 0, 0, 0, 1): '1'}
+--- check_four_recoding.py ---
+
+--- check_clean.py ---
+Eq. (1)-(2), full 4D mixed and angular blocks, exact non-diagonal check
+Sec. 6, diagonal two-axis Schur formula, symbolic
+Sec. 6.1, determinant of the rank-one correction b**4*(4*b**2 - d*f)/(d*f*(b**2 - d*f)*(2*b**2 - d*f)**2)
+Eq. (10), symbolic, general diagonal units
+Sec. 6.2, null-residue mixed and first-order tensors, exact non-diagonal check
+Sec. 6.1, regular non-diagonal polarization at C_11=C_12=0
+
+--- gfull_11.py ---
+all 24 angular pair blocks checked
+
+--- gfull_15.py ---
+pair curve excluded
+
+--- gfull_16.py ---
+(2*u + 1)**2
+(2*u + 1)**2
+u
+2*v
+1 v - 1
+1 v
+4 v - 3
+1 2*u - 2*v + 1
+3 u
+4 2*u + 1
+3 -2*u/((2*u + 1)**2*(v - 3)*(v - 1)*(2*u - 2*v + 1))
+1 2*(u - 3)**3*(u + 1)**2*(3*u + 1)*(2*u**2 - 5*u - 5)
+u**6*v**3 + u**5*v**4
+
+--- gfull_21.py ---
+-3*(51*v - 25)/4
+
+--- gfull_22.py ---
+4*v*(2*u - v)*(v - 3)*(2*u - 2*v + 1) [1, 0, -u*(u - 3)]
+[u**3*v + u**2*v**2, u**10*v**4 + u**9*v**5 + u**8*v**6 + u**7*v**7]
+-4*v*(v - 3)*(v - 1)*(2*u - 2*v + 1) [-(3*u - 1)/(u - 1), 2*(u - 3), u*(u - 3)*(u + 1)/(u - 1)]
+[u**3 + u**2*v, u**10*v**4 + u**9*v**5 + u**8*v**6 + u**7*v**7]
+
+--- gfull_23.py ---
+Matrix([[4/9, 1/3, 1/9, -1/9], [1/3, -1, 1/3, -1/3], [1/9, 1/3, -2/9, 2/9], [-1/9, -1/3, 2/9, -2/9]]) -1 -1 0
+c + 1 c + 1
+
+--- gfull_26.py ---
+removed (4*p*t - 3*p + 1)*(4*p*t + 3*p - 1)**2
+removed (4*p*t - 3*p + 1)**2*(4*p*t + 3*p - 1)
+removed (4*p*t - 3*p + 1)**2*(4*p*t + 3*p - 1)**2
+rr [(8, 4), (9, 5), (10, 7), (8, 4), (9, 5), (10, 7), (12, 8), (13, 10), (14, 12)]
+deg 279
+low -369 [(-369, 279)]
+
+--- gfull_29.py ---
+den/g -u*(u - 3)/(L*v**2*(v - 3)*(2*v - 1)**2)
+mN at m=0 u*(u**2*v - 3*u*v**2 - 3*u - 2*v**3 + 16*v**2 - 9*v)/(v*(2*v - 1))
+u**10*v**10*(u**3 + u**2*v**2 + u**2*v + u**2 + v**4 + v**2) u**9*v**5*(u**3 + u**2*v**2 + u**2*v + v**4)
+4*u**8*(u - 3)**2*(2*u - 1)
+
+--- gfull_31.py ---
+-16*r**4*(r - 1)**2*(r + 1)**2*(p**2 - 2*p*q*r + q**2)**2
+-(-B*c + B*d + 2*c*t**2 + 2*t**2)/(4*t)
+B*(c + d + 1)/(4*s*t)
+
+--- pole_check.py ---
+Equal cosines excluded, exact
+Unequal cosines, slope and unique orientation, exact
+Every one of 21 possible cosine pairs excluded by exact signs on rational subintervals
+Non-null pole with singular complement, exact
+
+--- pair_graph.py ---
+0 pair excluded [(1, 4, 17), (2, 8, 17), (1, 3, 15), (1, 4, 15), (3, 4, 15), (3, 5, 17), (2, 6, 15), (2, 7, 15), (6, 7, 15), (6, 7, 17)]
+1 pair excluded []
+2 pair excluded []
+3 pair excluded [(3, 5, 15), (1, 2, 5), (5, 6, 15)]
+4 pair excluded []
+5 pair excluded [(1, 2, 5), (1, 5, 13), (2, 3, 13), (1, 2, 5), (4, 6, 13)]
+6 pair excluded []
+7 pair excluded []
+
+--- parallel_check.py ---
+parallel: three exact tests including the reduced plane
+
+--- sing_cert.py ---
+b = 0
+b = a
+q = 0, c = d
+
+--- sing_check.py ---
+[0, 0, -1976351/7920] -1976351/7920
+[0, 0, -432397/2736] -432397/2736
+[0, 0, -139361/495] -139361/495
+[0, 0, -1445645/5004] -1445645/5004
+
+--- sing_null.py ---
+P derivation -(R - 4)*(49*R**2*c**4 + 224*R**2*c**3 + 270*R**2*c**2 + 32*R**2*c + R**2 - 300*R*c**4 - 1392*R*c**3 - 1992*R*c**2 - 496*R*c - 108*R + 368*c**4 + 2304*c**3 + 3872*c**2 + 768*c - 144) 49*R**2*c**4 + 224*R**2*c**3 + 270*R**2*c**2 + 32*R**2*c + R**2 - 300*R*c**4 - 1392*R*c**3 - 1992*R*c**2 - 496*R*c - 108*R + 368*c**4 + 2304*c**3 + 3872*c**2 + 768*c - 144
+Z 49*R**2*c**4 + 126*R**2*c**3 + 193*R**2*c**2 + 144*R**2*c + 64*R**2 - 300*R*c**4 - 840*R*c**3 - 1480*R*c**2 - 1160*R*c - 508*R + 368*c**4 + 1152*c**3 + 2544*c**2 + 2144*c + 960
+16384*c**2*(182539*c**12 - 646478*c**10 + 1197725*c**8 - 2972100*c**6 + 3700485*c**4 - 1433326*c**2 + 118611)
+[(2, True)]
+[(24, False)]
+256*(c - 1)**2*(c + 1)**4*(2931964*c**8 + 16099538*c**7 + 43164219*c**6 + 77357604*c**5 + 102007249*c**4 + 94759138*c**3 + 60071773*c**2 + 23459880*c + 4828059)
+[(1, True)]
+[(1, True)]
+[(16, False)]
+256*(2745484*c**14 - 8920058*c**13 - 403997*c**12 + 30261624*c**11 - 40603414*c**10 + 16377670*c**9 + 28638373*c**8 - 73486016*c**7 + 60516072*c**6 + 9513362*c**5 - 51012739*c**4 + 33374344*c**3 + 1503746*c**2 - 10346526*c + 4828059)
+[(28, False)]
+-16*(c + 1)**2*(9*c**6 - 86*c**5 - 336*c**4 - 504*c**3 - 120*c**2 + 316*c + 749)
+[(1, True)]
+[(12, False)]
+-16*(9*c**8 - 140*c**7 + 333*c**6 + 182*c**5 - 1064*c**4 + 964*c**3 - 323*c**2 - 278*c + 749)
+[(16, False)]
+
+--- spcompact.py ---
+2*c - 1 11 6 5
+2*c + 1 11 5 6
+4*c**2 + 2*c - 1 11 9 5
+4*c**2 - 2*c - 1 11 2 5
+
+--- spfields.py ---
+2*b - 1 degree 8
+irr 19 10
+test 29 15 3 22
+2*b - 3 degree 8
+irr 17 10
+test 23 13 10 19
+4*b**2 - 6*b + 1 degree 8
+test 29 18 2 3
+irr 79 55
+4*b**2 - 10*b + 5 degree 8
+irr 31 26
+test 41 25 8 14
+
+--- triple_cert.py ---
+192*(14*x + 11)*(1396*x**2 + 2332*x + 961)
+degree 4
+degree 4
+degree 8
+degree 8
+
+--- triplet.py ---
+H Matrix([[-1/(2*x + 2), 1/(2*x + 2), 1/4, 1/4], [1/(2*x + 2), -1/(2*x + 2), 1/4, 1/4], [1/4, 1/4, -x/8 - 1/8, 3/8 - x/8], [1/4, 1/4, 3/8 - x/8, -x/8 - 1/8]]) Q Matrix([[-(2*x + 1)/(2*(x + 1)), -1/(2*(x + 1)), (2*c*x + c + 4*x + 3)/(2*(x + 1)), (2*c*x + c + 4*x + 3)/(2*(x + 1))], [-1/(2*(x + 1)), 1/(2*(x + 1)), -(2*c*x + c - 2*x - 3)/(2*(x + 1)), -(2*c*x + c - 2*x - 3)/(2*(x + 1))], [(2*c*x + c + 4*x + 3)/(2*(x + 1)), -(2*c*x + c - 2*x - 3)/(2*(x + 1)), -(2*c**2*x + c**2 - 2*c + 12*x + 11)/(2*(x + 1)), (2*c**2*x + c**2 - 2*c + 12*x + 11)/(2*(x + 1))], [(2*c*x + c + 4*x + 3)/(2*(x + 1)), -(2*c*x + c - 2*x - 3)/(2*(x + 1)), (2*c**2*x + c**2 - 2*c + 12*x + 11)/(2*(x + 1)), -(2*c**2*x + c**2 - 2*c + 12*x + 11)/(2*(x + 1))]]) det -(2*c**2*x + c**2 - 2*c + 12*x + 11)*(4*c**2*x**2 + 4*c**2*x + c**2 - 8*c*x**2 - 16*c*x - 6*c + 4*x**2 - 6*x - 9)/(2*(x + 1)**3)
+
+Executed all contraction and elimination checks. See the statements for coefficient comparisons.
+--- check_pressure_id.py ---
+48 words, all coefficients over Z (times 16), net nonzero 1448
+XX, BX, BY, Yp, XY: 384 288 144 56 576
+controls: missing word or missing pole term both detected
+--- check_pressure.py ---
+48 words, exact P, A, J1, J2, including poles and time edges: 80
+stored with masks, parity 0 upper tensor 0 0 0 0 4 0 0 0 0 0
+stored with masks, parity 1 upper tensor 0 0 0 0 4 0 0 0 0 0
+flat, volume times squared shear/h, j=3: 507/8192
+flat, j 3 exact storage, 4 x 148 signs, shifts at seed 8,8,8
+flat, j 5 exact storage, 4 x 148 signs, shifts at seed 8,8,8
+flat, j 8 exact storage, 4 x 148 signs, shifts at seed 8,8,8
+--- check_negative_second.py ---
+48 oriented paths, three phases, E 16 K 24 phi 1 through order 2, y 4 through order 1
+without correction E_00[0]/h^2 = -93/2
+--- check_negative_raw.py ---
+n 64 N 0 148 pass, max/slots 0.000204, M error/h 0.117133
+n 64 N 1 148 pass, max/slots 0.000707, M error/h 0.117491
+n 64 N 2 148 pass, max/slots 0.000707, M error/h 0.117492
+n 64 N 8 148 pass, max/slots 0.000707, M error/h 0.117492
+n 256 N 0 148 pass, max/slots 0.000102, M error/h 0.117174
+n 256 N 1 148 pass, max/slots 0.000353, M error/h 0.117263
+n 256 N 2 148 pass, max/slots 0.000353, M error/h 0.117263
+n 256 N 32 148 pass, max/slots 0.000353, M error/h 0.117263
+n 4096 omit correction False missed [[], []]
+n 4096 omit correction True missed [[0, 1, 4, 5, 16, 22, 40, 46], [0, 1, 4, 5, 16, 22, 40, 46]]
+--- check_single.py ---
+shape (2, 2, 2, 2) all inverse edges, equality of 16 frame derivatives, sum 2856
+shape (3, 1, 4, 2) all inverse edges, equality of 16 frame derivatives, sum 962
+shape (1, 3, 3, 1) all inverse edges, equality of 16 frame derivatives, sum 5666
+Detected removal of one corner in 3 cases, explicit metric term in 48 directions.
+--- check_response.py ---
+n 64 296 exact zero differences, variance 1/64, peak meeting 1/(2n)
+n 256 296 exact zero differences, variance 1/64, peak meeting 1/(2n)
+n 1024 296 exact zero differences, variance 1/64, peak meeting 1/(2n)
+10 directions, paired versus two separate readings, 10 nonzero. Shear null in all.
+Negative null pressure on 10 directions. Angular -3/64 and coupled -24/64, total -27/64.
+--- check_angular_response.py ---
+exact all words and right inverse (3, 1, 2, 3) 32A = -74491550
+exact all words and right inverse (1, 4, 3, 2) 32A = 1788211
+exact all words and right inverse (2, 2, 2, 2) 32A = -32107887
+D18: both Cayley phases, all 10 directions, exactly -2*k^2/(1+t^2)^2.
+negative branch n 256 parts 3.02825 23.80544 total 26.83369 target 27
+negative branch n 1024 parts 3.00705 23.98964 total 26.99669 target 27
+negative branch n 4096 parts 3.00176 23.99824 total 27.00000 target 27
+negative branch n 16384 parts 3.00044 23.99956 total 27.00000 target 27
+--- check_one_square.py ---
+axes 0 1 readings 18 max(e/h², R/h², Y/h) [0.08938 0.16636 0.04006]
+axes 0 1 readings 16 max(e/h², R/h², Y/h) [0.08938 0.16636 0.04006]
+axes 2 3 readings 18 max(e/h², R/h², Y/h) [0.35252 0.35108 0.03738]
+axes 2 3 readings 16 max(e/h², R/h², Y/h) [0.35252 0.35108 0.03738]
+axes 3 2 readings 18 max(e/h², R/h², Y/h) [0.05248 0.24983 0.00921]
+axes 3 2 readings 16 max(e/h², R/h², Y/h) [0.05248 0.24983 0.00921]
+n 64 both parities, three phases: 16 selected matrices per site. Scaled errors 0.0294 0.0000 0.0248
+n 256 both parities, three phases: 16 selected matrices per site. Scaled errors 0.0293 0.0000 0.0248
+n 1024 both parities, three phases: 16 selected matrices per site. Scaled errors 0.0293 0.0000 0.0249
+--- check_drift.py ---
+n=64 k=2 s=1/2 148 pass, max/slots=0.4250011, fixed error/h=5.793739e-05, drift error/h=0.02647529
+n=256 k=4 s=0 148 pass, max/slots=0.1551123, fixed error/h=2.390379e-06, drift error/h=0.0326554
+n=4096 k=4 s=1/2 148 pass, max/slots=0.0443638, fixed error/h=1.00264e-08, drift error/h=0.01132142
+n=65536 k=8 s=0 148 pass, max/slots=0.0154525, fixed error/h=5.412941e-11, drift error/h=0.008034224
+same limiting frame, scalars removed, failed [[0, 1, 4, 5], [0, 1, 4, 5]]
+--- check_trace.py ---
+48 words, 4 signed traces and 256 unsmoothed matrix coefficients: exact
+nonnegative filters and all four gradient identities: exact
+alternating n=64 all 296 sides zero, F=0, max |M-I|/h=18.2857
+alternating n=256 all 296 sides zero, F=0, max |M-I|/h=34.1333
+alternating n=4096 all 296 sides zero, F=0, max |M-I|/h=130.0317
+alternating n=16777216 all 296 sides zero, F=0, max |M-I|/h=8194.0005
+wave n=64, max error against raw scale increments 0.00761328
+wave n=256, max error against raw scale increments 0.00179321
+wave n=1024, max error against raw scale increments 0.00044020
+wave n=4096, max error against raw scale increments 0.00010954
+--- check_same_price.py ---
+n=64 4 sums of 48 = 0, nonzero terms [32, 32, 32, 32], 296 pass, largest/slots=0.4250011, distinct paired responses=40
+n=256 4 sums of 48 = 0, nonzero terms [32, 32, 32, 32], 296 pass, largest/slots=0.1551123, distinct paired responses=42
+n=4096 4 sums of 48 = 0, nonzero terms [32, 32, 32, 32], 296 pass, largest/slots=0.0443638, distinct paired responses=44
+n=65536 4 sums of 48 = 0, nonzero terms [32, 32, 32, 32], 296 pass, largest/slots=0.0154525, distinct paired responses=44
+--- check_repeated_bit.py ---
+exact slots 29,53: common and independent thresholds, signed list scaling, old vs changed
+exact complete pairs: 12*(p_jk-p_jj)=0, squared gap=0, shared threshold=0
+exact complete pairs: 12*(p_jk-p_jj)=9/1024, squared gap=3/512, shared threshold=3/256
+exact complete pairs: 12*(p_jk-p_jj)=3/256, squared gap=1/128, shared threshold=3/128
+numerical changing periods: 15 tilted means, 3 doublings, 2 mesh sizes
+--- check_ray.py ---
+nu=1, internal=28+28, independent modes=4, energy rank=0
+nu=-1, internal=28+28, independent modes=4, energy rank=0
+nu=0, internal=28+28, independent modes=8, energy rank=4
+nu=0, internal=28+28, independent modes=8, energy rank=4
+--- check_square_sum.py ---
+48 words, frame and gradient rotations have identical dual terms: 40 exact cases
+--- check_curlfree.py ---
+conjugated system verified, Hdet -3/(6*lambda - 1)**2
+raw 16*lambda*(9*L00 - 6*L01 - 6*L02 - 6*L03 + L11 + 2*L12 + 2*L13 + L22 + 2*L23 + L33)/27
+all 29 original equations and signed pressure verified
+--- check_curlwave.py ---
+[(0, 0, 1), (1, 0, 1), (2, 0, 1), (0, 1, 0), (0, 1, 1), (1, 1, 1)]
+OK. Two independent sectors and common 16 frame rows, all 48 words, order two.
+--- check_curlwave_raw.py ---
+64 0 max/slots 2.8842193852471233e-06 [[], []]
+64 1 max/slots 1.6913800441223724e-06 [[], []]
+64 8 max/slots 2.548853070792794e-06 [[], []]
+4096 0 max/slots 3.575042644254288e-07 [[], []]
+4096 1 max/slots 2.1133096541391393e-07 [[], []]
+4096 512 max/slots 3.3931859426515147e-07 [[], []]
+16777216 drop False max/slots 3.491246001146478e-08 [[], []]
+16777216 drop True max/slots 2.458161865569273 [[0, 4, 8, 12, 22, 29, 36, 46, 53, 60], [0, 4, 8, 12, 22, 29, 36, 46, 53, 60]]
+--- check_first_slice.py ---
+j=12, 6 starts, safe>=4, prefix=6..6, max error=0.0499431, hostile prefix stopped
+j=16, 6 starts, safe>=6, prefix=8..8, max error=0.0110536, hostile prefix stopped
+j=20, 6 starts, safe>=8, prefix=8..8, max error=0.0078125, hostile prefix stopped
+j=24, 6 starts, safe>=8, prefix=8..8, max error=0.0078125, hostile prefix stopped
+exact tangential deficit: 3*B=0
+exact tangential deficit: 3*B=9/1024
+exact tangential deficit: 3*B=3/256
+--- check_price_null.py ---
+n=64: 576 exact zero individual center words, 888 signed tests, peak/budget=0.031257843, 4 distinct perturbed words.
+n=1024: 576 exact zero individual center words, 888 signed tests, peak/budget=0.021704737, 4 distinct perturbed words.
+n=65536: 576 exact zero individual center words, 888 signed tests, peak/budget=0.0069448683, 4 distinct perturbed words.
+--- check_contact.py ---
+Exact rank-four inversion of the two contacts on 30 charts and pairs.
+n=64, 296 signed differences, peak/budget 0.0303493, two-label recovery 2.4092e-10, no shift 0.0491237
+n=1024, 296 signed differences, peak/budget 0.0204135, two-label recovery 1.27896e-16, no shift 0.0475784
+n=65536, 296 signed differences, peak/budget 0.00602563, two-label recovery 2.08249e-25, no shift 0.0438791
+--- check_thin.py ---
+chart 0 degrees 0 0 8 mean 1, nonzero residues 707
+chart 1 degrees 6 0 16 mean 1, nonzero residues 1371
+chart 2 degrees 6 6 16 mean 1, nonzero residues 1443
+chart 3 degrees null null 8 mean 1, nonzero residues 663
+Order three: rank 35+26, three transverse origins. Removal in all three components.
+Timelike, oblique: ranks 35+29 with both tangential edge blocks and all origins zero.
+--- check_axis_lift.py ---
+All 12 measurements agree with the same spurious null covector. Rank 4
+All 3 phases, two independent 29-row blocks and common frame. Bare frame residual 4608
+n=256, 444 raw signs, peak 0.0003907955, contact error 0.000183105, spurious 0.023437501, filtered 3.2526e-19
+n=4096, 444 raw signs, peak 9.769864e-05, contact error 1.14441e-05, spurious 0.0234375, filtered 4.96308e-24
+n=65536, 444 raw signs, peak 2.442466e-05, contact error 7.15256e-07, spurious 0.0234375, filtered 7.57306e-29
+--- check_alphabet.py ---
+Square map: 2690 dyadic rescalings. Phase gradient errors 8.16274e-07 5.10173e-08 3.18858e-09
+Finite adaptive coloring steps 10620
+Last service at priority one in two finite runs 81 16129
+j=3, 444 signed tests, 288 identical zero words, 3 distinct responses, peak/budget 0.05409682
+j=5, 444 signed tests, 288 identical zero words, 3 distinct responses, peak/budget 0.03456181
+j=8, 444 signed tests, 288 identical zero words, 3 distinct responses, peak/budget 0.006020607
+--- check_flux_cut.py ---
+All 84 integer coefficients of the 48-word row, slope -48/64, complementary generators.
+Exact summation across 36 cuts including incomplete periods.
+n=256, both planes selected, 444 signs, peak 0.0238254, maximum current error 9.404429e-05
+n=4096, both planes selected, 444 signs, peak 0.0111852, maximum current error 4.955437e-06
+n=65536, both planes selected, 444 signs, peak 0.00591892, maximum current error 3.376053e-07
+--- check_free_mask.py ---
+period 4: dimension 24, normalized sum 0.0260221
+period 6: dimension 32, normalized sum 0.016398
+period 8: dimension 40, normalized sum 0.0125978
+period 12: dimension 56, normalized sum 0.00959114
+period 16: dimension 72, normalized sum 0.00838774
+n=64: 740 exact zero sides, 480 zero central words, 48 visible subterms, single-site control rejects 2 sides
+n=1024: 740 exact zero sides, 480 zero central words, 48 visible subterms, single-site control rejects 2 sides
+n=65536: 740 exact zero sides, 480 zero central words, 48 visible subterms, single-site control rejects 2 sides

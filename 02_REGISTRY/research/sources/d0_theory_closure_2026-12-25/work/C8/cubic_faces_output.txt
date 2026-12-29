@@ -1,0 +1,15 @@
+Cyclic cubic identity in four free noncommuting variables and edge cancellation. Exact.
+Center before metric perturbation. det(E), projection 01, cubic density/eps^3: 245/256 -4/245 1/1024
+  ages  classes    cubic density/eps^3
+      0        2                      0
+      0        3           0.0009765625
+      1        3           0.0009765625
+      2        3           0.0009765625
+  i    raw rows, maximum       storage
+  6           8.2423e-13    5.5511e-16
+  8           1.0573e-11    3.3307e-16
+ 10            1.528e-10    3.3307e-16
+  i      quadratic/eps^3       cubic/eps^3    exact row/eps^3
+  3        -0.0009918213       0.0009918288         -5.107e-15
+  4        -0.0009861749       0.0009861779          1.475e-14
+  5        -0.0009826180       0.0009826191          8.589e-14

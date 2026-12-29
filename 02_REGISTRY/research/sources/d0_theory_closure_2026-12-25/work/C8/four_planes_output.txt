@@ -1,0 +1,22 @@
+Exact signs in (1485), 64 entries on 24 frequencies.
+Rank 6 for all eight longitudinal readings, determinant (1497): -9/2
+Triple with three separate planes: both kernels intersect in dimension 10, C vanishes.
+Integer contractions (1490) for one or two functions, all signs: 8
+Real reflection checked. A complex pair alone would not force the second sign.
+Uniform bound on ||F-I||: 0.035133172
+Stored fields and both half-rotations for grids 3-23 and near 32, 64, 128.
+Odd blocks: whole final eighth through k=13.
+i     N/t^2 RMS     weighted mixed/t^4    next mixed/t^2
+  16    1.60643597            4.21402458        1.00000000
+  64    1.59459019            4.43462849        1.00000000
+ 256    1.59187562            4.48398497        1.00000000
+1024    1.59121071            4.49601598        1.00000000
+4096    1.59104531            4.49900518        1.00000000
+Maximum residuals on 27 sites for the active mixed pair, both meters.
+ 16   11.999997 2112.122447 0.000000 0.005859
+ 17   23.999994 6018.715331 0.000000 0.005859
+One whole torus per grid, 48 oriented loops and both meters.
+  i  sites     full C6       (981)     e        K        Phi      y   (maxima)
+  3     27  0.00780372  0.00780371 0.007998 0.257652 0.000000 0.005860
+  4    216  0.00780351  0.00780350 0.007998 0.515343 0.000000 0.005859
+  5   1728  0.00780336  0.00780336 0.007998 1.030727 0.000000 0.005859

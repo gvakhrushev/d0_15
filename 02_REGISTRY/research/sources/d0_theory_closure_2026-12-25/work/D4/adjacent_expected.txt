@@ -1,0 +1,15 @@
+graph reached 8 seed extra pairs [((), (-4, -1)), ((4,), (1, -4))]
+order 3 checked 80 rank losses with pi 0 deleted rows 9
+order 4 checked 80 rank losses with pi 11 deleted rows 0
+order 5 checked 624 rank losses with pi 0 deleted rows 0
+order 7 checked 2400 rank losses with pi 0 deleted rows 0
+order 8 checked 2400 rank losses with pi 23 deleted rows 0
+order 9 checked 6560 rank losses with pi 0 deleted rows 0
+minimum for direct phase recovery > 8: six orthogonal sign characters
+48 ordered words, four free phases: center symbol exact
+trapped 64 center/h 0.0475414 difference/h^1.5 1.6547e-06
+trapped 256 center/h 0.0471588 difference/h^1.5 2.06067e-07
+trapped 1024 center/h 0.0472546 difference/h^1.5 2.5853e-08
+wrong branch H variable True max center change/h 1.33341 max nine 4
+wrong branch H variable False max center change/h 0 max nine 4
+D4 adjacent checks OK

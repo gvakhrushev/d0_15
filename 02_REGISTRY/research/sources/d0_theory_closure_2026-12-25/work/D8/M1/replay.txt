@@ -1,0 +1,46 @@
+formal layers: 48 loops, all 24 edge and 4 origin rows, 12 time reversals
+Q8 P 24 one, thirds, worst half-pair / capacity: 7/6 7/6 7/6
+D8 P 24 one, thirds, worst half-pair / capacity: 7/6 -7/18 0
+detached P 12 one, thirds, worst half-pair / capacity: 7/3 7/3 0
+729 signed cases: P=24, opposite cycles after reversal, global sign free
+384 presentations and orders: unit step selects Q8, free role excludes P=28
+unit signal h, old 66: tight upper half-step fails, equality at capacity passes
+two comparison lines on three different retained words, external flip detected
+straight 148/148 pass, S(+0,+1)[1,1] zero
+hidden0 148/148 pass, S(+0,+1)[1,1] below -3
+hidden1 148/148 pass, S(+0,+1)[1,1] below -3
+old 66 / capacity: zero 7/6, boundary 1, hidden1 k 20 gives 50331647/100663296
+equal by meter. Corner / capacity (both signs) hidden0 1 hidden1 5067786682380289/5066549580791808
+curved1 148/148 pass, S(+0,+1)[1,1] below -3
+curved2/5 148/148 pass, S(+0,+1)[1,1] below -3
+equal by meter. Corner / capacity (both signs) curved1 562941363683323/562949953421312 curved2/5 32769/32768
+48 loops, scalar stencil exact, null axes at zero: 24 and 28, four distinct poles
+odd phase, negative and even exponents, exact subdivision: 60 cases, direct replacement rejected
+one old preparation, 16 distinct address profiles, all old price changes zero
+four children, old ends and trapezoids exact, levels 1..8, slope energy 35*j/2
+16 affine paths exact flat 0 148 zeros per meter, 1024*S_10/h 0
+16 affine paths exact kink 0 148 zeros per meter, 1024*S_10/h 10
+16 affine paths exact rough 0 148 zeros per meter, 1024*S_10/h -90
+16 affine paths exact rough 1 148 zeros per meter, 1024*S_10/h 5
+16 affine paths exact rough 2 148 zeros per meter, 1024*S_10/h -45
+16 affine paths exact rough 3 148 zeros per meter, 1024*S_10/h 55
+16 affine paths exact rough 15 148 zeros per meter, 1024*S_10/h 55
+16 affine paths exact rough -211 148 zeros per meter, 1024*S_10/h 5
+one-way: 4/16 tables, 2 after common-child cancellation; 64 signed presentations, 3 pivots; a=0 fails at anchor
+D8 survives two pivots; P=28 survives a fixed fourth place
+flat at n = 65536 : sharp counts (1, 4) (686, 2744) out of 3432; capacity and both half ties checked
+saturation accepts large inputs; hidden rotation fails at output; pure gauge has M=I but fails on raw K
+same-end kink passes, routed kink and rough word fail; digit copy detects ripple, C1,1 bend passes (148 sides at 6 centres)
+same integer price, 158 addresses, 3 assignments, 4 directions, straight/hidden0/hidden1: one price digit decodes every sign
+hidden0 M11 price in marks: 12288 12290 12286 12288; capacity 1111, digit 0110; minimum letters sign/joint: flat 2/2, union 2/3
+constant refusal, 2+3 blocks: joint minimum 2 despite a useless refusal; 4 late queries, fresh/shared address: 81/31 states
+shear volume : 6 centres, affine defects from both meters, 148 exact zeros each; alternative reading verified
+shear address : 6 centres, affine defects from both meters, 148 exact zeros each; alternative reading verified
+shear monotone : 6 centres, affine defects from both meters, 148 exact zeros each; alternative reading verified
+4 old intervals: 16 sign profiles, 1 input trace, 1 signed bill trace; common ends and trapezoids to j+5; 20 original 148-side controls
+3 intervals, 216 joint refinements, 64 answer profiles vs 4 for one repeated choice; 64 survive any single raw erasure; 24 original 148-side controls
+paid return projection: 32768 known names incl. omissions and versions; at most 1 of 4 tables changes each name, old a fixed, second return exact; enlarged coherent test Gram = I_4
+3 paired sites, all 255 nonempty pattern sets, both command words free; exact K_min = 8 times pattern count, shared 16 < 27 < independent 64; 32 original 148-side controls
+overlap: exact routes for all phases over 4-20 levels; 8192 scalar masks on 81 sites with 13 independent choices
+old cell: exact moment coefficients for 4/16/64/256, periodic average identity, variance bound on 4096 sites
+3 old bits: same outer transports and marked inputs, 8 archives, 64 vs 16 profiles; neighbouring starts through j+4; 30 original 148-side controls incl. 2 simultaneous ties

@@ -81,10 +81,17 @@ def _job(a):
     return a,hess(k,[(r,t)])
 def table(path=os.path.join(os.path.dirname(os.path.abspath(__file__)),'.build','H_table.npz')):
     """Точные коэффициенты H(k)=sum_d H_d exp(i k.d), d из {0,+-1/2,+-1} в каждой плоскости."""
-    from concurrent.futures import ProcessPoolExecutor
-    if os.path.exists(path): z=np.load(path); return z['d'],z['c']
+    from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+    from tempfile import TemporaryDirectory
+
+    if os.path.exists(path):
+        with np.load(path, allow_pickle=False) as z:
+            return z['d'], z['c']
     jobs=[(p,i,j) for p in PAIRS for i in range(5) for j in range(5)]; S={}
-    with ProcessPoolExecutor(4) as ex:
+    # disp3 and other callers construct Fast() at import time. A spawned
+    # interpreter would import that same caller and recursively start a pool.
+    pool = ProcessPoolExecutor if __name__ == "__main__" else ThreadPoolExecutor
+    with pool(4) as ex:
         for a,H in ex.map(_job,jobs): S[a]=H
     ds=[];cs=[]
     for p in PAIRS:
@@ -93,7 +100,15 @@ def table(path=os.path.join(os.path.dirname(os.path.abspath(__file__)),'.build',
                 c=sum(S[p,i,j]*np.exp(-2j*np.pi*(i*u+j*v)/5) for i in range(5) for j in range(5))/25
                 if abs(c).max()<1e-14: continue
                 d=np.zeros(4); d[p[0]]=u/2; d[p[1]]=v/2; ds.append(d); cs.append(c)
-    ds=np.array(ds);cs=np.array(cs); os.makedirs(os.path.dirname(path),exist_ok=True); np.savez_compressed(path,d=ds,c=cs); return ds,cs
+    ds=np.array(ds);cs=np.array(cs)
+    directory = os.path.dirname(path) or "."
+    os.makedirs(directory, exist_ok=True)
+    # Readers may start concurrently. Make only the complete archive visible.
+    with TemporaryDirectory(dir=directory) as staging:
+        tmp = os.path.join(staging, "H_table.npz")
+        np.savez_compressed(tmp, d=ds, c=cs)
+        os.replace(tmp, path)
+    return ds,cs
 class Fast:
     def __init__(s): s.d,s.c=table()
     def __call__(s,k): return np.tensordot(np.exp(1j*(s.d@np.asarray(k))),s.c,1)

@@ -1,0 +1,29 @@
+errors in units of b 9987 6 167499/2500 15001/2500 4984501/500 4984501/500 13751/625
+terminal units 4999/2500 smallest margin over 3 3
+13 lines, 78 pairs, contributions per plane Counter({1: 12, 3: 4})
+double lines and relevant normals
+011 (1, -1, 1) (1, 1, -1) (2, -1, 1) (2, 1, -1)
+012 (1, -2, 1) (1, 2, -1)
+111 (1, -2, 1) (1, 1, -2) (2, -1, -1)
+113 (1, 2, -1) (2, 1, -1)
+123 (1, -2, 1) (1, 1, -1)
+135 (1, -2, 1) (2, 1, -1)
+coincidence tests at 2,4,16; all corner types
+cofactor identity and both double-angle identities
+(1, 2, 3) (1, -2, 1) 4*(x + 1)*(2*x**2 - 1)
+(1, 2, 3) (1, 1, -1) 4*x*(x + 1)*(2*x - 1)
+(1, 3, 5) (1, -2, 1) 8*x**3*(4*x**2 - 3)
+(1, 3, 5) (2, 1, -1) 8*x*(2*x**2 - 1)**2
+123 sum and difference, 135 common ratio
+(1, 2, 3) two modes 20 -64
+(1, 3, 5) two modes 20 -64
+constant and canceled modes: 4,16; common-value obstruction: 45
+123 uniform interval margin with siblings 1/192 terminal exponent > b
+single negative route fails the spacing test
+n 64 site 0 passed 148 max/cut 0
+n 64 site 1 passed 148 max/cut 4115/1236950581248
+n 64 site 16 passed 148 max/cut 17/17179869184
+n 256 site 0 passed 148 max/cut 0
+n 256 site 1 passed 148 max/cut 1727/158329674399744
+n 256 site 64 passed 148 max/cut 5/9895604649984
+transverse perturbation 16 rejections among 148

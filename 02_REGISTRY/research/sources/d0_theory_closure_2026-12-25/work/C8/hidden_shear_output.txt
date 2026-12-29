@@ -1,0 +1,31 @@
+Three readout rows, reduced determinant: 4*(c - 1)**2/9
+Profile transmission and the two opposite signs in (1300) are exact.
+Determinant independent of the shear, F^t d=d, a cross v=-2d.
+Mixed terms vs 48 original loops, both meters, 8 tests within 5e-8.
+Stored E, Phi, y=0 and the two half-rotations through grid 26.
+27 classes. N/t^2 RMS, max vector error, max change in gamma(T) / t^3.
+   8   3.2508480    0.1667645     0.3492915
+  12   3.2245964    0.1044091     8.1202539
+  16   3.2128719    0.0760178     0.7003449
+  24   3.2019230    0.0492994     5.6918954
+  32   3.1967079    0.0364916     0.5143740
+  63   3.1892972    0.0181917     1.4777203
+  64   3.1891804    0.0179021     0.3876372
+  96   3.1867454    0.0118614     0.2816842
+ 127   3.1855695    0.0089394     1.1675363
+ 128   3.1855412    0.0088689     0.3026765
+ 192   3.1843457    0.0058947     0.8796059
+ 256   3.1837512    0.0044144     0.2429076
+At h e_1: component 0 of the normalized difference (1306).
+  12    -4.4132566
+  24    -4.4453195
+  48    -4.4611676
+  96    -4.4705306
+ 192    -4.4767193
+ 255    -4.4786959
+ 256    -4.4787215
+One whole torus per grid, 48 oriented loops and both meters.
+  i  sites     full C6       (981)     e        K        Phi      y   (maxima)
+  3     27  0.00780739  0.00780737 0.007998 0.258652 0.000000 0.005860
+  4    216  0.00790083  0.00790083 0.055228 0.536347 0.000000 0.005860
+  5   1728  0.00789964  0.00789964 0.110455 1.072723 0.000000 0.005860
