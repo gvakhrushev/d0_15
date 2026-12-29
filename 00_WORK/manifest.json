@@ -170,18 +170,6 @@
       "track": "gwosc"
     },
     {
-      "id": "WRK-D0-PDG-COVERAGE",
-      "class": "WORKER",
-      "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "IN_PROGRESS",
-      "affected_claims": [
-        "D0-PASSPORT-PDG-STRICT-001"
-      ],
-      "exit_condition": "\u041f\u0440\u043e\u0432\u0435\u0440\u0438\u0442\u044c \u0440\u0430\u0437\u043b\u0438\u0447\u0438\u043c\u043e\u0441\u0442\u044c \u043f\u043e\u0440\u043e\u0433\u0430 PDG \u043d\u0430 \u0432\u0441\u0451\u043c \u0438\u043d\u0442\u0435\u0440\u0432\u0430\u043b\u0435 \u043c\u0430\u0441\u0441 \u0441 \u043f\u0440\u0438\u0432\u044f\u0437\u043a\u043e\u0439 \u043a \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u044e\u0449\u0435\u043c\u0443 \u0430\u043b\u0433\u043e\u0440\u0438\u0442\u043c\u0443.",
-      "brief": "00_WORK/tasks/WRK-D0-PDG-COVERAGE.md",
-      "track": "spectra"
-    },
-    {
       "id": "WRK-D0-CORE13-JOINT-ERRORS",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",
