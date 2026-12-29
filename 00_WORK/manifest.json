@@ -94,19 +94,6 @@
       "track": "records"
     },
     {
-      "id": "WRK-D0-CONDENSED-OPERATORS",
-      "class": "WORKER",
-      "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "IN_PROGRESS",
-      "affected_claims": [
-        "D0-LEAN-CORE-001",
-        "D0-CONDENSED-GOLDEN-WEIGHT-ANCHOR-001"
-      ],
-      "exit_condition": "Prove criterion (10), uniqueness and both countercontrols in Lean, then apply it to both golden operators on glued sections and complete finite blocks.",
-      "brief": "00_WORK/tasks/WRK-D0-CONDENSED-OPERATORS.md",
-      "track": "operators"
-    },
-    {
       "id": "WRK-D0-BOOKS-AND-CLEANUP",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",
