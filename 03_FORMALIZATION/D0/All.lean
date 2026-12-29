@@ -288,6 +288,7 @@ import D0.GRClosure.CompactCurvedFamily
 import D0.GRClosure.ConnesSpectralTripleTorus
 import D0.GRClosure.CoreFamily
 import D0.GRClosure.Curved4DRealization
+import D0.GRClosure.CurvedLorentzianBianchi
 import D0.GRClosure.GlobalSynthesis
 import D0.GRClosure.HeatTraceWeylAsymptotics
 import D0.GRClosure.M1InvolutiveReturn
@@ -298,6 +299,7 @@ import D0.GRClosure.Q8EYMBianchi
 import D0.GRClosure.R5CliffordFockDichotomy
 import D0.GRClosure.RAW216StencilThreshold
 import D0.GRClosure.RealizationPrototype
+import D0.GRClosure.SeeleyDeWittCurvature
 import D0.Gauge.AlbertSMProjection
 import D0.Gauge.AnomalySums
 import D0.Gauge.BianchiResidual
