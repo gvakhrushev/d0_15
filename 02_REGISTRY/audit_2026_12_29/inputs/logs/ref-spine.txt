@@ -1,0 +1,68 @@
+✔ [1830/1858] Built D0.GRClosure.CoreFamily (59s)
+✔ [2043/2051] Built D0.GRClosure.M1InvolutiveReturn (21s)
+✔ [2047/2052] Built D0.GRClosure.Cech0GlobalContinuation (10s)
+✔ [2048/2052] Built D0.GRClosure.NonlinearMeshLift (27s)
+✔ [2050/2053] Built D0.GRClosure.RAW216StencilThreshold (8.6s)
+✔ [2051/2054] Built D0.GRClosure.Q8EYMBianchi (15s)
+✔ [2052/2055] Built D0.GRClosure.GlobalSynthesis (31s)
+✔ [2053/2055] Built D0.GRClosure.RealizationPrototype (14s)
+✔ [2054/2056] Built D0.GRClosure.Curved4DRealization (31s)
+✔ [2073/2075] Built D0.GRClosure.CompactCoframeInfSup (42s)
+✔ [2074/2098] Built D0.GRClosure.CompactCurvedFamily (39s)
+✔ [3290/3309] Built D0.Combinatorics.PhaseTower (72s)
+✔ [3292/3309] Built D0.Combinatorics.PhaseTowerMinimality (63s)
+✔ [3293/3310] Built D0.Condensed.ColumnFiniteSolidTower (58s)
+✔ [3294/3311] Built D0.Combinatorics.PhaseTowerControls (46s)
+✔ [3295/3312] Built D0.GRClosure.CliffordSpinLorentz (50s)
+✔ [3296/3312] Built D0.Combinatorics.PhaseTowerRecursion (57s)
+✔ [3297/3313] Built D0.GRClosure.M1RealizationBoundary (31s)
+✔ [3298/3313] Built D0.GRClosure.R5CliffordFockDichotomy (28s)
+✔ [3299/3313] Built D0.Geometry.SpectralTower (33s)
+✔ [3300/3314] Built D0.Combinatorics.InfinitePhaseTower (70s)
+✔ [3301/3315] Built D0.Geometry.CovarianceTower (100s)
+✔ [3302/3315] Built D0.Geometry.InfiniteSpectralTower (84s)
+✔ [3303/3315] Built D0.Geometry.ArchiveRefinementTower (111s)
+✔ [3304/3315] Built D0.Geometry.ArchiveLightProfinite (45s)
+✔ [3305/3315] Built D0.Foundation.ContinuumAsInverseLimit (42s)
+✔ [3306/3315] Built D0.Condensed.LightVerificationSheaf (72s)
+✔ [3307/3315] Built D0.Condensed.LightSolidLiquidBridge (110s)
+✔ [3308/3315] Built D0.Condensed.GoldenMarkovPartition (66s)
+✔ [3309/3315] Built D0.Condensed.MittagLefflerCovariance (69s)
+✔ [3310/3315] Built D0.Condensed.GoldenTorusCoding (51s)
+✔ [3311/3315] Built D0.Condensed.LightLiquidFunctor (57s)
+✔ [3312/3315] Built D0.Condensed.GoldenTorusSurjectivity (58s)
+✔ [3313/3315] Built D0.Condensed.CoframeCovarianceTower (41s)
+✔ [3314/3324] Built D0.GRClosure.NonlinearCurved4DGR (21s)
+✔ [3474/3485] Built D0.Condensed.TorusMeasureUniqueness (47s)
+✔ [3573/3575] Built D0.Core.FiniteTypes (51s)
+✔ [3574/3577] Built D0.Core.DyadABCD (54s)
+⚠ [3576/3582] Built D0.Matter.FiniteSelector (52s)
+warning: D0/Matter/FiniteSelector.lean:16:0: Definition `D0.Matter.finiteSelectorSupportFintype` of class type must be marked with `@[reducible]` or `@[implicit_reducible]`
+⚠ [3577/3582] Built D0.Foundation.M1Predicate (48s)
+warning: D0/Foundation/M1Predicate.lean:77:16: unused variable `b`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3578/3582] Built D0.Condensed.GoldenRGFlow (51s)
+⚠ [3579/3582] Built D0.Foundation.ObservableCompletionCanonicity (56s)
+warning: D0/Foundation/ObservableCompletionCanonicity.lean:129:8: unused variable `hc₀`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: D0/Foundation/ObservableCompletionCanonicity.lean:130:8: unused variable `hconst`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: D0/Foundation/ObservableCompletionCanonicity.lean:133:8: unused variable `ha`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: D0/Foundation/ObservableCompletionCanonicity.lean:133:28: unused variable `hb`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: D0/Foundation/ObservableCompletionCanonicity.lean:133:48: unused variable `hne`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: D0/Foundation/ObservableCompletionCanonicity.lean:135:50: unused variable `hex`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3580/3582] Built D0.Geometry.ArchiveCARFockCarrier (58s)
+✔ [3581/3582] Built D0.Geometry.ArchiveConcreteSpectralPropinquity (85s)
+✔ [3582/3582] Built D0.Condensed.TorusSpectralPropinquity (116s)
+Build completed successfully (3582 jobs).

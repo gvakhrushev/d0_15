@@ -1,0 +1,6 @@
+geometric sums: 30 factorizations, odd strides OK
+bad pre-division weights at r=1: 168 largest square 32
+prolongation by 2 squared ratios x,y,z,value 181/232 17/20 5141/5168 48497/65024
+prolongation by 4 squared ratios x,y,z,value 673/928 13/16 20537/20672 710609/1040384
+prolongation by 8 squared ratios x,y,z,value 2641/3712 257/320 82121/82688 11109137/16646144
+wrong piecewise-constant transfer: squared cost x N

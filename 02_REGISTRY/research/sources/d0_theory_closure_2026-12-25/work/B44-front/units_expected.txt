@@ -1,0 +1,9 @@
+48 loops vs. (6): exact Laurent identity, 4 independent phases, 11 metric inputs
+48 loops vs. (6), full column rank with scalar and all origins
+1, 2, 3, 4 active axes: 3 6 3 3 total 15
+omitting active angular equations at m=4: rank 2 of 5
+scalar shift symbol, all 64 matrix entries, four gradients: identities (4), (9)
+null n 64 ceil(10^8 * max error), gradients and stress 56956 24618
+null n 256 ceil(10^8 * max error), gradients and stress 14242 6117
+relaxed storage, n 64 both parities, 148 exact zeros, N=I, S exceeds scale
+relaxed storage, n 256 both parities, 148 exact zeros, N=I, S exceeds scale

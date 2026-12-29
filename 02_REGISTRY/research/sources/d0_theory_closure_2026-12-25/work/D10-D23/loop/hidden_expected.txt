@@ -1,0 +1,8 @@
+48 loops per measure, 24 reversals, no h^-2 term
+A01, y0, K1, K2, K3: signed h^-1 coefficients and y0 at h^0 exact
+Coefficients at h^0 through epsilon^3: all five rows exact
+Midpoint, primitive, angular correction and hidden third derivative exact
+Compact transition: zeroth and second moments vanish, first by parity
+n=2^28, x=1/2: 148 sides below sqrt(h)/100000
+n=2^42, x=1/2: 148 sides below sqrt(h)/100000
+n=2^42, x=0: both signs reject 1,5 without U and 22,46 without edge corrections

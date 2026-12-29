@@ -1,0 +1,4 @@
+Noether, M_z, reduced bilinear form and passive angle: 12 metrics/phases, 30 transverse basis vectors
+All phases, C2 residual at 45: 3*(3*b**2 + 6*b - 2)/(8*(3*b - 1))
+Two roots, both give an admissible H: [-1 + sqrt(15)/3, -sqrt(15)/3 - 1]
+Old vs child passive angle: minor = 3*sqrt(3)*S*(-S**2 + 3*c**2)/2

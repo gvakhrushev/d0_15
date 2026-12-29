@@ -1,0 +1,5 @@
+P1-P4: 3 metrics x 2 rational angles, 24 symbolic inputs; ranks 6,4, P3 signs exact
+P9: half-step and 4 branches exact; 111 has zero mismatch, 211 spans two directions
+P8: growth minus sum(p^2) is sum of 3 squares; loss of zeroth moment fails
+32^3 -> 16^3: saturation and coset warning; shifted planes can give the same old data
+5,7,9: dyadic masses at depths 2,3,4 agree with the exact finite moments, not uniform

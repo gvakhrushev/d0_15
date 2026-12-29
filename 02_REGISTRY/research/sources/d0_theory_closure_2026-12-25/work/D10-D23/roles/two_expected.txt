@@ -1,0 +1,6 @@
+Sk19: 1536 full meetings, X and D, old signed axes and sides
+Q8: d=4, first=2, one polarity=4, difference=2
+D4: d=4, first=2, one polarity=4, difference=2
+S3±: d=6, first=3, one polarity=6, difference=2
+S3±: each signed input has error 1/4 at the randomized boundary
+Q8 x C2: d=8, first=4, one polarity=8, difference=4

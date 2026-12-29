@@ -1,0 +1,3 @@
+C2: rank 7, six-by-six determinant -16 scalar -12, GL change exact
+2808 isolated signed pairs, an adjacent pair has 5 representations
+all 13 waves, two sectors, j=4,6,8: fixed-column variation unchanged

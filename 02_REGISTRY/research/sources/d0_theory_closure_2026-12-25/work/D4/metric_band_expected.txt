@@ -1,0 +1,12 @@
+two Laurent identities, opposite sign rejected, six ordered Christoffel columns, margin 13/1250
+exact 6^3 sites, all seven nonzero parity points, raw nonzero control
+both curls vanish yet the unfiltered quadratic row has maximum 37
+n 64 site 0 nine zero transverse differences, 148/148, max/cut 0
+n 64 site 1 nine zero transverse differences, 148/148, max/cut 4115/1236950581248
+n 64 site 16 nine zero transverse differences, 148/148, max/cut 17/17179869184
+n 256 site 0 nine zero transverse differences, 148/148, max/cut 0
+n 256 site 1 nine zero transverse differences, 148/148, max/cut 1727/158329674399744
+n 256 site 64 nine zero transverse differences, 148/148, max/cut 5/9895604649984
+n 1024 site 0 nine zero transverse differences, 148/148, max/cut 0
+n 1024 site 1 nine zero transverse differences, 148/148, max/cut 1981/81064793292668928
+n 1024 site 256 nine zero transverse differences, 148/148, max/cut 343/18014398509481984

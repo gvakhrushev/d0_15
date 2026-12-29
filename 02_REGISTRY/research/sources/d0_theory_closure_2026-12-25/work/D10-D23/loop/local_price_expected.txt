@@ -1,0 +1,5 @@
+Two diagonals, the third axis, both orders and four children: exact identities.
+48 loops: five continuum moments, odd linear and even bilinear kernels, weight 1/4.
+12 endpoint changes: exact square weight, missing start factor fails in all 12.
+128 frame derivative probes: torsion and connection cancel. Missing dOmega: [72, 96].
+Rank 2 null trace and rank 1 null line separated. Orientation switch loses a minor.

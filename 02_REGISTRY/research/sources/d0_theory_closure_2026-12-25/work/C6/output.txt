@@ -1,0 +1,6 @@
+internal 28x28 determinant OK, z_minus = 4 inv(g) s p_minus
+four plaquettes including passive plane OK
+j 6 mean square increment / h 16.484122
+j 10 mean square increment / h 16.773235
+j 14 mean square increment / h 16.791307
+j 18 mean square increment / h 16.792436

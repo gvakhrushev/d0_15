@@ -1,0 +1,10 @@
+central primitive: exact
+two refinements: 63 parents, 504 children
+cores 64 transport norm 129/65
+cores 1024 transport norm 1089/65
+cores 65536 transport norm 65601/65
+h=2^-6: e,K,Phi < 1e-7, y 2.48e-02, storage/h 2.35e-01
+h=2^-8: e,K,Phi < 1e-7, y 1.04e-02, storage/h 1.65e-01
+h=2^-10: e,K,Phi < 1e-7, y 3.78e-03, storage/h 3.06e-02
+h=2^-12: e,K,Phi < 1e-7, y 3.36e-04, storage/h 4.05e-03
+negative control with K=0 detected

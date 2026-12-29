@@ -1,0 +1,9 @@
+Explicit targets 35 missing from command ['D0.Condensed.CondensedPhiVacuum', 'D0.Condensed.OperatorNaturality', 'D0.Condensed.ProfiniteSupport', 'D0.Condensed.ProjectiveSystem', 'D0.Condensed.SolidPhi']
+Other axioms Counter({'D0.qEW_forced._native.native_decide.ax_1_1': 11, 'D0.totient_44._native.native_decide.ax_1_1': 11, 'D0.totient_710._native.native_decide.ax_1_1': 11, 'D0.lcm_abcd_v11._native.native_decide.ax_1_1': 11, 'D0.phi_vacuum_stage_card_eq_two._native.native_decide.ax_1_1': 3})
+Name occurrences, distinct, by kind 2089 2089 Counter({'theorem': 1156, 'definition': 799, 'constructor': 45, 'recursor': 44, 'inductive': 44, 'axiom': 1})
+In backticks, with underscore 151 distinct 143
+Matches by occurrence Counter({1: 129, 0: 22})
+No match ['CONDITIONAL_INTERFACE_STUB', 'CORE_CONSTRUCTIVE_SPINE', 'ELEMENTARY_OR_TINY_CHECK', 'FINITE_ALGEBRAIC_SUPPORT', 'FROZEN_EMPIRICAL_WRAPPER', 'commutator_frobenius_bound', 'connesReconstruction_witness', 'curved_fiber_cauchy_bridge', 'curved_fiber_stage_bridge_length', 'deSitter_scalarCurvature', 'diffAlg4_first_order', 'dirac_S4_heatTrace_asymptotic', 'flrw_einstein_covDiv_zero', 'gamma5_anticomm_dirac', 'golden_refinement_bridge_tendsto_zero', 'parryArea_add', 's4_seeleyDeWitt_a2_density_tendsto_zero', 's4_seeleyDeWitt_a2_eq_einsteinHilbert', 's4_seeleyDeWitt_a2_ne_zero', 'torusCode_interior_unique', 'unique_einstein_coefficient_from_bounce', 'volume_unitSquare_boundary_eq_zero']
+Multiple []
+Lean-like names only 146 138 17 directly checked destinations
+Nonstandard axioms 5 have baseline kernel checks in identical sources

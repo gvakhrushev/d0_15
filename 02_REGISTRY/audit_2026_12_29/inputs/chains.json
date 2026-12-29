@@ -1,0 +1,106 @@
+{
+  "flat_permutations_checked": 5904,
+  "flat_4d_C": [
+    [
+      "4",
+      "9",
+      "72/5"
+    ],
+    [
+      "9",
+      "527/22",
+      "197696/4719"
+    ],
+    [
+      "72/5",
+      "197696/4719",
+      "123120/1573"
+    ]
+  ],
+  "principal_minors": [
+    "4",
+    "163/11",
+    "17337109136/556724025"
+  ],
+  "test_z": {
+    "vector": [
+      "70",
+      "-84",
+      "33"
+    ],
+    "lead_variance": "327464/143",
+    "cov_z": "327464/143",
+    "asymptotic_sd": 47.853506057111865,
+    "exact_flat_sd_N1M_tau_quarter": 0.7657920364985931,
+    "subtract_z": "1",
+    "decorrelated": [
+      "0",
+      "0",
+      "0"
+    ],
+    "new_variance": "0",
+    "new_asymptotic_sd": 0.0,
+    "fraction_saved": 1.0
+  },
+  "R": {
+    "vector": [
+      "2205/2",
+      "-945/2",
+      "0"
+    ],
+    "lead_variance": "73327275/88",
+    "cov_z": "-13356/13",
+    "asymptotic_sd": 912.8332206029553,
+    "exact_flat_sd_N1M_tau_quarter": 14.605736356424112,
+    "subtract_z": "-36729/81866",
+    "decorrelated": [
+      "92828295/81866",
+      "-41766921/81866",
+      "1212057/81866"
+    ],
+    "new_variance": "38997985207419/46827352",
+    "new_asymptotic_sd": 912.580711388802,
+    "fraction_saved": 0.0005531663040459801
+  },
+  "Ruu": {
+    "vector": [
+      "-315",
+      "315/2",
+      "0"
+    ],
+    "lead_variance": "8632575/88",
+    "cov_z": "3906/13",
+    "asymptotic_sd": 313.205113594619,
+    "exact_flat_sd_N1M_tau_quarter": 5.011415307156086,
+    "subtract_z": "21483/163732",
+    "decorrelated": [
+      "-26539695/81866",
+      "13796181/81866",
+      "-708939/163732"
+    ],
+    "new_variance": "4591797425019/46827352",
+    "new_asymptotic_sd": 313.1421723903142,
+    "fraction_saved": 0.00040187645278218014
+  },
+  "P": {
+    "vector": [
+      "315/2",
+      "0",
+      "0"
+    ],
+    "lead_variance": "99225",
+    "cov_z": "-126",
+    "asymptotic_sd": 315.0,
+    "exact_flat_sd_N1M_tau_quarter": 5.040008820001103,
+    "subtract_z": "-9009/163732",
+    "decorrelated": [
+      "6604605/40933",
+      "-189189/40933",
+      "297297/163732"
+    ],
+    "new_variance": "8122586283/81866",
+    "new_asymptotic_sd": 314.9889952393291,
+    "fraction_saved": 6.987027581657831e-05
+  },
+  "cross_R_uu": "-23714775/88"
+}

@@ -1,0 +1,8 @@
+Q8: 8 schedules, 2 pass, Sk19 for 2x64x16 triples of positive calls OK
+Sk20 and signed determinant, all 4096 tuples: {-1: 192, 0: 3712, 1: 192}
+independent thresholds: determinant 352 active matches 3248 zero matches 40960
+signed names 4 neutral opposite 1 different 1 partners False
+signed names 16 neutral opposite 6/7 different 6/7 partners True
+signed names 24 neutral opposite 3/11 different 1 partners True
+256 holders, 8 axes: all 28 exchanges opposite; full reachability by toggles
+D3 register checks OK

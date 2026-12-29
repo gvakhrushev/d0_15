@@ -116,6 +116,24 @@ Only then mark it Ready. A GR research PR with no new accepted step fails
 at Ready. A lost acceptance fails even in Draft. Reviewed exclusions remain
 visible for the next attempt. The separate scope and Lean checks still apply.
 
+### Recovery of the historical working copies in PR 488
+
+On 29 December 2026 the owner authorised removing the 2,852 redundant
+copies from the default checkout after checking their recovery. This
+[one transfer](../../tools/gr_archive.py) requires PR 488 at
+`256d3d715bcd45230117f159df82b8ba2faa845f`, the actual merge parents and
+an exact fingerprint for the deletions and three recovery guides. The
+tag `d0-recovery-20261224` must point to
+[`a66b2e734`](https://github.com/gvakhrushev/d0_15/tree/a66b2e73421a3cf476c90e0e74a32f2bb21a8a1f/90_ARCHIVE).
+The three original directories must match that tree before transfer.
+A changed path, object, file mode or guide blocks the transfer.
+
+Fetch the tag before running `python3 -B tools/test_archive_recovery.py`
+in the reduced checkout. The original files and their instructions remain
+available with `git worktree add --detach ../d0-recovered d0-recovery-20261224`.
+This decision concerns storage only. Scientific decisions stay unchanged
+and the progress measurement gains no credit.
+
 ### Verified draft material
 
 A researcher can inspect supporting work on main without assigning it to an
@@ -159,6 +177,72 @@ label nor a digest supplied in a PR description grants permission. The command
 | `december-b` | `0b43411e51333bae73899e5faa390d2191b16b4becf41430c966b76bf7460fd6` | B1, B2, B4, B44-front and the original study (993 paths) |
 | `december-c` | `f4d15c57a9dd42ddd7553604692ee8dbd79a0a116e7087270e36ab5668990561` | C1 through C12 (1370 paths) |
 | `december-d` | `c6287c177b29da19b04abb97a4dfb760cea03589838b5d97739c98d3f8b2cc63` | D3, D4 and D8 through D23 (962 paths) |
+| `core-support` | `45d313b118f8eac0e8a384ea85f9a5847340fa3c934d67229c9e2b39c0684ac5` | Scoped Core Paper modules, finite tests and reading guide (37 paths) |
+| `core-grid-heat` | `c534949265304a93bb158496179b03169522d081f6d00fc065c8a43c3f45206f` | Matrix observations, heat sums, commutators and grid estimates (11 paths) |
+| `core-flrw-series` | `e897981d966e05ca60246e28db7bfb095d41d4619fd51344a9ddea4153ee8b6b` | Spatially flat FLRW calculations and a prescribed infinite heat series (8 paths) |
+| `core-typed-readings` | `8b2e72953c0e57ef9ef6557f92a77e950449eccea991f8d89cf3c6ea0feda77e` | Seven separate examples and a repeated finite norm predicate (8 paths) |
+| `core-radial-action` | `9dc8dbddac2c47e5fb82bf2aec3905ff72bbc52063dcc5e20b40e36798ab0162` | Radial component identities and a product of prescribed heat series (8 paths) |
+| `core-charged-series` | `405648bad88c56c65ca76460a1f6ebe01a0d2c2639e64e69523735bcca1b43aa` | Charged profiles, a fourth heat coefficient and an exact quartic (8 paths) |
+| `core-friedmann-scaling` | `b7d36fd8d7ac84312c8eaf881f09e63c9410b8052af4913816b0e646478f459b` | Fluid equations on FLRW and a prescribed scaling law (8 paths) |
+| `core-kottler-flow` | `188a8cd34969cbf9949a8e7b28202fe4b592a3fe7118ecfd5ba574bf9a0c67fb` | Kottler profiles and affine running with assigned coefficients (8 paths) |
+| `core-rnds-quartic` | `ecca7b33027e31344d686774f474c34e10a0ae93b04ece5109b39637c9faf6cb` | Two charged roots and a prescribed quartic trajectory (8 paths) |
+| `core-charge-rates` | `68830db807acc9ddc7b5a5424be7d9e9a5d44aab2b26c9b89c1e52206be6a92d` | Charged entropy derivatives and prescribed running rates (8 paths) |
+| `december-additions` | `161119d6c92b622d349a3898bef1f9851bbc89f7bb8759b01fa82f9a2f36b377` | C3, D8 and D10 working files with a draft notice and separate replay (12 paths) |
+| `december-d18-d19` | `5e2b766435acde52ca4e87b3df583933754ea16979dc7216e3e5f288f45a7b5c` | D18 and D19 [original history](https://github.com/gvakhrushev/d0_15/commit/7621042d20d584ad1a559f29506fade9b1ca5848) and [verified delivery](https://github.com/gvakhrushev/d0_15/pull/571) (11 notes, 9 checks, 9 records, runner and notice) |
+| `affine-replay` | `b6f0c6922484e2a1b95cc160918c9ce40c559e704514d08bba986b724eeb193d` | Repeat just the three exact computations in [#566](https://github.com/gvakhrushev/d0_15/pull/566) (3 existing programs) |
+| `december-links` | `274e9cf6b1ba6419bbc55b69eccd5c5ec010a88d2c3ec6aa5812c3e6058d6573` | Pin twelve research links and correct five line ranges in existing draft text (16 paths) |
+| `core-regressions` | `a6b903819493366e8b46e2741555620e2f355251a03b235c532caa46bce45d15` | Exact R5 bounds and numerical checks for Tracks 10, 21, 22 and 23, with their guide and inventory (7 paths) |
+| `december-b42` | `ce174c48bc358f41a9e07c3635dbe9e93abb2c3f647ed55f14f11b2fef7baf66` | Distinguish the five separate margin runs from the failing joint sample. Preserve the operators and expected output (2 paths) |
+| `december-replay` | `cde75b05f9852f89e7e217de9834379c5c672c7365033bed23107a768f0fd494` | Clean table initialization, finite comparisons, regression tests and guide. No reference outputs (4 paths) |
+| `december-width` | `b9870f69e5c7683f3cb18d22d0c74bed660a1df4ee150aacb29c27699cbd21c4` | One archive guide and the exact merge retaining three historical inputs, including seven width files |
+| `december-b409` | `b1967157b5e4003f6c6337c0dc1561ff61f90ebeabcc45f21324bf70420b8206` | B4-09 imports, finite Ricci checks and replay instructions (4 paths) |
+
+**Three finite checks in [#566](https://github.com/gvakhrushev/d0_15/pull/566).**
+
+> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+
+The [original programs](https://github.com/gvakhrushev/d0_15/tree/6b29629407edc18f62cb533cd6c3d237c77cd5c9/02_REGISTRY/research/certificates)
+failed at the selector comparison, the Lorentz square and the second spatial
+axis. The [reviewed corrections](https://github.com/gvakhrushev/d0_15/commit/133be90a70a2792ea2317b81f7ab28f1298b3fdd)
+compare rational coefficients, retain the old pair with equal Lorentz
+squares and choose the axis from the input signs. All sixteen entries
+are checked separately in each of the three planes. This calculation leaves
+cross-coupled completions and disconnected finite-amplitude branches open.
+The programs retain their research status. No application or decision of
+the accepted family changes.
+
+The Core Paper delivery adapts [the proposed supporting modules](https://github.com/gvakhrushev/d0_15/tree/3f81a30f99e5fbe094bfe963397e977c035c966d/03_FORMALIZATION/D0/GRClosure)
+on top of [the torus and coframe changes](https://github.com/gvakhrushev/d0_15/pull/523).
+It adds 15 Lean files with a draft notice, 18 Python files and an inventory
+of source declarations. The two existing files may only gain the matching
+`EXPLICIT_SUPPORT` rows and generated imports. A change to the underlying
+claims, Lean proof of the reviewed family or historical evidence is outside
+this receipt. The draft has its own hypotheses for the family, the probes
+and the dynamics. Check them before using any of its lemmas.
+
+The next delivery uses [Track 18](https://github.com/gvakhrushev/d0_15/commit/d14a951819a725520564b857144cb695578c2fcd)
+and [Track 19](https://github.com/gvakhrushev/d0_15/commit/fa242b43258aca8a15892f9dc6eca66c4f229102).
+It adds four supporting modules and two finite checks. The five edits cover
+their imports, support rows, inventory, draft guide and two entries in the
+example runner. The original checks stay in place. The examples examine the
+role of the cutoff, the supplied upper bounds and the derivations. Quantum
+distance, spectral reconstruction and a physical Weyl law remain open.
+
+Track 20 has a separate receipt for two modules, their common numerical
+check and the same five index or guide files. It retains all earlier runner
+entries. The FLRW metric and the coefficients of the heat series are inputs.
+The time component detects the trace coefficient where the scalar derivative
+is nonzero. A positive constant scalar alone leaves the coefficient free.
+The large-radius density limit is distinct from the small-time expansion.
+
+The B4-09 follow-up preserves [the original B snapshot](https://github.com/gvakhrushev/d0_15/pull/518)
+and its expected outputs in Git. It restores three definitions from
+[`268ee1a19`](https://github.com/gvakhrushev/d0_15/commit/268ee1a19356577373d4750893f2abdfebaf3009)
+and checks all residuals for finiteness. Draw 167 has split signature and
+must be rejected by the Lorentzian volume check. Draw 201 completes the
+200 admissible samples. The other two comparisons retain every draw.
+This separate fingerprint covers both scripts, the local replay guide and the
+series B notice. Historical outputs and earlier caveats stay available.
 
 <a id="which-physical-step-is-still-missing"></a>
 

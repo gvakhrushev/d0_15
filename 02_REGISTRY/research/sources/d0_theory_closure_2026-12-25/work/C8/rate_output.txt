@@ -1,0 +1,3 @@
+Exact: P factorization, even steps 2..128, cubic identity with boundary factors
+Exact: integer path error and comparison of nested midpoints at 10872 sites
+Exact: exponent balances (48)-(51), gain at alpha=1/2 beta=3/4: 1/221616

@@ -1,0 +1,7 @@
+rows 74 principal ranks 28 28 28 28
+edges 200 reached 74 equality rank 73
+wedge rank 74 independent direction matrices 4
+bounded control min max 5/4 461/4
+oriented nonzero entries 400 edges 200 all four sign pairs reachable; strict margins on both sides
+from row 64 reached 74 restricted ranks 4 4 4 4 4 4
+staircase bounds 0, 5; one-sector minor 2, both sectors 4

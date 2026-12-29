@@ -1,0 +1,11 @@
+diagonal transport ranks 16/16 with metric, 12/16 in angular transport block, nuisance [1, 1, 1, 1]
+one null transport ranks 16/16 with metric, 12/16 in angular transport block, nuisance [4, 4, 4, 4]
+four null transport ranks 16/16 with metric, 12/16 in angular transport block, nuisance [4, 4, 4, 4]
+four dual null transport ranks 16/16 with metric, 12/16 in angular transport block, nuisance [4, 4, 4, 4]
+regular edge, noncommuting frame changes: exact endpoint congruence, 6 generators
+n=256, tilt=1/4, both parities: 148 pass, S=0, angular gap=0.25
+n=4096, tilt=1/4, both parities: 148 pass, S=0, angular gap=0.25
+n=4096, tilt=1/8, both parities: 148 pass, S=0, angular gap=0.125
+n=4096 sign=+1 rounded derivatives=144, max error/h=2.650182
+n=4096 sign=-1 rounded derivatives=144, max error/h=2.650182
+n=65536 sign=-1 rounded derivatives=144, max error/h=2.647448

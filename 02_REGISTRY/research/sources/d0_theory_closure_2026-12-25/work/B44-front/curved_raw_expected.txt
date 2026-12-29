@@ -1,0 +1,8 @@
+Both scalar equations, all 16 G=kappa*T, kappa=2/(1+4*s^2). Cases 1, 2/5, 2
+meter 1: 24 link derivatives zero, 3 nontrivial angular/shift cancellations
+meter 2: all local square types, four starts and four varied edges, same reversed shifts
+all phases: linear storage, affine shortfall / h = r1/2 at zero
+n=64, center=(2, 1, 3, -1): 148 equal by sector, all pass, nonzero counts. Open 01 differs
+n=4096, center=(0, 0, 0, 0): 148 equal by sector, all pass, nonzero counts. Open 01 differs
+n=4096, 27 phases, 96 individual bits equal. Refusals 1368/2592
+Difference S(-0,-3)-S(-2,-3) on r1: pass versus refusal at y0 in both signs, k=1

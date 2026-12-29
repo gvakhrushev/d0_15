@@ -1,0 +1,13 @@
+D opposite-edge calculation: 12 widths 4^6 through 4^17, both signs
+n=4096 old and recovered: 4x148=592 signed questions; row 66 at 63,64,65: YES YES NO
+A all 148 increments unchanged; B rows 66 and 70: old 1 and 4 thresholds, mixed 1 and 1; C row 70: 1 and 1
+D rows 66 and 70: old 1 and 1+16/n^4 thresholds, vanishing perturbation 1 and 1
+B metric row 5, raw price / signed unit: -1/2 and 1/4; all assertions hold on both sides
+n=65536 old and recovered: 4x148=592 signed questions; row 66 at 255,256,257: YES YES NO
+A all 148 increments unchanged; B rows 66 and 70: old 1 and 4 thresholds, mixed 1 and 1; C row 70: 1 and 1
+D rows 66 and 70: old 1 and 1+16/n^4 thresholds, vanishing perturbation 1 and 1
+B metric row 5, raw price / signed unit: -1/2 and 1/4; all assertions hold on both sides
+n=1048576 old and recovered: 4x148=592 signed questions; row 66 at 1023,1024,1025: YES YES NO
+A all 148 increments unchanged; B rows 66 and 70: old 1 and 4 thresholds, mixed 1 and 1; C row 70: 1 and 1
+D rows 66 and 70: old 1 and 1+16/n^4 thresholds, vanishing perturbation 1 and 1
+B metric row 5, raw price / signed unit: -1/2 and 1/4; all assertions hold on both sides

@@ -1,0 +1,6 @@
+8: exchange=1, reverse=1, repeat=1, class=2
+square: exchange=1, reverse=0, repeat=1, class=2
+16: exchange=4/9, reverse=4/9, repeat=1/9, class=4
+12: exchange=1/4, reverse=1/4, repeat=1, class=2
+512 triples, 192 active, 48 with order on the unique positive axis
+4096 signed comparisons, orientation factor 1 for (A,B,C,D)

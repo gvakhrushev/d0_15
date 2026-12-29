@@ -1,0 +1,5 @@
+# Keep the payload reproducible on checkouts with automatic CRLF conversion.
+*.md text eol=lf
+inputs/** text eol=lf
+# This original csv.writer output is checked byte for byte by gw_switch.py.
+inputs/gw-switch-bounds.csv -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab

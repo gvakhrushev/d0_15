@@ -1,0 +1,14 @@
+structure D0.Bridge.BridgeAssumption.SmoothInterpolationAssumptions : Type 1
+number of parameters: 0
+fields:
+  D0.Bridge.BridgeAssumption.SmoothInterpolationAssumptions.Coupling : Type
+  D0.Bridge.BridgeAssumption.SmoothInterpolationAssumptions.scale : {ℤ ℝ : Type} → ℤ → ℝ
+  D0.Bridge.BridgeAssumption.SmoothInterpolationAssumptions.beta : self.Coupling → self.Coupling
+  D0.Bridge.BridgeAssumption.SmoothInterpolationAssumptions.interpolation_exists : Prop
+  D0.Bridge.BridgeAssumption.SmoothInterpolationAssumptions.interpolation_valid : self.interpolation_exists
+constructor:
+  D0.Bridge.BridgeAssumption.SmoothInterpolationAssumptions.mk (Coupling : Type) (scale : {ℤ ℝ : Type} → ℤ → ℝ)
+    (beta : Coupling → Coupling) (interpolation_exists : Prop) (interpolation_valid : interpolation_exists) :
+    SmoothInterpolationAssumptions
+SmoothInterpolationAssumptions.scale : SmoothInterpolationAssumptions → {ℤ ℝ : Type} → ℤ → ℝ
+'D0Audit.smooth_input_empty' does not depend on any axioms

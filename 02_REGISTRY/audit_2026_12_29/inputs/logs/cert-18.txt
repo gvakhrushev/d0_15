@@ -1,0 +1,1 @@
+TRACK 18 PASS: noncommutative 16-state CAR fiber Rieffel Lip-norm & propinquity + 4D torus heat-trace factorization, zero-mode persistence (16 vs 0), and D=4 Weyl uniqueness verified.

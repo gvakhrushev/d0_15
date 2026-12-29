@@ -1,0 +1,8 @@
+111 nonzero real ratios: [-2, -1, -1/2, 1]
+211 nonzero real ratios: [-2, -1, 1, 2]
+211: circular pair hides the difference, sum survives, ratio 4 obstructed
+physical blocks in both sectors: ratio 4 before, 8 after, wrong sign rejected
+dyadic series, j 6 stored, coefficient at ratio 4: -0.23875554
+dyadic series, j 7 stored, coefficient at ratio 4: -0.23875554
+dyadic series, j 8 stored, coefficient at ratio 4: -0.23875554
+dyadic series, j 9 stored, coefficient at ratio 4: -0.23875554

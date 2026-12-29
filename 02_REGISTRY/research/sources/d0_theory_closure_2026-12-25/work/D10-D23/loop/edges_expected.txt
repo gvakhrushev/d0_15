@@ -1,0 +1,7 @@
+256 oriented faces, 1024 distinct positive edges, multiplicity 1
+generic n 4096 all four exact, 100 scalar readings, ceil(1000*2*M*error) 200
+null n 4096 all four exact, 100 scalar readings, ceil(1000*2*M*error) 126
+wrong-law-01 n 4096 all four exact, 100 scalar readings, ceil(1000*2*M*error) 498
+wrong-law-23 n 4096 all four exact, 100 scalar readings, ceil(1000*2*M*error) 498
+Rank failure on 25 identical readings: rejected
+hy=-2 r1: last six variations disappear, other delivered column works

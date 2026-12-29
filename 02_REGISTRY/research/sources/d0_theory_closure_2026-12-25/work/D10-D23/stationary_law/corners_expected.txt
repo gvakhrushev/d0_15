@@ -1,0 +1,5 @@
+Q/2: all spatial probes, time probe, Schur complement, projected boosts
+Projection and determinant: r^2 = 16/37 or 16/25. Negative control outside
+Descendants: disjoint, 4^m vs 8^m checked to depth 5
+Sums: 1/3 and 1/7, bounded end error
+Scalar curvature form: coefficient a^2/2 and equality at 8

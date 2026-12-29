@@ -1,0 +1,6 @@
+3 old probes: four layer constants cancel, all 28 columns vanish at z=1
+derivative on longitudinal inputs: -24 P -24 T -32 b
+2 profiles: 148 sides pass, both full integer sums agree with old issuer
+9 values each: exact fourth differences, excess error detected
+opposite slopes: coefficient -240 q/R verified
+critical perturbation: 3 x 148 pass, errors in integer recovery [1,0,0] twice

@@ -1,0 +1,11 @@
+﻿book,lines,claims,released_core,lean_plain,lean_conditional,certified_python,proof_target,negative,empirical,without_literal_id,registered_bridge,source
+BOOK_00,808,29,12,23,2,4,1,1,0,14,2,https://github.com/gvakhrushev/d0_15/blob/1cc7a6992de75eafaacb1e1072604421b3f9aca2/01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md
+BOOK_01,3027,126,73,101,1,19,8,15,0,29,2,https://github.com/gvakhrushev/d0_15/blob/1cc7a6992de75eafaacb1e1072604421b3f9aca2/01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md
+BOOK_02,2776,142,58,110,5,18,9,30,1,40,6,https://github.com/gvakhrushev/d0_15/blob/1cc7a6992de75eafaacb1e1072604421b3f9aca2/01_BOOKS/BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md
+BOOK_03,1945,13,3,5,0,3,3,2,0,3,0,https://github.com/gvakhrushev/d0_15/blob/1cc7a6992de75eafaacb1e1072604421b3f9aca2/01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md
+BOOK_04,1239,162,63,118,1,23,21,35,3,67,1,https://github.com/gvakhrushev/d0_15/blob/1cc7a6992de75eafaacb1e1072604421b3f9aca2/01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md
+BOOK_05,510,41,10,30,0,8,5,4,3,12,0,https://github.com/gvakhrushev/d0_15/blob/1cc7a6992de75eafaacb1e1072604421b3f9aca2/01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md
+BOOK_06,2098,138,65,108,10,14,10,21,0,55,11,https://github.com/gvakhrushev/d0_15/blob/1cc7a6992de75eafaacb1e1072604421b3f9aca2/01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md
+BOOK_07,2367,134,78,101,5,23,5,11,0,60,6,https://github.com/gvakhrushev/d0_15/blob/1cc7a6992de75eafaacb1e1072604421b3f9aca2/01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md
+BOOK_08,639,95,30,71,1,12,12,19,5,22,1,https://github.com/gvakhrushev/d0_15/blob/1cc7a6992de75eafaacb1e1072604421b3f9aca2/01_BOOKS/BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md
+BOOK_09,195,9,1,3,0,6,0,1,4,0,0,https://github.com/gvakhrushev/d0_15/blob/1cc7a6992de75eafaacb1e1072604421b3f9aca2/01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md

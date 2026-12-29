@@ -1,0 +1,5 @@
+Gram diagonal: 2 2 2 -2 order: -2
+three names: orders 1 0, missed mark 1, covariance 1/4
+four names: covariance on latch words 0, outside 1/4
+splits checked: 30 first nonzero sum: 3/2
+error 749/1000: 749/1000 < 3/4 < 751/1000 tie at error 3/4

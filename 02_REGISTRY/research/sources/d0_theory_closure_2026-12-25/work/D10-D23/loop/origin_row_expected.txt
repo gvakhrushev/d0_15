@@ -1,0 +1,7 @@
+n=65536, signed e_01 at the origin: both directions and 148 sides pass.
+Mixed frame: without the correction, error in column 1 exceeds n.
+GAPS: both profiles pass. Both marks distinguish them by more than 1/8.
+PARITY: both profiles pass. Both marks distinguish them by more than 1/8.
+Single column: cyclic probes 1,2,3 and past-facing 0, two numbers apiece.
+Each mark: 12 signed loops, center and two changes, both versions of (2).
+Threshold error in Y <= 2*n*(M+8)/T. Total error <= 16/n. Metric error <= 128/n^2.

@@ -1,0 +1,9 @@
+exact: adjoint chord, Cayley and pair average OK
+exact: identity (26), 64 derivatives OK
+exact: cutoffs, including the passive component OK
+sample: both fields, all corners, old sites and edge products OK
+n= 32 curl 0.0151374 projected tail norm (R=32) 0.0068676
+n= 64 curl 0.0153812 projected tail norm (R=32) 0.0076708
+n=128 curl 0.0155031 projected tail norm (R=32) 0.0083445
+n=256 curl 0.0155641 projected tail norm (R=32) 0.0089498
+n=512 curl 0.0155945 projected tail norm (R=32) 0.0095085

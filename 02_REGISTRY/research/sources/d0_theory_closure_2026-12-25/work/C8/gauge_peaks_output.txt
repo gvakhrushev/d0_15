@@ -1,0 +1,11 @@
+Single-site projected commutator at the center before the small perturbation: -1/70
+Frozen gauge. 16 frame rows, angular rows, passive reading and transfer cancel.
+ L   01 local   02 local   12 local    max loop mean    011 parity    111 parity
+ 0   0.015625   0.015625   0.000000              0.0   0.015625000  -0.015625000
+ 1   0.015625   0.015625   0.000000              0.0   0.019531250  -0.011718750
+ 2   0.015625   0.015625   0.000000              0.0   0.020507812  -0.010742188
+ 4   0.015625   0.015625   0.000000              0.0   0.020812988  -0.010437012
+ i   maximum raw row   storage error     boost residual/h^0.5
+ 6        5.8975e-13        2.22e-16            1.5574e-06
+ 8        9.6634e-12        2.22e-16            7.7867e-07
+10        1.5643e-10       7.059e-23            3.8934e-07
