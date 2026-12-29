@@ -310,6 +310,15 @@ def check_paths(batch, paths):
         if paths != {p: ("000000", "100644", "A") for p in OBSERVATIONS_535}:
             raise ValueError("Only the forty reviewed additions from PR 535 may be delivered")
         return GUIDE
+    if batch == "december-m1-jump":
+        folder = PACKAGE + "work/D8/M1/"
+        edits = ("M1_LEDGER_RU.md", "check_m1.py", "replay.txt")
+        expected = {folder + p: ("100644", "100644", "M") for p in edits}
+        for script in ("check_jump_profile.py", "check_paid_lift.py"):
+            expected[folder + script] = ("000000", "100644", "A")
+        if paths != expected:
+            raise ValueError("Expected only the M1 jump argument, checks and replay in D8")
+        return GUIDE
     if batch == "december-b10c":
         work = PACKAGE + "work/"
         expected = {work + f: ("100644", "100644", "M")
