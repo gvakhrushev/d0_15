@@ -278,7 +278,7 @@
       "id": "WRK-D0-BAO-VALIDATION",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "PLANNED",
+      "state": "IN_PROGRESS",
       "affected_claims": [
         "D0-PHI-STEP-H-DESI-DR2-001"
       ],
