@@ -1,0 +1,9 @@
+two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+256 line max error in log fields 1.1040049870780167e-05
+256 circle max error in log fields 8.017712825489337e-06
+1024 line max error in log fields 6.899874417542526e-07
+1024 circle max error in log fields 5.010933705392508e-07
+4096 line max error in log fields 4.312415655517304e-08
+4096 circle max error in log fields 3.131828121432424e-08
+1184 signed prices and both sector counts agree with the source.
+Three field readings checked on time and null profiles and a varying trace.

@@ -91,6 +91,14 @@ TRACK_BATCHES = {
         25: ("vp_track25_kottler_sm_rg.py",
              ("D0.GRClosure.DeSitterBlackHoleHorizons", "D0.GRClosure.SpectralActionRenormFlow")),
     }),
+    "core-rnds-quartic": ((25, "vp_track25_kottler_sm_rg.py"), {
+        26: ("vp_track26_rnds_higgs_rg.py",
+             ("D0.GRClosure.ReissnerNordstromDeSitterHorizons", "D0.GRClosure.HiggsQuarticStabilityRG")),
+    }),
+    "core-charge-rates": ((26, "vp_track26_rnds_higgs_rg.py"), {
+        27: ("vp_track27_rn_thermo_qcd_rg.py",
+             ("D0.GRClosure.RNdSThermodynamicsExtremal", "D0.GRClosure.TwoLoopSMBetaInvariants")),
+    }),
 }
 
 
@@ -189,7 +197,43 @@ LINK_REPAIRS = (
 )
 
 
+D18_D19_NOTICE = PACKAGE + "DRAFT_D18_D19_RU.md"
+D18_D19_ORIGINALS = "7621042d20d584ad1a559f29506fade9b1ca5848"
+D18_D19 = {
+    D18_D19_NOTICE, PACKAGE + "replay_d18_d19.py",
+    PACKAGE + "work/D10-D23/loop/PURE_SLICE_RU.md",
+    PACKAGE + "work/D10-D23/wave_planes/FORM_WALL_RU.md",
+} | {
+    PACKAGE + f"work/D10-D23/{group}/{file}"
+    for group, cases in (
+        ("loop", ("angle_pair", "start_contact", "thin_angles", "rare_ends")),
+        ("wave_planes", ("short_block", "form_active", "form_addresses",
+                         "form_removal", "pair_contact")),
+    )
+    for name in cases
+    for file in (name.upper() + "_RU.md", f"check_{name}.py", f"{name}_expected.txt")
+}
+
+
+AFFINE_REPLAYS = {
+    guard.RESEARCH + "certificates/a4d_" + name + "_check.py"
+    for name in ("affine_relative_solder_action_completion",
+                 "affine_translation_curvature_action_completion",
+                 "checkerboard_nonlinear_lift_obstruction")
+}
+
+
 def check_paths(batch, paths):
+    if batch == "december-d18-d19":
+        if paths != {p: ("000000", "100644", "A") for p in D18_D19}:
+            raise ValueError("Only the reviewed D18 and D19 additions may be delivered")
+        return D18_D19_NOTICE
+    if batch == "affine-replay":
+        if paths != {p: ("100644", "100644", "M") for p in AFFINE_REPLAYS}:
+            raise ValueError("Only the three pinned research replay repairs may change")
+        # The three programs retain their Research-only docstrings. The detailed
+        # notice in the guide is pinned before delivery and cannot be edited here.
+        return GUIDE
     if batch == "december-links":
         expected = {PACKAGE + "work/" + name + "_RU.md": ("100644", "100644", "M")
                     for name in LINK_REPAIRS}
@@ -268,6 +312,9 @@ def verify(root, change, batch, task):
     base, ref = change["base"], change["ref"]
     digest, paths = receipt(root, base, ref)
     notice = check_paths(batch, paths)
+    if batch == "december-d18-d19" and guard.git(
+            root, "rev-list", "--max-count=1", D18_D19_ORIGINALS, "--not", ref).strip():
+        raise ValueError("Missing the original D18 and D19 checks before the mode guards")
     if batch == "december-width" and guard.git(
             root, "rev-list", "--max-count=1", WIDTH_MERGE, "--not", ref).strip():
         raise ValueError("Missing the reviewed width history and original inputs")

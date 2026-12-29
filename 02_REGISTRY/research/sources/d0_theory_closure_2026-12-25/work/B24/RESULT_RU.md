@@ -6,7 +6,7 @@ s есть число имён в вопросе, N = s² число напра�
 
 ## 1. Что меняется в пределе
 
-По формулам раздела 5 в [RESULT_RU.md из B4-09](https://github.com/gvakhrushev/d0_15/blob/claude/project-thread-fzizs6/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/B4-09/RESULT_RU.md) после исключения связи и y на каждую мерку остаётся R(g) − (N−1)(N−2)|dΦ|². Для двух мерок вариация по g даёт
+По формулам раздела 5 в [RESULT_RU.md из B4-09](https://github.com/gvakhrushev/d0_15/blob/ef360e967da5f6687d3c141fc4da36a95dd9c917/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/B4-09/RESULT_RU.md) после исключения связи и y на каждую мерку остаётся R(g) − (N−1)(N−2)|dΦ|². Для двух мерок вариация по g даёт
 
 ```math
 G=\tfrac12(N-1)(N-2)\sum_a\Big(\partial\Phi_a\partial\Phi_a-\tfrac12 g|d\Phi_a|^2\Big),\qquad \Lambda=0 .
