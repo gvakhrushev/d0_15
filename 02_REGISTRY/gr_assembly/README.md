@@ -195,6 +195,7 @@ label nor a digest supplied in a PR description grants permission. The command
 | `december-b10c` | `62186cc1a790adac9837937ed063c7b01fa7621f2aeaa2e395a7b42b3deec900` | Check the B10c continuation after SVD failure, close the B9 input file and test the solver. Preserve all original logs (4 paths) |
 | `december-b42` | `ce174c48bc358f41a9e07c3635dbe9e93abb2c3f647ed55f14f11b2fef7baf66` | Distinguish the five separate margin runs from the failing joint sample. Preserve the operators and expected output (2 paths) |
 | `december-replay` | `cde75b05f9852f89e7e217de9834379c5c672c7365033bed23107a768f0fd494` | Clean table initialization, finite comparisons, regression tests and guide. No reference outputs (4 paths) |
+| `book-review` | `815f85f3875bd4981ec2057d6a653dc61b74b32ec08db1dac244b370e925f32e` | Reading journal for books 00–09 from [PR 532](https://github.com/gvakhrushev/d0_15/pull/532) (one addition) |
 | `december-width` | `b9870f69e5c7683f3cb18d22d0c74bed660a1df4ee150aacb29c27699cbd21c4` | One archive guide and the exact merge retaining three historical inputs, including seven width files |
 | `december-b409` | `b1967157b5e4003f6c6337c0dc1561ff61f90ebeabcc45f21324bf70420b8206` | B4-09 imports, finite Ricci checks and replay instructions (4 paths) |
 
@@ -211,6 +212,16 @@ are checked separately in each of the three planes. This calculation leaves
 cross-coupled completions and disconnected finite-amplitude branches open.
 The programs retain their research status. No application or decision of
 the accepted family changes.
+
+**Reading journal for books 00–09.**
+
+> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+
+The [journal](https://github.com/gvakhrushev/d0_15/blob/68c0c52b249eff928c0be288d82c2a6f290dfe22/02_REGISTRY/research/sources/d0_books_maintenance/REVIEW_RU.md)
+records the checks and cites the scripts used in the shared GR argument.
+Its reproduction steps refer to the [reviewed books](https://github.com/gvakhrushev/d0_15/tree/9d85f3e9546a9a8e4b007e080796cf6603119607/01_BOOKS).
+The receipt covers only this journal. The books, coverage tables and task
+retirement remain with the original worker in [#532](https://github.com/gvakhrushev/d0_15/pull/532).
 
 The Core Paper delivery adapts [the proposed supporting modules](https://github.com/gvakhrushev/d0_15/tree/3f81a30f99e5fbe094bfe963397e977c035c966d/03_FORMALIZATION/D0/GRClosure)
 on top of [the torus and coframe changes](https://github.com/gvakhrushev/d0_15/pull/523).

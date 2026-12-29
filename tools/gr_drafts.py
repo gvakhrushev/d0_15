@@ -272,6 +272,11 @@ def check_paths(batch, paths):
         if paths != expected:
             raise ValueError("Outside the four approved December replay files")
         return scripts + "README.md"
+    if batch == "book-review":
+        journal = guard.RESEARCH + "sources/d0_books_maintenance/REVIEW_RU.md"
+        if paths != {journal: ("000000", "100644", "A")}:
+            raise ValueError("Only the new book review journal from PR 532 may be delivered")
+        return GUIDE
     if batch == "december-width":
         if paths != {WIDTH_NOTICE: ("000000", "100644", "A")}:
             raise ValueError("Only the historical width notice may enter the checkout")
