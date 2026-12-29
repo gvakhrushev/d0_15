@@ -97,7 +97,7 @@
       "id": "WRK-D0-CONDENSED-OPERATORS",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "PLANNED",
+      "state": "IN_PROGRESS",
       "affected_claims": [
         "D0-LEAN-CORE-001",
         "D0-CONDENSED-GOLDEN-WEIGHT-ANCHOR-001"
