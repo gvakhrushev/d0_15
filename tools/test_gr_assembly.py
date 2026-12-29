@@ -1865,6 +1865,9 @@ class AssemblyTests(unittest.TestCase):
     def test_friedmann_draft_preserves_sources_and_existing_checks(self):
         self.check_example_batch("core-friedmann-scaling", 8, 23, "vp_track23_einstein_maxwell_spectral_a4.py")
 
+    def test_kottler_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-kottler-flow", 8, 24, "vp_track24_friedmann_gilkey_ym.py")
+
     def check_example_batch(self, batch, count, previous, script_before):
         import gr_drafts as d
 
