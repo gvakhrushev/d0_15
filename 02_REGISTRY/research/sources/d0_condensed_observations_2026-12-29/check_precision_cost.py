@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Exact controls for PRECISION_COST_RU.md. All comparisons in Z[p]."""
+"""Exact controls for PRECISION_COST_RU.md. All comparisons in Q[p]."""
 from collections import defaultdict
+from fractions import Fraction as F
 from functools import lru_cache
 from itertools import combinations, product
 from math import factorial
@@ -252,6 +253,57 @@ def adaptive_control(limit=6):
     print(f"adaptive | {checked} stopping rules on W_{limit} | conserved total")
 
 
+def calibration():
+    # Two lines paid in full. Standard code lengths are one and two.
+    nu = (P, square(P))
+    rare = scale(3)
+    swap = (square(P), P)
+    def avg(m, x):
+        return total(a*b for a, b in zip(m, x))
+    address = (G(1), G(2))
+    actual = (G(2), G(1))
+    entropy = avg(swap, actual)
+    d = avg(swap, address)-entropy
+    require(d == rare, "one-step relative entropy")
+    # At cumulative two-line C=2L the Bellman normalizer has log_phi=-2d.
+    log_z = -G(2)*d
+    s = tuple(x-log_z for x in actual)
+    credit = tuple(G(2)*l-x for l, x in zip(address, s))
+    require(avg(swap, credit) == entropy and credit[0] < ZERO and credit[1] > actual[1],
+            "mean gain does not imply a pointwise cap")
+    require(log_z < ZERO and avg(swap, actual) < avg(swap, address), "scale matters")
+    require(G(2)*entropy-avg(swap, address) == G(3)*square(P), "original single-line control")
+    # Z=1, C=(2,4), I=(0,3). For the first law only relative quality fails.
+    mu = (ONE-rare, rare)
+    require(total(mu) == ONE and total(swap) == ONE, "normalization")
+    require(avg(mu, actual) > avg(mu, address), "quality test fails")
+    require(avg(mu, (ZERO, G(3))) == G(3)*rare, "bounded by entropy of rare name alone")
+    require(avg(swap, (ZERO, G(3))) > entropy, "mean credit matters")
+    # Exchange both address lengths; calibration fails the absolute charge bound.
+    wrong_cost = tuple(G(2)*x for x in actual)
+    require(avg(swap, wrong_cost) - G(2)*avg(swap, address) == -G(2)*rare,
+            "charge test fails by exactly twice the address gap")
+    require(avg(nu, address) == ONE+square(P), "calibrated gain")
+    # Repeated surprisal substitution gives an involution, even for a
+    # non-normalized reference w (a deadline with a missing tail).
+    for n in range(1, 10):
+        w = [scale(j+2) for j in range(n+1)]
+        a = [G(F(1, n+1)) for _ in w]
+        def divide(x, y):
+            norm = y.a*y.a-y.a*y.b-y.b*y.b
+            require(norm != 0, "denominator")
+            return x*G(F(y.a-y.b, norm), F(-y.b, norm))
+        def transform(x):
+            v = [divide(square(weight), b) for weight, b in zip(w, x)]
+            z = total(v)
+            return [divide(t, z) for t in v], z
+        first, _ = transform(a)
+        fixed = [divide(t, total(w)) for t in w]
+        require(first != a and transform(first)[0] == a, "two-cycle")
+        require(transform(fixed) == (fixed, square(total(w))), "fixed deadline")
+    print("calibration | mean credit, absolute scale, old CAR pair and deadline cycles")
+
+
 if __name__ == "__main__":
     cost_cuts()
     sensor_gaps()
@@ -259,3 +311,4 @@ if __name__ == "__main__":
     parity_control()
     prospective_control()
     adaptive_control()
+    calibration()

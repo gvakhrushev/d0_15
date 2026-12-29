@@ -1,4 +1,6 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Topology.Compactness.Compact
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
@@ -120,5 +122,39 @@ theorem golden_bounds (p : ℝ) (hp : 0 < p) (root : p + p^2 = 1) :
   have h3 : p^3 = 2*p-1 := by nlinarith [congrArg (fun z => z*p) root]
   have h4 : p^4 = 2-3*p := by nlinarith [congrArg (fun z => z*p) h3]
   exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+
+/-- An unresolved positive mass needs unbounded available work when every
+active slot costs a fixed positive amount, even after an initial allowance. -/
+theorem no_silent_mass (mass unitCost budget allowance : ℝ)
+    (hm : 0 ≤ mass) (hu : 0 < unitCost)
+    (required : ∀ n : ℕ, n * (mass * unitCost) ≤ budget + allowance) :
+    mass = 0 := by
+  by_contra h
+  have hp := mul_pos (lt_of_le_of_ne hm (Ne.symm h)) hu
+  obtain ⟨n, hn⟩ := exists_nat_gt ((budget+allowance)/(mass*unitCost))
+  exact (not_lt_of_ge (required n)) ((div_lt_iff₀ hp).mp hn)
+
+/-- The horizon is uniform if every input must terminate and a finite
+transcript can already certify termination. No measure enters this lemma. -/
+theorem finite_deadline [TopologicalSpace X] [CompactSpace X]
+    (done : ℕ → Set X) (early : Monotone done) (open_done : ∀ t, IsOpen (done t))
+    (all : ∀ x, ∃ t, x ∈ done t) :
+    ∃ t, ∀ x, x ∈ done t := by
+  have h : Set.univ ⊆ ⋃ t, done t := fun x _ => Set.mem_iUnion.mpr (all x)
+  have hd : Directed (· ⊆ ·) done :=
+    fun i j => ⟨max i j, early (le_max_left _ _), early (le_max_right _ _)⟩
+  obtain ⟨t, ht⟩ := isCompact_univ.elim_directed_cover done open_done h hd
+  exact ⟨t, fun x => ht (Set.mem_univ x)⟩
+
+/-- Finite Kraft deficit of the literal words A^j B with 0 ≤ j ≤ N. -/
+theorem deadline_loss (p : ℝ) (root : p + p^2 = 1) (N : ℕ) :
+    (∑ j ∈ Finset.range (N+1), p^(j+2)) + p^(N+1) = 1 := by
+  induction N with
+  | zero => simpa [add_comm] using root
+  | succ n ih =>
+    rw [Finset.sum_range_succ]
+    have he : p^(n+1+2) + p^(n+1+1) = p^(n+1) := by
+      rw [pow_add _ _ 2, pow_succ p (n+1), ← mul_add, add_comm (p^2), root, mul_one]
+    rw [add_assoc, he, ih]
 
 end D0.PrecisionReadiness

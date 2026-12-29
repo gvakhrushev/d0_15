@@ -249,6 +249,50 @@ def timed_issue():
     print("timing | pending outcomes included | m=1..12 | three depths | projective marginals")
 
 
+def single_release():
+    # Two policies read the very same fresh trigger letters. The release
+    # clock pays A per wait and B upon opening in both policies.
+    for policy in (0, 1):
+        a, b = ((1, 2), (2, 1))[policy]
+        mean = (PHI, P)[policy]
+        require(scale(a)+scale(b) == ONE and scale(b)*mean == scale(a), "renewal")
+        for j in range(18):
+            letter_cost = j+2
+            time_credit = a*j+b
+            bill = 2*letter_cost-time_credit
+            require(bill == (letter_cost, 3)[policy], "actual action")
+            require(letter_cost-min(j+2, 2*j+1) == int(j == 0), "same capped credit")
+        for n in range(19):
+            atom = [scale(a*j+b) for j in range(n)]
+            tail = scale(a*n)
+            require(total(atom)+tail == ONE, "first release")
+            observed = total(G(j)*ps for j, ps in enumerate(atom))+G(n)*tail
+            require(observed+mean*tail == mean, "truncated waiting work")
+            require(observed >= G(n)*tail, "unresolved-work bound")
+            # A frozen price for the same terminal labels, in either policy.
+            fixed = mean+G(2)+scale(b)
+            require(fixed == (G(4), G(2)*PHI)[policy], "fixed rule comparison")
+    require(G(3) < PHI+G(2) and G(2)*PHI < G(4), "opposite optimizer")
+    for n in range(19):
+        z = total(scale(j+2) for j in range(n+1))
+        require(z == ONE-scale(n+1), "bounded deadline Kraft deficit")
+        force = [scale(j+2) for j in range(n)] + [scale(n)]
+        require(total(force) == ONE, "forced release by n")
+        loss = total(G(j+2-(j+2 if j < n else n))*ps for j, ps in enumerate(force))
+        require(loss == G(2)*scale(n), "exact forced-last premium")
+        for j in range(n):
+            require(force[j] == scale(j+2), "old scheduling decisions")
+    # A hard end with the first-question distribution fixed; tilting the
+    # clock leaves every content marginal intact, without a new preparation.
+    for h in (0, 3, 6):
+        for w in words(h):
+            p = scale(length(w))
+            for a, b in ((1, 2), (2, 1)):
+                joint = total(scale(a*j+b)*p for j in range(10))+scale(10*a)*p
+                require(joint == p, "content at the same preparation")
+    print("single release | finite work, two policies, fixed credits and deadlines N=0..18")
+
+
 if __name__ == "__main__":
     meter()
     accounts()
@@ -256,3 +300,4 @@ if __name__ == "__main__":
     block_law()
     readiness()
     timed_issue()
+    single_release()
