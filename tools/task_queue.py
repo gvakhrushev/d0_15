@@ -1,0 +1,284 @@
+#!/usr/bin/env python3
+"""Live view and create-only pickup for the opt-in WORKER tracks in 00_WORK."""
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import re
+import subprocess
+import sys
+import uuid
+
+from task_dispatch import REPO, existing_execution, field, metadata, open_prs
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+MANIFEST = "00_WORK/manifest.json"
+VIEWS = [MANIFEST, "00_WORK/STATUS.md", "README.md"]
+PARENT = "CTRL-D0-PARALLEL-PROGRAM"
+
+
+def run(root, *argv, timeout=45):
+    try:
+        return subprocess.run(argv, cwd=root, text=True, capture_output=True, check=True,
+                              timeout=timeout).stdout.strip()
+    except subprocess.CalledProcessError as exc:
+        raise ValueError(exc.stderr.strip() or f"{argv[0]} failed") from exc
+    except subprocess.TimeoutExpired as exc:
+        raise ValueError(f"{argv[0]} timed out, check remote state before retrying") from exc
+
+
+def remote(root):
+    for flags in ([], ["--push"]):
+        url = run(root, "git", "remote", "get-url", "--all", *flags, "origin")
+        if url.removesuffix(".git") not in {f"https://github.com/{REPO}", f"git@github.com:{REPO}",
+                                           f"ssh://git@github.com/{REPO}"}:
+            raise ValueError(f"expected one canonical origin for {REPO}")
+    lines = run(root, "git", "ls-remote", "--heads", "origin", "refs/heads/main",
+                "refs/heads/wrk/*").splitlines()
+    refs = {}
+    for line in lines:
+        sha, ref = line.split()
+        refs[ref.removeprefix("refs/heads/")] = sha
+    if not re.fullmatch("[0-9a-f]{40}", refs.get("main", "")):
+        raise ValueError("cannot resolve origin/main")
+    return refs
+
+
+def info(pr):
+    def value(key):
+        values = metadata(pr.get("body") or "", key)
+        return values[0] if len(values) == 1 else ""
+    return dict(number=pr["number"], url=pr["html_url"], draft=pr["draft"],
+                task=value("Task"), role=value("Class"), lifecycle=value("Lifecycle") or "?",
+                agent=value("Agent") or (pr.get("user") or {}).get("login", "?"),
+                step=value("Step"), blocker=value("Blocker"), next=value("Next"),
+                title=pr.get("title", ""), branch=pr["head"]["ref"], sha=pr["head"]["sha"])
+
+
+def queue_rows(root, manifest, prs, refs, hold=""):
+    """One first-in-line candidate per track. PRs stay visible through retirement."""
+    rows, seen, busy, owners = [], set(), set(), {}
+    for pr in prs:
+        p = info(pr)
+        if p["role"] == "WORKER" or p["branch"].startswith("wrk/"):
+            busy.add(p["task"] if p["task"].startswith("WRK-") else f"#{p['number']}")
+    for t in manifest["tasks"]:
+        tid, track = t["id"], t.get("track")
+        if t["class"] == "CONTROL":
+            continue
+        text = (root / t["brief"]).read_text(encoding="utf-8")
+        branch = field(text, "Branch")
+        row = dict(task=tid, track=track, role=t["class"], state=t["state"], branch=branch,
+                   brief=t["brief"], goal=t["exit_condition"], pr=None, reason="", available=False)
+        rows.append(row)
+        try:
+            pr, _ = existing_execution(prs, tid, branch)
+        except ValueError as exc:
+            row["reason"] = str(exc)
+            hold = "resolve conflicting PR metadata"
+            continue
+        if pr:
+            row["pr"] = info(pr)
+            seen.add(pr["number"])
+            row["reason"] = f"PR #{pr['number']}"
+            busy.discard(f"#{pr['number']}")
+        elif branch in refs:
+            row["reason"] = f"origin/{branch} @ {refs[branch][:10]} without open PR"
+        elif t["state"] != "PLANNED":
+            row["reason"] = f"{t['state']} without open PR"
+        if row["reason"]:
+            if t["class"] == "WORKER":
+                busy.add(tid)
+            if track:
+                owners[track] = tid
+    slots = max(0, manifest["limits"]["WORKER"] - len(busy))
+    prev = {}
+    for row in rows:
+        track = row["track"]
+        earlier = prev.get(track)
+        prev[track] = row["task"]
+        if row["reason"]:
+            continue
+        if not track:
+            row["reason"] = "use task_dispatch.py separately"
+        elif track in owners:
+            row["reason"] = "occupied by " + owners[track]
+        elif earlier:
+            row["reason"] = "after " + earlier
+        elif hold:
+            row["reason"] = hold
+        elif not slots:
+            row["reason"] = "WORKER capacity reserved"
+        else:
+            row["available"] = True
+            slots -= 1
+    return dict(rows=rows, worker_wip=len(busy), limit=manifest["limits"]["WORKER"],
+                main=refs.get("main"), hold=hold,
+                other_prs=[info(p) for p in prs if p["number"] not in seen])
+
+
+def snapshot(root, manifest, prs=None, offline=False):
+    if offline:
+        return queue_rows(root, manifest, [], {}, "UNVERIFIED (--offline)")
+    if prs is None:
+        prs = open_prs(root)
+    refs = remote(root)
+    hold = ""
+    if run(root, "git", "rev-parse", "HEAD") != refs["main"]:
+        hold = "use fresh worktree at origin/main"
+    elif run(root, "git", "status", "--porcelain"):
+        hold = "use a clean worktree"
+    return queue_rows(root, manifest, prs, refs, hold)
+
+
+def require_start(root, manifest, tid, prs=None, *, check_branch=False):
+    board = snapshot(root, manifest, prs)
+    row = next((r for r in board["rows"] if r["task"] == tid and r["track"]), None)
+    if not row or not row["available"]:
+        raise ValueError(f"{tid}: " + (row["reason"] if row else "not a tracked WORKER"))
+    if check_branch and run(root, "git", "branch", "--show-current") != row["branch"]:
+        raise ValueError(f"use the assigned branch {row['branch']}")
+    return row, board["main"]
+
+
+def claim(root, manifest, tid, agent):
+    import task_lifecycle
+    if not agent or agent == "SESSION" or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{1,63}", agent):
+        raise ValueError("supply --agent with a distinct session name (2-64 ASCII characters)")
+    row, base = require_start(root, manifest, tid)
+    branch = row["branch"]
+    brief = (root / row["brief"]).read_text(encoding="utf-8")
+    primary = field(brief, "Primary artifact")
+    run(root, "git", "switch", "-c", branch)
+    # Lifecycle rechecks the live gate, including the exact branch, before writing.
+    try:
+        task_lifecycle.transition(tid, "start")
+    except task_lifecycle.LifecycleError as exc:
+        raise ValueError(str(exc)) from exc
+    run(root, "git", "add", "--", *VIEWS)
+    run(root, "git", "commit", "-m", f"Start {tid} ({agent})", "-m", f"Claim: {uuid.uuid4()}", "--", *VIEWS)
+    ref = "refs/heads/" + branch
+    # Empty expected object allows only creation. A racing winner cannot be overwritten.
+    print(f"Reserving {branch} for {agent}. On interruption check remote SHA before recovery.")
+    run(root, "git", "push", "--no-follow-tags", "--set-upstream", f"--force-with-lease={ref}:", "origin", f"HEAD:{ref}")
+    head = run(root, "git", "rev-parse", "HEAD")
+    print(f"Reserved {branch} @ {head}. If PR creation fails, retain this branch for the same owner.")
+    refs = remote(root)
+    if refs.get(branch) != head or refs["main"] != base:
+        raise ValueError("remote moved during pickup; reconcile this reservation before opening the Draft")
+    existing, _ = existing_execution(open_prs(root), tid, branch)
+    if existing:
+        raise ValueError(f"PR #{existing['number']} found after reservation; reconcile, do not duplicate")
+    body = "\n".join(f"{key}: {val}" for key, val in [
+        ("Repository", REPO), ("Task", tid), ("Class", "WORKER"), ("Lifecycle", "IN_PROGRESS"),
+        ("Baseline", base), ("Primary-Artifact", primary), ("Agent", agent),
+        ("Step", "Preparation"), ("Next", "Reconcile source revisions and run the first control"),
+        ("Blocker", "—")]) + f"\n\n## Goal\n\n{row['goal']}\n\n[Brief](https://github.com/{REPO}/blob/{base}/{row['brief']})"
+    print(run(root, "gh", "pr", "create", "--repo", REPO, "--draft", "--base", "main", "--head",
+              branch, "--title", f"{tid} · {row['track']}", "--body", body, timeout=90))
+
+
+def enqueue(root, manifest, args):
+    """Register an authored WORKER brief on a CONTROL branch; no push or launch."""
+    from render_work_status import generate_views
+    from validate_agent_protocol import ProtocolError, validate_brief
+    from validate_work import WorkValidationError, validate_work
+    tid = args.enqueue
+    if not re.fullmatch(r"WRK-D0-[A-Z0-9-]+", tid) or "A4D" in tid:
+        raise ValueError("expected a non-gravity WRK-D0-... ID")
+    if not args.track or not args.affected or not args.goal:
+        raise ValueError("supply --track, --affected CLAIM (repeatable) and --goal")
+    if not run(root, "git", "branch", "--show-current").startswith("control/"):
+        raise ValueError("registration requires a separate control/ branch")
+    if any(t["id"] == tid for t in manifest["tasks"]):
+        raise ValueError(f"{tid} already registered")
+    path = f"00_WORK/tasks/{tid}.md"
+    text = (root / path).read_text(encoding="utf-8")
+    task = {"id": tid, "class": "WORKER", "parent": PARENT, "state": "PLANNED",
+            "affected_claims": args.affected, "exit_condition": args.goal, "brief": path, "track": args.track}
+    try:
+        validate_brief(task, text)
+    except ProtocolError as exc:
+        raise ValueError(str(exc)) from exc
+    branch = field(text, "Branch")
+    refs = remote(root)
+    if run(root, "git", "merge-base", "HEAD", refs["main"]) != refs["main"]:
+        raise ValueError("update CONTROL branch from current main")
+    if branch in refs or existing_execution(open_prs(root), tid, branch)[0]:
+        raise ValueError(f"{tid} or its branch already in use")
+    previous = {root / name: (root / name).read_bytes() for name in VIEWS}
+    try:
+        manifest["tasks"].append(task)
+        (root / MANIFEST).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        status, readme, sp, rp = generate_views(root)
+        sp.write_text(status, encoding="utf-8")
+        rp.write_text(readme, encoding="utf-8")
+        validate_work(root)
+    except (Exception, KeyboardInterrupt) as exc:
+        for file, content in previous.items():
+            file.write_bytes(content)
+        if isinstance(exc, WorkValidationError):
+            raise ValueError(str(exc)) from exc
+        raise
+    print(f"PLANNED {tid} in {args.track} locally. Review and merge the CONTROL PR before dispatch.")
+
+
+def display(board, all_prs):
+    print(f"main {board['main'] or '?'}  WORKER {board['worker_wip']}/{board['limit']}  {board['hold']}")
+    for row in board["rows"]:
+        name = f"{row['track'] or '-':10} {row['task']}"
+        if row["pr"]:
+            p = row["pr"]
+            print(f"{name}  {p['lifecycle']}  {p['agent']}  {p['url']}  {p['sha'][:10]}")
+            print(f"  Step {p['step']} | Next {p['next']} | Blocker {p['blocker']}")
+        else:
+            print(f"{name}  {row['state']}  {row['reason'] or '→ --claim'}")
+    others = board["other_prs"]
+    if others and not all_prs:
+        print(f"{len(others)} other open PRs (use --all-prs for detail)")
+    for p in others:
+        if all_prs or p["role"] in {"WORKER", "EXPENSIVE"}:
+            print(f"{p['task']} {p['lifecycle']} {p['agent']} {p['url']} {p['title']}")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__)
+    action = ap.add_mutually_exclusive_group()
+    action.add_argument("--offline", action="store_true")
+    action.add_argument("--claim", metavar="TASK")
+    action.add_argument("--enqueue", metavar="TASK")
+    ap.add_argument("--track")
+    ap.add_argument("--agent")
+    ap.add_argument("--affected", action="append", metavar="CLAIM")
+    ap.add_argument("--goal")
+    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--all-prs", action="store_true")
+    args = ap.parse_args(argv)
+    try:
+        manifest = json.loads((ROOT / MANIFEST).read_text(encoding="utf-8"))
+        if args.claim or args.enqueue:
+            if args.json or args.all_prs or (args.claim and args.track):
+                ap.error("choose either a view or a single explicit mutation")
+            if args.claim:
+                claim(ROOT, manifest, args.claim, args.agent)
+            else:
+                enqueue(ROOT, manifest, args)
+        else:
+            board = snapshot(ROOT, manifest, offline=args.offline)
+            if args.track:
+                board["rows"] = [r for r in board["rows"] if r["track"] == args.track]
+                if not board["rows"]:
+                    raise ValueError("no remaining tasks in this track")
+            if args.json:
+                print(json.dumps(board, indent=2, ensure_ascii=False))
+            else:
+                display(board, args.all_prs)
+        return 0
+    except (OSError, KeyError, ValueError, RuntimeError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
