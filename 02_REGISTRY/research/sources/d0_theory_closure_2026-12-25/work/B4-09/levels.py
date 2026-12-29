@@ -98,6 +98,31 @@ def spiral(c=.05):
     p = np.zeros((400, 4)); p[:, 1] = np.geomspace(1e-9, 1, 400); d, rot = [], []
     for r0 in (1e-2, 1e-4, 1e-8, 1e-16): e = Spiral(c, r0).e(p); d.append(abs(np.swapaxes(e, 1, 2) @ ETA @ e - ETA).max()); rot.append(c * .5 * np.log((1 + r0**2) / r0**2))
     print(f'spiral: c = {c}; r0 = 1e-2, 1e-4, 1e-8, 1e-16: отличие метрики от постоянной ' + ' '.join('%.3f' % v for v in d) + '; поворот рамки ' + ' '.join('%.2f' % v for v in rot)); print('   строки, делённые на h^2, в единицах 1/r0^2 при h = r0/4, r0/8, r0/16, r0/32: ' + ' '.join('%.1e' % v for v in out)); return max(d) < 1.2 * c and out[-1] < out[0] / 6
+
+
+# Used by window.py and one_coord.py. Preserved from 268ee1a19.
+class Flat:
+    """Плоская запись, Phi = const, y = 0. Рамка в узле повёрнута в плоскости 12 на угол th."""
+    bad = 1.
+    def __init__(s, J): s.J, s.h = J, 2.**-J
+    def th(s, p): return 0 * p[..., 0]
+    def f(s, p): return 0 * p[..., 0]
+    def e(s, p): t = s.th(p); E = np.zeros(p.shape + (4,)); E[..., 0, 0] = 1; E[..., 3, 3] = 1 + s.f(p); E[..., 1, 1] = E[..., 2, 2] = np.cos(t); E[..., 1, 2] = -np.sin(t); E[..., 2, 1] = np.sin(t); return E
+    def phi(s, p, a): return 0 * p[..., 0]
+    def y(s, p, a): return 0 * p
+    def K(s, p, r, a):
+        d = np.eye(4)[np.broadcast_to(r, p.shape[:-1])] * s.h / 2; q = s.bad * 2 * np.tan((s.th(p - d) - s.th(p + d)) / 2); K = np.zeros(p.shape + (4,)); K[..., 1, 2] = -q; K[..., 2, 1] = q; return K
+class Frames(Flat):
+    """Узел получает угол на уровне j, где он впервые появился, и больше его не меняет. Слой |x_3| < w_j, размах h_j / sqrt(w_j)."""
+    def th(s, p):
+        i = np.rint(p / s.h).astype(np.int64); j = np.zeros(i.shape[:-1], int)
+        for l in range(1, s.J + 1): j[(j == 0) & (i % 2**(s.J - l) == 0).all(-1)] = l          # первый уровень узла
+        w = 2.**(-j / 2); return (j >= 4) * (abs(i[..., 3] * s.h) < w) * 2.**-j / w**.5 * np.sin(p @ np.array([129.898, 782.33, 377.19, 45.81]) * 97)
+
+
+def size(F, x): return max(abs(v).max() for v in site_rows(F, x, F.h, ETA))
+
+
 if __name__ == '__main__':
     rng = np.random.default_rng(1); mets = [(nm, Rows(E, sector(sp)), E, sp) for nm, E, sp in (('две пространственные, общая метрика', plane(-1.3, -.35, -.8), 1), ('время и пространство, общая метрика', frame(rng, 0), 0), ('две пространственные, единичная метрика', SP.copy(), 1))]
     k = np.array([.7, -1.9]); err = max(abs(M(k) - M.block(E, k)).max() for _, M, E, _ in mets); print(f'запись строк многочленом: наибольшая ошибка {err:.1e}')
