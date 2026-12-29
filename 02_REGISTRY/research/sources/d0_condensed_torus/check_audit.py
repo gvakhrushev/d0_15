@@ -12,7 +12,8 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
-from check_decoder import P, Q, R, check, collisions, table
+from check_decoder import (P, Q, R, ZERO, check, close, collisions, decode, encode,
+                           position, power, table, to_plane, wrap)
 
 INPUT = Path(__file__).resolve().parents[3] / 'audit_2026_12_29' / 'inputs'
 
@@ -50,6 +51,36 @@ def reference():
             edges += ref_edge
     check((words, pairs, edges) == (374, 16588, 1452), 'reference coverage')
     print('#521 af24c8a99 | blocks, labels and boxes:', words, '| pairs:', pairs, '| edges:', edges)
+
+
+def fixed_tree(depth):
+    """Pair-specific tests of one message promised before knowing the horizon."""
+    # ABBB and BAAAAA have equal coded length and lie on opposite sides
+    # of the shared endpoint ABBB... = BAAA... in the p coordinate.
+    words = ['0000']
+    for _ in range(depth):
+        words = [u+t for u in words for t in ('0101010', '1000000')]
+    points = {v: wrap(*to_plane(position(v), ZERO)) for v in words}
+    tested, pairs = set(), 0
+    for s, t in combinations(words, 2):
+        i = next(k for k, (x, y) in enumerate(zip(s, t)) if x != y)
+        h = i+1
+        check(h >= 5 and (h-5) % 7 == 0 and h <= 5+7*(depth-1), 'tree split', h)
+        y = wrap(*to_plane(position(s[:i]+'1'), ZERO))
+        eps = power(h+1)*Q(1, 0, 4)
+        check(s[:h] != t[:h] and encode(s[:h]) != encode(t[:h]), 'two answers', h)
+        for v in s, t:
+            check(close(points[v], y, eps), 'common report', h, v)
+            u = v[:h]
+            if u not in tested:
+                check(decode(h, encode(u), y, eps) == u, 'adaptive label', h, u)
+                tested.add(u)
+        pairs += 1
+    check(len(words) == 2**depth and pairs == len(words)*(len(words)-1)//2, 'tree size')
+    check(len(tested) == 2*len(words)-2, 'tree nodes')
+    horizons = ','.join(str(5+7*i) for i in range(depth))
+    print('Fixed message | horizons:', horizons, '| words:', len(words),
+          '| conflicting pairs:', pairs, '| horizon-specific readings:', len(tested))
 
 
 def thresholds(path):
@@ -91,6 +122,7 @@ def check_moments(report):
 
 def main():
     reference()
+    fixed_tree(6)
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         for name in ('label_thresholds.py', 'moment_access.py'):
