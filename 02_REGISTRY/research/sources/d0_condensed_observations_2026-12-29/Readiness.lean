@@ -1,0 +1,124 @@
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Algebra.Order.Field.Power
+
+/-!
+Robust verification with adaptive probes. Each probe can have arbitrarily
+many simultaneous real coordinates. A tape construction supplies the
+witnesses and sensitivity bounds in READINESS_RU.md, section 2.
+-/
+
+namespace D0.PrecisionReadiness
+
+variable {X I : Type*}
+
+/-- Latest observation first. The controller can read the entire transcript. -/
+abbrev History (I : Type*) := List (I → ℝ)
+abbrev Probe (X I : Type*) := History I → X → I → ℝ
+
+def Admits (g : Probe X I) (δ : ℝ) (x : X) : History I → Prop
+  | [] => True
+  | y :: t => Admits g δ x t ∧ ∀ i, |y i - g t x i| ≤ δ
+
+/-- The clean trace of x can be replayed by y, with all decisions fixed.
+Only values on the actual suffixes of the trace are constrained. -/
+theorem replay (g : Probe X I) (δ : ℝ) (x y : X) (t : History I)
+    (clean : Admits g 0 x t)
+    (near : ∀ u v, (v :: u).IsSuffix t → ∀ i, |g u x i - g u y i| ≤ δ) :
+    Admits g δ y t := by
+  induction t with
+  | nil => trivial
+  | cons v t ih =>
+    rw [Admits] at clean ⊢
+    refine ⟨ih clean.1 ?_, ?_⟩
+    · intro u w h
+      exact near u w (h.trans (List.suffix_cons v t))
+    · intro i
+      have eq : v i = g t x i :=
+        sub_eq_zero.mp (abs_eq_zero.mp (le_antisymm (clean.2 i) (abs_nonneg _)))
+      rw [eq]
+      exact near t v List.suffix_rfl i
+
+/-- One common adaptive run of any specified finite length. The closed
+endpoint belongs to both allowed noise cubes. -/
+theorem overlap (g : Probe X I) (δ : ℝ) (x y : X) (m : ℕ)
+    (gap : ∀ u : History I, u.length < m → ∀ i, |g u x i - g u y i| ≤ 2 * δ) :
+    ∃ u : History I, u.length = m ∧ Admits g δ x u ∧ Admits g δ y u := by
+  induction m with
+  | zero => exact ⟨[], rfl, trivial, trivial⟩
+  | succ m ih =>
+    obtain ⟨u, len, hx, hy⟩ := ih (fun v h => gap v (Nat.lt_succ_of_lt h))
+    let z := fun i => (g u x i + g u y i) / 2
+    refine ⟨z :: u, by simp [len], ?_, ?_⟩
+    · rw [Admits]
+      refine ⟨hx, ?_⟩
+      intro i
+      have h := abs_le.mp (gap u (by omega) i)
+      unfold z
+      exact abs_le.mpr ⟨by linarith [h.1, h.2], by linarith [h.1, h.2]⟩
+    · rw [Admits]
+      refine ⟨hy, ?_⟩
+      intro i
+      have h := abs_le.mp (gap u (by omega) i)
+      unfold z
+      exact abs_le.mpr ⟨by linarith [h.1, h.2], by linarith [h.1, h.2]⟩
+
+private theorem attenuate (p : ℝ) (hp : 0 < p) (hlt : p < 1)
+    {a b d : ℕ} (hle : a + d ≤ b) :
+    (p⁻¹)^a * p^b ≤ p^d := by
+  obtain ⟨e, he⟩ := Nat.exists_eq_add_of_le hle
+  rw [he, pow_add, pow_add, inv_pow]
+  have h : (p^a)⁻¹ * (p^a * p^d * p^e) = p^d * p^e := by
+    rw [← mul_assoc, ← mul_assoc, inv_mul_cancel₀ (pow_ne_zero _ hp.ne'), one_mul]
+  rw [h]
+  exact mul_le_of_le_one_right (pow_nonneg hp.le _) (pow_le_one₀ hp.le hlt.le)
+
+/-- A correct post-request bit separates the witnesses at the stated
+deadline. The input bounds are on the clean old protocol and common new
+protocols. No comparison of unequal controller histories is required.
+Use W=A_n for holding and W=2*A_n when early amplification is available. -/
+theorem waiting_work
+    (g : Probe X I) (k : History I → Probe X I) (out : History I → History I → Bool)
+    (answer : X → Bool) (δ p : ℝ) (hp : 0 < p) (hlt : p < 1)
+    (q D M n W r : ℕ) (qOK : p^q ≤ δ) (dOK : p^(D+3) ≤ 2*δ)
+    (deep : M+q ≤ r)
+    (x a b : X) (t : History I)
+    (clean : Admits g 0 x t) (different : answer a ≠ answer b)
+    (old : ∀ y, y = a ∨ y = b → ∀ u v, (v :: u).IsSuffix t →
+      ∀ i, |g u x i - g u y i| ≤ (p⁻¹)^M * p^r)
+    (later : ∀ u : History I, u.length ≤ r →
+      ∀ i, |k t u a i - k t u b i| ≤ (p⁻¹)^(W+r) * p^n * p^(r+2))
+    (correct : ∀ y, Admits g δ y t → ∀ u : History I, u.length = r+1 →
+      Admits (k t) δ y u → out t u = answer y) :
+    n ≤ W + D := by
+  have replayed (y : X) (h : y = a ∨ y = b) : Admits g δ y t := by
+    apply replay g δ x y t clean
+    intro u v tail i
+    exact (old y h u v tail i).trans ((attenuate p hp hlt deep).trans qOK)
+  by_contra short
+  have late : (p⁻¹)^(W+r) * p^n * p^(r+2) ≤ 2*δ := by
+    rw [mul_assoc, ← pow_add]
+    exact (attenuate p hp hlt (a := W+r) (b := n+(r+2)) (d := D+3) (by omega)).trans dOK
+  obtain ⟨u, len, ha, hb⟩ := overlap (k t) δ a b (r+1) (by
+    intro v h i
+    exact (later v (by omega) i).trans late)
+  have ca := correct a (replayed a (Or.inl rfl)) u len ha
+  have cb := correct b (replayed b (Or.inr rfl)) u len hb
+  exact different (ca.symm.trans cb)
+
+/-- A strict control at the noise value used in the two explicit machines. -/
+theorem golden_bounds (p : ℝ) (hp : 0 < p) (root : p + p^2 = 1) :
+    p^4 < 1/6 ∧ 1/6 < p^3 ∧ p^3 < 2*(1/6) ∧ 2*(1/6) < p^2 := by
+  have low : 11/18 < p := by
+    by_contra! e
+    nlinarith [mul_nonneg hp.le (sub_nonneg.mpr e)]
+  have high : p < 2/3 := by
+    by_contra! e
+    nlinarith [mul_nonneg hp.le (sub_nonneg.mpr e)]
+  have h3 : p^3 = 2*p-1 := by nlinarith [congrArg (fun z => z*p) root]
+  have h4 : p^4 = 2-3*p := by nlinarith [congrArg (fun z => z*p) h3]
+  exact ⟨by linarith, by linarith, by linarith, by linarith⟩
+
+end D0.PrecisionReadiness
