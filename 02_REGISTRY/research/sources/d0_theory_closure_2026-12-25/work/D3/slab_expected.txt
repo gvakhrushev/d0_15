@@ -1,0 +1,8 @@
+time steps 128 factor 1488.54055
+time steps 256 factor 1489.99411
+front, transverse sign -1 gap 507/1024
+front, transverse sign 1 gap -15941/1024
+mass: L >= 7875/256 S <= 4300 E <= 693375/65536 gap >= 2788225/131072 21.27246857
+d 4 varying False oriented squares 48 derivative: exact
+d 4 varying True oriented squares 48 derivative: exact
+d 9 varying False oriented squares 288 derivative: exact

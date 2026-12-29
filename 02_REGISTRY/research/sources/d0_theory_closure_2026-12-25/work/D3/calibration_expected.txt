@@ -1,0 +1,11 @@
+dimension, polynomial degree under check [(4, 3)]
+rotation and Lorentz invariant dimensions [6, 2]
+two calibrations (usual, additional) [1, 0] [0, -1]
+single active permutation, two channels (0, 0) (0, -2)
+4 64 original ratios 8/9 4/3 changed 8/9 4/3
+4 256 original ratios 8/9 4/3 changed 8/9 4/3
+9 64 original ratios 8/9 4/3 changed 1/36 1/24
+9 256 original ratios 8/9 4/3 changed 1/36 1/24
+three names: group, rank, inertia 12 9 6 3
+tilted Ric_uu 0 1/2 4/5
+D3 algebraic controls OK
