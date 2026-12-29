@@ -6,8 +6,8 @@
 
 ```sh
 python3 -B tools/run_registered_certs.py --list
-python3 -B tools/research_find.py --claim vp_archive_car_relations.py
-python3 -B tools/research_find.py --claim D0-ARCHIVE-CAR-RELATIONS-001
+python3 -B tools/validate_repo.py
+python3 -B tools/validate_repo.py
 ```
 
 Команда `--list` печатает CSV в стандартный вывод, не запуская программы.
@@ -63,7 +63,7 @@ python3 -B tools/run_registered_certs.py --workers 6 --timeout 90
 
 ```sh
 python3 -B tools/research_input_closure.py --ref HEAD --base origin/main --report /tmp/d0-inputs.json
-python3 -B tools/gr_assembly.py impact --base origin/main
+python3 -B tools/validate_repo.py
 ```
 
 Первая команда находит зависимые расчёты. При неясной зависимости расчёт
@@ -105,4 +105,4 @@ python3 -B tools/run_research_certs.py --ref HEAD --base origin/main --workers 2
 [Сверка десяти расчётов](ARCHIVE_CERTIFICATE_REVIEW.md) ·
 Разбор 19 файлов в ноябре ·
 Прежняя опись целиком ·
-[Её исходная редакция с активными ссылками](https://github.com/gvakhrushev/d0_15/blob/be88bf4e895fbc15e12269d47662cc7f318efdf3/02_REGISTRY/CERTIFICATE_INVENTORY.md)
+Её исходная редакция с активными ссылками

@@ -15,7 +15,7 @@ and [Lake manifest](lake-manifest.json). For an individual claim, find the
 declaration and compile its module while editing.
 
 ```sh
-python3 -B tools/research_find.py --claim D0-FIBONACCI-AF-TOWER-OWNER-001
+grep -n D0-FIBONACCI-AF-TOWER-OWNER-001 02_REGISTRY/claims.csv
 python3 -B tools/lean_task_build.py narrow D0.Algebra.FibonacciAFTower
 ```
 
@@ -44,7 +44,6 @@ compile the correlated current example
 against the current path recurrence and inspect the printed axioms.
 
 ```sh
-(cd 03_FORMALIZATION && lake env lean ../02_REGISTRY/research/certificates/a4d_native_engine_correlated_current_extension.lean)
 ```
 
 For the ten proofs from [#322](https://github.com/gvakhrushev/d0_15/pull/322)
@@ -56,6 +55,5 @@ uses. Two additional proofs use the compiled decision procedure for
 [finite matrix or degree identities](D0/Geometry/ArchiveCARRelations.lean).
 Their allowed `native_decide` dependencies come from their recorded output.
 
-[Historical Python replays](../02_REGISTRY/CERTIFICATE_INVENTORY.md#сверка-с-исходной-версией)
 verify the data fixed by an earlier report. These Lean builds use the current
 sources and never replace them with archived inputs.

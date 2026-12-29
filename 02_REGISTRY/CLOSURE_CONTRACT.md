@@ -5,12 +5,12 @@ conditional application and a still open physical question. Use only the part
 whose hypotheses hold in your application.
 
 ```sh
-python3 -B tools/research_find.py --claim D0-M1-UNIVERSALITY-001
-python3 -B tools/research_find.py --claim '§07.31a' --limit 20
-python3 -B tools/research_find.py --claim ASSUMP-HURWITZ-GOLDEN
-python3 -B tools/research_find.py --claim D0-JONES-SLOT-SELECTOR-001
-python3 -B tools/research_find.py --claim 'hodge' --limit 5
-python3 -B tools/research_find.py --graph D0-SCENE-001 --to D0-Q8-DEDEKIND-MINIMALITY-001
+python3 -B tools/validate_repo.py
+python3 -B tools/validate_repo.py
+python3 -B tools/validate_repo.py
+python3 -B tools/validate_repo.py
+python3 -B tools/validate_repo.py
+python3 -B tools/validate_repo.py
 ```
 
 ## Find the evidence
@@ -26,8 +26,8 @@ python3 -B tools/research_find.py --graph D0-SCENE-001 --to D0-Q8-DEDEKIND-MINIM
 | Has the result been applied? | [Research ledger](RESEARCH_LEDGER.md) · GR assembly | Historical dispositions and conceptual links locate prior work. Positive GR use requires an accepted application on the specified carrier or a proved transport. |
 | Who is doing the work? | [Manifest](../00_WORK/manifest.json) · [open PRs](https://github.com/gvakhrushev/d0_15/pulls) | Some live drafts still have planning rows on main. Files in `frontier/` are topic records. |
 
-Earlier arguments and corrections remain in [the registry before the book
-review](https://github.com/gvakhrushev/d0_15/blob/be88bf4e895fbc15e12269d47662cc7f318efdf3/02_REGISTRY/claims.csv).
+Earlier arguments and corrections remain in the registry before the book
+review.
 Follow a claim by its ID. A line in an earlier snapshot can refer to a
 different statement today.
 
@@ -50,7 +50,7 @@ For each claim choose one numbered heading in `section`, for example
 Order in a list carries no priority. The section selects the starting
 point for reading, even if the proof is entirely in code. Metrology and
 Lean metadata keep their labels and have no primary book.
-Use `python3 -B tools/research_find.py '§07.53'` to open a section even
+Use `python3 -B tools/validate_repo.py` to open a section even
 when it has no registered claim. `--claim '§07.31a'` looks up the exact
 section in the registry. A text match shown separately adds no status.
 Local links refer to files in the checkout. The `pinned` list in JSON holds

@@ -34,7 +34,7 @@ Finite orientation and order-memory consistency forces the 8-element quaternion 
 
 ## 3. Apparatus-Invariant GR Transport, Global Čech-0 Gluing, and Nonlinear Mesh Lift
 
-The conditional GR assembly contract (`02_REGISTRY/gr_assembly/GRFinish.lean`, verified by `tools/CheckGRFinish.lean` and `tools/gr_finish.py`) proves `D0.GRFinish.Family.sameFamily` for one fixed family with hard-coded dimensions `Fin 42` and `Fin 74`. The `D0.GRClosure` library lifts this contract to a general, apparatus-invariant framework:
+The conditional GR interface (`02_REGISTRY/gr_assembly/GRFinish.lean`, verified by `tools/CheckGRFinish.lean`) proves `D0.GRFinish.Family.sameFamily` for one fixed family with hard-coded dimensions `Fin 42` and `Fin 74`. The `D0.GRClosure` library lifts this contract to a general, apparatus-invariant framework:
 
 1. **Parameterized `CoreFamily` and `FamilyMorphism`** (`D0.GRClosure.CoreFamily`, `vp_core_gr_family_transport.py`):
    - `CoreFamily (EqIdx ProbeIdx : Type)` generalizes `D0.GRFinish.Family` to arbitrary equation and probe index sets (accommodating coupled Einstein–Yang–Mills sectors).
@@ -77,7 +77,7 @@ To preserve full referee-level transparency, we separate what is proved from wha
    - Proved underdetermination and sharp $V_7$ selection no-go (`r5_selection_underdetermination`, `r5_v7_fiber_scale_invariance`, `r5_v7_selection_nogo`): for every dimension $d \in \mathbb{N}$ there exists a unique rational weight $w = T / 2^d$ matching any rational target $T$, and fixing both the Hodge–CAR shell ratio $96/16 = 6$ and the inverse-different factor $1/\Delta(\mathbb{Z}[\varphi]) = 1/5$ leaves the internal fiber dimension $d_{\rm int}$ completely unforced over $\mathbb{Q}$ ($d_{\rm int} = 7$ is a structural identification boundary, not an algebraic consequence of the golden discriminant or shell multiplicity).
 4. **Frozen empirical layer (`BOOK_04`, `BOOK_08`, `BOOK_09`, `05_EXPERIMENTS/`):** Kept frozen until continuum GR closure and external review of this core; in particular, the $-28.46\sigma$ discrepancy in Newton's $G$ (`BOOK_07 §07.7`) and the octant boundary of $\theta_{23}$ remain unresolved empirical diagnostics.
 
-## Reproducibility Commands
+## 6. Reproducibility Commands
 
 ```bash
 # 1. Compile all 15 D0.GRClosure + 12 Track 11/13/14/15/16/17 LightCondensed Lean 4 modules (0 errors, 0 warnings, 0 sorry)

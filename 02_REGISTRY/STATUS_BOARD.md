@@ -1,47 +1,38 @@
-# GR_closed=false · Что проверено в D0
+# GR_closed=false · D0 Verification Status Board
 
-**16/16** в сборке относятся к одной семье оплаченных историй. В ней есть точные конечные решения для искривлённого вакуума и восстановление вычислимых регулярных решений с двумя скалярными полями в κ-топологии. [Lean](gr_assembly/GRFinish.lean) проверяет условную композицию. Внутренняя проверка выполнена в рамках репозитория; внешнего научного заключения пока нет.
+The active mathematical core of D0 is machine-verified in **Lean 4.30.0** (`0` `sorry`, `0` custom axioms) and cross-checked by **18/18 PASS** pure-stdlib Python 3 certificates (`python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py`). General continuum GR closure on arbitrary smooth 4D Lorentzian manifolds remains open (`GR_closed=false`), and the empirical/phenomenological layer (`05_EXPERIMENTS/`, `BOOK_04`, `BOOK_08`, `BOOK_09`) is **frozen** and excluded from defended core claims.
 
-## Граница вывода ОТО
+## Core Mathematical Spine (Tracks 1–17)
 
-- **B** требует полного источника с действительным усилением и контролем ошибки после подъёма. **D** требует допуска до выбора поля и учёта независимых реакций. Контракт 3 ноября фиксирует прежний пробел. Итоговое решение, пп. 1, 5, 7–8 и 12 принимает оба условия только для указанной семьи.
-- **constitutive** принято по двум возвратам после состояния, описанного в §7.8. Выбор этих вопросов для любого прибора из M1 остаётся за пределами континуальной инстанциации `D0.GRFinish.realization` (ядерный возвратный критерий формализован в `D0.GRClosure.M1InvolutiveReturn`).
-- **RAW-216** открыт в континуальном контракте отдельно; точная 1D/4D-дихотомия шаблона ($r \ge 4$, $O(h^8)$, квантование $q > 6$) доказана и скомпилирована в `D0.GRClosure.RAW216StencilThreshold`. [Как оспорить каждое решение и проверить цели книги 04](REVIEW_TESTS.md).
-- Все 11 модулей ядра `D0.GRClosure.*` (6 модулей трека 9 + `GlobalSynthesis`, `RealizationPrototype`, `R5CliffordFockDichotomy`, `Curved4DRealization`, `CompactCoframeInfSup`) и 7 модулей конденсированного слоя `D0.Condensed.*` (`LightVerificationSheaf`, `ColumnFiniteSolidTower`, `LightSolidLiquidBridge`, `MittagLefflerCovariance`, `GoldenMarkovPartition`, `LightLiquidFunctor`, `GoldenTorusCoding`) скомпилированы `lake build` (Lean 4.30.0, 0 `sorry`); переход к `GR_closed=true` требует полной континуальной PDE-инстанциации `D0.GRFinish.realization`. Сводная публикационная статья по проверенному ядру: [D0_CORE_PAPER.md](../00_CORE_PAPER/D0_CORE_PAPER.md).
+- **Constructive Lean 4 spine (27 modules, `0 sorry`, `0` custom axioms):**
+  - **15 `D0.GRClosure.*` modules:** `CoreFamily`, `M1InvolutiveReturn`, `Q8EYMBianchi`, `Cech0GlobalContinuation`, `NonlinearMeshLift`, `RAW216StencilThreshold`, `GlobalSynthesis`, `RealizationPrototype`, `Curved4DRealization`, `CompactCoframeInfSup`, `CompactCurvedFamily`, `NonlinearCurved4DGR`, `CliffordSpinLorentz`, `M1RealizationBoundary`, `R5CliffordFockDichotomy`.
+  - **12 `D0.Condensed.*` modules:** `LightVerificationSheaf`, `ColumnFiniteSolidTower`, `LightSolidLiquidBridge`, `MittagLefflerCovariance`, `GoldenMarkovPartition`, `LightLiquidFunctor`, `GoldenTorusCoding`, `CoframeCovarianceTower`, `GoldenTorusSurjectivity`, `TorusMeasureUniqueness`, `TorusSpectralPropinquity`, `GoldenRGFlow`.
+- **Single-command verification (pure Python 3 stdlib):** `python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py` (**18/18 PASS**).
+- **Compact English synthesis:** [D0_CORE_PAPER.md](../00_CORE_PAPER/D0_CORE_PAPER.md) and [OPEN_PROOF_TARGETS_AUDIT.md](OPEN_PROOF_TARGETS_AUDIT.md).
 
-## Теоретические треки 1–13 (аналитическая программа ядра)
+## Explicit Boundaries & Open Frontier
 
-Единый запуск всех 14 сертификатов ядра и аудитов: `python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py`.
+1. **Continuum GR status (`GR_closed=false`):** [GRFinish.lean](gr_assembly/GRFinish.lean) checks a conditional composition theorem (`Family.sameFamily`) from supplied hypotheses (`Limits`, `Admission`, `Work`). While Tracks 1–16 prove curved 4D `CoreFamily` realizations, analytical Neumann inf-sup bounds, nonlinear Kantorovich + RAW-216 ($r \ge 4$) closure, multi-chart Lorentzian atlas gluing, $\mathrm{Cl}(1,3)$ / $\mathrm{SL}(2,\mathbb{C})\xrightarrow{2:1}\mathrm{SO}^+(1,3)$, 4D torus propinquity ($\le \pi/L$), and functorial $\lim^1=0$ covariance towers, discharging the general smooth 4D Lorentzian PDE limit still requires the **7 Class A analytic bridges** in [ASSUMPTIONS_STRATIFICATION.md](ASSUMPTIONS_STRATIFICATION.md).
+2. **M1 independence boundary (`D0.GRClosure.M1RealizationBoundary`):** M1 + involutive return ($V^2 = I$) does **not** logically force a smooth 2-torus $\mathbb{T}^2$, linearity in $\mathrm{GL}_2(\mathbb{Z})$, $|\det| = 1$, or $\#\mathrm{Fix}_1 = 1$. `M1RealizationBoundary.lean` proves this directly via finite dissipative, linear contractive ($\det = 1/4$), and identity counterexamples.
+3. **R5 Clifford–Fock selection boundary (`D0.GRClosure.R5CliffordFockDichotomy`):** Base-$e$ transcendence no-go, golden discriminant $\Delta(\mathbb{Z}[\varphi]) = 5$, inverse different $\mathcal{D}^{-1} = \frac{1}{\sqrt{5}}\mathbb{Z}[\varphi]$, and the sharp $V_7$ fiber-selection no-go (`r5_v7_selection_nogo`) establish that $d_{\rm int} = 7$ is a structural identification boundary, not an algebraic consequence over $\mathbb{Q}$.
+4. **Honest Lean formalization depth:** Aggregate `claims.csv` counts mix deep constructive proofs with elementary inequalities, conditional stubs, and frozen empirical wrappers. Always consult [LEAN_DEPTH_CLASSIFICATION.md](LEAN_DEPTH_CLASSIFICATION.md) (`vp_lean_depth_audit.py`) before interpreting aggregate counts.
 
-- **Транспорт и M1 (Фаза 5, трек 1)**: инвариантный транспорт `Family` (`vp_core_gr_family_transport.py`); базово-слоевое измельчение M1, точная метрика Конна в $\mathbb{Q}(\varphi)$ и динамическое $c_{\mathrm{D0}} = 1$ закрывают R3 (`vp_track1_m1_base_fiber_refinement.py`).
-- **Глобальное замыкание GR+YM и действие (треки 2–3)**: $Q_8 \to \mathfrak{su}(2)$ с бесследовостью при $D=4$, тождеством Бьянки ЭЯМ, квазиинволютивным подъёмом и Чеха-0 склейкой (`vp_track2_gr_ym_global_closure.py`); эндогенная унификация действия (`vp_track3_endogenous_action_unification.py`).
-- **Корневой фронтир R1–R5 (треки 4, 7B, 10)**: R1, R2, R4 закрыты через $Q_8$-структуру (`vp_track4_root_frontier_q8_resolution.py`); для R5 доказано универсальное base-$e$ no-go (трансцендентность $\ln\varphi$) и точное замыкание в собственной шкале $\log_{\varphi^3}$ на $\Lambda^*(V_{11})$ с весом $6/5$ при честной стоп-границе недоопределённости отбора $(V_{11}, 6/5)$ (`vp_track7b_r5_clifford_fock_dichotomy.py`, `vp_track10_r5_selection_boundary.py`, `D0.GRClosure.R5CliffordFockDichotomy`).
-- **Нелинейный подъём и RAW-216 в 1D/4D (треки 5–7A)**: правый обратный $A'_h R'_h = I_{42}$ и теорема Канторовича на FRW и Бринкманне (`vp_track5_nonlinear_curved_mesh_lift.py`); точный порог центрального шаблона $r_{\min} = 4$ ($O(h^8)$, квантование $q > 6$ для струй и $q > 8$ для полей, $T > n^9$) в 1D (`vp_track6_raw216_superconvergent_lift.py`) и на 4D-кофрейме Бринкманна с лоренцевым кручением (`vp_track7a_4d_raw216_coframe_lift.py`).
-- **Аксиоматическая гигиена (Этап 2)**: все 31 запись `assumptions.csv` стратифицированы на классы M (8), A (7) и P (16) в [ASSUMPTIONS_STRATIFICATION.md](ASSUMPTIONS_STRATIFICATION.md) с машинным аудитом (`vp_assumptions_stratification_audit.py`).
+## Registry Coverage
 
-## Покрытие
+The [registry](claims.csv) contains 889 claims: 670 with status LEAN_PROVED, 130 with PYTHON_CERTIFIED, and 25 with LEAN_PROVED_WITH_BRIDGE_ASSUMPTIONS. (Individual rows can appear in multiple views; see [LEAN_DEPTH_CLASSIFICATION.md](LEAN_DEPTH_CLASSIFICATION.md) for the tier-by-tier audit of all 1,074 Lean files.)
 
-[Реестр](claims.csv) содержит 889 утверждений. 670 имеют статус LEAN_PROVED, 130 — PYTHON_CERTIFIED, 25 — LEAN_PROVED_WITH_BRIDGE_ASSUMPTIONS. В разных разрезах встречаются одни и те же строки.
+29 claims use bridge assumptions, and the [assumptions registry](assumptions.csv) contains 31 entries (stratified into Class M=8 / Class A=7 / Class P=16 in [ASSUMPTIONS_STRATIFICATION.md](ASSUMPTIONS_STRATIFICATION.md)). There are 16 empirical passports and 139 negative results (NO-GO). 302 rows have no literal claim ID in the books; [book_claim_coverage.csv](book_claim_coverage.csv) maps every claim to its sections and modules.
 
-29 используют дополнительные гипотезы, [реестр допущений](assumptions.csv) содержит 31 запись. Эмпирических паспортов — 16, отрицательных результатов — 139. У 302 строк нет буквального ID в книгах. [Указатель](book_claim_coverage.csv) ведёт к разделам и модулям.
+## Frozen Empirical Diagnostics (Quarantined from Core Claims)
 
-## Пять сравнений с фиксированными данными
+*The empirical layer (`05_EXPERIMENTS/`, `BOOK_04`, `BOOK_08`, `BOOK_09`) is frozen and excluded from the defended mathematical core.* Deviation equals calculation minus reference; the last column uses only the published reference uncertainty in the direction of the calculation. Joint significance and model uncertainty are not evaluated.
 
-*Эмпирический слой (`05_EXPERIMENTS/`, `BOOK_04`, `BOOK_08`, `BOOK_09`) заморожен до закрытия теоретического ядра и безусловного вывода ОТО.* Отклонение равно расчёту за вычетом ориентира. Последний столбец использует только опубликованную ошибку ориентира в сторону расчёта. Совместная значимость и неопределённость модели не оценены.
-
-| Величина и данные | Расчёт | Ориентир | Отклонение | В единицах ошибки |
+| Quantity & dataset | Calculation | Reference | Deviation | In reference σ |
 |---|---:|---:|---:|---:|
-| [G, CODATA 2022](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#077-a-depth-proposal-and-its-newton-comparison), 10⁻¹¹ СИ | 6.67003131 | 6.67430(15) | −0.00426869 | −28.46 |
-| [sin² θ₁₂, JUNO](../05_EXPERIMENTS/passport_pmns.md) | 0.305469 | 0.3036 | +0.001869 | +0.29 |
-| [sin² θ₁₃, NuFIT 6.1 IC24](../04_CERTIFICATES/vp_pmns_delta0_nufit.py) | 0.0225425 | 0.02248 | +0.0000625 | +0.11 |
-| [sin² θ₂₃, тот же набор](../05_EXPERIMENTS/passport_pmns.md) | 0.559017 | 0.470 | +0.089017 | вне 1σ, внутри 3σ |
-| [sin θ_C, фиксированный тест](../04_CERTIFICATES/vp_class5_aliasing_cabibbo.py) | 0.223607 | 0.22501 | −0.001403 | ошибка не задана |
+| [G, CODATA 2022](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#077-a-depth-proposal-and-its-newton-comparison), $10^{-11}$ SI | 6.67003131 | 6.67430(15) | −0.00426869 | −28.46 |
+| [$\sin^2\theta_{12}$, JUNO](../05_EXPERIMENTS/passport_pmns.md) | 0.305469 | 0.3036 | +0.001869 | +0.29 |
+| [$\sin^2\theta_{13}$, NuFIT 6.1 IC24](../04_CERTIFICATES/vp_pmns_delta0_nufit.py) | 0.0225425 | 0.02248 | +0.0000625 | +0.11 |
+| [$\sin^2\theta_{23}$, same dataset](../05_EXPERIMENTS/passport_pmns.md) | 0.559017 | 0.470 | +0.089017 | outside 1σ, inside 3σ |
+| [$\sin\theta_C$, fixed test](../04_CERTIFICATES/vp_class5_aliasing_cabibbo.py) | 0.223607 | 0.22501 | −0.001403 | uncertainty unspecified |
 
-G использует электронную калибровку и выбранную глубину. Планковская длина повторяет ту же информацию. Для θ₂₃ нельзя продолжать локальную ошибку через границу октантов.
-
-## Итоги рефакторинга, Track 11 (`LightCondensed`), Track 12 (`Curved4DRealization`) и Track 13
-
-- Проведён аудит и поэтапная чистка корпуса ([INTERNAL_CATALOG_AUDIT.md](INTERNAL_CATALOG_AUDIT.md), [LEGACY_CROSSWALK.md](LEGACY_CROSSWALK.md), 90_ARCHIVE/millennium_legacy/README.md): универсальный логический фасад вынесен в `BOOK_00 §00.0`, целевые селекторные заглушки и пустые интерфейсы исключены из `Proof Spine` / `Theorem Owners`, 310 археологических сносок перенесены в единый указатель.
-- Добавлен и скомпилирован (0 ошибок, 0 предупреждений, 0 `sorry`) слой Track 11 на базе `Mathlib.Condensed.Light`: `D0.Condensed.LightVerificationSheaf`, `D0.Condensed.ColumnFiniteSolidTower`, `D0.Condensed.LightSolidLiquidBridge`, `D0.Condensed.MittagLefflerCovariance` и `D0.Condensed.GoldenMarkovPartition` (сертификат `04_CERTIFICATES/vp_track11_light_condensed_audit.py`).
-- Добавлен и скомпилирован (0 ошибок, 0 предупреждений, 0 `sorry`) Track 12: `D0.GRClosure.Curved4DRealization` (42-компонентное искривлённое поле, сдвиговый проектор/подъём Бринкманна с $\|R'\|\le\sqrt 2$, дискретная лемма inf-sup и безусловная `curved4D_realization`; сертификат `04_CERTIFICATES/vp_track12_curved_4d_realization.py`) и факторизация первой оболочки Ходжа–CAR `r5_hodge_car_shell_factorization` в `D0.GRClosure.R5CliffordFockDichotomy`.
-- Добавлен и скомпилирован (0 ошибок, 0 предупреждений, 0 `sorry`) Track 13: `D0.GRClosure.CompactCoframeInfSup` (аналитическое возмущение Неймана, равномерная оценка inf-sup на компактных искривлённых кофреймах и отрицательный контроль вырождения `brinkmann4D_degenerate_lift_blowup`), `D0.Condensed.LightLiquidFunctor` (функторный пучок `lightLiquidPresheaf : LightProfinite.{0}ᵒᵖ ⥤ Type 0`, `EffectiveEpi`-спуск и естественная Миттаг-Леффлеровская склейка $\lim^1=0$), `D0.Condensed.GoldenTorusCoding` (двусторонний `TwoSidedGoldenSFT`, явный тор `Torus2 = (ℝ × ℝ) / ℤ²`, точное сплетение `torusCatMap_torusCode` и граничный критерий Адлера–Вайса) и дискриминантная факторизация R5 (`Δ(ℤ[φ]) = 5`, `2^11 = 16·128`) в `R5CliffordFockDichotomy` (сертификат `04_CERTIFICATES/vp_track13_compact_infsup_and_condensed.py`; **14/14** сертификатов PASS).
+$G$ uses electron calibration and a chosen depth; the Planck length repeats the same information. For $\theta_{23}$, local error cannot be continued across the octant boundary.

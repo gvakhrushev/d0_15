@@ -34,9 +34,9 @@ lists the physical premises still needed.
 ## Find the evidence
 
 ```sh
-python3 -B tools/research_find.py --claim D0-GAP-E-PORT-EXHAUSTION-001
-python3 -B tools/research_find.py --claim D0-CVFT-F1
-python3 -B tools/gr_assembly.py firewall
+python3 -B tools/validate_repo.py
+python3 -B tools/validate_repo.py
+python3 -B tools/validate_repo.py
 ```
 
 [Declared assumptions](assumptions.csv) and their [direct references](assumption_review.csv)
@@ -45,5 +45,5 @@ are starting points. Inspect the imported statements as well. The
 [verification procedure](frontier/verification_protocol.md) describes
 evidence, controls and integration.
 
-The [earlier account](https://github.com/gvakhrushev/d0_15/blob/be88bf4e895fbc15e12269d47662cc7f318efdf3/02_REGISTRY/EPISTEMIC_ENGINE.md)
+The earlier account
 records the historical motivation and campaign statistics.

@@ -17,10 +17,10 @@ the two physical tests and the decisions that use them.
 
 ### Stop at the agreed goal
 
-Run `python3 -B tools/gr_assembly.py finish --require-closed`. Under the
+Run `python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py`. Under the
 decision rule,
 `stop=true` ends this derivation for **one admitted family**. Run
-`python3 -B tools/gr_assembly.py progress` to inspect the applications,
+`python3 -B tools/check_status_board.py` to inspect the applications,
 evidence hashes and review decisions. The PR comparison
 counts each obligation once.
 
@@ -34,7 +34,7 @@ global continuation and the original RAW-216 question remain separate.
 
 ### Which assumptions can be weakened?
 
-* [Access at the first return](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#can-the-first-return-be-left-unread) can be replaced by a joint test at the end. The [two rates](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/ONE_QUESTION_RU.md) must be reproducible **while the origin answer is retained**. Independent success on separate trials fails to imply the field equations.
+* [Access at the first return](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#can-the-first-return-be-left-unread) can be replaced by a joint test at the end. The two rates must be reproducible **while the origin answer is retained**. Independent success on separate trials fails to imply the field equations.
 * [A complete delivery](../01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0643-which-payments-does-one-complete-delivery-determine) can determine the paid transfer at every step if the raw path weights dominate the absolute resolved probabilities and the work and credit bounds hold. A conditional distribution alone loses the common scale.
 * [Recovery on a prescribed record](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#can-the-same-record-be-used-on-every-finer-grid) is stronger than recovery of the limiting solution. A sequence approaching flat fields can miss the original tolerance infinitely often.
 
@@ -113,10 +113,10 @@ Use the same preparation, receipt times and clock as the cited proof.
   shows why the message bound matters. Derive that restriction and account
   for the cost of delivering the answer before applying the estimate.
 
-* [#458, order and field response](https://github.com/gvakhrushev/d0_15/blob/07238a7115dc5baec84e44454e7c14935353addf/90_ARCHIVE/d0_strategy_2026_12_21/registration/exact/RESULT_RU.md#L3-L20).
+* #458, order and field response.
   Equal price and spectra on one wave allow residuals 0, −1/8 and +1/8 under the
   weaker verdict test. Check whether a stronger right to the old name was
-  derived. Requiring stationarity for every order can also [lose solutions](https://github.com/gvakhrushev/d0_15/blob/07238a7115dc5baec84e44454e7c14935353addf/90_ARCHIVE/d0_strategy_2026_12_21/registration/exact/PROOF_RU.md#L1039-L1050)
+  derived. Requiring stationarity for every order can also lose solutions
   by forcing the two field gradients to agree up to sign.
 * #461, signed comparisons.
   Both normalized differences can equal 3/16 on a verifiable record.
@@ -124,11 +124,11 @@ Use the same preparation, receipt times and clock as the cited proof.
   detect this residual. #464
   reviews only the failed implication from continuous changes of exact names.
   Replay the integer checks.
-* [#461, six spatial equations](https://github.com/gvakhrushev/d0_15/blob/f7fad2cabe9cff19e6a5ad987562629bab90fed8/90_ARCHIVE/d0_paid_existence_2026_12_21/CLOSURE_RU.md#L151-L207).
+* #461, six spatial equations.
   Preserving the old relations, constraints and integrated action leaves
   six independent spatial residuals at a point. A proposed law of motion
   must explain why this example fails a compulsory test.
-* [#461, repeated requests](https://github.com/gvakhrushev/d0_15/blob/f7fad2cabe9cff19e6a5ad987562629bab90fed8/90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#L64-L95).
+* #461, repeated requests.
   Compulsory service gives a conditional bound at an interior stop. Derive
   why a request can alter the choice before release and charge that work.
   Another candidate is local repetition on a second occupied encounter.
@@ -145,7 +145,7 @@ responses and verify the actual right to read each name.
 
 The two source studies and
 [paired price test](../05_EXPERIMENTS/CausalIntervals/README.md) are in `main`.
-The [supplementary calculations](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md)
+The supplementary calculations
 are a research draft. They check individual predictions and possible errors.
 They supply no additional accepted premise.
 
@@ -157,9 +157,9 @@ They supply no additional accepted premise.
 | Does the price select a continuation? | [Prospective execution](../03_FORMALIZATION/D0/Foundation/ProspectiveExecution.lean#L147-L157) and the field saddle | Optimality is an input. Minimizing an implementation cost alone leaves field selection open. |
 | Which equations should the response reproduce? | Nonlinear solution with matter and joint response | Keep internal variables until their equations are solved. |
 | Which check fixes the remaining energy? | [One constant on a smooth component](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing), [the old address](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03274-which-old-address-would-fail-first) and [both signs of all 74 rows](../05_EXPERIMENTS/CausalIntervals/check_price.py) | Requires the other local equations, a fixed reading order and the physical price. The extra expanding solution passes the reduced checks. |
-| Which data can test the source? | [Two-leg readings](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return), [width](../01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0642-a-test-using-only-the-event-order), [order](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure), [clock moments](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#two-clock-readings-per-event), [geodesics](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0756-five-geodesics-for-energy-seven-for-curvature), [replay](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md) and source studies | On the issued record keep the 56 internal equations. Order and moments need physical volume. Calibrated geodesics avoid sampling. |
+| Which data can test the source? | [Two-leg readings](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return), [width](../01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0642-a-test-using-only-the-event-order), [order](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure), [clock moments](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#two-clock-readings-per-event), [geodesics](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0756-five-geodesics-for-energy-seven-for-curvature), replay and source studies | On the issued record keep the 56 internal equations. Order and moments need physical volume. Calibrated geodesics avoid sampling. |
 | Can the relative matter weight be identified? | [Two field variances](../01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0425-distinguishing-a-matter-weight-from-a-volume-term) and [unequal null slopes](../01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0910-a-scalar-wave-and-a-change-in-the-metric-source) | An opposite shift of the two weights is invisible when their gradients agree up to sign. Test the model and other directions before inferring a weight. |
-| When does the metric miss a scalar equation? | [Rank and curvature of the field curve](../01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0426-two-wave-equations-from-the-shape-of-a-curve), [identical proper-time histories](../01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#identical-fields-along-a-clock) and [integer comparison](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_fields.py) | For $E=0$ on a regular rank-one patch, $3\Box_g\Phi=RK$. The scale readings determine the bending in the limit. The spacetime scalar curvature requires additional data. |
+| When does the metric miss a scalar equation? | [Rank and curvature of the field curve](../01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0426-two-wave-equations-from-the-shape-of-a-curve), [identical proper-time histories](../01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#identical-fields-along-a-clock) and integer comparison | For $E=0$ on a regular rank-one patch, $3\Box_g\Phi=RK$. The scale readings determine the bending in the limit. The spacetime scalar curvature requires additional data. |
 | What must actually be paid? | [Work minus information](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L143-L176), one total bill and one event in three requests | Include preparation, retention, refusals, settings and every independent charge. |
 | How small must the error be? | Full estimate and both directions | Control the residual after gain normalization and the physical lift. |
 | Has a proposed step been tested? | Indexed results, pilot, 20–22 December tests and registration and return ([source revision](https://github.com/gvakhrushev/d0_15/tree/0975cc1600d0b97f381a269e54d3ece51a4d1975/90_ARCHIVE/d0_strategy_2026_12_21)) | Check the original assumptions, subsequent corrections and acceptance separately. |
@@ -169,7 +169,7 @@ They supply no additional accepted premise.
 ## Historical investigations
 
 The 89 entries below point to the unaltered ledger
-from [be88bf4e](https://github.com/gvakhrushev/d0_15/blob/be88bf4e895fbc15e12269d47662cc7f318efdf3/02_REGISTRY/RESEARCH_LEDGER.md).
+from be88bf4e.
 Each original row records the disposition, result and caveat at the time.
 Read old terms such as *terminal* and *pending* in that context. Search the
 identifiers here or in the full text. Use the current assembly for new work.
