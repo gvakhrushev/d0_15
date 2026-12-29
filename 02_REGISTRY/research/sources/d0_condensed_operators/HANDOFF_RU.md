@@ -37,3 +37,11 @@ $$
 python3 -B tools/check_criteria.py 02_REGISTRY/research/sources/d0_condensed_operators/cases.csv
 python3 -B tools/lean_task_build.py narrow D0.Condensed.SectionCriterion
 ```
+
+## Действие на золотых блоках
+
+В [SectionGolden.lean](../../../../03_FORMALIZATION/D0/Condensed/SectionGolden.lean) `ZPhi.real` переводит два целых коэффициента исходной матрицы в $a+b\varphi$. Она использует `SolidPhi.ZPhi.toReal_add` и `toReal_mul` через `ZPhi.asPair`. Инъективность `ZPhi.real_injective` следует из иррациональности $\varphi$. Формула `IsExtension.applyFinsupp` сравнивает ответы на произвольном конечном векторе над $\mathbb Z[\varphi]$ с действием исходного `ColFinMat`, включая коэффициенты вне $\mathbb Z$.
+
+Один аргумент `block_rows`, `block_columns` и `IsExtension.block_read` работает для любого повторяющегося блока $2\times 2$. Применяя его к `goldenShiftSolidOp` и `goldenShiftSolidOpInv`, получаем `golden_existsUnique`. На паре $2k,2k+1$ действуют исходные `catMap` и `catMapInv`, то есть $(x,y)\mapsto(y,x+y)$ и $(x,y)\mapsto(y-x,x)$. Это равенства `IsExtension.golden_pair` и `IsExtension.inverse_pair` на произвольном сечении. Отсюда `golden_compositions` ссылается на обе двумерные тождественные композиции из #516.
+
+Для обоих направлений `golden_bounds` даёт $2B$. Уже при длине два столбец с номером 1 у прямого действия и с номером 0 у обратного имеет две координаты с модулем 1. По `golden_sharp` и `IsExtension.bound_iff` меньший множитель недопустим.

@@ -1,4 +1,4 @@
-import D0.Condensed.SectionCriterion
+import D0.Condensed.SectionGolden
 
 /-!
 # Linear transfer on D0 sections
