@@ -1,3 +1,4 @@
+import Mathlib.InformationTheory.Coding.KraftMcMillan
 import D0.Foundation.PopperianBootstrap
 
 /-!
@@ -408,6 +409,114 @@ theorem overlap_strict {U : Type} [Fintype U] (d s : U → ℝ)
   · rw [max_eq_right h]; linarith
   · rw [max_eq_left h]; linarith
 
+open InformationTheory
+
+/-- All old distinctions must survive refusals if the same questions are still due. -/
+theorem refusal_capacity {X B Z F : Type} [Fintype X] [Fintype B] [Fintype Z] [Fintype F]
+    (out : X → (B × Z) ⊕ F) (read : (B × Z) ⊕ F → X)
+    (ok : Function.LeftInverse read out) :
+    Fintype.card X ≤ Fintype.card B * Fintype.card Z + Fintype.card F := by
+  simpa [Fintype.card_sum,Fintype.card_prod] using Fintype.card_le_of_injective out ok.injective
+
+/-- A successful attempt may be arbitrarily rare. If there is an accepted output for
+each input and the same decoder works on all of them, these sets are disjoint. -/
+theorem possible_coverage {X Y : Type} [Fintype X] [Fintype Y] (ok : X → Y → Prop)
+    (hit : ∀ x, ∃ y, ok x y) (read : Y → X) (sound : ∀ x y, ok x y → read y = x) :
+    Fintype.card X ≤ Fintype.card Y := by
+  choose f hf using hit
+  exact Fintype.card_le_of_injective f
+    (show Function.LeftInverse read f from fun x => sound x _ (hf x)).injective
+
+/-- A large initial archive cancels if any of its values can precede any input
+and its previous contents, as well as the new input, remain distinguishable. -/
+theorem reused_archive {X B C : Type} [Fintype X] [Fintype B] [Fintype C] [Nonempty C]
+    (ok : (X × C) → (B × C) → Prop) (hit : ∀ x, ∃ y, ok x y)
+    (read : B × C → X × C) (sound : ∀ x y, ok x y → read y = x) :
+    Fintype.card X ≤ Fintype.card B := by
+  have h := possible_coverage ok hit read sound
+  rw [Fintype.card_prod,Fintype.card_prod] at h
+  exact Nat.le_of_mul_le_mul_right h Fintype.card_pos
+
+/-- Minimal nonempty input prefixes at which a full reset is possible. -/
+theorem first_return_code {A : Type} (S : Finset (List A)) (hne : [] ∉ S)
+    (pfx : ∀ x ∈ S, ∀ y ∈ S, List.IsPrefix x y → x = y) :
+    UniquelyDecodable (S : Set (List A)) := by
+  intro u
+  induction u with
+  | nil =>
+    rintro (_ | ⟨y,v⟩) _ hv e
+    · rfl
+    · have h : y = [] := (List.append_eq_nil_iff.mp (List.flatten_cons.symm.trans e.symm)).1
+      exact False.elim (hne (h ▸ hv y (by simp)))
+  | cons x u ih =>
+    rintro (_ | ⟨y,v⟩) hu hv e
+    · have h : x = [] := (List.append_eq_nil_iff.mp (List.flatten_cons.symm.trans e)).1
+      exact False.elim (hne (h ▸ hu x (by simp)))
+    · rw [List.flatten_cons, List.flatten_cons] at e
+      have hx := hu x (by simp)
+      have hy := hv y (by simp)
+      have ex : x = y := by
+        rcases le_total x.length y.length with h | h
+        · exact pfx x hx y hy ((List.isPrefix_append_of_length (l₃ := v.flatten) h).mp
+            ⟨u.flatten,e⟩)
+        · exact (pfx y hy x hx ((List.isPrefix_append_of_length (l₃ := u.flatten) h).mp
+            ⟨v.flatten,e.symm⟩)).symm
+      subst y
+      exact congrArg (List.cons x) (ih v (fun a ha => hu a (by simp [ha]))
+        (fun a ha => hv a (by simp [ha])) (List.append_cancel_left e))
+
+private theorem lift_outputs {A B : Type} (S : Finset (List A))
+    (code : List A → List B) (v : List (List B)) (hv : ∀ w ∈ v, w ∈ code '' (S : Set (List A))) :
+    ∃ u : List (List A), (∀ w ∈ u, w ∈ S) ∧ u.map code = v := by
+  induction v with
+  | nil => exact ⟨[],by simp⟩
+  | cons w v ih =>
+    obtain ⟨x,hx,rfl⟩ := hv w (by simp)
+    obtain ⟨u,hu,h⟩ := ih (fun a ha => hv a (by simp [ha]))
+    refine ⟨x :: u, ?_, by simp [h]⟩
+    intro a ha
+    rcases List.mem_cons.mp ha with rfl | hh
+    · exact hx
+    · exact hu a hh
+
+/-- Each loop starts and ends at the same ready state. The reader can recover
+old inputs from the concatenated tiles alone, without the reset boundaries.
+There is no constraint on the size of the apparatus between returns. -/
+theorem reset_bound {A B : Type} [Fintype A] [Fintype B] [Nonempty B]
+    (S : Finset (List A)) (code : List A → List B)
+    (hp : UniquelyDecodable (S : Set (List A))) (hlen : ∀ w ∈ S, (code w).length = w.length)
+    (late : ∀ u v : List (List A), (∀ w ∈ u, w ∈ S) → (∀ w ∈ v, w ∈ S) →
+      (u.map code).flatten = (v.map code).flatten → u.flatten = v.flatten)
+    (size : Fintype.card B ≤ Fintype.card A) :
+    (∑ w ∈ S, (1 / Fintype.card A : ℝ) ^ w.length) ≤
+      (Fintype.card B : ℝ) / Fintype.card A := by
+  classical
+  have inj : Set.InjOn code (S : Set (List A)) := by
+    intro x hx y hy he
+    simpa using late [x] [y] (by simpa using hx) (by simpa using hy) (by simp [he])
+  have ud : UniquelyDecodable (↑(S.image code) : Set (List B)) := by
+    rw [Finset.coe_image]
+    intro u v hu hv e
+    obtain ⟨l,hl,rfl⟩ := lift_outputs S code u hu
+    obtain ⟨r,hr,rfl⟩ := lift_outputs S code v hv
+    exact congrArg (List.map code) (hp l r hl hr (late l r hl hr e))
+  have kraft := kraft_mcmillan_inequality ud
+  rw [Finset.sum_image inj] at kraft
+  have hb : (0:ℝ) < Fintype.card B := by exact_mod_cast Fintype.card_pos
+  have hba : (Fintype.card B : ℝ) ≤ Fintype.card A := by exact_mod_cast size
+  have ha := lt_of_lt_of_le hb hba
+  have rat : (1 / Fintype.card A : ℝ) =
+      ((Fintype.card B : ℝ) / Fintype.card A) * (1 / Fintype.card B) := by field_simp
+  refine le_trans ?_ (mul_le_of_le_one_right (div_nonneg hb.le ha.le) kraft)
+  rw [Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro w hw
+  rw [hlen w hw, rat, mul_pow]
+  apply mul_le_mul_of_nonneg_right _ (by positivity)
+  have hw0 : w ≠ [] := by rintro rfl; exact hp.epsilon_not_mem hw
+  exact pow_le_of_le_one (div_nonneg hb.le ha.le) ((div_le_one ha).mpr hba)
+    (List.length_pos_of_ne_nil hw0).ne'
+
 end D0.EventMemory.Scope
 #print axioms D0.EventMemory.Scope.verification_does_not_force_four
 #print axioms D0.EventMemory.Scope.pair_data_insufficient
@@ -428,3 +537,8 @@ end D0.EventMemory.Scope
 #print axioms D0.EventMemory.Scope.block_capacity
 #print axioms D0.EventMemory.Scope.block_overlap
 #print axioms D0.EventMemory.Scope.overlap_strict
+#print axioms D0.EventMemory.Scope.refusal_capacity
+#print axioms D0.EventMemory.Scope.possible_coverage
+#print axioms D0.EventMemory.Scope.reused_archive
+#print axioms D0.EventMemory.Scope.first_return_code
+#print axioms D0.EventMemory.Scope.reset_bound

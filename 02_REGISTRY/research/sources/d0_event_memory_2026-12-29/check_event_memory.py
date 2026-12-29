@@ -531,10 +531,88 @@ def repeated_fibres():
     return cases
 
 
+def growing_archive():
+    """A streaming device discards the leading zeroes of the parity record.
+    The length is known from the tiles. Check old answers even on refusals.
+    """
+    inputs = 0
+    for n in range(1,8):
+        visits = Counter()
+        groups = [set() for _ in range(n+1)]
+        first_hit = 0
+        words = tuple(product((0,1),repeat=n))
+        for x,y in product(words,repeat=2):
+            record = ()
+            hit = False
+            for u,v in zip(x,y):
+                e = u ^ v
+                if record or e:
+                    record += (e,)
+                hit |= not record
+            first_hit += int(hit)
+            # The second reader knows the number of tiles and the suffix.
+            full = (0,)*(n-len(record)) + record
+            assert tuple(u ^ e for u,e in zip(x,full)) == y
+            visits[x,record] += 1
+            for k in range(n+1):
+                if len(record) <= k:
+                    groups[k].add((x,record))
+            inputs += 1
+        # The visible word and the final record have the full product law.
+        assert len({r for x,r in visits}) == 2**n
+        assert len(visits) == 4**n and set(visits.values()) == {1}
+        assert 2*first_hit == 4**n
+        for k,group in enumerate(groups):
+            assert len(group) == 2**(n+k)
+            assert len({r for x,r in group}) == 2**k
+            assert F(len(group),4**n) == F(2**k,2**n)
+    return inputs
+
+
+def reset_machines(depth):
+    """Two internal states, four inputs, two output symbols. A missing edge
+    leaves the input in an archive from which a reset is no longer possible.
+    All returning edges are invertible from the destination and the symbol.
+    """
+    cases = mixed = sharp = 0
+    for inverse in product(range(-1,8),repeat=4):
+        edges = [u for u in inverse if u >= 0]
+        if len(set(edges)) != len(edges):
+            continue  # deterministic on state and input
+        # Source address is 4*state + letter, destination 2*state + tile.
+        transitions = Counter((u//4,j//2) for j,u in enumerate(inverse) if u >= 0)
+        frontier = [1,0]
+        hits = []
+        for _ in range(depth):
+            back,live = [sum(frontier[c]*transitions[c,t] for c in range(2))
+                         for t in range(2)]
+            hits.append(back)
+            frontier = [0,live]
+        kraft = sum(F(h,2**i) for i,h in enumerate(hits,1))
+        reached = sum(F(h,4**i) for i,h in enumerate(hits,1))
+        assert kraft <= 1 and reached <= kraft/2
+        mixed += sum(h > 0 for h in hits) >= 2
+        sharp += reached == F(1,2)
+        cases += 1
+    assert mixed and sharp
+    # A suffix code suffices. With the alternative 00 the word 00 could
+    # mean either two one-step returns or a different two-step input.
+    good = ('0','01','11')
+    assert good[1].startswith(good[0])
+    assert all(not a.endswith(b) for a in good for b in good if a != b)
+    assert sum(F(1,2**len(x)) for x in good) == 1
+    assert sum(F(1,4**len(x)) for x in good) == F(3,8)
+    bad = ('0','00','11')
+    assert bad[0]+bad[0] == bad[1]
+    return cases,mixed,sharp
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so the assertions are enabled.")
     controls()
+    print("growing archive: input words =", growing_archive())
+    print("reset machines: total, mixed times, sharp =", reset_machines(8))
     print("late reading: encoders checked =", late_pair_checks())
     print("repeated marked addresses: cases =", repeated_fibres())
     print("OR switch: before, after, sharp excess =", verify_switch())
