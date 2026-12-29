@@ -2,8 +2,8 @@
 
 **What can one infer from a finite cut?** Specify two orthogonal
 complementary projections `P, Q` and a tick `U`. The map `QUP` sends a
-retained input into the complementary subspace. Its squared norm defines
-a positive operator. A spectral bound controls a loop expansion. In the gravity problem, [the difference operator matters](#0242-which-difference-detects-a-missing-mode) for detecting a residual.
+retained input into the complementary subspace. The quadratic form
+$x\mapsto\|QUPx\|^2$ determines a positive operator. Its spectrum controls the loop expansion. For a gravity residual, [the choice of difference operator matters](#0242-which-difference-detects-a-missing-mode).
 
 **Standard-language guide.** The archive here is the range of `Q`. Tracing
 out an environment, projecting a state and forgetting part of a record
@@ -12,48 +12,48 @@ implements the cut. See [the vocabulary](../02_REGISTRY/VOCABULARY.md).
 
 **Reading path**
 
-- For the finite calculation start at §02.0 and use §02.CVFT.v5 for errors.
-- For the graph spectrum start at §02.18.4. Check the normalization before transferring a mode.
-- For action and gravity carry the measured operation into [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md). The missing physical
-  identification is specified in [§7 of the GR contract](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений).
+- For the finite calculation start at [§02.0](#020-active-mathematical-spine) and use [§02.CVFT.v5](#02cvftv5-refined-feedback-bounds-and-compressed-pole-discipline) to bound the truncation error.
+- For the graph spectrum start at [§02.18.4](#02184-the-zone-matrix-m-and-its-active-spectrum). Check the basis and normalization before transferring a mode.
+- For action and gravity follow the measured operation into [Book 03 §03.27](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0327-applying-the-action-to-gravity) and [Book 07 §07.0](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#070-from-verification-to-the-field-equations).
+  The [price](../02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md) and [composition](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) reviews cover one family in [§7 of the GR contract](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений). Another carrier needs its own physical transport. The public status remains `GR_closed=false`.
 
 
 ## 02.0 Active mathematical spine
 
-Use the finite support of [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md). In this calculation `U_N` is unitary, `P_N` is an orthogonal projector and `Q_N = I − P_N`. The readout `D_N` can be a different map.
+On a finite support as in [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md), choose a finite-dimensional complex Hilbert space $\mathcal H_N$, a unitary tick $U_N$ and complementary orthogonal projections $P_N,Q_N=I-P_N$. Write $K=P_N\mathcal H_N$ for the retained space. A linear readout $D_N$ on $K$ may have a different output space.
 
 ### Feedback construction
 
 ```text
-F_N = (Q_N U_N P_N)^dagger (Q_N U_N P_N)
-F_N = P_N U_N^dagger Q_N U_N P_N
-F_N = P_N - (P_N U_N P_N)^dagger(P_N U_N P_N)
-F_N >= 0
-0 <= F_N <= P_N
-R_N = D_N^dagger D_N
+L_N     = Q_N U_N | K           (output in the complement)
+U_eff   = P_N U_N | K           (output in K)
+F_N     = L_N^dagger L_N = I_K - U_eff^dagger U_eff
+R_N     = D_N^dagger D_N
+0 <= F_N <= I_K,   R_N >= 0
+F_N extended by zero on K^perp = P_N U_N^dagger Q_N U_N P_N
 ```
 
-For any $T$ subtract $P_N(I-T^\dagger T)P_N$ from the right-hand side of the third identity after replacing $U_N$ by $T$. A contraction can lose norm without sending that loss to the archive. The two products $L^\dagger L$ and $LL^\dagger$ for $L=Q_NTP_N$ have the same nonzero spectrum. The [price estimate](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) uses the latter on the output space. Two results for finite effects with positive total response are
+For a general tick $T$, subtract $P_N(I-T^\dagger T)P_N$ from $P_N-(P_NTP_N)^\dagger(P_NTP_N)$ to get the extended Gram operator. At $T=0$ all input norm is lost and none reaches the complement. For $L=Q_NTP_N$, singular value decomposition gives the same nonzero eigenvalues for $L^\dagger L$ and $LL^\dagger$. The [price estimate (Ск86п–р)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) uses $LL^\dagger$ on outputs and proves $TP_N=U_NP_NV$ on active inputs. Spectral agreement alone supplies no such factorization.
 
-```text
-D0.finite_effect_born_readout_unique
-D0.finite_effect_born_no_hidden_response
-```
+For a [finite effect frame](../03_FORMALIZATION/D0/Core/BornFiniteEffects.lean#L17-L73) with nonnegative rational effects and detector weights, let $r_i$ be their paired sums. If $r=\sum_i r_i>0$, the readout condition $r q_i=r_i$ forces $q_i=r_i/r$.
+
+These are the hypotheses of `D0.finite_effect_born_readout_unique` and
+`D0.finite_effect_born_no_hidden_response`. They leave the physical choice of effects open.
 
 ### Resolvent
 
 ```text
-G_N(z) = (I - z F_N)^(-1)
-det(I - z F_N) != 0
+G_N(z) = (I - z F_N)^(-1)   exists iff   det(I - z F_N) != 0.
+At z = 0 it is I. For z != 0 the excluded values satisfy 1/z in spec(F_N).
 ```
 
-The expansion
+Invertibility alone says little about the power series. For instance, $F_N=I_K$ on nonzero $K$ and $z=-1$ give $G_N=I_K/2$ while the terms alternate. The expansion
 
 ```text
 (I - z F_N)^(-1) = sum_{m>=0} z^m F_N^m
 ```
 
-converges in operator norm exactly when
+converges in operator norm exactly under the following condition. Indeed for $m\ge1$ the norm of its $m$th term is $(|z|\rho(F_N))^m$ by self-adjointness. These norms either sum geometrically or fail to tend to zero.
 
 ```text
 |z| rho(F_N) < 1
@@ -66,7 +66,7 @@ converges in operator norm exactly when
 = sum_{m>=1} z^m/m Tr(F_N^m)
 ```
 
-Choose the logarithm continued from zero. With `a = |z| rho(F_N) < 1` and `T_M` the tail after order `M`,
+In the same disk take the analytic branch with value zero at $z=0$. Set `a = |z| rho(F_N) < 1` and let `T_M` be the tail after integer order $M\ge0$. For $F_N=0$ the logarithm vanishes for every $z$. In general,
 
 ```text
 |-log det(I - z F_N)| <= rank(F_N)[-log(1-a)]
@@ -75,21 +75,21 @@ Choose the logarithm continued from zero. With `a = |z| rho(F_N) < 1` and `T_M` 
 
 ### Finite deformation and pressure
 
-Fix `β > 0`. Use a derivative along a specified smooth finite matrix family, or label a finite difference explicitly. For a positive real partition function set
+Fix $\beta>0$ and real $z$. Vary a continuous parameter $V$ along differentiable matrices of fixed sizes with $\Delta_N$ self-adjoint on a nonzero space and $\det(I-zF_N)>0$ (for example in the disk above). Write primes for $V$ derivatives and $H=\exp(-\beta\Delta_N)$.
 
-```text
-Z_N = Tr exp(-beta Delta_N(V)) det(I - z F_N(V))^(-1)
-mathsf P_fb = beta^(-1) partial_V log Z_N
+```math
+Z_N=\frac{\operatorname{Tr} H}{\det(I-zF_N)},\quad
+\mathsf P_{\rm fb}=\frac{1}{\beta}\partial_V\log Z_N
+=-\frac{\operatorname{Tr}(H\Delta_N')}{\operatorname{Tr} H}+\frac{z}{\beta}\operatorname{Tr}(G_N F_N').
 ```
+Cyclicity makes the differentiated terms of each trace power equal, giving the heat term even when $\Delta_N$ and $\Delta_N'$ do not commute. Jacobi's formula gives the second term. Only that term comes from the determinant. For discrete volumes use a labelled finite difference of $\log Z_N$. For a geometric interpretation see [Book 07 §07.6](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#076-geometric-heat-trace-and-einstein-interface), [§07.10](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0710-a-proposed-threshold-for-higher-curvature) and [§07.13](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0713-einstein-limit).
 
-For the Entropic archive gravity interface, Finite spin-2 wave operator, Higher-curvature finite cut, Spectral A2 / EH bridge and Macro Einstein interface see [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md). Each requires a physical identification.
+[Book 04 §04.13](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0413-baryon-support-and-nucleon-readout) uses [§02.36.3b](#0236-theorem-spine-for-the-matter-gauge-gravity-and-cosmology-sectors). In [`D0.Matter.book04_operator_boundaries_closed`](../03_FORMALIZATION/D0/Matter/Book04OperatorBoundary.lean#L142-L155), `nucleon_line_cannot_promote_full_baryon_multiplet`, `lower_hodge_400_cannot_promote_meson_masses` and `missing_scalar_projector_cannot_promote_higgs_yukawa_core` record three limits on what a restricted operator can establish.
 
-Book 04 uses §02.36.3b and `D0.Matter.book04_operator_boundaries_closed`. Its checks are `nucleon_line_cannot_promote_full_baryon_multiplet`, `lower_hodge_400_cannot_promote_meson_masses` and `missing_scalar_projector_cannot_promote_higgs_yukawa_core`.
+**Residue boundary.** Since $\varphi>3/2$, $\log\varphi\ge1-1/\varphi>1/3$. Thus $1/(3\log\varphi)<1<12288/5$ [for the unit coefficient](../03_FORMALIZATION/D0/Spectral/AlphaLogCesaroMeasurability.lean#L20-L44) (`D0-ALPHA-LOG-CESARO-MEASURABILITY-NOGO-001`).
+Excluding $1/\log\varphi$ from the [whole field](../03_FORMALIZATION/D0/Spectral/DeltaAlphaResidueBlocked.lean#L55-L69) $\mathbb Q(\varphi)$ uses `ASSUMP-LINDEMANN-LNPHI` (`D0-CVFT-F1`). The [conditional trace bridge](../03_FORMALIZATION/D0/Bridge/DixmierTraceBridge.lean#L14-L26) takes the multiplicity identity as input.
+`D0-EXTERNAL-DIXMIER-WODZICKI-PASSPORT-001`, `D0-POSTCORE-DIXMIER-WODZICKI-PASSPORT-001`, `D0-RAW-ALPHA-ANALYTIC-RESIDUE-BOUNDARY-001` and [`D0-X5-ALPHA-BOUNDARY-001`](../03_FORMALIZATION/D0/Extensions/X5/AlphaBoundary.lean#L15-L20) give no physical trace realization. The unit comparison uses no `D0-X5` premise. Keep `L_archive`, `QUQ`, the Feshbach map and `S_DE` distinct until an intertwiner has been proved.
 
-**Residue boundary.** Since $\varphi>3/2$, $\log\varphi\ge1-1/\varphi>1/3$. Thus $1/(3\log\varphi)<1<12288/5$ [for the unit coefficient](../03_FORMALIZATION/D0/Spectral/AlphaLogCesaroMeasurability.lean) (`D0-ALPHA-LOG-CESARO-MEASURABILITY-NOGO-001`).
-Excluding $1/\log\varphi$ from the whole field $\mathbb Q(\varphi)$ uses `ASSUMP-LINDEMANN-LNPHI` (`D0-CVFT-F1`). A physical trace still needs a realization
-(`D0-EXTERNAL-DIXMIER-WODZICKI-PASSPORT-001`, `D0-POSTCORE-DIXMIER-WODZICKI-PASSPORT-001`). See `D0-RAW-ALPHA-ANALYTIC-RESIDUE-BOUNDARY-001` and
-`D0-X5-ALPHA-BOUNDARY-001` for the limits of `D0-X5`. Keep `L_archive`, `QUQ`, the Feshbach map and `S_DE` distinct until an intertwiner has been proved.
 ## 02.1 Standard proof-language convention
 
 We record the inputs that another reader would need to reproduce an operator calculation.
@@ -115,41 +115,41 @@ of a response and interchange of a limit with a variation require separate estim
 This operational convention leaves foundational questions about infinity open.
 ## 02.2 Role of this book
 
-This book collects finite identities used by the sector books. Each application supplies its own choice of operator, measurement and physical interpretation.
+This book collects finite identities used by the sector books. Each application supplies its operator, measured response and comparison class. To pass from one instrument to another, begin with the [admitted future questions](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0125-who-can-distinguish-two-histories-in-time). A profile lists the answer after every finite action word, including the empty word, for each permitted final test. Equal profiles define the empirical quotient.
 
 ## 02.3 Proof ownership rule
 
-For each application identify the finite support, the permitted probe and the operator it implements.
+**Transferring an invariant.** For systems $A,B$ give a [state map, compiler, test map and outcome encoding](../03_FORMALIZATION/D0/Foundation/TheoryTransfer.lean#L33-L83). Send $s$ to $i(s)$, each action $a$ to a finite native word $c(a)$, each test $t$ to $j(t)$ and each outcome to its injective encoding $e$. Check the two equations
+```math
+i(A_a s)=\operatorname{run}_B(c(a),i(s)),\qquad \operatorname{read}_B(i(s),j(t))=e(\operatorname{read}_A(s,t)).
+```
+Concatenate the compiled words. Induction gives the first identity for any word and the second then identifies all translated answers. Two source profiles agree **if and only if** the profiles of their images agree on these experiments. The reverse implication uses injectivity of $e$. Thus $[s]\mapsto[i(s)]$ is an [equivalence onto the empirical image](../03_FORMALIZATION/D0/Foundation/TheoryTransfer.lean#L136-L272). Check that the invariant is constant on source classes and [prove each translated premise](../03_FORMALIZATION/D0/Foundation/TheoryTransfer.lean#L352-L375). To use a native quantity, also identify it with the transported one.
 
-State how the quadratic response is measured. If the result is defined on a quotient, show that changing representatives preserves it.
+**A test that breaks the converse for unrestricted experiments.** Let the step fix both bits and the source read only the first. States `(0,0)` and `(0,1)` always agree there. A [native second-bit test](../03_FORMALIZATION/D0/Foundation/TheoryTransfer.lean#L446-L500) separates them immediately. Full native agreement implies source agreement. For the other direction it [suffices](../03_FORMALIZATION/D0/Foundation/TheoryTransfer.lean#L379-L412) to reproduce each native experiment on represented inputs by a source experiment and fixed postprocessing. See the [proof and composition rule](../02_REGISTRY/research/D0_FOUNDATION_THEORY_TRANSFER_COMPOSITION_2026_10_20.md#4-from-primitive-interpretation-to-all-finite-executions).
 
-Finally give the map to the observable and a test that can distinguish the proposal from a specified alternative.
-
-For a uniqueness claim also give the comparison class, its equivalences and the argument excluding alternatives. A numerical test can disprove a prediction within its declared precision.
-
-**Example.** To turn a trace into a normalized readout, check each input in order.
+**Example.** To turn a trace into a normalized reading, fix the following data before comparing models. To claim uniqueness, specify the alternatives, allowed equivalences and the proof excluding all other classes.
 
 | Input | Required check |
 |---|---|
 | Finite support and projector | Specify what the instrument can prepare and retain. |
-| $S_{\rm gate}$ or $J_{\rm scene}$ | Exhibit the operation on that support. |
-| $\mathcal G_{\rm spec}$ | Identify the spectral space and multiplicities used by the operation. |
-| $W_A$ | Derive the weight or declare it as a model choice. |
-| $\operatorname{Tr}_K$ | State the traced space and show that the normalization is finite and nonzero. |
+| $S_{\rm gate}$ or $J_{\rm scene}$ | Specify the admissibility test. The [scene penalty](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#018-from-eight-oriented-terminal-role-states-ω8-to-v9-and-construction-of-the-finite-incidence-graph) checks proposed capacities. State separately which operator acts on them. |
+| $\mathcal G_{\rm spec}$ | Identify the spectral space, inner product and multiplicities as in the [finite test](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#034-from-a-scene-to-a-finite-test). |
+| $W_A$ | Derive the weight of sector $A$ or declare it as a model choice. |
+| $\operatorname{Tr}_K$ | Specify the space $K$ and the effects. Check finiteness, nonnegativity of each response and strict positivity of their sum. |
 
-A normalized reading can conceal a common scale. Keep the original total if it enters the comparison.
+For $r_i=\operatorname{Tr}_K(E_iR)$ one may use $\operatorname{Tr}_K R$ as the sum if $\sum_i E_i=I_K$. Multiplying every $r_i$ by the same positive constant leaves $r_i/\sum_j r_j$ unchanged. Keep the original total whenever the comparison includes that scale.
 
-In the feedback calculation, specifying the split and tick fixes the Gram operator. Selecting a response law is a different question. `BornAreaPreservationNoGo` excludes an argument based on symplectic area alone. In the stated class of phase quadratics the relevant symmetry is invariance under a quarter turn.
+The cut and tick fix the Gram operator. The choice of a response law needs its own hypotheses. The [determinant-one shear](../03_FORMALIZATION/D0/Core/BornAreaPreservationNoGo.lean#L14-L58) sends $(1,1)$ to $(2,1)$, changing squared length from 2 to 5 while preserving area. [Quarter-turn invariance](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#01171a-quarter-turn-invariance-within-the-quadratic-class) selects squared length up to scale **within phase quadratics**.
 
-**Definition.** Let `P_N` and `Q_N` be the complementary orthogonal projections of §02.0. Define the feedback operator by
+**Definition on the retained space.** Let $K=P_N\mathcal H_N$ as in §02.0 and write $F_N$ also for its zero extension. With the restriction explicit,
 
 ```math
-F_N = (Q_N U_N P_N)^\dagger (Q_N U_N P_N) \in B(P_N\mathcal H).
+F_N|_K = \left.(Q_N U_N P_N)^\dagger (Q_N U_N P_N)\right|_K \in B(K).
 ```
 
 For a retained unit vector `x`, its expectation is `‖Q_N U_N x‖²`, the weight entering the complement in one tick. A physical return on a later tick would need an evolution from that subspace [^b02-4].
 
-**Proof.** Write `P, Q, U` for the three maps. For every `x`,
+**Proof.** Write `P, Q, U` for the three maps. Check the forms below for every `x`, then use polarization to recover the self-adjoint operators.
 
 - `⟨x,Fx⟩ = ‖QUPx‖² ≥ 0` and `PFP = F`.
 - A contraction `U` gives `‖QUPx‖ ≤ ‖Px‖`, hence `F ≤ P`.
@@ -158,41 +158,41 @@ For a retained unit vector `x`, its expectation is `‖Q_N U_N x‖²`, the weig
 The last identity yields the difference formula below. The log determinant is a choice of generating function for its spectral moments [^b02-5].
 ## 02.3a Active v15 proof spine
 
-For a gap-label application one needs these additional constructions.
+The two routes share a choice of support and operator. A finite spectrum can be checked on one matrix. Passing to a gap label on an infinite hull needs further inputs [in §02.K](#02k-k-theory--gap-labeling-proof-spine).
 
 ```text
-finite detector support
--> φ-rigid phase return
--> condensed tiling hull
--> frozen finite operator
--> positive quadratic response or heat trace
--> quotient/window
--> K-theory / K0 Gap Label or finite spectrum certificate
--> typed observable-transfer bridge
--> falsification hook
+finite detector support and declared phase return
+-> specify the hull and how finite samples represent it
+-> freeze the operator, boundary conditions and measurement
+-> compute the finite response, heat trace or spectral window
+
+finite route   -> certify the spectrum of this matrix
+hull route     -> prove a persistent gap and identify the trace of its projection
+
+either route   -> map to the measured quantity and give a falsifying test
 ```
 
 ## Finite cochain complex and Hodge Laplacian
 
-On a finite cochain complex use the chosen inner products to define the adjoints. The Hodge Laplacian
-`Δ_k = d_k* d_k + d_{k−1} d_{k−1}*` is positive by the same norm argument. The paired model uses `Δ_N` in the heat trace and `F_N` in the determinant.
+For $d_k:C^k\to C^{k+1}$ with $d_kd_{k-1}=0$ take adjoints in the chosen finite inner products. The Hodge Laplacian $\Delta_k=d_k^*d_k+d_{k-1}d_{k-1}^*$ satisfies $\langle x,\Delta_kx\rangle=\|d_kx\|^2+\|d_{k-1}^*x\|^2$.
+Its kernel is $\ker d_k\cap\ker d_{k-1}^*$. In the paired model the chosen $\Delta_N$ enters the heat trace and $F_N$ enters the determinant.
 
-[FeedbackPartitionFunction](../03_FORMALIZATION/D0/Cosmology/FeedbackPartitionFunction.lean) records checks on supplied Boolean premises in
-`feedback_determinant_return_cycles` and `feedback_variation_universal_source`. For the matrix
-arguments use this section and §02.CVFT.v5. Keep the readout `R_N=D_N^dagger D_N` separate.
+[FeedbackPartitionFunction](../03_FORMALIZATION/D0/Cosmology/FeedbackPartitionFunction.lean#L24-L45) **assumes** the cycle expansion and the source conditions in
+`feedback_determinant_return_cycles` and `feedback_variation_universal_source`. Similarly, [InternalFeedbackResolvent](../03_FORMALIZATION/D0/Dynamics/InternalFeedbackResolvent.lean#L28-L45) counts possible slots and combines supplied flags.
+The matrix arguments follow here and in §02.CVFT.v5. An identification with the readout $R_N=D_N^\dagger D_N$ needs a measurement law.
 
-Under the isometry hypothesis,
+For a tick isometric on the retained space, the last identity of §02.3 gives the difference formula. On $K$ the squared singular values of $U_{\rm eff}$ are the eigenvalues of $U_{\rm eff}^\dagger U_{\rm eff}$. Thus, with multiplicities,
 
 ```math
 \begin{aligned}
-F_N&=(Q_NU_NP_N)^\dagger(Q_NU_NP_N)\\
-&=P_N-(P_NU_NP_N)^\dagger(P_NU_NP_N)\ge0,\\
+F_N&=P_N-(P_NU_NP_N)^\dagger(P_NU_NP_N),\\
+\operatorname{spec}(F_N|_K)&=\{1-\sigma_j(U_{\rm eff})^2:1\le j\le\dim K\},\\
 F_N&=0\Longleftrightarrow Q_NU_NP_N=0.\end{aligned}
 ```
 
-For example, `U=I` gives zero feedback even with a nonzero complement.
+For example, `U=I` gives zero feedback even with a nonzero complement. A positive slot count alone allows this case.
 
-At `z=0` the resolvent is the identity. Elsewhere it exists exactly when `1/z` is outside the spectrum. For `|z|ρ(F_N)<1` expand `−log(1−zλ)` for each eigenvalue and sum.
+**Loop expansion.** Inside $|z|\rho(F_N)<1$ expand $-\log(1-z\lambda)$ about zero for each eigenvalue. The series converge absolutely. Sum over the finite spectrum, counting multiplicities, and use $\sum_j\lambda_j^m=\operatorname{Tr}(F_N^m)$ to obtain
 
 ```math
 -\log\det(I-zF_N)=\sum_{m\ge1}{z^m\over m}\operatorname{Tr}(F_N^m).
@@ -202,7 +202,7 @@ For a smooth family, fixed `z` and invertible `I−zF`, Jacobi's formula gives `
 
 ## 02.CVFT.v5 Refined feedback bounds and compressed pole discipline
 
-Write `B=QUP`. Since `ker(B*B)=ker B`, `rank(F)=rank(B)`. If `im B` lies in a boundary space, its dimension bounds the rank. An edge count works only with a proved channel bound.
+Write `B=QUP`. Since `ker(B*B)=ker B`, `rank(F)=rank(B) ≤ min(rank P, rank Q)`. If the output lies in a smaller boundary space, its dimension suffices. An edge count requires a proved bound on channels per edge.
 
 Let `a=|z|rho(F)<1`. With the analytic logarithm branch connected to `z=0`,
 
@@ -210,44 +210,44 @@ Let `a=|z|rho(F)<1`. With the analytic logarithm branch connected to `z=0`,
 \left|-\log\det(I-zF)\right|\le \operatorname{rank}(F)[-\log(1-a)]\le \operatorname{rank}(F){a\over 1-a}.
 ```
 
-The first bound follows from `|Tr F^m| ≤ rank(F) ρ(F)^m`. The second replaces `1/m` by one. For the tail
+The first bound follows from `|Tr F^m| ≤ rank(F) ρ(F)^m`. The second replaces `1/m` by one. For integer $M\ge0$ define the tail
 
 ```math
-T_M(z,F)=\sum_{m>M}{z^m\over m}\operatorname{Tr}(F^m),
+T_M(z,F)=\sum_{m>M}{z^m\over m}\operatorname{Tr}(F^m).
 ```
 
-use `1/m ≤ 1/(M+1)` and sum the geometric series to get
+Use `1/m ≤ 1/(M+1)` and sum the geometric series to get
 
 ```math
-|T_M(z,F)|\le {\operatorname{rank}(F)\over M+1}{a^{M+1}\over 1-a},
+|T_M(z,F)|\le {\operatorname{rank}(F)\over M+1}{a^{M+1}\over 1-a}.
 ```
 
-The weaker `rank(P)` suffices in either bound. The poles of the positive Gram resolvent are positive real reciprocals. Complex poles require another operator, for instance the possibly nonnormal compression `PUP`.
+The weaker `rank(P)` suffices in either bound. The [finite tail check](../04_CERTIFICATES/vp_cvft_uv_feedback_tail_bound_refined_REFORGED.py) also tests a proposed noise floor $\delta_0^{12}$. A series may converge while its tail at a specified order exceeds that floor.
 
-A spectral pole acquires physical meaning only after specifying a probe and its coupling to the corresponding eigenspace.
+**Which poles?** A nonzero eigenvalue $\lambda$ gives a pole at $z=1/\lambda$ for $(I-zF)^{-1}$, hence only positive real poles. For $U_{\rm eff}$ the same reciprocal rule uses its eigenvalues, which may be nonreal. The [compressed test](../04_CERTIFICATES/vp_cvft_ueff_pole_discipline_REFORGED.py) quotes the eigenvalue itself in the variable of $(wI-U_{\rm eff})^{-1}$. To see why singular values cannot replace eigenvalues, cycle $e_1\to e_2\to e_3\to e_1$ and retain the first two. The compression squares to zero, yet $F|_K=\operatorname{diag}(0,1)$. The Gram series has a pole at 1 and the compressed series is a polynomial. A physical resonance also needs a probe coupled to that mode.
 
 ## 02.K K-theory / Gap Labeling proof spine
 
-A gap label refers to an operator on a hull with a chosen trace. `ASSUMP-BELLISSARD-GAP-LABEL` concerns the allowed values. For the specific [Fibonacci Hamiltonian, Theorem 1.3](https://arxiv.org/pdf/1403.7823#page=7), every allowed gap opens for every positive coupling. To transfer that stronger statement one must identify the operator.
+For an energy in a gap, the integrated density of states (IDS) is obtained from the normalized trace of the spectral projection below that energy. [`ASSUMP-BELLISSARD-GAP-LABEL`](../03_FORMALIZATION/D0/Bridge/Assumptions/BellissardGapLabel.lean#L5-L16) restricts its possible values on the chosen hull. For the specific [Fibonacci Hamiltonian, Theorem 1.3](https://arxiv.org/pdf/1403.7823#page=7), every allowed gap opens for every positive coupling. To transfer that stronger statement one must identify the operator.
 
-The [25 recorded levels](../02_REGISTRY/gap_labels.json) each admit the listed $n+m/\varphi$ within $2\cdot10^{-5}$. The [bounded check](../04_CERTIFICATES/vp_gap_label_genericity_nogo.py) finds one such pair per level for $|m|\le60$. Yet $8/\varphi-4$ is another allowed value outside all 25 intervals. Agreement with the module alone cannot identify the operator (`D0-GAP-LABEL-GENERICITY-NOGO-001`). The proposed transfer has the following steps.
+For example, [row 0](../02_REGISTRY/gap_labels.json#L2-L12) gives IDS $0.090172$ and trace $0.09017$, both within $2\cdot10^{-5}$ of $5/\varphi-3$. The [bounded check](../04_CERTIFICATES/vp_gap_label_genericity_nogo.py#L29-L71) finds exactly one pair $n,m$ for each of 25 IDS entries at strict error below that tolerance and $|m|\le60$. The module also contains $8/\varphi-4$ outside all 25 **IDS** tolerance intervals. This test neither computes gap energies nor identifies the operator (`D0-GAP-LABEL-GENERICITY-NOGO-001`).
 
 ```text
-tiling hull
--> frozen finite approximants
--> spectral gap of the frozen operator
--> K0 gap label
--> readout sector index
--> optional external passport
+hull and covariant operator with a specified trace
+-> prove a spectral gap for that operator
+-> form the spectral projection below the gap
+-> take the trace on its K0 class
+-> derive the proposed readout from that value
+-> state any external comparison separately
 ```
 
 Check each input independently.
 
 | cell | obligation |
 |---|---|
-| hull owner | the support is the φ-quasicrystalline tiling hull or a declared finite approximant |
+| hull owner | identify the φ-quasicrystalline tiling hull and the relation of any finite approximant to it |
 | frozen operator | the operator is fixed before comparison |
-| gap label | the label records a spectral gap of that operator |
+| gap label | prove the asserted gap in the required regime before assigning a label |
 | negative control | retuning the operator after comparison is forbidden |
 | bridge boundary | external masses, CKM entries or survey values require a separate passport |
 
@@ -261,7 +261,7 @@ The following candidate formulas need selection arguments before any comparison 
 A_{depth}^{EW}=\varphi^{35}\left(1+{\delta_0\over\varphi}-\varphi^2\delta_0^3\right).
 ```
 
-Derive both the exponent and the corrections from one finite variational functional. Test alternatives under the same constraints.
+This is the bare $\lambda_Z^{D0}$ of [Book 04 §04.7](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#047-electroweak-radial-depth-as-a-concrete-finite-variational-selector), about $2.20495826\times10^7$ for the half-gap in §02.5. A score centred on 35 selects the centre by construction. Derive the overlap counted in [§02.19](#0219-what-the-proposed-exponents-count) and the corrections from one functional, testing alternatives under the same constraints.
 
 ### 02.4.2 Charged-lepton generation action
 
@@ -275,7 +275,7 @@ p_\mu={1\over4},
 p_\tau={1\over3}.
 ```
 
-A derivation must select these powers and boundary factors independently of the lepton data.
+For positive scale $A_{EW}$, coefficients $r_g$ and boundary factors $B_g$, [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#the-operator-origin-coefficient-row) minimizes squared log residuals for ratios to the electron. Set $A_{EW}=A_{\rm depth}^{EW}$ above. The [operator row](../03_FORMALIZATION/D0/Matter/Book04CoefficientOrigin.lean#L55-L84) gives $R_\mu\simeq265.976$ with $B_\mu=1$. The [archived generation action](https://github.com/gvakhrushev/d0_15/tree/4f12d7d340234f388c719a9c7b42dd9ba3c51bdf/90_ARCHIVE/d0_branch_recovery_2026_12_04/snapshots/archive-d0v15-main/05_CERTS/ported_legacy_primary/D0-LEPTON-002) uses $B_\mu=0.7767227212877189(1+\delta_0^3/(2-\delta_0))$ and gives the [benchmark](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#0010-benchmark-closure-table) $206.7699871$. The factors and [exponents](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#what-the-shell-resolvent-determines) still need independent selection.
 
 ### 02.4.3 Survey scalar amplitude
 
@@ -283,33 +283,33 @@ A derivation must select these powers and boundary factors independently of the 
 A_s^{D0}={(1+\delta_0/4)I_B\over2|V||V_{13}|}.
 ```
 
-The proposed denominator counts terminal readouts in a full cycle. Dropping it changes the scale by `2|V||V₁₃|`. Derive the count and its relation to the survey observable separately.
+[Book 08 §08.9](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#089-a-proposed-scalar-amplitude) takes $I_B=(\sqrt{10}/20)^2\delta_0^3/24=\delta_0^3/960$. With $|V|=33$ and $|V_{13}|=13$ the proposed count of terminal readouts per cycle divides the numerator by 858, giving $2.05538\times10^{-9}$. Derive both the count and the map to a survey observable.
 
 ### 02.4.4 Stiffness uniqueness protocol
 
 For sensitive powers of `φ` and `δ₀`, derive the exponent from the operator. One possible decomposition is
 
 ```math
-N=N_{support}+N_{orientation}+N_{return}-N_{quotient},
+N=N_{support}+N_{orientation}+N_{return}-N_{quotient}.
 ```
 
 Other possible sources include a trace, rank or cycle length. Explain why the operator counts ordered endpoint pairs or a local dimension, and why it adds or multiplies the counts.
 
-These are the proposed counts to check against the relevant operator.
+Check each count against the [operator](#0219-what-the-proposed-exponents-count). Here `Rank` is the adjacency rank, and the zones have 9, 11 and 13 vertices.
 
-| quantity | active exponent/source |
+| quantity | proposed exponent or count |
 |---|---:|
 | gravity length-depth | `99=\|V_9\|\|V_{11}\|` |
 | weak-unlock depth | `19=2γ-1`, `γ=(\|V\|-Rank)/Rank=10` |
 | action section | `38=2(2γ-1)` |
 | electroweak radial depth | `35=\|V\|+Rank-1=33+3-1` |
-| EM residual exponent | `5/8+δ_0/384`; `5/8=(ABCD+1)/Ω_8`; `384=Ω_8·ABCD·dim(g_light)` |
+| EM residual exponent | $5/8+\delta_0/384$ with $5/8=(4+1)/8$ and $384=8\cdot4\cdot12$ for eight signed labels, four roles and twelve light generators |
 
 A missing derivation leaves an open selection problem (`STIFFNESS-PROOF-CELL-MISSING`).
 <a name="025-the-theorem-chain-inherited-from-book-01"></a>
 ## 02.5 The theorem chain inherited from BOOK_01
 
-The binary construction in §01.6 uses `𝔮=1` and the positive root. Then
+The [binary construction](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#016-minimal-positive-response-closure-and-the-equation-pp21) sets $\mathfrak q=1$. Divide the [two-branch equation](#029-minimal-positive-response-theorem-for-the-base-equation) by $p^2$ and put $x=1/p>0$. Then
 
 ```math
 x^2=x+\mathfrak q,
@@ -329,7 +329,7 @@ The identities fix the constants once the construction has been chosen. Each occ
 
 Two calculations lead to the same positive root. Each has a distinct input.
 
-**Normalized return.** If a one-step weight `p` and a two-step weight `p²` exhaust the alternatives, `p+p²=1` gives `p=φ⁻¹`.
+**Normalized return.** If a one-step weight `p` and a two-step weight `p²` exhaust the alternatives, `p+p²=1` gives `p=φ⁻¹`. This fixes a weight. A phase advance of $p^2$ turns is an additional convention.
 
 **Exact self-similarity.** Assume a positive additive size and require the ratio of successive sizes to remain constant.
 
@@ -373,28 +373,28 @@ whose unique positive root (a scale is `>0`) is
 \varphi=\frac{1+\sqrt5}{2}.
 ```
 
-Substituting `p=1/r` gives the normalized-return equation. Agreement of the roots is an algebraic consistency check.
+Substituting $p=1/r$ gives the normalized-return equation. This algebraic agreement leaves the physical identification of an additive size with an inverse weight open.
 
 **Conclusion 2.5.0.3 [^b02-8].** The positive stationary ratio of the additive recurrence is `φ`. To apply this to a detector, identify its sizes and show that its operation realizes this recurrence and the stationary ratio.
 
 ### 02.5.1 The `φ`-ABCD operator-cycle theorem
 
-Let `T_φ,T_ψ` be two endomorphisms on the same finite comparison space. Define
+Let $T_\varphi,T_\psi$ be endomorphisms of the same finite-dimensional complex space. The subscripts label branches, without assuming that either map is scalar. Define
 
 ```math
 A_\Sigma(T)=T_\varphi+T_\psi,
 \qquad
 B_N(T)=T_\varphi T_\psi,
 \qquad
-C_+(T)=T_φ^2-T_φ,
+C_+(T)=T_\varphi^2-T_\varphi,
 \qquad
-D_-(T)=T_ψ^2-T_ψ.
+D_-(T)=T_\psi^2-T_\psi.
 ```
 
-Suppose the branch maps have sum `I` and product `−I`. Substitution of `T_ψ=I−T_φ` also yields both recurrences, so
+Suppose the branch maps have sum $I$ and product $-I$. The identity $T_\psi=I-T_\varphi$ gives commutation and $T_\varphi-T_\varphi^2=T_\psi-T_\psi^2=-I$. Hence
 
 ```math
-A_Σ=I,
+A_\Sigma=I,
 \qquad
 B_N=-I,
 \qquad
@@ -403,7 +403,7 @@ C_+=I,
 D_-=I.
 ```
 
-On scalar representatives,
+On scalar representatives take $\psi=(1-\sqrt5)/2=-p$. This root is negative, whereas both normalized branch weights are positive.
 $$
 \varphi+\psi=1,\qquad\varphi\psi=-1,\qquad
 \varphi^2=\varphi+1,\qquad\psi^2=\psi+1.
@@ -411,7 +411,7 @@ $$
 
 The map $x\mapsto1-x$ exchanges the roots and
 sends $1$ to $0$. Field conjugation fixes $1$.
-[Lean](../03_FORMALIZATION/D0/Algebra/GaloisPhiNontrivial.lean) proves that $\mathbb Q(\varphi)$
+[Lean](../03_FORMALIZATION/D0/Algebra/GaloisPhiNontrivial.lean#L49-L99) proves that $\mathbb Q(\varphi)$
 has degree two and exactly two automorphisms over $\mathbb Q$. The nonidentity automorphism
 takes $\varphi$ to $\psi$ (`D0-GALOIS-PHI-IRRATIONAL-001`).
 
@@ -426,9 +426,9 @@ D_- : return branch recurrence operator
 
 Two identities already imply the other two. A minimality claim about operations requires an additional argument showing why an implementation must expose all four roles separately.
 
-Over `ℚ(√5)` the conjugation exchanging `φ` and `ψ` fixes their sum and product and exchanges the two recurrences (`D0-VIETA-GALOIS-ABCD-001`).
+Over $\mathbb Q(\sqrt5)$, conjugation $a+b\varphi\mapsto a+b\psi$ for rational $a,b$ fixes the sum and product and exchanges the two [scalar recurrences](../03_FORMALIZATION/D0/Claims/VietaGaloisAbcd.lean#L41-L55) (`D0-VIETA-GALOIS-ABCD-001`).
 
-One two-port encoding assigns the four roles to ordered pairs
+Use the [two-port encoding](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0171-terminal-two-port-realization-of-abcd) with ports 3 and 4 represented by bits 0 and 1, respectively,
 
 ```math
 (A,B,C,D)=((3,3),(4,4),(3,4),(4,3)),
@@ -440,13 +440,13 @@ followed by the sign/phase extension
 ABCD\times\{+,-\}=\Omega_8.
 ```
 
-The four pairs give eight signed labels. Cardinality alone leaves the multiplication law open.
+The four pairs give eight signed labels. Cardinality alone leaves the multiplication law open. For the conditional group argument see [§02.18.1](#02181-when-does-the-signed-octet-give-q_8).
 
 **Group choice 2.5.1.Q8 [^b02-9].** If the labels must form a nonabelian group of order eight with every subgroup normal, the quaternion group `Q₈` is the only choice. The other nonabelian group of this order has a nonnormal reflection subgroup. In `Q₈` the commutator subgroup, centre and Frattini subgroup all equal `{±1}`. The normality and noncommutativity requirements need a physical justification.
 
 #### 02.5.1.1 Condensed descent form of the ABCD cycle
 
-At each finite quotient `S_N` take the branch maps on `ℋ_N`. For descent require the following squares to commute.
+At each finite quotient $S_N$ take branch maps on $\mathcal H_N$. Write $P_{N+1,N}$ for the linear transition to the preceding stage, distinct from the orthogonal cut $P_N$. Require the following squares to commute.
 
 $$
 \begin{array}{ccc}
@@ -456,7 +456,7 @@ $$
 \end{array}
 $$
 
-Here `•` denotes either branch. Polynomials in these compatible maps commute with the projections as well. Thus the following identities, when valid at each stage, descend to the limit.
+Here `•` denotes either branch. A compatible thread $x=(x_N)$ is sent to the thread $(T_{\bullet,N}x_N)_N$. Sums and compositions act coordinatewise. Thus the following identities, when valid at each stage, hold on the algebraic inverse limit.
 
 $$
 A_{\Sigma,N} = T_{\varphi,N}+T_{\psi,N}= I_N,
@@ -470,12 +470,12 @@ C_{+,N}=T_{\varphi,N}^2-T_{\varphi,N}=I_N,
 D_{-,N}=T_{\psi,N}^2-T_{\psi,N}=I_N.
 $$
 
-For example, apply `P_{N+1,N} T_{φ,N+1} = T_{φ,N} P_{N+1,N}` twice to handle `T_φ²`. This proof of compatibility works for many recurrences. It does not impose the constant ratio of §02.5.0.
+Apply $P_{N+1,N}T_{\varphi,N+1}=T_{\varphi,N}P_{N+1,N}$ twice for $T_\varphi^2$. The argument works for many recurrences. It implies neither the stationary ratio of §02.5.0 nor a uniform operator bound for a Hilbert completion.
 
-Denote the labelling of roles by
+Denote the four formal roles by the objects of $\mathsf C_\varphi^{D0}$ and the terminal pairs by those of $\mathsf R_2$. The labelling acts first on objects,
 
 $$
-\rho_{2}:\mathsf C_{\varphi}^{D0}\longrightarrow\mathsf R_2,
+\rho_{2}:\operatorname{Ob}(\mathsf C_{\varphi}^{D0})\longrightarrow\operatorname{Ob}(\mathsf R_2),
 $$
 
 where the four input roles map bijectively onto
@@ -506,7 +506,7 @@ the composite of its images.
 
 **Normalized branches [^b02-10].** Given `x+y=1` and `x/y=φ`, division by `1+φ=φ²` gives a unique pair. The ratio comes from §02.5.0 under its stated assumptions. Other ratios such as `φ²` can also be written without a new constant.
 
-From the normalized branches
+Solving gives $x=\varphi/(1+\varphi)$ and $y=1/(1+\varphi)$. Write these weights as
 
 ```math
 p_+=\varphi^{-1},
@@ -538,7 +538,7 @@ Q(1)=p_+-p_-=2\delta_0.
 
 The factor of two [^b02-11] follows by subtraction. It depends on the definition of `δ₀` as half the difference.
 
-If each increase of dimension multiplies the gap by `φ`, iteration gives
+If each increase of dimension multiplies the gap by $\varphi$, [iteration](../03_FORMALIZATION/D0/Claims/DimLadderCompact.lean#L35-L81) gives
 
 ```math
 Q(D)=2\delta_0\varphi^{D-1}=\varphi^{D-4}.
@@ -546,18 +546,18 @@ Q(D)=2\delta_0\varphi^{D-1}=\varphi^{D-4}.
 
 Since `φ>1`, this expression equals one exactly at `D=4`. This locates a normalization point on the assumed ladder. The separate recurrence `δ_{−(n+1)}=δ₀δ_{−n}` gives `δ_{−n}=δ₀^{n+1}` for `n≥0` [^b02-12].
 
-See §§02.13 and 02.18 for the seam correction and the scene spectrum. Their physical interpretations require further choices.
+For the phase correction see [§02.13.h](#0213h-seam-closure-holonomy-the-closure-holonomy-law). For the scene spectrum see [§02.18.4](#02184-the-zone-matrix-m-and-its-active-spectrum). Each application must justify its use of this gap.
 ## 02.6 Condensed admissibility and finite response
 
-Restrict the ambient mapping space to maps that implement an admissible measurement,
+For the record space $S_{D0}^{\varphi}$ let $\mathcal M$ denote candidate observation maps to a fixed output space. Impose the following admissibility conditions to obtain a subclass,
 
 ```math
 \mathcal M^{D0}(S_{D0}^{\varphi})\subset \mathcal M(S_{D0}^{\varphi}).
 ```
 
-Require finite-stage factorization, a detector channel, positive response, a stopping quotient and stability of the required record under a second measurement.
+The output must factor through a finite stage $S_N$. Specify a detector channel with positive total response, the quotient at which the measurement stops and which record must remain stable under repetition. Factorization alone gives no such stability.
 
-At a finite stage take
+Generalize [Book 01 §01.5](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#015-finite-hilbert-stage-response-and-halt) by allowing a separate finite detector space $\mathcal K_N$. Here the domain is the whole stage. In a cut as in §02.0, restrict $\mathcal D_N$ to the retained inputs first.
 
 ```math
 \mathcal H_N=\mathbb C^{S_N},
@@ -567,13 +567,13 @@ At a finite stage take
 R_N=\mathcal D_N^\dagger\mathcal D_N\ge0.
 ```
 
-For positive effects `Π_a` with sum `I` and `Tr R_N>0` define the probability
+For a finite family of positive effects $\Pi_a$ on the input space with $\sum_a\Pi_a=I$ and $\operatorname{Tr}R_N>0$, define
 
 ```math
 P_N(a)={\operatorname{Tr}(\Pi_a R_N)\over\operatorname{Tr}(R_N)}.
 ```
 
-Each numerator is nonnegative by cyclicity and positivity of `R_N^{1/2}Π_a R_N^{1/2}`. Summing gives one. Here `P_N(a)` denotes a probability. Elsewhere `P_N` denotes a projection.
+Each numerator is nonnegative by cyclicity and positivity of $R_N^{1/2}\Pi_a R_N^{1/2}$. Summing gives one. If the effects are projections this agrees with Book 01. A general effect need not square to itself. Here `P_N(a)` denotes probability and `P_N` without an outcome denotes the cut.
 
 ## 02.7 Action, gate and scene calculus
 
@@ -583,7 +583,7 @@ For a finite action family distinguish the gate, scene constraint, spectral oper
 S_{gate},\qquad J_{scene},\qquad \mathcal G_{spec},\qquad W_A.
 ```
 
-Book 01 specifies the assumptions selecting `K(9,11,13)`. The eight signed labels alone fix neither the three zone sizes nor their adjacency.
+[Book 01 §01.20](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0120-capacity-closure-of-four-terminal-roles-abcd-ω8-and-v9) specifies the assumptions selecting `K(9,11,13)`. The eight signed labels alone fix neither the three zone sizes nor their adjacency.
 
 [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md) gives the action and its variation. Fix the data of `J_scene` before comparison with a measurement.
 
@@ -593,7 +593,7 @@ The proposed common interpretation [^b02-13] is that a system generates its dyna
 
 **02.7A.1 Quadratic response.** Within real phase quadratics, `QuarterTurnInvariant` forces equal diagonal coefficients and a zero mixed term. An area-preserving shear changes `x²+y²` from 2 to 5 at `(1,1)` (`BornAreaPreservationNoGo`, `D0-BORN-AREA-PRESERVATION-INSUFFICIENT-NOGO-001`). The argument presupposes a quadratic class and a specific symmetry [^b02-14].
 
-**02.7A.2 Fibonacci fusion.** The rule `τ⊗τ = 𝟙 ⊕ τ` yields `d_τ²=1+d_τ` for positive dimension. The normalized weights of §02.5 give the same number by inversion,
+**02.7A.2 Fibonacci fusion.** Suppose dimension adds on direct sums, multiplies on tensor products and takes value 1 on the unit. The rule $\tau\otimes\tau=\mathbf 1\oplus\tau$ then yields $d_\tau^2=1+d_\tau$. Its positive solution and the index calculation of [Book 01 §01.21.3](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#01213-the-index-calculation) use the same number as the return model,
 
 ```math
 \varphi=\frac{1+\sqrt5}{2},\qquad p+p^{2}=1\ \Rightarrow\ p=\varphi^{-1}.
@@ -603,7 +603,7 @@ The `n=5` Jones index equals `φ²` (Book 01 §01.21.3). The coincidence require
 
 **02.7A.3 Loop weights.** Choosing `Tr(F_N^m)/m` for loops of length `m` gives `−log det(I−zF_N)` by the expansion above [^b02-16]. Additivity on direct sums also holds for `Tr(F_N²)`, so additivity alone leaves the loop weights undetermined.
 
-**02.7A.4 Action count.** The adjacency matrix of `K(9,11,13)` has rank three and nullity thirty. Under the unlocking and doubling conventions of §02.19.2, the action count is
+**02.7A.4 Action count.** The [adjacency calculation](#02184-the-zone-matrix-m-and-its-active-spectrum) gives rank three and nullity thirty. Under the [unlocking and doubling conventions](#02192-weak-unlock-depth-19-and-action-section-38) the count is
 
 ```math
 N_{act}=2\,N_{unlock}=2(2\gamma-1)=38,\qquad \gamma=\frac{|V|-\operatorname{Rank}}{\operatorname{Rank}}=10.
@@ -611,11 +611,11 @@ N_{act}=2\,N_{unlock}=2(2\gamma-1)=38,\qquad \gamma=\frac{|V|-\operatorname{Rank
 
 The ratio `γ` is a rank calculation. The rule `N_unlock=2γ−1` and the count of two passes are additional steps. Book 03 uses the resulting `Λ_act=38` [^b02-17].
 
-To derive all four conclusions from a single operation, one would need to recover each of these inputs from that operation.
+Here `Λ_act=38` is shorthand in electron rest-energy units. With units restored, [Book 03 §03.6](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#036-single-full-cycle-action-section) uses $\Lambda_{\rm act}=N_{\rm act}m_ec^2=38m_ec^2$. Deriving all four conclusions from one operation would require recovering the stated inputs as well.
 
 ## 02.8 Universal quadratic readout
 
-The readout class used here starts with
+The [rational calculation](../03_FORMALIZATION/D0/Core/BornQuadraticResponse.lean#L26-L93) in §02.7A.1 uses the same coefficient comparison as the real one in [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#01171a-quarter-turn-invariance-within-the-quadratic-class). Positivity alone would also permit fourth powers. Here we choose a linear amplitude map and its quadratic response
 
 ```math
 R=\mathcal D^\dagger\mathcal D.
@@ -623,7 +623,7 @@ R=\mathcal D^\dagger\mathcal D.
 
 A normalized trace, determinant and Schur complement answer different questions. Specify the probe, quotient and response functional before comparing any output.
 
-For positive outcomes use the following sequence.
+For positive outcomes follow the [finite trace rule](#026-condensed-admissibility-and-finite-response) and check that it descends to the quotient as in [§02.3](#023-proof-ownership-rule).
 
 ```math
 \text{support}\rightarrow\text{operator}\rightarrow\text{positive response}\rightarrow\text{finite quotient}\rightarrow\text{comparison protocol}.
@@ -657,7 +657,7 @@ p+p^2=1.
 f(p)=p^2+p-1
 ```
 
-is strictly increasing on `(0,1)`, with `f(0)=-1` and `f(1)=1`. Hence the admissible branch weight is unique:
+is continuous and strictly increasing on $[0,1]$, with $f(0)=-1$ and $f(1)=1$. Its unique admissible zero is
 
 ```math
 p=\frac{\sqrt5-1}{2}=\varphi^{-1}.
@@ -665,12 +665,12 @@ p=\frac{\sqrt5-1}{2}=\varphi^{-1}.
 
 **What changes under another rule?**
 
-- `p+p=1` gives two one-step branches.
-- `p+p^k=1` with integer `k>2` delays the stop.
+- With two one-step branches, $p+p=1$ gives $p=1/2$.
+- Delaying the return to integer $k>2$ gives $p+p^k=1$. Its left side at $\varphi^{-1}$ is below 1, so its unique positive root is larger.
 - Nonintegral powers need a construction other than a fixed number of identical multiplications.
 - Free weights `p+q=1` determine a family of solutions.
 
-Positivity alone permits all these normalized pairs. The uniqueness statement concerns the specified two-use return. See Book 01 §01.6 for the construction and `δ₀=(√5−2)/2=1/(2φ³)`.
+Positivity alone permits all these normalized pairs. Uniqueness here concerns the specified two-use return. See [Book 01 §01.6](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#016-minimal-positive-response-closure-and-the-equation-pp21) for the construction and $\delta_0=(\sqrt5-2)/2=1/(2\varphi^3)$.
 
 ## 02.9A The holographic commutator [J,Y] and the symplectic origin of ħ
 
@@ -684,7 +684,7 @@ The following finite example isolates a question needed for dynamics. Can the sa
 (JY-YJ)e_1=-e_3,\qquad [J,Y]\neq 0,
 ```
 
-since `YJe₁=e₃` and `JYe₁=0`. See [the exact matrices and proof](../03_FORMALIZATION/D0/Evolution/JYNoncommutativeOrderObstruction.lean). Replacing `Y` by the projection onto `e₃` that kills all three other coordinates makes both products zero. Block dimensions alone cannot decide the question.
+since $YJe_1=e_3$ and $JYe_1=0$ with column vectors. See [the exact matrices and proof](../03_FORMALIZATION/D0/Evolution/JYNoncommutativeOrderObstruction.lean#L61-L98). Replacing $Y$ by the orthogonal projection onto $e_3$ makes both products zero. Block dimensions alone cannot decide the question.
 
 **Physical proposal.** The proposed identification with a symplectic capacity is
 
@@ -698,34 +698,34 @@ One would need to construct a symplectic domain, relate it to these operators an
 \Delta x\,\Delta p \ge \frac{\hbar}{2}
 ```
 
-involves position and momentum observables with their own hypotheses. Neither operator above is supplied as such an observable.
+requires an additional physical identification. In finite dimension $\operatorname{Tr}[J,Y]=0$ by cyclicity, so on a nonzero space this pair cannot obey the canonical identity $[J,Y]=i\hbar I$ for nonzero $\hbar$. The finite order test supplies neither position nor momentum.
 
-**MECH-LIMIT.** `D0-HBAR-SYMPLECTIC-CAPACITY-MECH-LIMIT-001` remains open. `vp_hbar_symplectic_capacity_status.py` checks the reporting boundary. When converting `G` using `ℓ_P²c³/ħ`, the dimensionful `ħ` is external.
+**MECH-LIMIT.** `D0-HBAR-SYMPLECTIC-CAPACITY-MECH-LIMIT-001` remains open. [The status check](../04_CERTIFICATES/vp_hbar_symplectic_capacity_status.py) tests the reporting boundary. When converting $G$ using $\ell_P^2c^3/\hbar$, the dimensionful $\hbar$ is external.
 
-Book 06 uses the order witness with a specified policy cost. For Book 03, show that an allowed preparation and retained test detect the order and that the full physical variation responds to it.
+[Book 06 §06.8.S](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#068s-static-to-dynamics-closure) uses this witness with a specified policy cost. [Book 03 §03.3.1](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0331-a-finite-test-of-order-dependence) asks whether an allowed preparation and retained test detect the order and whether the full physical variation responds to it.
 ## 02.10 Runtime, entropy and finite S-matrix
 
-For evolution and scattering, BOOK_02 fixes the algebraic forms; Books 06--08 own the sector interpretations.
+For evolution and scattering, specify both the matrix operation and the observable. For example, [Book 03 §03.10](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0310-vertex-registry-and-finite-scattering-discipline) requires a specified vertex class.
 
-For example, compare a density operator before and after a specified dephasing channel using its von Neumann entropy, with `0 log 0 = 0`,
+Compare a density matrix before and after dephasing in a fixed orthonormal basis. Use $0\log0=0$ and compute the entropy on **each** matrix,
 
 ```math
-\rho_N\longmapsto\Delta(\rho_N),
+\Delta(\rho_N)=\sum_j\Pi_j\rho_N\Pi_j,\qquad \Pi_j=|e_j\rangle\langle e_j|,
 \qquad
-S_N=-\operatorname{Tr}(\rho_N\log\rho_N).
+S(\sigma)=-\operatorname{Tr}(\sigma\log\sigma).
 ```
 
-For a nonzero column of transition amplitudes set
+An equal pure superposition of two basis vectors has entropy zero and its dephasing has entropy $\log 2$. A separate normalization applies to a nonzero column $i$ of a finite transition matrix $S$,
 
 ```math
 P_{i\to f}={|S_{fi}|^2\over\sum_j |S_{ji}|^2}.
 ```
 
-A scattering formula is admissible only when it names its finite support, vertex class, response and bridge to an external cross-section or detector record.
+The denominator is one for a unitary matrix with all final channels included. Conditioning on fewer channels discards the missing weight. A cross-section still requires a map to flux and detector records.
 
 ### 02.10.0 Test-extensionality: identity is what the checking procedure cannot tell apart
 
-Fix the available tests. Operational equivalence means agreement on all of them.
+Fix the available tests. Agreement on all of them gives operational equivalence. For the additional question of changing test families see the second-bit example in [§02.3](#023-proof-ownership-rule).
 
 **Extensionality by test.** For ordinary sets, equality of the membership functions on a common domain implies equality of sets.
 
@@ -733,17 +733,17 @@ Restricted tests may identify distinct underlying states [^b02-20]. A readout de
 
 ### 02.10.1 Proof cell: finite φ-runtime and terminal quotient ideal
 
-**Scope.** This readout uses a finite observation window.
+**Scope.** Distinguish a readout defined on a four-step window from a truncation of a longer sum.
 
-**Support.**  The support is the finite admissible detector ladder after the φ halt quotient.
+**Support.** Use a finite detector stage after the halt quotient. Specify a probe $P$, a matrix $G$ with Moore–Penrose inverse $G^+$ and compatible operators $H_k$ on the same finite space.
 
-**Runtime/window.**  A finite runtime readout is read over the four-step active window
+**Runtime/window.** For an initial value $u_0$, fix the four-step rule
 
 ```math
 u_{k+1}=\delta_0u_k,\qquad k=0,1,2,3,
 ```
 
-with response functional
+and specify any dependence of $H_k$ on $u_k$. If all matrices are fixed independently of $u_0$, the following functional is constant in that argument.
 
 ```math
 \mathcal R(P,u_0)=
@@ -751,11 +751,11 @@ with response functional
 \operatorname{Tr}(PG^+H_k).
 ```
 
-**Stop ideal.** The chosen `I_12` threshold declares smaller terms unresolved. A bound on their accumulated contribution is needed if the tail is omitted from an approximation.
+**Stop ideal.** The weights sum to $1-\delta_0^4$. If all later trace terms have modulus at most $C$, the discarded sum has modulus at most $C\delta_0^4$ by geometric summation. Compare that bound with the chosen resolution $I_{12}$. For instance, constant unit traces leave $\delta_0^4$, larger than the proposed $\delta_0^{12}$ in [Book 07 §07.10](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0710-a-proposed-threshold-for-higher-curvature).
 
-**Positivity.** The scalar weights are positive. Check separately that `Tr(PG⁺H_k)` is real and nonnegative for the chosen matrices. Positivity of three individual factors alone does not guarantee this.
+**Positivity.** Check separately that each trace is real and nonnegative. For orthogonal line projectors $P,G,H$ onto $(1,0),(1,1),(1,-2)$ respectively, $G^+=G$ and $\operatorname{Tr}(PGH)=(1)(-1)(1)/(1\cdot2\cdot5)=-1/10$. Three positive factors alone do not suffice.
 
-**Test.** A claimed measurement must be distinguishable at the declared resolution and reproducible in this window.
+**Test.** A claimed measurement must be distinguishable at the declared resolution and reproducible in this window. A numerical threshold by itself defines no algebraic ideal. Specify the equivalence and check its stability under the required operations.
 <a name="02102-the-continuum-as-a-forced-inverse-limit-φ-ultrametric-uniqueness"></a>
 ### 02.10.2 What the inverse limit of the archive represents
 
