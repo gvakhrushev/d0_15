@@ -2045,6 +2045,26 @@ class AssemblyTests(unittest.TestCase):
             with self.subTest(extra=other), self.assertRaises(ValueError):
                 d.check_paths(key, {path: add, other: ("100644", "100644", "M")})
 
+    def test_carry_receipt_rejects_swapped_approvals_for_the_same_four_paths(self):
+        import gr_drafts as d
+
+        folder = d.guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/"
+        paths = {folder + name: ("100644", "100644", "M") for name in (
+            "PRECISION_COST_RU.md", "PRICE_OF_ORDER_RU.md", "Preparation.lean",
+            "check_scene_clock.py")}
+        key = "comparison-carry"
+        self.assertEqual(d.check_paths(key, paths), d.GUIDE)
+        done = {"assembly_complete": True}
+        change = dict(base="base", ref="head", before=done, after=done, gained=[], lost=[],
+                      reviewed_exclusions=[], scope="GR dependency")
+        guide = "\n".join((d.NOTICE, f"| `{key}` | `{'a' * 64}` | carry |",
+                          f"| `comparison-reserve` | `{'b' * 64}` | reserve |"))
+        for label, wrong in ((key, "b"), ("comparison-reserve", "a")):
+            with self.subTest(label=label), patch.object(d.guard, "GitTree", return_value=lambda _: guide), \
+                    patch.object(d, "receipt", return_value=(wrong * 64, paths)):
+                with self.assertRaisesRegex(ValueError, "receipt"):
+                    d.verify(self.root, change, label, "CONTROL-PLANE")
+
     def test_width_delivery_requires_the_actual_historical_merge(self):
         import gr_drafts as d
         from unittest.mock import patch
