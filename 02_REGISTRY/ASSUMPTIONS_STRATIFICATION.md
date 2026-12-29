@@ -58,6 +58,17 @@ check the remaining input.
   assumes overlap agreement. It does not furnish a smooth metric or
   heat-trace asymptotics. Check the geometric hypotheses of reconstruction
   separately.
+* [Sphere heat coefficients](../03_FORMALIZATION/D0/GRClosure/CurvedSpectralActionA4.lean)
+  follow from the supplied series and its product with sixteen exponentials.
+  [`ASSUMP-SMOOTH-HEATTRACE`](../03_FORMALIZATION/D0/Bridge/Assumptions/HeatTraceWeyl.lean)
+  takes heat-trace convergence, four-dimensional Weyl asymptotics and
+  Lorentz signature as separate inputs. Check them on the intended geometry.
+  [Substituting curvature invariants](../03_FORMALIZATION/D0/GRClosure/SpectralActionGaugeCurvature.lean)
+  checks the coefficient in that model. The gauge contribution is an input.
+* [Radial profiles](../03_FORMALIZATION/D0/GRClosure/EinsteinMaxwellCoupling.lean)
+  use specified source components. The [fluid calculation](../03_FORMALIZATION/D0/GRClosure/EinsteinFriedmannCosmology.lean)
+  assumes a spatially flat FLRW background and its clock. Neither selects
+  that geometry, clock or source from the retained observations.
 * [Clifford relations](../03_FORMALIZATION/D0/GRClosure/CliffordSpinLorentz.lean)
   specify a signature and a matrix action. Establish the group image and
   the physical macroscopic comparison before identifying a spin cover.
