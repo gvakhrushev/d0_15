@@ -2025,29 +2025,29 @@ The classical conjecture lies outside this two-label selector [^b02-54]. The les
 calculation is the same. Identify which part of the result is already specified by the input.
 ## 02.29 Phase-unfolding and residue-branch theorem
 
-For a tick `n↦n+1` and phase circumference `τ`, write `n=a+tq`. Relative to `a` the phase is `t(q−mτ)` modulo `τ`. Near a return this gives a slowly drifting branch for each residue class.
+Take unit ticks on a circle of circumference $\tau>0$. For integers $q\ge1$ and $m$, write $n=a+tq$ with $0\le a<q$. Relative to $a$, the phase is $t(q-m\tau)$ modulo $\tau$. If $q$ nearly spans $m$ turns, each residue labels a slowly drifting branch.
 
-With the additional filter `gcd(a,q)=1` the number of visible branches is Euler's totient of `q`.
+Keep the residues with $\gcd(a,q)=1$. There are $\varphi_E(q)$ such labels by definition of Euler's totient. Observing that many branches requires resolving their labels.
 
-In particular
+The [scene counts](../03_FORMALIZATION/D0/Combinatorics/PhaseUnfolding.lean#L5-L24) give
 
 ```math
-d_{13}=φ_{Euler}(44)=20,
+d_{13}=33-13=20=\varphi_E(44)=44(1-1/2)(1-1/11),
 ```
 
 and, for the classical large-scale return `710≈113·2π`,
 
 ```math
-φ_{Euler}(710)=280=|Ω_8|\cdot35.
+\varphi_E(710)=710(1-1/2)(1-1/5)(1-1/71)=280=|\Omega_8|\cdot35.
 ```
 
-The quotient `280/8=35` is an average. Interpreting it as a common count per signed sector requires a partition into equal fibres.
+The quotient $280/8=35$ is an average. Sorting the coprime representatives and assigning consecutive blocks of 35 would give equal fibres. Reduction modulo 8 does not descend to residues modulo 710, since changing a representative by 710 changes its remainder by 6.
 
 ### Reflection in a spectral parameter
 
 A finite spectrum permits several encodings. One has to specify which, if any, has the proposed reflection symmetry.
 
-For example, on the nonzero spectrum of a finite self-adjoint `D` write `ζ_D(s)=Tr |D|^(−s)=Σ λ_n^(−s/2)` with `λ_n` the positive eigenvalues of `D²`.
+For example, restrict a finite self-adjoint $D$ to the orthogonal complement of its kernel. For the positive eigenvalues $\lambda_j$ of $D^2$, counted with multiplicity, $\zeta_D(s)=\operatorname{tr}|D|^{-s}=\sum_j\lambda_j^{-s/2}$.
 
 **Reflection [^b02-55].** The equation $\sigma=1-\sigma$ has the unique solution $\sigma=1/2$. This is the content of
 [CriticalAxisM1](../03_FORMALIZATION/D0/Spectral/CriticalAxisM1.lean) (`D0-RIEMANN-AXIS-M1-001`). The
@@ -2057,55 +2057,55 @@ A spectral sum need not have this symmetry. For `D=[2]` the values at zero and o
 a reflection-symmetric function can have distinct
 zeros interchanged by reflection, as `s(1−s)` does.
 
-Consequently the fixed point of the chosen reflection establishes neither a functional equation
-nor the location of any zeros. The Riemann hypothesis is outside the finite calculation.
+Consequently the fixed point establishes neither a functional equation nor the location of zeros. The Riemann hypothesis is outside the finite calculation.
+
 ## 02.30 Phase-unfolding master chain
 
-For comparison across scales write the registration and phase as
+How long can a branch be followed at a given resolution? Keep the registration as well as the phase,
 
 $$
-U_\tau(n)=(n,n\bmod \tau)
+U_\tau(n)=(n,n\bmod \tau).
 $$
 
-The phase difference after `q` ticks is small if `|q−mτ|` is small. To observe coherence for `t` returns one must control the accumulated drift `t|q−mτ|` at the stated resolution.
+After $t$ returns the circular distance from the starting phase is at most $|t|\,|q-m\tau|$. Equality holds up to half a circumference. Further winding can bring one endpoint close again even if the intermediate phases left the tolerance interval.
 
-The terminal counts give the candidate
+For the [terminal capacities](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0122-candidate-return-windows-from-terminal-capacity) and $\tau=2\pi$ the proposed counts are
 
 $$
-q_T=|ABCD|\,|V_{11}|=4\cdot11=44,
+q_T=|\mathrm{Role}|\,|V_{11}|=4\cdot11=44,
 \qquad
-m_T=|ABCD|+\operatorname{rank}(A_K)=4+3=7
+m_T=|\mathrm{Role}|+\operatorname{rank}(A_K)=4+3=7.
 $$
 
-with coprime branch count
+At a displacement tolerance of $0.02$ the first positive return occurs at 44 ticks. Indeed
 
 $$
-\varphi_E(44)=20=d_{13}.
+|44-14\pi|\simeq0.017703,\qquad \min_{1\le m\le6}\operatorname{dist}(2\pi m,\mathbb Z)=8\pi-25>0.13.
 $$
 
-The count agrees with the terminal shell degree. First return requires a specified tolerance and a check of shorter times.
+The nearest integers for those six turns are $6,13,19,25,31,38$. Zero turns cannot fit a positive tick, and seven turns cannot fit any earlier tick at this tolerance. At 88 ticks the displacement already exceeds $0.035$.
 
-A second candidate is
+For the [second candidate](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0119-phase-unfolding-master-chain) the counts are
 
 $$
-\begin{aligned} q_{EW}&=2(|ABCD|+1)(2|V|+|ABCD|+1)=710,\\
-m_{EW}&=(|ABCD|+1)d_{13}+|V_{13}|=113.
+\begin{aligned} q_{EW}&=2(4+1)(2\cdot33+4+1)=710,\\
+m_{EW}&=(4+1)d_{13}+|V_{13}|=113.
 \end{aligned}
 $$
 
-Since $710/113$ is a near-return for the Euclidean phase circumference, and
+Fix the units before testing it. The [ratio test](../03_FORMALIZATION/D0/Geometry/PhaseReturnBranchCount.lean#L54-L90) and the phase test give
 
 $$
-\varphi_E(710)=280=|\Omega_8|\cdot 35,
+|710/113-2\pi|\simeq 5.3353\cdot10^{-7},\qquad |710-113\cdot2\pi|\simeq6.0289\cdot10^{-5}.
 $$
 
-the same arithmetic gives the candidate electroweak depth under an equal-sector partition,
+Thus a tolerance of $10^{-6}$ accepts only the ratio. At a **phase** tolerance of $10^{-4}$, any hit with $1\le q\le710$ has $1\le m\le113$ and
 
 $$
-D_{EW}=35.
+|q/m-2\pi|\le10^{-4}/m\le10^{-4}<377/60-2\pi.
 $$
 
-Each use needs a return criterion, a visibility filter and the map from residues to the measured sectors.
+Hence `ew_best_before` forces $(q,m)=(710,113)$. Neither tolerance follows from the capacities. The candidate electroweak depth $D_{EW}=35$ also requires the [visibility filter and an equal partition](#0229-phase-unfolding-and-residue-branch-theorem) into the measured sectors.
 
 ### Master-chain anchor: one $\kappa$-invariant, two passports
 
@@ -2113,60 +2113,60 @@ The general question is whether two readouts of a finite object measure the same
 
 The historical analogy [^b02-56] concerns two proposed records of rank. The finite result actually available here concerns the adjacency matrix of the scene.
 
-[BSDRankNullityPassport](../03_FORMALIZATION/D0/Synthesis/BSDRankNullityPassport.lean) reuses the scene calculation
+[BSDRankNullityPassport](../03_FORMALIZATION/D0/Synthesis/BSDRankNullityPassport.lean#L27-L34) reuses the scene calculation
 (`D0-BSD-RANK-PASSPORT-001`, `D0-KERNEL-ZONE-SPLIT-001`). The theorem records the vertex and
 edge counts, three row patterns and a list of thirty within-zone differences in the kernel.
 
-The dimension count is transparent. In a zone of size `n`, choose one base vertex. Subtract its basis vector from
-each of the other `n−1` basis vectors. These differences are independent, and the three disjoint supports give
+For the dimension over $\mathbb Q$, choose a base vertex in each zone. Subtract its basis vector from
+the other basis vectors there. Each difference has its own nonbase coordinate. The three supports are disjoint across zones and the total number of independent kernel vectors is
 
 $$
 (9-1)+(11-1)+(13-1)=30.
 $$
 
-The three constant-zone directions carry `A_W` of §02.18.4. Its determinant is `2·9·11·13`, so this block is invertible. Thus the scene adjacency has nullity thirty and rank three.
+The complementary space of zone-constant vectors carries [$A_W$ of §02.18.4](#02184-the-zone-matrix-m-and-its-active-spectrum). Its determinant is $2\cdot9\cdot11\cdot13\ne0$. Hence the adjacency has nullity thirty and rank three.
 
 The analogy with analytic rank [^b02-57] supplies no identification of the two measurements. No conclusion
 concerning the Birch–Swinnerton-Dyer conjecture or its further arithmetic factors [^b02-58] enters the derivation.
 
-For the phase calculation, the useful quantities remain the specified counts and the drift accumulated during the observation window.
+
 ## 02.31 Φ as primitive positive-response capacity
 
-To apply §02.9 to an evolution, identify the one-use weight `p` and the two-use weight `p²` and show that these are the complete outcomes at the first stop. Normalization gives
+To apply [§02.9](#029-minimal-positive-response-theorem-for-the-base-equation) at a first stop, measure the direct weight $p$ and the two-use return weight $w_R$. Exhaustion alone gives
 
 $$
-p+p^2=1.
+p+w_R=1.
 $$
 
-Monotonicity for positive `p` gives
+With $w_R=pr$, the effective second factor $r$ has to equal $p$ to reproduce the same multiplicative rule. For instance,
 
 $$
-p=\varphi^{-1},
+r=1/2\Longrightarrow p=2/3,\quad w_R=1/3,
 \qquad
-p^2=\varphi^{-2}.
+r=p\Longrightarrow p=\varphi^{-1},\quad w_R=\varphi^{-2}.
 $$
 
-The distinguishability half-gap is
+Only the latter rule gives the half-gap used in §02.5,
 
 $$
-\delta_0=\frac{p-p^2}{2}=\frac{1}{2\varphi^3}.
+\delta_0=\frac{p-p^2}{2}=\frac{p(1-p)}2=\frac{1}{2\varphi^3}.
 $$
 
-An amplitude, its squared norm and a probability of two successive passes are different quantities. The model must specify which is being multiplied.
+In a probability calculation check the second conditional weight. For an amplitude check whether the observed weight is its squared norm. Using the same letter for both changes the normalization.
 
 ## 02.32 Hurwitz-rigid phase generator and non-resonant spatial unfolding
 
-Book 01 §01.21 treats the irrational turn fraction `p²=φ⁻²`. Irrationality rules out exact periodic locking. Finite observation windows can still display near returns. A smoothing or averaging claim needs a bound for the chosen observable.
+[Book 01 §01.21](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0121-hurwitz-rigid-phase-generator-and-non-resonant-spatial-unfolding) uses the irrational turn fraction $p^2=\varphi^{-2}$. The [period-one comparison](../03_FORMALIZATION/D0/NumberTheory/EXTERNAL_BACKGROUND_HURWITZ_MINIMAX.md#which-phase-maximizes-the-period-one-expression) maximizes $1/\sqrt{a^2+4}$ over integers $a\ge1$. Irrationality rules out exact periodic locking. A bound for the chosen observable is still needed for finite-time averaging.
 
 ## 02.33 Forced return windows and non-post-hoc phase unfolding
 
-For the assigned capacities of Book 01 §01.22, `lcm(4,11)=44` and `2·5·71=710`. The corresponding candidates `44/7` and `710/113` are close to `2π`. The Euclidean circumference and the irrational turn fraction in §02.32 are different inputs. Compare the same phase, units and tolerance when testing a proposed return.
+[Book 01 §01.22](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0122-candidate-return-windows-from-terminal-capacity) assigns the periods. For a joint return the [divisibility test](../03_FORMALIZATION/D0/Combinatorics/PhaseTowerMinimality.lean#L26-L61) gives $\operatorname{lcm}(4,11)=44$ and $\operatorname{lcm}(10,71)=710$. This fixes the tick counts only under those assignments. A unit tick on the circle of §02.30 advances by $1/(2\pi)$ turns. Replacing that by $p^2$ changes the test.
 
 
 ## 02.34 Master Evolution and φ-quasicrystal proof spine
 
-**Evolution.** [MasterEvolutionTheorem](../03_FORMALIZATION/D0/Dynamics/MasterEvolutionTheorem.lean)
-combines the finite identities of `D0-MASTER-EVOLUTION-001`. For `T=[[0,1],[1,−1]]` they include
+**Evolution.** [MasterEvolutionTheorem](../03_FORMALIZATION/D0/Dynamics/MasterEvolutionTheorem.lean#L94-L109)
+combines the identities of `D0-MASTER-EVOLUTION-001`. For $T=\left(\begin{smallmatrix}0&1\\1&-1\end{smallmatrix}\right)$ and Lucas numbers $L_0=2,L_1=1,L_{n+2}=L_{n+1}+L_n$ they include
 
 $$
 T^2+T-I=0,\qquad
@@ -2174,31 +2174,31 @@ T^2+T-I=0,\qquad
 (\det T^n)^2=1.
 $$
 
-The heat moment `lucas_heat_moment_bridge` gives `L_{2m}` for the specified time-energy
-operator. The detector result assumes a fixed detector and equal evolved states. In the
-[phase model](../03_FORMALIZATION/D0/Geometry/PhaseUnfoldingQuasicrystal.lean) the quasicrystal
-predicate combines nonperiodicity with finite return
-arithmetic. `D0-QUASI-001` is a historical label.
+The [time-energy operator](../03_FORMALIZATION/D0/Dynamics/TraceHeatLucasCore.lean#L7-L45) is $T^2$, with moments $\operatorname{tr}((T^2)^m)=L_{2m}$. For the other readout $|\det(I+T^n)|=|1+(-1)^n(1+L_n)|$ gives $4,9,11,20$ at $n=3,4,5,6$, including $4+9=13$ as a separate sum.
+The [alternating sign](../03_FORMALIZATION/D0/Dynamics/DarkSectorCoarseGrain.lean#L9-L54) sums to zero on $2N$ steps. A fixed detector gives equal readings on equal evolved states.
+
+The [phase model](../03_FORMALIZATION/D0/Geometry/PhaseUnfoldingQuasicrystal.lean#L17-L38) proves density of the integer orbit of $p^2$ and excludes a positive exact return. Its quasicrystal predicate combines nonperiodicity with the counts $44,20,710,35$.
+`D0-QUASI-001` is a historical label.
 
 **Hull and gaps.** The formal result linked to `D0-HULL-001` is
-[KTheoryGapModule](../03_FORMALIZATION/D0/Claims/KTheoryGapModule.lean). It includes the frequency identity
-`φ⁻¹+φ⁻²=1`. The finite spectrum test for `D0-KTHEORY-001` uses a Fibonacci approximant. A
-hull, persistent gaps and the corresponding infinite system must be justified separately.
+[KTheoryGapModule](../03_FORMALIZATION/D0/Claims/KTheoryGapModule.lean#L24-L48). It gives $0<p<1$ and $p^2=1-p$.
+The [finite test](../04_CERTIFICATES/vp_gap_labeling_d0_tiling_hull.py#L34-L60) for `D0-KTHEORY-001` uses the 25 widest spacings of a 987-site Fibonacci ring. At each count $k$ it checks $k\equiv610m\pmod{987}$ and proximity of $k/987$ to $n+mp$ for the same $m$.
+[Book 06 §06.31a](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0631a-gap-labeled-rg-bands) distinguishes these labels from a trace on a hull. Persistence of a gap needs a limiting argument.
 
 **Solenoid comparison.** [The finite test](../04_CERTIFICATES/vp_noncommutative_solenoid_gravity.py)
-for `D0-SOLENOID-001` uses a cyclic shift `U` and a phase matrix `V` of size 16. Let `θ=φ⁻¹`
+for `D0-SOLENOID-001` uses $U_{ij}=\mathbf1_{j=i+1\bmod16}$ and diagonal $V$ with $V_{jj}=q^j$ for $0\le j<16$. Here $\theta=\varphi^{-1}$
 and `q=exp(2πiθ)`. The difference `UV−qVU` vanishes except at the wrap from the last row to the
 first column, where it is `1−q¹⁶`. An exact finite
-relation would require `q¹⁶=1` by determinants.
+relation would require $q^{16}=1$ by determinants. The defect has rank one here and vanishes at the control $\theta=9/16$.
 
-The matrix `D=U+U*+V+V*` gives a positive heat trace
-for `D²`. For `D0-SOLENOID-GRAVITY-001` compare the
-concrete transverse-traceless (TT) projector of §02.36
-with this example. The test detects no eigenvalue one
-of `D²` at the stated tolerance, whereas the projector
-fixes a two-dimensional image. This numerical check
-concerns unit normalization and the identity middle
-operator only. A physical intertwiner remains open.
+With $D=U+U^*+V+V^*$ the numerical heat trace $\operatorname{tr}\exp(-0.1D^2)$ is about $11.1101433$.
+For `D0-SOLENOID-GRAVITY-001` take the concrete transverse-traceless (TT) projector $\Pi$ of §02.36
+with identity middle operator, so $W_{\rm TT}=\Pi^2$ fixes the plane $\operatorname{im}\Pi$.
+An **injective** $J$ with $D^2J=JW_{\rm TT}$ on this plane would require at least two independent eigenvectors of $D^2$ at one.
+The [numerical check](../04_CERTIFICATES/vp_noncommutative_solenoid_gravity.py#L43-L62) requires fewer than two eigenvalues within $10^{-10}$ of one.
+In this example the closest lies about $0.94918$ away. The test concerns the chosen unit normalization.
+A physical intertwiner for other choices remains open.
+
 
 ### Seven uses of a sign
 
@@ -2212,11 +2212,11 @@ The same two-valued arithmetic occurs in different constructions. To compare the
 4. A spin double cover has a two-element kernel. A physical use requires specifying rotations and their lift.
 5. `Ω₈` includes a sign in its definition.
 6. The toral matrix `T` has determinant `−1`.
-7. The two real embeddings of `ℚ(√5)` account for a factor of two in the rational dimension
-  of the quaternion construction.
+7. Restricting scalars from the quadratic field $\mathbb Q(\sqrt5)$ to $\mathbb Q$ doubles the dimension of the four-dimensional quaternion algebra. The field has two real embeddings.
 
-**Identities joining these counts.** For the given matrix the comparison between the
-signed Lucas trace, the determinant and the norm of the golden unit is explicit,
+For item 3, $ij=-ji$ gives the commutator $-1$, the quotient by the centre is abelian and the three maximal subgroups meet in $\{\pm1\}$.
+
+**Identities joining these counts.** For the toral matrix the signed Lucas trace, determinant and norm of the golden unit satisfy
 
 $$
 \operatorname{tr}(T^n)=\det(T^n)L_n,\qquad
@@ -2232,20 +2232,20 @@ $$
 
 The sign of the approximation error in item 2 is opposite to `det(Tⁿ)`. It has the same period. Requiring a step to preserve the determinant excludes odd steps. Selecting the smallest positive such step gives two. Parity alone allows every positive even step.
 
-The [formal synthesis](../03_FORMALIZATION/D0/Synthesis/Z2SpinorCover.lean) also checks that a specified quaternion sign squares to one, a Boolean label has cardinality two and `8=2·4`. These checks leave the spin representation and physical orientation map to be supplied.
+The [formal synthesis](../03_FORMALIZATION/D0/Synthesis/Z2SpinorCover.lean#L49-L108) also checks that a specified quaternion sign squares to one, a Boolean label has cardinality two and $8=2\cdot4$. The formula $1-\varphi=\psi$ gives conjugation on the generator. On a field element $a+b\varphi$ with $a,b\in\mathbb Q$ use $a+b\psi$, since the affine map $x\mapsto1-x$ would exchange zero and one. The spin representation and physical orientation map need separate constructions.
 
 For example, to use the sign as an observable of a scene, exhibit an action on the relevant records and a test distinguishing its two outcomes. The top-homology calculation below shows why a natural candidate can fail.
 
-**Top homology.** On the determinant line of `H₂(K(9,11,13),ℤ)`, the three permutation signs appear to powers `120,96,80`. All are
-even. Thus every automorphism acts
-by `+1` despite the top homology
-having rank 960 (`D0-SCENE-TOP-HOMOLOGY-ORIENTATION-TRIVIAL-001`).
+**Top homology.** Fill all triangles of $K(9,11,13)$ to form its clique complex. The distinct degrees force every graph automorphism to preserve each part.
+Its action on integral $H_2$ is a [tensor product](../03_FORMALIZATION/D0/Topology/SceneTopHomologyOrientation.lean#L214-L253) of the three reduced permutation actions, of ranks $8,10,12$. Their determinants are units in $\mathbb Z$.
+The Kronecker determinant formula raises these units to the powers $10\cdot12,8\cdot12,8\cdot10$. All are even. The action on the determinant line is therefore $+1$ even though the action on the lattice of rank $960$ can change a vector
+(`D0-SCENE-TOP-HOMOLOGY-ORIENTATION-TRIVIAL-001`).
 
-For `K(2,2,2)` a swap in one part acts by `−1`. This control shows that the trivial determinant depends on the sizes of the parts.
+For $K(2,2,2)$ the exponents equal one. A [swap in one part](../03_FORMALIZATION/D0/Topology/SceneTopHomologyOrientation.lean#L268-L293) acts by $-1$.
 
-**Recovering the scene.** For a positive
-complete tripartite graph `K(a,b,c)` take the
-dimension, kernel dimension and second spectral moment of the top Hodge Laplacian,
+**Recovering the scene.** Take the clique complex of $K(a,b,c)$ with positive integer part sizes. In its oriented simplex basis use the [unweighted operator](../03_FORMALIZATION/D0/Topology/GenericTripartiteTopHodgeSpectrum.lean#L259-L282) $\Delta_2=\partial_2^{\mathsf T}\partial_2$.
+A tensor mode takes a contribution $a$ from a constant first factor and zero from a zero-sum one, and likewise for $b,c$. The contributions add.
+This gives the [three readings](../03_FORMALIZATION/D0/Synthesis/TopHodgeSpectralSceneReconstruction.lean#L95-L118)
 
 $$
 \begin{aligned}D&=\dim C_2=abc,\\
@@ -2254,13 +2254,13 @@ M_2&=\sum_\lambda\operatorname{mult}(\lambda)\lambda^2=D(a+b+c+6).
 \end{aligned}
 $$
 
-Hence the spectral triple $(D,H,M_2)$ recovers
+To check the last equality, each squared row norm is $3^2+(a-1)+(b-1)+(c-1)$ by counting other triangles with a shared edge. Thus $(D,H,M_2)$ recovers triangle, vertex and edge counts
 
 $$
 T=D,\qquad V=M_2/D-6,\qquad E=T+V-1-H,
 $$
 
-and therefore the unordered roots of $x^3-Vx^2+Ex-T$.
+by expanding $H$. The elementary symmetric functions are $V,E,T$ in that order. The sizes are the roots of $x^3-Vx^2+Ex-T$, with multiplicity.
 At $(D,H,M_2)=(1287,960,50193)$ this polynomial is
 
 $$
@@ -2269,27 +2269,27 @@ $$
 
 **One moment at the stated value.** Put $a\le b\le c$ temporarily and $d=a+b+c+6$.
 From $abcd=50193$, all four numbers are odd. If $a=1$ then $bc(b+c)\equiv3\pmod 7$.
-But $(b+c)^3-b^3-c^3$ would be $2$ modulo 7 and each of its three terms is $\pm1$.
+Thus $b,c,b+c$ are nonzero modulo 7. Their cubes are $\pm1$, so $(b+c)^3-b^3-c^3$ can only be $\pm1$ or $\pm3$, yet $3bc(b+c)\equiv2$.
 Hence $a\ge3$.
 
-If $d\le38$, then $a\le10$ and $4abc\le a(32-a)^2\le4854$, too small.
+If $d\le38$, then $a\le10$ and $4abc\le a(32-a)^2\le4840$ since the bound increases up to $32/3$. Thus $abcd\le1210\cdot38<50193$.
 If $d\ge99$, then $abc\le507$, so $c\le56$. Now $a+b+c\ge93$ gives $b\ge19$,
-contradicting $abc\le507$. The sole divisor of $50193$ in $[39,98]$ is $39$.
-This gives $V=33$ and $T=1287$, which fix the unordered sizes by §01.8.
-[Lean](../03_FORMALIZATION/D0/Synthesis/TopHodgeSpectralSceneReconstruction.lean) proves this
-without a search bound as input (`D0-TOP-HODGE-SPECTRAL-SCENE-RECONSTRUCTION-001`).
+contradicting $abc\le507$. Factoring $50193=3^3\cdot11\cdot13^2$ leaves just $d=39$ in $[39,98]$.
+This gives $V=33$ and $T=1287$. In the [ordered test](../03_FORMALIZATION/D0/Synthesis/SceneInvariantOverdetermination.lean#L54-L65), substitute $c=33-a-b$ and check $a\le b\le c$.
+[Lean](../03_FORMALIZATION/D0/Synthesis/TopHodgeSpectralSceneReconstruction.lean#L229-L306) recovers $\{9,11,13\}$
+without an external search bound (`D0-TOP-HODGE-SPECTRAL-SCENE-RECONSTRUCTION-001`). See [Book 01 §01.8.1](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0181-homology-reads-the-quotient-scene-not-a-preferred-label) for a five-part example with the same moment.
 
 **Generic inverse.** Equality of $(D,H,M_2)$ implies equality of the root multisets by the
 [common cubic argument](../03_FORMALIZATION/D0/Combinatorics/TripartiteVieta.lean), including repeated roots
 (`D0-TOP-HODGE-INVERSE-SPECTRAL-RIGIDITY-001`).
-Dropping $H$ fails for $(2,6,6)$ and $(3,3,8)$, dropping $M_2$ for $(2,15,15)$ and $(3,3,50)$,
-and dropping $D$ for $(3,17,22)$ and $(4,8,33)$.
-Each pair agrees on the remaining coordinates.
+[Check the three omissions](../03_FORMALIZATION/D0/Synthesis/TopHodgeInverseSpectralRigidity.lean#L133-L217) by substituting the part sizes above. Dropping $H$ permits $(2,6,6)$ and $(3,3,8)$ at $(D,M_2)=(72,1440)$.
+Dropping $M_2$ permits $(2,15,15)$ and $(3,3,50)$ at $(D,H)=(450,196)$.
+Dropping $D$ permits $(3,17,22)$ and $(4,8,33)$ at $(H,M_2)=(672,53856)$.
 No spectral coordinate singles out a labelling.
 
-**From top Hodge data to normalized
-transfer.** For the row-normalized quotient
-`M` the characteristic polynomial computed from the three-zone matrix is
+**From top Hodge data to normalized transfer.** In the [row-normalized quotient](../03_FORMALIZATION/D0/Synthesis/TopHodgeNormalizedQuotientSpectrum.lean#L75-L84) $M$ the first row is $(0,b,c)/(b+c)$.
+For $I-M$ the rows sum to zero and the trace is three. Summing the three principal minors of order two gives the linear coefficient of its
+[characteristic polynomial](../03_FORMALIZATION/D0/Synthesis/TopHodgeNormalizedQuotientSpectrum.lean#L272-L314),
 
 $$
 \det(xI-(I-M))
@@ -2305,36 +2305,36 @@ $(VE-9T)/(VE-T)$. The numerator $\sum_{\rm cyc}a(b-c)^2$ vanishes exactly at $a=
 On $(b-d,b,b+d)$ the numerator is $6bd^2$. Changing $(9,11,13)$ to $(10,11,12)$
 quarters it. The squared separation changes
 from $1/40$ to $1/161$ because the degree
-product changes as well. Choosing the embedding $X$ still needs coordinates.
+product changes as well. The active polynomial leaves the choice of coordinates for $X$ in [§02.18.4](#02184-the-zone-matrix-m-and-its-active-spectrum) open.
 
-For this scene the distinct degree fibres define
-an indicator map `C` and averaging map `R` with
-`RC=I`. The product `CR` averages within each
-zone. The full random-walk Laplacian satisfies
+Here the three [degree fibres](../03_FORMALIZATION/D0/Synthesis/IntrinsicQuotientReconstruction.lean#L130-L162) of degrees $24,22,20$ define
+the lift $C$ of zone values and the restriction $R$ by uniform averaging in each zone,
+with $RC=I_3$. Since the [full walk](../03_FORMALIZATION/D0/Synthesis/IntrinsicQuotientReconstruction.lean#L408-L422) is $CMR$, its
+Laplacian satisfies
 
 $$
 L_{\rm full}=(I-CR)+C\,L_{\rm quot}\,R.
 $$
 
-The stationary and active subspaces of the
-quotient give the block decomposition
+The archive $\ker R$, the constant line and the lift of $\ker(216,242,260)$
+give the [block decomposition](../03_FORMALIZATION/D0/Synthesis/AutomorphismHodgeSDEDecomposition.lean#L457-L497)
 
 $$
 \mathbb Q^{33}=A_{30}\oplus S_1\oplus D_2,\qquad
 L_{\rm full}\simeq I_{30}\oplus0\oplus T_{S_{DE}},
 $$
 
-with projector traces `30,1,2`. See
+with [projector traces](../03_FORMALIZATION/D0/Synthesis/AutomorphismHodgeSDEDecomposition.lean#L299-L305) $30,1,2$. Here $T_{S_{DE}}=T_2$. See
 `D0-INTRINSIC-QUOTIENT-RECONSTRUCTION-001`
 and `D0-AUTOMORPHISM-HODGE-SDE-DECOMPOSITION-001`.
-This is a finite rational decomposition. Generation
-labels and continuum dynamics
+The [maps in Book 08](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#08125-exact-normalized-conjugacy) check the intertwining.
+Generation labels and a continuum law
 require additional input.
 
-**Products.** Write `d_a=b+c, d_b=a+c, d_c=a+b`
-and `S=ad_a+bd_b+cd_c=2E`. With
-`δ=e₂(I−M)` the high part of the product
-of positive top Hodge eigenvalues is
+**Products.** Write $d_a=b+c$, $d_b=a+c$, $d_c=a+b$
+and $S=ad_a+bd_b+cd_c=2E$. Let $\delta=e_2(I-M)=2VE/(VE-T)$.
+In the [tensor spectrum](../03_FORMALIZATION/D0/Topology/GenericTripartiteTopHodgeSpectrum.lean#L307-L332) the all-constant mode contributes $V$, and varying just the first factor contributes $d_a$ with multiplicity $a-1$.
+Include the two cyclic choices to obtain
 
 $$
 K_{\rm high}
@@ -2342,37 +2342,37 @@ K_{\rm high}
  =\delta\,\frac{d_a^a d_b^b d_c^c}{S}.
 $$
 
-The remaining factor is `K_low=a^((b−1)(c−1)) b^((a−1)(c−1)) c^((a−1)(b−1))`. Thus
+The modes with exactly one constant factor give $K_{\rm low}=a^{(b-1)(c-1)}b^{(a-1)(c-1)}c^{(a-1)(b-1)}$. Modes with no constant factor have eigenvalue zero and are omitted. Thus
 
 $$
 \operatorname{pdet}^{+}(\Delta_2)
  =K_{\rm low}\,\delta\,\frac{d_a^a d_b^b d_c^c}{S}
 $$
 
-by `D0-TOP-HODGE-KIRCHHOFF-STATIONARY-BRIDGE-001`. The identity
+by the [product identity](../03_FORMALIZATION/D0/Synthesis/TopHodgeKirchhoffStationaryBridge.lean#L253-L288) (`D0-TOP-HODGE-KIRCHHOFF-STATIONARY-BRIDGE-001`). For $L=I-M$ the identity
 
 $$
 e_2(L)=((\operatorname{tr}L)^2-\operatorname{tr}(L^2))/2
 $$
 
-shows the basis independence of `δ`. The
-[cofactor calculation](../03_FORMALIZATION/D0/Synthesis/CompleteTripartiteMatrixTreeBridge.lean) gives `det L̂=K_high`
-for the reduced graph Laplacian (`D0-COMPLETE-TRIPARTITE-LAPLACIAN-COFACTOR-BRIDGE-001`).
-Counting spanning trees requires the separate matrix-tree theorem.
+shows the basis independence of $\delta$. Now delete the first vertex of part $a$ from the **integer** graph Laplacian $\operatorname{diag}(d_v)-A$, keeping the original degrees. The
+[cofactor calculation](../03_FORMALIZATION/D0/Synthesis/CompleteTripartiteMatrixTreeBridge.lean#L439-L463) gives $\det\widehat L=K_{\rm high}$
+(`D0-COMPLETE-TRIPARTITE-LAPLACIAN-COFACTOR-BRIDGE-001`). Counting spanning trees requires the separate matrix-tree theorem.
+
 ## 02.34a Operator recognition without a preselected tripartite class
 
-Which readings determine the graph in [Book 01 §01.20](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#orbital-rigidity-for-a-fixed-partition)? Fix a finite simple undirected graph. Write $n,E,T$ for its numbers of vertices, edges and unordered triangles. A two-step walk records an **ordered** triple of sites. Put
+Which readings determine the graph in [Book 01 §01.20](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#orbital-rigidity-for-a-fixed-partition)? Fix a finite simple undirected graph with adjacency $A$. Write $n,E,T$ for its numbers of vertices, edges and unordered triangles. In this section $D$ counts directed edges and $C$ counts closed three-step walks, with three starting points and two directions per triangle.
 
 $$
-D=2E,\qquad W=\sum_v d_v^2,\qquad U=W-D,\qquad C=6T.
+D=\operatorname{tr}A^2=2E,\qquad W=\sum_v d_v^2,\qquad U=W-D,\qquad C=\operatorname{tr}A^3=6T.
 $$
 
-There are $D$ immediate returns. Thus $U$ counts walks without them. The readings below belong to a single graph. Repeating a walk adds no evidence to a lower bound on the number of distinct walks.
+Each middle site $v$ gives $d_v^2$ ordered two-step walks. Exactly $d_v$ return to their starting point. Thus $U$ counts the nonreturns. A repeated walk adds no evidence to a lower bound on distinct walks.
 Computing the counts on a graph already built with the target sizes checks consistency only.
 
 ### What can the holder distinguish?
 
-First suppose two sites are joined exactly when their rows of permitted answers differ. In the [verification kernel](../03_FORMALIZATION/D0/Foundation/VerificationCore.lean), `representedComparison_iff` gives this rule for a verified comparison on the complete future profiles. [VerifiedScene](../03_FORMALIZATION/D0/Synthesis/VerifiedScene.lean) applies it to the sampled sites. It derives all three part sizes, $n=33$ and $E=359$ from **exactly 1287 triangles** and either reading below.
+First join sites exactly when their complete future profiles differ. The [verification kernel](../03_FORMALIZATION/D0/Foundation/VerificationCore.lean#L182-L191) proves this comparison rule on represented records. [VerifiedScene](../03_FORMALIZATION/D0/Synthesis/VerifiedScene.lean#L248-L266) assumes the edge binding for all pairs on one sample, with a fixed line and catalogue. Given $C=7722$ (**1287 unordered triangles**) and either bound below, the classes of equal profiles have sizes $9,11,13$ up to order, so $n=33$ and $E=359$.
 
 | Independently established reading | Sufficient range | Closest alternatives on the left and right |
 |---|---|---|
@@ -2386,7 +2386,7 @@ The [independent enumeration](../04_CERTIFICATES/vp_spectral_scene_rigidity.py) 
 
 ### What if the observed edges are arbitrary?
 
-[WalkSceneRecognition](../03_FORMALIZATION/D0/Synthesis/WalkSceneRecognition.lean) proves a different reading of `D0-DENSE-OPERATOR-SCENE-RIGIDITY-001`. No profile, partition or rank bound is assumed. On the original graph, the following one-sided bounds force $K(9,11,13)$ up to relabelling.
+[WalkSceneRecognition](../03_FORMALIZATION/D0/Synthesis/WalkSceneRecognition.lean#L683-L712) proves a different reading of `D0-DENSE-OPERATOR-SCENE-RIGIDITY-001`. With no profile, partition or rank bound assumed, the following one-sided bounds **on one graph** force $K(9,11,13)$ up to relabelling.
 
 $$
 n\le33,\qquad T\le1287,\qquad (W\ge15691\ \text{or}\ U\ge14973).
@@ -2398,54 +2398,54 @@ $$
  B=nE-W+3T.
 $$
 
-A full comparison has $B=0$, so $W=nE+3T$. In the general case we first show $E\le359$.
+A full comparison has $B=0$. Conversely, if $B=0$, nonadjacent vertices have identical neighbourhoods, since any difference would give one edge on three sites. For arbitrary edges first [bound $E$](../03_FORMALIZATION/D0/Synthesis/WalkSceneRecognition.lean#L202-L258).
 
 1. At each vertex put $r=d_v$, $s=n-r$, and let $a_v$ count missing edges across its neighbourhood cut. Each bad triple contributes at its two adjacent sites, so $\sum a_v=2B$. If $E\ge360$, summing $2(r-22)^2+(r-22)+a_v$ gives $(n-87)2E+946n+6T\le60$. All terms are nonnegative and $n<33$ would give a negative sum. Some vertex has cost at most one. Thus $r=21,a_v=0$ or $r=22,a_v\le1$.
-2. Write $a=a_v$ and $b$ for the internal edge count on the $s$ side. Internal edges on the two sides produce at least $s(E-rs+a-b)+rb-a(r-1+b)$ triangles with one vertex across. Indeed each missing crossing spoils at most $r-1$ internal edges on one side and at most $b$ on the other. In the first case this gives at least 1296 triangles. The second gives at least 1288. Both contradict the bound.
+2. Write $a=a_v$ and $b$ for the internal edge count on the $s$ side. The $r$ side has $E-rs+a-b$ internal edges. Their triangles with one site across, together with those from the $s$ side, number at least $s(E-rs+a-b)+rb-a(r-1+b)$. Each missing crossing spoils at most $r-1$ choices on the first side and $b$ on the other. The two cases give at least $1296+9b$ and $1298-10a+(11-a)b\ge1288$ triangles respectively. Both exceed 1287.
 3. With $E\le359$, the identity for $B\ge0$ and either walk bound give $n=33,E=359,W\le15708,B\le17$. For example $U=(n-2)E+3T-B$. A drop to 358 edges allows at most 14959 nonreturns.
-4. In a set of $m$ sites connected by **missing** edges, any original edge forces at least $m-2$ bad triples. Start with the first three sites of a shortest missing-edge path between adjacent sites. Grow along missing edges. A new site missing every old site gives a triple with an old edge. Otherwise, somewhere along a missing-edge path its adjacency changes, giving a new bad triple there.
+4. In a set of $m$ sites [connected by missing edges](../03_FORMALIZATION/D0/Synthesis/WalkSceneRecognition.lean#L378-L411), any original edge forces at least $m-2$ bad triples. A shortest missing-edge path between its endpoints starts with three sites forming one such triple, since a missing chord would shorten the path. Grow along missing edges. A new site missing every old site gives a triple with an old edge. Otherwise its adjacency changes along some old missing-edge path, giving a new bad triple.
 5. Each component of the complement that contains no original edge has size at most 13. Indeed $\sum_v(d_v-21)(d_v-22)\le80$, whereas 14 such sites would each contribute at least six. With just one component step 4 exceeds the budget. With two, either both contain edges and cost at least 29 triples, or the larger has size at least 20 and costs at least 18. Thus there are at least three components.
-6. Group whole components into three nonempty sets. All crossings are present. A set of size $k\le8$ contributes at least $k(12-k)(11-k)>80$ to the same sum. Also $\sum_v(d_v-20)(d_v-21)\le130$ excludes two sets of sizes 9 and 9 or 9 and 10. All parts therefore have sizes between 9 and 13. Among such triples summing to 33, the crossings alone need at least 359 edges, with equality only at $(9,11,13)$. No internal edge remains.
+6. Group whole components into three nonempty sets. All crossings are present. A set of size $k\le8$ contributes at least $k(12-k)(11-k)>80$ to the same sum. Also $\sum_v(d_v-20)(d_v-21)\le130$ excludes two sets of sizes 9 and 9 or 9 and 10, since each 9 contributes at least 108 and each 10 at least 60. This gives [sizes between 9 and 13](../03_FORMALIZATION/D0/Synthesis/WalkSceneRecognition.lean#L518-L603). With sum 33 their sum of squares is at most 371, attained only at $(9,11,13)$ up to order. Crossings already require $(33^2-371)/2=359$ edges. No internal edge remains.
 
 **Sharp loss.** At most 17 missing ordered walks are harmless under either convention. Removing one edge between the two small parts of $K(10,10,13)$ gives $E=359,T=1287,W=15690,U=14972$. One further loss admits this rival. Appending an isolated vertex to the scene tests the size bound. The balanced graph $K(11,11,11)$ tests the triangle bound.
 
 ### When rank is available
 
-For a symmetric zero-one matrix $A$ over $\mathbb Q$ with zero diagonal, [DenseOperatorSceneRigidity](../03_FORMALIZATION/D0/Synthesis/DenseOperatorSceneRigidity.lean) uses $n=33$, $\operatorname{rank}A\le3$ and $\operatorname{tr}(A^2)=718$. The 359 edges force a triangle. Its three columns determine every active row. Binary entries and zero diagonal force each active vertex to miss exactly one anchor. A support of at most 32 sites could have at most 341 edges. The three fibres therefore cover all sites, and the vertex and edge counts determine their sizes.
-The rank step is a special case of [Akbari, Cameron and Khosrovshahi, Corollary 8](https://webspace.maths.qmul.ac.uk/p.j.cameron/preprints/ranksign.pdf). The Lean proof also gives the graph isomorphism and $\operatorname{tr}(A^3)=7722$. It uses no `ASSUMP-SMITH-ONE-POSITIVE`. The replay checks all 33,867 simple graphs on one to six labelled vertices. Deleting one edge between the 12-parts of $K(12,12,9)$ preserves both traces while giving rank five.
+For symmetric binary $A$ over $\mathbb Q$ with zero diagonal, [DenseOperatorSceneRigidity](../03_FORMALIZATION/D0/Synthesis/DenseOperatorSceneRigidity.lean#L101-L136) uses $n=33$, $\operatorname{rank}A\le3$ and $\operatorname{tr}(A^2)=718$. The 359 edges exceed $33^2/4$, forcing a triangle. Its invertible block $B=J-I$ has $B^{-1}=J/2-I$ for the all-ones matrix $J$. Rank three gives $A_{ij}=v_i^\top B^{-1}v_j$ for the three anchor entries $v_i$. The diagonal condition reads $s_i^2/2-s_i=0$ with $s_i=\sum_k(v_i)_k$. Each nonisolated site misses one anchor. The formula joins precisely sites missing different anchors.
+This is the equality case of [Akbari, Cameron and Khosrovshahi, Corollary 8, p. 11, indexed preprint](https://maths.qmul.ac.uk/~pjc/preprints/ranksign.pdf#page=11), allowing isolates. The live PDF could not be retrieved directly. The rank argument above is self-contained. But 32 active sites give at most $\lfloor32^2/3\rfloor=341$ edges. Thus all 33 sites participate and [the two counts](../03_FORMALIZATION/D0/Synthesis/SceneInvariantOverdetermination.lean#L47-L51) fix the sizes. Lean gives the isomorphism and $\operatorname{tr}(A^3)=7722$ without `ASSUMP-SMITH-ONE-POSITIVE`. [Deleting one edge](../04_CERTIFICATES/vp_spectral_scene_rigidity.py#L260-L285) between the 12-parts of $K(12,12,9)$ preserves both traces at rank five.
 
-**Reproduction.** Run the following in the repository. The second command reads a square binary adjacency matrix in JSON. On rejection of a profile interpretation, `witness` gives the endpoints of an edge and a third site adjacent to neither, indexed from zero.
+**Reproduction.** Run [the script](../04_CERTIFICATES/vp_spectral_scene_rigidity.py) without arguments for all 33,867 labelled graphs on one to six sites and the controls. The first query below returns only $9,11,13$. The second reads a simple adjacency in JSON (replace `-` by a file path for another input). The zero-based `witness` is `[0,1,2]`, an edge and a site adjacent to neither endpoint. Such a triple rules out the profile interpretation.
 
 ```sh
 python3 -B 04_CERTIFICATES/vp_spectral_scene_rigidity.py --walks 14719 16565
-python3 -B 04_CERTIFICATES/vp_spectral_scene_rigidity.py --matrix graph.json
+printf '%s\n' '[[0,1,0],[1,0,0],[0,0,0]]' | python3 -B 04_CERTIFICATES/vp_spectral_scene_rigidity.py --matrix -
 ```
 
 ## 02.34b Scene selection from comparison statistics without rank bounds
 
-**Capacity.** Let $N$ vary over sums of positive integer sizes. Require $P_2=\sum(n_i/N)^2=371/1089$. Since this fraction is reduced, $33^2\mid N^2$, so $33\mid N$. At 33 the 17 possible partitions have the following unique minimum up to order (`D0-SCENE-FREE-PARTITION-SELECTOR-001`, Book 01 §01.8.2).
+**Capacity.** Take positive integer sizes with total $N$ and put $P_j=\sum_i(n_i/N)^j$. Require $P_2=371/1089$. Since this fraction is reduced, $33^2\mid N^2$, so $33\mid N$. At 33 the [17 eligible partitions](../04_CERTIFICATES/vp_scene_free_class_selection.py#L11-L27) have a unique minimizer up to order (`D0-SCENE-FREE-PARTITION-SELECTOR-001`),
 $$
-\min_{\sum n_i=33, \sum n_i^2=371} \sum_{i} n_i^3 = 4257\quad\Longrightarrow\quad (n_1, n_2, n_3) = (9, 11, 13).
+\sum_i n_i^3\ge4257,\qquad \sum_i n_i^3=4257\iff (n_i)=(9,11,13)\quad\text{in increasing order}.
 $$
-The next cube sum is 4617 for $(1,8,9,15)$, or 4797 if each part is at least two. Joining different labels gives $K(9,11,13)$. Uniform replication preserves all label probabilities. Even a primitive partition at 231 can lower $P_3$ (`D0-NATIVE-SIZE-COMPOSITIONAL-LIMIT-NOGO-001`).
+The next sum is 4617 for $(1,8,9,15)$, or 4797 for $(3,4,11,15)$ if each part is at least two. Joining different labels gives $K(9,11,13)$ at the minimum. Replication preserves the probabilities. Even the primitive triple $(61,83,87)$ at 231 lowers $P_3$ at this $P_2$ (`D0-NATIVE-SIZE-COMPOSITIONAL-LIMIT-NOGO-001`).
 
-**Global comparison.** Set $r=P_3/P_2^2\ge1$ by Cauchy. For the pair estimator in Book 01, $\rho_L=[2(718/371)+4(L-2)(r-1)]/[L(L-1)]$ (`D0-COMPOSITIONAL-U-STATISTICS-VARIANCE-001`). For $L\ge3$ this is increasing in $r$. The triple gives $r=140481/137641$ and $0\le\rho_L\le\rho_3=90686/137641<1$, since $\rho_L=(510036/L+11360)/(137641(L-1))$ decreases for $L>1$. Thus $\log 33+\lambda\log(1+\rho_L)<\log66$ for $0<\lambda\le1$. Every larger eligible $N$ costs at least $\log66$. For $L=2$ all 17 tie. [`finite_cost_selector`](../03_FORMALIZATION/D0/Synthesis/ZoneCountCompleteness.lean) proves the strict comparison for real $L\ge3$ by the bound $\rho_L<1$ (`D0-FINITE-COST-COMPOSITIONAL-SELECTOR-001`). Deriving this criterion from a physical history remains open.
-
+**Global comparison.** Put $r=P_3/P_2^2\ge1$ by Cauchy. For the [pair estimator with replacement](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0182-scene-free-class-selection-by-comparison-statistics) the relative variance $\rho_L=[2(718/371)+4(L-2)(r-1)]/[L(L-1)]$ increases strictly in $r$ for $L\ge3$. At $L=2$ all 17 tie (`D0-COMPOSITIONAL-U-STATISTICS-VARIANCE-001`). For $(9,11,13)$, $r=140481/137641$ and $\rho_L=(510036/L+11360)/(137641(L-1))$ decreases for $L>1$. Thus $\rho_L\le\rho_3=90686/137641<1$ for $L\ge3$.
+For $0<\lambda\le1$ the cost $\log 33+\lambda\log(1+\rho_L)$ is then below $\log66$, a lower bound for any larger eligible capacity. [`finite_cost_selector`](../03_FORMALIZATION/D0/Synthesis/ZoneCountCompleteness.lean#L341-L380) allows real $L\ge3$ in this inequality (`D0-FINITE-COST-COMPOSITIONAL-SELECTOR-001`). Sampling uses integer $L$. Deriving the price and its attainment by the physical process remains open.
 ## 02.34c Covariant active-archive channels, memory dimension 31 and degree preservation
 
-Let $P$ project onto the three zone constants and $Q=I-P$. Every operator commuting with $G=S_9\times S_{11}\times S_{13}$ preserves $PH$ and, by the adjoint argument, $QH$. The three distinct degrees distinguish the zone lines in $PH$.
+On $H=\mathbb C^{33}$ let $P$ average over $G=S_9\times S_{11}\times S_{13}$ and $Q=I-P$. Every linear operator commuting with $G$ commutes with $P$, so preserves both the zone constants $PH$ and the archive $QH$. The degrees $24,22,20$ single out the three zone lines in $PH$. Commutation with $G$ alone allows mixing those lines.
 
-**Memory.** One forward channel and full copies of all three archive sectors require $1+8+10+12=31$ dimensions (`D0-COVARIANT-ARCHIVE-CHANNEL-CLASSIFICATION-001`). This count assumes participation of every sector. Exact comparison needs orthogonal record supports (`D0-VERIFIABLE-REGISTRATION-ORTHOGONALITY-001`). The count alone gives no projective measurement.
+**Memory.** A [pure memory allocation](../04_CERTIFICATES/vp_covariant_archive_dynamics.py#L48-L70) with one forward line and a full copy of each archive sector has dimension $1+8+10+12=31$ (`D0-COVARIANT-ARCHIVE-CHANNEL-CLASSIFICATION-001`). The script checks the sum. Participation of all sectors needs a reason. [Error-free comparison](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#003a-exact-verification-forces-orthogonal-registration-supports) needs orthogonal record supports (`D0-VERIFIABLE-REGISTRATION-ORTHOGONALITY-001`). For a forward weight $p$ preserving the input zone and a return of weight $1-p>0$ into its matching archive, the expected degree on a pure zone input is $p d_a+(1-p)e_a$. Preservation forces the archive value $e_a=d_a$ in this model. The dimension alone supplies neither this routing nor a projective readout.
 
-**Trace on the scene tower.** In Book 01 §01.8.4, $\mathcal A_k=\operatorname{End}_G(H^{\otimes k})$ has dimension $a_k=|G|^{-1}\sum_g f(g)^{2k}$, where $f$ counts fixed vertices and $a_0=1$ (`D0-COMPOSITIONAL-SCENE-ALGEBRA-TOWER-001`). Embed $X\mapsto X\otimes I$. For an irreducible character $\chi$ at level $n>k$, inserting its central projector gives the normalized block trace of $X$ as $\sum_g\overline{\chi(g)}\operatorname{Tr}(XU_k(g)) f(g)^{n-k}/\sum_g\overline{\chi(g)} f(g)^n$, where $U_k$ is the tensor action.
+**Trace.** On the tower of [Book 01 §01.8.4](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0184-compositional-multi-register-algebra-af-tower-and-reference-frame-threshold), $\mathcal A_k=\operatorname{End}_G(H^{\otimes k})$ has dimension $a_k=|G|^{-1}\sum_g f(g)^{2k}$ by orbit counting, where $f$ counts fixed vertices and $a_0=1$ (`D0-COMPOSITIONAL-SCENE-ALGEBRA-TOWER-001`).
+Embed $X\mapsto X\otimes I$. For an irreducible character $\chi$ occurring at level $n>k$, inserting its central projector gives the normalized block trace of $X$ as $\sum_g\overline{\chi(g)}\operatorname{Tr}(XU_k(g)) f(g)^{n-k}/\sum_g\overline{\chi(g)} f(g)^n$, where $U_k$ is the tensor action.
+Only the identity fixes 33 vertices. Every other element fixes at most 31. Dividing both sums by $\chi(1)33^n$ gives the limit $\operatorname{Tr}(X)/33^k$ uniformly over the finitely many characters. Every tracial state restricts to a convex combination of block traces. Hence the compatible normalized traces give the unique tracial state on the completion.
 
-Only the identity fixes 33 vertices. Every other element fixes at most 31. The ratios therefore tend uniformly over the finitely many blocks to $\operatorname{Tr}(X)/33^k$. Every trace restricts to a convex combination of block traces. The compatible normalized traces thus give the unique tracial state.
-
-**Choice of scale.** In the Hilbert completion for this trace, give $\mathcal A_k\ominus\mathcal A_{k-1}$ eigenvalue $b^k$ for $b>1$ and the constants eigenvalue zero. Each finite-level left multiplication preserves all later differences, so its commutator is supported on a finite level. Multiplicities $a_k-a_{k-1}$ give compact resolvent and, with $x=b^{-s}$, the reduced zeta function $|G|^{-1}\sum_g (f(g)^2-1)x/(1-f(g)^2 x)$. Summing first for $33^2|x|<1$ gives meromorphic continuation. The unique leading term puts the convergence boundary at $2\log(33)/\log b$. The choice of $b$ is additional input.
-
+**Choice of scale.** In the Hilbert completion for this trace, give $\mathcal A_k\ominus\mathcal A_{k-1}$ eigenvalue $b^k$ for $k\ge1$, $b>1$, and the constants eigenvalue zero. Left multiplication by a finite-level element and by its adjoint preserves all later levels. Hence their differences are invariant and the commutator is supported on a finite level. Each multiplicity $a_k-a_{k-1}$ is finite, giving compact resolvent.
+With $x=b^{-s}$ the reduced zeta function is $|G|^{-1}\sum_g(f(g)^2-1)x/(1-f(g)^2 x)$ by geometric summation for $33^2|x|<1$, then meromorphic continuation. The [multiplicity estimate](../02_REGISTRY/research/A4D_NATIVE_SCENE_AF_METRIC_REFINEMENT.md#L218-L247) puts the convergence boundary at $\Re s=2\log(33)/\log b$. This depends on the choice of $b$.
 ## 02.34d Centred-triple calculus: the excess-collision identity and the toral reading of $P_2$
 
-For any centred triple $(m-\Delta, m, m+\Delta)$ with $N = 3m$ the elementary symmetric data are exact polynomials in $(m,\Delta)$:
+For the integer sizes $(m-\Delta,m,m+\Delta)$ with $m>\Delta\ge0$ and $N=3m$, expand the square sum and product, then divide the square sum by $N^2$ for the collision probability.
 
 $$
 \begin{aligned}\sum_i n_i^2 &= 3m^2 + 2\Delta^2,\\
@@ -2454,7 +2454,7 @@ m^3-\prod_i n_i&=m\Delta^2,\\
 P_2&=\frac13+\frac{2\Delta^2}{9m^2}.\end{aligned}
 $$
 
-With `(m,Δ)=(11,2)`, the excess is `2Δ²=8=|Ω₈|` and the product defect is `mΔ²=44=q_T` (`D0-EXCESS-COLLISION-EQUALS-OMEGA8-001`). Thus
+With $(m,\Delta)=(11,2)$ the excess is $2\Delta^2=8=|\Omega_8|$ and the product defect is $m\Delta^2=44=q_T$ (`D0-EXCESS-COLLISION-EQUALS-OMEGA8-001`). For adjacency $A$ joining all pairs from different parts and none within, this gives
 
 $$
 P_2 = \frac13 + \frac{|\Omega_8|}{N^2} = \frac{371}{1089},\qquad
@@ -2462,35 +2462,35 @@ P_2 = \frac13 + \frac{|\Omega_8|}{N^2} = \frac{371}{1089},\qquad
 \operatorname{tr}A^3 = 6\prod_i n_i = 7722 .
 $$
 
-**Inputs.** For `T=[[0,1],[1,−1]]` the group `Fix(T³)` has four elements and exponent two. The first return count above eight is `#Fix(T⁵)=11`, giving `q_T=4·11=44` (`D0-TORAL-ORIGIN-OF-QT-NONCIRCULAR-001`, `D0-TORAL-ORIGIN-OF-P2-001`). The capacity rule adds a distinct stop witness (`D0-M1-MINIMALITY-THRESHOLD-FORCING-001`). The two integral fixed-point conditions used in `D0-GLOBAL-RETURN-STERILITY-GOLDEN-FORCING-001` are stronger than transitivity modulo two. For `[[0,1],[1,t]]`, both `t=1` and `t=3` act transitively modulo two, yet the toral counts for powers one and two are `(1,1)` and `(3,9)` (`D0-TRANSITIVE-DEFECT-AND-COLLISION-UNIQUENESS-001`). Book 01 §01.22a compares this construction with the specified binary register (`D0-TWO-CHANNEL-SCENE-WELD-001`, `D0-STEP-TWO-AND-LINE-COUNT-NOGO-001`). The representation and orbit choices have their own hypotheses (`D0-M1-REPRESENTATION-UNIQUENESS-001`, `D0-THREE-ZONES-SEED-ORBIT-IDENTIFICATION-001`).
-
+**Inputs.** For $T$ of §02.34 use $|\det(T^n-I)|$. The [third fixed group](../04_CERTIFICATES/vp_toral_return_group_origin_of_scene.py#L57-L100) has order four and exponent two. Doubling for a sign gives eight. The [first larger count](../03_FORMALIZATION/D0/Geometry/ToralLucasPeriodicSeed.lean#L22-L38) is eleven at $n=5$, giving $q_T=4\cdot11=44$ (`D0-TORAL-ORIGIN-OF-QT-NONCIRCULAR-001`, `D0-TORAL-ORIGIN-OF-P2-001`). Every integer threshold from 5 to 10 works. A separate stop address is an assumption (`D0-M1-MINIMALITY-THRESHOLD-FORCING-001`).
+For integer unimodular matrices, [unit counts at powers one and two](../03_FORMALIZATION/D0/Synthesis/LefschetzZoneExclusion.lean#L108-L123) force determinant $-1$ and trace $\pm1$ (`D0-GLOBAL-RETURN-STERILITY-GOLDEN-FORCING-001`). In $\left(\begin{smallmatrix}0&1\\1&t\end{smallmatrix}\right)$ both $t=1,3$ cycle the three nonzero binary vectors, yet their toral counts are $(1,1)$ and $(3,9)$ (`D0-TRANSITIVE-DEFECT-AND-COLLISION-UNIQUENESS-001`). Compare [Book 01 §01.22a](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0122a-two-channel-origin-of-the-scene-toral-return-groups-and-typed-preparation) on the choices of register (`D0-TWO-CHANNEL-SCENE-WELD-001`, `D0-STEP-TWO-AND-LINE-COUNT-NOGO-001`), representation and orbit (`D0-M1-REPRESENTATION-UNIQUENESS-001`, `D0-THREE-ZONES-SEED-ORBIT-IDENTIFICATION-001`).
 ## 02.35 Theorem-spine owners: Born 2.0, Torus-Core13, and Galois balance
 
-Read the following declarations with their
-hypotheses. The finite evolution, tiling hull, gap
-labels and proposed solenoid interpretation
-have separate scopes, as explained in §02.34.
+Use the following declarations to check the applications in Books 01 and 04. The evolution, tiling hull, gap labels and proposed solenoid interpretation have [separate hypotheses](#0234-master-evolution-and-φ-quasicrystal-proof-spine).
 
-- [Finite Born 2.0 uniqueness](../03_FORMALIZATION/D0/Core/BornFiniteEffects.lean)
-  assumes response recovery and positive total weight.
+- [Quadratic origin](../03_FORMALIZATION/D0/Core/BornQuadraticOrigin.lean#L35-L50) begins with quadratic coefficients. Quarter-turn invariance and unit calibration give $x^2+y^2$ within that class.
+  For a finite detector the [recovery condition](../03_FORMALIZATION/D0/Core/BornFinite.lean#L104-L118) is $q_i\sum_j r_j=r_i$ with nonnegative responses and positive total.
+
+- [Finite Born 2.0 uniqueness](../03_FORMALIZATION/D0/Core/BornFiniteEffects.lean#L17-L72) takes $r_i=\sum_s E_{is}d_s$ for a fixed nonnegative rational effect table and detector.
+  Dividing by the total gives the unique probabilities.
   - `D0.finite_effect_born_readout_unique`
   - `D0.finite_effect_born_no_hidden_response`
-  - `D0.finite_tensor_born_readout_unique`
-  - `D0.finite_power_readout_no_alternative`
+  - [`D0.finite_tensor_born_readout_unique`](../03_FORMALIZATION/D0/Core/BornFiniteEffects.lean#L156-L171) takes the product response as input.
+  - [`D0.finite_power_readout_no_alternative`](../03_FORMALIZATION/D0/Core/BornFiniteEffects.lean#L119-L149) uses the same recovery test. To fix a natural exponent at one the ratio test needs two unequal positive channels.
 
-- [Torus-Core13 Geometry Origin](../03_FORMALIZATION/D0/Geometry/TorusCore13GeometryOrigin.lean) uses the specified shell radii. For the
-  noncommuting operators used in the selector see
-  [GenerationSelectorOrigin](../03_FORMALIZATION/D0/Matter/GenerationSelectorOrigin.lean).
+- [Torus-Core13 Geometry Origin](../03_FORMALIZATION/D0/Geometry/TorusCore13GeometryOrigin.lean#L8-L30) takes $1,(a+1)/2,a$ with **rational** $a>1$. Substituting $\varphi^5=5\varphi+3$ exactly would require a scalar extension.
+  The hopping–drift commutator has [entry $(0,1)$ equal to $(a-1)/2$](../03_FORMALIZATION/D0/Geometry/TorusCore13GeometryOrigin.lean#L85-L99). Its nonvanishing is the input to
+  [GenerationSelectorOrigin](../03_FORMALIZATION/D0/Matter/GenerationSelectorOrigin.lean#L55-L70).
   - `torus_geometry_forces_generation_selector_noncommute`
-  - [CKMNontrivialFlavourAlgebra](../03_FORMALIZATION/D0/Matter/CKMNontrivialFlavourAlgebra.lean)
-  - [MesonDefectTransferOrigin](../03_FORMALIZATION/D0/Matter/MesonDefectTransferOrigin.lean)
-  - [BornQuadraticOrigin](../03_FORMALIZATION/D0/Core/BornQuadraticOrigin.lean)
+  - [CKMNontrivialFlavourAlgebra](../03_FORMALIZATION/D0/Matter/CKMNontrivialFlavourAlgebra.lean#L9-L20) defines the torus source by this noncommutation. A [nonpermutation overlap](../03_FORMALIZATION/D0/Matter/CKMNontrivialFlavourAlgebra.lean#L45-L59) still needs proof for the actual matrix of [§04.10](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0410-ckm-basis-selection-and-mixing).
+  - [MesonDefectTransferOrigin](../03_FORMALIZATION/D0/Matter/MesonDefectTransferOrigin.lean#L106-L133) assumes $L\succeq0$ for the compressed sum with three Gram terms. For a generation-independent mask, diagonal channel separation requires a retained edge and two unequal diagonal entries of the generation term.
+    See [§04.15](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0415-mesons-and-the-chiral-transfer) for the additional mass interpretation.
 
-- [Toral automorphism and Galois balance](../03_FORMALIZATION/D0/Dynamics/ToralAutomorphism.lean)
-  uses the specified matrix. The last cancellation applies to even windows.
-  - `trace_evolution_unfolds_d0_geometry`
-  - `toral_volume_conservation_square`
-  - `dark_sector_even_window_readout_zero`
+- [Toral automorphism and Galois balance](../03_FORMALIZATION/D0/Dynamics/ToralAutomorphism.lean#L15-L39) uses $T$ from §02.34.
+  The trace, volume and cancellation statements concern different observables.
+  - [`trace_evolution_unfolds_d0_geometry`](../03_FORMALIZATION/D0/Dynamics/ToralAutomorphism.lean#L132-L136) gives the traces $3,-4,-11$ at powers $2,3,5$.
+  - `toral_volume_conservation_square` gives $(\det T^n)^2=1$.
+  - [`dark_sector_even_window_readout_zero`](../03_FORMALIZATION/D0/Dynamics/DarkSectorCoarseGrain.lean#L52-L54) sums the alternating signs on an even window.
 
 ## 02.36 Theorem spine for the matter, gauge, gravity and cosmology sectors
 
