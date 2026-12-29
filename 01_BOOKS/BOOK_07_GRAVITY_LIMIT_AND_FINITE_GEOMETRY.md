@@ -1687,17 +1687,27 @@ The [entropic gravity assumption](../03_FORMALIZATION/D0/Bridge/VerlindeEntropic
 
 ## 07.41 From heat traces to a finite response
 
-For a graph Laplacian $\Delta$ one possible local statistic is $I(S,u)=\sum_{i\in S}(\exp(-u\Delta))_{ii}$. The comparison $I(S,u)\ge C(\partial S)$ defines a saturation test. At $u=0$ the left side is $|S|$. Choosing the whole graph sets the right side to zero. The test can hold without any obstruction to causal access. It needs a physical choice of region, heat time and capacity units.
+For the combinatorial Laplacian $\Delta$ and $u\ge0$ consider $I(S,u)=\sum_{i\in S}(\exp(-u\Delta))_{ii}$. The [region record](../03_FORMALIZATION/D0/Dynamics/TraceHeatCapacityGravity.lean#L8-L40) accepts nonnegative heat content as input. It tests $I(S,u)\ge C(\partial S)$ for saturation and equality for `HorizonRegion`. Here $C$ is [cut weight divided by four](#0740-capacity-flux-and-a-macroscopic-interpretation).
+
+**What the scene gives.** In $K(9,11,13)$ a zone of size $n$ has degree $d=33-n$. Set $x=e^{-u}$. The space splits orthogonally into constants, zone constants of global sum zero, and zero-sum fluctuations within each zone. The Laplacian has eigenvalues $0,33,d$ there respectively. Indeed the neighbours of a vertex are precisely those outside its zone. The [three projectors](../03_FORMALIZATION/D0/Synthesis/SceneHeatKernel.lean#L78-L99) have diagonal $1/33,1/n-1/33,1-1/n$ at that vertex. Multiplying by $n$ gives the [zone sum](../03_FORMALIZATION/D0/Synthesis/SceneHeatKernel.lean#L130-L147)
+
+$$
+I_z=\frac n{33}+\left(1-\frac n{33}\right)x^{33}+(n-1)x^d.
+$$
+
+For $0\le x\le1$ this is at most $n$. The [zone capacities](../03_FORMALIZATION/D0/Synthesis/SceneTraceHeatCapacity.lean#L136-L154) $54,121/2,65$ all exceed their respective zone sizes. The Lean statements use rational $x$. The same polynomial bound holds over the real interval by the displayed nonnegative coefficients.
+
+At $u=0$ removing vertex 32 leaves [heat content 32 and capacity 5](../03_FORMALIZATION/D0/Synthesis/SceneTraceHeatCapacity.lean#L234-L277). The [whole graph](../03_FORMALIZATION/D0/Synthesis/SceneTraceHeatCapacity.lean#L171-L197) has heat content at least one from the constant mode and zero capacity. Thus saturation can hold strictly without an obstruction to causal access. At $x=1$ subtracting a [supplied Lucas moment of three](../03_FORMALIZATION/D0/Synthesis/SceneTraceHeatCapacity.lean#L282-L305) gives $33-3=30$. Agreement with the scene archive dimension still needs a map of observables.
 
 ### Three tests of a four-dimensional grid
 
-1. **Scaling.** `vp_archive_heat_trace_weyl_dimension.py` gives effective dimensions 4.081, 4.042, 4.018 and 4.010 at sides 48, 64, 96 and 128. Two axes give 2.005 at side 128 (`D0-ARCHIVE-HEATTRACE-001`). [Book 06 derives](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06spectral1-what-converges-under-fresh-sampling) the fourth power from the supplied axes and shows why the coefficient $1/(16\pi^2)$ requires refinement before short time. Holding the side fixed gives zero for the same scaled limit.
-2. **Fit.** In `vp_archive_heat_trace_expansion_fit.py` a fit of $u^2\Theta(u)$ to $a_0+a_1u+a_2u^2$ at side 128 gives relative RMSE $0.0009124$ and $a_1\simeq-0.00541$ (`D0-HEAT-TRACE-FIT-001`). Finite spacing and the time window matter even on a flat torus. Compare with the analytic assumptions in §07.6.
-3. **Admissibility.** `D0-SPECTRAL-ACTION-ADMISS-001` assumes the heat trace, signature and cutoff conditions. `vp_spectral_action_expansion_stability.py` checks the finite model. An Einstein term would require control on curved inputs and their variations.
+1. **Scaling.** [`vp_archive_heat_trace_weyl_dimension.py`](../04_CERTIFICATES/vp_archive_heat_trace_weyl_dimension.py#L40-L75) sums $\exp[-4uL^2\sin^2(\pi k/L)]$ over $0\le k<L$, raises the sum to the number of axes and fits $\log\Theta$ against $\log u$. At $u=0.001\cdot2^j$, $j=0,\ldots,4$, minus twice the fitted slope gives $4.081,4.042,4.018,4.010$ on four axes at sides $L=48,64,96,128$. Two axes give $2.005$ at side 128 (`D0-ARCHIVE-HEATTRACE-001`). [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06spectral1-what-converges-under-fresh-sampling) derives the product and the coefficient $1/(16\pi^2)$ for refinement before short time. Reversing the limits gives zero. The [older enumeration](../03_FORMALIZATION/D0/Geometry/ArchiveHeatTrace.lean#L9-L18) assigns eigenvalue `x.val` and [preserves it under a lift](../03_FORMALIZATION/D0/Geometry/ArchiveHeatTrace.lean#L37-L48). For the grid spectrum use the [product theorem](../03_FORMALIZATION/D0/Geometry/ArchiveProductSpectrumConvergence.lean#L233-L251).
+2. **Fit.** [`vp_archive_heat_trace_expansion_fit.py`](../04_CERTIFICATES/vp_archive_heat_trace_expansion_fit.py#L31-L75) uses a different window, $u=0.002\cdot2^j$ with the same five indices. At side 128 least squares for $u^2\Theta(u)\approx a_0+a_1u+a_2u^2$ gives $a_1\simeq-0.005409$ (`D0-HEAT-TRACE-FIT-001`). The root mean squared error divided by the mean absolute response is $0.0009124$. Repeating the quadratic fit on the **first** window gives $a_1\simeq-0.018974$. These are regression coefficients on a flat periodic grid. See [§07.6](#076-geometric-heat-trace-and-einstein-interface) for the geometric expansion.
+3. **Admissibility.** [`D0-SPECTRAL-ACTION-ADMISS-001`](../03_FORMALIZATION/D0/Geometry/SpectralActionAdmissibility.lean#L8-L46) takes predicates for the heat trace, signature and cutoff. In [`HasWeylDimension`](../03_FORMALIZATION/D0/Geometry/ArchiveSpectralCounting.lean#L10-L15) the counting, scaling and pollution fields have type `Prop`. [They can all be `False`](../03_FORMALIZATION/D0/Geometry/ArchiveWeylDimensionVacuityNoGo.lean#L30-L40) while `dimensionValue` proves $4=4$. For an actual limit use the [convergence proof](../03_FORMALIZATION/D0/Geometry/ArchiveProductSpectrumConvergence.lean#L349-L358). [`vp_spectral_action_expansion_stability.py`](../04_CERTIFICATES/vp_spectral_action_expansion_stability.py#L28-L45) assigns the relative fit error to the normalized remainder and multiplies it by the prescribed suppression factor. The resulting $6.05\times10^{-15}$ tests that prescription. An Einstein term would require control on curved inputs and their variations.
 
 ### The edge derivative and the conserved matrix
 
-For symmetric edge data $h_{ij}$ with zero diagonal and positive vertex weights $\rho_i$, define
+For symmetric edge data $h_{ij}$ with zero diagonal and positive vertex weights $\rho_i$, sum over unordered pairs, taking $h_{ij}=0$ on missing edges. With the two-order convention of [§07.6](#076-geometric-heat-trace-and-einstein-interface), define
 
 $$
 S_{A2}=2\sum_{\{i,j\}}\frac{h_{ij}^2}{\rho_i\rho_j},\qquad
@@ -1705,14 +1715,16 @@ M_{ij}=\frac{h_{ij}}{\rho_i\rho_j},\quad
 D_M=\operatorname{diag}(M\mathbf1),\quad L_M=D_M-M.
 $$
 
-The derivative for each **unordered** edge is $4M_{ij}$. Put these values in both off-diagonal positions of a symmetric matrix $G_{A2}$. Its pairing on unordered edges counts each entry once. The full Frobenius pairing would need a factor $1/2$. With divergence defined by row sums,
+At fixed $\rho$ the derivative for each **unordered** edge is $4M_{ij}$. Put these values in both off-diagonal positions of a symmetric matrix $G_{A2}$ with zero diagonal. Its pairing on unordered edges counts each entry once. The full Frobenius pairing would need a factor $1/2$. Since $M=D_M-L_M$,
 
 $$
 G_{A2}=4D_M-4L_M=4D_M-2\,\mathrm{einsteinResponse}(L_M),
 \qquad \mathrm{einsteinResponse}(L)=2L.
 $$
 
-The latter has zero row sums (`D0-SPECTRAL-EINSTEIN-001`). At unit edge and vertex weights the former has row sums $96,88,80$ on the three parts, totalling $2872$. This equals four times the total degree, so the vector cannot be the neutral scalar source in §07.32. Each entry is $16C(\partial\{j\})$ in the convention of §07.40.
+For the different functional $\operatorname{Tr}(L^2)$ the derivative along $D$ is $2\operatorname{Tr}(LD)$, so at symmetric $L$ the Frobenius gradient is $2L$. The [formal statement](../03_FORMALIZATION/D0/VNext2/SpectralEinsteinResponse.lean#L37-L70) for `D0-SPECTRAL-EINSTEIN-001` gives the response and its zero row sums for a symmetric input annihilating constants.
+
+On the scene with unit edge and vertex weights the **edge** response $G_{A2}$ has row sums $96,88,80$ on the three parts, totalling $2872$. This equals four times the total degree, so the vector cannot be the neutral scalar source in [§07.32](#0732-the-missing-mode-in-the-poisson-equation). Each row sum is $16C(\partial\{j\})$ for vertex $j$.
 
 The only diagonal subtraction cancelling those sums is $4D_M$. Even allowing any matrix $T$ with $T\mathbf1=0$ leaves a lower bound. On a degree-24 vertex the row sum of the difference is 96, so
 
@@ -1720,41 +1732,52 @@ $$
 \|G_{A2}-T\|_{\max}\ge96/33=32/11.
 $$
 
-This is `D0-A2-EINSTEIN-DIVERGENCE-OBSTRUCTION-NOGO-001` on this scene and with this divergence. For positive weights the more general identity is
+This is [`D0-A2-EINSTEIN-DIVERGENCE-OBSTRUCTION-NOGO-001`](../04_CERTIFICATES/einstein_field_eq_check.py#L501-L538) on this scene and with this divergence. For arbitrary real $h$ and positive $\rho$ the more general identity is
 
 $$
 \sum_i h_{ij}(G_{A2})_{ij}=-2\rho_j\,\partial_{\rho_j}S_{A2}.
 $$
 
-It follows by differentiating each incident term. Removing the factor $h_{ij}$ is valid on Boolean edges. The [rational replay](../04_CERTIFICATES/einstein_field_eq_check.py) checks the identities and controls. Changing to a weighted Laplacian $\rho^{-1/2}L\rho^{-1/2}$ changes the null vector to $\sqrt\rho$ and hence the conservation test.
+It follows by differentiating each incident term. Dropping $h_{ij}$ from the left works for Boolean edges. For one fixed $\rho$ the converse fails. On a [four-cycle](../04_CERTIFICATES/einstein_field_eq_check.py#L358-L373) with weights alternating $3/5,6/5$ and $\rho=1$, the two values of $h(1-h)$ are $6/25,-6/25$, cancelling at each vertex. The other edges retain unit weight. [Doubling $\rho_9$](../04_CERTIFICATES/einstein_field_eq_check.py#L395-L409) breaks the cancellation at vertex zero. Requiring the shortened identity at **all** positive $\rho$ forces every coefficient in $\sum_i h_{ij}(1-h_{ij})/\rho_i=0$ to vanish, since one can vary each reciprocal separately.
+
+The [rational replay](../04_CERTIFICATES/einstein_field_eq_check.py) includes these controls. If $L\mathbf1=0$ and $R=\operatorname{diag}(\rho)$, the weighted matrix $R^{-1/2}LR^{-1/2}$ annihilates $\sqrt{\rho}$. Its conservation test must use the corresponding vector.
 
 ### Why the projection matters for the matter–gravity question
 
 A symmetric matrix $E$ with zero diagonal has a unique diagonal completion with zero row sums, $E-\operatorname{diag}(E\mathbf1)$. The space of symmetric matrices annihilating $\mathbf1$ is the space of symmetric forms on $\mathbf1^\perp$. Removing one trace leaves dimension $32\cdot33/2-1=527$ on the scene.
 
-For $G=2L$, $\operatorname{Tr}G=1436$. Removing trace **along $L$** gives zero by construction. For the Frobenius-orthogonal projection put $H=I-\mathbf1\mathbf1^\top/33$. On the zero-row-sum space $\langle H,T\rangle=\operatorname{Tr}T$. Thus
+For $G=2L$ on the unit scene, $\operatorname{Tr}G=1436$. Subtracting $(\operatorname{Tr}G/\operatorname{Tr}L)L$ gives zero by construction. For the Frobenius-orthogonal projection put $H=I-\mathbf1\mathbf1^\top/33$. On the zero-row-sum space $\langle H,T\rangle=\operatorname{Tr}T$. Since $H^2=H$ and $\operatorname{Tr}H=32$, the projection and its norm are
 
 $$
 G_0=G-\frac{\operatorname{Tr}G}{32}H,\qquad
 \|G_0\|_{\rm HS}^2=4(15708+718)-1436^2/32=2527/2.
 $$
 
-`vp_hodge_links_carrier_nogo.py` compares the two projections. The [A-GRAV review](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L14) withdrew the projection-independent claim. The representation question in `D0-HODGE-LINKS-001` remains open. In particular a map to the two polarizations of §07.38 needs frame or symmetry data. A nonzero traceless matrix on vertices supplies no such map.
+[`vp_hodge_links_carrier_nogo.py`](../04_CERTIFICATES/vp_hodge_links_carrier_nogo.py#L38-L58) compares these choices. The [A-GRAV review](../90_ARCHIVE/d0_registry_2026_12_21/RESEARCH_LEDGER.txt#L14) withdrew the projection-independent claim. The representation question in `D0-HODGE-LINKS-001` remains open. A map to the two polarizations of [§07.38](#0738-the-explicit-four-role-projector) needs frame or symmetry data. A nonzero traceless matrix on vertices supplies no such map.
 
 ### Where 359 is reused
 
-`D0-SCENE-001` gives $|E|=359$. Both $\operatorname{Tr}L=718$ and the count $15708-14990=718$ of two-step immediate returns use the same directed edges. The mean degree is $718/33$. Individual degree weights normalized by 718 are $12/359,11/359,10/359$, with multiplicities 9, 11 and 13.
+[`D0-SCENE-001`](../03_FORMALIZATION/D0/Combinatorics/Tripartite.lean#L6-L14) gives $|E|=9\cdot11+9\cdot13+11\cdot13=359$. For adjacency $A$ and $L=\operatorname{diag}(d)-A$,
 
-`D0-EDGE-INVARIANT-CROSS-SECTOR-001` and `vp_edge_invariant_cross_sector.py` trace several uses of the edge count.
+$$
+\operatorname{Tr}L=\sum_i d_i=718,\qquad
+\operatorname{Tr}(L^2)=\sum_i d_i^2+\operatorname{Tr}(A^2)=15708+718.
+$$
+
+Counting two-step walks by their middle vertex gives $\sum_i d_i^2=15708$. Excluding immediate returns leaves $\sum_i d_i(d_i-1)=14990$. Each directed edge accounts for one return. The mean degree is $718/33$. Individual degree weights normalized by 718 are $12/359,11/359,10/359$, with multiplicities 9, 11 and 13.
+
+[`vp_edge_invariant_cross_sector.py`](../04_CERTIFICATES/vp_edge_invariant_cross_sector.py) follows the reuse of this count in `D0-EDGE-INVARIANT-CROSS-SECTOR-001`.
 
 | Calculation | Entry |
 |---|---|
-| Squared off-diagonal entries, once per edge | `D0-SCENE-SPECTRAL-ACTION-001` |
-| $359\varphi^{-2}-\varphi^{-5}$ in the proposed inverse coupling | `D0-EDGE-ALPHA-001` |
-| Cubic $x^3-359x-2574$ and its simple roots | `D0-RANK3-CUBIC-SYMMETRIC-FUNCTIONS-001`, `D0-YUKAWA-COMMUTANT-SPECTRUM-001` |
-| Product $359/160$ of the two nonzero normalized quotient eigenvalues | `D0-SCENE-ACTIVE-EIGENVALUES-001` |
+| Squared off-diagonal entries of $L$, once per edge, give $359$ | [`D0-SCENE-SPECTRAL-ACTION-001`](../03_FORMALIZATION/D0/Synthesis/SceneSpectralAction.lean#L185-L191) |
+| $359\varphi^{-2}-\varphi^{-5}$ in the proposed inverse coupling | [`D0-EDGE-ALPHA-001`](../03_FORMALIZATION/D0/Spectral/ZetaResidueAlpha.lean#L48-L58) |
+| Cubic $x^3-359x-2574$ with positive discriminant $6185264$ and no rational root | [`D0-RANK3-CUBIC-SYMMETRIC-FUNCTIONS-001`](../03_FORMALIZATION/D0/VNext2/Rank3CubicSymmetricFunctions.lean#L38-L49), [`D0-YUKAWA-COMMUTANT-SPECTRUM-001`](../03_FORMALIZATION/D0/Synthesis/YukawaCommutantSpectrum.lean#L19-L23) |
+| Product $359/160$ of the two nonzero normalized quotient Laplacian eigenvalues | [`D0-SCENE-ACTIVE-EIGENVALUES-001`](../03_FORMALIZATION/D0/Geometry/SceneActiveEigenvalues.lean#L18-L37) |
 
-The graph identities persist when the last part has 15 vertices and the edge count changes to 399. The coupling proposal is specific to the original scene. Shared input creates a correlation (compare `D0-XI5-CROSS-SECTOR-001`). It does not imply that the two operators describe the same dynamics. The nonzero resultant in `D0-SDE-CUBIC-SPECTRAL-DISJOINTNESS-001` excludes the indicated common root.
+For $K(9,11,15)$ the same graph calculations give $399$ edges, cubic $x^3-399x-2970$ and product $931/416$. To repeat the comparison, form $A_{ij}=n_j$ for $i\ne j$, $A_{ii}=0$ on the **three zones** of sizes $n_j$ and set $D_{ii}=\sum_j A_{ij}$. Compare the characteristic polynomials of $A$ and $I-D^{-1}A$. The coupling proposal is specific to the original scene. Another shared input is $\xi_5=\varphi^5-11$ (`D0-XI5-CROSS-SECTOR-001`). Distinguish the [signed return](../03_FORMALIZATION/D0/Claims/Xi5TorusDefect.lean#L14-L20) from the [real identity](../03_FORMALIZATION/D0/Synthesis/ToralCompositionSeventeen.lean#L71-L78).
+
+For the original scene, [Book 08 §08.12.4](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#08124-why-the-unnormalized-cubic-cannot-supply-the-same-operator) expresses $39590739579959$ as a polynomial combination of $160x^2-480x+359$ and the cubic. Their nonzero resultant excludes common roots. [`D0-SDE-CUBIC-SPECTRAL-DISJOINTNESS-001`](../03_FORMALIZATION/D0/Synthesis/SDECubicSpectralDisjointness.lean#L197-L227) rules out nonzero rational intertwiners of the specified operators. The [normalized comparison](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#08125-exact-normalized-conjugacy) changes the operator.
 
 ## 07.42 A model with an invisible archive coordinate
 
