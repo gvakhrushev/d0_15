@@ -1544,7 +1544,7 @@ A change of step can therefore leave membership unchanged. Deriving a flip from 
 
 ## 06.40 Time as completed trace production
 
-For this clock count one completed $\Omega_8\to V_9$ comparison as a tick. Suppose the same split with $p=\varphi^{-1}$ is applied after each tick.
+For this clock count one completed $\Omega_8\to V_9$ comparison as a tick. [Book 01 §01.20](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0120-capacity-closure-of-four-terminal-roles-abcd-ω8-and-v9) adds a stationary witness to eight oriented labels. Counting labels leaves the duration open. Let $A_t$ be the active amount and $B_t$ the cumulative transfer to the archive. Suppose the same split with $p=\varphi^{-1}$ is applied after each tick.
 
 $$
 A_{t+1}=pA_t,
@@ -1552,25 +1552,34 @@ A_{t+1}=pA_t,
 B_{t+1}=B_t+p^2A_t.
 $$
 
-For $B_0=0$, conservation of $A_t+B_t$ and iteration give
+Since $p+p^2=1$, the sum $A_t+B_t$ is conserved. For $B_0=0$, iteration gives
 
 $$
 A_t=p^tA_0,
 \qquad
-B_t=(1-p^t)A_0
+B_t=(1-p^t)A_0.
 $$
 
-For $A_0>0$, the active amount stays positive and $t=\log(A_0/A_t)/\log\varphi$. On the column $(A,B)$ put $G=(\log\varphi)\left(\begin{smallmatrix}-1&0\\1&0\end{smallmatrix}\right)$. The two coordinates $A$ and $A+B$ evolve by decay and conservation respectively, giving $e^{tG}=\left(\begin{smallmatrix}p^t&0\\1-p^t&1\end{smallmatrix}\right)$ (`transfer_exp`, `transfer_tick`). Negative times give the inverse, which can make an archive amount negative.
+For $A_0>0$, the active amount stays positive and $t=\log(A_0/A_t)/\log\varphi$. To interpolate as in [§06.6.C](#066c-from-steps-to-continuous-and-symbolic-descriptions), use the generator $G$ on columns $(A,B)^\top$. The coordinates $A$ and $A+B$ evolve by decay and conservation, respectively. Thus
+
+```math
+G=(\log\varphi)\begin{pmatrix}-1&0\\1&0\end{pmatrix},\qquad
+e^{tG}=\begin{pmatrix}p^t&0\\1-p^t&1\end{pmatrix}.
+```
+
+[`transfer_exp` and `transfer_tick`](../03_FORMALIZATION/D0/IM/ContinuumFromFractalTick.lean#L110-L145) give the matrix for real $t$ and at one tick. The inverse at $t=-1$ takes $(1,0)^\top$ to $(\varphi,1-\varphi)^\top$, outside the nonnegative cone.
 
 ### What fixes the fraction
 
-In the detector model of Book 01 the condition $p+p^2=1$ has the unique positive solution $\varphi^{-1}$. Applying this fraction at every tick requires that each step realizes the same detector rule. An initial split by itself does not impose the later updates.
+In the detector model of [Book 01 §01.6](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#016-minimal-positive-response-closure-and-the-equation-pp21) the condition $p+p^2=1$ has the unique positive solution $\varphi^{-1}$. Applying this fraction at every tick requires [the split at each step](../03_FORMALIZATION/D0/Evolution/PhiFractalTickDynamics.lean#L16-L36). An initial split by itself does not impose the later updates.
 
-In particular, for an arbitrary sequence $p_j\in[0,1]$ one can transfer $(1-p_j)A_j$ to the archive while conserving the same total. The retained amount then involves $\prod_{j<t}p_j$. Recovering the stated law at every positive step needs $p_j=p$.
+In particular, for an arbitrary sequence $p_j\in[0,1]$ one can transfer $(1-p_j)A_j$ while conserving the same total. Then $A_t=A_0\prod_{j<t}p_j$. If $A_0>0$ and $A_t=p^tA_0$ at every tick, division by $A_j$ gives $p_j=p$. A single endpoint leaves the factors free. For instance $(p,p)$ and $(1,p^2)$ give the same $A_2$ and different $A_1$.
+
+The [orthogonal block calculation](../03_FORMALIZATION/D0/IM/SelfSubstrateTrace.lean#L57-L64) (`D0-IM-001`) also conserves a total, $5=5c^2+5s^2$ when $c^2+s^2=1$. At $c=\varphi/2$ the trace fraction $s^2=(5-\sqrt5)/8$ differs from $p^2$. Conservation alone cannot select this clock.
 
 ### Relative archive ratio and archive acceleration
 
-For $A_0>0$ the ratio at tick $t$ is
+For $A_0>0$, $B_0=0$ and forward differences $\Delta R_t=R_{t+1}-R_t$, the ratio at tick $t$ satisfies
 
 $$
 R_t=B_t/A_t=\varphi^t-1,\qquad \Delta^2 R_t=(\varphi-1)^2\varphi^t>0.
@@ -1582,20 +1591,20 @@ $$
 R''(s)=(\log\varphi)^2e^{s\log\varphi}>0.
 $$
 
-The denominator shrinks. The amount $B_t$ itself has decreasing increments $\Delta B_t=A_0p^{t+2}$ (`D0-IM-PRED-001`). Both signs persist for any fixed retention in $(0,1)$, with increments $A_0(1-p)p^t$. A cosmological application needs a scale factor and a relation between $s$ and proper time. Reparametrization can change convexity.
+Here the denominator shrinks. The amount $B_t$ itself has decreasing increments $\Delta B_t=A_0p^{t+2}$. [`D0-IM-PRED-001`](../03_FORMALIZATION/D0/IM/FractalContinuumPredictions.lean#L23-L63) uses $A_0=1$. For any fixed retention $0<q<1$, the increments $A_0(1-q)q^t$ still decrease and $R_t=q^{-t}-1$ remains strictly convex. Even with $q=p$, choosing the increasing time coordinate $u=\varphi^s-1$ makes $R=u$ linear. A cosmological application must supply both a scale factor and the map to proper time.
 
 ### Elimination of the shared refinement depth
 
-Let $e\le o$ be the registered depths of
+Let $e\le o$ be the registered nonnegative integer depths of
 emission and observation of the same record.
-Define the internal depth comparison (`D0-SELF-UNFOLDING-OBSERVABLE-RELATIONS-001`) by
+Define the [internal depth comparison](../03_FORMALIZATION/D0/Cosmology/SelfUnfoldingObservableRelations.lean#L42-L58) (`D0-SELF-UNFOLDING-OBSERVABLE-RELATIONS-001`) by
 
 $$
 1+z_{D0}(o,e)=\varphi^{o-e}.
 $$
 
-Splitting $o-e=(o-i)+(i-e)$ gives multiplicativity through each
-intermediate depth $i$. Holding $e$ fixed and advancing $o$ by one gives
+Splitting $o-e=(o-i)+(i-e)$ gives [multiplicativity](../03_FORMALIZATION/D0/Cosmology/SelfUnfoldingObservableRelations.lean#L87-L104) through each
+intermediate depth $e\le i\le o$. Holding $e$ fixed and advancing $o$ by one gives
 
 $$
 1+z'_{D0}=\varphi(1+z_{D0}),
@@ -1603,14 +1612,14 @@ $$
 \Delta z_{D0}=(\varphi-1)(1+z_{D0}).
 $$
 
-Since the initial comparison is positive, its ratio with the next comparison
-uniquely determines the one-step multiplier. At zero emission depth we obtain
+The [ratio of the new comparison to the old one](../03_FORMALIZATION/D0/Cosmology/SelfUnfoldingObservableRelations.lean#L119-L153) is $\varphi$, since $1+z_{D0}>0$. This
+determines the multiplier within the chosen law. At zero emission depth we obtain
 
 $$
-z_{D0}(n,0)=R_n=\varphi^n-1,
+z_{D0}(n,0)=R_n=\varphi^n-1.
 $$
 
-Thus the drift and the increase of the archive ratio coincide for this origin. At the same time
+Thus the drift and the increase of the archive ratio coincide for this origin. Here one unit of depth counts one transfer tick, so
 $A_{n+1}/A_n=\varphi^{-1}$. These statements eliminate the depth variable from the selected expressions.
 
 Choosing only a monotone coordinate gives less information. For instance the strictly increasing
@@ -1618,10 +1627,10 @@ coordinate $1+n$ also starts at one, yet its next value is two. It does not obey
 
 To transfer the result to an astronomical comparison we need an operational definition of emission, observation,
 light propagation and frequency measurement. A comparison
-of two positive numbers alone leaves the multiplier free.
+of two positive numbers alone leaves the multiplier free. See the [observational protocol in Book 08](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#a-detector-protocol).
 
-**Mass fractions.** Divide the conserved amount by $A_0$ and eliminate
-the same depth (`D0-DYNAMIC-ARCHIVE-MEASURE-REDSHIFT-RELATION-001`).
+**Fractions of the conserved amount.** Divide by $A_0$ and eliminate
+the same depth ([`D0-DYNAMIC-ARCHIVE-MEASURE-REDSHIFT-RELATION-001`](../03_FORMALIZATION/D0/Cosmology/SelfUnfoldingObservableRelations.lean#L180-L218)).
 
 $$
 f_{\rm vis}(n)=\varphi^{-n},
@@ -1630,16 +1639,16 @@ f_{\rm arch}(n)=1-\varphi^{-n}
                   =\frac{z_{D0}(n,0)}{1+z_{D0}(n,0)}.
 $$
 
-At the first tick $f_{\rm arch}(1)=\varphi^{-2}=2-\varphi$. The counting fraction of the adjacency kernel is $30/33=10/11$. One is
+At the first tick $f_{\rm arch}(1)=\varphi^{-2}=2-\varphi$. The counting fraction of the [adjacency kernel](#06361-graph-rank-toral-evolution-and-metric-signature) is $30/33=10/11$. One is
 irrational and the other rational. Identifying either fraction with
 a measured dark component would require a physical response law.
 
 ### What two detections constrain
 
-The precise hypotheses are in `D0-PHYSICAL-REDSHIFT-DETECTION-PASSPORT-001`
-and `D0-RAW-DOUBLE-DETECTION-REDSHIFT-NOGO-001`.
+The two cases are a [prescribed protocol](../03_FORMALIZATION/D0/Cosmology/PhysicalRedshiftDetectionPassport.lean#L78-L123) (`D0-PHYSICAL-REDSHIFT-DETECTION-PASSPORT-001`)
+and [two positive readings](../03_FORMALIZATION/D0/Cosmology/PhysicalRedshiftDetectionPassport.lean#L239-L268) (`D0-RAW-DOUBLE-DETECTION-REDSHIFT-NOGO-001`).
 
-Assume a detector gives positive readings
+Fix the rule before measuring. Assume a detector gives positive readings
 $\nu_n$ and that $\nu_{n+1}=p\nu_n$
 with the same $p$ at every step. Impose the detector self-return condition
 
@@ -1664,7 +1673,7 @@ $$
 C_n=\frac{\nu(n)}{\varphi^{-n}}.
 $$
 
-The identical substitution in the measured ratio gives
+The [factorization](../03_FORMALIZATION/D0/Cosmology/PhysicalRedshiftDetectionPassport.lean#L204-L236) of the measured ratio gives
 
 $$
 \frac{\nu_e}{\nu_o}=\frac{C_e}{C_o}\,\varphi^{o-e}.
@@ -1672,17 +1681,17 @@ $$
 
 Hence $C_e=C_o$ is necessary and sufficient for this pair to
 yield the internal comparison. A different ratio requires a
-relative calibration difference. For instance at depths zero and one the readings $(r,1)$ realize any prescribed $r>0$.
+relative calibration difference. For instance at depths zero and one the readings $(r,1)$ realize any prescribed $r>0$. Agreement for a single pair leaves $C_n$ free at every other depth.
 
-The representation theorem leaves an application to be proved. A
+The [representation theorem](../03_FORMALIZATION/D0/Bridge/PhysicalRedshiftDetection.lean#L16-L37) takes the protocol as an input (`ASSUMP-PREREGISTERED-SELF-RETURN-FREQUENCY-REPRESENTATION`). A
 physical apparatus must realize the same comparison on the same light
 signal, with the contraction law checked independently of its measured
 redshift. A fitted relative calibration would remove the test.
 
 ### A finite cycle counter with a chosen window
 
-`D0-FINITE-PHASE-CYCLE-FREQUENCY-REALIZATION-001` gives a model of the protocol.
-On a rational phase plane take the quarter
+[`D0-FINITE-PHASE-CYCLE-FREQUENCY-REALIZATION-001`](../03_FORMALIZATION/D0/Cosmology/PhaseCycleFrequencyRealization.lean#L39-L77) gives a model of the protocol.
+On a [rational phase plane](../03_FORMALIZATION/D0/Core/BornQuadraticResponse.lean#L12-L19) take the quarter
 turn $J(x,y)=(-y,x)$. It satisfies
 
 $$
@@ -1690,7 +1699,7 @@ J^4(v)=v,
 $$
 
 for every vector. On $(1,0)$ none of the first three powers
-returns the vector. Each block of four turns completes one cycle.
+returns the vector. The intermediate values are $(0,1),(-1,0),(0,-1)$. Each block of four turns completes one cycle.
 
 Fix a positive integer $N$ of completed
 cycles and a positive base duration $W$.
@@ -1706,8 +1715,8 @@ The ratio $\nu_{n+1}/\nu_n=\varphi^{-1}$
 follows from this window law with fixed
 count. The four-turn identity justifies the cycle. The window supplies the scale.
 
-Allowing both counts and windows to vary yields the exact
-factorization in `D0-RAW-CYCLE-WINDOW-REDSHIFT-NOGO-001`.
+Allowing positive integer counts $N_e,N_o$ and positive durations $W_e,W_o$ to vary gives the exact
+factorization in [`D0-RAW-CYCLE-WINDOW-REDSHIFT-NOGO-001`](../03_FORMALIZATION/D0/Cosmology/PhaseCycleFrequencyRealization.lean#L197-L232).
 
 $$
 \frac{\nu_e}{\nu_o}
@@ -1719,46 +1728,48 @@ $$
 $$
 
 Equal counts and equal normalized windows suffice. More generally their two
-ratios can compensate. A different frequency ratio requires at least one
-changed input. Even setting both counts
-to one leaves arbitrary positive ratios
-if the windows are free. See `vp_phase_cycle_frequency_realization.py`.
+ratios can compensate. For example, doubling both $N_o$ and $\bar W_o$ leaves the product unchanged. A different frequency ratio requires at least one
+changed input. Conversely, at depths zero and one, counts
+of one and windows $1,r$ realize [every positive ratio](../03_FORMALIZATION/D0/Cosmology/PhaseCycleFrequencyRealization.lean#L234-L253) $r$.
+[`vp_phase_cycle_frequency_realization.py`](../04_CERTIFICATES/vp_phase_cycle_frequency_realization.py) checks 88 numerator-denominator pairs. Its `FAIL_` messages mark rejected alternatives.
 
 ### Calibrating the tick in seconds
 
-For any positive rate $\rho$ one can choose a duration $1/\rho$ per tick. A common positive rescaling changes the duration and rate reciprocally while preserving all depth ratios. This is the obstruction in `D0-REDSHIFT-SI-TICK-CALIBRATION-NOGO-001`.
+For any positive rate $\rho$ in ticks per second one can choose a duration $1/\rho$ seconds per tick. Rescaling the duration by $\lambda>0$ divides the rate by $\lambda$ and preserves all depth ratios ([`D0-REDSHIFT-SI-TICK-CALIBRATION-NOGO-001`](../03_FORMALIZATION/D0/Bridge/RedshiftSITickCalibrationNoGo.lean#L39-L77)).
 
-Book 03 gives an electron time under an external action calibration,
+[Book 03 §03.19.1](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units) gives an electron time $\tau_e$ (called $\tau_0$ there) under an external action calibration,
 
 $$
 \tau_e=\frac{h}{38m_ec^2}\simeq2.1298\times10^{-22}\ {\rm s}.
 $$
 
-To use it as the cosmological tick would imply about $1.48\times10^{29}$ ticks per year. In the D0-RDEC-01 direct-drift comparison the 99.9% upper bound for the
-specified constant positive rate is about $6.27\times10^{-9}$ per year. Excluding equality of the two ticks still leaves their ratio to be derived. Under these assumptions
+With $365.25\times86400$ seconds per year this corresponds to $1.4817\times10^{29}$ ticks per year. The [direct D0-RD-01 test](../05_EXPERIMENTS/REDSHIFT_DRIFT/D0_RD_01_PROTOCOL.md#leg-b--minimal-continuous-si-bridge) assumes $1+z(t)=(1+z_0)\varphi^{\rho t}$ with $t$ in years and $\rho\ge0$ in ticks per year. The [one-sided 99.9% upper limit](../04_CERTIFICATES/vp_d0_redshift_drift_direct.py#L165-L181) is $6.27417\times10^{-9}$ tick per year. No positive drift was detected.
+For $\rho>0$, divide the electron rate by that limit to obtain the corresponding lower bound in the [D0-RDEC-01 comparison](../04_CERTIFICATES/vp_redshift_drift_expansion_coupled.py#L174-L189),
 
 $$
 \tau_{\rm cosmological}/\tau_e>2.36\times10^{37}.
 $$
 
+The bound applies to that interpolation and data selection. It leaves the physical duration undetermined. [Book 08 §08.51.2](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#08512-repeated-observations) distinguishes this test from the one-step jump.
+
 ### Eliminating the SI rate against expansion
 
-Combine the drift equations $\dot z=(1+z)H_0-H(z)$ in FLRW and
-$\dot z=\rho\log\varphi\,(1+z)$ in the constant-rate interpolation. They imply
+For a common observer time and $1+z>0$, combine the drift equations $\dot z=(1+z)H_0-H(z)$ in FLRW and
+$\dot z=\rho\log\varphi\,(1+z)$ in the constant-rate interpolation. Express $H_0,H(z)$ and $\rho$ in the same inverse time unit. Then
 
 $$
 \frac{H(z)}{1+z}=H_0-\rho\log\varphi=\text{constant}.
 $$
 
-The result (`D0-REDSHIFT-DRIFT-EXPANSION-COUPLING-001`) assumes both representations on the comparison domain. A change of $H(z)/(1+z)$
-across that domain requires a change of $\rho$ if both equations are retained. At $z=0$, if included, $H(0)=H_0$ already forces $\rho=0$.
+[`D0-REDSHIFT-DRIFT-EXPANSION-COUPLING-001`](../03_FORMALIZATION/D0/Bridge/RedshiftExpansionArchiveCoupling.lean#L43-L70) assumes both representations (`ASSUMP-CONSTANT-RATE-FLRW-REDSHIFT-DRIFT`). Lean assumes the drift equality for all real $z$ and needs $1+z\ne0$ for division. A change of $H(z)/(1+z)$
+across the comparison domain [forces a change of rate](../03_FORMALIZATION/D0/Bridge/RedshiftExpansionArchiveCoupling.lean#L115-L135) if both relations are retained. Imposing $H(0)=H_0$ as well at $z=0$ forces $\rho=0$. This normalization is absent from the Lean structure.
 
-**Test.** For a fixed sound horizon the shape is $D_H/r_d=C/(1+z)$. The
-[retrospective comparison](../05_EXPERIMENTS/reports/redshift_drift_expansion_coupled.md) with six radial [DESI DR2](https://journals.aps.org/prd/abstract/10.1103/tr6y-kpc6)
-measurements fits only $C$. It gives $\chi^2=132.0132$ for five degrees of freedom ($p=8.90\times10^{-27}$). The
-five galaxy measurements alone give $p=0.179$. Rejection in this test depends on the Lyman-$\alpha$ point at $z=2.33$.
+**Test.** For a fixed sound horizon $r_d>0$ and positive expansion rate, $D_H=c/H(z)$ gives $D_H/r_d=C/(1+z)$, with $C=c/[r_d(H_0-\rho\log\varphi)]$ in consistent units. The
+[retrospective D0-RDEC-01 comparison](../05_EXPERIMENTS/reports/redshift_drift_expansion_coupled.md) with six radial [DESI DR2](https://journals.aps.org/prd/abstract/10.1103/tr6y-kpc6)
+measurements fits only $C=31.78441\pm0.19922$ using the [radial covariance submatrix](../04_CERTIFICATES/vp_redshift_drift_expansion_coupled.py#L43-L70). It gives $\chi^2=132.0132$ for five degrees of freedom ($p=8.90\times10^{-27}$). The
+five galaxy measurements alone give $p=0.179$. Rejection at $0.001$ depends on the Lyman-$\alpha$ point at $z=2.33$.
 
-This excludes the combined constant-rate model on the full sample. The internal identity for integer depths is independent of that fit.
+The full sample rejects the coupled constant-rate model. Its fitted shape contains no $\varphi$. The internal identity for integer depths is independent of that fit. Substituting $1-z/(1+z)$ for $1/(1+z)$ leaves the same shape. Equating $z/(1+z)$ to a measured dark response still needs an [independent representation](../03_FORMALIZATION/D0/Bridge/RedshiftExpansionArchiveCoupling.lean#L76-L113) (`D0-EXPANSION-DARK-RESPONSE-COUPLING-001`). See [Book 08 §08.51.3](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#08513-drift-and-expansion-together).
 
 ### What the quadratic unit determines
 
@@ -1770,37 +1781,37 @@ T=\begin{pmatrix}0&1\\1&-1\end{pmatrix},\qquad
 \operatorname{spec}(T)=\{\varphi^{-1},-\varphi\},\qquad \det T=-1.
 $$
 
-This constructs an automorphism of the lattice $\mathbb Z[p]$. Passing to the
-quotient of its real coordinate plane by the integer lattice gives a toral
+Since $\det T=-1$, the inverse is integral. This constructs an automorphism of the lattice $\mathbb Z[p]$ in coefficient coordinates. Passing to the
+quotient $\mathbb R^2/\mathbb Z^2$ of that coordinate plane gives a toral
 realization. A scalar positive sequence $A_n=p^n A_0$ uses exactly the
-same number without introducing that coordinate plane as a physical dimension.
+same number without introducing that coordinate plane as a physical dimension. In the real line itself $\mathbb Z[p]$ contains every $p^n$ and is therefore not discrete.
 
 The degree therefore fixes the dimension of this rational multiplication representation. It leaves the interpretation of a physical clock open. In particular,
 
 - The stable eigendirection contracts forward and expands backward. The inverse map is also a valid lattice automorphism.
-- A coding must account for the boundary of a geometric partition (§06.30a). Hyperbolicity
+- A coding must account for the [boundary of a geometric partition](#0630a1-toral-markov-coding-and-its-boundary). Hyperbolicity
   alone provides no one-to-one identification with raw symbolic sequences.
 - No assertion about the last invariant torus of a perturbed mechanical system is needed to construct the
   clock. That question would require a Hamiltonian, a perturbation family and a criterion of persistence.
 
 For the gravitational application the useful test is whether two admitted histories with different clock work remain
-distinguishable on the retained output, including future operations. The field degree gives no answer to that test.
+distinguishable on the retained output, including future operations. The field degree gives no answer to that test. See [§07.53](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing).
 
 ### Quantities indexed by toral iterates
 
-The signed trace and determinant follow for every $n\ge0$ from the two eigenvalues (§06.37.3, `D0-TORAL-AUTOMORPHISM-GALOIS-BALANCE-001`).
+The [signed trace](../03_FORMALIZATION/D0/Dynamics/ToralAutomorphism.lean#L99-L110) and [determinant](../03_FORMALIZATION/D0/Dynamics/ToralAutomorphism.lean#L23-L40) follow for every $n\ge0$ from the two eigenvalues ([§06.37.3](#06373-trace-heat-time-ladder), `D0-TORAL-AUTOMORPHISM-GALOIS-BALANCE-001`).
 
 $$
 \operatorname{tr}(T^n)=(-1)^n L_n,\qquad
 \det(T^n)=(-1)^n,\qquad \det(T^n)^2=1.
 $$
 
-Thus two steps give the first positive orientation-preserving power. Its eigenvalues are $\varphi^{\pm2}$.
+Thus $n=2$ is the least positive exponent preserving orientation. The two eigenvalues of $T^2$ are $\varphi^{\pm2}$.
 
-For normalized Haar measure the entropy formula used in §06.8.K gives $h_{\rm KS}(T)=\log\varphi$ per
+For normalized Haar measure the entropy formula used in [§06.8.K](#068k-entropy-of-the-memory-torus-automorphism) gives $h_{\rm KS}(T)=\log\varphi$ per
 iterate and $h_{\rm KS}(T^2)=2\log\varphi$ per double step. One must specify which step is being counted.
 
-Book 09 tests a proposed spacing $I_f=\log\varphi$ in a gravitational-wave comparison. Connecting
+[Book 09 §09.05](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0905-which-quantity-would-be-tested) defines a proposed log-frequency spacing $I_f=\log\varphi$ for a gravitational-wave test. Connecting
 the entropy per iterate to a measured frequency pattern requires a map from iterates to the signal.
 
 ### Can finite resolution explain a running coupling?
@@ -1815,29 +1826,29 @@ $$
 $$
 
 would follow if a chosen response were $C$-Lipschitz and its input differed from its limit by at most $\varphi^{-k}$ in the corresponding norm. A count of edges
-alone gives neither hypothesis. The exact energy descent in §06.33 even has zero residual on the indicated quadratic form, despite the nonzero operator defect.
+alone gives neither hypothesis. The exact energy descent in [§06.33](#0633-renormalized-archive-laplacian-as-finite-forgetting) even has zero residual on the indicated quadratic form, despite the nonzero operator defect.
 
 To compare this proposal with running in a field theory, one would need to recover the appropriate scale and scheme, including dependence
-on matter content and thresholds. The example in §06.31 gives a discrete slope for specified samples. It cannot predict those samples.
+on matter content and thresholds. The example in [§06.31](#0631-φ-discrete-rg-as-a-typed-forgetting-step) gives a discrete slope for specified samples. It cannot predict those samples.
 
 ### An experimental analogy
 
-In [Vasiliev and Vasilieva's dusty-plasma experiment](https://doi.org/10.1063/5.0310772) the response of particles to an electron beam depends on
+The [abstract](https://api.crossref.org/works/10.1063/5.0310772) of [Vasiliev and Vasilieva's dusty-plasma experiment](https://doi.org/10.1063/5.0310772) describes how the response of particles to an electron beam depends on
 the operating regime. The proposed comparison treats the beam as a probe
 and dust as a part of the medium that changes the probe's environment.
 
-`D0-DUSTY-PLASMA-001` is open. Its script records a correspondence between terms. Testing a mass fraction $\varphi^{-2}$ or a
+`D0-DUSTY-PLASMA-001` is open. [The script](../04_CERTIFICATES/vp_dusty_plasma_d0_mapping.py#L28-L88) assigns the experimental descriptions truth values and checks a dictionary without reading measurements. Testing a mass fraction $\varphi^{-2}$ or a
 spacing $\log\varphi$ would require measured values, a fixed extraction procedure, uncertainties and an independent control.
 
 ### Which information is required by gravity?
 
-The [one-family argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) distinguishes three times.
+The [one-family argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) takes the holders' rights and available connections as given. It distinguishes three moments of comparison.
 
-1. The old holder first sees the address again after one pass $V$. It can check its letter then, without access to the final new letter. After $V^2=I$ even a wrong first answer has disappeared.
+1. The old holder first sees the address again after one pass $V$. It can check its letter then, without access to the final new letter. After $V^2=I$ even a wrong first answer can leave no trace on the returned input.
 2. In the [stopped experiment](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price), one branch ends at handover. All outcomes, including refusals, enter a single normalization. Charging work performed after the handover to that earlier reading would erase the calibration.
-3. In the coherent repetition the holder checks the original input at the final recombination. Recording a branch in transit would change this experiment. Both repetitions use the same connections and prices.
+3. In the coherent repetition the holder checks the original input at the final recombination. Recording a branch in transit would change this experiment. [Both repetitions](../02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md) use the same connections and prices.
 
-A [transfer of a quarter unit](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#один-общий-счёт-работы) can decrease a column norm while overloading a row. [Changing when receipts are collected](../90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#switches) can also change the result. Both examples explain why the time of a test belongs to its specification.
+A [transfer of a quarter unit](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#один-общий-счёт-работы) from the price of $BB$ to that of $BA$ can decrease a column norm while overloading a row. The row power becomes $p+p^2/\sqrt p>p+p^2=1$. [Changing when receipts are collected](../90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#switches) can also change the result. Both examples explain why the time of a test belongs to its specification.
 
 Refinement must preserve earlier handovers. [The joint argument](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) retains the internal equations and the boundary terms. Equality on one cyclic projection could hide a different full response.
 
