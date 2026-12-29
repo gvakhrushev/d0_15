@@ -1763,6 +1763,23 @@ class AssemblyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 delivery.check_paths(key, {notice: addition, name: mode})
 
+    def test_b42_margin_delivery_excludes_expected_results_and_operators(self):
+        import gr_drafts as d
+
+        folder = d.PACKAGE + "work/B42/"
+        key = "december-b42"
+        paths = {folder + f: ("100644", "100644", "M")
+                 for f in ("margin_near.py", "RESULT_RU.md")}
+        self.assertEqual(d.check_paths(key, paths), folder + "RESULT_RU.md")
+        for p in paths:
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                d.check_paths(key, {f: mode for f, mode in paths.items() if f != p})
+            with self.subTest(replaced=p), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, p: ("100644", "120000", "T")})
+        for p in ("near_output.txt", "symbol_check.py", "kernel_check.py"):
+            with self.subTest(changed=p), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, folder + p: ("100644", "100644", "M")})
+
     def test_cold_replay_cannot_deliver_other_calculations_or_reports(self):
         import gr_drafts as d
 

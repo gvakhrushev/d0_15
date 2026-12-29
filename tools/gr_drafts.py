@@ -178,6 +178,13 @@ WIDTH_MERGE = "138f34311367dd34e9aae856a6bc237e08b9517b"
 
 
 def check_paths(batch, paths):
+    if batch == "december-b42":
+        folder = PACKAGE + "work/B42/"
+        expected = {folder + f: ("100644", "100644", "M")
+                    for f in ("RESULT_RU.md", "margin_near.py")}
+        if paths != expected:
+            raise ValueError("Only the B42 margin command and its replay instructions may change")
+        return folder + "RESULT_RU.md"
     if batch == "december-replay":
         scripts = PACKAGE + "scripts/"
         expected = {scripts + f: ("100644", "100644", "M")
