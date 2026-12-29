@@ -87,6 +87,10 @@ TRACK_BATCHES = {
         24: ("vp_track24_friedmann_gilkey_ym.py",
              ("D0.GRClosure.EinsteinFriedmannCosmology", "D0.GRClosure.SpectralActionGaugeCurvature")),
     }),
+    "core-kottler-flow": ((24, "vp_track24_friedmann_gilkey_ym.py"), {
+        25: ("vp_track25_kottler_sm_rg.py",
+             ("D0.GRClosure.DeSitterBlackHoleHorizons", "D0.GRClosure.SpectralActionRenormFlow")),
+    }),
 }
 
 
