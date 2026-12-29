@@ -83,6 +83,10 @@ TRACK_BATCHES = {
         23: ("vp_track23_einstein_maxwell_spectral_a4.py",
              ("D0.GRClosure.EinsteinMaxwellCoupling", "D0.GRClosure.CurvedSpectralActionA4")),
     }),
+    "core-friedmann-scaling": ((23, "vp_track23_einstein_maxwell_spectral_a4.py"), {
+        24: ("vp_track24_friedmann_gilkey_ym.py",
+             ("D0.GRClosure.EinsteinFriedmannCosmology", "D0.GRClosure.SpectralActionGaugeCurvature")),
+    }),
 }
 
 

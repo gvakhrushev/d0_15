@@ -1801,6 +1801,9 @@ class AssemblyTests(unittest.TestCase):
     def test_charged_draft_preserves_sources_and_existing_checks(self):
         self.check_example_batch("core-charged-series", 8, 22, "vp_track22_inhomogeneous_gr_spectral_action.py")
 
+    def test_friedmann_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-friedmann-scaling", 8, 23, "vp_track23_einstein_maxwell_spectral_a4.py")
+
     def check_example_batch(self, batch, count, previous, script_before):
         import gr_drafts as d
 
