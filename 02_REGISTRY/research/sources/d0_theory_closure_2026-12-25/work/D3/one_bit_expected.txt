@@ -1,0 +1,23 @@
+tilted time axis g00=-3R^2, N=(1,-2,0,0), normal flux jump 0 to 4; wrong-axis control -1
+last readings, maximum gaps [6, 11, 20, 39, 76, 151, 300]
+tent heights 1,3,8,17; endpoint differences 0
+cell energies 277/54 548/105 2428819/463320 47696021375831/9088335496800 < 21/4
+diagonal -1, intended maximum 0 largest k=6 output 0
+diagonal -1, intended maximum 3/8 largest k=6 output 3/8
+diagonal -1, intended maximum 5/4 largest k=6 output 5/4
+n 256 peak 0 passed 148/148 | nonzero words [32, 32] sums 0,0 | changed individual prices 0 | max/tolerance 0.00003557
+n 256 peak 1 passed 148/148 | nonzero words [32, 32] sums 0,0 | changed individual prices 80 | max/tolerance 0.22537195
+n 256 peak 2 passed 148/148 | nonzero words [32, 32] sums 0,0 | changed individual prices 80 | max/tolerance 0.57703855
+n 256 peak 4 passed 132/148 | nonzero words [32, 32] sums 0,0 | changed individual prices 80 | max/tolerance 2.43663836
+n 1024 peak 0 passed 148/148 | nonzero words [32, 32] sums 0,0 | changed individual prices 0 | max/tolerance 0.00001779
+n 1024 peak 1 passed 148/148 | nonzero words [32, 32] sums 0,0 | changed individual prices 84 | max/tolerance 0.11512896
+n 1024 peak 2 passed 148/148 | nonzero words [32, 32] sums 0,0 | changed individual prices 88 | max/tolerance 0.28904913
+n 1024 peak 4 passed 144/148 | nonzero words [32, 32] sums 0,0 | changed individual prices 88 | max/tolerance 1.22385482
+n 4096 peak 0 passed 148/148 | nonzero words [32, 32] sums 0,0 | changed individual prices 0 | max/tolerance 0.00000890
+n 4096 peak 1 passed 148/148 | nonzero words [32, 32] sums 0,0 | changed individual prices 88 | max/tolerance 0.05787379
+n 4096 peak 2 passed 148/148 | nonzero words [32, 32] sums 0,0 | changed individual prices 88 | max/tolerance 0.14450414
+n 4096 peak 4 passed 148/148 | nonzero words [32, 32] sums 0,0 | changed individual prices 88 | max/tolerance 0.61184417
+n 65536 peak 0 passed 148/148 | nonzero words [32, 32] sums 0,0 | changed individual prices 0 | max/tolerance 0.00000222
+n 65536 peak 1 passed 148/148 | nonzero words [32, 32] sums 0,0 | changed individual prices 88 | max/tolerance 0.01449268
+n 65536 peak 2 passed 148/148 | nonzero words [32, 32] sums 0,0 | changed individual prices 88 | max/tolerance 0.03612253
+n 65536 peak 4 passed 148/148 | nonzero words [32, 32] sums 0,0 | changed individual prices 80 | max/tolerance 0.15293738

@@ -1,0 +1,14 @@
+j=4 folded mode (2, 2, 1), mean linear 0.0019531250, mean actual 0.0019506492
+j=8 folded mode (6, 6, 1), mean linear 0.0019531250, mean actual 0.0019531243
+j=12 folded mode (10, 10, 1), mean linear 0.0019531250, mean actual 0.0019531250
+j=15 folded mode (13, 13, 1), mean linear 0.0019531250, mean actual 0.0019531250
+nonzero average 1/512, no common integer frequency on the continuum
+shift squared 14/25: exact mixed blocks, rank two plus two on 13 probes
+shift squared 0: exact mixed blocks, rank two plus two on 13 probes
+variable test: shifted flux exact, centered coefficient rejected
+centered gradient with nonzero edge circulation, nine mean rows
+norm ratios 4.0005 4.0003
+j=3 full frame, both sectors at 512 sites: 0.00193735530
+j=4 full frame, both sectors at 4096 sites: 0.00195064918
+j=7 sampled full frame, origin 5.5829079
+j=10 sampled full frame, origin 13.5387945

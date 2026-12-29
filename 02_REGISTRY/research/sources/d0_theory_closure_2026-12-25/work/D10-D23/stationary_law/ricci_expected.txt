@@ -1,0 +1,1 @@
+two levels, Q = 2 (7 u u^t - I) : D_sp

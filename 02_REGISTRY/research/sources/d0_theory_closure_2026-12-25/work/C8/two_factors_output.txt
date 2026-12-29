@@ -1,0 +1,21 @@
+Exact shifts (1267), (1268), (1279), coarse factors: [-4, -4, -1, -1, -1, -1, 2, 2, 8]
+Four active characters: both real flattenings have rank 2 on 24 trials.
+Exact-tail storage tests through grid 26 including two half-turn products.
+Packets, rational lower bounds for 20423 step/grid combinations.
+27 classes near zero, |N|/t^3 RMS, max error in the leading vector.
+   8  2.5980263  0.2307203
+  16  2.5970859  0.1109496
+  24  2.5989701  0.0715007
+  32  2.5973790  0.0536313
+  48  2.5975663  0.0353562
+  64  2.5976828  0.0264031
+  96  2.5978024  0.0175050
+ 128  2.5978692  0.0131133
+ 192  2.5979753  0.0088079
+ 255  2.5980133  0.0066653
+ 256  2.5979704  0.0065427
+One whole torus per grid, 48 oriented loops and both meters.
+  i  sites     full C6       (981)     e        K        Phi      y   (maxima)
+  3     27  0.00768191  0.00768190 0.007843 0.249852 0.000000 0.005160
+  4    216  0.00766664  0.00766664 0.023449 0.499677 0.000000 0.005034
+  5   1728  0.00766660  0.00766660 0.046898 0.999657 0.000000 0.005114

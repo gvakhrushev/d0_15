@@ -1,0 +1,9 @@
+j = 3 old sites preserved, cancelled modes 4 other modes nonzero
+j = 4 old sites preserved, cancelled modes 12 other modes nonzero
+j = 5 old sites preserved, cancelled modes 28 other modes nonzero
+j = 6 old sites preserved, cancelled modes 60 other modes nonzero
+both sectors: all 6 passive loop projections and displacement of E, j=4,6,8,9,12
+40^3 roots, all children, retaining pi: necessary support after 0..3 transfers = [4756, 309, 43, 40]
+j=3..17: depth-3 coefficient, normal second difference, non-negligible frozen row
+m=3..8: two nonzero younger neighbours at the width, equal replacements would hide this test
+weighted records (409): 295 cases with at least one later width >= 2J

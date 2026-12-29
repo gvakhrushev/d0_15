@@ -1,0 +1,9 @@
+raw trace derivative at 0,...,4: 0 -1/8 0 1/8 0
+normal integral = 2 per copy, 4 per period 32, all even-even gradients zero
+mesh d=1,...,1/256. Maxima over 9 dyadic meshes
+depth     ||B_d-B||/d     |bias R'|/d     ||R_d-R||/d
+    0               0               0            0.25
+    1      0.32178473   0.00015342236      0.24672699
+    4      0.19286546   7.1916729e-05      0.24846578
+   16     0.054760788   1.9177502e-05      0.24959088
+one hat alone: total 0, even sum -1/4, compact central primitive impossible

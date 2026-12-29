@@ -1,0 +1,7 @@
+12 planes with two directions, 4 with three; all pair coordinates primitive
+all 8^5 descendant centers and both empirical moments; fixed center rejected
+frozen internal rows: all six passive components detected
+j 4 mean T^2 0.916667, max jump 1.460034
+j 8 mean T^2 1.296429, max jump 1.051154
+j 12 mean T^2 1.509939, max jump 0.803090
+j 16 mean T^2 1.659114, max jump 0.672319

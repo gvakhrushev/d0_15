@@ -1,0 +1,13 @@
+Cell subsystem on BASE: full/active angular columns 24/18, fixed gauge rank 27.
+All 162 coefficients at orders 2 and 3 vanish. Fourth peaks: 1050 1223/6
+Ranks D, [D t], [D xx xy xz yz], [D xx xy xz yz t]: 121 122 125 126
+Both branches and the additional first variation vanish identically.
+Weighted fourth coefficient after subtracting the cubic rows: -72*c*d^3
+Both polynomial rows checked against the 48 oriented loops and both sectors.
+Varying shift, new J, different sectors: rows and passive mean checked.
+Storage on old sites checked, including the scalar readings.
+Full C6 trial before comparisons at the rational reference BASE.
+  i  sites     full C6       (981)     e        K        Phi      y   (maxima)
+  3     27  0.00781577  0.00781575 0.007999 0.258030 0.000000 0.005866
+  4    216  0.00781576  0.00781575 0.007999 0.516087 0.000000 0.005866
+  5   1728  0.00781575  0.00781575 0.007999 1.032194 0.000000 0.005866

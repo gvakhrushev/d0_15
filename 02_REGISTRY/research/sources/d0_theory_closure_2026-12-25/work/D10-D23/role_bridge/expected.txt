@@ -1,0 +1,7 @@
+two slots, C_yes = 1/4, C_no = 7/12
+alternating mask, C(1) = 0, C(2) = 255/256
+coherent mask, C(1..4) = 32767/65536
+paid contact, K = 16320 16256 delta / j(1) = 11649792
+retained early bit, optimal worst error = (3-sqrt(5))/2
+two positive means, order = 1/9 -1/9, old suffix = 0 1
+weighted lists, singletons = 12/12, two-item means tie, old suffix = 0 1/3

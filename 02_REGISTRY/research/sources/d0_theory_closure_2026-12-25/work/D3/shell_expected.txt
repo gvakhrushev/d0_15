@@ -1,0 +1,5 @@
+stencil exact; |P^(4)| <= 840; signed and absolute shell 1 105/16
+radial commutator componentwise exact
+periodic summation, mixed stencil -1334 -1334
+annular margin / (4 pi M) exceeds 562018 / 1000000
+probability bound < 1/15; discrete errors / M <= 0.00195313

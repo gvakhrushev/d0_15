@@ -1,0 +1,8 @@
+15 pairs: 12 with a unit minor, 3 need two parity classes.
+Zeros of all 24 polynomials (1523) on the circle are sixth roots.
+Both signs of (1529) from (1058) on 12 sites with a nonperiodic triple.
+Negative control without the quadratic term, maximum error: 0.00339311
+Corrected transfer 2*delta Z/L: -v*(2*x - 1)*(2*x + 1)*(2*x**2 + 7)/(2*x**2)
+One nonzero formal solution at v=0 for every t != 0.
+Matrix invariance including cross terms. A second residue class breaks the test.
+Slope derivative in cot(theta/2), up to a nonzero constant: (9*z**4 + 22*z**2 + 5)/(z**2 + 1)**2

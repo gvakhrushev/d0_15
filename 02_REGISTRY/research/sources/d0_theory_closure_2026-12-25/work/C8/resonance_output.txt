@@ -1,0 +1,14 @@
+Q=2pi/3: full C2 scale response matches (479), mean square 3/32
+35 levels x 55 tail offsets: one lift, coefficient sqrt(3)*(1+i)/8
+Probe (494): 17 exact zeros and pairing 12/5, detects half normalization and B0=B1=B2=0
+Node checks (scaled by j^2/eps^2), last column in translated units
+ j   no T      K       y       y, no Phi   translated error
+ 20   0.4098   0.1308   0.0982   0.1253   0.3826
+ 40   0.3917   0.0585   0.0431   0.1067   0.1870
+ 80   0.3832   0.0278   0.0203   0.0999   0.0923
+160   0.3791   0.0136   0.0099   0.0967   0.0459
+320   0.3770   0.0067   0.0049   0.0952   0.0229
+Global samples: j   (478) error   K   y
+20 0.0460 0.1522 0.1009
+30 0.0283 0.0850 0.0562
+40 0.0245 0.0536 0.0422

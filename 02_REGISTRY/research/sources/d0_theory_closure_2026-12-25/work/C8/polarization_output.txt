@@ -1,0 +1,11 @@
+Exact lower block: 29 -> 32 with four polarizations, one surviving direction
+Cases 12 background direction lost in the actual frame
+Both sectors: old samples and all 28 free rows, 4 transverse directions
+j        band mass       curl square
+     16  0.75365081      14.39979930
+     64  0.71841251      14.11464902
+    256  0.70351770      13.87490874
+   4096  0.69498772      13.71801404
+  65536  0.69349761      13.68907096
+1048576  0.69321753      13.68356450
+limits   0.69314718      13.68217693

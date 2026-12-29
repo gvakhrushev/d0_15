@@ -1,6 +1,8 @@
 import D0.Condensed.LightLiquidFunctor
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.Symmetric
+import Mathlib.Topology.Algebra.InfiniteSum.Real
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
 /-!
 # D0.Condensed.CoframeCovarianceTower
@@ -13,6 +15,12 @@ Truncation of finite strings of these coordinates is surjective. Compatible
 sections with a uniform bound on each component glue naturally under
 pullback. Symmetry holds for the reconstructed matrices. The tower has
 no invertibility or signature hypothesis and can include the zero matrix.
+
+A positive lower bound on the absolute coframe determinant can hold for
+all stages of the unrestricted tower. At a test point, a uniform bound on
+the unweighted sums of positive powers of the entries forces the entries
+to vanish at infinity. The two bounds are then incompatible. A negative
+determinant alone does not select between signature conventions.
 -/
 
 namespace D0.Condensed
@@ -222,5 +230,120 @@ theorem coframeCov_gluing_natural (p B : ℝ) (hB : 0 ≤ B)
         exact congrFun (congrFun (congrFun (congrArg DFunLike.coe (hcompat n)) (g s)) i) k)
       (fun s N k => hbound (g s) N k) c := by
   ext s n; rfl
+
+/-! ## Part 5: Determinant estimates and their domain of application -/
+
+/-- **Uniform Lorentzian Non-Degeneracy Lower Bound**:
+If a 4D coframe satisfies `c ≤ |det e|` with `0 < c`, then the pulled-back metric satisfies
+`det(coframeMetric e) ≤ -(c ^ 2) < 0`. -/
+theorem coframeMetric_det_le_neg_sq (e : Matrix (Fin 4) (Fin 4) ℝ) {c : ℝ}
+    (hc : 0 < c) (hdet : c ≤ |e.det|) :
+    (coframeMetric e).det ≤ -(c ^ 2) ∧ (coframeMetric e).det < 0 := by
+  rw [coframeMetric_det]
+  have hsq : c ^ 2 ≤ e.det ^ 2 := by
+    have h1 : c ^ 2 ≤ |e.det| ^ 2 := sq_le_sq' (by linarith) hdet
+    rwa [sq_abs] at h1
+  have hc2 : 0 < c ^ 2 := sq_pos_of_pos hc
+  exact ⟨by linarith, by linarith⟩
+
+/-- Stagewise reconstruction uses the last slot of each finite section.
+It needs no bound on sums over the stages. -/
+theorem coframeCov_stage_det {T : LightProfinite.{0}}
+    (x : ∀ n, C(T, Fin n → Sym4Vec)) (t : T) (n : ℕ)
+    (e : Matrix (Fin 4) (Fin 4) ℝ) {c : ℝ} (hc : 0 < c)
+    (hreal : x (n + 1) t (Fin.last n) = vecOfSym4 (coframeMetric e))
+    (hdet : c ≤ |e.det|) :
+    let g := sym4OfVec (x (n + 1) t (Fin.last n))
+    g.IsSymm ∧ g = coframeMetric e ∧ g.det ≤ -(c ^ 2) ∧ g.det < 0 := by
+  dsimp only
+  rw [hreal, sym4OfVec_vecOfSym4 _ (coframeMetric_isSymm e)]
+  exact ⟨coframeMetric_isSymm e, rfl, coframeMetric_det_le_neg_sq e hc hdet⟩
+
+/-- The identity coframe realizes the determinant bound at every stage in
+a compatible tower without a bound on the sums of the component powers. -/
+theorem coframeCov_constant_example (T : LightProfinite.{0}) :
+    ∃ x : ∀ n, C(T, Fin n → Sym4Vec),
+      (∀ n, coframeCovTruncHom T n (x (n + 1)) = x n) ∧
+      ∀ (t : T) (n : ℕ),
+        sym4OfVec (x (n + 1) t (Fin.last n)) = coframeMetric 1 ∧
+        (sym4OfVec (x (n + 1) t (Fin.last n))).det = -1 := by
+  refine ⟨fun _ => ContinuousMap.const T (fun _ => vecOfSym4 (coframeMetric 1)),
+    fun _ => rfl, fun _ _ => ?_⟩
+  change sym4OfVec (vecOfSym4 (coframeMetric 1)) = coframeMetric 1 ∧
+    (sym4OfVec (vecOfSym4 (coframeMetric 1))).det = -1
+  rw [sym4OfVec_vecOfSym4 _ (coframeMetric_isSymm _), coframeMetric_det]
+  simp
+
+/-- Conditional stage calculation for the bounded tower. For positive
+`p` the hypotheses cannot all hold at a point, as shown below. -/
+theorem coframeCov_gluing_lorentzian_nondegenerate (p B c : ℝ) (hB : 0 ≤ B) (hc : 0 < c)
+    (T : LightProfinite.{0})
+    (x : ∀ n, C(T, Fin n → Sym4Vec))
+    (hcompat : ∀ n, coframeCovTruncHom T n (x (n + 1)) = x n)
+    (hbound : ∀ (t : T) (N : ℕ) (k : Fin 10), ∑ i : Fin N, |x N t i k| ^ p ≤ B)
+    (e : T → ℕ → Matrix (Fin 4) (Fin 4) ℝ)
+    (hreal : ∀ (t : T) (n : ℕ), x (n + 1) t (Fin.last n) = vecOfSym4 (coframeMetric (e t n)))
+    (hdet : ∀ (t : T) (n : ℕ), c ≤ |(e t n).det|)
+    (t : T) (n : ℕ) :
+    let g := coframeCov_gluing_matrix p B hB T x hcompat hbound t n
+    g.IsSymm ∧ g = coframeMetric (e t n) ∧ g.det ≤ -(c ^ 2) ∧ g.det < 0 := by
+  exact coframeCov_stage_det x t n (e t n) hc (hreal t n) (hdet t n)
+
+/-- Symmetry and a uniform negative determinant bound pass to the entrywise limit. -/
+theorem lorentzian_limit_det_le_neg_sq
+    (A : ℕ → Matrix (Fin 4) (Fin 4) ℝ) (A_lim : Matrix (Fin 4) (Fin 4) ℝ)
+    {c : ℝ} (hc : 0 < c)
+    (hSymm : ∀ n, (A n).IsSymm)
+    (hDet : ∀ n, (A n).det ≤ -(c ^ 2))
+    (hLim : ∀ i j, Filter.Tendsto (fun n => A n i j) Filter.atTop (nhds (A_lim i j))) :
+    A_lim.IsSymm ∧ A_lim.det ≤ -(c ^ 2) ∧ A_lim.det < 0 := by
+  have hSymmLim : A_lim.IsSymm := by
+    ext i j
+    have h1 : Filter.Tendsto (fun n => A n j i) Filter.atTop (nhds (A_lim j i)) := hLim j i
+    have h2 : Filter.Tendsto (fun n => A n i j) Filter.atTop (nhds (A_lim i j)) := hLim i j
+    have hEq : (fun n => A n j i) = (fun n => A n i j) := by
+      funext n
+      have h := congrFun (congrFun (hSymm n).eq i) j
+      simpa [Matrix.transpose_apply] using h
+    rw [hEq] at h1
+    exact tendsto_nhds_unique h1 h2
+  have hDetLim : Filter.Tendsto (fun n => (A n).det) Filter.atTop (nhds A_lim.det) := by
+    simp only [Matrix.det_apply]
+    exact tendsto_finsetSum _ fun σ _ =>
+      (tendsto_finsetProd _ fun i _ => hLim (σ i) i).const_smul _
+  have hLe : A_lim.det ≤ -(c ^ 2) :=
+    le_of_tendsto hDetLim (Filter.Eventually.of_forall hDet)
+  have hc2 : 0 < c ^ 2 := sq_pos_of_pos hc
+  exact ⟨hSymmLim, hLe, by linarith⟩
+
+/-- At each test point the unweighted bound implies decay for positive powers. -/
+theorem LightLiquidSection.tendsto_zero {p : ℝ} (hp : 0 < p) {T : LightProfinite.{0}}
+    (u : LightLiquidSection p T) (t : T) :
+    Filter.Tendsto (u.toFun t) Filter.atTop (nhds 0) := by
+  obtain ⟨B, _, hB⟩ := u.exists_uniform_bound
+  have hs : Summable (fun n => |u.toFun t n| ^ p) :=
+    summable_of_sum_range_le (fun _ => Real.rpow_nonneg (abs_nonneg _) _) (hB t)
+  have h := hs.tendsto_atTop_zero.rpow_const (p := p⁻¹) (Or.inr (by positivity))
+  rw [tendsto_zero_iff_abs_tendsto_zero]
+  simpa only [Real.rpow_rpow_inv (abs_nonneg _) hp.ne',
+    Real.zero_rpow (inv_ne_zero hp.ne'), Function.comp_def] using h
+
+/-- A single test point rules out a stage-independent positive coframe
+determinant floor for a compatible, unweighted, positive-power bounded tower. -/
+theorem coframeCov_no_uniform_floor {p B c : ℝ} (hp : 0 < p) (hB : 0 ≤ B) (hc : 0 < c)
+    {T : LightProfinite.{0}} (t : T) (x : ∀ n, C(T, Fin n → Sym4Vec))
+    (hcompat : ∀ n, coframeCovTruncHom T n (x (n + 1)) = x n)
+    (hbound : ∀ (s : T) (N : ℕ) (k : Fin 10), ∑ i : Fin N, |x N s i k| ^ p ≤ B)
+    (e : ℕ → Matrix (Fin 4) (Fin 4) ℝ)
+    (hreal : ∀ n, x (n + 1) t (Fin.last n) = vecOfSym4 (coframeMetric (e n))) :
+    ¬ ∀ n, c ≤ |(e n).det| := by
+  intro hdet
+  have h := lorentzian_limit_det_le_neg_sq
+    (coframeCov_gluing_matrix p B hB T x hcompat hbound t) 0 hc
+    (coframeCov_gluing_matrix_isSymm p B hB T x hcompat hbound t)
+    (fun n => (coframeCov_stage_det x t n (e n) hc (hreal n) (hdet n)).2.2.1)
+    (fun i j => LightLiquidSection.tendsto_zero hp
+      (coframeCov_gluing p B hB T x hcompat hbound (sym4Index i j)) t)
+  simpa [Matrix.det_zero (show Nonempty (Fin 4) from inferInstance)] using h.2.2
 
 end D0.Condensed

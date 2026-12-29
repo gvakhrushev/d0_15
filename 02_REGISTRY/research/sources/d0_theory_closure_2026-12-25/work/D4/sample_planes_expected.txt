@@ -1,0 +1,9 @@
+block 4 one plane 16 joint maximum 16 bound 16
+block 8 one plane 64 joint maximum 32 bound 32
+block 16 one plane 256 joint maximum 64 bound 64
+normals 19 maximum least minor 4
+losses: outside exponent 132, one block 265, chain 266
+paths from 64 roots 4 1 0 64 unrestricted 64
+paths from 64 roots 2 3 0 464 unrestricted 512
+paths from 64 roots 4 2 0 3184 unrestricted 4096
+parity, fourfold intersection, two logarithmic exponents, point peaks verified
