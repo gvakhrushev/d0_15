@@ -3,13 +3,13 @@
 Search a row with `python3 -B tools/research_find.py --claim ID`. The
 [register](../claims.csv) links to the exact statement and tests. A failure
 of one rule leaves open the question of another admissible rule. The
-[physical argument](../research/D0_RESEARCH_MAP_RU.md) determines which
+physical argument determines which
 questions affect the derivation of GR.
 
 | Result | What fails | What remains possible |
 |---|---|---|
 | `D0-ALPHA-PRESENT-CORE-MAXIMALITY-NOGO-001` | For natural `a ≤ 2` the geometric blocks of rate `φ^(a−3)` are summable. Their logarithmic coefficient vanishes. | A different growth law requires a justified carrier, trace and normalization. Critical growth alone gives no specific physical residue. |
-| `D0-CMB-CANONICAL-SMOOTHING-MAXIMALITY-NOGO-001` | Three admissible weightings give different slopes in the test. | A narrower rule could select a window. Test it against the [heat family](../research/sources/d0_cmb_heat_window_2026_11_26/RESULT_RU.md). |
+| `D0-CMB-CANONICAL-SMOOTHING-MAXIMALITY-NOGO-001` | Three admissible weightings give different slopes in the test. | A narrower rule could select a window. Test it against the heat family. |
 | `D0-PHASON-MAGNITUDE-MAXIMALITY-NOGO-001` | `−φ−z` and `−φ−2z` share the sign and initial value on `z ≥ 0` but differ at one. | Specify the physical magnitude and redshift map. |
 | `D0-HIGGS-CONDENSATION-PRESENT-CORE-MAXIMALITY-NOGO-001` | Conjugation by `T` fixes every `aI+bT` in the tested algebra. | Other projectors can fail to commute. Their physical selection and the existence of a broken minimum need a derivation. |
 | `D0-CKM-OVERLAP-UNDERDETERMINATION-NOGO-001` | Orthogonality allows squared overlaps `16/25` and `144/169`. | Check whether both bases meet the physical constraints. |
@@ -21,40 +21,40 @@ questions affect the derivation of GR.
 ## A4D results outside the release registry
 
 These packet labels identify earlier research. Read their exact assumptions
-before reusing any result in the [assembly](../gr_assembly/VIEW.md).
+before reusing any result in the assembly.
 
 ### A4D-SHARED-F-EVEN-PLAQUETTE-FLAT
 
-For a single-valued [common site frame](../research/MEMO_A4D_MIXED_LETTER_PLAQUETTE_CURVATURE.md)
+For a single-valued common site frame
 the plaquette reduces to `F T_(d1 κ) F⁻¹`. It is the identity at `κ=0`.
 Independent link-local linear transport falls outside that restriction.
 
 ### A4D-AFFINE-TRACE-TRANSLATION-BLIND
 
-[Ordinary character traces](../research/MEMO_A4D_CURVATURE_ACTION_GRAVITY_GATE.md)
+Ordinary character traces
 of the graded affine representation lose the translation block. A different
 observable needs a justified covariant pairing.
 
 ### A4D-BROAD-CURVATURE-ACTION-NONSELECTION
 
-The [quadratic countermodel](../research/MEMO_A4D_CURVATURE_ACTION_GRAVITY_GATE.md)
+The quadratic countermodel
 has different Hessian spectra under broad locality and symmetry constraints.
 The more restrictive Role insertion `e∧e∧F` requires the
-[separate symmetry analysis](../research/MEMO_A4D_AFFINE_CONJUGACY_ROLE_BIVECTOR_INSERTION_AUDIT.md).
+separate symmetry analysis.
 
 ### A4D-AFFINE-TRANSLATION-BINARY-NOGO
 
-For [fixed linear holonomy](../research/MEMO_A4D_AFFINE_CONJUGACY_ROLE_BIVECTOR_INSERTION_AUDIT.md)
+For fixed linear holonomy
 `P`, changes of origin identify translations modulo `im(I−P)`. Even for
 `P ≠ I` this quotient can be nonzero. A scalar readout has to respect the
 centralizer action on the quotient.
 
 ### A4D-ROLE-INSERTION-SELECTOR-BOUNDARY
 
-The [oriented-density calculation](../research/MEMO_A4D_ROLE_BIVECTOR_INSERTION_UNIQUENESS.md)
+The oriented-density calculation
 starts with `span{I,star}` under proper Lorentz covariance. The stated spatial
 Role and site relabeling in the A-stabilizer leaves `star`. The
-[finite check](../research/certificates/a4d_role_spatial_stabilizer_selector_check.py)
+finite check
 uses six permutations and six degree-two faces, with rank 35. A fixed-base
 internal reflection instead leaves `I`. A parity-breaking input changes the
 problem.

@@ -5,7 +5,7 @@ retained record and future tests. [TheoryTransfer](D0/Foundation/TheoryTransfer.
 specifies what an interpretation must preserve. For a proposed application
 read the assumptions at the use site. For example,
 [ProspectiveExecution](D0/Foundation/ProspectiveExecution.lean#L147-L157)
-takes optimality as an input. The [GR contract](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md)
+takes optimality as an input. The GR contract
 lists what the application to gravity still requires.
 
 ## Check a change
@@ -40,7 +40,7 @@ this directory. On a fresh checkout `lake exe cache get` can fetch Mathlib.
 ## Check a research proof
 
 Some research proofs live outside `D0.All`. After the module build above,
-compile the [correlated current example](../02_REGISTRY/research/certificates/a4d_native_engine_correlated_current_extension.lean#L275-L312)
+compile the correlated current example
 against the current path recurrence and inspect the printed axioms.
 
 ```sh

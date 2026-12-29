@@ -15,7 +15,7 @@ implements the cut. See [the vocabulary](../02_REGISTRY/VOCABULARY.md).
 - For the finite calculation start at §02.0 and use §02.CVFT.v5 for errors.
 - For the graph spectrum start at §02.18.4. Check the normalization before transferring a mode.
 - For action and gravity carry the measured operation into [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md). The missing physical
-  identification is specified in [§7 of the GR contract](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений).
+  identification is specified in §7 of the GR contract.
 
 ## 02.0 Active mathematical spine
 
@@ -32,7 +32,7 @@ F_N >= 0
 R_N = D_N^dagger D_N
 ```
 
-For any $T$ subtract $P_N(I-T^\dagger T)P_N$ from the right-hand side of the third identity after replacing $U_N$ by $T$. A contraction can lose norm without sending that loss to the archive. The two products $L^\dagger L$ and $LL^\dagger$ for $L=Q_NTP_N$ have the same nonzero spectrum. The [price estimate](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) uses the latter on the output space. Two results for finite effects with positive total response are
+For any $T$ subtract $P_N(I-T^\dagger T)P_N$ from the right-hand side of the third identity after replacing $U_N$ by $T$. A contraction can lose norm without sending that loss to the archive. The two products $L^\dagger L$ and $LL^\dagger$ for $L=Q_NTP_N$ have the same nonzero spectrum. The price estimate uses the latter on the output space. Two results for finite effects with positive total response are
 
 ```text
 D0.finite_effect_born_readout_unique
@@ -770,7 +770,7 @@ At level $n$ use $M_n=(n+2)^4$ labels. Project one step by reducing modulo $M_n$
 
 ### 02.10.3 Finite strict-selection note (millennium P vs NP framing archived)
 
-> **Archived (`millennium_legacy`):** The historical P vs NP complexity discussion (`D0-PVSNP-LYAPUNOV-M1-001`, `ASSUMP-GLOBAL-LYAPUNOV-POTENTIAL`, [HeatTraceLyapunov](../03_FORMALIZATION/D0/Complexity/HeatTraceLyapunov.lean)) has been moved to [90_ARCHIVE/millennium_legacy/README.md](../90_ARCHIVE/millennium_legacy/README.md). Only the elementary finite uniqueness conditional on a supplied strict selector survives.
+> **Archived (`millennium_legacy`):** The historical P vs NP complexity discussion (`D0-PVSNP-LYAPUNOV-M1-001`, `ASSUMP-GLOBAL-LYAPUNOV-POTENTIAL`, [HeatTraceLyapunov](../03_FORMALIZATION/D0/Complexity/HeatTraceLyapunov.lean)) has been moved to 90_ARCHIVE/millennium_legacy/README.md. Only the elementary finite uniqueness conditional on a supplied strict selector survives.
 ## 02.11 Matter, baryon, meson and hadron proof blocks
 
 *Status: Frozen empirical cross-reference (Book 04).* Distinguish three types of matter calculation, detailed in [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md).
@@ -1874,7 +1874,7 @@ p_iR=r_i,\qquad R=\sum_i r_i.
 Dividing by $R$ and summing give $p_i=r_i/R$, $p_i\ge0$ and $\sum_i p_i=1$. The last equality is redundant as an input. This is the scope of `D0-QM-BORN-001` and `D0-QM-BORN-002`. For a record which already stores probabilities, the corresponding fields of `TwoOutcomeBorn` are assumptions.
 
 Two positive-total families give the same probabilities exactly when $s_i=c r_i$ throughout, with $c=\sum_i s_i/R$. A single calibrated event $E$ with $r(E)>0$ recovers $R=r(E)/p(E)$. Its
-unnormalized weight must be known on [this very history](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1284-L1319). Rescaling the reference along with the signal defeats the test.
+unnormalized weight must be known on this very history. Rescaling the reference along with the signal defeats the test.
 
 ```text
 D0.finite_born_readout_unique_on_finite_outcomes
@@ -1987,7 +1987,7 @@ This is an identity in the chosen representation. Using it for probabilities sti
 
 ### 02.27.1 Fixed-resolution matrix trace bound (Navier–Stokes framing archived)
 
-> **Archived (`millennium_legacy`):** The historical fluid-regularity framing (`D0-HYDRO-NO-BLOWUP-KAPPA-001`, [LatticeHydroNoBlowup](../03_FORMALIZATION/D0/Dynamics/LatticeHydroNoBlowup.lean)) has been moved to [90_ARCHIVE/millennium_legacy/README.md](../90_ARCHIVE/millennium_legacy/README.md). No continuum fluid regularity claim follows from a fixed-resolution matrix bound.
+> **Archived (`millennium_legacy`):** The historical fluid-regularity framing (`D0-HYDRO-NO-BLOWUP-KAPPA-001`, [LatticeHydroNoBlowup](../03_FORMALIZATION/D0/Dynamics/LatticeHydroNoBlowup.lean)) has been moved to 90_ARCHIVE/millennium_legacy/README.md. No continuum fluid regularity claim follows from a fixed-resolution matrix bound.
 ## 02.28 Born/EPR assumption split
 
 Finite normalization (§02.22.1) needs nonnegative responses with positive sum and the recovery equation $p_i\sum_j r_j=r_i$. Using a trace requires specified effects
@@ -2007,7 +2007,7 @@ The [finite check](../04_CERTIFICATES/vp_d0_composition_real_quotient.py) uses a
 
 ### Conditional two-label selector note (Hodge framing archived)
 
-> **Archived (`millennium_legacy`):** The historical Hodge-analogy two-label selector (`D0-HODGE-M1-REDUCTIO-001`, `ASSUMP-HODGE-ALGEBRAIC-FORCING`, [HodgeAlgebraicRealization](../03_FORMALIZATION/D0/Topology/HodgeAlgebraicRealization.lean)) has been moved to [90_ARCHIVE/millennium_legacy/README.md](../90_ARCHIVE/millennium_legacy/README.md). Section `§02.28 Born/EPR assumption split` above is unaffected.
+> **Archived (`millennium_legacy`):** The historical Hodge-analogy two-label selector (`D0-HODGE-M1-REDUCTIO-001`, `ASSUMP-HODGE-ALGEBRAIC-FORCING`, [HodgeAlgebraicRealization](../03_FORMALIZATION/D0/Topology/HodgeAlgebraicRealization.lean)) has been moved to 90_ARCHIVE/millennium_legacy/README.md. Section `§02.28 Born/EPR assumption split` above is unaffected.
 ## 02.29 Phase-unfolding and residue-branch theorem
 
 For a tick `n↦n+1` and phase circumference `τ`, write `n=a+tq`. Relative to `a` the phase is `t(q−mτ)` modulo `τ`. Near a return this gives a slowly drifting branch for each residue class.
@@ -2030,7 +2030,7 @@ The quotient `280/8=35` is an average. Interpreting it as a common count per sig
 
 ### Spectral reflection note (Riemann framing archived)
 
-> **Archived (`millennium_legacy`):** The historical reflection fixed-point note (`D0-RIEMANN-AXIS-M1-001`, `ASSUMP-PACKAGING-REFLECTION-SYMMETRY`, [CriticalAxisM1](../03_FORMALIZATION/D0/Spectral/CriticalAxisM1.lean)) has been moved to [90_ARCHIVE/millennium_legacy/README.md](../90_ARCHIVE/millennium_legacy/README.md). The Riemann hypothesis lies outside the finite calculation.
+> **Archived (`millennium_legacy`):** The historical reflection fixed-point note (`D0-RIEMANN-AXIS-M1-001`, `ASSUMP-PACKAGING-REFLECTION-SYMMETRY`, [CriticalAxisM1](../03_FORMALIZATION/D0/Spectral/CriticalAxisM1.lean)) has been moved to 90_ARCHIVE/millennium_legacy/README.md. The Riemann hypothesis lies outside the finite calculation.
 ## 02.30 Phase-unfolding master chain
 
 For comparison across scales write the registration and phase as
@@ -2081,7 +2081,7 @@ Each use needs a return criterion, a visibility filter and the map from residues
 
 ### Scene adjacency nullity note (BSD framing archived)
 
-> **Archived (`millennium_legacy`):** The historical BSD-analogy framing (`D0-BSD-RANK-PASSPORT-001`, `D0-KERNEL-ZONE-SPLIT-001`, [BSDRankNullityPassport](../03_FORMALIZATION/D0/Synthesis/BSDRankNullityPassport.lean)) has been moved to [90_ARCHIVE/millennium_legacy/README.md](../90_ARCHIVE/millennium_legacy/README.md). The active finite fact is simply that the adjacency matrix of $K(9,11,13)$ has rank 3 and nullity $(9-1)+(11-1)+(13-1)=30$.
+> **Archived (`millennium_legacy`):** The historical BSD-analogy framing (`D0-BSD-RANK-PASSPORT-001`, `D0-KERNEL-ZONE-SPLIT-001`, [BSDRankNullityPassport](../03_FORMALIZATION/D0/Synthesis/BSDRankNullityPassport.lean)) has been moved to 90_ARCHIVE/millennium_legacy/README.md. The active finite fact is simply that the adjacency matrix of $K(9,11,13)$ has rank 3 and nullity $(9-1)+(11-1)+(13-1)=30$.
 ## 02.31 Φ as primitive positive-response capacity
 
 To apply §02.9 to an evolution, identify the one-use weight `p` and the two-use weight `p²` and show that these are the complete outcomes at the first stop. Normalization gives
@@ -2518,7 +2518,7 @@ have separate scopes, as explained in §02.34.
   spectral-action coefficient and Einstein equation. For
   the common execution and the
   remaining physical assumptions see
-  [the closure contract, §7](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений).
+  the closure contract, §7.
 
 ## 02.40 Master bootstrap and discrete volume derivative
 
@@ -2620,13 +2620,13 @@ $$
  \|D^+q\|_{-1,h}=\|q-\bar q\|_2 .
 $$
 
-For the centred difference the symbol is $i\sin(2\pi k_\mu/n)/h$. When $n$ is even, all choices with every component either $0$ or $n/2$ vanish. Removing the mean leaves [fifteen invisible modes](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#17-как-не-потерять-чередующуюся-ошибку). In particular $(-1)^{j_0+j_1+j_2+j_3}$ has zero mean and unit magnitude at every site. The [periodic calculation](../90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py) checks this failure at $n=4,8,16$.
+For the centred difference the symbol is $i\sin(2\pi k_\mu/n)/h$. When $n$ is even, all choices with every component either $0$ or $n/2$ vanish. Removing the mean leaves fifteen invisible modes. In particular $(-1)^{j_0+j_1+j_2+j_3}$ has zero mean and unit magnitude at every site. The periodic calculation checks this failure at $n=4,8,16$.
 
 An interior patch with a collar needs a boundary estimate or controlled smooth interpolants. To transfer the argument to actual records, compute the error in the discrete contracted Bianchi identity from the independent rows before using this norm. A geometrically small distance between records alone gives no bound on that error.
 
 The [two-leg calculation](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) uses centred differences for a different purpose. It estimates derivatives of smooth interpolants with a controlled error. No inverse inequality over arbitrary grid data is used. In particular the pure second difference has symbol $-4\sin^2(\pi k_\mu/n)/h^2$. Squaring the centred first difference instead would lose the alternating mode even on a single axis.
 
-The [accepted proof for one family](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) starts with the original signed comparisons. The volume-normalized sum of their bounds tends to zero on smooth probes. This step does not need a discrete Poincaré inequality for centred gradients.
+The accepted proof for one family starts with the original signed comparisons. The volume-normalized sum of their bounds tends to zero on smooth probes. This step does not need a discrete Poincaré inequality for centred gradients.
 
 ## Apparatus — sources & open obligations
 
@@ -2654,4 +2654,4 @@ $$
 =\operatorname{rank}P-\|A\|_{HS}^2.
 $$
 
-The global difference vanishes. A normalized difference is zero when its denominator is positive, and undefined when both channels vanish. A nonzero signal requires a different comparison, such as a restricted window or a history. See [the two-split calculation](../02_REGISTRY/research/D0_V16_ONE_TICK_BALANCE_TWO_SPLIT_OWNER.md) (`WRK-D0-V16-ONE-TICK-BALANCE-TWO-SPLIT-OWNER`).
+The global difference vanishes. A normalized difference is zero when its denominator is positive, and undefined when both channels vanish. A nonzero signal requires a different comparison, such as a restricted window or a history. See the two-split calculation (`WRK-D0-V16-ONE-TICK-BALANCE-TWO-SPLIT-OWNER`).

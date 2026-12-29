@@ -3,7 +3,7 @@
 Find the statement in [claims.csv](claims.csv) or by an old name in
 [aliases.csv](aliases.csv). The [claim contract](CLOSURE_CONTRACT.md)
 explains the statuses. The [work summary](../00_WORK/STATUS.md) counts
-records, while [the GR argument](research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений)
+records, while the GR argument
 lists the physical premises still needed.
 
 ## Four questions

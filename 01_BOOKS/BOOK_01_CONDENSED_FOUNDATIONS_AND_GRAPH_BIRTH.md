@@ -1658,7 +1658,7 @@ Under exchange, `(1/2+s,1/2−s)` goes to the pair with `−s`. Independently, `
 
 `D0-CURRENT-DATA-FACTORIZATION-001` tests a particular projection by invariance under changes to the forgotten history, with separate inhabited and empty cases. For a complete execution use [FutureExecution](../03_FORMALIZATION/D0/Foundation/EmpiricalTheoryFactorization.lean) and its `sufficient_memory_reflects_future` theorem on the actual operations and questions.
 
-Equality and inequality have the same coordinate support. In this pair reflexivity selects equality (`D0-CURRENT-DATA-COMPARISON-CANONICITY-NOGO-001`). The [full128 application](../02_REGISTRY/research/A4D_PAID_MOMENT_FIELD_WRITER_2026_10_21.md#15-closed-physical-memory-an-internal-comparer-and-its-complete-book-source) still needs physical selection of the operations, readout and price.
+Equality and inequality have the same coordinate support. In this pair reflexivity selects equality (`D0-CURRENT-DATA-COMPARISON-CANONICITY-NOGO-001`). The full128 application still needs physical selection of the operations, readout and price.
 
 **Theorem 12.1.** The positive value satisfying the three stated conditions is unique because normalization alone fixes it (§01.14).
 
@@ -1698,7 +1698,7 @@ P_{N+1,N}D_{N+1}=D_NP_{N+1,N},
 P_{N+1,N}R_{N+1}=R_NP_{N+1,N}.
 $$
 
-Check both relations. Projection onto the first coordinate of a lower triangular matrix can preserve the amplitude and lose part of its squared norm. Conversely, with an isometric inclusion $W$ and projection $W^\dagger$, write $D=D_N$ and $D'=D_{N+1}$. The two relations give $D'W=WD$. The projection of $D'W$ onto the old space is $WD$ and the norms agree on every input. [One delayed output](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения) detects a changed old letter on a proposed clock. The two identities apply to a specified old detector. They do not make each question first defined at the finer stage into a previously issued one. See the [test on a continued record](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#как-проверить-совместимость-при-продлении).
+Check both relations. Projection onto the first coordinate of a lower triangular matrix can preserve the amplitude and lose part of its squared norm. Conversely, with an isometric inclusion $W$ and projection $W^\dagger$, write $D=D_N$ and $D'=D_{N+1}$. The two relations give $D'W=WD$. The projection of $D'W$ onto the old space is $WD$ and the norms agree on every input. One delayed output detects a changed old letter on a proposed clock. The two identities apply to a specified old detector. They do not make each question first defined at the finer stage into a previously issued one. See the test on a continued record.
 
 ## 01.16 Condensed finite stages and response-order comparison
 
@@ -1767,7 +1767,7 @@ with the no-hidden-response form
 D0.finite_effect_born_no_hidden_response
 ```
 
-The response fixes the probabilities. The converse fails. Multiplying all responses by the same positive number leaves them unchanged. For a [delivery with several possible times](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи), conditioning separately at each time also loses the relative weights of the times.
+The response fixes the probabilities. The converse fails. Multiplying all responses by the same positive number leaves them unchanged. For a delivery with several possible times, conditioning separately at each time also loses the relative weights of the times.
 
 If `π : I -> K` groups fine outcomes under one label `k`, add their responses before normalizing.
 
@@ -2109,7 +2109,7 @@ By C3 we can replace either end of the edge in C2 by any vertex in its own part.
 
 Omit C2 and the graph joining only successive parts still passes C3. Omit C3 and one may add a clique inside one part, preserving even C1 and C2.
 
-**Which comparisons can do this?** Give each site its row of answers to the same permitted future questions. Join sites if some column distinguishes them. The equal rows form the parts. This uses the [two quantifiers in the first study](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#два-разных-квантора). One trial need not reveal the entire row.
+**Which comparisons can do this?** Give each site its row of answers to the same permitted future questions. Join sites if some column distinguishes them. The equal rows form the parts. This uses the two quantifiers in the first study. One trial need not reveal the entire row.
 
 There is a short test for this interpretation. Three sites with exactly one edge refute it. The third row would equal both different rows. Conversely, if no such triple exists, nonadjacency is an equivalence relation. Its classes give a possible table. Realizing that table by the allowed questions remains a physical obligation.
 
@@ -2630,13 +2630,13 @@ $$
 
 Compute a deterministic finite table backwards from the deadline. At each step compare the immediate outputs and the successor classes for every available input. Preserve the time and recipient of each output. For stochastic histories compare laws of visible transcripts. A partition of hidden states that preserves all transition probabilities can be finer than this test.
 
-There are [three levels of information](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#2-что-обязан-знать-держатель). The researcher can know the full profile of future answers. A holder has its local data at the deadline. One actual run supplies one transcript. For example, one query can ask either coordinate of an unknown two-bit word. Each pair of words is separated by some query. No single such query identifies all four words. With a uniform stored bit $r$, an early answer $r\oplus b$ has the same law for both values of $b$. Releasing $r$ later restores $b$ exactly. The first test that separates the histories is the joint reading after that release.
+There are three levels of information. The researcher can know the full profile of future answers. A holder has its local data at the deadline. One actual run supplies one transcript. For example, one query can ask either coordinate of an unknown two-bit word. Each pair of words is separated by some query. No single such query identifies all four words. With a uniform stored bit $r$, an early answer $r\oplus b$ has the same law for both values of $b$. Releasing $r$ later restores $b$ exactly. The first test that separates the histories is the joint reading after that release.
 
 For an exact Boolean answer $f$ on deterministic histories, the same permitted plan $\pi$ must work on **every** history. A decoder exists precisely when equal transcripts under this plan imply equal values of $f$. Necessity follows by applying the decoder. For sufficiency, assign each observed transcript its common answer and choose either answer off the image. For example, the parity of the two bits above cannot be recovered with one coordinate query.
 
 The [Lean proof at the source revision](https://github.com/gvakhrushev/d0_15/blob/66386793c6d1aa5543ab3f562102f8082a2c9124/03_FORMALIZATION/D0/Foundation/VerificationCore.lean#L500-L539) distinguishes the implication from equal represented states (`represented_deadline_eq`) from the existence of one plan (`one_strategy_iff`). The second proof uses classical decidability to test whether a fibre contains a true answer. It supplies no bound on the time or cost of a decoder.
 
-**A return that conceals its own error.** In the [gravity comparison](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#действительная-проверка-прежней-буквы), an old holder must recover the first letter when its socket is connected again. It has no extra copy and cannot see the last new letter. Compare two inputs with all other visible data equal. If $AB$ has become $BA$ and $BB$ stays $BB$, the holder sees $B$ in both cases but owes different answers. The comparison error is at least $1/2$ in the worst case.
+**A return that conceals its own error.** In the gravity comparison, an old holder must recover the first letter when its socket is connected again. It has no extra copy and cannot see the last new letter. Compare two inputs with all other visible data equal. If $AB$ has become $BA$ and $BB$ stays $BB$, the holder sees $B$ in both cases but owes different answers. The comparison error is at least $1/2$ in the worst case.
 
 The second pass restores the input even when the first answer was wrong. The holder can already ask on the first return. Reversibility of the full history therefore misses a required distinction. In [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0327-applying-the-action-to-gravity) the same timing also matters for charging work. The old letter and the absolute scale of the price are tested in separate repetitions.
 
@@ -2648,13 +2648,13 @@ $$
  \min_D\max_h \tfrac12\sum_o|C(o\mid h)-(QD)(o\mid h)|.
 $$
 
-For the [two reference assignments](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#3-что-теряется-при-подсчёте) both answers to the aggregate threshold are one. A named contact answers zero and one. Any processor of the constant output gives a common success probability $q$. The minimum of $\max(q,1-q)$ is $1/2$. The [paid comparison](#when-can-the-same-processor-meet-a-deadline) below gives the exact loss for each deadline and a criterion for general finite channels. Any extra preparation whose law is the same in both cases leaves the bound intact if its joint law with the available signal is also the same.
+For the two reference assignments both answers to the aggregate threshold are one. A named contact answers zero and one. Any processor of the constant output gives a common success probability $q$. The minimum of $\max(q,1-q)$ is $1/2$. The [paid comparison](#when-can-the-same-processor-meet-a-deadline) below gives the exact loss for each deadline and a criterion for general finite channels. Any extra preparation whose law is the same in both cases leaves the bound intact if its joint law with the available signal is also the same.
 
 There is a simple test even when the processor may drop outcomes. Suppose the two columns of a response table correspond to two prior histories. All entries are positive. Divide each first-column entry by its second-column entry. Applying any common nonnegative matrix to the rows gives weighted averages of the old ratios on each nonzero output row. Thus the largest ratio divided by the smallest cannot increase. Changing the units of either column or either row cancels from this quotient. If a purported continuation strictly reduces it, no common processing can reproduce the old table up to these unit changes. Conditioning the processing on the hidden history changes the experiment.
 
-For a [staged protocol](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#4-как-проверять-протокол-по-стадиям), marginalize all future outputs before checking a prefix. Later choices cannot change the law already received. In addition, the local action must be a function of the actual predecessors available to its holder. A perfectly reversible global permutation may fail this second test. [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points) applies the distinction to causal order.
+For a staged protocol, marginalize all future outputs before checking a prefix. Later choices cannot change the law already received. In addition, the local action must be a function of the actual predecessors available to its holder. A perfectly reversible global permutation may fail this second test. [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points) applies the distinction to causal order.
 
-The input distribution matters even for a deterministic clock. In the [four-position calculation](../90_ARCHIVE/d0_closure_2026_12_22/d0_research_checks.py), two permutations $P,R$ of 65,536 words disagree on 65,280 successors. The answers $[y=Px]$ and $[y=Rx]$ differ on two values of $y$ for each such $x$. The fraction is $255/8388608$ on independent uniform pairs but $255/256$ on uniform pairs $(x,Px)$. A small error measured on independent inputs may thus miss most errors on actual continuations. See the [order of events in the same two routes](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points).
+The input distribution matters even for a deterministic clock. In the four-position calculation, two permutations $P,R$ of 65,536 words disagree on 65,280 successors. The answers $[y=Px]$ and $[y=Rx]$ differ on two values of $y$ for each such $x$. The fraction is $255/8388608$ on independent uniform pairs but $255/256$ on uniform pairs $(x,Px)$. A small error measured on independent inputs may thus miss most errors on actual continuations. See the [order of events in the same two routes](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points).
 
 ### What can still be asked after an exact answer?
 
@@ -2775,7 +2775,7 @@ For the lower bound, the finite minimum is attained and one subset comparison gi
 
 ### How many messages must arrive before the question?
 
-Apply the order of operations in [§2 of the first study](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#2-что-обязан-знать-держатель) to the scene count. Use the same preparation and questions at two cuts. The writer sees an observation and sends the holder one message. The holder must answer the chosen question, which includes its reference. The writer learns the question before sending in the first experiment and has no access to it when sending in the second. The length, time, silence or refusal of the message counts if visible. In this comparison the holder has no other signal about the observation. Free recomputation of a known table is allowed. Count the least number of messages. This says nothing about their physical work yet.
+Apply the order of operations in §2 of the first study to the scene count. Use the same preparation and questions at two cuts. The writer sees an observation and sends the holder one message. The holder must answer the chosen question, which includes its reference. The writer learns the question before sending in the first experiment and has no access to it when sending in the second. The length, time, silence or refusal of the message counts if visible. In this comparison the holder has no other signal about the observation. Free recomputation of a known table is allowed. Count the least number of messages. This says nothing about their physical work yet.
 
 **Exact answers.** For a finite table $f(x,q)$ of Boolean answers, suppose some question takes both values. If the writer knows the question before writing, the minimum is two. Send the answer. If the question can be chosen **after** writing, the minimum is the number of distinct rows $f(x,\cdot)$. One message cannot serve two rows that disagree on a later question. The row number suffices. The lower bound survives private randomness at zero error since different rows then need disjoint message supports. With common randomness, fix a common draw on which all finitely many answers are correct.
 
@@ -2839,7 +2839,7 @@ The private decoder probabilities lie in $\mathbb Q(p)$ and are realizable. A fr
 
 ### Can three messages be enough?
 
-Fix the holder and the cut of the [first study](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#2-что-обязан-знать-держатель). Let the writer see the preparation. Require an exact answer for every allowed choice after the message. No information about the preparation reaches the holder by another channel. For now every action is defined on every state and the holder may choose **any finite word**, including the empty word, followed by any test from a fixed menu. We will change only the allowed words in [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#the-work-of-choosing-a-question).
+Fix the holder and the cut of the first study. Let the writer see the preparation. Require an exact answer for every allowed choice after the message. No information about the preparation reaches the holder by another channel. For now every action is defined on every state and the holder may choose **any finite word**, including the empty word, followed by any test from a fixed menu. We will change only the allowed words in [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#the-work-of-choosing-a-question).
 
 First count what can be distinguished, even on a wasteful device. Each message that can actually be issued has a row of decoded answers. It must be the row of every preparation that can produce the message. Every preparation produces at least one message. Hence the set of reachable decoded rows is exactly the set of preparation rows. This works even with several possible messages per preparation. A physical label, transmission delay or private tag independently open to another test must be included before taking this quotient.
 
@@ -2880,7 +2880,7 @@ The [independent check](../04_CERTIFICATES/vp_q8_dedekind_minimality.py) finds 2
 
 ### Can a single record identify the operations?
 
-The [first study](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#два-разных-квантора) separates two questions. Can some experiment distinguish each pair? Can one experiment distinguish all pairs? Here we can go further. A single retained record can identify both transition maps on the **observable** states. The only actions are two deterministic commands $a,b$ defined everywhere. One fixed detector gives one bit at the start and after every command. A reading does not change the state. A later question can ask for the bit after any finite word. Include any clock or history that can affect the answer in the state.
+The first study separates two questions. Can some experiment distinguish each pair? Can one experiment distinguish all pairs? Here we can go further. A single retained record can identify both transition maps on the **observable** states. The only actions are two deterministic commands $a,b$ defined everywhere. One fixed detector gives one bit at the start and after every command. A reading does not change the state. A later question can ask for the bit after any finite word. Include any clock or history that can affect the answer in the state.
 
 **Test the group hypothesis separately.** With repeatable preparation and a group of at most eight transformations there is a short sufficient test. Compare the terminal readings of four words in chronological order.
 

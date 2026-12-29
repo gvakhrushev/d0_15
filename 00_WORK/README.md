@@ -2,23 +2,23 @@
 
 Repository `gvakhrushev/d0_15`. Two observers need a distinction, a retained
 record and an independent comparison without a compulsory external catalogue.
-The [architectural objective](../02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#architectural-objective)
+The architectural objective
 connects theories to these operations and composes their results under explicit
-assumptions. The [current GR route](../02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#current-route-to-general-relativity)
+assumptions. The current GR route
 applies them to one family.
 
-Every handoff uses the [M1 proof method](../02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#necessity-from-m1-and-independent-verification)
-and [prospective-minimality test](../02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#prospective-minimality-and-physical-execution).
+Every handoff uses the M1 proof method
+and prospective-minimality test.
 State what a second observer can repeat and what changes in the parent proof.
 If a different programme uses `optimal`, a continuation requirement or a
 current/entropy law, keep it explicit until derived for that programme.
-The [Cost−Info pilot](../02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/README.md)
+The Cost−Info pilot
 records earlier tests of shared histories, clocks and preparation costs.
 
 Use `manifest.json` for the queue and GitHub for live work and evidence.
 A passing check alone cannot establish scientific acceptance or applicability.
 
-[GR coverage](../02_REGISTRY/gr_assembly/README.md#gr-progress) comes from
+GR coverage comes from
 the accepted obligations of the existing graph. Each PR gets a comparison
 with the checked base. At Ready a GR research PR must gain at least one
 mandatory obligation and lose none. Keep its proof, independent decision
@@ -38,12 +38,12 @@ argument still require scrutiny.
 ## Which GR result does the task use?
 
 Run `python3 -B tools/gr_assembly.py finish` on the checkout in use.
-The [decision for one family](../02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен)
+The decision for one family
 and the Git status of [#334](https://github.com/gvakhrushev/d0_15/pull/334)
 answer different questions.
 
 * **`stop: true`** ends work on that target. To review it, follow the
-  [same record](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале)
+  same record
   through the [two limits](../02_REGISTRY/frontier/D0_RESEARCH_MONOGRAPH.md#4-как-получить-уравнения-эйнштейна-на-одной-семье-записей).
   Keep both signs of the price at the actual gain. Of 74 variations, 32 fix
   internal variables and 24 fix the common connection. The 18 others test
@@ -54,18 +54,18 @@ answer different questions.
 * **An open target** uses the existing application and `finish --target NAME`.
   Check the original task assumptions against the current evidence. Submit
   a pending substitution for independent review once. Before calculating,
-  identify the changed input and use the [backward search and forward proof](../02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#source-composition-first-backward-search-and-forward-proof)
+  identify the changed input and use the backward search and forward proof
   in the same research line. Start no duplicate execution.
 
-**The earlier [positive case](../02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md)**
-uses a prescribed CAR source. Its [midpoint proof](../02_REGISTRY/research/A4D_EXACT_NONVACUUM_GR_MIDPOINT_C2_RECOVERY_2026_10_20.md)
+**The earlier positive case**
+uses a prescribed CAR source. Its midpoint proof
 gives exact nonflat roots on every admissible mesh of the Golden-J2/Cartan
 carrier. Reuse all40 and the two matter equations (16+24+2), the exact
 polynomial case and the O(h²) recovery under their hypotheses. Compulsory
 Book 03 H+J+R selection and clock costs for that original programme, recovery
 for all of GR and RAW-216 remain separate open questions.
 
-For a transfer, use the [existing composition maps](../02_REGISTRY/research/A4D_GLOBAL_RESULT_COMPOSITION_2026_10_20.md).
+For a transfer, use the existing composition maps.
 Match the coframe, links, fields, preparation, controller, work, oldRIGHT,
 clock, cut and readout. Carry every independent equation, the actual source
 gain, norm and refinement through the comparison. An exact source equivalence
@@ -92,7 +92,7 @@ Read-only assistants and implementation subtasks inside an owned PR do not
 need their own queue rows. Independently owned scientific obligations do.
 
 Before delegating, put the interface in the existing brief and bind its shared
-definition in the [gravity assembly](../02_REGISTRY/gr_assembly/README.md).
+definition in the gravity assembly.
 This is composition data, not a second queue or claim-status registry:
 
 | Field | Required content |
@@ -206,7 +206,7 @@ actually revised, not a bulk cosmetic migration.
    → constraint quotient → exact finite spectrum → physical interpretation.
    Stop a candidate at its first failure. Do not replay already owned gates.
 3. Test the changed argument with the smallest decisive check. Apply the
-   [removal test](../README.md#checking-for-extra-conditions) before adding
+   [removal test](../README.md#15-minute-referee-quickstart-english-only-zero-dependency-core) before adding
    conditions and again on the reduced set. A finite exact
    calculation gets a certificate when it bears on the conclusion. An analytic
    proof is not replaced by collecting more numerical ranks. Lean follows

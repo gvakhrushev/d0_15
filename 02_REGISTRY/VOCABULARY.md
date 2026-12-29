@@ -5,7 +5,7 @@ A local name can then serve as shorthand. When two readings require a map
 between different spaces, state that map and the property it preserves.
 
 [Admissibility](../01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md) · [Operators](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md) · [Status rules](CLOSURE_CONTRACT.md)
- · [Physical application](research/D0_RESEARCH_MAP_RU.md)
+ · Physical application
 
 ## Golden constants and recurring symbols
 

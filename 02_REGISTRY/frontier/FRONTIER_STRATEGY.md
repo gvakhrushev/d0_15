@@ -1,7 +1,7 @@
 # Choosing the next calculation
 
-For the physical argument, use [the current route in Russian](../research/D0_RESEARCH_MAP_RU.md)
-and [§7](../research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений).
+For the physical argument, use the current route in Russian
+and §7.
 For a particular result, start with a claim or an old label.
 
 ```sh

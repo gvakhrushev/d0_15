@@ -20,7 +20,7 @@ python3 -B tools/research_find.py --claim D0-ARCHIVE-CAR-RELATIONS-001
 
 | Вопрос | Проверяемый пример |
 |---|---|
-| Что покрывает Python, а что Lean? | [Сравнение CAR](research/sources/d0_archive_car_comparison_2026_11_27/check.py) и [Lean](research/sources/d0_archive_car_comparison_2026_11_27/Compare.lean) используют одну кодировку 16 состояний. В [задаче о метрике](../04_CERTIFICATES/vp_archive_tensor_seam_metric_measure.py) Python считает кратности на решётках со стороной 2, 3 и 4. Lean вычисляет поперечную разность на любом уровне. |
+| Что покрывает Python, а что Lean? | Сравнение CAR и Lean используют одну кодировку 16 состояний. В [задаче о метрике](../04_CERTIFICATES/vp_archive_tensor_seam_metric_measure.py) Python считает кратности на решётках со стороной 2, 3 и 4. Lean вычисляет поперечную разность на любом уровне. |
 | Как найти косвенный вызов? | [Обратная связь](../04_CERTIFICATES/vp_closed_vacuum_feedback_full_wave.py) и [квазикристалл](../04_CERTIFICATES/vp_quasicrystal_phenomenology_operator_origin.py) вызывают группы программ. Для конкретной функции нужно проследить вызов в коде. |
 | Что делать со старым именем? | [Старая команда для тора](../04_CERTIFICATES/vp_toral_time_markov_conjugacy.py) выполняет проверку префикса и сравнение матриц. [Книга 01](../01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md) разделяет топологическое сопряжение и кодирование. |
 | Что означает проверка статуса? | [Проверка границ вывода](../04_CERTIFICATES/vp_external_research_status_guard.py) сверяет статусы и имена теорем. Область самих утверждений проверяют по [типам в Lean](LEAN_REFERENCE_AUDIT.md) и доказательствам. |
@@ -28,7 +28,7 @@ python3 -B tools/research_find.py --claim D0-ARCHIVE-CAR-RELATIONS-001
 
 ## Как читать протокол
 
-[Общий запуск](../README.md#reproduce-a-result) выполняет каждый прямо
+[Общий запуск](../README.md#15-minute-referee-quickstart-english-only-zero-dependency-core) выполняет каждый прямо
 указанный файл один раз. Результаты и последние строки вывода попадают
 в локальный `.build/cert_results.csv`. [Проверка тождества Бартольди](../04_CERTIFICATES/vp_scene_bartholdi_typed.py)
 входит в этот запуск. Она сверяет полные определители и коэффициенты на
@@ -55,7 +55,7 @@ python3 -B tools/run_registered_certs.py --workers 6 --timeout 90
   не скрывает последующий сбой.
 
 Для применения результата в выводе ОТО нужно дополнительно установить
-совпадение физических данных и условий [аргумента на одном исполнении](research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений).
+совпадение физических данных и условий аргумента на одном исполнении.
 
 ## Какие проверки затрагивает правка
 
@@ -89,7 +89,7 @@ python3 -B tools/run_research_certs.py --ref HEAD --base origin/main --workers 2
 
 Команда берёт файлы из указанного коммита во временный каталог. Несохранённые
 в Git правки в расчёт не попадают. Отчёты могут закреплять SHA-256 исходного текста
-или его Git-объект. Для [явно перечисленных проверок](../tools/receipt_inputs.py)
+или его Git-объект. Для явно перечисленных проверок
 воспроизводится версия такого входа из [истории](https://github.com/gvakhrushev/d0_15/tree/be88bf4e895fbc15e12269d47662cc7f318efdf3).
 Программа сверяет с этой версией код проверки, отчёт и закреплённую сумму.
 В журнале `historical-receipt-inputs.json` остаются обе суммы и путь к отчёту.
@@ -103,6 +103,6 @@ python3 -B tools/run_research_certs.py --ref HEAD --base origin/main --workers 2
 ## История проверки
 
 [Сверка десяти расчётов](ARCHIVE_CERTIFICATE_REVIEW.md) ·
-[Разбор 19 файлов в ноябре](../90_ARCHIVE/process_audits_2026_12_28/CERTIFICATE_CONSUMER_AUDIT_2026_11_28.md) ·
-[Прежняя опись целиком](../90_ARCHIVE/d0_registry_2026_12_21/CERTIFICATE_INVENTORY.txt) ·
+Разбор 19 файлов в ноябре ·
+Прежняя опись целиком ·
 [Её исходная редакция с активными ссылками](https://github.com/gvakhrushev/d0_15/blob/be88bf4e895fbc15e12269d47662cc7f318efdf3/02_REGISTRY/CERTIFICATE_INVENTORY.md)

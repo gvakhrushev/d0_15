@@ -10,7 +10,7 @@
 
 * For the finite result, start with the [two-mode sector](#08122-the-two-roots), its exact change of basis in §08.12.5 and its Hodge origin in §08.12.6.
 * For observations, §§08.45–48 separate a detector diagnostic, an open CMB transfer, a failed galaxy model and a conditional distance comparison. §08.51 distinguishes these from tests of discrete redshift levels and drift.
-* [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#070-from-verification-to-the-field-equations) derives a local Einstein system under specified conditions. Neither a successful survey comparison nor the [one-family decision](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) identifies a cosmological history for our universe.
+* [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#070-from-verification-to-the-field-equations) derives a local Einstein system under specified conditions. Neither a successful survey comparison nor the one-family decision identifies a cosmological history for our universe.
 
 ## 08.1 What an archive denotes
 
@@ -326,7 +326,7 @@ Declare the time, frequency or distance coordinate on which an instrument report
 
 ## 08.41 Reproduction
 
-The links below give the files, commands and decisions for each measurement. Successful arithmetic can coexist with a failed model criterion or a missing physical comparison. The [superseded outputs](../90_ARCHIVE/withdrawn_comparisons_2026_12_21/README.md) are retained to explain the corrections.
+The links below give the files, commands and decisions for each measurement. Successful arithmetic can coexist with a failed model criterion or a missing physical comparison. The superseded outputs are retained to explain the corrections.
 
 ## 08.42 Global pressure and local propagation
 
@@ -420,7 +420,7 @@ Using all modes with multiplicities gives the [exact checks](../04_CERTIFICATES/
 
 After dropping zero, the three weightings $(12,10,8,2)$, $(12,5,2,1)$ and $(2,4,8,12)$ also give distinct slopes at $k=1$ (`D0-CMB-NS-SMOOTHING-UNDETERMINED-NOGO-001` and `D0-CMB-CANONICAL-SMOOTHING-MAXIMALITY-NOGO-001`). They are arbitrary positive weights.
 
-Even the [actual heat family](../02_REGISTRY/research/sources/d0_cmb_heat_window_2026_11_26/RESULT_RU.md) with $w_\lambda=m_\lambda e^{-u\lambda}$ varies at fixed $q=k^2>0$. Normalize $p_\lambda\propto w_\lambda/(q+\lambda)$ and set $f_\lambda=1/(q+\lambda)$. Then $\partial_u T=2q\operatorname{Cov}_p(f,\lambda)<0$ since $f$ decreases strictly and the spectrum has multiple levels. At $q=20$, $u=\log 2$ and $2\log 2$ give $-0.9895693$ and $-0.9975500$.
+Even the actual heat family with $w_\lambda=m_\lambda e^{-u\lambda}$ varies at fixed $q=k^2>0$. Normalize $p_\lambda\propto w_\lambda/(q+\lambda)$ and set $f_\lambda=1/(q+\lambda)$. Then $\partial_u T=2q\operatorname{Cov}_p(f,\lambda)<0$ since $f$ decreases strictly and the spectrum has multiple levels. At $q=20$, $u=\log 2$ and $2\log 2$ give $-0.9895693$ and $-0.9975500$.
 
 ### A scale choice and a transfer obstruction
 
@@ -597,7 +597,7 @@ $$
 
 A vanishing contribution at **every** loop origin, vanishing mixed fluxes and a conserved relative scalar current can coexist with the wrong energy. This is a check on the local equations of [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing). It has no fitted dark-energy parameter.
 
-For $t>0$ use [spatially flat slices](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#8-вселенная-которая-проходит-тест) with scale factor $a=t^{3/4}$ and $\Phi_0=\Phi_{15}=-\tfrac12\log t$. Write $H=\dot a/a$. In an orthonormal frame,
+For $t>0$ use spatially flat slices with scale factor $a=t^{3/4}$ and $\Phi_0=\Phi_{15}=-\tfrac12\log t$. Write $H=\dot a/a$. In an orthonormal frame,
 
 $$
  \begin{aligned}
@@ -607,7 +607,7 @@ $$
  \end{aligned}
 $$
 
-Thus $S=0$, $b_-=0$, and $2w=-4\lambda-3b_+=0$. The same factor in the energy and scalar errors gives $C=15/16$. At $t=1$ the initial energy comparison already separates $27/16$ from $12/16$. The [integer comparison](../05_EXPERIMENTS/CausalIntervals/check_price.py) tests both signs of the original coordinates. Its sign convention is that of $W$. At $n=256$ it gives about $-0.937501$ for $e^0{}_0$ and $-1.875000$ for $\ell_0$. The origin density in the [original resolution](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#13-проверка-по-74-показаниям-d0) has magnitude below $9\times10^{-7}$. At the [fixed old address](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03274-which-old-address-would-fail-first) both signs fail. At $n=16,64,256$ the unmatched suffix reaches respectively 3, 6, 13 interior marks for the time column and 6, 13, 26 for the first scalar.
+Thus $S=0$, $b_-=0$, and $2w=-4\lambda-3b_+=0$. The same factor in the energy and scalar errors gives $C=15/16$. At $t=1$ the initial energy comparison already separates $27/16$ from $12/16$. The [integer comparison](../05_EXPERIMENTS/CausalIntervals/check_price.py) tests both signs of the original coordinates. Its sign convention is that of $W$. At $n=256$ it gives about $-0.937501$ for $e^0{}_0$ and $-1.875000$ for $\ell_0$. The origin density in the original resolution has magnitude below $9\times10^{-7}$. At the [fixed old address](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03274-which-old-address-would-fail-first) both signs fail. At $n=16,64,256$ the unmatched suffix reaches respectively 3, 6, 13 interior marks for the time column and 6, 13, 26 for the first scalar.
 
 This example also tests the [field curve formula](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0426-two-wave-equations-from-the-shape-of-a-curve). At $t=1$ the tangent is $V=(-1/2,-1/2)$, the bend vanishes and $d\lambda/dt=-15/8$. Hence $3b=-\dot\lambda V/|V|^2=(-15/8,-15/8)$. On the $n=4096$ grid, using both sides of the temporal column at three starts predicts $-1.87500077$ for each component before consulting the scalar rows.
 
@@ -621,7 +621,7 @@ At $a=\sqrt t$ with constant fields, $b=0$ and $w=0$ while $E_{00}=3/(4t^2)$ and
 
 ### Why the relative current matters
 
-If only $S=w=0$ is known, then $d(e^{-2\Sigma}\lambda)=-\tfrac32e^{-2\Sigma}b_-\,dD$. Wherever $dD\ne0$, write $q=e^{-2\Sigma}\lambda=F(D)$ locally. This [leaves a function free](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#10-если-не-проверять-отношение-мерок). For $F(D)=kD$, $k\ne0$, take homogeneous initial data $H=1$, $\Sigma=D=\dot D=0$, $\dot\Sigma=2$. With $u=\dot\Sigma$ and $v=\dot D$ solve
+If only $S=w=0$ is known, then $d(e^{-2\Sigma}\lambda)=-\tfrac32e^{-2\Sigma}b_-\,dD$. Wherever $dD\ne0$, write $q=e^{-2\Sigma}\lambda=F(D)$ locally. This leaves a function free. For $F(D)=kD$, $k\ne0$, take homogeneous initial data $H=1$, $\Sigma=D=\dot D=0$, $\dot\Sigma=2$. With $u=\dot\Sigma$ and $v=\dot D$ solve
 
 $$
  \dot H=-3(u^2+v^2)/4,\qquad
@@ -629,7 +629,7 @@ $$
  \dot v=-3Hv-2ke^{2\Sigma}/3 .
 $$
 
-Differentiation preserves $3H^2-3(u^2+v^2)/4-\lambda=0$. Hence the initial energy is correct but $\ddot D=-2k/3$ initially. [The analytic check](../90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py) verifies the constraint. The extra branch, the circle and this example have different causes. A fit to an expansion curve alone cannot decide among the corresponding equations.
+Differentiation preserves $3H^2-3(u^2+v^2)/4-\lambda=0$. Hence the initial energy is correct but $\ddot D=-2k/3$ initially. The analytic check verifies the constraint. The extra branch, the circle and this example have different causes. A fit to an expansion curve alone cannot decide among the corresponding equations.
 
 ## Sources and scope
 

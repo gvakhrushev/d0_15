@@ -287,6 +287,7 @@ import D0.GRClosure.CoreFamily
 import D0.GRClosure.Curved4DRealization
 import D0.GRClosure.GlobalSynthesis
 import D0.GRClosure.M1InvolutiveReturn
+import D0.GRClosure.M1RealizationBoundary
 import D0.GRClosure.NonlinearCurved4DGR
 import D0.GRClosure.NonlinearMeshLift
 import D0.GRClosure.Q8EYMBianchi

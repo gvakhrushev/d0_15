@@ -23,7 +23,7 @@ python3 -B tools/research_find.py --graph D0-SCENE-001 --to D0-Q8-DEDEKIND-MINIM
 | Does a step use a particular input? | [Conceptual links](presupposition_edges.json) | `--graph` traces recorded uses, including conditional ones. It lists comparisons separately. For example the scene counts survive a change of multiplication. Follow the historical line reference to review the original rationale. |
 | Where should I start reading? | [Book sections and ID mentions](book_claim_coverage.csv) · [older labels](aliases.csv) | Follow the explicit section and line to the relevant argument. The ID may occur elsewhere or only in the registry. An old label acquires a target only through an explicit mapping. |
 | What can be checked? | [Lean locations](LEAN_REFERENCE_AUDIT.md) · [support modules](formal_support.csv) · [certificate inventory](CERTIFICATE_INVENTORY.md) | Check the quantified statement, exact inputs, execution mode and controls. Code under `04_CERTIFICATES` may also implement a negative example or an open test. |
-| Has the result been applied? | [Research ledger](RESEARCH_LEDGER.md) · [GR assembly](gr_assembly/VIEW.md) | Historical dispositions and conceptual links locate prior work. Positive GR use requires an accepted application on the specified carrier or a proved transport. |
+| Has the result been applied? | [Research ledger](RESEARCH_LEDGER.md) · GR assembly | Historical dispositions and conceptual links locate prior work. Positive GR use requires an accepted application on the specified carrier or a proved transport. |
 | Who is doing the work? | [Manifest](../00_WORK/manifest.json) · [open PRs](https://github.com/gvakhrushev/d0_15/pulls) | Some live drafts still have planning rows on main. Files in `frontier/` are topic records. |
 
 Earlier arguments and corrections remain in [the registry before the book
@@ -62,7 +62,7 @@ Run `python3 -B tools/validate_repo.py --refresh` from the repository root and
 review the diff. It updates the combined book index, assumption
 review, alias line references, Lean import list, Lean claim map, work status
 and the managed section of the root README. Without `--refresh` the same
-command checks for drift without writing. The [GR assembly](gr_assembly/README.md)
+command checks for drift without writing. The GR assembly
 has a separate acceptance procedure.
 
 ## Status and scope
@@ -104,7 +104,7 @@ separate proof of attainment when the conclusion concerns the actual process.
 
 ## Foundation, interpretation and theorem transfer
 
-[Verification and transfer](research/D0_RESEARCH_MAP_RU.md#от-m1-к-действию)
+Verification and transfer
 are separate accepted steps. For an interpretation, exhibit the state map,
 programs implementing operations, future tests and the map of outcomes.
 Then prove the interpreted hypotheses on the actual objects. Encoding the
@@ -123,7 +123,7 @@ optimality is assumed. To derive a law, establish why nontrivial continuation
 is required or favoured and why the actual process pays the full proposed
 price. Separate a weighted law, its limit, stationarity and strict minimization.
 
-For [GR](research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений),
+For GR,
 compose `verification_core`, `theory_transfer`, `gr_operational_realization`
 and `positive_gr` on one physical family. Preserve preparation, record,
 clock, complete sources, independent variations, boundaries, gain, norm

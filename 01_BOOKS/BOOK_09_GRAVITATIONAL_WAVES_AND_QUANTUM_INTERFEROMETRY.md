@@ -54,7 +54,7 @@ $$
 =|A_1|^2+|A_2|^2+2\Re\!\left(A_1\bar A_2 e^{i(\omega_1-\omega_2)t}\right).
 $$
 
-If the paths leave normalized records $r_1,r_2$, summing over the unobserved record multiplies the cross term inside the real part by $\langle r_2,r_1\rangle$. Orthogonal records erase the beat. Identical records recover the displayed formula. Timing matters too. At $t_j=jh$ the beats with angular frequencies $\omega_1-\omega_2$ and $\omega_1-\omega_2+2\pi/h$ agree at every sample. The [same ambiguity for action phases](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#18-что-дают-другие-выводы-гравитации) lets $S(x)=2\pi\hbar x/h$ give unit phase at every $x=jh$ despite a nonzero signed difference $S(x+h)-S(x)=2\pi\hbar$. Inferring a strain waveform from intensity still requires a detector model.
+If the paths leave normalized records $r_1,r_2$, summing over the unobserved record multiplies the cross term inside the real part by $\langle r_2,r_1\rangle$. Orthogonal records erase the beat. Identical records recover the displayed formula. Timing matters too. At $t_j=jh$ the beats with angular frequencies $\omega_1-\omega_2$ and $\omega_1-\omega_2+2\pi/h$ agree at every sample. The same ambiguity for action phases lets $S(x)=2\pi\hbar x/h$ give unit phase at every $x=jh$ despite a nonzero signed difference $S(x+h)-S(x)=2\pi\hbar$. Inferring a strain waveform from intensity still requires a detector model.
 
 ## 09.05 Which quantity would be tested?
 
@@ -104,7 +104,7 @@ The global one-step difference vanishes. A ratio of difference to sum also needs
 
 ### 09.V16-WINDOWED-CHANNEL-SIGN
 
-In [WRK-D0-V16-MOVING-SPLIT-CHANNEL-SIGN](../02_REGISTRY/research/D0_V16_MOVING_SPLIT_CHANNEL_SIGN.md) compare different times with equal-rank windows. Channel sums change from $9/25+25/169$ to $16/25+25/169$. The normalized difference is $1183/5475$ and reversing the comparison reverses the sign. The spectator cancels from the numerator. This is a history statistic. A claim about radiation at infinity would also require a physical flux and a clock.
+In WRK-D0-V16-MOVING-SPLIT-CHANNEL-SIGN compare different times with equal-rank windows. Channel sums change from $9/25+25/169$ to $16/25+25/169$. The normalized difference is $1183/5475$ and reversing the comparison reverses the sign. The spectator cancels from the numerator. This is a history statistic. A claim about radiation at infinity would also require a physical flux and a clock.
 
 ## 09.09 A conditional echo delay
 
@@ -122,11 +122,11 @@ An observable train needs nonzero reflectivity, a scattering response and separa
 
 The [echo target](../05_EXPERIMENTS/GWOSC_LIGO/protocols/ECHO_PRE_REGISTRATION.json) and [control matrix](../05_EXPERIMENTS/GWOSC_LIGO/protocols/ECHO_NEGATIVE_CONTROL_MATRIX.csv) record what was proposed (`D0-HORIZONLESS-ECHO-PASSPORT-001`, `D0-ECHO-NEGATIVE-CONTROL-PROTOCOL-001`). The historical status string predates the present review. Without a numerical window, recovery threshold and statistical decision rule the comparison remains incomplete.
 
-**Back to gravity.** A comparison with detector strain requires propagation, calibration and an observation model. The [local family accepted in A–D](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) supplies a different test here. One can compare measured tidal curvature with the source on the very same history.
+**Back to gravity.** A comparison with detector strain requires propagation, calibration and an observation model. The local family accepted in A–D supplies a different test here. One can compare measured tidal curvature with the source on the very same history.
 
 ## 09.10 A scalar wave and a change in the metric source
 
-On the [two-field null solution](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77и-две-волны-материи-и-общая-кривизна) let $\Phi_a=\alpha_a u$ for a null coordinate $u$. Both scalar traces vanish and the source in the $uu$ component is $3(\alpha_0^2+\alpha_{15}^2)$. If the two readings receive weights $1+r$ and $1-r$, the change in the required curvature is
+On the two-field null solution let $\Phi_a=\alpha_a u$ for a null coordinate $u$. Both scalar traces vanish and the source in the $uu$ component is $3(\alpha_0^2+\alpha_{15}^2)$. If the two readings receive weights $1+r$ and $1-r$, the change in the required curvature is
 
 $$
  3r(\alpha_0^2-\alpha_{15}^2)=\frac{72}{1225}r
@@ -152,7 +152,7 @@ At the sampled sites the [integer calculation](https://github.com/gvakhrushev/d0
 
 ## 09.11 Curvature with zero price response
 
-Which wave could a measurement still see if all the field equations hold? In the [shifted vacuum grid](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) use
+Which wave could a measurement still see if all the field equations hold? In the shifted vacuum grid use
 
 $$
  g=2\,du\,dv+2f\,du^2-|dz|^2,\quad z=(x,y),\quad

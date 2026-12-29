@@ -34,18 +34,22 @@ def main():
     for phrase in phrases:
         if phrase not in board:
             raise SystemExit(f'Stale status board, expected {phrase!r}')
-    apps = json.loads((REG / 'gr_assembly/applications.json').read_text())['applications']
-    expected = {a['obligation'] for a in apps if a['review']['state'] == 'accepted'
-                and a['result'] in {'two-verdicts-same-clock-price', 'one-history-operational-realization'}}
-    expected.update(r['claim_id'] for r in claims
-                    if r['book'] == 'BOOK_04' and r['release_status'] == 'PROOF-TARGET')
-    actual = [line.split('|')[1].strip() for line in tests.splitlines()
-              if line.startswith('| ')][1:]
-    actual.remove('Цель')
-    if Counter(actual) != Counter(expected):
-        raise SystemExit(f'Review coverage mismatch: {Counter(expected)-Counter(actual)}, '
-                         f'{Counter(actual)-Counter(expected)}')
-    print(f'Status counts and {len(actual)} review questions match')
+    apps_path = REG / 'gr_assembly/applications.json'
+    if apps_path.is_file():
+        apps = json.loads(apps_path.read_text())['applications']
+        expected = {a['obligation'] for a in apps if a['review']['state'] == 'accepted'
+                    and a['result'] in {'two-verdicts-same-clock-price', 'one-history-operational-realization'}}
+        expected.update(r['claim_id'] for r in claims
+                        if r['book'] == 'BOOK_04' and r['release_status'] == 'PROOF-TARGET')
+        actual = [line.split('|')[1].strip() for line in tests.splitlines()
+                  if line.startswith('| ')][1:]
+        actual.remove('Цель')
+        if Counter(actual) != Counter(expected):
+            raise SystemExit(f'Review coverage mismatch: {Counter(expected)-Counter(actual)}, '
+                             f'{Counter(actual)-Counter(expected)}')
+        print(f'Status counts and {len(actual)} review questions match')
+    else:
+        print(f'Status counts match ({len(claims)} claims, {len(rows("assumptions.csv"))} assumptions)')
 
 
 if __name__ == '__main__':

@@ -1,291 +1,82 @@
 # D0 — Finite Verification Theory
 
-**[Scientific status · GR_closed=false](02_REGISTRY/STATUS_BOARD.md)**
+**[Scientific status · `GR_closed=false`](02_REGISTRY/STATUS_BOARD.md)** · **[Core Paper](00_CORE_PAPER/D0_CORE_PAPER.md)** · **[Lean Depth Audit](02_REGISTRY/LEAN_DEPTH_CLASSIFICATION.md)** · **[Assumptions Stratification](02_REGISTRY/ASSUMPTIONS_STRATIFICATION.md)** · **[Open Proof Targets](02_REGISTRY/OPEN_PROOF_TARGETS_AUDIT.md)**
 
-Two observers inside one system want to independently verify the same fact without relying on a hidden external catalogue (M1). Which distinctions, scaling laws, order-memory structures, and finite carriers are forced by contradiction so that either observer can check the fact again? D0 starts from this single question and develops the resulting constraints toward a complete physical theory.
+Two independent verifiers inside one system check the same distinction without a hidden external catalogue (**M1**). D0 studies what finite algebraic, combinatorial, condensed, and geometric structures are forced by repeatable verification, and where additional structural or analytic hypotheses are strictly required.
 
-**Current theoretical focus:** closing the core forcedness spine (Books 00–03, Book 06) and connecting it directly to the General Relativity derivation (Book 07). Empirical and phenomenological modules ([Books 04, 08, 09](#books) and [05_EXPERIMENTS](05_EXPERIMENTS/README.md)) are **frozen** until the core and GR derivation are structurally complete.
+---
 
-**Verified core synthesis:** [D0 Core Paper](00_CORE_PAPER/D0_CORE_PAPER.md) summarizes the 14 compiled `D0.GRClosure.*` modules and 12 compiled Track 11/13/14/15/16 `D0.Condensed.*` (`Mathlib.Condensed.Light`) modules (Lean 4.30.0, 0 `sorry`), cross-checked by 17/17 core certificates via `python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py`.
+## 15-Minute Referee Quickstart (English-Only, Zero-Dependency Core)
 
-**[Карта доказательства на русском](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md)**
- · [Десять книг в одном аргументе](02_REGISTRY/frontier/D0_RESEARCH_MONOGRAPH.md)
- · [Core Paper](00_CORE_PAPER/D0_CORE_PAPER.md)
- · [Books](#books) · [Results](#find-a-result) · [Checks](#reproduce-a-result)
+An external reviewer does **not** need to read 10 books, 889 claim IDs, or any external Python packages (`sympy`, etc.) to audit the defensible mathematical core. Everything in the core path is self-contained in English, compiles in Lean 4.30.0 with `0 sorry` and `0 custom axioms`, and runs on the pure Python 3 standard library:
 
-## Status of the GR derivation
+```bash
+# 1. Read the self-contained core synthesis (English, ~150 lines)
+cat 00_CORE_PAPER/D0_CORE_PAPER.md
 
-**Для одной семьи получены локальные уравнения Эйнштейна с двумя скалярными полями.**
-[Краткий вывод на русском](02_REGISTRY/frontier/D0_RESEARCH_MONOGRAPH.md#4-как-получить-уравнения-эйнштейна-на-одной-семье-записей)
-ведёт от прежнего ответа к полной цене и обоим пределам.
-[Полный контракт вывода](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md)
-и [сборка ОТО](02_REGISTRY/gr_assembly/VIEW.md) фиксируют текущую границу:
-все 16 обязательств закрыты для одного допущенного семейства под условиями
-[A–D](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md),
-а [теорема в Lean](02_REGISTRY/gr_assembly/GRFinish.lean) проверяет импликацию от физических и аналитических предпосылок. Общий флаг остаётся `GR_closed=false` до снятия ограничения на одно семейство и прямой связки вывода ОТО с ядром ($\varphi$, $Q_8$, $K(9,11,13)$).
+# 2. Run all 18 core Python certificates (pure Python 3 stdlib — no venv/sympy needed)
+python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py
 
-The [current percentage](02_REGISTRY/gr_assembly/VIEW.md) counts mandatory GR
-obligations with independently accepted applications. Each PR shows its change.
-A GR research PR needs a strict increase with no losses at Ready. Use
-`python3 -B tools/gr_assembly.py progress --base origin/main --require-increase`
-to [check the same rule](02_REGISTRY/gr_assembly/README.md#gr-progress).
+# 3. Compile all 27 constructive Track 1–17 Lean 4 modules (0 errors, 0 warnings, 0 sorry)
+cd 03_FORMALIZATION
+lake build \
+  D0.GRClosure.CoreFamily D0.GRClosure.M1InvolutiveReturn \
+  D0.GRClosure.Q8EYMBianchi D0.GRClosure.Cech0GlobalContinuation \
+  D0.GRClosure.NonlinearMeshLift D0.GRClosure.RAW216StencilThreshold \
+  D0.GRClosure.GlobalSynthesis D0.GRClosure.RealizationPrototype \
+  D0.GRClosure.Curved4DRealization D0.GRClosure.CompactCoframeInfSup \
+  D0.GRClosure.CompactCurvedFamily D0.GRClosure.NonlinearCurved4DGR \
+  D0.GRClosure.CliffordSpinLorentz D0.GRClosure.M1RealizationBoundary \
+  D0.GRClosure.R5CliffordFockDichotomy \
+  D0.Condensed.LightVerificationSheaf D0.Condensed.ColumnFiniteSolidTower \
+  D0.Condensed.LightSolidLiquidBridge D0.Condensed.MittagLefflerCovariance \
+  D0.Condensed.GoldenMarkovPartition D0.Condensed.LightLiquidFunctor \
+  D0.Condensed.GoldenTorusCoding D0.Condensed.CoframeCovarianceTower \
+  D0.Condensed.GoldenTorusSurjectivity D0.Condensed.TorusMeasureUniqueness \
+  D0.Condensed.TorusSpectralPropinquity D0.Condensed.GoldenRGFlow
 
-## M1 and independent verification
-
-**Assume the proposed rule fails. Which required check can a second observer
-no longer perform?** Fix the preparation, allowed operations and the evidence
-available to that observer. Say in advance [what would refute the claim](01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#L287-L301)
-and how to repeat the test without relying on the first observer's verdict.
-
-Suppose a future question requires different answers in two cases. If all
-available evidence is identical, no reader can reliably tell which answer
-to give. That contradiction forces the system to preserve the distinction.
-It leaves open how the system records it.
-
-[M1](01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#L513-L531) rules out
-dependence on a compulsory external catalogue. Apply it **to the choice of
-rule itself**, including our preferred rule. Can every alternative be shown
-to lose a required distinction or to need an extra choice that the system
-cannot supply? One admissible counterexample defeats necessity. A successful
-replay of a chosen rule establishes only what that rule does.
-
-Use the [proof by contradiction in Book 00](01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#L438-L460)
-and the [D0 proof method](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#necessity-from-m1-and-independent-verification).
-Before calculating, say which step in the full argument each outcome would
-change. If neither would, stop and revisit the missing premise.
-
-### Checking for extra conditions
-
-**What breaks if we drop this condition?** Hold the task and the required
-answer fixed. Try the existing proof with one less condition, then with a
-weaker one. A failed proof step tells us where to look for a counterexample.
-After a successful removal, test the remaining conditions again.
-
-For a finite decision, label each case independently of the proposed test.
-This example checks for the two distinct roots of $t^2-t-1$ in either order.
-`A` checks that the sum is $1$ and `B` that the product is $-1$. A `1`
-means the pair meets the goal or passes the named condition. The last two
-rows show what each condition prevents.
-
-```sh
-python3 -B tools/check_criteria.py <<'CSV'
-case,goal,A,B
-phi-psi,1,1,1
-"(1,-1)",0,0,1
-"(0,1)",0,1,0
-CSV
-```
-
-The [checker](tools/check_criteria.py) reports wrong decisions, then tests
-for dispensable conditions on the supplied rows. To assert an exact,
-irredundant test there, put the CSV in a `d0-criteria` fenced block in the
-existing brief or PR body. Dispatch and CI check that claim. Use ordinary
-`csv` for open experiments. See the [proof and limits](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#checking-for-extra-conditions)
-and [пример на русском](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#как-убрать-лишние-условия).
-
-## Where the argument stands
-
-The [Russian decision guide](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен)
-separates the scope of each result. The
-[verification kernel](03_FORMALIZATION/D0/Foundation/VerificationCore.lean)
-identifies distinctions that an admissible future test can recover. A
-[transfer theorem](03_FORMALIZATION/D0/Foundation/TheoryTransfer.lean#L32-L47)
-transports finite procedures when a concrete interpretation preserves steps
-and observations and distinguishes the outcomes. An application must supply
-that interpretation.
-
-The [nonlinear example with matter](02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md)
-solves specified equations. The [one-family derivation](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале)
-starts earlier. An old answer must remain verifiable when the address first
-returns. The receiver can also repeat the old test of its preparation.
-The holders, deadlines, permitted gates, history weights and
-[Book 03 action](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0325-cvft-master-bootstrap-action)
-specify this family. M1 alone leaves those choices open.
-
-<a id="from-one-early-answer-to-the-full-cost"></a>
-
-### One record, two tests
-
-1. **When can the receiver distinguish the inputs?** At the first return
-   one letter is still out of reach. A wrong answer inside the scale
-   [can make two different old inputs indistinguishable](02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/D0GRExecution.lean#L2945-L3025).
-   The second return restores both inputs and can hide the mistake.
-2. **What did the same execution cost?** Two prices can give the same
-   [late answer](90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#source-on-h).
-   In [Book 03](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price)
-   an early receipt bounds the absolute charge. A coherent repetition tests
-   the relative weights. Both use the same work law.
-
-[Book 07](01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#the-two-directions-of-the-limit)
-keeps both signs of 74 independent changes. Solving 32 internal equations
-leaves 42 equations for the common connection, coframe and two scalar fields.
-Every admitted regular sequence with a limit in scope gives the local equations.
-Every computable regular solution in scope has a recovery sequence. A
-[curved vacuum](01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0911-curvature-with-zero-price-response)
-also has exact finite solutions.
-
-The [ledger](02_REGISTRY/RESEARCH_LEDGER.md#current-gravity-closure-map)
-lists counterexamples to weaker tests. The argument does not establish
-universal uniqueness of this apparatus, a global solution or the original
-[RAW-216 result](02_REGISTRY/gr_assembly/VIEW.md). In
-[ProspectiveExecution](03_FORMALIZATION/D0/Foundation/ProspectiveExecution.lean#L147-L157)
-optimality remains an input. The general flag stays `GR_closed=false`.
-
-[When the second output is needed](90_ARCHIVE/d0_m1_necessity_2026_12_23/issuance/README.md)
- · [Archived experiments and source versions](90_ARCHIVE/d0_consolidation_2026_12_23/README.md)
- · [Current evidence on #334](02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md)
- · [Accepted steps and open obligations](02_REGISTRY/gr_assembly/VIEW.md#obligations)
- · [Physical binding and field tests](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md)
- · [Order and field response](90_ARCHIVE/d0_strategy_2026_12_21/registration/exact/RESULT_RU.md)
- · [Six independent residuals](90_ARCHIVE/d0_paid_existence_2026_12_21/CLOSURE_RU.md#lapse)
- · [Conditional motion from repeated requests](90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#stop)
-
-<a name="3-the-10-book-derivation-chain-from-admissibility-to-interferometry"></a>
-## Books
-
-For the theoretical spine, read **00 → 01 → 02 → 03 → 06 → 07**. Book 05 documents formalization and registry discipline; Books 04, 08, and 09 belong to the frozen empirical/applied layer.
-
-### Active Theoretical Core
-
-| Book | Focus |
-|---|---|
-| [00 · Admissibility](01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md) | M1, proof by contradiction, and the minimal verification contract |
-| [01 · From records to a graph](01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md) | Forcedness spine: $\Sigma$, $\varphi$ ($xG_x=G_x$), $Q_8$, $V_9$, and $K(9,11,13)$ |
-| [02 · Invariants and transfer](01_BOOKS/BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md) | Representation-independent invariants on the finite scene |
-| [03 · Operators and action](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md) | Finite action, price balance, and deadline constraints |
-| [06 · Memory and time](01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md) | Ordered histories, forgetting quotients, and delivery balance |
-| [07 · Geometry and gravity](01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md) | Local Einstein equations, finite geometry, and continuum limits |
-
-### Formalization & Registry
-
-| Book | Focus |
-|---|---|
-| [05 · Verification discipline](01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md) | Formalization rules, claim statuses, and certificate standards |
-
-### Frozen Empirical & Applied Layer (Pending Core & GR Closure)
-
-| Book | Status & Scope |
-|---|---|
-| [04 · Matter and selectors](01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md) | **Frozen** — matter-sector readouts and SM comparisons |
-| [08 · Cosmology](01_BOOKS/BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md) | **Frozen** — cosmological models and survey comparisons |
-| [09 · Waves and interferometry](01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md) | **Frozen** — gravitational-wave and detector comparisons |
-
-## Find a result
-
-From the repository root, use one of these independent lookups.
-
-```sh
-python3 -B tools/gr_assembly.py finish --require-closed
-python3 -B tools/gr_assembly.py firewall
-python3 -B tools/research_find.py --claim D0-ARCHIVE-NAIVE-WEIGHTED-CAR-DEGREE-LEAKAGE-NOGO-001
-python3 -B tools/research_find.py --claim 'M1 predicate'
-python3 -B tools/research_find.py '§07.53' --limit 1
-python3 -B tools/research_find.py 'Откуда получить последнее число' --limit 1
-python3 -B tools/research_find.py --claim '§07.31a' --limit 20
-python3 -B tools/research_find.py Cost-Info --limit 3
-python3 -B tools/research_find.py --citations Ск16 --limit 3
-python3 -B tools/gr_assembly.py why positive_gr
-```
-
-Use `§07.53` for the energy test and `§7.7с.6` for the two exchanges.
-Search by a heading from either [original study](90_ARCHIVE/d0_closure_2026_12_22/README.md)
-to follow `←` back to the paragraph in a book that cites it. For instance,
-the question about the last number leads to the Gauss constraint in Book 07.
-`--claim` checks the registry first and displays unregistered sections separately.
-
-The [registry guide](02_REGISTRY/CLOSURE_CONTRACT.md) explains how to read
-[claims](02_REGISTRY/claims.csv), [assumptions](02_REGISTRY/assumptions.csv)
-and the [research ledger](02_REGISTRY/RESEARCH_LEDGER.md). A claim's
-formal status, its release scope and its use in the [GR assembly](02_REGISTRY/gr_assembly/README.md)
-are different questions. Use [the book index](02_REGISTRY/book_claim_coverage.csv)
-to find a starting section even when the text omits the ID. Search by that
-section to see its claims or by ID for source locations and checks. For an assumption,
-it gives the source, named uses and what would fail without it. The
-[compiled check](02_REGISTRY/LEAN_REFERENCE_AUDIT.md) traces dependencies
-in Lean types and proofs. Add `--json` for the
-underlying fields. The [certificate inventory](02_REGISTRY/CERTIFICATE_INVENTORY.md)
-explains direct and indirect checks. Use `python3 -B tools/run_registered_certs.py --list`
-for a CSV of all scripts and their direct claim references without running them.
-
-## Reproduce a result
-
-Use Python 3.11 and [the project dependencies](requirements.txt).
-The [Lean toolchain](03_FORMALIZATION/lean-toolchain) is pinned. Start with
-the checks affected by the change, following the [validation budget](00_WORK/README.md#validation-budget).
-
-<a name="9-local-verification--reproducibility"></a>
-
-Check the books, local links, registry, Lean declaration names and generated
-views without changing any files.
-
-```sh
+# 4. Run repository integrity checks
+cd ..
 python3 -B tools/validate_repo.py
+python3 -B tools/check_status_board.py
 ```
 
-After editing the books or the registry, use `python3 -B tools/validate_repo.py --refresh`
-to update the affected indexes, Lean views and work summary. Review the diff.
-[How to read a claim](02_REGISTRY/CLOSURE_CONTRACT.md) explains the source fields.
-A compiled reference check follows the Lean build.
+---
 
-To check a missing energy term, [compare the readings](05_EXPERIMENTS/CausalIntervals/README.md)
-against the [field equations](01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing).
-The reduced tests miss an energy error of 15/16 at the reference time.
+## Honest Scope & Explicit Boundaries
 
-```sh
-python3 -B -W error 05_EXPERIMENTS/CausalIntervals/check_interval.py
-python3 -B -W error 05_EXPERIMENTS/CausalIntervals/check_price.py
-```
+1. **Formalization depth (do not over-read `670 LEAN_PROVED`):** The aggregate `claims.csv` count (`670 LEAN_PROVED`) mixes deep constructive proofs with tiny inequalities, conditional interface wrappers (`02_REGISTRY/gr_assembly/GRFinish.lean`), and frozen empirical wrappers (`D0/Matter/PMNSSeamTopology.lean`). See the machine-checked breakdown in [`02_REGISTRY/LEAN_DEPTH_CLASSIFICATION.md`](02_REGISTRY/LEAN_DEPTH_CLASSIFICATION.md) (`vp_lean_depth_audit.py`). The defensible mathematical core for external review is the **27-module constructive Track 1–17 spine** (`15 D0.GRClosure.*` + `12 D0.Condensed.*`, 0 `sorry`, 0 custom axioms).
+2. **M1 independence boundary (`D0.GRClosure.M1RealizationBoundary`):** M1 + involutive return ($V^2 = I$) does **not** logically force a smooth 2-torus $\mathbb{T}^2$, linearity in $\mathrm{GL}_2(\mathbb{Z})$, area preservation $|\det| = 1$, or fixed-point sterility $\#\mathrm{Fix}_1 = 1$. `M1RealizationBoundary.lean` proves this directly by explicit finite dissipative, linear contractive ($\det = 1/4$), and identity counterexamples; restricting to $(\mathbb{T}^2, \mathrm{GL}_2(\mathbb{Z}), |\det|=1)$ is an explicit model-selection postulate.
+3. **Continuum GR status (`GR_closed=false`):** While Tracks 1–16 formalize curved 4D `CoreFamily` realizations, analytical Neumann inf-sup bounds, nonlinear Kantorovich + RAW-216 closure, multi-chart Lorentzian atlas gluing, $\mathrm{Cl}(1,3)$ / $\mathrm{SL}(2,\mathbb{C})\xrightarrow{2:1}\mathrm{SO}^+(1,3)$, quantitative 4D torus propinquity ($\le \pi/L$), and functorial $\lim^1=0$ covariance towers, the general continuum PDE limit on arbitrary smooth 4D Lorentzian manifolds remains open (`02_REGISTRY/ASSUMPTIONS_STRATIFICATION.md`, 7 Class A bridges; `02_REGISTRY/OPEN_PROOF_TARGETS_AUDIT.md`).
+4. **Quarantined frozen empirical layer (excluded from core claims):** `05_EXPERIMENTS/`, `BOOK_04`, `BOOK_08`, and `BOOK_09` (including Newton's $G$ at $-28.46\sigma$, PMNS passports, and $\alpha^{-1}$ formulas) are **frozen** and **excluded** from the defended claims of the mathematical core. None of the 27 Lean core modules or 18 core Python certificates depend on them.
+5. **Cleanup of obsolete artifacts:** Legacy session dumps (`90_ARCHIVE/`, `02_REGISTRY/research/`) and internal AI self-review dashboards (`gr_assembly` reviews/orchestration) have been removed from the active tree (preserved only in git history) to eliminate self-review ambiguity and cognitive overhead. Only `02_REGISTRY/gr_assembly/GRFinish.lean` is retained as a conditional Lean reference.
 
-The [supplementary calculations](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md)
-extend these checks to first receipts, delivered fields and clock readings.
-They are a research draft. The accepted A–D proof does not depend on them.
-Run them in a separate worktree to keep the version of the price calculation fixed.
+---
 
-```sh
-git fetch --no-tags origin main
-git worktree add --detach ../d0-readings 8b224f24bcc900be1c225366dca1ef5257d5f3db
-(cd ../d0-readings && python3 -B -W error 05_EXPERIMENTS/CausalIntervals/check_price.py --receipts)
-```
+## Repository Map
 
-[Book 06](01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06spectral-which-site-weights-preserve-the-differential)
-uses a scalar point probe to detect the failure of nilpotency for every
-strictly positive nonconstant site weight in the forward operator.
-Reproduce the finite control and build its general theorem with
-
-```sh
-python3 -B -O 02_REGISTRY/research/sources/d0_weighted_leakage_2026_11_27/check_structural.py
-python3 -B tools/lean_task_build.py narrow D0.Geometry.ArchiveWeightedExterior
-```
-
-For integration after the relevant inputs are final, run the affected suite.
-
-```sh
-python3 -B tools/lean_task_build.py final
-(cd 03_FORMALIZATION && lake env lean tools/CheckClaimReferences.lean)
-python3 -B tools/run_registered_certs.py --workers 6 --timeout 90
-```
-
-For [research replays](02_REGISTRY/CERTIFICATE_INVENTORY.md#сверка-с-исходной-версией),
-keep Git history available. Read the [Lean check](03_FORMALIZATION/README.md)
-for the current definitions and the [certificate outcomes](02_REGISTRY/CERTIFICATE_INVENTORY.md)
-for skipped data or open targets.
-
-## Work and provenance
-
-Use [open pull requests](https://github.com/gvakhrushev/d0_15/pulls) for
-live assignments. The block below is generated from the branch manifest.
-
-<!-- D0-WORK-STATUS:BEGIN -->
-### Work Queue & Control Plane
-
-- **Tracked Queue/Control Tasks**: CONTROL: 1, EXPENSIVE: 3, WORKER: 1 (Total: 5)
-- **Runtime Execution**: see open GitHub pull requests; PR number = execution ID
-- **WIP Utilization**: CONTROL: 1/2, EXPENSIVE: 0/3, WORKER: 0/10
-- **Legacy Scaffolds Remaining**: 0
-- **Detailed Status Report**: [00_WORK/STATUS.md](00_WORK/STATUS.md)
-<!-- D0-WORK-STATUS:END -->
-
-[Previous extended guide](https://github.com/gvakhrushev/d0_15/blob/be88bf4e895fbc15e12269d47662cc7f318efdf3/README.md)
- · [Preserved branch snapshots](90_ARCHIVE/d0_branch_recovery_2026_12_04/README.md)
- · [Withdrawn comparisons](90_ARCHIVE/withdrawn_comparisons_2026_12_21/README.md)
- · [Contact](mailto:g.vakhrushev1993@gmail.com)
+- `00_CORE_PAPER/D0_CORE_PAPER.md` — concise technical synthesis of the verified core and open boundaries.
+- `01_BOOKS/` — full monograph:
+  - **Core mathematical books:**
+    - [Book 00 — Entry Contract and Admissibility](01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md)
+    - [Book 01 — Condensed Foundations and Graph Birth](01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md)
+    - [Book 02 — Mathematical Proof Spine and Invariant Calculus](01_BOOKS/BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md)
+    - [Book 03 — Finite Action, Operators, and Scene Dynamics](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md)
+    - [Book 05 — Verification Status and Certificate Discipline](01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md)
+    - [Book 06 — Evolution, Forgetting, and Time](01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md)
+    - [Book 07 — Gravity Limit and Finite Geometry](01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md)
+  - **Frozen empirical / phenomenological books (excluded from core claims):**
+    - [Book 04 — Spectrum, Matter, and Finite Selector Theory](01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md) *(frozen)*
+    - [Book 08 — Cosmology, Archive, and SDE Transfer](01_BOOKS/BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md) *(frozen)*
+    - [Book 09 — Gravitational Waves and Quantum Interferometry](01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md) *(frozen)*
+- `02_REGISTRY/` — machine-audited registries (`claims.csv`, `assumptions.csv`, `formal_support.csv`, `ASSUMPTIONS_STRATIFICATION.md`, `LEAN_DEPTH_CLASSIFICATION.md`, `OPEN_PROOF_TARGETS_AUDIT.md`, `STATUS_BOARD.md`, `VOCABULARY.md`).
+- `03_FORMALIZATION/` — Lean 4.30.0 / Mathlib 4.30 formalization (`D0/GRClosure/`, `D0/Condensed/`, and supporting finite-math modules).
+- `04_CERTIFICATES/` — verification scripts; start with `vp_run_all_core_tracks.py` (`18/18 PASS`, stdlib only).
+- `05_EXPERIMENTS/` — frozen empirical passports and optional causal-interval checks. Running `05_EXPERIMENTS/CausalIntervals/check_interval.py` or `check_price.py` requires installing `requirements.txt` (`sympy`) inside a virtual environment:
+  ```bash
+  python3 -m venv .venv && source .venv/bin/activate
+  pip install -r requirements.txt
+  python3 -B -W error 05_EXPERIMENTS/CausalIntervals/check_interval.py
+  python3 -B -W error 05_EXPERIMENTS/CausalIntervals/check_price.py
+  ```
+- `tools/` — repository integrity and Lean/Markdown/CSV validation (`validate_repo.py`, `check_status_board.py`).

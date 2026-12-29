@@ -226,7 +226,7 @@ A projector gives an orthogonal direct sum
 \mathcal H_{total}=\mathcal H_{active}\oplus\mathcal H_{archive}.
 ```
 
-The active part carries the next readout. The complement can include unresolved addresses or phases. In the [two-list calculation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77д-полная-цена-одного-обращения), a joint contact accepts matching addresses. If a bit changes, the two holders need separate access at the turnaround to see it before the inverse pass. With $l$ steps each way there are $2l-4$ adjacent pairs of joint contacts. At $l=2$ the final record still returns, yet this part of the response vanishes.
+The active part carries the next readout. The complement can include unresolved addresses or phases. In the two-list calculation, a joint contact accepts matching addresses. If a bit changes, the two holders need separate access at the turnaround to see it before the inverse pass. With $l$ steps each way there are $2l-4$ adjacent pairs of joint contacts. At $l=2$ the final record still returns, yet this part of the response vanishes.
 
 With $K(u)=e^{-uL}$ a projected vector takes the form
 
@@ -487,7 +487,7 @@ $$
 M=D^{-1/2}AD^{-1/2},\qquad \rho(M)=1 .
 $$
 
-Indeed $M$ is similar to the stochastic matrix $D^{-1}A$, which fixes the constant vector and has infinity norm one. Symmetry gives $\|M\|_2=1$. For [the paid return](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1356-L1408) this argument would require a map establishing $\rho(T)=1$ on the same clock. Rescaling $T$ first can erase the very cost factor under investigation.
+Indeed $M$ is similar to the stochastic matrix $D^{-1}A$, which fixes the constant vector and has infinity norm one. Symmetry gives $\|M\|_2=1$. For the paid return this argument would require a map establishing $\rho(T)=1$ on the same clock. Rescaling $T$ first can erase the very cost factor under investigation.
 
 For a route $\gamma$ and an isometry
 
@@ -738,11 +738,11 @@ A history is sufficient for a task only relative to its allowed future tests. Tw
 
 **Different answers or different legal commands?** A state bit starts at zero. The first command
 sets it to one and consumes the last unit. Further copies leave it at one and cost zero.
-Every word is still legal. A test of the bit sees a change even though the [set of executable words](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidFutures.lean#L165-L207) is unchanged.
+Every word is still legal. A test of the bit sees a change even though the set of executable words is unchanged.
 
 In contrast, suppose $w$ is executable and $w^n$ fails for some finite $n$. Take the least such $n$. Then
 $w^{n-1}$ is legal initially and fails after the first $w$, since successful concatenation would execute
-$w^n$. A [strict decrease of a natural stock](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidFutures.lean#L29-L59) on each repetition suffices. The stopping point by itself leaves the value of each debit open.
+$w^n$. A strict decrease of a natural stock on each repetition suffices. The stopping point by itself leaves the value of each debit open.
 
 For the finite measurement model specify how to address and register the states, how to read a quadratic response, what fixes causal order and which parts remain active.
 
@@ -1171,7 +1171,7 @@ By polarization $B^\top L_{N+1}B=L_N$. This equality compares quadratic forms. T
 
 **Which projection?** Write $L=n+2$ with $n\ge2$, so $L\ge4$. The flat map reduces modulo $L^4$. Each fibre has at most six points since $(L+1)^4\le6L^4$ for $L\ge2$ (it fails at $L=1$, which the depth hypothesis excludes). Coordinate reduction modulo $L$ on four roles sends all $2^4$ choices of $0,L$ to zero. [No injection](../03_FORMALIZATION/D0/Geometry/ArchiveFlatProductBondingNoGo.lean) of the fine product into the flat level commutes with these projections, even with arbitrary coarse labels (`D0-ARCHIVE-FLAT-PRODUCT-BONDING-NOGO-001`).
 
-**Complete histories.** A positive coordinate has only one lift. Each of the four coordinates eventually stays fixed, so there are only countably many compatible addresses. For the flat record start at $n=2$, put $j=(n+2)^2+1$ and keep the label $x$ until $j$. At $j+1$ choose $x$ or $x+(j+2)^4$. Both fit because $(j+3)^4-(j+2)^4\ge(n+2)^4$. Each projects back to $x$. Restart at $n=j+1$. Reading the upper or lower choice recovers every bit. Thus flat histories are [uncountable](../03_FORMALIZATION/D0/Geometry/ArchiveTwoLimitSeparation.lean). The [original proof](../02_REGISTRY/research/A4D_NATIVE_ARCHIVE_RECORD_BRIDGE.md#2-explicit-quotient-and-section-of-the-actual-archive-tower) separates site addresses from fields on sites.
+**Complete histories.** A positive coordinate has only one lift. Each of the four coordinates eventually stays fixed, so there are only countably many compatible addresses. For the flat record start at $n=2$, put $j=(n+2)^2+1$ and keep the label $x$ until $j$. At $j+1$ choose $x$ or $x+(j+2)^4$. Both fit because $(j+3)^4-(j+2)^4\ge(n+2)^4$. Each projects back to $x$. Restart at $n=j+1$. Reading the upper or lower choice recovers every bit. Thus flat histories are [uncountable](../03_FORMALIZATION/D0/Geometry/ArchiveTwoLimitSeparation.lean). The original proof separates site addresses from fields on sites.
 
 ### What survives repeated refinement?
 
@@ -1184,7 +1184,7 @@ $$
 $$
 
 [Lean](../03_FORMALIZATION/D0/Geometry/ArchiveCochainRefinement.lean) proves the identity on all sixteen sectors and their compositions (`D0-ARCHIVE-GRADED-REFINEMENT-CHAIN-MAP-001`). Yet a constant unit one-form transported from $L$ to $2L$ has value two on the old edges
-and zero on the new ones. Its absolute error against fresh sampling is **one at every site**, for every $L$. This rules out that [choice of continuum comparison](../02_REGISTRY/research/A4D_NATIVE_COCHAIN_REFINEMENT.md#5-one-step-estimates-and-composed-fixed-torus-failure).
+and zero on the new ones. Its absolute error against fresh sampling is **one at every site**, for every $L$. This rules out that choice of continuum comparison.
 
 For $B_S$ the counting Gram trace is $L^k(L+1)^{4-k}$ per sector. At $L=2$ the sum is **625**. Dividing each trace by $L^k$ gives **256** in total. For $\widehat B_S$ the factor is $c^{2k}$ instead and the total is **50625/16** (`D0-ARCHIVE-REFINEMENT-HODGE-WEIGHTS-001`).
 
@@ -1747,15 +1747,15 @@ spacing $\log\varphi$ would require measured values, a fixed extraction procedur
 
 ### Which information is required by gravity?
 
-The [one-family argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) distinguishes three times.
+The one-family argument distinguishes three times.
 
 1. The old holder first sees the address again after one pass $V$. It can check its letter then, without access to the final new letter. After $V^2=I$ even a wrong first answer has disappeared.
 2. In the [stopped experiment](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price), one branch ends at handover. All outcomes, including refusals, enter a single normalization. Charging work performed after the handover to that earlier reading would erase the calibration.
 3. In the coherent repetition the holder checks the original input at the final recombination. Recording a branch in transit would change this experiment. Both repetitions use the same connections and prices.
 
-A [transfer of a quarter unit](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#один-общий-счёт-работы) can decrease a column norm while overloading a row. [Changing when receipts are collected](../90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#switches) can also change the result. Both examples explain why the time of a test belongs to its specification.
+A transfer of a quarter unit can decrease a column norm while overloading a row. Changing when receipts are collected can also change the result. Both examples explain why the time of a test belongs to its specification.
 
-Refinement must preserve earlier handovers. [The joint argument](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) retains the internal equations and the boundary terms. Equality on one cyclic projection could hide a different full response.
+Refinement must preserve earlier handovers. The joint argument retains the internal equations and the boundary terms. Equality on one cyclic projection could hide a different full response.
 
 For physical time [the displacement before the return](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) matters. The count of administrative steps does not supply that duration.
 
@@ -1774,7 +1774,7 @@ $$
 The traces agree exactly when $V=0$ ([proof](../03_FORMALIZATION/D0/Metrology/QuantumLimits.lean), `D0-QUANT-MET-001`). A state sent outside both windows can have nonzero leakage in both and zero difference. [Compare the three permutations](../04_CERTIFICATES/vp_quantum_metrology_limits.py).
 For any $\lambda$ with $F(P)-\lambda P\succeq0$, the trace after compression by $\Pi$ stays nonnegative. A flux value of $p^2$ needs an independent calibration (`D0-QUANT-MET-003`).
 
-Changing the observer also requires a map preserving histories and tests. An old bit and an independent fresh flag of the same frequency $k$ [disagree with probability](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1194-L1198) $2k(1-k)$. Read the old event across all its continuations.
+Changing the observer also requires a map preserving histories and tests. An old bit and an independent fresh flag of the same frequency $k$ disagree with probability $2k(1-k)$. Read the old event across all its continuations.
 
 A Page curve for a specified subsystem needs a state, an evolution and a sequence of observer windows.
 
@@ -1791,7 +1791,7 @@ $$
  \varepsilon_{ab}\in\{-1,1\}.
 $$
 
-The sign is fixed by the order of occupied roles. In the [two-site-per-role control](../02_REGISTRY/research/sources/d0_weighted_leakage_2026_11_27/RESULT_STRUCTURAL_RU.md) the differences omit $L$, so the value $-1$ there corresponds to $-4$ here. The [all-level proof](../03_FORMALIZATION/D0/Geometry/ArchiveWeightedExterior.lean) uses the same scalar probe and the full CAR operator (`D0-ARCHIVE-NAIVE-WEIGHTED-CAR-DEGREE-LEAKAGE-NOGO-001`). This test excludes one placement of a variable factor. Changing the inner product while holding $d$ fixed preserves nilpotency. Which metric and physical law to use remains a separate question.
+The sign is fixed by the order of occupied roles. In the two-site-per-role control the differences omit $L$, so the value $-1$ there corresponds to $-4$ here. The [all-level proof](../03_FORMALIZATION/D0/Geometry/ArchiveWeightedExterior.lean) uses the same scalar probe and the full CAR operator (`D0-ARCHIVE-NAIVE-WEIGHTED-CAR-DEGREE-LEAKAGE-NOGO-001`). This test excludes one placement of a variable factor. Changing the inner product while holding $d$ fixed preserves nilpotency. Which metric and physical law to use remains a separate question.
 
 ### Which operator has sixteen copies?
 
@@ -1827,7 +1827,7 @@ For convergence of the whole geometry one would need a common comparison, the co
 
 With the products $B_S$ of §06.34, let $m_r=2$ at $x_r=0$ and $1$ elsewhere. The scalar and one-form Gram diagonals give $\mu=\prod_r m_r$ and $c_r=\mu/m_r$. Thus $g_{rr}=\mu/c_r=m_r$ is unchanged by every transverse shift (`D0-ARCHIVE-TENSOR-RG-METRIC-MEASURE-001`, `D0-ARCHIVE-TENSOR-SEAM-CROSS-ROLE-CURVATURE-NOGO-001`). This excludes cross-coordinate variation of that component.
 
-For an invertible symmetric positive weight $W$, keep $d$ fixed and use $W^{-1}d^\ast W$ for its adjoint. Its square vanishes by cancellation of the middle $WW^{-1}$. The [weighted operator calculation](../02_REGISTRY/research/certificates/a4d_native_weighted_dirac_boundary.lean#L175-L261) proves the square and symmetry for the corresponding pairing. The earlier `D0-ARCHIVE-WEIGHTED-HODGE-DIRAC-001` declaration alone counts degrees and sectors. The [Lorentzian example](../02_REGISTRY/research/A4D_NATIVE_WEIGHTED_DIRAC_BOUNDARY.md) falls outside the positive setting.
+For an invertible symmetric positive weight $W$, keep $d$ fixed and use $W^{-1}d^\ast W$ for its adjoint. Its square vanishes by cancellation of the middle $WW^{-1}$. The weighted operator calculation proves the square and symmetry for the corresponding pairing. The earlier `D0-ARCHIVE-WEIGHTED-HODGE-DIRAC-001` declaration alone counts degrees and sectors. The Lorentzian example falls outside the positive setting.
 
 For a different comparison, normalize the copied vertex by $1/\sqrt2$ at **both** copies. Keep the zero-extension of edges. The resulting map $J$ is isometric. With symmetric fine operator $D$ and $T=(I-JJ^\top)DJ$,
 
@@ -1894,7 +1894,7 @@ Assigning eigenvalues by list position gives $K+1$ values at or below each integ
 
 ## 06.41 Which clock events can count as points?
 
-A clock step, a record entry and an event capable of affecting another event have different tests. The [event study, §§4–7](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#6-как-выбрать-события-d0) gives a way to reject a proposed identification before inferring a metric.
+A clock step, a record entry and an event capable of affecting another event have different tests. The event study, §§4–7 gives a way to reject a proposed identification before inferring a metric.
 
 1. Unroll the clock in time. Give the forward and return uses of a gate separate labels. Track each whole packet to its next use.
 2. Within each operation, change one allowed input while holding the other inputs fixed. Record which outputs can change. A path through this graph can disappear under composition. For instance, two controlled flips with the same control bit cancel.
@@ -1910,7 +1910,7 @@ For two comparable endpoints use only the interior events. Count strict pairs an
 
 For length $m$ per chain the counts are $10\binom m2$ and $10\binom m3$. A match of the pairs alone would accept the wrong order. These exclusions apply only to the indicated choices of event.
 
-**Two wires on the four-position clock.** Restrict the [two permutations](../90_ARCHIVE/d0_closure_2026_12_22/d0_research_checks.py#L193-L224) to packets with each pair AB or BA. Gates 0 and 1 invert the control. Gates 2 and 3 conditionally invert the target. Starting with the control at site 0, end with the target one turn later. Form the interval by individual gate dependence. Both wires carry their own differences. Each conditional gate also passes a control difference to the target. The two additions cancel in the final bit, even though there is a path.
+**Two wires on the four-position clock.** Restrict the two permutations to packets with each pair AB or BA. Gates 0 and 1 invert the control. Gates 2 and 3 conditionally invert the target. Starting with the control at site 0, end with the target one turn later. Form the interval by individual gate dependence. Both wires carry their own differences. Each conditional gate also passes a control difference to the target. The two additions cancel in the final bit, even though there is a path.
 
 | Order around the clock | Interior vertices | $f_2,f_3$ | After inserting a vertex on each interior edge |
 |---|---:|---|---|
@@ -1919,7 +1919,7 @@ For length $m$ per chain the counts are $10\binom m2$ and $10\binom m3$. A match
 
 Restriction to the old vertices restores exactly the original order. The [two-wire test](https://github.com/gvakhrushev/d0_15/blob/66386793c6d1aa5543ab3f562102f8082a2c9124/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L5978-L6035) has width two for any positive number of turns. Even counting only chains on each wire gives limiting lower bounds $1/4,1/24$. This rules out using those coordinates directly as a volume sample. [The next test](#0642-a-test-using-only-the-event-order) also handles interacting chains.
 
-**The measure must come from an [independent registration rule](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#11-когда-счёт-имитирует-гравитацию).** On one coordinate region $\Omega^2\eta$ at constant intensity $\rho$ per physical volume and $\eta$ at intensity $\rho\Omega^4$ produce the same Poisson law in coordinates. Conformal rescaling preserves causal order. No count of chains can distinguish the resulting data. Separate the number of names, their Golden mass and the calibrated volume. Changing an encoding must not create new physical volume without a measured reason.
+**The measure must come from an independent registration rule.** On one coordinate region $\Omega^2\eta$ at constant intensity $\rho$ per physical volume and $\eta$ at intensity $\rho\Omega^4$ produce the same Poisson law in coordinates. Conformal rescaling preserves causal order. No count of chains can distinguish the resulting data. Separate the number of names, their Golden mass and the calibrated volume. Changing an encoding must not create new physical volume without a measured reason.
 
 **Sampling error.** For independent volume-uniform points in a flat diamond the pair kernel is half the indicator of comparability. Its variance is $9/400$ and the variance of its conditional mean given one point is $1/400$ by the two subinterval volumes in [§07.54](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure). Counting pairs that share one point gives
 

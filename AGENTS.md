@@ -9,7 +9,7 @@ automation process entering the repository without prior chat context.
 
 ## Start a D0 proof from M1 and independent verification
 
-For any claim of necessity, use the [common proof method](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#necessity-from-m1-and-independent-verification)
+For any claim of necessity, use the common proof method
 before searching for candidates. In the existing proof or brief, answer these questions.
 
 1. Which missing premise `X` would change the parent proof? What admissible
@@ -31,14 +31,14 @@ proposed condition at a time. Carry a successful simplification through the
 parent proof and repeat. To keep a condition as necessary, give an admissible
 failure with the other conditions intact. A broken proof technique leaves
 necessity open. A sufficient route may still use a stronger hypothesis.
-Use [the finite check](README.md#checking-for-extra-conditions) when cases
+Use [the finite check](README.md#15-minute-referee-quickstart-english-only-zero-dependency-core) when cases
 are available. For `repeated_inputs` inspect whether the same proof and maps
 can be reused. Keep all independent equations and physical obligations.
 
 ## D0 → GR
 
-**Finish one family.** Read the [decision rule](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен)
-and [A–D](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md).
+**Finish one family.** Read the decision rule
+and A–D.
 Run `python3 -B tools/gr_assembly.py finish` and preflight a proposed physical
 substitution with `finish --target NAME` before calculating. Use the existing
 application. A pending substitution goes to independent review once. A closed
@@ -49,9 +49,9 @@ Only `finish --require-closed` tests discharge of the declared GR assembly.
 Public status still requires scientific review.
 
 **Use the reviewed family on revisions where `finish` reports `stop: true`.**
-[§7.7с.6](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) fixes the first handover and the old input comparison.
-Read the [price decision](02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md)
-and [composition decision](02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md).
+§7.7с.6 fixes the first handover and the old input comparison.
+Read the price decision
+and composition decision.
 The [contact delay](https://github.com/gvakhrushev/d0_15/blob/48cd60ffbfd11c680928a394749c80b2fd14a6d3/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5в-один-старый-ответ-на-действующем-стыке)
 gives a finite equivalence. Its extra detector is outside the reviewed clock.
 Preserve both signs, all 74 coordinates,
@@ -64,12 +64,12 @@ Each mandatory obligation counts once after independent acceptance. Record the
 newly discharged IDs and pinned decisions. If the change is zero, keep the PR
 in Draft for review. A scoped exclusion can direct the next attempt within it.
 Other PRs show the change without a growth requirement. See the
-[metric and scope](02_REGISTRY/gr_assembly/README.md#gr-progress).
+metric and scope.
 
-For the shared D0 → GR results, start with the [current evidence index](02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) from [PR #334](https://github.com/gvakhrushev/d0_15/pull/334). The [replay and version index](90_ARCHIVE/d0_consolidation_2026_12_23/README.md) preserves the different source revisions. Check the current branch head and the indexed work before repeating a calculation. Publish new results and corrections in that same research line with a reproducible check and an explicit scientific status.
+For the shared D0 → GR results, start with the current evidence index from [PR #334](https://github.com/gvakhrushev/d0_15/pull/334). The replay and version index preserves the different source revisions. Check the current branch head and the indexed work before repeating a calculation. Publish new results and corrections in that same research line with a reproducible check and an explicit scientific status.
 
 **D0 → GR on #334.** Start with `python3 -B tools/gr_assembly.py firewall`
-and [the full argument](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений).
+and the full argument.
 Use the [two physical questions and stop rule](02_REGISTRY/RESEARCH_LEDGER.md#current-gravity-closure-map).
 Take the first listed premise. If `remaining` is empty, read `assembly.discharged`,
 the applications' retained assumptions and `next_check`. Check the current
@@ -94,24 +94,24 @@ A reviewer must check that the proof does not assume the conclusion under
 another name and that the physical inputs and gain still match.
 Use the exact retained quote returned by `finish --target NAME`. Keep the
 first authored quote too while it is present in §7.
-The [checkpoint rule](02_REGISTRY/gr_assembly/README.md#one-family-and-the-stop-rule)
+The checkpoint rule
 applies to the shared #334 proof and its two active research archives on any PR.
 Separate pilots and release tasks retain their own contracts.
 
 **Parallel D0 → GR pilot.** Before claiming a Directed or Open investigation, read the
-[shared assignments and results](02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/README.md)
-and [agent instructions](02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/AGENT_START_RU.md).
+shared assignments and results
+and agent instructions.
 The pilot's shared reservations, partial results, negative results, and replayable
 checks are maintained in `main`. From the pilot directory, `python3 -B pilot_status.py --find "search terms"`
 reads the published `main` snapshot and links related results at one Git revision.
 
 ## Find the relevant result before starting
 
-Start with the [research map](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md).
+Start with the research map.
 It connects M1, the verification kernel, theory transfer, Book 03, the
-[physical application](02_REGISTRY/research/D0_GR_PHYSICAL_DYNAMICS_RU.md)
-and the [assembly](02_REGISTRY/gr_assembly/VIEW.md). Check
-[condition C](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md#c-что-именно-склеиваем)
+physical application
+and the assembly. Check
+condition C
 on the specific family in the assembly. Its scoped acceptance leaves
 the public status `GR_closed=false` unchanged.
 
@@ -137,7 +137,7 @@ check the assembly for accepted applications. Missing matches establish
 nothing about the rest of the corpus.
 
 **Source composition.** Read and apply
-[source composition first: backward search and forward proof](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#source-composition-first-backward-search-and-forward-proof).
+source composition first: backward search and forward proof.
 Start from the owned nonlinear GR solution; identify the one physical
 operation, full-source term or transport that makes it applicable to an actual
 admitted execution. Prove that step from D0, retaining the same preparation,
@@ -151,21 +151,21 @@ campaign without a changed mathematical input. Conditional parallel work and
 the existing scientific owners remain available.
 
 **Required scientific reading by topic.** The
-[GR instructions and source conventions](02_REGISTRY/research/D0_GR_AGENT_REFERENCES.md)
+GR instructions and source conventions
 remain part of this contract. Read the applicable sections before working
 on the corresponding question.
 
 - Before proposing gravity research, dispatch or certificates, read the
-  [primary positive GR case](02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md).
+  primary positive GR case.
   For physical selection, Book03 Cost−Info, residuals, prospective futures,
   φ/Beatty, references or full128 sources, then read the
-  [TRIZ/φ handoff](02_REGISTRY/research/D0_TRIZ_PHI_AGENT_HANDOFF_2026_10_20.md).
+  TRIZ/φ handoff.
 - Before selecting a native application use the
-  [global composition](02_REGISTRY/research/A4D_GLOBAL_RESULT_COMPOSITION_2026_10_20.md)
+  global composition
   and its existing consumer. Preserve every independent equation and the actual
   gain and norm. A minimum over implementations does not imply a field minimum.
 - For finite roots, temporal constraints, universality, scalar report reduction
-  or new physical sources, apply the [topic checks](02_REGISTRY/research/D0_GR_AGENT_REFERENCES.md#topic-checks).
+  or new physical sources, apply the topic checks.
   Keep the two collar and price conventions separate. Count the original
   0/10 reporter once. Do not reopen a scan without a changed mathematical input.
 
@@ -178,7 +178,7 @@ Start by reading:
 
 1. `AGENTS.md`;
 2. `00_WORK/README.md`;
-3. the [architectural objective](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#architectural-objective), [prospective-minimality focus](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#prospective-minimality-and-physical-execution) and closure roadmap in the current scientific route;
+3. the architectural objective, prospective-minimality focus and closure roadmap in the current scientific route;
 4. `00_WORK/manifest.json`;
 5. the task brief named by the manifest.
 
@@ -200,8 +200,8 @@ relativity is the first specialization. The accepted family has its own native
 source, joint dynamics and refinement. Applying it to another carrier requires
 a proof of transport on the same physical data.
 
-Read the [architectural objective](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#architectural-objective)
-before selecting work; the [current GR route](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#current-route-to-general-relativity)
+Read the architectural objective
+before selecting work; the current GR route
 specifies that specialization. One integrator owns the complete argument,
 kernel and theory interfaces, definitions, norms and source conventions.
 Synthesize the existing argument before assigning new work. Delegate only a
@@ -210,7 +210,7 @@ result; integrate each usable result as it arrives. Do not wait for every
 research lane to finish before composing results.
 
 At programme handoff, the integrator reads the full preserved strategy once;
-the [strategy, 18 leads and original guidance](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#strategic-context-and-preserved-inputs)
+the strategy, 18 leads and original guidance
 are pinned there with their consumers and acceptance boundary. Bounded
 executors read the inputs relevant to their assigned premise. Current work
 continues through this contract, the current route and `00_WORK/README.md`.
@@ -228,7 +228,7 @@ native realization or final composition); exact statement and remaining assumpti
 input refs; carrier/norm/source convention; write paths; exact parent premise
 and intended substitution; the smallest decisive check. These phases describe
 the argument; use the existing brief without new forms, lifecycle states or
-status registries. The [gravity assembly](02_REGISTRY/gr_assembly/README.md)
+status registries. The gravity assembly
 records the missing composition information: exact obligations, interface
 versions, applications and scoped prior attempts. For a named task, the normal
 dispatch command prints its interface and consumer; for route selection use
@@ -284,7 +284,7 @@ The programme starts from verification and its forced functional roles. Its
 current physical bridge is to derive the native continuation law and complete
 Cost-Info from the same admitted process, then consume existing theory results.
 GR is the first full specialization. This intent is durable in the
-[central programme and roadmap](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#prospective-minimality-and-physical-execution);
+central programme and roadmap;
 do not ask the user to restate it or restart the foundation/geometry programme.
 
 - Reuse the owned kernel, future-memory, Bellman/no-detour, conditional-current

@@ -12,7 +12,7 @@ Read the brief and find the original result, corrections and consumer.
 Resolve a task with `python3 -B tools/task_dispatch.py TASK-ID` from the
 repository root. Check live work before starting a new execution. For the
 shared gravity argument start with `python3 -B tools/gr_assembly.py firewall`
-and [§7](../research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений).
+and §7.
 Use existing results whenever their hypotheses hold.
 
 ## Phase 1 — grounded verification scout

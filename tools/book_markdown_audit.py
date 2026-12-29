@@ -206,7 +206,7 @@ def navigation_paths(root):
     """Audit the entry documents and the local Markdown linked from AGENTS."""
     registry = root / '02_REGISTRY'
     agents = root / 'AGENTS.md'
-    paths = {root / 'README.md', agents, registry / 'research/README.md',
+    paths = {root / 'README.md', agents,
              *registry.glob('*.md'), *(registry / 'frontier').glob('*.md')}
     formal = root / '03_FORMALIZATION/README.md'
     if formal.is_file():

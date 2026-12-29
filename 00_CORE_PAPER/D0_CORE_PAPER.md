@@ -80,7 +80,7 @@ To preserve full referee-level transparency, we separate what is proved from wha
 ## Reproducibility Commands
 
 ```bash
-# 1. Compile all 14 D0.GRClosure + 12 Track 11/13/14/15/16 LightCondensed Lean 4 modules (0 errors, 0 warnings, 0 sorry)
+# 1. Compile all 15 D0.GRClosure + 12 Track 11/13/14/15/16/17 LightCondensed Lean 4 modules (0 errors, 0 warnings, 0 sorry)
 cd 03_FORMALIZATION
 lake build D0.GRClosure.CoreFamily D0.GRClosure.M1InvolutiveReturn \
   D0.GRClosure.Q8EYMBianchi D0.GRClosure.Cech0GlobalContinuation \
@@ -88,7 +88,8 @@ lake build D0.GRClosure.CoreFamily D0.GRClosure.M1InvolutiveReturn \
   D0.GRClosure.GlobalSynthesis D0.GRClosure.RealizationPrototype \
   D0.GRClosure.Curved4DRealization D0.GRClosure.CompactCoframeInfSup \
   D0.GRClosure.CompactCurvedFamily D0.GRClosure.NonlinearCurved4DGR \
-  D0.GRClosure.CliffordSpinLorentz D0.GRClosure.R5CliffordFockDichotomy \
+  D0.GRClosure.CliffordSpinLorentz D0.GRClosure.M1RealizationBoundary \
+  D0.GRClosure.R5CliffordFockDichotomy \
   D0.Condensed.LightVerificationSheaf D0.Condensed.ColumnFiniteSolidTower \
   D0.Condensed.LightSolidLiquidBridge D0.Condensed.MittagLefflerCovariance \
   D0.Condensed.GoldenMarkovPartition D0.Condensed.LightLiquidFunctor \
@@ -96,7 +97,7 @@ lake build D0.GRClosure.CoreFamily D0.GRClosure.M1InvolutiveReturn \
   D0.Condensed.GoldenTorusSurjectivity D0.Condensed.TorusMeasureUniqueness \
   D0.Condensed.TorusSpectralPropinquity D0.Condensed.GoldenRGFlow
 
-# 2. Run all 17 core Python certificates under strict warnings
+# 2. Run all 18 core Python certificates under strict warnings (pure Python 3 stdlib)
 cd ..
 python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py
 python3 -B -W error 04_CERTIFICATES/vp_assumptions_stratification_audit.py
@@ -107,6 +108,7 @@ python3 -B -W error 04_CERTIFICATES/vp_track13_compact_infsup_and_condensed.py
 python3 -B -W error 04_CERTIFICATES/vp_track14_core_advancement.py
 python3 -B -W error 04_CERTIFICATES/vp_track15_core_closure.py
 python3 -B -W error 04_CERTIFICATES/vp_track16_class_a_bridges.py
+python3 -B -W error 04_CERTIFICATES/vp_lean_depth_audit.py
 
 # 3. Verify repository integrity, status board, and GRFinish Lean audit
 python3 -B tools/check_status_board.py
@@ -115,10 +117,10 @@ python3 -B tools/validate_repo.py
 
 ---
 
-## 7. Universal Verification Facade, Corpus Hygiene, Track 11 (`LightCondensed`), Track 12 (`Curved4DRealization`), Track 13, Track 14, Track 15 & Track 16
+## 7. Universal Verification Facade, Corpus Hygiene & Tracks 11–17
 
 1. **Universal logic entry (`BOOK_00 §00.0`):** Independent repeatable verification by at least two independent verifiers without a hidden external oracle (two-detector coincidence as in LIGO; independent proof checking as in Perelman's proof) is stated cleanly before any D0-specific notation.
-2. **Priority-1 hygiene (`02_REGISTRY/INTERNAL_CATALOG_AUDIT.md`, `02_REGISTRY/LEGACY_CROSSWALK.md`, `90_ARCHIVE/millennium_legacy/`):** Target-fit selector modules (`Book04ConcreteSelectors`, `Book04FullSupportSelectors`, `Book04CoefficientOrigin`, `CKMBasisOrigin`) and interface stubs (`MacroEinsteinInterface`, `FiniteSpin2Dynamics`, `CriticalCollapseDSS`) are explicitly excluded from `Proof Spine` / `Theorem Owners`; `S_fb` is separated from quadratic constraint penalties; `SICalibrationClosure` is named `External Unit Convention Map`; 5 millennium sections are archived; and 310 legacy footnotes are centralized in `LEGACY_CROSSWALK.md`.
+2. **Priority-1 hygiene (`02_REGISTRY/INTERNAL_CATALOG_AUDIT.md`, `02_REGISTRY/LEGACY_CROSSWALK.md`):** Target-fit selector modules (`Book04ConcreteSelectors`, `Book04FullSupportSelectors`, `Book04CoefficientOrigin`, `CKMBasisOrigin`) and interface stubs (`MacroEinsteinInterface`, `FiniteSpin2Dynamics`, `CriticalCollapseDSS`) are explicitly excluded from `Proof Spine` / `Theorem Owners`; `S_fb` is separated from quadratic constraint penalties; `SICalibrationClosure` is named `External Unit Convention Map`; obsolete archive dumps (`90_ARCHIVE/`, `02_REGISTRY/research/`) and internal AI self-review dashboards (`gr_assembly` reviews/orchestration) are removed from the active tree; and 310 legacy footnotes are centralized in `LEGACY_CROSSWALK.md`.
 3. **Track 11 — Non-decorative `LightCondensed`, `ColFinMat ZPhi`, `p`-Liquid, Mittag–Leffler `lim¹ = 0`, and Golden Markov Coding (`03_FORMALIZATION/D0/Condensed/`):**
    - `LightVerificationSheaf.lean`: genuine `LightProfinite` / `LightCondSet` sheaves (`Mathlib.Condensed.Light`), continuous finite-stage observables with arbitrary $k$-step refinement invariance (`refineBy_eval`), and `EffectiveEpi` two-verifier equalizer descent (`lightProfinite_effectiveEpi_two_verifier_descent`).
    - `ColumnFiniteSolidTower.lean`: verified `CommRing ZPhi`, multiplicative norm, constructive `Ring (ColFinMat R)` for column-finite solid operators, $T_\varphi^2 = T_\varphi + I$, explicit two-sided inverse $T_\varphi^{-1}$, inductive Lucas trace $\operatorname{Tr}(T_\varphi^n) = L_n$, and explicit `SolidVsLiquidBoundary`.
@@ -147,3 +149,6 @@ python3 -B tools/validate_repo.py
    - `D0.GRClosure.CliffordSpinLorentz` (`ASSUMP-LORENTZ-MACRO`): constructs the Pauli Hermitian map `hermVec` with $\det X(v) = t^2 - x^2 - y^2 - z^2$ (`hermVec_det`), proves $\mathrm{SL}(2,\mathbb{C})$ preservation of the Minkowski quadratic form (`sl2c_preserves_minkowski_quad`) and orthochronous future cone (`sl2c_orthochronous`: $\operatorname{Tr}(AA^\dagger) \ge 2$), proves the exact 2-to-1 double-cover kernel $\{\pm I\}$ (`sl2c_double_cover_kernel`), and verifies the 4×4 Dirac–Clifford anticommutation relations $\{\gamma_\mu, \gamma_\nu\} = 2\eta_{\mu\nu} I_4$ (`dirac_clifford_anticomm`).
    - `D0.Condensed.TorusSpectralPropinquity` (`ASSUMP-RIEFFEL-GHP` / Category D): constructs the 4D continuum torus embedding and $L$-stage grid `grid4 L`, proves the quantitative Hausdorff covering reach $\le \pi / L$ (`torus4_grid_hausdorff_reach`), Rieffel Lip-norm vanishing-iff-constant and Leibniz inequality (`lip_zero_iff_const`, `lip_leibniz`), Monge–Kantorovich grid approximation (`torus4_grid_lip_approx`), and explicit Cauchy convergence $\pi(1/L + 1/M) \to 0$ (`torus4_stage_propinquity_bound`, `torus4_propinquity_tendsto_zero`).
    - `D0.Condensed.GoldenRGFlow` (`ASSUMP-RG-SMOOTH-INTERP`): proves multiplicative semigroup uniqueness on $\mathbb{R}$ (`goldenRG_semigroup_unique`), exact smooth-vs-discrete $\beta$-function agreement on affine flows (`goldenRG_affine_beta_exact`), and the sharp periodic-aliasing no-go `g_A(s) = g_0 + c s + A sin(2π s)` (`goldenRG_periodic_aliasing_nogo`).
+9. **Track 17 — Referee Hardening: Lean Depth Audit, M1 Independence Boundary & Repository De-bloating (`vp_lean_depth_audit.py`, `02_REGISTRY/LEAN_DEPTH_CLASSIFICATION.md`):**
+   - `D0.GRClosure.M1RealizationBoundary`: proves by explicit finite dissipative (`finiteDissipativeM1`), linear contractive (`dissipativeLinearM1`, $\det = 1/4 \ne \pm 1$), and $\mathrm{GL}_2(\mathbb{Z})$ identity (`identity_gl2z_violates_unique_fix`) counterexamples that M1 + involutive return ($V^2 = I$) does **not** logically force $(\mathbb{T}^2, \mathrm{GL}_2(\mathbb{Z}), |\det|=1, \#\mathrm{Fix}_1=1)$ (`m1_does_not_force_torus_gl2z`).
+   - `vp_lean_depth_audit.py` / `02_REGISTRY/LEAN_DEPTH_CLASSIFICATION.md`: programmatically separates all 1074 Lean files into honest depth tiers (`CORE_CONSTRUCTIVE_SPINE`, `FINITE_ALGEBRAIC_SUPPORT`, `ELEMENTARY_OR_TINY_CHECK`, `CONDITIONAL_INTERFACE_STUB`, `FROZEN_EMPIRICAL_WRAPPER`) so external reviewers never misread the aggregate `670 LEAN_PROVED` count.

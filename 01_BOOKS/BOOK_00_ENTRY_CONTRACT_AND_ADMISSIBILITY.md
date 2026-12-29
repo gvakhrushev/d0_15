@@ -46,7 +46,7 @@ Use the statement that matches the question.
 3. To apply a transferred theorem to the physical process, establish
   its hypotheses on the same preparation, retained record and clock.
 
-The [review of one GR family](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) checks step 3 under A–D. A new task needs its own application.
+The review of one GR family checks step 3 under A–D. A new task needs its own application.
 For instance, a code reproducing today's bit may discard the order of yesterday's operations.
 If a future test asks about that order, the code already fails step 1.
 
@@ -279,7 +279,7 @@ From these inputs the Lean file proves the following.
 [EndogenousActionQuantum](../03_FORMALIZATION/D0/Foundation/EndogenousActionQuantum.lean) (`D0-ENDOGENOUS-ACTION-QUANTUM-001`) adds `ActionProtocol`.
 - `endogenous_action_quantum_minimal` uses the unit floor in `action_nontrivial`. Every cost profile above it is allowed, with arbitrary nonnegative excess on each ordered pair of distinct states.
 - `subquantum_collapse` says a threshold detector returns false for `0 < s < 1`. It does not identify the underlying transition with the identity.
-- `relative_action_scale_invariant` preserves ratios under common positive rescaling. It leaves the return price open. Even two agreeing lines can admit a forward cost of 2 and a least return cost of 4 with all closed bills unchanged. See [the counterexample](../90_ARCHIVE/d0_strategy_2026_12_21/D0PaidReturn.lean#L95-L120) and Book 03 §03.3.0a.
+- `relative_action_scale_invariant` preserves ratios under common positive rescaling. It leaves the return price open. Even two agreeing lines can admit a forward cost of 2 and a least return cost of 4 with all closed bills unchanged. See the counterexample and Book 03 §03.3.0a.
 
 **Closing the excess-cost freedom under M1 survival normalization.** The `(2, 4)` excess above survives only when `ActionProtocol` checks closed-loop bills without enforcing exhaustive survival normalization on open branch cuts. Requiring (i) additive operational cost $C(\gamma_1\gamma_2)=C(\gamma_1)+C(\gamma_2)$ with unit floor $c_1>0$, (ii) multiplicative survival $w(s+t)=w(s)w(t)>0$ with exhaustive branch normalization $w(c_1)+w(c_2)=1$, and (iii) M1 two-use return additivity ($c_2=2c_1$, invariant under `TheoryTransfer.Interpretation`) uniquely fixes the dimensionless cost ratio and base up to a single universal action quantum $\hbar_{\rm D0}:=c_1>0$: $c_1=\hbar_{\rm D0}$, $c_2=2\hbar_{\rm D0}$, $w(\gamma)=\varphi^{-C(\gamma)/\hbar_{\rm D0}}$ (checked with exact $\mathbb Q(\varphi)$ unit partitions through cut depth 8 and negative controls rejecting `(2, 4)` at base $\varphi$ with $p^2+p^4=7-4\varphi\ne 1$ and all 34 non-$(1,2)$ integer pairs in [vp_track3_endogenous_action_unification.py](../04_CERTIFICATES/vp_track3_endogenous_action_unification.py)). See [Book 03 §03.3.0a](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0330a-action-is-assembly-cost-not-an-imported-functional) for the unified derivation linking this cost law to the history score $S(\gamma)$, coherent phase interference, and the feedback-heat functional $\mathcal B_N=H+J$.
 
@@ -626,7 +626,7 @@ For the BAO/S_DE example see [Book 08](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFE
 All external bridges are typed.  The following are downstream applications of finite readout, not new foundations:
 
 - Standard Model and QFT: dressing and operator-comparison languages after finite support and response are fixed.
-- The [gravity application](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) carries one paid history through the joint equations and both directions of the refinement limit.
+- The gravity application carries one paid history through the joint equations and both directions of the refinement limit.
 - F-theory/carrier geometry: tested carrier application, not the source of D0.
 - Cosmology: survey readout of archive pressure and finite-window transfer.
 - Collider physics: transition probability, area section, luminosity/PDF/cuts/detector pipeline.
@@ -713,11 +713,11 @@ An improvement resolves a concrete ambiguity. For a finite selector, identify it
 
 | Question | What suffices | What remains free |
 |---|---|---|
-| Did the state change? | A finite continuation and test with different answers. Under `ActionProtocol` this is equivalent to [positive cost](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidExistence.lean#L16-L32) between the represented states. | The amount above the unit floor. |
-| Where do two bills differ? | With one tariff and readable ordered endpoints, a changed bill implies a changed endpoint at [one of the two positions](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidTrace.lean#L44-L60). | An unknown tariff. |
-| Did a continuation disappear? | An executable word with a [finite stopping point](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidFutures.lean#L29-L41) loses at least one continuation after its first execution. | Positive cost alone allows all commands to remain executable. |
+| Did the state change? | A finite continuation and test with different answers. Under `ActionProtocol` this is equivalent to positive cost between the represented states. | The amount above the unit floor. |
+| Where do two bills differ? | With one tariff and readable ordered endpoints, a changed bill implies a changed endpoint at one of the two positions. | An unknown tariff. |
+| Did a continuation disappear? | An executable word with a finite stopping point loses at least one continuation after its first execution. | Positive cost alone allows all commands to remain executable. |
 
-**A total does not determine the first payment.** Keep three distinct represented states $x,y,z$ and the same archive of $x\to y\to z$. One symmetric tariff charges 2 then 1. Another charges 1 then 2. Both respect the unit floor and give the same total 3. A decoder using only the archive and this total must give the same answer in both cases and hence fails for one. See [no_tariff_free_decoder](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidTrace.lean#L61-L82).
+**A total does not determine the first payment.** Keep three distinct represented states $x,y,z$ and the same archive of $x\to y\to z$. One symmetric tariff charges 2 then 1. Another charges 1 then 2. Both respect the unit floor and give the same total 3. A decoder using only the archive and this total must give the same answer in both cases and hence fails for one. See no_tariff_free_decoder.
 
 A way to measure an integer balance $B$ is to ask whether at least $k$ common units remain. Success at $k=B$ and failure at $k=B+1$ fix the threshold.
 For a comparison of two runs this requires the same unit, an actual stock and access to the two tests at each relevant time. [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0619-integrated-causal-information-invariants) explains why the extra tests matter.

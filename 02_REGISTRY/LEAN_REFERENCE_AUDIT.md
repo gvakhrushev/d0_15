@@ -59,8 +59,8 @@ on 26 November 2026 and the first corrections. Use the
 | `D0-MATTER-LOCALIZATION-OBSERVABLE-CANONICITY-001` | `matter_neutrality_m1_forced` was not found and was removed from the references. The retained owner proves a constant total readout on a class whose definition already assumes a zero source sum. |
 
 The [archive certificate review](ARCHIVE_CERTIFICATE_REVIEW.md) records
-the original finite controls. The [four-point example](research/sources/d0_weighted_leakage_2026_11_27/RESULT_RU.md)
-and the [first-level CAR witness](research/sources/d0_weighted_leakage_2026_11_27/RESULT_STRUCTURAL_RU.md)
+the original finite controls. The four-point example
+and the first-level CAR witness
 are independently replayable special cases.
 
 The named `triality_sedenion_s3_disjointness_guard` now exists in its registered
@@ -70,5 +70,5 @@ injective intertwiner from that action to the trivial one. This establishes
 the originally stated logical boundary that equal group order alone does not
 identify actions. The proof does not construct Spin(8) triality or the Brown
 sedenion action and does not decide whether those particular actions admit an
-intertwiner. The [independent finite comparison](research/sources/d0_s3_action_comparison_2026_11_27/RESULT_RU.md)
+intertwiner. The independent finite comparison
 is consistent with this scope.
