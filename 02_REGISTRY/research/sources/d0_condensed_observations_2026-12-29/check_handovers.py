@@ -5,7 +5,7 @@ from fractions import Fraction as F
 from functools import lru_cache
 from itertools import product
 
-from check_precision_cost import G, ONE, P, ZERO, length, prefix, require, scale, total, words
+from check_precision_cost import G, ONE, P, ZERO, code, length, prefix, require, scale, total, words
 from check_balance import mixture, biased, gold
 
 
@@ -122,7 +122,90 @@ def telescoping(n=10):
             require(distinct >= h*(h+1)//2, "gross lower bound")
 
 
+def old_obligation(limit=9):
+    """A prior answer x is due, with or without the resolution upgrade."""
+    rows = 0
+    for h in range(limit+1):
+        for H in range(h, limit+1):
+            for a in range(h, limit+1):
+                # Build compatibility from actual joint prefixes, not a product
+                # of two independent sources. An overshoot can finish both tasks.
+                compatible = defaultdict(set)
+                for s in words(max(H, a)):
+                    compatible[prefix(s, H)].add(prefix(s, a))
+                paid = defaultdict(lambda: ZERO)
+                for k in words(H):
+                    i = prefix(k, h)
+                    old = compatible[k]
+                    r = prefix(k, min(a, H))
+                    require(old and all(x.startswith(r) for x in old), "old cylinder")
+                    suffixes = {x[len(r):] for x in old}
+                    require(suffixes == words(a-length(r)), "executable residual code")
+                    require(total(gold(v) for v in suffixes) == ONE, "residual Kraft")
+                    v = total(gold(x) for x in old)
+                    require(v == gold(r), "old class capacity")
+                    L = length(k)-length(i)
+                    C = L+length(k)
+                    S = L+length(k)-length(r)
+                    require(scale(S)*v == scale(L)*gold(k), "price certificate")
+                    require(scale(S-1)*v > scale(L)*gold(k), "a cheaper common price fails")
+                    for x in old:
+                        c = length(x[len(r):])
+                        require(C+c-length(x) == S, "realized old saving")
+                        rows += 1
+                    paid[i] += scale(S)
+                for i in words(h):
+                    # Compare to the closed form, including free forced zeros.
+                    z = ZERO
+                    for r in words(min(a, H)):
+                        if prefix(r, h) == i:
+                            d = max(0, H-length(r))
+                            z += scale(length(r)-length(i))*total(gold(y)*gold(y) for y in words(d))
+                    require(paid[i] == z <= ONE, "absolute sum at old input")
+                    require((z == ONE) == (a >= H or length(i) >= H), "every branch covered")
+    # No old obligation beyond the empty input. A compulsory zero ensures
+    # that B already terminates both horizons, while A still has descendants.
+    m1 = scale(2)+scale(4)
+    m2 = G(2)*scale(4)+scale(6)
+    require(ZERO < m2 < m1 < ONE, "different normalized B fractions")
+    # Remove class-capacity bound: A only from old B, B from both old inputs.
+    require(scale(2) < P and ONE+scale(4) > ONE, "incomplete overlap")
+    # A hidden recoding inside one class can change both prices with no
+    # change to the capacity-weighted mean of the scalar weight.
+    require(P*scale(1)+scale(2)*scale(-1) == ONE, "permuted residual")
+    return rows
+
+
+def old_stock(limit=11):
+    cases = 0
+    for n in range(1, limit+1):
+        bills = []
+        for x in words(n):
+            costs = [length(prefix(x, j)) for j in range(1, n+1)]
+            extra = sum(costs) - length(x)
+            # Each owed completion can be shortened once, no renewal.
+            require(extra == n*(n-1)//2+code(x)[:n-1].count("1"), "carry terms")
+            bills.append(extra)
+            for j in range(1, n+1):
+                u = prefix(x, j)
+                capacity = ONE
+                for m in range(1, 6):
+                    capacity *= gold(u)
+                    B = (m-1)*length(u)
+                    require(scale(B)*gold(u) == capacity, "one stock for m fresh readers")
+                    require(scale(B-1)*gold(u) > capacity, "one tick short")
+                    cases += 1
+        require(min(bills) == n*(n-1)//2 and max(bills) == n*(n-1)//2+n//2,
+                "attained simultaneous price range")
+    # A and B are equiprobable. One immediate prefix message has minimum
+    # mean length 3/2, strictly larger than log_phi(2).
+    require(G(4)*scale(3) < ONE, "one-shot optimal work exceeds entropy")
+    return cases
+
+
 if __name__ == "__main__":
+    print("OK directly priced residual witnesses:", old_obligation())
+    print("OK shared-stock bounds and separate-visit control:", old_stock())
     single_error()
     print("OK exact linear loss p^3 per full handover, sparse releases and side signal")
     print("OK persistent first-hit bounds:", first_hit())
