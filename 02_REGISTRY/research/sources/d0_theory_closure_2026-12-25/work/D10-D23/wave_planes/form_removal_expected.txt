@@ -1,0 +1,6 @@
+symbol: 16 frame rows, 9 active boosts, 3 diagonal reductions
+row 0 rotors = 25 sum of absolute coefficients = 26
+row 1 rotors = 22 sum of absolute coefficients = 12
+row 2 rotors = 22 sum of absolute coefficients = 12
+row 3 rotors = 38 sum of absolute coefficients = 28
+power at p=6: 1/33614
