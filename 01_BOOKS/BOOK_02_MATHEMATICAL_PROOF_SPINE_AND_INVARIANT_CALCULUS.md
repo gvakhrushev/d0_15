@@ -1404,9 +1404,9 @@ The roots of the normalized zone operator come from [§02.18.4](#02184-the-zone-
 
 ## 02.17 Claims owned or cross-owned by this book
 
-| [Reference](../02_REGISTRY/claims.csv) | Scope ([legacy labels](../02_REGISTRY/aliases.csv) carry no status) | What to check |
+| Selected [references](../02_REGISTRY/claims.csv) | Scope ([legacy labels](../02_REGISTRY/aliases.csv) carry no status) | Where to check the inputs and conclusion |
 |---|---|---|
-| `D0-FOUND-001` | primitive positive response | Normalize the positive one-step and two-step weights. |
+| `D0-FOUND-001` | primitive positive response | [Normalize the two weights](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#016-minimal-positive-response-closure-and-the-equation-pp21) by $p+p^2=1$ and require $0<p<1$. |
 | `D0-FOUND-002` | Legacy · Minimal addressable record split | Use the half-gap, δ₀=φ⁻³/2. |
 | `D0-FOUND-003` | Legacy · Minimal continuum-measurement skeleton | State the allowed divisions and tests. |
 | `D0-SCENE-001` | K(9,11,13) counts | Check 33 vertices, 359 edges and 1287 triangles for the given sizes. |
@@ -1414,7 +1414,7 @@ The roots of the normalized zone operator come from [§02.18.4](#02184-the-zone-
 | `D0-MATH-001` | Legacy · Terminal quotient (formerly `D0-RESOLUTION-EXACT`) | Specify what the terminal threshold forgets. |
 | `D0-ACTION-001` | Legacy · S_gate/J_scene backbone | Use one gate and constraint for competing actions. |
 | `D0-METRO-001` | Legacy · Single causal line/tick invariant | Specify the line and clock units. |
-| `D0-METRO-002` | calibration DAG and Lambda action-section rigidity | Trace every scale back to the stated calibration. |
+| `D0-METRO-002` | calibration and action section | [Trace the scale](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units) from 38 visits and the electron rest energy. |
 | `D0-BOUND-001` | Legacy · Boundary Residual Eigenvalue r_∂ and boundary curvature residual | Bound omitted residual terms. |
 | `D0-QM-001` | Legacy · Born/Hilbert finite trace ratio | Check positivity and the nonzero denominator. |
 | `D0-THERMO-001` | Legacy · Finite-window entropy from archive forgetting | Distinguish dephasing from arbitrary forgetting. |
@@ -1422,31 +1422,31 @@ The roots of the normalized zone operator come from [§02.18.4](#02184-the-zone-
 | `D0-VERTEX-001` | Legacy · Finite S-matrix registry | Supply a nonzero amplitude column and a measurement model. |
 | `D0-GAUGE-001` | Legacy · U(1) topological normalization and photon benchmark | Separate a photon benchmark from interference and event counts. |
 | `D0-EW-001` | Legacy · W/Z runtime ratio and on-shell angle | Derive the kernels and state the comparison scale. |
-| `D0-EW-002` | Higgs anchor projector (39-dim) | Identify the projector before interpreting its rank. |
+| `D0-EW-002` | normalization of a constant vector | The [norm test](../04_CERTIFICATES/vp_higgs_anchor_projector.py) works in every positive dimension. [The choice 39](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#04151-higgs-scalar-projector-closure) needs a separate argument. |
 | `D0-LEPTON-001` | Legacy · Charged-lepton operator selector | Prove selection in the admitted class. |
-| `D0-LEPTON-002` | frozen charged-lepton transfer table | Test the fixed table without adjusting entries. |
+| `D0-LEPTON-002` | frozen charged-lepton transfer table | [Check the assigned exponents](../04_CERTIFICATES/vp_charged_lepton_transfer_certificate.py). The Lucas proposal $209-\sqrt5$ falls about 0.004351 below the fixed reference, independently of §02.4.2. |
 | `D0-CKM-001` | Legacy · PNO cyclic orientation CKM seed | Specify the physical order of the basis. |
 | `D0-CKM-002` | Legacy · CKM mass-basis terminal-return closure | Check normalization and record permutations. |
-| `D0-BARYON-001` | Legacy · Exact baryon Hodge spectrum | State the cochain weights giving the support gap. |
+| `D0-BARYON-001` | Legacy · Exact baryon Hodge spectrum | Distinguish the [unweighted gap 9](#02111-proof-cell-schur-complement-nucleon-core) and the proposed weighted value 3960. |
 | `D0-BARYON-002` | Legacy · Charge-squared PDF minimality | Justify the charge combination separately. |
-| `D0-HADRON-001` | Legacy · Hadron Schur-complement nucleon core | Control the Schur reduction. |
-| `D0-PROTON-001` | proton terminal-destructive readout | Separate the exact subtraction from mass calibration. |
+| `D0-HADRON-001` | Legacy · Hadron Schur-complement nucleon core | Supply the complementary resolvent behind the second shift in [§02.11.1](#02111-proof-cell-schur-complement-nucleon-core). |
+| `D0-PROTON-001` | proton terminal-destructive readout | [Equality of the two counts](#02112-terminal-destructive-readout-and-the-306-action-cost-theorem) leaves subtraction and calibration to Book 04. |
 | `D0-NEUTRON-001` | Legacy · Neutron beta/archive mass split | Derive the sign of the proposed split. |
-| `D0-NEUTRON-002` | neutron lifetime beta/archive unlock-rate closure | Check the time normalization independently of the proton subtraction. |
+| `D0-NEUTRON-002` | neutron lifetime with a prescribed rate | [Compare 877.87 s with 878.4 s](../04_CERTIFICATES/vp_neutron_lifetime_rate_closure.py#L15-L35) using the stated exponents and the calibrated tick. |
 | `D0-PHOTON-001` | Legacy · Photon massless carrier | Test the line carrier against the proposed defect. |
 | `D0-NEUTRINO-001` | Legacy · Neutrino neutral leakage mass-square pattern | Separate an oscillation ratio from a mass scale. |
 | `D0-CARRIER-001` | Legacy · Unique light gauge carrier | Test competing compact algebras of the same rank and dimension. |
 | `D0-CARRIER-002` | Legacy · Lorentz and Einstein-Hilbert carrier | Show how the Lorentzian equations arise from the physical variation. |
-| `D0-FTHEORY-001` | Lin-Weigand 2016 F-theory D0 vacuum filter | Check the specified candidate against each filter. |
+| `D0-FTHEORY-001` | filter of supplied Lin–Weigand data | The [published example in the test](../04_CERTIFICATES/vp_ftheory_lw2016_d0_filter.py#L147-L221) fails rank and exotic-content checks. [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0418-external-carrier-and-stringf-theory-comparison) distinguishes the other inputs. |
 | `D0-COEFF-001` | Legacy · Hypercharge normalization and carrier weak angle | Distinguish the high-scale ratio from a measured angle. |
 | `D0-COEFF-002` | Legacy · Electromagnetic runtime normalization | Derive the channel and exponent. |
 | `D0-COEFF-003` | Legacy · QCD runtime and archive/confinement scale | State the scale and triality constraint. |
 | `D0-MATTER-001` | Legacy · Matter/Yukawa/CKM operator closure | Require one basis fixed across comparisons. |
 | `D0-GRAV-001` | Legacy · Length-depth theorem and Planck/Newton shadow | Derive the depth and state the length convention. |
-| `D0-GRAV-002` | single-section gravity completion (G_N) | Trace the numerical value of G to the supplied inputs. |
+| `D0-GRAV-002` | numerical Newton comparison | [Hold the electron scale fixed](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#077-a-depth-proposal-and-its-newton-comparison) and state how the depth was chosen. |
 | `D0-GRAV-003` | Legacy · Higher-curvature finite cut rule | Control neglected terms in the equations. |
 | `D0-COSMO-001` | Legacy · Archive-pressure operator | Vary the entire partition function. |
-| `D0-COSMO-002` | survey likelihood + baryon form-factor closure | Include the survey normalization and measurement model. |
+| `D0-COSMO-002` | sample ordering and amplitude at normalization 858 | [The check](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#089-a-proposed-scalar-amplitude) uses six supplied values. A survey likelihood and measured baryon form factor remain separate. |
 | `D0-COSMO-004` | Legacy · Cosmological archive-pressure coefficient closure | Hold the static comparison coordinates fixed. |
 | `D0-COSMO-005` | Legacy · S_DE finite-window BAO archive-transfer shape | Hold the window fixed during comparison. |
 | `D0-COLLIDER-001` | Legacy · Collider runtime typed bridge | Supply the event model for each amplitude. |
@@ -1455,7 +1455,7 @@ The roots of the normalized zone operator come from [§02.18.4](#02184-the-zone-
 
 ## 02.18 Sensitivity and uniqueness
 
-Local sensitivity measures how a formula reacts when a parameter varies.
+Local sensitivity measures how a formula reacts when a parameter varies. The root $\varphi$ itself is fixed by the equation in [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#016-minimal-positive-response-closure-and-the-equation-pp21). For a sensitivity test extend the formula to a positive variable near $\varphi_0=(1+\sqrt5)/2$. Identities at this point need not hold throughout the extension.
 
 For a positive differentiable dimensionless readout `Y` define
 
@@ -1467,13 +1467,13 @@ State which quantities vary with `φ` and which are held fixed. Examples of the 
 
 | readout | factor to vary |
 |---|---:|
-| gravity depth / $G_N$ | large negative exponent from $D_L\sim\varphi^{99}$, hence $G_N\sim\varphi^{-198}$ |
+| gravity depth / $G_N$ | $D_L\propto\varphi^{99}$ and $G_N\propto\varphi^{-198}$ if the boundary correction and calibration are fixed |
 | electroweak radial readout | high positive radial exponent |
 | charged-lepton ratios | generation powers and boundary factors |
 | survey scalar amplitude | archive and window factors |
 | neutron lifetime | terminal weak factor and powers of `δ₀` |
 
-For example, if `Y=Cφ⁻¹⁹⁸` with constant `C`, then `κ_Y=−198`. A large derivative describes the propagation of error. It says nothing about the availability of a second admissible model.
+For $Y=C\varphi^{-198}$ with constant $C>0$, $\kappa_Y=-198$. In [§07.7](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#077-a-depth-proposal-and-its-newton-comparison), allowing $\delta_0=\tfrac12\varphi^{-3}$ to vary in $D_L=8\varphi^{99}(1+\delta_0/13)$ gives $\kappa_Y=-198+6\delta_0/(13+\delta_0)$ for $Y\propto D_L^{-2}$ in fixed reference units. A large derivative describes error propagation under the chosen extension. It gives no second admissible model.
 
 For each sensitive expression give one of the following
 
@@ -1485,16 +1485,16 @@ These are distinct claims about the same formula.
 
 ### 02.18.1 When does the signed octet give `Q_8`?
 
-Book 01 §01.20 gives eight labels. To select a group law one can impose the following conditions.
+[Book 01 §01.20](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0120-capacity-closure-of-four-terminal-roles-abcd-ω8-and-v9) gives eight labels. Suppose the transformations already form a group of order at most eight. Which additional properties suffice to identify the abstract group?
 
 **Conditional classification [^b02-39].**
 
-1. Require normality of cyclic subgroups. This is an additional symmetry assumption.
-2. Require a pair of noncommuting elements to retain their order.
+1. Assume every cyclic subgroup is normal. In the argument it suffices to require this of the two subgroups used below.
+2. Require two elements $x,y$ with $xy\ne yx$.
 
-[Book 01 §01.7.1A](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0171a-the-quaternion-representation-of-the-signed-roles) proves that the pair has a common nontrivial square and supplies eight distinct words with the quaternion product. The [Lean proof](../03_FORMALIZATION/D0/Foundation/CascadeFloorOrderMemory.lean) identifies all 64 products in the signed-unit table (`D0-Q8-DEDEKIND-MINIMALITY-001`).
+[Book 01 §01.7.1A](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0171a-the-quaternion-representation-of-the-signed-roles) shows that $xyx^{-1}y^{-1}=x^2=y^2\ne1$ and the eight words $x^i,yx^i$ for $0\le i<4$ exhaust the group. The [group argument](../03_FORMALIZATION/D0/Foundation/CascadeFloorOrderMemory.lean#L214-L242) and the [table identification](../03_FORMALIZATION/D0/Foundation/CascadeFloorOrderMemory.lean#L325-L341) give different checks (`D0-Q8-DEDEKIND-MINIMALITY-001`). Neither picks a physical labelling of the generators.
 
-**Check.** Each pair of distinct quaternion generators anticommutes and their squares equal `−1`. The three maximal cyclic subgroups intersect in `{±1}`. Hence
+**Check.** In $Q_8$ each pair of distinct axes anticommutes, giving commutator $-1$. The quotient by the signs is abelian and every noncentral element anticommutes with some axis. The [three maximal cyclic subgroups](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0171b-which-operations-leave-the-same-two-signs) intersect in $\{\pm1\}$. Hence
 ```math
 [Q_8,Q_8]=Z(Q_8)=\Phi(Q_8)=\{\pm 1\}\cong\mathbb{Z}_2,
 ```
@@ -1506,22 +1506,22 @@ The icosian construction and the finite Gram calculation use different inputs. K
 
 **External construction [^b02-40].** See [Wilson, §3.6](https://webspace.maths.qmul.ac.uk/r.a.wilson/pubs_files/E8notes2.pdf#page=10).
 
-1. The binary icosahedral group `2I` consists of 120 unit quaternions with coordinates in `ℚ(√5)`.
+1. The binary icosahedral group `2I` consists of [120 unit quaternions](https://webspace.maths.qmul.ac.uk/r.a.wilson/pubs_files/E8notes2.pdf#page=7) with coordinates in $\mathbb Q(\sqrt5)$.
 2. It contains the binary tetrahedral group `2T` and hence `Q₈`. Its quotient by `{±1}` is `A₅`.
-3. The icosian ring has rank eight over the integers. The quadratic field supplies two rational coordinates for each quaternion coordinate.
-4. An appropriate rational quadratic form and normalization identify its lattice with `E₈`. A proof via lattice classification must establish positive definiteness, evenness, rank eight and unimodularity.
+3. The [four generators in equation (7)](https://arxiv.org/pdf/0709.1341#page=4) form a matrix of determinant $1/4$ over $\mathbb Q(\sqrt5)$. Their span over $\mathbb Z[\varphi]$ therefore has rank eight over $\mathbb Z$ with two basis elements $b,\varphi b$ per generator $b$.
+4. In Wilson's convention put $\sigma=\varphi^{-1}$ and $N(a+b\sigma)=a$ for rational $a,b$. For $q$ with coordinates $a_i+b_i\sigma$, $\sigma^2=1-\sigma$ gives $N(q\bar q)=\sum_i(a_i^2+b_i^2)$. The 120 units above and their multiples by $\sigma$ have value one. Double this quadratic form for squared root length two. A proof via lattice classification must still verify evenness and unimodularity in an integral basis.
 
 None of the inclusions specifies which group or lattice describes the detector.
 
-**Finite calculation.** Start directly from the `E₈` Cartan matrix. The check therefore concerns the target matrix. To certify an icosian basis one would also have to construct the basis and compute its Gram matrix.
+**Finite calculation.** To check the preceding normalization, write $b,\varphi b$ in the eight rational coordinates just defined and stack these rows in $R$. Then $\lvert\det R\rvert=1/16$ and $2RR^\top$ is integral with diagonal $2,4,2,4,2,4,2,4$ and determinant one. This uses the basis from (7). The following registered check starts directly with a different matrix, the $E_8$ Cartan matrix. It supplies no change of basis.
 
-`D0-ICOSIAN-E8-GRAM-001` uses `vp_icosian_e8_gram_finite.py` and [IcosianE8GramFinite](../03_FORMALIZATION/D0/Claims/IcosianE8GramFinite.lean). Symmetry and even diagonal give an even form. Determinant one gives full rank and unimodularity. The `A₈` matrix also has diagonal two but determinant nine.
+`D0-ICOSIAN-E8-GRAM-001` uses [`vp_icosian_e8_gram_finite.py`](../04_CERTIFICATES/vp_icosian_e8_gram_finite.py#L31-L82) and [IcosianE8GramFinite](../03_FORMALIZATION/D0/Claims/IcosianE8GramFinite.lean#L61-L87). Symmetry and even diagonal give an even integral form. Determinant one gives full rank and unimodularity. For a separate positivity check, applying `det_exact` to successive leading principal blocks of `E8` gives $2,4,6,5,4,3,2,1$, all positive. The `A₈` matrix also has diagonal two but determinant nine.
 
 **External comparison [^b02-41].** [Wilson's construction of the Leech lattice](https://www.sciencedirect.com/science/article/pii/S0021869309001458) uses integral octonions. The two constructions can be displayed separately,
 ```math
 \text{icosians}\longrightarrow E_8,\qquad \text{integral octonions and additional constraints}\longrightarrow\Lambda_{24}.
 ```
-The second construction requires extra structure beyond the quaternion subgroup inclusions.
+In [§3 of the same article](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/wilsonleech.pdf#page=2) each component of the triple belongs to a copy of $E_8$. Membership conditions also constrain the three pairwise sums and the total. The quaternion subgroup inclusions provide none of these gluing conditions.
 
 ### 02.18.3 The dimension-8 forcing network [synthesis]
 
@@ -1533,61 +1533,61 @@ The number eight plays several roles. Each occurrence answers a different questi
 | $E_8$ lattice | Rank over the integers |
 | Vector representation of $\mathrm{Spin}(8)$ | Dimension of the representation |
 
-- **Integer doubles.** Begin with $\mathbb Z$ and double by the product of Book 04 §04.8. The rank
+- **Integer doubles.** Begin with $\mathbb Z$ and double by the [product of Book 04 §04.8](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#048-charged-leptons-as-a-concrete-finite-variational-selector-family). The rank
   after $k$ steps is $2^k$. Define $q$ by squaring at level zero and adding the two squares at each double.
-  The [integer theorem](../03_FORMALIZATION/D0/Algebra/D0InternalDimensionSelector.lean) proves $q(xy)=q(x)q(y)$ for all octonion coordinates by polynomial expansion. It holds at earlier stages by $x\mapsto(x,0)$.
-  Since $q(x)>0$ away from zero, no such stage has zero divisors. At rank 16 the nonzero factors $e_1+e_{10}$ and $e_4-e_{15}$ multiply to zero. The same inclusion preserves that pair at every later stage.
-  Thus norm composition and absence of zero divisors both select precisely ranks $1,2,4,8$ **in this tower**. At
-  rank eight, $(e_1e_2)e_4\ne e_1(e_2e_4)$ rules out a faithful multiplicative map into any associative matrix algebra.
-- **Real algebras.** The [global classification](../03_FORMALIZATION/D0/Algebra/HurwitzLocalBoundary.lean) for arbitrary unital bilinear products preserving the
-  Euclidean norm is external. The [phase comparison](../03_FORMALIZATION/D0/NumberTheory/EXTERNAL_BACKGROUND_HURWITZ_MINIMAX.md) in §02.32 concerns continued fractions.
-- **Periodicity.** Real Clifford algebras are eight-periodic up to matrix factors. Real K-theory has period eight and complex K-theory period two.
+  The [integer theorem](../03_FORMALIZATION/D0/Algebra/D0InternalDimensionSelector.lean#L71-L120) proves $q(xy)=q(x)q(y)$ for all octonion coordinates by polynomial expansion. It holds at earlier stages by $x\mapsto(x,0)$.
+  Since $q(x)>0$ away from zero, no such stage has zero divisors. At rank 16 the [nonzero factors](../03_FORMALIZATION/D0/Algebra/SedenionTower.lean#L81-L101) $e_1+e_{10}$ and $e_4-e_{15}$ multiply to zero. The same inclusion preserves that pair at every later stage.
+  Thus norm composition and absence of zero divisors [both select](../03_FORMALIZATION/D0/Algebra/D0InternalDimensionSelector.lean#L124-L151) precisely ranks $1,2,4,8$ **in this tower**. At
+  rank eight, $(e_1e_2)e_4\ne e_1(e_2e_4)$ rules out a [faithful multiplicative map](../03_FORMALIZATION/D0/Algebra/D0InternalDimensionSelector.lean#L197-L203) into any associative matrix algebra.
+- **Real algebras.** [HurwitzLocalBoundary](../03_FORMALIZATION/D0/Algebra/HurwitzLocalBoundary.lean#L58-L71) formulates the dimension question for arbitrary real unital bilinear products preserving the
+  Euclidean norm. The [classification](https://arxiv.org/pdf/math/0105155#page=5) is external. The other [Hurwitz theorem](../03_FORMALIZATION/D0/NumberTheory/EXTERNAL_BACKGROUND_HURWITZ_MINIMAX.md) in §02.32 concerns continued fractions.
+- **Periodicity.** [Real Clifford algebras](https://arxiv.org/pdf/math/0105155#page=12) repeat after eight generators up to a matrix factor. For compact spaces, [Bott periodicity](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/husemoller.pdf#page=162) gives period eight for real K-theory and two for complex K-theory.
 - **Quaternion subgroups.** The orders in §02.18.2 are 8, 24 and 120.
 - **Lattices.** Classification of positive definite even unimodular lattices of rank eight is used externally (`ASSUMP-MORDELL-E8`).
-- **Triality.** Permuting the three outer nodes of the `D₄` diagram exchanges the vector and two half-spin representations of `Spin(8)`.
+- **Triality.** The [outer automorphisms](https://arxiv.org/pdf/math/0105155#page=16) permuting the three outer nodes of the `D₄` diagram exchange the vector and two half-spin representations of `Spin(8)`.
 
 The finite checks in `D0-DIM8-NETWORK-001`
-([DimensionEightNetwork](../03_FORMALIZATION/D0/Synthesis/DimensionEightNetwork.lean), `vp_dim8_network.py`) include `8=2·4`, the tower
+([DimensionEightNetwork](../03_FORMALIZATION/D0/Synthesis/DimensionEightNetwork.lean#L41-L100), [`vp_dim8_network.py`](../04_CERTIFICATES/vp_dim8_network.py)) include `8=2·4`, the tower
 indices `3,5,15`, the `E₈` Gram test, the three
-legs of a given `D₄` diagram and `3!=6`. These
+legs of a given `D₄` diagram and $3!=6$. These
 checks use the displayed numbers. They do not
 prove periodicity, classification or triality.
 
 **Limits of the comparison**
 
 1. Three representations count representation types. Relating
-  these to fermion generations requires an explicit physical map.
-2. The proposed ratio `C_max=3/8` uses rank and signed-label count
-  (`D0-COMPACTNESS-DEF-FORCING-001`). It has a separate physical interpretation.
+   these to fermion generations requires an explicit physical map.
+2. The ratio of adjacency rank to signed-label count is $3/8$. [Compactness](../03_FORMALIZATION/D0/Gravity/CompactnessLimit.lean#L61-L67) gives $m/R=3/8$ at $R=8m/3$ and $1/2$ at $R=2m$ for $m>0$
+   (`D0-COMPACTNESS-DEF-FORCING-001`). Identifying the first radius with a physical threshold needs [additional assumptions](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#07511-which-radius). The rank calculation supplies no radius.
 3. The Leech lattice has rank 24. It cannot be identified by dimension with a 30-dimensional kernel.
 
-The icosian construction uses the field `ℚ(√5)`. It illustrates how a degree-two
-field and four quaternion coordinates give eight rational coordinates.
+Four quaternion coordinates over $\mathbb Q(\sqrt5)$ give eight rational coordinates. To obtain a lattice one also needs
+an integral module and a form, as in §02.18.2.
 
 ### 02.18.4 The zone matrix `M` and its active spectrum
 
-**Before normalization.** Let $C$ lift zone values to vertex functions, $n=(9,11,13)$ and $D_W=\operatorname{diag}(24,22,20)$.
-Adjacency and degree satisfy $AC=CQ$, $DC=CD_W$. In zone order,
+**Before normalization.** On $K(9,11,13)$ let $C_{vi}$ be 1 if vertex $v$ belongs to zone $i$ and 0 otherwise. Put $n=(9,11,13)^\top$ and $D_W=\operatorname{diag}(24,22,20)$.
+For adjacency $A$ and degree $D$ [counting neighbors](../03_FORMALIZATION/D0/Synthesis/SceneNormalizedQuotientDescent.lean#L100-L111) gives $AC=CQ$, $DC=CD_W$. In zone order,
 $$
 Q=A_W=\mathbf1n^\top-\operatorname{diag}n=
 \begin{pmatrix}0&11&13\\9&0&13\\9&11&0\end{pmatrix},\qquad
 M=D_W^{-1}Q=\begin{pmatrix}0&11/24&13/24\\9/22&0&13/22\\9/20&11/20&0\end{pmatrix}.
 $$
-For $Q$ the cubic $x^3-359x-2574$ has no root modulo 5. Monicity excludes rational roots.
-Each real root gives a nonzero eigenvector with entries $1/(n_i+x)$ (`D0-TRANSPORT-CLOSED-FORM-001`).
-A single root generates a degree-three field, which cannot contain $\varphi$ (`D0-TRANSPORT-FIELD-NO-GOLDEN-001`).
+For $Q$ the cubic $x^3-359x-2574$ takes residues $1,3,1,1,4$ at $0,1,2,3,4$ modulo 5. Monicity excludes rational roots. As [self-adjointness with weights $n_i$](../03_FORMALIZATION/D0/Spectral/TransportSelfAdjoint.lean#L16-L27) shows, the three roots are real.
+For each root $x$, [clearing denominators](../03_FORMALIZATION/D0/Spectral/TransportClosedForm.lean#L36-L69) gives $\sum_i n_i/(n_i+x)=1$. Hence the entries $1/(n_i+x)$ give a nonzero eigenvector (`D0-TRANSPORT-CLOSED-FORM-001`).
+[One root](../03_FORMALIZATION/D0/Synthesis/TransportFieldNoGolden.lean#L46-L82) generates a field of degree three over $\mathbb Q$. A quadratic subfield would require two to divide three (`D0-TRANSPORT-FIELD-NO-GOLDEN-001`). The [splitting field](../03_FORMALIZATION/D0/Synthesis/TransportCubicGaloisS3.lean#L280-L294) has degree six and Galois group $S_3$. For $d=5,10$ both $d$ and $6185264d$ are nonsquares, where $6185264=2^4\cdot193\cdot2003$ is the discriminant. The [sign argument](../03_FORMALIZATION/D0/Synthesis/TransportCubicGaloisS3.lean#L337-L472) then excludes $\sqrt d$ even from this larger field.
 
-**How many parameters survive?** Permutations within each zone leave a free $3\times3$ block on the zone constants
-and a scalar on each of the three zero-sum spaces (`D0-EQUIVARIANT-MATRIX-STRUCTURE-001`).
-Commuting with adjacency also requires the first block to commute with $Q$.
-Since $e_0,Qe_0,Q^2e_0$ span, this block is uniquely $aI+bQ+cQ^2$. The dimension drops from 12 to 6
-([Lean](../03_FORMALIZATION/D0/Spectral/JointCommutant.lean), `D0-SCENE-JOINT-COMMUTANT-SIX-001`).
+**How many parameters survive?** Work over $\mathbb Q$. Within-zone permutations preserve the constant vectors in each zone and their zero-sum complements. Commuting with all these permutations allows an arbitrary $3\times3$ block on the zone constants
+and a scalar on each zero-sum space (`D0-EQUIVARIANT-MATRIX-STRUCTURE-001`). Indeed, off-diagonal zone blocks are constant and each diagonal block has constant diagonal and constant off-diagonal entries.
+Commuting with adjacency also requires the first block to commute with $Q$. Such a map is determined by its value on $e_0$ because the columns $e_0,Qe_0,Q^2e_0$ have determinant $-162$.
+A unique $aI+bQ+cQ^2$ has this same value and commutes with $Q$. The dimension drops from $9+3=12$ to $3+3=6$
+([Lean](../03_FORMALIZATION/D0/Spectral/JointCommutant.lean#L255-L278), `D0-SCENE-JOINT-COMMUTANT-SIX-001`).
 
-**After normalization.** $M$ has unit row sums and polynomial $(x-1)(x^2+x+39/160)$. The eigenvalues are
-$1,-1/2\pm\sqrt{10}/40$ (`D0-LAPLACIAN-SPECTRUM-FIX-001`, `vp_laplacian_3x3_correct.py`).
-For $I-M$ the nonzero roots satisfy $(40x-60)^2=10$ (`D0-SYMMETRIC-FUNCTION-ACTIVE-SPECTRUM-001`).
-The degrees recover the zones. The stationary weights $\pi=(216,242,260)$ satisfy $\pi_iM_{ij}=n_i n_j$
-for $i\ne j$, and $(I-D^{-1}A)C=C(I-M)$ (`D0-SCENE-NORMALIZED-QUOTIENT-DESCENT-001`).
+**After normalization.** $M$ has unit row sums. Its trace is zero and determinant $39/160$, giving [characteristic polynomial](../03_FORMALIZATION/D0/Spectral/ZoneMatrixSpectrum.lean#L67-L84) $(x-1)(x^2+x+39/160)$. The eigenvalues are
+$1,-1/2\pm\sqrt{10}/40$ (`D0-LAPLACIAN-SPECTRUM-FIX-001`, [`vp_laplacian_3x3_correct.py`](../04_CERTIFICATES/vp_laplacian_3x3_correct.py)). Row normalization changes the operator and its field of eigenvalues.
+For $I-M$ the nonzero roots satisfy $(40x-60)^2=10$ (`D0-SYMMETRIC-FUNCTION-ACTIVE-SPECTRUM-001`). Their sum is 3 and their product $359/160$, used in §02.15.
+The [degrees recover the zones](../03_FORMALIZATION/D0/Synthesis/SceneNormalizedQuotientDescent.lean#L138-L154). The stationary weights $\pi=(216,242,260)$ satisfy $\pi_iM_{ij}=n_i n_j$
+for $i\ne j$, and [$(I-D^{-1}A)C=C(I-M)$](../03_FORMALIZATION/D0/Synthesis/SceneNormalizedQuotientDescent.lean#L221-L234) (`D0-SCENE-NORMALIZED-QUOTIENT-DESCENT-001`).
 
 **Two active modes.** Set
 
@@ -1596,7 +1596,7 @@ T_2=\begin{pmatrix}3/2&1/16\\1/10&3/2\end{pmatrix},
 \qquad X=\begin{pmatrix}-132&55\\-24&-120\\132&66\end{pmatrix}.
 $$
 
-With $Y$ from [activeRetraction](../03_FORMALIZATION/D0/Synthesis/PhasonActiveSceneConjugacy.lean), direct multiplication gives
+Set $Y=\tfrac1{47388}\begin{pmatrix}-186&11&175\\156&-264&108\end{pmatrix}$ as in [activeRetraction](../03_FORMALIZATION/D0/Synthesis/PhasonActiveSceneConjugacy.lean#L38-L57). Direct multiplication gives
 
 $$
 \begin{aligned}
@@ -1606,11 +1606,11 @@ XY&=P_{\mathrm{act}}=I-\frac{\mathbf1\pi}{718}
 \end{aligned}
 $$
 
-Hence $\operatorname{im}X=\ker\pi$ and $Y(I-M)X=T_2$. This is conjugacy on the degree-weighted subspace
-(`D0-PHASON-ACTIVE-SCENE-CONJUGACY-001`). Replacing $X,Y$ by $2X,Y/2$ preserves
-all five identities. Book 08 still needs dynamics for pressure and redshift.
+Hence $\operatorname{im}X=\ker\pi$ and $Y(I-M)X=T_2$. The [conjugacy](../03_FORMALIZATION/D0/Synthesis/PhasonActiveSceneConjugacy.lean#L267-L276) is on the degree-weighted subspace. Uniform summation instead gives $\mathbf1^\top X=(-24,1)$
+(`D0-PHASON-ACTIVE-SCENE-CONJUGACY-001`). Replacing $X,Y$ by $2X,Y/2$ preserves all five identities. For $Q$ in place of $I-M$ [every rational intertwiner vanishes](../03_FORMALIZATION/D0/Synthesis/PhasonActiveSceneConjugacy.lean#L319-L333).
+[Book 08](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0812-from-two-eigenvalues-to-a-bao-hypothesis) still needs dynamics for pressure and redshift.
 
-**Keeping the previous vertex.** There are $m=359$ edges and $n=33$ vertices.
+**Keeping the previous vertex.** Work over the reals with $m=359$ edges and $n=33$ vertices. Here $n$ is a count.
 On the $2m$ directed edges let $J$ reverse each orientation, and let $S,T$ sum
 over tails and heads. Then $SJ=T$, $ST^\top=A$ and $TT^\top=D$. Give a reversal
 weight $t$ and every other permitted continuation weight one. With $h=1-t$, put
@@ -1621,7 +1621,7 @@ B_t=T^\top S-hJ,\qquad
 H_t=\begin{pmatrix}A&-hI\\D-hI&0\end{pmatrix}.
 $$
 
-Multiplying the two rows gives $\Phi B_t=H_t\Phi$. A calculation on the whole space gives
+Multiplication gives [the two rows](../03_FORMALIZATION/D0/Integration/V15/Feshbach.lean#L127-L136) of $\Phi B_t=H_t\Phi$. For the full determinant one obtains
 
 $$
 \det(I-uB_t)=(1-h^2u^2)^{m-n}
@@ -1638,22 +1638,22 @@ $$
 $$
 
 Each reversal pair contributes $f$ to $\det(I+rJ)$. Cancel $f^n$ in the polynomial identity before evaluation, so the result
-includes $r=\pm1$. See [bartholdi](../03_FORMALIZATION/D0/Integration/V15/Feshbach.lean) (`D0-SCENE-BARTHOLDI-TYPED-001`).
+includes $r=\pm1$. The [polynomial proof](../03_FORMALIZATION/D0/Integration/V15/Feshbach.lean#L86-L123) of `bartholdi` needs paired orientations, $SJ=T$ and $m\ge n$ over an integral domain (`D0-SCENE-BARTHOLDI-TYPED-001`).
 
 **Why the kernel has one extra dimension.** The two restrictions of $\Phi$ to the
 $J=\pm1$ subspaces reduce to unsigned and signed incidence. In the unsigned case a left
 null vector must change sign across each edge, so a triangle forces zero throughout
 the connected graph. In the signed case only constants remain. The ranks are $33,32$.
 
-Consequently $\ker\Phi$ splits into $326$ symmetric and $327$ antisymmetric dimensions. There $B_t=-hJ$. The kernel
+The images of the two restrictions lie in disjoint subspaces $(x,x)$ and $(x,-x)$. Thus $\operatorname{rank}\Phi=65$ and $\ker\Phi$ splits into $326$ symmetric and $327$ antisymmetric dimensions. There $B_t=-hJ$. The kernel
 determinant is $f^{326}(1-hu)$. The missing line in the vertex pair is tested by $(\mathbf1^\top,-\mathbf1^\top)$,
 a left eigenvector of $H_t$ with eigenvalue $h$. It contributes exactly the same extra factor. The
 [endpoint check](../04_CERTIFICATES/vp_xi_operator_family.py) verifies both counts (`D0-XI-OPERATOR-FAMILY-001`).
 
 **What the weight changes.** At $t=0$ immediate return is forbidden. At $t=1$ the
 determinant reduces to $\det(I-uA)$. At $t=\varphi^{-1}$ one has $h=t^2$. The
-[finite check](../04_CERTIFICATES/vp_scene_bartholdi_typed.py) compares all coefficients of the six
-edge types with the three-zone determinant for free $t$. This identity cannot choose the weight.
+[finite check](../04_CERTIFICATES/vp_scene_bartholdi_typed.py#L73-L101) compares the coefficients of the six
+edge types with the three-zone determinant for free $t$. The [full matrix tests](../04_CERTIFICATES/vp_scene_bartholdi_typed.py#L115-L155) use selected evaluations modulo primes. This identity cannot choose the weight.
 
 ## 02.19 What the proposed exponents count
 
@@ -1661,48 +1661,48 @@ These counts are exact under the stated rules. Each physical use needs a reason 
 
 ### 02.19.1 Electroweak depth `35`
 
-For a full support plus a rank-three term sharing one unit direction, the combined dimension is
+Suppose two subspaces in a common ambient space have dimensions $|V|$ and $\operatorname{rank}A$ and intersect in a line. The dimension of their sum is
 
 $$
-35=|V|+\operatorname{Rank}-1=33+3-1.
+35=|V|+\operatorname{rank}A-1=33+3-1.
 $$
 
-The calculation assumes a one-dimensional overlap. Compare three different counts.
+If the second subspace is simply $\operatorname{im}A$ inside the original vertex space, their intersection has dimension three and the sum still has dimension 33. Compare the counts.
 
 - `33` counts the support alone.
 - `36=33+3` counts the dimensions before removing the overlap.
 - `30=33−3` is the nullity of the adjacency operator.
 
-To use `35` as a radial exponent one must exhibit that overlap in the gate.
+To use 35 as a radial exponent one must exhibit the overlap in the gate. [Book 04 §04.7](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#047-electroweak-radial-depth-as-a-concrete-finite-variational-selector) also obtains 35 from [Euler's totient of 710 divided by eight](../03_FORMALIZATION/D0/Combinatorics/PhaseUnfolding.lean#L8-L17). Agreement of the two integers supplies no identification of the two operations.
 
 ### 02.19.2 Weak-unlock depth `19` and action section `38`
 
-Let
+For the adjacency operator take the nullity per active mode,
 
 $$
-\gamma={|V|-\operatorname{Rank}\over \operatorname{Rank}}={33-3\over 3}=10.
+\gamma={|V|-\operatorname{rank} A\over \operatorname{rank} A}={33-3\over 3}=10.
 $$
 
-The proposed one-way rule counts two passes per unit of `γ` and removes one stop,
+In [Book 03 §03.18](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0318-counting-the-terminal-cycle), count two lists of length $\gamma$ in one orientation, outward and back. The turning point belongs to both lists and is counted once,
 
 $$
 N_{unlock}=2\gamma-1=19.
 $$
 
-Doubling for the complete forward and return cycle gives
+Counting both orientations separately gives
 
 $$
 N_{act}=2N_{unlock}=38.
 $$
 
-The coefficient `38` is dimensionless. Converting to MeV with the electron mass introduces a calibration.
+The coefficient 38 is dimensionless. [One electron rest energy per visit](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units) sets $\Lambda_{\rm act}=38m_ec^2$. The neutron comparison in [§04.13](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0413-baryon-support-and-nucleon-readout) additionally uses 19 as an exponent in its rate law.
 
 ### 02.19.3 Gravity line-depth `99`
 
 The number of ordered pairs from the first zone to the second is
 
 $$
-D_L=V_9V_{11}=9\cdot 11=99.
+n_{\rm pair}=|V_9\times V_{11}|=9\cdot11=99.
 $$
 
 Compare related quantities.
@@ -1711,27 +1711,27 @@ Compare related quantities.
 - `33` counts all vertices.
 - Rank and nullity measure the image and kernel of the adjacency map.
 
-Book 07 must supply the relation between this pair count and the exponent of a length scale.
+[Book 07 §07.20](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0720-the-line-index-and-the-depth) distinguishes this count from the multiplier $D_L=8\varphi^{n_{\rm pair}}(1+\delta_0/13)$. To obtain $\varphi^{99}$ one needs a scale rule. For example, on the [99-dimensional pair space](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0722-which-choice-produces-99) the operator $\varphi I$ has determinant $\varphi^{99}$ and norm $\varphi$.
 
 ### 02.19.4 Electromagnetic residual exponent
 
-The residual exponent in the electromagnetic normalization is
+[§02.13.6](#02136-analytic-proof-cell-for-the-electromagnetic-residual-exponent) gives the leading fraction and the correction. To check the choice of 12 in its denominator, compare the dimensions of the gauge algebra and the space of equivariant matrices from [§02.18.4](#02184-the-zone-matrix-m-and-its-active-spectrum).
 
 $$
-{5\over 8}+{\delta_0\over384},
-\qquad
-{5\over8}={|ABCD|+1\over |\Omega_8|},
-\qquad
-{1\over384}={1\over |\Omega_8|\,|ABCD|\,\dim\mathfrak g_{light}}.
+\begin{aligned}
+\dim\mathfrak g_{\rm light}&=8+3+1=12,\\
+\dim\operatorname{End}_{\rm equiv}(V)&=9+1+1+1=12,\\
+\dim\{T\in\operatorname{End}_{\rm equiv}(V):TA=AT\}&=3+1+1+1=6.
+\end{aligned}
 $$
 
-Here `|ABCD|=4`, `|Ω8|=8`, and
+Here $V$ denotes the rational vertex space. In the second line the $3\times3$ block has a scalar centre and each of the three scalar blocks contributes another central direction. Hence the centre has dimension four. The proposed gauge algebra has centre of dimension one. Substitution of the third count in the correction would give
 
 $$
-\dim\mathfrak g_{light}=\dim SU(3)+\dim SU(2)+\dim U(1)=8+3+1=12.
+\frac{\delta_0}{8\cdot4\cdot6}=2\frac{\delta_0}{384}.
 $$
 
-These counts reproduce §02.13.6. The 12 parameters in §02.18.4 have a different decomposition, $9+1+1+1$, and adjacency reduces that number to six. Neither count specifies a duration or price per crossing (`D0-TRANSPORT-FORK-ENDGAME-001`).
+The [dimension comparison](../03_FORMALIZATION/D0/Synthesis/TransportForkEndgame.lean#L31-L52) in `D0-TRANSPORT-FORK-ENDGAME-001` distinguishes the roles of these numbers. A duration or price per crossing still requires a rule.
 
 ### 02.19B Topological stratification of forces (the 0-1-2 skeleton)
 
@@ -1743,7 +1743,7 @@ The clique complex of `K(9,11,13)` has vertices, edges and triangles [^b02-43]. 
 2. The 359-dimensional edge space supports transport. A phase assignment and its coupling to a probe require extra data.
 3. The 1287-dimensional face space supports fluxes. The four-state commutator in §02.9A has no built-in face index.
 
-Orthogonality of degrees in a direct sum is compatible with nonzero maps between them. For example, the boundary of an oriented edge is the difference of its endpoints. The rank three and nullity thirty above describe adjacency. The boundary from edges to vertices has rank 32 for this connected graph.
+Orthogonality of degrees in a direct sum allows nonzero maps between them. The boundary of an oriented edge is the difference of its endpoints. For part sizes $p+1,q+1,r+1$ take $(p,q,r)=(8,10,12)$. The [rational boundary ranks](../03_FORMALIZATION/D0/Topology/GenericTripartiteHomology.lean#L883-L898) are 32 and 327. The corresponding nullities are $359-32=327$ and $1287-327=960$. The ranks three and thirty for image and kernel above concern adjacency.
 
 To obtain a force law one must vary the actual action. Counts and traces on the three chain spaces alone leave that problem open.
 
@@ -1753,21 +1753,21 @@ Consider the following proposed interpretations of the finite labels and counts 
 
 **Electroweak candidates [^b02-46].** Two familiar groups arise under explicit assumptions.
 
-- The group of all unit quaternions is `Sp(1)≅SU(2)`. The purely imaginary unit quaternions form a sphere and fail closure since `i²=−1`. The finite subgroup `Q₈` does not select a continuous action.
+- For $q=z+w j$ with $z,w\in\mathbb C$ and $jz=\bar z j$, the matrix $\begin{pmatrix}z&w\\-\bar w&\bar z\end{pmatrix}$ preserves quaternion multiplication and has determinant $|z|^2+|w|^2$. Unit quaternions give exactly $SU(2)$. The purely imaginary units alone fail closure since $i^2=-1$. The subgroup $Q_8$ does not select the continuous action.
 - Unit complex phases form `U(1)`. A finite edge count alone specifies neither phases nor their holonomy.
 
-If these actions commute and are independent, their direct product has Lie algebra of dimension four. The colour algebra `su(3)` adds eight. Shared central elements can matter to the global group.
+If the actions commute, they define an action of $SU(2)\times U(1)$. With discrete kernel its image has Lie algebra of dimension four. The colour algebra $\mathfrak{su}(3)$ adds eight in a direct sum. For a nontrivial central kernel see the [six multiplets](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#the-fixed-representation-and-the-charge-equations).
 
-Classifying division algebras requires a division law, a norm and the appropriate associativity hypotheses. A finite detector has not yet been shown to carry those structures or the required representations.
+For the associative real classification check finite dimension, a unit and division. For the [normed classification](#02183-the-dimension-8-forcing-network-synthesis) check a multiplicative norm. A finite detector still needs a construction of the algebra and its representation.
 
 **Gravity proposal [^b02-47].** The 24 Hurwitz units form a finite set. Its permutation group is finite, so counting those units cannot produce a fourteen-dimensional continuous automorphism group. The equality `38=24+14` supplies no variation of archive pressure. Derive that variation from the same operation as the price in Book 03.
 
-Keep this proposal separate from the conditional counts in §02.19.2.
+In [§02.19.2](#02192-weak-unlock-depth-19-and-action-section-38) the count 38 uses a traversal rule. Its [consumption in the action](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#036-single-full-cycle-action-section) requires a separate calibration.
 ## 02.20 Convex-response coupling theorem
 
 ### 02.20.1 Finite response coupling
 
-Give `X_N` and `Y_N` finite laws and a common test space. Seek a stochastic kernel `K_N(y|x)` taking the first law to the second. Require the specified order
+Let $X_N,Y_N$ have finite laws $\mu,\nu$ on a common test space. Seek nonnegative rows $K_N(y\mid x)$ summing to one with $\sum_x\mu(x)K_N(y\mid x)=\nu(y)$. Fix a family of convex tests and require
 
 ```math
 X_N \preceq_{D0,cx} Y_N,
@@ -1778,10 +1778,10 @@ meaning
 ```math
 \mathbb E\,\Phi_N(X_N) \le \mathbb E\,\Phi_N(Y_N)
 \quad
-\forall\Phi_N\in Test_{D0}(N),
+\forall\Phi_N\in\mathrm{Test}_{D0}(N),
 ```
 
-and require one of the following conditional identities on positive-mass inputs,
+and fix a vector-valued response $\mathcal R_N$. On every input $x$ of positive mass the conditional mean is $\sum_y K_N(y\mid x)\mathcal R_N(y)$. Require either exact recovery,
 
 ```math
 \mathbb E_{K_N}[\mathcal R_N(Y_N)\mid X_N]
@@ -1789,7 +1789,7 @@ and require one of the following conditional identities on positive-mass inputs,
 \mathcal R_N(X_N)
 ```
 
-or
+or recovery after a specified loss map,
 
 ```math
 \mathbb E_{K_N}[\mathcal R_N(Y_N)\mid X_N]
@@ -1797,23 +1797,23 @@ or
 \pi_{loss}\mathcal R_N(X_N).
 ```
 
-If maximum conditional entropy is part of the protocol, take
+If maximum conditional entropy is part of the protocol, use $H(Y_N\mid X_N)=\sum_x\mu(x) H(K_N(\cdot\mid x))$ and take
 
 ```math
 K_N^*\in\arg\max_{K_N} H(Y_N\mid X_N).
 ```
 
-With fixed marginals, fixed response and fixed loss map, the feasible set is a closed convex subset of a finite product of simplices. If nonempty it is compact. Continuity gives existence, and strict concavity on rows of positive input mass gives uniqueness there.
+With fixed marginals, response and loss map, these row and column constraints are affine in $K_N$. The test inequalities depend only on the marginals. If the feasible set is nonempty it is compact and convex. Continuity gives existence and strict concavity of entropy on positive-mass rows gives uniqueness there. Rows with $\mu(x)=0$ never affect this objective.
 
 ### 02.20.2 Proof-cell role
 
-A restricted family of tests need not imply existence of the required coupling. Exhibit one or prove feasibility separately. Additional gauge identifications must preserve the stated responses.
+**Feasibility check.** With identity response and exact recovery, conditional Jensen gives the order for every convex test. A restricted family need not suffice. Take $X_N$ uniform on $\{-1,1\}$ and $Y_N=0$. All affine tests agree, yet the only output has conditional mean zero in both rows. The convex test $x^2$ detects the failure.
 
-For an application give the kernel, the response tests it preserves and its domain of validity.
+With $\pi_{\rm loss}=0$ the same example satisfies the second identity and passes the affine tests. Jensen then compares the **lost** response $\pi_{\rm loss}\mathcal R_N(X_N)$ with $\mathcal R_N(Y_N)$. Specify separately what survives any further identification.
 
 ## 02.21 Maximum entropy on a finite response grid
 
-Consider one row of a coupling on a finite scalar grid `{y_j}`. With a prescribed mean `r` and no additional marginal constraint maximize
+Consider one row of a coupling on a nonempty finite scalar grid $\{y_j\}$. Keep the indices distinct even if some values coincide. With prescribed mean $r$, no further marginal constraint and $0\log0=0$, maximize
 
 ```math
 H(q)=-\sum_j q_j\log q_j
@@ -1825,47 +1825,47 @@ subject to
 q_j\ge 0,\qquad \sum_jq_j=1,\qquad \sum_jq_jy_j=r.
 ```
 
-For `min y_j < r < max y_j` the Lagrange multiplier equations give
+For $\min_j y_j<r<\max_j y_j$ the strictly positive candidate from the multiplier equations is
 
 ```math
 q_j^*(r)=\frac{\exp(\theta(r)y_j)}{\sum_k\exp(\theta(r)y_k)},
 ```
 
-The mean is the derivative of the log partition sum. Its derivative is the strictly positive variance, and its limits as `θ→±∞` are the two endpoints. Thus one value of `θ` realizes any interior mean. Strict concavity gives uniqueness.
+Write $Z(\theta)=\sum_j e^{\theta y_j}$. The mean $(\log Z)'$ tends to the endpoints as $\theta\to\pm\infty$ and has derivative $\operatorname{Var}_\theta(y)>0$. Thus exactly one $\theta$ realizes the mean. For any feasible $q$, $\sum_j q_j\log q^*_j=\theta r-\log Z$ is fixed. Hence $H(q^*)-H(q)=\sum_{q_j>0}q_j\log(q_j/q_j^*)\ge0$ by $\log t\le t-1$, with equality only at $q=q^*$.
 
-At an endpoint use the uniform distribution over the indices attaining it. Outside the interval the problem is infeasible. If a target marginal is prescribed across rows, those rows must be solved jointly.
+At an endpoint the mean forces support on the extremizing indices. Uniform weights there maximize entropy. This also covers a constant grid. Outside the interval the problem is infeasible. With a prescribed output marginal the row optima may be incompatible. For example, on $(-1,0,1)$ a single row with mean zero has uniform optimum, but the marginal concentrated at zero forces the middle index. See [Book 06 §06.25](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0625-rgforgetting-as-an-executed-finite-entropy-bridge) for the use of the row formula.
 
 ## 02.22 Applications to finite measurements
 
 ### 02.22.1 Theorem: finite positive-frame representation
 
-A positive normalized linear functional on the full finite matrix algebra has a unique positive trace-one representative `W_N` by trace duality. In that setting
+Let $B_N$ be a positive complex-linear functional on the full finite matrix algebra with $B_N(I)=1$. On matrix units set $(W_N)_{ji}=B_N(E_{ij})$. This fixes every entry, $\operatorname{Tr}W_N=1$ and $v^\dagger W_Nv=B_N(vv^\dagger)\ge0$. Expansion in matrix units gives
 
 ```math
 B_N(E)=\operatorname{Tr}(E W_N).
 ```
 
-A restricted set of effects may leave matrix entries undetermined. For example, diagonal projectors cannot see coherences. For a specified detector response with positive trace choose
+Restricted effects may leave entries undetermined. In [§02.28](#0228-bornepr-assumption-split) diagonal projectors cannot see coherences. To model a particular detector one may instead start from a nonzero matrix $D_N$ and define the functional using
 
 ```math
 W_N=R_N/\operatorname{Tr}(R_N),\qquad R_N=D_N^\dagger D_N.
 ```
 
-The resulting probabilities are
+Since $\operatorname{Tr}R_N=\sum_{i,j}|(D_N)_{ij}|^2>0$, a family of positive effects $\Pi_a$ summing to $I$ then gives nonnegative probabilities of total one,
 
 ```math
 P_N(a)=B_N(\Pi_a)=\frac{\operatorname{Tr}(\Pi_a R_N)}{\operatorname{Tr}(R_N)}.
 ```
 
-[BornFinite](../03_FORMALIZATION/D0/Core/BornFinite.lean) addresses the normalization step. Fix a finite family $r_i\ge0$ with positive total $R$ and require response recovery
+[BornFinite](../03_FORMALIZATION/D0/Core/BornFinite.lean#L98-L115) formalizes **scalar normalization** over $\mathbb Q$. Fix a finite family $r_i\ge0$ with positive total $R$ and require response recovery
 
 ```math
 p_iR=r_i,\qquad R=\sum_i r_i.
 ```
 
-Dividing by $R$ and summing give $p_i=r_i/R$, $p_i\ge0$ and $\sum_i p_i=1$. The last equality is redundant as an input. This is the scope of `D0-QM-BORN-001` and `D0-QM-BORN-002`. For a record which already stores probabilities, the corresponding fields of `TwoOutcomeBorn` are assumptions.
+[Division and summation](../03_FORMALIZATION/D0/Core/BornFinite.lean#L140-L156) give $p_i=r_i/R$, $p_i\ge0$ and $\sum_i p_i=1$. Normalization is redundant as an input here. [`D0-QM-BORN-001` and `D0-QM-BORN-002`](../03_FORMALIZATION/D0/Born.lean#L8-L35) also cover records such as `TwoOutcomeBorn` where nonnegativity and normalization are supplied.
 
-Two positive-total families give the same probabilities exactly when $s_i=c r_i$ throughout, with $c=\sum_i s_i/R$. A single calibrated event $E$ with $r(E)>0$ recovers $R=r(E)/p(E)$. Its
+Two positive-total families yield [identical probabilities](../03_FORMALIZATION/D0/Core/BornFinite.lean#L157-L178) exactly when $s_i=c r_i$ for all $i$, with $c=(\sum_i s_i)/R$. One calibrated event $E$ with $r(E)>0$ recovers $R=r(E)/p(E)$. Its
 unnormalized weight must be known on [this very history](../90_ARCHIVE/d0_strategy_2026_12_21/D0-prefix-2026-12-21.md#L1284-L1319). Rescaling the reference along with the signal defeats the test.
 
 ```text
@@ -1874,22 +1874,22 @@ D0.finite_born_no_alternative_readout
 D0.finite_response_equal_weights_iff
 ```
 
-[BornFiniteEffects](../03_FORMALIZATION/D0/Core/BornFiniteEffects.lean) applies the same argument to frames, coarse-grained outcomes and product responses. If two unequal positive responses are reported in
-the ratio $(r_i/r_j)^e$ for a natural exponent $e$, recovery forces $e=1$. Equal channels cannot test this. Each conclusion assumes a response rule. A derivation of the physical response must come earlier.
+[BornFiniteEffects](../03_FORMALIZATION/D0/Core/BornFiniteEffects.lean#L17-L30) uses nonnegative rational arrays $r_i=\sum_s e_{is}d_s$. It treats sums over fibres and [assumes factorization](../03_FORMALIZATION/D0/Core/BornFiniteEffects.lean#L155-L163) for a product response. For two unequal positive responses,
+if the reported ratio is $(r_i/r_j)^e$ with $e\in\mathbb N$, recovery [forces $e=1$](../03_FORMALIZATION/D0/Core/BornFiniteEffects.lean#L129-L142). Equal channels cannot test this. Supplying the actual detector response remains a physical obligation.
 
 ### 02.22.2 Theorem: finite entropy/coupling macro bridge source
 
-Start with the random variable assigned to the proposed operator
+Specify a projector $\Pi_N$ and a random readout of the proposed operator
 
 ```math
 \mathsf P_{archive}^{D0}=-\frac{\delta_0^8}{30}\Pi_N,
 ```
 
-The coefficient alone cannot ensure centering. The law in `vp_archive_subgaussian_hst_admissibility.py` is uniform on the eight points $\pm e_i/5$ in four dimensions. Its covariance is $I/100$. [Book 06 §06.26](../01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0626-fluctuations-of-a-finite-archive-source) proves comparison with a contracted Gaussian and constructs the entropy maximizer. The physical map from the operator to this fixed law remains open.
+A nonzero projector can give a constant nonzero expectation in a state on its image. Centering thus needs a separate assumption. The [finite check](../04_CERTIFICATES/vp_archive_subgaussian_hst_admissibility.py#L13-L48) uses the uniform law on the eight points $\pm e_i/5$ in four dimensions. Each component has variance $2/(8\cdot25)=1/100$ and distinct components have zero covariance. [Book 06 §06.26](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0626-fluctuations-of-a-finite-archive-source) proves convex comparison with a contracted Gaussian and constructs the entropy maximizer. The map from the operator to these atoms remains open.
 
 ### 02.22.3 Theorem: finite CHSH support
 
-For Pauli matrices `X,Z` the usual optimal choice gives `B=√2(X⊗X+Z⊗Z)`. The triangle inequality bounds its norm by `2√2` and the state `(|00⟩+|11⟩)/√2` attains the bound. A physical comparison needs a preparation, measurement settings and separation protocol.
+For Pauli matrices $X,Z$, set $A_0=X$, $A_1=Z$, $B_0=(X+Z)/\sqrt2$, $B_1=(X-Z)/\sqrt2$. The $B_j$ square to $I$ by anticommutation. Then $A_0\otimes(B_0+B_1)+A_1\otimes(B_0-B_1)=\sqrt2(X\otimes X+Z\otimes Z)$. Its norm is at most $2\sqrt2$ by the triangle inequality. Both tensor products fix $(|00\rangle+|11\rangle)/\sqrt2$, which attains the bound. This evaluates one operator. A physical comparison needs a preparation, measurement settings and separation protocol.
 
 ## 02.23 Testing a proposed count
 
@@ -1899,21 +1899,21 @@ A numerical check of a sensitive expression should identify
 operation -> count -> independent inputs -> controls -> consequence of failure.
 ```
 
-For instance `306`, `38` and `99` count different objects (§§02.11 and 02.19). Changing the integer tests the sensitivity of the formula. To investigate uniqueness, vary the allowed construction that produced the count.
+For instance, 306 compares two readout costs, 38 counts visits and 99 counts pairs. In [the lifetime calculation](../04_CERTIFICATES/vp_neutron_lifetime_rate_closure.py) replacing 19 by 18 tests the sensitivity to the exponent. To test uniqueness, vary the allowed construction of the traversal in [§02.19.2](#02192-weak-unlock-depth-19-and-action-section-38).
 
 ## 02.24 Atlas extension: electroweak depth 35
 
-For the proposed one-dimensional overlap in §02.19.1,
+For the overlap rule of [§02.19.1](#02191-electroweak-depth-35), let $k$ be the intersection dimension. Then
 $$
-D_{EW}=|V|+\operatorname{rank}(A)-1=33+3-1=35.
+D(k)=33+3-k,\qquad 0\le k\le3,\qquad D_{EW}=D(1)=35.
 $$
-Defining `res(n)=n−D_EW` gives
+Define $\mathrm{res}(n)=n-D_{EW}$. The [two controls](../04_CERTIFICATES/vp_v1132_gauge_matter_ward_anomaly.py#L57-L94) now have explicit interpretations,
 $$
-\mathrm{res}(34)=-1,
+\mathrm{res}(D(2))=\mathrm{res}(34)=-1,
 \qquad
-\mathrm{res}(36)=+1.
+\mathrm{res}(D(0))=\mathrm{res}(36)=+1.
 $$
-These residuals simply measure distance from the chosen count. The substantive question is whether an admissible operation could have a different overlap.
+All four dimensions can occur for abstract subspaces. Take the first 33 coordinate axes in dimension 36. Form a second space using $k$ of those axes and $3-k$ of the last three. An admissible gate may restrict $k$. The residuals alone cannot select it.
 
 ---
 
@@ -1923,38 +1923,38 @@ The same distinction applies to the unlock count, the electromagnetic exponent, 
 
 ## 02.26 External sources
 
-When using an external theorem give its hypotheses and show where the finite model satisfies them. Section 02.28 illustrates the distinction for measurement theory.
+For an external theorem identify the hypotheses and check them on the actual model. For example, compare the [full effect domain in §02.28](#0228-bornepr-assumption-split) with [a supplied finite response in §02.22.1](#02221-theorem-finite-positive-frame-representation).
 
 ## 02.27 Finite cochain Ward/anomaly closure
 
-Let `C_k` denote oriented chains of the clique complex of `K(9,11,13)`. Then
+Let $C_k$ denote oriented chains of the clique complex of $K(9,11,13)$ over a commutative ring. Dualizing the boundary maps gives the cochain complex with arrows reversed. For chains,
 
 ```math
 C_0\xleftarrow{\partial_1}C_1\xleftarrow{\partial_2}C_2,
 \qquad \partial_1\partial_2=0.
 ```
 
-In `D0-GAUGE-MATTER-001` the generic pair stores compatibility. For the [tripartite boundary matrices](../03_FORMALIZATION/D0/Topology/GenericTripartiteFirstHomologyRing.lean), `boundary1R_boundary2R_zero` proves it over any commutative ring. An edge current of the form $\partial_2 f$ therefore has zero boundary. A physical Ward identity requires a derivation of this form for the actual current.
+In `D0-GAUGE-MATTER-001` the [abstract pair](../03_FORMALIZATION/D0/Topology/BoundaryBoundary.lean#L5-L7) stores compatibility. For the tripartite boundary matrices, [`boundary1R_boundary2R_zero`](../03_FORMALIZATION/D0/Topology/GenericTripartiteFirstHomologyRing.lean#L346-L355) proves it. Moreover [`boundary_exact_R`](../03_FORMALIZATION/D0/Topology/GenericTripartiteFirstHomologyRing.lean#L399-L407) gives $\partial_1 j=0$ **if and only if** $j=\partial_2 f$ for some face chain $f$. A physical Ward identity requires a reason why the actual current satisfies either condition.
 
-For a specified left-handed Weyl inventory check
+For the [left-handed Weyl inventory](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#the-fixed-representation-and-the-charge-equations) with charges $(1/6,-2/3,1/3,-1/2,1,0)$ and multiplicities $(6,3,3,2,1,1)$ in the order $(q_L,u^c,d^c,\ell_L,e^c,\nu^c)$, check
 
 ```math
-A_{33Y}=0,
-A_{22Y}=0,
-A_{YYY}=0,
-A_{grav^2Y}=0.
+\begin{aligned} A_{33Y}&=2Y_q+Y_{u^c}+Y_{d^c}=0,&
+A_{22Y}&=3Y_q+Y_\ell=0,\\
+A_{YYY}&=\sum_i m_iY_i^3=0,&
+A_{grav^2Y}&=\sum_i m_iY_i=0.\end{aligned}
 ```
 
-In `D0-GAUGE-MATTER-002` the four sums vanish for the charges and multiplicities stated in Book 04. Omitting the charge $+1$ singlet changes the cubic and gravitational sums.
+The common nonzero group index has been divided out of each mixed sum. [`D0-GAUGE-MATTER-002`](../03_FORMALIZATION/D0/Gauge/AnomalySums.lean#L6-L28) checks exactly these four cancellations. [Omitting the charge $+1$ singlet](../04_CERTIFICATES/vp_v1132_gauge_matter_ward_anomaly.py#L76-L94) makes the last two sums $-1$ and leaves the first two zero.
 
 ### Conditions for the gauge interpretation
 
-Four different operations are involved.
+Keep four operations separate. Here path sums are finite and multiplication of reversible paths is taken in a group, for example loops at one base point modulo cancellation of immediate reversals. Open paths between different points need an explicit composition rule.
 
 **Scale change [^b02-48].** For a family of graph observables at consecutive levels write
 
 ```math
-g(k):=\pi_{k+1\to k}\big(g(k+1)\big)+r_k,
+g(k)=\pi_{k+1\to k}\big(g(k+1)\big)+r_k.
 ```
 
 Derive or bound the error `r_k` and give the projection and starting data. Without those inputs the equation can define a residual for arbitrary couplings.
@@ -1966,60 +1966,60 @@ Derive or bound the error `r_k` and give the projection and starting data. Witho
 **Complex representation [^b02-51].** In a group algebra of reversible paths write
 
 ```math
-\Big(\textstyle\sum a_\gamma\,\gamma\Big)^{\dagger}:=\sum a_\gamma^{*}\,\gamma^{-1},
+\Big(\textstyle\sum_\gamma a_\gamma\,\gamma\Big)^{\dagger}:=\sum_\gamma a_\gamma^{*}\,\gamma^{-1},\qquad \Pi_\rho(A)=\sum_\gamma \iota(a_\gamma)\rho(\gamma).
 ```
 
-Let the scalar involution be compatible with complex conjugation under the chosen embedding, and let `ρ` be a unitary character. The induced map `Π_ρ` then preserves multiplication and adjoints. For real coefficients in `ℚ(φ)` the compatible scalar involution is identity. The Galois exchange of `φ` and `ψ` does not implement complex conjugation. Setting `ψ=Π_ρ(A)` gives
+Here $A=\sum_\gamma a_\gamma\gamma$. Choose a scalar embedding $\iota$ with $\iota(a^*)=\overline{\iota(a)}$ and a **one-dimensional** unitary character $\rho$. Then $\rho(\gamma^{-1})=\overline{\rho(\gamma)}$ and multiplicativity gives a star homomorphism. For the real embedding of $\mathbb Q(\varphi)$ the involution is the identity. Exchanging $\varphi$ with its conjugate root fails the condition. For the complex amplitude $\psi=\Pi_\rho(A)$,
 
 ```math
-|\psi|^2=\Pi_\rho\big(AA^{\dagger}\big),
+|\psi|^2=\Pi_\rho\big(AA^{\dagger}\big).
 ```
 
-This is an identity in the chosen representation. Using it for probabilities still requires a response law and normalization.
+This identity still needs a response law and normalization to give probabilities. For a different representation, [`D0-QUATERNION-MIXED-CURVATURE-001`](../03_FORMALIZATION/D0/Geometry/QuaternionMixedCurvature.lean#L33-L52) gives $G(u)G(v)+G(v)G(u)=-2(u\cdot v)I$ and $[G(u),G(v)]=2G(u\times v)$ on real four-vectors. A scalar character kills commutators in the group algebra and cannot retain such noncommuting matrix data.
 
 ### 02.27.1 Bounds at fixed resolution [^b02-52]
 
-[LatticeHydroNoBlowup](../03_FORMALIZATION/D0/Dynamics/LatticeHydroNoBlowup.lean) proves the following bound for a finite matrix with entries bounded in magnitude by `B` and density at least `ρ_min>0` (`D0-HYDRO-NO-BLOWUP-KAPPA-001`).
+On a nonempty finite index set $N$ take a real matrix $L$ with entries bounded in magnitude by $B$ and $\rho_i\ge\rho_{\min}>0$. Set $W=\operatorname{diag}(\rho_i^{-1/2})$. The [trace power](../03_FORMALIZATION/D0/Geometry/SpectralActionLadder.lean#L16-L21) is $\operatorname{Tr}((WLW)^k)$ by the [weight convention](../03_FORMALIZATION/D0/Geometry/ConformalLaplacianTrace.lean#L14-L19). [LatticeHydroNoBlowup](../03_FORMALIZATION/D0/Dynamics/LatticeHydroNoBlowup.lean#L34-L66) states the following estimate (`D0-HYDRO-NO-BLOWUP-KAPPA-001`).
 
 $$
 |\mathrm{spectralTracePower}(L,\rho,k)|
  \le |N|^{k+1}(B/\rho_{\min})^k,\qquad k\ge3.
 $$
 
-The second conclusion is nonemptiness of the inverse limit of the specified archive system. Neither conclusion provides a
-velocity trajectory satisfying fluid equations. The bound can grow with the number of lattice sites and the inverse density floor.
+Each entry of $WLW$ has magnitude at most $B/\rho_{\min}$. [Bounding entries of successive powers and summing the diagonal](../03_FORMALIZATION/D0/Geometry/SpectralActionLadder.lean#L117-L150) gives the estimate. The wrapper selects $k\ge3$ while the matrix bound holds for every natural $k$. The other conclusion is [existence of a compatible thread](../03_FORMALIZATION/D0/Geometry/ArchiveRefinementTower.lean#L176-L186) in the archive.
+Neither conclusion provides a velocity trajectory satisfying fluid equations. The bound can grow with the number of sites and the inverse density floor.
 
-Finite dimension alone permits finite-time divergence, as in `x′=x²` with `x(0)=1`. A fluid regularity argument needs evolution estimates that persist under refinement. No continuum regularity claim follows here.
+Finite dimension allows $x'=x^2$, $x(0)=1$, with $x(t)=1/(1-t)$ diverging at $t=1$. A fluid regularity argument needs evolution estimates that persist under refinement.
 ## 02.28 Born/EPR assumption split
 
-Finite normalization (§02.22.1) needs nonnegative responses with positive sum and the recovery equation $p_i\sum_j r_j=r_i$. Using a trace requires specified effects
-and a detector representation. A single basis need not identify the state. The two states $(|0\rangle\pm|1\rangle)/\sqrt 2$ give the same probabilities in that basis.
+[Finite normalization](#02221-theorem-finite-positive-frame-representation) uses a nonnegative response with positive sum and the recovery equation $p_i\sum_j r_j=r_i$. Using a trace requires specified effects
+and a detector representation. The states $(|0\rangle\pm|1\rangle)/\sqrt 2$ both give $(1/2,1/2)$ in the original basis. The projector onto the plus state instead returns 1 and 0.
 
-[Busch](https://arxiv.org/abs/quant-ph/9909073) uses probability measures on effects, including the qubit case. [Masanes, Galley and Müller](https://arxiv.org/abs/1811.11060) use additional operational assumptions for the measurement postulates.
+[Busch's theorem on effects](https://arxiv.org/pdf/quant-ph/9909073v3#page=1) assumes probabilities on **all** effects, normalization at $I$ and countable additivity for sums bounded by $I$. This includes qubits. [Corollary 19 of Masanes, Galley and Müller](https://arxiv.org/pdf/1811.11060v2#page=14) uses the possibility of state estimation and closure under system composition for families of outcome probability functions. A finite response table supplies neither set of hypotheses.
 
-**Which real model?** [Renou et al.](https://arxiv.org/abs/2101.10873) test a real theory with specified composition and independent sources. [Barrios Hita et al.](https://arxiv.org/abs/2503.17307) change the composition rule. For two qubits put
-$S(x)=(\Re x,\Im x)$, $T(A)=\begin{pmatrix}\Re A&-\Im A\\\Im A&\Re A\end{pmatrix}$. Embed the real and imaginary flags as $(|00\rangle-|11\rangle)/\sqrt2$ and $(|01\rangle+|10\rangle)/\sqrt2$, leaving the two base indices alone. Call this isometry $E$. Then
+**Which real model?** [Figure 2 of Renou et al.](https://arxiv.org/pdf/2101.10873v2#page=4) uses two independent sources, three observers and the usual tensor product in the real model. [Barrios Hita et al.](https://arxiv.org/pdf/2503.17307v2#page=12) use a quotient in composing systems. To illustrate the difference for two qubits put
+$S(x)=(\Re x,\Im x)$, $T(A)=\begin{pmatrix}\Re A&-\Im A\\\Im A&\Re A\end{pmatrix}$. Send the real and imaginary flags to $(|00\rangle-|11\rangle)/\sqrt2$ and $(|01\rangle+|10\rangle)/\sqrt2$ respectively, leaving the two base indices alone. These flag vectors are orthonormal. For the resulting isometry $E:\mathbb R^8\to\mathbb R^{16}$,
 
 $$ (T(A)\otimes T(B))E=E T(A\otimes B),\qquad S(x)^T T(C) S(y)=\Re(x^\dagger C y). $$
 
-The [finite check](../04_CERTIFICATES/vp_d0_composition_real_quotient.py) uses all 64 pairs of real basis elements of $M_2(\mathbb C)$ and the full real state basis
-(`D0-COMPOSITION-REAL-QUOTIENT-EQUIVALENCE-001`). The shared subspace has real dimension eight. In $Q_8$, $i^2=-1$ is central while $i$ is not. This relation alone does not prescribe the physical composition map.
+The [finite check](../04_CERTIFICATES/vp_d0_composition_real_quotient.py#L50-L72) uses $e=\sqrt2 E$ and verifies $e^\top e=2I$. It tests all 64 pairs from a real basis of $M_2(\mathbb C)$ and the full real state basis. Multilinearity extends the identities to all inputs
+(`D0-COMPOSITION-REAL-QUOTIENT-EQUIVALENCE-001`). On the shared eight-dimensional subspace the two local actions of $i$ agree. They differ on the full product. In $Q_8$, $i^2=-1$ is central while $i$ is not. This relation alone cannot prescribe the composition map or guarantee that independent preparations remain independent.
 
-**Commutation and independence.** On $(|00\rangle+|11\rangle)/\sqrt2$, the two local $Z$ observables commute. Both means are zero and the mean of the product is one. A Bell comparison must specify the preparation, source assumptions and local measurements.
+**Commutation and independence.** On $(|00\rangle+|11\rangle)/\sqrt2$, the local observables $Z\otimes I,I\otimes Z$ commute. Both means vanish while [the mean of the product](../04_CERTIFICATES/vp_d0_composition_real_quotient.py#L73-L79) equals one. The [CHSH calculation](#02223-theorem-finite-chsh-support) therefore still needs a preparation, source assumptions and local measurements.
 
 ### A second example of a conditional result
 
 The proposed finite analogue (D0-Hodge-class) uses compatible rational cohomology data. Its proposed realization uses rational combinations of subcomplexes respecting refinement [^b02-53].
 
-The [formal statement](../03_FORMALIZATION/D0/Topology/HodgeAlgebraicRealization.lean) has a smaller domain. It supplies a selector on two labels,
+The [formal statement](../03_FORMALIZATION/D0/Topology/HodgeAlgebraicRealization.lean#L23-L42) takes a selector on two labels,
 
 1. `algebraic`
 2. `nonAlgebraicIndex`
 
-The field `algebraic_forced` supplies strict selection of the first label (`ASSUMP-HODGE-ALGEBRAIC-FORCING`). The uniqueness in `D0-HODGE-M1-REDUCTIO-001` follows from that field.
+The field `algebraic_forced` assumes strict selection of the first label (`ASSUMP-HODGE-ALGEBRAIC-FORCING`). [Uniqueness](../03_FORMALIZATION/D0/Topology/HodgeAlgebraicRealization.lean#L50-L60) in `D0-HODGE-M1-REDUCTIO-001` follows from that field. Here [`RequiresExternalCatalogue`](../03_FORMALIZATION/D0/Foundation/M1Predicate.lean#L50) means failure of the supplied predicate on the second label.
 The model does not construct cycles or show that a given cohomology class admits such a representative.
 
-In particular, stability under conjugation does not by itself determine Hodge type. A sum of conjugate classes of two different types can be fixed by conjugation.
+Stability under conjugation alone cannot determine Hodge type. If a nonzero class has type $(p,q)$ with $p\ne q$, adding its conjugate gives a fixed class with two components, of types $(p,q)$ and $(q,p)$. This tests the symmetry alone and does not assert rationality of that sum.
 
 The classical conjecture lies outside this two-label selector [^b02-54]. The lesson for the detector
 calculation is the same. Identify which part of the result is already specified by the input.
