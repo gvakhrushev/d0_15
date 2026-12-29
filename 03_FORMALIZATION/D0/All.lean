@@ -96,6 +96,7 @@ import D0.Complexity.HeatTraceLyapunov
 import D0.Condensed.CoframeCovarianceTower
 import D0.Condensed.ColumnFiniteSolidTower
 import D0.Condensed.CondensedPhiVacuum
+import D0.Condensed.FiberSpectralPropinquity
 import D0.Condensed.GoldenMarkovPartition
 import D0.Condensed.GoldenRGFlow
 import D0.Condensed.GoldenTorusCoding
@@ -286,6 +287,7 @@ import D0.GRClosure.CompactCurvedFamily
 import D0.GRClosure.CoreFamily
 import D0.GRClosure.Curved4DRealization
 import D0.GRClosure.GlobalSynthesis
+import D0.GRClosure.HeatTraceWeylAsymptotics
 import D0.GRClosure.M1InvolutiveReturn
 import D0.GRClosure.M1RealizationBoundary
 import D0.GRClosure.NonlinearCurved4DGR
