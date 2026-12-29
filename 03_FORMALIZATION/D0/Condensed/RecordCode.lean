@@ -98,14 +98,23 @@ theorem tape_local (j : ℕ) : IsLocallyConstant (fun s => tape s j) :=
 
 theorem continuous_tape : Continuous tape := continuous_pi fun j => (tape_local j).continuous
 
-def parse (w : GoldenSFT) : ℕ → Bool
-  | 0 => !(w.val 0)
-  | n+1 => parse (if w.val 0 then w.shift.shift else w.shift) n
+/-- The parser reads the Boolean tape directly. Its cursor consumes one bit
+for A and two for B. Legality of the second bit is used in `tape_parse`. -/
+private def parseBits (u : History) : ℕ → Bool
+  | 0 => !(u 0)
+  | n+1 => parseBits (if u 0 then drop (drop u) else drop u) n
+
+def parse (w : GoldenSFT) : ℕ → Bool := parseBits w.val
 
 theorem parse_decompose (w : GoldenSFT) :
     parse w = put (!(w.val 0)) (parse (if w.val 0 then w.shift.shift else w.shift)) := by
   funext n
-  cases n <;> rfl
+  cases n with
+  | zero => rfl
+  | succ n =>
+    change parseBits (if w.val 0 then drop (drop w.val) else drop w.val) n =
+      parseBits (if w.val 0 then w.shift.shift else w.shift).val n
+    cases w.val 0 <;> rfl
 
 @[simp] theorem tape_parse (w : GoldenSFT) : tape (parse w) = w.val := by
   funext n
