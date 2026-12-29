@@ -202,7 +202,7 @@ def adjacent(owner, center_mev, left, right):
     raise ValueError("no local transition")
 
 
-def machine_controls(owner, table):
+def machine_controls(owner):
     lower, upper, d_low, d_high = [adjacent(owner, *args) for args in (
         (4183.383618513217, (0, 10, 34), (16, -8, 3)),
         (4185.501956987409, (16, -8, 3), (0, 12, 13)),
@@ -220,3 +220,28 @@ def machine_controls(owner, table):
     require(len(logs) == 3 and all(code in repeats for code in codes[-2:]), "repeated value")
     return dict(gev_transitions=[lower, upper, d_low, d_high], repeated_logs=logs,
                 repeated_codes=codes[-2:])
+
+
+def serialization(owner, table, cells):
+    """Two 18-column decimal GeV fields on opposite sides of each exact b switch."""
+    examples = []
+    for values, expected in [(("4183.3836185132169", "4183.3836185132170"), [0, 16]),
+                             (("4185.5019569874093", "4185.5019569874094"), [16, 0])]:
+        masses, fits = [], []
+        for value in values:
+            change = {5: value, 1: "4.65"}
+            field = PerturbedTable(table, change, False)
+            record, = [r for r in owner.parse_mcd(field) if r.pdgid == 5]
+            z = record.mass_gev
+            lo = (F(z)+F(math.nextafter(z, 0.0)))/2
+            hi = (F(z)+F(math.nextafter(z, math.inf)))/2
+            require(lo < F(value)/1000 < hi, "rounding cell")
+            masses.append(z)
+            fits.append(replay(owner, table, change))
+        branches = [abs(cells.choose(cells.indices(F(x)))[0]) for x in values]
+        require(branches == expected and abs(cells.choose(cells.indices(F("4.65")))[0]) == 11,
+                "exact switch inside rounding cell")
+        require(masses[0] == masses[1] and fits[0] == fits[1], "rounded owner identity")
+        examples.append(dict(b_mev=values, shared_gev=masses[0].hex(), exact_b=branches,
+                             actual_b=fits[0]["pair"][0], actual_v=fits[0]["v"], passed=fits[0]["passed"]))
+    return examples
