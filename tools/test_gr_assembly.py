@@ -1698,6 +1698,32 @@ class AssemblyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 delivery.check_paths(key, {notice: addition, name: mode})
 
+    def test_b409_replay_repair_preserves_programs_and_outputs(self):
+        import gr_drafts as d
+
+        key = "december-b409"
+        notice, levels, one = [d.B409 + name for name in ("README.md", "levels.py", "one_coord.py")]
+        edit = ("100644", "100644", "M")
+        paths = {notice: ("000000", "100644", "A"), d.B_NOTICE: edit, levels: edit, one: edit}
+        self.assertEqual(d.check_paths(key, paths), notice)
+        for p in paths:
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                d.check_paths(key, {k: v for k, v in paths.items() if k != p})
+            with self.subTest(replaced=p), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, p: ("100644", "120000", "T")})
+        for p in (d.B409 + "one_coord_output.txt", d.B409 + "window.py", d.GUIDE, d.SUPPORT):
+            with self.subTest(extra=p), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, p: edit})
+
+        before = {levels: "x = 1\nif __name__ == '__main__': run()\n",
+                  one: "y = 2\ndef ricci_check(): old()\ndef modes(): keep()\n"}
+        after = {d.B_NOTICE: d.NOTICE, levels: before[levels].replace("if __name__", "class Flat: pass\nif __name__"),
+                 one: before[one].replace("old()", "checked()")}
+        d.check_b409_sources(before.get, after.get)
+        for p, token in ((d.B_NOTICE, d.NOTICE), (levels, "x = 1"), (levels, "run()"), (one, "y = 2"), (one, "keep()")):
+            with self.subTest(changed=token), self.assertRaises(ValueError):
+                d.check_b409_sources(before.get, {**after, p: after[p].replace(token, "")}.get)
+
     def test_grid_draft_preserves_sources_and_existing_checks(self):
         import gr_drafts as d
 

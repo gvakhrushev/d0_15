@@ -115,7 +115,33 @@ def check_module_indexes(entries, old, new):
         raise ValueError("Only imports of the new supporting modules may be added")
 
 
+B409 = PACKAGE + "work/B4-09/"
+B_NOTICE = PACKAGE + "DRAFT_B_RU.md"
+
+
+def check_b409_sources(old, new):
+    """Freeze the level calculation and the other two one-coordinate modes."""
+    if NOTICE not in new(B_NOTICE).splitlines():
+        raise ValueError("Keep the series B draft status")
+    levels = B409 + "levels.py"
+    one = B409 + "one_coord.py"
+    program, marker, main = old(levels).partition("if __name__ == '__main__':")
+    if not (marker and new(levels).startswith(program) and new(levels).endswith(marker + main)):
+        raise ValueError("Keep the existing levels program intact")
+    before, check, rest = old(one).partition("def ricci_check():")
+    _, modes, after = rest.partition("def modes():")
+    if not (check and modes and new(one).startswith(before) and new(one).endswith(modes + after)):
+        raise ValueError("Only the Ricci check may change in one_coord.py")
+
+
 def check_paths(batch, paths):
+    if batch == "december-b409":
+        notice = B409 + "README.md"
+        edit = ("100644", "100644", "M")
+        if paths != {notice: ("000000", "100644", "A"), B_NOTICE: edit,
+                     B409 + "levels.py": edit, B409 + "one_coord.py": edit}:
+            raise ValueError("Outside the reviewed B4-09 repair")
+        return notice
     if batch == "core-support":
         return check_core_paths(paths)
     if batch == "core-grid-heat":
@@ -154,6 +180,8 @@ def verify(root, change, batch, task):
         check_core_indexes(paths, old, new)
     if batch == "core-grid-heat":
         check_grid_indexes(old, new)
+    if batch == "december-b409":
+        check_b409_sources(old, new)
     if NOTICE not in new(notice).splitlines():
         raise ValueError("The material must state the scientific boundary")
     # An intake PR can neither grant its own permission nor alter the gate.

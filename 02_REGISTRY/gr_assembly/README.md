@@ -161,6 +161,7 @@ label nor a digest supplied in a PR description grants permission. The command
 | `december-d` | `c6287c177b29da19b04abb97a4dfb760cea03589838b5d97739c98d3f8b2cc63` | D3, D4 and D8 through D23 (962 paths) |
 | `core-support` | `45d313b118f8eac0e8a384ea85f9a5847340fa3c934d67229c9e2b39c0684ac5` | Scoped Core Paper modules, finite tests and reading guide (37 paths) |
 | `core-grid-heat` | `c534949265304a93bb158496179b03169522d081f6d00fc065c8a43c3f45206f` | Matrix observations, heat sums, commutators and grid estimates (11 paths) |
+| `december-b409` | `b1967157b5e4003f6c6337c0dc1561ff61f90ebeabcc45f21324bf70420b8206` | B4-09 imports, finite Ricci checks and replay instructions (4 paths) |
 
 The Core Paper delivery adapts [the proposed supporting modules](https://github.com/gvakhrushev/d0_15/tree/3f81a30f99e5fbe094bfe963397e977c035c966d/03_FORMALIZATION/D0/GRClosure)
 on top of [the torus and coframe changes](https://github.com/gvakhrushev/d0_15/pull/523).
@@ -178,6 +179,15 @@ their imports, support rows, inventory, draft guide and two entries in the
 example runner. The original checks stay in place. The examples examine the
 role of the cutoff, the supplied upper bounds and the derivations. Quantum
 distance, spectral reconstruction and a physical Weyl law remain open.
+
+The B4-09 follow-up preserves [the original B snapshot](https://github.com/gvakhrushev/d0_15/pull/518)
+and its expected outputs in Git. It restores three definitions from
+[`268ee1a19`](https://github.com/gvakhrushev/d0_15/commit/268ee1a19356577373d4750893f2abdfebaf3009)
+and checks all residuals for finiteness. Draw 167 has split signature and
+must be rejected by the Lorentzian volume check. Draw 201 completes the
+200 admissible samples. The other two comparisons retain every draw.
+This separate fingerprint covers both scripts, the local replay guide and the
+series B notice. Historical outputs and earlier caveats stay available.
 
 <a id="which-physical-step-is-still-missing"></a>
 
