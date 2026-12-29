@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 import generate_lean_views as views
 import gr_finish as finish
 import gr_firewall as guard
+import gr_drafts
 
 SOURCES = guard.RESEARCH + "sources/"
 PILOT = SOURCES + "d0_two_agent_pilot_2026-11-13/"
@@ -242,7 +243,11 @@ def summary(change):
         lines.append(f'- Reviewed exclusion `{name}` · no positive credit')
     if not change["gained"] and not change["lost"]:
         lines.append("No change in accepted GR obligations.")
-    lines += ["", "Only a strict gain with no losses passes the GR research gate at Ready. "
+    if receipt := change.get("draft_material"):
+        lines.append(f'Published as a research draft only · `{receipt["batch"]}` · '
+                     f'{receipt["paths"]} files · SHA-256 `{receipt["receipt"]}`.')
+    lines += ["", "Only a strict gain without losses advances the GR proof. "
+              "A verified draft delivery carries no scientific credit. "
               "Other PRs show coverage for information. Time and effort are outside the metric.", ""]
     return "\n".join(lines)
 
@@ -255,7 +260,11 @@ def ci(root):
     base, ref = guard.ci_revisions(event)
     change = compare(root, base, ref, task=match.group(1) if match else None)
     change.update(pr=event["number"], head=pr["head"]["sha"])
-    if change["scope"] == "outside":
+    batch = gr_drafts.declaration(pr.get("body"))
+    if batch:
+        change["draft_material"] = gr_drafts.verify(root, change, batch, match.group(1) if match else None)
+        gate = "verified draft material"
+    elif change["scope"] == "outside":
         gate = "informational"
     elif change["lost"]:
         gate = "STOP"

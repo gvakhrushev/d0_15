@@ -1,0 +1,35 @@
+two terminal labels: Z1=Z2=2, delta log(Z)/beta=0, delta B=1-beta=0.518788175
+smooth point x=p^2: B'=0, A'=1-1/beta=-1.078086921
+Tr F^2 vs unsigned histories: 2 vs 4; birth-pair gap 8p^7=0.275534830
+block: sites=1296, each profile=432, signed unit changes=27936, max |k|=14
+block: sites=1296, each profile=432, signed unit changes=576, max |k|=1
+reduced ranks: Milne=10, unequal slopes=11, common unit=12
+E00*t^2=8 delta/25; inverse solution scale^2=1/(1-24 delta/25)
+tilted n=64; 36 plane coefficients x 2 signs; error 1.026e-05; 148 below threshold; e00 difference error 0.0001322
+tilted n=256; 36 plane coefficients x 2 signs; error 6.412e-07; 148 below threshold; e00 difference error 8.26e-06
+tilted n=1024; 36 plane coefficients x 2 signs; error 4.007e-08; 148 below threshold; e00 difference error 5.162e-07
+tilted n=4096; 36 plane coefficients x 2 signs; error 2.504e-09; 148 below threshold; e00 difference error 3.226e-08
+edge n= 16; 3 profiles x 12 edges x 2 signs; max error after 8M/h^2: 7.153e-07
+edge n= 64; 3 profiles x 12 edges x 2 signs; max error after 8M/h^2: 1.746e-10
+edge n=256; 3 profiles x 12 edges x 2 signs; max error after 8M/h^2: 4.263e-14
+control n=4096 flat above: []
+control n=4096 milne1 above: []
+control n=4096 milne2 above: []
+control n=4096 milne3 above: []
+control n=4096 wave above: []
+control n=4096 broken above: [(1, -1), (1, 1), (5, -1), (5, 1)]
+control n=4096 expanding above: [(0, -1), (0, 1), (5, -1), (5, 1), (10, -1), (10, 1), (15, -1), (15, 1)]
+    n centre price       00(-)        00(+)       limit     max_err gap_min above_9/(8 sqrt n)
+ 1024 count  count  -0.000000315 -0.000000315  0.000000000 3.15e-07 0.264249 []
+ 1024 count  sorted  0.062430957  0.062430957  0.062431201 2.44e-07 0.264249 [(0, -1), (0, 1), (5, -1), (5, 1), (10, -1), (10, 1), (15, -1), (15, 1)]
+ 1024 sorted count  -0.080726094 -0.080726094 -0.080725678 4.16e-07 0.341683 [(0, -1), (0, 1), (5, -1), (5, 1), (10, -1), (10, 1), (15, -1), (15, 1)]
+ 1024 sorted sorted -0.000000323 -0.000000323 -0.000000000 3.23e-07 0.341683 []
+ 4096 count  count  -0.000000020 -0.000000020  0.000000000 1.97e-08 0.264409 []
+ 4096 count  sorted  0.062431185  0.062431185  0.062431201 1.53e-08 0.264409 [(0, -1), (0, 1), (5, -1), (5, 1), (10, -1), (10, 1), (15, -1), (15, 1)]
+ 4096 sorted count  -0.080725704 -0.080725704 -0.080725678 2.6e-08 0.341890 [(0, -1), (0, 1), (5, -1), (5, 1), (10, -1), (10, 1), (15, -1), (15, 1)]
+ 4096 sorted sorted -0.000000020 -0.000000020 -0.000000000 2.02e-08 0.341890 []
+16384 count  count  -0.000000001 -0.000000001  0.000000000 1.23e-09 0.264449 []
+16384 count  sorted  0.062431200  0.062431200  0.062431201 9.54e-10 0.264449 [(0, -1), (0, 1), (5, -1), (5, 1), (10, -1), (10, 1), (15, -1), (15, 1)]
+16384 sorted count  -0.080725680 -0.080725680 -0.080725678 1.62e-09 0.341942 [(0, -1), (0, 1), (5, -1), (5, 1), (10, -1), (10, 1), (15, -1), (15, 1)]
+16384 sorted sorted -0.000000001 -0.000000001 -0.000000000 1.26e-09 0.341942 []
+All raw integer differences agree with issued_differences, both sectors and both signs.

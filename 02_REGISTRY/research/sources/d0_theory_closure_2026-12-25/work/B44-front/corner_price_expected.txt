@@ -1,0 +1,5 @@
+4 frames including four null axes and four null dual axes: K rank 24, with e 34/40, in a section 34/34
+n=64, words=48, gauge=288, wrong sign detected=288, moving frame term=288, two signs=24
+D3 n=64, signed derivative of one old contribution=[0, -1/8192]
+n=1024, words=48, gauge=288, wrong sign detected=288, moving frame term=288, two signs=24
+D3 n=1024, signed derivative of one old contribution=[0, -1/2097152]
