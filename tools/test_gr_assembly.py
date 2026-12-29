@@ -1923,6 +1923,9 @@ class AssemblyTests(unittest.TestCase):
     def test_rnds_draft_preserves_sources_and_existing_checks(self):
         self.check_example_batch("core-rnds-quartic", 8, 25, "vp_track25_kottler_sm_rg.py")
 
+    def test_charged_rates_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-charge-rates", 8, 26, "vp_track26_rnds_higgs_rg.py")
+
     def check_example_batch(self, batch, count, previous, script_before):
         import gr_drafts as d
 
