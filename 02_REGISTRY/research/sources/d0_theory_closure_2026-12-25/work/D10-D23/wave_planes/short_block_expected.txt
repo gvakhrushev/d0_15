@@ -1,0 +1,6 @@
+unprojected (6): exact; b cancels, coefficient on P is I
+both physical spatial blocks: independent of the time shift
+endpoint difference: u determined; rotation need not be recovered
+cofactor: signed discrete divergence and coefficient error exact
+critical ratio 500/497; 1.006 fails; lower bound 3/500 for harmonic block
+midpoint Koszul identity: all minors, common rotation, one vs two profiles
