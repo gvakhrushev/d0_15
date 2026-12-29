@@ -1,0 +1,4 @@
+m=8: 48 endpoint pairs, one axis above threshold, 24 wrong signs detected, scaled error 4.
+m=12: 48 endpoint pairs, one axis above threshold, 24 wrong signs detected, scaled error 4.
+Null hyperplane: 7/7, two columns: 6/7. 144 corner derivatives, dropping Q breaks 116.
+Last square: both signs preserve the radical, only q=1 fixes the plane.
