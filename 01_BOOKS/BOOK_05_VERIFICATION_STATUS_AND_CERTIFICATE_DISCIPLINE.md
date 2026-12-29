@@ -266,7 +266,7 @@ An admissible counterexample can disprove uniqueness. A gap in the argument can 
 
 ### 05.8.S Testing a literature link
 
-Check the theorem's hypotheses on both objects and exhibit the map needed for its intended use. Exchanging the two indices in the [fusion matrix](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0161b-quadratic-response-and-fibonacci-fusion) $\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$ gives the golden-mean transition matrix $\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$. Their path counts have the same logarithmic growth rate. The [numerical comparison](../04_CERTIFICATES/vp_fibonacci_if_bratteli.py#L161-L164) tests equality of rates. To use the [geometric partition theorem](../03_FORMALIZATION/D0/Bridge/AdlerWeissBridge.lean#L18-L30) specify the rectangles and boundary identifications (`D0-ADLER-WEISS-PARTITION-OWNER-001`). See [§05.6.1](#0561-which-questions-remain-open). Likewise, if a proposed critical exponent is near $3/8$ at one choice of dimension, test how it varies with dimension before inferring a law.
+Check the theorem's hypotheses on both objects and exhibit the map needed for its intended use. Exchanging the two indices in the [fusion matrix](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0161b-quadratic-response-and-fibonacci-fusion) $\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$ gives the golden-mean transition matrix $\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$. Their path counts have the same logarithmic growth rate. The [numerical comparison](../04_CERTIFICATES/vp_fibonacci_if_bratteli.py#L161-L164) tests equality of rates. To use the [conditional partition statement](../03_FORMALIZATION/D0/Bridge/AdlerWeissBridge.lean#L18-L30) specify the rectangles and boundary identifications (`D0-ADLER-WEISS-PARTITION-OWNER-001`). See [§05.6.1](#0561-which-questions-remain-open). Likewise, if a proposed critical exponent is near $3/8$ at one choice of dimension, test how it varies with dimension before inferring a law.
 
 ### 05.8.T Correcting a contribution
 
@@ -347,16 +347,16 @@ For [the tower questions](#0561-which-questions-remain-open), let a relabelling 
 
 ## 05.13 Current inherited priority gates
 
-**General relativity.** Run `python3 -B tools/gr_assembly.py finish --require-closed`. The [assembly](../02_REGISTRY/gr_assembly/VIEW.md#obligations) records an accepted composition for **one** family under [A–D](../02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md). To check a particular application, compare its statement, hypotheses, evidence revision and signed decision. An empty proof list or a successful replay alone would be insufficient.
+**General relativity.** From the root run `python3 -B tools/gr_assembly.py finish --require-closed`. The [assembly](../02_REGISTRY/gr_assembly/VIEW.md#obligations) records an accepted composition for **one** family under [A–D](../02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md). Use `python3 -B tools/gr_assembly.py progress` to locate the decisions. Match each application to the hypotheses and revision reviewed. Read [the physical preparation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) before using the composition.
 
 | What was checked | What the result covers |
 |---|---|
 | [Old signal and payment](../02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md) | First-return access, the early receipt and the coherent test on the same charged process. |
-| [Composition on one history](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) | All 74 variations, actual gain and norm, the direct limit, and recovery of computable regular solutions with the two specified scalars. |
-| [Conditional Lean theorem](../02_REGISTRY/gr_assembly/GRFinish.lean) | Composition from its supplied hypotheses. The physical and analytic substitutions are reviewed in prose. |
+| [Composition on one history](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) | Keep both signs, [the actual gain](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md#L13-L20) and [the norm](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md#L79-L83). Test all 74 coordinates before eliminating 32 internal equations. Check [both limits](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md#L100-L113), including recovery of computable regular solutions with the two specified scalars. |
+| [Conditional Lean theorem](../02_REGISTRY/gr_assembly/GRFinish.lean#L182-L206) | `sameFamily` takes `Limits`, `Admission` and `Work` as inputs. The physical and analytic substitutions are reviewed in prose. |
 | [Wave comparison](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0911-curvature-with-zero-price-response) | Exact finite vacuum zeros, and the distinction between a limiting solution and zero response at every mesh. |
 
-Both application decisions are internal AI reviews under a shared Git account. This is a scoped research result. It carries no automatic release of a CORE claim or experimental confirmation. The general status remains `GR_closed=false`. The [original response problem](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#5-исходный-raw-contract-остаётся-отдельным) and universal selection of the apparatus remain separate.
+Both application decisions are internal AI reviews under a shared Git account. External review is outstanding. The [public status](../02_REGISTRY/STATUS_BOARD.md) remains `GR_closed=false`. The [original response problem](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#5-исходный-raw-contract-остаётся-отдельным) (RAW-216), universal selection of the apparatus and experimental confirmation remain separate.
 
 Keep the two failure tests at hand. [Continuity of discrete names](../02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md) misses a genuine one-step comparison. [Agreement of central prices](../02_REGISTRY/gr_assembly/reviews/central-bill-does-not-fix-matter-response.md) misses how the price changes. An [earlier exact solution family](../02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md) uses its own configured source.
 
@@ -364,22 +364,22 @@ Keep the two failure tests at hand. [Continuity of discrete names](../02_REGISTR
 
 | Module or check | Result for the stated inputs | What to check on reuse |
 |---|---|---|
-| [BornQuadraticOrigin](../03_FORMALIZATION/D0/Core/BornQuadraticOrigin.lean) and `D0.Core.BornFiniteEffects` | A quadratic form satisfies the parallelogram identity. Quarter-turn invariance and unit calibration reduce it to norm square. Finite normalization and compatible readouts are unique under the specified hypotheses. | Where is the quadratic model derived for this detector? |
-| `D0.Matter.Book04FullSupportSelectors`, `Book04CoefficientOrigin` | Indicator scores $1_{d\ne d_*}$ and hardcoded rational tables fix only their pre-supplied targets. | Derive the support, physical score, and coefficients from the operator (§05.32). |
-| [CKMBasisOrigin](../03_FORMALIZATION/D0/Matter/CKMBasisOrigin.lean), `vp_generation_selector_origin.py` | Hand-supplied strict basis scores fix a permutation matrix. | Derive physical quark bases, phase, and scale (§05.32). |
-| `D0.Matter.BaryonS3Symmetrizer` | Symmetrizing 27 ordered triples on three labels leaves ten sorted representatives. | Distinguish this carrier from the spaces of dimensions 40 and 56 and the poles of a compression. |
-| [MesonDefectTransferOrigin](../03_FORMALIZATION/D0/Matter/MesonDefectTransferOrigin.lean) | A masked sum of positive edge and generation lifts is positive. With edge-only support, same-edge diagonal splitting requires a surviving edge and unequal flavour diagonals. | Derive the operator, window, spectral interpretation and scale. |
+| [Quadratic response](../03_FORMALIZATION/D0/Core/BornQuadraticOrigin.lean#L28-L49) and [finite effects](../03_FORMALIZATION/D0/Core/BornFiniteEffects.lean#L17-L62) | A quadratic form satisfies the parallelogram identity. Quarter-turn invariance and unit calibration give norm square. For nonnegative finite responses of positive total, recovering each response at that total fixes its normalized weight. | What supplies the quadratic model and the recovery rule for this detector? |
+| [Full supports](../03_FORMALIZATION/D0/Matter/Book04FullSupportSelectors.lean#L12-L45) and [coefficient table](../03_FORMALIZATION/D0/Matter/Book04CoefficientOrigin.lean#L55-L91) | The score $1_{d\ne d_*}$ selects any supplied $d_*$. The specified row uses tabulated rational coefficients. | Derive the support, physical score and coefficients from the operator ([§05.32](#0532-open-choices-of-exponents-and-selectors)). |
+| [CKM basis selection](../03_FORMALIZATION/D0/Matter/CKMBasisOrigin.lean#L45-L65) and [`vp_generation_selector_origin.py`](../04_CERTIFICATES/vp_generation_selector_origin.py) | Given strict choices in both sectors, [the uniqueness theorem](../03_FORMALIZATION/D0/Matter/CKMBasisOrigin.lean#L102-L111) fixes the rational [coordinate matrix](../03_FORMALIZATION/D0/Matter/CKMBasisMismatch.lean#L11-L22). The [numerical example](../04_CERTIFICATES/vp_generation_selector_origin.py#L65-L79) squares the moduli of a shell overlap and rules out a permutation matrix. | Relate the two constructions. Derive physical quark bases, phase and scale. |
+| [Baryon triples](../03_FORMALIZATION/D0/Matter/BaryonS3Symmetrizer.lean#L43-L89) | There are 27 ordered triples on three labels. Permuting positions groups them by their sorted triples, of which there are ten. | Distinguish this space from the [spaces of dimensions 40 and 56](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0414-baryon-4056-carriers-and-anonymous-poles) and from poles of a compression. |
+| [Meson transfer](../03_FORMALIZATION/D0/Matter/MesonDefectTransferOrigin.lean#L108-L133) | Given $L\succeq0$, the masked sum of its lift and the lifts of three Gram matrices is positive semidefinite. With an edge-only mask, same-edge diagonal splitting occurs exactly when an edge survives and two flavour diagonals differ. | Derive the operator, window, spectral interpretation and scale. |
 | [HiggsScalarProjectorConstructive](../03_FORMALIZATION/D0/Matter/HiggsScalarProjectorConstructive.lean), [HiggsYukawaBlock](../03_FORMALIZATION/D0/Claims/HiggsYukawaBlock.lean) | On a single doublet, the nonzero idempotent commuting with $X,Z$ is $I_2$. Additional copies allow other projectors. | Derive the multiplicity, physical profile and Yukawa entries. |
-| `D0.Dynamics.ToralAutomorphism`, `GaloisConjugateBalance` and `DarkSectorCoarseGrain` | The prescribed matrix gives signed Lucas traces and a determinant balance. | Which time law and observable justify an average or a conjugation? |
-| [FiniteSpin2WaveOperator](../03_FORMALIZATION/D0/Geometry/FiniteSpin2WaveOperator.lean) and `vp_finite_spin2_wave_operator_concrete.py` | $\Pi$ projects onto the specified transverse traceless pair. $W=\Pi L\Pi$ uses a supplied $L$. | Give the dynamics, source and constraints. Positivity needs a hypothesis on $L$. |
-| `D0.Gauge.SMGaugeDecomposition` | Anomaly sums cancel for the given generation. | Derive the representations, action and matching. |
-| `D0.Bridge.TickGaugeLorentz` and `D0.Cosmology.SurveyReproducibilitySplit` | The cone and survey comparisons have stated input conventions. | Keep the speed convention and internal prediction fixed during comparison. |
+| [Toral map](../03_FORMALIZATION/D0/Dynamics/ToralAutomorphism.lean#L18-L38), [traces](../03_FORMALIZATION/D0/Dynamics/GaloisConjugateBalance.lean#L16-L27) and [alternating sum](../03_FORMALIZATION/D0/Dynamics/DarkSectorCoarseGrain.lean#L26-L40) | $\det T^n=(-1)^n$. The traces at powers $2,3,5$ are $3,-4,-11$. An even window cancels the alternating sign with equal weights. | Which observable uses those weights and that clock? |
+| [Spin-2 projection](../03_FORMALIZATION/D0/Geometry/FiniteSpin2WaveOperator.lean#L238-L282) and [`vp_finite_spin2_wave_operator_concrete.py`](../04_CERTIFICATES/vp_finite_spin2_wave_operator_concrete.py) | $W=\Pi L\Pi$ has transverse traceless output. Annihilating trace and gauge inputs uses $L(0)=0$. Nonnegative energy assumes positivity on the projected sector. The rational test sets $L=I$. | Give the dynamics, source and constraints. |
+| [Gauge decomposition](../03_FORMALIZATION/D0/Gauge/SMGaugeDecomposition.lean#L46-L64) | Four anomaly sums cancel for the specified generation. | Derive the representations, action and matching. |
+| [Tick rescaling](../03_FORMALIZATION/D0/Bridge/TickGaugeLorentz.lean#L46-L52) and [survey input](../03_FORMALIZATION/D0/Cosmology/SurveyReproducibilitySplit.lean#L19-L26) | Scaling both units together preserves internal speed one. The definition of the internal shape ignores survey parameters. | Justify physical units and check the actual data path in [Book 08](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0831-what-the-formal-split-establishes). |
 
 ## 05.14 Sector verification protocols
 
 For foundations, give the finite test, the allowed operations and the maps between levels. For action, specify variables, the cost, the boundary and each independent variation. For matter, follow the sequence from support to selector, operator, spectrum, units and observation. For electroweak comparisons, distinguish depth from pole mass and specify loop corrections.
 
-For CKM, test one simultaneous permutation on the full set of generation columns (`Equiv.Perm`). Choosing a different best column in each row may use one column twice. For gravity, §05.13 controls the inference from the finite model. For a survey, §05.20 controls the statistical comparison.
+A test for equality **up to column relabelling** must use one permutation for all rows. Taking each row's best column may reuse a column. In a [basis overlap](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0410-ckm-basis-selection-and-mixing) the matrix itself can mix several columns. For gravity use [§05.13](#0513-current-inherited-priority-gates). For a survey use [§05.20](#0520-empirical-cosmology-and-survey-rule).
 
 ## 05.15 Falsification matrix
 
@@ -388,26 +388,26 @@ For CKM, test one simultaneous permutation on the full set of generation columns
 | foundational algebra | contradiction in finite/profinite construction |
 | condensed admissibility | uses a morphism outside halt/readout constraints |
 | support spectrum | independent recomputation gives a different invariant |
-| action operator | gate/scene functional is not stationary or not single-section compatible |
+| action operator | a claimed stationary solution has a nonzero allowed first variation, or the compared sections differ |
 | Born/readout theorem | response is not positive, finite, quotient-stable or phase-consistent |
-| selector theorem | another admissible support element satisfies the same score obligations |
+| unique selector | a distinct admissible element attains the same minimum outside the allowed equivalence |
 | coefficient transfer | coefficient row changes without changing the declared origin |
 | CKM bridge | matrix convention is chosen after comparison, a row-only permutation witness is used, or the comparison does not read the frozen matrix |
-| baryon S3 carrier | a 3-dimensional vertex invariant is used as the decuplet instead of the 27-dimensional triple carrier |
+| baryon S3 carrier | a three-dimensional vertex space is used in place of the ten symmetric combinations of the 27 ordered triples |
 | meson transfer algebra | edge-space and generation-space operators are added without a common tensor/lift carrier |
-| Higgs/scalar | scalar terms are promoted without constructive rank-2 scalar-projector closure |
-| spin-2 | scalar/vector/longitudinal modes couple as physical spin-2 under conserved stress |
-| SM action | action term appears without finite ledger owner |
+| Higgs/scalar | a proposed projector fails the idempotence, rank or commutation test on the declared space |
+| spin-2 | a trace or stated gauge input survives a claimed annihilation, or the projected output fails the stated constraints |
+| SM action | an action term is used without deriving or declaring it |
 | cosmology external comparison protocol | data manifest, hashes, baseline or parameter-count ledger are missing |
 | external bridge | scheme dictionary is incomplete or contains hidden repair parameters |
 
-A concrete transverse traceless calculation should test all ten basis tensors of $\mathrm{Sym}(4)$, the trace direction and the stated gauge directions. To infer a stress coupling, verify the stress hypotheses as well.
+The [rational calculation](../04_CERTIFICATES/vp_finite_spin2_wave_operator_concrete.py#L123-L166) tests ten basis tensors of $\mathrm{Sym}(4)$, the trace, four gauge generators and three stresses. The [coupling theorem](../03_FORMALIZATION/D0/Geometry/FiniteSpin2WaveOperator.lean#L298-L315) takes the stress itself in the span of the two polarizations. Conservation alone does not put it there. For a wave along $x$, a tensor whose only nonzero component is $T_{yy}=1$ has zero contraction with the wave covector and a nonzero transverse trace.
 
 ### 05.15.0 What would a failed check refute?
 
 A contradiction refutes the conjunction of premises used to derive a prediction. To identify the failing link, separate the mathematical claim, its realization and the measurement model. Even a formula with no adjustable constants can fail because its application is wrong. A failed implementation should first be checked against the definition and an independent evaluation.
 
-The historical proposal used $\varepsilon^2=\varphi^{-16}\approx4.531\times10^{-4}$ for several comparisons. Specify whether the discrepancy is absolute or relative. This number alone supplies no statistical significance level. Use a declared statistical test where measurement uncertainty matters.
+The historical proposal used $\varepsilon^2=\varphi^{-16}\approx4.531\times10^{-4}$ for several comparisons. Specify whether the discrepancy is absolute or relative. For example, the [signed difference](#finite-arithmetic-and-physical-identification) is negative. An upper bound on that signed value alone would be automatic. Its magnitude is about $4.15217\times10^{-4}$. The tolerance supplies no statistical significance level. Use a declared statistical test where measurement uncertainty matters.
 
 ### 05.15.0.1 Proposed physical tests
 
@@ -415,7 +415,13 @@ A fourth generation would test a model that proves an exhaustive correspondence 
 
 ### 05.15.0.2 The verification lattice `S_L` and the choice `L = 129`
 
-$S_L$ is a periodic cubic lattice of side $L$ used to approximate a heat trace. The historical plateau diagnostic compares medians of $d_{\rm space}(t)$ on windows in $[1,3000]$ scored by $-\mathrm{MAD}-|\mathrm{median}-3|+0.02\log(\mathrm{length})$. With reference size 321 it reports differences around $3.92\times10^{-3}$ at 101 and at most about $10^{-12}$ at 129. Reproducing those numbers needs the time grid, candidate windows, full size sweep and tie rule. Comparing two sizes cannot prove the least passing integer or an error bound against the infinite lattice. Treat 129 as a computation budget.
+$S_L$ is a periodic cubic lattice of side $L$. The [historical heat-trace diagnostic](https://github.com/gvakhrushev/d0_15/blob/60a69d617fee1fcb78044037722bdc916e59a983/01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#L767-L796) compares the median $d_{\rm ref}(L)$ of $d_{\rm space}(t)$ on selected windows in $[1,3000]$. It rewards length and penalizes median absolute deviation (MAD) and displacement from three, using
+
+$$
+-\mathrm{MAD}-|\mathrm{median}-3|+0.02\log(\mathrm{length}).
+$$
+
+The reported differences from size 321 are about $3.92\times10^{-3}$ at 101 and at most about $10^{-12}$ at 129. They lie on opposite sides of $\varepsilon^2$. The source leaves the certificate open. Reproduction requires the heat operator, time grid, definition of length, candidate windows, size sweep and tie rule. Even accepting both differences leaves sizes 102 through 128 untested by this pair. There is no bound here on the error against the infinite lattice. Treat 129 as a computation budget.
 
 ### 05.15.0.3 Interpreting the historical test IDs
 
@@ -423,24 +429,36 @@ These are questions for the relevant calculation, without an implied numerical v
 
 | ID | Comparison | Scope of a discrepancy |
 |---|---|---|
-| F-spec | Exact rank 3 and nullity $30=8+10+12$ for the adjacency of $K(9,11,13)$ | Check the matrix, field and proof. Over the rationals the quotient determinant is $2\cdot9\cdot11\cdot13\ne0$. |
-| F-alpha | Check $0<\lvert\Delta_\alpha\rvert<\varepsilon^2$ in §05.0 | This tests an inequality between two formulas. Comparison with a measured coupling needs a separate map. |
-| F-mu, F-p | Relative error in the frozen mass ratios of Book 04 | Check the coefficients, translation, data and tolerance. |
-| F-nu | A neutrino mass window from $\Delta_\alpha^2$ and a separate [IceCube damping test](../05_EXPERIMENTS/IceCube/README_DATA_REQUIREMENTS.md) (`D0-ICECUBE-001`) | Distinguish a mass sum from an effective mass. Fix the incident spectrum and exposure independently. A free spectrum can cancel damping in every bin. |
-| B-z | Acceleration onset from $q(z)=0$ | Check the redshift map and the assumed cosmological dynamics. |
-| B-tau_n | Neutron lifetime against bottle and beam determinations | Specify both experimental definitions and the predicted quantity. |
+| F-spec | Rank 3 and nullity $30=8+10+12$ for adjacency of $K(9,11,13)$ | Over the rationals the [quotient](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02184-the-zone-matrix-m-and-its-active-spectrum) has determinant $2\cdot9\cdot11\cdot13\ne0$. Equal rows within each part give rank at most three. |
+| F-alpha | Check $0<\lvert\Delta_\alpha\rvert<\varepsilon^2$ in [§05.0](#finite-arithmetic-and-physical-identification) | This tests an inequality between two formulas. Comparison with a measured coupling needs a separate map. |
+| F-mu, F-p | Relative error in the frozen [muon](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#muon-ratio-from-the-lucas-proposal) and [proton](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0413-baryon-support-and-nucleon-readout) ratios | Check the coefficients, translation, data and tolerance. |
+| F-nu | A proposed mass window using $\Delta_\alpha^2$ and the [IceCube damping test](../05_EXPERIMENTS/IceCube/README_DATA_REQUIREMENTS.md) (`D0-ICECUBE-001`) | Distinguish a mass sum from an effective mass. Fix the flux and exposure independently. A [free incident spectrum](../03_FORMALIZATION/D0/Passport/IceCubePhasonDecoherence.lean#L49-L64) can absorb damping in every bin. |
+| B-z | For scale factor $a>0$ and $\dot a>0$, check a sign change of $q=-a\ddot a/\dot a^2$ from positive to negative as time increases. | A zero alone allows tangency. Specify the [dynamics](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0813-expansion-and-the-equation-of-state) and redshift map. |
+| B-tau_n | Neutron lifetime against bottle and beam determinations | The [script](../04_CERTIFICATES/vp_neutron_lifetime_rate_closure.py#L30-L39) uses one benchmark. Identify the predicted observable in each experimental definition. |
 
 ### 05.15.0.4 Constructive selection
 
-A nonempty finite set with decidable membership and a fixed effective order admits a least-element algorithm. Include its inputs and work. A bound on the cost of this algorithm requires a bound on the search. An abstract existence theorem, including one using choice, may be used in a mathematical proof. An implementation still needs a realizable selection rule at the required precision. This distinction is sufficient for the verification question.
+A nonempty finite set supplied as a list and a computable total order admit a least-element algorithm. Scan the list once, retaining the smaller element at each step. For $n$ entries this uses $n-1$ comparisons. With only a membership test on an unbounded domain one also needs a way to certify that no smaller member was missed. A mathematical proof may use an abstract existence theorem. An implementation still needs a realizable rule at the required precision.
 
 ### 05.15.1 PDG Strict Passport Protocol
 
-`D0.Geometry.TorusCore13GeometryOrigin` and `vp_torus_core13_geometry_origin.py` give the radius identities under the specified normalization. `vp_core13_shell_geometry_passport.py` and `vp_pdg_strict_passport.py` address external alignment. Check the dataset, holdout and multiple-testing rules. A shell match cannot choose radii, matrix conventions or the time operator. The optional `lucas_trace_layer_diagnostic` has the same restriction.
+[The radius identities](../03_FORMALIZATION/D0/Geometry/TorusCore13GeometryOrigin.lean#L12-L49) use a rational $a>1$ with inner radius one. The numerical check [`vp_torus_core13_geometry_origin.py`](../04_CERTIFICATES/vp_torus_core13_geometry_origin.py) uses a floating approximation to $\varphi^5=5\varphi+3$, which is irrational. To specialize the algebra exactly one must extend the scalar domain.
+
+The [shell comparison](../04_CERTIFICATES/vp_core13_shell_geometry_passport.py#L131-L189) uses [PDG masses](../05_EXPERIMENTS/PDG/pdg_dataset_manifest.json), fits circles and takes the middle shell to set the scale. The two other ratios must lie between 0.5 and 1.5. A match cannot choose radii, matrix conventions or a clock.
+
+Run `python3 -B 04_CERTIFICATES/vp_pdg_strict_passport.py` (`D0-PASSPORT-PDG-STRICT-001`). Check the [protocol](../05_EXPERIMENTS/PDG/pdg_strict_protocol.json) against the [actual use of the sample](../04_CERTIFICATES/vp_pdg_strict_passport.py#L65-L189).
+
+- The split assigns 262 distinct absolute particle IDs to training and 55 to holdout. The diagnostic takes 12 IDs from the full table, including holdout ID 3. For each it selects the nearest base-ten log mass in MeV among 11,979 lattice entries **using that measured mass**. The median relative error, about $9.03\times10^{-4}$, describes that fit.
+- Among $k=13,\ldots,17$ the mean distance selects 17 while the maximum distance selects 13. The script checks the name of the Bonferroni method and the hypothesis family in the protocol. It computes neither adjusted probabilities nor an independent holdout statistic.
+- The optional `lucas_trace_layer_diagnostic` checks the signed traces. It supplies no independent mass prediction.
 
 ## 05.16 Reproducibility requirements
 
-Record the revision, environment, input hashes, exact command and output together with the result. Use the [registered runner](../tools/run_registered_certs.py) for callable certificates. Check the individual status, including missing data, modules, manual steps or stale evidence. In a release, the book, registry, executable and data must describe the same test.
+Record the revision, environment, input hashes, exact command and output together with the result. For the registered checks, run `python3 -B tools/run_registered_certs.py --workers 6 --timeout 90` on the final inputs from the repository root. Inspect `.build/cert_results.csv`. Each file is run once even when several claims cite it.
+
+The [runner](../tools/run_registered_certs.py#L49-L72) distinguishes execution outcomes. `PASS` means the process exited successfully without the recognized skip or open markers. `SKIP` leaves a required input or step unavailable. `OPEN` requires code 2, the explicit `RESULT: HONEST-OPEN rc=2` marker and only `PROOF-TARGET` claims. A failure or a timeout makes the batch fail. For an example of a successful process with an open application see [§05.10](#0510-certificate-tiers).
+
+A dedicated mode may require extra arguments. In [the IceCube example](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0845-icecube), first verify the [pinned events and license](../05_EXPERIMENTS/IceCube/icecube_manifest.json) as in the [data instructions](../05_EXPERIMENTS/IceCube/README_DATA_REQUIREMENTS.md). The [three-bin replay](../04_CERTIFICATES/vp_icecube_hese_baseline_comparison.py#L16-L44) counts $127+33+4=164$ events. All four observations in the last bin also enter its mean damping. The physical comparison still requires an independent incident flux and detector exposure.
 
 ## 05.17 ABCD and capacity proof-cell rule
 
