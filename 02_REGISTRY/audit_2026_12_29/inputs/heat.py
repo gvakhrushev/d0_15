@@ -1,6 +1,8 @@
 """Pinned Track 18 heat formulas. No edits or changes to the original sample.
 Compare a fixed and growing cutoff, with an exact integral error certificate.
 """
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 import sys,math,json,runpy,subprocess
 from pathlib import Path
 p=Path('04_CERTIFICATES/vp_track18_noncomm_propinquity_heattrace.py')

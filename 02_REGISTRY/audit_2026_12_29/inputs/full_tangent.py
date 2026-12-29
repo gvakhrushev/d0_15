@@ -3,12 +3,13 @@ Reads only the three pairs of physical vectors via the separate mixed_modes cont
 No upstream Hessian, gauge routines, Fourier transform or differentiation used.
 All matrix entries and contractions are Python integers. Exact rank over Q.
 """
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 import contextlib,io,itertools,json,math
 import numpy as np
 from sympy import Matrix
 with contextlib.redirect_stdout(io.StringIO()):
     from mixed_modes import M,pairs,eta,sign,comp,R,Z,I
-assert __debug__
 
 def qmap(X):
     result=Z(*X.shape)

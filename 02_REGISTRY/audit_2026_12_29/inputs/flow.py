@@ -2,6 +2,8 @@
 Run from the pinned repository: python3 -B flow.py LOG REPORT
 No inference of necessity or of physical circularity from names or graph structure.
 """
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 from collections import defaultdict, deque, Counter
 import csv,sys,json
 from pathlib import Path

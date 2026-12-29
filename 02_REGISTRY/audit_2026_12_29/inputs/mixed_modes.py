@@ -2,11 +2,13 @@
 Read only the two supplied vectors per sector. Reconstruct Lie brackets
 and the pairing independently with unbounded Python integers.
 """
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 import ast,hashlib,itertools,math,json
 from pathlib import Path
 import numpy as np
 p=Path('02_REGISTRY/research/certificates/a4d_checkerboard_nonlinear_lift_obstruction_check.py')
-assert __debug__ and hashlib.sha256(p.read_bytes()).hexdigest()=='df07c0caaab739c90ec856f40c196a4ac1865d67179287ff3c8c86d581b6fc30'
+assert hashlib.sha256(p.read_bytes()).hexdigest()=='df07c0caaab739c90ec856f40c196a4ac1865d67179287ff3c8c86d581b6fc30'
 d,=[a.value for a in ast.parse(p.read_text()).body if isinstance(a,ast.Assign)
     and isinstance(a.targets[0],ast.Name) and a.targets[0].id=='PHYSICAL']
 def twice(a):

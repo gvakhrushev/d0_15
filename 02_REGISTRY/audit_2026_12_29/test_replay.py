@@ -1,5 +1,7 @@
 """Exercise the published replay checks on isolated copies, including both E(2) inputs."""
+import ast
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -49,6 +51,61 @@ class ReplayTests(unittest.TestCase):
                     self.assertNotEqual(result.returncode, 0)
                     self.assertIn("without -O", result.stderr)
                     self.assertEqual(result.stdout, "")
+
+    def test_historical_assertions_cannot_be_silently_disabled(self):
+        for script in sorted(INPUTS.glob("*.py")):
+            tree = ast.parse(script.read_bytes(), filename=script.name)
+            if not any(isinstance(node, ast.Assert) for node in ast.walk(tree)):
+                continue
+            with self.subTest(script=script.name):
+                # Check the stop before running a copy. An "assert __debug__"
+                # is itself removed by the optimizer.
+                stops = [i for i, node in enumerate(tree.body)
+                         if isinstance(node, ast.If) and ast.unparse(node.test) == "not __debug__"
+                         and isinstance(node.body[0], ast.Raise)]
+                self.assertEqual(len(stops), 1)
+                for node in tree.body[:stops[0]]:
+                    if isinstance(node, (ast.Import, ast.ImportFrom)):
+                        continue
+                    if isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant):
+                        continue
+                    # native_exact.py also defines three local paths/constants.
+                    self.assertEqual(script.name, "native_exact.py")
+                    self.assertIsInstance(node, ast.Assign)
+                if script.name in GENERATORS or any(c[0] == script.name for c in COMMANDS):
+                    continue  # Covered by the file-specific tests above.
+                with tempfile.TemporaryDirectory() as folder:
+                    path = Path(folder) / script.name
+                    shutil.copyfile(script, path)
+                    for flag in ("-O", "-OO"):
+                        result = subprocess.run(
+                            [sys.executable, "-I", "-B", flag, path.name], cwd=folder,
+                            text=True, capture_output=True, timeout=60)
+                        self.assertEqual(result.returncode, 1, result.stderr)
+                        self.assertRegex(result.stderr.splitlines()[-1], r"-O|[Aa]ssertions")
+                        self.assertEqual(result.stdout, "")
+                    self.assertEqual(list(Path(folder).iterdir()), [path])
+                    self.assertEqual(path.read_bytes(), script.read_bytes())
+
+    def test_inherited_optimization_cannot_publish_review_without_certificates(self):
+        # Mirror all seven review inputs, but deliberately omit 04_CERTIFICATES.
+        for name in ("python_reviews.py", "claims.csv", "formal-passports.csv",
+                     "passports.csv", "registered.csv", "python-tests.txt"):
+            shutil.copyfile(INPUTS / name, self.folder / name)
+        registry = self.folder / "02_REGISTRY" / "claims.csv"
+        registry.parent.mkdir()
+        shutil.copyfile(INPUTS.parents[1] / "claims.csv", registry)
+        report = self.folder / "python-reviews.csv"
+        for level in ("1", "2"):
+            with self.subTest(level=level):
+                result = subprocess.run(
+                    [sys.executable, "-B", "-S", "python_reviews.py"], cwd=self.folder,
+                    env={**os.environ, "PYTHONOPTIMIZE": level}, text=True,
+                    capture_output=True, timeout=30)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn("without -O", result.stderr)
+                self.assertEqual(result.stdout, "")
+                self.assertFalse(report.exists())
 
     def test_e2_valid_replay_is_portable(self):
         original = (INPUTS / "logs/controlled-wall.txt").read_text()

@@ -2,9 +2,10 @@
 No third-party modules, no D0 imports. All widths are divided by r^h, r=(sqrt(5)-1)/2.
 Input letters have cost 1 and 2. Code words have no consecutive 1. h is fixed.
 """
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 import itertools,csv
 from pathlib import Path
-assert __debug__
 def sub(u,v):return (u[0]-v[0],u[1]-v[1])
 def sign(u):
     a,b=u
