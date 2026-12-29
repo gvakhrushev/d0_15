@@ -7,7 +7,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | Group | Files | Code lines | Theorem or lemma headers |
 |---|---:|---:|---:|
 | Files explicitly listed for checking hypotheses | 8 | 499 | 25 |
-| GRClosure, Condensed and the extra named sources | 73 | 13747 | 959 |
+| GRClosure, Condensed and the extra named sources | 80 | 14539 | 1020 |
 | Remaining Matter and Cosmology paths | 118 | 6979 | 710 |
 | Other sources under 45 nonblank code lines | 341 | 8334 | 1307 |
 | All remaining files | 567 | 109324 | 8636 |
@@ -28,6 +28,13 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [LightLiquidFunctor.lean](../03_FORMALIZATION/D0/Condensed/LightLiquidFunctor.lean) | 189 | 11 |
 | [LightSolidLiquidBridge.lean](../03_FORMALIZATION/D0/Condensed/LightSolidLiquidBridge.lean) | 383 | 21 |
 | [LightVerificationSheaf.lean](../03_FORMALIZATION/D0/Condensed/LightVerificationSheaf.lean) | 96 | 11 |
+| [MeasureKernel.lean](../03_FORMALIZATION/D0/Condensed/MeasureKernel.lean) | 116 | 7 |
+| [MeasureKernelControls.lean](../03_FORMALIZATION/D0/Condensed/MeasureKernelControls.lean) | 63 | 4 |
+| [MeasureKernelEquiv.lean](../03_FORMALIZATION/D0/Condensed/MeasureKernelEquiv.lean) | 134 | 18 |
+| [MeasureKernelEstimates.lean](../03_FORMALIZATION/D0/Condensed/MeasureKernelEstimates.lean) | 60 | 4 |
+| [MeasureKernelGolden.lean](../03_FORMALIZATION/D0/Condensed/MeasureKernelGolden.lean) | 164 | 12 |
+| [MeasureKernelIntegral.lean](../03_FORMALIZATION/D0/Condensed/MeasureKernelIntegral.lean) | 119 | 7 |
+| [MeasureKernelTower.lean](../03_FORMALIZATION/D0/Condensed/MeasureKernelTower.lean) | 136 | 9 |
 | [MittagLefflerCovariance.lean](../03_FORMALIZATION/D0/Condensed/MittagLefflerCovariance.lean) | 163 | 11 |
 | [OperatorNaturality.lean](../03_FORMALIZATION/D0/Condensed/OperatorNaturality.lean) | 13 | 0 |
 | [ProfiniteSupport.lean](../03_FORMALIZATION/D0/Condensed/ProfiniteSupport.lean) | 9 | 1 |
