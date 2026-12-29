@@ -151,6 +151,29 @@ def main() -> int:
         ],
     )
 
+    check_lean_file(
+        "03_FORMALIZATION/D0/Condensed/GoldenTorusSurjectivity.lean",
+        [
+            "import D0.Condensed.GoldenTorusCoding",
+            "theorem exists_word_of_rect0",
+            "theorem exists_word_of_rect1",
+            "theorem exists_torus_rep_in_markov_rects",
+            "theorem torusCode_surjective",
+        ],
+    )
+    check_lean_file(
+        "03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean",
+        [
+            "import D0.Condensed.LightLiquidFunctor",
+            "theorem coframeMetric_det_neg",
+            "theorem coframeMetric_singular_det_zero",
+            "theorem sym4OfVec_vecOfSym4",
+            "theorem coframeCovTower_lim1_vanishes",
+            "theorem coframeCov_gluing_matrix_isSymm",
+            "theorem coframeCov_gluing_natural",
+        ],
+    )
+
     # 1. Z[phi] identities
     phi = (0, 1)
     one = (1, 0)
