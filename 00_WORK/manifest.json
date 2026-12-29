@@ -55,7 +55,7 @@
       "affected_claims": [
         "D0-A4D-SECOND-ORDER-ENERGY-COVARIANCE-001"
       ],
-      "exit_condition": "Derive the exact Laurent factorization of the owned holomorphic A(z), certify the generic kernel rank on every irreducible divisor component and the full higher-codimension rank/nullity strata on (C^\u00d7)^4, and explicitly reject the refuted phase-count law.",
+      "exit_condition": "Derive the exact Laurent factorization of the owned holomorphic A(z), certify the generic kernel rank on every irreducible divisor component and the full higher-codimension rank/nullity strata on (C^×)^4, and explicitly reject the refuted phase-count law.",
       "brief": "00_WORK/tasks/EXP-A4D-RESONANCE-DIVISOR-STRATIFICATION.md"
     },
     {
@@ -78,20 +78,6 @@
       "affected_claims": [],
       "exit_condition": "Integrate reviewed record and operator applications at their stated scope, confirm or qualify analytic and metric extensions, and reconcile ten books and their active references without losing evidence. Retire the parent only after child dispositions are recorded in merged PRs.",
       "brief": "00_WORK/tasks/CTRL-D0-PARALLEL-PROGRAM.md"
-    },
-    {
-      "id": "WRK-D0-CONDENSED-RECORDS",
-      "class": "WORKER",
-      "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "PLANNED",
-      "affected_claims": [
-        "D0-CONDENSED-GOLDEN-WEIGHT-ANCHOR-001",
-        "D0-ARCHIVE-TOWER-001",
-        "D0-OBSERVABLE-COMPLETION-CANONICITY-001"
-      ],
-      "exit_condition": "Construct the archive and finite-budget Interpretation in Lean, transfer all finite programs, prove reconstruction under refinement and the sharp one-bit noise threshold, and test failure on identical coordinates.",
-      "brief": "00_WORK/tasks/WRK-D0-CONDENSED-RECORDS.md",
-      "track": "records"
     },
     {
       "id": "WRK-D0-BOOKS-AND-CLEANUP",
