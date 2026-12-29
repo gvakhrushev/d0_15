@@ -184,8 +184,90 @@ def check_gravity_core_semantics() -> None:
     print(f"PASS_GRAVITY_CORE_SEMANTICS_PROTECTED claims={len(expected_anchors)}")
 
 
+def check_experiment_references() -> None:
+    """Compare the live labels with the actual local checks and the registry."""
+    import subprocess
+    import vp_critical_collapse_dss_echo_lattice as dss
+
+    def read(name):
+        return json.loads((ROOT / "05_EXPERIMENTS" / name).read_text(encoding="utf-8"))
+
+    with (ROOT / "02_REGISTRY/claims.csv").open(encoding="utf-8-sig", newline="") as stream:
+        claims = {r["claim_id"]: r for r in csv.DictReader(stream)}
+    for ident, path, script in [
+        ("D0-BH-CAPACITY-A4-001", "BlackHoleCapacity/bh_capacity",
+         "vp_black_hole_capacity_a4_witness.py"),
+        ("D0-HODGE-001", "FiniteHodgeComplex/finite_hodge", "vp_finite_hodge_complex_core.py"),
+        ("D0-NOAXION-001", "FiniteHodgeComplex/no_axion_finite_cochain", "vp_no_axion_finite_cochain.py"),
+        ("D0-CRITICAL-COLLAPSE-001", "CriticalCollapseDSS/dss_echo_lattice",
+         "vp_critical_collapse_dss_echo_lattice.py"),
+    ]:
+        summary = read(path + "_summary.json")
+        if ident == "D0-CRITICAL-COLLAPSE-001":
+            manifest = dss.read_manifest(dss.MANIFEST)
+            if (summary["arxiv"], summary["doi"]) != (dss.ARXIV_ID, dss.DOI):
+                raise AssertionError("DSS citations diverged")
+            for owner in manifest["lean_owners"]:
+                if not (ROOT / "03_FORMALIZATION" / (owner.replace(".", "/") + ".lean")).is_file():
+                    raise AssertionError(f"missing Lean module {owner}")
+        elif ident == "D0-NOAXION-001":
+            manifest = summary
+        else:
+            manifest = read(path + "_manifest.json")
+        cert = manifest.get("cert", manifest.get("cert_script"))
+        if (summary["claim_id"] != ident or manifest["claim_id"] != ident
+                or claims[ident]["python_cert"] != script or cert != "04_CERTIFICATES/" + script):
+            raise AssertionError(f"broken experiment reference {ident}")
+        output = subprocess.check_output([sys.executable, "-E", "-B", str(CERTIFICATES / script)],
+                                         cwd=ROOT, text=True, timeout=30)
+        tokens = [s.split()[0] for s in output.splitlines() if s.startswith(("PASS_", "SKIP_"))]
+        expected = dss.STATUS if ident == "D0-CRITICAL-COLLAPSE-001" else tokens[0]
+        if (tokens != summary["tokens"] or summary["status"] != expected
+                or manifest["status"] != expected):
+            raise AssertionError(f"stale experiment result {ident}")
+    related = ["D0-SPECTRAL-EINSTEIN-001", "D0-A2-EINSTEIN-DIVERGENCE-OBSTRUCTION-NOGO-001"]
+    for suffix in ("manifest", "summary"):
+        item = read(f"GravityEH/eh_response_{suffix}.json")
+        if (item["related_claim_ids"] != related or any(i not in claims for i in related)
+                or {"cert", "cert_script", "status", "tokens"} & item.keys()):
+            raise AssertionError("archived Einstein proposal treated as a live certificate")
+    print("PASS_EXPERIMENT_REFERENCES")
+
+
+def check_dss_rejections() -> None:
+    import vp_critical_collapse_dss_echo_lattice as dss
+
+    original = dss.read_manifest(dss.MANIFEST)
+    raw = json.dumps(original)
+    cases = [
+        "invalid JSON " + dss.ARXIV_ID, "[]", raw[:-1] + ', "other": NaN}',
+        '{"arxiv":"wrong",' + raw[1:],
+        json.dumps(dict(original, arxiv="wrong", notes=dss.ARXIV_ID)),
+        json.dumps(dict(original, pinned_artifacts=[dss.NOTEBOOK])),
+        json.dumps(dict(original, notebook_repro="PASS")),
+        json.dumps(dict(original, year=2026.0)),
+    ]
+    for key in ("arxiv", "doi", "title", "authors", "notebook", "claim_id", "cert_script",
+                "source_type", "status", "notebook_repro", "lean_owners", "pinned_artifacts"):
+        cases.append(json.dumps({k: v for k, v in original.items() if k != key}))
+    with tempfile.TemporaryDirectory(prefix="d0-dss-") as tmp:
+        path = Path(tmp) / dss.MANIFEST.name
+        for index, payload in enumerate(cases):
+            path.write_text(payload, encoding="utf-8")
+            try:
+                dss.read_manifest(path)
+            except ValueError:
+                continue
+            raise AssertionError(f"accepted DSS mutation {index}")
+    print(f"PASS_DSS_FIELD_REJECTIONS cases={len(cases)}")
+
+
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run artifact checks without -O or PYTHONOPTIMIZE")
     check_json_numeric_contract()
+    check_experiment_references()
+    check_dss_rejections()
     check_stale_artifacts_fail()
     check_wave_plans()
     check_gravity_core_semantics()
