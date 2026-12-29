@@ -270,18 +270,22 @@ is symmetric and positive semidefinite. Indeed $a^\top C a=\operatorname{Var}(\s
 This sign test rules out a direct identification of an ordinary covariance with a Lorentzian metric. A real change of variables
 $C\mapsto B^\top C B$ preserves nonnegativity. Even a convergent sequence of such forms on fixed test vectors remains nonnegative.
 
-Covariances can define spatial lengths after treating the kernel. For spacetime we need extra structure, for example a coframe $e$ and a signed form $\eta$
-giving $g=e^\top\eta e$. In [the admitted family](#two-old-answers-on-one-clock) the columns are comparisons of origins. [Two-step readings](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) recover the same signed form.
+On the quotient by $\ker C$, the covariance induces a positive definite pairing. A Lorentzian metric requires a different input. For an invertible real coframe $e$ and a fixed Lorentzian form $\eta$,
+$g=e^\top\eta e$ has the signature of $\eta$. In [the admitted family](#two-old-answers-on-one-clock) the columns compare origins. The [two-step readings](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) use $\eta$ to form signed squares. On each mark they recover $g$ up to $O(h)$ on a regular lift with $O(h)$ changes of the frame and scale, scale bounded away from zero and link increment $K=O(h)$.
+
+**Which signs live on the edges?** On $K_{9,11,13}$, the unsigned endpoint sum $B_+$ and the oriented incidence $B_-$ have [kernel dimensions 326 and 327](../03_FORMALIZATION/D0/Geometry/SignlessSignedCommonCarrier.lean#L233-L266) over the rationals. The [Euclidean isometry](../03_FORMALIZATION/D0/Geometry/SignlessSignedCommonCarrier.lean#L562-L573) identifies $\ker B_+$ with [the part of $\ker B_-$ orthogonal to $\omega_{\rm scene}$](../03_FORMALIZATION/D0/Geometry/SignlessSignedCommonCarrier.lean#L730-L750). It preserves positivity. The [reduced calculation](../04_CERTIFICATES/vp_c1_common_carrier_reduced.py) tests identities on smaller blocks.
+
+For edge weights $a,b,c$ on the $9$–$11$, $9$–$13$, $11$–$13$ blocks, respectively, the [opposite cuts](../03_FORMALIZATION/D0/Gravity/SceneOppositeCutIdentification.lean#L117-L151) give factors $143(a-b),117(a-c),99(b-c)$ on the three zero-sum vertex spaces. Each nonzero factor contributes the dimension of its own space, respectively $8,10,12$, since the outputs have disjoint supports. This counts only these sectors. On the [Role summand of zone 13](../03_FORMALIZATION/D0/Geometry/TypedRoleOppositeCut.lean#L51-L69) the last factor vanishes for $(a,b,c)=(1,0,0)$. Vanishing on [all three typed probes](../03_FORMALIZATION/D0/Geometry/TypedTowerResidualClosure.lean#L261-L281) requires equal weights. This tests a choice of weights and leaves the spacetime pairing to be specified.
 
 ## 07.4 Causal section and metrological separation
 
-The common causal section in Book 06 uses a single positive tick. In normalized units set
+The common causal section in [§06.7](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#067-time-as-invariant-registration-and-the-causal-section) uses a single positive tick. In normalized units set
 
 ```math
-\ell_0^{D0}=1,\qquad \tau_0^{D0}=1,\qquad c_{D0}=1.
+\ell_0^{\rm D0}=1,\qquad \tau_0^{\rm D0}=1,\qquad c_{\rm D0}=\ell_0^{\rm D0}/\tau_0^{\rm D0}=1.
 ```
 
-Equality of the two readings implies the displayed ratio. A maximal
+[Equality of the two readings](../03_FORMALIZATION/D0/Bridge/InternalConeSpeed.lean#L42-L69) fixes the ratio. A maximal
 propagation speed would also require a locality bound on the dynamics,
 saturation by allowed signals and control
 of the ratios under refinement.
@@ -289,18 +293,18 @@ Choosing units alone cannot establish any of those properties.
 
 ### A clock made of closed paths
 
-Suppose a graph path returns to its starting vertex using steps of maximal
-allowed speed. For a path $P$ with $m$ equal step durations
+Take a closed walk on the graph. Suppose each step saturates a given
+speed bound. For a walk $P$ with $m>0$ equal step durations
 $\Delta t$ the measured period is $\tau(P)=m\Delta t$. In the proposed convention of nine subdivisions per unit interval this gives $m/9$.
 
 Three requirements are distinct.
 
-- A closed walk may return to the same vertex with a different register state.
-- Periodicity of the whole record is stable only against perturbations under which the specified return persists.
+- A return to the same vertex can leave a different register state. Specify the state to be recovered.
+- Stability requires that this return persist under a specified class of perturbations.
 - A return need not be primitive. Repeating it $q$ times multiplies the period by $q$.
 
-To count cycles one must specify what returns, the equivalences between walks and the class of perturbations. A line without a rest
-cycle has no assigned period under this definition. Book 01 §01.9 separately discusses the vanishing defect of the chosen photon line.
+To count cycles one must also decide which walks are equivalent. A line without a rest
+cycle has no assigned period under this definition. [§01.9](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#019-internal-causality-and-the-single-linetick-section) separately discusses the vanishing defect of the chosen photon line.
 
 ### Closure frequency as a candidate matter observable
 
@@ -311,7 +315,7 @@ $$
      \sum_{P\in\operatorname{Cycles}(x)}\frac1{\tau(P)}.
 $$
 
-For the same count and volume, decreasing one period increases the readout. The units are frequency per volume. Converting into energy density via $h$ or mass density via $h/c^2$ would apply a stated physical dictionary.
+At fixed volume, shortening one period while holding the others fixed increases the readout. A fixed count alone is insufficient. Changing $(2,2)$ to $(3/2,8)$ lowers the sum from $1$ to $19/24$. The units are frequency per volume. Conversion into energy density via Planck's constant $h$ or mass density via $h/c^2$ would require a physical assignment to each cycle.
 
 **Why the counting rule matters.** If one primitive cycle of period $\tau$ is admitted with every positive repetition, the contribution through repetition $m$ is
 
@@ -319,7 +323,7 @@ $$
 \frac1{\tau\operatorname{Vol}(U_k(x))}\sum_{j=1}^m\frac1j.
 $$
 
-This diverges as $m$ grows on a graph of fixed size. Counting only primitive returns, imposing a deadline or weighting
+This diverges as $m$ grows on a graph of fixed size. Counting primitive walks alone removes these repetitions, but distinct primitive walks can still have unbounded length. For instance two simple cycles $A,B$ sharing only a base vertex give the primitive words $A^j B$ for all $j\ge1$. A finite deadline with a positive minimum step time bounds the length. Weighting
 histories can change the result. These prescriptions need a reason tied to the actual detector and available time.
 
 There is a further distinction between assigning an energy to a return and deriving inertial or gravitational response.
@@ -329,16 +333,16 @@ $$
 d\varrho=-\varrho\,dV/V-V^{-1}\sum_P d\tau(P)/\tau(P)^2.
 $$
 
-A rule for changes of the cycle set is needed at transitions. Section 07.12 compares matter readouts and §07.48 concerns a different, observational mass difference.
+A rule for changes of the cycle set is needed at transitions. [§07.12](#0712-from-cycle-frequency-to-a-possible-matter-observable) compares matter readouts and [§07.48](#0748-merger-mass-loss-in-a-fixed-catalog) concerns a different, observational mass difference.
 
 ### What a neighbour count can test
 
-Section 07.2 defines a computable contrast $K_k$ between two neighbourhoods. A hypothesis $K_k=f(\varrho_k)$ first needs to show
+[§07.2](#how-a-reference-enters-a-curvature-statistic) defines a contrast $K_k$ between an edge count per vertex $\rho_k$ and its reference. The closure rate $\varrho_k$ uses periods instead. A hypothesis $K_k=f(\varrho_k)$ first needs to show
 that equal $\varrho_k$ gives equal $K_k$ on the relevant class. Even
 imposing $f(0)=0$ allows both $f(x)=a x$ and $f(x)=a x+b x^2$.
 
-The scalar response also loses tensor information. The [Brinkmann examples](../02_REGISTRY/research/A4D_VSI_LOVELOVK_TWO_WITNESS_UNIVERSAL_GR_SYNTHESIS_2026_10_20.md) have vanishing polynomial scalar curvature
-invariants even when curvature is nonzero. A scalar match could miss the wave entirely. Parallel
+The scalar response also loses tensor information. The [Brinkmann examples](../02_REGISTRY/research/A4D_VSI_LOVELOVK_TWO_WITNESS_UNIVERSAL_GR_SYNTHESIS_2026_10_20.md#L90-L118) have vanishing polynomial scalar curvature
+invariants even when curvature is nonzero. Every nonzero term in the covariant curvature tensors and their derivatives carries a lower $u$ and no lower $v$. Raising that $u$ for a complete metric contraction would require a $v$ partner. The [integer tests](../02_REGISTRY/research/sources/d0_vsi_lovelock_two_witness_2026-10-20/check_vsi_lovelock_calibration.mjs) check three contractions on finite examples. The index argument covers all derivative orders. Parallel
 transport or an observable with explicit directions can retain information that scalar contraction removes.
 
 An argument for the field equations must exhibit the physical source and its allowed variations.
@@ -346,7 +350,7 @@ The calibration of a scalar coefficient alone cannot restore the missing tensor 
 
 ### SI export and the single-section discipline
 
-For the proposed electron calibration, $h$ in this subsection denotes Planck's constant. Book 03 gives
+For the proposed electron calibration, $h$ denotes Planck's constant. [§03.19.1](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units) gives
 
 ```math
 \tau_0=\frac{h}{38m_ec^2},\qquad
@@ -358,27 +362,27 @@ $\ell_0/\tau_0=c$ follows immediately. The
 energy unit in the same convention is
 
 ```math
-\Lambda_{act}=\frac{h}{\tau_0}=38m_ec^2,
+\Lambda_{\rm act}=\frac{h}{\tau_0}=38m_ec^2.
 ```
 
-For the conversion to SI units, [`SICalibrationClosure.lean`](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean)
+For the conversion to SI units, [`SICalibrationClosure.lean`](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean#L5-L35)
 separates `DimensionlessCoreTraces` from `ExternalSICalibration`.
 Its function `derive_physical_observables` copies
 $H_0,G_N,\Lambda$ from the supplied calibration
-and forms a weighted trace combination. Calling it cannot predict those three constants.
+and forms $c_0 a_0+c_2 a_2$. The two coefficients also come from the calibration. The [predicate `CoreProducesSIConstants`](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean#L48-L50) is defined as false. The corresponding theorem records the convention of this interface.
 
-The numerical proposal in §07.7 does compute a value for $G_N$ from the electron calibration
+The numerical proposal in [§07.7](#077-a-depth-proposal-and-its-newton-comparison) does compute a value for $G_N$ from the electron calibration
 and a proposed depth. It must be tested independently of the general interface.
 
 ## 07.5 Finite line covariance and spin-2 carrier
 
-Let $\Pi_a\partial$ denote a specified finite difference read along line $a$. With a positive definite weight $G^{-1}$ the response
+Let $\Pi_a\partial$ denote a specified real finite difference vector read along line $a$. With a symmetric positive definite weight $G^{-1}$ the response
 
 $$
 C_{ab}=\langle\Pi_a\partial,\Pi_b\partial\rangle_{G^{-1}}
 $$
 
-is a Gram matrix. Its symmetry is useful for constructing perturbations. A transverse-traceless response would need a background pairing, a propagation covector and a map from fluctuations of $C$ to tensors obeying both constraints.
+is a Gram matrix. It is positive semidefinite by the squared norm of $\sum_a v_a\Pi_a\partial$. For a nonzero matrix its ordinary trace is positive. Thus even a symmetric response of this kind cannot itself be a nonzero mode of ordinary trace zero. A transverse-traceless (TT) response would need a background pairing, a propagation covector and a map from fluctuations of $C$ to tensors obeying both constraints.
 
 ### Three sums that must be distinguished
 
@@ -390,8 +394,8 @@ $$
 \mathcal Z_k=\sum_{\Gamma}\varphi^{-A(\Gamma)}.
 $$
 
-**Spectral expression.** A different object uses $Z_{\rm heat}=\operatorname{Tr}e^{-\beta\Delta}$ and $F=(QUP)^\dagger QUP$. The product $Z_{\rm heat}\det(I-zF)^{-1}$ has a log equal to
-$\log Z_{\rm heat}-\log\det(I-zF)$. In Book 03 §03.25 the factor $\beta^{-1}$ multiplies only $\log Z_{\rm heat}$. To exponentiate that full action one needs $Z_{\rm heat}^{1/\beta}\det(I-zF)^{-1}$.
+**Spectral expression.** Take $\beta>0$, a self-adjoint $\Delta$ on a nonempty finite space, $Z_{\rm heat}=\operatorname{Tr}e^{-\beta\Delta}$ and $F=(QUP)^\dagger QUP$. For $\det(I-zF)>0$, the real logarithm of $Z_{\rm heat}\det(I-zF)^{-1}$ is
+$\log Z_{\rm heat}-\log\det(I-zF)$. In [Book 03 §03.25](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0325-cvft-master-bootstrap-action) the factor $\beta^{-1}$ multiplies only $\log Z_{\rm heat}$. Exponentiating that full action gives $Z_{\rm heat}^{1/\beta}\det(I-zF)^{-1}$.
 
 An internal loop in a diagram may be mapped to a cycle in a record. Such a correspondence has to preserve the weight and the work of carrying the record. Equality of a few final responses leaves the cost of performing a comparison undetermined.
 
@@ -405,15 +409,23 @@ Specify the treatment of relabellings before counting. A sum over graphs still d
 
 ### A finite TT mode
 
-`D0.Geometry.finite_spin2_tt_carrier_closed` returns the symmetry, zero trace and transversality supplied by a `FiniteTTMode`. For the concrete choices and the dimension of the image see §§07.35–07.39.
+[`D0.Geometry.finite_spin2_tt_carrier_closed`](../03_FORMALIZATION/D0/Geometry/FiniteSpin2.lean#L12-L52) returns the symmetry, zero ordinary trace and transversality supplied by a `FiniteTTMode`. The last property is a predicate with its proof. For the quotient, the choice of a signed trace and the dimension of the projected image see [§§07.35–07.39](#0735-the-transverse-traceless-sector).
 
 ## 07.6 Geometric heat trace and Einstein interface
 
-For a fixed finite self-adjoint matrix $\Delta$ the heat trace is entire in $u$ and has value $\dim\Delta$ at $u=0$,
-where the dimension refers to the space on which it acts. This immediately distinguishes it from the next formula.
+For a fixed self-adjoint $n\times n$ matrix $\Delta$ the heat trace is the sum of $n$ exponentials $e^{-u\lambda_i}$. It is entire in $u$ with
+constant term $n$, linear term $-u\operatorname{Tr}\Delta$ and quadratic term $u^2\operatorname{Tr}(\Delta^2)/2$.
 
-For the positive scalar Laplacian on a smooth compact four-dimensional **Riemannian** manifold
-without boundary the [heat kernel expansion, §4.1](https://arxiv.org/pdf/hep-th/0306138#page=35) gives
+**Where the factor of two enters.** Set $\Delta=W L W$ with $W_{ii}=\rho_i^{-1/2}$ diagonal, $\rho_i>0$ and $L$ real symmetric. The [finite trace powers](../03_FORMALIZATION/D0/Geometry/SpectralActionLadder.lean#L16-L41) are called volume and Einstein proxies in that module. The first is $\sum_i L_{ii}/\rho_i$. Multiplying entries gives
+
+$$
+ \operatorname{Tr}(\Delta^2)=\sum_i L_{ii}^2/\rho_i^2+2\sum_{i<j}L_{ij}^2/(\rho_i\rho_j).
+$$
+
+[`D0.Geometry.discreteEHActionProxy`](../03_FORMALIZATION/D0/Geometry/HeatTraceEHProxy.lean#L12-L13) counts both orders. [`HeatTraceA2Decomposition.discreteEHActionProxy`](../03_FORMALIZATION/D0/Geometry/HeatTraceA2Decomposition.lean#L15-L25) counts each pair once. The [three-vertex check](../04_CERTIFICATES/vp_spectral_action_eh_coefficient.py#L64-L107) gives $4$ and $2$ respectively. Neither quantity is yet the coefficient of a pole.
+
+For the nonnegative scalar Laplacian on a smooth compact four-dimensional **Riemannian** manifold
+without boundary the [heat kernel coefficients (4.26)–(4.27)](https://arxiv.org/pdf/hep-th/0306138#page=40) with unit smearing and no potential give
 
 $$
 \operatorname{Tr}e^{-u\Delta_g}\sim(4\pi u)^{-2}
@@ -423,6 +435,14 @@ $$
 A different bundle, lower-order term or boundary condition can change the coefficients. The finite approximation needs a
 controlled relation between mesh size and heat time. Taking $u\to0$ at one fixed matrix cannot produce the displayed pole.
 
+**What a limit theorem assumes.** Write $F_N(u)=a_{0,N}/u^2+a_{2,N}/u+R_N(u)$ and use the same expansion without $N$ for $F$. The [coefficient estimate](../03_FORMALIZATION/D0/Continuum/HeatA2LimitInterchange.lean#L55-L64) for both remainders bounded by $C$ gives
+
+$$
+ |a_{2,N}-a_2|\le u|F_N(u)-F(u)|+|a_{0,N}-a_0|/u+2Cu.
+$$
+
+With a common bound on $0<u\le u_0$, convergence at each fixed $u$ and $a_{0,N}\to a_0$, choose $u$ small first and then $N$ large. This [proves convergence of $a_{2,N}$](../03_FORMALIZATION/D0/Continuum/HeatA2LimitInterchange.lean#L90-L109). For a raw finite matrix trace those hypotheses force both pole coefficients to vanish at each fixed $N$, as seen by multiplying by $u^2$ and then by $u$ and passing to zero. A fit on the [finite grid window](#three-tests-of-a-four-dimensional-grid) calls for its own error estimate.
+
 The Lorentzian target, in units $c=1$, contains the term
 
 $$
@@ -430,7 +450,7 @@ S_{\rm EH}=\frac1{16\pi G}\int_M R\sqrt{-\det g}\,d^4x.
 $$
 
 To infer it from the finite action one must justify the metric signature, coefficient, boundary terms and the limit of variations, including matter and the feedback term. Even a
-converging sequence of scalar action values can have nonconvergent derivatives. For instance $h\sin(x/h)$ tends uniformly to zero while its derivative at zero is one for every $h>0$.
+converging sequence of scalar action values can have nonconvergent derivatives. For $h>0$ the function $h\sin(x/h)$ tends uniformly to zero. Its derivative at zero stays equal to one, unlike the derivative of the limit. At $x=1$ and $h=1/(j\pi)$ the derivatives alternate between $-1$ and $1$. See [§07.52](#0752-which-limit-would-finish-the-argument) for the additional variation tests.
 
 ## 07.6a Heat traces on a tiling hull
 
