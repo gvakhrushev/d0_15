@@ -1338,15 +1338,15 @@ See `D0-CONNECTIVITY-SPECTRAL-GAP-SPEED-001` and `D0-C-LIGHTCONE-PERCOLATION-OWN
 
 ## 06.36 Finite discrete evolution step-gauge closure
 
-A finite causal section expresses the common tick convention through a third, positive quantity.
+A finite causal section compares a line reading and a time reading in a common unit.
 
-`FiniteCausalTickSection` has fields requiring a line reading and a time reading to equal a common $s>0$. Thus
+[`FiniteCausalTickSection`](../03_FORMALIZATION/D0/Bridge/InternalConeSpeed.lean#L43-L71) requires both readings to equal the same positive rational number $s$. Thus
 
 $$
 \ell_0=s,\quad\tau_0=s\quad\Longrightarrow\quad\ell_0/\tau_0=1.
 $$
 
-The Lean statements for `D0.Bridge.FiniteCausalTickSection` also give invariance under a common positive rescaling and exclude unequal readings from this convention.
+The [rescaling and exclusion proofs](../03_FORMALIZATION/D0/Bridge/InternalConeSpeed.lean#L77-L107) for `D0.Bridge.FiniteCausalTickSection` multiply all three readings by the same positive rational factor or use the two equalities to rule out an unequal pair. The four declarations are
 
 ```text
 D0.Bridge.finite_causal_tick_section_forces_same_tick
@@ -1355,15 +1355,15 @@ D0.Bridge.common_tick_rescaling_preserves_internal_cone_speed
 D0.Bridge.asymmetric_ticks_not_internal_gauge
 ```
 
-For a physical experiment one still has to identify the readings that share $s$. Choosing separate metre and second conversion factors has no effect on the internal ratio.
+For a physical experiment one still has to identify the readings that share $s$. If one line unit represents $a$ metres and one time unit represents $b$ seconds, $a,b>0$, the calibrated speed is $(a/b)\,\mathrm{m/s}$. The internal ratio stays one.
 
-**Adding the role signs.** `D0.Bridge.FiniteLorentzTickGaugeClosure` packages a clock with the four roles of `D0.Algebra.RoleSignature`.
+**Adding the role signs.** [`D0.Bridge.FiniteLorentzTickGaugeClosure`](../03_FORMALIZATION/D0/Bridge/TickGaugeLorentz.lean#L14-L40) pairs a tick section with a statement about a [fixed sign assignment](../03_FORMALIZATION/D0/Algebra/RoleSignature.lean#L7-L29) in `D0.Algebra.RoleSignature`.
 
 | Role | A | B | C | D |
 |---|---|---|---|---|
 | Assigned sign | $+1$ | $-1$ | $-1$ | $-1$ |
 
-Counting those signs gives $(1,3)$ and excludes $(4,0)$ and $(2,2)$ for that assignment.
+[Counting those signs](../03_FORMALIZATION/D0/Algebra/LorentzNoGo.lean#L5-L20) gives $(1,3)$ and excludes $(4,0)$ and $(2,2)$ for that assignment.
 
 ```text
 D0.Bridge.finite_lorentz_tick_gauge_signature_closed
@@ -1371,27 +1371,27 @@ D0.Bridge.finite_lorentz_tick_gauge_no_euclidean_export
 D0.Bridge.finite_lorentz_tick_gauge_no_split_export
 ```
 
-These theorems use the same table. Their application to spacetime requires a physical interpretation of the four roles.
+These three proofs use the table alone. The clock enters the separate speed calculation. Applying the signs to spacetime requires a physical interpretation of the four roles.
 
 ### 06.36.1 Graph rank, toral evolution and metric signature
 
 There are three distinct calculations behind the proposed $3+1$ interpretation.
 
-1. The adjacency of $K(9,11,13)$ factors through three part indicators. Its three-vertex triangle minor has determinant two. For $k\ge2$ positive part sizes $n_i$ set $v_i=\sqrt{n_i}$. The symmetric quotient $S=vv^\top-\operatorname{diag}(n)$ satisfies $x^\top Sx=(v^\top x)^2-\sum_i n_i x_i^2$ ([proof](../03_FORMALIZATION/D0/Combinatorics/MultipartiteLorentzian.lean), `D0-MULTIPARTITE-LORENTZIAN-001`).
-  This is negative on every nonzero vector perpendicular to $v$. Taking $x_i=1/v_i$ gives $k(k-1)>0$. Thus the quotient has inertia $(1,k-1,0)$. For three parts Book 07 §07.51.3 checks the actual cubic (`D0-TRIPARTITE-SIGNATURE-GENERAL-001`). The graph converse (`ASSUMP-SMITH-ONE-POSITIVE`) is separate.
+1. The adjacency of $K(9,11,13)$ factors through three part indicators. Its three-vertex triangle minor has determinant two. For $k\ge2$ positive part sizes $n_i$ set $v_i=\sqrt{n_i}$. In the basis of part indicators divided by $v_i$, the restriction to part-constant vectors has entries $v_i v_j$ off the diagonal and zero on it. The symmetric quotient $S_{\rm part}=vv^\top-\operatorname{diag}(n)$ satisfies $x^\top S_{\rm part}x=(v^\top x)^2-\sum_i n_i x_i^2$ ([proof](../03_FORMALIZATION/D0/Combinatorics/MultipartiteLorentzian.lean#L69-L108), `D0-MULTIPARTITE-LORENTZIAN-001`).
+   The form is negative on each nonzero vector perpendicular to $v$. Taking $x_i=1/v_i$ gives $k(k-1)>0$. These subspaces account for all $k$ dimensions, giving inertia $(1,k-1,0)$ in positive, negative, zero order. Vectors with zero sum on every part contribute $\sum_i n_i-k$ additional zeros to the full adjacency, hence 30 here. [Book 07 §07.51.3](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#07513-which-quadratic-form) checks the [three-part cubic](../03_FORMALIZATION/D0/Combinatorics/TripartiteSignatureGeneral.lean#L22-L63) (`D0-TRIPARTITE-SIGNATURE-GENERAL-001`). Recovering complete multipartite structure after removing isolated vertices from a graph with one positive adjacency eigenvalue uses a [separate assumption](../03_FORMALIZATION/D0/Bridge/Assumptions/SmithOnePositive.lean#L5-L16) (`ASSUMP-SMITH-ONE-POSITIVE`).
 2. The toral automorphism $T$ has trace and determinant $-1$ and obeys $T^2+T=I$. Its roots are $p=\varphi^{-1}$ and
-  $-\varphi$. In forward iteration the first contracts. Inverting the map exchanges expanding and contracting directions.
+   $-\varphi$. In forward iteration the first contracts. Inverting the map exchanges expanding and contracting directions.
 3. The assigned role signs in §06.36 determine the inertia of a diagonal form on a real four-dimensional space.
 
-`D0.Claims.Signature31Split.signature_31_split` (`D0-SIGNATURE-31-SPLIT-001`) proves the rank, matrix identities and integer sign changes bracketing the two roots.
-The root $p$ belongs to $T$. The Galois conjugate of $\varphi$ is $\psi=-p$. Confusing those two numbers reverses signs at odd powers.
+In module `D0.Claims.Signature31Split`, [`D0.Claims.signature_31_split`](../03_FORMALIZATION/D0/Claims/Signature31Split.lean#L138-L148) (`D0-SIGNATURE-31-SPLIT-001`) proves the rank, matrix identities and integer sign changes for $f(x)=x^2+x-1$. The signs at $-2,-1,0,1$ are $+,-,-,+$.
+The positive root $p$ belongs to $T$. The Galois conjugate of $\varphi$ is $\psi=-p$. Confusing these numbers reverses signs at odd powers. The [Pisot calculation](../03_FORMALIZATION/D0/Dynamics/PisotContraction.lean#L29-L47) (`D0-PISOT-CONTRACTION-TIME-ARROW-001`) establishes $\varphi>1$ and $|\psi|<1$.
 
-`D0.Physics.GaloisLorentzSignature` combines the traces $3,-4,-11$ at
+[`D0.Physics.GaloisLorentzSignature`](../03_FORMALIZATION/D0/Physics/GaloisLorentzSignature.lean#L37-L53) (`D0-QUASI006-GALOIS-LORENTZ-SIGNATURE-001`) combines the traces $3,-4,-11$ at
 powers $2,3,5$, the identity $\det(T^n)^2=1$ and the role count.
 Changing the role signs leaves those traces unchanged. A choice of which direction
 of the invertible dynamics records a retained history is still required.
 
-**Application.** In Book 07 the finite spin-two example uses the following form, null vector and observer.
+**Application.** The finite spin-two example in [Book 07 §07.38](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0738-the-explicit-four-role-projector) uses a [rational form, null propagation covector and time covector](../03_FORMALIZATION/D0/Geometry/FiniteSpin2WaveOperator.lean#L15-L27).
 
 ```text
 eta4 = diag(1,-1,-1,-1)
@@ -1399,7 +1399,7 @@ k4   = (1,1,0,0)
 u4   = (1,0,0,0)
 ```
 
-These inputs satisfy $\eta_4(k_4,k_4)=0$ and $\eta_4(u_4,u_4)=1$.
+Since $\eta_4^{-1}=\eta_4$, the dual form gives $\eta_4^{-1}(k_4,k_4)=0$ and $\eta_4^{-1}(u_4,u_4)=1$. [Book 09 §09.02](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0902-a-traceless-stretch) examines the transverse stretch.
 The calculation is dimensionless and independent of $G_N$. For the separate roles of the graph quotient, sign assignment and coframe see [Book 07 §07.58](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0758-what-the-supporting-examples-test).
 
 ### 06.36A Lorentz factor under a quadratic budget
@@ -1410,7 +1410,7 @@ $$
 |dx|^2+|ds|^2=1,\qquad d\tau=|ds|.
 $$
 
-A lightlike step $v=|dx|=1$ leaves no internal increment. For $v<1$,
+A lightlike step $v=|dx|=1$ leaves $d\tau=0$, so the ratio defining $\gamma$ is undefined there. For $0\le v<1$,
 
 $$
 d\tau=\sqrt{1-v^2},\qquad \gamma=\frac{dt}{d\tau}=\frac1{\sqrt{1-v^2}}.
@@ -1422,32 +1422,33 @@ $$
 J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad F=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
 $$
 
-Then $F^\top J F=J$, while $F^\top F\ne I$. The initially orthogonal unit vectors become $(1,0)$ and $(1,1)$. This shear
-preserves area and changes both the angle and the length of the second vector. The example is included in `vp_signature_31_split.py`.
+Then $F^\top J F=J$, while $F^\top F\ne I$. The coordinate unit vectors become $(1,0)$ and $(1,1)$. This shear
+preserves area and changes both the angle and the length of the second vector. The example is included in [`vp_signature_31_split.py`](../04_CERTIFICATES/vp_signature_31_split.py).
 
 One would therefore have to justify a quadratic norm, a unit budget and a clock reading proportional to the residual length on the actual process. The formula for $\gamma$ is conditional on that choice.
 
 **Cross-checks for gravity.** Book 07 uses the tick convention
 and the selected $\eta_4$ in separate constructions.
 
-- Discrete self-similarity in critical collapse (§07.49) would require a scaling transformation
+- Discrete self-similarity in critical collapse ([§07.49](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0749-critical-collapse-and-discrete-self-similarity)) would require a scaling transformation
   and a solution with that recurrence. Repetition in a finite sequence alone is insufficient.
-- A claimed halt at a horizon (§07.50) would require a cost diverging for every allowed active
-  extension of the specified state. Inaccessibility after
+- A fixed budget can run out even at a finite price. For a halt caused by an infinite price ([§07.9](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#079-boundary-horizon-and-retained-information)), show that the least cost of completing the required operation diverges
+  over all admissible implementations as the boundary is approached. The [rank bound in §07.50](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0750-capacity-rank-and-unitarity) and inaccessibility after
   projection alone does not imply an infinite price.
 
 The heat coordinate in §06.1 refers to a different evolution. A common physical clock needs an
 explicit map of intervals and work, including the
 treatment of operations that cross the chosen cut.
+
 ## 06.37 A torus with address $\varphi^5$
 
-In a dimensionless torus model take $R>r>0$ and choose the inner radius as unit. Specify the outer radius by $a=\varphi^5$.
+In a dimensionless ring torus let $R>r>0$ be the major and tube radii. Measure the nearest and farthest distances from the axis of revolution in units of the nearest one. Choose the farthest to be $a=\varphi^5$.
 
 $$
 R-r=1,\qquad R+r=a.
 $$
 
-Solving these linear equations gives the middle boundary $R$ and the tube radius $r$,
+Solving for the two radii gives
 
 $$
 R=\tfrac12(a+1),\qquad r=\tfrac12(a-1).
@@ -1463,7 +1464,7 @@ explain its relation to the integer $11$. They require no choice of SI length or
 ### 06.37.1 The fractional part of the address
 
 For positive odd $n$, the Lucas number $L_n=\varphi^n+(-\varphi^{-1})^n$ is the integer part of
-$\varphi^n$ because $0<\varphi^{-n}<1$. At the fifth
+$\varphi^n$ because $0<\varphi^{-n}<1$. For positive even $n$ the sign reverses and $\lfloor\varphi^n\rfloor=L_n-1$. At the fifth
 power this gives the following exact equality.
 
 ```text
@@ -1473,7 +1474,7 @@ xi5  := phi^-5 = phi^5 - 11 = phi^5 - L_5
 
 This same integer occurs as a part size of the graph and the magnitude of the signed trace at the fifth iterate. The equality of the numbers is independent of how we interpret the graph or torus.
 
-In Book 02 the proposed topological inverse coupling uses this difference.
+[Book 02 §02.13.4](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02134-electromagnetic-runtime-normalization) uses this difference in the proposed topological inverse coupling.
 
 ```text
 alpha_top^-1 = 359/phi^2 - (phi^5 - 11) = 359/phi^2 - xi5
@@ -1481,7 +1482,7 @@ alpha_top^-1 = 359/phi^2 - (phi^5 - 11) = 359/phi^2 - xi5
 
 The graph gives the count $359$. Assigning it the weight $\varphi^{-2}$ and subtracting the fractional part specifies the expression. Whether this is the physical inverse coupling requires independent evidence.
 
-**Two differences.** The value $137.035628095\ldots$ is about $0.000371$ below the 2018 reference used in Book 02. The signed internal difference $\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$ is about $-0.000415216862356$. Book 04 uses the latter in the tentative mass conversion $\Delta_\alpha^2 m_e$.
+**Two differences.** The value $137.035628095\ldots$ lies about $0.000371$ below the 2018 reference $137.035999084$ used in Book 02. The signed internal difference $\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$ is about $-0.000415216862356$. [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#a-neutral-leakage-scale) uses the latter in the tentative mass conversion $\Delta_\alpha^2 m_e$. For the subsequent correction to $\alpha_{\rm top}^{-1}$ see [§06.12](#0612-runtime-coefficient-readout-sequence).
 
 ### 06.37.2 An integer check
 
@@ -1496,8 +1497,8 @@ gives $8-5\varphi=-\varphi^{-5}$, so its field trace is $11$.
 
 On the matrix side $T^2=I-T$ gives $T^5=5T-3I$. Thus $\operatorname{tr}(T^5)=5(-1)-6=-11$.
 
-The formal statement is `D0-XI5-TORUS-DEFECT-001`. The integer calculations in
-`vp_xi5_torus_defect.py` check both representations.
+[`D0-XI5-TORUS-DEFECT-001`](../03_FORMALIZATION/D0/Claims/Xi5TorusDefect.lean#L14-L19) proves $L_5=11$ and the signed matrix trace. [`golden_return_defect` and its fifth case](../03_FORMALIZATION/D0/Synthesis/ToralCompositionSeventeen.lean#L37-L79) supply the identity over the reals. The integer calculations in
+[`vp_xi5_torus_defect.py`](../04_CERTIFICATES/vp_xi5_torus_defect.py) check both representations.
 No empirical value enters either calculation.
 
 ### 06.37.3 Trace-heat time ladder
@@ -1511,21 +1512,22 @@ Delta_T = T^2
 Tr((Delta_T)^m) = Tr(T^(2m)) = L_(2m)
 ```
 
-For $\Delta_T=T^2$ the even traces are power moments. The heat trace itself is $\operatorname{tr}e^{-u\Delta_T}=e^{-u\varphi^2}+e^{-u\varphi^{-2}}$. Its $m$-th derivative at zero is $(-1)^mL_{2m}$.
+Both eigenvalues of $\Delta_T=T^2$ are positive. The even traces are power moments. The unnormalized heat trace is $\operatorname{tr}e^{-u\Delta_T}=e^{-u\varphi^2}+e^{-u\varphi^{-2}}$. Its $m$-th derivative at zero is $(-1)^mL_{2m}$, including the dimension $L_0=2$ for $m=0$.
 
-This identifies exactly where the Lucas sequence enters the heat calculation. The odd trace at the fifth iterate instead enters the address calculation in §06.37.1.
+This identifies exactly where the Lucas sequence enters the heat calculation. The odd trace at the fifth iterate enters the address calculation in §06.37.1.
+
 ## 06.38 What does a trace determine?
 
-The ladder of §06.37.3 records traces. A change of basis preserves each trace, so it cannot identify a particular labelled rewrite in §06.39. That comparison needs the words and the allowed moves.
+The ladder of §06.37.3 records traces. For a two-dimensional operator $A$, the first two power traces give $\det A=((\operatorname{tr}A)^2-\operatorname{tr}(A^2))/2$, hence the characteristic polynomial. A change of basis preserves every trace. Identifying a particular labelled rewrite in §06.39 still requires the words and the allowed moves.
 
-The word *archive* also depends on the observation. In §06.4 it names a complementary sector. In §06.24 a kernel describes which information survives forgetting. In §06.40 the scalar $B_t$ counts accumulated transfers. A total alone does not specify the kernel or recover a lost label.
+The word *archive* also depends on the observation. In [§06.4](#064-activearchive-decomposition) it names a complementary sector. In [§06.24](#0624-forgetting-as-entropy-selected-coupling) a kernel describes what survives forgetting. In [§06.40](#0640-time-as-completed-trace-production) the scalar $B_t$ counts accumulated transfers. A total alone cannot specify the kernel or recover a lost label.
 
 ## 06.39 Phason flips and finite rewrite inertia
 
-In `D0.Physics.PhasonFlipInertia` a moving defect carries an optional
+In [`D0.Physics.PhasonFlipInertia`](../03_FORMALIZATION/D0/Physics/PhasonFlipInertia.lean#L12-L47) a moving defect carries an optional
 tick $k$. The predicate `NonzeroAcceleration` means that this tick
-exists. The flip count becomes one
-at $k+1$ and the model defines cost
+exists. Without a tick the count stays zero. With a tick it first becomes one
+at $k+1$ and stays there. This model defines cost
 as that count. Thus existence of a
 tick implies eventual positive cost.
 
@@ -1535,10 +1537,10 @@ InertialCost
 phason_flip_drag_positive_cost
 ```
 
-`vp_phason_flip_inertia.py` counts changes of membership in $\{0,\ldots,19\}$ on 44 samples modulo
-44. Starting at zero, the unit step gives one change. Adding seven to the step at tick 11 gives
-twelve. Subtracting one instead stops inside the window, giving zero. The choice of trajectory
-matters. Deriving a flip from a physical acceleration and pricing the rewrite remain separate questions.
+[`vp_phason_flip_inertia.py`](../04_CERTIFICATES/vp_phason_flip_inertia.py#L14-L49) uses a different count. It compares membership in $\{0,\ldots,19\}$ for each of the 43 adjacent pairs of 44 residues modulo 44, leaving the path open.
+Starting at zero, the unit step gives one change. Switching to step eight immediately after recording position 11 gives twelve.
+The script prices the excess over the uniform path as $\max(0,12-1)=11$. Switching to step zero at the same point keeps every sample inside the window and gives zero changes.
+A change of step can therefore leave membership unchanged. Deriving a flip from a physical acceleration and relating either count to physical work remain separate questions.
 
 ## 06.40 Time as completed trace production
 
