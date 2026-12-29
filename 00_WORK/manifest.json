@@ -200,7 +200,7 @@
       "id": "WRK-D0-PDG-COVERAGE",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "PLANNED",
+      "state": "IN_PROGRESS",
       "affected_claims": [
         "D0-PASSPORT-PDG-STRICT-001"
       ],
