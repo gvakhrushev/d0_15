@@ -1,0 +1,9 @@
+Exact central product identity and cancellation by transverse differences.
+ i  one P in a parallel pair     sum for a crossed pair
+ 8            1.9194219693                  0.5411961001
+10            1.9194219693                  0.5411961001
+14            1.9194219693                  0.5411961001
+ i   parallel max   crossed free      error          spin error   storage    min trace
+ 7     1.421e-14      0.0038365     4.974e-15      0.541861    33.1836   133.30286
+10     2.203e-13      0.0034777     4.907e-14      0.373431    19.4488   133.30286
+13     1.251e-12      0.0035230     3.594e-13      0.178262    18.6026   133.30286

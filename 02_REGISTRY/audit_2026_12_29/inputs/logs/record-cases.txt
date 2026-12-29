@@ -1,0 +1,16 @@
+{
+  "scope": "supplied cases only",
+  "cases": 8,
+  "rejected_valid": {},
+  "admitted_invalid": [],
+  "ok": true,
+  "removable_individually": [],
+  "keep": [
+    "two_labels",
+    "strict_precision"
+  ],
+  "loss_if_removed": {
+    "two_labels": "K1_zero",
+    "strict_precision": "K2_r3"
+  }
+}

@@ -1,0 +1,5 @@
+j=8..128: disjoint starts, both ends aligned, density 16h(1-2^(-floor(j/4))).
+Two diagonal differences telescope on the even subgrid of 36 rectangles.
+Integer endpoint tests, ties, clipped tails and moving thresholds verified.
+Agreement tree recovers all pairs, signed cross-covariances and three null ratios.
+One comparison per pair: two threshold orders, both signs, all eight assignments.

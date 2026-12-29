@@ -1,0 +1,4 @@
+'D0Audit.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0Audit.equal_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0Audit.interior_and_strips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0Audit.collision_outside_lines' depends on axioms: [propext, Classical.choice, Quot.sound]

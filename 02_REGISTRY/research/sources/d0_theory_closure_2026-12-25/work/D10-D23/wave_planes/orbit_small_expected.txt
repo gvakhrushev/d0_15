@@ -1,0 +1,8 @@
+gaps above gamma, lambda, zero: 11/8000 483/1000000 101/200000
+sampling gaps at a=497/1000: 1/2500 19/50000 23/80000
+common brackets and axial determinant: -x*(4*x**2 - 13)/2
+W0 gauge change: all six directions and moment L exact
+torus with no z transmission, angular rows 0..8 mod 1000003 837696
+axial child: dimension 3 from H; (18), (22) and transverse L exact
+projection (21)-(24): symbolic cancellation and both axial determinants
+3+1 completion: exact

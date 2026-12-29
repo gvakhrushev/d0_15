@@ -1,14 +1,14 @@
 # BOOK 05 — Verification, Proof Ownership, and Certificate Discipline
 
-A reader checking a claim needs the exact statement, its assumptions, the evidence and the next use. The [claim registry](../02_REGISTRY/claims.csv) records release and Lean statuses separately. For gravity, [four counterexamples](#0530-four-ways-to-reject-a-gravity-interpretation) show how to test the scope of a claim.
+Use this book as a verification appendix. Start with a claim, identify the theorem or calculation that supports it and list every additional input needed to use it in a physical comparison.
 
 **Standard-language guide.** A carrier is a state space. A selector ranks alternatives. A bridge specifies how to transfer a result between models. A passport specifies an external comparison. The [vocabulary](../02_REGISTRY/VOCABULARY.md) gives the mathematical definitions and the extra hypotheses behind physical interpretations.
 
 | Question | Start here |
 |---|---|
-| Where should I start? | The [book index](../02_REGISTRY/book_claim_coverage.csv) gives a section and line for every claim. The `book_mentions` field lists only books that print the ID. |
-| Which data enter the proof? | Read [explicit assumptions](../02_REGISTRY/assumptions.csv), the theorem hypotheses and the implementation of the score. |
-| What changes if it fails? | Identify the exact use in the consuming proof. A shared symbol or import is insufficient. |
+| Where should I start? | Find the [registered statement](../02_REGISTRY/claims.csv) and [book references](../02_REGISTRY/book_claim_coverage.csv). The [Core Paper](../00_CORE_PAPER/D0_CORE_PAPER.md) gives a separate guide to the mathematical draft. |
+| Which data enter the proof? | See the [assumption ledger](../02_REGISTRY/assumptions.csv) and its [index by role](../02_REGISTRY/ASSUMPTIONS_STRATIFICATION.md). |
+| How can I check the draft? | Run `python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py` for the finite and source checks. Use `python3 -B tools/lean_task_build.py final` for the Lean build. |
 | What has the gravity argument established? | [The scope and decisions](#0513-current-inherited-priority-gates) distinguish the accepted family from the wider theory. Use `python3 -B tools/gr_assembly.py finish --require-closed` to verify the current assembly. |
 
 ## 05.0 Active closure law and centralized no-go ledger
@@ -58,7 +58,7 @@ See `D0-IM-COSMO-001`, `D0-IM-COSMO-002` and `D0-PHASON-WZ-FINITE-SEQUENCE-SCAFF
 
 ### How to read the dependency tables
 
-The [root table](../02_REGISTRY/frontier/root_operator_frontier.csv) groups five questions (`D0-ROOT-OPERATOR-COMPLETION-PROGRAM-001`). `D0-ROOT-OPERATOR-SEMANTIC-DEPENDENCE-001` counts the single entry R3 → R5 in a [declared Boolean matrix](../03_FORMALIZATION/D0/Verification/RootOperatorSemanticDependence.lean). To confirm actual reuse inspect the proof of the consuming statement.
+The [root table](../02_REGISTRY/frontier/root_operator_frontier.csv) groups five questions (`D0-ROOT-OPERATOR-COMPLETION-PROGRAM-001`). `D0-ROOT-OPERATOR-SEMANTIC-DEPENDENCE-001` counts the single entry R3 → R5 in a [declared Boolean matrix](../03_FORMALIZATION/D0/Verification/RootOperatorSemanticDependence.lean). To confirm actual reuse inspect the proof of the consuming statement. For the word refinement and the remaining choices of scale, score and transport see [the five tests in Book 02](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0244-what-the-five-operator-tests-leave-open).
 
 The extension records `D0-POSTCORE-EXTENSION-CATEGORY-001`, `D0-POSTCORE-EXTENSION-SEMANTIC-DEPENDENCE-001` and `D0-POSTCORE-EXTENSION-BOUNDARY-001` declare two inputs E2 and E3 to E5. The [five comparisons](../04_CERTIFICATES/data/two_completion_witnesses.csv) use different arguments. E1 enumerates signs in a fixed frame. E2 compares two histories. E3 considers a pair of assignments and a pair of clocks. E4 compares conjugate actions in fixed labels. E5 excludes a target using the limit for one normalization. Substituting E2 or E3 in that limit would require a map from their data into the sequence (`D0-ALPHA-ANALYTIC-FORMALISM-BOUNDARY-001`).
 
@@ -76,11 +76,11 @@ Books 00–04 and 06–09 develop the mathematical and physical proposals. Here 
 
 ### What “admissible” means before a claim enters this chain
 
-Fix a task and the distinctions it requires. Specify a finite record, or a family of records with maps between levels, and how an independent comparison gives its verdict [^b05-2]. Make any precision, basis, auxiliary catalogue or calibration explicit.
+Fix a task and the distinctions it requires. Specify a finite record, or a family of records with maps between levels, and how an independent comparison gives its verdict. Make any precision, basis, auxiliary catalogue or calibration explicit.
 
-The historical uniqueness argument [^b05-3] needs a restriction on alternatives. The same bit can be read from $x$ or from the first coordinate of $(x,x)$. Both rules are internal. To obtain uniqueness, prove equivalence on the required tests, or derive an ordering that separates every admissible alternative. Even a strictly cheaper encoding matters only if the process optimizes that cost.
+The historical uniqueness argument needs a restriction on alternatives. The same bit can be read from $x$ or from the first coordinate of $(x,x)$. Both rules are internal. To obtain uniqueness, prove equivalence on the required tests, or derive an ordering that separates every admissible alternative. Even a strictly cheaper encoding matters only if the process optimizes that cost.
 
-For a reformulation [^b05-4], use five steps.
+For a reformulation, use five steps.
 
 1. Define the original question and the proposed finite representation.
 2. Identify the inputs required to encode, test and compare states.
@@ -90,7 +90,7 @@ For a reformulation [^b05-4], use five steps.
 
 ### Finite versions of classical problems
 
-A fixed-precision decision procedure can settle a finite version of a classical question [^b05-5] [^b05-6]. Solving the original question also requires the implication from the finite theorem to the original quantifiers. For example, $x_n=1/n>0$ at every finite stage leaves $\inf_n x_n=0$. Even complete finite-stage positivity gives no uniform positive gap. An unbuilt test remains an obligation. A successful test on selected examples carries only those examples.
+A fixed-precision decision procedure can settle a finite version of a classical question. Solving the original question also requires the implication from the finite theorem to the original quantifiers. For example, $x_n=1/n>0$ at every finite stage leaves $\inf_n x_n=0$. Even complete finite-stage positivity gives no uniform positive gap. An unbuilt test remains an obligation. A successful test on selected examples carries only those examples.
 
 ## 05.2 Verification as finite measurement
 
@@ -143,7 +143,7 @@ The [status model](../tools/d0_status_model.py) defines the canonical release vo
 | `BRIDGE-ASSUMPTIONS-EXPLICIT`, `BRIDGE-CALIBRATION`, `CORE_BRIDGE_SPLIT` | Carry the comparison premises into every subsequent use. |
 | `EMPIRICAL-PASSPORT`, `PASSPORT-CLOSED` | An external comparison or its procedure. Both map to `EMPIRICAL_PASSPORT`. |
 | `EXTERNAL-BACKGROUND` | External information is required. |
-| `PROOF-TARGET`, `OPEN` | A proof or an application is missing [^b05-13]. A related finite check may already exist. |
+| `PROOF-TARGET`, `OPEN` | A proof or an application is missing. A related finite check may already exist. |
 | `FORMALISM`, `DEPRECATED` | A formulation or a retired claim, without a positive closure classification. |
 
 The phrase `MECH-LIMIT` in older text identifies an additional limit or identification needed after a finite calculation, as in `D0-GENERATIVE-DYNAMICS-001` and `D0-MODULAR-TIME-FLAVOR-001`. It is a prose qualifier. `LEM` means lemma.
@@ -162,15 +162,15 @@ A missing mathematical step is a `PROOF-TARGET`. In this protocol `INACTIVE-BRID
 
 ### 05.6.1 Which questions remain open?
 
-A finite list of questions [^b05-14] [^b05-21] gives no estimate of the distance to completion. Use the current registry and the consuming argument. In particular, the full gravity argument has its own ordered premises (§05.13). The following examples show how a finite result changes a question.
+A finite list of questions gives no estimate of the distance to completion. Use the current registry and the consuming argument. In particular, the full gravity argument has its own ordered premises (§05.13). The following examples show how a finite result changes a question.
 
 **Exhaustivity.** `D0.Tower.NoExtensionBoundary` excludes selecting one of several interchangeable copies by a relabelling-invariant criterion. For $p=\varphi^{-1}$, $p^3=2p-1$ expresses linear dependence, yet all powers of $p$ differ. `D0-TOWER-STOP-NOEXT-001` and `D0-P-DEGREE2-EXHAUSTION-001` still need to classify possible new roles. Equating roles with orbits, removing a cover or excluding class five needs its own map. Parity alone fails on 1 and 5 (`D0-CKM-CLASS5-PARITY-EXCLUSION-001`).
 
-**Phase and coding.** `D0-TORAL-INTEGRAL-CONJUGACY-OWNER-001` gives $CTC^{-1}=-M_\varphi$. The minus sign precludes reading this matrix directly as transition counts. A period-three seed (`D0-TORAL-LUCAS-PERIODIC-SEED-OWNER-001`) leaves the partition unspecified (`D0-TORAL-CANONICAL-MARKOV-PARTITION-NOGO-001`, `D0-TORAL-SEED-MARKOV-MAXIMALITY-NOGO-001`). `ASSUMP-ADLER-WEISS` concerns the geometric coding. Coincidence of finite words [^b05-20] does not identify a circle rotation with the entire hyperbolic toral automorphism. See the [toral questions](../02_REGISTRY/frontier/toral_markov_frontier.csv).
+**Phase and coding.** `D0-TORAL-INTEGRAL-CONJUGACY-OWNER-001` gives $CTC^{-1}=-M_\varphi$. The minus sign precludes reading this matrix directly as transition counts. A period-three seed (`D0-TORAL-LUCAS-PERIODIC-SEED-OWNER-001`) leaves the partition unspecified (`D0-TORAL-CANONICAL-MARKOV-PARTITION-NOGO-001`, `D0-TORAL-SEED-MARKOV-MAXIMALITY-NOGO-001`). On the geometric coding side (`ASSUMP-ADLER-WEISS`), the two-sided golden SFT coding map `torusCode : TwoSidedGoldenSFT → Torus2` is compiled in Lean 4 with exact torus intertwining (`D0.Condensed.GoldenMarkovPartition`, `D0.Condensed.GoldenTorusCoding`: `torusCatMap_torusCode`, `torusCode_eq_iff`, `torusCode_interior_eq_iff`), constructive Adler–Weiss two-rectangle surjectivity (`D0.Condensed.GoldenTorusSurjectivity.torusCode_surjective`), and 2D Lebesgue boundary nullity, interior uniqueness, and Parry–Haar Markov stationarity (`D0.Condensed.TorusMeasureUniqueness`: `volume_adlerWeissBoundaryLines_eq_zero`, `torusCode_interior_unique`, `parryArea_stationary_markov`). See the [toral questions](../02_REGISTRY/frontier/toral_markov_frontier.csv).
 
-**Time.** [`StaticToDynamicsOwner.lean`](../03_FORMALIZATION/D0/Evolution/StaticToDynamicsOwner.lean) combines $JY\ne YJ$ for particular matrices, the archive count $k$ on the $k$th Neumann term and the one-step ratio $\varphi^{-1}$ in the specified sequence. The second theorem projects two of these statements (`D0-STATIC-TO-DYNAMICS-OWNER-001`, `D0-DYNAMICS-NOT-PRIMITIVE-CERT-CLOSED-001`, `vp_static_to_dynamics_owner.py`, `vp_dynamics_not_primitive.py`). A physical update and clock still need identification. The constrained Hamiltonian construction is a comparison framework (`D0-CONSTRAINED-HAMILTONIAN-EMBEDDING-PASSPORT-001`, `vp_constrained_hamiltonian_embedding_passport.py`).
+**Time.** [`StaticToDynamicsOwner.lean`](../03_FORMALIZATION/D0/Evolution/StaticToDynamicsOwner.lean) combines $JY\ne YJ$ for particular matrices, the archive count $k$ on the $k$th Neumann term and the one-step ratio $\varphi^{-1}$ in the specified sequence. The second theorem projects two of these statements (`D0-STATIC-TO-DYNAMICS-OWNER-001`, `D0-DYNAMICS-NOT-PRIMITIVE-CERT-CLOSED-001`, `vp_static_to_dynamics_owner.py`, `vp_dynamics_not_primitive.py`). Functorial $p$-liquid sheaf descent, $\lim^1=0$ gluing over `LightProfinite.{0}` (including 4D symmetric coframe covariance towers), and uniform Lorentzian non-degeneracy limit preservation (`lorentzian_limit_det_le_neg_sq`) are compiled in `D0.Condensed.LightLiquidFunctor` and `D0.Condensed.CoframeCovarianceTower`. A physical update and clock still need identification.
 
-**Coefficient extraction.** The polynomial in §05.0 (`vp_delta_alpha_pi0_moment.py`) does not fix the reference used in a difference (`D0-ALPHA-RESIDUE-DELTA-NORMALIZATION-NOGO-001`). The proposed $1/\log\varphi$ residue lies outside $\mathbb Q(\varphi)$ under `ASSUMP-LINDEMANN-LNPHI` (`D0-CVFT-F1`). The tower with total weight bounded by $2^{11}/(1-\varphi^{-3})$ is trace class. Its logarithmically normalized sums tend to zero (`D0-ALPHA-PROFINITE-SPECTRAL-TOWER-OWNER-001`, `D0-ALPHA-PROFINITE-TOWER-NOGO-001`). The [scope of this obstruction](../02_REGISTRY/frontier/alpha_dixmier_frontier.csv) is specified by `D0-ALPHA-PRESENT-CORE-MAXIMALITY-NOGO-001`. The proposed physical realization [^b05-18] needs more than the external `ASSUMP-DIXMIER-TRACE` or the numerical comparison `D0-ALPHA-HOLONOMY-002`.
+**Coefficient extraction.** The polynomial in §05.0 (`vp_delta_alpha_pi0_moment.py`) does not fix the reference used in a difference (`D0-ALPHA-RESIDUE-DELTA-NORMALIZATION-NOGO-001`). The proposed $1/\log\varphi$ residue lies outside $\mathbb Q(\varphi)$ under `ASSUMP-LINDEMANN-LNPHI` (`D0-CVFT-F1`, formalized in `D0.GRClosure.R5CliffordFockDichotomy.r5_base_e_nogo`). `D0.GRClosure.R5CliffordFockDichotomy` further proves that $6=96/16$ (Hodge–CAR shell/kernel ratio), $2^4=16$ (4D Dirac kernel), and $1/5=1/\Delta(\mathbb Z[\varphi])$ (inverse different $\mathfrak D^{-1}=(1/\sqrt 5)\mathbb Z[\varphi]$) isolate the 7-dimensional internal carrier $V_7$ ($2^7=128$) as the sole remaining independent selector to reach $12288/5=2457.6$, and establishes sharp fiber-scale invariance and the $V_7$ selection no-go (`r5_residual_selection_boundary`, `golden_inverse_different_dual_basis`, `r5_v7_fiber_scale_invariance`, `r5_v7_selection_nogo`). See [alpha_dixmier_frontier.csv](../02_REGISTRY/frontier/alpha_dixmier_frontier.csv).
 
 **Matter.** The candidate counts in `D0-FIBONACCI-ANYON-UNIQUENESS-001` and `D0-ISING-ANYON-EXCLUSION-001` compare two available branches to two or three labels. They require an injective assignment to impose an exclusion. The following distinctions in Book 04 affect the [gauge and matter questions](../02_REGISTRY/frontier/gauge_matter_frontier.csv).
 
@@ -227,7 +227,7 @@ Start with the space and allowed operations. Establish the result, integrate it 
 
 ### 05.8a Classification principle (derived-not-fitted)
 
-A claim of necessity has to cover all alternatives it quantifies over. Classify them, prove uniqueness up to the required equivalence, or show that they agree on the observable [^b05-23]. Optimization can give a theorem if its objective, constraints and attainment are justified. Choosing the objective to recover a desired answer leaves the physical question open.
+A claim of necessity has to cover all alternatives it quantifies over. Classify them, prove uniqueness up to the required equivalence, or show that they agree on the observable. Optimization can give a theorem if its objective, constraints and attainment are justified. Choosing the objective to recover a desired answer leaves the physical question open.
 
 - In **Book 01**, $p+p^2=1$ fixes the positive root $\varphi^{-1}$. The branching assumptions leading to that equation need a separate argument. The rank and nullity of $K(9,11,13)$ apply once the three sizes are given.
 - In **Book 03**, a specified traversal has ten forward contributions and nine turns in each orientation. Its count is $2(10+9)=38$. A universal claim needs a reason why the process must execute this traversal.
@@ -320,8 +320,8 @@ Keep the two failure tests at hand. [Continuity of discrete names](../02_REGISTR
 | Module or check | Result for the stated inputs | What to check on reuse |
 |---|---|---|
 | [BornQuadraticOrigin](../03_FORMALIZATION/D0/Core/BornQuadraticOrigin.lean) and `D0.Core.BornFiniteEffects` | A quadratic form satisfies the parallelogram identity. Quarter-turn invariance and unit calibration reduce it to norm square. Finite normalization and compatible readouts are unique under the specified hypotheses. | Where is the quadratic model derived for this detector? |
-| `D0.Matter.Book04FullSupportSelectors`, `Book04CoefficientOrigin` | The midpoint of each declared symmetric support is unique under the stated score. The coefficient table is fixed at its stated origin. | What selects the support, score and coefficients? |
-| [CKMBasisOrigin](../03_FORMALIZATION/D0/Matter/CKMBasisOrigin.lean), `vp_generation_selector_origin.py` | Strict basis choices fix a matrix. An ordinal and adjacency pair supplies a finite overlap. | Map these choices to the physical bases, phase and scale. |
+| `D0.Matter.Book04FullSupportSelectors`, `Book04CoefficientOrigin` | Indicator scores $1_{d\ne d_*}$ and hardcoded rational tables fix only their pre-supplied targets. | Derive the support, physical score, and coefficients from the operator (§05.32). |
+| [CKMBasisOrigin](../03_FORMALIZATION/D0/Matter/CKMBasisOrigin.lean), `vp_generation_selector_origin.py` | Hand-supplied strict basis scores fix a permutation matrix. | Derive physical quark bases, phase, and scale (§05.32). |
 | `D0.Matter.BaryonS3Symmetrizer` | Symmetrizing 27 ordered triples on three labels leaves ten sorted representatives. | Distinguish this carrier from the spaces of dimensions 40 and 56 and the poles of a compression. |
 | [MesonDefectTransferOrigin](../03_FORMALIZATION/D0/Matter/MesonDefectTransferOrigin.lean) | A masked sum of positive edge and generation lifts is positive. With edge-only support, same-edge diagonal splitting requires a surviving edge and unequal flavour diagonals. | Derive the operator, window, spectral interpretation and scale. |
 | [HiggsScalarProjectorConstructive](../03_FORMALIZATION/D0/Matter/HiggsScalarProjectorConstructive.lean), [HiggsYukawaBlock](../03_FORMALIZATION/D0/Claims/HiggsYukawaBlock.lean) | On a single doublet, the nonzero idempotent commuting with $X,Z$ is $I_2$. Additional copies allow other projectors. | Derive the multiplicity, physical profile and Yukawa entries. |
@@ -360,21 +360,21 @@ A concrete transverse traceless calculation should test all ten basis tensors of
 
 ### 05.15.0 What would a failed check refute?
 
-A contradiction refutes the conjunction of premises used to derive a prediction. To identify the failing link, separate the mathematical claim, its realization and the measurement model. Even a formula with no adjustable constants can fail because its application is wrong [^b05-30]. A failed implementation should first be checked against the definition and an independent evaluation.
+A contradiction refutes the conjunction of premises used to derive a prediction. To identify the failing link, separate the mathematical claim, its realization and the measurement model. Even a formula with no adjustable constants can fail because its application is wrong. A failed implementation should first be checked against the definition and an independent evaluation.
 
-The historical proposal used $\varepsilon^2=\varphi^{-16}\approx4.531\times10^{-4}$ for several comparisons [^b05-31]. Specify whether the discrepancy is absolute or relative. This number alone supplies no statistical significance level. Use a declared statistical test where measurement uncertainty matters [^b05-32].
+The historical proposal used $\varepsilon^2=\varphi^{-16}\approx4.531\times10^{-4}$ for several comparisons. Specify whether the discrepancy is absolute or relative. This number alone supplies no statistical significance level. Use a declared statistical test where measurement uncertainty matters.
 
 ### 05.15.0.1 Proposed physical tests
 
-A fourth generation would test a model that proves an exhaustive correspondence between zones and generations. A decay observation tests a specified lifetime or stability law. A time variation of $\alpha$ tests a fixed prediction for a measured coupling under identified conditions [^b05-33]. Counts of zones, stability of an abstract node and a dimensionless algebraic number require these respective physical identifications before such conclusions follow.
+A fourth generation would test a model that proves an exhaustive correspondence between zones and generations. A decay observation tests a specified lifetime or stability law. A time variation of $\alpha$ tests a fixed prediction for a measured coupling under identified conditions. Counts of zones, stability of an abstract node and a dimensionless algebraic number require these respective physical identifications before such conclusions follow.
 
 ### 05.15.0.2 The verification lattice `S_L` and the choice `L = 129`
 
-$S_L$ is a periodic cubic lattice of side $L$ used to approximate a heat trace. The historical plateau diagnostic [^b05-36] compares medians of $d_{\rm space}(t)$ on windows in $[1,3000]$ scored by $-\mathrm{MAD}-|\mathrm{median}-3|+0.02\log(\mathrm{length})$. With reference size 321 it reports differences around $3.92\times10^{-3}$ at 101 and at most about $10^{-12}$ at 129. Reproducing those numbers needs the time grid, candidate windows, full size sweep and tie rule. Comparing two sizes cannot prove the least passing integer or an error bound against the infinite lattice. Treat 129 as a computation budget.
+$S_L$ is a periodic cubic lattice of side $L$ used to approximate a heat trace. The historical plateau diagnostic compares medians of $d_{\rm space}(t)$ on windows in $[1,3000]$ scored by $-\mathrm{MAD}-|\mathrm{median}-3|+0.02\log(\mathrm{length})$. With reference size 321 it reports differences around $3.92\times10^{-3}$ at 101 and at most about $10^{-12}$ at 129. Reproducing those numbers needs the time grid, candidate windows, full size sweep and tie rule. Comparing two sizes cannot prove the least passing integer or an error bound against the infinite lattice. Treat 129 as a computation budget.
 
 ### 05.15.0.3 Interpreting the historical test IDs
 
-These are questions for the relevant calculation, without an implied numerical verdict [^b05-38].
+These are questions for the relevant calculation, without an implied numerical verdict.
 
 | ID | Comparison | Scope of a discrepancy |
 |---|---|---|
@@ -387,7 +387,7 @@ These are questions for the relevant calculation, without an implied numerical v
 
 ### 05.15.0.4 Constructive selection
 
-A nonempty finite set with decidable membership and a fixed effective order admits a least-element algorithm [^b05-39]. Include its inputs and work. A bound on the cost of this algorithm requires a bound on the search. An abstract existence theorem, including one using choice, may be used in a mathematical proof. An implementation still needs a realizable selection rule at the required precision. This distinction is sufficient for the verification question.
+A nonempty finite set with decidable membership and a fixed effective order admits a least-element algorithm. Include its inputs and work. A bound on the cost of this algorithm requires a bound on the search. An abstract existence theorem, including one using choice, may be used in a mathematical proof. An implementation still needs a realizable selection rule at the required precision. This distinction is sufficient for the verification question.
 
 ### 05.15.1 PDG Strict Passport Protocol
 
@@ -415,7 +415,7 @@ Fix the internal prediction and observable map before applying §05.11. Include 
 
 ### 05.20.2 Status boundary
 
-A reproducible comparison can test an application [^b05-52]. Its data and thresholds remain part of the comparison. Preserve a failed prediction when adding a revised model.
+A reproducible comparison can test an application. Its data and thresholds remain part of the comparison. Preserve a failed prediction when adding a revised model.
 
 ## 05.21 Lepton magnetic-moment and precision bridge rule
 
@@ -447,7 +447,7 @@ Let $P$ be an orthogonal projection on a finite Hilbert space, $Q=I-P$, and $U$ 
 
 $$
 F=PU^\dagger QUP=D^\dagger D=P-U_{\rm eff}^\dagger U_{\rm eff},
-\qquad 0\le F\le P,\qquad \ker F=\ker D .
+\qquad 0\le F\le P,\qquad \ker F=\ker D.
 $$
 
 Indeed $\langle v,Fv\rangle=\|Dv\|^2$. Hence $\operatorname{rank}F=\operatorname{rank}D$. If $\operatorname{im}D\subseteq B$, this gives an upper bound $\dim B$. Even $Q\ne0$ permits $F=0$, for instance with $U=I$.
@@ -485,26 +485,69 @@ A finite accuracy claim needs an error bound. In [the two payment tests](BOOK_03
 
 For [each proposed repair](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#14-что-исправить-в-первую-очередь), state [the earliest measurement](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#20-следующая-проверка-в-репозитории) that distinguishes the two cases. Include failures and the full price of any additional reader. Record the raw orientation and normalization before comparing numerical values. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure) can now reserve the rest direction for a check when a separate triple statistic supplies the trace. Correlated errors between these measurements still need a joint bound.
 
+## 05.31 Benchmark inputs and comparisons
+
+The [entry contract](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#0010-benchmark-closure-table)
+separates a proposed test from the evidence for it. Here the last column
+records how each value enters the stated protocol. A “no” still needs
+an independent check for reused data.
+
+| Object | D0 status | Readout/observable-transfer role | External comparison role | Used as input? |
+|---|---|---:|---|---|
+| electron full cycle | section dictionary | `Λ_act=38 m_e c^2` | SI unit section | yes, section only |
+| neutron lifetime | proposed single-section transfer | `877.8706191589381 s` | bottle/beam lifetime | no |
+| `M_Z` | bare EW radial readout | `91180.882562 MeV` | pole/RG dressing | no |
+| `M_W` | bare EW ratio readout | `80359.420522 MeV` | pole/RG dressing | no |
+| `m_μ/m_e` | lepton generation readout | `206.769987111730` | PDG mass comparison | no |
+| scalar amplitude | survey comparison protocol | `2.0553825512209827×10^-9` | CLASS/CAMB likelihood | no |
+| Newton coupling | Planck-shadow bridge | `G_N^{D0}` | CODATA stress test | no |
+| Born probabilities | calibrated quadratic response | finite trace ratio | QM/QFT comparison | no |
+
+For the Newton comparison the arithmetic in `D0-GRAV-002` is
+`PYTHON_CERTIFIED`. Its release status is `BRIDGE-CALIBRATION`. The
+[fixed reference comparison](../02_REGISTRY/STATUS_BOARD.md) gives
+a difference of −28.46 reference standard uncertainties. The electron
+scale and the chosen depth enter the calculation. Reusing them for
+a length comparison leaves the same calibration in place.
+
+## 05.32 Open choices of exponents and selectors
+
+The following questions collect inputs to check before using the formulas
+in [Book 02](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md).
+The [registered status](../02_REGISTRY/claims.csv) of each claim continues
+to apply.
+
+| Proposed quantity | Candidate count | Question for an independent derivation |
+|---|---|---|
+| Gravity depth | $99=9\cdot11$ | Which geometric operation counts these pairs? |
+| Weak threshold | $19=2\gamma-1$ with $\gamma=(33-3)/3$ | Which charged-current comparison selects this threshold? |
+| Cycle count | $38=2(2\gamma-1)$ | Does the physical traversal realize both passes at this cost? |
+| Electroweak depth | $35=33+3-1$ | Which operator distinguishes depth 35 from its neighbors? |
+| Electromagnetic correction | $5/8+\delta_0/384$ | Where do the weight and normalization enter the gauge response? |
+
+**Check the score first.** The [concrete selectors](../03_FORMALIZATION/D0/Matter/Book04ConcreteSelectors.lean)
+assign the candidate scores explicitly. The [full-support selectors](../03_FORMALIZATION/D0/Matter/Book04FullSupportSelectors.lean)
+give zero only at a designated target. The [coefficient example](../03_FORMALIZATION/D0/Matter/Book04CoefficientOrigin.lean)
+uses a supplied rational table. The [mixing example](../03_FORMALIZATION/D0/Matter/CKMBasisOrigin.lean)
+uses two chosen bases. Changing one of these inputs while keeping the
+comparison protocol fixed tests which conclusion depends on it.
+
+**Read the types of the gravity interfaces.**
+
+* [MacroEinsteinInterface](../03_FORMALIZATION/D0/Gravity/MacroEinsteinInterface.lean)
+  uses witness data for the passage from finite to macroscopic quantities.
+  Check those data on the proposed family.
+* [FiniteSpin2Dynamics](../03_FORMALIZATION/D0/Geometry/FiniteSpin2Dynamics.lean)
+  stores proofs of its propagation, coupling, polarization and ghost
+  conditions as fields. Its projections reuse those proofs.
+* [CriticalCollapseDSS](../03_FORMALIZATION/D0/Gravity/CriticalCollapseDSS.lean)
+  builds an example with propositional fields set to `True`. A collapse
+  solution and a measured echoing period require separate evidence.
+
+For other proposed applications, follow the [seven analytic assumptions](../02_REGISTRY/ASSUMPTIONS_STRATIFICATION.md#analytic-transfer)
+to their owners and compare the [open targets](../02_REGISTRY/OPEN_PROOF_TARGETS_AUDIT.md)
+with the exact inputs of the chosen theorem.
+
 ## Historical sources
 
-The references below locate the earlier proposals. The qualifications in the text specify which implications can be used.
-
-[^b05-2]: GOLDEN DEF 23.0.1.
-[^b05-3]: GOLDEN THE 23.0.2 and DEF 0.2.2, discussed in Book 00 §00.8.
-[^b05-4]: GOLDEN PROTOCOL 23.1.
-[^b05-5]: GOLDEN CHK V.4.0.
-[^b05-6]: GOLDEN PROTOCOL 24.K.
-[^b05-13]: D0-PHILOSOPHY-AND-METHOD §10.
-[^b05-14]: GOLDEN and D0-PHILOSOPHY-AND-METHOD §§10.1–10.3.
-[^b05-18]: GOLDEN and D0-PHILOSOPHY-AND-METHOD §10, proposed coefficient extraction.
-[^b05-20]: GOLDEN and D0-PHILOSOPHY-AND-METHOD §10, quasicrystal and time.
-[^b05-21]: GOLDEN and D0-PHILOSOPHY-AND-METHOD §10, inventory of problems.
-[^b05-23]: GOLDEN LEM 0.4.4, THE 0.4.5 and DEF 0.2.2.
-[^b05-30]: GOLDEN 19.K, bridge protocol.
-[^b05-31]: GOLDEN 19.K, reader panel.
-[^b05-32]: GOLDEN §19, statistical exclusion.
-[^b05-33]: GOLDEN 19.K.1, Book III §13 and §16.
-[^b05-36]: GOLDEN DEF 19.1.A.1 and LEM 19.1.A.0.
-[^b05-38]: GOLDEN REM IV.Fatal and 19.Fnu.
-[^b05-39]: GOLDEN THE 10.2.1 and REM/CHK 10.2.AC.
-[^b05-52]: GOLDEN CHK 19.P and APPX IV.C.1.
+See the [crosswalk](../02_REGISTRY/LEGACY_CROSSWALK.md#book-05) for the manuscript references. The qualifications in the active text govern all implications.

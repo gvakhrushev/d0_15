@@ -1,0 +1,11 @@
+C6: x/s 71/768 difference of midpoint rules / h 5189902699345/267181325549568
+C6: x/s 73/768 difference of midpoint rules / h 5195248313255/267181325549568
+Laurent coefficients from 48 loops agree: 776
+active axes 1 cases 8 max depth 1 whole vector 1
+active axes 2 cases 32 max depth 2 whole vector 2
+active axes 3 cases 104 max depth 2 whole vector 3
+active axes 4 cases 320 max depth 2 whole vector 4
+cos(q)=1/3, shift 0 nonzero K,P coefficients 0; e cancels across sectors
+cos(q)=1/3, shift 1/4 nonzero K,P coefficients 0; e cancels across sectors
+cos(q)=1/3, shift -1/8 nonzero K,P coefficients 0; e cancels across sectors
+axis pi/2: K zero, Phi nonzero. Changing cos(q) to 1/2 restores K response.

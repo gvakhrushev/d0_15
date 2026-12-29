@@ -1,0 +1,14 @@
+vacuum base 4.09e-04 2.55e-05 1.59e-06 9.96e-08 last e K Phi y 9.96e-08 3.24e-08 6.79e-14 8.83e-09
+vacuum forward 1.07e-02 2.83e-03 7.20e-04 1.81e-04 last e K Phi y 1.81e-04 5.43e-05 7.98e-14 2.71e-05
+vacuum reverse 1.26e-02 2.96e-03 7.27e-04 1.81e-04 last e K Phi y 1.81e-04 5.43e-05 1.39e-13 2.72e-05
+vacuum alternating 2.16e-01 2.21e-01 2.22e-01 2.22e-01 last e K Phi y 2.22e-01 5.43e-05 1.36e-13 2.72e-05
+matter base 8.55e-04 5.34e-05 3.34e-06 2.08e-07 last e K Phi y 1.41e-07 3.40e-08 2.08e-07 4.28e-08
+matter forward 9.46e-03 2.44e-03 6.16e-04 1.54e-04 last e K Phi y 1.54e-04 6.55e-05 3.48e-07 3.27e-05
+matter reverse 1.04e-02 2.50e-03 6.19e-04 1.54e-04 last e K Phi y 1.54e-04 6.55e-05 3.48e-07 3.28e-05
+matter alternating 1.86e-01 1.89e-01 1.89e-01 1.90e-01 last e K Phi y 1.90e-01 6.55e-05 6.21e-05 3.28e-05
+matter literal 1.14e+00 1.14e+00 1.14e+00 1.14e+00 last e K Phi y 1.14e+00 4.71e-01 2.32e-07 3.27e-05
+word matrix: -X**2*(X**2*Z + X*Z - 1)
+K operator: Z*(X - 1)**3*(X + 1)**2/X scalar operator: -2*(X - 1)**3*(X + 1)/X**2
+fold in step units 5 base < 1e-12, shear 0.7071
+fold in step units 8 base < 1e-12, shear 0.7071
+fold in step units 11 base < 1e-12, shear 0.7071

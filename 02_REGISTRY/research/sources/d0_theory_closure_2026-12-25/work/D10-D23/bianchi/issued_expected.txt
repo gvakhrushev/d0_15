@@ -1,0 +1,6 @@
+issued n=64 parity=0  148 pass  peak/slots=(0, 0)
+issued n=64 constant y0  fail both signs [22, 29, 36]
+issued n=64 parity=1  148 pass  peak/slots=(0, 0)
+issued n=256 parity=0  148 pass  peak/slots=(0, 0)
+issued n=256 constant y0  fail both signs [22, 29, 36]
+issued n=256 parity=1  148 pass  peak/slots=(0, 0)

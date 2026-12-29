@@ -1,0 +1,21 @@
+{
+  "links": 1432,
+  "targets": 1058,
+  "groups": {
+    "local": 1325,
+    "external": 73,
+    "pinned": 34
+  },
+  "status": {
+    "file": 654,
+    "heading": 420,
+    "line": 279,
+    "external": 73,
+    "explicit": 5,
+    "directory": 1
+  },
+  "footnotes": 15,
+  "notes_without_one_definition": 0,
+  "unreferenced": 0,
+  "references": 15
+}

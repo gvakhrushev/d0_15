@@ -1,0 +1,6 @@
+Two real operators, all 27 Fourier eigenvalues at the constant frame
+All 13 waves, 48 orientations and both sectors: exact factors up to roundoff
+Both projected rows vanish. Full rows survive and reverse sign under inversion.
+All 27 nodes: zero first and tuned second coefficients for arbitrary real delta
+Curl of the cubic coefficient at zero: (-9*delta*(delta + 3)/4, 9*delta**2/4, 9*delta**2/8)
+Three amplitudes: full cancellation at balance, two surviving rows at delta=1/3

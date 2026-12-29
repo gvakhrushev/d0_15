@@ -1,0 +1,10 @@
+four: N=4 flips=4 active=192 fixed=192 opposite=192 Q8=192
+one_flip: N=4 flips=1 active=192 fixed=192 opposite=192 Q8=192
+three_flip: N=4 flips=3 active=192 fixed=192 opposite=192 Q8=192
+five: N=5 flips=4 active=336 fixed=0 opposite=0 Q8=0
+missing: N=4 flips=3 active=192 fixed=0 opposite=0 Q8=0
+seven: N=7 flips=4 active=1248 fixed=0 opposite=0 Q8=0
+swap_four: N=4 flips=4 active=192 fixed=192 opposite=192 Q8=192
+swap_split: N=4 flips=2 active=192 fixed=64 opposite=0 Q8=0
+split: N=4 flips=2 active=192 fixed=64 opposite=64 Q8=0
+common register: states=128, right=64, all relative triples and 576 late bits identical, inverse start separates

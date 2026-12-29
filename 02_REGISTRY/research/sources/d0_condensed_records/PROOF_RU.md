@@ -97,6 +97,15 @@
 символов. `cost_last` учитывает обязательный ноль за границей блока.
 Это тот же `GoldenSFT`, который принимает `toPLiquid1`.
 
+Разбор `parseBits` потребляет один либо два бита функцией `drop` из
+[RecordArchive](../../../../03_FORMALIZATION/D0/Condensed/RecordArchive.lean).
+Свойство отсутствия 11 требуется при доказательстве `tape_parse`.
+В `parse_decompose` шаг совпадает с одним или двумя символьными сдвигами
+владельца. Такое разделение оставляет неизменной область
+[проверки сдвига Картана](../../A4D_NATIVE_RECORD_SCALE_NOT_CARTAN_SHIFT.md).
+В ней перечислены определения по текстовому признаку. Сам разбор работает
+только с последовательностью булевых значений.
+
 ### От последовательности к точным данным
 
 [RecordCoordinate](../../../../03_FORMALIZATION/D0/Condensed/RecordCoordinate.lean)
@@ -323,12 +332,13 @@ python3 -B tools/lean_task_build.py narrow D0.Condensed.RecordTransfer
 python3 -B -W error "$D/check_axioms.py" | diff -u "$D/axioms.txt" -
 python3 -B -W error "$D/check_records.py" | diff -u "$D/replay.txt" -
 python3 -B tools/check_criteria.py "$D/criteria.csv"
+python3 -B -W error 02_REGISTRY/research/certificates/a4d_native_record_scale_not_cartan_shift_check.py
 ```
 
 [Проверка зависимостей](check_axioms.py) вызывает `#print axioms` для каждого
 указанного результата и проверяет полноту ответа. В [выводе](axioms.txt)
 допустимы только `propext`, `Classical.choice`, `Quot.sound`.
-Четыре `#guard` проверяют исполнение списка в Lean.
+Шесть `#guard` проверяют обе длины кодового шага и исполнение списка в Lean.
 
 [Конечная проверка](check_records.py) использует
 [арифметику и исходные контроли №521](../d0_condensed_observations_2026-12-29/check_observations.py).

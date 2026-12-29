@@ -1,0 +1,5 @@
+D14: both parities, j=5,8,12. Of 16 y sides: 8 rejected before, 0 after.
+D15-D16: both orientations, half-step and null hyperplane verified.
+D9: dyadic bound, jump and small-unit logarithmic secant verified.
+D17: nine polynomial probes verified on sheared and null metrics.
+DOUBLE: all four phases give -2 rho a^2 q00. Unshifted control rejected.

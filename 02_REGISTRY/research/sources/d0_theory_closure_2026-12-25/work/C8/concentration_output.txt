@@ -1,0 +1,15 @@
+exact determinants, S00=1: [952461/2283550, -171891/2283550]
+exact determinants, S00=4: [404217/28544375, 29433/28544375]
+j=3 stored and tested on 512 sites, signed mean -5.45905089e-10
+j=4 stored and tested on 4096 sites, signed mean -1.15347761e-09
+j=8 stored and tested on 12 sites
+j=4 signed mean -1.15347798e-09, |angle|^3/h^2 1.99768899e-08, fraction next to plane 0.97318
+j=5 signed mean -1.48469779e-09, |angle|^3/h^2 2.52344701e-08, fraction next to plane 0.99199
+j=6 signed mean -1.66122139e-09, |angle|^3/h^2 2.81710221e-08, fraction next to plane 0.99676
+j=7 signed mean -1.75473624e-09, |angle|^3/h^2 2.97522911e-08, fraction next to plane 0.99773
+j=8 signed mean -1.80428432e-09, |angle|^3/h^2 3.05918997e-08, fraction next to plane 0.99771
+estimated limit -1.86945521e-09, spatial third moment 2.00581818
+j=4 |increment|^3/h^2 29.8662596, fraction on plane 0.64727
+j=6 |increment|^3/h^2 66.1322459, fraction on plane 0.47936
+j=8 |increment|^3/h^2 78.3964337, fraction on plane 0.42672
+j=10 |increment|^3/h^2 82.0536954, fraction on plane 0.41114

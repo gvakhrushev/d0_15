@@ -1,0 +1,6 @@
+constraints, radicand >= 9725/12288 mass gap / M0 1/16
+outside r=16, extra ADM in 675/16384 459/1024
+one angular address; spherical calibration and flat-slice control
+trace extension: all 10 components, arbitrary acceleration
+exterior: 2 x 16 Ric components, both wave operators, force, mass change, vacuum dipole
+dust: trace / (4 pi rho) -2 minimum gap 26/45

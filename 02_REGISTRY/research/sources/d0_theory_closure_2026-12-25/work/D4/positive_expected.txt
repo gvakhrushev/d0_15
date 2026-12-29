@@ -1,0 +1,12 @@
+oriented ++, arbitrary coframe and metric: 24/24
+cyclic differences in 4 triples: 16/16, no coframe variation remains
+half-difference, both edges: 3 Laurent identities, including parity
+torsion determinant magnitude: 16 times product of 6 pair factors and the cube of the phase product
+corner (1, 1, 1) rank 24
+corner (-1, 1, 1) rank 24
+corner (-1, -1, 1) rank 23
+corner (-1, -1, -1) rank 21
+z equations for independent s,C,t,g: 24/24
+real averages vanish, ++ real part 50176/257725 det 50176/93025
+depth before the final local test 3
+depth before the final local test 6

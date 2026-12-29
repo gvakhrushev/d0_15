@@ -1,0 +1,5 @@
+Two exact determinants: -3*sin(3x)/2 and sqrt(3)/384 times its cube
+With z alone, omitting W3, the second determinant is identically zero
+Boost block for arbitrary t0,t1,g: determinant -48*g33^4; omitting z3 detected
+Sample metric: projector rank 9, all six rotations and v*a^t killed, u*a^t fixed
+Seven periods up to 606: two possible children, residual set {0,+Q,-Q}

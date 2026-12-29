@@ -1,0 +1,6 @@
+all 24 angular components and det = 2^32 (det G)^6
+all inactive components: 3*g_i/4
+two components, 2^8 times determinant with denominators cleared mod 2: A**5*B**3*p**3 + A**3*B**5*q**3
+equal cosines, difference numerator: (2*x0 + 1)*(10*x0**2 + 6*x0 - 1)
+common factor at next doubling: 2*x0+1, ratio at -1/2 = 1
+control, equal phases of order 7: there is a positive ratio on a single level, none at the next

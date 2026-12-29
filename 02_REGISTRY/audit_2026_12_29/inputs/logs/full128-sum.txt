@@ -1,0 +1,7 @@
+Version 2.4.6 BLAS accelerate
+summation changes {'long_vdot': 28, 'long_matmul': 35}
+Rayleigh_jet sum(roles)-uniform 0.0 uniform -13.713175449627563 max abs deviation from saved 1.2256862191861728e-13
+pointer_entropy_eta_jet_nats sum(roles)-uniform 6.938893903907228e-18 uniform -0.036081153699453736 max abs deviation from saved 3.0531133177191805e-16
+coherent_entropy_eta_jet_nats sum(roles)-uniform 1.3877787807814457e-17 uniform -0.03245602636416369 max abs deviation from saved 1.1934897514720433e-15
+primitive_port_cost_jet sum(roles)-uniform 8.673617379884035e-19 uniform -0.003161368743645851 max abs deviation from saved 8.239936510889834e-18
+ALTERNATIVE NUMERICAL CONTROL PASSED with same inputs and thresholds

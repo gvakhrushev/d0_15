@@ -1,0 +1,96 @@
+{
+  "rows": [
+    {
+      "t": 0.01,
+      "K": 40,
+      "scaled": 16.000000001777654,
+      "original_numerical_bound": 2.7875887729928044e-09,
+      "within_bound": true,
+      "scaled_growing": 16.000000001777654,
+      "Kgrowing": 10,
+      "sqrt_t_heat": 0.28209479178171354,
+      "truncated_integral": 0.28209479177387814
+    },
+    {
+      "t": 0.005,
+      "K": 40,
+      "scaled": 15.999999999999995,
+      "original_numerical_bound": 1.0000000038574997e-11,
+      "within_bound": true,
+      "scaled_growing": 15.999999999999995,
+      "Kgrowing": 15,
+      "sqrt_t_heat": 0.28209479177387814,
+      "truncated_integral": 0.28209479177387814
+    },
+    {
+      "t": 0.002,
+      "K": 40,
+      "scaled": 16.00000000000001,
+      "original_numerical_bound": 1e-11,
+      "within_bound": true,
+      "scaled_growing": 16.00000000000001,
+      "Kgrowing": 23,
+      "sqrt_t_heat": 0.2820947917738782,
+      "truncated_integral": 0.28209479177387814
+    },
+    {
+      "t": 0.0005,
+      "K": 40,
+      "scaled": 15.999999999999966,
+      "original_numerical_bound": 1e-11,
+      "within_bound": true,
+      "scaled_growing": 16.00000000000001,
+      "Kgrowing": 45,
+      "sqrt_t_heat": 0.282094791773878,
+      "truncated_integral": 0.28209479177387764
+    },
+    {
+      "t": 0.0001,
+      "K": 40,
+      "scaled": 15.979637474573721,
+      "original_numerical_bound": 1e-11,
+      "within_bound": false,
+      "scaled_growing": 15.999999999999954,
+      "Kgrowing": 100,
+      "sqrt_t_heat": 0.2820049963709167,
+      "truncated_integral": 0.28198788419866216
+    },
+    {
+      "t": 1e-05,
+      "K": 40,
+      "scaled": 4.926290686634156,
+      "original_numerical_bound": 1e-11,
+      "within_bound": false,
+      "scaled_growing": 15.999999999999908,
+      "Kgrowing": 317,
+      "sqrt_t_heat": 0.21013339684037474,
+      "truncated_integral": 0.20846082903700866
+    },
+    {
+      "t": 1e-06,
+      "K": 40,
+      "scaled": 0.09984147347869286,
+      "original_numerical_bound": 1e-11,
+      "within_bound": false,
+      "scaled_growing": 15.99999999999981,
+      "Kgrowing": 1000,
+      "sqrt_t_heat": 0.0792853262805373,
+      "truncated_integral": 0.07834703231937898
+    },
+    {
+      "t": 1e-08,
+      "K": 40,
+      "scaled": 1.0866880941078137e-05,
+      "original_numerical_bound": 1e-11,
+      "within_bound": false,
+      "scaled_growing": 15.999999999999446,
+      "Kgrowing": 10000,
+      "sqrt_t_heat": 0.008098252235088137,
+      "truncated_integral": 0.007998315906657658
+    }
+  ],
+  "zero_removal_t_0.01": {
+    "one_origin_removed": 997.2118365359488,
+    "all_coordinate_hyperplanes_removed": 175.9179195581393
+  }
+}
