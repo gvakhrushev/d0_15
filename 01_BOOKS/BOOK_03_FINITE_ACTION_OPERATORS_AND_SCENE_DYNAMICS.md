@@ -75,23 +75,23 @@ One can choose $D^2=L_{\rm sym}$ or specify another Laplacian. Record the choice
 
 The finite sum is entire in $s$. The proposed dimension pole requires a separate limit and proof of continuation [^b03-1]. At zero this sum counts the rank. Assigning mass units to the levels or calibrating a trace pair as in [Book 08 §08.39](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0839-si-calibration) needs additional hypotheses.
 
-The edge model uses $\zeta_E(s)=358(p^2)^{-s}+(p^2-p^5)^{-s}$. Thus $\zeta_E(0)=359$ and $\zeta_E(-1)=359p^2-p^5=\alpha_{\rm top}^{-1}$, by [the two integer moments](../03_FORMALIZATION/D0/Spectral/ZetaResidueAlpha.lean). The latter is a trace. The shift $p^5=\xi_5$ is already included. The difference $\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$ is a separate question in Book 02.
+The edge model uses $\zeta_E(s)=358(p^2)^{-s}+(p^2-p^5)^{-s}$. Thus $\zeta_E(0)=359$ and $\zeta_E(-1)=359p^2-p^5=\alpha_{\rm top}^{-1}$, by [the two integer moments](../03_FORMALIZATION/D0/Spectral/ZetaResidueAlpha.lean). The latter is a trace. The shift $p^5=\xi_5$ is already included. The difference $\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$ is a separate question in Book 02. These traces depend on the multiset of weights. To test [path order](#0313-path-memory-and-a-wavefunction-model-the-412) we need a record of composition.
 <a name="0313-why-the-wavefunction-is-an-algebraic-sum-of-path-memory-classes-the-412"></a>
 ### 03.1.3 Path memory and a wavefunction model (THE 4.1.2)
 
-Assign a class to each path in an admitted finite family. Concatenation must respect multiplication in the chosen memory quotient.
+Assign each path in an admitted finite family a class $\mathrm{Hol}(\gamma)=q(\gamma)\in\mathcal Q$. Concatenation must respect multiplication in the chosen memory quotient. The group algebra retains the histogram of classes ending at $x$.
 
 ```math
-\mathrm{Hol}(\gamma)=q(\gamma)\in\mathcal Q.
+\begin{aligned}
+\Psi(x)&=\sum_{\gamma:\,0\to x}[q(\gamma)]\\
+&=\sum_{q\in\mathcal Q}\#\{\gamma:0\to x,\ q(\gamma)=q\}\,[q]\in\mathbb Q(\varphi)[\mathcal Q].
+\end{aligned}
 ```
 
-The group algebra can retain the entire histogram of classes ending at $x$.
+A total probability can lose which classes contributed.
+The memory algebra must preserve every distinction a required future observer can test. For example, retaining only a total fails if two histories of equal weight give different answers to an allowed order test.
 
-```math
-\Psi(x)=\sum_{\gamma:\,0\to x}[q(\gamma)]=\sum_{q\in\mathcal Q}\#\{\gamma:0\to x,\ q(\gamma)=q\}\,[q]\in\mathbb Q(\varphi)[\mathcal Q].
-```
-
-A single total probability loses which classes contributed. This matters exactly when a required future test separates them. A labelled classical distribution can keep that distinction too. To show interference one must exhibit a coherent preparation, a transformation and a readout.
+A labelled classical distribution can keep that distinction too. To show interference one must exhibit a coherent preparation, a transformation and a readout.
 
 A scalar character sends $ij$ and $ji$ to the same complex number. In $Q_8$ these products are $k$ and $-k$. Every scalar character loses the order sign.
 
@@ -132,7 +132,7 @@ For a fixed complex, the following expression lists the contributions to check.
 
 Identify the scene and coefficients, scale, boundary, heat depth and terminal readout. A common derivation must account for cross terms and show that no cost is counted twice. See the [comparison of the actions](#0329-comparing-the-proposed-actions).
 
-The single-scale convention requires
+A second measured scale can test the model. Using it to set a sector parameter changes the calibration contract. The single-scale convention requires
 
 ```math
 \text{new sector scale}=\varnothing
@@ -140,12 +140,12 @@ The single-scale convention requires
 \Lambda_{act}\ \text{has been chosen}.
 ```
 
-A second measured scale can test the model. Using it to set a sector parameter changes the calibration contract.
+The [score of a history](#0330a-work-and-information-along-a-history) $S=\sum\mathrm{Cost}-\sum\mathrm{Info}$ enters the [sum over histories](#0330-weights-and-the-statistical-sum-over-histories) through one weight $p^S$ under the calibration below. Summing also counts how many histories contribute to each class.
 <a name="0330-why-an-action-exists-at-all-the-statistical-sum-over-histories"></a>
 ### 03.3.0 Weights and the statistical sum over histories
 
-At level $k$ specify a finite set of admitted histories $\Gamma_D(k)$, a weight $w$ and a memory class $q$. Form
-
+At level $k$ fix a finite set $\Gamma_D(k)$ of admitted histories $\gamma=(v_0,e_1,v_1,\ldots,e_N,v_N)$ and a memory class $q(\gamma)$ for each. Multiplying the edge weights $p^{C_i}$ and the visit factors $p^{-I_i}$ of [§03.3.0a](#0330a-work-and-information-along-a-history) counts each visit once.
+This gives $w(\gamma)=p^{S(\gamma)}$ with $S(\gamma)=\sum_{i=1}^N C_i-\sum_{i=0}^N I_i$ and $p=\varphi^{-1}$. For any weight $w$ form
 ```math
 Z_D(k):=\sum_{\gamma\in\Gamma_D(k)} w(\gamma)\,[q(\gamma)],
 ```
@@ -161,7 +161,7 @@ Here $[q]$ is a basis vector in the class algebra. The same coefficient counts a
 
 Then $w(\gamma)=\varphi^{-S(\gamma)}$. Probabilities need normalization. Replacing $S$ by $iS$ gives a phase and changes the interpretation.
 
-**Factorization.** For Cartesian histories with product weights and tensor-product classes, distributivity gives $Z=Z_1\otimes Z_2$. Disconnected paths can still share a preparation or a global constraint.
+**Factorization.** For Cartesian histories with product weights and tensor-product classes, distributivity gives $Z=Z_1\otimes Z_2$. With $w=p^S$ the product rule for each pair is equivalent to additivity of the [Cost−Info score](#0330a-work-and-information-along-a-history). Shared preparation or a global constraint can couple disconnected paths. A minimum description length argument must specify the code and account for any shared part.
 <a name="0330a-action-is-assembly-cost-not-an-imported-functional"></a>
 ### 03.3.0a Work and information along a history
 
@@ -200,11 +200,11 @@ Changing its sign preserves stationarity and exchanges minima with maxima. For f
 \delta\!\int (T-V)\,dt=0,
 ```
 
-Integration by parts gives $\int(-m\ddot x-\nabla V)\cdot\delta x\,dt=0$ for arbitrary interior variations, hence $m\ddot x=-\nabla V$. Deriving this limit from the execution still requires the rates, the admitted variations and the selection or limiting law. The weight of one history supplies none of these on its own.
+Integration by parts gives $\int(-m\ddot x-\nabla V)\cdot\delta x\,dt=0$ for arbitrary interior variations, hence $m\ddot x=-\nabla V$. Deriving this limit from the execution still requires the rates, the admitted variations and the selection or limiting law. A weight for one history cannot supply them. In particular, exclude any counterterm fitted only to cancel a discrepancy.
 
 ### 03.3.0c Refinement and the resolution residual
 
-Reject a fitted counterterm introduced to cancel a discrepancy. A residual $r_k$ computed from the projection $\pi_{k+1\to k}$ needs a bound in the stated norm (Book 05). For a field equation control the full derivative after transport and the actual gain. Small values of $r_k$ alone do not imply small derivatives.
+A residual $r_k$ computed from the projection $\pi_{k+1\to k}$ needs a bound in the stated norm (Book 05). For a field equation control the full derivative after transport and the actual gain. Small values of $r_k$ alone do not imply small derivatives.
 
 ### 03.3.1 A finite test of order dependence
 
@@ -447,7 +447,7 @@ This bounds the index set for the table. Even one test with unbounded output cou
 **(b) Arity.** A refinement is nontrivial when some class gains at least two children.
 - One child preserves that class without distinguishing anything new.
 - Three or more children can have an internal rule, for example equal weights $1/m$. M1 alone does not exclude them.
-- Two is the least nontrivial arity. With child weights $p,p^2$ as in [Book 01 §01.6](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#016-minimal-positive-response-closure-and-the-equation-pp21), normalization gives $p=\varphi^{-1}$.
+- Two is the least nontrivial arity. With child weights $p,p^2$ as in [Book 01 §01.6](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#016-minimal-positive-response-closure-and-the-equation-pp21), normalization gives $p=\varphi^{-1}$. To compare coherent paths, sum their amplitudes before taking squared norms. Conditioning on a recorded outcome uses the resulting weights, as in (c)–(d) below.
 
 We use the binary model and this weight convention. Factoring a general transition through these vertices requires a construction.
 
@@ -865,7 +865,7 @@ A summable sequence has bounded partial sums. With 2048 values per level through
 - For $M_K=\sum_{N=0}^K\varphi^{3N}$ we have $\log(1+M_K)/(K+1)\to3\log\varphi$.
 - The [logarithmic average](../03_FORMALIZATION/D0/Spectral/PerronPhi3Carrier.lean#L161-L191) $c(K+1)/\log(1+M_K)$ tends to $y$ exactly when $c=3y\log\varphi$ (`logCesaroPhi3_tendsto_iff`). This follows by uniqueness of the limit $c/(3\log\varphi)$.
 
-At $c=1$ the coefficient is less than one since $\log\varphi\ge 1-1/\varphi>1/3$ (`D0-ALPHA-LOG-CESARO-MEASURABILITY-NOGO-001`). Setting $c=3\mu_2\log\varphi$ [calibrates the answer](../03_FORMALIZATION/D0/Spectral/PerronPhi3Carrier.lean#L195-L208) (`perron_phi3_calibration_is_normalized`). `D0-PERRON-PHI3-NORMALIZATION-ORIGIN-001` asks for an independent derivation of $c$.
+At $c=1$ the coefficient is less than one since $\log\varphi\ge 1-1/\varphi>1/3$ (`D0-ALPHA-LOG-CESARO-MEASURABILITY-NOGO-001`). Setting $c=3\mu_2\log\varphi$ [calibrates the answer](../03_FORMALIZATION/D0/Spectral/PerronPhi3Carrier.lean#L195-L208) (`perron_phi3_calibration_is_normalized`). This is why the proposed derivation `D0-PERRON-PHI3-CARRIER-OWNER-001` was withdrawn. `D0-PERRON-PHI3-NORMALIZATION-ORIGIN-001` asks for an independent derivation of $c$.
 
 **Withdrawn proposal (`D0-SOLID-PHI-CYCLOTOMIC-TRACE-001`, DEPRECATED).**
 The [finite observations](../03_FORMALIZATION/D0/Condensed/LightVerificationSheaf.lean) and [column-finite operators](../03_FORMALIZATION/D0/Condensed/ColumnFiniteSolidTower.lean) in [Book 01 §01.26](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#checking-a-detector-along-a-tower) have separate analytic hypotheses. The [Milnor shift](../03_FORMALIZATION/D0/Condensed/MittagLefflerCovariance.lean#L52-L68) is onto for surjective bonding maps. To recover a [real sequence](../03_FORMALIZATION/D0/Condensed/LightSolidLiquidBridge.lean) from finite truncations one also needs compatibility and a [uniform bound on sums of absolute powers](../03_FORMALIZATION/D0/Condensed/MittagLefflerCovariance.lean#L197-L221). The earlier [arithmetic check](../03_FORMALIZATION/D0/Condensed/SolidPhi.lean)
@@ -1138,27 +1138,27 @@ those two levels. These counts alone give no particle multiplicities.
 
 ## 03.25 CVFT master bootstrap action
 
-With $\beta>0$, a self-adjoint $\Delta_N(V)$ on a nonempty finite space and the [logarithm convention](#030-active-actionvariation-layer), define the following functional of a parameter $V$. For a real variational problem take a positive determinant.
+With $\beta>0$, a self-adjoint $\Delta_N(V)$ on a nonempty finite space and the [logarithm convention](#030-active-actionvariation-layer), define the following functional of a parameter $V$. For a real variational problem take a positive determinant. See [what the feedback checks establish](#0329-comparing-the-proposed-actions) for `D0-CVFT-001A`.
 ```math
 \mathcal B_N=H+J
 =\beta^{-1}\log\operatorname{Tr}(e^{-\beta\Delta_N(V)})-\log\det(I-zF_N(V)).
 ```
-Here $\beta^{-1}$ multiplies only the heat term. At fixed $\beta,z$ the derivative of the heat trace follows by differentiating the exponential series under the trace. Cyclicity makes all insertions in a given power equal. **If** the total is stationary, then
-$0=-\operatorname{Tr}(e^{-\beta\Delta_N}\delta\Delta_N)/\operatorname{Tr}(e^{-\beta\Delta_N})+\operatorname{Tr}(\Pi_{\rm fb}\delta F_N)$
-on every allowed smooth variation, including noncommuting changes. A minimum over implementations at each fixed field does not impose this equation across fields. For $V_N=\operatorname{rank}P_N$, use $(\mathcal B_{N+1}-\mathcal B_N)/(V_{N+1}-V_N)$ for a difference per unit rank when the denominator is nonzero.
-An ordinary derivative can vanish on all continuous paths of exact names while a [normalized finite comparison gives $3/16$](../02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md). With common access to the settings $Y$, [equal prices on a matter wave](../02_REGISTRY/gr_assembly/reviews/central-bill-does-not-fix-matter-response.md) permit different responses. Check the cost at both ends of each signed comparison. For [the active loss test, (Ск86с)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах), multiply a uniform mean loss by the number of active inputs. The bound assumes contraction on the entire active space at the stated scale. A [change in relative prices](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#joint-limit) can alter the coupling of two matter fields even when their common gain is known.
+* **Variation.** Here $\beta^{-1}$ multiplies only the heat term. Compare [Book 08 §08.6.2](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0862-logarithmic-derivative-of-a-loop). At fixed $\beta,z$ differentiate the exponential series under the trace. Cyclicity makes all insertions in each power equal.
+* **Stationarity.** Assume the total is stationary. Every allowed smooth variation, including a noncommuting change, then satisfies $0=-\operatorname{Tr}(e^{-\beta\Delta_N}\delta\Delta_N)/\operatorname{Tr}(e^{-\beta\Delta_N})+\operatorname{Tr}(\Pi_{\rm fb}\delta F_N)$. A minimum over implementations at each fixed field does not impose this equation across fields.
+* **Discrete volume.** For $V_N=\operatorname{rank}P_N$, use $(\mathcal B_{N+1}-\mathcal B_N)/(V_{N+1}-V_N)$ for a difference per unit rank when the denominator is nonzero. The loop increment for the [rank step](../04_CERTIFICATES/vp_master_bootstrap_and_volume_derivative.py#L140-L165) in `D0-MASTER-BOOTSTRAP-001` differs from both endpoint derivatives.
+* **What is compared?** An ordinary derivative can vanish on all continuous paths of exact names while a [normalized finite comparison gives $3/16$](../02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md). With common access to the settings $Y$, [equal prices on a matter wave](../02_REGISTRY/gr_assembly/reviews/central-bill-does-not-fix-matter-response.md) permit different responses. Check the cost at both ends of each signed comparison. For [the active loss test, (Ск86с)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах), multiply a uniform mean loss by the number of active inputs. The bound assumes contraction on the entire active space at the stated scale. A [change in relative prices](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#joint-limit) can alter the coupling of two matter fields even when their common gain is known.
 
 ## 03.26 Golden tick gate
 
 Let $p=\varphi^{-1}$. On two equal ports let $P_N$ retain the first, $Q_N$ the second. Use the splitter
 
 ```math
-U_\varphi=
-\begin{pmatrix}
+U_\varphi=\begin{pmatrix}
 \sqrt p\,I&-pI\\
-pI&\sqrt p\,I
-\end{pmatrix}.
+pI&\sqrt p\,I\end{pmatrix}.
 ```
+
+The [forward-only comparison](#03261-forward-only-order-comparison-with-an-internal-stage-register) uses this block together with a stored program bit and a 16-stage clock. First compute the loss of a single split.
 
 Since $p+p^2=1$, this block is unitary. For $U_{\rm eff}=P_N U_\varphi P_N$,
 
@@ -1168,11 +1168,11 @@ F_N=p^2P_N=\varphi^{-2}P_N,
 U_{\rm eff}^\dagger U_{\rm eff}=pP_N=\varphi^{-1}P_N
 ```
 
-The determinant is $(1-zp^2)^{\operatorname{rank}P_N}$. On the branch from $z=0$ within $|z|p^2<1$ this gives $J=-\operatorname{rank}(P_N)\log(1-zp^2)$. A rotation preserving the loss law and the rank gives $\delta J=0$ at fixed $z$. The heat term can still vary. Changing the splitter angle would require differentiating $J$ too.
+The determinant is $(1-zp^2)^{\operatorname{rank}P_N}$. On the branch from $z=0$ within $|z|p^2<1$ this gives $J=-\operatorname{rank}(P_N)\log(1-zp^2)$. A rotation preserving the loss law and the rank gives $\delta J=0$ at fixed $z$. The heat term can still vary. Changing the splitter angle would require differentiating $J$ too. Keeping it fixed still allows a [relative sign](#03261-forward-only-order-comparison-with-an-internal-stage-register) to change the result of recombination.
 
 ### 03.26.1 Forward-only order comparison with an internal stage register
 
-Here $X=\operatorname{diag}(I,L_i)$ acts on one port and $Y=\operatorname{diag}(L_j,L_j)$ on both. These are spin operations, distinct from the operators of §03.3.1. Then $X^2=Z=\operatorname{diag}(I,-I)$, $X^4=Y^4=I$ and $ZU_\varphi Z=U_\varphi^{-1}$. Local access to $X$ implements the inverse with the forward sequence `X X Uφ X X`.
+Here $X=\operatorname{diag}(I,L_i)$ acts on one port and $Y=\operatorname{diag}(L_j,L_j)$ on both. These are spin operations, distinct from the operators of §03.3.1. Then $X^2=Z=\operatorname{diag}(I,-I)$, $X^4=Y^4=I$ and $ZU_\varphi Z=U_\varphi^{-1}$. Local access to $X$ implements the inverse with the forward sequence `X X Uφ X X`. For a unit vector $v$, $U_\varphi^{-1}ZU_\varphi(v,0)=(p^3v,-2p\sqrt p\,v)$ since $p-p^2=p^3$. The port weights $(p^6,4p^3)$ come from squaring after addition.
 
 In chronological order, [`X X X X Y Y Y Y` and `X Y X X X Y Y Y`](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L150-L173) give $I$ and $Z$. Both use four of each letter. Prepare $(v,0)$ with $v\ne0$, split, run a word and implement the inverse. These $1+8+5=14$ operations are followed by `(arm,r) ↦ (arm,r XOR arm)` on a blank record. The normalized weights are $(1,0)$ and $(p^6,4p^3)$. Equal letter counts ensure equal costs only under the corresponding accounting rule.
 
@@ -1259,12 +1259,12 @@ On one clock with common preparation, gain and earlier issues, ask which names s
 
 For $a=P_{<k}$ current copies indexed by earlier names, take the [gain (Ск35)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77е-цена-в-физических-переменных) $\Gamma_h=32c qD_2(2T)^4/h^2$ per copy. Here $q$ counts equal fillings of an old address, including both polarities, and $D_2=11\cdot13\cdot(11+13)=3432$ counts path choices. Set $h=1/n$, $M=n^6$. The threshold denominator $T$ is $n^{12}$ in (Ск21–24) and $n^{12}\sqrt n$ for $n=4^j$ in the final limit of §7.7с.6. Divide each price difference by $a\Gamma_h$ and the signed step $s/M$. Since $Mh^2=h^4 n^8$, summing the larger absolute response at each coordinate gives
 
-$$
- J_{\rm now}=\frac{h^4}{a}\sum_j\max_{s=\pm1}
- \frac{n^8 |P_{js}-Q_{js}|}{32qD_2(2T)^4}.
-$$
+$$J_{\rm now}=\frac{h^4}{a}\sum_j\max_{s=\pm1}\frac{n^8 |P_{js}-Q_{js}|}{32qD_2(2T)^4}.$$
 
-The index runs over every copy, site and independent coordinate. A common change of several copies is a different comparison. Earlier issues, variable heat and any charge for reading a new name enter separately under the [work rule of §03.3.0a](#0330a-work-and-information-along-a-history). Pairing equal totals after reading both lists does not explain how a match was available before disclosure.
+The index runs over every copy, site and independent coordinate. A common change of several copies is a different comparison.
+The [Cost−Info definition (GOLDEN II.3.APPX8.3.A, `b03-18`)](../02_REGISTRY/LEGACY_CROSSWALK.md#L144) counts work and information along a history. Here $J_{\rm now}$ measures only the current response under the specified gain.
+
+Earlier issues, variable heat and any charge for reading a new name enter separately under the [work rule of §03.3.0a](#0330a-work-and-information-along-a-history). Pairing equal totals after reading both lists does not explain how a match was available before disclosure.
 
 ### How the early receipt fixes the price
 
@@ -1940,8 +1940,11 @@ keep the inputs visible.
 These checks leave the application of the complete cost and information
 law to a given physical task to be justified.
 
-For the [two-term variation](#0325-cvft-master-bootstrap-action) insert both derivatives. The historical
-check `J_scene` (`D0-SCENE-002`) supplies no derivation of the loop weights in $S_{\rm fb}$.
+**Evidence for [§03.25](#0325-cvft-master-bootstrap-action).** The [split](../03_FORMALIZATION/D0/Dynamics/InternalFeedbackResolvent.lean#L36-L43) gives a positive slot count. Lean also checks [list length](../03_FORMALIZATION/D0/Cosmology/FeedbackPartitionFunction.lean#L16-L30) and combines supplied conditions on the [source](../03_FORMALIZATION/D0/Cosmology/FeedbackPartitionFunction.lean#L38-L42) and [pressure](../03_FORMALIZATION/D0/Cosmology/FiniteFeedbackEquationOfState.lean#L17-L22). The [six finite tests](../04_CERTIFICATES/vp_closed_vacuum_feedback_full_wave.py) illustrate the feedback model. The variation itself uses the trace calculation in §03.25 and [Jacobi’s formula](#030-active-actionvariation-layer).
+
+The [rank example](../04_CERTIFICATES/vp_master_bootstrap_and_volume_derivative.py#L142-L207) adds one leaking direction with $x=zp^2$ at $z=1/4$. Integrating $x/(1-tx)$ from $t=0$ to $1$ gives $-\log(1-x)$, strictly between $x$ and $x/(1-x)$. The interpolation concerns the feedback eigenvalue. An interpolation of the endpoint projectors by their average fails idempotence. A common multiplier $-\log(1-x)/x$ converts the left response to the exact increment for nested steps adding identical modes. The alternative rank-three endpoint reverses the loop increment and fails the golden compression test. See also [Book 08 §08.49](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0849-rank-heat-and-the-cmb-proxy).
+
+The historical check `J_scene` (`D0-SCENE-002`) supplies no derivation of the loop weights in $S_{\rm fb}$.
 
 ## Apparatus — sources & open obligations
 
