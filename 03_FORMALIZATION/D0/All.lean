@@ -294,11 +294,13 @@ import D0.GRClosure.Curved4DRealization
 import D0.GRClosure.CurvedLorentzianBianchi
 import D0.GRClosure.CurvedSpectralAction
 import D0.GRClosure.CurvedSpectralActionA4
+import D0.GRClosure.DeSitterBlackHoleHorizons
 import D0.GRClosure.EinsteinFriedmannCosmology
 import D0.GRClosure.EinsteinMaxwellCoupling
 import D0.GRClosure.GRFinishWiring
 import D0.GRClosure.GlobalSynthesis
 import D0.GRClosure.HeatTraceWeylAsymptotics
+import D0.GRClosure.HiggsQuarticStabilityRG
 import D0.GRClosure.InhomogeneousLorentzianBianchi
 import D0.GRClosure.M1InvolutiveReturn
 import D0.GRClosure.M1RealizationBoundary
@@ -307,9 +309,13 @@ import D0.GRClosure.NonlinearMeshLift
 import D0.GRClosure.Q8EYMBianchi
 import D0.GRClosure.R5CliffordFockDichotomy
 import D0.GRClosure.RAW216StencilThreshold
+import D0.GRClosure.RNdSThermodynamicsExtremal
 import D0.GRClosure.RealizationPrototype
+import D0.GRClosure.ReissnerNordstromDeSitterHorizons
 import D0.GRClosure.SeeleyDeWittCurvature
 import D0.GRClosure.SpectralActionGaugeCurvature
+import D0.GRClosure.SpectralActionRenormFlow
+import D0.GRClosure.TwoLoopSMBetaInvariants
 import D0.GRClosure.TypedBridgeInterfaces
 import D0.Gauge.AlbertSMProjection
 import D0.Gauge.AnomalySums
