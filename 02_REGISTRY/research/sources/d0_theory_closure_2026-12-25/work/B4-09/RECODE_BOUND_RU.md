@@ -13,7 +13,7 @@
 
 **(П) Другие шаги.** A целая, det A = ±1, новые имена p, x = Ap, буквы e′ = eA, y′ = y, перенос вдоль нового шага есть произведение прежних по короткому пути. Для каждой A из нужного конечного набора строки связи и y не больше h_jε_j, строки e и Φ не больше h_j²ε_j в единицах шага.
 
-*Исправлено* по [C11](https://github.com/gvakhrushev/d0_15/blob/control/d0-closure-c11-20261226/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/C11/RESULT_RU.md) и [C12](https://github.com/gvakhrushev/d0_15/blob/3fde3b4fa5fdbe8c818b40dfd8cf8c94d0e0146b/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/C12/RESULT_RU.md): раньше стояло y′ = yA. Но y есть внутренний вектор, при замене шагов он не меняется. В `full_symbol.py` ошибка та же, она исправлена, счёт повторён, числа таблицы прежние. В `short_kernel.py` и `large_step.py` правило было верным.
+*Исправлено* по [C11](https://github.com/gvakhrushev/d0_15/blob/823eb25671ccf4bfbf8e5902900e0fd6559cb555/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/C11/RESULT_RU.md) и [C12](https://github.com/gvakhrushev/d0_15/blob/3fde3b4fa5fdbe8c818b40dfd8cf8c94d0e0146b/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/C12/RESULT_RU.md): раньше стояло y′ = yA. Но y есть внутренний вектор, при замене шагов он не меняется. В `full_symbol.py` ошибка та же, она исправлена, счёт повторён, числа таблицы прежние. В `short_kernel.py` и `large_step.py` правило было верным.
 
 **Две оговорки, на которых стоит (П).** Опора в Книге 00, §00.13, CORE, пункт 2:
 

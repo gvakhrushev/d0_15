@@ -1,6 +1,6 @@
 # Проверка B43: сколько нужно от суммы ошибок
 
-**Ответ.** Обе теоремы [B43](https://github.com/gvakhrushev/d0_15/blob/control/d0-closure-b4-08-20261225/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/B43/RESULT_RU.md) верны.
+**Ответ.** Обе теоремы [B43](https://github.com/gvakhrushev/d0_15/blob/1b5b5dfc0032d43ff7114f2a28aa66ac1c7fe65d/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/B43/RESULT_RU.md) верны.
 
 | Теорема | Итог |
 | --- | --- |
