@@ -1763,6 +1763,27 @@ class AssemblyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 delivery.check_paths(key, {notice: addition, name: mode})
 
+    def test_past_bills_require_a_unique_digest_for_the_four_edits(self):
+        import gr_drafts as d
+
+        key = "comparison-receipts"
+        folder = d.guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/"
+        files = {folder + path: ("100644", "100644", "M") for path in (
+            "PRECISION_COST_RU.md", "PRICE_OF_ORDER_RU.md", "Preparation.lean",
+            "check_scene_clock.py")}
+        self.assertEqual(d.check_paths(key, files), d.GUIDE)
+        done = {"assembly_complete": True}
+        change = dict(base="base", ref="head", before=done, after=done, gained=[], lost=[],
+                      reviewed_exclusions=[], scope="GR dependency")
+        line = f"| `{key}` | `{'a' * 64}` | reviewed |\n"
+        for lines in ("", line * 2, line.replace(key, "comparison-reserve"),
+                      line.replace(key, "comparison-funding")):
+            guide = d.NOTICE + "\n" + lines
+            with self.subTest(approvals=lines), patch.object(d.guard, "GitTree", return_value=lambda _: guide), \
+                    patch.object(d, "receipt", return_value=("a" * 64, files)):
+                with self.assertRaisesRegex(ValueError, "receipt"):
+                    d.verify(self.root, change, key, "CONTROL-PLANE")
+
     def test_clock_receipt_cannot_add_revisions_or_overwrite_other_inputs(self):
         import gr_drafts as d
 
