@@ -254,6 +254,53 @@ common $c>0$ for that tower. The stagewise result `coframeCov_stage_det`
 avoids this incompatibility by using the realized metric at one stage
 without summing over stages.
 
+### When do local metric readings give one continuous field?
+
+Let $\pi:S\to T$ be an effective epimorphism of light profinite spaces.
+The [metric descent argument](../03_FORMALIZATION/D0/Condensed/CondensedLorentzianDescent.lean)
+starts with a continuous invertible coframe $E$ on $S$. The readings
+$g=E^\mathsf{T}\eta E$ descend uniquely when they agree at any two points
+over the same point of $T$. This comparison concerns $g$ itself.
+For instance $E$ and $-E$ give the same matrix. Since
+$\det g=-(\det E)^2$, compactness gives a uniform gap from zero.
+
+**Which operators enter the comparison?** The original hypothesis
+`hmatch` in `condensed_lorentzian_core_family_closure` compares each lift
+with a member of every bounded family $R$. Taking the zero family and
+the bound zero forces the norm of each lift to vanish. A weaker
+comparison suffices. Restrict the families to right inverses
+$P_tR_t=I$. A uniform bound on those inverses then controls the lifts
+and hence the lifted residual when the supplied residual vanishes in
+the limit (`condensed_lorentzian_estimates_of_right_inverse_match`). One must still exhibit $P$, the right inverses and the
+comparison for the physical data. The geometric decay estimate also
+takes its own constants as inputs.
+
+**Two indices matter.** In the [symmetric perturbation model](../03_FORMALIZATION/D0/Condensed/CondensedEinsteinBianchi.lean)
+ten sequences specify the independent entries of a symmetric matrix.
+Let $m$ index a Cauchy sequence of perturbations and fix a coordinate $n$.
+If $g_0$ is symmetric and $\det(g_0+u_m(n))\le -c^2$ with the same $c>0$
+for all $m$, continuity of the determinant preserves the bound at the
+limit. A negative determinant at each finite step alone would allow a
+singular limit. For instance $\operatorname{diag}(-1/(m+1),1,1,1)$
+has determinant tending to zero.
+
+Now fix a perturbation $u$ and let $n$ tend to infinity. All ten entries
+of $u(n)$ tend to zero, so the determinant tends to $\det g_0$. There
+exists a perturbation with $\det(g_0+u(n))\le -c^2$ at every $n$ exactly
+when $\det g_0\le -c^2$. The zero perturbation proves sufficiency.
+In particular a zero background cannot support such a gap. The fixed
+point for the ten component
+shifts solves a prescribed recurrence. Identifying that recurrence with
+a field equation requires a separate derivation.
+
+For a continuous family of Kottler parameters the model applies the
+radial identities pointwise at nonzero radii where the profile is nonzero.
+If $9M(t)^2\Lambda(t)<1$ everywhere, compactness makes the gap uniform.
+For the separate FLRW time-component test, one sampled nonzero derivative
+of the scalar curvature forces the trace coefficient to equal $-1/2$.
+If every sampled derivative vanishes, every coefficient passes. The
+earlier bounce at time one supplies a single decisive sample.
+
 ## 5. Coding, grids and interpolation
 
 The [two-sided coding](../03_FORMALIZATION/D0/Condensed/GoldenTorusCoding.lean)

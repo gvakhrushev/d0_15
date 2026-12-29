@@ -38,6 +38,13 @@ type of observables and strictly positive assigned distance. To use the
 estimate for quantum propinquity, construct admissible comparisons and
 bound their extent for the intended algebras.
 
+The [comparison with right inverses](../00_CORE_PAPER/D0_CORE_PAPER.md#when-do-local-metric-readings-give-one-continuous-field)
+has to hold for the lifts under study. Quantifying instead over every
+bounded operator family would force all these lifts to vanish. The
+pointwise Kottler calculation takes the mass and cosmological term
+as inputs. Applying it to records still requires a construction of
+that family with the same physical source and comparison.
+
 The [fluid and charged examples](../00_CORE_PAPER/D0_CORE_PAPER.md#what-changes-when-a-source-is-specified)
 start with their own clocks, metric profiles and source formulas. To
 use either example on the reviewed family, identify the actual data,
