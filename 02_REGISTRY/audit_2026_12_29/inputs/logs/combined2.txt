@@ -1,0 +1,149 @@
+INPUT 2da7dceaf25477b44385ad06167f63152fdebc4a Lean (version 4.30.0, arm64-apple-darwin24.6.0, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release) 4258ed82fad705e0f91eb80dc1489adb45fc63cb37fa167fb4a10b5316d11e3f
+TOTAL 1099 DIFFERENT FILES 46 WITH IMPORTERS 49 REUSED 1050
+EXTRA ['D0.Bridge.FinalBridgeIndex', 'D0.Bridge.InterpretationSpine', 'D0.Bridge.PhiDiscreteRG']
+REUSE D0.GRClosure.CoreFamily
+REUSE D0.GRClosure.NonlinearMeshLift
+REUSE D0.GRClosure.RAW216StencilThreshold
+REUSE D0.Bridge.Assumptions.SmoothInterpolation
+REUSE D0.GRClosure.R5CliffordFockDichotomy
+REUSE D0.GRClosure.SeeleyDeWittCurvature
+REUSE D0.GRClosure.M1InvolutiveReturn
+REUSE D0.GRClosure.Q8EYMBianchi
+REUSE D0.GRClosure.M1RealizationBoundary
+REUSE D0.GRClosure.Cech0GlobalContinuation
+REUSE D0.GRClosure.CliffordSpinLorentz
+REUSE D0.GRClosure.CurvedLorentzianBianchi
+REUSE D0.Condensed.GoldenRGFlow
+REUSE D0.GRClosure.Curved4DRealization
+REUSE D0.GRClosure.RealizationPrototype
+REUSE D0.Bridge.PhiDiscreteRG
+REUSE D0.GRClosure.HeatTraceWeylAsymptotics
+REUSE D0.GRClosure.GlobalSynthesis
+REUSE D0.GRClosure.CompactCoframeInfSup
+REUSE D0.GRClosure.CompactCurvedFamily
+REUSE D0.Condensed.TorusSpectralPropinquity
+REUSE D0.Condensed.FiberSpectralPropinquity
+REUSE D0.GRClosure.ConnesSpectralTripleTorus
+REUSE D0.Condensed.LatremoliereBridgePropinquity
+REUSE D0.Condensed.RecordProfile
+REUSE D0.Bridge.InterpretationSpine
+REUSE D0.Condensed.TorusMeasureUniqueness
+REUSE D0.Condensed.CoframeCovarianceTower
+REUSE D0.Condensed.SectionProbe
+REUSE D0.GRClosure.NonlinearCurved4DGR
+REUSE D0.Condensed.SectionCriterion
+REUSE D0.Condensed.SectionChannels
+REUSE D0.Condensed.SectionGolden
+REUSE D0.Condensed.SectionResidual
+REUSE D0.Condensed.RecordArchive
+REUSE D0.Condensed.SectionOperator
+REUSE D0.Condensed.RecordCut
+REUSE D0.Condensed.RecordCode
+REUSE D0.Condensed.RecordCoordinate
+REUSE D0.Condensed.RecordIntervals
+REUSE D0.Condensed.RecordTower
+REUSE D0.Condensed.RecordNoise
+REUSE D0.Condensed.RecordPrograms
+REUSE D0.Condensed.RecordLabelBudget
+REUSE D0.Condensed.RecordAction
+REUSE D0.Condensed.RecordStage
+REUSE D0.Condensed.RecordTransfer
+REUSE D0.Bridge.FinalBridgeIndex
+REUSE D0.All
+OK LOCAL D0.All
+BridgeAssumption.SmoothInterpolationAssumptions.scale : BridgeAssumption.SmoothInterpolationAssumptions → Int → Real
+'D0Audit.Repair.repaired_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0Audit.Repair.geometric_from_corrected_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0Audit.Repair.corrected_package' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0Audit.Repair.arbitrary_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK SmoothWitness
+'D0Audit.tower_only_zero_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.coframeCov_no_uniform_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.goldenRG_prescribed_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.goldenRG_semigroup_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.torusCode_openUnitSquare_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.parryArea_stationary_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.lip_zero_iff_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.torus4_grid_hausdorff_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK CoframeLimit
+Track20Control.lean:21:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Track20Control.lean:22:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Audit20.test_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit20.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit20.constant_scalar_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK Track20Control
+'D0.Condensed.Records.continuous_readout_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.continuous_family_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.minimal_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.profile_criteria' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.future_criteria' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.verified_answers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.beta_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.beta_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.continuous_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.prefix_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.actual_residue_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.no_common_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.archive_profile_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.continuous_liftDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.cutEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.cut_refine' depends on axioms: [propext, Quot.sound]
+'D0.Condensed.Records.goldenEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.cut_eq_iff_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.cost_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.continuous_z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.range_z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.cut_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.label_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.read_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.limitHomeo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.probe_naturality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.no_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.no_continuous_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.selector_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.selector_discontinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.step_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.interpretation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.archive_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.archive_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.archive_stage_programs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.actual_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.sameAnswers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.all_budgets_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.continuous_clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.clipped_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.clipped_not_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.identity_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.visible_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.visible_first_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.last_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.first_stage_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.profile_eq_iff' depends on axioms: [propext, Quot.sound]
+'D0.Condensed.Records.archive_memory_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.neither_diagram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.threshold_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.sharp_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.label_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.sensor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.archive_label_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.archive_sharp_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.small_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.noisy_archive_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.run_decoded' depends on axioms: [propext, Quot.sound]
+'D0.Condensed.Records.noisy_run_archive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.discrete_z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.precision_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.Records.no_coordinate_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+65 declarations checked against ['Classical.choice', 'Quot.sound', 'propext']
+MATCH including #guard and summary e17371d8dc9dc4b255d8aef99112187ac40d4936fb8fed62075d53bbdfc8ca8d
+OK ClaimAudit eb0b4bcfca2e05b2a7d5ee244b6bc93352ac9ed9d87c3f83e3b9047d98754a21
+OK ShadowAudit ba66d8b7067ac62bf05549b11a51f9f4e4ad9174a37eecbc58396dfadbe7cc24
+OK FixedRow 16e680303255d36745f0a5a33f462018d4eed6812352e48dcce514faa9da7181
+COMPLETE 2da7dceaf25477b44385ad06167f63152fdebc4a

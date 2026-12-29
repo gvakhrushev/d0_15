@@ -1,0 +1,9 @@
+Strict orders, rejected data, four input layouts, constant shifts verified.
+Opposite changes of the matter weights distinguished from a volume error.
+Point, endpoint, middle moments: [(1/60, 1/30), (17/420, 2/105), (1/84, 1/63)]
+All ten symmetric generators recovered from nine boosts including one trace.
+Three-chain curvature coefficients from 26 conformal integrations verified.
+line E_uu, lambda, wave, balance 0 0 [0, 0] 0 max error at 1/256 2.47921e-06
+circle E_uu, lambda, wave, balance 0 0 [-sqrt(2)/5, -4*sqrt(2)/15] 0 max error at 1/256 2.52614e-06
+radiation E_uu, lambda, wave, balance 3/4 0 [0, 0] 9/4 max error at 1/256 1.50777e-05
+extra E_uu, lambda, wave, balance 15/16 15/16 [-5/8, -5/8] -105/16 max error at 1/256 0.000128721

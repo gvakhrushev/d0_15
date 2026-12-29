@@ -1,0 +1,3 @@
+'D0Audit.free_SI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0Audit.no_SI_predictor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0Audit.saturation_without_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]

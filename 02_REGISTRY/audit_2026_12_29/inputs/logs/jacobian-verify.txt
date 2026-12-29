@@ -1,0 +1,11 @@
+forward_step_1_50 [14, 6, 14, 14] selected determinant exactly matched
+rational_exact [14, 6, 14, 14] selected determinant exactly matched
+cleared_exact [14, 6, 14, 14] selected determinant exactly matched
+reduced_exact [14, 6, 14, 14] selected determinant exactly matched
+forward_step_1_50 entries differing from rational derivatives 109
+first difference 0 1 1.1806218721609392 vs 1.1543332041505125
+rational_exact entries differing from rational derivatives 0
+cleared_exact entries differing from rational derivatives 225
+first difference 0 1 -254860568264878.06 vs 1.1543332041505125
+reduced_exact entries differing from rational derivatives 220
+first difference 0 1 231.5710883134583 vs 1.1543332041505125
