@@ -1831,3 +1831,277 @@ theorem stock_balance (supply charge held : ℕ → ℕ)
 #print axioms deadline_menu
 #print axioms stock_balance
 end D0.PaidPreparation
+
+/-! One equality after the source disappears. In a fixed context the
+two observations below erase different last answers. -/
+namespace D0.PaidPreparation
+
+open D0.Foundation.VerifiabilityNecessity D0.Foundation.EndogenousActionQuantum
+
+section Erasure
+variable {X A B : Type*} [Fintype A] [Fintype B]
+
+/-- Messages already determined by the surviving observation. -/
+noncomputable def singles (s : Finset X) (f : X → A) : Finset X := by
+  classical
+  exact s.filter fun x => ∀ y ∈ s, f y = f x → y = x
+
+theorem fewer_singles (s : Finset X) (f : X → A)
+    (crowded : Fintype.card A < s.card) :
+    (singles s f).card < Fintype.card A := by
+  classical
+  have mem {x : X} : x ∈ singles s f ↔
+      x ∈ s ∧ ∀ y ∈ s, f y = f x → y = x := Finset.mem_filter
+  have inj : Set.InjOn f ↑(singles s f) := by
+    intro x hx y hy eq
+    exact (mem.mp hy).2 x (mem.mp hx).1 eq
+  have small : (singles s f).image f ⊂ Finset.univ := by
+    refine ⟨Finset.subset_univ _, fun all => ?_⟩
+    have subset : s ⊆ singles s f := by
+      intro x hx
+      obtain ⟨y, hy, e⟩ := Finset.mem_image.mp (all (Finset.mem_univ (f x)))
+      rwa [(mem.mp hy).2 x hx e.symm]
+    have a := Finset.card_le_card subset
+    have b := Finset.card_le_univ ((singles s f).image f)
+    rw [Finset.card_image_iff.mpr inj] at b
+    omega
+  simpa only [Finset.card_image_iff.mpr inj, Finset.card_univ] using
+    Finset.card_lt_card small
+
+/-- Sharp bound per common context. With two alphabets of sizes r,s
+at least two, all but r+s-2 messages have a separate rival for either
+erasure. Both rivals are relative to the same genuine message. -/
+theorem two_erasures (s : Finset X) (a : X → A) (b : X → B)
+    (ra : 2 ≤ Fintype.card A) (rb : 2 ≤ Fintype.card B) :
+    ∃ t : Finset X, t ⊆ s ∧ s.card + 2 ≤ t.card + Fintype.card A + Fintype.card B ∧
+      ∀ x ∈ t, (∃ y ∈ s, a y = a x ∧ y ≠ x) ∧ (∃ z ∈ s, b z = b x ∧ z ≠ x) := by
+  classical
+  let bad := singles s a ∪ singles s b
+  have sub : bad ⊆ s := Finset.union_subset
+    (Finset.filter_subset _ _) (Finset.filter_subset _ _)
+  have small : bad.card + 2 ≤ Fintype.card A + Fintype.card B := by
+    have x := Finset.card_le_card sub
+    by_cases h : Fintype.card A < s.card
+    · by_cases k : Fintype.card B < s.card
+      · have q := Finset.card_union_le (singles s a) (singles s b)
+        have qa := fewer_singles s a h
+        have qb := fewer_singles s b k
+        unfold bad
+        omega
+      · omega
+    · omega
+  refine ⟨s \ bad, Finset.sdiff_subset, ?_, ?_⟩
+  · rw [Finset.card_sdiff_of_subset sub]
+    omega
+  · intro x hx
+    obtain ⟨hs, hn⟩ := Finset.mem_sdiff.mp hx
+    simp only [bad, Finset.mem_union, singles, Finset.mem_filter, hs, true_and,
+      not_or] at hn
+    constructor
+    · by_contra! e
+      exact hn.1 e
+    · by_contra! e
+      exact hn.2 e
+
+end Erasure
+
+#print axioms fewer_singles
+#print axioms two_erasures
+end D0.PaidPreparation
+
+/-! A real extra transition has a lower action bound only in the stated
+units. The next two bounds concern one fixed, auditable continuation. -/
+namespace D0.PaidPreparation
+open D0.Foundation.VerifiabilityNecessity D0.Foundation.EndogenousActionQuantum
+
+/-- If a second start can supply at most one unit and actually needs
+a separate nonidentity transition in those units, it gives no net gain. -/
+theorem charged_start {P : VerificationProtocol} (A : ActionProtocol P)
+    (x y : P.State) (changed : x ≠ y) (gain : ℝ) (one : gain ≤ 1) :
+    gain - A.action x y ≤ 0 :=
+  sub_nonpos.mpr (one.trans (A.action_nontrivial _ _ changed))
+
+/-- Compare an uncut supply with a new rounded calendar. A single
+extra unit is visible precisely as the defect of additivity. -/
+theorem split_defect (b : ℕ → ℤ) (m k l : ℕ) :
+    let e := fun i j => b i + b j - b (i+j)
+    b k - (b (m+k) - b m) = e m k ∧
+    e m k + e (m+k) l = e m (k+l) + e k l := by
+  dsimp only
+  rw [Nat.add_assoc]
+  omega
+
+/-- The set of messages coverable by short words, by an erasure
+without a rival or by a clock exception is too small. On the other
+messages the price must also fit at a single later tight deadline.
+Payment is signed so that an actual refund is counted only once. -/
+theorem late_price {X : Type*} (s short single late : Finset X)
+    (gap : short.card + single.card + late.card < s.card)
+    (price nominal extra : ℤ) (length : X → ℤ)
+    (small : ∀ x ∈ s, length x < nominal → x ∈ short)
+    (paid : ∀ x ∈ s, x ∉ single → x ∉ late → nominal ≤ length x →
+      ∃ B cost grant : ℤ, cost = B ∧ grant ≤ extra ∧
+        cost + length x ≤ B + price + grant) :
+    nominal ≤ price + extra := by
+  classical
+  by_contra! cheap
+  have sub : s ⊆ short ∪ single ∪ late := by
+    intro x hx
+    simp only [Finset.mem_union]
+    by_contra! missed
+    obtain ⟨⟨h₁, h₂⟩, h₃⟩ := missed
+    have ge : nominal ≤ length x := le_of_not_gt fun bad => h₁ (small x hx bad)
+    obtain ⟨B, cost, grant, eq, cap, fits⟩ := paid x hx h₂ h₃ ge
+    omega
+  have h := Finset.card_le_card sub
+  have h₁ := Finset.card_union_le short single
+  have h₂ := Finset.card_union_le (short ∪ single) late
+  omega
+
+/-- A common, nondecreasing reserve may change between the receipt
+and its witness. Total overestimation on a window is bounded by its
+boundary stock plus the explicit charge on exceptional dates. -/
+theorem delayed_credit (H discount bad : ℕ → ℝ) (d k N : ℕ)
+    (nonneg : ∀ i, 0 ≤ H i) (grow : Monotone H)
+    (lo : ∀ i < N, H (i+d) ≤ discount i)
+    (hi : ∀ i < N, discount i ≤ H (i+(d+k)) + bad i) :
+    0 ≤ ∑ i ∈ Finset.range N, (discount i - H i) ∧
+    ∑ i ∈ Finset.range N, (discount i - H i) ≤
+      ((d+k : ℕ) : ℝ) * H (N+(d+k)) + ∑ i ∈ Finset.range N, bad i := by
+  constructor
+  · exact Finset.sum_nonneg fun i hi =>
+      sub_nonneg.mpr ((grow (Nat.le_add_right _ _)).trans (lo i (Finset.mem_range.mp hi)))
+  · calc
+      _ ≤ ∑ i ∈ Finset.range N, ((H (i+(d+k)) - H i) + bad i) := by
+        refine Finset.sum_le_sum fun i h => ?_
+        linarith [hi i (Finset.mem_range.mp h)]
+      _ = (∑ j ∈ Finset.range (d+k), (H (N+j) - H j)) +
+          ∑ i ∈ Finset.range N, bad i := by
+        rw [Finset.sum_add_distrib, window_charge]
+      _ ≤ (∑ _j ∈ Finset.range (d+k), H (N+(d+k))) +
+          ∑ i ∈ Finset.range N, bad i := by
+        refine add_le_add ?_ le_rfl
+        refine Finset.sum_le_sum fun j hj => ?_
+        exact (sub_le_self _ (nonneg j)).trans (grow
+          (Nat.add_le_add_left (Finset.mem_range.mp hj).le N))
+      _ = _ := by simp
+
+#print axioms charged_start
+#print axioms split_defect
+#print axioms late_price
+#print axioms delayed_credit
+end D0.PaidPreparation
+
+/-! A finite set of future deadlines. Phase ranks preserve all weak
+inequalities, including the two boundary cases of a timing cell. -/
+namespace D0.PaidPreparation
+
+/-- Two probes suffice for the common transferable amount even when
+money available above the nominal schedule rises and falls. -/
+theorem funding_thresholds {ι : Type*} (s : Finset ι) (ne : s.Nonempty)
+    (q phase : ι → ℕ) (r a b : ℕ) (u v : ι)
+    (base : ∀ j ∈ s, r ≤ q j)
+    (hu : u ∈ s) (low : q u = r) (hv : v ∈ s) (near : q v ≤ r+1)
+    (top : ∀ j ∈ s, q j = r → phase j ≤ phase u)
+    (next : ∀ j ∈ s, q j ≤ r+1 → phase j ≤ phase v) :
+    let g := s.inf' ne (fun j => q j + (if phase j ≤ a then 1 else 0) +
+                                        (if phase j ≤ b then 1 else 0))
+    r ≤ g ∧ g ≤ r+2 ∧
+    (r+1 ≤ g ↔ phase u ≤ a ∨ phase u ≤ b) ∧
+    (r+2 ≤ g ↔ (phase u ≤ a ∧ phase u ≤ b) ∧
+                  (phase v ≤ a ∨ phase v ≤ b)) := by
+  dsimp only
+  have hu' := Finset.inf'_le (s := s)
+    (fun j => q j + (if phase j ≤ a then 1 else 0) +
+                    (if phase j ≤ b then 1 else 0)) hu
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [Finset.le_inf'_iff]
+    intro j hj
+    have := base j hj
+    omega
+  · split_ifs at hu' <;> omega
+  · rw [Finset.le_inf'_iff]
+    constructor
+    · intro h
+      have := h u hu
+      split_ifs at this <;> omega
+    · intro h j hj
+      have := base j hj
+      have t := top j hj
+      split_ifs <;> omega
+  · rw [Finset.le_inf'_iff]
+    constructor
+    · intro h
+      constructor
+      · have := h u hu
+        split_ifs at this <;> omega
+      · have := h v hv
+        split_ifs at this <;> omega
+    · intro h j hj
+      have := base j hj
+      have t := top j hj
+      have n := next j hj
+      split_ifs <;> omega
+
+/-- Upper and lower bounds on window income put the observed
+excesses in phase order, irrespective of the chronological order. -/
+theorem funding_order (B b : ℕ → ℤ) (x : ℕ → ℝ)
+    (window : ∀ i j, i < j →
+      2*(b (j-i)-1) ≤ B j - B i ∧ B j - B i ≤ 2*b (j-i))
+    (rounding : ∀ i j, i < j →
+      b (j-i) - (b j - b i) = if x i < x j then 1 else 0)
+    (m n : ℕ) (lt : x m < x n) :
+    B m - 2*b m ≤ B n - 2*b n := by
+  rcases lt_trichotomy m n with h | h | h
+  · have t := window m n h
+    have e := rounding m n h
+    rw [if_pos lt] at e
+    omega
+  · rw [h]
+  · have t := window n m h
+    have e := rounding n m h
+    rw [if_neg (not_lt.mpr lt.le)] at e
+    omega
+
+#print axioms funding_thresholds
+#print axioms funding_order
+end D0.PaidPreparation
+
+namespace D0.PaidPreparation
+
+/-- A measured equality on two orders and one additional bit. The
+record is unrestricted except for a self-terminating address, the
+erasure bound on the long pages and the actual late cost certificate.
+No sign is forced to be sent. The surplus is inferred by subtraction. -/
+theorem probe_price {X : Type*} (s short single : Finset X) (Q : ℕ)
+    (alphabet : 9 ≤ Q) (labels : s.card = 2 * Q^2)
+    (price now grant : ℤ) (length : X → ℤ)
+    (realise : price ≤ 2 - grant) (delay : now ≤ grant + 2)
+    (byCut : ∀ x ∈ s, length x ≤ now + price)
+    (one : short.card ≤ Q^2) (small : ∀ x ∈ s, length x < 2 → x ∈ short)
+    (pages : (∀ x ∈ s, length x ≤ 3) → single.card ≤ 5*(2*Q-2))
+    (paid : ∀ x ∈ s, x ∉ single → 2 ≤ length x →
+      ∃ B cost : ℤ, B - cost ≤ grant ∧ cost + length x ≤ B + price) :
+    price = 2 - grant := by
+  by_contra! fail
+  have three : ∀ x ∈ s, length x ≤ 3 := by
+    intro x hx
+    have := byCut x hx
+    omega
+  have sparse := pages three
+  have bound : 5*(2*Q-2) < Q^2 := by
+    have h : 10*Q < Q^2 + 10 := by
+      nlinarith [Nat.mul_le_mul alphabet alphabet]
+    omega
+  have gap : short.card + single.card + (∅ : Finset X).card < s.card := by
+    rw [Finset.card_empty]
+    omega
+  have t : (2 : ℤ) ≤ price + grant := by
+    apply late_price s short single ∅ gap price 2 grant length small
+    intro x hx no _ ge
+    obtain ⟨B, cost, extra, fits⟩ := paid x hx no ge
+    exact ⟨cost, cost, B-cost, rfl, extra, by omega⟩
+  omega
+
+#print axioms probe_price
+end D0.PaidPreparation
