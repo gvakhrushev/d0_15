@@ -1698,6 +1698,29 @@ class AssemblyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 delivery.check_paths(key, {notice: addition, name: mode})
 
+    def test_core_regressions_only_modify_reviewed_files(self):
+        import gr_drafts as d
+
+        batch = "core-regressions"
+        files = [d.CORE_NOTICE, d.CORE_REPORT, d.CORE_DIR + "R5CliffordFockDichotomy.lean",
+                 "04_CERTIFICATES/vp_track10_r5_selection_boundary.py",
+                 "04_CERTIFICATES/vp_track21_typed_bridges_grfinish_wiring.py",
+                 "04_CERTIFICATES/vp_track22_inhomogeneous_gr_spectral_action.py",
+                 "04_CERTIFICATES/vp_track23_einstein_maxwell_spectral_a4.py"]
+        updated = ("100644", "100644", "M")
+        paths = dict.fromkeys(files, updated)
+        self.assertEqual(d.check_paths(batch, paths), d.CORE_NOTICE)
+        for p in files:
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                d.check_paths(batch, {k: v for k, v in paths.items() if k != p})
+            for mode in (("000000", "100644", "A"), ("100644", "120000", "T"),
+                         ("100644", "100755", "M"), ("100644", "000000", "D")):
+                with self.subTest(replaced=p, mode=mode), self.assertRaises(ValueError):
+                    d.check_paths(batch, {**paths, p: mode})
+        for p in (d.TRACK_RUNNER, d.SUPPORT, d.IMPORTS, d.GUIDE, "02_REGISTRY/gr_assembly/GRFinish.lean"):
+            with self.subTest(extra=p), self.assertRaises(ValueError):
+                d.check_paths(batch, {**paths, p: updated})
+
     def test_b42_margin_delivery_excludes_expected_results_and_operators(self):
         import gr_drafts as d
 
