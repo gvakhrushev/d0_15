@@ -643,7 +643,7 @@ git archive "$r" "$s/late.py" "$s/shared_question.py" | tar -xf - -C "$scratch"
 
 Blob `fd931a4295a5ad6d1c7fb38ade2b764b21c9f00c`. [Исходный текст](https://github.com/gvakhrushev/d0_15/blob/4f12d7d340234f388c719a9c7b42dd9ba3c51bdf/01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#L1-L19). Проверяем, на каком носителе можно повторить вопрос, что осталось после исключения архива и как приписаны длительности и меры.
 
-**Сверка 06.** На `b506a6e88` перечитаны строки 56, 59, 84, 98, 115, 185, 188, 282, 295, 320, 326, 338, 409–410, 430, 434, 442, 448, 453, 479, 631, 791, 794, 799, 802, 805, 832, 994, 1009, 1013, 1028, 1034, 1036, 1044, 1058, 1062, 1064, 1097, 1115, 1181, 1200, 1218, 1282, 1290, 1294, 1307, 1332, 1371, 1380, 1395, 1420, 1469, 1677, 1684, 1693, 1697, 1711, 1821, 1855. Сохранены номера THE и COR, оформление формул и переход к перенесённым примечаниям. В [замечаниях #560](https://github.com/gvakhrushev/d0_15/blob/06571e4068a61c5a9a53fd63dd07d11090b6a9c6/02_REGISTRY/audit_2026_12_29/sectors.md#L133-L143) проверены аддитивность времени и зависимость знака производной от спектра.
+**Сверка 06.** На `b506a6e88` перечитаны строки 56, 59, 84, 98, 115, 185, 188, 282, 295, 320, 326, 338, 409–410, 430, 434, 442, 448, 453, 479, 631, 791, 794, 799, 802, 805, 832, 994, 1009, 1013, 1028, 1034, 1036, 1044, 1058, 1062, 1064, 1097, 1115, 1181, 1200, 1218, 1282, 1290, 1294, 1307, 1332, 1371, 1380, 1395, 1420, 1469, 1677, 1684, 1693, 1697, 1711, 1821, 1855, [2040–2131](https://github.com/gvakhrushev/d0_15/blob/b506a6e88767168829d874da90d2d5fd9381fab8/01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#L2040-L2131). Сохранены номера THE и COR, оформление формул и переход к перенесённым примечаниям. В [замечаниях #560](https://github.com/gvakhrushev/d0_15/blob/06571e4068a61c5a9a53fd63dd07d11090b6a9c6/02_REGISTRY/audit_2026_12_29/sectors.md#L133-L143) проверены аддитивность времени и зависимость знака производной от спектра.
 
 | Строки | Разделы | Что проверено и что изменилось |
 |---|---|---|
@@ -778,3 +778,65 @@ Blob `fd931a4295a5ad6d1c7fb38ade2b764b21c9f00c`. [Исходный текст](h
 | 1860–1869 | Суммирование | Для [положительного времени](../../../../03_FORMALIZATION/D0/Geometry/ArchiveProductSpectrumConvergence.lean#L349-L364) проверены выбор края периода и суммируемая мажоранта. |
 | 1870–1878 | Порядок пределов | [Два повторных предела](../../../../03_FORMALIZATION/D0/Geometry/ArchiveProductSpectrumConvergence.lean#L382-L418) дополнены [сверкой #560](https://github.com/gvakhrushev/d0_15/blob/06571e4068a61c5a9a53fd63dd07d11090b6a9c6/02_REGISTRY/audit_2026_12_29/sectors.md#L156-L168) при uL²→0, c или ∞. Указан контроль хвоста интегралом. Проверено приближение на сетках до L=2048 к 0,009058735 при c=1 и к 0,006332574 при росте uL². |
 | 1879–1880 | Нумерация | [Индексный спектр](../../../../03_FORMALIZATION/D0/Geometry/ArchiveEnumerationSpectrumWeyl4NoGo.lean#L25-L57) при L=2 обрывается раньше первой положительной моды. [Перечень трёх моделей](../../../../03_FORMALIZATION/D0/Continuum/PhysicalSceneSpectralTowerInventory.lean#L43-L82) не даёт физического переноса в [§07.41](../../../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0741-from-heat-traces-to-a-finite-response). |
+| 1881–1898 | §06.41, что считать событием | Для [интервала](../../../../01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points) разделены достижимость по одному пакету, локальная зависимость и измеренное влияние. У десяти цепей совпадает парная доля, тройная стремится к 1/600. |
+| 1899–1907 | Два провода | [Исходная таблица](https://github.com/gvakhrushev/d0_15/blob/66386793c6d1aa5543ab3f562102f8082a2c9124/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L5978-L6035) сверена с [дугами порядка](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_order.py#L19-L53). Уточнено, что гасится изменение ответа от первого бита. Перед последними воротами обе вершины внутренние, ширина два. |
+| 1908–1919 | Мера и дисперсия | На [двух долях объёма](../../../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#three-averages-of-the-same-two-fields) восстановлен вывод 1/400 для общей вершины и нормировка по неупорядоченным парам. Указаны независимость и масштаб ошибки относительно квадрата длительности. Для зависимых записей оценка остаётся открытой. |
+| 1920–1933 | Двое часов | Подставлены три момента из [§07.55](../../../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#two-clock-readings-per-event). Раскрытие многочлена на симплексе даёт нулевое среднее и 712800/7 для квадрата, как в [проверке](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_clocks.py#L48-L75). Единица времени общая. |
+| 1934–1941 | Геодезические | Добавлена подстановка в две разности из [§07.56](../../../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0756-five-geodesics-for-energy-seven-for-curvature). Ошибка четвёртого порядка [меняет энергию](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_geodesics.py#L51-L67), сохраняя скалярные произведения и проверочный отрезок. |
+| 1942–1954 | §06.42, 225 событий | По [схеме пересечений](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_order.py#L91-L99) явный подсчёт всех распределений четырёх вершин дал 6019 при точных первых двух долях. Для суммы через середину нужен порядок событий. |
+| 1955–1978 | Ширина | Сверены [теорема 6.17](https://www.appliedcombinatorics.org/book/s_posets_dilworth.html), единственное пересечение и веса в опорной прямой. Добавлено обоснование нижней оценки через отношение биномиальных коэффициентов с отдельным нулевым случаем. |
+| 1979–1984 | Порог | Указана подпоследовательность ограниченной ширины. Прямая подстановка дала 26407/54000000 и 31729469/21073920000000. [Треугольники](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_order.py#L100-L136) доказывают достижимость 25 по парам и тройкам. Для четвёрок дана только нижняя граница. |
+| 1985–1999 | Вероятность | Проверены [формула (9)](https://arxiv.org/pdf/1212.0631#page=5), переход от Пуассона к фиксированному N и убывание отношений. При ширине до 25 граница равна примерно 3,1461 × 10⁻¹⁴⁰. [Пример для пяти событий](../../../../01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#how-unlikely-is-a-small-width) проверен из чистой папки на Python 3.11.15. В 3.9.6 нет `int.bit_count`. |
+| 2000–2028 | §06.43, цена истории | Явно выписаны веса букв единого кода. Сверены [все четыре множителя](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/FLOW_RU.md#L11-L57). При двух одинаковых стоимостях 1 сумма больше единицы. Префиксность без шкалы недостаточна. |
+| 2029–2039 | Восстановление | Для [точного равенства](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/HistoryFlow.lean#L68-L125) указаны насыщение, последовательное восстановление и случай z меньше единицы. В [примере с пакетами](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/FLOW_RU.md#L112-L120) меняются доли. Разведение путей и общего ответа возвращает к [двум опытам §03](../../../../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price). |
+| 2040–2065 | Примечания 3–25 | В [таблице соответствий](../../../LEGACY_CROSSWALK.md#book-06) сверены ссылки на исходные названия, 06.8a и 06.2E, с действующими §06.8.M и §06.8.F. |
+| 2066–2083 | Примечания 26–38 | Проверены II.3, II.2 и направление логарифмической производной по [исходным строкам](https://github.com/gvakhrushev/d0_15/blob/4f12d7d340234f388c719a9c7b42dd9ba3c51bdf/01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#L2066-L2083). Обозначения старых проверок сохранены. |
+| 2084–2098 | Примечания 40–53 | Сверены THE 61.10, ссылки на §06.36, теоремы 36 и 40, корпус VI.1 и III.1 по [оригиналу](https://github.com/gvakhrushev/d0_15/blob/4f12d7d340234f388c719a9c7b42dd9ba3c51bdf/01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#L2084-L2098). Закончены все 41 примечание и 101 исходный заголовок. |
+
+**Дополнение к 06 на `b506a6e88`.** Строки 2040–2056 проверяют срок и независимую границу на одном переходе. В 2057–2074 разделены полнота [прибора](../../../../01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#060-active-timeevolution-sector-law) и [вспомогательные доли](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/FLOW_RU.md#L70-L110) при сложении амплитуд. В 2075–2085 четыре значения слова «архив» получили адреса проверок и начальное условие. Для 2086–2105 сверены направление сдвига, [два прообраза](../../../../01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#01212-from-a-word-to-a-dynamical-system) и [стационарная пара](../../../../03_FORMALIZATION/D0/Condensed/TorusMeasureUniqueness.lean#L155-L185). В 2106–2118 различены гипотезы [предела и невозможности равномерной границы](../../../../03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean#L293-L345). В 2119–2126 приведена [точная оценка для двух сеток](../../../../03_FORMALIZATION/D0/Condensed/TorusSpectralPropinquity.lean#L169-L180) через максимум. В 2127–2131 проверены все три перехода к справочным материалам.
+
+### Числовые входы в §§06.12 и 06.27
+
+[Две версии остатка](../../../../01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0612-runtime-coefficient-readout-sequence) дают разницу 2,6598574 × 10⁻⁸ в обратной константе. В [сравнении мюона](../../../../01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0627-lepton-magnetic-moment-as-rgforgetting-bridge) первая и последняя пары входов дают 1,272943645057606 × 10⁻⁸ и 1,272943643418185 × 10⁻⁸ для ядра. Точность печати не задаёт точность физической модели.
+
+```sh
+python3 -B - <<'PY'
+from mpmath import mp as m
+m.dps = 45
+f=(1+m.sqrt(5))/2
+d=f-m.mpf(3)/2
+a=359/f**2-1/f**5
+old=a*m.mpf('1.0000043305576405')**(m.mpf(5)/8+d/384)
+new=a+f**(-17)*(1+m.log(f)*m.sin(m.mpf(12)/5))
+q=1/(1+d**3)
+print(a,old,new,old-new)
+for v in (old,new):
+    print(16/v/q**6*(6*f**2/(5*m.pi))**(m.mpf(142)/3))
+print(38*m.mpf('0.5109989506917533')*f**5/q**30)
+mu=m.mpf('105.6583755')
+for E in [m.mpf('19.4179601'),38*m.mpf('0.5109989506917533')]:
+    for inv in [m.mpf('137.035999084'),m.mpf('137.035999177'),old,new]:
+        K=d**4*m.log(mu/E)/(60*m.pi*inv)
+        print(m.nstr(E,14),m.nstr(inv,15),m.nstr(K,18))
+PY
+```
+
+### Перенос к 07
+
+При активном Python 3.11 используйте `dest` и `b` из [распаковки для книги 04](#сверка-двух-соглашений-из-0426). Для порядка выполнены 33 864 проверки на графах. В сравнении с ценой воспроизведены 3 552, 7 992 и 5 328 односторонних ответов. Это проверки конечных входов. Исполнение §07.53 требует своих правил регистрации, меры и усиления.
+
+```sh
+for k in order clocks geodesics delivery; do
+    python3 -B -W error "$dest/$b/05_EXPERIMENTS/CausalIntervals/check_$k.py"
+done
+git show 06571e4068a61c5a9a53fd63dd07d11090b6a9c6:02_REGISTRY/audit_2026_12_29/inputs/spectrum.py > "$dest/spectrum.py"
+python3 -B "$dest/spectrum.py"
+set -eu
+f=4c084f7ead7b8272a39009a9694a67aa1f3ca204
+s=90_ARCHIVE/d0_m1_necessity_2026_12_23/independence
+p=$(mktemp -d)
+git archive "$f" "$s" | tar -xf - -C "$p"
+python3 -B "$p/$s/flow.py"
+```
+
+[Проверка спектра](https://github.com/gvakhrushev/d0_15/blob/06571e4068a61c5a9a53fd63dd07d11090b6a9c6/02_REGISTRY/audit_2026_12_29/inputs/spectrum.py) различает два квадрата на 256 состояниях каждый. [Проверка историй](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/flow.py) перебирает 1020 вариантов счёта. Полнота испытания и применимость физической цены остаются самостоятельными вопросами.
