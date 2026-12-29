@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Exact controls for HANDOVERS_RU.md in Q[p]. No fitted log weights."""
+from collections import defaultdict
+from fractions import Fraction as F
+from functools import lru_cache
+from itertools import product
+
+from check_precision_cost import G, ONE, P, ZERO, length, prefix, require, scale, total, words
+from check_balance import mixture, biased, gold
+
+
+def switched_cost(w):
+    # First letter only is encoded in the opposite order.
+    return length(w)+((1 if w[0] == "A" else -1) if w else 0)
+
+
+def rename(w):
+    return ("A" if w[0] == "B" else "B")+w[1:] if w else w
+
+
+def switched(w):
+    return scale(switched_cost(w))
+
+
+def single_error(n=11):
+    for h in range(1, n+1):
+        require(total(switched(w) for w in words(h)) == ONE, "switched law")
+        for w in words(h):
+            d = 1 if w.startswith("B") else -1
+            for j in range(1, h+1):
+                u = prefix(w, j)
+                require(length(u)-switched_cost(u) == d, "same old excess")
+                require(switched(u) == scale(-d)*gold(u), "literal ratio")
+            require(rename(rename(w)) == w and length(rename(w)) == switched_cost(w),
+                    "recoding cancels the credit")
+        addresses = {rename(w) for w in words(h)}
+        require(len(addresses) == len(words(h)) and not any(
+            w[:j] in addresses for w in addresses for j in range(len(w))), "prefix addresses")
+        for schedule in (range(1, h+1), [h], [j for j in range(1, h+1) if j & (j-1) == 0]):
+            m = len(schedule)
+            def bill(w):
+                return length(w)+sum(length(prefix(w, j))-switched_cost(prefix(w, j))
+                                     for j in schedule)
+            mean = total(switched(w)*G(bill(w)-length(w)) for w in words(h))
+            require(mean == G(m)*scale(3), "exact linear loss")
+    # An old state with a pre-existing side signal can omit the first word.
+    require(total(switched(w) for w in words(n) if w.startswith("B")) == P, "old asymmetry")
+    require(all(switched(w) == switched(w[0])*gold(w[1:]) for w in words(n)), "side signal")
+
+
+@lru_cache(maxsize=None)
+def recurrent(w):
+    # Distinct, nonzero, history-dependent failures of the golden law.
+    if not w:
+        return ONE
+    if w.startswith("A"):
+        return G(F(1, 4))*mixture(w[1:])
+    return G(F(3, 4))*recurrent(w[1:])
+
+
+def first_hit(h=9):
+    endpoints = words(h)
+    # Restrict each word once. Crossings lead to equal consecutive restrictions.
+    lines = {w: tuple(dict.fromkeys(prefix(w, i) for i in range(h+1))) for w in endpoints}
+    cases = 0
+    for mu in (gold, mixture, biased, switched, recurrent):
+        require(total(mu(w) for w in endpoints) == ONE, "endpoint")
+        for k in range(1, h+1):
+            for c in (ONE, G(F(101, 100)), G(F(5, 4)), scale(-1), G(2)):
+                low = defaultdict(set)
+                high = defaultdict(list)
+                for w, line in lines.items():
+                    u = prefix(w, k)
+                    for v in line[line.index(u):]:
+                        if mu(v) < c*gold(v):
+                            low[u].add(v)
+                            break
+                    else:
+                        high[u].append(w)
+                for u in words(k):
+                    first = low[u]
+                    require(not any(x != y and x.startswith(y)
+                                    for x, y in product(first, repeat=2)), "disjoint hits")
+                    survive = total(mu(w) for w in high[u])
+                    require(survive+total(mu(v) for v in first) == mu(u), "mass partition")
+                    require(survive >= mu(u)-c*gold(u), "persistent excess")
+                    cases += 1
+    return cases
+
+
+def telescoping(n=10):
+    # Both effective and raw costs are integral here. Exact expected KL
+    # losses are sums of log_phi p-powers with integer exponents.
+    for h in range(1, n+1):
+        leaves = words(h)
+        cold_total = ZERO
+        for j in range(1, h+1):
+            cold_total += total(switched(u)*G(length(u)-switched_cost(u)) for u in words(j))
+        require(cold_total == G(h)*scale(3), "cold divergence sum")
+        for k in range(h+1):
+            # X is the coarsened old answer. X|Y has zero entropy, while
+            # Y|X is generally nontrivial. Move k to vary the fresh part.
+            hx = total(switched(x)*G(switched_cost(x)) for x in words(k))
+            new = total(switched(w)*G(switched_cost(w)-switched_cost(prefix(w, k)))
+                        for w in leaves)
+            # Withhold one unit of credit on every B-initial word, plus
+            # a genuinely paid extra tick on each A-initial word at the end.
+            spent = ZERO
+            for w in leaves:
+                handovers = 0
+                for j in range(1, h+1):
+                    u = prefix(w, j)
+                    credit = switched_cost(u)-int(u[0] == "B")
+                    handovers += length(u)-credit
+                spent += switched(w)*G(length(w)+handovers+int(w[0] == "A"))
+            leakage = G(h)*P+scale(2)
+            require(spent-hx == new+scale(3)+cold_total+leakage, "old plus fresh accounting")
+        # Another disclosure convention pays only the last credit over the
+        # entire sequence. The cold addresses are still physically transmitted.
+        for w in leaves:
+            distinct = sum(length(prefix(w, j)) for j in range(1, h+1))
+            require(distinct >= h*(h+1)//2, "gross lower bound")
+
+
+if __name__ == "__main__":
+    single_error()
+    print("OK exact linear loss p^3 per full handover, sparse releases and side signal")
+    print("OK persistent first-hit bounds:", first_hit())
+    telescoping()
+    print("OK full-account decomposition, separate charged losses and gross bound")
