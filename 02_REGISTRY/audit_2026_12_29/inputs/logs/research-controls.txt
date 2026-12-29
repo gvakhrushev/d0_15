@@ -1,0 +1,19 @@
+a4d_affine_relative_solder_action_completion_check.py exception reproduced LAMBDA_SELECTOR_POLYNOMIAL
+selector 2*lam/3 - 2/3 unique root 1 one edge visible before matching
+rank of D and [D,u] 64 65 quotient 192
+a4d_checkerboard_nonlinear_lift_obstruction_check.py exception reproduced SECOND_ORDER_SOURCE_PATTERN_MMPP
+PASS_SECOND_ORDER_SOURCE_IS_ZERO_MOMENTUM
+Published fixed-pattern differences (zero-based) (-1, -1, 1, 1) []
+16 coefficients of the axis-dependent tensor verified (-1, -1, 1, 1) basis [alpha**2 + beta**2]
+PASS_SECOND_ORDER_SOURCE_IS_ZERO_MOMENTUM
+Published fixed-pattern differences (zero-based) (-1, 1, -1, 1) [1, 2, 4, 5, 8, 10]
+16 coefficients of the axis-dependent tensor verified (-1, 1, -1, 1) basis [alpha**2 + beta**2]
+PASS_SECOND_ORDER_SOURCE_IS_ZERO_MOMENTUM
+Published fixed-pattern differences (zero-based) (-1, 1, 1, -1) [1, 3, 4, 5, 12, 15]
+16 coefficients of the axis-dependent tensor verified (-1, 1, 1, -1) basis [alpha**2 + beta**2]
+a4d_affine_translation_curvature_action_completion_check.py exception reproduced LORENTZ_NORM_CHANGES
+ORIGINAL distinct Euclidean squares, SAME Lorentz squares 15 21 -13 -13
+SEPARATE witness [-2, 0, 4, 2] translation [1/2, 2, 2, -3] squares 24 -16
+joint residual [-32/9, -40/9, 8/3, 0] Lorentz square -128/9
+rank of D and [D,u] 64 65 quotient 192
+Independent controls completed. No original certificate status has been changed.

@@ -1,0 +1,5 @@
+Book coverage: 889 records, 115 changed, 104 line references and 12 book lists.
+New supporting entries 27 consumers {'04_CERTIFICATES/vp_track18_noncomm_propinquity_heattrace.py': 2, '04_CERTIFICATES/vp_track11_light_condensed_audit.py': 3, '04_CERTIFICATES/vp_track19_connes_latremoliere.py': 2, '02_REGISTRY/research/sources/d0_condensed_records/PROOF_RU.md': 1, '02_REGISTRY/research/sources/d0_condensed_operators/HANDOFF_RU.md': 1, '00_CORE_PAPER/D0_CORE_PAPER.md': 1, '04_CERTIFICATES/vp_lean_depth_audit.py': 15, '04_CERTIFICATES/vp_track20_curved_bianchi_seeley_dewitt.py': 2}
+2,970 resolved references preserved, 2,910 identical top-level type renderings. One axiom-list change: ('D0-RG-001', 'D0.Bridge.phi_rg_bridge_conditional') propext;Classical.choice;Quot.sound
+Binder scan, non-deduplicated TOTAL	1056	39546	1491	10
+Binder scan, non-deduplicated TOTAL	1099	41369	1637	0

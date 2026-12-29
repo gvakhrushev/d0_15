@@ -1,0 +1,84 @@
+{
+  "baseline": {
+    "rc": 0,
+    "output_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253",
+    "last": "PASS_CONSTRAINED_HAMILTONIAN_EMBEDDING_PASSPORT"
+  },
+  "status D0-CONSTRAINED-HAMILTONIAN-EMBEDDING-PASSPORT-001": {
+    "rc": 1,
+    "output_sha256": "e7cf7f5257ecc53b03351613ba66dc709a7e6464c964834c1522ec29d9447563",
+    "last": "AssertionError: D0-CONSTRAINED-HAMILTONIAN-EMBEDDING-PASSPORT-001 must NOT be CORE (got CORE-FORMALIZED)"
+  },
+  "invalid note D0-CONSTRAINED-HAMILTONIAN-EMBEDDING-PASSPORT-001": {
+    "rc": 1,
+    "output_sha256": "36ed76d9808bba12bc8bdbcb3a45ef8d48fa25ffa26a5a8e44e17b821f6aa3dc",
+    "last": "AssertionError: over-claim phrase(s) in the bridge registry notes: ['Nature confirms D0']"
+  },
+  "status D0-NONRECIPROCAL-ACTIVE-DYNAMICS-FORMALISM-BRIDGE-001": {
+    "rc": 0,
+    "output_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253",
+    "last": "PASS_CONSTRAINED_HAMILTONIAN_EMBEDDING_PASSPORT"
+  },
+  "invalid note D0-NONRECIPROCAL-ACTIVE-DYNAMICS-FORMALISM-BRIDGE-001": {
+    "rc": 1,
+    "output_sha256": "36ed76d9808bba12bc8bdbcb3a45ef8d48fa25ffa26a5a8e44e17b821f6aa3dc",
+    "last": "AssertionError: over-claim phrase(s) in the bridge registry notes: ['Nature confirms D0']"
+  },
+  "status D0-FESHBACH-CONSTRAINT-SUBMANIFOLD-BRIDGE-001": {
+    "rc": 0,
+    "output_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253",
+    "last": "PASS_CONSTRAINED_HAMILTONIAN_EMBEDDING_PASSPORT"
+  },
+  "invalid note D0-FESHBACH-CONSTRAINT-SUBMANIFOLD-BRIDGE-001": {
+    "rc": 1,
+    "output_sha256": "36ed76d9808bba12bc8bdbcb3a45ef8d48fa25ffa26a5a8e44e17b821f6aa3dc",
+    "last": "AssertionError: over-claim phrase(s) in the bridge registry notes: ['Nature confirms D0']"
+  },
+  "status D0-FLOQUET-NONRECIPROCAL-DYNAMICS-BRIDGE-001": {
+    "rc": 0,
+    "output_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253",
+    "last": "PASS_CONSTRAINED_HAMILTONIAN_EMBEDDING_PASSPORT"
+  },
+  "invalid note D0-FLOQUET-NONRECIPROCAL-DYNAMICS-BRIDGE-001": {
+    "rc": 1,
+    "output_sha256": "36ed76d9808bba12bc8bdbcb3a45ef8d48fa25ffa26a5a8e44e17b821f6aa3dc",
+    "last": "AssertionError: over-claim phrase(s) in the bridge registry notes: ['Nature confirms D0']"
+  },
+  "no registered identifier": {
+    "rc": 0,
+    "output_sha256": "d2cd3b0924bfb70a5e46c186a521898eda0e5ea90176251638b72ef88a3871f1",
+    "last": "PASS_CONSTRAINED_HAMILTONIAN_EMBEDDING_PASSPORT"
+  },
+  "comment only": {
+    "rc": 0,
+    "output_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253",
+    "last": "PASS_CONSTRAINED_HAMILTONIAN_EMBEDDING_PASSPORT"
+  },
+  "no metadata": {
+    "rc": 1,
+    "output_sha256": "328a5f161b2139958bcdd54da5362dbb73ebe0497a77a04fdb6bac650d9a7b78",
+    "last": "AssertionError: article DOI s41567-026-03317-0 must be recorded in the bridge module"
+  },
+  "no AF inputs": {
+    "rc": 0,
+    "output_sha256": "71a9bd83fc1bbf0f21475fc3858d5badf680adac8a9e8271eae63d7695fdbfe1",
+    "last": "PASS_VNEXT_QUANTUM_METRIC_EXTENSION_PASSPORT"
+  },
+  "base assumption list": {
+    "rc": 0,
+    "output_sha256": "51a2b79e848572bd4f5f2ad78755db29a75c165c618131f393f168db6c83ad1e",
+    "last": "PASS_SMOOTH_MANIFOLD_FORMALISM_PASSPORT"
+  },
+  "dropped assumption": {
+    "rc": 1,
+    "output_sha256": "1e80c500f0a32602d6cd51c4c54e3c0612fbe40ad5319e869aee00c11811966b",
+    "last": "AssertionError: missing assumptions: {'RIEFFEL-LIPNORM'}"
+  },
+  "extra false claim": {
+    "rc": 0,
+    "output_sha256": "51a2b79e848572bd4f5f2ad78755db29a75c165c618131f393f168db6c83ad1e",
+    "last": "PASS_SMOOTH_MANIFOLD_FORMALISM_PASSPORT"
+  }
+}
+Mirror shear counterexample, arbitrary 3-field lift, restricted form zero, 3/25 majorant: OK
+PASS records 17

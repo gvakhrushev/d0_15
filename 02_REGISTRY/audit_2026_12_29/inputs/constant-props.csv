@@ -1,0 +1,8 @@
+﻿name,constant,source
+D0.PhaseLocalSupport,true,https://github.com/gvakhrushev/d0_15/blob/1cc7a6992de75eafaacb1e1072604421b3f9aca2/03_FORMALIZATION/D0/Geometry/ArchiveVariationSpace.lean
+D0.Cosmology.CanPromoteSurveyPassportToCore,false,https://github.com/gvakhrushev/d0_15/blob/1cc7a6992de75eafaacb1e1072604421b3f9aca2/03_FORMALIZATION/D0/Cosmology/SurveyReproducibilitySplit.lean
+D0.Bridge.CoreProducesSIConstants,false,https://github.com/gvakhrushev/d0_15/blob/1cc7a6992de75eafaacb1e1072604421b3f9aca2/03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean
+D0.Geometry.AdmissibleRoleOrder,true,https://github.com/gvakhrushev/d0_15/blob/1cc7a6992de75eafaacb1e1072604421b3f9aca2/03_FORMALIZATION/D0/Geometry/ArchiveCARFockCarrier.lean
+D0.Geometry.SpatialCrossRoleFluxCanonicity.AdmissibleSpatialCompletion,true,https://github.com/gvakhrushev/d0_15/blob/1cc7a6992de75eafaacb1e1072604421b3f9aca2/03_FORMALIZATION/D0/Geometry/SpatialCrossRoleFluxCanonicity.lean
+D0.Synthesis.RepresentationAndCirculationCanonicity.AdmissibleOrientationTransport,true,https://github.com/gvakhrushev/d0_15/blob/1cc7a6992de75eafaacb1e1072604421b3f9aca2/03_FORMALIZATION/D0/Synthesis/RepresentationAndCirculationCanonicity.lean
+D0.ExistsCanonicalPi0DefectAction,false,https://github.com/gvakhrushev/d0_15/blob/1cc7a6992de75eafaacb1e1072604421b3f9aca2/03_FORMALIZATION/D0/Spectrum/Pi0BranchDefectGeneration.lean
