@@ -1,0 +1,8 @@
+'D0Audit.tower_only_zero_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.coframeCov_no_uniform_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.goldenRG_prescribed_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.goldenRG_semigroup_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.torusCode_openUnitSquare_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.parryArea_stationary_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.lip_zero_iff_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.torus4_grid_hausdorff_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

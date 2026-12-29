@@ -1,0 +1,15 @@
+../02_REGISTRY/gr_assembly/GRFinish.lean:1:0: error: unknown module prefix 'D0GRExecution'
+
+No directory 'D0GRExecution' or file 'D0GRExecution.olean' in the search path entries:
+<audit>/refactor/03_FORMALIZATION/.lake/packages/Cli/.lake/build/lib/lean
+<audit>/refactor/03_FORMALIZATION/.lake/packages/batteries/.lake/build/lib/lean
+<audit>/refactor/03_FORMALIZATION/.lake/packages/Qq/.lake/build/lib/lean
+<audit>/refactor/03_FORMALIZATION/.lake/packages/aesop/.lake/build/lib/lean
+<audit>/refactor/03_FORMALIZATION/.lake/packages/proofwidgets/.lake/build/lib/lean
+<audit>/refactor/03_FORMALIZATION/.lake/packages/importGraph/.lake/build/lib/lean
+<audit>/refactor/03_FORMALIZATION/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+<audit>/refactor/03_FORMALIZATION/.lake/packages/plausible/.lake/build/lib/lean
+<audit>/refactor/03_FORMALIZATION/.lake/packages/mathlib/.lake/build/lib/lean
+<audit>/refactor/03_FORMALIZATION/.lake/build/lib/lean
+<HOME>/.elan/toolchains/leanprover--lean4---v4.30.0/lib/lean
+<HOME>/.elan/toolchains/leanprover--lean4---v4.30.0/lib/lean

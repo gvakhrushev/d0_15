@@ -1,0 +1,1 @@
+PASS Track 11 LightCondensed + MittagLeffler + GoldenMarkovPartition audit (norm_mul_pairs=6561, lucas_traces_0_12=OK, p_liquid_golden_decay=OK, golden_sft_fib=OK, source_checks=OK)

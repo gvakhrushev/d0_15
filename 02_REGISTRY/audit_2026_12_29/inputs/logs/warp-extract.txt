@@ -1,0 +1,13 @@
+source at -4 2366
+source at -3 2366
+source at -2 1674
+source at -1 2366
+source at 0 1372
+source at 1 2366
+source at 2 1674
+source at 3 2366
+source at 4 2366
+source at -9 2366
+source at 9 2366
+scale 50 entries 2366 unique polynomials 50
+SHA256 a5e528dda36d52c045b0e8b4faa844c5fe1496e1af3292f381a5b1f2a2880163
