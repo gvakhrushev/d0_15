@@ -72,29 +72,30 @@ To preserve full referee-level transparency, we separate what is proved from wha
    - **Class M (8):** Classical mathematics outside Mathlib 4.30 (safe).
    - **Class A (7):** Continuum analytic bridges (open analytic frontier).
    - **Class P (16):** Physics-dictionary identifications and external hypotheses (explicitly decoupled from the mathematical core).
-3. **R5 Clifford–Fock selection boundary (`D0.GRClosure.R5CliffordFockDichotomy`, `vp_track10_r5_selection_boundary.py`, `vp_track13_compact_infsup_and_condensed.py`, `vp_track14_core_advancement.py`):**
+3. **R5 Clifford–Fock selection boundary (`D0.GRClosure.R5CliffordFockDichotomy`, `vp_track10_r5_selection_boundary.py`, `vp_track13_compact_infsup_and_condensed.py`, `vp_track14_core_advancement.py`, `vp_track15_core_closure.py`):**
    - Proved in Lean: $2^{11} / (1 - \varphi^{-3}) = 1024 \varphi^2$ (`r5_clifford_fock_exact_sum`), $(6/5)\cdot 2^{11} = 2457.6$ (`r5_intrinsic_target_exact`), the base-$e$ transcendence no-go (`r5_base_e_nogo`, under $\ln\varphi \notin \mathbb{Q}(\varphi)$), the exact algebraic discriminant factorization (`golden_discriminant_and_ramification`: $(\varphi - \psi)^2 = 5 = \Delta(\mathbb{Z}[\varphi])$, `r5_algebraic_discriminant_factorization`: $2^{11} = 2^4 \cdot 2^7 = 16 \cdot 128$, `r5_residual_selection_boundary`), and the trace-pairing / inverse different dual basis theorem (`goldenTrace`, `goldenTrace_eq_add_conj`, `golden_trace_gram_det`: $\det G = 5 = \Delta(\mathbb{Z}[\varphi])$, `golden_inverse_different_dual_basis`: $\mathcal{D}^{-1} = \frac{1}{\sqrt{5}}\mathbb{Z}[\varphi]$).
-   - Proved underdetermination (`r5_selection_underdetermination`): for every dimension $d \in \mathbb{N}$ there exists a unique rational weight $w = T / 2^d$ matching any rational target $T$. Thus $(V_{11}, 6/5)$ is algebraically compatible on the intrinsic $\log_{\varphi^3}$ scale, isolating the residual selection problem precisely to $V_7$ ($2^7$) and $1/\Delta(\mathbb{Z}[\varphi]) = 1/5$.
+   - Proved underdetermination and sharp $V_7$ selection no-go (`r5_selection_underdetermination`, `r5_v7_fiber_scale_invariance`, `r5_v7_selection_nogo`): for every dimension $d \in \mathbb{N}$ there exists a unique rational weight $w = T / 2^d$ matching any rational target $T$, and fixing both the Hodge–CAR shell ratio $96/16 = 6$ and the inverse-different factor $1/\Delta(\mathbb{Z}[\varphi]) = 1/5$ leaves the internal fiber dimension $d_{\rm int}$ completely unforced over $\mathbb{Q}$ ($d_{\rm int} = 7$ is a structural identification boundary, not an algebraic consequence of the golden discriminant or shell multiplicity).
 4. **Frozen empirical layer (`BOOK_04`, `BOOK_08`, `BOOK_09`, `05_EXPERIMENTS/`):** Kept frozen until continuum GR closure and external review of this core; in particular, the $-28.46\sigma$ discrepancy in Newton's $G$ (`BOOK_07 §07.7`) and the octant boundary of $\theta_{23}$ remain unresolved empirical diagnostics.
 
 ## Reproducibility Commands
 
 ```bash
-# 1. Compile all 12 D0.GRClosure + 9 Track 11/13/14 LightCondensed Lean 4 modules (0 errors, 0 warnings, 0 sorry)
+# 1. Compile all 13 D0.GRClosure + 10 Track 11/13/14/15 LightCondensed Lean 4 modules (0 errors, 0 warnings, 0 sorry)
 cd 03_FORMALIZATION
 lake build D0.GRClosure.CoreFamily D0.GRClosure.M1InvolutiveReturn \
   D0.GRClosure.Q8EYMBianchi D0.GRClosure.Cech0GlobalContinuation \
   D0.GRClosure.NonlinearMeshLift D0.GRClosure.RAW216StencilThreshold \
   D0.GRClosure.GlobalSynthesis D0.GRClosure.RealizationPrototype \
   D0.GRClosure.Curved4DRealization D0.GRClosure.CompactCoframeInfSup \
-  D0.GRClosure.CompactCurvedFamily D0.GRClosure.R5CliffordFockDichotomy \
+  D0.GRClosure.CompactCurvedFamily D0.GRClosure.NonlinearCurved4DGR \
+  D0.GRClosure.R5CliffordFockDichotomy \
   D0.Condensed.LightVerificationSheaf D0.Condensed.ColumnFiniteSolidTower \
   D0.Condensed.LightSolidLiquidBridge D0.Condensed.MittagLefflerCovariance \
   D0.Condensed.GoldenMarkovPartition D0.Condensed.LightLiquidFunctor \
   D0.Condensed.GoldenTorusCoding D0.Condensed.CoframeCovarianceTower \
-  D0.Condensed.GoldenTorusSurjectivity
+  D0.Condensed.GoldenTorusSurjectivity D0.Condensed.TorusMeasureUniqueness
 
-# 2. Run all 15 core Python certificates under strict warnings
+# 2. Run all 16 core Python certificates under strict warnings
 cd ..
 python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py
 python3 -B -W error 04_CERTIFICATES/vp_assumptions_stratification_audit.py
@@ -103,6 +104,7 @@ python3 -B -W error 04_CERTIFICATES/vp_track11_light_condensed_audit.py
 python3 -B -W error 04_CERTIFICATES/vp_track12_curved_4d_realization.py
 python3 -B -W error 04_CERTIFICATES/vp_track13_compact_infsup_and_condensed.py
 python3 -B -W error 04_CERTIFICATES/vp_track14_core_advancement.py
+python3 -B -W error 04_CERTIFICATES/vp_track15_core_closure.py
 
 # 3. Verify repository integrity, status board, and GRFinish Lean audit
 python3 -B tools/check_status_board.py
@@ -111,7 +113,7 @@ python3 -B tools/validate_repo.py
 
 ---
 
-## 7. Universal Verification Facade, Corpus Hygiene, Track 11 (`LightCondensed`), Track 12 (`Curved4DRealization`), Track 13 & Track 14
+## 7. Universal Verification Facade, Corpus Hygiene, Track 11 (`LightCondensed`), Track 12 (`Curved4DRealization`), Track 13, Track 14 & Track 15
 
 1. **Universal logic entry (`BOOK_00 §00.0`):** Independent repeatable verification by at least two independent verifiers without a hidden external oracle (two-detector coincidence as in LIGO; independent proof checking as in Perelman's proof) is stated cleanly before any D0-specific notation.
 2. **Priority-1 hygiene (`02_REGISTRY/INTERNAL_CATALOG_AUDIT.md`, `02_REGISTRY/LEGACY_CROSSWALK.md`, `90_ARCHIVE/millennium_legacy/`):** Target-fit selector modules (`Book04ConcreteSelectors`, `Book04FullSupportSelectors`, `Book04CoefficientOrigin`, `CKMBasisOrigin`) and interface stubs (`MacroEinsteinInterface`, `FiniteSpin2Dynamics`, `CriticalCollapseDSS`) are explicitly excluded from `Proof Spine` / `Theorem Owners`; `S_fb` is separated from quadratic constraint penalties; `SICalibrationClosure` is named `External Unit Convention Map`; 5 millennium sections are archived; and 310 legacy footnotes are centralized in `LEGACY_CROSSWALK.md`.
@@ -134,3 +136,8 @@ python3 -B tools/validate_repo.py
    - `D0.Condensed.CoframeCovarianceTower`: proves 4D Lorentzian coframe metric symmetry and signature preservation (`minkowski4_isSymm`, `minkowski4_det`, `coframeMetric_isSymm`, `coframeMetric_det_neg`, `coframeMetric_singular_det_zero`), 10-component symmetric tensor bijection (`sym4OfVec`/`vecOfSym4`), and functorial Mittag–Leffler `lim¹ = 0` gluing on 4D symmetric coframe covariance towers (`coframeCovTower_lim1_vanishes`, `coframeCov_gluing`, `coframeCov_gluing_natural`).
    - `D0.Condensed.GoldenTorusSurjectivity`: constructs the explicit two-sided Adler–Weiss covering $R_0 \cup R_1$ via greedy golden expansions (`posGreedy`, `negGreedy`) and proves `torusCode_surjective : Function.Surjective torusCode`.
    - `D0.GRClosure.R5CliffordFockDichotomy`: proves `goldenTrace`, `goldenTrace_eq_add_conj`, `golden_trace_gram_det` ($\det G = 5 = \Delta(\mathbb{Z}[\varphi])$), and `golden_inverse_different_dual_basis` ($\mathcal{D}^{-1} = \frac{1}{\sqrt{5}}\mathbb{Z}[\varphi]$).
+7. **Track 15 — Nonlinear Curved 4D GR & Multi-Chart Gluing, 2D Lebesgue Torus Measure Uniqueness, Uniform Lorentzian Limit Preservation, R5 $V_7$ No-Go & Open Proof-Targets Audit (`vp_track15_core_closure.py`, `02_REGISTRY/OPEN_PROOF_TARGETS_AUDIT.md`):**
+   - `D0.GRClosure.NonlinearCurved4DGR`: couples the 42-component nonlinear curved EYM residual with Newton–Kantorovich contraction and RAW-216 superconvergent stencil thresholds (`nonlinear_curved_4d_kantorovich_closure`), and proves multi-chart curved Lorentzian atlas gluing (`CurvedLorentzianAtlas`, `global_lorentzian_metric_gluing`, `curved_lorentzian_atlas_gluing`).
+   - `D0.Condensed.TorusMeasureUniqueness`: proves 2D Lebesgue measure zero (`MeasureTheory.volume`) for affine lines and the countable Adler–Weiss boundary union (`volume_adlerWeissBoundaryLines_eq_zero`, `volume_unitSquare_boundary_eq_zero`), interior uniqueness (`torusCode_interior_unique`), and exact Parry–Haar rectangle area conservation and Markov stationarity (`parryArea_add`, `parryArea_stationary_markov`).
+   - `D0.Condensed.CoframeCovarianceTower` (Part 5): proves uniform non-degenerate Lorentzian limit preservation (`|det e_n| ≥ c > 0` ⇒ `det g_∞ ≤ -c² < 0`, `lorentzian_limit_det_le_neg_sq`).
+   - `D0.GRClosure.R5CliffordFockDichotomy` (Part 6): proves sharp fiber-scale invariance (`r5_v7_fiber_scale_invariance`) and the $V_7$ selection no-go (`r5_v7_selection_nogo`).

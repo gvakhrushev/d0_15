@@ -261,4 +261,31 @@ theorem golden_inverse_different_dual_basis :
   · dsimp only
     linear_combination (4 : ℝ) / 5 * hsq
 
+/-! ## Sharp Fiber-Scale Invariance & `V_7` Selection No-Go Theorem -/
+
+/-- **Fiber-Scale Invariance of the R5 Clifford–Fock Target**:
+Under the discrete scaling symmetry `(d_int, c) ↦ (d_int + m, c / 2^m)` (`m : ℕ`),
+the product `(6 * c) * (2^4 * 2^d_int)` is identically invariant. -/
+theorem r5_v7_fiber_scale_invariance (d_int m : ℕ) (c : ℚ) :
+    (6 * (c / (2 : ℚ) ^ m)) * ((2 : ℚ) ^ 4 * (2 : ℚ) ^ (d_int + m)) =
+    (6 * c) * ((2 : ℚ) ^ 4 * (2 : ℚ) ^ d_int) := by
+  have hpow : (2 : ℚ) ^ m ≠ 0 := pow_ne_zero m (by norm_num)
+  rw [pow_add]
+  field_simp [hpow]
+
+/-- **Sharp `V_7` Selection No-Go Theorem**:
+For every shift `m : ℕ`, the shifted pair `(d_int, c) = (7 + m, (1 / 5) / 2^m)` satisfies
+the exact same R5 Clifford–Fock target `(6 * c) * (2^4 * 2^d_int) = 12288 / 5` as `(7, 1/5)`,
+while `7 + m ≠ 7` for all `m ≥ 1`. Consequently, the core invariants alone (`96 / 16 = 6`,
+`dim Λ*(V_4) = 2^4 = 16`, `Δ(ℤ[φ]) = 5`, target `12288 / 5`) cannot uniquely force `d_int = 7`
+without an independent structural axiom fixing either `d_int = 7` or `c = 1 / 5`. -/
+theorem r5_v7_selection_nogo (m : ℕ) :
+    (6 * (((1 : ℚ) / 5) / (2 : ℚ) ^ m)) * ((2 : ℚ) ^ 4 * (2 : ℚ) ^ (7 + m)) = 12288 / 5 ∧
+    (1 ≤ m → 7 + m ≠ 7) := by
+  constructor
+  · rw [r5_v7_fiber_scale_invariance]
+    norm_num
+  · intro hm
+    omega
+
 end D0.GRClosure

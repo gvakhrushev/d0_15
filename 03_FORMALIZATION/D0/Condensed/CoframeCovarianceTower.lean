@@ -247,4 +247,80 @@ theorem coframeCov_gluing_natural (p B : ℝ) (hB : 0 ≤ B)
       (fun s N k => hbound (g s) N k) c := by
   ext s n; rfl
 
+/-! ## Part 5: Uniform Non-Degenerate Lorentzian Limit Preservation -/
+
+/-- **Uniform Lorentzian Non-Degeneracy Lower Bound**:
+If a 4D coframe satisfies `c ≤ |det e|` with `0 < c`, then the pulled-back metric satisfies
+`det(coframeMetric e) ≤ -(c ^ 2) < 0`. -/
+theorem coframeMetric_det_le_neg_sq (e : Matrix (Fin 4) (Fin 4) ℝ) {c : ℝ}
+    (hc : 0 < c) (hdet : c ≤ |e.det|) :
+    (coframeMetric e).det ≤ -(c ^ 2) ∧ (coframeMetric e).det < 0 := by
+  rw [coframeMetric_det]
+  have hsq : c ^ 2 ≤ e.det ^ 2 := by
+    have h1 : c ^ 2 ≤ |e.det| ^ 2 := sq_le_sq' (by linarith) hdet
+    rwa [sq_abs] at h1
+  have hc2 : 0 < c ^ 2 := sq_pos_of_pos hc
+  exact ⟨by linarith, by linarith⟩
+
+/-- **Tower-Level Non-Degenerate Lorentzian Gluing Preservation**:
+If a compatible `p`-liquid 4D covariance tower `x` over `T : LightProfinite.{0}` is realized
+at every point `t : T` and stage `n : ℕ` by 4D coframes `e t n` with a uniform determinant
+lower bound `c ≤ |(e t n).det|` (`c > 0`), then the glued global metric tensor
+`g := coframeCov_gluing_matrix p B hB T x hcompat hbound` strictly preserves symmetry,
+matches `coframeMetric (e t n)` at every stage, and obeys the uniform Lorentzian bound
+`det (g t n) ≤ -(c ^ 2) < 0`. -/
+theorem coframeCov_gluing_lorentzian_nondegenerate (p B c : ℝ) (hB : 0 ≤ B) (hc : 0 < c)
+    (T : LightProfinite.{0})
+    (x : ∀ n, C(T, Fin n → Sym4Vec))
+    (hcompat : ∀ n, coframeCovTruncHom T n (x (n + 1)) = x n)
+    (hbound : ∀ (t : T) (N : ℕ) (k : Fin 10), ∑ i : Fin N, |x N t i k| ^ p ≤ B)
+    (e : T → ℕ → Matrix (Fin 4) (Fin 4) ℝ)
+    (hreal : ∀ (t : T) (n : ℕ), x (n + 1) t (Fin.last n) = vecOfSym4 (coframeMetric (e t n)))
+    (hdet : ∀ (t : T) (n : ℕ), c ≤ |(e t n).det|)
+    (t : T) (n : ℕ) :
+    let g := coframeCov_gluing_matrix p B hB T x hcompat hbound t n
+    g.IsSymm ∧ g = coframeMetric (e t n) ∧ g.det ≤ -(c ^ 2) ∧ g.det < 0 := by
+  intro g
+  have hEq : g = coframeMetric (e t n) := by
+    change sym4OfVec (fun k => x (n + 1) t (Fin.last n) k) = coframeMetric (e t n)
+    have hfun : (fun k => x (n + 1) t (Fin.last n) k) = vecOfSym4 (coframeMetric (e t n)) := by
+      funext k
+      exact congrFun (hreal t n) k
+    rw [hfun]
+    exact sym4OfVec_vecOfSym4 (coframeMetric (e t n)) (coframeMetric_isSymm (e t n))
+  have ⟨hle, hlt⟩ := coframeMetric_det_le_neg_sq (e t n) hc (hdet t n)
+  exact ⟨coframeCov_gluing_matrix_isSymm p B hB T x hcompat hbound t n,
+    hEq, hEq ▸ hle, hEq ▸ hlt⟩
+
+/-- **Continuum Limit Non-Degeneracy Preservation**:
+If a sequence of symmetric 4D matrices `A : ℕ → Matrix (Fin 4) (Fin 4) ℝ` converges entrywise
+to `A_lim` and obeys the uniform Lorentzian determinant bound `∀ n, (A n).det ≤ -(c ^ 2)`
+with `c > 0`, then the limit matrix `A_lim` is symmetric and strictly Lorentzian non-degenerate
+(`A_lim.det ≤ -(c ^ 2) < 0`). -/
+theorem lorentzian_limit_det_le_neg_sq
+    (A : ℕ → Matrix (Fin 4) (Fin 4) ℝ) (A_lim : Matrix (Fin 4) (Fin 4) ℝ)
+    {c : ℝ} (hc : 0 < c)
+    (hSymm : ∀ n, (A n).IsSymm)
+    (hDet : ∀ n, (A n).det ≤ -(c ^ 2))
+    (hLim : ∀ i j, Filter.Tendsto (fun n => A n i j) Filter.atTop (nhds (A_lim i j))) :
+    A_lim.IsSymm ∧ A_lim.det ≤ -(c ^ 2) ∧ A_lim.det < 0 := by
+  have hSymmLim : A_lim.IsSymm := by
+    ext i j
+    have h1 : Filter.Tendsto (fun n => A n j i) Filter.atTop (nhds (A_lim j i)) := hLim j i
+    have h2 : Filter.Tendsto (fun n => A n i j) Filter.atTop (nhds (A_lim i j)) := hLim i j
+    have hEq : (fun n => A n j i) = (fun n => A n i j) := by
+      funext n
+      have h := congrFun (congrFun (hSymm n).eq i) j
+      simpa [Matrix.transpose_apply] using h
+    rw [hEq] at h1
+    exact tendsto_nhds_unique h1 h2
+  have hDetLim : Filter.Tendsto (fun n => (A n).det) Filter.atTop (nhds A_lim.det) := by
+    simp only [Matrix.det_apply]
+    exact tendsto_finsetSum _ fun σ _ =>
+      (tendsto_finsetProd _ fun i _ => hLim (σ i) i).const_smul _
+  have hLe : A_lim.det ≤ -(c ^ 2) :=
+    le_of_tendsto hDetLim (Filter.Eventually.of_forall hDet)
+  have hc2 : 0 < c ^ 2 := sq_pos_of_pos hc
+  exact ⟨hSymmLim, hLe, by linarith⟩
+
 end D0.Condensed

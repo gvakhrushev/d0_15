@@ -31,6 +31,7 @@ CORE_TRACK_CERTIFICATES: list[tuple[str, str]] = [
     ("Track 12", "vp_track12_curved_4d_realization.py"),
     ("Track 13", "vp_track13_compact_infsup_and_condensed.py"),
     ("Track 14", "vp_track14_core_advancement.py"),
+    ("Track 15", "vp_track15_core_closure.py"),
 ]
 
 

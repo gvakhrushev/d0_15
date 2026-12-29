@@ -104,6 +104,7 @@ import D0.Condensed.LightSolidLiquidBridge
 import D0.Condensed.LightVerificationSheaf
 import D0.Condensed.MittagLefflerCovariance
 import D0.Condensed.SolidPhi
+import D0.Condensed.TorusMeasureUniqueness
 import D0.CondensedAnchor.DetectorSupportGoldenWeight
 import D0.Continuum.HeatA2LimitInterchange
 import D0.Continuum.PhysicalSceneSpectralTowerInventory
@@ -283,6 +284,7 @@ import D0.GRClosure.CoreFamily
 import D0.GRClosure.Curved4DRealization
 import D0.GRClosure.GlobalSynthesis
 import D0.GRClosure.M1InvolutiveReturn
+import D0.GRClosure.NonlinearCurved4DGR
 import D0.GRClosure.NonlinearMeshLift
 import D0.GRClosure.Q8EYMBianchi
 import D0.GRClosure.R5CliffordFockDichotomy
