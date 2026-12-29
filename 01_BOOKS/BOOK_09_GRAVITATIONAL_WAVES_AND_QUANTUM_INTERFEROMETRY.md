@@ -2,13 +2,13 @@
 
 > **Wave and interferometry comparisons.** Separate the propagation calculation, detector response and instrumental calibration. Matching a detector output by choosing the readout leaves the origin of that readout open. See [the scope of these comparisons](../02_REGISTRY/STATUS_BOARD.md).
 
-**What reaches a detector?** The finite calculation supplies a projection and two candidate dimensionless numbers. A measured strain needs a source, propagation, detector response and a time calibration. The [two scalar waves](#0910-a-scalar-wave-and-a-change-in-the-metric-source) also test which physical coupling can affect the source.
+**What reaches a detector?** First calculate which part of a strain survives [projection](#0902-a-traceless-stretch). Then ask how propagation, the viewing direction and the detector would convert it into a calibrated time series. Distinguish the [proposed amplitude fraction and log spacing](#0905-which-quantity-would-be-tested) from a [delay in units of mass](#0909-a-conditional-echo-delay). [Equal readings on a clock](#0910-a-scalar-wave-and-a-change-in-the-metric-source) can even hide a change in the source.
 
 ## 09.00 Three kinds of evidence
 
 | Question | What is available |
 |---|---|
-| Does an axial strain excite both transverse polarizations? | The [explicit projection](#0902-a-traceless-stretch) can vanish even for a nonzero deformation. |
+| Does an axial strain excite both transverse polarizations? | The [projection](#0902-a-traceless-stretch) gives both coefficients in a chosen basis. Both vanish when the ray lies along the axis. |
 | Do archived event scores prefer the golden ratio? | [V10](#0906-replaying-the-score-table) ranks it 152nd among 261 candidates. |
 | Has a detector test established the proposed spacing or echo? | The [two specifications](../05_EXPERIMENTS/GWOSC_LIGO/README.md) name targets and controls. Neither contains a complete search or detection. |
 
@@ -16,7 +16,7 @@
 
 ## 09.01 Choosing an axis
 
-The older *spindle torus* picture labels an axis and an equatorial plane. The calculation needs only complementary orthogonal projectors $P$ and $I-P$ of ranks one and two in Euclidean three-space. Choosing this split does not specify a horizon topology, embedding or dynamics.
+The [older *spindle torus* picture](https://github.com/gvakhrushev/d0_15/blob/c3b5c1697ce1579ad1240ab3d69fdeef88f6e779/01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY/0002__09.01__apple-torus-spindle-torus-geometry.md#L1-L5) labels an axis and an equatorial plane. In Euclidean three-space take a unit vector $a$ along the axis. Then $P=aa^\top$ and $I-P$ are orthogonal projectors of ranks one and two. Choosing this split does not specify a horizon topology, embedding or dynamics.
 
 ## 09.02 A traceless stretch
 
@@ -35,15 +35,24 @@ $$
 \Pi_{\rm TT}\operatorname{diag}(-1,2,-1)=\tfrac32 e_+ .
 $$
 
-The first restriction is a pure transverse trace. The second has diagonal difference three. The [rational check](../04_CERTIFICATES/vp_finite_spin2_wave_operator_concrete.py) applies the same projector to both. A trace constraint alone cannot supply propagation or the viewing direction.
+The first restriction is a pure transverse trace. The second has diagonal difference three. The [rational check](../04_CERTIFICATES/vp_finite_spin2_wave_operator_concrete.py#L181-L191) applies the same projector to both.
+
+For any such axis the [projection coefficients](../04_CERTIFICATES/vp_finite_spin2_wave_operator_concrete.py#L85-L99) are half the diagonal difference and the symmetric off-diagonal entry. Substitution of $Q=3aa^\top-I$ gives
+
+$$
+c_+=\tfrac32(a_y^2-a_z^2),\qquad c_\times=3a_y a_z,\qquad
+c_+^2+c_\times^2=\tfrac94(1-a_x^2)^2.
+$$
+
+For $a=(0,3/5,4/5)$ the coefficients are $-21/50$ and $36/25$. Their individual values depend on the transverse basis. This calculation contains no propagation law or detector calibration.
 
 ## 09.03 An entropy per step
 
-For $T=\left(\begin{smallmatrix}0&1\\1&-1\end{smallmatrix}\right)$ the characteristic polynomial is $x^2+x-1$, the eigenvalues $\varphi^{-1},-\varphi$ and the spectral radius $\varphi$. The [algebraic result](../03_FORMALIZATION/D0/Claims/FibonacciIfBridge.lean) checks $(-\varphi)^2-\varphi-1=0$ and $|-\varphi|=\varphi$ (`D0-IF-KS-FORMULA-FIX-001`). The Fibonacci fusion relation uses the other polynomial $x^2-x-1$ (`D0-FIBONACCI-FUSION-RING-001`).
+For $T=\left(\begin{smallmatrix}0&1\\1&-1\end{smallmatrix}\right)$ the characteristic polynomial is $x^2+x-1$, the eigenvalues $\varphi^{-1},-\varphi$ and the spectral radius $\varphi$. The [algebraic result](../03_FORMALIZATION/D0/Claims/FibonacciIfBridge.lean#L35-L46) checks $(-\varphi)^2-\varphi-1=0$ and $|-\varphi|=\varphi$ (`D0-IF-KS-FORMULA-FIX-001`). The [Fibonacci fusion matrix](../03_FORMALIZATION/D0/Claims/FibonacciFusionRing.lean#L26-L50) uses the other polynomial $x^2-x-1$ (`D0-FIBONACCI-FUSION-RING-001`). [Book 01 §01.21.4](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#01214-growth-rate-and-symbolic-coding) shows where reversal of the shift enters.
 
-On the torus with Haar probability, the [entropy formula for automorphisms](https://petersen.web.unc.edu/wp-content/uploads/sites/17054/2018/04/lecturespdf.pdf#page=22) sums $\log|\lambda|$ over expanding eigenvalues. Here this gives $\log\varphi$ nats per iterate. The invariant point mass at the origin has entropy zero for the very same map. The measure matters. A trace of a matrix logarithm cannot produce the proposed real rate either, since exponentiating that trace gives $\det T=-1$ ([calculation](../04_CERTIFICATES/vp_if_kolmogorov_sinai.py)).
+On $\mathbb R^2/\mathbb Z^2$ with Haar probability, $T$ is an automorphism since it has integer entries and determinant $-1$. [Petersen, §6.3.8](https://petersen.web.unc.edu/wp-content/uploads/sites/17054/2018/04/lecturespdf.pdf#page=22) sums $\log|\lambda|$ over expanding eigenvalues. Only $-\varphi$ expands, giving $\log\varphi$ nats per iterate. For the invariant point mass at the origin, each iterated partition has only one atom of positive probability and the entropy is zero. A matrix logarithm $L$ of $T$ cannot have real trace since $\exp(\operatorname{tr} L)=\det T=-1$. See the [spectrum and logarithm check](../04_CERTIFICATES/vp_if_kolmogorov_sinai.py#L8-L24).
 
-The name *horizon hum* denotes a proposed quadrupole residual of an isolated boundary. Equating its recorded log spacing or information rate to the Haar entropy requires a source model and an observing channel.
+The [*horizon hum* proposal](https://github.com/gvakhrushev/d0_15/blob/c3b5c1697ce1579ad1240ab3d69fdeef88f6e779/01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY/0004__09.03__horizon-hum-theorem-target.md#L1-L9) seeks a quadrupole residual of an isolated boundary. Equating its recorded log spacing or information rate to the Haar entropy requires a source model and an observing channel. The [spacing protocol](#0905-which-quantity-would-be-tested) fixes a search target.
 
 ## 09.04 A two-path interference test
 
@@ -54,28 +63,48 @@ $$
 =|A_1|^2+|A_2|^2+2\Re\!\left(A_1\bar A_2 e^{i(\omega_1-\omega_2)t}\right).
 $$
 
-If the paths leave normalized records $r_1,r_2$, summing over the unobserved record multiplies the cross term inside the real part by $\langle r_2,r_1\rangle$. Orthogonal records erase the beat. Identical records recover the displayed formula. Timing matters too. At $t_j=jh$ the beats with angular frequencies $\omega_1-\omega_2$ and $\omega_1-\omega_2+2\pi/h$ agree at every sample. The [same ambiguity for action phases](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#18-что-дают-другие-выводы-гравитации) lets $S(x)=2\pi\hbar x/h$ give unit phase at every $x=jh$ despite a nonzero signed difference $S(x+h)-S(x)=2\pi\hbar$. Inferring a strain waveform from intensity still requires a detector model.
+**If the path is recorded.** Replace each amplitude by $A_j e^{i\omega_j t} r_j$ with $\|r_j\|=1$ and take the squared norm of the sum. With $\langle u,v\rangle=u^\dagger v$ this inserts $\langle r_2,r_1\rangle$ inside the real part. Orthogonal records erase the beat when we ignore the record. Identical records recover the displayed formula. For $r_2=i r_1$ the factor is $-i$, so even unit overlap magnitude can shift the phase. Compare [Book 06 §06.24](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0624-forgetting-as-entropy-selected-coupling) on losing a distinction in the marginal.
+
+**If the signal is sampled on a grid.** At $t_j=jh$ with $h>0$ and integer $j$, adding $2\pi/h$ to $\omega_1-\omega_2$ multiplies each sampled phase by $e^{2\pi i j}=1$. The [same ambiguity for action phases](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#18-что-дают-другие-выводы-гравитации) lets $S(x)=2\pi\hbar x/h$ give unit phase at every $x=jh$ despite $S(x+h)-S(x)=2\pi\hbar$. Inferring a strain waveform from intensity still requires a detector model.
 
 ## 09.05 Which quantity would be tested?
 
-The candidate fraction is $I_A=\varphi^{-1}$. An experiment would need to specify which pair of amplitudes forms this fraction. For the proposed spacing $I_f=\log\varphi$, [HorizonHumTransfer](../03_FORMALIZATION/D0/Gravity/HorizonHumTransfer.lean) gives $0<I_f<1$ and $2I_f=\log(\varphi+1)$ (`D0-HORIZON-HUM-TRANSFER-OBSERVABLE-OWNER-001`). Neither number has units of hertz. The old spacing proposal concerns residuals after accounting for the source waveform and detector transfer (`D0-HORIZON-HUM-EMPIRICAL-PASSPORT-001`).
+The [two proposed numbers](https://github.com/gvakhrushev/d0_15/blob/c3b5c1697ce1579ad1240ab3d69fdeef88f6e779/01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY/0006__09.05__dimensionless-ligo-passport-targets.md#L3-L11) have different uses. The amplitude fraction $I_A=\varphi^{-1}$ requires a numerator and a reference amplitude. A ratio of squared magnitudes for the same pair would be $\varphi^{-2}$. For $I_f=\log\varphi$, [HorizonHumTransfer](../03_FORMALIZATION/D0/Gravity/HorizonHumTransfer.lean#L41-L68) gives $0<I_f<1$ and $2I_f=\log(\varphi+1)$ (`D0-HORIZON-HUM-TRANSFER-OBSERVABLE-OWNER-001`). Neither number has units of hertz.
 
-**One physical step or a change of scale?** A discrete scale symmetry $S(\lambda x)=S(x)$ gives a period $\ln\lambda$ in $\ln(x/x_0)$, as in $\cos(2\pi\ln(x/x_0)/\ln\lambda)$. It need not be the shortest period. Fix the observable and decide which peaks are consecutive before testing a step of size $\ln\varphi$. For any observed ratio $r>1$, choosing $X(x)=(x/x_0)^{\ln\varphi/\ln r}$ afterwards gives $X(rx)/X(x)=\varphi$.
+The [saved search proposal](../05_EXPERIMENTS/GWOSC_LIGO/protocols/HORIZON_HUM_PRE_REGISTRATION.json) concerns log spacing of residuals after accounting for the source waveform and detector transfer (`D0-HORIZON-HUM-EMPIRICAL-PASSPORT-001`). The [checker](../04_CERTIFICATES/gw_protocols.py#L20-L49) verifies the target, three flags and [six named controls](../05_EXPERIMENTS/GWOSC_LIGO/protocols/HORIZON_HUM_NEGATIVE_CONTROL_MATRIX.csv). It does not execute the controls. The file calls the window frozen but gives no numerical bounds.
 
-Take the larger over the smaller magnetic field at successive magnetoresistance peaks. A golden step in field would require $r=\varphi$. In inverse magnetic length, proportional to $\sqrt B$, it would require $r=\varphi^2$. [Wang et al. (2018), p. 4](https://doi.org/10.1126/sciadv.aau5096) report about $0.50$ **decades** in bulk ZrTe$_5$. Thus $r\simeq\sqrt{10}$ and the natural log spacing is about $1.15$.
+**One physical step or a change of scale?** For $x,x_0>0$ and $\lambda>1$, a discrete scale symmetry $S(\lambda x)=S(x)$ gives a period $\ln\lambda$ in $\ln(x/x_0)$, as in $\cos(2\pi\ln(x/x_0)/\ln\lambda)$. It need not be the shortest period. Fix the observable and decide which peaks are consecutive before testing a step of size $\ln\varphi$. For any observed ratio $r>1$, choosing $X(x)=(x/x_0)^{\ln\varphi/\ln r}$ afterwards gives $X(rx)/X(x)=\varphi$. Compare [the freedom in choosing a clock window](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#a-detector-protocol).
 
-The [replay](../04_CERTIFICATES/vp_dsi_experimental.py) (`D0-DSI-EXPERIMENTAL-001`) takes the three published ranges, the [combined HfTe$_5$ range](https://doi.org/10.1093/nsr/nwz110) and [two ZrTe$_5$ flakes](https://www.nature.com/articles/s41535-020-00290-6#Fig2). Their intersection $[2.58,3.61]$ contains $\varphi^2$ and many other ratios. Only the thin flake's range includes $\varphi$. These widths come from Fourier peaks at half maximum. They give no confidence level or test of universality.
+**A calibration example from magnetoresistance.** Divide the larger field magnitude by the smaller at successive peaks. A golden step in field would require $r=\varphi$. In inverse magnetic length, proportional to $\sqrt B$, it would require $r=\varphi^2$. [Wang et al. (2018), p. 4](https://doi.org/10.1126/sciadv.aau5096) report about $0.50$ **decades** in bulk ZrTe$_5$. Thus $r\simeq10^{0.50}=\sqrt{10}$ and the natural log spacing is about $1.15$.
+
+The [replay](../04_CERTIFICATES/vp_dsi_experimental.py#L15-L29) (`D0-DSI-EXPERIMENTAL-001`) starts from rounded field ratios derived from full widths of Fourier peaks at half maximum.
+
+| Source | Sample | Reported ranges for $r$ in the same order |
+|---|---|---|
+| [Wang et al., Fig. 2D and discussion](https://pmc.ncbi.nlm.nih.gov/articles/PMC6214643/) | Bulk ZrTe$_5$, s6, s7, s9 | $[2.30,4.00]$, $[2.38,5.80]$, $[2.4,5.30]$ |
+| [Wang et al.](https://doi.org/10.1093/nsr/nwz110), [Fig. 2d, p. 916](https://ira.lib.polyu.edu.hk/bitstream/10397/82222/1/Wang_Magneto-Oscillations_Discrete-Scale_Topological.pdf#page=3) | HfTe$_5$, combined | $[2.5,5.9]$ |
+| [Liu et al., Fig. 2d](https://www.nature.com/articles/s41535-020-00290-6#Fig2) and [Fig. 3b](https://www.nature.com/articles/s41535-020-00290-6#Fig3) | ZrTe$_5$ flakes s1, s2 | $[2.58,5.98]$, $[1.45,3.61]$ |
+
+The largest lower endpoint comes from s1 and the smallest upper endpoint from s2. Their intersection with the other four ranges is $[2.58,3.61]$. It contains $\varphi^2$ and many other ratios. Only the thin flake s2 admits $\varphi$. These widths give no confidence level or test of universality.
 
 **A sharp check on the same readings.** Suppose two lists start at one field and have exact ratios $a=3.38$ and $b=1.60$, using the flakes' reported central values as an illustration. Seek one nondecreasing calibration $y(B)$ in units of $\ln\varphi$, with each increment in $[1-e,1+e]$.
 
 * One step against two. Since $b^2<a$, monotonicity requires $2(1-e)\le1+e$, hence $e\ge1/3$. Equality is attained on these four fields by giving the two smaller steps size $2/3$ and the larger one $4/3$.
 * Two against five. Now $b^5<a^2$ gives $e\ge3/7$, attained with increments $10/7$ and $4/7$ since $b^2<a<b^3$.
 
-A common ratio in the reported overlap allows zero error. The printed summaries leave the actual matched readings undetermined.
+**If both progressions continue indefinitely**, take $q=\lfloor n\ln a/\ln b\rfloor$. Since $b^q\le a^n$, the same comparison gives $q(1-e)\le n(1+e)$. Divide by $n$ and pass to the limit. The [sharp bound](https://github.com/gvakhrushev/d0_15/blob/7d529b70bf5b4827c243f81144e829e5815d850c/02_REGISTRY/audit_2026_12_29/sectors.md#насколько-свободна-подгонка-золотого-шага) is
+
+$$
+e\ge\frac{\ln a-\ln b}{\ln a+\ln b}\simeq0.4431.
+$$
+
+Indeed $y(B)=2\ln(B/B_0)/(\ln a+\ln b)$ gives increments $1+e$ and $1-e$ at equality. This bound uses the exact central ratios and a common start $B_0$. A common ratio in the reported overlap allows zero error. The summaries leave the actual matched readings undetermined.
 
 **For any finite nonempty set of increasing pairs**, give equal readings one vertex. Rescale increments from $[1-e,1+e]$ to $[1,R]$ with $R=(1+e)/(1-e)$ for $0\le e<1$. Draw an edge $u\to v$ of weight $w$ for the bound $y(v)-y(u)\le w$ in these units. Each observed step has forward weight $R$ and reverse weight $-1$. Add a zero weight edge backwards between adjacent ordered vertices.
 
-A cycle with $f$ forward and $q$ reverse step edges requires $fR\ge q$. Every cycle has $f>0$ because all other edges strictly decrease the reading. The largest $q/f$ over simple cycles suffices. At this value all cycles have nonnegative weight, so shortest distances from a new vertex with zero weight edges to all readings satisfy every bound. Multiplying these distances by $2/(1+R)$ realizes the least $e=(R-1)/(R+1)$. This test permits ties and uses only order and shared readings. A physical detector still needs an independently specified calibration.
+A cycle with $f$ forward and $q$ reverse step edges requires $fR\ge q$. Every cycle has $f>0$ because all other edges strictly decrease the reading. Each observed pair gives a two-edge cycle with $q/f=1$. The largest $q/f$ over simple cycles suffices. At this value all cycles have nonnegative weight, so shortest distances from a new vertex with zero weight edges to all readings satisfy every bound. Multiplying these distances by $2/(1+R)$ realizes the least $e=(R-1)/(R+1)$.
+
+The [finite solver](../04_CERTIFICATES/vp_dsi_experimental.py#L35-L77) searches possible ratios using $q+f\le N$ for $N$ distinct readings. Only $q\ge f$ can improve on the initial bound $R\ge1$. For [pairs with different starting points](../04_CERTIFICATES/vp_dsi_experimental.py#L121-L124), the step from 1 to 5 contains both steps from 2 to 3 and 3 to 4, forcing $e\ge1/3$. Changing the last pair to $(4,6)$ permits $e=0$. This test permits ties and uses only order and shared readings. A physical detector still needs an independently specified calibration.
 
 ## 09.06 Replaying the score table
 
