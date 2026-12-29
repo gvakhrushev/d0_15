@@ -1,0 +1,12 @@
+line 2 39 rows, ell=1, every t>0, t*z = [8, -8, 24]
+line 2 shift [0, 0, 0] G 1 parent rank 2 child image rank 15 old ell forced to zero
+line 2 shift [1, 2, 3] G 1 parent rank 2 child image rank 15 old ell forced to zero
+line 2 shift [1, 0, 0] G 1 parent rank 2 child image rank 15 old ell forced to zero
+raw derivative, two sectors, all 48 orientations, stored nodes and rotations, line 2
+line 3 39 rows, ell=1, every t>0, t*z = [8, -4, -4]
+line 3 shift [0, 0, 0] G 1 parent rank 2 child image rank 9 old ell forced to zero
+line 3 shift [1, 2, 3] G 1 parent rank 2 child image rank 10 old ell forced to zero
+line 3 shift [1, 0, 0] G 1 parent rank 2 child image rank 10 old ell forced to zero
+raw derivative, two sectors, all 48 orientations, stored nodes and rotations, line 3
+cycle determinant and two mandatory signed transfers exact
+two predicted Fourier coefficients j=3,5,7

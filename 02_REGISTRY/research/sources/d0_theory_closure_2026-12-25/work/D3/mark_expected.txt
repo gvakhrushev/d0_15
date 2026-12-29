@@ -1,0 +1,12 @@
+two lists, cases 28577
+angular block d 3 rank 9
+angular block d 4 rank 24
+angular block d 9 rank 324
+composition, both orders, all signs, s = 2..16
+s 2 det 1 ranks one and both 0 0
+s 2 det -1 ranks one and both 0 0
+s 2 det -1 ranks one and both 0 0
+s 3 det 1 ranks one and both 8 9
+s 3 det -1 ranks one and both 8 9
+s 3 det -1 ranks one and both 9 9
+two names 8 9

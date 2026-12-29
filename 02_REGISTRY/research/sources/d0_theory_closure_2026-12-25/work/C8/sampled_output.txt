@@ -1,0 +1,10 @@
+arbitrary spatial block, shift, lapse and scalar jets: mixed identity exact
+mixed eigenvalue map det 2abc; positive tests (2,1,1), (3,2,1); middle zero detected
+shifted instance, old/new 0/6; original loop errors 2.701e-02 6.747e-03 1.686e-03 4.216e-04 1.054e-04 2.635e-05
+constant weighted area, varying spatial metric: exact for all k>0
+integer cubes 4^3..64^3 and infinite sums: forward diagonal 5/6 off-diagonal 5/12 central diagonal 5/48 curl square 5/24
+maximum included age 5 diagonals 0.779785156 0.091064453
+maximum included age 12 diagonals 0.832906157 0.104059890
+maximum included age 25 diagonals 0.833333281 0.104166654
+maximum included age 48 diagonals 0.833333333 0.104166667
+full tent sums through 128^3: exact old vertices and unresolved squares for 3 radii

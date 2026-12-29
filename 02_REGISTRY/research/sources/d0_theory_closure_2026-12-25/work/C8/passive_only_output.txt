@@ -1,0 +1,15 @@
+Direct comparison to C2: all 26 rows, ten columns of W and z.
+Full rank with the chosen shift, deficient rank at zero shift: 26 tests.
+All first moments in (1871) and the three extra rows for singular G.
+Angular map injective. Rank-one obstruction at singular G, positive extra form.
+Identity in (1874) for G=-I+u*u^t with arbitrary u.
+Exact identity underlying (1877) on three rectangular grids.
+ i    autocorrelation    trace
+ 6      -0.343750000    -0.687500000
+10      -0.333984375    -0.667968750
+14      -0.333374023    -0.666748047
+18      -0.333335876    -0.666671753
+ i      link/h^3      even part      angle       y
+ 6      0.0655568     0.000567118     0.699494    0.281245
+10      0.0655455     0.000002215     0.656896    0.264541
+14      0.0655455     0.000000009     0.626754    0.253081

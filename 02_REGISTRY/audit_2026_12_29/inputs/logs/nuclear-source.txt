@@ -1,0 +1,14 @@
+https://www.nature.com/articles/s41586-026-10616-2
+HTTP Error 503: Backend is unhealthy
+https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-026-10616-2/MediaObjects/41586_2026_10616_MOESM2_ESM.xlsx
+HTTPError HTTP Error 503: Backend is unhealthy
+https://static-content.springer.com/esm/art:10.1038/s41586-026-10616-2/MediaObjects/41586_2026_10616_MOESM2_ESM.xlsx
+HTTPError HTTP Error 503: Backend is unhealthy
+https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41586-026-10616-2/MediaObjects/41586_2026_10616_MOESM2_ESM.xlsx
+HTTPError HTTP Error 503: Backend is unhealthy
+https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-026-10616-2/MediaObjects/41586_2026_10616_MOESM3_ESM.xlsx
+HTTPError HTTP Error 503: Backend is unhealthy
+https://static-content.springer.com/esm/art:10.1038/s41586-026-10616-2/MediaObjects/41586_2026_10616_MOESM3_ESM.xlsx
+HTTPError HTTP Error 503: Backend is unhealthy
+https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41586-026-10616-2/MediaObjects/41586_2026_10616_MOESM3_ESM.xlsx
+HTTPError HTTP Error 503: Backend is unhealthy

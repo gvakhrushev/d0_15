@@ -1,0 +1,4 @@
+center: determinant -2 passive contraction 6
+off-center: Ricci, positive blocks, internal cancellation
+twelve real carriers: storage and Gram matrix on all 27 sites
+nine frequencies: shifted form, free rows, passive residual, raw mixed loops

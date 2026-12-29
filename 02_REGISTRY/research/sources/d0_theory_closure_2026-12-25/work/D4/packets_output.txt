@@ -1,0 +1,5 @@
+3/(8*pi) integral of one derivative squared 37748736/475688341975
+balls disjoint 209 columns 112 bad couple rejected
+8 copies, 7 mixed forms, 9 fixed numbers, signed changes: exact
+omitted tail, lost scalar mean and uncancelled cross term: rejected
+flat tensor inverse, both coefficients, decay powers: exact

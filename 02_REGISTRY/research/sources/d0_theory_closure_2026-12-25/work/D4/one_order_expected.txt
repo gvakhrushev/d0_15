@@ -1,0 +1,15 @@
+Q8: two orders of the same letters, all axes, signs and start names
+n 16 Q 36 bits/block 630 errors <= 9/(16 M)
+n 64 Q 48 bits/block 1128 errors <= 9/(16 M)
+n 256 Q 60 bits/block 1770 errors <= 9/(16 M)
+n 1024 Q 73 bits/block 2628 errors <= 9/(16 M)
+address count Q 9 3.9975919932 error <= 0.0000286103
+address count Q 12 3.9976039580 error <= 0.0000046492
+address count Q 16 3.9976060915 error <= 0.0000003800
+ADM 3.997606281470538370 3.997606281470538372
+r=16, n 16 integer radial reading 23719470 mass 3.99760619689511
+r=16, n 64 integer radial reading 97154950147 mass 3.99760628151166
+r=16, n 256 integer radial reading 397946675800067 mass 3.99760628147053
+r=16, n 1024 integer radial reading 1629989584077075368 mass 3.99760628147053
+final Bondi >= 3.994142770650817 retained fraction >= 0.999133603817921
+D4 one order and two meters OK

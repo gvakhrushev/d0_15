@@ -1,0 +1,5 @@
+20 records: exact old sites, both sectors, 74 differential rows, omission of H and C detected
+both signs of six Cayley probes exact before threshold rounding
+ratio 2 mean square 1/2, -N/(2*pi*h*A) at active sites: 1.2603292, 1.0312560, 1.0006344, 1.0000004, 1.0000000
+ratio 3 mean square 1/2, -N/(2*pi*h*A) at active sites: 1.4022345, 1.0873695, 1.0002655, 1.0000000
+six probes: det = -1024*det(G)^2, contraction = -z/2, pairing = 2, Taylor det = 1/50400

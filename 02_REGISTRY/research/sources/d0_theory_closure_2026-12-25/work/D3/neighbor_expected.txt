@@ -1,0 +1,6 @@
+derangements 9 full ranks 45 rank 3 on omission 108
+one-sided and inherited differences 3276
+wait z=1,3 numerators 12 -12
+exit z=1,3 numerators 24 -12
+fraction of each certified residue 1/768
+last block 12 total readings 78 last release 497323236409786642155382248146820840100456150797347717440463976893159497012533375535104

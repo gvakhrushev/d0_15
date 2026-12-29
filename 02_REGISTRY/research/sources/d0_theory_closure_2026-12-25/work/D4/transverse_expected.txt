@@ -1,0 +1,7 @@
+integer partitions, arbitrary shifts 896
+incompatible phases, checks of (9) 65 228
+F range 198/643 384/643
+prefix lengths 3 9
+d, L, projections, fixed last 4 2 [4096, 4096, 4096, 4096] 256
+d, L, projections, fixed last 3 3 [4096, 4096, 4096] 64
+fixed transverse coordinate, F/L >= 1/2

@@ -1,0 +1,4 @@
+e K y | rotation matter 13.46170801 0.89595297 2.6368791 -8.7358789 25.73041897
+full identity error < 1e-10: True
+adjoint errors below 1e-10 True
+SPECIAL active signature [-2.95387, -0.78805, 1.65469]

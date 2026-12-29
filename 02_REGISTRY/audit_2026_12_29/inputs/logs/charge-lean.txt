@@ -1,0 +1,3 @@
+'D0Audit.Charge.has_localization_iff_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0Audit.Charge.independent_localization_iff_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0Audit.Charge.on_chosen_plane' depends on axioms: [propext, Classical.choice, Quot.sound]

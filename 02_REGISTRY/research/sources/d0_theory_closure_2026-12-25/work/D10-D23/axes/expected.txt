@@ -1,0 +1,4 @@
+2 active axes: 8 three-level and 4 conjugation Bezout identities
+4 consecutive exclusions possible; first regular node at depth <= 4
+7 noncommuting steps: Gram, shifted inverse and telescoping identities
+16 lists per scale: both moments vanish

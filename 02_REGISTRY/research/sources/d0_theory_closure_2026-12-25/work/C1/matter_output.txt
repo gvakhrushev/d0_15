@@ -1,0 +1,4 @@
+T -> d(e^a wedge e^b): rank 24, det = 16
+local e variation: (tr(A) I-A)y, cofactor multiplier -3
+signed curls: K uses (1+shift_t^-1)/2, ell*e uses (2+shift_t+shift_t^-1)/4
+adjoint transfer: average of the two adjacent link rows, exact

@@ -1,0 +1,10 @@
+cos 1/7 rank 27 B01 -12/7 W0_01/z0 1/14
+cos -1/2 rank 27 B01 0 W0_01/z0 1/4
+all 45 rows: residual and observable identity with free G,t exact
+four branches: 2*rb+r0-r1 = b after the diagonal rotation rows
+48 orientations, two sectors, raw frame probe and stored products at 6 levels
+j=3 full mean 0.000172879364 commutator 0.000177544300
+j=4 full mean 0.000156021365 commutator 0.000157765910
+j=5 full mean 0.000142161647 commutator 0.000142705620
+j=6 full mean 0.000136052235 commutator 0.000136215843
+A 4.6571581862 B 3.0648177929 limiting mean 0.000145195936

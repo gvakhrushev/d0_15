@@ -1,0 +1,15 @@
+Signed ordered pairs by support sizes, output size and |normal.output|
+[((2, 2, 2, 0), 48), ((2, 2, 3, 3), 48), ((2, 3, 2, 3), 48), ((3, 2, 2, 3), 48)]
+Unique mixed preimage at 8 depths x 16 offsets for each ordered pair
+Three mixed multipliers and the opposing signs of two coincident waves: exact
+Exact mean from the two-polarization cofactor: 11/1536
+Stored frames, scales and products: both values of delta
+Unlinked rows from the actual stencil, 10 fixed indices, step units x j^4
+ j     balanced K    perturbed K    tuned K        tuned y
+ 24     0.00466577     0.01499551     0.00648226     0.00194871
+ 64     0.00152943     0.01561612     0.00256392     0.00062146
+128     0.00073463     0.01283455     0.00182833     0.00027562
+Both sectors and all 48 loop orientations on the full 3D torus
+ j        e term        K term        full C6      quadratic    unmodulated
+ 3  -0.007161463   0.014322938   0.007161476   0.007161458   0.007161458
+ 4  -0.007161459   0.014322922   0.007161463   0.007161458   0.007161458

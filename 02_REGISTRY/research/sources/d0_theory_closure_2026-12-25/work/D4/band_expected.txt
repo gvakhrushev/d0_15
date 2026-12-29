@@ -1,0 +1,13 @@
+three long identities, nine corner identities; wrong sign ruled out on six
+non-diagonal frame, arbitrary shift and infinitesimal angle
+terminal surplus 1/9800 J/99 is borderline
+window 512 518 shift sequence sum 0.00135661
+window 4096 4138 shift sequence sum 0.0008032351
+window 65536 66205 shift sequence sum 0.000598318
+n 64 site 0 148 accepted; max/cut 0
+n 64 site 1 148 accepted; max/cut 4115/1236950581248
+n 64 site 16 148 accepted; max/cut 17/17179869184
+n 256 site 0 148 accepted; max/cut 0
+n 256 site 1 148 accepted; max/cut 1727/158329674399744
+n 256 site 64 148 accepted; max/cut 5/9895604649984
+transverse perturbation 16 rejections among 148

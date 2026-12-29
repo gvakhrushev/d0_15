@@ -1,0 +1,6 @@
+Laurent identities: both columns, child to parent including z=-1
+Five scalar fields: absolute determinants 1 1 1
+48 oriented loops: three nonconstant stars, variable shift, rho, ell
+Root at (2,1,1): free y = (0, al*be/64, 0, 0) for h=1
+Root and 3 refinements: exact storage, all curls and cofactor divergences zero
+Pure perturbation: full y zero, filtered differences nonzero

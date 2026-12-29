@@ -1,0 +1,3 @@
+'D0Audit.bounds_depend_on_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0Audit.zero_nonscalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0Audit.fixed_cutoff_heat' depends on axioms: [propext, Classical.choice, Quot.sound]

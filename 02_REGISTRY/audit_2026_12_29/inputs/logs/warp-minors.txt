@@ -1,0 +1,11 @@
+source SHA256 a5e528dda36d52c045b0e8b4faa844c5fe1496e1af3292f381a5b1f2a2880163
+constant relations 1
+primitive relation degree 0 support 6
+removed degrees 590 3 remaining degree bound 193
+  integer determinants 100
+reverse False degree 746 powers t,D 24 348 remainder 26
+removed degrees 594 3 remaining degree bound 190
+  integer determinants 100
+reverse True degree 747 powers t,D 18 347 remainder 35
+gcd of remaining factors 1
+Only t=0 compatible in the specified first-slow polynomial system
