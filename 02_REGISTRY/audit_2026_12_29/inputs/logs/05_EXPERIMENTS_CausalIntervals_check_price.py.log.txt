@@ -1,0 +1,12 @@
+two deliveries, all old addresses 0 2 {(2, 0): 2560, (2, 2): 1344, (0, 2): 192}
+interior marks hit on e00, ell0: (3, 3) (6, 6)
+extra n, tolerance, W_e00, W_ell0: 16 9/32 -0.9377997023 -0.9377967163 -1.874909362 -1.874909362
+interior marks hit on e00, ell0: (6, 6) (13, 13)
+extra n, tolerance, W_e00, W_ell0: 64 9/64 -0.9375185934 -0.937518599 -1.874994274 -1.874994273
+extra crossed calibration error: 0.000129884
+interior marks hit on e00, ell0: (13, 13) (26, 26)
+extra n, tolerance, W_e00, W_ell0: 256 9/128 -0.9375011623 -0.9375011623 -1.874999642 -1.874999642
+line crossed calibration error: 3.1332e-06
+circle crossed calibration error: 8.36131e-06
+radiation crossed calibration error: 1.65082e-05
+4440 exact one-sided densities match. The time and scalar rows reject C=15/16.

@@ -1,0 +1,51 @@
+FAILED: 5 certificate(s) did not pass.
+D0 draft replay (16/21 PASS, 28.59s)
+----------------------------------------------------------------------------
+Phase 5   | PASS |   0.09s | vp_core_gr_family_transport.py
+Track 1   | PASS |   0.23s | vp_track1_m1_base_fiber_refinement.py
+Track 2   | PASS |   0.14s | vp_track2_gr_ym_global_closure.py
+Track 3   | PASS |   0.07s | vp_track3_endogenous_action_unification.py
+Track 4   | PASS |   0.05s | vp_track4_root_frontier_q8_resolution.py
+Track 5   | PASS |  23.04s | vp_track5_nonlinear_curved_mesh_lift.py
+Track 6   | PASS |   2.95s | vp_track6_raw216_superconvergent_lift.py
+Track 7A  | PASS |   1.26s | vp_track7a_4d_raw216_coframe_lift.py
+Track 7B  | PASS |   0.04s | vp_track7b_r5_clifford_fock_dichotomy.py
+Stage 2   | PASS |   0.04s | vp_assumptions_stratification_audit.py
+Track 10  | PASS |   0.04s | vp_track10_r5_selection_boundary.py
+Track 11  | PASS |   0.14s | vp_track11_light_condensed_audit.py
+Track 12  | FAIL |   0.07s | vp_track12_curved_4d_realization.py
+          |      |         |   Traceback (most recent call last):
+          |      |         |     File "<audit>/supplement/localK/04_CERTIFICATES/vp_track12_curved_4d_realization.py", line 13, in <module>
+          |      |         |       from vp_lean_depth_audit import strip_comments
+          |      |         |     File "<audit>/supplement/localK/04_CERTIFICATES/vp_lean_depth_audit.py", line 54, in <module>
+          |      |         |       from check_no_sorry_in_core import strip_comments
+          |      |         |   ModuleNotFoundError: No module named 'check_no_sorry_in_core'
+Track 13  | FAIL |   0.05s | vp_track13_compact_infsup_and_condensed.py
+          |      |         |   Traceback (most recent call last):
+          |      |         |     File "<audit>/supplement/localK/04_CERTIFICATES/vp_track13_compact_infsup_and_condensed.py", line 13, in <module>
+          |      |         |       from vp_lean_depth_audit import strip_comments
+          |      |         |     File "<audit>/supplement/localK/04_CERTIFICATES/vp_lean_depth_audit.py", line 54, in <module>
+          |      |         |       from check_no_sorry_in_core import strip_comments
+          |      |         |   ModuleNotFoundError: No module named 'check_no_sorry_in_core'
+Track 14  | PASS |   0.09s | vp_track14_core_advancement.py
+Track 15  | PASS |   0.04s | vp_track15_core_closure.py
+Track 16  | FAIL |   0.07s | vp_track16_class_a_bridges.py
+          |      |         |   Traceback (most recent call last):
+          |      |         |     File "<audit>/supplement/localK/04_CERTIFICATES/vp_track16_class_a_bridges.py", line 13, in <module>
+          |      |         |       from vp_lean_depth_audit import strip_comments
+          |      |         |     File "<audit>/supplement/localK/04_CERTIFICATES/vp_lean_depth_audit.py", line 54, in <module>
+          |      |         |       from check_no_sorry_in_core import strip_comments
+          |      |         |   ModuleNotFoundError: No module named 'check_no_sorry_in_core'
+Track 17  | FAIL |   0.04s | vp_lean_depth_audit.py
+          |      |         |   Traceback (most recent call last):
+          |      |         |     File "<audit>/supplement/localK/04_CERTIFICATES/vp_lean_depth_audit.py", line 54, in <module>
+          |      |         |       from check_no_sorry_in_core import strip_comments
+          |      |         |   ModuleNotFoundError: No module named 'check_no_sorry_in_core'
+Track 18  | PASS |   0.06s | vp_track18_noncomm_propinquity_heattrace.py
+Track 19  | PASS |   0.04s | vp_track19_connes_latremoliere.py
+Track 20  | FAIL |   0.05s | vp_track20_curved_bianchi_seeley_dewitt.py
+          |      |         |   Traceback (most recent call last):
+          |      |         |     File "<audit>/supplement/localK/04_CERTIFICATES/vp_track20_curved_bianchi_seeley_dewitt.py", line 25, in <module>
+          |      |         |       from check_no_sorry_in_core import strip_comments
+          |      |         |   ModuleNotFoundError: No module named 'check_no_sorry_in_core'
+----------------------------------------------------------------------------
