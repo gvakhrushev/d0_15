@@ -1763,6 +1763,35 @@ class AssemblyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 delivery.check_paths(key, {notice: addition, name: mode})
 
+    def test_clock_receipt_cannot_add_revisions_or_overwrite_other_inputs(self):
+        import gr_drafts as d
+
+        folder = d.guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/"
+        key = "comparison-clocks"
+        add, edit = ("000000", "100644", "A"), ("100644", "100644", "M")
+        paths = {folder + "check_" + name + ".py": add for name in (
+            "archive_clock", "order_origin", "order_stream", "scene_clock", "service_clock")}
+        paths[folder + "order_stream.py"] = add
+        for name in ("ComparisonStorage.lean", "Preparation.lean", "replay_bridge.py",
+                     "LOCAL_BALANCE_RU.md", "ONE_COMPARISON_RU.md", "PRECISION_COST_RU.md",
+                     "PREPARATION_RU.md", "PRICE_OF_ORDER_RU.md"):
+            paths[folder + name] = edit
+        self.assertEqual(len(paths), 14)
+        self.assertEqual(d.check_paths(key, paths), d.GUIDE)
+        for path, valid in paths.items():
+            partial = paths.copy()
+            del partial[path]
+            with self.subTest(missing=path), self.assertRaises(ValueError):
+                d.check_paths(key, partial)
+            for mode in (edit if valid == add else add, ("100644", "000000", "D"),
+                         (valid[0], "120000", valid[2]), (valid[0], "100755", valid[2])):
+                with self.subTest(path=path, mode=mode), self.assertRaises(ValueError):
+                    d.check_paths(key, {**paths, path: mode})
+        for other in ("00_WORK/manifest.json", "README.md", d.GUIDE,
+                      folder + "OBSERVATIONS_RU.md", folder + "JUMP_DESCENT_RU.md"):
+            with self.subTest(extra=other), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, other: edit})
+
     def test_d18_d19_requires_exact_additions_and_originals(self):
         import gr_drafts as d
 
