@@ -4,10 +4,10 @@
 
 How much of the past must survive for the next comparison? The answer depends on the
 tests allowed between two observations. We will see two procedures with the same
-final channel that can be distinguished by a single intermediate operation (§06.6.B). It matters for the price of a history in Book 03 and for [selecting causal events](#0641-which-clock-events-can-count-as-points).
+final channel that can be distinguished by a single [intermediate operation](#066b-finite-depth-and-the-observers-stopping-rule). It matters for the [price of a history](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0330a-work-and-information-along-a-history) and for [selecting causal events](#0641-which-clock-events-can-count-as-points).
 
 **Standard-language guide.** A state space carries the data. An effect assigns an outcome probability to each state. A
-record stores an outcome. A channel describes a change of state. A conditional update specifies which outcome occurred.
+record stores an outcome. A channel describes a change of state. A conditional update gives the new state given a particular outcome.
 
 Three orders enter the discussion.
 
@@ -21,29 +21,30 @@ and a quotient. The same distinctions apply to the term *archive* throughout thi
 
 ## 06.0 Active time/evolution sector law
 
-Consider a measurement outcome represented by a completely positive trace-nonincreasing map $\Phi_N$.
+In finite dimension take a density matrix $\rho$ and an outcome represented by a completely positive trace-nonincreasing linear map $\Phi_N$.
 Its probability in state $\rho$ is $q=\operatorname{Tr}\Phi_N(\rho)$. For $q>0$ the conditioned state is
 
 $$
 \widehat\Phi_N(\rho)=\Phi_N(\rho)/q.
 $$
 
-This update is generally nonlinear in $\rho$. Summing all outcomes yields a trace-preserving
+This update can be nonlinear in $\rho$. For a mixture the posterior mixing weights are proportional to the original weights times the respective outcome probabilities. In a complete instrument the sum of the **unnormalized** outcome maps is a trace-preserving
 channel for a complete instrument. A normalized outcome can lower entropy. Measuring a
 maximally mixed qubit in an orthonormal basis and retaining one outcome gives a pure state.
 Even a trace-preserving reset to a pure state lowers the entropy of the maximally mixed input. [Section 06.43](#0643-which-payments-does-one-complete-delivery-determine) tests completeness before conditioning on delivery.
 
-**Choice of history.** At one level the scene $K(9,11,13)$ has automorphism group $S_9\times S_{11}\times S_{13}$ and a 12-dimensional vertex
-commutant (`D0-RAW-HISTORY-CATEGORY-001`). A rule for extending a history
+**Choice of history.** At one level the scene $K(9,11,13)$ has automorphism group $S_9\times S_{11}\times S_{13}$. [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#what-remains-free) counts 12 orbits of ordered pairs, giving a 12-dimensional vertex commutant.
+The [Lean result](../03_FORMALIZATION/D0/SelfReading/RawHistoryCategory.lean#L17-L35) (`D0-RAW-HISTORY-CATEGORY-001`) checks distinct sizes, a count and the identity relation on a base record. A rule for extending a history
 across levels is extra data (`PRIM-SCENE-HISTORY-REFINEMENT-RULE`).
 
-At depth two, $\sum_v d_v^2=15708$ ordered walks become 14990 after excluding 718 immediate returns (`D0-SCENE-HISTORY-REFINEMENT-RULE-OWNER-001`).
+Count walks of two edges by their middle vertex $v$. With degrees $d_v=24,22,20$ in the three parts, $\sum_v d_v^2=15708$. Excluding one reversal per incoming edge removes $\sum_v d_v=718$ walks, leaving 14990. The [enumeration](../04_CERTIFICATES/scene_history.py#L52-L63) supplies the counts compared in [Lean](../03_FORMALIZATION/D0/Extensions/SceneHistoryRefinementConstruction.lean#L18-L21) (`D0-SCENE-HISTORY-REFINEMENT-RULE-OWNER-001`).
 [Book 02 §02.34a](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0234a-operator-recognition-without-a-preselected-tripartite-class) runs the implication backwards. The same full comparisons can identify the graph even if the record omits an unknown subset of immediate returns. The probability of returning in two steps still depends on the actual rule.
 [Book 02 §02.15.5](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02155-what-an-endpoint-forgets) distinguishes endpoint tests, whole-path
-counts and Perron weights. The D0-X5 extension uses all walks (`D0-X5-HISTORY-CONTRACT-001`). Its use in cosmology needs physical justification.
+counts and Perron weights. The D0-X5 extension [chooses all walks](../03_FORMALIZATION/D0/Extensions/X5/History.lean#L18-L46) (`D0-X5-HISTORY-CONTRACT-001`). Its use in cosmology needs physical justification.
 
-In the unit convention $c_{\rm D0}=1$ one length step corresponds to one tick
-(`D0.Bridge.finite_causal_tick_section_cone_speed_eq_one`). Section 06.7 describes the calibration.
+With a common positive section for the line and time ticks, their ratio $c_{\rm D0}$ is one
+([`D0.Bridge.finite_causal_tick_section_cone_speed_eq_one`](../03_FORMALIZATION/D0/Bridge/InternalConeSpeed.lean#L43-L71)). [Section 06.7](#067-time-as-invariant-registration-and-the-causal-section) describes the calibration.
+
 ## 06.1 Standard reading of evolution and forgetting
 
 Here *forgetting* means keeping only the information available to
@@ -53,20 +54,20 @@ different operations. Identify the map before asking what it preserves.
 
 ### 06.1.1 Heat-trace operator and the u↔t bridge
 
-For a finite positive semidefinite Laplacian $L$ with eigenvalues $\lambda_i$, write
+For a fixed positive semidefinite self-adjoint operator $L$ in finite dimension, let $\lambda_i$ be its eigenvalues counted with multiplicities. Write
 
 $$
 H(u)=\operatorname{Tr}(e^{-uL})=\sum_i e^{-u\lambda_i},\qquad u\ge0.
 $$
 
-The scene calculation uses the normalized graph Laplacian unless stated otherwise. For a Cartesian product of four
-identical periodic lattices with the sum of the four one-dimensional operators, eigenvalues add and the trace factors as
+On the scene graph take the symmetric normalized Laplacian unless stated otherwise. For the next formula $L$ indexes the side length. On a Cartesian product of four
+identical cycles with the sum of the four one-dimensional operators, tensor products of eigenvectors give an eigenbasis. Eigenvalues add and the trace factors as
 $\Theta_L(u)=(\sum_k e^{-u\lambda_{\rm 1d}(k)})^4$.
 See [the proof and order of limits](#06spectral1-what-converges-under-fresh-sampling). The [sixteen copies in the Hodge heat trace](#which-operator-has-sixteen-copies) count fibre labels.
 
 **Units.** Each $u\lambda_i$ must be dimensionless. In normalized units both $u=t$ and
 $u=t^2$ satisfy that requirement for dimensionless $t$. If elapsed durations compose by
-addition in both parameters, $u(s+t)=u(s)+u(t)$. Monotonicity then gives $u(t)=u(1)t$ by
+addition in both parameters, $u(s+t)=u(s)+u(t)$. Since $u(t)\ge0$ for $t\ge0$, we have $u(t)-u(s)=u(t-s)\ge0$ for $t\ge s\ge0$. This monotonicity gives $u(t)=u(1)t$ by
 first evaluating the function on nonnegative rationals and then taking rational bounds.
 
 The internal convention
@@ -77,19 +78,19 @@ $$
 
 fixes the value at one tick. Dimensional analysis leaves that
 value free. The SI calibration $\tau_{\rm SI}=h/(38m_ec^2)$
-in Book 03 refers to a physical duration. Using it here would require a justified correspondence between the processes.
+in [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units) refers to a physical duration. Using it here would require a justified correspondence between the processes.
 
 ### 06.1.2 Information time and the arrow as heat-trace monotonicity
 
-For $N$ vertices define
+For a graph with $N>0$ vertices define
 
 $$
 P_{\rm return}(u)=H(u)/N,\qquad I(u)=-\log P_{\rm return}(u).
 $$
 
-For a random-walk Laplacian this is the mean return probability of a uniformly chosen starting vertex. On a graph without isolated
-vertices the symmetric normalized Laplacian is similar to that generator
-with the sign convention $\partial_u p=-Lp$, so the traces agree.
+For an undirected graph with symmetric nonnegative edge weights $A$ and positive degrees $D_{ii}=\sum_j A_{ij}$, put $L_{\rm rw}=I-D^{-1}A$, where $D$ is diagonal. The kernel $e^{-uL_{\rm rw}}$ is a Poisson mixture of powers of $D^{-1}A$. Its mean diagonal entry is the return probability from a uniformly chosen vertex.
+The symmetric normalized Laplacian $D^{1/2}L_{\rm rw}D^{-1/2}$ has the same heat trace.
+For column functions the evolution is $\partial_u f=-L_{\rm rw}f$. A probability row evolves by right multiplication by the kernel.
 
 **Monotonicity.** Direct differentiation gives
 
@@ -98,24 +99,26 @@ H'(u)=-\sum_i\lambda_i e^{-u\lambda_i}\le0,\qquad
 I'(u)=\frac{\sum_i\lambda_i e^{-u\lambda_i}}{H(u)}\ge0.
 $$
 
-If some eigenvalue is positive, both inequalities are strict at finite $u$. On a finite connected graph $H(0)=N$ and
-$H(\infty)=1$. Thus $I$ increases from zero to $\log N$. This is a statement about diffusion in the chosen direction of $u$.
+If some eigenvalue is positive, both inequalities are strict at finite $u$. Differentiating the weighted mean once more gives $I''(u)=-\operatorname{Var}_u(\lambda)$ with weights $e^{-u\lambda_i}/H(u)$. This requires a **fixed** spectrum. For one variable level $\lambda(u)=(1+u)^{-2}$ the exponent $u\lambda(u)$ decreases for $u>1$ and the trace increases.
 
-In a scaling window with $P_{\rm return}\sim C u^{-d_s/2}$ and $C>0$,
+On the connected graph above, a function equal to its neighbour average is constant by propagation of a maximum. Hence the zero eigenvalue is simple. We have $H(0)=N$ and
+$H(u)\to1$ as $u\to\infty$. Thus $I$ goes from zero to $\log N$. This concerns diffusion in the chosen direction of $u$.
+
+In a scaling regime where the ratio $P_{\rm return}/(C u^{-d_s/2})$ tends to one with $C>0$,
 
 $$
 I(u)=\tfrac{d_s}{2}\log u-\log C+o(1).
 $$
 
 The sign follows from the negative logarithm. A positive-dimensional power law cannot continue to $u=0$ or to $u=\infty$ on the fixed
-connected graph. For an effective dimension use $d_s(u)=2uI'(u)$. A relation to a renormalization flow needs an explicit scale map.
+connected graph. For a local diagnostic use $d_s(u)=2uI'(u)$. Convergence of this derivative-based diagnostic needs control of derivatives beyond an $o(1)$ bound on the logarithm. A relation to a renormalization flow needs an explicit scale map.
 
 ### 06.1.3 Spectral asymmetry of gluing and the closure defect
 
-Book 02 computes the signed difference
+[Book 02](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#consistency-seam-the-gluing-anomaly-δα) computes the [signed difference](../03_FORMALIZATION/D0/Spectral/DeltaAlphaExact.lean#L49-L71)
 $\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$ with
 $\alpha_{\rm top}^{-1}=359/\varphi^2-\varphi^{-5}$.
-An interpretation by failed returns needs a separate path ensemble.
+Its value is negative, so it cannot itself be a failure probability. An interpretation of a function of this difference by failed returns needs a separate path ensemble.
 
 Choose nonnegative weights with total $Z_{\rm all}>0$. Write $Z_{\rm closed}$ for the weight of
 paths returning to the original class under a specified projection $\pi$. The failure probability is
@@ -124,7 +127,7 @@ $$
 P_{\rm asym}=1-\frac{Z_{\rm closed}}{Z_{\rm all}}\in[0,1].
 $$
 
-**What would force a quadratic response?** Vary a signed mismatch $x$ in the ensemble. If $P$ is even and twice differentiable near zero, $P'(0)=0$. For $P(0)=0$ and $P''(0)>0$ this gives
+**What would force a quadratic response?** Vary a signed mismatch $x$ in the ensemble and write $P(x)$ for the resulting $P_{\rm asym}$. If $P$ is even and twice differentiable near zero, $P'(0)=0$. For $P(0)=0$ and $P''(0)>0$ this gives
 
 $$
 P(x)=\tfrac12P''(0)x^2+o(x^2).
@@ -133,8 +136,9 @@ $$
 Symmetry alone also permits $x^4$ and $|x|$ near zero. Neither satisfies a two-sided quadratic bound there. The fixed value
 $\Delta_\alpha$ supplies no family of path weights or curvature. A return law has to specify those data before substituting $x=\Delta_\alpha$.
 
-Book 04 §04.9 considers a prescribed squared amplitude and a mass comparison. Identifying that
+[Book 04 §04.9](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#049-neutrino-leakage-sector) considers a prescribed squared amplitude and a mass comparison. Identifying that
 amplitude with a failed-return probability and calibrating a mass would each require its own argument.
+
 ## 06.2 Role of this book
 
 This book studies ordered records and maps that transport or
@@ -152,19 +156,18 @@ different requirements. A history can have an order even if its
 final record loses it. Conversely a reversible device can record
 order without increasing the entropy of the joint state.
 
-For a conditional outcome one must check that
-its probability is nonzero. For a dephased
-record specify the basis and the map. An entropy inequality requires a proof for that map.
+For a conditional outcome use [§06.0](#060-active-timeevolution-sector-law) and check that its probability is positive.
+For a dephased record specify the basis and the map. An entropy inequality requires a proof for that map.
 
-For a feedback operation conditioned on a successful outcome we write
+**Which state is used next?** Let $\Phi_{N,j}$ be the unnormalized output map for outcome $j$. Suppose a controller applies a channel $C_j$ after seeing $j$. If we discard the outcome label after that operation, the next state is
 
 ```math
-\widehat\Phi_N(\rho)={\Phi_N(\rho)\over\operatorname{Tr}\Phi_N(\rho)}
+\rho'=\sum_j C_j(\Phi_{N,j}(\rho)).
 ```
 
-after a particular outcome. A trace-preserving
-channel can instead describe the average
-over outcomes. Test monotonicity for the state
+For $q_j=\operatorname{Tr}\Phi_{N,j}(\rho)>0$ the state on branch $j$ alone is
+$C_j(\Phi_{N,j}(\rho))/q_j$. A zero-probability branch contributes zero to the sum.
+Test entropy monotonicity for the state
 actually used in the subsequent comparison.
 
 We use the order of completed registrations as a discrete index. To
@@ -176,31 +179,33 @@ and comparing possible continuations are different questions.
 ### Why memory needs a distinguishable return
 
 Let $\gamma$ be a repeatable procedure of length $m$. A frame returns to its initial class, but the full state $c$ may include a
-register outside that frame. For an allowed family of tests write $\Delta(c,c')=1$ when at least one test distinguishes the states. Put
+register outside that frame. Write $\mathrm{Hol}_\gamma$ for the resulting map on full states and $c_n$ for the state at the start of the run. For an allowed family of tests put $\Delta(c,c')=1$ when at least one test gives different outcome laws, and zero otherwise. Put
 
 $$
 h_\gamma(n)=\Delta(c_n,\mathrm{Hol}_\gamma(c_n)).
 $$
 
 **THE 06.2.A.** If $h_\gamma(n)=0$ for every admissible preparation, the tests cannot tell a run of $\gamma$ from the reference that leaves that state unchanged. This follows immediately from the definition
-of $\Delta$. A task that requires that distinction rules out this situation. If the frame quotient already identifies all states with identical test results, a return in that same quotient has $h=0$ by definition.
+of $\Delta$. A task that requires that distinction rules out this situation. If every allowed test depends only on the frame class, a return in that quotient gives $h=0$. A test of a separate register may still see a change when the frame alone returns.
 
 **COR 06.2.A.1.** To remember order using the final state alone, some preparation must give distinguishable outputs for $\mathrm{Hol}_1\mathrm{Hol}_2$ and
 $\mathrm{Hol}_2\mathrm{Hol}_1$. Thus the two maps on the full retained state cannot commute on that input. A nonzero commutator on unobserved coordinates is insufficient.
 
-A bit flipped on each run already detects a single return. Selecting a torus, its shells or a puncture needs further structure. For gravity the
-unresolved step is stronger still. The very same process must compare order on the actual record or produce an equivalent full source (Book 05 §05.13).
+A bit flipped on each run already detects a single return if it is readable and its initial value is known. Two runs restore it. Selecting a torus, its shells or a puncture needs further structure.
+
+For gravity check the [actual deadline](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03274-which-old-address-would-fail-first) and the [review of the old signal](../02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md#почему-действует-ограничение-на-поле).
+That decision concerns one family. Another process would have to supply its own comparison or an equivalent full source with a proved transfer ([Book 05 §05.13](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0513-current-inherited-priority-gates)).
 
 ## 06.3 Evolution cannot precede registration
 
-A completed registration supplies a finite record for the next step. In the operator model the sequence is
+Here “evolution” means a sequence of **registered** updates. The protocol leaves any intervening unrecorded motion unspecified. For the [detector in §01.5](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#015-finite-hilbert-stage-response-and-halt) the sequence is
 
 ```math
-\text{support}\longrightarrow\text{finite detector channel}\longrightarrow
+\text{support}\longrightarrow\text{amplitude operator }D\longrightarrow
 R=D^\dagger D\longrightarrow\text{halted record}\longrightarrow\text{ordered update}.
 ```
 
-The order is inherited from the history. For two retained events one writes
+$R$ is a positive response. A readout and a stopping rule are needed to produce a record. The order is inherited from the history. For two retained event **occurrences** (even with equal labels) one writes
 
 ```math
 r_i\prec r_j
@@ -212,13 +217,13 @@ A continuum description requires a stable clock convention and a limit of the or
 
 ## 06.4 Active/archive decomposition
 
-A projector gives an orthogonal direct sum
+An orthogonal projector $P$ with active range and complementary projector $I-P$ gives
 
 ```math
 \mathcal H_{total}=\mathcal H_{active}\oplus\mathcal H_{archive}.
 ```
 
-The active part carries the next readout. The complement can include unresolved addresses or phases. In the [two-list calculation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77д-полная-цена-одного-обращения), a joint contact accepts matching addresses. If a bit changes, the two holders need separate access at the turnaround to see it before the inverse pass. With $l$ steps each way there are $2l-4$ adjacent pairs of joint contacts. At $l=2$ the final record still returns, yet this part of the response vanishes.
+The active part carries the next readout. The complement can include unresolved addresses or phases. In the [two-list calculation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77д-полная-цена-одного-обращения), a joint contact accepts matching addresses. A change must reach the second holder at the turnaround, before the inverse pass erases it. Both lists are independently accessible there. With $l\ge2$ steps each way, each pass has $l-1$ joint cuts and hence $l-2$ transitions between them. Together they give $2l-4$. At $l=2$ the final record still returns, yet this part of the response vanishes. Changing the order of four encounters requires $l\ge4$.
 
 With $K(u)=e^{-uL}$ a projected vector takes the form
 
@@ -226,7 +231,7 @@ With $K(u)=e^{-uL}$ a projected vector takes the form
 \psi_{\rm active}(P,u)=P K(u)\psi_{\rm support},
 ```
 
-where $P$ is the active projector. The trace $H(u)$ from §06.1 is a scalar. The operator $K(u)$ acts on states.
+where $P$ is the active projector. The trace $H(u)$ from §06.1 is a scalar. The operator $K(u)$ acts on vectors. Neither the heat step nor the projection need preserve their norm.
 
 The two projections satisfy
 
@@ -238,21 +243,23 @@ The two projections satisfy
 
 ## 06.5 Forgetting maps as typed quotients
 
-A forgetting map restricts the information available to the next test,
+A forgetting map restricts the information available to the next test. For instance, let $\{P_j\}$ be mutually orthogonal projections summing to the identity. The dephasing map is
 
 ```math
-\Delta:\rho_N\longmapsto\Delta(\rho_N).
+\Delta(\rho_N)=\sum_j P_j\rho_N P_j .
 ```
 
-State the invariant it preserves. A compression $P\rho P$ can lose trace. A partial trace over $B$ acts on $\mathcal H_A\otimes\mathcal H_B$ and preserves trace. The direct sum of §06.4 supplies no tensor decomposition by itself.
+This map preserves the trace and the probabilities $\operatorname{Tr}(P_j\rho_N)$, by cyclicity and orthogonality. Here $\Delta$ acts on matrices, unlike the test in §06.2. A single compression $P\rho P$ can lose trace. A partial trace over $B$ acts on $\mathcal H_A\otimes\mathcal H_B$ and preserves trace. The direct sum of §06.4 supplies no tensor decomposition by itself.
 
-For a finite subsystem `A` the entropy assigned to the dephased finite-window state is
+**Which map was formalized?** For $n>0$, [`D0-FORGETTING-CHANNEL-PTP-001`](../03_FORMALIZATION/D0/Probability/ForgettingChannelPTP.lean#L28-L72) proves linearity, positivity and trace preservation for $M\mapsto(\operatorname{Tr}M/n)I$ on real matrices. [`D0-FORGETTING-CHANNEL-CP-001`](../03_FORMALIZATION/D0/Probability/ForgettingChannelCP.lean#L28-L48) uses complete positivity of complex matrix $\ast$-homomorphisms and instantiates the identity. To apply that argument one would need multiplicativity. For example, dephasing a qubit in the standard basis sends the swap $X$ to zero and $X^2$ to $I$. Complete positivity of the displayed dephasing map follows directly by replacing each $P_j$ with $I_k\otimes P_j$ at any amplification level $k$.
+
+Let $\rho_A^{\rm fw}$ be the normalized dephased state of the finite window on subsystem $A$, acting on $K$. With $0\log 0=0$, its entropy is
 
 ```math
-S_A^{D0}=-\operatorname{Tr}_K\!\left(\rho_A^{fw}\log\rho_A^{fw}\right).
+S_A^{D0}=-\operatorname{Tr}_{K}\!\left(\rho_A^{\rm fw}\log\rho_A^{\rm fw}\right).
 ```
 
-Stationarity of one state leaves the observable algebra undetermined. The identity channel fixes every state on a qubit while two Pauli measurements still fail to commute.
+Stationarity of one state leaves the observable algebra undetermined. The identity channel fixes every state on a qubit while the Pauli matrices $X$ and $Z$ obey $XZ=-ZX$.
 
 Complete dephasing in a fixed basis does give a commutative
 range. Indeed the images are diagonal in that basis. For block
@@ -269,14 +276,14 @@ $$
 Q_N=Q_0 p^N=Q_0\varphi^{-N}.
 $$
 
-Book 01 also defines the asymmetry
+[Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#016-minimal-positive-response-closure-and-the-equation-pp21) also defines the asymmetry
 
 $$
 \delta_0=\frac{1}{2\varphi^3}=\frac{\sqrt5-2}{2}.
 $$
 
-A refinement that multiplies an error
-bound $e_k$ by this ratio satisfies
+Suppose nonnegative error bounds obey the first inequality below at every step.
+Induction gives the second.
 
 $$
 e_{k+1}\le\delta_0 e_k,\qquad e_k\le\delta_0^k e_0.
@@ -286,15 +293,17 @@ The ratios $p$ and $\delta_0$ are different. The first counts repeated
 continuation. The second bounds a chosen
 refinement. To use both for a physical
 procedure, show which operation advances each
-index. In particular a proof that $e_k$
-tends to zero needs the step inequality
-for every $k$ in the intended sequence.
+index. The geometric estimate needs the step inequality
+throughout the sequence. A slower decay such as $e_k=1/(k+1)$
+also tends to zero and does not satisfy that inequality.
 
 ### 06.6.A Step weights and the golden split
 
-**Two ways to specify the split.** Take $W_{\rm ext}=x$, $W_{\rm int}=1-x$, $1/2\le x<1$. If a write costs two repetitions of the same weight, $1-x=x^2$ and the [unique positive root](../03_FORMALIZATION/D0/Phi.lean#L7-L18) is $p=\varphi^{-1}$. Below we leave the return length free.
+**Two ways to specify the split.** Take $W_{\rm ext}=x$, $W_{\rm int}=1-x$, $1/2\le x<1$. If the weight of a write is the product of two identical step weights $x$, then $1-x=x^2$ and the [unique positive root](../03_FORMALIZATION/D0/Phi.lean#L7-L18) is $p=\varphi^{-1}$. Below we leave the return length free.
 
-**What must survive a prefix?** Keep signed differences between finite sums of the two masses. They form $G_x=\mathbb Zx+\mathbb Z(1-x)=\mathbb Z+\mathbb Zx$. Repeat the split independently after the larger outcome. The two new masses $x^2,x(1-x)$ generate $xG_x$. Allow the same comparisons in both directions, with the original unit. This means $xG_x=G_x$. Comparing masses by subtraction does not create a negative probability.
+In the [tick model](../03_FORMALIZATION/D0/IM/FractalTick.lean#L25-L66) (`D0-IM-002`), $A_{n+1}=p A_n$ and $B_{n+1}=B_n+p^2 A_n$. The sum stays constant and $A_0>0$ implies $A_n>0$ at every finite step. The [matrix example](../04_CERTIFICATES/vp_fractal_tick_informational_mechanics.py#L4-L32) tests one orthogonal block and ten steps. The messages about the order of time and an external observer are printed labels with no corresponding test there.
+
+**What must survive a prefix?** Keep signed differences between finite sums of the two masses. They form $G_x=\mathbb Zx+\mathbb Z(1-x)=\mathbb Z+\mathbb Zx$. Repeat the split independently after the outcome of weight $x$ (use the designated first outcome in a tie). The two new masses $x^2,x(1-x)$ generate $xG_x$. Allow the same comparisons in both directions, with the original unit. This means $xG_x=G_x$. Comparing masses by subtraction does not create a negative probability.
 
 **Two finite checks.** Both groups contain $x$. To translate the other generator each way, exhibit four integers satisfying
 
@@ -306,9 +315,9 @@ Given those counts, another observer can check the two equalities and translate 
 
 **Why it works.** The first equality makes $x$ irrational. Otherwise choose the least positive integer $k$ with $kx=m$ integral. Then $0<m<k$ and $mx=ka+bm$ is integral. Substitution into the second equality now gives $ad=1$ and $c+bd=0$. If $a=-1$ then $2<b=x+1/x\le5/2$, impossible. Thus $a=1$ and $-3/2\le b=x-1/x<0$, so $b=-1$. Conversely $p$ works with $(a,b,c,d)=(1,-1,1,1)$. Even the other branch preserves the group since $p^2G_p=pG_p=G_p$. The ordered pair is $(p,p^2)$ and the first share gives $Q_N$ above.
 
-**Error tolerance.** If the integer map with columns $(0,1),(a,b)$ has an integer inverse, then $|a|=1$. Put $e=|x^2-a-bx|$. For $e<(1-x)^2$ only $(1,-1)$ is possible, with $|x-p|=e/(1+x+p)$. Indeed, for $a=1$ exclude $b\le-2$ and $b\ge0$ directly. For $a=-1$ exclude $b\le2$ and $b\ge3$. The pair $(-1,2)$ attains the threshold. An approximate fit alone cannot certify the integer inverse.
+**Error tolerance.** If the integer map with columns $(0,1),(a,b)$ has an integer inverse then its determinant $-a$ is a unit. Put $e=|x^2-a-bx|$. For $e<(1-x)^2$ only $(1,-1)$ is possible, with $|x-p|=e/(1+x+p)$. Indeed set $r=x^2-a-bx$. For $(a,b)=(1,-2)$ and $(-1,2)$ we have $r\ge(1-x)^2$. For $(1,0)$ and $(-1,3)$ we have $r\le-(1-x)^2$. These follow from $1/2\le x<1$. Monotonicity in $b$ excludes all more distant integers. The pair $(-1,2)$ attains the threshold. An approximate fit alone cannot certify the integer inverse.
 
-[Lean proofs](../03_FORMALIZATION/D0/Phi.lean) cover the generator test, equivalence, error and products. [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#016-minimal-positive-response-closure-and-the-equation-pp21) tests each hypothesis. An equal split remains internally describable. M1 alone leaves open whether the device requires exact translation of these signed sums, which share represents transport and how many physical ports exist (`D0-PORT-GOLDEN-SPLIT-BRIDGE-001`).
+The Lean proofs cover the [generator test](../03_FORMALIZATION/D0/Phi.lean#L22-L53), [error and equivalence](../03_FORMALIZATION/D0/Phi.lean#L69-L133) and [products over a specified finite set](../03_FORMALIZATION/D0/Phi.lean#L177-L185). [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#016-minimal-positive-response-closure-and-the-equation-pp21) tests each hypothesis. An equal split remains internally describable. M1 alone leaves open whether the device requires exact translation of these signed sums, which share represents transport and how many physical ports exist (`D0-PORT-GOLDEN-SPLIT-BRIDGE-001`).
 
 ### 06.6.B Finite depth and the observer's stopping rule
 
