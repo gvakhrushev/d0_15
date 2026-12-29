@@ -1,5 +1,7 @@
 # BOOK 09 — Gravitational Waves and Quantum Interferometry
 
+> **Wave and interferometry comparisons.** Separate the propagation calculation, detector response and instrumental calibration. Matching a detector output by choosing the readout leaves the origin of that readout open. See [the scope of these comparisons](../02_REGISTRY/STATUS_BOARD.md).
+
 **What reaches a detector?** The finite calculation supplies a projection and two candidate dimensionless numbers. A measured strain needs a source, propagation, detector response and a time calibration. The [two scalar waves](#0910-a-scalar-wave-and-a-change-in-the-metric-source) also test which physical coupling can affect the source.
 
 ## 09.00 Three kinds of evidence

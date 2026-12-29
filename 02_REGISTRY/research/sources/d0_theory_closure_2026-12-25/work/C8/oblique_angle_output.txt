@@ -1,0 +1,26 @@
+Exact mixed derivative of the volume constraint and all angles in (1384).
+Exact identities: diagonal and off-diagonal tests, two edge halves and N.
+Pure line +1, exact rows including sum of the two readouts: 3 S w/8.
+Pure line -1, exact rows including sum of the two readouts: 3 S w/8.
+Grid Stored frames and all four edge products: grids 3 to 9, 400 sites per pair.
+Volume Stored frames and all four edge products: grids 3 to 9, 400 sites per pair.
+j, mixed fourth-power root / h^(2/3), weighted square of K3/h.
+3 0.07993682 0.001953140
+6 0.11124576 0.001953125
+9 0.11285900 0.001953125
+12 0.11297926 0.001953125
+15 0.11298902 0.001953125
+Column 0 at fixed K, both meters: cubic, mean, value at 0. Joint C6 mean.
+3 9.8953984279e-06 9.8942521084e-06 -2.253830 -1.9770190891e-05
+4 1.6329482033e-05 1.6327356116e-05 -9.926312 -3.2627535778e-05
+5 1.8310242768e-05 1.8308910262e-05 -33.489253 -3.6603977851e-05
+6 1.8858379321e-05 1.8857781835e-05 -99.613415 -3.7706660762e-05
+Cubic coefficient at 60 terms: 1.9067756464e-05
+Fixed determinant 2/5, third rough argument: all sites of the joint period.
+3 column mean -6.6138322703e-09, joint 1.3212574077e-08, origin 0.19120
+4 column mean -1.0907772815e-08, joint 2.1790518669e-08, origin 0.84401
+Mixed norm/h^(2/3), column cubic mean, joint mean, weighted cubic prediction.
+4 0.00885106 -1.0907784672e-08 2.1790518637e-08 -1.3184516757e-08
+6 0.00975156 -1.2186733564e-08 2.4362368729e-08 -1.3743969559e-08
+8 0.01016937 -1.3302428532e-08 2.6600637150e-08 -1.4013496745e-08
+10 0.01035247 -1.3811363364e-08 2.7621274530e-08 -1.4142377400e-08

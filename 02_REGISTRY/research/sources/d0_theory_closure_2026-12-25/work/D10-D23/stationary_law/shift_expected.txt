@@ -1,0 +1,6 @@
+nine active rows and trace
+gauge variation of the full shifted form
+one or two null axes: strict weighted square
+regular pair: coefficients 3 and 4; triple: coefficients 9 and 10
+plane: both weighted squares, 3/8 versus 3/16, and full Q
+strict plane moment for nonzero tangential shifts

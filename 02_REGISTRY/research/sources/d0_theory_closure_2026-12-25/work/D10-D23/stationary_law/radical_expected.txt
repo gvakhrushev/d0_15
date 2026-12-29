@@ -1,0 +1,3 @@
+strict reserve 1100753141760
+passive row and both transverse columns
+four moments and strict growth

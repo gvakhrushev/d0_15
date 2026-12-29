@@ -1,0 +1,12 @@
+Torsion zero. Spatial Riemannian metric: sectional curvatures +1. Rational diagonal margins: 0.412109 0.473730 0.610185
+Link 0 determinant 5451 rank including arbitrary passive: 8
+Link 1 determinant -11408 rank including arbitrary passive: 8
+Link 2 determinant -225 rank including arbitrary passive: 8
+ i   storage/h^(4/3)    frame         angle           Phi          y
+10      0.15914219     449.74272    1.3868265    17.023863    0.6131104
+12      0.14485302    1931.18079    0.9830458    66.554588    0.6711177
+14      0.16292571    4980.69291    0.9544950   129.560453    0.6831174
+13 isolated columns. Full error: 0.0000010275 sum Gamma^2: 0.000021260882 passive projection verified.
+Frozen 8^3, scale: 1.0 mean squares and lag: 1.250000 0.500000 trace: 4.8255943 error: 0.000347542
+Frozen 8^3, scale: 0.5 mean squares and lag: 1.250000 0.500000 trace: 4.8261156 error: 0.000086890
+Cancel next even power. Trace: 4.82628938 max error in 16 entries: 0.0000000057

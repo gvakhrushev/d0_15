@@ -1,0 +1,4 @@
+H(U)=sC+sum G_j C_j: exact, degrees 27 (25, 25, 25) H(-12) -91872791543808
+right multiplication: both directions, 8 steps
+two paths: unequal det(e), same normalized shift at scales 1 and h^3
+crossing: S(M)=0, S(D)=-2I, Y/L=-9 before rounding, errors O(h^5)

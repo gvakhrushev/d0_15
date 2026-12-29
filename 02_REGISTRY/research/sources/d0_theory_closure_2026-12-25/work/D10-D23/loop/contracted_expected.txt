@@ -1,0 +1,5 @@
+mixed 148/148, two marks, four loops, six exact secant identities
+parity0 148/148, two marks, four loops, six exact secant identities
+parity1 148/148, two marks, four loops, six exact secant identities
+Calibration controls: opposite signs, cancellation, zero and 2/M to 1.
+Retained differences = 16 per cell + 5 for the entire release.

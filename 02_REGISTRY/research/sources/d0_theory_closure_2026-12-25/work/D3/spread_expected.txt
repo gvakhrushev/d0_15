@@ -1,0 +1,7 @@
+support and diameter {True: (38, 4), False: (16, 2)} N=4 collision, N=16 disjoint
+log gain 37 > 8977/63317500000
+log gain 15 > 145911/527500000
+G det -1 angular signs 96 diagonal/full ranks 10 10
+G det -3 angular signs 96 diagonal/full ranks 10 10
+G det -1 angular signs 96 diagonal/full ranks 9 10
+G det -53 angular signs 96 diagonal/full ranks 10 10

@@ -1,0 +1,11 @@
+all three planes: transverse transport, products and loop axes verified
+constant-frame elimination: mixed probe exact, scalar coefficient 4
+7 refinements, 64 sites each: stored, noncommuting, exact angle tested
+j=3 both sectors at 512 sites: mean -7.39850055e-09
+j=4 both sectors at 4096 sites: mean -1.22094824e-08
+j=7 sampled, first entry 24.9963139
+j=10 sampled, first entry 450.9620094
+j=5, periodic mean -1.3533509e-08, quadrature for limit -1.4354808e-08
+j=6, periodic mean -1.4006727e-08, quadrature for limit -1.4392671e-08
+j=7, periodic mean -1.4211021e-08, quadrature for limit -1.4418220e-08
+j=8, periodic mean -1.4312261e-08, quadrature for limit -1.4435562e-08

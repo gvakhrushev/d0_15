@@ -1,0 +1,3 @@
+signed loops 48 x 2, exact split, scalar flux -3/4
+angular scale and shift rows 4 x 2, including a pi edge
+transverse map, abs(det) = 2 abs(det G)^3

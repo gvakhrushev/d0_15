@@ -1,0 +1,8 @@
+Six sparse levels: all eight fine coefficients vanish, coarse coefficient i/r^4
+Separately the two fine contributions are +i/(2r^4), -i/(2r^4), multipliers 2 and 0
+Both sectors at 72 sampled sites, exact stored profiles, independent FFT for N=4 and 8
+All 12 planes 211: separated multiplier, rank <= 2, axial 3,3 and 1,3,4
+Ten oblique differences, widths 18 and 22. Degree bounds 36 and 44
+2560 high dyadic axial points: all 3, 2, 4 plane cases seen
+Five grids including repeated roots, determinant 16128, response to 2 is 11566800
+Using only the coefficients at zero fails in all four nearby controls

@@ -1,0 +1,22 @@
+Two angular branches at r=1/2: [0, 1]
+Cofactors, transformed U and preserved transverse determinant are exact.
+trace of the extra density = 33.32571429
+ i   store/h^1.5     h_frame       y         R12         R02      R02-free   quadratic
+ 8   8.9391292   2.2902535  0.3086420   0.0677521     2.29771   0.3768419   0.0186189
+  constant spin coefficient error 4.648e-05
+11   8.8303277   0.8201991  0.1049963   0.0241269    17.30447   0.3681370   0.0008084
+  constant spin coefficient error 7.262e-07
+14   8.9905159   0.2933026  0.0365259   0.0086674    66.41479   0.3708991   0.0000363
+  constant spin coefficient error 1.135e-08
+ i  extra mean square      (48*pi^2*h/i)*||D0 shift||^2
+ 10      0.9509676377         1.1570258349
+ 13      0.9802645127         1.6326038486
+ 16      0.9902006927         1.6753496318
+ 24      0.9984362239         1.4605788493
+ 64      0.9999998505         1.1823008113
+256      1.0000000000         1.0455752356
+     correction to the linear growth 11.667260317
+258      1.0000000000         1.0432866614
+     correction to the linear growth 11.167958638
+512      1.0000000000         1.0219628531
+     correction to the linear growth 11.244980781

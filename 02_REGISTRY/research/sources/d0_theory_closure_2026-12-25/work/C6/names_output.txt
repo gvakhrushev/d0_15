@@ -1,0 +1,11 @@
+exact: flux (37), exterior map rank 24
+exact: 54 child edges, taking just one face parent fails
+checker j=4 loop/h 0.39998; (j+1)^2 max 0.0000; bad max 1.680
+checker j=6 loop/h 0.28571; (j+1)^2 max 0.0000; bad max 4.800
+checker j=8 loop/h 0.22222; (j+1)^2 max 0.0000; bad max 14.933
+checker j=10 loop/h 0.18182; (j+1)^2 max 0.0000; bad max 48.873
+exact: Ric_xx x^2 = 2/3, harmonic coordinate derivative x^(-29/15)
+matter j=4 max 0.03132, wrong y 14.963
+matter j=5 max 0.01565, wrong y 29.881
+matter j=6 max 0.00782, wrong y 59.741
+matter j=7 max 0.00391, wrong y 119.470
