@@ -99,6 +99,10 @@ TRACK_BATCHES = {
         27: ("vp_track27_rn_thermo_qcd_rg.py",
              ("D0.GRClosure.RNdSThermodynamicsExtremal", "D0.GRClosure.TwoLoopSMBetaInvariants")),
     }),
+    "core-condensed-metrics": ((27, "vp_track27_rn_thermo_qcd_rg.py"), {
+        28: ("vp_track28_condensed_liquid_propinquity.py",
+             ("D0.Condensed.CondensedLiquidCompleteness", "D0.Condensed.CondensedQuantumPropinquity")),
+    }),
 }
 
 
