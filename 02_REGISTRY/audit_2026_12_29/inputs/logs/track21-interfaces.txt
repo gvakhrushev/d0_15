@@ -1,0 +1,8 @@
+'Audit21Types.namedSignature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit21Types.through_consumer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit21Types.namedMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit21Types.namedSmooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit21Types.namedDixmier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit21Types.namedSpin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit21Types.no_legacy_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.GRClosure.all_seven_classA_typed_interfaces_closed' depends on axioms: [propext, Classical.choice, Quot.sound]

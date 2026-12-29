@@ -1,0 +1,29 @@
+Exact six-column test, diagonal=False, 73 samples, maximum complex rank 5.
+Exact six-column test, diagonal=True, 31 samples, maximum complex rank 4.
+Full torus. Rank 972/972.
+Plane (2, 1, 1) rank 522, adjoining transverse derivatives 540.
+Plane (2, 1, -1) rank 522, adjoining transverse derivatives 540.
+49 tests cover all 229376 primitive residues of the normal modulo 64.
+Line [0, 0, 1] width 288 nullity 1
+Line [0, 1, -1] width 324 nullity 2
+Line [0, 1, 0] width 288 nullity 1
+Line [0, 1, 1] width 324 nullity 2
+Line [1, -1, -1] width 36 nullity 6
+Line [1, -1, 0] width 324 nullity 0
+Line [1, -1, 1] width 36 nullity 6
+Line [1, 0, -1] width 324 nullity 0
+Line [1, 0, 0] width 288 nullity 6
+Line [1, 0, 1] width 324 nullity 0
+Line [1, 1, -1] width 36 nullity 6
+Line [1, 1, 0] width 324 nullity 0
+Line [1, 1, 1] width 36 nullity 6
+All other slopes: 13 x 4 x 18 full rank witnesses.
+Three steps at level   6: 2^32 sqrt(i) times the shear = 1.826489
+Three steps at level  12: 2^32 sqrt(i) times the shear = 2.156121
+Three steps at level  32: 2^32 sqrt(i) times the shear = 2.053281
+Three steps at level  96: 2^32 sqrt(i) times the shear = 2.016892
+Three steps at level 256: 2^32 sqrt(i) times the shear = 2.006244
+Full C6 trial on BASE before comparisons.
+  i  sites     full C6       (981)     e        K        Phi      y   (maxima)
+  4    216  0.00781576  0.00781575 0.007999 0.516087 0.000000 0.005866
+  5   1728  0.00781575  0.00781575 0.007999 1.032194 0.000000 0.005866

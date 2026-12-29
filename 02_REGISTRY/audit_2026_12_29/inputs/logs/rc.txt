@@ -1,0 +1,14 @@
+0 tools/validate_repo.py
+0 tools/validate_work.py
+0 tools/validate_agent_protocol.py
+0 tools/gr_assembly.py check
+0 tools/gr_assembly.py render --check
+0 tools/check_status_board.py
+0 tools/formalization_debt_audit.py --check
+0 03_FORMALIZATION/tools/check_no_sorry_in_core.py --all
+0 03_FORMALIZATION/tools/check_claim_map_coverage.py
+0 tools/check_book_trials.py
+0 tools/check_research_intake_pins.py
+0 90_ARCHIVE/d0_consolidation_2026_12_23/check_published.py
+0 05_EXPERIMENTS/CausalIntervals/check_interval.py
+0 05_EXPERIMENTS/CausalIntervals/check_price.py

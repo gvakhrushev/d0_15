@@ -1,0 +1,6 @@
+Radius correction leaves exactly 4 rho b f + q (b_j-b).
+Ric_uu=3/1024 T_uu=1/3072 C_uu=1/1152 kappa=9.
+n=4096, k=8: 2x148 sides, 2x96 S, 2x8 child products at fixed profile.
+n=262144, k=32: 2x148 sides, 2x96 S, 2x8 child products at fixed profile.
+n=16777216, k=128: 2x148 sides, 2x96 S, 2x8 child products at fixed profile.
+No metric correction: [(1, 5), (1, 5)]

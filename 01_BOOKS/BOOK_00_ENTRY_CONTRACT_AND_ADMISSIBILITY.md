@@ -2,7 +2,7 @@
 
 **What must survive a check?** Suppose an instrument records a bit. A second reader must
 be able to decide later whether that bit agrees with a prediction. If both possible
-answers leave the same record, comparing with the prediction 0 must give the same verdict
+answers leave **all the evidence available to that reader** unchanged, comparison with 0 must give the same verdict
 for both. One verdict would be wrong. This is the simplest reason to retain a distinction.
 
 The argument needs two possible answers and a correct comparison. It leaves the memory format open. One bit and a pair consisting of
@@ -14,7 +14,7 @@ excludes a compulsory outside list of answers. [Vocabulary](../02_REGISTRY/VOCAB
 | Question | Start here |
 |---|---|
 | What does the verification contract imply? | [The protocol and its counterexamples](#003e-popperian-bootstrap-falsifiability-forces-the-functional-tuple) |
-| What makes a solution unique? | [Proof by contradiction](#method-forcing-by-contradiction-not-enumeration) and §00.8 |
+| What makes a solution unique? | [Proof by contradiction](#method-forcing-by-contradiction-not-enumeration) and [the proof protocol](#the-admissible-proof-protocol) |
 | Where does a physical model enter? | [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md) builds one support. [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md) assigns dynamics. |
 | What does the GR result cover? | [One admitted family](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#070-from-verification-to-the-field-equations) gives a local Einstein system with two scalar fields. [Test the missing energy equation](#0018-a-worked-test-of-the-gravity-claim) and [check the scope of acceptance](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0513-current-inherited-priority-gates). |
 
@@ -26,7 +26,7 @@ D0 starts with verification. Its finite model represents successive records by f
 F_N = P_N U_N^dagger Q_N U_N P_N
 ```
 
-with `Q_N = I − P_N`. It measures the loss of squared norm from the retained subspace in one step.
+with `Q_N = I − P_N`. For a retained vector $v=P_Nv$, the lost squared norm is $\langle v,F_N v\rangle=\lVert Q_N U_N v\rVert^2$. Positivity here allows zero. For instance, the identity step loses nothing.
 
 The same split supports three different questions.
 
@@ -48,25 +48,25 @@ operations that implement the step and the cost of those operations.
 
 Feedback pressure `β⁻¹ ∂_V log Z_N` additionally requires a specified ensemble and a variable `V`. The three operators alone supply neither.
 
-A finite theorem has its own scope. Translating it to an observable adds a separate obligation. Under the seven conditions of `D0-BRIDGE-COMPRESSION-001` (Book 05 §05.6), a fully specified comparison may be `PASSPORT-CLOSED`. Missing internal results remain `PROOF-TARGET`. A comparison without a fixed object or test stays `INACTIVE-BRIDGE`.
+A finite theorem has its own scope. Translating it to an observable adds a separate obligation. Under the seven conditions of `D0-BRIDGE-COMPRESSION-001` ([Book 05 §05.6](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#056-status-vocabulary)), a specified comparison may be `PASSPORT-CLOSED`. Missing internal results remain `PROOF-TARGET`. The protocol calls a comparison without a fixed object or test `INACTIVE-BRIDGE`.
 
 Read [claims](../02_REGISTRY/claims.csv) for release scope and [assumptions](../02_REGISTRY/assumptions.csv) for named inputs. A book heading carries no independent status.
 
-**Testing uniqueness.** Freeze the admission conditions, retained record and observable. On realized records, a unique decoder exists exactly when equal records always give equal answers. One admissible pair with equal records and different answers excludes every decoder, even after further forgetting. [Proof](../03_FORMALIZATION/D0/Extensions/CompletionAdmissibility.lean) (`D0-COMPLETION-ADMISSIBILITY-001`). This does not classify all completions. E1–E5 state their scope separately (`D0-TWO-COMPLETION-NOGO-STRENGTH-001`). Four outputs remain undetermined by the partial functor (`D0-CANONICAL-SELF-READING-FUNCTOR-001`).
+**Testing uniqueness.** Fix the admitted completions, record $r$ and observable $o$. On **realized** records a unique decoder exists exactly when $r(x)=r(y)$ implies $o(x)=o(y)$. One pair with the same record and different answers defeats every decoder, even after further forgetting. The [proof](../03_FORMALIZATION/D0/Extensions/CompletionAdmissibility.lean#L17-L54) chooses a preimage, so computable access requires more. The observable may have one answer even when several completions give it (`D0-COMPLETION-ADMISSIBILITY-001`).
 
-**Example.** On K(9,11,13), the pair-orbit count 12 follows from the partition (`D0-RAW-SCENE-GRAPH-001`, `D0-SELF-READING-NO-STIPULATION-001`). The raw construction remains partial (`D0-RAW-CANONICAL-SELF-READING-FUNCTOR-001`).
+**Example.** In $K(9,11,13)$ degrees distinguish the three parts. Within each part permutations are free. Thus ordered pairs have nine [classes of distinct vertices plus three diagonals](../03_FORMALIZATION/D0/SelfReading/RawSceneGraph.lean#L64-L99) (`D0-RAW-SCENE-GRAPH-001`, `D0-SELF-READING-NO-STIPULATION-001`). The [raw calculation](../03_FORMALIZATION/D0/SelfReading/RawCanonicalSelfReadingFunctor.lean#L15-L27) leaves the action on morphisms open (`D0-RAW-CANONICAL-SELF-READING-FUNCTOR-001`).
 
-Five cases illustrate the limits. G gives the Wedderburn decomposition with a grading ambiguity. H admits several towers. L needs a row operator. P1 lacks a common sector. P2 is an external comparison.
+The [four comparisons](../03_FORMALIZATION/D0/Extensions/CanonicalSelfReadingFunctor.lean#L34-L60) concern grading, walks, clocks and exponents under separate assumptions (`D0-CANONICAL-SELF-READING-FUNCTOR-001`). They leave open whether one functor satisfies all constraints. In [the E1–E5 check](../04_CERTIFICATES/vp_postcore_nogo_strength.py), E5 excludes a target for one limit by an inequality. Only E1–E4 compare alternatives (`D0-TWO-COMPLETION-NOGO-STRENGTH-001`).
 
-`D0-X5-EXTENSION-001` defines five optional contracts. Cite the contracts used, the concrete examples and any proof of their laws. [Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md) distinguishes the records from those proofs.
+`D0-X5-EXTENSION-001` supplies [five optional slots](../03_FORMALIZATION/D0/Extensions/X5/Base.lean#L14-L34). Check the laws used in each example. [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#040-active-matter-sector-law) treats the choice of grading (G) and lepton labels (L), [06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#060-active-timeevolution-sector-law) the history rule (H), [08](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0851-from-a-window-to-a-measurement) the common sector (P1) and the coordinate for comparison (P2).
 
 ## 00.0 Publication entry status
 
-Use the statement that matches the question.
+Use the statement that matches the question. [Independent verification](#0019-independent-verification) gives an example. The [Core Paper draft](../00_CORE_PAPER/D0_CORE_PAPER.md) has separate guides to [assumptions by role](../02_REGISTRY/ASSUMPTIONS_STRATIFICATION.md) and [open questions](../02_REGISTRY/OPEN_PROOF_TARGETS_AUDIT.md).
 
 1. For a record that must support future tests, [VerificationCore](../03_FORMALIZATION/D0/Foundation/VerificationCore.lean) identifies empirical classes by equality of all available future answers.
-2. To reuse a result from another theory, [TheoryTransfer](../03_FORMALIZATION/D0/Foundation/TheoryTransfer.lean)
-  requires maps of states, operations and tests that preserve the relevant observations.
+2. To reuse a result from another theory, [TheoryTransfer](../03_FORMALIZATION/D0/Foundation/TheoryTransfer.lean#L32-L44)
+   requires maps sending states to states, actions to finite programs and tests to tests. Steps and observations must commute with the maps, and distinct outcomes must remain distinct.
 3. To apply a transferred theorem to the physical process, establish
   its hypotheses on the same preparation, retained record and clock.
 
@@ -84,31 +84,31 @@ collects references across finite geometry, source equations, gauge
 covariance, cosmology and calibration. An import or a successful `#check`
 confirms availability. Applying the theorem to another carrier takes a proof.
 
-For instance, [phase unfolding](../03_FORMALIZATION/D0/Geometry/PhaseUnfoldingQuasicrystal.lean) contains
-`quasicrystal_order_not_periodic_lattice`. Before using it to describe a detector,
-identify the detector's phase and establish the hypotheses on that phase.
+For instance, [phase unfolding](../03_FORMALIZATION/D0/Geometry/PhaseUnfoldingQuasicrystal.lean#L17-L38) gives a dense orbit with no positive period on the circle.
+`quasicrystal_order_not_periodic_lattice` packages irrationality and finite counts. A detector that reports one constant value
+would still give a periodic record. To transfer aperiodicity, specify what the detector distinguishes.
 
-Books 01–03 develop the construction. Book 05 explains evidence. Books 04 and 06–09
+Follow the [record in 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#010-active-supportfoundation-layer), [invariants in 02](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#020-active-mathematical-spine) and [action in 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#030-active-actionvariation-layer). [Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md) explains evidence. Books 04 and 06–09
 examine different uses of the construction and the additional inputs they need.
 
 ## 00.1 Standard-language protocol
 
-The meaning of an operation depends on its domain. Read these as possible mathematical implementations. State the actual map before using its properties.
+The meaning of an operation depends on its domain. These are possible mathematical implementations. Compression to a subspace uses an orthogonal sum. A partial trace needs a tensor product. An effect specifies a probability, while a second reading also requires the state update.
 
 ```math
 \begin{aligned}
-\text{archive} &:= \text{traced-out complement / unresolved environment},\\
+\text{archive} &:= \text{complement or environment at a specified cut},\\
 \text{forgetting} &:= \text{conditional expectation, partial trace, or RG coarse-graining},\\
-\text{readout} &:= \text{positive operator-valued instrument outcome},\\
-\text{terminal readout} &:= \text{rank-reducing absorbing measurement channel},\\
-\text{comparison protocol} &:= \text{external comparison protocol},\\
-\text{carrier} &:= \text{representation carrier or compact Lie carrier algebra}.
+\text{readout} &:= \text{outcome of a specified instrument},\\
+\text{terminal readout} &:= \text{final measurement in the protocol},\\
+\text{comparison protocol} &:= \text{specified test of retained evidence},\\
+\text{carrier} &:= \text{space on which the stated operations act}.
 \end{aligned}
 ```
 
 The D0 name is the framework identifier. The proof is the support object, the operator, the response functional, the quotient or coupling, and the falsification condition. A reader may ignore the D0 mnemonic and follow the standard object alone.
 
-In the [glossary](../02_REGISTRY/VOCABULARY.md), “forcing” means a reductio against M1. `MECH-LIMIT` marks a mechanism awaiting a limit or external step. `LEM` and `THE` in the proof numbering stand for lemma and theorem.
+In the [glossary](../02_REGISTRY/VOCABULARY.md), “forcing” means necessity within a stated class. A contradiction with M1 is one way to prove it. `MECH-LIMIT` marks a mechanism awaiting a limit or external step. `LEM` and `THE` in the proof numbering stand for lemma and theorem.
 
 ### The three status layers: CORE / FORMALISM / BRIDGE
 
@@ -124,13 +124,13 @@ Distinguish the internal construction, its mathematical representation and its i
 
 ### Finite observers and spectral resolution
 
-A finite graph admits a complete finite basis, including global eigenmodes. An infinite expansion used by a finite observer needs an effective truncation rule and a bound on the resulting error.
+On a finite graph the real symmetric adjacency matrix has an orthonormal eigenbasis, which can include global modes. An infinite expansion used for a finite prediction needs an effective truncation rule and a bound on the resulting error.
 
 Localized packets are one way to control resolution in scale and diffusion time. Their uniqueness does not follow from finite observation. The proposed UV/IR bound still requires a proof.
 
 A constrained Hamiltonian embedding is one possible comparison for active dynamics after auxiliary variables are eliminated. See `D0-CONSTRAINED-HAMILTONIAN-EMBEDDING-PASSPORT-001` for its scope.
 
-The static scene, order obstruction `[J,Y] ≠ 0`, archive delay and semigroup envelope constitute a mechanism (`D0-STATIC-TO-DYNAMICS-OWNER-001`, Book 06 §06.8.S). For status edits see `vp_continuation_no_status_only_diff.py` and the [frontier](../02_REGISTRY/frontier/continuation_frontier.csv).
+For the specified [finite operators](../03_FORMALIZATION/D0/Evolution/StaticToDynamicsOwner.lean#L39-L51) the three conclusions are $JY\ne YJ$, $k$ archive circulations in term $k$ and a factor $\varphi^{-1}$ per step. A common physical clock and a continuous evolution require further argument (`D0-STATIC-TO-DYNAMICS-OWNER-001`, [Book 06 §06.8.S](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#068s-static-to-dynamics-closure)). See [the status check](../04_CERTIFICATES/vp_continuation_no_status_only_diff.py) and the [frontier](../02_REGISTRY/frontier/continuation_frontier.csv).
 
 A named owner is a pointer to check, not evidence that every surrounding prose claim follows. Compare the exact theorem signature, hypotheses and carrier with the statement, and compare certificate inputs and executable checks with the claimed conclusion. The [Lean reference audit](../02_REGISTRY/LEAN_REFERENCE_AUDIT.md) records known mismatches and their current scope.
 
@@ -147,7 +147,7 @@ to answer a particular question must be demonstrated.
 
 The question is which features every implementation of a declared verification task must share.
 
-- **M1** excludes a decision that requires a privileged external catalogue. The formal test compares records for every permitted catalogue value.
+- **M1** excludes a decision that requires a privileged external catalogue. The [formal test](../03_FORMALIZATION/D0/Foundation/M1ClassAdmissibility.lean#L38-L50) holds the candidate fixed and compares its **outputs** for every pair of catalogue values.
 - **M1+** uses a canonical representative `Can(S)` when the equivalence class and an effective ordering are supplied.
 
 A theory can share this verification structure while having its own state space and dynamical law. Reusing its results requires the interpretation in §00.0.
@@ -166,7 +166,7 @@ Neither test alone gives a transition law. In the golden model, the particular n
 [M1Forced](../03_FORMALIZATION/D0/Foundation/M1Predicate.lean) requires a witness `a` satisfying a predicate and a proof that every witness equals `a`. Specify the predicate independently of the answer.
 
 - A search can prove a finite result if it covers the whole stated domain. Finding a good candidate in a larger class leaves uniqueness open.
-- For a reductio, assume an alternative and show that every such alternative violates a named requirement. See DEF-0.2.2 below.
+- For a reductio, assume an alternative and show that every such alternative violates a named requirement. See [DEF-0.2.2](#def-022--forcing-by-contradiction-via-exogenous-parameterization).
 
 Check where the assumptions enter.
 
@@ -185,17 +185,17 @@ The following proposal adds structure to the verification contract.
 
 Each use has a separate hypothesis.
 
-1. **Quadratic response.** In two real dimensions quarter-turn invariance (`QuarterTurnInvariant`) fixes the normalized quadratic in §00.15. Area preservation alone fails the test in `BornAreaPreservationNoGo` (`D0-BORN-AREA-PRESERVATION-INSUFFICIENT-NOGO-001`).
+1. **Quadratic response.** In two real dimensions quarter-turn invariance and unit calibration fix the quadratic in [§00.15](#0015-assertion-discipline). The [Lean proof](../03_FORMALIZATION/D0/Core/BornQuadraticResponse.lean#L37-L93) uses rational coefficients and inputs. An [area-preserving shear](../03_FORMALIZATION/D0/Core/BornAreaPreservationNoGo.lean#L41-L60) fixes $y^2$ while changing $x^2+y^2$ (`D0-BORN-AREA-PRESERVATION-INSUFFICIENT-NOGO-001`).
 2. **Fusion.** For the rule `τ ⊗ τ = 1 ⊕ τ` the positive dimension satisfies `d² = 1 + d`. The rule itself and the application of an index theorem require justification.
 3. **Symplectic extensions.** Adding conjugate pairs explains increments of two in this construction. It leaves the starting size and the number of zones to be justified.
-4. **Rank.** The specified scene adjacency has rank 3 and nullity 30. Identification with physical space or an action scale requires a map. See Book 03 §03.18 for `Λ_act = 38`.
+4. **Rank.** The specified scene adjacency has rank 3 and nullity 30. Identification with physical space or an action scale requires a map. The count [`Λ_act = 38`](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0318-counting-the-terminal-cycle) also uses a traversal rule and two orientations.
 
 The fusion object above is non-invertible. To infer irreversible evolution one must identify a physical time step and the records it loses.
 
 ### Carried objects and the feedback layer
 
 The toral model uses an integer automorphism T. Its return counts and traces are inputs to comparisons with other sectors.
-Observable sectors are represented by standard finite objects over this support: positive measurement outcomes, defect classes, holonomies, domain-wall operators, K0 gap labels and boundary-capacity saturation.  When a finite sector is split into retained and traced-out parts, the downstream closed-vacuum feedback layer may form the derived return-defect operator
+Observable sectors can carry measurement effects, defect classes, holonomies, domain-wall operators, K0 gap labels and boundary-capacity bounds. Given the orthogonal split and unitary step in §00.16, the one-step loss operator is
 
 ```math
 F_N=P_NU_N^\dagger Q_NU_NP_N,\qquad Q_N=I-P_N.
@@ -203,9 +203,9 @@ F_N=P_NU_N^\dagger Q_NU_NP_N,\qquad Q_N=I-P_N.
 
 For `D_N` a detector, `D_N† D_N` determines its response. The compressed step `P_N U_N P_N` evolves retained amplitudes. See §00.16 for the identity relating compression to `F_N`.
 
-`D0.Dynamics.InternalFeedbackResolvent` studies feedback on the full carrier. The condition `external_mirror_model_forbidden` excludes an outside mirror. Actual return to the retained sector needs dynamics.
+[InternalFeedbackResolvent](../03_FORMALIZATION/D0/Dynamics/InternalFeedbackResolvent.lean#L28-L50) counts possible slots and combines flags. In `external_mirror_model_forbidden`, `noOutside = true` is a premise. Neither a positive slot count nor a loss proves a later return. For example, a unitary swap takes a retained basis vector out in one step and back in two. A three-cycle can give the same first loss and no return at step two.
 
-`D0.Bridge.InterpretationSpine.InterpretationPackage` records physical interpretations separately.
+[`InterpretationPackage`](../03_FORMALIZATION/D0/Bridge/InterpretationSpine.lean) records physical interpretations separately.
 ## 00.3 Admissible measurement skeleton
 
 One model of a scale comparison uses `Q₀ > 0` and a fixed ratio `x > 1`. Write `Δ_x` for the declared test distinguishing scales.
@@ -226,13 +226,13 @@ Q_{k+j}=x^j Q_k.
 }
 ```
 
-In the model of Book 01 §01.6 the direct channel has weight `p` and the two-step return has multiplicative weight `p²`. If these exhaust the normalized response, then
+In [Book 01 §01.6](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#016-minimal-positive-response-closure-and-the-equation-pp21) the direct channel has positive weight `p` and the two-step return has multiplicative weight `p²`. If these exhaust the normalized response, then
 
 ```math
 p+p^2=1.
 ```
 
-Thus
+Taking the positive root and **identifying the scale ratio with the inverse direct weight** gives
 
 ```math
 p=\frac{\sqrt5-1}{2}=\varphi^{-1},
@@ -242,7 +242,7 @@ x=\frac1p=\varphi,
 \varphi^2=\varphi+1.
 ```
 
-[Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#066a-step-weights-and-the-golden-split) recovers these weights without specifying a return length. [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-precisely-must-the-two-probabilities-be-known) treats finite precision. [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-fresh-letters-reconstruct) gives the minimum work for a fair choice with no fixed deadline. Its [channel comparison](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#when-can-the-same-processor-meet-a-deadline) separates a finite number of states from a fixed work limit. The corresponding half-difference is
+[Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#066a-step-weights-and-the-golden-split) recovers these weights without specifying a return length by requiring the larger share to preserve the group of signed comparisons in both directions. [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-precisely-must-the-two-probabilities-be-known) treats finite precision. [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-fresh-letters-reconstruct) gives the minimum work for a fair choice with no fixed deadline. Its [channel comparison](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#when-can-the-same-processor-meet-a-deadline) separates a finite number of states from a fixed work limit. The corresponding half-difference is
 
 ```math
 \delta_0=\frac{\varphi^{-1}-\varphi^{-2}}{2}=\frac{\sqrt5-2}{2}.
@@ -264,7 +264,7 @@ Take $N\ge1$ independent letters $A,B$ of weights $p=\varphi^{-1}$ and $q=p^2$. 
 $$
 \varepsilon_N^* = \min_f \left|\Pr(f = 1) - \frac{1}{2}\right| = \frac{1}{2}\varphi^{-3N}.
 $$
-Write $z=\sum_w(-1)^{f(w)}P(w)=1-2\Pr(f=1)$. In $\mathbb Z[p]$, $z\equiv1\bmod 2$, so its integer norm is odd. Under conjugation $p\mapsto-\varphi$ we have $|z'|\le(\varphi+\varphi^2)^N=\varphi^{3N}$. Thus $|z|\ge1/|z'|\ge\varphi^{-3N}$. Equality requires all conjugate summands to share a sign, forcing parity up to inversion. It works since $p-q=p^3$, giving $\varepsilon_1^*=\delta_0$. This proof assumes a fixed word length and no auxiliary randomness.
+Write $z=\sum_w(-1)^{f(w)}P(w)=1-2\Pr(f=1)$. In $\mathbb Z[p]$, $z\equiv1\bmod 2$, so its integer norm is odd. Under conjugation $p\mapsto-\varphi$ we have $|z'|\le(\varphi+\varphi^2)^N=\varphi^{3N}$. Thus $|z|\ge1/|z'|\ge\varphi^{-3N}$. Equality requires all conjugate summands to share a sign, forcing parity up to inversion. It works since $p-q=p^3$, giving $\varepsilon_1^*=\delta_0$. This assumes a fixed length and no extra randomness. The [finite check](../04_CERTIFICATES/vp_golden_readout_symmetrization.py) tests all events through $N=6$. A stopping rule changes the class.
 
 ### 00.3c Operational independence defect on finite preparation records
 
@@ -276,13 +276,13 @@ Expanding gives a defect measurable from these event probabilities,
 $$
 \Delta = J - 2M + K = \sum_{a,b} (p_{ab} - u_a v_b)^2 \ge 0,
 $$
-which vanishes exactly for $p=u\otimes v$. Four copies define an event. Determining its probability requires repeated trials or a law. For independent unbiased estimates of the two nonzero marginal coincidence probabilities, second moments multiply. Their product estimates the joint coincidence probability with relative mean squared error $\rho$ satisfying $1+\rho_{A\otimes B}=(1+\rho_A)(1+\rho_B)$.
+which vanishes exactly for $p=u\otimes v$. Four copies define an event. Estimating its probability requires repeated trials. For independent unbiased estimators of the two marginal coincidence probabilities, the product estimates $K$, the coincidence probability for independent marginals. The relative mean squared errors obey $1+\rho_K=(1+\rho_A)(1+\rho_B)$ by multiplication of second moments. Under independence $K=J$. For $A=B$ a single fair bit, $J=1/2$ but $M=K=1/4$, so $\Delta=1/4$. [Check the three sums](../04_CERTIFICATES/vp_preparation_factorization_and_finite_cost.py#L15-L33).
 
 ## 00.3d External-input ledger after the two-channel origin
 
-Keep three steps separate. The toral return calculation (`D0-TORAL-ORIGIN-OF-QT-NONCIRCULAR-001`, `D0-TORAL-ORIGIN-OF-P2-001`) and binary inventory (`D0-TYPED-LADDER-CENTERING-FORCES-Q2R2-001`, `D0-TYPED-INVENTORY-ORIGIN-OF-QT-001`) agree on four roles, step 2, eight signed roles, centre 11 and modulus 44 (`D0-TWO-CHANNEL-SCENE-WELD-001`). The resulting zone sizes give `P₂ = (9² + 11² + 13²)/33² = 371/1089`.
+Compare the [return group](../04_CERTIFICATES/vp_toral_return_group_origin_of_scene.py) and the [typed inventory](../04_CERTIFICATES/vp_typed_ladder_centering_and_two_channel_weld.py) at the level of counts. The toral return calculation (`D0-TORAL-ORIGIN-OF-QT-NONCIRCULAR-001`, `D0-TORAL-ORIGIN-OF-P2-001`) and binary inventory (`D0-TYPED-LADDER-CENTERING-FORCES-Q2R2-001`, `D0-TYPED-INVENTORY-ORIGIN-OF-QT-001`) agree on four roles, step 2, eight signed roles, centre 11 and modulus 44 (`D0-TWO-CHANNEL-SCENE-WELD-001`). The resulting zone sizes give `P₂ = (9² + 11² + 13²)/33² = 371/1089`.
 
-For `T ∈ GL₂(ℤ)`, unit first and second return counts give determinant −1 and absolute trace 1 (`D0-GLOBAL-RETURN-STERILITY-GOLDEN-FORCING-001`). Transitivity modulo two alone tests parity, so it cannot replace the integer counts (`D0-TRANSITIVE-DEFECT-AND-COLLISION-UNIQUENESS-001`). Requiring capacity at least nine and choosing the first qualifying return gives 11 (`D0-M1-MINIMALITY-THRESHOLD-FORCING-001`). The constant-step and representation tests use their own hypotheses (`D0-STEP-TWO-AND-LINE-COUNT-NOGO-001`, `D0-M1-REPRESENTATION-UNIQUENESS-001`, `D0-THREE-ZONES-SEED-ORBIT-IDENTIFICATION-001`). A physical application must supply those hypotheses.
+For `T ∈ GL₂(ℤ)`, unit first and second return counts give determinant −1 and absolute trace 1 (`D0-GLOBAL-RETURN-STERILITY-GOLDEN-FORCING-001`). Transitivity modulo two alone tests parity, so it cannot replace the integer counts (`D0-TRANSITIVE-DEFECT-AND-COLLISION-UNIQUENESS-001`). For the [specified lift](../03_FORMALIZATION/D0/Geometry/ToralLucasPeriodicSeed.lean#L12-L39), the counts begin $1,1,4,5,11$. Requiring capacity at least nine and choosing the first qualifying return gives 11 (`D0-M1-MINIMALITY-THRESHOLD-FORCING-001`). The constant-step and representation tests use their own hypotheses (`D0-STEP-TWO-AND-LINE-COUNT-NOGO-001`, `D0-M1-REPRESENTATION-UNIQUENESS-001`, `D0-THREE-ZONES-SEED-ORBIT-IDENTIFICATION-001`). A physical application must supply those hypotheses.
 
 ## 00.3e Popperian bootstrap: falsifiability forces the functional tuple
 
@@ -301,7 +301,7 @@ From these inputs the Lean file proves the following.
 - `alternative_burden` applies within this definition. `killing_test_does_not_fix_line_card` and `killing_test_does_not_fix_record_card` exhibit different implementations.
 
 [EndogenousActionQuantum](../03_FORMALIZATION/D0/Foundation/EndogenousActionQuantum.lean) (`D0-ENDOGENOUS-ACTION-QUANTUM-001`) adds `ActionProtocol`.
-- `endogenous_action_quantum_minimal` uses the unit floor in `action_nontrivial`. Every cost profile above it is allowed, with arbitrary nonnegative excess on each ordered pair of distinct states.
+- `endogenous_action_quantum_minimal` uses the unit floor in `action_nontrivial`. Every cost profile at or above it is allowed, with arbitrary nonnegative excess on each ordered pair of distinct states. A lower bound need never be paid exactly, as when every change costs two.
 - `subquantum_collapse` says a threshold detector returns false for `0 < s < 1`. It does not identify the underlying transition with the identity.
 - `relative_action_scale_invariant` preserves ratios under common positive rescaling. It leaves the return price open. Even two agreeing lines can admit a forward cost of 2 and a least return cost of 4 with all closed bills unchanged. See [the counterexample](../90_ARCHIVE/d0_strategy_2026_12_21/D0PaidReturn.lean#L95-L120) and Book 03 §03.3.0a.
 
@@ -317,13 +317,13 @@ S_{D0}^\varphi=(S_{D0},\mu_\varphi),
 \mu(A)=\varphi^{-1},\quad \mu(B)=\varphi^{-2}.
 ```
 
-The ambient condensed test functor
+On a profinite test space $S$, the ambient condensed object associated to a topological space $X$ assigns the set of continuous maps into $X$, with restriction by precomposition.
 
 ```math
 \underline X(S)=\operatorname{Hom}_{Top}(S,X)
 ```
 
-A continuous map need not be an available physical operation. The model restricts to finite readouts with the following additional conditions.
+In the example below take $X=M$, the outcome space, and $S=S_{D0}$ with the product topology. The superscript on the support also records the measure. Physical access imposes additional conditions on the chosen finite readouts.
 
 ```math
 \boxed{
@@ -358,7 +358,7 @@ In this grammar four roles label four operations. These labels are distinct from
 Together with the sign/conjugate branch they form
 
 ```math
-ABCD\times\{+,-\}\Rightarrow\Omega_8.
+\{A,B,C,D\}\times\{+,-\}\simeq\Omega_8.
 ```
 
 Adding a separate address witness gives
@@ -375,11 +375,11 @@ V_9\rightarrow V_{11}\rightarrow V_{13},
 K(9,11,13).
 ```
 
-The arrows denote increasing capacities. They do not define dynamics. Book 01 builds the scene and Book 02 studies its invariants.
+The arrows denote increasing capacities. They do not define dynamics. [Book 01 §01.8](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#018-from-eight-oriented-terminal-role-states-ω8-to-v9-and-construction-of-the-finite-incidence-graph) builds the scene and [Book 02](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#020-active-mathematical-spine) studies its invariants.
 
 ## 00.6 The scientific reading order
 
-For the direct route to gravity, read 00 → 01 → 02 → 03 → 06 → 07. Use 05 to check evidence at each step. The full reading order is
+For the direct route to gravity, read 00 → [01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md) → [02](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md) → [03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md) → [06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md) → [07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md). Use [05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md) to check evidence at each step. The full reading order is
 
 ```text
 00 entry contract
@@ -393,7 +393,7 @@ For the direct route to gravity, read 00 → 01 → 02 → 03 → 06 → 07. Use
 08 cosmology and survey transfer, 09 gravitational waves and interferometry
 ```
 
-Books 04, 08 and 09 develop additional applications. A comparison there cannot justify an input used earlier.
+Books 04, 08 and 09 apply the earlier models to matter, survey comparisons and interferometry. A measurement used for calibration must be marked as an input when the same data are later used to evaluate a prediction.
 
 ### 00.6A The scope of the coding argument
 
@@ -403,17 +403,17 @@ A real parameter can have a finite description. A finite rational approximation 
 
 In a fixed coding language compare the descriptions of a rule and a rule with auxiliary data. A shorter description may take more steps to execute. The cost of describing a rule, the memory used to keep its output and the physical price of carrying it out require separate accounts.
 
-Even a unique shortest description within a coding convention leaves the dynamical law open. See [ProspectiveExecution](../03_FORMALIZATION/D0/Foundation/ProspectiveExecution.lean) for the explicit optimality assumption.
+Even a unique shortest description within a coding convention leaves the dynamical law open. In [ProspectiveExecution](../03_FORMALIZATION/D0/Foundation/ProspectiveExecution.lean#L147-L157) optimality is assumed. To apply it, supply the admissible continuations, the task they must accomplish and their full price.
 
 ## 00.7 Relation to established physics
 
-The following arrows are proposed directions of interpretation. Each needs its own map and hypotheses.
+These arrows indicate proposed interpretations. They require maps and hypotheses. The [one-family GR argument](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) has its own direct construction.
 
 ```math
-D0\overset{\mathcal D_Q}{\longrightarrow}QM/QFT\overset{\mathcal D_C}{\longrightarrow}classical/GR/cosmology.
+\mathrm{D0}\overset{\mathcal D_Q}{\longrightarrow}\mathrm{QM/QFT}\overset{\mathcal D_C}{\longrightarrow}\text{classical physics, GR or cosmology}.
 ```
 
-A Standard-Model comparison uses a typed dressing functor, not a hidden fit:
+In the following [Standard Model comparison](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0419-bare-invariants-and-dressed-comparison-values), $O$ is the bare quantity. Specify the matching data $\tau$, scale prescription $s_K$, radiative map $\mathcal R_{SM}$ and conventions $\mathcal P$ for phases and names before evaluating the expression.
 
 ```math
 \mathfrak D_{SM}^{D0}(\tau)[O]
@@ -423,7 +423,7 @@ A Standard-Model comparison uses a typed dressing functor, not a hidden fit:
 \mathcal P_{name}.
 ```
 
-The functor may apply ordinary radiative, renormalization and naming conventions.  It may not change the D0 support operator, choose a post-hoc permutation, or introduce a second mass/action scale.
+State the domains so the displayed products make sense. Calling the dressing map a functor also requires identities and composition to be respected. The comparison must preserve the D0 support operator, fix the permutation in advance and disclose the common mass or action scale.
 
 ## 00.8 Proof ownership and promotion discipline
 
@@ -441,19 +441,19 @@ The following reductio is useful when an alternative would require an externally
 
 ### DEF-0.2.2 — forcing-by-contradiction via exogenous parameterization
 
-To prove a statement `X` by this route, first check that the class is inhabited and that its constraints do not already stipulate `X`.
+To prove a statement `X` by this route, exhibit a preparation and allowed operations independently of `X`. State what would refute `X` and which evidence lets a second reader repeat the test without relying on the first verdict.
 
 ```text
-(i)   assume not-X;
-(ii)  for every such alternative, identify a required datum theta
-      unavailable from the admitted preparation, rules and operations;
-(iii) show which test or reproducible operation needs theta;
-(iv)  rule out a change of representation or a permitted internal source
-      for theta, so the remaining obligation contradicts M1;
-(v)   so not-X is impossible and X is forced.  []
+(i)   assume an admissible alternative under which X fails.
+(ii)  For every such alternative identify the required extra datum theta.
+      Explain why the verification protocol itself does not supply it.
+(iii) Show which verdict or law changes when theta changes.
+(iv)  Exclude equivalent representations and every permitted internal
+      source for theta. The remaining compulsory choice violates M1.
+(v)   This excludes every admissible counterexample to X.
 ```
 
-This procedure tests necessity relative to the inputs. A failed attempt to construct an alternative supplies no general exclusion.
+Apply the same test to the proposed rule. Two deterministic formulas can encode two different choices. If both survive and disagree on a required answer, uniqueness fails. Failure to find a rival leaves the exclusion open.
 
 **Standard-language note.** This is ordinary proof by contradiction. M1 supplies the constraint. The term “forcing” here has no set-theoretic meaning.
 
@@ -464,13 +464,13 @@ If an extra degree of freedom is invisible today, test its effect on future read
 For a minimality claim, fix the task, alternatives, cost and conditions for a tie.
 
 ```text
-(A) assume an equivalent description of smaller complexity, or of other structure;
-(B) show it either violates M1 (introduces an obligatory selection super-structure / catalog)
-    or contradicts the canonization rule (DEF 0.5.x ordering, owner GOLDEN §0.5);
-(C) conclude the chosen description is minimal-canonical.
+(A) Exhibit an admissible description and give its cost.
+(B) Exclude every lower cost on the same task and inputs.
+(C) Among ties, prove that the declared order has a least representative
+    and that the exhibited description is that representative.
 ```
 
-Existence, optimality and uniqueness are distinct. If only the observable result must be unique, prove equivalence of all minimizers on the required tests. To claim physical selection, also show that the actual process attains the bound.
+Existence, optimality and uniqueness are distinct. [Length then lexicographic order](#the-law-the-firewall-enforces-m1) is one possible convention. If only the observable result must be unique, prove equivalence of all minimizers on the required tests. To claim physical selection, also show that the actual process attains the bound.
 
 ### From a finite result to a physical test
 
@@ -502,7 +502,7 @@ Fix the expression class and selection rule before comparison. Check the size of
 \#\operatorname{argmin}_{x\in\mathcal A} S_{\rm gate}(x)=1\quad\text{is a claim to prove.}
 ```
 
-The hostile-reading question is mandatory:
+Before accepting a numerical match, ask
 
 ```math
 \text{Could a different admissible finite expression hit the same benchmark?}
@@ -514,10 +514,10 @@ If so, show which independent criterion separates the candidates or report the a
 
 The question is whether reproducing the result requires an unaccounted choice.
 
-**Exogenous parameter — the thing M1 forbids.** An *exogenous parameter* (background dependence) is required-but-underivable structure — a constant table, an exception list, an external label, an index-scheme, a choice rule — satisfying all three clauses at once:
+**Exogenous parameter.** Consider a datum required to reproduce the result. It might be a table, an exception, a label or a rule selecting between formulas. The following three conditions together make it exogenous here.
 
-1. it is **not derived** inside the corpus (does not follow from the axioms);
-2. it **affects the result** or the statement of the laws;
+1. no allowed internal source can provide it from the stated preparation and operations,
+2. it affects the result or the statement of the laws, and
 3. it is **not an inevitable part of the distinguishability protocol**.
 
 A mass table is external input if a purported prediction has to read the mass from it. The same table can serve as a test after the prediction has been frozen.
@@ -547,13 +547,13 @@ Replacing an already retained history has a different requirement. The replaceme
 
 The criterion for dropping a register is thus relative to the task. A lossless description for one question may fail for a later question.
 
-**M1+ and canonical forms.** For a nonempty class of finite strings over a finite ordered alphabet, length followed by lexicographic order gives a least element. To compute it, supply a decision procedure or an effective normal form. A proof using only the quotient may avoid choosing representatives entirely.
+**M1+ and canonical forms.** For a nonempty class of finite strings over a finite ordered alphabet, length followed by lexicographic order gives a least element. To compute it, supply a membership test and enumerate in that order, or give a procedure proved to return the least form. A proof using only the quotient may avoid choosing representatives entirely.
 
 ### The science/numerology boundary is instrumental, not aesthetic
 
 The positive root calculation in §00.3 is exact. Using the same number in an unrelated observable still needs an independent argument.
 
-- **Example.** `710/113 = 2·355/113` approximates `2π`. The decompositions `710 = 2·D_Σ·(2|V|+D_Σ)` and `113 = (|ABCD|+1)·d₁₃+|V₁₃|` only help if the grammar and selection criterion were fixed before comparison. See `D0-EW-WINDOW-FORCING-001` and Book 05 §05.8.R.
+- **Example.** For a natural numerator and $1\le m\le113$, [only $710/113$](../03_FORMALIZATION/D0/Geometry/PhaseReturnBranchCount.lean#L52-L90) approximates $2\pi$ within $10^{-6}$ in **ratio**. The displacement $\lvert710-113\cdot2\pi\rvert$ exceeds that tolerance (`D0-EW-WINDOW-FORCING-001`). The decompositions `710 = 2·D_Σ·(2|V|+D_Σ)` and `113 = (|ABCD|+1)·d₁₃+|V₁₃|` still require independent choices of grammar and criterion. See [Book 07 §07.23](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0723-return-windows-and-residue-counts).
 - **Test.** Record alternatives, fitted quantities and independent measurements. Count shared inputs only once.
 
 **Expected accidental matches.** With a predeclared grammar and approximately constant local density of candidates, a first estimate is
@@ -564,10 +564,10 @@ E[\text{accidental}] \simeq (\text{local density})\times 2\,|\text{miss}|.
 
 State the null model and account for searches over multiple families. Correlated CKM quantities, for example, need a joint test. The estimate alone gives no significance level.
 
-Two rejected arguments illustrate the procedure.
+Two [discarded comparisons](https://github.com/gvakhrushev/d0_15/blob/3f7b2b63febe3014e1c4def4cac625d69520a12e/01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#L567-L572) illustrate the procedure.
 
-- `sin² θ₁₂ = 9/40` lacked an independently justified denominator in the proposed construction.
-- `|λ₃|/|λ₂| ≈ 2/φ` had a reported 0.15% discrepancy in a dense family of alternatives.
+- The proposed `sin² θ₁₂ = 9/40` lacked an independently justified denominator. Keep it separate from the [current mixing comparison](../05_EXPERIMENTS/passport_pmns.md).
+- For the two negative roots of the [unnormalized zone cubic](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02184-the-zone-matrix-m-and-its-active-spectrum), the ratio of larger to smaller modulus is about $12.07909949/9.75828291\simeq1.23783043$ to eight places. Relative to $2/\varphi$ this misses by about $0.143\%$. A significance claim would also require a reproducible count of the alternatives.
 
 A useful certificate includes a test that can fail on a relevant input.
 
@@ -578,20 +578,20 @@ applications. A failed identification can often be seen before running a numeric
 
 **Dimension.** The rank of the Leech lattice is 24. The kernel of the scene adjacency matrix has
 dimension 30. A construction involving the lattice
-in Book 02 §02.18 does not identify these spaces.
+in [Book 02 §02.18](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02183-the-dimension-8-forcing-network-synthesis) does not identify these spaces.
 
 **Symmetry.** Triality permutes the three eight-dimensional
 representations `V, Δ₊, Δ₋`. Identifying them with three
 fermion families would require maps of representations and
 observables. A shared count does not give those maps.
 
-**Compactness.** The value `3/8` in `D0-COMPACTNESS-DEF-FORCING-001`
-uses the proposed ratio of rank to signed roles. It cannot
-be attributed to the Weinberg–Witten theorem. It takes a separate
-argument to transfer an internal ratio to a physical threshold.
+**Compactness.** [`D0-COMPACTNESS-DEF-FORCING-001`](../03_FORMALIZATION/D0/Gravity/CompactnessLimit.lean#L61-L67)
+compares $1/2$ at radius $2m$ with $3/8$ at radius $8m/3$. The arithmetic $3/|\Omega_8|=3/8$
+supplies no radius. Neither the count nor the Weinberg–Witten theorem selects the
+[initial or final compactness](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#07511-which-radius) of a physical star.
 
-**Substitution systems.** Use the two-letter spectral result only in its stated class. An
-application to a larger alphabet must provide a theorem applicable to the actual substitution.
+**Substitution systems.** [Hollander and Solomyak](https://doi.org/10.1017/S0143385702001384) give pure discrete spectrum for a two-symbol Pisot substitution system. An
+application to a larger alphabet or to a different [symbolic model](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#066c-from-steps-to-continuous-and-symbolic-descriptions) needs its own justification.
 
 **Integrability.** A theorem that associates leaves
 with an involutive distribution still requires
@@ -602,48 +602,48 @@ the operation on each and the equality to check. A
 failure of the equality rules out that map. If no map
 is known, leave that particular application open.
 
-Book 05 §05.8.R explains how to report the missing hypothesis. Book 02 supplies examples
+[Book 05 §05.8.R](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#058r-reviewing-a-necessity-claim) explains how to report the missing hypothesis. Book 02 supplies examples
 of invariants that admit several representations with identical numerical readouts.
 
 Book 01 owns the detector weights, role alphabet and finite support. Book 03 defines the action section.
 ## 00.9a Gap-label firewall
 
-A spectral number is admissible only if it is owned by:
+To propose a gap label for a spectral readout, follow [Book 02 §02.K](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02k-k-theory--gap-labeling-proof-spine).
 
-1. a frozen finite operator;
-2. a tiling-hull carrier;
-3. a K-theory / K0 Gap Label or explicit spectral certificate;
-4. an optional external passport.
+1. Freeze the operator and its finite approximants.
+2. Specify the hull, trace and passage to the limit.
+3. Exhibit the gap and compute its label, or state exactly which finite spectrum was certified.
+4. For an external comparison add the corresponding passport.
 
-K-theory and Gap Labeling cannot tune an operator after comparison.
-They label spectra of frozen operators.
+An allowed $K_0$ label restricts the integrated density of states in a gap. Showing that the gap actually opens may need a stronger theorem.
+Choosing the operator after seeing a match would reverse the test.
 
 ## 00.10 Benchmark closure table
 
-The entries below reproduce model outputs and proposed comparisons. The input column describes the proposed protocol. It does not certify independence, current observational agreement or full pipeline replay.
+The [benchmark table in Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0531-benchmark-inputs-and-comparisons)
+lists the model outputs and the proposed external comparisons.
+Read the last column first. For each quantity, record the measurements
+that fixed its units, scale, operator and parameters.
 
-| Object | D0 status | Readout/observable-transfer role | External comparison role | Used as input? |
-|---|---|---:|---|---|
-| electron full cycle | section dictionary | `Λ_act=38 m_e c^2` | SI unit section | yes, section only |
-| neutron lifetime | proposed single-section transfer | `877.8706191589381 s` | bottle/beam lifetime | no |
-| `M_Z` | bare EW radial readout | `91180.882562 MeV` | pole/RG dressing | no |
-| `M_W` | bare EW ratio readout | `80359.420522 MeV` | pole/RG dressing | no |
-| `m_μ/m_e` | lepton generation readout | `206.769987111730` | PDG mass comparison | no |
-| scalar amplitude | survey comparison protocol | `2.0553825512209827×10^-9` | CLASS/CAMB likelihood | no |
-| Newton coupling | Planck-shadow bridge | `G_N^{D0}` | CODATA stress test | no |
-| Born probabilities | calibrated quadratic response | finite trace ratio | QM/QFT comparison | no |
+For example, using the electron mass to convert a cycle into seconds
+sets a unit. A later lifetime calculation inherits that calibration.
+An independent test must keep it fixed when the comparison data change.
+
+The [status board](../02_REGISTRY/STATUS_BOARD.md) reports the size of
+selected discrepancies and specifies which uncertainties enter them.
+The [review tests](../02_REGISTRY/REVIEW_TESTS.md) give the failure criteria.
 
 ## 00.11 Spectrum before transfer
 
 A static coefficient alone rarely supplies a prediction. Even for a fixed finite operator, the trace over all modes and the trace over a selected band answer different questions.
 
-For example, a zero eigenvalue contributes one to the heat trace and nothing to the weighted energy numerator. Removing this mode changes the normalized mean. If the detector sees only positive modes, justify that selection before comparing means.
+For example, a zero eigenvalue contributes one to the heat trace and nothing to the energy numerator. For a positive semidefinite operator with at least one positive eigenvalue, dropping the zero modes therefore raises the heat-weighted mean energy. Justify that selection before comparing means.
 
 | Step | What to fix |
 |---|---|
 | Coefficient | Give its definition, units and assumptions. |
 | Spectrum | Name the operator, support, multiplicities and zero modes. |
-| Window | Derive the weights from the proposed $S_{DE}$, heat trace, memory response or finite return. |
+| Window | Derive the weights from the proposed $S_{DE}$ (Book 08), heat trace, memory response or finite return. |
 | Transfer | Give the map to the observed quantity, including its calibration. |
 | Test | Reserve independent data and specify the negative controls. |
 
@@ -652,15 +652,15 @@ It cannot identify which intermediate choice was necessary.
 If a coefficient was chosen from the same data,
 report it as a fit.
 
-For the BAO/S_DE example see [Book 08](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md). Separate the finite window from the survey likelihood.
+For the [BAO example](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md), separate the finite $S_{DE}$ window from the survey likelihood.
 
 ## 00.12 Bridge austerity
 
-All external bridges are typed.  The following are downstream applications of finite readout, not new foundations:
+A physical comparison requires a map with a specified domain. Examples have different levels of support.
 
 - Standard Model and QFT: dressing and operator-comparison languages after finite support and response are fixed.
 - The [gravity application](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) carries one paid history through the joint equations and both directions of the refinement limit.
-- F-theory/carrier geometry: tested carrier application, not the source of D0.
+- [F-theory and carrier geometry](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0418-external-carrier-and-stringf-theory-comparison) require an explicit match of orientation, chirality and observations.
 - Cosmology: survey readout of archive pressure and finite-window transfer.
 - Collider physics: transition probability, area section, luminosity/PDF/cuts/detector pipeline.
 
@@ -685,10 +685,10 @@ A proof object owns the theorem.  A certificate evaluates a finite invariant or 
 
 Apply the distinction in §00.1 to the assumptions and to the conclusion separately.
 
-**CORE.**  A CORE statement is derivable *only* from the axioms and constructions of the corpus inside the internal algebra — typically `\mathbb Q(\varphi)` (the field BOOK_01 forces from `p+p^2=1`; see BOOK_01 §01.6) and the finite combinatorial objects of the scene `K(9,11,13)` — with no appeal to external numerical constants and no hand-chosen SI scale.  A CORE statement must be:
+**CORE.** Derive the claim from the stated axioms and internal constructions without external numerical constants or a hand-chosen SI scale. Examples include the finite counts of $K(9,11,13)$ and arithmetic in $\mathbb Q(\varphi)$, the **smallest field over the rationals** containing the positive solution of $p+p^2=1$. That equation does not exclude a larger field. Check three requirements.
 
 1. **finite/constructive** — it is an explicit construction, not an existence claim resting on choice or a continuum limit;
-2. **representation-invariant** — invariant under any computable bijective re-encoding `f` of codes that preserves meaning-equivalence and the distinguishability bit `\Delta`; changing alphabet/encoding moves only the carrier, never the `{0,1}` content;
+2. **representation-invariant** — a computable bijective change of codes preserving the operations, meaning and distinguishability bit $\Delta$ must preserve the claimed content.
 3. **checked at the claimed precision**. For exact agreement prove equality. For an error budget such as `ε²` state the norm, normalization and justification for that budget.
 
 When using canonical forms, also verify that recoding commutes with the operations in the claim. A least string alone does not supply this property.
@@ -725,13 +725,13 @@ D0 uses finite-registration terminology because its primitive object is a finite
 |---|---|---|
 | condensed/profinite support | inverse system of finite test spaces; finite quotients of a profinite object | not a smooth spacetime primitive |
 | D0-admissible subfunctor | finite-factorizing observable functor with response, halt and projection compatibility | not all continuous maps are physical observables |
-| archive complement | traced-out / unresolved / quotient sector of a finite measurement | not a hidden matter sector by default |
+| archive complement | sector left unresolved by a specified cut | a tensor factor for partial trace needs separate data |
 | forgetting map | finite quotient, partial trace, decoherence map, or Wilsonian coarse-graining depending on sector | the sector must declare which one is used |
-| terminal-destructive readout | inelastic/projection-like terminal response; a positive trace of a finite operator | not a reusable numerical correction |
+| terminal-destructive readout | operation merging inputs distinguishable by an earlier test | give the lost distinction and the affected future reading |
 | archive pressure | boundary/complement response entering a finite window or survey transfer | not a primitive dark fluid unless a separate operator is declared |
 | dressing functor | EFT/RG/scheme-dependent comparison map from a bare D0 object to an external observable | cannot introduce new fields, scales or fitted exponents |
 | comparison protocol | typed comparison with an external table, covariance, experiment or survey | not identical to a core theorem |
-| forcing | contradiction with M1 within a stated class | check that the class is justified |
+| forcing | necessity in a stated class, for example by contradiction with M1 | justify the class |
 | M1 | independence from an obligatory catalogue | give the records and test |
 | `MECH-LIMIT` | established mechanism with a remaining limit | name the missing estimate |
 | `THE` | theorem | inspect its hypotheses |
@@ -740,14 +740,14 @@ For comparison with another theory, specify the carrier, observable and units on
 
 ## 00.14a Theory-improvement rule: no decorative layer
 
-An improvement resolves a concrete ambiguity. For a finite selector, identify its candidate set and explain how a tie is excluded. In Book 04, uniqueness of a CKM matrix at a fixed origin leaves the origin to be selected. In Book 07, a spin-2 quotient leaves the nonlinear dynamics to be derived.
+An improvement resolves a concrete ambiguity. For a finite selector, identify its candidate set and explain how a tie is excluded. In [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0410-ckm-basis-selection-and-mixing), uniqueness at a fixed origin leaves the origin to be selected. A spin-2 quotient alone leaves the nonlinear dynamics open. See the [independent argument for one GR family](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md).
 
 **Which part of a payment can be checked?** Compare two represented states in the same experiment with the same tests. Three questions require different evidence.
 
 | Question | What suffices | What remains free |
 |---|---|---|
-| Did the state change? | A finite continuation and test with different answers. Under `ActionProtocol` this is equivalent to [positive cost](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidExistence.lean#L16-L32) between the represented states. | The amount above the unit floor. |
-| Where do two bills differ? | With one tariff and readable ordered endpoints, a changed bill implies a changed endpoint at [one of the two positions](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidTrace.lean#L44-L60). | An unknown tariff. |
+| Did the state change? | A finite continuation and test with different answers. For `TheoryVerification` of the future profiles and `ActionProtocol` this is equivalent to [positive cost](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidExistence.lean#L16-L36) between the represented states. | The amount above the unit floor. |
+| Where do two bills differ? | With one tariff and a `SigmaWitness` giving readable ordered endpoints, a changed bill implies a changed endpoint at [one of the two positions](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidTrace.lean#L44-L60). | An unknown tariff. |
 | Did a continuation disappear? | An executable word with a [finite stopping point](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidFutures.lean#L29-L41) loses at least one continuation after its first execution. | Positive cost alone allows all commands to remain executable. |
 
 **A total does not determine the first payment.** Keep three distinct represented states $x,y,z$ and the same archive of $x\to y\to z$. One symmetric tariff charges 2 then 1. Another charges 1 then 2. Both respect the unit floor and give the same total 3. A decoder using only the archive and this total must give the same answer in both cases and hence fails for one. See [no_tariff_free_decoder](../90_ARCHIVE/d0_paid_existence_2026_12_21/PaidTrace.lean#L61-L82).
@@ -762,16 +762,16 @@ Cite a result at the strongest scope for which the evidence supplies all the hyp
 **Example.** Quarter-turn invariance of $a x^2 + bxy + c y^2$ gives $a=c$ and $b=0$ by coefficient comparison.
 Unit calibration fixes the remaining scalar. Probabilities then require normalization by a positive total.
 
-**Application to the price of a history.** A change of represented state can be detected by some allowed test.
+**Application to the price of a history.** A change of represented state is witnessed by some allowed continuation and test when the representation identifies exactly the equal future profiles.
 There is no guarantee that the test is already in the retained record, that performing it preserves interference,
 or that the work is proportional to the number of bits read.
-For the effect of adding one bit see [Book 03 §03.3.0a](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L164-L176).
+For the effect of adding one bit see [Book 03 §03.3.0a](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0330a-work-and-information-along-a-history).
 
 ## 00.17 Self-substrate trace and informational mechanics
 
-D0 assumes no external vacuum, no external observer and no background arena. Motion is the production of an internal trace by the same finite substrate that continues to evolve. A detector is an internal terminal readout node; an observer is not a primitive.
+The internal-trace model assumes no external vacuum, observer or background arena. It describes motion through readable changes made by the evolving substrate. A detector acts inside that substrate. The split below measures a transfer of amplitude. An application must also specify how it creates a readable record.
 
-For a retained/traced split
+For the orthogonal split and the unitary step of [§00.16](#0016-active-entry-contract),
 
 $$
 \mathcal H_N=\mathcal H_N^{ret}\oplus\mathcal H_N^{tr},
@@ -779,7 +779,7 @@ $$
 P_N+Q_N=I,
 $$
 
-the trace intensity of a retained state $\psi$ is
+define the trace intensity of a retained state $\psi$ by
 
 $$
 \langle\psi,F_N\psi\rangle=\|Q_NU_NP_N\psi\|^2,
@@ -791,18 +791,39 @@ This identity quantifies leakage into the complement. A recorded event needs a r
 
 ## 00.18 A worked test of the gravity claim
 
-The [study of the missing equation](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#1-d0-и-недостающее-уравнение) poses a concrete question. Suppose a history passes every comparison of mixed fluxes, every local scale test and the relative scalar equation. Is that enough to derive gravity with the two specified scalar fields? **No.** There is a smooth expanding history with exactly those properties. At unit time its energy error is $15/16$. Its two scalar errors are both $-5/8$.
+[Book 07 §07.57](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0757-a-worked-test-of-the-gravity-claim)
+tracks the missing energy equation through the field test. Follow the
+links there to check each step against its original evidence.
 
-There is a precise repair on smooth connected regions, once the independent link and internal equations hold. The [calculation in Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) leaves one constant. One absolute energy comparison fixes it. This example shows why the allowed operations have to be specified before concluding that a solution passes.
+## 00.19 Independent verification
 
-| Step | What would decide the issue? |
-|---|---|
-| [Identify the operation](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#1-как-проверить-вывод-ото-из-d0) | [Which holder can distinguish the histories before the deadline?](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0125-who-can-distinguish-two-histories-in-time) A final answer can arrive too late. |
-| Compare full prices | [Change the scales on the issued data](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03273-use-the-issued-centre-unchanged) and keep both sides of every independent field variation. |
-| Identify the events | [Exclude packet order and uncontrolled registration density](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points) before interpreting a graph as a spacetime sample. |
-| Check the result | With the issued record use [the two legs before a return](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return). With physical volume use [order](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure) or [clock moments](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#two-clock-readings-per-event). With calibrated [geodesics](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0756-five-geodesics-for-energy-seven-for-curvature) the volume is unnecessary. |
-| Try to refute it | [Change the relative payment](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0425-distinguishing-a-matter-weight-from-a-volume-term), [bend a scalar trajectory](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#controls-with-identical-stress-or-zero-trace) and [test a null source](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0910-a-scalar-wave-and-a-change-in-the-metric-source). |
+To repeat the comparison in the opening example, a second reader needs
+the preparation, the permitted operations and the evidence left after
+the measurement. Suppose both readers consult the same erroneous lookup
+table. Their answers can agree on every run. Change the table while keeping
+the preparation fixed. If the verdict changes, the table supplied an input
+that must be disclosed.
 
-[Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0530-four-ways-to-reject-a-gravity-interpretation) gives the controls. In the [accepted family](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) the receiver must give the old answer on the first return. The full price tests both signs of all 74 variations, including the temporal one that rules out this expanding solution. A different apparatus would need its own derivation.
+This separates three tests.
 
-**What if the first return is inaccessible?** [Compare the two commands at the end](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#can-the-first-return-be-left-unread). A reader can tell which preparation was sent. A reader can also tell whether the commands differed on any given signed word. On wrong fields these two tests can succeed in separate trials. [The exact loss in Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-still-be-asked-after-an-exact-answer) tests whether the second question is still answerable once the first has been answered. Specifying the records that must survive a reading is part of the physics.
+1. Can the record distinguish the alternatives that require different answers?
+2. Can a second reader reconstruct the comparison from the disclosed data?
+3. Does any compulsory outside catalogue decide the result?
+
+D0 uses these tests when choosing a physical interpretation. The finite
+contract in [§00.3e](#003e-popperian-bootstrap-falsifiability-forces-the-functional-tuple)
+makes its assumptions explicit. Two distinct line labels there express
+an input of the model. Establishing independent access still requires
+an experiment or a proof about the proposed apparatus.
+
+**An additional normalization test.** Suppose a complete cut has two
+alternatives of cost $c$ and $2c$, where $c>0$. Assume positive
+multiplicative weights on the integer multiples of $c$ and require the
+weights of the two alternatives to sum to one. Writing $p=w(c)$ gives
+$p+p^2=1$, so $p=\varphi^{-1}$ and $w(nc)=p^n$. At this *fixed*
+unit, the pair $(2c,4c)$ has sum $p^2+p^4=7-4\varphi<1$. If the unit
+is free, taking $c'=2c$ gives a normalized cut again. The calculation
+leaves the absolute price, the choice of exhaustive cut and the two-use
+rule open. Extending the weight to arbitrary real costs needs a further
+condition such as monotonicity. Compare the [finite checks](../04_CERTIFICATES/vp_track3_endogenous_action_unification.py)
+and [the price of a history](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0330a-work-and-information-along-a-history).

@@ -1,0 +1,6 @@
+order 0 mass 4.78480759 4.78527037
+order 1 mass 5.30172586 5.30223864
+r=8.25 spacelike outflow for both, leading masses separated
+flat radial constraints and positive collar coefficient: exact
+centers 1,2,3: ranks 3,5,6; normalized Gram determinant 12
+compact symmetric correction: divergence, all faces, bad integral rejected

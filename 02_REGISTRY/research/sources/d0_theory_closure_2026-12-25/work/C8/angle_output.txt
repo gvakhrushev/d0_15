@@ -1,0 +1,12 @@
+six refinements, 64 sites each: frame, products and holonomy agree
+full 3D rows j=3, mean=9.8942500806e-06, local value at 0=-2.253830
+full 3D rows j=4, mean=1.6327351440e-05, local value at 0=-9.926312
+full rows j=5, local value at 0=-33.489253
+full rows j=6, local value at 0=-99.613415
+full rows j=8, local value at 0=-741.691092
+full rows j=10, local value at 0=-5008.063543
+j=4, cubic contribution=1.6329482033e-05
+j=7, cubic contribution=1.9009088835e-05
+j=10, cubic contribution=1.9066365349e-05
+j=13, cubic contribution=1.9067721314e-05
+limit estimated at 50 terms: 1.9067756464e-05

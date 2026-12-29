@@ -1,0 +1,10 @@
+Schur: 4 times stationary value = N
+m = 1 det V = 1
+m = 2 det V = -1/2
+m = 3 det V = 0
+m = 4 det V = 1/2
+m = 3: coefficient, mod 2 and equal cosines verified
+weight: 2187 paths x 7 starting levels
+j 16 extra row 1/256 extra column 1/16
+j 32 extra row 1/1024 extra column 1/4
+j 64 extra row 1/4096 extra column 16

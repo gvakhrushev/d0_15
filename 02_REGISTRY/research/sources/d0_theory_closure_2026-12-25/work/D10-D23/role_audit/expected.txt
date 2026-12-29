@@ -1,0 +1,16 @@
+A4   12 names   B rank 9   alternating ranks [(0, 1), (4, 3), (6, 8)]
+A4   24 vertex and 48 signed coordinate relabelings   1728 words
+A4   singleton positive triangles 0   two terms [(3, -1), (3, -1), (3, -1), (3, -1), (3, -1), (3, -1)] rulers [(1, 2, 3), (1, 2, 6)]
+Kv8  X,D x 8 starts x 272 words   ranks 2 4
+Sk19 same score from 2 steps   X,D x 16 starts x 64 pairs x 4 signs
+Kv8  slots, multiplicity patterns, cycle, two distinct strict readings [(4, 1, 0, 0), (5, 4, 0, 0), (6, 10, 6, 0)]
+Kv8  six slots [2, 4, 8, 2, 4, 2] seven slots [2, 4, 6, 2, 2, 4, 2, 4, 10]
+Kv8  forward counts on X for 6 slots [(20, 16), (22, 14), (26, 10), (20, 16), (22, 14), (20, 16)]
+Kv8  forward counts on X for 7 slots [(26, 22), (28, 20), (30, 18), (26, 22), (26, 22), (28, 20), (26, 22), (28, 20), (34, 14)]
+S3+-   full, fixed A,C, fixed A,C,D 1/12 1/9 1/6
+S3+-   biased B   fixed A,C 5/36
+Q8xC2   full, fixed A,C, fixed A,C,D 3/64 1/16 1/8
+Q8   full, fixed A,C, fixed A,C,D 3/32 1/8 1/4
+Q8   two swapped signs [(-1, -1)]
+D4   full, fixed A,C, fixed A,C,D 3/32 1/8 1/4
+D4   two swapped signs [(-1, 1), (1, -1), (1, 1)]

@@ -1,0 +1,9 @@
+../../report/Track20Control.lean:21:42: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+../../report/Track20Control.lean:22:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Audit20.test_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit20.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit20.constant_scalar_blind' depends on axioms: [propext, Classical.choice, Quot.sound]

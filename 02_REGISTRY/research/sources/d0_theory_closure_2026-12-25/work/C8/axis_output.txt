@@ -1,0 +1,15 @@
+symmetric S, D: ordered contraction = -2 adj(S):D; mixed axial entries vanish
+passive map (12,13,23): det = 2 det(g_V)^2/G^3
+spatial projection: det(H) t^2/G + v^T adj(H) v
+negative control: scalar contraction 0, spatial -2
+48 oriented loops, two sectors, relative errors: 1.90e-04 1.18e-05 7.41e-07
+passive coefficient from all six probes agrees in both sectors
+passive linear term insensitive to axial neighbors; omega_0 control detected
+linear probe: two sectors -0.2 pi sinc(2/N), wrong half detected
+two grids: exact midpoint, shifted parity mask and norm increment, 3 sizes
+level, slow wave energy, step difference, transfer residual, sign residual
+5 0.460775 0.636399 0.599777 1.632993
+9 0.492832 0.456467 0.456546 1.632993
+13 0.507913 0.381087 0.381108 1.632993
+17 0.495244 0.317554 0.317555 1.632993
+transverse products: exponentials stored, plain h*A Cayley mismatch detected

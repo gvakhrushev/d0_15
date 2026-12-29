@@ -1,0 +1,12 @@
+Q8 signed tuples 4096 unsigned nonzero entries 24
+density (0, 0, 0, 0) signed refusals at n=256,1024,4096: 0 0 0
+density (0, 0, -1/4, 0) signed refusals at n=256,1024,4096: 2 2 2
+density (0, 0, 0, 0) signed refusals at n=256,1024,4096: 0 0 0
+density (0, 0, -1/4, 0) signed refusals at n=256,1024,4096: 2 2 2
+D8 signed tuples 4096 unsigned nonzero entries 24
+density (0, 0, -1/4, 0) signed refusals at n=256,1024,4096: 2 2 2
+density (0, 0, 0, 0) signed refusals at n=256,1024,4096: 0 0 0
+Q8x2 signed tuples 65536 unsigned nonzero entries 192
+density (0, 0, 0, 0, 0, 0, 0, 0) signed refusals at n=256,1024,4096: 0 0 0
+density (0, 0, -3/16, 0, 0, 0, 0, 0) signed refusals at n=256,1024,4096: 2 2 2
+D3 joint y verdicts OK

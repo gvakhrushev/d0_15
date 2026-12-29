@@ -1,0 +1,7 @@
+N=4  even sources=4  active=3/8  max bit=1/16
+N=5  even sources=1  active=6/25  max bit=1/25
+N=6  even sources=1  active=1/6  max bit=1/36
+N=7  even sources=1  active=12/49  max bit=1/49
+N=8  even sources=1  active=3/16  max bit=1/64
+N=4  wrong order=1/16  prescribed order=0
+N=6  wrong order=1/18  prescribed order=0
