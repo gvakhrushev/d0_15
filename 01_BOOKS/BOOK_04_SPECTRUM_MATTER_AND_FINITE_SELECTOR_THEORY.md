@@ -89,7 +89,7 @@ On $\mathbb Z[\varphi]$, one integer map is the sum over the two real embeddings
 
 The recurrence $L_{k+2}=L_{k+1}+L_k$ with $L_0=2,L_1=1$ gives $1,3,4,7,11,18$ for $k=1,\ldots,6$. For positive indices the first primes are 3, 7 and 11. For the [toral matrix of Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0323-k91113-torus-shell-interpretation) the eigenvalues are $-\varphi,-\psi$, giving the signed trace $(-1)^k L_k$. The field norm $N(a+b\varphi)=a^2+ab-b^2$ has $N(1)=1$. Even $2N$ agrees with the trace at 1 but gives $-2$ at $\varphi$.
 
-To prove uniqueness, specify the class of maps. Conjugation-invariant additive maps to $\mathbb Z$ with $f(1)=2$ satisfy $2f(\varphi)=f(\varphi)+f(1-\varphi)=2$. Additivity then gives $f(a+b\varphi)=2a+b$, the trace. Without additivity the norm is another internal integer map. Using primes from the sequence as mixing denominators is a further model choice.
+To prove uniqueness, specify the class of maps. Conjugation-invariant additive maps to $\mathbb Z$ with $f(1)=2$ satisfy $2f(\varphi)=f(\varphi)+f(1-\varphi)=2$. Additivity then gives $f(a+b\varphi)=2a+b$, the trace. Dropping additivity admits $2N$ with the same normalization. Using primes from the sequence as mixing denominators is a further model choice.
 
 ### Supports and selectors
 
@@ -97,7 +97,7 @@ Over $\mathbb C$, for a three-dimensional shell the tensor cube has dimension 27
 
 | Question | Finite result |
 |---|---|
-| Why these window sizes? | [Combinatorial origins](../03_FORMALIZATION/D0/Matter/Book04CombinatorialSelectorOrigins.lean) gives centered spans 71, 613 and 39 for radii 35, 306 and 19. |
+| Why these window sizes? | [Combinatorial origins](../03_FORMALIZATION/D0/Matter/Book04CombinatorialSelectorOrigins.lean) give centered spans 71, 613 and 39 for radii 35, 306 and 19. |
 | What is unique? | [Centered supports](../03_FORMALIZATION/D0/Matter/Book04CenteredSupportSelectors.lean) have a unique midpoint for the chosen radius. [Full supports](../03_FORMALIZATION/D0/Matter/Book04FullSupportSelectors.lean) use the supplied target in the score. |
 | What fixes an overlap matrix? | [CKMBasisOrigin](../03_FORMALIZATION/D0/Matter/CKMBasisOrigin.lean) checks uniqueness with both ordered bases already chosen. |
 | What makes a mass comparison? | Sections 04.13–17 specify the required transfers, including the meson defect and scalar projector. |
@@ -210,7 +210,7 @@ L_{\rm sym}=I-D^{-1/2}AD^{-1/2}
 
 The random-walk Laplacian has the same spectrum by similarity. A symmetric eigensolver is valid on $L_{\rm sym}$. Applying it directly to the nonsymmetric matrix can change the answer.
 
-On the normalized zone indicators the matrix $S=I-L_{\rm sym}$ has zero diagonal and entries $\sqrt{n_i n_j/(d_i d_j)}$ off the diagonal. Its determinant on that space is $2\prod_i n_i/d_i=39/160$ and its trace is zero. The normalized constant mode $D^{1/2}\mathbf1$ has $S$ eigenvalue 1. The other two eigenvalues of $L_{\rm sym}$ therefore have sum 3 and product $2+39/160=359/160$.
+On the normalized zone indicators the matrix $S=I-L_{\rm sym}$ has zero diagonal and entries $\sqrt{n_i n_j/(d_i d_j)}$ off the diagonal. Its determinant on that space is $2\prod_i(n_i/d_i)=39/160$ and its trace is zero. Since $\sum_i n_i d_i=718$, the unit eigenvector at $S$ eigenvalue 1 is $D^{1/2}\mathbf1/\sqrt{718}$. The other two eigenvalues of $L_{\rm sym}$ on that space therefore have sum 3 and product $2+39/160=359/160$.
 
 The 30 within-zone differences give eigenvalue 1 for $L_{\rm sym}$. The complete spectrum with multiplicities is
 
@@ -487,7 +487,7 @@ The M1 proposal requires a rule for the ratios that can be fixed before comparis
 
    $$\tau(X)=\min\{n>0:\Pi^n(X)\sim X\},\qquad m_{\rm per}(X)=1/\tau(X).$$
 
-   With one counted return per primitive cycle, the long-run density is $1/\tau$. An idempotent canonical representative map would give period one on its image. Verification alone does not supply the recurrent update.
+   If $\Pi$ respects $\sim$, the orbit of the class repeats. Counting one return per primitive cycle gives long-run density $1/\tau$. An idempotent canonical representative map gives period one on its image. Verification alone does not supply the recurrent update.
 2. **Winding (04.8.M.rest).** The proposal $m_{\rm rest}=m_0 W$ requires the charge, winding and clock of the internal loop. Zero address motion alone fixes none of these. With $W$ windings per period the frequency would be $W/\tau$.
 3. **Path length (04.8.L.1.B).** Concatenation at a common endpoint gives $Z(\gamma_1\circ\gamma_2)=Z(\gamma_1)+Z(\gamma_2)$ for edge count $Z$. A mass proportional to length and one proportional to inverse period give opposite orderings when each edge costs one tick.
 
@@ -602,8 +602,8 @@ For nonzero amplitudes and $f_c>0$, the modulation frequency is $|\Delta|f_c$. T
 ### 04.9.2 Distinct inputs to the comparison
 
 - [The archive probe criterion](../03_FORMALIZATION/D0/Matter/NeutrinoPhasonWaves.lean) concerns a linear observable on a finite graph. A propagation model needs an additional law. The proposed attenuation in [Book 08 §08.45](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0845-icecube) is strictly below one for positive depth. Whether this changes a detector prediction depends on the source spectrum and response.
-- The one-mode proposal uses $P_{\rm sterile}=\Delta_\alpha^2$ (`D0-DELTA-ALPHA-EXACT-001`). `D0-NEUTRINO-MASS-PASSPORT-001` records the comparison $m_\nu/m_e\sim P_{\rm sterile}$ (`vp_neutrino_mass_passport.py`, `D0-BRIDGE-COMPRESSION-001`). `PASSPORT-CLOSED` applies to the comparison procedure. No eigenstate assignment or matching to the splitting scale above follows. A beat rate and a mass law need separate derivations.
-- The trace-class obstruction `D0-ALPHA-PROFINITE-TOWER-NOGO-001` concerns dimensionless internal structure. It supplies no mass scale or measured $\alpha$.
+- Start from the [signed difference](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0213h-seam-closure-holonomy-the-closure-holonomy-law) (`D0-DELTA-ALPHA-EXACT-001`). The [square](#a-neutral-leakage-scale) $P_{\rm sterile}=\Delta_\alpha^2$ is calculated in `D0-NEUTRINO-DELTA-ALPHA-NORM-SQUARE-001`. The [one-mode comparison](../04_CERTIFICATES/vp_neutrino_mass_passport.py) $m_\nu/m_e\sim P_{\rm sterile}$ is an additional assignment (`D0-NEUTRINO-MASS-PASSPORT-001`, `D0-BRIDGE-COMPRESSION-001`). `PASSPORT-CLOSED` applies to the comparison procedure. No eigenstate assignment or matching to the splitting scale above follows. A beat rate and a mass law need separate derivations.
+- In the [summable tower](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02151-finite-feshbach-and-the-profinite-tower), bounded partial sums divided by $\log(1+2048(M+1))$ [tend to zero](../03_FORMALIZATION/D0/Spectral/AlphaProfiniteTowerNoGo.lean#L40-L88) (`D0-ALPHA-PROFINITE-TOWER-NOGO-001`). This excludes $12288/5$ for that logarithmic coefficient. It supplies no mass scale or measured $\alpha$.
 
 ## 04.10 CKM basis selection and mixing
 
@@ -613,7 +613,7 @@ The three interfaces $(9,11),(11,13),(9,13)$ give the triangle in §04.4.4. Its 
 
 ### What would imply a hierarchy?
 
-Rank and nullity leave the relative bases free. The finite Davis–Kahan example `D0-CKM-DAVIS-KAHAN-GAP-BOUND-001` has $\|(I-P_d)P_u\|_{\rm HS}^2=1/5$, gap $4$ and $\|V\|_{\rm HS}^2=8$, so $16/5\le8$. Applying a gap bound to physical mixing requires the physical mismatch, projectors and separation. Degeneracy alone permits zero mixing too.
+Rank and nullity leave the relative bases free. In the [finite example](../03_FORMALIZATION/D0/ParallelClosure/FiniteDavisKahanGapBound.lean#L27-L60) (`D0-CKM-DAVIS-KAHAN-GAP-BOUND-001`) the selected eigenvalue of $H_u$ is 4 and the omitted eigenvalue of $H_d$ is 0. Thus the [separation in §04.4.6](#0446-ckmpmns-hierarchy-inversion-from-rank-nullity) is 4. With $\|(I-P_d)P_u\|_{\rm HS}^2=1/5$ and $\|V\|_{\rm HS}^2=8$ the bound reads $16/5\le8$. Physical mixing needs the actual mismatch, projectors and separation. Degeneracy alone permits zero mixing too.
 
 ### The two-step finite object
 

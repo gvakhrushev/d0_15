@@ -73,7 +73,7 @@ One can choose $D^2=L_{\rm sym}$ or specify another Laplacian. Record the choice
 \zeta_D(s)=\operatorname{Tr}'|D|^{-s}=\sum_{\lambda_n>0}\lambda_n^{-s/2}=\sum_{\mu_n>0}\mu_n^{-s},\qquad \mu_n=\sqrt{\lambda_n}.
 ```
 
-Every term is entire in $s$. The proposed dimension pole therefore requires a separate limit and proof of continuation [^b03-1]. At zero this sum counts the rank. Assigning mass units to the levels or using the A0/A2 expansion of Book 08 needs additional hypotheses.
+The finite sum is entire in $s$. The proposed dimension pole requires a separate limit and proof of continuation [^b03-1]. At zero this sum counts the rank. Assigning mass units to the levels or calibrating a trace pair as in [Book 08 §08.39](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0839-si-calibration) needs additional hypotheses.
 
 The edge model uses $\zeta_E(s)=358(p^2)^{-s}+(p^2-p^5)^{-s}$. Thus $\zeta_E(0)=359$ and $\zeta_E(-1)=359p^2-p^5=\alpha_{\rm top}^{-1}$, by [the two integer moments](../03_FORMALIZATION/D0/Spectral/ZetaResidueAlpha.lean). The latter is a trace. The shift $p^5=\xi_5$ is already included. The difference $\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$ is a separate question in Book 02.
 <a name="0313-why-the-wavefunction-is-an-algebraic-sum-of-path-memory-classes-the-412"></a>
@@ -293,7 +293,7 @@ For real, dimensionless variables the first two squares already fix the unique g
 
 ## 03.6 Single full-cycle action section
 
-**Calibration penalty.** Adopt the traversal rule of [§03.18](#0318-counting-the-terminal-cycle) and the electron calibration. For the resulting charged full cycle of 38 steps, take
+**Calibration penalty.** Adopt the traversal rule of [§03.18](#0318-counting-the-terminal-cycle) and the electron calibration. For the [two lists of 19 charged visits](#0320-what-the-adjacent-counts-test), take
 
 ```math
 S_\Lambda(\tau,\Lambda)=
@@ -611,12 +611,12 @@ The last combination equals $D_L^{-2}$ by substituting the two length formulas.
 =\frac{c^2h^2}{D_L^2\Lambda_{\rm act}^2}.
 ```
 
-The **External Unit Convention Map** ([`SICalibrationClosure.lean`](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean))
+The **External Unit Convention Map** ([`SICalibrationClosure.lean`](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean#L5-L35))
 records the external unit inputs. `derive_physical_observables` accepts
 `DimensionlessCoreTraces` and `ExternalSICalibration`,
 copies $H_0,G_N,\Lambda$ verbatim from the latter into
 `SIMacroscopicPhysics`, and forms $c_0a_0+c_2a_2$.
-These external fields are unit-convention inputs and cannot count as predictions of the scale table.
+These three values are external inputs. [Book 08 §08.39](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0839-si-calibration) keeps the two action contributions separate and the trace pair unchanged.
 
 ### 03.16.B Degrees of freedom left by units
 
@@ -868,7 +868,7 @@ A summable sequence has bounded partial sums. With 2048 values per level through
 At $c=1$ the coefficient is less than one since $\log\varphi\ge 1-1/\varphi>1/3$ (`D0-ALPHA-LOG-CESARO-MEASURABILITY-NOGO-001`). Setting $c=3\mu_2\log\varphi$ [calibrates the answer](../03_FORMALIZATION/D0/Spectral/PerronPhi3Carrier.lean#L195-L208) (`perron_phi3_calibration_is_normalized`). `D0-PERRON-PHI3-NORMALIZATION-ORIGIN-001` asks for an independent derivation of $c$.
 
 **Withdrawn proposal (`D0-SOLID-PHI-CYCLOTOMIC-TRACE-001`, DEPRECATED).**
-The compiled `Mathlib.Condensed.Light` and column-finite solid-operator realization lives in [LightVerificationSheaf.lean](../03_FORMALIZATION/D0/Condensed/LightVerificationSheaf.lean), [ColumnFiniteSolidTower.lean](../03_FORMALIZATION/D0/Condensed/ColumnFiniteSolidTower.lean), [LightSolidLiquidBridge.lean](../03_FORMALIZATION/D0/Condensed/LightSolidLiquidBridge.lean), and [MittagLefflerCovariance.lean](../03_FORMALIZATION/D0/Condensed/MittagLefflerCovariance.lean) (explicitly separating the discrete/algebraic light solid layer from archimedean `p`-liquid bounds and projective $\lim^1=0$ gluing); the earlier [arithmetic check](../03_FORMALIZATION/D0/Condensed/SolidPhi.lean)
+The [finite observations](../03_FORMALIZATION/D0/Condensed/LightVerificationSheaf.lean) and [column-finite operators](../03_FORMALIZATION/D0/Condensed/ColumnFiniteSolidTower.lean) in [Book 01 §01.26](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#checking-a-detector-along-a-tower) have separate analytic hypotheses. The [Milnor shift](../03_FORMALIZATION/D0/Condensed/MittagLefflerCovariance.lean#L52-L68) is onto for surjective bonding maps. To recover a [real sequence](../03_FORMALIZATION/D0/Condensed/LightSolidLiquidBridge.lean) from finite truncations one also needs compatibility and a [uniform bound on sums of absolute powers](../03_FORMALIZATION/D0/Condensed/MittagLefflerCovariance.lean#L197-L221). The earlier [arithmetic check](../03_FORMALIZATION/D0/Condensed/SolidPhi.lean)
 (`D0-ZPHI-ARITHMETIC-OWNER-001`) checks operations on integer pairs and the positive constant.
 The legacy name [`solid_phi_cyclotomic_trace_owner`](../03_FORMALIZATION/D0/Condensed/SolidPhi.lean#L83-L117) refers to that calculation. The rational number $\mu_2$ is defined there.
 
@@ -1090,7 +1090,7 @@ D_1=4+5=9,\qquad D_2=D_1+2=11,\qquad D_3=D_2+2=13.
 The difference of the outer and inner labels is four.
 The aspect ratio is a separate construction,
 $\varphi^5=11+\varphi^{-5}$.
-The parity argument (provenance in [LEGACY_CROSSWALK.md](../02_REGISTRY/LEGACY_CROSSWALK.md)) accounts for the step
+The [parity argument](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#orientation-and-the-smallest-positive-step) accounts for the step
 under minimality. It leaves the initial addresses and the assignment to zones as inputs.
 
 ### 03.23.7 What nests in the three zones
@@ -1898,8 +1898,8 @@ Four readings must all land on one role. To see $v$ one needs two occurrences of
 **How to tell the terms apart.** A variation of the step or projection
 can change the leakage operator $F_N$. With the prescribed loop weights
 the proposed functional is $S_{\rm fb}=-\log\det(I-zF_N)$, on the
-domain specified in §03.4. Unitarity gives the leakage identity in Book
-00 §00.16. The logarithm and weights require their own argument.
+[domain of §03.0](#030-active-actionvariation-layer). Unitarity gives the leakage identity in
+[Book 00 §00.16](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#0016-active-entry-contract). The logarithm and weights require their own argument.
 
 The squares in §§03.5–03.7 test the gauge constraints, calibration and
 boundary data already supplied. For real residuals $r_i$, the first
@@ -1907,8 +1907,8 @@ variation of $\sum_i r_i^2$ is $2\sum_i r_i\delta r_i$. It vanishes
 at every common zero. This test alone cannot select between such zeros
 or determine the physical price away from them.
 
-Here $J_{\rm scene}$ tests the specified capacities (Book 01 §01.8).
-To identify this sum with a physical action one must derive the
+The polynomial $J_{\rm scene}$ tests the specified capacities (Book 01 §01.8).
+To identify a sum of such penalties with a physical action one must derive the
 coefficients, check cross terms and count each cost once. Test any
 proposed identity on the same histories and all independent variations.
 
@@ -1916,19 +1916,19 @@ proposed identity on the same histories and all independent variations.
 [finite calculations](../04_CERTIFICATES/vp_track3_endogenous_action_unification.py)
 keep the inputs visible.
 
-1. Set $p=\varphi^{-1}$ using the two costs and normalization in
-   [Book 00 §00.3e](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#003e-popperian-bootstrap-falsifiability-forces-the-functional-tuple).
-   On a complete cut of the resulting binary prefix tree, the weights
+1. Set $p=\varphi^{-1}$ using the two weights and normalization in
+   [Book 00 §00.3](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#003-admissible-measurement-skeleton). [Repeat the test at doubled costs](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#0019-independent-verification).
+   On a finite complete cut of the resulting binary prefix tree, the weights
    $p^{\sum C_i}$ sum to one. This follows by splitting each parent into
    $p$ and $p^2$ times its weight. A factor
    $p^{\sum C_i-(I_N-I_0)}$ is one if every information increment equals
-   the corresponding step cost. The history score above subtracts
+   the corresponding step cost. The [history score](#0330a-work-and-information-along-a-history) instead subtracts
    $\sum_{i=0}^N I_i$. Endpoint gain and that sum can differ. A one-step
-   history with $I_0=1$ and $I_1=2$ already gives 1 and 3.
-2. On the splitter of §03.26, the two relative signs give coherent
-   weights $(1,0)$ and $(p^6,4p^3)$. A readable mark can suppress the
-   cross term. To compare the two experiments, specify the retained
-   record and which alternatives are recombined.
+   history with $I_0=1$ and $I_1=2$ gives 1 and 3. In the [actual two-step word AA](../04_CERTIFICATES/vp_track3_endogenous_action_unification.py#L198-L218), $C=(1,1)$ and $I=(0,1,2)$ give endpoint gain 2, total information 3 and $S=-1$. The tested exponential factor is 1, whereas $p^S=1/p$.
+2. Split the first port as in [§03.26](#0326-golden-tick-gate), multiply the second component by $\sigma=\pm1$ and recombine with $U_\varphi^{-1}$. The first amplitude $p+\sigma p^2$ gives the two pairs of
+   weights $(1,0)$ and $(p^6,4p^3)$. Retaining an orthogonal mark for each arm and tracing it out gives
+   [$(p^2+p^4,2p^3)$ for either sign](../04_CERTIFICATES/vp_track3_endogenous_action_unification.py#L250-L287). The two diagonal input weights $p,p^2$ are independent of $\sigma$.
+   Recombination then adds the two contributions to each output without a cross term.
 3. Similarity $\Delta'=V\Delta V^{-1}$ preserves the traces of all
    finite powers. The determinant functional has variation
    $\delta J=z\,\mathrm{Tr}((I-zF_N)^{-1}\delta F_N)$ at fixed $z$,
@@ -1940,8 +1940,8 @@ keep the inputs visible.
 These checks leave the application of the complete cost and information
 law to a given physical task to be justified.
 
-The historical check `J_scene` (`D0-SCENE-002`) tests the proposed
-capacities. It supplies no derivation of the loop weights in $S_{\rm fb}$.
+For the [two-term variation](#0325-cvft-master-bootstrap-action) insert both derivatives. The historical
+check `J_scene` (`D0-SCENE-002`) supplies no derivation of the loop weights in $S_{\rm fb}$.
 
 ## Apparatus — sources & open obligations
 
