@@ -1,0 +1,10 @@
+../../report/PriceChoice.lean:140:4: warning: 'change (system byStep).totalPrice start fast ≤ (system byStep).totalPrice start w' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+../../report/PriceChoice.lean:152:4: warning: 'change (system byBit).totalPrice start direct ≤ (system byBit).totalPrice start w' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'D0Audit.Price.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0Audit.Price.stepOptimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0Audit.Price.bitOptimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0Audit.Price.reverse_ranking' depends on axioms: [propext, Classical.choice, Quot.sound]

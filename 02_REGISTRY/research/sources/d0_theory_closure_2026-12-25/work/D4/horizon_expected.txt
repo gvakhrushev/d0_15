@@ -1,0 +1,12 @@
+radii 20/3 7 A >= 15/64
+ADM in 2.44499825 2.44508618 final Bondi >= 0.97005932 fraction >= 0.39673829
+trap in the common core, strict null signs OK
+radii 15/2 31/4 A >= 63/1024
+ADM in 3.41863342 3.41871588 final Bondi >= 2.63877668 fraction >= 0.77186194
+radii 255/32 511/64 A >= 1023/262144
+ADM in 3.96185718 3.96186288 final Bondi >= 3.90679884 fraction >= 0.98610147
+radii 4095/512 8191/1024 A >= 16383/67108864
+ADM in 3.99760889 3.99760925 final Bondi >= 3.99414277 fraction >= 0.99913286
+radii 1048575/131072 2097151/262144 A >= 4194303/4398046511104
+ADM in 3.99999065 3.99999066 final Bondi >= 3.99997711 fraction >= 0.99999661
+D4 horizon and mass checks OK

@@ -1,0 +1,6 @@
+S, cofactor, regular cone, variation of distinct factors: exact
+double corner: both contractions and Schur identity exact
+two true preimages, Q_space=-2, Q_test=4
+period 3, reduced tree: Q_test=-1/8, mean=-1/16, mean squared difference=3/2, missing y0 row=1/16
+ordered loops versus Fourier form: exact, pi retained
+null coordinate, z=0 on both levels, Q_test=-18*sqrt(2)

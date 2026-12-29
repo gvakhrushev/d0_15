@@ -1,0 +1,4 @@
+Laurent support 121 signed edge terms 24
+primitive directions up to signed permutations 16 singletons 148
+reflection, two planes and moving angular basis OK
+pointwise nullity without one mixed reading 1

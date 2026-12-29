@@ -1,0 +1,5 @@
+longitudinal change equals contraction with (19), all 10 entries
+one lost row restored, null coefficient and deletion control
+double corner, arbitrary symmetric probe and both branches
+polarization, flux sign and trace for both signs of t, three frames
+telescoping with unbounded coarse edge and eight children off bad set

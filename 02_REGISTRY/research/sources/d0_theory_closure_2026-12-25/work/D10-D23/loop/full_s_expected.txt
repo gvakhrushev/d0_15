@@ -1,0 +1,6 @@
+Y: exact signed sum on 33 independent scalar sites
+two orders: only unit and common minus missed on order 16
+n 256 smooth 48 S, used squares 57 max error/h² rounded up 1
+n 256 kink 48 S, used squares 57 max error/h² rounded up 2
+n 1024 smooth 48 S, used squares 57 max error/h² rounded up 1
+n 1024 kink 48 S, used squares 57 max error/h² rounded up 2

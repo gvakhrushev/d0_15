@@ -1,0 +1,8 @@
+156 ordered pairs: zero on the line, nonzero derivative, exact
+468 frequency separations including the last grid index
+first pair, j=7,10: both sectors and both period means at x2=0
+pair 5 3 leading cubic: 7.221078284e-6 2.07666e-9
+pair 50 30 leading cubic: 7.291081469e-6 1.35856e-63
+pair 500 300 leading cubic: 7.291081469e-6 1.90145e-605
+pair 5000 3000 leading cubic: 7.291081469e-6 5.48484e-6024
+positive subsequential limit for c=2: 7.29108146886e-6

@@ -1,0 +1,5 @@
+Peaks, 12*log2 modulus ratio at d, 3d: [(5, -1), (40, -8), (320, -64), (2560, -512), (20480, -4096)]
+Two-sided choice, largest extra distance: 1991
+Common polarization, one sign inconclusive: 48 two signs force zero: 144
+Both sectors on 6 levels, two independent passive components and old sites OK
+FFT at both peaks, observed squared means meet the lower bound

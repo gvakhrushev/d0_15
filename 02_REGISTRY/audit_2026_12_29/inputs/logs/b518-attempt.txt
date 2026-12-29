@@ -1,0 +1,2 @@
+РАСХОДИТСЯ axis (1 с): concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.
+РАСХОДИТСЯ frame_rows (308 с): разное число слов: 117 и 118

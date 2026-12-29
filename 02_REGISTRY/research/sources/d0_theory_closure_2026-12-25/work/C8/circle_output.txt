@@ -1,0 +1,11 @@
+Exact at g00 = -7 ranks: first 29/29, second 29/30, no y rows 25/26
+Exact at g00 = -3 ranks: first 29/29, second 29/30, no y rows 25/26
+Exact at g00 = 0 ranks: first 29/29, second 29/30, no y rows 25/26
+d(q)/a(q) -> -1/2
+j 10 nonzero difference between the two curls; 2 x 28 rows agree to 1e-7
+j 16 nonzero difference between the two curls; 2 x 28 rows agree to 1e-7
+j 19 nonzero difference between the two curls; 2 x 28 rows agree to 1e-7
+l 3 a -0.099683684 d 0.046762926 d/a -0.46911314
+l 4 a -0.025504642 d 0.012555592 d/a -0.49228656
+l 6 a -0.001605607 d 0.000802030 d/a -0.49951807
+l 8 a -0.000100396 d 0.000050195 d/a -0.49996988

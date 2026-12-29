@@ -1,0 +1,7 @@
+local subtraction   10 quadratic directions x 16 matrix probes
+polar rank=24       DQ(C(v))=-2 T.G^-1.v   minors=480
+signed shifts       12 ordered pairs, all edge coefficients
+DOUBLE / (a^2 b^2)   C(J)=4 J_01   16 matrices x 4 phases
+DOUBLE at u=0       G_00-T_00=6/169   C(E_01)=12/169
+parity h=1/4       Q=I   s=0   zero derivative entries=256
+parity h=1/16       Q=I   s=0   zero derivative entries=256

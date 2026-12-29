@@ -1,0 +1,26 @@
+Exact determinant, cofactor difference, hidden transverse component in (1477).
+24 signed terms on 16 frequencies, determinant (1474): -9/16
+Kernel on all transverse terms exact. Axis row (1475) separates both signs.
+Mixed rows vs 48 orientations in both meters: all table entries, six hidden tests.
+Uniform bound on ||F-I||: 0.044401519
+Stored fields and two half-rotations through grid 23.
+i      N/t^2 RMS        weighted difference/(W t^3)    |W(h)|/s_M
+  12     3.22459644                   14.58256838     1.9242080
+  16     3.21287195                   14.28180754     0.1551477
+  24     3.20192303                   14.00330065     1.3598977
+  32     3.19670792                   13.87126165     0.1145337
+  48     3.19165175                   13.74355770     0.0864519
+  64     3.18918037                   13.68123682     0.0864545
+  96     3.18674537                   13.61989093     0.0675278
+ 128     3.18554119                   13.58957362     0.0675278
+ 192     3.18434574                   13.55948832     0.2108595
+ 256     3.18375124                   13.54453153     0.0541828
+ 384     3.18315888                   13.52963141     0.6346590
+ 512     3.18286350                   13.52220246     0.0444272
+ 768     3.18256865                   13.51478754     1.5766803
+1024     3.18242142                   13.51108532     0.0370827
+One whole torus per grid, 48 oriented loops and both meters.
+  i  sites     full C6       (981)     e        K        Phi      y   (maxima)
+  3     27  0.00780661  0.00780660 0.007998 0.257652 0.000000 0.005860
+  4    216  0.00780660  0.00780660 0.007998 0.515395 0.000000 0.005859
+  5   1728  0.00780679  0.00780679 0.009036 1.030855 0.000000 0.005859

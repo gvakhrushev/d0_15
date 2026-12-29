@@ -1,0 +1,11 @@
+null near-collapse   volume 1   Gram determinant 1/549755813888 fourth column 1099511627776
+exponents X error, Gram error, Gram on last 7, Gram everywhere -48 -43 -35 -29
+metric shifts (0, 1, 2, 3) determinants 2 2 2 -2 2 -2
+metric shifts (1, 2, 0, 3) determinants 2 2 2 -2 2 -2
+null star   all 8 restricted orthogonality conditions hold   S_b defect 9/4
+same-origin inverse differs from matrix inverse on test record 4 / 8
+sorted paths   y, angle, parity, total distinct bases 229 204 165 484
+extra bases, y-blocks, angular blocks, individual signed probes on two measures 483 363 300 13008
+direct affine loops vs y-symbol 72 rows   four coefficients plus constant independent
+phase graph representative cases 1280 single possible free direction 16
+single n=1 mixed word   pivot and complement reconstructions 8

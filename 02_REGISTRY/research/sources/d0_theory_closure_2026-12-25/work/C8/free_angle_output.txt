@@ -1,0 +1,9 @@
+passive entry 5 three probes, reduced determinant -2401/25
+passive entry 1 three probes, reduced determinant -1
+passive entry 845 three probes, reduced determinant -3212168976/714025
+64 sites, both sectors, halving residuals at fixed pure jumps
+three ratios and control: 4.073 4.003 4.001 2.003
+j 3 unchanged angle row at 512 sites
+j 4 unchanged angle row at 4096 sites
+j 7 unchanged angle row at 4 sites
+j 10 unchanged angle row at 4 sites

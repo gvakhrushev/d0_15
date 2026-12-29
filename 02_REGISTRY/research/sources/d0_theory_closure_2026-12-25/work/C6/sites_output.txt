@@ -1,0 +1,8 @@
+exact: ranks of boost block and clover map 9, 9; axial action -M.T
+exact: four noncommuting loops reproduce boundary; unsigned product fails
+stencil: spatial boost rows vanish for pure rotations; adding boost detected
+axis shift: retained rows < 1e-7, full link max 5.7697
+axis orthogonal: retained rows < 1e-7, full link max 1.7000
+axis oblique: retained rows < 1e-7, full link max 7.4182
+storage: 12 levels; growing norm or nonvanishing one-step difference
+exact: stationary shift and matter in (61); both sign reversals fail

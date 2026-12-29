@@ -1,0 +1,5 @@
+exact: rotation and linear trial agree to first order, extra squares 5/6 and 10/3
+exact: all eight child means, old-corner drift -sum(d)/4, R storage sign
+j 4 two sectors: rotation & frozen rows zero, linear trial fails, storage and metrics checked
+j 6 two sectors: rotation & frozen rows zero, linear trial fails, storage and metrics checked
+j 8 two sectors: rotation & frozen rows zero, linear trial fails, storage and metrics checked

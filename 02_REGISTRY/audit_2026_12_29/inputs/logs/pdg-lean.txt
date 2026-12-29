@@ -1,0 +1,2 @@
+'D0Audit.PDG.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0Audit.PDG.nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
