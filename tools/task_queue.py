@@ -130,6 +130,9 @@ def queue_rows(root, manifest, prs, refs, hold="", *, briefs=None):
         path = t["brief"]
         text = briefs[path] if briefs is not None else (root / path).read_text(encoding="utf-8")
         branch = field(text, "Branch")
+        # A reservation without a PR is keyed by this name. Match validate_work.
+        if briefs is not None and track and branch != "wrk/" + tid[4:].lower():
+            raise ValueError(f"{tid}: expected canonical branch")
         row = dict(task=tid, track=track, role=t["class"], state=t["state"], branch=branch,
                    brief=t["brief"], goal=t["exit_condition"], pr=None, reason="", available=False)
         rows.append(row)
@@ -179,8 +182,25 @@ def queue_rows(root, manifest, prs, refs, hold="", *, briefs=None):
                 other_prs=[info(p) for p in prs if p["number"] not in seen])
 
 
+def local_hold(root, published, briefs):
+    # These files are rewritten and staged by start. Git status can hide changes
+    # under assume-unchanged and skip-worktree, and git add can miss those paths.
+    entries = run(root, "git", "ls-files", "-v", "--", *VIEWS).splitlines()
+    if set(entries) != {"H " + path for path in VIEWS}:
+        return "check index flags on the queue views"
+    try:
+        if json.loads((root / MANIFEST).read_text(encoding="utf-8")) != published:
+            return "local manifest differs from origin/main"
+        for path, text in briefs.items():
+            if (root / path).read_text(encoding="utf-8").strip() != text.strip():
+                return f"local brief differs from origin/main: {path}"
+    except (OSError, ValueError):
+        return "local manifest or task brief unavailable"
+    return ""
+
+
 def snapshot(root, manifest=None, prs=None, offline=False):
-    """Use published inputs for display. Start checks use the local candidate."""
+    """Start and display share the published queue. Only offline uses local rows."""
     if offline:
         if manifest is None:
             manifest = json.loads((root / MANIFEST).read_text(encoding="utf-8"))
@@ -191,12 +211,15 @@ def snapshot(root, manifest=None, prs=None, offline=False):
     hold = ""
     if run(root, "git", "rev-parse", "HEAD") != refs["main"]:
         hold = "use fresh worktree at origin/main"
-    elif run(root, "git", "status", "--porcelain", "--untracked-files=normal"):
+    elif run(root, "git", "--no-replace-objects", "status", "--porcelain", "--untracked-files=normal"):
         hold = "use a clean worktree"
-    briefs = None
-    if manifest is None:
-        manifest, briefs = published_queue(root, refs["main"])
-    return queue_rows(root, manifest, prs, refs, hold, briefs=briefs)
+    if manifest is not None and hold:
+        raise ValueError(hold)
+    published, briefs = published_queue(root, refs["main"])
+    hold = hold or local_hold(root, published, briefs)
+    if manifest is not None and (hold or manifest != published):
+        raise ValueError(hold or "start manifest differs from origin/main")
+    return queue_rows(root, published, prs, refs, hold, briefs=briefs)
 
 
 def require_start(root, manifest, tid, prs=None, *, check_branch=False):

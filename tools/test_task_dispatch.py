@@ -462,16 +462,15 @@ class QueueTests(unittest.TestCase):
         old = self.refs["main"]
         self.manifest["tasks"].pop(1)
         (self.root / f"00_WORK/tasks/{self.tid}.md").unlink()
-        b = self.root / self.manifest["tasks"][1]["brief"]
-        b.write_text(b.read_text().replace("wrk/d0-b", "wrk/book-v2"))
+        self.manifest["tasks"][1]["track"] = "editions"
         tid, branch, path = self.brief("D")
         self.manifest["tasks"].append(dict(self.manifest["tasks"][1], id=tid, brief=path, track="new"))
         self.manifest["limits"]["WORKER"] = 5
         life.write_manifest(self.manifest)
         self.git("add", ".")
-        self.git("commit", "-qm", "retire A, change B and add D")
+        self.git("commit", "-qm", "retire A, move B to another track and add D")
         self.refs["main"] = self.git("rev-parse", "HEAD")
-        self.refs["wrk/book-v2"] = "b" * 40
+        self.refs["wrk/d0-b"] = "b" * 40
         current = self.view()
         self.assertEqual([r["available"] for r in current["rows"]], [False, True, True])
         self.git("switch", "--detach", old)
@@ -479,7 +478,8 @@ class QueueTests(unittest.TestCase):
         board = self.view(prs=[pr(7, tid, branch=branch), pr(8, "WRK-OTHER", branch="wrk/other")])
         self.assertEqual((board["main"], board["worker_wip"], board["limit"]), (self.refs["main"], 3, 5))
         self.assertEqual([r["task"] for r in board["rows"]], ["WRK-D0-B", "WRK-D0-C", tid])
-        self.assertIn("origin/wrk/book-v2", board["rows"][0]["reason"])
+        self.assertEqual(board["rows"][0]["track"], "editions")
+        self.assertIn("origin/wrk/d0-b", board["rows"][0]["reason"])
         self.assertEqual(board["rows"][2]["pr"]["number"], 7)
         self.assertEqual(self.view("--track", "new")["rows"][0]["task"], tid)
         self.assertIn("fresh worktree", board["hold"])
@@ -548,6 +548,67 @@ class QueueTests(unittest.TestCase):
         with patch.object(q, "run", return_value=json.dumps(
                 dict(sha=bad["oid"], encoding="base64", content="e30="))), self.assertRaises(ValueError):
             q.github_text(self.root, dict(bad, isTruncated=True))
+
+    def test_hidden_brief_cannot_redirect_claim_even_if_status_is_clean(self):
+        q = self.q
+        with self.local_publication() as (life, bodies):
+            path = self.manifest["tasks"][1]["brief"]
+            self.git("push", "-q", "origin", "HEAD:refs/heads/" + self.branch)
+            self.git("update-index", "--assume-unchanged", path)
+            brief = self.root / path
+            brief.write_text(brief.read_text().replace(self.branch, "wrk/other"))
+            self.assertFalse(self.git("status", "--porcelain"))
+            board = q.snapshot(self.root)
+            self.assertIn("without open PR", board["rows"][0]["reason"])
+            self.assertIn("brief", board["hold"])
+            with self.assertRaisesRegex(ValueError, "brief"):
+                q.claim(self.root, life.load_manifest(), self.tid, "session-1")
+            self.assertEqual(self.git("branch", "--show-current"), "control/test")
+            self.assertNotIn("wrk/other", q.remote(self.root))
+            self.assertFalse(bodies)
+
+    def test_hidden_or_replaced_start_inputs_are_preserved(self):
+        q = self.q
+        with self.local_publication() as (life, bodies):
+            wrong = life.load_manifest()
+            wrong["limits"]["WORKER"] += 1
+            with self.assertRaisesRegex(ValueError, "manifest"):
+                q.claim(self.root, wrong, self.tid, "session-1")
+            for view in q.VIEWS:
+                path = self.root / view
+                original = path.read_bytes()
+                for flag in ("assume-unchanged", "skip-worktree"):
+                    self.git("update-index", "--" + flag, view)
+                    changed = original + b"\n"
+                    path.write_bytes(changed)
+                    self.assertFalse(self.git("status", "--porcelain"))
+                    with self.assertRaisesRegex(ValueError, "index"):
+                        q.claim(self.root, life.load_manifest(), self.tid, "session-1")
+                    self.assertEqual(path.read_bytes(), changed)
+                    self.assertNotIn(self.branch, q.remote(self.root))
+                    self.assertEqual(self.git("branch", "--show-current"), "control/test")
+                    self.git("update-index", "--no-" + flag, view)
+                    path.write_bytes(original)
+            self.assertFalse(bodies)
+            q.claim(self.root, life.load_manifest(), self.tid, "session-1")
+            self.assertEqual(len(bodies), 1)
+
+    def test_renamed_managed_branch_cannot_hide_reservation(self):
+        self.setup_git()
+        q = self.q
+        brief = self.root / self.manifest["tasks"][1]["brief"]
+        brief.write_text(brief.read_text().replace(self.branch, "wrk/other"))
+        self.git("commit", "-qam", "invalid branch change")
+        self.refs.update(main=self.git("rev-parse", "HEAD"))
+        self.refs[self.branch] = self.git("rev-parse", "HEAD^")
+        offline = self.view("--offline")
+        self.assertEqual(offline["rows"][0]["branch"], "wrk/other")
+        self.assertFalse(any(r["available"] for r in offline["rows"]))
+        with patch.object(q, "open_prs", return_value=[]), patch.object(q, "remote", return_value=self.refs):
+            with self.assertRaisesRegex(ValueError, "canonical branch"):
+                q.snapshot(self.root)
+            with self.assertRaisesRegex(ValueError, "canonical branch"):
+                q.require_start(self.root, self.manifest, self.tid)
 
     @contextlib.contextmanager
     def local_publication(self):
