@@ -1,0 +1,4 @@
+jet/time/shift/radial derivative OK
+gauge sign/Cayley/full affine step OK
+ordered two-path numerator/inverses OK
+dyadic line counting/trace obstruction OK
