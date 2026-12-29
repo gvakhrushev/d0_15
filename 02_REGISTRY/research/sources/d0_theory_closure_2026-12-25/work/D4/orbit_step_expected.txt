@@ -1,0 +1,4 @@
+three scalar rows, J = phi - 3a, wrong coefficient detected
+common scalar potential for both orders, half factor rejected
+two-scale curl at old sites incl. parity 162 nonzero [46, 61]
+trace reversal, G > 0 > g^33, mixed component needed 7*d03

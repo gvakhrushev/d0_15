@@ -1,0 +1,17 @@
+n 1024 threshold 9/256 rounding bound 1/1099511627776
+Q8 signed tuples 4096 unsigned nonzero entries 24
+slot 2 axis 1 Bff -1 (yes, signed failures, maximum limit): (True, 0, 0) -> (True, 0, 0)
+slot 0 axis 1 Bff -1 (yes, signed failures, maximum limit): (False, 2, 1/4) -> (False, 2, 1/4)
+Q8 one-way mismatches among 36 permutations/slots [0, 0]
+D8 signed tuples 4096 unsigned nonzero entries 24
+slot 2 axis 1 Bff 1 (yes, signed failures, maximum limit): (True, 0, 0) -> (False, 2, 6/25)
+slot 0 axis 1 Bff 1 (yes, signed failures, maximum limit): (False, 2, 1/4) -> (False, 2, 7/100)
+D8 one-way mismatches among 36 permutations/slots [0, 8]
+Q8x2 signed tuples 65536 unsigned nonzero entries 192
+slot 0 axis 4 Bff 1 (yes, signed failures, maximum limit): (True, 0, 0) -> (False, 2, 3/20)
+Q8x2 alternates in all four arguments: common slot alone misses it
+S3 x C2, both orders False
+slot 0 axis 3 Bff 0 (yes, signed failures, maximum limit): (True, 0, 0) -> (False, 2, 1/6)
+S3 x C2, both orders True
+slot 0 axis 5 Bff 1 (yes, signed failures, maximum limit): (True, 0, 0) -> (False, 2, 3/40)
+D3 one pair OK

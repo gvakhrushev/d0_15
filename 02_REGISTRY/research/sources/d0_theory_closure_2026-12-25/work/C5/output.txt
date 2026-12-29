@@ -1,0 +1,4 @@
+48 loops, 4 free phases, 2025 entries OK
+45 axis rows OK, generic symmetric metric
+name identity OK, lateral sign determinant 16
+TT: Mv=0, v^T M_g00 v=4

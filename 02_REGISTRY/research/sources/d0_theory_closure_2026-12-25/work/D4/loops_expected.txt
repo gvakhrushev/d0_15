@@ -1,0 +1,9 @@
+jet 0 64*(e,phi0,phi15) (26528, -3264, -1344) omitting endpoint -9696
+jet 1 64*(e,phi0,phi15) (27648, 1728, 0) omitting endpoint -5808
+jet 2 64*(e,phi0,phi15) (-16064, -960, -960) omitting endpoint 1088
+jet 3 64*(e,phi0,phi15) (-13376, 768, 960) omitting endpoint 2208
+jet 4 64*(e,phi0,phi15) (-7232, 768, 1152) omitting endpoint -944
+jet 5 64*(e,phi0,phi15) (6464, -960, 192) omitting endpoint -496
+jet 6 64*(e,phi0,phi15) (-36480, 192, -2688) omitting endpoint 112
+jet 7 64*(e,phi0,phi15) (-1536, 0, 2880) omitting endpoint 5824
+agreement 8 omitted endpoint detected 8

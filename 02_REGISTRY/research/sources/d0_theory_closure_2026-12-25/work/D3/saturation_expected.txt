@@ -1,0 +1,8 @@
+order 3, max |K| 2
+stored words among 81 residues, division by 2 and 4 [27, 81]
+independent row pairs mod 3, support of size 2 (6240, 288)
+integer bases including products 145
+untouched zeros under one letter change, minimum 8
+original Sk35 e00 row in step units 1/2
+scalar energy at origin 3/2 scalar wave residual 1
+D3 saturation checks OK

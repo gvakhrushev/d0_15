@@ -1,0 +1,6 @@
+  N reversed    max |X-Y|     edge gap   E-/W(v)      E+/W(u)     defect E-    defect E+
+ 16      153     0.00036879        5/32   0.66512602   0.66733143   0.22739499   0.59223313
+ 32      561     0.00009220        5/64   0.66504875   0.66754260   0.22603956   0.55101917
+ 64     2145     0.00002305       5/128   0.66509836   0.66767847   0.22284665   0.54204613
+defect energies are divided by d_j^2 times total strip width
+sign control at eta=h: |rho|/h^2 = 8/3. Condition 4 fails.

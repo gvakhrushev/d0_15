@@ -1,0 +1,6 @@
+Diagonal control: (138) alone loses two columns, complete active system has rank 6
+All 17 leading rows, seven identities in (138) and final coefficient: exact, general g
+Three active components: the transverse y rows and the passive y row agree identically
+111 old nodes and the mixed row of both sensors on four levels, complete FFT at j=6
+211 old nodes and the mixed row of both sensors on four levels, complete FFT at j=6
+Aliasing through m=8192 exactly, scaled analytic factors tend to 3pi/4 and 3pi/2

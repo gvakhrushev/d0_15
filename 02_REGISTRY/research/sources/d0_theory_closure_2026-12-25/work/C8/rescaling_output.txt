@@ -1,0 +1,12 @@
+One level, arbitrary nonzero tan(p/2): 42 exact zeros with scale 1 and x=4/t
+Dropping the 18 active rotation transfers restores the scale
+line 2 m (1, 1, 1) free scales before 1 after all eight children 0
+line 2 m (0, 0, 0) free scales before 0 after all eight children 0
+line 2 m (1, -1, 0) free scales before 0 after all eight children 0
+line 3 m (1, 1, 1) free scales before 0 after all eight children 0
+line 3 m (0, 0, 0) free scales before 0 after all eight children 0
+line 3 m (1, -1, 0) free scales before 0 after all eight children 0
+Two active sines, arbitrary diagonal A and shift: gamma and y3 identities exact
+4^3 grid, both changing scales: exact r independence of active K and y, passive factor and cross term
+e-row shift test with fixed physical K: integrated coefficient and sign verified
+First uncompensated side frequency: three different cosines, n.s=3/2-sqrt(3), rank(s,c)=2

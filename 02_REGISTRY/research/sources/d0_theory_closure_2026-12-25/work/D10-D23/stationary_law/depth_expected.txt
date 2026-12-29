@@ -1,0 +1,4 @@
+three spatial components, eight branches, all four moments
+polynomial degree per square <= 12, coefficients 2197
+zero coefficients 365
+sole negative (10, 10, 10) covered by cyclic (8,11,11) via AM-GM

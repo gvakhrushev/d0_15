@@ -1,0 +1,6 @@
+coupled 3 ranks [19, 45, 74, 109, 148, 193, 235] nonzero {(4, 0, 0): '1'}
+fixed 3 ranks [17, 31, 59, 87, 119, 181, 308] nonzero {(0, 0, 0, 0): '1'}
+fixed at order 3 with b = 0, Groebner basis [g*w - 1]
+fixed at order 3 with v = 0, Groebner basis [g*w - 1]
+all positive scales: first-order row and two fourth-degree coefficients OK
+direct expansion before diagonal rescaling: four checks OK

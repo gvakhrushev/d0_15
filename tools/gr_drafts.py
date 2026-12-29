@@ -58,24 +58,160 @@ def check_core_paths(paths):
     return CORE_NOTICE
 
 
+TRACK_RUNNER = "04_CERTIFICATES/vp_run_all_core_tracks.py"
+# Each batch pins the preceding runner entry as well as the permitted new entries.
+TRACK_BATCHES = {
+    "core-grid-heat": ((17, "vp_lean_depth_audit.py"), {
+        18: ("vp_track18_noncomm_propinquity_heattrace.py",
+             ("D0.Condensed.FiberSpectralPropinquity", "D0.GRClosure.HeatTraceWeylAsymptotics")),
+        19: ("vp_track19_connes_latremoliere.py",
+             ("D0.Condensed.LatremoliereBridgePropinquity", "D0.GRClosure.ConnesSpectralTripleTorus")),
+    }),
+    "core-flrw-series": ((19, "vp_track19_connes_latremoliere.py"), {
+        20: ("vp_track20_curved_bianchi_seeley_dewitt.py",
+             ("D0.GRClosure.CurvedLorentzianBianchi", "D0.GRClosure.SeeleyDeWittCurvature")),
+    }),
+    "core-typed-readings": ((20, "vp_track20_curved_bianchi_seeley_dewitt.py"), {
+        21: ("vp_track21_typed_bridges_grfinish_wiring.py",
+             ("D0.GRClosure.TypedBridgeInterfaces", "D0.GRClosure.GRFinishWiring")),
+    }),
+    "core-radial-action": ((21, "vp_track21_typed_bridges_grfinish_wiring.py"), {
+        22: ("vp_track22_inhomogeneous_gr_spectral_action.py",
+             ("D0.GRClosure.InhomogeneousLorentzianBianchi", "D0.GRClosure.CurvedSpectralAction")),
+    }),
+    "core-charged-series": ((22, "vp_track22_inhomogeneous_gr_spectral_action.py"), {
+        23: ("vp_track23_einstein_maxwell_spectral_a4.py",
+             ("D0.GRClosure.EinsteinMaxwellCoupling", "D0.GRClosure.CurvedSpectralActionA4")),
+    }),
+    "core-friedmann-scaling": ((23, "vp_track23_einstein_maxwell_spectral_a4.py"), {
+        24: ("vp_track24_friedmann_gilkey_ym.py",
+             ("D0.GRClosure.EinsteinFriedmannCosmology", "D0.GRClosure.SpectralActionGaugeCurvature")),
+    }),
+}
+
+
+def check_track_paths(batch, paths):
+    """Only the named modules, their checks and five reviewed index or guide edits."""
+    _, tracks = TRACK_BATCHES[batch]
+    addition = ("000000", "100644", "A")
+    expected = {p: ("100644", "100644", "M")
+                for p in (SUPPORT, IMPORTS, CORE_REPORT, CORE_NOTICE, TRACK_RUNNER)}
+    for script, modules in tracks.values():
+        expected["04_CERTIFICATES/" + script] = addition
+        for name in modules:
+            expected["03_FORMALIZATION/" + name.replace(".", "/") + ".lean"] = addition
+    if paths != expected:
+        raise ValueError("Outside the reviewed example files")
+    return CORE_NOTICE
+
+
+def check_track_indexes(batch, old, new):
+    (number, script), tracks = TRACK_BATCHES[batch]
+    check_module_indexes([(name, script) for script, names in tracks.values()
+                          for name in names], old, new)
+    rows = "".join(f'    ("Track {i}", "{script}"),\n' for i, (script, _) in tracks.items())
+    anchor = f'    ("Track {number}", "{script}"),\n'
+    runner = old(TRACK_RUNNER)
+    if runner.count(anchor) != 1 or new(TRACK_RUNNER) != runner.replace(anchor, anchor + rows):
+        raise ValueError("Only the reviewed checks may be added to the runner")
+    # Preserve the previous text on both sides of the new sections.
+    start, marker, end = old(CORE_NOTICE).partition("## Воспроизведение из корня репозитория\n")
+    notice = new(CORE_NOTICE)
+    if not marker or not notice.startswith(start) or not notice.endswith(marker + end):
+        raise ValueError("The original draft guide must be preserved")
+
+
 def check_core_indexes(paths, old, new):
     names = sorted(Path(p).stem for p in paths if p.startswith(CORE_DIR) and p.endswith(".lean"))
-    rows = "".join(f"D0.GRClosure.{name},D0/GRClosure/{name}.lean,EXPLICIT_SUPPORT,"
-                   "04_CERTIFICATES/vp_lean_depth_audit.py\n" for name in names)
+    check_module_indexes([("D0.GRClosure." + name, "vp_lean_depth_audit.py") for name in names], old, new)
+
+
+def check_module_indexes(entries, old, new):
+    rows = "".join(f'{name},{name.replace(".", "/")}.lean,EXPLICIT_SUPPORT,'
+                   f'04_CERTIFICATES/{script}\n' for name, script in entries)
     if new(SUPPORT) != old(SUPPORT) + rows:
         raise ValueError("Only the new EXPLICIT_SUPPORT rows may be appended")
     # Keep existing lines byte-for-byte, including order. The generated-view
     # validator checks the position of the additional imports in All.lean.
-    imports = {f"import D0.GRClosure.{name}\n" for name in names}
+    imports = {f"import {name}\n" for name, _ in entries}
     lines = new(IMPORTS).splitlines(keepends=True)
     if (sorted(s for s in lines if s in imports) != sorted(imports)
             or "".join(s for s in lines if s not in imports) != old(IMPORTS)):
         raise ValueError("Only imports of the new supporting modules may be added")
 
 
+B409 = PACKAGE + "work/B4-09/"
+B_NOTICE = PACKAGE + "DRAFT_B_RU.md"
+
+
+def check_b409_sources(old, new):
+    """Freeze the level calculation and the other two one-coordinate modes."""
+    if NOTICE not in new(B_NOTICE).splitlines():
+        raise ValueError("Keep the series B draft status")
+    levels = B409 + "levels.py"
+    one = B409 + "one_coord.py"
+    program, marker, main = old(levels).partition("if __name__ == '__main__':")
+    if not (marker and new(levels).startswith(program) and new(levels).endswith(marker + main)):
+        raise ValueError("Keep the existing levels program intact")
+    before, check, rest = old(one).partition("def ricci_check():")
+    _, modes, after = rest.partition("def modes():")
+    if not (check and modes and new(one).startswith(before) and new(one).endswith(modes + after)):
+        raise ValueError("Only the Ricci check may change in one_coord.py")
+
+
+ADDITIONS_NOTICE = PACKAGE + "DRAFT_ADDITIONS_RU.md"
+ADDITIONS = {
+    ADDITIONS_NOTICE, PACKAGE + "replay_additions.py",
+    *(PACKAGE + "work/C3/" + name for name in (
+        "EXCHANGE_BEAT_RU.md", "EXCHANGE_BEAT_RAYS_RU.md", "EXCHANGE_BEAT_TRANSPORT_RU.md",
+        "EXCHANGE_BEAT_READ_RU.md", "exchange_beat.py")),
+    *(PACKAGE + "work/D8/" + name for name in ("GRID_RU.md", "check_grid.py")),
+    *(PACKAGE + "work/D10-D23/roles/" + name for name in (
+        "PRICE_SUPPORT_RU.md", "check_price_support.py", "price_support_expected.txt")),
+}
+
+
+WIDTH_NOTICE = "90_ARCHIVE/d0_consolidation_2026_12_23/GR_WIDTH_RU.md"
+# This exact commit retains the three historical parents, including the seven
+# original width files. Copying the page alone cannot deliver the programs.
+WIDTH_MERGE = "138f34311367dd34e9aae856a6bc237e08b9517b"
+
+
 def check_paths(batch, paths):
+    if batch == "december-b42":
+        folder = PACKAGE + "work/B42/"
+        expected = {folder + f: ("100644", "100644", "M")
+                    for f in ("RESULT_RU.md", "margin_near.py")}
+        if paths != expected:
+            raise ValueError("Only the B42 margin command and its replay instructions may change")
+        return folder + "RESULT_RU.md"
+    if batch == "december-replay":
+        scripts = PACKAGE + "scripts/"
+        expected = {scripts + f: ("100644", "100644", "M")
+                    for f in ("README.md", "lattice_spectrum.py", "run.py")}
+        expected[scripts + "test_replay.py"] = ("000000", "100644", "A")
+        if paths != expected:
+            raise ValueError("Outside the four approved December replay files")
+        return scripts + "README.md"
+    if batch == "december-width":
+        if paths != {WIDTH_NOTICE: ("000000", "100644", "A")}:
+            raise ValueError("Only the historical width notice may enter the checkout")
+        return WIDTH_NOTICE
+    if batch == "december-additions":
+        if paths != {p: ("000000", "100644", "A") for p in ADDITIONS}:
+            raise ValueError("Outside the fixed C3, D8 and D10 additions")
+        return ADDITIONS_NOTICE
+    if batch == "december-b409":
+        notice = B409 + "README.md"
+        edit = ("100644", "100644", "M")
+        if paths != {notice: ("000000", "100644", "A"), B_NOTICE: edit,
+                     B409 + "levels.py": edit, B409 + "one_coord.py": edit}:
+            raise ValueError("Outside the reviewed B4-09 repair")
+        return notice
     if batch == "core-support":
         return check_core_paths(paths)
+    if batch in TRACK_BATCHES:
+        return check_track_paths(batch, paths)
     if batch not in {"december-b", "december-c", "december-d"}:
         raise ValueError("Unknown draft delivery")
     series = batch[-1].upper()
@@ -105,9 +241,16 @@ def verify(root, change, batch, task):
     base, ref = change["base"], change["ref"]
     digest, paths = receipt(root, base, ref)
     notice = check_paths(batch, paths)
+    if batch == "december-width" and guard.git(
+            root, "rev-list", "--max-count=1", WIDTH_MERGE, "--not", ref).strip():
+        raise ValueError("Missing the reviewed width history and original inputs")
     old, new = guard.GitTree(root, base), guard.GitTree(root, ref)
     if batch == "core-support":
         check_core_indexes(paths, old, new)
+    if batch in TRACK_BATCHES:
+        check_track_indexes(batch, old, new)
+    if batch == "december-b409":
+        check_b409_sources(old, new)
     if NOTICE not in new(notice).splitlines():
         raise ValueError("The material must state the scientific boundary")
     # An intake PR can neither grant its own permission nor alter the gate.

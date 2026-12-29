@@ -1,0 +1,10 @@
+kappa=1/4; divide the square by eps^2; limit 1.233700550
+ j  bias/target  measured square   rms error in (240)
+ 5  1.00000000    0.821425795       0.192715435
+ 7  1.00000000    1.007162064       0.153880022
+ 9  1.00000000    1.083020537       0.130795406
+12  1.00000000    1.135936951       0.109028172
+14  1.00000000    1.155366439       0.099073534
+16  1.00000000    1.168791629       0.091415086
+Direct grid check N=32,128 vs transverse Fourier reduction, including the zero aliases
+Two sectors: each separate change passes the differential rows; combined passive row detected

@@ -1,0 +1,5 @@
+48 oriented squares: 4 e + 2 y readings, exact V A b Q^(-t)
+48 nonzero rounding errors below 32M/T, 48 errors > h^2 without half-edge
+one square, support only: 193 identical lists, different Q
+three columns: 10 nondegenerate and 2 null hyperplanes
+BLIND: W=64, each edge equals fourth power, 24 squared deviations = 8

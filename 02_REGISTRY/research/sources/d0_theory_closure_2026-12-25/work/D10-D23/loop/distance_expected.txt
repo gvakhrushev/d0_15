@@ -1,0 +1,7 @@
+tan 8 10 distance and reference per volume, ppm: 6338 5980
+tan 9 11 distance and reference per volume, ppm: 6337 6158
+tan 10 12 distance and reference per volume, ppm: 6337 6247
+full 8 10 distance and reference per volume, ppm: 13034 12317
+full 9 11 distance and reference per volume, ppm: 12943 12584
+full 10 12 distance and reference per volume, ppm: 12831 12651
+Same height: distance below 1e-9. Central sums vanish on all six samples.

@@ -69,6 +69,10 @@ From $p^2=1-p$ we get $(p-p^2)/2=p-1/2=(\sqrt5-2)/2$. A local summation index na
 | physical source | The full response to allowed field variations on the admitted process. Include the work of preparation, storage, settings and reading. |
 | gain | The normalization relating the response to the target equations. A gain tending to zero can amplify residual errors on division. |
 | ambient Hom | All maps in a larger category. Restrict to the maps allowed by the chosen operations and future tests before claiming uniqueness. |
+| `LightProfinite` and `LightCondSet` | [Finite-stage observations](../03_FORMALIZATION/D0/Condensed/LightVerificationSheaf.lean) use light profinite test spaces and sheaves on them. For an effective epimorphism, a readout agreeing on pairs in each fibre descends uniquely. Check both hypotheses for the chosen comparison. |
+| `ColFinMat ZPhi` | [Column-finite matrices](../03_FORMALIZATION/D0/Condensed/ColumnFiniteSolidTower.lean) over $\mathbb Z[\varphi]$ have finite support in each column. To apply a matrix to infinite data, specify the domain and prove the required analytic bounds. |
+| External SI calibration | [`derive_physical_observables`](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean) copies `H0`, `GN` and `Lambda` from the calibration. The coefficients of the action are also inputs. The definition of `CoreProducesSIConstants` is `False`, so its negation gives no independent test of whether those constants can be derived. |
+| `EXPLICIT_SUPPORT` | A row in the [module index](formal_support.csv) links the source to a consumer. To use a result, inspect the declaration and its hypotheses. The [source inventory](LEAN_DEPTH_CLASSIFICATION.md) groups files by path and length. Scientific acceptance requires a separate decision. |
 
 ## What a comparison establishes
 
