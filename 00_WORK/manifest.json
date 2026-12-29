@@ -94,19 +94,6 @@
       "track": "books"
     },
     {
-      "id": "WRK-D0-CONDENSED-TORUS",
-      "class": "WORKER",
-      "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "PLANNED",
-      "affected_claims": [
-        "D0-CONDENSED-GOLDEN-WEIGHT-ANCHOR-001",
-        "D0-LEAN-CORE-001"
-      ],
-      "exit_condition": "Construct and verify a six-label torus decoder, prove the sharp uniform obstruction at h=4 and the sufficient accuracy for h>=5, and replay exact seam and noise controls.",
-      "brief": "00_WORK/tasks/WRK-D0-CONDENSED-TORUS.md",
-      "track": "records"
-    },
-    {
       "id": "WRK-D0-MATERIALS-CLEANUP",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",
