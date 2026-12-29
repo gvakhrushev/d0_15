@@ -1,0 +1,13 @@
+inactive fraction <= 1787/7168 < 1/4
+gain / (theta^2 |E|) >= 1/200, N*tau/(200 H) >= 1/50 > 1/64
+eight phases: squared norm of sum = 28224/78125 , max |cos| > 3/5
+old error / (h t_n) >= 1/10 even at a change of strips
+smooth background: X- correction -5/192 X+ correction 11/96
+rho coefficients of h^0,...,h^5: 0 0 0 0 5/64 0
+    n    log2 H          t_n^2 H     t_n^2 sqrt(H)   (10) factor before c
+    2        26             20736           2.53125                    81/2
+    8        32            104976           1.60181                 6561/32
+   64        88          29986576       1.70454e-06              1874161/32
+  256       280        5006411536       3.59192e-33            312900721/32
+ 1024      1048     1143094552336      2.08144e-146          71443409521/32
+ 2048      2072    17938308212496      2.43616e-299        1121144263281/32

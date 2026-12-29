@@ -1,0 +1,4 @@
+Both Laurent identities (141), three axial filters, pi and diagonal exceptions exact
+Signs, zero-shift transfer and spatial vector identity (146): exact
+All three two-branch transfers (153) recovered. Dropping one alias changes the answer
+All diagonal pairs vanish, adjacent modes survive. Two sensors, original rows and FFT at 4 levels

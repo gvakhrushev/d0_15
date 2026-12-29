@@ -1,0 +1,31 @@
+(1, 1) [1, -1, -1] + [1, -1, 1] = 2 times [1, -1, 0]
+(1, -1) [1, 1, 1] + [1, -1, 1] = 2 times [1, 0, 1]
+(-1, 1) [1, -1, -1] + [1, 1, -1] = 2 times [1, 0, -1]
+(-1, -1) [1, 1, 1] + [1, 1, -1] = 2 times [1, 1, 0]
+Real table on 27 nodes. Eight active frequencies. Each single part fails.
+Exact central minors and storage, determinant four, all parity offsets.
+The old multiplier for 111 fails on the same integer profiles.
+Jacobian at BASE = 139425/8192 and H(BASE) = 2. Minors checked exactly.
+Uniform spatial bound 0.0144953627
+Storage, half-rotations and odd block lower bound checked.
+Exact coefficients at 0, e0 and curl at e2: 60*sqrt(3), -45/2, [0, 9*sqrt(3)/4, 0]
+The alternating field is missed by central differences and removed by averaging.
+Grid      RMS(N/t^2)   max diff N/t^3    weighted/t^4     next diff/t^3
+       16    5.19281322     0.0000715118      41.02656724       6.02838451
+       64    5.19530725     0.0000000000      41.43446562       6.00707833
+      256    5.19594060     0.0000000000      41.53558226       6.00176941
+     1024    5.19609944     0.0000000000      41.56081340       6.00044235
+     4096    5.19613917     0.0000000000      41.56711809       6.00011059
+    65536    5.19615159     0.0000000000      41.56908805       6.00000691
+  1048576    5.19615237     0.0000000000      41.56921117       6.00000043
+ 16777216    5.19615242     0.0000000000      41.56921887       6.00000003
+268435456    5.19615242     0.0000000000      41.56921935       6.00000000
+27 sites for active W. Maximum original residuals, 48 loops and both meters.
+ 16   9.047794 2115.256424 0.000000 0.005863
+ 17   17.968188 4240.623025 0.000000 0.005863
+ 31   264637.456525 55254866954.000000 0.000000 2.624309
+Original comparison rows at BASE (the rational reference).
+  i  sites     full C6       (981)     e        K        Phi      y   (maxima)
+  3     27  0.00779952  0.00779950 0.008010 0.257773 0.000000 0.005864
+  4    216  0.00779950  0.00779950 0.008010 0.515572 0.000000 0.005864
+  5   1728  0.00779951  0.00779950 0.008010 1.031251 0.000000 0.005865

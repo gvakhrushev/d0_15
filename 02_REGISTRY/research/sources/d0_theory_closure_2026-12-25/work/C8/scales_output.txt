@@ -1,0 +1,4 @@
+Three exact metrics, arbitrary spatial jets, (230)-(232) including shift and both fluxes
+26 directions and a nonsymmetric spatial block: rank 4; single-axis stretch falls to 3
+Both projected loop rows, N=64..512, max errors 0.0085204 0.0021378 0.0005349 0.0001338
+Degenerate area: sampled differential rows vanish; stored nodes and gradient square exact

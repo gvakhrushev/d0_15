@@ -1,0 +1,8 @@
+symbolic: central primitive, trapezoid defect, 24 minor divergences OK
+one strip, trap curl (16..256): 0.6147 0.0769 0.05433 0.005527 0.0007226
+site_rows n=16: e,K,Phi < 1e-9, y 0.0005404; missing transverse column K 0.08107
+site_rows n=32: e,K,Phi < 1e-9, y 0.0005304; missing transverse column K 0.1622
+site_rows n=64: e,K,Phi < 1e-9, y 0.0002586; missing transverse column K 0.3244
+edge product at old nodes: error < 1e-13
+old columns w*error/h, h=s/16,...,s/256: 3.492 2.008 0.6484 0.1997 0.09554
+third-offset grids and branching inequalities OK
