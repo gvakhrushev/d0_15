@@ -95,6 +95,10 @@ TRACK_BATCHES = {
         26: ("vp_track26_rnds_higgs_rg.py",
              ("D0.GRClosure.ReissnerNordstromDeSitterHorizons", "D0.GRClosure.HiggsQuarticStabilityRG")),
     }),
+    "core-charge-rates": ((26, "vp_track26_rnds_higgs_rg.py"), {
+        27: ("vp_track27_rn_thermo_qcd_rg.py",
+             ("D0.GRClosure.RNdSThermodynamicsExtremal", "D0.GRClosure.TwoLoopSMBetaInvariants")),
+    }),
 }
 
 
