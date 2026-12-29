@@ -1872,7 +1872,7 @@ A nonnegative response requires $a\ge0$. With the additional calibration $Q(1,0)
 Q(z)=x^2+y^2.
 ```
 
-The [shear](../03_FORMALIZATION/D0/Core/BornAreaPreservationNoGo.lean#L19-L58) $(x,y)\mapsto(x+y,y)$ also has determinant one. It takes the squared norm of $(1,1)$ from 2 to 5 while preserving $y^2$. Conversely $x^4+y^4$ survives a quarter-turn but fails quadratic scaling. Assuming the calibrated quadratic class **and addition of the atom responses**, take
+The [shear](../03_FORMALIZATION/D0/Core/BornAreaPreservationNoGo.lean#L19-L58) $(x,y)\mapsto(x+y,y)$ also has determinant one. It takes the squared norm of $(1,1)$ from 2 to 5 while preserving $y^2$ (`D0-BORN-AREA-PRESERVATION-INSUFFICIENT-NOGO-001`). Conversely $x^4+y^4$ survives a quarter-turn but fails quadratic scaling. Assuming the calibrated quadratic class **and addition of the atom responses**, take
 
 ```math
 r_i=\sum_s\bigl(x_{i,s}^2+y_{i,s}^2\bigr),
@@ -1962,7 +1962,7 @@ specify a map to the proposed spatial observable
 For increment $\alpha=\varphi^{-2}$ on the unit circle, the
 integer multiples are dense and no positive multiple is zero
 ([`phase_orbit_dense` and `phase_no_positive_return`](../03_FORMALIZATION/D0/Geometry/PhaseUnfoldingQuasicrystal.lean), `D0-INFORMATION-QUASICRYSTAL-PHASE-UNFOLDING-001`).
-A constant readout still has period one. For the different increment $\varphi^{-1}$ on **16 cyclic sites**, [Book 02 §02.34](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0234-master-evolution-and-φ-quasicrystal-proof-spine) checks the rank-one defect $1-\exp(2\pi i\,16/\varphi)$ at the wrap. Neither calculation supplies the following integer windows.
+A constant readout still has period one. For the different increment $\varphi^{-1}$ on **16 cyclic sites**, [Book 02 §02.34](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0234-master-evolution-and-φ-quasicrystal-proof-spine) checks the rank-one defect $1-\exp(2\pi i\,16/\varphi)$ at the wrap ([`D0-SOLENOID-001`](../04_CERTIFICATES/vp_noncommutative_solenoid_gravity.py)). Neither calculation supplies the following integer windows.
 
 To separate the [grouping rules](#0122-candidate-return-windows-from-terminal-capacity) from their phase tests, take the first proposed pair
 
@@ -2066,7 +2066,7 @@ The [substitution check](../04_CERTIFICATES/vp_quasicrystal_carrier_forcing.py) 
 
 In the [icosahedral map](../04_CERTIFICATES/vp_icosahedral_cutproject.py#L78-L90), columns 1, 3 and 5 give determinant $-2\varphi^2$. Its rank is three on a six-dimensional domain, hence its kernel has dimension three. The adjacency matrix on 33 vertices has kernel dimension 30. Equal ranks leave the map between these carriers open (`D0-QUASICRYSTAL-PROJECTION-001`).
 
-**Which action?** Nonadjacency, including equality, recovers the three zones. Their distinct sizes fix every zone under graph automorphisms. Even equal sizes allow at most six zone permutations, too few for a faithful action of $A_5$ on labels (`D0-CARRIER-NOT-ICOSAHEDRAL-001`). On vertices all [60 even permutations](../04_CERTIFICATES/vp_carrier_not_icosahedral.py#L15-L35) of five vertices within one zone preserve adjacency and fix every zone label. In [`D0-MODULAR-TIME-FLAVOR-001`](../04_CERTIFICATES/vp_modular_time_flavor.py#L17-L39), $T^2$ modulo five generates just five projective elements among sixty.
+**Which action?** Nonadjacency, including equality, recovers the three zones. Vertices of a zone have identical adjacency rows. Thus differences of their basis vectors lie in the adjacency kernel. [Lean](../03_FORMALIZATION/D0/Claims/KernelZoneSplit.lean#L77-L88) counts $8+10+12$ such vectors and the [rank check](../04_CERTIFICATES/vp_kernel_zone_split.py) verifies independence (`D0-KERNEL-ZONE-SPLIT-001`). Distinct zone sizes fix each zone under graph automorphisms. Even equal sizes allow at most six zone permutations, too few for a faithful action of $A_5$ on labels (`D0-CARRIER-NOT-ICOSAHEDRAL-001`). On vertices all [60 even permutations](../04_CERTIFICATES/vp_carrier_not_icosahedral.py#L15-L35) of five vertices within one zone preserve adjacency and fix every zone label. In [`D0-MODULAR-TIME-FLAVOR-001`](../04_CERTIFICATES/vp_modular_time_flavor.py#L17-L39), $T^2$ modulo five generates just five projective elements among sixty.
 
 The [lattice comparison](../04_CERTIFICATES/vp_e8_quasicrystal_slice.py#L36-L60) assumes the lattice identification and checks $8\ge6\ge3$. The dimensions alone supply no embedding. Exhaustion of extension types in `D0-TOWER-STOP-NOEXT-001` is open.
 ## 01.20 Capacity closure of four terminal roles A,B,C,D, Ω8 and V9

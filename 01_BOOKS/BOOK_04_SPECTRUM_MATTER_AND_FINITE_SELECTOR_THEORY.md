@@ -250,7 +250,7 @@ For $n\ge1$ the budget $L_n\le9n$ first fails at 10. The first eight terms are $
 
 ### 04.4.2 Mesons as phason domain walls
 
-[The wall model](../03_FORMALIZATION/D0/Matter/MesonPhasonDomainWalls.lean) uses ordered pairs of different shell labels. There are $3\cdot2=6$. Replication over the three-element generation index gives [18 wall and generation pairs](../03_FORMALIZATION/D0/Matter/MesonPhasonDomainWalls.lean#L38-L56). The proposed lower Hodge value 400 is a tension seed. The fluctuation operator still needs a strain profile and boundary conditions.
+[The wall model](../03_FORMALIZATION/D0/Matter/MesonPhasonDomainWalls.lean) uses ordered pairs of different shell labels. There are $3\cdot2=6$. Replication over the three-element generation index gives [18 wall and generation pairs](../03_FORMALIZATION/D0/Matter/MesonPhasonDomainWalls.lean#L38-L56). The [finite check](../04_CERTIFICATES/vp_phason_domain_wall_mesons.py#L14-L33) also tests a 50-site chain (`D0-QUASI007-MESON-PHASON-DOMAIN-WALLS-001`). The proposed lower Hodge value 400 is a tension seed. The fluctuation operator still needs a strain profile and boundary conditions.
 
 ### 04.4.3 Meson K0 Gap-Labeled fluctuation spectrum
 
@@ -274,7 +274,7 @@ A fourth generation requires a fourth zone only under an additional assignment r
 
 ### 04.4.5 CKM K-class and oriented CP area
 
-[The finite check](../04_CERTIFICATES/vp_ckm_phason_holonomy_k0.py) distinguishes loop reversal from CP violation. For a unitary three-family matrix the [area of a unitarity triangle](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-ckm-matrix.pdf#page=2) is half the magnitude of the Jarlskog invariant. In this convention $U_{11},U_{22}$ denote the first two diagonal entries. For the real $U$ above, the imaginary part of $U_{11}U_{22}\overline{U_{12}U_{21}}$ vanishes. Also, $\operatorname{Tr}[A,D]=0$ for all finite matrices. Neither a sign assigned to a reversal nor this trace computes a nonzero CP area. Constructing the proposed K-class and its physical readout remains open (`D0-CKM-K0-001`, §04.10).
+[The finite check](../04_CERTIFICATES/vp_ckm_phason_holonomy_k0.py) distinguishes loop reversal from CP violation (`D0-QUASI009-CKM-PHASON-HOLONOMY-001`). For a unitary three-family matrix the [area of a unitarity triangle](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-ckm-matrix.pdf#page=2) is half the magnitude of the Jarlskog invariant. In this convention $U_{11},U_{22}$ denote the first two diagonal entries. For the real $U$ above, the imaginary part of $U_{11}U_{22}\overline{U_{12}U_{21}}$ vanishes. Also, $\operatorname{Tr}[A,D]=0$ for all finite matrices. Neither a sign assigned to a reversal nor this trace computes a nonzero CP area. Constructing the proposed K-class and its physical readout remains open (`D0-CKM-K0-001`, §04.10).
 
 ### 04.4.6 CKM↔PMNS hierarchy inversion from rank-nullity
 
@@ -384,7 +384,7 @@ The proposed angular step is $\delta\theta=\rho/(\pi_0\varphi)$. Two inputs dete
 \pi_0=\frac65\varphi^2\approx3.1416407865.
 ```
 
-[The Lean implication](../03_FORMALIZATION/D0/Geometry/Pi0DiscreteAngle.lean) and `vp_pi0_discrete_angle.py` use the balance. The result belongs to $\mathbb Q(\varphi)$. Its difference from $\pi$ is about $4.81\times10^{-5}$. A curvature interpretation needs a geometry and an error law.
+[The Lean implication](../03_FORMALIZATION/D0/Geometry/Pi0DiscreteAngle.lean) and `vp_pi0_discrete_angle.py` use the balance (`D0-PI0-DISCRETE-ANGLE-001`). The result belongs to $\mathbb Q(\varphi)$. Its difference from $\pi$ is about $4.81\times10^{-5}$. A curvature interpretation needs a geometry and an error law.
 
 **04.6.π.5.** Define $m_0=2\pi_0$ and $t_0=1/m_0=(5/12)\varphi^{-2}$. Their [dimensionless product](../04_CERTIFICATES/vp_mass_chain_alpha.py#L9-L19) is one (`D0-MASS-CHAIN-001`). In [Book 02 §02.13.4](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02134-electromagnetic-runtime-normalization) this substitution gives
 

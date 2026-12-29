@@ -1112,7 +1112,7 @@ For $g_k=g_0+ck$ the slope is $-c/\log\varphi$. The [smooth curves](../03_FORMAL
 
 A spectral gap belongs to an operator on a specified hull. For $p=1/\varphi$, [`D0.Claims.KTheoryGapModule`](../03_FORMALIZATION/D0/Claims/KTheoryGapModule.lean#L23-L49) proves $p^2=1-p$ and $0<p<1$ (`D0-KTHEORY-GAP-MODULE-001`). Thus products reduce to the same form $n+mp$ with integers $n,m$ and $\mathbb Z+\mathbb Zp$ is a countable ring.
 
-[On a ring of 987 Fibonacci sites](../04_CERTIFICATES/vp_gap_labeling_d0_tiling_hull.py#L13-L56), use unit hopping to both neighbours and put the coupling on the diagonal at each `b`. Rank adjacent eigenvalue spacings numerically. For the 25 widest at coupling 1 the number $k$ below the spacing satisfies
+[On a ring of 987 Fibonacci sites](../04_CERTIFICATES/vp_gap_labeling_d0_tiling_hull.py#L13-L56), use unit hopping to both neighbours and put the coupling on the diagonal at each `b`. Rank adjacent eigenvalue spacings numerically (`D0-KTHEORY-001`). For the 25 widest at coupling 1 the number $k$ below the spacing satisfies
 
 $$
 k\equiv610m\pmod{987},\qquad |k-987(n+mp)|<2,\qquad n=-\lfloor mp\rfloor
