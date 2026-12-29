@@ -145,12 +145,8 @@ def check_wave_plans() -> None:
 
 
 def check_gravity_core_semantics() -> None:
-    claim_rows = {
-        row["claim_id"]: row
-        for row in csv.DictReader(
-            (ROOT / "02_REGISTRY/claims.csv").open(encoding="utf-8", newline="")
-        )
-    }
+    with (ROOT / "02_REGISTRY/claims.csv").open(encoding="utf-8-sig", newline="") as stream:
+        claim_rows = {row["claim_id"]: row for row in csv.DictReader(stream)}
     expected_anchors = {
         "D0-TYPED-ROLE-OPPOSITE-CUT-WELD-001": "not a physical-dynamics selection",
         "D0-DIAGONAL-ROLE-HODGE-SYMMETRY-001": "commutes with d, d dagger, D_H, and D_H squared",
@@ -184,6 +180,29 @@ def check_gravity_core_semantics() -> None:
     print(f"PASS_GRAVITY_CORE_SEMANTICS_PROTECTED claims={len(expected_anchors)}")
 
 
+def check_archive_references(example, script) -> None:
+    """Validate the two recovery pointers against the local branch manifest."""
+    import gzip
+
+    archive = "90_ARCHIVE/d0_branch_recovery_2026_12_04"
+    branch = "archive-d0v15-main"
+    commit = "a66b2e73421a3cf476c90e0e74a32f2bb21a8a1f"
+    prefix = f"{archive}/snapshots/{branch}/"
+    snapshot = f"https://github.com/gvakhrushev/d0_15/tree/{commit}/{prefix.rstrip('/')}"
+    with gzip.open(ROOT / archive / "branch_manifest.json.gz", "rt", encoding="utf-8") as stream:
+        entry, = [row for row in json.load(stream)["branches"] if row["name"] == branch]
+    for ref, name, blob in [
+        (example, "EchoCapacityHorizon.lean", "cf28aff6bc7481959d598994f4815e75d29484c4"),
+        (script, "vp_spectral_action_einstein_tensor_response.py",
+         "06e58282273f1b6f6e7f14582388e03a01a12121"),
+    ]:
+        matches = [row for row in entry["changes"] if Path(row["path"]).name == name]
+        if (ref != {"snapshot": snapshot, "filename": name, "git_blob": blob}
+                or len(matches) != 1 or matches[0]["head"] != blob
+                or matches[0]["archive_path"] != prefix + matches[0]["path"]):
+            raise AssertionError(f"wrong recovery pointer for {name}")
+
+
 def check_experiment_references() -> None:
     """Compare the live labels with the actual local checks and the registry."""
     import subprocess
@@ -205,6 +224,8 @@ def check_experiment_references() -> None:
         summary = read(path + "_summary.json")
         if ident == "D0-CRITICAL-COLLAPSE-001":
             manifest = dss.read_manifest(dss.MANIFEST)
+            check_archive_references(manifest["archived_example"],
+                                     read("GravityEH/eh_response_manifest.json")["historical_script"])
             if (summary["arxiv"], summary["doi"]) != (dss.ARXIV_ID, dss.DOI):
                 raise AssertionError("DSS citations diverged")
             for owner in manifest["lean_owners"]:
@@ -221,7 +242,13 @@ def check_experiment_references() -> None:
         output = subprocess.check_output([sys.executable, "-E", "-B", str(CERTIFICATES / script)],
                                          cwd=ROOT, text=True, timeout=30)
         tokens = [s.split()[0] for s in output.splitlines() if s.startswith(("PASS_", "SKIP_"))]
-        expected = dss.STATUS if ident == "D0-CRITICAL-COLLAPSE-001" else tokens[0]
+        if ident == "D0-CRITICAL-COLLAPSE-001":
+            expected = dss.STATUS
+            if (manifest["notebook_repro"] != "SKIP_DSS_NOTEBOOK_REPRODUCTION_TOOL_REQUIRED"
+                    or [t for t in tokens if t.startswith("SKIP_")] != [manifest["notebook_repro"]]):
+                raise AssertionError("missing or contradictory DSS notebook skip")
+        else:
+            expected = tokens[0]
         if (tokens != summary["tokens"] or summary["status"] != expected
                 or manifest["status"] != expected):
             raise AssertionError(f"stale experiment result {ident}")
@@ -245,9 +272,10 @@ def check_dss_rejections() -> None:
         json.dumps(dict(original, arxiv="wrong", notes=dss.ARXIV_ID)),
         json.dumps(dict(original, pinned_artifacts=[dss.NOTEBOOK])),
         json.dumps(dict(original, notebook_repro="PASS")),
+        json.dumps(dict(original, passport_id="D0-GRAV-DSS-002")),
         json.dumps(dict(original, year=2026.0)),
     ]
-    for key in ("arxiv", "doi", "title", "authors", "notebook", "claim_id", "cert_script",
+    for key in ("arxiv", "doi", "title", "authors", "notebook", "passport_id", "claim_id", "cert_script",
                 "source_type", "status", "notebook_repro", "lean_owners", "pinned_artifacts"):
         cases.append(json.dumps({k: v for k, v in original.items() if k != key}))
     with tempfile.TemporaryDirectory(prefix="d0-dss-") as tmp:

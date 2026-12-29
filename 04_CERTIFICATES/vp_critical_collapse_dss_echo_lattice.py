@@ -65,6 +65,7 @@ def read_manifest(path: Path) -> dict:
     if not isinstance(doc, dict):
         raise ValueError("expected a DSS manifest object")
     expected = {
+        "passport_id": "D0-GRAV-DSS-001",
         "claim_id": "D0-CRITICAL-COLLAPSE-001",
         "cert_script": "04_CERTIFICATES/vp_critical_collapse_dss_echo_lattice.py",
         "arxiv": ARXIV_ID, "doi": DOI, "title": EXPECTED_TITLE, "notebook": NOTEBOOK,
