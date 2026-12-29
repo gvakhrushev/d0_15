@@ -392,7 +392,7 @@ $$
 $$
 
 A different bundle, lower-order term or boundary condition can change the coefficients. The finite approximation needs a
-controlled relation between mesh size and heat time. Taking $u\to0$ at one fixed matrix cannot produce the displayed pole.
+controlled relation between mesh size and heat time. Taking $u\to0$ at one fixed matrix cannot produce the displayed pole. For comparison, the [sphere series and radial models](../00_CORE_PAPER/D0_CORE_PAPER.md#6-geometry-and-heat-coefficients-with-prescribed-inputs) use supplied eigenvalues and curvature formulas. Matching a heat coefficient or a charged profile still leaves the physical source and its first variation to be identified.
 
 The Lorentzian target, in units $c=1$, contains the term
 

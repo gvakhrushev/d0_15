@@ -27,7 +27,7 @@ part of this revision of the [proposed paper](https://github.com/gvakhrushev/d0_
 | --- | --- | --- |
 | Verification and representation | §§1, 5. Future profiles and golden coding | A specified protocol or a chosen symbolic system |
 | Conditional transport | §§2, 4. Price, lift, mesh and chart estimates | The hypotheses include the comparison maps or the bounds needed to use them |
-| Algebraic identities | §3. Quaternion brackets, traces, Clifford matrices and commutators | Relations in specified rings, modules and differential algebras |
+| Algebraic identities | §§3, 6. Quaternion brackets, matrix traces, commutators and curvature polynomials | Relations in specified rings, modules and differential algebras |
 | Analysis and geometry | §§5–6. Covering the torus, contracted Bianchi identity and heat asymptotics | Proofs for the stated coding, metric family and spectral series |
 
 ## 1. Which information survives a step?
@@ -283,7 +283,7 @@ $a+cs$ and $a+cs+A\sin(2\pi s)$ agree at each integer. Their derivatives
 there differ by $2\pi A$. A claim about a continuous derivative must
 therefore specify the interpolation law.
 
-## 6. Two analytical results with prescribed inputs
+## 6. Geometry and heat coefficients with prescribed inputs
 
 **Differential identity.** [CurvedLorentzianBianchi](../03_FORMALIZATION/D0/GRClosure/CurvedLorentzianBianchi.lean)
 takes a positive, three times differentiable scale factor $a(t)$ and
@@ -296,6 +296,44 @@ exactly at $c=-1/2$. For $a=e^{Ht}$ with $H>0$, one obtains
 $G=-3H^2g$ and $R=12H^2$, so every $c$ passes the same test
 (`deSitter_perturbed_time_zero`). Deriving the homogeneous metric and
 its time coordinate from a preparation remains open.
+
+### What changes when a source is specified?
+
+For a [diagonal fluid](../03_FORMALIZATION/D0/GRClosure/EinsteinFriedmannCosmology.lean)
+let $H=\dot a/a$ and write $\lambda$ for the cosmological constant.
+With the normalization of `satisfiesFriedmann_iff` the component
+equations at one time reduce to
+
+$$
+3H^2=\rho+\lambda,\qquad -2\ddot a/a-H^2=p-\lambda.
+$$
+
+At $\lambda=0$ and $\rho>0$, acceleration is equivalent to
+$p/\rho<-1/3$. The continuity equation $\dot\rho+3H(\rho+p)=0$
+uses the field equations at **all** times. Changing the slope of
+$\rho$ while keeping its value fixed at a single time preserves both
+displayed equations there. It changes the proposed continuity test.
+The power-law examples simply insert values for $H$ and $\ddot a/a$
+at positive times.
+
+In the [static radial model](../03_FORMALIZATION/D0/GRClosure/InhomogeneousLorentzianBianchi.lean)
+the mixed Ricci components and radial divergence are specified by
+formulas. The proof differentiates one reduced component and checks
+the cancellation. For the Schwarzschild profiles it obtains three
+vanishing Einstein components and $K=48M^2/r^6$ for the prescribed
+curvature expression. The limit $K\to0$ by itself leaves the
+asymptotic conditions on the metric to be checked.
+
+The [charged example](../03_FORMALIZATION/D0/GRClosure/EinsteinMaxwellCoupling.lean)
+sets $A=1-2M/r+Q^2/r^2$ and $B=1/A$. At $r\ne0$ and $A\ne0$ the three
+computed components agree with the supplied source entries
+$(-Q^2,-Q^2,Q^2)/r^4$. With $Q\ne0$ this fixes the multiplier in the
+time component $G^t{}_t=\kappa T^t{}_t$ to one. Doubling $T$ would
+give $\kappa=1/2$. At $Q=0$ that component cannot determine the
+multiplier. Deriving the source from an electromagnetic field and
+checking Maxwell's equations remain separate steps.
+
+### Which spectral information survives the limit?
 
 **Small-time asymptotics.** At fixed finite cutoff the scaled heat sum
 in [HeatTraceWeylAsymptotics](../03_FORMALIZATION/D0/GRClosure/HeatTraceWeylAsymptotics.lean)
@@ -319,6 +357,55 @@ The coefficient per unit volume is $-4/r^2$ and tends to zero at large
 radius. The eigenvalues and multiplicities enter the definition of the
 series. Identifying them with a geometric spectrum and recovering that
 spectrum from finite observations require separate arguments.
+
+**A second subtraction.** Write $a_0=(32\pi^2/3)r^4$ and
+$a_2=-(32\pi^2/3)r^2$. Keeping $r$ fixed, a
+[fifth-order Euler–Maclaurin estimate](../03_FORMALIZATION/D0/GRClosure/CurvedSpectralActionA4.lean)
+yields
+
+$$
+\lim_{t\downarrow0}
+\frac{(4\pi t)^2H_r(t)-a_0-a_2t}{t^2}=a_4=\frac{88\pi^2}{45}.
+$$
+
+A [finite check](../04_CERTIFICATES/vp_track23_einstein_maxwell_spectral_a4.py)
+illustrates the sensitivity to time and precision. At $r=1$ the
+absolute error in this quotient is about $2.59\times10^{-3}$ at
+$t=10^{-3}$ and $2.59\times10^{-7}$ at $t=10^{-7}$. The program uses
+40 significant digits for the subtraction. The proof controls the
+infinite series.
+
+Multiply the sphere series by the [finite sum](../03_FORMALIZATION/D0/GRClosure/CurvedSpectralAction.lean)
+$\sum_{j=1}^{16}\exp(-t\mu_j^2)$ and put $S_k=\sum_j\mu_j^k$.
+The next two coefficients after $16a_0$ are
+
+$$
+16a_2-a_0 S_2,\qquad 16a_4-a_2 S_2+\tfrac12 a_0 S_4.
+$$
+
+For example, $(1,1)$ and $(\sqrt2,0)$ padded with zeros have the
+same $S_2=2$ and different $S_4$ (two and four). The later coefficient
+distinguishes them. The three-term action is defined using these
+coefficients. On the line $\mu=\varphi\mu_0$ with $\mu_0\ne0$ and
+$f_0>0$ the resulting quartic has a negative minimum precisely when
+$f_2\Lambda^2>f_0/r^2$. At equality the only minimizer is zero.
+This calculation leaves open an operator realization, a remainder
+bound for a full action and a physical interpretation of $\varphi$.
+
+**Polynomial checks.** The [curvature calculation](../03_FORMALIZATION/D0/GRClosure/SpectralActionGaugeCurvature.lean)
+reproduces $a_4$ by inserting the prescribed invariants and volume of
+the sphere. The decomposition into Euler and Weyl terms holds for
+arbitrary scalar inputs (`gilkey_dirac_integrand_polynomial`).
+No Einstein condition is needed for that algebra. Evaluating a
+normalized density to two still requires a separate topological
+argument to identify it with the Euler characteristic.
+
+The same module adds $F^2/12$ by definition. For a nonzero term and
+$q>0$, $q\ne1$, invariance under the chosen rescaling
+by $q^{D-4}$ is equivalent to $D=4$. With a vanishing term or
+unit scale every dimension passes. To use this as an argument about
+physical dimension one would have to derive the term and its scaling
+on the actual records.
 
 ### What the seven examples have in common
 
