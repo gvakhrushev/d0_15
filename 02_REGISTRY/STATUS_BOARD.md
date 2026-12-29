@@ -1,13 +1,13 @@
 # GR_closed=false · D0 Verification Status Board
 
-The active mathematical core of D0 is machine-verified in **Lean 4.30.0** (`0` `sorry`, `0` custom axioms) and cross-checked by **19/19 PASS** pure-stdlib Python 3 certificates (`python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py`). General continuum GR closure on arbitrary smooth 4D Lorentzian manifolds remains open (`GR_closed=false`), and the empirical/phenomenological layer (`05_EXPERIMENTS/`, `BOOK_04`, `BOOK_08`, `BOOK_09`) is **frozen** and excluded from defended core claims.
+The active mathematical core of D0 is machine-verified in **Lean 4.30.0** (`0` `sorry`, `0` custom axioms) and cross-checked by **20/20 PASS** pure-stdlib Python 3 certificates (`python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py`). General continuum GR closure on arbitrary smooth 4D Lorentzian manifolds remains open (`GR_closed=false`), and the empirical/phenomenological layer (`05_EXPERIMENTS/`, `BOOK_04`, `BOOK_08`, `BOOK_09`) is **frozen** and excluded from defended core claims.
 
 ## Core Mathematical Spine (Tracks 1–18)
 
-- **Constructive Lean 4 spine (29 modules, `0 sorry`, `0` custom axioms):**
-  - **16 `D0.GRClosure.*` modules:** `CoreFamily`, `M1InvolutiveReturn`, `Q8EYMBianchi`, `Cech0GlobalContinuation`, `NonlinearMeshLift`, `RAW216StencilThreshold`, `GlobalSynthesis`, `RealizationPrototype`, `Curved4DRealization`, `CompactCoframeInfSup`, `CompactCurvedFamily`, `NonlinearCurved4DGR`, `CliffordSpinLorentz`, `M1RealizationBoundary`, `R5CliffordFockDichotomy`, `HeatTraceWeylAsymptotics`.
-  - **13 `D0.Condensed.*` modules:** `LightVerificationSheaf`, `ColumnFiniteSolidTower`, `LightSolidLiquidBridge`, `MittagLefflerCovariance`, `GoldenMarkovPartition`, `LightLiquidFunctor`, `GoldenTorusCoding`, `CoframeCovarianceTower`, `GoldenTorusSurjectivity`, `TorusMeasureUniqueness`, `TorusSpectralPropinquity`, `GoldenRGFlow`, `FiberSpectralPropinquity`.
-- **Single-command verification (pure Python 3 stdlib):** `python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py` (**19/19 PASS**).
+- **Constructive Lean 4 spine (31 modules, `0 sorry`, `0` custom axioms):**
+  - **17 `D0.GRClosure.*` modules:** `CoreFamily`, `M1InvolutiveReturn`, `Q8EYMBianchi`, `Cech0GlobalContinuation`, `NonlinearMeshLift`, `RAW216StencilThreshold`, `GlobalSynthesis`, `RealizationPrototype`, `Curved4DRealization`, `CompactCoframeInfSup`, `CompactCurvedFamily`, `NonlinearCurved4DGR`, `CliffordSpinLorentz`, `M1RealizationBoundary`, `R5CliffordFockDichotomy`, `HeatTraceWeylAsymptotics`, `ConnesSpectralTripleTorus`.
+  - **14 `D0.Condensed.*` modules:** `LightVerificationSheaf`, `ColumnFiniteSolidTower`, `LightSolidLiquidBridge`, `MittagLefflerCovariance`, `GoldenMarkovPartition`, `LightLiquidFunctor`, `GoldenTorusCoding`, `CoframeCovarianceTower`, `GoldenTorusSurjectivity`, `TorusMeasureUniqueness`, `TorusSpectralPropinquity`, `GoldenRGFlow`, `FiberSpectralPropinquity`, `LatremoliereBridgePropinquity`.
+- **Single-command verification (pure Python 3 stdlib):** `python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py` (**20/20 PASS**).
 - **Compact English synthesis:** [D0_CORE_PAPER.md](../00_CORE_PAPER/D0_CORE_PAPER.md) and [OPEN_PROOF_TARGETS_AUDIT.md](OPEN_PROOF_TARGETS_AUDIT.md).
 
 ## Explicit Boundaries & Open Frontier
@@ -19,7 +19,7 @@ The active mathematical core of D0 is machine-verified in **Lean 4.30.0** (`0` `
 
 ## Registry Coverage
 
-The [registry](claims.csv) contains 889 claims: 670 with status LEAN_PROVED, 130 with PYTHON_CERTIFIED, and 25 with LEAN_PROVED_WITH_BRIDGE_ASSUMPTIONS. (Individual rows can appear in multiple views; see [LEAN_DEPTH_CLASSIFICATION.md](LEAN_DEPTH_CLASSIFICATION.md) for the tier-by-tier audit of all 1,076 Lean files.)
+The [registry](claims.csv) contains 889 claims: 670 with status LEAN_PROVED, 130 with PYTHON_CERTIFIED, and 25 with LEAN_PROVED_WITH_BRIDGE_ASSUMPTIONS. (Individual rows can appear in multiple views; see [LEAN_DEPTH_CLASSIFICATION.md](LEAN_DEPTH_CLASSIFICATION.md) for the tier-by-tier audit of all 1,078 Lean files.)
 
 29 claims use bridge assumptions, and the [assumptions registry](assumptions.csv) contains 31 entries (stratified into Class M=8 / Class A=7 / Class P=16 in [ASSUMPTIONS_STRATIFICATION.md](ASSUMPTIONS_STRATIFICATION.md)). There are 16 empirical passports and 139 negative results (NO-GO). 302 rows have no literal claim ID in the books; [book_claim_coverage.csv](book_claim_coverage.csv) maps every claim to its sections and modules.
 

@@ -155,7 +155,7 @@ For a retained unit vector `x`, its expectation is `‖Q_N U_N x‖²`, the weig
 - For an isometry on `im P`, Pythagoras gives `‖QUPx‖² + ‖PUPx‖² = ‖Px‖²`.
 
 The last identity yields the difference formula below. The log determinant is a choice of generating function for its spectral moments.
-## 02.3a Active v15 proof spine
+## 02.3a Active proof spine
 
 For a gap-label application one needs these additional constructions.
 
@@ -1923,7 +1923,6 @@ $$
 $$
 These residuals simply measure distance from the chosen count. The substantive question is whether an admissible operation could have a different overlap.
 
----
 
 ## 02.25 Scope of the numerical tests
 

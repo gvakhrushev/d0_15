@@ -5,20 +5,20 @@ This machine-generated audit (`04_CERTIFICATES/vp_lean_depth_audit.py`) separate
 ## Honest Reading Rule
 
 - **Do not treat `670 LEAN_PROVED` as a single uniform tier.** It mixes deep constructive core modules (`D0.GRClosure.*`, `D0.Condensed.*`, spectral/probability owners) with tiny inequalities, finite selectors, conditional interface wrappers (`GRFinish.lean`), and frozen empirical-layer wrappers (`D0/Matter/PMNSSeamTopology.lean`).
-- **Defensible mathematical core for external review:** the **34** constructive Track 1–18 modules (`16 D0.GRClosure.*` + `18 D0.Condensed.*`, 0 `sorry`, 0 custom axioms) plus the finite algebraic/analytic support spine.
+- **Defensible mathematical core for external review:** the **36** constructive Track 1–19 modules (`17 D0.GRClosure.*` + `19 D0.Condensed.*`, 0 `sorry`, 0 custom axioms) plus the finite algebraic/analytic support spine.
 
 ## Tier Breakdown
 
 | Depth Tier | Lean Files | Theorems/Lemmas | Non-Comment Lines | Interpretation |
 |---|---:|---:|---:|---|
-| `CORE_CONSTRUCTIVE_SPINE` | 42 | 482 | 7019 | Primary constructive core (`D0.GRClosure.*`, `D0.Condensed.*`, key analytic owners) |
+| `CORE_CONSTRUCTIVE_SPINE` | 44 | 514 | 7432 | Primary constructive core (`D0.GRClosure.*`, `D0.Condensed.*`, key analytic owners) |
 | `FINITE_ALGEBRAIC_SUPPORT` | 567 | 8636 | 109324 | Non-trivial finite combinatorics, algebra, geometry, probability (`≥ 45` code lines) |
 | `ELEMENTARY_OR_TINY_CHECK` | 342 | 1311 | 8374 | Short (`< 45` code lines) algebraic identities, sign/inequality checks, or tiny wrappers |
 | `CONDITIONAL_INTERFACE_STUB` | 7 | 21 | 460 | Conditional implication wrappers passing analytic/physical inputs as fields (incl. `GRFinish.lean`) |
 | `FROZEN_EMPIRICAL_WRAPPER` | 118 | 710 | 6979 | Frozen empirical layer (`D0/Matter/*`, `D0/Cosmology/*`; excluded from core claims) |
-| **Total** | **1076** | **11160** | **132156** | `0 sorry`, `0 custom axioms` in core spine |
+| **Total** | **1078** | **11192** | **132569** | `0 sorry`, `0 custom axioms` in core spine |
 
-## Constructive Track 1–18 Core Spine (`16` `D0.GRClosure.*` + `18` `D0.Condensed.*`)
+## Constructive Track 1–19 Core Spine (`17` `D0.GRClosure.*` + `19` `D0.Condensed.*`)
 
 | Module | Code Lines | Theorems/Lemmas | `sorry` | Custom `axiom` |
 |---|---:|---:|---:|---:|
@@ -26,6 +26,7 @@ This machine-generated audit (`04_CERTIFICATES/vp_lean_depth_audit.py`) separate
 | `03_FORMALIZATION/D0/GRClosure/CliffordSpinLorentz.lean` | 178 | 19 | 0 | 0 |
 | `03_FORMALIZATION/D0/GRClosure/CompactCoframeInfSup.lean` | 221 | 12 | 0 | 0 |
 | `03_FORMALIZATION/D0/GRClosure/CompactCurvedFamily.lean` | 208 | 13 | 0 | 0 |
+| `03_FORMALIZATION/D0/GRClosure/ConnesSpectralTripleTorus.lean` | 162 | 18 | 0 | 0 |
 | `03_FORMALIZATION/D0/GRClosure/CoreFamily.lean` | 197 | 6 | 0 | 0 |
 | `03_FORMALIZATION/D0/GRClosure/Curved4DRealization.lean` | 241 | 13 | 0 | 0 |
 | `03_FORMALIZATION/D0/GRClosure/GlobalSynthesis.lean` | 27 | 1 | 0 | 0 |
@@ -46,6 +47,7 @@ This machine-generated audit (`04_CERTIFICATES/vp_lean_depth_audit.py`) separate
 | `03_FORMALIZATION/D0/Condensed/GoldenRGFlow.lean` | 121 | 8 | 0 | 0 |
 | `03_FORMALIZATION/D0/Condensed/GoldenTorusCoding.lean` | 190 | 21 | 0 | 0 |
 | `03_FORMALIZATION/D0/Condensed/GoldenTorusSurjectivity.lean` | 536 | 21 | 0 | 0 |
+| `03_FORMALIZATION/D0/Condensed/LatremoliereBridgePropinquity.lean` | 251 | 14 | 0 | 0 |
 | `03_FORMALIZATION/D0/Condensed/LightLiquidFunctor.lean` | 189 | 11 | 0 | 0 |
 | `03_FORMALIZATION/D0/Condensed/LightSolidLiquidBridge.lean` | 383 | 21 | 0 | 0 |
 | `03_FORMALIZATION/D0/Condensed/LightVerificationSheaf.lean` | 96 | 11 | 0 | 0 |

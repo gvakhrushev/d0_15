@@ -174,7 +174,7 @@ $$
 With the structural transport, $Q_8\to\mathfrak{su}(2)$ EYM Bianchi reduction, nonlinear curved-mesh right-inverse lift $A'_h R'_h=I_{42}$, Newton–Kantorovich $\kappa$-recovery, forward-difference $H^{-1}$ Bianchi control, global Čech-0 chart continuation, and both the 1D FRW BVP and full 4D curved coframe/connection RAW-216 $r=4$ ($O(h^8)$) closures in place, `GR_closed` remains `false` in the conditional Lean interface (`GRFinish.lean`) until the following concrete formal obligation (and apparatus-level upgrade choice) is discharged:
 
 1. **RAW-216 analytic status (closed in 1D BVP and full 4D curved coframe/connection; apparatus upgrade required).** By §07.0a.3 item 8 (`vp_track6_raw216_superconvergent_lift.py`, `vp_track7a_4d_raw216_coframe_lift.py`), the separate 216-component raw contract ([§07.0](#the-two-directions-of-the-limit)) is **provably unattainable** on generic curved backgrounds within the original $r=1, M=n^6$ apparatus, and is **analytically closed** ($O(h^2)\to 0$ with fixed physical source and unweakened norm) on $C^{10}$ 4D curved coframe/connection backgrounds by upgrading the discrete lift to the 4D tensor-product $r=4$ ($O(h^8)$) 9-point stencil with $M_{\rm jet}=n^8$ ($M_{\rm om}\ge n^8$, $M_{\rm fld}=n^{10}$) and $T=n^{16}$.
-2. **Continuum PDE instantiation of `GRFinish.realization` on smooth 4D Lorentzian manifolds.** The algebraic/structural core — `CoreFamily`, `FamilyMorphism`, the $Q_8\to\mathfrak{su}(2)$ EYM contracted Bianchi identity, global Čech-0 continuation, the RAW-216 $r\ge 4, q>6$ theorem, the unconditional 42-component sheared Brinkmann realization (`curved4D_realization`, [Curved4DRealization.lean](../03_FORMALIZATION/D0/GRClosure/Curved4DRealization.lean), [vp_track12_curved_4d_realization.py](../04_CERTIFICATES/vp_track12_curved_4d_realization.py)), the analytical Neumann right-inverse perturbation and compact curved-coframe uniform inf-sup bound with degeneracy blow-up negative control (`compact_coframe_uniform_rightInverse`, `compact_coframe_work_residual`, `brinkmann4D_degenerate_lift_blowup`, [CompactCoframeInfSup.lean](../03_FORMALIZATION/D0/GRClosure/CompactCoframeInfSup.lean), [vp_track13_compact_infsup_and_condensed.py](../04_CERTIFICATES/vp_track13_compact_infsup_and_condensed.py)), the full compact curved 4D `CoreFamily (Fin 42) (Fin 74)` realization (`compactCurved4D_realization`, `work_of_paid_error_bound`, [CompactCurvedFamily.lean](../03_FORMALIZATION/D0/GRClosure/CompactCurvedFamily.lean), [vp_track14_core_advancement.py](../04_CERTIFICATES/vp_track14_core_advancement.py)), the nonlinear curved 4D EYM Newton–Kantorovich + RAW-216 closure and multi-chart curved Lorentzian atlas gluing (`nonlinear_curved_4d_kantorovich_closure`, `global_lorentzian_metric_gluing`, `curved_lorentzian_atlas_gluing`, [NonlinearCurved4DGR.lean](../03_FORMALIZATION/D0/GRClosure/NonlinearCurved4DGR.lean), [vp_track15_core_closure.py](../04_CERTIFICATES/vp_track15_core_closure.py)), the exact $\mathrm{Cl}(1,3)$ Dirac–Clifford algebra and $\mathrm{SL}(2,\mathbb{C})\xrightarrow{2:1}\mathrm{SO}^+(1,3)$ orthochronous spin double cover (`sl2c_double_cover_kernel`, `dirac_clifford_anticomm`, [CliffordSpinLorentz.lean](../03_FORMALIZATION/D0/GRClosure/CliffordSpinLorentz.lean), [vp_track16_class_a_bridges.py](../04_CERTIFICATES/vp_track16_class_a_bridges.py)), and the 4D torus + 16-state CAR heat-trace factorization, unique $D=4$ Weyl scaling, and constructive `HeatTraceWeylAssumptions` witness (`heatCAR_tendsto_sixteen`, `weyl_dimension_unique_four`, `heatTraceWeyl_witness`, [HeatTraceWeylAsymptotics.lean](../03_FORMALIZATION/D0/GRClosure/HeatTraceWeylAsymptotics.lean), [vp_track18_noncomm_propinquity_heattrace.py](../04_CERTIFICATES/vp_track18_noncomm_propinquity_heattrace.py)) — is compiled in Lean 4 across 16 modules in `03_FORMALIZATION/D0/GRClosure/` (0 `sorry`, including the formal M1-to-torus independence boundary [M1RealizationBoundary.lean](../03_FORMALIZATION/D0/GRClosure/M1RealizationBoundary.lean)), and the projective $\lim^1=0$ covariance gluing and quantitative 4D torus / noncommutative 16-state CAR fiber propinquity layer (targeting `ASSUMP-SMOOTH-COVARIANCE` and `ASSUMP-RIEFFEL-GHP`) is compiled in [MittagLefflerCovariance.lean](../03_FORMALIZATION/D0/Condensed/MittagLefflerCovariance.lean), [LightLiquidFunctor.lean](../03_FORMALIZATION/D0/Condensed/LightLiquidFunctor.lean), [CoframeCovarianceTower.lean](../03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean) (`coframeCovTower_lim1_vanishes`, `coframeCov_gluing`, `lorentzian_limit_det_le_neg_sq`), [TorusSpectralPropinquity.lean](../03_FORMALIZATION/D0/Condensed/TorusSpectralPropinquity.lean) (`torus4_grid_hausdorff_reach`, `lip_leibniz`, `torus4_propinquity_tendsto_zero`), and [FiberSpectralPropinquity.lean](../03_FORMALIZATION/D0/Condensed/FiberSpectralPropinquity.lean) (`fiber_mul_ncLipNorm_le`, `ncLipNorm_zero_iff_const_and_commutes`, `fiber_propinquity_tendsto_zero`, `spatially_const_noncommuting_witness`). Discharging `GR_closed=false` requires proving the global continuum PDE uniform inf-sup estimate on general smooth 4D Lorentzian manifolds and instantiating the remaining Class-A analytic bridges into `GRFinish.realization`.
+2. **Continuum PDE instantiation of `GRFinish.realization` on smooth 4D Lorentzian manifolds.** The algebraic/structural core — `CoreFamily`, `FamilyMorphism`, the $Q_8\to\mathfrak{su}(2)$ EYM contracted Bianchi identity, global Čech-0 continuation, the RAW-216 $r\ge 4, q>6$ theorem, the unconditional 42-component sheared Brinkmann realization (`curved4D_realization`, [Curved4DRealization.lean](../03_FORMALIZATION/D0/GRClosure/Curved4DRealization.lean), [vp_track12_curved_4d_realization.py](../04_CERTIFICATES/vp_track12_curved_4d_realization.py)), the analytical Neumann right-inverse perturbation and compact curved-coframe uniform inf-sup bound with degeneracy blow-up negative control (`compact_coframe_uniform_rightInverse`, `compact_coframe_work_residual`, `brinkmann4D_degenerate_lift_blowup`, [CompactCoframeInfSup.lean](../03_FORMALIZATION/D0/GRClosure/CompactCoframeInfSup.lean), [vp_track13_compact_infsup_and_condensed.py](../04_CERTIFICATES/vp_track13_compact_infsup_and_condensed.py)), the full compact curved 4D `CoreFamily (Fin 42) (Fin 74)` realization (`compactCurved4D_realization`, `work_of_paid_error_bound`, [CompactCurvedFamily.lean](../03_FORMALIZATION/D0/GRClosure/CompactCurvedFamily.lean), [vp_track14_core_advancement.py](../04_CERTIFICATES/vp_track14_core_advancement.py)), the nonlinear curved 4D EYM Newton–Kantorovich + RAW-216 closure and multi-chart curved Lorentzian atlas gluing (`nonlinear_curved_4d_kantorovich_closure`, `global_lorentzian_metric_gluing`, `curved_lorentzian_atlas_gluing`, [NonlinearCurved4DGR.lean](../03_FORMALIZATION/D0/GRClosure/NonlinearCurved4DGR.lean), [vp_track15_core_closure.py](../04_CERTIFICATES/vp_track15_core_closure.py)), the exact $\mathrm{Cl}(1,3)$ Dirac–Clifford algebra and $\mathrm{SL}(2,\mathbb{C})\xrightarrow{2:1}\mathrm{SO}^+(1,3)$ orthochronous spin double cover (`sl2c_double_cover_kernel`, `dirac_clifford_anticomm`, [CliffordSpinLorentz.lean](../03_FORMALIZATION/D0/GRClosure/CliffordSpinLorentz.lean), [vp_track16_class_a_bridges.py](../04_CERTIFICATES/vp_track16_class_a_bridges.py)), the 4D torus + 16-state CAR heat-trace factorization, unique $D=4$ Weyl scaling, and constructive `HeatTraceWeylAssumptions` witness (`heatCAR_tendsto_sixteen`, `weyl_dimension_unique_four`, `heatTraceWeyl_witness`, [HeatTraceWeylAsymptotics.lean](../03_FORMALIZATION/D0/GRClosure/HeatTraceWeylAsymptotics.lean), [vp_track18_noncomm_propinquity_heattrace.py](../04_CERTIFICATES/vp_track18_noncomm_propinquity_heattrace.py)), and the 4D torus spectral triple with chirality $\gamma_5$, exact first-order condition $[[D,a],b]=0$, regularity bound, constructive `D0.Bridge.ConnesReconstruction` witness, and second-order negative control (`diffAlg4_first_order`, `connesReconstruction_witness`, `second_order_violates_connes_first_order`, [ConnesSpectralTripleTorus.lean](../03_FORMALIZATION/D0/GRClosure/ConnesSpectralTripleTorus.lean), [vp_track19_connes_latremoliere.py](../04_CERTIFICATES/vp_track19_connes_latremoliere.py)) — is compiled in Lean 4 across 17 modules in `03_FORMALIZATION/D0/GRClosure/` (0 `sorry`, including the formal M1-to-torus independence boundary [M1RealizationBoundary.lean](../03_FORMALIZATION/D0/GRClosure/M1RealizationBoundary.lean)), and the projective $\lim^1=0$ covariance gluing and quantitative 4D torus / noncommutative 16-state CAR fiber propinquity layer (targeting `ASSUMP-SMOOTH-COVARIANCE` and `ASSUMP-RIEFFEL-GHP`) is compiled in [MittagLefflerCovariance.lean](../03_FORMALIZATION/D0/Condensed/MittagLefflerCovariance.lean), [LightLiquidFunctor.lean](../03_FORMALIZATION/D0/Condensed/LightLiquidFunctor.lean), [CoframeCovarianceTower.lean](../03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean) (`coframeCovTower_lim1_vanishes`, `coframeCov_gluing`, `lorentzian_limit_det_le_neg_sq`), [TorusSpectralPropinquity.lean](../03_FORMALIZATION/D0/Condensed/TorusSpectralPropinquity.lean) (`torus4_grid_hausdorff_reach`, `lip_leibniz`, `torus4_propinquity_tendsto_zero`), [FiberSpectralPropinquity.lean](../03_FORMALIZATION/D0/Condensed/FiberSpectralPropinquity.lean) (`fiber_mul_ncLipNorm_le`, `ncLipNorm_zero_iff_const_and_commutes`, `fiber_propinquity_tendsto_zero`, `spatially_const_noncommuting_witness`), and [LatremoliereBridgePropinquity.lean](../03_FORMALIZATION/D0/Condensed/LatremoliereBridgePropinquity.lean) (`curved_fiber_stage_bridge_length`, `curved_fiber_cauchy_bridge`, `golden_refinement_bridge_tendsto_zero`, `degenerate_metric_bridge_blowup`; 14 `D0.Condensed.*` modules total). Discharging `GR_closed=false` requires proving the global continuum PDE uniform inf-sup estimate on general smooth 4D Lorentzian manifolds and instantiating the remaining Class-A analytic bridges into `GRFinish.realization`.
 
 ## 07.1 Standard reading of finite gravity language
 
@@ -1479,105 +1479,11 @@ mass gap is needed to use the exact curved family in §07.0.
 
 ### 07.33.1 Finite inverse-system compatibility note (Poincaré analogy archived)
 
-**Question.** The proposed D0-3-manifold consists of finite triangulated stages
-$T_k$ with compatible bonding maps. A proposed test of simple connectivity
-asks for certificates contracting every edge loop at sufficiently fine stages,
-compatible with the projections. What follows about the limit?
-
-First distinguish a three-dimensional complex from a
-closed three-manifold. A complex can have singular
-links. A triangulated three-ball is simply connected
-but has a boundary. For a *closed, connected, simply
-connected three-manifold*, the [Poincaré theorem](https://www.claymath.org/millennium/poincare-conjecture/)
-gives a sphere. An application at each finite stage
-requires the manifold and closedness hypotheses.
-
-Even when every stage is the same triangulated $S^3$, the bonding
-maps matter. Consider two towers with that common stage.
-
-- **Identity maps.** A coherent sequence is constant, with its value
-  freely chosen on $S^3$. The inverse limit is a copy of $S^3$.
-- **Constant maps to a fixed vertex.** Every coordinate of a coherent
-  sequence must be that vertex. The inverse limit is a point.
-
-Both choices of maps are simplicial and have finite descriptions.
-The second example is excluded if the contract requires
-surjections. Its purpose is to identify the role of bonding
-hypotheses. It does not dismiss a stronger contract containing them.
-
-Information in higher-dimensional cycles also need not be visible to a loop test. For
-example, a degree-two self-map of $S^3$ can be made by suspending the degree-two circle map
-twice. The resulting map is onto and its action on top homology is multiplication by two.
-Iterated compositions have degree $2^j$ after
-$j$ steps. No stage has a noncontractible loop.
-
-An argument based only on loops would assign the same reading to that
-tower and the identity tower. The map on top homology records their
-difference. Both bonding rules have short internal descriptions. The
-absence of an external catalogue cannot by itself make them equivalent.
-
-To use a proposed $\kappa$-stability criterion, specify
-what the tests preserve, which bonding maps are allowed
-and the comparison between stages. Prove the asserted
-pro-homotopy equivalence or homeomorphism in the specified
-category. A sufficient special case for a
-homeomorphism is a tower of spheres whose bonding maps are
-all homeomorphisms. The first coordinate then determines
-a unique coherent lift, continuous in each coordinate.
-
-The proposed conclusion for the wider class remains
-open. It has no role in the physical source equation.
+> **Archived (`millennium_legacy`):** Finite-stage loop contraction on an inverse system of triangulated 3-complexes does not imply that the inverse limit is a closed simply connected 3-manifold without separate manifold-link and compactness hypotheses. This analogy is not used by the active core.
 
 ### 07.33.2 Finite plaquette lower bound (Yang–Mills mass-gap analogy archived)
 
-**Proof target.** A finite set of positive cycle costs has a
-positive minimum when nonempty. The open step is a lower bound on a
-Hamiltonian spectrum, including a uniform comparison if the scene
-is refined. A positive cost for one plaquette is insufficient.
-
-The proposal uses a symmetry of outgoing labels invisible
-to the local tests. A path has a group-valued transport
-$q(\gamma)$. A loop with $q(\ell)\ne1$ can carry a detectable
-excitation if the chosen tests distinguish that holonomy.
-
-Take positive step weights $W_{\rm ext}=\varphi^{-1}$
-and $W_{\rm int}=\varphi^{-2}$. For a nonempty cycle
-charged additively, with no subtraction, the cost is at
-least the smaller weight. Three further questions arise.
-
-1. Is every physical excitation detected by such a loop?
-  Test-invisible modes require a specified quotient.
-2. Does the comparison with vacuum retain a positive difference?
-  Two distinct cycles of equal cost can have different holonomies.
-3. How does the action difference compare with the excitation energy of the actual Hamiltonian?
-
-For the third step the proposed inequality is
-
-$$
-E_1-E_0\ \ge\ c\,\Delta S_{\min}>0 .
-$$
-
-Here $E_1$ must mean the lowest level above the full ground space. A bound uniform over a sequence of
-systems requires fixed units and a positive lower bound
-on $c\,\Delta S_{\min}$ independent of resolution.
-
-The feedback and commutator calculation in Book 04 and the scope of
-`GAUGE-BOUNDARY-LAW` in Book 05 concern loss, return or exclusion
-of specified poles. Absence of a selected pole does not bound every
-excitation energy. A comparison of the two operators is required.
-
-A finite test of the logical implication is useful. Keep the step cost fixed and vary the size of
-a simple cycle. Then the smallest nonzero eigenvalue
-can decrease even while the local rule is unchanged.
-
-For the unit cycle Laplacian multiplied by $w=\varphi^{-2}$, Fourier modes give
-
-$$
-\lambda_1(N)=4w\sin^2(\pi/N)>0,\qquad
-\lambda_1(N)\longrightarrow0 .
-$$
-
-This is a test of the inference from positive local cost to a uniform spectral bound. A gauge Hamiltonian could have additional constraints. Deriving and using them is the unresolved step. The [continuum Yang–Mills problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) also requires a construction of the quantum theory.
+> **Archived (`millennium_legacy`):** A positive minimum over a finite set of plaquette cycle costs does not establish a uniform continuum Hamiltonian mass gap under refinement. This analogy is not used by the active core.
 
 ## 07.34 What Book 08 can use
 
@@ -2396,7 +2302,3 @@ There is a precise repair on smooth connected regions, once the independent link
 [Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0530-four-ways-to-reject-a-gravity-interpretation) gives the controls. In the accepted family the receiver must give the old answer on the first return. The full price tests both signs of all 74 variations, including the temporal one that rules out this expanding solution. A different apparatus would need its own derivation.
 
 **What if the first return is inaccessible?** [Compare the two commands at the end](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#can-the-first-return-be-left-unread). A reader can tell which preparation was sent. A reader can also tell whether the commands differed on any given signed word. On wrong fields these two tests can succeed in separate trials. [The exact loss in Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-still-be-asked-after-an-exact-answer) tests whether the second question is still answerable once the first has been answered. Specifying the records that must survive a reading is part of the physics.
-
-## Sources for the historical notation
-
-All historical manuscript provenance notes (`GOLDEN`, `v17`, `CVFT.v5`) have been moved to [02_REGISTRY/LEGACY_CROSSWALK.md](../02_REGISTRY/LEGACY_CROSSWALK.md).

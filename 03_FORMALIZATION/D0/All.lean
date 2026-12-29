@@ -101,6 +101,7 @@ import D0.Condensed.GoldenMarkovPartition
 import D0.Condensed.GoldenRGFlow
 import D0.Condensed.GoldenTorusCoding
 import D0.Condensed.GoldenTorusSurjectivity
+import D0.Condensed.LatremoliereBridgePropinquity
 import D0.Condensed.LightLiquidFunctor
 import D0.Condensed.LightSolidLiquidBridge
 import D0.Condensed.LightVerificationSheaf
@@ -284,6 +285,7 @@ import D0.GRClosure.Cech0GlobalContinuation
 import D0.GRClosure.CliffordSpinLorentz
 import D0.GRClosure.CompactCoframeInfSup
 import D0.GRClosure.CompactCurvedFamily
+import D0.GRClosure.ConnesSpectralTripleTorus
 import D0.GRClosure.CoreFamily
 import D0.GRClosure.Curved4DRealization
 import D0.GRClosure.GlobalSynthesis
