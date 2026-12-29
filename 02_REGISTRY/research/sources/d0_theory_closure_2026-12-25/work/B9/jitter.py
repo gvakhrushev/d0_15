@@ -31,7 +31,9 @@ def symbol(B,k,cons=True):
     return M
 def exact(e0):
     """Та же вторая вариация по точным петлям с постоянным репером e0."""
-    src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','B4-06b','check.py')).read()
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'B4-06b', 'check.py')
+    with open(path, encoding='utf-8') as source:
+        src = source.read()
     src=src.replace("return Jet(np.eye(4), G, np.zeros((4, 4, n, n)))","return Jet(E0, G, np.zeros((4, 4, n, n)))")
     a=src.index("def det1(A):"); z=src.index("def add(*v)")
     src=src[:a]+"""def det1(A):
