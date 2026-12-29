@@ -529,7 +529,7 @@ python3 -B "$dest/$b/05_EXPERIMENTS/CausalIntervals/check_fields.py" --rows "$de
 
 Blob `32efb75583585ca22b8891ca50520159d9135c51`. [Исходный текст](https://github.com/gvakhrushev/d0_15/blob/4f12d7d340234f388c719a9c7b42dd9ba3c51bdf/01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#L1-L12). Для каждого примера проверяю, где заканчивается формальная или численная проверка и какое отдельное условие должен установить пользователь результата. Отсутствие названия в книге можно проверить по `book_mentions`. Пустое поле не отменяет указателя на раздел.
 
-**Сверка 05.** В совмещённом тексте `b506a6e88` перечитаны строки 3, 9–12, 61, 79–93, 146, 165–173, 230, 323–324, 363–365, 369–377, 390 с переносом ссылок на рукопись и правкой трёх переходов к Lean. Сохранены оба пути к проверкам черновика и ссылка на пять задач. Отдельно сверена [правка #555](https://github.com/gvakhrushev/d0_15/blob/c7ce3ebfc8ceeceae9a5b47243fd9a3e3a36edf4/01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#L123) о сферическом спектре. В [предельной формуле](https://github.com/gvakhrushev/d0_15/blob/c7ce3ebfc8ceeceae9a5b47243fd9a3e3a36edf4/03_FORMALIZATION/D0/GRClosure/CurvedSpectralActionA4.lean#L598-L632) заданы радиус и 16 собственных значений. Участок оставлен владельцу.
+**Сверка 05.** В совмещённом тексте `b506a6e88` перечитаны строки 3, 9–12, 61, 79–93, 146, 165–173, 230, 323–324, 363–365, 369–377, 390, 418, 450, [488–553](https://github.com/gvakhrushev/d0_15/blob/b506a6e88767168829d874da90d2d5fd9381fab8/01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#L488-L553) с переносом ссылок на рукопись и правкой трёх переходов к Lean. Сохранены оба пути к проверкам черновика и ссылка на пять задач. Отдельно сверена [правка #555](https://github.com/gvakhrushev/d0_15/blob/c7ce3ebfc8ceeceae9a5b47243fd9a3e3a36edf4/01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#L123) о сферическом спектре. В [предельной формуле](https://github.com/gvakhrushev/d0_15/blob/c7ce3ebfc8ceeceae9a5b47243fd9a3e3a36edf4/03_FORMALIZATION/D0/GRClosure/CurvedSpectralActionA4.lean#L598-L632) заданы радиус и 16 собственных значений. Участок оставлен владельцу.
 
 | Строки | Разделы | Что проверено и что изменилось |
 |---|---|---|
@@ -588,3 +588,53 @@ Blob `32efb75583585ca22b8891ca50520159d9135c51`. [Исходный текст](h
 | 388–391 | §05.15.0.4, выбор | У алгоритма теперь явно дан список. На нём достаточно n − 1 сравнений. Один тест принадлежности без границы перебора этой гарантии не даёт. |
 | 392–395 | §05.15.1, PDG | В Lean параметр рационален. В скрипте берётся приближение φ⁵. У [подбора масс](../../../../04_CERTIFICATES/vp_pdg_strict_passport.py#L94-L189) сверены 11 979 кандидатов, разбиение 262/55 и пересечение с 12 массами по ID 3. Для 13–17 проверка имени метода Бонферрони не вычисляет поправку. Требуется независимая проверка. |
 | 396–399 | §05.16, исполнение | Сверены [условия PASS, SKIP и OPEN](../../../../tools/run_registered_certs.py#L49-L72). По [двум хешам IceCube](../../../../05_EXPERIMENTS/IceCube/icecube_manifest.json) восстановлены 164 события из локального кэша после HTTP 403 при загрузке. Повтор дал 127, 33 и 4. Результат для физического сравнения остаётся `SKIP_NEUTRINO_PHASON_DECOHERENCE_BASELINE_REQUIRED`. |
+| 400–403 | §05.17, ёмкость | В [§01.20](../../../../01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0120-capacity-closure-of-four-terminal-roles-abcd-ω8-and-v9) диагональ имеет обе полные проекции и только две совместные метки. До подсчёта нужно проверить различимость всех четырёх. |
+| 404–411 | §05.18–19, перенос и заряды | Связаны пример равномерного знака в §02.20, [аномалии на заданном представлении](../../../../01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#the-fixed-representation-and-the-charge-equations) и действие группы. Нулевое условное среднее не восстанавливает знак. |
+| 412–419 | §05.20, обзор | Поставлен заголовок §05.20.1 по входам. Для [SurveyComparisonReproducible](../../../../03_FORMALIZATION/D0/Cosmology/SurveyReproducibilitySplit.lean#L56-L76) подходит список из одной пустой строки. Для §08.48 нужны данные и способ расчёта. |
+| 420–427 | §05.21–22, точность и предел | В дисперсии разности учтена общая калибровка. [§07.52](../../../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0752-which-limit-would-finish-the-argument) требует отличать переход к пределу вдоль сходящейся последовательности от существования последовательности для каждого решения. |
+| 428–443 | §05.23–26, граница проверки | Вместо повторного описания даны пути к записи утверждения, реестру, повтору и [§07.21](../../../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0721-boundary-counts-and-the-proposed-area-law). До коэффициента 1/4 нужны насыщение и нормировка. |
+| 444–462 | §05.27, оператор отклика | Восстановлены область изометрии, продолжение нулём, равенство ядер и обе границы ранга. Сверены [оба слагаемых давления](../../../../01_BOOKS/BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#finite-deformation-and-pressure), положительные полюса резольвенты обратной связи и возможность комплексного полюса сжатия в §04.14. |
+| 463–470 | §05.28–29, обратное направление | Для матрицы с первой строкой (1,2) и нулевой второй прямой канал нулевой, а обратный даёт 4Q. При унитарности обе оценки верны. Время и тепловое излучение требуют других условий. |
+| 471–481 | §05.30, контрпримеры | Поставлены ссылки на маску, [доли цепей](../../../../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#L165-L177), два поля и [ветвь 15/16](../../../../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#L415-L429). Сверены знаменатели, точка сравнения и знак полной цены в обоих направлениях. |
+| 482–487 | §05.30, совместное чтение | Восстановлены вес разногласия и гипотеза одного прибора из [§03.27](../../../../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#can-the-first-return-be-left-unread). Минимальная ошибка p²r достигается при u=0 и v=r. Указаны отдельная ошибка прибора и предпосылки для тройной статистики §07.54. |
+| 488–510 | Источники и 19 примечаний | Прочитаны [исходные записи](https://github.com/gvakhrushev/d0_15/blob/4f12d7d340234f388c719a9c7b42dd9ba3c51bdf/01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#L488-L510). Все 19 сверены по [соответствию #528](../../../../02_REGISTRY/LEGACY_CROSSWALK.md#book-05), включая старые ссылки b05-23, b05-36 и замечание к сравнению обзоров b05-52. |
+
+### Проверка таблицы, перенесённой из 00
+
+В [§05.31 на совмещённой версии](https://github.com/gvakhrushev/d0_15/blob/b506a6e88767168829d874da90d2d5fd9381fab8/01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#L488-L511) восемь строк. Для каждой указаны входы и способ сравнения. Переходы из §02.4.2, §04.7 и §04.8 теперь ведут прямо к ней. Проверка использует [сдвиги и энергию](../../../../04_CERTIFICATES/vp_proton_terminal_destructive_readout.py#L8-L20), [показатели скорости](../../../../04_CERTIFICATES/vp_neutron_lifetime_rate_closure.py#L10-L36) и [два значения множителя](../../../../01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#the-operator-origin-coefficient-row).
+
+```sh
+python3 -B - <<'PY'
+from decimal import Decimal as D, getcontext
+getcontext().prec = 56
+f = (D(5).sqrt()+1)/2
+d = f-D("1.5")
+t = D("0.7767227212877189")
+L = 38*D("0.5109989506917533")
+p = 2640+D(1)/72+D(1)/1710720+D(2)/3+d-306
+n = p+2*D(10).sqrt()+d
+tau0 = D("6.62607015e-34")/D("1.602176634e-13")/L
+tau = tau0*(1+d**3)**14/((n.sqrt()-p.sqrt()-D(1)/38)**5*d**19)
+z = f**35*(1+d/f-f**2*d**3)
+u = D("3.8814328681047283")*z.sqrt().sqrt()
+b = t*(1+d**3/(2-d))
+print(f"{tau:.6f}", f"{L*z.sqrt():.6f}", f"{L*(z*t).sqrt():.6f}")
+print(f"{u:.6f}", f"{u*b:.12f}", f"{(1+d/4)*d**3/(960*858):.8e}")
+PY
+```
+
+Получаются `877.870619 91180.882562 80359.420522` и `265.975830 206.769987111730 2.05538255e-9`. Для времени жизни в секундах оставлено округление, на котором воспроизводятся и прежняя строка, и повтор. Для гравитационной постоянной [проверка](../../../../04_CERTIFICATES/vp_single_section_gravity_completion.py#L24-L45) даёт отклонение −28,457934 в единицах ошибки ориентира. Для вероятностей по §01.5 нужен ненулевой отклик.
+
+В [§05.32](https://github.com/gvakhrushev/d0_15/blob/b506a6e88767168829d874da90d2d5fd9381fab8/01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#L513-L549) сверены пять чисел, оценки кандидатов и три интерфейса. В [переходе Lean](../../../../03_FORMALIZATION/D0/Gravity/MacroEinsteinInterface.lean#L61-L114) нулевая сумма потоков и [тождество порога](../../../../03_FORMALIZATION/D0/Geometry/SpectralActionAdmissibility.lean#L17-L18) имеют конечный смысл. Локальный закон сохранения и порядок уравнения требуют отдельного вывода. Повтор `python3 -B 04_CERTIFICATES/vp_macro_einstein_interface.py` этой границы не меняет.
+
+**Переход к 06.** Сопоставьте [точную оценку в 01](../../../../01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-still-be-asked-after-an-exact-answer) с памятью о старом вопросе в [06](../../../../01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md). Для архивного примера с NumPy извлеките оба файла одной версии во временный каталог.
+
+```sh
+r=4c084f7ead7b8272a39009a9694a67aa1f3ca204
+s=90_ARCHIVE/d0_m1_necessity_2026_12_23/independence
+scratch=$(mktemp -d)
+git archive "$r" "$s/late.py" "$s/shared_question.py" | tar -xf - -C "$scratch"
+(cd "$scratch/$s" && python3 -B -W error -c 'import shared_question as q; print(q.tests((5**0.5-1)/2))')
+```
+
+Проверены 1681 пара вероятностей и 189 точек границы. Через 40 уточнений вес последнего слова около 9,18 × 10⁻¹⁴, а у прежнего вопроса с продолжениями остался прежний вес около 0,472136. Переносить при уточнении нужно и вопрос, и меру.

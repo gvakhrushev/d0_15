@@ -467,7 +467,7 @@ For the $Z$ channel use the [proposed squared level](BOOK_02_MATHEMATICAL_PROOF_
 \lambda_Z^{D0}=\varphi^{35}\left(1+{\delta_0\over\varphi}-\varphi^2\delta_0^3\right).
 ```
 
-With [the calibration](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units) $\Lambda_{\rm act}=38m_ec^2=19.4179601262866254$ MeV, the level $22049582.62500039\ldots$ gives $M_Z=\Lambda_{\rm act}\sqrt{\lambda_Z^{D0}}\simeq91180.882562$ MeV and $M_W=M_Z\sqrt{T_W/T_Z}\simeq80359.420522$ MeV. These [bare energies](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#0010-benchmark-closure-table) need a map to pole masses. The [Higgs and Yukawa comparison](#0416-what-determines-a-yukawa-hierarchy) also requires a scalar projector.
+With [the calibration](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units) $\Lambda_{\rm act}=38m_ec^2=19.4179601262866254$ MeV, the level $22049582.62500039\ldots$ gives $M_Z=\Lambda_{\rm act}\sqrt{\lambda_Z^{D0}}\simeq91180.882562$ MeV and $M_W=M_Z\sqrt{T_W/T_Z}\simeq80359.420522$ MeV. These [bare energies](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0531-benchmark-inputs-and-comparisons) need a map to pole masses. The [Higgs and Yukawa comparison](#0416-what-determines-a-yukawa-hierarchy) also requires a scalar projector.
 
 ### 04.7.1 Electron reference and the two expressions for the index
 
@@ -561,7 +561,7 @@ In the coordinates $\log R_g$ the Hessian is $2I$. Each square vanishes at the u
 | [Lean row](../03_FORMALIZATION/D0/Matter/Book04CoefficientOrigin.lean#L55-L84) | 1 | 1 | 265.975830 | 2893.412205 |
 | [Archived action](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0242-charged-lepton-generation-action) dated 20260522, lines 4–18 | 0.777401418 | 1.201820225 | 206.769987 | 3477.361307 |
 
-Use unrounded inputs. The second calculation sets $B_\mu=(T_W/T_Z)(1+\delta_0^3/(2-\delta_0))$ and $B_\tau=1+\delta_0+\delta_0/\varphi+\delta_0^2-(2-\delta_0)\delta_0^3$. It gives [the benchmark in Book 00](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#0010-benchmark-closure-table). Deriving the coefficients and these corrections from a single physical rule remains open.
+Use unrounded inputs. The second calculation sets $B_\mu=(T_W/T_Z)(1+\delta_0^3/(2-\delta_0))$ and $B_\tau=1+\delta_0+\delta_0/\varphi+\delta_0^2-(2-\delta_0)\delta_0^3$. It gives [the benchmark in Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0531-benchmark-inputs-and-comparisons). Deriving the coefficients and these corrections from a single physical rule remains open.
 ### What the shell resolvent determines
 
 1. **Cover.** The [assigned companions](#0453-the-companion-blocks) have $C_n^n=\lambda I$ for $n=4,3$ (`D0-EDGE-RAMIFICATION-001`, [`D0-LEPTON-GREEN-PUISEUX-OPERATOR-001`](../03_FORMALIZATION/D0/Matter/LeptonGreenPuiseuxOwner.lean#L23-L50)). Replacing the corner entry $\lambda$ by $\lambda^n$ changes the exponent of $\lambda$ in a root from $1/n$ to 1. The two families agree at 0 and 1 even as matrices ([cycle test](../04_CERTIFICATES/vp_lepton_branch_index_unique.py), `D0-LEPTON-CYCLIC-GENERATOR-001`). For a connected degree-$n$ sphere cover totally ramified at just two points, the [genus calculation](../03_FORMALIZATION/D0/Matter/LeptonRiemannHurwitzBranchIndex.lean#L55-L88) $2-2g=2n-2(n-1)=2$ also leaves $n$ free (`D0-LEPTON-RIEMANN-HURWITZ-BRANCH-INDEX-001`).

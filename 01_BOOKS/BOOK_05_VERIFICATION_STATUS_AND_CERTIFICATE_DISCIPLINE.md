@@ -462,74 +462,92 @@ A dedicated mode may require extra arguments. In [the IceCube example](BOOK_08_C
 
 ## 05.17 ABCD and capacity proof-cell rule
 
-For the proposed chain $D_2\to ABCD\to\Omega_8\to V_9\to(V_9,V_{11},V_{13})$, identify the finite space, morphism or operator at each arrow, any compatibility with projections and the positive response or invariant quotient. Check which choices change the answer. Distinguish capacity, the set of realizable records and an actual readout. A capacity count alone supplies no action.
+Start with [two dyads](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0120-capacity-closure-of-four-terminal-roles-abcd-ω8-and-v9). Each $D_2$ has two elements. The diagonal in $D_2\times D_2$ realizes both values in each coordinate but only two joint labels. To obtain $A,B,C,D$ one must realize and distinguish every ordered pair.
+
+For each further step to $\Omega_8$, $V_9$ and the three parts of sizes $9,11,13$, identify the finite space and the operation. Check compatibility with any projections. Specify the positive response or invariant quotient before identifying an actual readout. A capacity count alone supplies no action.
 
 ## 05.18 Bridge proof-cell rule
 
-State how the internal object is sent to the target. Specify retained tests, the coupling or forgetting operation, the metric for the residual and any uniqueness or stationarity hypothesis. Test both the transfer and a case where it would fail. For a finite grid, explain any extension between nodes. For a limiting argument give uniform bounds in the required norm.
+State how the internal object is sent to the target. Specify retained tests, the coupling or forgetting operation, the metric for the residual and any uniqueness or stationarity hypothesis. In [§02.20](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02202-proof-cell-role), a uniform sign and a constant zero agree on affine tests. No coupling recovers the sign as the conditional mean of that output. A map erasing the sign changes the recovery requirement. For a finite grid justify any extension between nodes. For a limiting argument give uniform bounds in the required norm.
 
 ## 05.19 Gauge, matter and anomaly release rule
 
-Specify the decomposition, non-mixing conditions, compact and chiral factors, abelian charges, representations, Ward or incidence identity and anomaly sums. Then specify which terms enter the action and what additional assumptions give a smooth effective description. Each is a separate claim.
+Give the decomposition, non-mixing conditions, compact and chiral factors, representations and abelian charges. Evaluate the [anomaly sums](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#the-fixed-representation-and-the-charge-equations) for that assignment. Exhibit the relevant Ward or incidence identity and [the variables on which the gauge group acts](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#where-can-a-gauge-action-live). Which terms then enter the action? What additional assumptions give a smooth effective description?
 
 ## 05.20 Empirical cosmology and survey rule
 
-Fix the internal prediction and observable map before applying §05.11. Include the survey selection, covariance, likelihood command, parameter counts, baseline and rejection thresholds. A saved likelihood value is insufficient for a replay. A change of root, window, $H_0$, $\Omega_m$ or $r_d$ after inspecting the residual defines a different comparison.
+### 05.20.1 Survey inputs
+
+Fix the internal prediction and observable map before applying §05.11. Include the survey selection, covariance, likelihood command, parameter counts, baseline and rejection thresholds. A saved likelihood value is insufficient for a replay. In the [DESI comparison](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0848-desi-baryon-acoustic-oscillations), a change of root, window, $H_0$, $\Omega_m$ or $r_d$ after inspecting the residual defines a different comparison.
 
 ### 05.20.2 Status boundary
 
-A reproducible comparison can test an application. Its data and thresholds remain part of the comparison. Preserve a failed prediction when adding a revised model.
+The [formal manifest test](../03_FORMALIZATION/D0/Cosmology/SurveyReproducibilitySplit.lean#L56-L76) asks whether a list is nonempty. Even `[""]` passes. [Check the contents](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0831-what-the-formal-split-establishes) and reproduce the statistic with the stated data and thresholds. Preserve a failed prediction when adding a revised model.
 
 ## 05.21 Lepton magnetic-moment and precision bridge rule
 
-For a precision residual, fix the finite operator, trace convention, units, reference calculation, error correlations and negative controls. Report the uncertainty of the difference.
+For a precision residual, fix the finite operator, trace convention, units, reference calculation, error correlations and negative controls. For a model value $X$ and a reference $Y$ with finite second moments,
+
+$$
+\operatorname{Var}(X-Y)=\operatorname{Var}X+\operatorname{Var}Y-2\operatorname{Cov}(X,Y).
+$$
+
+Trace any shared calibration through both terms. If only the reference uncertainty is known, label a difference in those units as in [§05.31](#0531-benchmark-inputs-and-comparisons).
 
 ## 05.22 Transition theorem promotion rule
 
-A continuum claim needs a sequence of finite models, maps to a common space, the mode of convergence and the required estimates. State whether the argument provides a limit of solutions, approximations to every solution, or both.
+Specify the sequence of finite models, maps to a common space, mode of convergence and estimates. A proof that [every convergent sequence of solutions has a continuum solution as its limit](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0752-which-limit-would-finish-the-argument) can hold when no sequence converges. Give compactness or another existence argument where needed. Approximating **each** continuum solution requires a recovery construction.
 
 ## 05.23 What BOOK_05 proves
 
-This book gives rules for interpreting evidence. The sector proofs establish the mathematical statements under their own assumptions. A compliance check can find a missing link, but it cannot supply that link.
+This book gives [rules for interpreting evidence](#055-claim-object-schema). The sector proofs establish the mathematical statements under their own assumptions. A compliance check can find a missing link. It cannot supply that link.
 
 ## 05.24 Editorial rule for this book
 
-Keep the current scope beside each claim. Use the registry for status and Git history for earlier formulations.
+Keep the current scope beside each claim. Use the [registry](../02_REGISTRY/claims.csv) for status and Git history for earlier formulations.
 
 ## 05.25 Standard-language and external-runner compression
 
-Pair a local name with its mathematical object on first use. For an external comparison, give a reproducible path from the inputs to the reported statistic.
+Pair a local name with its mathematical object on first use. For an external comparison, give a [reproducible path](#0516-reproducibility-requirements) from the inputs to the reported statistic.
 
 ## 05.26 Trace-heat-capacity and empirical no-go summary
 
-A rank bound, a heat moment and a trace count address different quantities. Derive a saturation law and a conversion to physical area before using a coefficient such as $1/4$. A spin-only comparison, an adjustable lensing kernel or a retuned survey window cannot establish the source required in §05.13.
+A rank bound, a heat moment and a trace count address different quantities. Derive [saturation](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0721-boundary-counts-and-the-proposed-area-law) and a [conversion to physical area](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#078-a-separate-area-normalization) before using a coefficient such as $1/4$. A spin-only comparison, an adjustable lensing kernel or a retuned survey window cannot establish the source required in §05.13.
 
 ## 05.27 CVFT operator admissibility
 
-Let $P$ be an orthogonal projection on a finite Hilbert space, $Q=I-P$, and $U$ an isometry on $\operatorname{ran}P$. Write $D=QUP$ and $U_{\rm eff}=PUP$. Then
+Let $P$ be an orthogonal projection on a finite-dimensional Hilbert space $\mathcal H$, $Q=I-P$ and $U:\mathcal H\to\mathcal H$ linear. Assume that $U$ preserves norms on $\operatorname{ran}P$. Write $D=QUP$ and $U_{\rm eff}=PUP$. The [feedback operator](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#feedback-construction) extended by zero on $\operatorname{ran}Q$ satisfies
 
 $$
 F=PU^\dagger QUP=D^\dagger D=P-U_{\rm eff}^\dagger U_{\rm eff},
 \qquad 0\le F\le P,\qquad \ker F=\ker D.
 $$
 
-Indeed $\langle v,Fv\rangle=\|Dv\|^2$. Hence $\operatorname{rank}F=\operatorname{rank}D$. If $\operatorname{im}D\subseteq B$, this gives an upper bound $\dim B$. Even $Q\ne0$ permits $F=0$, for instance with $U=I$.
+Indeed $UP=U_{\rm eff}+D$ has orthogonal output components and $(UP)^\dagger UP=P$. Also $\langle v,Fv\rangle=\|Dv\|^2$, proving the kernel identity. Thus $\operatorname{rank}F=\operatorname{rank}D\le\min(\operatorname{rank}P,\operatorname{rank}Q)$. If $\operatorname{im}D\subseteq B$ for a subspace $B$, the rank is also bounded by $\dim B$. Even $Q\ne0$ permits $F=0$, for instance with $U=I$.
 
-In the finite partition function $Z=\operatorname{Tr}(e^{-\beta\Delta(V)})/\det(I-zF(V))$, the branch at zero satisfies
+In the finite partition function $Z=\operatorname{Tr}(e^{-\beta\Delta(V)})/\det(I-zF(V))$, the [determinant term](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#log-det-and-refined-bounds) in $\log Z$ uses the branch vanishing at $z=0$.
 
 $$
 -\log\det(I-zF)=\sum_{k\ge1}\frac{z^k}{k}\operatorname{Tr}(F^k),\qquad |z|\rho(F)<1.
 $$
 
-State the finite variation in $V$ before interpreting a derivative as pressure. The spectrum of $F$ is real and nonnegative. Complex poles can be sought in a compression or a specified Schur complement. For baryon examples, fix the spin and flavour projection and check the poles before introducing physical names (Book 04).
+For [pressure](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#finite-deformation-and-pressure), fix $\beta>0$ and real $z$. Use differentiable matrices of fixed size with $\Delta(V)$ self-adjoint on a nonzero space and $\det(I-zF(V))>0$. Both the heat trace and determinant contribute to $\beta^{-1}\partial_V\log Z$ when both vary.
+
+A pole of $(I-zF)^{-1}$ requires $z=1/\lambda$ for a positive eigenvalue $\lambda$ of $F$. A pole of [$(wI-U_{\rm eff})^{-1}$](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02cvftv5-refined-feedback-bounds-and-compressed-pole-discipline) can be nonreal. For [baryons](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0414-baryon-4056-carriers-and-anonymous-poles), specify the spin and flavour projection and check the poles before naming particles.
 
 ## 05.28 Closure classes
 
-Historical labels for scalar projectors, Yukawa transfer, meson transfer and spin-flavour spaces denote the corresponding finite statements in §05.13. Use §05.6 for release status. Converting a rank bound to an area law requires both saturation and physical normalization. In particular a nonzero channel alone does not imply thermality.
+Historical labels for scalar projectors, Yukawa transfer, meson transfer and spin-flavour spaces denote the corresponding finite statements in [§05.13](#0513-current-inherited-priority-gates). Use [§05.6](#056-status-vocabulary) for release status. Even a nonzero channel with a known rank need not give thermal emission.
 
 ## 05.29 Informational mechanics and seam closure classes
 
-For the complementary channel the positive operator $QU^\dagger PUQ=(PUQ)^\dagger(PUQ)$ measures the reverse transfer. The forward and reverse channels, a clock-sector ratio, a continuous interpolation and a macroscopic emission law require separate arguments. Identify the retained and discarded data and derive the dynamics before interpreting either channel as a horizon.
+$PUQ$ takes input from $\operatorname{ran}Q$ and sends it to $\operatorname{ran}P$. It need not invert $D$. Its Gram operator $QU^\dagger PUQ$ is positive. To bound it by $Q$ one needs control of this second input sector. For $P=\operatorname{diag}(1,0)$ take
+
+$$
+U=\begin{pmatrix}1&2\\0&0\end{pmatrix}.
+$$
+
+This satisfies §05.27 and gives $D=0$ but $(PUQ)^\dagger(PUQ)=4Q$. A unitary $U$ gives both bounds. The [clock ratio](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#066-two-contractions-and-their-indices), a continuous interpolation and a macroscopic emission law each require a separate argument. Identify the retained and discarded data and derive the dynamics before interpreting either channel as a horizon.
 
 ## 05.30 Four ways to reject a gravity interpretation
 
@@ -537,46 +555,51 @@ Use the [unchanged studies and programs](../90_ARCHIVE/d0_closure_2026_12_22/REA
 
 | Proposed inference | Keep fixed | Decisive control |
 |---|---|---|
-| A final answer was available earlier | Holder and deadline | Release the old mask after the deadline. Late recovery is exact while the early conditional laws coincide. |
-| A count identifies a four-dimensional order | Interior events and strict comparison | Ten equal chains approach the right pair fraction and the wrong triple fraction. Even all counts miss an unknown conformal registration density. |
-| The metric determines the scalar motion | Metric, kinetic tensor and central first derivatives | A circle and a straight trajectory give the same source and different accelerations. |
-| All local checks have fixed the energy | Mixed fluxes, relative scalar balance and every loop-origin density | The expanding solution with $C=15/16$ fails the temporal and both scalar comparisons on both sides. |
+| A final answer was available earlier | Holder and deadline | Give the holder [a bit masked by an independent fair bit](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#L115-L121). The early laws coincide. Release the mask after the deadline and recovery is exact. |
+| A count identifies a four-dimensional order | Interior events and strict comparison | Divide increasing tuples by the number of ordered tuples of distinct events. [Ten equal disjoint chains](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#L165-L177) approach the flat four-dimensional pair fraction $1/20$, yet give $1/600$ for triples against $1/2100$. Order alone cannot fix the physical volume per event. |
+| The metric determines the scalar motion | Metric, kinetic tensor, central values and first derivatives | The [line and circle](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#L271-L292) give the same source. At $t=1$, $\Box\Phi_0$ is zero on the line and $-\sqrt 2/3$ on the circle. |
+| All local checks have fixed the energy | Mixed fluxes, relative scalar balance and every loop-origin density | On the [expanding branch](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#L415-L429) with $C=15/16$, the normalized temporal and two scalar responses of $W$ approach $-15/16,-15/8,-15/8$. The [full price reverses the sign](../05_EXPERIMENTS/CausalIntervals/README.md#L15-L32). Test both one-sided limits. |
 
-**Check what survives the first reading.** For [two questions on one output](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#can-the-first-return-be-left-unread) compare the reference receipt and the complete later delivery. With a perfect answer about the origin, a command discrepancy of mass $r$ forces an error at least $p^2r$ in one of the two rates. Measuring the origin first and then testing for a discrepancy can give false positives on the reference alone at rate $2p^3r$. This procedure is causal. It fails the required comparison whenever $r>0$. The [finite check](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/shared_question.py) also tests a reader that always denies discrepancies while the question moves to progressively rarer new words. Fix the old question before refining the record.
+**Check what survives the first reading.** For [two questions on one output](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#can-the-first-return-be-left-unread) let $r$ be the total weight of inputs giving different commands. The target discrepancy rates are zero on the early receipt and $r$ on the coherent delivery. Keeping the exact origin answer with no extra preparation tag restricts the two rates to $pu+p^2v,p^2u+pv$ with $p=1/\varphi$ and $0\le u,v\le1$. [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#what-can-still-be-asked-after-an-exact-answer) gives the sharp minimum of the larger absolute error, $p^2r$, attained at $u=0,v=r$ if randomization is allowed. Requiring both readings on that apparatus is a separate physical premise.
+
+For example, [projecting onto the first origin and then testing the flag](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/shared_question.py#L38-L44) gives false positives on the early receipt at rate $2p^3r$. This procedure is causal and fails for every $r>0$. [After 40 refinements](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/shared_question.py#L196-L221), a reader always answering “no” can look accurate on a new event of weight $(2p^3)^{40}$. The old event with all continuations still weighs $2p^3$. Fix the question before refining the record.
 
 A finite accuracy claim needs an error bound. In [the two payment tests](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-precisely-must-the-two-probabilities-be-known), the rarest name sets the scale for the second test. A large extra charge there can escape a tolerance held fixed as the record grows.
 
-For [each proposed repair](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#14-что-исправить-в-первую-очередь), state [the earliest measurement](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#20-следующая-проверка-в-репозитории) that distinguishes the two cases. Include failures and the full price of any additional reader. Record the raw orientation and normalization before comparing numerical values. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure) can now reserve the rest direction for a check when a separate triple statistic supplies the trace. Correlated errors between these measurements still need a joint bound.
+For [each proposed repair](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#14-что-исправить-в-первую-очередь), state [the earliest measurement](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#20-следующая-проверка-в-репозитории) that distinguishes the two cases. Include failures and the full price of any additional reader. Record the raw orientation and normalization before comparing numerical values. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0754-what-one-causal-interval-can-measure) uses nine boosts and a trace inferred with triples under its sampling and expansion assumptions. This leaves the rest direction as a check. Correlated errors between these measurements still need a joint bound.
 
 ## 05.31 Benchmark inputs and comparisons
 
 The [entry contract](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#0010-benchmark-closure-table)
 separates a proposed test from the evidence for it. Here the last column
-records how each value enters the stated protocol. A “no” still needs
-an independent check for reused data.
+separates a proposed test from the evidence for it. Read each row from
+the inputs on the right to the result. A reference absent from the final
+formula could still have influenced the choice of operator or parameters.
 
-| Object | D0 status | Readout/observable-transfer role | External comparison role | Used as input? |
-|---|---|---:|---|---|
-| electron full cycle | section dictionary | `Λ_act=38 m_e c^2` | SI unit section | yes, section only |
-| neutron lifetime | proposed single-section transfer | `877.8706191589381 s` | bottle/beam lifetime | no |
-| `M_Z` | bare EW radial readout | `91180.882562 MeV` | pole/RG dressing | no |
-| `M_W` | bare EW ratio readout | `80359.420522 MeV` | pole/RG dressing | no |
-| `m_μ/m_e` | lepton generation readout | `206.769987111730` | PDG mass comparison | no |
-| scalar amplitude | survey comparison protocol | `2.0553825512209827×10^-9` | CLASS/CAMB likelihood | no |
-| Newton coupling | Planck-shadow bridge | `G_N^{D0}` | CODATA stress test | no |
-| Born probabilities | calibrated quadratic response | finite trace ratio | QM/QFT comparison | no |
+| Object | Scope | Calculated value | Comparison | Inputs to retain |
+|---|---|---|---|---|
+| [Electron cycle](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units) | Unit calibration | $\Lambda_{\rm act}=19.4179601262866254$ MeV | Electron sets the scale | $38m_e c^2$ with [electron energy in MeV](../04_CERTIFICATES/vp_proton_terminal_destructive_readout.py#L14-L20) |
+| [Neutron lifetime](../04_CERTIFICATES/vp_neutron_lifetime_rate_closure.py#L10-L36) | Proposed rate | $877.870619$ s | One benchmark of 878.4 s. Separate beam and bottle tests remain | $\Lambda_{\rm act}$, nucleon levels, fifth power of the beta window, exponents 19 and 14 |
+| [$M_Z$](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#047-electroweak-radial-depth-as-a-concrete-finite-variational-selector) | Bare radial level | $91180.882562$ MeV | Pole conversion remains | $\Lambda_{\rm act}$, depth 35 and radial correction |
+| [$M_W$](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#047-electroweak-radial-depth-as-a-concrete-finite-variational-selector) | Bare ratio | $80359.420522$ MeV | Same scheme required | $M_Z$ above and $T_W/T_Z=0.7767227212877189$ for the **squared** mass ratio |
+| [$m_\mu/m_e$](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0242-charged-lepton-generation-action) | Archived generation action | $206.769987111730$ | Mass ratio in the same convention | $B_\mu\simeq0.777401418$ and the stated level. The [Lean row](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#the-operator-origin-coefficient-row) with $B_\mu=1$ gives $265.975830$ |
+| [Scalar amplitude](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#089-a-proposed-scalar-amplitude) | Proposed normalization | $2.05538255\times10^{-9}$ | Likelihood with evolved perturbations still needed | $(1+\delta_0/4)I_B$ divided by $2\cdot33\cdot13=858$ |
+| [Newton coupling](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#077-a-depth-proposal-and-its-newton-comparison) | Calibrated length | $6.67003131\times10^{-11}$ in SI | CODATA 2022 | [Electron mass, cycle count and depth 99](../04_CERTIFICATES/vp_single_section_gravity_completion.py#L14-L45) |
+| [Born probabilities](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#015-finite-hilbert-stage-response-and-halt) | Finite normalization | $\operatorname{Tr}(\Pi_i R)/\operatorname{Tr}R$ | A detector comparison needs a physical identification | Orthogonal resolution of identity, positive response with positive trace. For [rational effects](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#feedback-construction) use the specified weights and $r_i/r$ with $r>0$ |
+
+For the [earlier numerical precision](https://github.com/gvakhrushev/d0_15/blob/1853b1d57a064f26f2304796ead314168149e6b2/01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#L495-L511), compare the unrounded inputs first. The lifetime uses a small difference of square roots raised to the fifth power. The program reports hundredths of a second. The displayed digits above help check arithmetic only.
 
 For the Newton comparison the arithmetic in `D0-GRAV-002` is
 `PYTHON_CERTIFIED`. Its release status is `BRIDGE-CALIBRATION`. The
-[fixed reference comparison](../02_REGISTRY/STATUS_BOARD.md) gives
-a difference of −28.46 reference standard uncertainties. The electron
+[fixed reference comparison](../02_REGISTRY/STATUS_BOARD.md#пять-сравнений-с-фиксированными-данными) gives
+a difference of −28.46 reference standard uncertainties. No uncertainty for the model enters this ratio. The electron
 scale and the chosen depth enter the calculation. Reusing them for
 a length comparison leaves the same calibration in place.
 
 ## 05.32 Open choices of exponents and selectors
 
 The following questions collect inputs to check before using the formulas
-in [Book 02](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md).
+in [Book 02](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0244-stiffness-uniqueness-protocol). To see what the counts fix, put $\delta_0=\varphi-3/2$.
 The [registered status](../02_REGISTRY/claims.csv) of each claim continues
 to apply.
 
@@ -586,7 +609,7 @@ to apply.
 | Weak threshold | $19=2\gamma-1$ with $\gamma=(33-3)/3$ | Which charged-current comparison selects this threshold? |
 | Cycle count | $38=2(2\gamma-1)$ | Does the physical traversal realize both passes at this cost? |
 | Electroweak depth | $35=33+3-1$ | Which operator distinguishes depth 35 from its neighbors? |
-| Electromagnetic correction | $5/8+\delta_0/384$ | Where do the weight and normalization enter the gauge response? |
+| [Electromagnetic correction](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02136-analytic-proof-cell-for-the-electromagnetic-residual-exponent) | $5/8+\delta_0/384$ | Where do the weight and normalization enter the gauge response? |
 
 **Check the score first.** The [concrete selectors](../03_FORMALIZATION/D0/Matter/Book04ConcreteSelectors.lean)
 assign the candidate scores explicitly. The [full-support selectors](../03_FORMALIZATION/D0/Matter/Book04FullSupportSelectors.lean)
@@ -597,14 +620,14 @@ comparison protocol fixed tests which conclusion depends on it.
 
 **Read the types of the gravity interfaces.**
 
-* [MacroEinsteinInterface](../03_FORMALIZATION/D0/Gravity/MacroEinsteinInterface.lean)
-  uses witness data for the passage from finite to macroscopic quantities.
-  Check those data on the proposed family.
-* [FiniteSpin2Dynamics](../03_FORMALIZATION/D0/Geometry/FiniteSpin2Dynamics.lean)
+* [MacroEinsteinInterface](../03_FORMALIZATION/D0/Gravity/MacroEinsteinInterface.lean#L61-L89)
+  sets `divergenceFree` to a zero sum of net fluxes and `secondOrder` to [a cutoff identity](../03_FORMALIZATION/D0/Geometry/SpectralActionAdmissibility.lean#L17-L18) with $\delta_0>0$ and `stopIdeal` equal to $\delta_0^{12}$.
+  The [next map](../03_FORMALIZATION/D0/Gravity/MacroEinsteinInterface.lean#L101-L114) repeats the cutoff and uses preservation of a transverse traceless probe for `ttStressCoupling`. Deriving a local continuum conservation law and a second-order field equation takes additional work.
+* [FiniteSpin2Dynamics](../03_FORMALIZATION/D0/Geometry/FiniteSpin2Dynamics.lean#L14-L41)
   stores proofs of its propagation, coupling, polarization and ghost
   conditions as fields. Its projections reuse those proofs.
-* [CriticalCollapseDSS](../03_FORMALIZATION/D0/Gravity/CriticalCollapseDSS.lean)
-  builds an example with propositional fields set to `True`. A collapse
+* [CriticalCollapseDSS](../03_FORMALIZATION/D0/Gravity/CriticalCollapseDSS.lean#L33-L57)
+  builds an example with period one and propositional fields set to `True`. A collapse
   solution and a measured echoing period require separate evidence.
 
 For other proposed applications, follow the [seven analytic assumptions](../02_REGISTRY/ASSUMPTIONS_STRATIFICATION.md#analytic-transfer)
