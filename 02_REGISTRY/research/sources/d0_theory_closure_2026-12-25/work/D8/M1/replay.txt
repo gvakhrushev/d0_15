@@ -44,3 +44,8 @@ paid return projection: 32768 known names incl. omissions and versions; at most 
 overlap: exact routes for all phases over 4-20 levels; 8192 scalar masks on 81 sites with 13 independent choices
 old cell: exact moment coefficients for 4/16/64/256, periodic average identity, variance bound on 4096 sites
 3 old bits: same outer transports and marked inputs, 8 archives, 64 vs 16 profiles; neighbouring starts through j+4; 30 original 148-side controls incl. 2 simultaneous ties
+serial: 7 ternary positions, 1975 valid menus out of 2187; 60 double and 957 triple branches
+twins: all admissible 6-level sign menus, both next signs; forced roots at 6 depths
+radius: paired centres within 2/3, 64 strict diameter thresholds by (83)
+paid: 378 balanced word pairs, equal open weights and different letters; H/3 through 9
+linked: 21 complete pair projections; 1024 < 2187 < 16384 profiles by (77)

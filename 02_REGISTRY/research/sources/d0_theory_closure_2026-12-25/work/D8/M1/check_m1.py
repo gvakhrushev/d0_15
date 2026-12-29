@@ -1539,6 +1539,8 @@ def replay():
     overlap_surface()
     old_cell_rigidity()
     retained_knots()
+    from check_jump_profile import jump_profile
+    jump_profile()
 
 
 if __name__ == "__main__":
