@@ -116,6 +116,50 @@ Only then mark it Ready. A GR research PR with no new accepted step fails
 at Ready. A lost acceptance fails even in Draft. Reviewed exclusions remain
 visible for the next attempt. The separate scope and Lean checks still apply.
 
+### Verified draft material
+
+A researcher can inspect supporting work on main without assigning it to an
+accepted application. The repository owner authorised this publication route
+on 29 December 2026. It applies only after the declared family is complete.
+The receipt covers a particular collection of files. It carries no scientific
+credit, changes no physical premise and leaves `GR_closed=false`.
+
+1. CONTROL checks the sources, records the original revisions, inspects the
+   scope, repeats the applicable tests and discloses any limits in a visible
+   draft notice. Keep original observations, failed runs and expected outputs.
+   Check the exact candidate against the current base. Independent scientific
+   review remains necessary for any claim about the accepted proof.
+2. Pin the reviewed file changes in this guide in a separate change **before**
+   delivery. The fingerprint is SHA-256 over the entire unabridged, NUL-delimited
+   raw Git diff, with renames disabled. It includes both object IDs and both
+   modes. See [the implementation](../../tools/gr_drafts.py). An unrelated
+   addition, a changed byte, a removal or a changed file type invalidates it.
+3. Use a CONTROL-PLANE PR with a single line such as `Draft-Material: december-b`.
+   Keep the scientific status visible in the files after merge. Before Ready run
+   the standard progress comparison and the command below with the batch name.
+   CI reads the receipt from the base of the comparison, checks the entire merge
+   result and requires identical accepted witnesses. All normal structural checks,
+   the size budget, the scientific firewall and the applicable replays still run.
+
+```sh
+python3 -B tools/gr_assembly.py progress --base origin/main
+python3 -B tools/gr_drafts.py december-b --base origin/main --ref HEAD
+```
+
+The December batches add regular files in the study of 25 December. The first
+also adds the two navigation links in the research map and the research guide.
+The [source index](../../90_ARCHIVE/d0_consolidation_2026_12_23/README.md)
+pins the original branches. These permissions exclude changes to §7, its
+replays, the two active archives, the claims and the assembly. Neither a PR
+label nor a digest supplied in a PR description grants permission. The command
+`progress --require-increase` keeps its strict meaning and fails at zero gain.
+
+| Batch | Reviewed change (SHA-256) | Contents |
+| --- | --- | --- |
+| `december-b` | `0b43411e51333bae73899e5faa390d2191b16b4becf41430c966b76bf7460fd6` | B1, B2, B4, B44-front and the original study (993 paths) |
+| `december-c` | `f4d15c57a9dd42ddd7553604692ee8dbd79a0a116e7087270e36ab5668990561` | C1 through C12 (1370 paths) |
+| `december-d` | `c6287c177b29da19b04abb97a4dfb760cea03589838b5d97739c98d3f8b2cc63` | D3, D4 and D8 through D23 (962 paths) |
+
 <a id="which-physical-step-is-still-missing"></a>
 
 ## Check the physical application
