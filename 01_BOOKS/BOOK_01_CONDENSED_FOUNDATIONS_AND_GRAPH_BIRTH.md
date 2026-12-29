@@ -1477,10 +1477,10 @@ $$
 \boxed{c_{D0}=\ell_0/\tau_0=1.}
 $$
 
-This fixes units. Showing that a measured propagation speed has the same value requires the dynamics of the measured signal. The external section is
+This fixes units. Showing that a measured propagation speed has the same value requires the dynamics of the measured signal. The [SI calibration](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units) defines the line length from the tick duration and the supplied value of $c$.
 
 $$
-c_{SI}:\quad [\ell_0]/[\tau_0]\mapsto \mathrm{m/s}.
+\ell_0^{\rm SI}=c_{\rm SI}\tau_0^{\rm SI},\qquad \ell_0^{\rm SI}/\tau_0^{\rm SI}=c_{\rm SI}.
 $$
 
 In the proposed photon representation the return map is taken to be the identity.
@@ -1497,29 +1497,29 @@ $$
 m_\gamma^2\propto \|D_B^\gamma\gamma\|^2=0.
 $$
 
-The zero follows within that choice of operator and mass formula. Identifying a neutral return with a neutrino is another sector assignment.
+The zero follows within that choice of operator and mass formula. See the [terminal model](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#045-terminal-matter-triad). Identifying a neutral return with a neutrino also requires a [choice of probe](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0449-neutrino-as-neutral-bulk-phason-wave).
 
 ## 01.10 Boundary, mass forgetting and cross-book placement
 
-BOOK_01 does not use downstream bridge formulas to define the foundation. It keeps only the handoff map needed by later books.
+The following quantities enter later comparisons. Read each formula with its own inputs before using it elsewhere. Keep these comparison data out of the construction of the graph.
 
-| object | BOOK_01 role | owner book |
+| object | assumption or use | source |
 |---|---|---|
-| Boundary Residual Eigenvalue r_∂ | handed off as boundary-response data | Books 03, 04, 07 |
-| baryon-boundary information coefficient `I_B` | handed off as boundary-response data | Books 03, 04 |
-| residual smallness order `I_12` | kept as a finite-cycle audit scale | Books 03, 05 |
-| electron terminal coefficient `C_e=1/38` | section dictionary, not a foundation axiom | Books 03, 04 |
-| non-reduced Compton section and `Λ_act` | single-section metrology bridge | BOOK_03 |
-| finite circle audit `π_0` | phase-closure audit, not continuum replacement | Books 02, 05 |
+| boundary residual $r_\partial$ (historical label) | the chosen sum of two squares fixes $r_*$ at its minimum | [§03.7](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#037-boundary-curvature-and-interaction-information-cell) |
+| baryon-boundary coefficient $I_B$ and mass factor $q_{\rm mass}$ | $I_B=I_*/24$ follows after solving for $I$. The mass factor is defined separately | [§03.19.2](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03192-solving-the-coupled-boundary-problem) |
+| residual threshold $I_{12}$ | a choice of resolution. Compare $\mathcal I_{12}=\delta_0^{12}$ for higher curvature | [§02.10.1](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02101-proof-cell-finite-φ-runtime-and-terminal-quotient-ideal), [§07.10](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0710-a-proposed-threshold-for-higher-curvature) |
+| electron coefficient $C_e=1/38$ | the two traversals each count the turn once | [§03.18](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0318-counting-the-terminal-cycle), [§03.19.1](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units) |
+| non-reduced Compton section and $\Lambda_{\rm act}$ | full cycle with $h$ and a calibrated rest energy | [§03.6](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#036-single-full-cycle-action-section) |
+| finite circle parameter $\pi_0$ | compare the prescribed angle with $\pi$ after $N$ cycles | [§04.6.π](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#046π-the-structural-angle-and-its-normalization), [§07.11](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0711-finite-phase-and-newton-calibration) |
 
-Use these cross-references to find downstream assumptions. Keep the comparison data out of the construction of the graph.
+
 ## 01.11 Operational scope
 
 These three conventions specify the intended physical interpretation.
 
 ### 01.11.1 No interaction without information
 
-Any interaction that cannot alter or constrain an addressable registration is not physical inside D0.
+D0 counts an interaction as physical only if it can alter or constrain an addressable registration. A narrower [record theorem](../03_FORMALIZATION/D0/Foundation/InformationConnectivity.lean#L63-L156) applies when records copy values faithfully. An observed value fixes every value connected to it by a chain of copies. If at least two values are possible, changing the value on a disconnected component leaves the observation intact. This tests what the observer can assert. Graph connectivity in §01.8 uses a different relation.
 
 ### 01.11.2 No information without detector/register
 
@@ -1533,7 +1533,7 @@ Particles are stable re-detection classes over finite detector records. They are
 
 1. Derive `φ` under the explicit weighting and stopping assumptions of §01.6.
 2. Do not use `\delta_0=\varphi^{-3}`. The active convention is `\delta_0=1/(2\varphi^3)`.
-3. Do not read `\Omega_8` as a graph. It is detector closure; `V_9` is construction of the finite incidence graph.
+3. Distinguish the signed role set $\Omega_8$, the part $V_9$ obtained by adding a halt point and the graph on three disjoint parts.
 4. State which scene data select `K(9,11,13)` and why the intended application provides them.
 5. Do not introduce a second scale anchor. `c_{D0}=1`, `\ell_0=1`, `\tau_0=1` are internal; SI values are section maps.
 6. Do not treat bridge formulas like `q_{mass}`, `I_B`, `38`, or `\pi_0` as foundation primitives. They are preserved here as cross-references.
@@ -1542,16 +1542,16 @@ Particles are stable re-detection classes over finite detector records. They are
 
 | Reference | What to check |
 |---|---|
-| `D0-FOUND-001` | Uniqueness of the positive quadratic root |
+| `D0-FOUND-001` | [Uniqueness](../03_FORMALIZATION/D0/Core/Phi.lean#L51-L67) for $0<p<1$ with $p+p^2=1$. The root in §01.14 is its reciprocal. |
 | `D0-FOUND-002` | Historical label for a record split |
 | `D0-SCENE-001` | Counts on the specified complete tripartite graph |
 | `D0-SCENE-002` | Historical label for the consistency polynomial `J_scene` |
 | `D0-METRO-001` | Historical label for the line/tick convention |
-| `D0-METRO-002` | Calibration check in `vp_calibration_dag_and_lambda_section_rigidity_20260522.py` |
+| `D0-METRO-002` | [Calibration check](../04_CERTIFICATES/vp_calibration_dag_and_lambda_section_rigidity_20260522.py) using a supplied electron rest energy |
 
 ## 01.14 Integrated theorem: φ-rigidity and dimension-graded detector quantum
 
-This rigidity theorem belongs in the foundation book because it answers the first external objection to the φ split: whether the value can be perturbed and compensated later by a convention.
+Can a change in the positive parameter $x$ be compensated by a later convention? Keep the two weights $p_+(x)=x^{-1}$ and $p_-(x)=x^{-2}$, their required sum of one and the following expressions for the same half-gap.
 
 Let
 
@@ -1593,16 +1593,16 @@ these definitions collapse to the same detector quantum
 =\frac1{2\varphi^3}.
 ```
 
-For `x>0` the normalization is equivalent to `C(x)=0`. Since the other root is negative, no other positive value satisfies all three requirements. A different response model would require its own argument.
+Multiplying the normalization equation by $x^2$ gives $C(x)=0$. Of its two roots only $\varphi$ is positive. Thus the normalization already determines $x$ before any comparison of half-gaps. Renormalizing arbitrary positive weights instead would remove this constraint.
 
 ### Related calculations with the same root [^b01-35]
 
 Track their common premises in [forcing_routes.json](../02_REGISTRY/forcing_routes.json).
 
-- **Algebra.** The conjugate roots `φ, 1−φ` have sum 1 and product −1 (`vp_vieta_galois_abcd.py`).
-- **Arithmetic.** The all-ones continued fraction has Fibonacci convergents (`vp_v1142_hurwitz_phi_phase_rigidity.py`).
+- **Algebra.** The conjugate roots $\varphi,1-\varphi$ have [sum 1 and product −1](../04_CERTIFICATES/vp_vieta_galois_abcd.py). Their sum and product are invariant under conjugation.
+- **Arithmetic.** The convergents of $[1,1,\ldots]$ are successive Fibonacci ratios. For $\varphi^{-2}=[0,2,1,1,\ldots]$ the [numerical check](../04_CERTIFICATES/vp_v1142_hurwitz_phi_phase_rigidity.py) tests twelve entries and the last scaled error.
 - **Dynamics.** The recursion `r ↦ 1+1/r` has this unique positive fixed point [^b01-33].
-- **Representation.** The quaternion and lattice comparisons of Book 02 §02.18 require additional maps.
+- **Representation.** The quaternion and lattice comparisons of [Book 02 §02.18](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0218-sensitivity-and-uniqueness) require additional maps.
 
 The first three calculations use the same quadratic relation. They cannot be counted as independent physical tests.
 
@@ -1633,53 +1633,53 @@ This identification remains a proof target. A nonzero bias in a two-letter model
 
 ### Dimension-graded detector quantum
 
-For clarity, the grading of §01.6.2 uses
+To check which input gives the unit value in [§01.6.2](#0162-recursive-distinguishability-and-the-detector-ladder), keep the full gap and let the step factor be $g>0$.
 
 ```math
-Q(D)=2\delta_0\varphi^{D-1}=\varphi^{D-4}.
+Q_g(D)=2\delta_0 g^{D-1},\qquad Q_g(4)=(g/\varphi)^3.
 ```
 
-Hence
+Hence $Q_g(4)=1$ exactly for $g=\varphi$. With that choice $Q=Q_\varphi$ and $\varphi>1$ gives
 
 ```math
-Q(1)=\varphi^{-3}=2\delta_0,
-\quad
-Q(2)=\varphi^{-2},
-\quad
-Q(3)=\varphi^{-1},
-\quad
+Q(D)<1\quad(D<4),
+\qquad
 Q(4)=1,
-\quad
-Q(5)=\varphi.
+\qquad
+Q(D)>1\quad(D>4).
 ```
 
-`Q(1)` is the full gap. `Q(4)=1` follows from the chosen exponent. `vp_dim_ladder_compact.py` checks grades 1 through 8 over the quadratic field.
+The [integer identity](../03_FORMALIZATION/D0/Claims/DimLadderCompact.lean#L44-L57) extends the formula from positive grades to $D\in\mathbb Z$.
+The [exact arithmetic check](../04_CERTIFICATES/vp_dim_ladder_compact.py) samples $-32\le D\le32$ and tests 33 successive triples of powers of $\delta_0$.
+
+A factor of one would preserve the full gap at every grade. The half-gap calculation alone therefore leaves the choice of step open.
+
 
 ### Symmetric and antisymmetric components [^b01-37]
 
-Under exchange, `(1/2+s,1/2−s)` goes to the pair with `−s`. Independently, `T=[[0,1],[1,−1]]` has determinant −1 and eigenvalues `φ⁻¹,−φ` (`D0-UNITY-SPLIT-SPACETIME-001`, `vp_unity_split_spacetime.py`). The negative eigenvalue reverses a sign. The matrix is invertible. Inferring a physical arrow of time, a causal cone or its speed requires a clock and a geometric interpretation (see `D0-RANK3-CAUSAL-CONE-FORCING-001`).
+Exchanging $(1/2+s,1/2-s)$ negates $s$. The exchange has eigenlines $(1,1)$ and $(1,-1)$. The matrix $T(x,y)=(y,x-y)$ instead sends these vectors to $(1,0)$ and $(-1,2)$. Its determinant is $-1$ and its eigenvalues are $\varphi^{-1},-\varphi$ (`D0-UNITY-SPLIT-SPACETIME-001`). The [arithmetic check](../04_CERTIFICATES/vp_unity_split_spacetime.py#L86-L118) detects a sign flip. The inverse $T^{-1}(x,y)=(x+y,x)$ still exists. A physical arrow needs a clock and the causal interpretation needs a [choice of metric](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#07513-which-quadratic-form) (`D0-RANK3-CAUSAL-CONE-FORCING-001`).
 
 ### Degree-2 from the detection act (the type-theoretic 2nd channel) [^b01-35]
 
-[The Lean theorem](../03_FORMALIZATION/D0/Tower/DetectionQuadratic.lean) `D0-DETECTION-QUADRATIC-001` is `CORE-FORMALIZED` for the **declared** type. Its constructors are membership and value. It counts them and uses $p+p^2=1$ and $p^3=2p-1$. The original comments call this forcing. The open step is to show that every physically admissible comparison has such a representation. In particular $0<p=\varphi^{-1}<1$ makes $n\mapsto p^n$ strictly decreasing (`D0.Tower.NoExtensionBoundary`). The two linear generators $1,p$ therefore accommodate infinitely many distinct readings.
+[The Lean theorem](../03_FORMALIZATION/D0/Tower/DetectionQuadratic.lean) `D0-DETECTION-QUADRATIC-001` is `CORE-FORMALIZED` for the **declared** type. Its constructors are membership and value. It counts them and uses $p+p^2=1$ and $p^3=2p-1$. The original comments call this forcing. The open step is to show that every physically admissible comparison has such a representation. In particular $0<p=\varphi^{-1}<1$ makes $n\mapsto p^n$ strictly decreasing ([`D0.Tower.NoExtensionBoundary`](../03_FORMALIZATION/D0/Tower/NoExtensionBoundary.lean#L99-L146)). The two linear generators $1,p$ therefore accommodate infinitely many distinct readings.
 
-`D0-ADMISSIBLE-COMPARISON-GRAMMAR-BOUNDARY-001` treats membership and value as two capabilities. The nonempty subsets are the two singletons and their union. Only the singletons are indecomposable under union. Extending this conclusion to every physical comparison still requires a representation (`D0-TOWER-STOP-NOEXT-001`, `D0-P-DEGREE2-EXHAUSTION-001`).
+`D0-ADMISSIBLE-COMPARISON-GRAMMAR-BOUNDARY-001` treats membership and value as two capabilities. The nonempty subsets are the two singletons and their union. Only the [singletons](../03_FORMALIZATION/D0/Foundation/AdmissibleComparisonGrammar.lean#L237-L251) cannot be written as unions of two proper operational subsets. Extending this conclusion to every physical comparison still requires a representation (`D0-TOWER-STOP-NOEXT-001`, `D0-P-DEGREE2-EXHAUSTION-001`).
 
-[PhysicalComparisonRepresentation](../03_FORMALIZATION/D0/Foundation/PhysicalComparisonRepresentation.lean) (`D0-PHYSICAL-COMPARISON-REPRESENTATION-REDUCTION-001`) states the required map. Preserve and reflect operationality and subcomparisons, preserve composition, distinguish admissible comparisons and realize their proper operational components. Omitting the last condition can make a hybrid appear primitive. Without injectivity duplicate names can inflate the count.
+[PhysicalComparisonRepresentation](../03_FORMALIZATION/D0/Foundation/PhysicalComparisonRepresentation.lean#L58-L89) (`D0-PHYSICAL-COMPARISON-REPRESENTATION-REDUCTION-001`) requires preservation and reflection of operationality and subcomparisons, closure under composition, a composition law on capabilities, injectivity on admissible comparisons and realization of their proper operational components. Omitting realization can make a hybrid appear primitive. Duplicated names can inflate the count without injectivity. The [finite upper bound of two](../03_FORMALIZATION/D0/Foundation/PhysicalComparisonRepresentation.lean#L259-L281) becomes equality when both atoms are realized.
 
-`D0-GENERAL-COMPARISON-CAPABILITY-COUNT-001` proves the general formula. On Boolean support vectors with `n` available coordinates there are exactly `n` indecomposable supports. This counts supports in the stipulated representation. One physical operation can inspect several coordinates.
+On Boolean supports with $n$ coordinates there are exactly [$n$ nonempty indecomposable supports](../03_FORMALIZATION/D0/Foundation/GeneralComparisonGrammar.lean#L148-L195) (`D0-GENERAL-COMPARISON-CAPABILITY-COUNT-001`). A singleton cannot split. Any larger support splits into one singleton and its nonempty complement within the support. One physical operation can inspect several coordinates.
 
-`D0-DETECTION-CAPABILITY-THIRD-HISTORY-NOGO-001` gives a third coordinate for history. Erasing it can destroy the answer to a later equality question. The trace is part of the current state when the physical reader can access it.
+In [the three-bit example](../03_FORMALIZATION/D0/Foundation/DetectionCapabilityBoundary.lean#L194-L247) (`D0-DETECTION-CAPABILITY-THIRD-HISTORY-NOGO-001`), fix membership and value on both sides. Changing just the history bit on one side reverses the answer to history equality. This third capability requires a readable bit.
 
-`D0-CURRENT-DATA-FACTORIZATION-001` tests a particular projection by invariance under changes to the forgotten history, with separate inhabited and empty cases. For a complete execution use [FutureExecution](../03_FORMALIZATION/D0/Foundation/EmpiricalTheoryFactorization.lean) and its `sufficient_memory_reflects_future` theorem on the actual operations and questions.
+For an inhabited history type, [invariance under changing both histories](../03_FORMALIZATION/D0/Foundation/CurrentDataFactorization.lean#L114-L169) is equivalent to unique factorization through the current pair (`D0-CURRENT-DATA-FACTORIZATION-001`). With empty history, distinct constant comparisons on current bits have the same empty lift. For a complete execution use [FutureExecution](../03_FORMALIZATION/D0/Foundation/FutureExecution.lean#L109-L119). Its `sufficient_memory_reflects_future` requires a correct decoder for **every** allowed word and test.
 
 Equality and inequality have the same coordinate support. In this pair reflexivity selects equality (`D0-CURRENT-DATA-COMPARISON-CANONICITY-NOGO-001`). The [full128 application](../02_REGISTRY/research/A4D_PAID_MOMENT_FIELD_WRITER_2026_10_21.md#15-closed-physical-memory-an-internal-comparer-and-its-complete-book-source) still needs physical selection of the operations, readout and price.
 
-**Theorem 12.1.** The positive value satisfying the three stated conditions is unique because normalization alone fixes it (§01.14).
+**Theorem 12.1.** For positive $x$, the three expressions $\delta_{\rm split},\delta_{\rm linear},\delta_{\rm norm}$ agree at the unique normalized choice $x=\varphi$. The proof is the normalization argument at the start of [§01.14](#0114-integrated-theorem-φ-rigidity-and-dimension-graded-detector-quantum).
 
 [FibonacciAnyonUniqueness](../03_FORMALIZATION/D0/Geometry/FibonacciAnyonUniqueness.lean) compares cardinalities. The specified two-branch budget accommodates two labels and excludes an injection of three distinct labels (`D0-FIBONACCI-ANYON-UNIQUENESS-001`, `D0-ISING-ANYON-EXCLUSION-001`, `vp_fibonacci_anyon_uniqueness.py`, `vp_ising_anyon_exclusion.py`). This test does not classify fusion categories.
 
-**First return on the torus.** Write $T(x,y)=(y,x-y)$ and $S=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$. The change $C(x,y)=(-y,x)$ gives $CTC^{-1}=-S$ (`D0-TORAL-INTEGRAL-CONJUGACY-OWNER-001`, `D0.Geometry.ToralIntegralConjugacy`). The minus sign prevents direct use as transition counts. Since $T^3-I=-2T^2$ and $T$ is invertible, the points fixed by $T^3$ have both coordinates in $\{0,1/2\}$. The three nonzero points form [one orbit](../03_FORMALIZATION/D0/Geometry/ToralLucasPeriodicSeed.lean) (`D0-TORAL-LUCAS-PERIODIC-SEED-OWNER-001`). The modulus $q_T=44$ gives no identity $T^{44}=I$.
+**First return on the torus.** For $T(x,y)=(y,x-y)$ modulo one, put $S=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$. The change $C(x,y)=(-y,x)$ gives [$CTC^{-1}=-S$](../03_FORMALIZATION/D0/Geometry/ToralIntegralConjugacy.lean#L12-L21) (`D0-TORAL-INTEGRAL-CONJUGACY-OWNER-001`). The sign prevents direct use as transition counts. Since $T^3-I=-2T^2$ and $T$ is invertible, $T^3$ fixes exactly the points with both coordinates in $\{0,1/2\}$. The three nonzero points form [one cycle](../03_FORMALIZATION/D0/Geometry/ToralLucasPeriodicSeed.lean#L89-L139) (`D0-TORAL-LUCAS-PERIODIC-SEED-OWNER-001`). Thus $T^{44}\ne I$ since $3$ does not divide $q_T=44$. For the different matrix used to code words see [§01.21.4](#01214-growth-rate-and-symbolic-coding).
 ## 01.15 Condensed/profinite formal specification
 
 The terminal-role presentation uses a different alphabet from §01.4. Write its stages as `S_N^role`. Identifying these records with binary histories requires a projection compatible with the operations and halt relation.
@@ -1690,7 +1690,7 @@ S^{\rm role}=\varprojlim_N S_N^{\rm role},
 S_N^{\rm role}=\{A,B,C,D\}^{N}/\sim_N,
 $$
 
-where the equivalence uses finite halt, address stability and preservation of roles. For the remainder of this section abbreviate these objects to `S_D0` and `S_N`.
+Specify the equivalences for finite halt, address stability and role preservation. For truncation to descend, equivalent words at level $N+1$ must have equivalent prefixes at $N$. With this condition, compose the induced maps to obtain the tower. Write $S_{D0}$ and $S_N$ for these **role** objects in this section only.
 
 The associated representable test functor is
 
@@ -1698,7 +1698,7 @@ $$
 \underline S_{D0}(T)=\operatorname{Hom}_{cont}(T,S_{D0})
 $$
 
-for profinite test objects `T`.  The physically admissible observables are not all maps out of this functor.  They form a subfunctor
+for profinite test objects $T$. As in §01.4.1, take families of readings on $T\times S_{D0}$ and restrict them by precomposition in $T$. Require the physically admissible families to form a subfunctor
 
 $$
 \operatorname{Obs}^{D0}\subset \operatorname{Obs}
@@ -1706,12 +1706,12 @@ $$
 
 whose sections satisfy the following finite obligations:
 
-1. finite-stage factorization through some `S_N` before comparison;
-2. lift to a finite operator family `D_N` compatible with projections;
-3. positive response `R_N=D_N^\dagger D_N`;
-4. trace or finite quadratic readout;
-5. halt quotient and stable re-detection class;
-6. naturality under finite refinements:
+1. factorization of the reading through some $S_N$ before comparison.
+2. a lift to finite linear detector maps $D_N$ with specified inner products and linear projections $P_{N+1,N}$ compatible with the stages.
+3. positive semidefinite response $R_N=D_N^\dagger D_N$.
+4. trace or finite quadratic readout, with positive total when normalizing.
+5. halt quotient and stable re-detection class.
+6. naturality of the specified old amplitude and response under refinement,
 
 $$
 P_{N+1,N}D_{N+1}=D_NP_{N+1,N},
@@ -1719,18 +1719,18 @@ P_{N+1,N}D_{N+1}=D_NP_{N+1,N},
 P_{N+1,N}R_{N+1}=R_NP_{N+1,N}.
 $$
 
-Check both relations. Projection onto the first coordinate of a lower triangular matrix can preserve the amplitude and lose part of its squared norm. Conversely, with an isometric inclusion $W$ and projection $W^\dagger$, write $D=D_N$ and $D'=D_{N+1}$. The two relations give $D'W=WD$. The projection of $D'W$ onto the old space is $WD$ and the norms agree on every input. [One delayed output](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения) detects a changed old letter on a proposed clock. The two identities apply to a specified old detector. They do not make each question first defined at the finer stage into a previously issued one. See the [test on a continued record](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#как-проверить-совместимость-при-продлении).
+With $P=(1,0)$, $D_N=(1)$ and $D_{N+1}=\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$ the first identity holds, but $PR_{N+1}=(2,1)\ne R_NP$. If both hold and $P=W^\dagger$ for an isometry $W$, the orthogonal projection of $D_{N+1}Wx$ is $WD_Nx$. The second identity gives equality of their norms, hence $D_{N+1}W=WD_N$. Check the isometry separately. The word map in §01.4.2 has $PP^\dagger=2I$. These tests protect an **old** question. A [delayed output](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения) can reveal a change to its answer. A [new question](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#как-проверить-совместимость-при-продлении) need not have been issued earlier.
 
 ## 01.16 Condensed finite stages and response-order comparison
 
-The D0 condensed/profinite support is not used merely to name an infinite object. It supplies finite stages on which external comparisons can be tested. For a finite quotient `S_N`, every admissible comparison must be phrased in terms of finite response tests:
+At a chosen finite stage, specify the density matrix $\rho$, positive semidefinite response operators $R_{N,a}$ and a family of real-valued tests
 
 ```math
 \Phi_N(\rho)=F(\operatorname{Tr}(\rho R_{N,a_1}),\ldots,\operatorname{Tr}(\rho R_{N,a_k})),
 \qquad F\ \text{convex}.
 ```
 
-A continuum or external observable is admitted only through a projective family of finite approximations preserving these response tests. This adds a bridge-level condition to the D0-admissible subfunctor:
+To compare with a continuum observable, require a family of finite approximations preserving the specified readings under projection. This is an additional condition on the families in §01.15.
 
 ```math
 \underline{Obs}^{D0}_{bridge}
@@ -1740,7 +1740,7 @@ A continuum or external observable is admitted only through a projective family 
 \underline{Obs}.
 ```
 
-Thus the condensed support does not authorize arbitrary continuum dressing. It forces a finite response-order comparison at each stage.
+For laws of random inputs $X_N,Y_N$, compare $\mathbb E\Phi_N(X_N)\le\mathbb E\Phi_N(Y_N)$ for every admitted test. A coupling that preserves the response vector in conditional mean gives the inequalities by Jensen. For a restricted list of tests the converse needs a [separate feasibility check](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02201-finite-response-coupling). Here $\Phi_N$ is scalar. Book 06 uses the same letter for an operation on states.
 
 ## 01.17 Finite-frame Born and EPR closures
 
@@ -1748,7 +1748,7 @@ The foundational detector stage carries two finite proof cells.
 
 ### 01.17.1 Finite-frame Born 2.0: effects, coarse-graining and tensor consistency
 
-The detector-stage Born rule is stated at the finite-effect level, not as a two-channel or raw-list normalization.  A finite D0 readout consists of:
+The [finite-effect model](../03_FORMALIZATION/D0/Core/BornFiniteEffects.lean#L17-L38) uses rational entries in Lean. The same normalization argument works over the reals. Specify
 
 ```text
 finite outcome support I
@@ -1764,19 +1764,19 @@ The raw response of outcome `i` is therefore
 r_i=\sum_{s\in S}E_i(s)R(s).
 ```
 
-Require `p_i Σ_j r_j = r_i`. Division by the strictly positive total forces
+Require the [response-recovery equation](../03_FORMALIZATION/D0/Core/BornFinite.lean#L104-L131) $p_i\sum_j r_j=r_i$. Division by the strictly positive total forces
 
 ```math
 p_i=\frac{r_i}{\sum_j r_j}.
 ```
 
-For a family of orthogonal event projections summing to the identity the corresponding matrix expression is
+To recover the matrix rule of [§01.5](#015-finite-hilbert-stage-response-and-halt), choose an orthonormal basis $e_s$ adapted to mutually orthogonal projections $\Pi_a$ summing to $I$. Set $E_a(s)=\langle e_s,\Pi_a e_s\rangle$ and $R(s)=\langle e_s,R_N e_s\rangle$ for $R_N\ge0$ with positive trace. The first factor is zero or one. Thus
 
 ```math
-P_N(a)=\frac{\operatorname{Tr}(\Pi_aR_N)}{\operatorname{Tr}(R_N)}
+r_a=\operatorname{Tr}(\Pi_a R_N),\qquad \sum_a r_a=\operatorname{Tr}R_N,\qquad p_a=P_N(a).
 ```
 
-is the matrix presentation of the finite-effect sum.  The Lean owner is
+General finite effects need not sum to one at each $s$. In that case retain the actual total $\sum_j r_j$. The [uniqueness theorem for the finite sums](../03_FORMALIZATION/D0/Core/BornFiniteEffects.lean#L55-L74) is
 
 ```text
 D0.finite_effect_born_readout_unique
@@ -1788,7 +1788,7 @@ with the no-hidden-response form
 D0.finite_effect_born_no_hidden_response
 ```
 
-The response fixes the probabilities. The converse fails. Multiplying all responses by the same positive number leaves them unchanged. For a [delivery with several possible times](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи), conditioning separately at each time also loses the relative weights of the times.
+The response fixes the probabilities. The converse fails. Multiplying all responses by the same positive number leaves the probabilities unchanged. For a [delivery with several possible times](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи), conditioning separately at each time also loses the relative weights of the times.
 
 If `π : I -> K` groups fine outcomes under one label `k`, add their responses before normalizing.
 
@@ -1796,15 +1796,15 @@ If `π : I -> K` groups fine outcomes under one label `k`, add their responses b
 r_k^{coarse}=\sum_{i:\,\pi(i)=k}r_i.
 ```
 
-The coarse probability must be the normalized aggregate response.  The Lean owner is
+Every fine outcome occurs in one fibre, so the total stays positive and $p_k^{\rm coarse}=\sum_{\pi(i)=k}p_i$. The [coarse readout theorem](../03_FORMALIZATION/D0/Core/BornFiniteEffects.lean#L81-L116) uses this aggregate response.
 
 ```text
 D0.finite_coarse_born_readout_unique
 ```
 
-Therefore a calculation cannot normalize before and after coarse-graining using different hidden rules.  The same finite response object controls both levels.
+An empty fibre has weight zero. So does a nonempty fibre of zero responses. For instance, grouping $(1,2,0)$ by putting the first two outcomes together gives probabilities $(1,0)$.
 
-Tensor/product readout is treated the same way.  Once a finite product response over `I x K` is frozen, the joint probability assignment is unique:
+For a [product response](../03_FORMALIZATION/D0/Core/BornFiniteEffects.lean#L150-L173) $r_{ik}=r_i s_k$, the total is $(\sum_i r_i)(\sum_k s_k)$. Normalization therefore gives the product of the two probabilities. The factorization of the raw response is an input to
 
 ```text
 D0.finite_tensor_born_readout_unique
@@ -1816,19 +1816,19 @@ A nonlinear or power readout, for example a rule of the form `p_i ∝ r_i^q`, is
 p_i\sum_jr_j=r_i.
 ```
 
-At fixed response this collapses pointwise to the Born weight.  If it differs anywhere, it is not a D0 readout.  The Lean owner is
+This fixes the weights. It also fixes a [natural-number exponent](../03_FORMALIZATION/D0/Core/BornFiniteEffects.lean#L125-L148) at $q=1$ if two positive responses differ, by taking their ratio. Equal positive channels cannot distinguish powers. For any candidate at fixed response the general exclusion is
 
 ```text
 D0.finite_power_readout_no_alternative
 ```
 
-The active claim is therefore finite and exact:
+The conclusion at this stage is finite.
 
 ```text
-finite effects + positivity + response recovery + coarse/tensor consistency
-=> unique normalized positive measurement outcomes (D0: readout);
-no independent probability knob;
-no alternative power readout at fixed response.
+nonnegative raw responses + positive total + recovery
+=> unique normalized nonnegative probabilities
+=> the same rule for summed responses and supplied products
+=> no different probabilities at the same response
 ```
 
 
@@ -1842,7 +1842,7 @@ At one finite detector atom the amplitude is a two-component phase quadrature
 z=(x,y).
 ```
 
-The most general quadratic detector response on this atom is
+Take a homogeneous quadratic detector response on this atom. Its general form is
 
 ```math
 Q(z)=a x^2+bxy+c y^2.
@@ -1854,7 +1854,7 @@ Assume the response is invariant under the quarter-turn
 (x,y)\mapsto(-y,x).
 ```
 
-Evaluating at $(1,0)$ and $(1,1)$ already gives (`D0-SYMPLECTIC-GLEASON-001`)
+Evaluating at $(1,0)$ and $(1,1)$ gives $a=c$ and $2b=0$. In the [characteristic-zero domain](../03_FORMALIZATION/D0/Synthesis/CarrierForcing.lean#L53-L62) of `D0-SYMPLECTIC-GLEASON-001` this gives
 
 ```math
 a=c,\qquad b=0.
@@ -1866,25 +1866,25 @@ Hence the response in this class is
 Q(z)=a(x^2+y^2).
 ```
 
-After unit calibration of the detector channel,
+A nonnegative response requires $a\ge0$. With the additional calibration $Q(1,0)=1$,
 
 ```math
 Q(z)=x^2+y^2.
 ```
 
-A shear has the same determinant and changes the squared norm. A fourth-power sum survives the quarter-turn but violates quadratic scaling. With the stated class, symmetry and calibration the channels give raw responses
+The [shear](../03_FORMALIZATION/D0/Core/BornAreaPreservationNoGo.lean#L19-L58) $(x,y)\mapsto(x+y,y)$ also has determinant one. It takes the squared norm of $(1,1)$ from 2 to 5 while preserving $y^2$. Conversely $x^4+y^4$ survives a quarter-turn but fails quadratic scaling. Assuming the calibrated quadratic class **and addition of the atom responses**, take
 
 ```math
 r_i=\sum_s\bigl(x_{i,s}^2+y_{i,s}^2\bigr),
 ```
 
-and the already-proved finite Born readout gives
+and apply §01.17.1 when the total is positive and the readout recovers the responses,
 
 ```math
 p_i={r_i\over\sum_j r_j}.
 ```
 
-The Lean owners are
+The [rational amplitude calculation](../03_FORMALIZATION/D0/Core/BornQuadraticResponse.lean#L17-L152) separates the two steps.
 
 ```text
 D0.phase_blind_quadratic_response_is_norm_sq_scaled
@@ -1893,21 +1893,21 @@ D0.finite_amplitude_born_readout_unique
 D0.finite_amplitude_born_no_alternative
 ```
 
-The closure is therefore stronger than finite normalization.  D0 has the chain
+Read [the parallelogram lemma](../03_FORMALIZATION/D0/Core/BornQuadraticOrigin.lean#L24-L39) in its proved direction. The response already has three quadratic coefficients. It then satisfies the parallelogram identity. The argument here uses
 
 ```text
-finite phase quadrature
-+ quadratic detector closure
-+ internal phase blindness and unit calibration
-=> squared-norm response D†D
+finite two-component amplitudes
++ a homogeneous quadratic form on each atom
++ quarter-turn invariance and unit calibration
+=> squared norms, summed under the stated addition rule
 + positive total and response recovery => unique finite normalization.
 ```
 
-A physical use must establish that the detector realizes these hypotheses on the admitted preparations.
+For a linear detector $D$ and input $u$, summing over output coordinates gives $\|Du\|^2=\langle u,D^\dagger D u\rangle$. Add amplitudes before squaring if they feed the same coordinate. Two contributions $1,-1$ there give zero, whereas two separate outputs give 2. Establish the detector and its grouping on the admitted preparations.
 
 ### 01.17.2 Shared-support EPR representation
 
-Before geometric projection, an entangled pair is a shared finite support, not two independent objects connected by a signal in a pre-existing continuum. With Pauli-stage observables
+Model the pair on a shared finite support $\mathbb C^2\otimes\mathbb C^2$. In the basis $|0\rangle,|1\rangle$ take $\sigma_z=\operatorname{diag}(1,-1)$ and let $\sigma_x$ exchange the basis vectors. Choose
 
 ```math
 A_0=\sigma_z,\quad A_1=\sigma_x,\quad
@@ -1927,17 +1927,17 @@ satisfies
 \|\mathcal C\|=2\sqrt2.
 ```
 
-Indeed `B₀+B₁=√2 σ_z` and `B₀−B₁=√2 σ_x`. The two tensor products commute and share
-a unit eigenvector with eigenvalue 1 for each. This attains the triangle bound.
+Indeed $\mathcal C=\sqrt2(\sigma_z\otimes\sigma_z+\sigma_x\otimes\sigma_x)$. Each summand inside the parentheses has norm one.
+Both fix $(|00\rangle+|11\rangle)/\sqrt2$, so this preparation attains the triangle bound. The input $|00\rangle$ has expectation $\sqrt2$.
 
-This calculates the norm of a specified operator. A spacetime interpretation
-needs a map from preparation and readout to the two measured regions.
+The norm is an upper bound for any normalized input with these settings. A [Bell comparison](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0228-bornepr-assumption-split)
+needs the actual preparation and a map from the two readouts to the measured regions.
 
 ## 01.18 Spatial branch emergence from finite phase return
 
-If a phase returns approximately after `q` ticks, write `q=mτ+ε`. Along the residue class `n=a+tq` the phase modulo `τ` is `a+tε`. Thus the drift scales with the number of returns.
+Write $q=m\tau+\varepsilon$ for positive integers $q,m$, circumference $\tau$ and one unit of phase per tick. The class $n=a+tq$ reads $a+t\varepsilon$ modulo $\tau$. The **unwrapped** drift grows linearly. The distance on the circle is at most $\lvert t\varepsilon\rvert$.
 
-The proposed window `44 ≈ 7τ₀` has 44 residue classes. Restricting to units modulo 44 leaves 20 classes. The equality with `d₁₃` is numerical until the readout supplies this restriction.
+At $\tau=2\pi$, the window of 44 ticks gives $44-7\tau\approx0.017703$. The symbol $\tau_0$ in §01.9 denotes a tick duration. Restricting the 44 residue classes to units leaves 20. Their number equals the degree $d_{13}=9+11$ in §01.8. To use this equality a detector must supply both the restriction and the correspondence.
 
 ## 01.19 Phase-unfolding master chain
 
@@ -1947,7 +1947,7 @@ $$
 U_\tau(n)=(n,n\bmod \tau)
 $$
 
-If $q=m\tau+\varepsilon$, ticks in one class modulo $q$ drift by $\varepsilon$ each time the class is revisited. A detector with finite resolution can group such ticks for a bounded number of visits.
+If the detector groups a reading with the first one whenever their circular distance is below $\eta>0$, the condition $\lvert t\varepsilon\rvert<\eta$ suffices. For fixed bins, also check the starting point's distance to a bin boundary. Even a very small drift can cross it.
 
 Two choices enter before one can interpret this grouping geometrically.
 
@@ -1962,9 +1962,9 @@ specify a map to the proposed spatial observable
 For increment $\alpha=\varphi^{-2}$ on the unit circle, the
 integer multiples are dense and no positive multiple is zero
 ([`phase_orbit_dense` and `phase_no_positive_return`](../03_FORMALIZATION/D0/Geometry/PhaseUnfoldingQuasicrystal.lean), `D0-INFORMATION-QUASICRYSTAL-PHASE-UNFOLDING-001`).
-A constant readout still has period one. The finite windows below use their own arithmetic.
+A constant readout still has period one. For the different increment $\varphi^{-1}$ on **16 cyclic sites**, [Book 02 §02.34](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0234-master-evolution-and-φ-quasicrystal-proof-spine) checks the rank-one defect $1-\exp(2\pi i\,16/\varphi)$ at the wrap. Neither calculation supplies the following integer windows.
 
-The D0 structural return
+To separate the [grouping rules](#0122-candidate-return-windows-from-terminal-capacity) from their phase tests, take the first proposed pair
 
 $$
 q_T=|\mathrm{Role}|\,|V_{11}|=4\cdot11=44,
@@ -1972,15 +1972,15 @@ q_T=|\mathrm{Role}|\,|V_{11}|=4\cdot11=44,
 m_T=|\mathrm{Role}|+\operatorname{rank}(A_K)=4+3=7
 $$
 
-defines the first proposed terminal window. Its coprime branch count is
+The coprime count uses Euler's totient $\varphi_E$. Only odd residues not divisible by 11 survive, so
 
 $$
 \varphi_E(44)=20=d_{13}.
 $$
 
-The least positive multiple of both 4 and 11 is 44. Replacing the shell size $s$ by $\max(1,\varphi_E(\operatorname{lcm}(4,s)))$ gives $11\to20\to8\to4\to2\to2$. The shell remains two by induction, even though the step index increases (`D0-PHASE-TOWER-002`).
+The least positive multiple of both 4 and 11 is 44. Replacing the shell size $s$ by $\max(1,\varphi_E(\operatorname{lcm}(4,s)))$ gives $11\to20\to8\to4\to2\to2$. With [four roles throughout](../03_FORMALIZATION/D0/Combinatorics/InfinitePhaseTower.lean#L31-L37) and [two a fixed point](../03_FORMALIZATION/D0/Combinatorics/InfinitePhaseTower.lean#L130-L146), every later shell has size two (`D0-PHASE-TOWER-002`).
 
-The second return is
+The second proposed pair is
 
 $$
 q_{EW}=2(|\mathrm{Role}|+1)(2|V|+|\mathrm{Role}|+1)=710,
@@ -1988,13 +1988,13 @@ q_{EW}=2(|\mathrm{Role}|+1)(2|V|+|\mathrm{Role}|+1)=710,
 m_{EW}=(|\mathrm{Role}|+1)d_{13}+|V_{13}|=113.
 $$
 
-Since $710/113$ is a near-return for the Euclidean phase circumference, and
+For $2\pi$ the [ratio error](../03_FORMALIZATION/D0/Geometry/PhaseReturnBranchCount.lean#L54-L90) is below $10^{-6}$ only for this pair among natural numerators and $1\le m\le113$. The displacement $710-113\cdot2\pi\approx6.029\times10^{-5}$ exceeds that tolerance. Independently, $710=2\cdot5\cdot71$ gives
 
 $$
-\varphi_E(710)=280=|\Omega_8|\cdot 35,
+\varphi_E(710)=1\cdot4\cdot70=280=|\Omega_8|\cdot 35.
 $$
 
-the count per signed role under an equal partition is
+Under an equal partition the count per signed role is
 
 $$
 D_{EW}=35.
@@ -2002,7 +2002,7 @@ $$
 
 Interpreting 35 as an electroweak depth requires the partition and physical identification. The totient calculation does not supply them.
 
-The second synchronization test requires divisibility by 10 and 71. Coprimality makes 710 the least positive solution (`D0-PHASE-TOWER-001`). This minimality depends on using those divisors.
+The [second synchronization test](../03_FORMALIZATION/D0/Combinatorics/PhaseTowerMinimality.lean#L26-L61) requires divisibility by 10 and 71. Coprimality makes 710 the least positive solution (`D0-PHASE-TOWER-001`). This minimality depends on using those divisors. Compare [§06.29](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0629-phase-unfolding-and-return-windows) and [§07.23](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0723-return-windows-and-residue-counts).
 
 ## 01.19a Cut-and-project origin of visible branches
 
