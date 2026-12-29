@@ -1,0 +1,4 @@
+active gradient: 9 boost entries, 16 frame entries, 3 curls
+projection: 3 specializations, traceless norm identity
+passive: 17 contractions, rank 6, 10 internal entries, 5 projections
+node transfer: 13 line directions, 130 internal rows, determinant and moment

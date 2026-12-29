@@ -3,13 +3,16 @@ Only the internal timer changes in the in-memory diagnostic. The mathematical
 post-check works on actual expressions and is independent of the FD rank test.
 Optional argument = path to write the JSON of exact matrices and determinants.
 """
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE. Verification needs assertions.")
+
 from pathlib import Path
 import functools,hashlib,subprocess,sys,json,time
 import sympy as s
 sha='1cc7a6992de75eafaacb1e1072604421b3f9aca2'
 cert='02_REGISTRY/research/certificates/a4d_resolved_curved_stationary_e2_stationarity_deg_reduce_check.py'
 orig=subprocess.check_output(['git','show',sha+':'+cert])
-assert __debug__ and hashlib.sha256(orig).hexdigest()=='97e8a881e0c16e0179433e5eb64cf65153415285160db32b7cdb305a424c379f'
+assert hashlib.sha256(orig).hexdigest()=='97e8a881e0c16e0179433e5eb64cf65153415285160db32b7cdb305a424c379f'
 assert orig.count(b'\nWALL_SEC = 480 ')==1
 program=orig.replace(b'\nWALL_SEC = 480 ',b'\nWALL_SEC = 1200 ')
 ns={'__name__':'__main__','__file__':cert}

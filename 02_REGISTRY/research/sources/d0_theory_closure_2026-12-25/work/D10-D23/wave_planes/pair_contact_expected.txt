@@ -1,0 +1,11 @@
+s=1/1: nodes=144, retained=18, K=Y=0
+s=1/2: nodes=1152, retained=144, K=Y=0
+s=1/4: nodes=9216, retained=1152, K=Y=0
+I(chi1-chi2)r01=1/4160, M1 r02=-1/8320
+operation=1, basis=144, raw=0, M_u=0
+operation=2, basis=144, raw=72, M_u=144
+F(v,u)=v*u: raw=18, M_u=0
+selected child=1/16
+selected pair=1/16 (1 + cos(lambda))
+eight children=1/4 cos(lambda) - 0
+earlier terms at pi + lambda only: [33, 65, 129]
