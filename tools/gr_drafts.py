@@ -308,7 +308,8 @@ def check_paths(batch, paths):
         folder = PACKAGE + "work/D8/M1/"
         edits = ("M1_LEDGER_RU.md", "check_m1.py", "replay.txt")
         expected = {folder + p: ("100644", "100644", "M") for p in edits}
-        expected[folder + "check_jump_profile.py"] = ("000000", "100644", "A")
+        for script in ("check_jump_profile.py", "check_paid_lift.py"):
+            expected[folder + script] = ("000000", "100644", "A")
         if paths != expected:
             raise ValueError("Expected only the M1 jump argument, checks and replay in D8")
         return GUIDE

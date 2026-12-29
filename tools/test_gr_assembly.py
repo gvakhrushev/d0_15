@@ -1923,6 +1923,7 @@ class AssemblyTests(unittest.TestCase):
         edit, new = ("100644", "100644", "M"), ("000000", "100644", "A")
         paths = {folder + p: edit for p in ("M1_LEDGER_RU.md", "check_m1.py", "replay.txt")}
         paths[folder + "check_jump_profile.py"] = new
+        paths[folder + "check_paid_lift.py"] = new
         self.assertEqual(d.check_paths(key, paths), d.GUIDE)
         for path, change in paths.items():
             partial = paths.copy()

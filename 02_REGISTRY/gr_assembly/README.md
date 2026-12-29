@@ -207,7 +207,7 @@ label nor a digest supplied in a PR description grants permission. The command
 | `december-links` | `274e9cf6b1ba6419bbc55b69eccd5c5ec010a88d2c3ec6aa5812c3e6058d6573` | Pin twelve research links and correct five line ranges in existing draft text (16 paths) |
 | `core-regressions` | `a6b903819493366e8b46e2741555620e2f355251a03b235c532caa46bce45d15` | Exact R5 bounds and numerical checks for Tracks 10, 21, 22 and 23, with their guide and inventory (7 paths) |
 | `comparison-archive` | `d88fea7b0e0c85552f2217abde4c3bccace38fb44ea4f8f831d79007f879b8a8` | Preparation, observation and comparison from [PR 535](https://github.com/gvakhrushev/d0_15/pull/535), first reviewed snapshot (40 additions) |
-| `december-m1-jump` | `d29ffc907e102aa6b6f6ec437ab7b06085d58ad6c7e6d0d72ff027f4f511274a` | D8 §§32–35 and their replay in [PR 625](https://github.com/gvakhrushev/d0_15/pull/625) |
+| `december-m1-jump` | `e1d66f238bc31088b65baaf03d8d83c7439133f57700865568f52f07977fb7b8` | D8 §§32–40 and their replay in [PR 625](https://github.com/gvakhrushev/d0_15/pull/625) |
 | `december-b10c` | `62186cc1a790adac9837937ed063c7b01fa7621f2aeaa2e395a7b42b3deec900` | Check the B10c continuation after SVD failure, close the B9 input file and test the solver. Preserve all original logs (4 paths) |
 | `december-b42` | `ce174c48bc358f41a9e07c3635dbe9e93abb2c3f647ed55f14f11b2fef7baf66` | Distinguish the five separate margin runs from the failing joint sample. Preserve the operators and expected output (2 paths) |
 | `december-replay` | `cde75b05f9852f89e7e217de9834379c5c672c7365033bed23107a768f0fd494` | Clean table initialization, finite comparisons, regression tests and guide. No reference outputs (4 paths) |
@@ -267,12 +267,13 @@ The large-radius density limit is distinct from the small-time expansion.
 
 > **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
 
-The [D8 snapshot](https://github.com/gvakhrushev/d0_15/tree/c241496f58fe20b81eb88971b50311cb6848249f/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1)
-adds one finite check and extends the ledger, its runner and its transcript.
-The first 46 lines of the transcript are unchanged. The additional five
+The [D8 snapshot](https://github.com/gvakhrushev/d0_15/tree/553b955cee3900f70f3114be12d154c07415ab8e/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1)
+adds two finite checks and extends the ledger, its runner and its transcript.
+The first 46 lines of the transcript are unchanged. The additional ten
 lines test finite examples. The radius in (84) assumes a common label
-before the coordinate is requested. Whether the earlier paid comparisons
-require this reading remains open.
+before the coordinate is requested. The two passes in §36 can agree for
+different spans. The bound in (95) requires a nonnegative harmonic reading.
+Applying (87) still requires a link to the actual transfer.
 
 **Reserve for a late comparison in [#535](https://github.com/gvakhrushev/d0_15/pull/535).**
 
