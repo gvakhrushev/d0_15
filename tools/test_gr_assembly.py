@@ -2014,6 +2014,9 @@ class AssemblyTests(unittest.TestCase):
     def test_condensed_metrics_draft_preserves_sources_and_existing_checks(self):
         self.check_example_batch("core-condensed-metrics", 8, 27, "vp_track27_rn_thermo_qcd_rg.py")
 
+    def test_descent_and_metrics_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-descent-and-metrics", 8, 28, "vp_track28_condensed_liquid_propinquity.py")
+
     def check_example_batch(self, batch, count, previous, script_before):
         import gr_drafts as d
 

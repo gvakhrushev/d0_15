@@ -103,6 +103,10 @@ TRACK_BATCHES = {
         28: ("vp_track28_condensed_liquid_propinquity.py",
              ("D0.Condensed.CondensedLiquidCompleteness", "D0.Condensed.CondensedQuantumPropinquity")),
     }),
+    "core-descent-and-metrics": ((28, "vp_track28_condensed_liquid_propinquity.py"), {
+        29: ("vp_track29_condensed_to_gr.py",
+             ("D0.Condensed.CondensedEinsteinBianchi", "D0.Condensed.CondensedLorentzianDescent")),
+    }),
 }
 
 
