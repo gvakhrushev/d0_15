@@ -108,50 +108,65 @@ The [finite solver](../04_CERTIFICATES/vp_dsi_experimental.py#L35-L77) searches 
 
 ## 09.06 Replaying the score table
 
-The [historical account](../05_EXPERIMENTS/GWOSC_LIGO/README.md#provenance) reports unsuccessful scans of raw frequencies, detector-frame features, modified ratios and a common exponent. The [surviving V10 table](../05_EXPERIMENTS/GWOSC_LIGO/MERS_V10/mers_v10_population_alpha_sweep_raw.csv) allows a narrower independent check (`D0-NOGO-LIGO-DISCOVERY-001`).
+The [V3–V12 account](https://github.com/gvakhrushev/d0_15/blob/c3b5c1697ce1579ad1240ab3d69fdeef88f6e779/01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY/0007__09.06__negative-control-ledger-v3-v12.md#L1-L3) reports unsuccessful scans of raw frequencies, detector-frame features, modified ratios and a common exponent. The [surviving V10 table](../05_EXPERIMENTS/GWOSC_LIGO/MERS_V10/mers_v10_population_alpha_sweep_raw.csv) supports a narrower independent check (`D0-NOGO-LIGO-DISCOVERY-001`). [Provenance](../05_EXPERIMENTS/GWOSC_LIGO/README.md#provenance) distinguishes the reports from the available inputs.
 
-For six events and $\alpha=0.5,0.505,\ldots,1.8$ the table gives $q=\varphi^\alpha$ and one score $S_e(\alpha)$ per pair. The mean peaks at $0.605$. At $\alpha=1$ it is $1.23190676$, with 151 larger values. For each event $e$, select $\hat\alpha_{-e}$ on the other five events. The differences $S_e(\hat\alpha_{-e})-S_e(1)$ are positive twice and negative four times, with mean $-0.32346980$.
+For six events and $\alpha=0.5,0.505,\ldots,1.8$ the table gives $q=\varphi^\alpha$ and one score $S_e(\alpha)$ per pair. The mean over events peaks at $\alpha=0.605$ with score $1.66037511$. At $\alpha=1$ it is $1.23190676$, with 151 larger values. To check transfer, maximize the mean on the five events other than $e$. Compare the resulting score on $e$ with its score at one.
 
-[vp_ligo_discovery_negative_control.py](../04_CERTIFICATES/vp_ligo_discovery_negative_control.py) reproduces the two stored summaries. The table gives no strain-to-score procedure or null distribution. The rank is descriptive. It supplies no significance level or independent catalogue test. See [Book 07 §07.48](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0748-merger-mass-loss-in-a-fixed-catalog) for the separate mass-loss comparison.
+| Omitted event $e$ | Selected $\hat\alpha_{-e}$ | $S_e(\hat\alpha_{-e})-S_e(1)$ |
+|---|---:|---:|
+| GW150914 | 0.670 | +0.26961884 |
+| GW170104 | 0.670 | −0.38197830 |
+| GW170814 | 1.530 | −0.47626227 |
+| GW190412 | 1.690 | +0.12773922 |
+| GW190521 | 0.605 | −1.00572298 |
+| GW190814 | 1.035 | −0.47421333 |
+
+The differences are positive twice and negative four times. Their mean before rounding is about $-0.32346980$.
+
+**Replay from the repository root.** Run `python3 -B 04_CERTIFICATES/vp_ligo_discovery_negative_control.py`. The [calculation](../04_CERTIFICATES/vp_ligo_discovery_negative_control.py#L31-L61) verifies the input digest, prints the omitted-event results and compares the aggregate with the [V10 report](../05_EXPERIMENTS/GWOSC_LIGO/MERS_V10/mers_v10_report.json) and the [population report](../05_EXPERIMENTS/GWOSC_LIGO/MERS_V10/mers_v10_population_alpha_report.json). Their contents are identical. There is one score table and no null distribution here. The rank supplies no significance level or independent catalogue test.
+
+**Starting from strain requires more information.** For example, [GWOSC, GW170814-v4](https://gwosc.org/eventapi/html/GWTC-2.1-confident/GW170814/v4/) offers H1, L1 and V1 strain and describes the change of data release. The event label in V10 does not tell us which version, detector, sampling rate, time interval, preprocessing or scoring rule to use. The separate [GWOSC catalogue snapshot](../05_EXPERIMENTS/GWOSC/gwosc_manifest.json) and [mass-loss comparison in Book 07 §07.48](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0748-merger-mass-loss-in-a-fixed-catalog) use event parameters. They cannot recover that procedure.
 
 ## 09.07 A residual requires a sensitivity test
 
-A proposed diagnostic subtracts the median along the candidate grid for one event and divides by its median absolute deviation. A constant or heavily tied curve can have zero deviation. In that case the normalized statistic is undefined. Even a finite value is a within-event contrast.
+A [proposed diagnostic](https://github.com/gvakhrushev/d0_15/blob/c3b5c1697ce1579ad1240ab3d69fdeef88f6e779/01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY/0008__09.07__residual-programme-after-fixed-alpha-failure.md#L3-L9) centres scores for one event at $m_e=\operatorname{median}_\alpha S_e(\alpha)$ and divides $S_e(\alpha)-m_e$ by $\operatorname{median}_\alpha|S_e(\alpha)-m_e|$. On the V10 grid the divisor ranges from about $0.337$ to $0.388$ across the six events. With 131 or more of the 261 scores tied at the median it would be zero and the statistic undefined. Even a finite value is a within-event contrast.
 
 Before interpreting it, specify the waveform to subtract, instrument correction, event selection, time and frequency windows, background, trials correction and sensitivity to a stated signal family. Time shifts and off-source controls test contamination. Injection recovery tests what a null result could exclude. The [saved control list](../05_EXPERIMENTS/GWOSC_LIGO/protocols/HORIZON_HUM_NEGATIVE_CONTROL_MATRIX.csv) describes the checks. It reports no measured efficiency.
 
 ## 09.08 Which channel has a sign?
 
-For a finite unitary on $P\oplus Q$, write $A=PUP$, $B=PUQ$, $C=QUP$. Row and column unitarity give
+Let $P$ be an orthogonal projector and $Q=I-P$, independent of the spatial axis in §09.01. For a unitary $U$ on the finite space $\operatorname{ran}P\oplus\operatorname{ran}Q$, write $A=PUP$, $B=PUQ$, $C=QUP$. As in [Book 07 §07.43](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0743-where-information-crosses-a-measurement-boundary), $AA^\dagger+BB^\dagger=A^\dagger A+C^\dagger C=P$. Taking traces gives
 
 $$
 \operatorname{Tr}(BB^\dagger)=\operatorname{rank}P-\operatorname{Tr}(AA^\dagger)
 =\operatorname{rank}P-\operatorname{Tr}(A^\dagger A)=\operatorname{Tr}(C^\dagger C).
 $$
 
-The global one-step difference vanishes. A ratio of difference to sum also needs a nonzero denominator.
+The global one-step difference vanishes even for [unequal ranks](../02_REGISTRY/research/certificates/d0_v16_one_tick_balance_two_split_check.py). A ratio of difference to sum needs a nonzero denominator. For a sector-preserving $U$ both traces vanish. The [code below](../02_REGISTRY/research/certificates/d0_v16_moving_split_channel_sign_check.py#L72-L73) then assigns zero by convention.
 
 ### 09.V16-WINDOWED-CHANNEL-SIGN
 
-In [WRK-D0-V16-MOVING-SPLIT-CHANNEL-SIGN](../02_REGISTRY/research/D0_V16_MOVING_SPLIT_CHANNEL_SIGN.md) compare different times with equal-rank windows. Channel sums change from $9/25+25/169$ to $16/25+25/169$. The normalized difference is $1183/5475$ and reversing the comparison reverses the sign. The spectator cancels from the numerator. This is a history statistic. A claim about radiation at infinity would also require a physical flux and a clock.
+In [WRK-D0-V16-MOVING-SPLIT-CHANNEL-SIGN](../02_REGISTRY/research/D0_V16_MOVING_SPLIT_CHANNEL_SIGN.md#2-frozen-carrier-and-windows) the two windows have rank two and cover their whole sectors. Compare the earlier $P\to Q$ trace $a=9/25+25/169$ with the later $Q\to P$ trace $b=16/25+25/169$. Then $(b-a)/(b+a)=1183/5475$. The spectator contributes twice to the denominator and cancels from the numerator. Dividing each trace by two gives the same ratio.
+
+[Exchange sectors, windows and times together](../02_REGISTRY/research/D0_V16_MOVING_SPLIT_CHANNEL_SIGN.md#5-history-covariant-swap). The ordered pair becomes $(b,a)$ and the ratio becomes $-1183/5475$. The [test](../02_REGISTRY/research/certificates/d0_v16_moving_split_channel_sign_check.py#L84-L118) reuses the two opposite channel sums. Interpreting this history statistic as radiation at infinity would still require [a flux and a clock](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0744-from-a-fixed-split-to-a-history).
 
 ## 09.09 A conditional echo delay
 
-Suppose a nonrotating exterior is Schwarzschild, a final surface reflects at $x=R/M=8/3$, and the outer turning point is idealized as $3M$, in units $G=c=1$. An initial compactness bound cannot fix the final surface ([Book 07 §07.51](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0751-initial-compactness-and-a-possible-reflector)).
+Suppose the exterior is Schwarzschild with $M>0$. Assume a final reflecting surface at $x=R/M=8/3$ and idealize the outer turning point as $3M$, in units $G=c=1$. The [initial compactness bound in Book 07 §07.51](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0751-initial-compactness-and-a-possible-reflector) cannot fix the final surface.
 
-For $2<x\le3$ set $s(x)=x+2\log(x/2-1)$. The corresponding radial light travel time is
+For $2<x\le3$ put $s(x)=x+2\log(x/2-1)$. A radial null ray has $dt/dr=\pm(1-2M/r)^{-1}$ in Schwarzschild coordinates. Since $s'(x)=x/(x-2)$, its round trip takes coordinate time $\tau/M=2[s(3)-s(x)]=2(3-x)-4\log(x-2)$. Thus at the assumed radius
 
 $$
 \frac{\tau}{M}=2[s(3)-s(8/3)]=\frac23+4\log(3/2)\simeq2.288527 .
 $$
 
-[Lean](../03_FORMALIZATION/D0/Gravity/HorizonlessEchoDelay.lean) proves the identity and $2<8/3<3$ (`D0-ECHO-DELAY-COMPACTNESS-OWNER-001`). The [numerical control](../04_CERTIFICATES/vp_gravastar_gw_falsifier.py) changes the mass and radius (`D0-GRAVASTAR-GW-FALSIFIER-001`). The delay vanishes at $3M$ and diverges as the assumed radius approaches $2M$.
+[Lean](../03_FORMALIZATION/D0/Gravity/HorizonlessEchoDelay.lean#L25-L68) defines the radius directly and proves the identity and $2<8/3<3$ (`D0-ECHO-DELAY-COMPACTNESS-OWNER-001`). The [numerical control](../04_CERTIFICATES/vp_gravastar_gw_falsifier.py#L9-L37) varies the mass and radius (`D0-GRAVASTAR-GW-FALSIFIER-001`). The delay vanishes at $3M$ and diverges as the assumed radius approaches $2M$. The derivative of $\tau/M$ with respect to $x$ is $-2-4/(x-2)$, hence $-8$ at $8/3$. Increasing $x$ by $0.01$ reduces $\tau/M$ by about $0.07955$.
 
-An observable train needs nonzero reflectivity, a scattering response and separation from ordinary ringdown. The [wave treatment of Cardoso and Pani](https://arxiv.org/pdf/1904.05363#page=38) makes the role of reflectivity explicit. A travel time alone gives no detectable amplitude. A short residual would not uniquely identify a D0 boundary.
+An observable train needs nonzero reflectivity, a scattering response and separation from ordinary ringdown. Cardoso and Pani use [the same radial coordinate, Eq. (28)](https://arxiv.org/pdf/1904.05363#page=32). Their [wave boundary condition (44)](https://arxiv.org/pdf/1904.05363#page=38) assumes a large negative surface coordinate. In our example $s(8/3)=8/3-2\log 3\simeq0.4694$. Their [transfer function (46)](https://arxiv.org/pdf/1904.05363#page=39) illustrates the role of reflectivity. Its use at this radius would require a separate wave calculation. A travel time alone gives no detectable amplitude. A short residual would not uniquely identify a D0 boundary.
 
-The [echo target](../05_EXPERIMENTS/GWOSC_LIGO/protocols/ECHO_PRE_REGISTRATION.json) and [control matrix](../05_EXPERIMENTS/GWOSC_LIGO/protocols/ECHO_NEGATIVE_CONTROL_MATRIX.csv) record what was proposed (`D0-HORIZONLESS-ECHO-PASSPORT-001`, `D0-ECHO-NEGATIVE-CONTROL-PROTOCOL-001`). The historical status string predates the present review. Without a numerical window, recovery threshold and statistical decision rule the comparison remains incomplete.
+The [echo target](../05_EXPERIMENTS/GWOSC_LIGO/protocols/ECHO_PRE_REGISTRATION.json) and [control matrix](../05_EXPERIMENTS/GWOSC_LIGO/protocols/ECHO_NEGATIVE_CONTROL_MATRIX.csv) record what was proposed (`D0-HORIZONLESS-ECHO-PASSPORT-001`, `D0-ECHO-NEGATIVE-CONTROL-PROTOCOL-001`). Read the stated connection between the compactness ceiling and the surface as an extra assumption. The status string is historical. The [negative tests](../04_CERTIFICATES/vp_echo_passport_negative_controls.py#L17-L30) change declared flags, change the target value or remove a control. They test rejection of an altered proposal. A search still needs a numerical window around the centre, a recovery threshold and a statistical decision rule.
 
-**Back to gravity.** A comparison with detector strain requires propagation, calibration and an observation model. The [local family accepted in A–D](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) supplies a different test here. One can compare measured tidal curvature with the source on the very same history.
+**Back to gravity.** The [local family accepted in A–D](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md#6-точные-совместные-решения) offers a different comparison. At fixed physical inputs one can test a local tidal measurement and a source response on the same history. The following examples distinguish this question from a detector strain measurement.
 
 ## 09.10 A scalar wave and a change in the metric source
 
