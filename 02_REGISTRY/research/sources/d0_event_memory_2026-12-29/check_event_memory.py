@@ -466,10 +466,77 @@ def audit_tags(n):
     return tuple(before[k] for k in range(3)), misses
 
 
+def late_pair_checks():
+    """One old pair. Find the largest accepted domain among all small encoders."""
+    pairs = tuple(product(range(2),repeat=2))
+    cases = 0
+    for b in range(1,5):
+        for k in (1,2):
+            best = 0
+            for table in product(range(b*k),repeat=4):
+                # The two possible late questions can both be answered precisely
+                # on a subset containing at most one input per output value.
+                best = max(best,len(set(table)))
+                cases += 1
+            assert best == min(4,b*k)
+    # A one-bit receipt exactly saturates the rate bound for each block.
+    for n in range(1,7):
+        outputs = set()
+        for word in product(pairs,repeat=n):
+            visible = tuple((x,x) for x,y in word)
+            receipt = tuple(x ^ y for x,y in word)
+            out = tuple((a,b ^ e) for (a,b),e in zip(visible,receipt))
+            assert out == word
+            outputs.add((visible,receipt))
+        assert len(outputs) == 4**n == 2**n * 2**n
+    # Physical grouping on the full preparation. With no auxiliary record
+    # the six states admit a partial exchange, including two fixed points.
+    omega = {(t,x,y) for t,x,y in product(range(2),repeat=3) if t or x == y}
+
+    def exchange(p):
+        t,x,y = p
+        return (t ^ (x == y),x,y)
+
+    assert len(omega) == 6 and {exchange(p) for p in omega} == omega
+    assert all(exchange(exchange(p)) == p and exchange(p)[1:] == p[1:] for p in omega)
+    assert sum(exchange(p)[0] == 0 for p in omega if p[0]) == 2
+    return cases
+
+
+def repeated_fibres():
+    """Enumerate all marked addresses independently of the overlap formula.
+    Perfect-square multiplicities make the square-root bound an integer.
+    """
+    tables = [w for w in product((0,1,4),repeat=3) if sum(w)]
+    roots = {0:0,1:1,4:2}
+    cases = 0
+    for n in range(1,5):
+        visits = {}
+        for w in tables:
+            alphabet = [i for i,k in enumerate(w) for _ in range(k)]
+            visits[w] = Counter(product(alphabet,repeat=n))
+            assert sum(visits[w].values()) == sum(w)**n
+        for d,s in product(tables,repeat=2):
+            overlap = sum(roots[x]*roots[y] for x,y in zip(d,s))
+            m = max(sum(d),sum(s))
+            assert (overlap == m) == (d == s)
+            assert overlap <= m
+            for k in (1,2,4):
+                cap = sum(min(v,k*visits[s][u]) for u,v in visits[d].items())
+                assert cap <= min(sum(d)**n,k*sum(s)**n)
+                assert cap**2 <= k * overlap**(2*n)
+                if k == 1:
+                    assert (cap == m**n) == (d == s)
+                cases += 1
+    return cases
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so the assertions are enabled.")
     controls()
+    print("late reading: encoders checked =", late_pair_checks())
+    print("repeated marked addresses: cases =", repeated_fibres())
     print("OR switch: before, after, sharp excess =", verify_switch())
     print("board, ordered pair checks =", verify_tiles())
     for size in (2, 3, 4):

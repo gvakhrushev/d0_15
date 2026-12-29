@@ -312,6 +312,102 @@ theorem mismatch (s d ref both : ℝ) (h : s = ref) :
   rw [h]
   ring
 
+/-- The reader chooses the first or the second old question after the same encoding. -/
+theorem late_choice {A B R : Type} (g : A × B → R) (l : R → A) (r : R → B)
+    (hl : ∀ p, l (g p) = p.1) (hr : ∀ p, r (g p) = p.2) :
+    Function.Injective g := by
+  intro x y e
+  exact Prod.ext ((hl x).symm.trans ((congrArg l e).trans (hl y)))
+    ((hr x).symm.trans ((congrArg r e).trans (hr y)))
+
+/-- A valid record drawn only from a subset of the same two cells must use
+the entire set if either old question is still answerable. -/
+theorem full_when_internal {A : Type} [Fintype A] (L : Finset (A × A))
+    (g : A × A → ↥L) (l r : ↥L → A) (hl : ∀ p, l (g p) = p.1)
+    (hr : ∀ p, r (g p) = p.2) : L = Finset.univ := by
+  have h := Fintype.card_le_of_injective g (late_choice g l r hl hr)
+  rw [Fintype.card_coe] at h
+  exact Finset.eq_univ_of_card L (le_antisymm (Finset.card_le_univ L) h)
+
+/-- L displays a repeated mark. The internal detector separately retains the parity. -/
+def parityReceipt (p : Bool × Bool) : Bool × Bool := (p.1, xor p.1 p.2)
+
+theorem parity_receipt :
+    Function.Involutive parityReceipt ∧
+    (∀ p : Bool × Bool, (parityReceipt p).1 = p.1 ∧
+      xor (parityReceipt p).1 (parityReceipt p).2 = p.2) ∧
+    ¬ Function.Injective (fun p => (parityReceipt p).1) := by
+  refine ⟨?_, ?_, ?_⟩
+  · rintro ⟨x,y⟩
+    cases x <;> cases y <;> rfl
+  · rintro ⟨x,y⟩
+    cases x <;> cases y <;> decide
+  · intro h
+    exact (by decide : (false,false) ≠ (false,true)) (h rfl)
+
+/-- Outside evidence, clock, routing and any accessible previous source are
+all part of Z. Only the successful inputs have to pass the check. -/
+theorem block_capacity {A B Z G : Type} [Fintype B] [Fintype Z] [Fintype G]
+    {n : ℕ} (input : G ↪ (Fin n → A)) (pack : G → (Fin n → B) × Z)
+    (read : (Fin n → B) × Z → Fin n → A)
+    (ok : ∀ g i, read (pack g) i = input g i) :
+    Fintype.card G ≤ Fintype.card B ^ n * Fintype.card Z := by
+  have h : Function.Injective pack := by
+    intro x y e
+    apply input.injective
+    funext i
+    rw [← ok, ← ok, e]
+  simpa [Fintype.card_prod, Fintype.card_fun] using Fintype.card_le_of_injective pack h
+
+open Finset
+
+/-- Even with unequal multiplicities, the same calibrated readings can be
+matched only on the overlap. The whole block can be processed jointly. -/
+theorem block_overlap {U : Type} [Fintype U] {n : ℕ} (d s : U → ℝ) (K : ℝ)
+    (hd : ∀ i, 0 ≤ d i) (hs : ∀ i, 0 ≤ s i) (hk : 0 ≤ K)
+    (success : (Fin n → U) → ℝ) (hpos : ∀ w, 0 ≤ success w)
+    (h₁ : ∀ w, success w ≤ ∏ i, d (w i))
+    (h₂ : ∀ w, success w ≤ K * ∏ i, s (w i)) :
+    (∑ w, success w) ≤ Real.sqrt K * (∑ u, Real.sqrt (d u) * Real.sqrt (s u)) ^ n := by
+  classical
+  rw [Fintype.sum_pow, Finset.mul_sum]
+  refine Finset.sum_le_sum ?_
+  intro w _
+  have h := mul_le_mul (h₁ w) (h₂ w) (hpos w) (Finset.prod_nonneg fun i _ => hd (w i))
+  have b := Real.sqrt_le_sqrt h
+  rw [Real.sqrt_mul_self (hpos w),
+    Real.sqrt_mul (Finset.prod_nonneg fun i _ => hd (w i)), Real.sqrt_mul hk,
+    Real.sqrt_prod _ (fun i _ => hd (w i)), Real.sqrt_prod _ (fun i _ => hs (w i))] at b
+  rw [Finset.prod_mul_distrib]
+  exact b.trans_eq (by ring)
+
+/-- Any imbalance of the visible fibres gives a strict exponential loss. -/
+theorem overlap_strict {U : Type} [Fintype U] (d s : U → ℝ)
+    (hd : ∀ i, 0 ≤ d i) (hs : ∀ i, 0 ≤ s i) (different : ∃ i, d i ≠ s i) :
+    (∑ i, Real.sqrt (d i) * Real.sqrt (s i)) < max (∑ i, d i) (∑ i, s i) := by
+  classical
+  have gap (i : U) :
+      d i + s i - 2 * (Real.sqrt (d i) * Real.sqrt (s i)) =
+        (Real.sqrt (d i) - Real.sqrt (s i)) ^ 2 := by
+    rw [sub_sq, Real.sq_sqrt (hd i), Real.sq_sqrt (hs i)]
+    ring
+  obtain ⟨j,hj⟩ := different
+  have neq : Real.sqrt (d j) ≠ Real.sqrt (s j) := by
+    intro eq
+    apply hj
+    rw [← Real.sq_sqrt (hd j), eq, Real.sq_sqrt (hs j)]
+  have ht : (∑ i, 2 * (Real.sqrt (d i) * Real.sqrt (s i))) < ∑ i, (d i + s i) := by
+    apply Finset.sum_lt_sum
+    · intro i _
+      exact sub_nonneg.mp ((gap i).symm ▸ sq_nonneg _)
+    · refine ⟨j, Finset.mem_univ j, sub_pos.mp ?_⟩
+      rw [gap]
+      exact sq_pos_of_ne_zero (sub_ne_zero.mpr neq)
+  rw [← Finset.mul_sum, Finset.sum_add_distrib] at ht
+  rcases le_total (∑ i, d i) (∑ i, s i) with h | h
+  · rw [max_eq_right h]; linarith
+  · rw [max_eq_left h]; linarith
+
 end D0.EventMemory.Scope
 #print axioms D0.EventMemory.Scope.verification_does_not_force_four
 #print axioms D0.EventMemory.Scope.pair_data_insufficient
@@ -326,3 +422,9 @@ end D0.EventMemory.Scope
 #print axioms D0.EventMemory.Scope.excess_destinations
 #print axioms D0.EventMemory.Scope.local_regrouping
 #print axioms D0.EventMemory.Scope.mismatch
+#print axioms D0.EventMemory.Scope.late_choice
+#print axioms D0.EventMemory.Scope.full_when_internal
+#print axioms D0.EventMemory.Scope.parity_receipt
+#print axioms D0.EventMemory.Scope.block_capacity
+#print axioms D0.EventMemory.Scope.block_overlap
+#print axioms D0.EventMemory.Scope.overlap_strict
