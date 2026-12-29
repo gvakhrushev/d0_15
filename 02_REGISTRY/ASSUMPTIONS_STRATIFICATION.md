@@ -49,6 +49,14 @@ check the remaining input.
 * [Grid coverage](../03_FORMALIZATION/D0/Condensed/TorusSpectralPropinquity.lean)
   bounds Hausdorff distance in a common metric space. Quantum convergence
   requires the appropriate algebras, state spaces and seminorms.
+  In the [comparison of grid weights](../03_FORMALIZATION/D0/Condensed/CondensedQuantumPropinquity.lean)
+  a single transfer works for all observables with the specified unit
+  bound. The estimate concerns matrix averages. Identifying the states
+  of the intended algebras and controlling the quantum distance remain open.
+* [Sequence completeness](../03_FORMALIZATION/D0/Condensed/CondensedLiquidCompleteness.lean)
+  uses a uniform bound on partial sums within each record. Uniqueness
+  concerns its coordinates. Extension to measures on profinite spaces
+  is a separate question.
 * [Coframe estimates](../03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean)
   distinguish a single stage from a tower. At a fixed point a uniform bound
   on the unweighted partial sums of positive powers forces the entries
@@ -69,6 +77,18 @@ check the remaining input.
   use specified source components. The [fluid calculation](../03_FORMALIZATION/D0/GRClosure/EinsteinFriedmannCosmology.lean)
   assumes a spatially flat FLRW background and its clock. Neither selects
   that geometry, clock or source from the retained observations.
+* [Zeros of charged profiles](../03_FORMALIZATION/D0/GRClosure/ReissnerNordstromDeSitterHorizons.lean)
+  can be compared using the profile and its derivative. Evaluating its
+  reciprocal there would leave the domain of the component calculation.
+* The [scale polynomial](../03_FORMALIZATION/D0/GRClosure/SpectralActionRenormFlow.lean)
+  uses assigned moments and normalizations. The [quartic rate](../03_FORMALIZATION/D0/GRClosure/HiggsQuarticStabilityRG.lean)
+  takes a prescribed polynomial as input. Neither selects physical
+  parameters or a running law on the reviewed family.
+* The [charged entropy identities](../03_FORMALIZATION/D0/GRClosure/RNdSThermodynamicsExtremal.lean)
+  use specified entropy, temperature and potential. The two partial
+  derivatives require a strictly positive discriminant. The
+  [rate calculation](../03_FORMALIZATION/D0/GRClosure/TwoLoopSMBetaInvariants.lean)
+  assumes the coefficients and the sign convention for the scale variable.
 * [Clifford relations](../03_FORMALIZATION/D0/GRClosure/CliffordSpinLorentz.lean)
   specify a signature and a matrix action. Establish the group image and
   the physical macroscopic comparison before identifying a spin cover.
