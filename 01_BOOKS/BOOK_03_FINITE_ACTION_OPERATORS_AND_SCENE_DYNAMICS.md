@@ -1,5 +1,7 @@
 # BOOK 03 — Finite Action Operators and Scene Dynamics
 
+[Shared notation for $p,L,A,W,\delta_0$](../02_REGISTRY/VOCABULARY.md#golden-constants-and-recurring-symbols)
+
 A record may change while the action stays fixed. For example, rotate the retained subspace of a golden gate. Its loss operator is $p^2P$, with
 $p=\varphi^{-1}$. If the rank stays fixed, the determinant sees exactly the same
 eigenvalues. A comparison of two records can still detect a change of orientation.
@@ -7,7 +9,7 @@ eigenvalues. A comparison of two records can still detect a change of orientatio
 **Which operation makes the distinction cost work?** This is the question connecting the finite model to gravity. The following three steps lead to [two local identities and an absolute comparison](#03271-what-the-price-at-one-starting-point-measures).
 
 1. Specify the future comparison and the physical operations on one retained record (§§03.1.3, 03.26).
-2. Account for information and work on the whole history (§03.3.0a). Derive the complete action on the same clock (§03.25).
+2. Account for information and work on the whole history (§03.3.0a). State the feedback functional on the same clock and derive its stationarity (§03.25); the additional sectors of the six-term stack of §03.3 remain separate.
 3. Vary every independent field with its boundary conditions (§03.8). Test the physical source after transport and refinement in
   [the joint argument, §7](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений).
 
@@ -110,7 +112,7 @@ the question is what changes under an allowed variation.
 | $S(\gamma)$ | work less information along one history | §03.3.0a |
 | $\mathcal S_{\rm stack}$ | contributions included in a test | §03.3 |
 | $S_{\rm fb}$ | determinant term | §03.0 |
-| $H+J$ | full normalized functional of the selected model | §03.25 |
+| $H+J$ | heat plus feedback functional used in §03.25 (a subset of the six-term stack of §03.3) | §03.25 |
 | $\Lambda_{\rm act}$ | scale for dimensional comparisons | §§03.6, 03.16 |
 
 A list of terms leaves their coefficients and the identity between functionals to
@@ -291,7 +293,7 @@ This proves a unique global minimum for the stated functional. The prescribed de
 
 ## 03.6 Single full-cycle action section
 
-For a charged full cycle of 38 steps and a supplied electron mass, take
+Adopt the traversal rule of [§03.18](#0318-counting-the-terminal-cycle) and the electron calibration. For the resulting charged full cycle of 38 steps, take
 
 ```math
 S_\Lambda(\tau,\Lambda)=
@@ -1143,7 +1145,7 @@ With $\beta>0$, finite self-adjoint $\Delta_N(V)$ and the determinant domain of 
 ```
 Here $\beta^{-1}$ multiplies only the heat term. At fixed $\beta,z$ stationarity requires
 $0=-\operatorname{Tr}(e^{-\beta\Delta_N}\delta\Delta_N)/\operatorname{Tr}(e^{-\beta\Delta_N})+\operatorname{Tr}(\Pi_{\rm fb}\delta F_N)$
-on every allowed smooth variation, by cyclicity even for noncommuting changes. For $V_N=\operatorname{rank}P_N$, the step $A_{N+1}-A_N$ is per unit rank only if $V_{N+1}-V_N=1$.
+on every allowed smooth variation, by cyclicity even for noncommuting changes. For $V_N=\operatorname{rank}P_N$, the step $\mathcal B_{N+1}-\mathcal B_N$ is per unit rank only if $V_{N+1}-V_N=1$.
 An ordinary derivative can vanish along every continuous path of exact names while a [finite comparison gives $3/16$](../02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md). Even [equal prices on a matter wave](../02_REGISTRY/gr_assembly/reviews/central-bill-does-not-fix-matter-response.md) allow different responses. Check the cost at both ends of each signed comparison. For [the proposed clock](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) the relevant loss is a sum over active inputs. An average per input must be multiplied by their number. A [hidden change in relative prices](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#joint-limit) can alter the coupling of two matter fields even when their common gain is known.
 
 ## 03.26 Golden tick gate
@@ -1385,7 +1387,7 @@ $$
 
 Prepare two independent streams of $M$ possible answers. With probability $(1-g)^M$ the entire coherent stream consists of successes. On this event the decision depends only on the early stream and any independent randomization. Under the all-one list its acceptance indicator has mean at least $0.95$ and variance at most $0.95\cdot0.05$. Changing the early probability from $p$ to $p'$ multiplies the probability of each stream by a likelihood ratio $L$. For one draw its second moment is $p'^2/p+(1-p')^2/(1-p)=1+x$. Thus $\operatorname{Var} L=(1+x)^M-1$. Bounding the covariance with the indicator by Cauchy–Schwarz proves the estimate.
 
-At $j=16$ the lower bound still exceeds $0.05$ at $M=820{,}979{,}828$. The fixed rule above uses $835{,}352{,}943$ trials in all and accepts the all-one list with probability above $0.96$. The gap is under $2\%$. This comparison concerns a model allowing the rare change. Reading a chosen address directly or measuring more than the two bits is a different experiment.
+At $j=16$ the lower bound still exceeds $0.05$ at $M=820{,}979{,}828$. Using $a=p^{34}$ and $r=p$ without rounding, the [decimal replay](../tools/check_book_trials.py) gives $g=3.58618858316757\cdot10^{-9}$ and bounds $0.05000000010562$ at $M$ and $0.04999999992630$ at $M+1$ (rounded). The fixed rule above uses $835{,}352{,}943$ trials in all and accepts the all-one list with probability above $0.96$. The gap is under $2\%$. This comparison concerns a model allowing the rare change. Reading a chosen address directly or measuring more than the two bits is a different experiment.
 
 **Why the qualifications matter.** With continuous charges, a common factor just below one passes both finite tests. Even on the grid, changing only the rarest $f_x$ to $p^k$ makes $\rho\le a$ and $0\le P-p\le pa/(1-a)$ for every $k\ge0$. The mean extra charge on that branch of the code is $k\mu_x$ in work units. As $j$ grows this can diverge while both errors vanish. Neither an unqualified fixed tolerance nor mere convergence of the two probabilities justifies the price identity.
 
@@ -1558,7 +1560,7 @@ Now require that these rates can be reproduced on $e,\Omega$ **with the answer a
 
 Even errors tending to zero suffice if the question is kept fixed. The masses of all continuations of an old name sum to its original mass. At a finite issue where no order works each order has an offending name of mass at least $\min_x\mu_x>0$. In contrast, always asking about the **newest** issue can miss every error. Already $d$ fresh pairs required to be AB or BA have total probability $(2p^3)^d$, which tends to zero. A reader always denying a discrepancy then appears accurate on arbitrary fields.
 
-[The calculation with both errors and the full price](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/ONE_QUESTION_RU.md#7-от-ответа-до-физического-уравнения) keeps the heat difference zero even away from a solution since $V^2=1$. It gives the same gain and [both directions of the field test](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record). If the holder may choose either question on its own, $V^2=1$ lets both individual tests succeed on wrong fields as well. The alternative has no separate acceptance in the [assembly](../02_REGISTRY/gr_assembly/VIEW.md).
+[The archived calculation with both errors and the full price](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/ONE_QUESTION_RU.md#7-от-ответа-до-физического-уравнения) keeps the heat difference zero even away from a solution since $V^2=1$. It gives the same gain and [both directions of the field test](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#reading-the-field-test-directly-from-the-record). If the holder may choose either question on its own, $V^2=1$ lets both individual tests succeed on wrong fields as well. The alternative has no separate acceptance in the [assembly](../02_REGISTRY/gr_assembly/VIEW.md).
 
 ### 03.27.5 Read the field equations before the return
 
@@ -1620,7 +1622,7 @@ $$
  E_{\rm frame}=e^{-\top}E e^{-1}.
 $$
 
-The first formula follows by varying $g=e^\top\eta e$. The coframe at the centre translates a tensor into the sixteen price coordinates. It enters after reconstruction. [The replay](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_delivery.py) compares all 18 predictions with both signs, keeping the 56 internal responses separate.
+The first formula follows by varying $g=e^\top\eta e$. The coframe at the centre translates a tensor into the sixteen price coordinates. It enters after reconstruction. [The archived replay](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_delivery.py) compares all 18 predictions with both signs, keeping the 56 internal responses separate.
 
 In fact $y_a$ occurs at the inlet and is absent from both leg maps. On the flat patch with $K=0$, $\ell=1$, replacing the first internal vector $0$ by $(1,0,0,0)$ throughout the patch preserves **every** reading above. The integer replay changes exactly three link rows, numbered 22, 29 and 36 from zero. Both signed readings of row 22 are $n/4$ at the tested widths. The 56 equations are essential to the use of this independent calculation. [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing) explains which component to check after reduction.
 

@@ -411,6 +411,8 @@ For a concrete finite calculation see §07.41. The question for §07.0 is whethe
 
 ## 07.7 A depth proposal and its Newton comparison
 
+**BRIDGE-CALIBRATION.** The electron scale and proposed depth fix the length used here. This calculation gives no independent prediction of $G_N$. The offset is $-28.46$ reference standard uncertainties. No model uncertainty has been assigned.
+
 Let $V_i$ denote a part size, and use $|\Omega_8|=8$ and $\delta_0=(\sqrt5-2)/2$. The depth proposal is
 
 $$

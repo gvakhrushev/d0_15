@@ -7,6 +7,21 @@ between different spaces, state that map and the property it preserves.
 [Admissibility](../01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md) · [Operators](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md) · [Status rules](CLOSURE_CONTRACT.md)
  · [Physical application](research/D0_RESEARCH_MAP_RU.md)
 
+## Golden constants and recurring symbols
+
+Book 03, Book 06 and Book 07 use these letters repeatedly. Their readings differ by context, so check the section before reusing a name.
+
+| Symbol | Fixed value or object | Where it is defined |
+|---|---|---|
+| $\varphi$, $p$ | $\varphi=(1+\sqrt5)/2=1.6180339887\ldots$ and $p=\varphi^{-1}=(\sqrt5-1)/2=0.6180339887498948$. The defining identity is $p+p^2=1$. | Book 03 §03.3; Book 06 §06.6 |
+| $p^2$ | $1-p=\varphi^{-2}=0.3819660112501051\ldots$, the archive share of one step | Book 06 §06.40 |
+| $\delta_0$ | $(\sqrt5-2)/2=(p-p^2)/2=1/(2\varphi^3)=0.1180339887\ldots$; the cubic estimate $\delta_0^3\approx0.00164445$ | Book 03 §03.7; Book 06 §06.6 |
+| $L$ | A word or schedule length, usually $L=n+2$ at depth $n$; also a linear operator in the spectral ladder | Book 06 §06.34; Book 03 §03.21 |
+| $A_n$, $B_n$ | Active and archived amounts of one step, $A_{n+1}=pA_n$, $B_{n+1}=B_n+p^2A_n$; also $A$ as an amplitude | Book 06 §06.40 |
+| $W$ | Work of a rule or a payment (§03.28), an exchange operator (§03.27), or a diagonal weight matrix (§03.21) | Book 03 §03.21, §03.27, §03.28 |
+
+From $p^2=1-p$ we get $(p-p^2)/2=p-1/2=(\sqrt5-2)/2$. A local summation index named $p$ has no such constraint.
+
 ## Terms with more than one meaning
 
 | Term | Reading in this corpus |
