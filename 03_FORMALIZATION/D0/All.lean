@@ -289,9 +289,11 @@ import D0.GRClosure.ConnesSpectralTripleTorus
 import D0.GRClosure.CoreFamily
 import D0.GRClosure.Curved4DRealization
 import D0.GRClosure.CurvedLorentzianBianchi
+import D0.GRClosure.CurvedSpectralAction
 import D0.GRClosure.GRFinishWiring
 import D0.GRClosure.GlobalSynthesis
 import D0.GRClosure.HeatTraceWeylAsymptotics
+import D0.GRClosure.InhomogeneousLorentzianBianchi
 import D0.GRClosure.M1InvolutiveReturn
 import D0.GRClosure.M1RealizationBoundary
 import D0.GRClosure.NonlinearCurved4DGR
