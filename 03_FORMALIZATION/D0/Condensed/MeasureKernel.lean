@@ -36,6 +36,59 @@ theorem Integrates.unique {g' : LightLiquidSection p T} (h : Integrates μ f g)
   LightLiquidSection.ext fun t i =>
     tendsto_nhds_unique ((h i).tendsto_at t) ((h' i).tendsto_at t)
 
+open CategoryTheory
+open scoped Classical
+
+variable {U : LightProfinite.{0}}
+
+/-- Reindex all finite measures with their original common bound. -/
+def StageMass.pullback (r : U ⟶ T) (μ : StageMass q c S T) : StageMass q c S U where
+  nonneg := μ.nonneg
+  weight P a := (μ.weight P a).comp r.hom.hom
+  merge h b t := μ.merge h b (r t)
+  bound P t := μ.bound P (r t)
+
+theorem Integrates.pullback (h : Integrates μ f g) (r : U ⟶ T) :
+    Integrates (μ.pullback r) f (LightLiquidSection.pullback r g) :=
+  fun i => (h i).comp r
+
+/-- The whole moving family of unit measures over a map of probes. -/
+def StageMass.dirac (hq : 0 < q) (r : T ⟶ S) : StageMass q 1 S T where
+  nonneg := zero_le_one
+  weight P a := ⟨fun t => if P.proj (r t) = a then 1 else 0, by
+    have ht : Continuous (fun b : P => if b = a then (1 : ℝ) else 0) :=
+      continuous_of_discreteTopology
+    exact ht.comp (P.proj_continuous.comp r.hom.hom.continuous)⟩
+  merge {P Q} h b t := by
+    rw [Finset.sum_eq_single (P.proj (r t))]
+    · simp
+    · intro a _ ha
+      simp [Ne.symm ha]
+    · simp
+  bound P t := by
+    rw [Finset.sum_eq_single (P.proj (r t))]
+    · simp
+    · intro a _ ha
+      simp [Ne.symm ha, Real.zero_rpow hq.ne']
+    · simp
+
+/-- Integrating along moving Dirac masses actually recovers the pullback. -/
+theorem dirac_integrates (hq : 0 < q) (r : T ⟶ S) (x : LightLiquidSection p S) :
+    Integrates (StageMass.dirac hq r) x (LightLiquidSection.pullback r x) := by
+  intro i
+  apply Metric.tendstoUniformly_iff.mpr
+  intro ε hε
+  obtain ⟨Q, hQ⟩ := small_oscillation (coord x i) hε
+  filter_upwards [eventually_le_atBot Q] with P hP
+  intro t
+  have he : (StageMass.dirac hq r).approx (coord x i) P t =
+      coord x i (StageMass.tag P (P.proj (r t))) := by
+    simp [StageMass.approx, StageMass.dirac, ite_mul]
+  rw [Real.dist_eq, he]
+  exact hQ (r t) _ (by
+    rw [← DiscreteQuotient.ofLE_proj hP, ← DiscreteQuotient.ofLE_proj hP,
+      StageMass.tag_proj])
+
 private theorem approx_add (μ : StageMass q c S T) (u v : C(S, ℝ))
     (P : DiscreteQuotient S) (t : T) :
     μ.approx (u+v) P t = μ.approx u P t + μ.approx v P t := by

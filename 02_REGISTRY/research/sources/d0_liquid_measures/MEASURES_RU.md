@@ -397,3 +397,82 @@ $z_j=(j+1)(\delta_j-\delta_\infty)$ образуют семейство с пр�
 $2(j+1)^q$ и не лежит на общей ступени $\mathcal M_q(K)$ ни при каком $q>0$.
 Это объясняет, почему для матриц, построенных на целочисленной
 конечной записи, требуется отдельная проверка переноса на $L_p$.
+
+## Что именно проверяет Lean
+
+Пространство имён `D0.Condensed.MeasureKernel`. Все исходные модули
+№516 и №531 используются без изменений. Ступени и координаты
+фиксируют границу формализации.
+
+| Модуль | Проверяемое утверждение |
+|---|---|
+| [MeasureKernelTower](../../../../03_FORMALIZATION/D0/Condensed/MeasureKernelTower.lean) | `Tower` содержит независимые массы, огрубление и существование общей границы. `cost_coarsen`, `Tower.total`, `Kernel.zero_iff`, `Kernel.star_eq` дают монотонность и вынужденную формулу. |
+| [MeasureKernelEquiv](../../../../03_FORMALIZATION/D0/Condensed/MeasureKernelEquiv.lean) | `Tower.restore` вызывает `lightLiquid_functorial_gluing`. `Tower.restore_cell` восстанавливает все уровни. `splitMass`, `equiv`, `presheafIso`, `pack_bound` и `unpack_bound` доказывают расщепление, изоморфизм на light-пробах и обе оценки. Для `pack` и `unpack` доказаны формулы сложения, умножения на постоянный вещественный скаляр и замены пробы. |
+| [MeasureKernelControls](../../../../03_FORMALIZATION/D0/Condensed/MeasureKernelControls.lean) | `point_pack`, `point_control` проверяют все уровни и точный тест $1\to0$. `escaping_star`, `no_continuous_tail_limit` исключают лишнюю непрерывность. |
+| [MeasureKernelEstimates](../../../../03_FORMALIZATION/D0/Condensed/MeasureKernelEstimates.lean) | `power_bound`, `variation_bound`, `tagged_bound` и `tagged_error` для произвольного конечного множества знакопеременных масс. |
+| [MeasureKernelIntegral](../../../../03_FORMALIZATION/D0/Condensed/MeasureKernelIntegral.lean) | Для произвольного компактного хаусдорфова вполне несвязного $S$ и компактного пространства параметров $T$ структура `StageMass` задаёт непрерывные массы на всех `DiscreteQuotient S` с правилом сложения по слоям. `small_oscillation`, `StageMass.refinement_error`, `StageMass.uniform_integral` и `StageMass.integrate` дают предел по уточнениям и выходную границу. `StageMass.light_integral` возвращает сечение №516. |
+| [MeasureKernelGolden](../../../../03_FORMALIZATION/D0/Condensed/MeasureKernelGolden.lean) | `act_natural`, `act_add`, `act_smul` переносят операцию №531. `golden_inverse`, `golden_even`, `golden_bound`, `golden_sharp` проверяют взаимную обратимость и точную стоимость с остатком. |
+| [MeasureKernel](../../../../03_FORMALIZATION/D0/Condensed/MeasureKernel.lean) | `Integrates.unique` даёт единственность по пределам. `Integrates.pullback` и `dirac_integrates` проверяют перепараметризацию и движущиеся точечные массы. `Integrates.golden` и `integrated_kernel` связывают обе матрицы с единственной восстановленной башней. |
+
+В Lean сеть идёт по всем конечным факторам в сторону `atBot`,
+поскольку $P\le Q$ означает уточнение $Q$. Метка выбирается в каждом
+слое проекции. Оценка уточнения использует только принадлежность метки
+слою. Равномерность относится к каждой фиксированной координате на всём
+$T$. Уникальность в `integrated_kernel` сравнивает пределы этой сети.
+Единственность среди всех морфизмов пучков требует отдельного аргумента
+с плотностью. Полное сравнение сайтов, кофинальность разбиений $K$,
+переход от ступеней к объединению, действие переменных скаляров,
+универсальное свойство и контрпример к solid обоснованы вручную выше.
+Внешние результаты — указанное сравнение сайтов, определение мер и
+критерий Клаузена и Шольце. Научный статус результата не меняется.
+
+### Воспроизведение
+
+Проверено в отдельном дереве с Lean 4.30.0 и mathlib
+`6988106320cbae4bcbd5d142075946f7fe08a7b7`. Команды из корня репозитория
+
+```sh
+python3 -B tools/lean_task_build.py narrow D0.Condensed.MeasureKernel
+python3 -B tools/generate_lean_views.py --check
+python3 -B tools/validate_repo.py
+cd 03_FORMALIZATION
+lake env lean --stdin <<'LEAN'
+import D0.Condensed.MeasureKernel
+#print axioms D0.Condensed.MeasureKernel.equiv
+#print axioms D0.Condensed.MeasureKernel.presheafIso
+#print axioms D0.Condensed.MeasureKernel.splitMass
+#print axioms D0.Condensed.MeasureKernel.pack_bound
+#print axioms D0.Condensed.MeasureKernel.unpack_bound
+#print axioms D0.Condensed.MeasureKernel.point_control
+#print axioms D0.Condensed.MeasureKernel.no_continuous_tail_limit
+#print axioms D0.Condensed.MeasureKernel.golden_bound
+#print axioms D0.Condensed.MeasureKernel.golden_sharp
+#print axioms D0.Condensed.MeasureKernel.StageMass.integrate
+#print axioms D0.Condensed.MeasureKernel.dirac_integrates
+#print axioms D0.Condensed.MeasureKernel.Integrates.pullback
+#print axioms D0.Condensed.MeasureKernel.integrated_kernel
+LEAN
+```
+
+Вывод для приведённых команд `#print axioms`
+
+```text
+'D0.Condensed.MeasureKernel.equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.MeasureKernel.presheafIso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.MeasureKernel.splitMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.MeasureKernel.pack_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.MeasureKernel.unpack_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.MeasureKernel.point_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.MeasureKernel.no_continuous_tail_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.MeasureKernel.golden_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.MeasureKernel.golden_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.MeasureKernel.StageMass.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.MeasureKernel.dirac_integrates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.MeasureKernel.Integrates.pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.MeasureKernel.integrated_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Для интеграционной проверки после узкой сборки из корня выполняется
+`python3 -B tools/lean_task_build.py final`. Отдельная проверка
+`python3 -B tools/gr_assembly.py finish --lean --base origin/main`
+относится к ранее принятой условной сборке GR.
