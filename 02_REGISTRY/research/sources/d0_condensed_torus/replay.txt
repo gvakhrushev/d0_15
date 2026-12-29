@@ -4,12 +4,12 @@ h blocks edges equal_tag_pairs tags dyadic_scale noisy_reads
 3 5 10 0 5 1 0
 clique shifts (i,j,m,n) for j minus i: 0,1,0,0 0,2,1,0 0,3,1,0 0,4,0,1 0,5,0,1 1,2,0,0 1,3,1,0 1,4,1,0 1,5,0,1 2,3,0,0 2,4,1,0 2,5,1,0 3,4,0,0 3,5,1,0 4,5,0,0
 4 8 26 2 6 1 0
-5 13 50 8 6 64 130
-6 21 82 27 6 64 210
-7 34 134 81 6 128 340
-8 55 218 228 6 256 550
-9 89 354 624 6 256 890
-10 144 574 1678 6 512 1440
+5 13 50 8 6 64 260
+6 21 82 27 6 64 420
+7 34 134 81 6 128 680
+8 55 218 228 6 256 1100
+9 89 354 624 6 256 1780
+10 144 574 1678 6 512 2880
 h=128 | 2^-100 rounding | <=2 active prefixes per lift | AAB x 32 then stop
 OK | 7 shifts | h=4 missing (4,6),(5,7) | all 15 merges fail
 OK | zero past and interior collisions | seam | midpoint tie for this tag h=5..10

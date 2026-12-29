@@ -291,13 +291,14 @@ def sample_readings(h):
             checked_read(v, t, exact, ZERO)
             if eps == ZERO:
                 continue
-            for step in (0, 1):
-                # Both dyadic roundings, including the two sides of the seam.
-                y = wrap(*(Q((x*Q(scale)).floor()+step, 0, scale) for x in exact))
+            for steps in product((0, 1), repeat=2):
+                # Independent directions for the two axes, including seam crossings.
+                y = wrap(*(Q((x*Q(scale)).floor()+s, 0, scale) for x, s in zip(exact, steps)))
                 check(close(y, exact, eps), 'bad test measurement', h, v)
                 checked_read(v, t, y, eps)
                 size += 1
     if h >= 5:
+        check(size == 20*len(table(h)), 'dyadic coverage', h)
         check(decode(h, 0, (ONE-eps, ONE-eps), eps) == '0'*h, 'seam', h)
         check(decode(h, 0, (-eps, -eps), eps) == '0'*h, 'lift', h)
     return scale, size

@@ -1,3 +1,4 @@
+#521 af24c8a99 | blocks, labels and boxes: 374 | pairs: 16588 | edges: 1452
 Positive-coordinate thresholds: 972 | rank 0 vs 2 needs the lift at h=4
 Extra moment, n=3: [24, 48, 56, 64] | torus, h=4 with independent 3-bit answer: 48
 Moment configurations: 8190 | separation 12*lambda^3 per count

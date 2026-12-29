@@ -2,8 +2,11 @@
 """Re-evaluate the audit inputs in isolation and compare with the torus protocol."""
 from csv import DictReader
 from fractions import Fraction
+from hashlib import sha256
+from itertools import combinations
 import json
 from pathlib import Path
+from runpy import run_path
 import shutil
 import subprocess
 import sys
@@ -12,6 +15,41 @@ from tempfile import TemporaryDirectory
 from check_decoder import P, Q, R, check, collisions, table
 
 INPUT = Path(__file__).resolve().parents[3] / 'audit_2026_12_29' / 'inputs'
+
+
+def reference():
+    """Cross-check each rectangle, label and edge against #521 at af24c8a99."""
+    source = Path(__file__).resolve().parents[1] / 'd0_condensed_observations_2026-12-29'
+    script = source / 'check_observations.py'
+    revision = '1f739590c049b8371f6b8e5d4eda86353231744fa6d1da6973eb7b1a61b9acae'
+    check(sha256(script.read_bytes()).hexdigest() == revision, 'reference version')
+    ref = run_path(str(script))
+    r, phi, golden = ref['R'], ref['PHI'], ref['Golden']
+    shifts = [(r*golden(i)+golden(j), phi*golden(i)-golden(j))
+              for i in range(-1, 2) for j in range(-2, 3)]
+    shifts = [(x, y) for x, y in shifts if -phi <= x <= phi and -phi <= y <= phi]
+    check(len(shifts) == 7, 'reference shifts')
+
+    def convert(x):
+        return Q(2*x.a-x.b, x.b, 2)
+
+    words, pairs, edges = 0, 0, 0
+    for h in range(1, 11):
+        rows = table(h)
+        boxes = []
+        for i, (word, colour, box) in enumerate(rows):
+            original = ref['rect'](word)
+            check(box == tuple(map(convert, original)), 'reference box', word)
+            check(colour == ref['colour'](h, i, word), 'reference tag', word)
+            boxes.append(original)
+            words += 1
+        for i, j in combinations(range(len(rows)), 2):
+            ref_edge = ref['same_point_possible'](boxes[i], boxes[j], shifts)
+            check(ref_edge == any(collisions(rows[i][2], rows[j][2])), 'reference edge', h, i, j)
+            pairs += 1
+            edges += ref_edge
+    check((words, pairs, edges) == (374, 16588, 1452), 'reference coverage')
+    print('#521 af24c8a99 | blocks, labels and boxes:', words, '| pairs:', pairs, '| edges:', edges)
 
 
 def thresholds(path):
@@ -52,6 +90,7 @@ def check_moments(report):
 
 
 def main():
+    reference()
     with TemporaryDirectory() as tmp:
         work = Path(tmp)
         for name in ('label_thresholds.py', 'moment_access.py'):
