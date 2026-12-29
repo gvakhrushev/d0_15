@@ -183,7 +183,13 @@ label nor a digest supplied in a PR description grants permission. The command
 | `core-typed-readings` | `8b2e72953c0e57ef9ef6557f92a77e950449eccea991f8d89cf3c6ea0feda77e` | Seven separate examples and a repeated finite norm predicate (8 paths) |
 | `core-radial-action` | `9dc8dbddac2c47e5fb82bf2aec3905ff72bbc52063dcc5e20b40e36798ab0162` | Radial component identities and a product of prescribed heat series (8 paths) |
 | `core-charged-series` | `405648bad88c56c65ca76460a1f6ebe01a0d2c2639e64e69523735bcca1b43aa` | Charged profiles, a fourth heat coefficient and an exact quartic (8 paths) |
+| `core-friedmann-scaling` | `b7d36fd8d7ac84312c8eaf881f09e63c9410b8052af4913816b0e646478f459b` | Fluid equations on FLRW and a prescribed scaling law (8 paths) |
+| `core-kottler-flow` | `188a8cd34969cbf9949a8e7b28202fe4b592a3fe7118ecfd5ba574bf9a0c67fb` | Kottler profiles and affine running with assigned coefficients (8 paths) |
 | `december-additions` | `161119d6c92b622d349a3898bef1f9851bbc89f7bb8759b01fa82f9a2f36b377` | C3, D8 and D10 working files with a draft notice and separate replay (12 paths) |
+| `december-links` | `274e9cf6b1ba6419bbc55b69eccd5c5ec010a88d2c3ec6aa5812c3e6058d6573` | Pin twelve research links and correct five line ranges in existing draft text (16 paths) |
+| `core-regressions` | `a6b903819493366e8b46e2741555620e2f355251a03b235c532caa46bce45d15` | Exact R5 bounds and numerical checks for Tracks 10, 21, 22 and 23, with their guide and inventory (7 paths) |
+| `december-b42` | `ce174c48bc358f41a9e07c3635dbe9e93abb2c3f647ed55f14f11b2fef7baf66` | Distinguish the five separate margin runs from the failing joint sample. Preserve the operators and expected output (2 paths) |
+| `december-replay` | `cde75b05f9852f89e7e217de9834379c5c672c7365033bed23107a768f0fd494` | Clean table initialization, finite comparisons, regression tests and guide. No reference outputs (4 paths) |
 | `december-width` | `b9870f69e5c7683f3cb18d22d0c74bed660a1df4ee150aacb29c27699cbd21c4` | One archive guide and the exact merge retaining three historical inputs, including seven width files |
 | `december-b409` | `b1967157b5e4003f6c6337c0dc1561ff61f90ebeabcc45f21324bf70420b8206` | B4-09 imports, finite Ricci checks and replay instructions (4 paths) |
 
