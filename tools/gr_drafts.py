@@ -312,6 +312,15 @@ def check_paths(batch, paths):
         if paths != expected:
             raise ValueError("Only the B42 margin command and its replay instructions may change")
         return folder + "RESULT_RU.md"
+    if batch == "december-checks":
+        scripts = PACKAGE + "scripts/"
+        names = ("README.md", "run.py", "test_replay.py", "lattice_modes.py",
+                 "length_test.py", "order_names.py", "order_question.py", "repaired_star.py",
+                 "repo_crosscheck.py", "retained_letters.py", "skew.py", "staggered.py",
+                 "weak_limit.py")
+        if paths != {scripts + f: ("100644", "100644", "M") for f in names}:
+            raise ValueError("Only the December runner, guide, tests and ten checks may change")
+        return scripts + "README.md"
     if batch == "december-replay":
         scripts = PACKAGE + "scripts/"
         expected = {scripts + f: ("100644", "100644", "M")
