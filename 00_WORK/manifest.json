@@ -80,20 +80,6 @@
       "brief": "00_WORK/tasks/CTRL-D0-PARALLEL-PROGRAM.md"
     },
     {
-      "id": "WRK-D0-CONDENSED-RECORDS",
-      "class": "WORKER",
-      "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "IN_PROGRESS",
-      "affected_claims": [
-        "D0-CONDENSED-GOLDEN-WEIGHT-ANCHOR-001",
-        "D0-ARCHIVE-TOWER-001",
-        "D0-OBSERVABLE-COMPLETION-CANONICITY-001"
-      ],
-      "exit_condition": "Construct the archive and finite-budget Interpretation in Lean, transfer all finite programs, prove reconstruction under refinement and the sharp one-bit noise threshold, and test failure on identical coordinates.",
-      "brief": "00_WORK/tasks/WRK-D0-CONDENSED-RECORDS.md",
-      "track": "records"
-    },
-    {
       "id": "WRK-D0-CONDENSED-OPERATORS",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",
