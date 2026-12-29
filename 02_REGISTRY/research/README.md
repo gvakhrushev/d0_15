@@ -11,6 +11,11 @@ derives the charge. [Book 07](../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GE
 follows it to the local equations and back. [The two studies and their checks](../../90_ARCHIVE/d0_closure_2026_12_22/README.md)
 give independent tests of the energy equation.
 
+The [December study of the premises](sources/d0_theory_closure_2026-12-25/README.md)
+tests each condition of the GR derivation against M1. It holds AI-checked proofs,
+counterexamples, withdrawn proposals and open tasks for two agents, in Russian.
+It changes no registered status.
+
 The [November index](RESEARCH_INDEX.md) and [review priorities](RESEARCH_PRIORITY_2026_11_26.md)
 record an earlier snapshot. For the latest integrated chain start at
 [§7](D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений).
