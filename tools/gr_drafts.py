@@ -75,6 +75,10 @@ TRACK_BATCHES = {
         21: ("vp_track21_typed_bridges_grfinish_wiring.py",
              ("D0.GRClosure.TypedBridgeInterfaces", "D0.GRClosure.GRFinishWiring")),
     }),
+    "core-radial-action": ((21, "vp_track21_typed_bridges_grfinish_wiring.py"), {
+        22: ("vp_track22_inhomogeneous_gr_spectral_action.py",
+             ("D0.GRClosure.InhomogeneousLorentzianBianchi", "D0.GRClosure.CurvedSpectralAction")),
+    }),
 }
 
 

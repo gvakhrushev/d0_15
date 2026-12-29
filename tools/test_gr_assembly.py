@@ -1733,6 +1733,9 @@ class AssemblyTests(unittest.TestCase):
     def test_typed_draft_preserves_sources_and_existing_checks(self):
         self.check_example_batch("core-typed-readings", 8, 20, "vp_track20_curved_bianchi_seeley_dewitt.py")
 
+    def test_radial_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-radial-action", 8, 21, "vp_track21_typed_bridges_grfinish_wiring.py")
+
     def check_example_batch(self, batch, count, previous, script_before):
         import gr_drafts as d
 
