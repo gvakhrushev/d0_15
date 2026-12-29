@@ -2,8 +2,7 @@
 
 **What follows on one admitted family?** For a specified experiment with the action of [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0327-applying-the-action-to-gravity), [two old answers](#two-old-answers-on-one-clock) constrain the full price. On convergent regular records this leads to the local Einstein equations with two scalar fields. [The reverse direction](#the-two-directions-of-the-limit) lifts every computable regular solution in scope. [One energy comparison](#0753-which-equation-is-missing) detects a false shortcut in which all mixed fluxes and local scale checks agree.
 
-**Standard-language guide.** A record stores information available to a later test. A projection selects degrees of freedom in a specified space. An operator on that space can have a
-spectrum, a heat trace and a first variation. A physical source requires the last of these on the full space of allowed changes. See the [vocabulary](../02_REGISTRY/VOCABULARY.md).
+**Standard-language guide.** A record stores information available to a later test. A projection selects degrees of freedom in a specified space. An operator on that space can have a spectrum, a heat trace and a first variation. A physical source requires the last of these on the full space of allowed changes. See the [vocabulary](../02_REGISTRY/VOCABULARY.md).
 
 ## 07.0 From verification to the field equations
 
@@ -119,18 +118,14 @@ $$
 \text{geometric action}\longrightarrow\text{field equations}.
 $$
 
-The arrows have different hypotheses. The first is a finite computation on a weighted graph. The second needs regularity and a rule extracting a quadratic form. The
-third must identify which action is realized. The last needs all independent variations. Multiplying a distance by a conversion factor cannot supply the missing steps.
+The arrows have different hypotheses. The first is a finite computation on a weighted graph. The second needs regularity and a rule extracting a quadratic form. The third must identify which action is realized. The last needs all independent variations. Multiplying a distance by a conversion factor cannot supply the missing steps.
 
-A second direction starts from operators on finite algebras. For example, the Fibonacci
-approximately finite-dimensional algebra has a candidate seminorm $a\mapsto\|[D_N,a]\|$ in a chosen
-representation. [`D0-VNEXT-QUANTUM-METRIC-EXTENSION-PASSPORT-001`](../04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py#L14-L28) asks for the hypotheses of a
+A second direction starts from operators on finite algebras. For example, the Fibonacci approximately finite-dimensional algebra has a candidate seminorm $a\mapsto\|[D_N,a]\|$ in a chosen representation. [`D0-VNEXT-QUANTUM-METRIC-EXTENSION-PASSPORT-001`](../04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py#L14-L28) asks for the hypotheses of a
 quantum metric convergence theorem. The script checks the proposed inputs and scope flags. It supplies no estimate between stages. For example, if a nonscalar self-adjoint element commutes with $D_N$, two states that differ on it have infinite distance under the supremum over the seminorm unit ball. Arbitrary multiples still have seminorm zero. See [§07.52](#0752-which-limit-would-finish-the-argument) for the additional estimates. A spectral comparison alone leaves the physical source unspecified.
 
 ### Distinguish tolerance from equality
 
-At resolution $k$ one may report two numbers as close when $|a_k-b_k|\le\varphi^{-k}$. This relation
-is reflexive and symmetric. It fails transitivity even on sequences with entries in $\mathbb Q(\varphi)$. Take
+At resolution $k$ one may report two numbers as close when $|a_k-b_k|\le\varphi^{-k}$. This relation is reflexive and symmetric. It fails transitivity even on sequences with entries in $\mathbb Q(\varphi)$. Take
 
 $$
 a_k=0,\qquad b_k=\varphi^{-k},\qquad c_k=2\varphi^{-k}.
@@ -138,8 +133,7 @@ $$
 
 The first pair and the second pair meet the bound at every level. The outer pair fails at every level. Quotienting by the bound would therefore make equality depend on the chosen representatives.
 
-For Cauchy sequences, agreement in the limit can instead be expressed by $|a_k-b_k|\to0$. The triangle inequality proves transitivity. A uniform
-error estimate or a rate of convergence carries additional quantitative information. Keep it in the norm in which later comparisons are made.
+For Cauchy sequences, agreement in the limit can instead be expressed by $|a_k-b_k|\to0$. The triangle inequality proves transitivity. A uniform error estimate or a rate of convergence carries additional quantitative information. Keep it in the norm in which later comparisons are made.
 
 ### From an edge cost to a distance
 
@@ -188,11 +182,9 @@ $$
 =m-2|E|u+\tfrac12\left(\sum_i d_i^2+2|E|\right)u^2+O(u^3).
 $$
 
-Indeed $\operatorname{tr}L=\sum_i d_i$ and $\operatorname{tr}L^2$ sums the squares of every matrix entry. The four-vertex path and the three-leaf
-star both have three edges and $\rho_k=3/4$. Their degree lists are $(1,2,2,1)$ and $(3,1,1,1)$. Hence $\operatorname{tr}L^2$ is 16 and 18 respectively. The linear coefficient agrees and the quadratic coefficient differs.
+Indeed $\operatorname{tr}L=\sum_i d_i$ and $\operatorname{tr}L^2$ sums the squares of every matrix entry. The four-vertex path and the three-leaf star both have three edges and $\rho_k=3/4$. Their degree lists are $(1,2,2,1)$ and $(3,1,1,1)$. Hence $\operatorname{tr}L^2$ is 16 and 18 respectively. The linear coefficient agrees and the quadratic coefficient differs.
 
-A density defect cannot recover the full heat trace on this class. Calling it curvature in the sense
-of a continuum geometry requires a comparison theorem with a specified scaling, reference and norm.
+A density defect cannot recover the full heat trace on this class. Calling it curvature in the sense of a continuum geometry requires a comparison theorem with a specified scaling, reference and norm.
 
 ### Which dimension is being measured?
 
@@ -204,14 +196,12 @@ $$
 
 For eigenvalues $\lambda_i$ with multiplicity this is $2u\sum_i\lambda_i e^{-u\lambda_i}/\sum_i e^{-u\lambda_i}$. At $u\downarrow0$ the weighted mean stays bounded. For the combinatorial Laplacian of a finite connected graph the denominator tends to one at $u\to\infty$ and each positive mode decays exponentially, so $d_s$ tends to zero again. The zero mode matters. For $L=I$ one gets $d_s=2u$.
 
-An effective dimension in a scaling window needs a specified
-family of operators, a window and control of derivatives. Compare the [order of limits](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06spectral1-what-converges-under-fresh-sampling). A condition such as $D\ge6$ in a truncation estimate must be checked for the chosen meaning of $D$.
+An effective dimension in a scaling window needs a specified family of operators, a window and control of derivatives. Compare the [order of limits](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06spectral1-what-converges-under-fresh-sampling). A condition such as $D\ge6$ in a truncation estimate must be checked for the chosen meaning of $D$.
 
 **Growth of histories.** For the full unweighted adjacency of $K(9,11,13)$ the all-ones vector gives $\rho(A)\ge\mathbf 1^\top A\mathbf 1/33=718/33>\varphi^3$ by the Rayleigh quotient. [`D0.Spectral.SceneNativeMultiscaleTower`](../03_FORMALIZATION/D0/Spectral/SceneNativeMultiscaleTower.lean#L33-L52)
 proves the numerical comparison (`D0-SCENE-NATIVE-MULTISCALE-TOWER-NOGO-001`). The lower bound need not survive restriction. One induced edge has spectral radius one.
 
-For all walks and for walks without immediate backtracking each incoming edge has at least 20 and 19 possible
-continuations respectively. Both exceed $\varphi^3$. At depth two the [middle-vertex count](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#060-active-timeevolution-sector-law) gives $15708$, decreasing to $14990$ when the 718 immediate returns are excluded
+For all walks and for walks without immediate backtracking each incoming edge has at least 20 and 19 possible continuations respectively. Both exceed $\varphi^3$. At depth two the [middle-vertex count](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#060-active-timeevolution-sector-law) gives $15708$, decreasing to $14990$ when the 718 immediate returns are excluded
 ([`D0-VNEXT2-SCENE-NATIVE-REFINEMENT-NOGO-001`](../03_FORMALIZATION/D0/VNext2/SceneNativeRefinementClassification.lean#L26-L40), [`D0-POSTCORE-HISTORY-REFINEMENT-MAXIMALITY-NOGO-001`](../03_FORMALIZATION/D0/Extensions/SceneHistoryRefinementExtension.lean#L23-L44), `D0.Extensions.SceneHistoryRefinementExtension`). A different refinement needs its own analysis (`PRIM-SCENE-HISTORY-REFINEMENT-RULE`).
 
 ### What a pressure comparison predicts
@@ -226,8 +216,7 @@ $$
 [`D0-LOCAL-PRESSURE-CAPACITY-DYNAMICS-001`](../03_FORMALIZATION/D0/Gravity/LocalPressureCapacityDynamics.lean#L28-L73) proves sign and reversal statements for this rule. Balance preserves the current rate $\theta$. In
 particular $\theta=1$ stays at one. Capacity excess reverses a positive rate in one step exactly when $\kappa(\mathsf P_{\rm cap}-\mathsf P_{\rm fb})>\theta$. Equality brings it to zero.
 
-A common density ceiling of one permits density one at the boundary and zero inside. [Saturating it everywhere](../03_FORMALIZATION/D0/Gravity/LocalPressureCapacityDynamics.lean#L107-L138) implies
-homogeneity (`D0-PACKING-LIMIT-HOMOGENEITY-NOGO-001`). Compare the [two-site example](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#08514-local-pressure-capacity-and-density).
+A common density ceiling of one permits density one at the boundary and zero inside. [Saturating it everywhere](../03_FORMALIZATION/D0/Gravity/LocalPressureCapacityDynamics.lean#L107-L138) implies homogeneity (`D0-PACKING-LIMIT-HOMOGENEITY-NOGO-001`). Compare the [two-site example](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#08514-local-pressure-capacity-and-density).
 
 **Local focusing.** [`D0-LOCAL-RAYCHAUDHURI-REPRESENTATION-001`](../03_FORMALIZATION/D0/Bridge/LocalRaychaudhuriRepresentation.lean#L76-L115) assumes three identifications. Map the scaled pressures to
 
@@ -237,16 +226,13 @@ $$
 \kappa\mathsf P_{\rm fb}=\mathrm{vorticity}^2+\mathrm{darkDrive},
 $$
 
-and identify the increment with the measured acceleration in these units.
-Substitution gives defocusing minus focusing. The physical dictionary is an input.
+and identify the increment with the measured acceleration in these units. Substitution gives defocusing minus focusing. The physical dictionary is an input.
 
 One net response $d-f$ is [invariant](../03_FORMALIZATION/D0/Bridge/LocalRaychaudhuriRepresentation.lean#L183-L217) under $(d,f)\mapsto(d+g,f+g)$. For example, the pairs $(2,1)$ and $(3,2)$ yield the same reading. It cannot determine the two contributions.
 Given $f$ independently one [recovers $d$](../03_FORMALIZATION/D0/Bridge/LocalRaychaudhuriRepresentation.lean#L238-L251) by addition (`D0-NET-RESPONSE-DARK-DECOMPOSITION-NOGO-001`). [§08.51.5](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#08515-what-a-second-measurement-adds) applies this distinction to observational residuals.
 
-**Boundary and cutoff.** For complementary orthogonal projections $P,Q$ and a linear step $U$ on a finite Hilbert space, write $X=QUP$.
-Then $F=X^\dagger X$ is positive semidefinite with $\ker F=\ker X$ since $\langle v,Fv\rangle=\|Xv\|^2$. Factoring $X$ through a boundary
-space of dimension $b$ gives [the rank bound](../03_FORMALIZATION/D0/CVFT/BoundaryRankLocalization.lean#L46-L66) $\operatorname{rank}F=\operatorname{rank}X\le\min(b,\operatorname{rank}P)$. The reverse block satisfies the same
-argument with $X$ replaced by $PUQ$ and its own factorization. This does not specify a thermal spectrum or the entropy per channel.
+**Boundary and cutoff.** For complementary orthogonal projections $P,Q$ and a linear step $U$ on a finite Hilbert space, write $X=QUP$. Then $F=X^\dagger X$ is positive semidefinite with $\ker F=\ker X$ since $\langle v,Fv\rangle=\|Xv\|^2$. Factoring $X$ through a boundary
+space of dimension $b$ gives [the rank bound](../03_FORMALIZATION/D0/CVFT/BoundaryRankLocalization.lean#L46-L66) $\operatorname{rank}F=\operatorname{rank}X\le\min(b,\operatorname{rank}P)$. The reverse block satisfies the same argument with $X$ replaced by $PUQ$ and its own factorization. This does not specify a thermal spectrum or the entropy per channel.
 
 For $a=|z|\rho(F)<1$ the Neumann series for $(I-zF)^{-1}$ converges. Use the [logarithm branch from zero](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#030-active-actionvariation-layer). Let $T_M$ be the tail of $-\log\det(I-zF)$ after integer order $M\ge0$. Expanding each nonzero eigenvalue contribution gives $T_M=\sum_{j>M}z^j\operatorname{tr}(F^j)/j$. For $r=\operatorname{rank}F$ we have $0\le\operatorname{tr}(F^j)\le r\rho(F)^j$, hence
 
@@ -267,15 +253,14 @@ $$
 
 is symmetric and positive semidefinite. Indeed $a^\top C a=\operatorname{Var}(\sum_i a_i\ell_i)\ge0$. It is positive definite exactly when no nonzero linear combination is constant on the support.
 
-This sign test rules out a direct identification of an ordinary covariance with a Lorentzian metric. A real change of variables
-$C\mapsto B^\top C B$ preserves nonnegativity. Even a convergent sequence of such forms on fixed test vectors remains nonnegative.
+This sign test rules out a direct identification of an ordinary covariance with a Lorentzian metric. A real change of variables $C\mapsto B^\top C B$ preserves nonnegativity. Even a convergent sequence of such forms on fixed test vectors remains nonnegative.
 
 On the quotient by $\ker C$, the covariance induces a positive definite pairing. A Lorentzian metric requires a different input. For an invertible real coframe $e$ and a fixed Lorentzian form $\eta$,
 $g=e^\top\eta e$ has the signature of $\eta$. In [the admitted family](#two-old-answers-on-one-clock) the columns compare origins. The [two-step readings](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) use $\eta$ to form signed squares. On each mark they recover $g$ up to $O(h)$ on a regular lift with $O(h)$ changes of the frame and scale, scale bounded away from zero and link increment $K=O(h)$.
 
-**Which signs live on the edges?** On $K_{9,11,13}$, the unsigned endpoint sum $B_+$ and the oriented incidence $B_-$ have [kernel dimensions 326 and 327](../03_FORMALIZATION/D0/Geometry/SignlessSignedCommonCarrier.lean#L233-L266) over the rationals. The [Euclidean isometry](../03_FORMALIZATION/D0/Geometry/SignlessSignedCommonCarrier.lean#L562-L573) identifies $\ker B_+$ with [the part of $\ker B_-$ orthogonal to $\omega_{\rm scene}$](../03_FORMALIZATION/D0/Geometry/SignlessSignedCommonCarrier.lean#L730-L750). It preserves positivity. The [reduced calculation](../04_CERTIFICATES/vp_c1_common_carrier_reduced.py) tests identities on smaller blocks.
+**Which signs live on the edges?** On $K_{9,11,13}$, the unsigned endpoint sum $B_+$ and the oriented incidence $B_-$ have [kernel dimensions 326 and 327](../03_FORMALIZATION/D0/Geometry/SignlessSignedCommonCarrier.lean#L233-L266) over the rationals (`D0-C1-COMMON-CARRIER-RESEARCH-001`). The [Euclidean isometry](../03_FORMALIZATION/D0/Geometry/SignlessSignedCommonCarrier.lean#L562-L573) identifies $\ker B_+$ with [the part of $\ker B_-$ orthogonal to $\omega_{\rm scene}$](../03_FORMALIZATION/D0/Geometry/SignlessSignedCommonCarrier.lean#L730-L750). It preserves positivity. The [reduced calculation](../04_CERTIFICATES/vp_c1_common_carrier_reduced.py) tests identities on smaller blocks.
 
-For edge weights $a,b,c$ on the $9$–$11$, $9$–$13$, $11$–$13$ blocks, respectively, the [opposite cuts](../03_FORMALIZATION/D0/Gravity/SceneOppositeCutIdentification.lean#L117-L151) give factors $143(a-b),117(a-c),99(b-c)$ on the three zero-sum vertex spaces. Each nonzero factor contributes the dimension of its own space, respectively $8,10,12$, since the outputs have disjoint supports. This counts only these sectors. On the [Role summand of zone 13](../03_FORMALIZATION/D0/Geometry/TypedRoleOppositeCut.lean#L51-L69) the last factor vanishes for $(a,b,c)=(1,0,0)$. Vanishing on [all three typed probes](../03_FORMALIZATION/D0/Geometry/TypedTowerResidualClosure.lean#L261-L281) requires equal weights. This tests a choice of weights and leaves the spacetime pairing to be specified.
+For edge weights $a,b,c$ on the $9$–$11$, $9$–$13$, $11$–$13$ blocks, respectively, the [opposite cuts](../03_FORMALIZATION/D0/Gravity/SceneOppositeCutIdentification.lean#L117-L151) give factors $143(a-b),117(a-c),99(b-c)$ on the three zero-sum vertex spaces (`D0-SCENE-OPPOSITE-CUT-RIESZ-001`). Each nonzero factor contributes the dimension of its own space, respectively $8,10,12$, since the outputs have disjoint supports. This counts only these sectors. On the [Role summand of zone 13](../03_FORMALIZATION/D0/Geometry/TypedRoleOppositeCut.lean#L51-L69) the last factor vanishes for $(a,b,c)=(1,0,0)$. Vanishing on [all three typed probes](../03_FORMALIZATION/D0/Geometry/TypedTowerResidualClosure.lean#L261-L281) requires equal weights (`D0-TYPED-ROLE-OPPOSITE-CUT-WELD-001`). This tests a choice of weights and leaves the spacetime pairing to be specified.
 
 ## 07.4 Causal section and metrological separation
 
@@ -285,17 +270,11 @@ The common causal section in [§06.7](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0
 \ell_0^{\rm D0}=1,\qquad \tau_0^{\rm D0}=1,\qquad c_{\rm D0}=\ell_0^{\rm D0}/\tau_0^{\rm D0}=1.
 ```
 
-[Equality of the two readings](../03_FORMALIZATION/D0/Bridge/InternalConeSpeed.lean#L42-L69) fixes the ratio. A maximal
-propagation speed would also require a locality bound on the dynamics,
-saturation by allowed signals and control
-of the ratios under refinement.
-Choosing units alone cannot establish any of those properties.
+[Equality of the two readings](../03_FORMALIZATION/D0/Bridge/InternalConeSpeed.lean#L42-L69) fixes the ratio. A maximal propagation speed would also require a locality bound on the dynamics, saturation by allowed signals and control of the ratios under refinement. Choosing units alone cannot establish any of those properties.
 
 ### A clock made of closed paths
 
-Take a closed walk on the graph. Suppose each step saturates a given
-speed bound. For a walk $P$ with $m>0$ equal step durations
-$\Delta t$ the measured period is $\tau(P)=m\Delta t$. In the proposed convention of nine subdivisions per unit interval this gives $m/9$.
+Take a closed walk on the graph. Suppose each step saturates a given speed bound. For a walk $P$ with $m>0$ equal step durations $\Delta t$ the measured period is $\tau(P)=m\Delta t$. In the proposed convention of nine subdivisions per unit interval this gives $m/9$.
 
 Three requirements are distinct.
 
@@ -303,8 +282,7 @@ Three requirements are distinct.
 - Stability requires that this return persist under a specified class of perturbations.
 - A return need not be primitive. Repeating it $q$ times multiplies the period by $q$.
 
-To count cycles one must also decide which walks are equivalent. A line without a rest
-cycle has no assigned period under this definition. [§01.9](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#019-internal-causality-and-the-single-linetick-section) separately discusses the vanishing defect of the chosen photon line.
+To count cycles one must also decide which walks are equivalent. A line without a rest cycle has no assigned period under this definition. [§01.9](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#019-internal-causality-and-the-single-linetick-section) separately discusses the vanishing defect of the chosen photon line.
 
 ### Closure frequency as a candidate matter observable
 
@@ -326,8 +304,7 @@ $$
 This diverges as $m$ grows on a graph of fixed size. Counting primitive walks alone removes these repetitions, but distinct primitive walks can still have unbounded length. For instance two simple cycles $A,B$ sharing only a base vertex give the primitive words $A^j B$ for all $j\ge1$. A finite deadline with a positive minimum step time bounds the length. Weighting
 histories can change the result. These prescriptions need a reason tied to the actual detector and available time.
 
-There is a further distinction between assigning an energy to a return and deriving inertial or gravitational response.
-A response depends on which variables are varied. For example, at fixed cycle set, varying both the volume $V$ and periods gives
+There is a further distinction between assigning an energy to a return and deriving inertial or gravitational response. A response depends on which variables are varied. For example, at fixed cycle set, varying both the volume $V$ and periods gives
 
 $$
 d\varrho=-\varrho\,dV/V-V^{-1}\sum_P d\tau(P)/\tau(P)^2.
@@ -337,16 +314,13 @@ A rule for changes of the cycle set is needed at transitions. [§07.12](#0712-fr
 
 ### What a neighbour count can test
 
-[§07.2](#how-a-reference-enters-a-curvature-statistic) defines a contrast $K_k$ between an edge count per vertex $\rho_k$ and its reference. The closure rate $\varrho_k$ uses periods instead. A hypothesis $K_k=f(\varrho_k)$ first needs to show
-that equal $\varrho_k$ gives equal $K_k$ on the relevant class. Even
-imposing $f(0)=0$ allows both $f(x)=a x$ and $f(x)=a x+b x^2$.
+[§07.2](#how-a-reference-enters-a-curvature-statistic) defines a contrast $K_k$ between an edge count per vertex $\rho_k$ and its reference. The closure rate $\varrho_k$ uses periods instead. A hypothesis $K_k=f(\varrho_k)$ first needs to show that equal $\varrho_k$ gives equal $K_k$ on the relevant class. Even imposing $f(0)=0$ allows both $f(x)=a x$ and $f(x)=a x+b x^2$.
 
 The scalar response also loses tensor information. The [Brinkmann examples](../02_REGISTRY/research/A4D_VSI_LOVELOVK_TWO_WITNESS_UNIVERSAL_GR_SYNTHESIS_2026_10_20.md#L90-L118) have vanishing polynomial scalar curvature
 invariants even when curvature is nonzero. Every nonzero term in the covariant curvature tensors and their derivatives carries a lower $u$ and no lower $v$. Raising that $u$ for a complete metric contraction would require a $v$ partner. The [integer tests](../02_REGISTRY/research/sources/d0_vsi_lovelock_two_witness_2026-10-20/check_vsi_lovelock_calibration.mjs) check three contractions on finite examples. The index argument covers all derivative orders. Parallel
 transport or an observable with explicit directions can retain information that scalar contraction removes.
 
-An argument for the field equations must exhibit the physical source and its allowed variations.
-The calibration of a scalar coefficient alone cannot restore the missing tensor components.
+An argument for the field equations must exhibit the physical source and its allowed variations. The calibration of a scalar coefficient alone cannot restore the missing tensor components.
 
 ### SI export and the single-section discipline
 
@@ -357,22 +331,16 @@ For the proposed electron calibration, $h$ denotes Planck's constant. [§03.19.1
 \ell_0=c\tau_0=\frac{h}{38m_ec}.
 ```
 
-These equations use the external electron mass and the stipulated count 38. The identity
-$\ell_0/\tau_0=c$ follows immediately. The
-energy unit in the same convention is
+These equations use the external electron mass and the stipulated count 38. The identity $\ell_0/\tau_0=c$ follows immediately. The energy unit in the same convention is
 
 ```math
 \Lambda_{\rm act}=\frac{h}{\tau_0}=38m_ec^2.
 ```
 
-For the conversion to SI units, [`SICalibrationClosure.lean`](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean#L5-L35)
-separates `DimensionlessCoreTraces` from `ExternalSICalibration`.
-Its function `derive_physical_observables` copies
-$H_0,G_N,\Lambda$ from the supplied calibration
+For the conversion to SI units, [`SICalibrationClosure.lean`](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean#L5-L35) separates `DimensionlessCoreTraces` from `ExternalSICalibration`. Its function `derive_physical_observables` copies $H_0,G_N,\Lambda$ from the supplied calibration
 and forms $c_0 a_0+c_2 a_2$. The two coefficients also come from the calibration. The [predicate `CoreProducesSIConstants`](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean#L48-L50) is defined as false. The corresponding theorem records the convention of this interface.
 
-The numerical proposal in [§07.7](#077-a-depth-proposal-and-its-newton-comparison) does compute a value for $G_N$ from the electron calibration
-and a proposed depth. It must be tested independently of the general interface.
+The numerical proposal in [§07.7](#077-a-depth-proposal-and-its-newton-comparison) does compute a value for $G_N$ from the electron calibration and a proposed depth. It must be tested independently of the general interface.
 
 ## 07.5 Finite line covariance and spin-2 carrier
 
@@ -416,13 +384,13 @@ Specify the treatment of relabellings before counting. A sum over graphs still d
 For a fixed self-adjoint $n\times n$ matrix $\Delta$ the heat trace is the sum of $n$ exponentials $e^{-u\lambda_i}$. It is entire in $u$ with
 constant term $n$, linear term $-u\operatorname{Tr}\Delta$ and quadratic term $u^2\operatorname{Tr}(\Delta^2)/2$.
 
-**Where the factor of two enters.** Set $\Delta=W L W$ with $W_{ii}=\rho_i^{-1/2}$ diagonal, $\rho_i>0$ and $L$ real symmetric. The [finite trace powers](../03_FORMALIZATION/D0/Geometry/SpectralActionLadder.lean#L16-L41) are called volume and Einstein proxies in that module. The first is $\sum_i L_{ii}/\rho_i$. Multiplying entries gives
+**Where the factor of two enters.** Set $\Delta=W L W$ with $W_{ii}=\rho_i^{-1/2}$ diagonal, $\rho_i>0$ and $L$ real symmetric. The [finite trace powers](../03_FORMALIZATION/D0/Geometry/SpectralActionLadder.lean#L16-L41) are called volume and Einstein proxies in that module (`D0-GEOM-SPECTRAL-ACTION-LADDER-001`). The first is $\sum_i L_{ii}/\rho_i$. Multiplying entries gives
 
 $$
  \operatorname{Tr}(\Delta^2)=\sum_i L_{ii}^2/\rho_i^2+2\sum_{i<j}L_{ij}^2/(\rho_i\rho_j).
 $$
 
-[`D0.Geometry.discreteEHActionProxy`](../03_FORMALIZATION/D0/Geometry/HeatTraceEHProxy.lean#L12-L13) counts both orders. [`HeatTraceA2Decomposition.discreteEHActionProxy`](../03_FORMALIZATION/D0/Geometry/HeatTraceA2Decomposition.lean#L15-L25) counts each pair once. The [three-vertex check](../04_CERTIFICATES/vp_spectral_action_eh_coefficient.py#L64-L107) gives $4$ and $2$ respectively. Neither quantity is yet the coefficient of a pole.
+[`D0.Geometry.discreteEHActionProxy`](../03_FORMALIZATION/D0/Geometry/HeatTraceEHProxy.lean#L12-L13) counts both orders (`D0-GEOM-HEAT-TRACE-EH-PROXY-001`). [`HeatTraceA2Decomposition.discreteEHActionProxy`](../03_FORMALIZATION/D0/Geometry/HeatTraceA2Decomposition.lean#L15-L25) counts each pair once (`D0-GEOM-HEAT-TRACE-A2-DECOMP-001`). The [three-vertex check](../04_CERTIFICATES/vp_spectral_action_eh_coefficient.py#L64-L107) gives $4$ and $2$ respectively. Neither quantity is yet the coefficient of a pole.
 
 For the nonnegative scalar Laplacian on a smooth compact four-dimensional **Riemannian** manifold
 without boundary the [heat kernel coefficients (4.26)–(4.27)](https://arxiv.org/pdf/hep-th/0306138#page=40) with unit smearing and no potential give
@@ -441,7 +409,7 @@ $$
  |a_{2,N}-a_2|\le u|F_N(u)-F(u)|+|a_{0,N}-a_0|/u+2Cu.
 $$
 
-With a common bound on $0<u\le u_0$, convergence at each fixed $u$ and $a_{0,N}\to a_0$, choose $u$ small first and then $N$ large. This [proves convergence of $a_{2,N}$](../03_FORMALIZATION/D0/Continuum/HeatA2LimitInterchange.lean#L90-L109). For a raw finite matrix trace those hypotheses force both pole coefficients to vanish at each fixed $N$, as seen by multiplying by $u^2$ and then by $u$ and passing to zero. A fit on the [finite grid window](#three-tests-of-a-four-dimensional-grid) calls for its own error estimate.
+With a common bound on $0<u\le u_0$, convergence at each fixed $u$ and $a_{0,N}\to a_0$, choose $u$ small first and then $N$ large. This [proves convergence of $a_{2,N}$](../03_FORMALIZATION/D0/Continuum/HeatA2LimitInterchange.lean#L90-L109) (`D0-HEAT-A2-LIMIT-INTERCHANGE-001`). For a raw finite matrix trace those hypotheses force both pole coefficients to vanish at each fixed $N$, as seen by multiplying by $u^2$ and then by $u$ and passing to zero. A fit on the [finite grid window](#three-tests-of-a-four-dimensional-grid) calls for its own error estimate.
 
 The Lorentzian target, in units $c=1$, contains the term
 
@@ -469,9 +437,8 @@ D_L=|\Omega_8|\varphi^{|V_9\times V_{11}|}\left(1+\frac{\delta_0}{|V_{13}|}\righ
     =8\varphi^{99}\left(1+\frac{\delta_0}{13}\right).
 $$
 
-The exponent [counts ordered pairs](../04_CERTIFICATES/vp_phi99_depth_forcing.py#L5-L18) from the specified parts. The
-numerical rule additionally assumes that this count is a number of
-successive scale factors and that the terminal part supplies the
+The exponent [counts ordered pairs](../04_CERTIFICATES/vp_phi99_depth_forcing.py#L5-L18) from the specified parts (`D0-PHI99-DEPTH-FORCING-001`). The
+numerical rule additionally assumes that this count is a number of successive scale factors and that the terminal part supplies the
 correction. See [§07.20](#0720-the-line-index-and-the-depth) for the rank of the table and [§07.22](#0722-which-choice-produces-99) for the choice of zones.
 
 With the [electron scale](#si-export-and-the-single-section-discipline) of §07.4 set
@@ -535,9 +502,7 @@ the same entropy formula gives $T=4b/\beta_{\rm area}$. For the extra assumption
 
 ## 07.9 Boundary, horizon and retained information
 
-A finite detector can run out of available channels. Let $\sigma(R)$
-denote fractional occupancy. The limit $\sigma\to1$ by itself imposes no
-cost law. For example, for $0\le\sigma<1$ the costs $\sigma$ and
+A finite detector can run out of available channels. Let $\sigma(R)$ denote fractional occupancy. The limit $\sigma\to1$ by itself imposes no cost law. For example, for $0\le\sigma<1$ the costs $\sigma$ and
 $\sigma/(1-\sigma)$ are both increasing. Only the second diverges at saturation.
 
 To interpret a boundary as a halt, specify the task that still requires a new channel, the admissible alternative encodings and
@@ -557,8 +522,7 @@ loss must name the allowed later tests and the operations they can actually perf
 
 ## 07.10 A proposed threshold for higher curvature
 
-For $L>0$ compare a squared scale ratio
-with the resolution used in the proposal,
+For $L>0$ compare a squared scale ratio with the resolution used in the proposal,
 
 $$
 \eta_{\rm HC}(L)=\left(\frac{\ell_P^{\rm D0}}{L}\right)^2,
@@ -578,8 +542,7 @@ See [§07.19.3](#07193-higher-curvature-threshold-in-si) for the values in the u
 
 Using this criterion for actual suppression requires a relation between
 the operator error and the scale ratio. For a correction $b\,\eta_{\rm HC}$, its magnitude is strictly below $\mathcal I_{12}$ exactly when $L>\sqrt{|b|}\,L_{\rm cut}$. See [§07.18](#0718-how-to-test-a-continuum-interpretation) for the role of the
-norm of the physical comparison. A large error in a direction
-invisible to the detector can still affect a separate field equation.
+norm of the physical comparison. A large error in a direction invisible to the detector can still affect a separate field equation.
 
 ### 07.10.1 Isotropy at second order
 
@@ -598,10 +561,8 @@ $$
 \qquad \Sigma=I_3/3.
 $$
 
-Neither uniqueness of the measure nor ergodicity is needed for this
-calculation. The symmetry $u\mapsto-u$ cancels odd moments while allowing
-different variances along the three axes. To apply the result one needs
-the physical directions, invariant law and irreducible action on them.
+Neither uniqueness of the measure nor ergodicity is needed for this calculation. The symmetry $u\mapsto-u$ cancels odd moments while allowing
+different variances along the three axes. To apply the result one needs the physical directions, invariant law and irreducible action on them.
 
 **A fourth-order test.** Assign mass $1/6$ to each of $\pm e_1,\pm e_2,\pm e_3$. Signed permutations preserve this law. In a nonzero invariant subspace take a vector with $i$th component nonzero. Subtracting its reflection in the $i$th coordinate gives a nonzero multiple of $e_i$.
 Permutations now give all three axes, proving irreducibility. The second moment is $I_3/3$, yet
@@ -610,8 +571,7 @@ $$
 \int (v^\top u)^4\,d\mu=\tfrac13\sum_{i=1}^3 v_i^4.
 $$
 
-This gives $1/3$ at $v=e_1$ and $1/9$ at $v=(1,1,1)/\sqrt3$. The quadratic
-conclusion thus leaves orientation dependence at fourth order.
+This gives $1/3$ at $v=e_1$ and $1/9$ at $v=(1,1,1)/\sqrt3$. The quadratic conclusion thus leaves orientation dependence at fourth order.
 
 **What the finite tests measure.** [One prefix of length 100](../04_CERTIFICATES/vp_d0_tiling_hull.py#L22-L42) has six distinct length-five patches. For the 72 starts with a full search window, each patch returns within 24 shifts. The [ring calculation](../04_CERTIFICATES/vp_gap_labeling_d0_tiling_hull.py#L43-L61) checks 25 spacings at size 987 against [stored labels](../02_REGISTRY/gap_labels.json). The [signature calculation](../04_CERTIFICATES/vp_galois_lorentz_signature.py#L47-L67) counts assigned signs. None of these tests supplies the physical group action.
 
@@ -677,9 +637,7 @@ Each cycle contributes about $9.6266\times10^{-5}$ radians. A readout modulo $2\
 A comparison of holonomies requires the same transport, orientation and angle convention. Merely changing the unit used to describe a full turn would produce no physical difference.
 
 The [depth rule of §07.7](#077-a-depth-proposal-and-its-newton-comparison) contains no additional phase correction.
-Choosing an exponent of $\pi_0/\pi$ after looking at $G_N$ would change
-the model and use the comparison as calibration. Any new proposal would
-need a reason in the transport law and a fresh independent test.
+Choosing an exponent of $\pi_0/\pi$ after looking at $G_N$ would change the model and use the comparison as calibration. Any new proposal would need a reason in the transport law and a fresh independent test.
 
 ## 07.12 From cycle frequency to a possible matter observable
 
@@ -723,9 +681,7 @@ At fixed $\delta_0$, changing the cycles or volume can change $\varrho_k$ while 
 would have to supply a normalization and explain which inputs are held fixed.
 
 For an application to [§07.0](#the-two-directions-of-the-limit) the needed object is the variation of the
-matter price on the same execution. In particular, if a residual is
-a function of the fields, its derivative also enters the source. The
-scalar discrepancy in a comparison of $G$ gives no such derivative.
+matter price on the same execution. In particular, if a residual is a function of the fields, its derivative also enters the source. The scalar discrepancy in a comparison of $G$ gives no such derivative.
 
 For the particle models see [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#044-matter-as-defects-and-gap-labeled-spectra-over-the-φ-quasicrystalline-hull). The proposed identifications of mixing, meson and dark-energy
 observables with gap labels remain open. The admissible uses of a finite certificate are summarized in [Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0510a-gap-label-certificate-discipline).
@@ -740,8 +696,7 @@ S_{\rm D0}^{\rm geom}\ \longrightarrow\
 \frac1{16\pi G_N}\int R\sqrt{-\det g}\,d^4x.
 $$
 
-The coefficient depends on units and curvature convention. An action limit also
-requires a measure, the other surviving terms and treatment of the boundary.
+The coefficient depends on units and curvature convention. An action limit also requires a measure, the other surviving terms and treatment of the boundary.
 
 The [conditional result of §07.0](#the-two-directions-of-the-limit) concerns normalized equations and recovery of solutions. Identifying the action itself, including terms with
 vanishing bulk variation, is a different question. For example, adding a field-independent constant changes the action value without changing any first variation. Even agreement on exact solutions leaves the [off-shell variation](#0752-which-limit-would-finish-the-argument) to check.
@@ -756,21 +711,16 @@ $$
 =-\frac{\delta_0^8}{30}\Pi_N.
 $$
 
-Its two eigenvalues are zero on the three-dimensional complement
-and $-\delta_0^8/30$ on the image of the projector. Hence
+Its two eigenvalues are zero on the three-dimensional complement and $-\delta_0^8/30$ on the image of the projector. Hence
 
 $$
 \operatorname{Tr}\mathsf P_{\rm archive}^{\rm D0}=-\delta_0^8.
 $$
 
-The average over the image is smaller in magnitude by a
-factor of 30. An average over the whole space would instead
-divide the trace by 33. If the operator is used as an
+The average over the image is smaller in magnitude by a factor of 30. An average over the whole space would instead divide the trace by 33. If the operator is used as an
 observable, the choice between total and average matters. On the complementary rank-three projector, keeping the coefficient fixed would give trace $-\delta_0^8/10$ as in [§08.6](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#086-three-different-pressure-quantities).
 
-The exponent and normalization are part of the definition. To
-identify this with pressure one still needs a relation to work
-under a volume change or the spatial components of the same stress
+The exponent and normalization are part of the definition. To identify this with pressure one still needs a relation to work under a volume change or the spatial components of the same stress
 tensor. The sign of a trace alone cannot supply that relation. An expectation in a normalized state supported on the image equals $-\delta_0^8/30$, so the [centering used for a fluctuation model](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02222-theorem-finite-entropycoupling-macro-bridge-source) requires more input.
 
 [Book 08](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#083-finite-response-and-survey-comparison) addresses the transfer to a cosmological prediction, a survey window and external
@@ -794,10 +744,8 @@ Ask the following questions in order.
 6. **Calibration.** Were the depth, phase, residual and conversion
    to SI fixed before looking at $G$ or at the survey data?
 
-The first failed implication sets the scope of the result.
-For example, a stable heat coefficient on a chosen graph can
-still be reported as a spectral calculation when the physical
-source is missing. It cannot settle the second question.
+The first failed implication sets the scope of the result. For example, a stable heat coefficient on a chosen graph can
+still be reported as a spectral calculation when the physical source is missing. It cannot settle the second question.
 
 For a direct check on the accepted family, compare [the actual two-step displacements](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) with the price.
 The [counterexample with a hidden internal vector](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_delivery.py#L82-L112) leaves both sets of readings unchanged. Changing entry 66 from zero to $n^6$ on that flat record changes three signed response pairs, at indices 22, 29 and 36 (zero-based). Both entries at index 22 become $n/4$. The independent link equations detect a change invisible to those displacements.
@@ -840,11 +788,9 @@ application should check the hypotheses of the individual result and the [applic
 
 ## 07.18 How to test a continuum interpretation
 
-A finite heat trace, covariance or tensor can suggest a continuum
-description. There are two distinct questions about that description.
+A finite heat trace, covariance or tensor can suggest a continuum description. There are two distinct questions about that description.
 
-**Which terms survive?** Suppose an effective action is
-organized by the number of derivatives and a retained
+**Which terms survive?** Suppose an effective action is organized by the number of derivatives and a retained
 comparison measures the difference from its leading term. In a fixed norm write the observable variation as
 
 $$
@@ -858,14 +804,10 @@ $$
 $$
 
 in the chosen dimensionless units with $C\ge0$ uniform over the stated family and scales. Then $L>\sqrt C\,L_{\rm cut}$
-suffices for $\|E_L\|<\mathcal I_{12}$. If $C=0$ the remainder vanishes. The proposed
-threshold itself corresponds to taking $C=1$. A different normalization
-or a factor growing with refinement changes this conclusion.
+suffices for $\|E_L\|<\mathcal I_{12}$. If $C=0$ the remainder vanishes. The proposed threshold itself corresponds to taking $C=1$. A different normalization or a factor growing with refinement changes this conclusion.
 
-A small value for one trace gives a bound on only one
-functional. For example a diagonal perturbation with diagonal
-$(1,-1)$ has zero trace and unit operator norm. Trace control
-would need a separate argument to control the full source.
+A small value for one trace gives a bound on only one functional. For example a diagonal perturbation with diagonal
+$(1,-1)$ has zero trace and unit operator norm. Trace control would need a separate argument to control the full source.
 
 **Which equation remains?** Symmetry and a conservation identity constrain the form of a candidate tensor.
 They leave choices. For a metric connection, adding $\Lambda g$ with constant $\Lambda$ to a symmetric
@@ -904,10 +846,7 @@ $$
 G_N^{\rm D0}=\frac{2\pi h c}{38^2m_e^2D_L^2}.
 $$
 
-Here $h$ in the numerator denotes Planck's constant.
-It is unrelated to the refinement spacing in §07.0.
-Since $hc$ has units $\mathrm{kg\,m^3\,s^{-2}}$,
-division by a squared mass gives the required SI unit.
+Here $h$ in the numerator denotes Planck's constant. It is unrelated to the refinement spacing in §07.0. Since $hc$ has units $\mathrm{kg\,m^3\,s^{-2}}$, division by a squared mass gives the required SI unit.
 
 A calculation that starts with the reference value of $G$ can invert the same equations,
 
@@ -916,14 +855,10 @@ D_{\rm ref}=\frac{\sqrt{2\pi h c/G}}{38 m_e}.
 $$
 
 For the reference in §07.7, $D_{\rm ref}/D_L-1=\sqrt{G_N^{\rm D0}/G}-1\simeq-0.000319837$. This is the fractional change
-needed to match the reference. It would be circular
-to use $D_{\rm ref}$ to choose a formula for $D_L$ and
-then claim the original $G$ as an independent check.
+needed to match the reference. It would be circular to use $D_{\rm ref}$ to choose a formula for $D_L$ and then claim the original $G$ as an independent check.
 
-The depth proposal and the physical origin of the comparison operation are also
-logically distinct. An exact match to the reference would still leave the
-issue of the field variation in §07.0. Conversely a successful derivation of an
-equation would need a separate calibration to test its dimensional coefficient.
+The depth proposal and the physical origin of the comparison operation are also logically distinct. An exact match to the reference would still leave the
+issue of the field variation in §07.0. Conversely a successful derivation of an equation would need a separate calibration to test its dimensional coefficient.
 
 ### 07.19.2 Phase sensitivity
 
@@ -941,8 +876,7 @@ The [phase accumulated around a loop](#0711-finite-phase-and-newton-calibration)
 
 ### 07.19.3 Higher-curvature threshold in SI
 
-For $\delta_0=(\sqrt5-2)/2$ and the same electron
-calibration, the proposed criterion of §07.10 gives
+For $\delta_0=(\sqrt5-2)/2$ and the same electron calibration, the proposed criterion of §07.10 gives
 
 | Quantity | Value |
 |---|---|
@@ -950,8 +884,7 @@ calibration, the proposed criterion of §07.10 gives
 | $L_{\rm cut}$ | $5.97487000645\times10^{-30}$ m |
 | $\eta_{\rm HC}(L_{\rm cut})$ | $\mathcal I_{12}$ |
 
-For a direct check, change the length by a factor
-of two on either side of the boundary. Then
+For a direct check, change the length by a factor of two on either side of the boundary. Then
 
 $$
 \eta_{\rm HC}(L_{\rm cut}/2)=4\mathcal I_{12},\qquad
@@ -959,15 +892,10 @@ $$
 $$
 
 The [script](../04_CERTIFICATES/vp_single_section_gravity_completion.py#L46-L51) checks both strict inequalities and tests the equality with a relative
-tolerance of $10^{-14}$. In a program, compare the lengths directly
-to implement the strict cutoff at the boundary. Two separately
-rounded powers can otherwise disagree about equality.
+tolerance of $10^{-14}$. In a program, compare the lengths directly to implement the strict cutoff at the boundary. Two separately rounded powers can otherwise disagree about equality.
 
-This calculation uses a proposed length and a definition of resolution.
-There is no independent experimental observation of the transition in this
-calculation. To decide whether a particular higher-order term can be
-ignored one still needs the bound in
-the units of the observable ([§07.18](#0718-how-to-test-a-continuum-interpretation)).
+This calculation uses a proposed length and a definition of resolution. There is no independent experimental observation of the transition in this
+calculation. To decide whether a particular higher-order term can be ignored one still needs the bound in the units of the observable ([§07.18](#0718-how-to-test-a-continuum-interpretation)).
 
 ## 07.20 The line index and the depth
 
@@ -995,8 +923,7 @@ for given terminals and the entropy of a reduced state. In the [four-vertex exam
 Both leave $\{0,1\}$, so that cut has capacity four. Neither leaves $\{0,2\}$, which still separates source 0 from sink 3. Since capacities are nonnegative, the minimum is zero.
 The graph differs from the scene $K(9,11,13)$. See [§07.40](#0740-capacity-flux-and-a-macroscopic-interpretation).
 
-**Colour proposal.** The three parts of the scene give a proper colouring
-with three colours. Choosing a vertex from each part gives a triangle, which requires
+**Colour proposal.** The three parts of the scene give a proper colouring with three colours. Choosing a vertex from each part gives a triangle, which requires
 three. Hence the exact chromatic number is three ([`D0-SCENE-CHROMATIC-THREE-NOGO-001`](../03_FORMALIZATION/D0/Combinatorics/SceneChromaticThree.lean#L94-L105)).
 An upper bound of four for a planar map cannot force a minimum of four on this scene.
 
@@ -1024,8 +951,7 @@ If the terminal sector is specified to be $V_{13}$ and the other two sectors bot
 once, the product is unique. The choice of sectors and of a tensor product carries that conclusion.
 
 A further rule is needed to turn a basis size into the exponent of a scale transformation. For example a single application of $\varphi I$
-on this space has operator norm $\varphi$ and determinant $\varphi^{99}$.
-A measured length would have to depend on the appropriate quantity.
+on this space has operator norm $\varphi$ and determinant $\varphi^{99}$. A measured length would have to depend on the appropriate quantity.
 
 ## 07.23 Return windows and residue counts
 
@@ -1083,8 +1009,7 @@ The two moduli give the following counts.
 | $710$ | $2\cdot5\cdot71$ | $280$ |
 
 If the second set of units splits into eight equal sectors, each sector has $280/8=35$ members. The equal partition
-is additional information. Divisibility supplies a possible
-size but no distinguished partition of physical records.
+is additional information. Divisibility supplies a possible size but no distinguished partition of physical records.
 
 For a partition into cosets one needs a subgroup of order 35 and a reason to use its cosets. By the Chinese remainder theorem the units modulo 710 form the product of the unit groups modulo 2, 5 and 71, hence
 $C_1\times C_4\times C_{70}$. The elements of odd order are trivial in $C_4$ and form the subgroup of order 35 in $C_{70}$. Equivalently, select units satisfying $a^{35}=1$ modulo 710.
@@ -1110,9 +1035,7 @@ For the statements involving the rotation, return counts and the combined predic
 - [`PhaseUnfoldingQuasicrystal`](../03_FORMALIZATION/D0/Geometry/PhaseUnfoldingQuasicrystal.lean#L17-L55) proves density for integer iterates and excludes a positive exact period. It conjoins the rotation and count statements. The counts require their own input.
 
 The [finite rotation word](../04_CERTIFICATES/vp_d0_tiling_hull.py#L12-L19) used for the tiling test in §07.10.1
-uses the complementary frequency $\varphi^{-1}=1-\alpha$.
-Its prefix checks return windows. A proof about an infinite
-symbolic readout would also have to specify its partition.
+uses the complementary frequency $\varphi^{-1}=1-\alpha$. Its prefix checks return windows. A proof about an infinite symbolic readout would also have to specify its partition.
 
 
 ## 07.26 Graph distance, signature and the smooth limit
@@ -1127,20 +1050,24 @@ $$
 
 On the ball $\|[D,f]\|\le1$, telescoping along a shortest path gives $|f_p-f_q|\le d(p,q)$. The function $f_x=d(p,x)$ attains equality by the triangle inequality ([`D0-CONNES-DISTANCE-GEODESIC-001`](../04_CERTIFICATES/vp_connes_distance_geodesic.py#L36-L72)). On the path of three vertices, using vertex adjacency for $D$ instead gives norm $\sqrt2$ for $f=(0,1,2)$, since the commutator has squared singular values $2,2,0$. The edge blocks give one. No clock enters this calculation.
 
+**Which isometries?** For $K(9,11,13)$ the [size test](../03_FORMALIZATION/D0/Foundation/GraphSpaceNoIsometry.lean#L26-L51) proves that every size-preserving permutation of the zones is the identity (`D0-GRAPH-SPACE-NO-ISOMETRY-001`). Their indicator vectors have distinct squared norms. Yet dividing each by the square root of its size gives an orthonormal basis of the zone-constant space. Mapping that basis to three orthogonal unit axes is a linear isometry. The existence of this map neither permutes zones of unequal sizes nor privileges one physical assignment of axes.
+
 [`D0-IM-003`](../03_FORMALIZATION/D0/IM/ContinuumFromFractalTick.lean#L56-L78) gives $A(s+t)=A(s)A(t)/A_0$ for $A(t)=A_0\varphi^{-t}$ and $A_0\ne0$. [`D0-SMOOTH-001`](../03_FORMALIZATION/D0/Bridge/SmoothMetricBridge.lean#L6-L21) takes compatibility, nondegeneracy, heat convergence, a four-dimensional Weyl law and signature as inputs. The [flat heat limit](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06spectral1-what-converges-under-fresh-sampling) covers the specified periodic differences. The smooth interpretation in `D0-SMOOTH-MANIFOLD-PASSPORT-001` also needs the following two steps.
 
 - [`D0-RIEFFEL-GHP-CONTINUUM-OWNER-001`](../03_FORMALIZATION/D0/Bridge/RieffelGHPBridge.lean#L13-L26) requires an actual metric, a proof of convergence in it and identification of the limit ([`ASSUMP-RIEFFEL-GHP`](../02_REGISTRY/assumptions.csv#L19)).
 - [`D0-CONNES-RECONSTRUCTION-OWNER-001`](../03_FORMALIZATION/D0/Bridge/ConnesReconstructionBridge.lean#L13-L26) requires the algebraic and analytic hypotheses of reconstruction on the limit triple ([`ASSUMP-CONNES-RECONSTRUCTION`](../02_REGISTRY/assumptions.csv#L11)). Eigenvalues alone are insufficient.
 
-[`vp_smooth_manifold_passport.py`](../04_CERTIFICATES/vp_smooth_manifold_passport.py#L36-L60) checks registration and wording under `D0-BRIDGE-COMPRESSION-001`. See [§07.52](#0752-which-limit-would-finish-the-argument) for the remaining gap.
+[`vp_smooth_manifold_passport.py`](../04_CERTIFICATES/vp_smooth_manifold_passport.py#L36-L60) checks registration and wording under `D0-BRIDGE-COMPRESSION-001`. The [assumption check](../04_CERTIFICATES/vp_smooth_manifold_formalism_passport.py#L22-L44) requires named inputs and failure modes (`D0-SMOOTH-MANIFOLD-FORMALISM-PASSPORT-001`). The [algebra-compatible example](../04_CERTIFICATES/vp_inductive_spectral_triple_tower.py#L33-L58) retains a projection of zero seminorm separating two states (`D0-SMOOTH-QUANTUM-METRIC-PASSPORT-001`). Its arbitrary multiples force infinite distance, as in [Book 02 §02.15.2](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02152-bratteli-refinement-and-the-finite-dirac-compatible-leg). See [§07.52](#0752-which-limit-would-finish-the-argument) for the remaining gap.
 
 ## 07.27 Three different Laplacians
 
 | Operator | Null mode | Use |
 |---|---|---|
 | Diagonal entries $x.\mathrm{val}$ | First basis vector | [`D0-ARCHIVE-LAPLACIAN-001`](../03_FORMALIZATION/D0/Geometry/ArchiveLaplacianProperties.lean#L14-L46), positivity and kernel |
-| Simple unit cycle $L_N$ for $N\ge3$ | Constant vector | [Nearest neighbours with off-diagonal weight $-1$](../03_FORMALIZATION/D0/Geometry/ArchiveLaplacianPhaseNaturality.lean#L24-L43), Dirichlet energy and seam |
+| Simple unit cycle $L_N$ for $N\ge3$ | Constant vector | [Nearest neighbours with off-diagonal weight $-1$](../03_FORMALIZATION/D0/Geometry/ArchiveLaplacianPhaseNaturality.lean#L24-L43) (`D0-ARCHIVE-LAPLACIAN-PHASE-NATURALITY`), Dirichlet energy and seam |
 | Sum of four simple cycle Laplacians on separate axes, scaled by $N^2$ | Constant vector | [Flat product model](../03_FORMALIZATION/D0/Geometry/ArchiveRoleProductLaplacian.lean#L117-L126) with periods normalized to one |
+
+The [four roles](../03_FORMALIZATION/D0/Geometry/ArchiveRoleEquivalence.lean#L46-L56) are assigned signs in a separate definition (`D0-ARCHIVE-ROLE-SIGNATURE-SEPARATION-001`). The [rational Hodge decomposition on the scene](../03_FORMALIZATION/D0/Geometry/SceneHodgeDecomposition.lean#L151-L163) uses the tripartite incidence maps (`D0-HODGE-001`). Neither choice turns the four-axis sum into a wave operator.
 
 The diagonal operator sends the constant one to the vector of indices. For $N=2$, a simple edge and a forward periodic difference give different Laplacians. The former has degree one, the latter counts both arcs and has degree two. Their four-axis sums have unscaled diagonal entries 4 and 8. They agree for $N\ge3$. See the [two-site test](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#06spectral1-what-converges-under-fresh-sampling).
 
@@ -1162,7 +1089,9 @@ For $N\ge3$, the only nonzero rows of the [unscaled difference](../03_FORMALIZAT
 independent. Hence $(\operatorname{rank}C,\|C\|_{\rm HS}^2,\langle C,B\rangle)=(2,4,-2)$ in the Frobenius pairing. At $N=2$ only the middle
 row survives, returning $f_1-f_0$. The [triple](../03_FORMALIZATION/D0/Geometry/ArchiveSeamCanonicity.lean#L175-L191) is $(1,2,1)$. Independent permutations of input and output labels preserve the sum of squares
 ([`D0-ARCHIVE-SEAM-CANONICITY-001`](../03_FORMALIZATION/D0/Geometry/ArchiveSeamCanonicity.lean#L381-L395)). Starting at $n=0$,
-the first $m+1$ squared norms therefore sum to $2+4m$.
+the first $m+1$ squared norms therefore sum to $2+4m$. A [single squared norm](../03_FORMALIZATION/D0/Geometry/ArchiveCurvatureDensity.lean#L21-L33) vanishes exactly when the two operators intertwine (`D0-ARCHIVE-SEAM-CURVATURE-001`).
+
+**Three comparisons.** For the [record kernel](../03_FORMALIZATION/D0/Geometry/ArchiveRefinementTower.lean#L102-L104), [entrywise equality](../03_FORMALIZATION/D0/Geometry/ArchiveCurvatureObstruction.lean#L5-L20) holds by the recursive definition (`D0-GEOM-OBSTRUCT-001`). For the cycle Laplacian and $n>1$, the fine vertices $n+2,1$ are nonadjacent but project to the neighbours $0,1$. This [entrywise defect](../03_FORMALIZATION/D0/Geometry/ArchivePhaseCurvatureObstruction.lean#L102-L160) (`D0-ARCHIVE-PHASE-CURVATURE`) tests individual entries. The intertwining test above instead compares the full actions on lifted vectors.
 
 In four dimensions take the sum of the four single-axis operators acting on separate factors. In the [difference of the two transports](../03_FORMALIZATION/D0/Geometry/ArchiveSeamCurvatureScope.lean#L148-L171) each summand replaces one factor of $B^{\otimes4}$ by
 $C$. Write $b=\|B\|_{\rm HS}^2=N+1$. The four squares and twelve ordered cross terms give
@@ -1213,7 +1142,7 @@ The linear term is $\varepsilon\langle G,D\rangle$. The [quadratic expansion](..
 For the canonical seam the [row sums](../03_FORMALIZATION/D0/Geometry/ArchiveBianchiIdentity.lean#L7-L57) of both Laplacians vanish.
 Since $B\mathbf1=\mathbf1$, this gives $C\mathbf1=0$ and $G\mathbf1=0$. It says nothing yet about $G^\top\mathbf1$.
 
-In the [finite action](../03_FORMALIZATION/D0/Geometry/ArchiveActionFunctional.lean#L8-L25) $\sum_{j=0}^{m-1}\|C_j\|_{\rm HS}^2$ with $C_j=L_{j+1}B_j-B_jL_j$, an interior $L_n$ occurs twice.
+In the [finite action](../03_FORMALIZATION/D0/Geometry/ArchiveActionFunctional.lean#L8-L25) $\sum_{j=0}^{m-1}\|C_j\|_{\rm HS}^2$ with $C_j=L_{j+1}B_j-B_jL_j$, the sum vanishes exactly when every included step intertwines (`D0-ARCHIVE-ACTION-001`). An interior $L_n$ occurs twice.
 For $0<n<m$ its variation adds $\varepsilon DB_{n-1}$ to $C_{n-1}$ and subtracts $\varepsilon B_nD$ from $C_n$. Expanding both squares gives the unrestricted gradient
 
 $$
@@ -1241,8 +1170,7 @@ factor $a$ and the identification of the observables.
 
 The seam is a matrix on a specified refinement. The density
 in [§07.12](#0712-from-cycle-frequency-to-a-possible-matter-observable) counts weighted cycles per volume. An equality
-between a matrix variation and a physical stress cannot follow
-by replacing both with a scalar called curvature.
+between a matrix variation and a physical stress cannot follow by replacing both with a scalar called curvature.
 
 To test such an equality, construct the source independently of the seam gradient on
 the same preparation. Compute its work against each admissible local perturbation.
@@ -1253,39 +1181,32 @@ A source obtained by projecting $G$ will pass the pairing test by construction. 
 projection code. It supplies no evidence that the projected tensor is the one carried by the matter state.
 
 The scalar Poisson problem in [§07.32](#0732-the-missing-mode-in-the-poisson-equation) illustrates what information
-a restricted test family leaves undetermined. A physical
-reduction to that problem would have to specify the scalar variable,
-source, boundary and linearization of the complete action.
+a restricted test family leaves undetermined. A physical reduction to that problem would have to specify the scalar variable, source, boundary and linearization of the complete action.
 
 ### What the proposed clock identity assumes
 
 Suppose a period $\tau$ in the rest frame measures one complete cycle, as in §07.12. Its ordinary rest frequency is $1/\tau$,
 its angular frequency $\omega_0=2\pi/\tau$ in radians per unit time. Use $c=\hbar=1$. Take a unit
-tick in a chosen frame. Suppose the external displacement $\Delta x$ and an
-internal displacement $\Delta s$ satisfy the quadratic budget
+tick in a chosen frame. Suppose the external displacement $\Delta x$ and an internal displacement $\Delta s$ satisfy the quadratic budget
 
 $$
 \|\Delta x\|^2+\|\Delta s\|^2=1.
 $$
 
-With $v=\|\Delta x\|$ and internal time increment
-$\Delta\tau=\|\Delta s\|$ this gives
+With $v=\|\Delta x\|$ and internal time increment $\Delta\tau=\|\Delta s\|$ this gives
 
 $$
 \Delta\tau=\sqrt{1-v^2},\qquad
 \gamma=\frac{1}{\sqrt{1-v^2}}\quad(0\le v<1).
 $$
 
-At $v=1$ the increment vanishes and this formula gives
-no finite $\gamma$. For a series of unit ticks add the
+At $v=1$ the increment vanishes and this formula gives no finite $\gamma$. For a series of unit ticks add the
 increments $\sqrt{1-v_j^2}$. For instance, two velocities $3/5$ and $-3/5$ on a line give $8/5$ in total,
 while two ticks at their mean velocity give $2$. More generally the vectors $(\mathbf v_j,\sqrt{1-\|\mathbf v_j\|^2})$ have unit length. Their mean has length strictly below one if two velocities differ. Its last component is therefore smaller than the value computed at the mean velocity.
 
 The formula uses orthogonality, the quadratic budget and the reading of the internal
 displacement as time. Keeping the same two labels while imposing an additive budget
-$\|\Delta x\|+\|\Delta s\|=1$ instead gives $1-v$. For instance at $v=3/5$ the two answers are
-$4/5$ and $2/5$. Distinguishing the two clocks
-requires more than the existence of separate labels.
+$\|\Delta x\|+\|\Delta s\|=1$ instead gives $1-v$. For instance at $v=3/5$ the two answers are $4/5$ and $2/5$. Distinguishing the two clocks requires more than the existence of separate labels.
 
 With $\|\mathbf v\|=v$, the assignments
 
@@ -1300,19 +1221,13 @@ E^2-\|\mathbf p\|^2
 =\gamma^2(1-v^2)\omega_0^2=\omega_0^2.
 $$
 
-A relation among numbers in one frame does not specify how two
-readers transform their observations. A proof of covariance would
-also require a transformation law for the clock, periods, counting
-of cycles and volume element appearing in the density.
+A relation among numbers in one frame does not specify how two readers transform their observations. A proof of covariance would
+also require a transformation law for the clock, periods, counting of cycles and volume element appearing in the density.
 
-For refinement one must specify how a coarse tick is represented by fine
-ticks. Even when total external displacement and duration agree, the opposite
-motions above give less internal time than the stationary pair. Applying
-the same rule independently at each resolution does not prove compatibility.
+For refinement one must specify how a coarse tick is represented by fine ticks. Even when total external displacement and duration agree, the opposite
+motions above give less internal time than the stationary pair. Applying the same rule independently at each resolution does not prove compatibility.
 
-For the field equation the required quantity is the variation of the full price with respect
-to each physical degree of freedom. A dispersion
-identity in one frame leaves that task open.
+For the field equation the required quantity is the variation of the full price with respect to each physical degree of freedom. A dispersion identity in one frame leaves that task open.
 
 ## 07.31 Which stress is visible to a variation?
 
@@ -1327,7 +1242,7 @@ Two Lean records describe these same tests (`D0-ARCHIVE-VARIATION-DUAL-001`). On
 The other proves [`PhaseLocalSupport`](../03_FORMALIZATION/D0/Geometry/ArchiveVariationSpace.lean#L14-L21), defined as `True`. The [conversions](../03_FORMALIZATION/D0/Geometry/ArchiveVariationDomains.lean#L22-L37) keep the same matrix.
 Neither requires edge support. Both [discard the skew part](../03_FORMALIZATION/D0/Geometry/ArchiveVariationDual.lean#L16-L46).
 
-**Conservation.** The [canonical representative](../03_FORMALIZATION/D0/Geometry/ArchiveStressRepresentative.lean#L12-L35) is $S$. The counterexample there allows arbitrary input. Even imposing $G\mathbf1=0$ does not ensure $S\mathbf1=0$. For example,
+**Conservation.** The [row-sum law](../03_FORMALIZATION/D0/Geometry/ArchiveBianchiIdentity.lean#L55-L85) forces a source equal to the seam gradient to have zero row sums (`D0-ARCHIVE-BIANCHI-001`). The [canonical representative](../03_FORMALIZATION/D0/Geometry/ArchiveStressRepresentative.lean#L12-L35) is $S$. The counterexample there allows arbitrary input. Even imposing $G\mathbf1=0$ does not ensure $S\mathbf1=0$. For example,
 
 $$
 G=\begin{pmatrix}1&-1\\0&0\end{pmatrix}
@@ -1347,8 +1262,7 @@ $$
 \langle T,D\rangle=\langle S,HDH\rangle=\langle G,D\rangle.
 $$
 
-When $G\mathbf1=0$, the scalar $\mathbf1^\top S\mathbf1$ is
-zero. Writing $v=S\mathbf1$, the same formula reduces to
+When $G\mathbf1=0$, the scalar $\mathbf1^\top S\mathbf1$ is zero. Writing $v=S\mathbf1$, the same formula reduces to
 
 $$
 T=S-\frac1N(v\mathbf1^\top+\mathbf1v^\top).
@@ -1358,7 +1272,7 @@ The [implemented formula](../03_FORMALIZATION/D0/Frozen/ConservedStressProjectio
 [testing two representatives against their difference](../03_FORMALIZATION/D0/Geometry/ArchiveVariationDomains.lean#L61-L98). Its squared norm must vanish. See `D0-ARCHIVE-STRESS-REP-001` and `D0-ARCHIVE-STRESS-CONSERVATION-001`.
 
 **Locality.** For $i\ne j$ put $E_{ij}=(e_i-e_j)(e_i-e_j)^\top$. The tests for all $i<j$ form a basis since $D=\sum_{i<j}(-D_{ij})E_{ij}$ by symmetry and the row sums. Varying one unscaled edge conductance gives just $E_{ij}$
-and measures $T_{ii}+T_{jj}-2T_{ij}$ for symmetric $T$. A constant matrix is invisible. A shift by $cI$ contributes $2c$ on this test. The [trace restriction](../03_FORMALIZATION/D0/Gravity/VariationalCarrierAudit.lean#L67-L71) needed to remove such shifts is extra.
+and measures $T_{ii}+T_{jj}-2T_{ij}$ for symmetric $T$. A constant matrix is invisible. A shift by $cI$ contributes $2c$ on this test. The [trace restriction](../03_FORMALIZATION/D0/Gravity/VariationalCarrierAudit.lean#L67-L71) needed to remove such shifts is extra (`D0-GRAVITY-VARIATIONAL-CARRIER-AUDIT-001`).
 
 On a four-cycle the conserved difference
 $E_{02}-E_{13}$ pairs to zero on all four edges, yet to $4$ on $E_{02}$. Indeed $\langle E_{ij},E_{kl}\rangle$ is the squared dot product of the two endpoint differences. The
@@ -1366,9 +1280,9 @@ $E_{02}-E_{13}$ pairs to zero on all four edges, yet to $4$ on $E_{02}$. Indeed 
 
 **Which graph?** On the four-role product, edge weights [parametrize local tests](../03_FORMALIZATION/D0/Geometry/ArchiveLocalLaplacianVariation.lean#L375-L432) (`D0-ARCHIVE-LOCAL-LAPLACIAN-VARIATION-ISOMORPHISM-001`). With $N=n+2$ sites per axis the [scale](../03_FORMALIZATION/D0/Geometry/ArchivePhaseEdgeMetricScale.lean#L31-L39) multiplying $E_{ij}$ is $N^2$. For symmetric sources [agreement on those tests amounts to agreement on scaled edge readings](../02_REGISTRY/research/certificates/a4d_native_edge_source.lean#L113-L137). The [scalar identities](../03_FORMALIZATION/D0/Geometry/ArchiveStressEdgeReadout.lean#L27-L43) in `D0-ARCHIVE-STRESS-EDGE-READOUT-001` cover diagonal and constant sources.
 
-Return to **one unscaled cycle** with $N\ge3$. The [matter prescription](../03_FORMALIZATION/D0/Matter/ArchiveStressCoupling.lean#L8-L45) uses $T=\alpha L$ with the anomaly sum as $\alpha$. This is symmetric and conserved for any $\alpha$ and vanishes when the anomaly cancels. In the canonical seam, only row zero of $G$ survives, with $4$ on the diagonal and $-2$ at both neighbours. Thus on edges $01,12$ the readings of $G$ are $(6,0)$ and those of $T$ are $(6\alpha,6\alpha)$. The [squared discrepancy](../02_REGISTRY/research/A4D_NATIVE_EDGE_SOURCE_QUOTIENT.md#L168-L205) is $18+72(\alpha-1/2)^2$. This rules out this source even for two local tests. The bound refers to this normalization and source class.
+Return to **one unscaled cycle** with $N\ge3$. The [matter prescription](../03_FORMALIZATION/D0/Matter/ArchiveStressCoupling.lean#L8-L45) uses $T=\alpha L$ with the anomaly sum as $\alpha$. This is symmetric and conserved for any $\alpha$ and vanishes when the anomaly cancels (`D0-MATTER-STRESS-COUPLING-001`). In the canonical seam, only row zero of $G$ survives, with $4$ on the diagonal and $-2$ at both neighbours. Thus on edges $01,12$ the readings of $G$ are $(6,0)$ and those of $T$ are $(6\alpha,6\alpha)$. The [squared discrepancy](../02_REGISTRY/research/A4D_NATIVE_EDGE_SOURCE_QUOTIENT.md#L168-L205) is $18+72(\alpha-1/2)^2$. This rules out this source even for two local tests. The bound refers to this normalization and source class.
 
-A separate [compensator identity](../03_FORMALIZATION/D0/Gravity/A2CompensatorNoether.lean#L216-L225) uses the unsigned endpoint sum $B_+$. It gives $R_{\rm diag}+B_+R_{\rm edge}=0$. To conclude $B_+R_{\rm edge}=0$ one still needs the diagonal equation, as in the [normal-equation hypothesis](../03_FORMALIZATION/D0/Gravity/A2CompensatorNoether.lean#L373-L385). See [§07.41](#the-edge-derivative-and-the-conserved-matrix) for the uncorrected response.
+A separate [compensator identity](../03_FORMALIZATION/D0/Gravity/A2CompensatorNoether.lean#L216-L225) uses the unsigned endpoint sum $B_+$. It gives $R_{\rm diag}+B_+R_{\rm edge}=0$ (`D0-A2-COMPENSATOR-NOETHER-RESEARCH-001`). To conclude $B_+R_{\rm edge}=0$ one still needs the diagonal equation, as in the [normal-equation hypothesis](../03_FORMALIZATION/D0/Gravity/A2CompensatorNoether.lean#L373-L385). See [§07.41](#the-edge-derivative-and-the-conserved-matrix) for the uncorrected response.
 
 ### 07.31a What does the first variation leave free?
 
@@ -1378,26 +1292,26 @@ $$
 1+x+\alpha x^2=\alpha(x+1/(2\alpha))^2+1-1/(4\alpha)>0.
 $$
 
-At $\alpha=1/4$ the factor can vanish at $x=-2$. The [positive quadratic form](../03_FORMALIZATION/D0/Geometry/A4DConstitutiveKernelClassification.lean#L94-L119) uses the counting inner product. It does not select $\alpha$. Since $H^2=H^\top H$, the derivative $W_\alpha''(0)=2\alpha H^2$ separates the choices whenever $H\ne0$.
+At $\alpha=1/4$ the factor can vanish at $x=-2$. The [positive quadratic form](../03_FORMALIZATION/D0/Geometry/A4DConstitutiveKernelClassification.lean#L94-L119) uses the counting inner product. It does not select $\alpha$. Since $H^2=H^\top H$, the derivative $W_\alpha''(0)=2\alpha H^2$ separates the choices whenever $H\ne0$ (`D0-CONSTITUTIVE-KERNEL-FAMILY-001`).
 
-**Transport.** Even [preserving a given form](../03_FORMALIZATION/D0/Geometry/A4DConstitutiveHolonomyStabilizer.lean#L28-L60) leaves room for different transports. For instance the identity and a quarter turn both preserve the Euclidean form. For a moving frame write $Q(t)=I+tG+t^2K/2$, where $G$ is now a generator. Multiplying out gives $Q(t)^{-1}=I-tG+t^2(2G^2-K)/2+O(t^3)$ near zero. Hence
+**Transport.** Even [preserving a given form](../03_FORMALIZATION/D0/Geometry/A4DConstitutiveHolonomyStabilizer.lean#L28-L60) leaves room for different transports. For instance the identity and a quarter turn both preserve the Euclidean form (`D0-CONSTITUTIVE-HOLONOMY-COMPATIBILITY-001`). For a moving frame write $Q(t)=I+tG+t^2K/2$, where $G$ is now a generator. Multiplying out gives $Q(t)^{-1}=I-tG+t^2(2G^2-K)/2+O(t^3)$ near zero. Hence
 
 $$
 \left.\frac{d^2}{dt^2}\left(Q(t)^{-\top}Q(t)^{-1}\right)\right|_{t=0}
 =2(G^\top)^2+2G^\top G+2G^2-K^\top-K.
 $$
 
-The [rational coefficient calculation](../03_FORMALIZATION/D0/Geometry/A4DSecondOrderCartanCongruence.lean#L78-L111) also treats $Q^{-\top}B_0Q^{-1}$, with the middle weight $B_0$ retained in every product. Choosing $K=G^2$ uses exponential evolution through this order. If the generator on the moved background is $G+t\,Dg$, the mixed $st$ term in the composition instead requires $K=G^2+Dg$. The [formal implication](../03_FORMALIZATION/D0/Geometry/A4DActionGroupoidSecondJet.lean#L53-L67) assumes exact equality of the displayed polynomials for all rational $s,t$. It supplies no $Dg$.
+The [rational coefficient calculation](../03_FORMALIZATION/D0/Geometry/A4DSecondOrderCartanCongruence.lean#L78-L111) also treats $Q^{-\top}B_0Q^{-1}$, with the middle weight $B_0$ retained in every product (`D0-A4D-SECOND-ORDER-ENERGY-COVARIANCE-001`). Choosing $K=G^2$ uses exponential evolution through this order. If the generator on the moved background is $G+t\,Dg$, the mixed $st$ term in the composition instead requires $K=G^2+Dg$. The [formal implication](../03_FORMALIZATION/D0/Geometry/A4DActionGroupoidSecondJet.lean#L53-L67) assumes exact equality of the displayed polynomials for all rational $s,t$. It supplies no $Dg$.
 
-For example, $T_{xy}\mapsto P_xT_{xy}P_y^{-1}$ preserves [identity, composition and reversal](../03_FORMALIZATION/D0/Geometry/A4DHorizontalDressingSecondJetFreedom.lean#L23-L71) by cancellation at the shared endpoint. Take $P_x=P_y=\operatorname{diag}(1+a t^2,1)$, $a\ge0$. Conjugating the identity does nothing. For the [swap](../03_FORMALIZATION/D0/Geometry/A4DHorizontalDressingSecondJetFreedom.lean#L222-L265) the upper right entry becomes $1+a t^2$. Its centred second difference at zero with step $1/2$ is $a/2$ before division by the squared step. The constant and linear terms agree for $a=1,2$.
+For example, $T_{xy}\mapsto P_xT_{xy}P_y^{-1}$ preserves [identity, composition and reversal](../03_FORMALIZATION/D0/Geometry/A4DHorizontalDressingSecondJetFreedom.lean#L23-L71) by cancellation at the shared endpoint. Take $P_x=P_y=\operatorname{diag}(1+a t^2,1)$, $a\ge0$. Conjugating the identity does nothing. For the [swap](../03_FORMALIZATION/D0/Geometry/A4DHorizontalDressingSecondJetFreedom.lean#L222-L265) the upper right entry becomes $1+a t^2$. Its centred second difference at zero with step $1/2$ is $a/2$ before division by the squared step. The constant and linear terms agree for $a=1,2$ (`D0-A4D-HORIZONTAL-DRESSING-SECOND-JET-001`).
 
-**A test on a cycle.** On $N\ge3$ sites set $(U\psi)_j=\psi_{j+1}$, $D=N(U-U^{-1})/2$, $G=M_\xi D$ with $M_\xi$ pointwise multiplication, and $h=N(U-I)\xi$. The [commutator](../03_FORMALIZATION/D0/Geometry/A4DScalarBackgroundWordMixing.lean#L92-L96) $GU-UG=-M_h(U^2-I)/2$ already mixes two shifts with an on-site term. A related [four-role flux](../03_FORMALIZATION/D0/Geometry/A4DStaggeredFirstJetPathExpansion.lean#L23-L51) contains the average of $U_s$ and $U_sU_r^{-1}$. Concatenating paths alone would not determine the two weights.
+**A test on a cycle.** On $N\ge3$ sites set $(U\psi)_j=\psi_{j+1}$, $D=N(U-U^{-1})/2$, $G=M_\xi D$ with $M_\xi$ pointwise multiplication, and $h=N(U-I)\xi$. The [commutator](../03_FORMALIZATION/D0/Geometry/A4DScalarBackgroundWordMixing.lean#L92-L96) $GU-UG=-M_h(U^2-I)/2$ already mixes two shifts with an on-site term (`D0-A4D-SCALAR-BACKGROUND-WORD-MIXING-001`). A related [four-role flux](../03_FORMALIZATION/D0/Geometry/A4DStaggeredFirstJetPathExpansion.lean#L23-L51) contains the average of $U_s$ and $U_sU_r^{-1}$ (`D0-A4D-STAGGERED-FIRST-JET-PATH-EXPANSION-001`). Concatenating paths alone would not determine the two weights.
 
-Take $\xi=e_0$. Then $G^2=0$ and $h_1=0$. At site $+1$ the exponential formula gives $2(G^\top G)_{11}=N^2/2$. The [proposed cell expression](../03_FORMALIZATION/D0/Geometry/A4DScalarDeltaSecondJet.lean#L640-L660) $(M_bU+U^{-1}M_b)/2+2cM_{h^2}$ has zero there for every $b,c$. Also, delta generators at neighbouring sites [do not commute](../03_FORMALIZATION/D0/Geometry/A4DAffineMatterLiftObstruction.lean#L56-L91), blocking a background-independent additive representation of both.
+Take $\xi=e_0$. Then $G^2=0$ and $h_1=0$. At site $+1$ the exponential formula gives $2(G^\top G)_{11}=N^2/2$. The [proposed cell expression](../03_FORMALIZATION/D0/Geometry/A4DScalarDeltaSecondJet.lean#L640-L660) $(M_bU+U^{-1}M_b)/2+2cM_{h^2}$ has zero there for every $b,c$ (`D0-A4D-DELTA-CARTAN-EXPONENTIAL-NOGO-001`). Also, delta generators at neighbouring sites [do not commute](../03_FORMALIZATION/D0/Geometry/A4DAffineMatterLiftObstruction.lean#L56-L91), blocking a background-independent additive representation of both.
 
-For the [rule using the value of $\xi$ at the output site](../03_FORMALIZATION/D0/Geometry/A4DScalarAdvectiveGroupoidObstruction.lean#L126-L156) the prescribed background derivative gives $K=M_{\xi^2}D^2$. For $\xi=e_0$ only row zero of $K$ can contribute. At $(+1,-1)$ the Hessian formula leaves $2G_{0,1}G_{0,-1}=-N^2/2$. For $N\ge5$ [no single elementary cell contains both sites](../03_FORMALIZATION/D0/Geometry/A4DScalarAdvectiveGroupoidObstruction.lean#L222-L263). This excludes direct support on those cells for that Hessian. Larger patches and elimination of auxiliary fields require separate tests.
+For the [rule using the value of $\xi$ at the output site](../03_FORMALIZATION/D0/Geometry/A4DScalarAdvectiveGroupoidObstruction.lean#L126-L156) the prescribed background derivative gives $K=M_{\xi^2}D^2$ (`D0-A4D-SCALAR-ADVECTIVE-GROUPOID-001`). For $\xi=e_0$ only row zero of $K$ can contribute. At $(+1,-1)$ the Hessian formula leaves $2G_{0,1}G_{0,-1}=-N^2/2$. For $N\ge5$ [no single elementary cell contains both sites](../03_FORMALIZATION/D0/Geometry/A4DScalarAdvectiveGroupoidObstruction.lean#L222-L263). This excludes direct support on those cells for that Hessian (`D0-A4D-OUTPUT-SITE-LOCAL-CELL-NOGO-001`). Larger patches and elimination of auxiliary fields require separate tests.
 
-A physical application must derive the variations or show their cancellation in the complete equations. In particular, when a differential moves, [its product-rule terms](../03_FORMALIZATION/D0/Geometry/A4DMovingDifferentialSecondJet.lean#L43-L53) enter too. A [vanishing parent variation](../03_FORMALIZATION/D0/Geometry/A4DPathWordParentWard.lean#L331-L335) can leave two independent Euler contributions with zero sum.
+A physical application must derive the variations or show their cancellation in the complete equations. In particular, when a differential moves, [its product-rule terms](../03_FORMALIZATION/D0/Geometry/A4DMovingDifferentialSecondJet.lean#L43-L53) enter too. A [vanishing parent variation](../03_FORMALIZATION/D0/Geometry/A4DPathWordParentWard.lean#L331-L335) can leave two independent Euler contributions with zero sum (`D0-MOVING-D-PARENT-WARD-001`).
 
 ## 07.32 The missing mode in the Poisson equation
 
@@ -1409,8 +1323,7 @@ $$
 
 The constant vector is in the kernel. Conversely, $\phi^\top L\phi$ is the sum of
 squared edge differences, so any null vector is constant by connectivity. Since
-$L$ is symmetric, its image is exactly the zero-sum space. Thus a solution exists
-precisely when $\sum_i\rho_i=0$, and any two solutions differ by a constant.
+$L$ is symmetric, its image is exactly the zero-sum space. Thus a solution exists precisely when $\sum_i\rho_i=0$, and any two solutions differ by a constant.
 
 The Lean statements [`poisson_requires_neutral_source`](../03_FORMALIZATION/D0/Geometry/ArchivePoissonEquation.lean#L12-L34) and [`poisson_solution_unique_mod_constant`](../03_FORMALIZATION/D0/Geometry/ArchivePoissonEquation.lean#L108-L126) give necessity and uniqueness
 modulo constants (`D0-ARCHIVE-WEAK-FIELD-001`). The latter takes neutrality and two solutions for the **same** source as inputs. Existence above follows from $\operatorname{im}L=(\ker L^\top)^\perp$.
@@ -1457,111 +1370,83 @@ They cannot be a neutral Poisson source on a nonempty graph.
 | Symmetric $L$ and positive weights | Diagonal terms and twice the unordered off-diagonal sum in $\operatorname{Tr}(\Delta^2)$ | [`heat_trace_sq_exact_decomposition`](../03_FORMALIZATION/D0/Geometry/HeatTraceA2Decomposition.lean#L15-L30), [§07.6](#076-geometric-heat-trace-and-einstein-interface) |
 | Nonempty finite space, entry bound on $L$ and positive density floor | Absolute bound on $\operatorname{Tr}(\Delta^k)$ for integer $k\ge0$ | [`higher_curvature_suppression_by_floor`](../03_FORMALIZATION/D0/Geometry/HigherCurvatureSuppression.lean#L63-L77) |
 
-An application needs a map between the rows. In particular the scalar
-potential, an edge conductance and a
-metric perturbation have different
-domains. Showing that they arise as
-restrictions of one action requires a
-comparison of their variations under
-the same change of physical inputs.
+An application needs a map between the rows. In particular the scalar potential, an edge conductance and a metric perturbation have different domains. Showing that they arise as restrictions of one action requires a
+comparison of their variations under the same change of physical inputs.
 
-The numerical coefficient of a heat expansion also depends on the
-heat variable and scale. For example, replacing $L$ by $aL$ at fixed weights, $a>0$, replaces
+The numerical coefficient of a heat expansion also depends on the heat variable and scale. For example, replacing $L$ by $aL$ at fixed weights, $a>0$, replaces
 $\Theta(u)$ by $\Theta(au)$. The coefficient of $u^k$ is then multiplied by $a^k$. A ratio measured on the spectrum in one
 normalization has to be converted before comparison with another spectrum.
 
 [`DimensionlessCoreTraces` and `ExternalSICalibration`](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean#L5-L35) store separate inputs. The calibrated action is $c_0 a_0+c_2 a_2$.
 One may form $a_0/a_2$ for $a_2\ne0$ and $c_0/c_2$ for $c_2\ne0$.
-The function `derive_physical_observables` copies $H_0$, $G_N$ and $\Lambda$ from the calibration record.
-Neither ratio fixes those fields.
+The function `derive_physical_observables` copies $H_0$, $G_N$ and $\Lambda$ from the calibration record. Neither ratio fixes those fields.
 
-Two historical proposals below illustrate why compatibility
-across levels matters. Neither a classification of all possible
-spatial topologies nor an independent resolution of a gauge theory
+Two historical proposals below illustrate why compatibility across levels matters. Neither a classification of all possible spatial topologies nor an independent resolution of a gauge theory
 mass gap is needed to use the [curved family in §07.0](#070-from-verification-to-the-field-equations).
 
 ### 07.33.1 Does an inverse system have a spherical limit?
 
 **Question.** The proposed D0-3-manifold consists of finite triangulated stages
 $T_k$ with continuous bonding maps $p_k:T_{k+1}\to T_k$. Here $T_k$ means the geometric realization with its topology. Its inverse limit consists of sequences with $p_k(x_{k+1})=x_k$, with the subspace topology from the product. A proposed test of simple connectivity
-asks for certificates contracting every edge loop at sufficiently fine stages,
-compatible with the projections. What follows about the limit?
+asks for certificates contracting every edge loop at sufficiently fine stages, compatible with the projections. What follows about the limit?
 
-**Which limit?** The [archive projection](../03_FORMALIZATION/D0/Geometry/ArchiveRefinementTower.lean#L65-L82) reduces an index modulo the number of modes. With surjective maps and nonempty stages, [choosing preimages](../03_FORMALIZATION/D0/Geometry/ArchiveRefinementTower.lean#L141-L168) produces a coherent sequence. If the stages are finite discrete sets, two distinct sequences are separated by a coordinate cylinder that is both open and closed. A nontrivial connected sphere cannot result in that topology. The [internal bound](../04_CERTIFICATES/vp_smooth_manifold_internal_limit.py) on a geometric series does not identify a smooth limit either. See [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#what-survives-repeated-refinement) for the record being retained.
+**Which limit?** The [archive projection](../03_FORMALIZATION/D0/Geometry/ArchiveRefinementTower.lean#L65-L82) reduces an index modulo the number of modes (`D0-ARCHIVE-TOWER-001`). With surjective maps and nonempty stages, [choosing preimages](../03_FORMALIZATION/D0/Geometry/ArchiveRefinementTower.lean#L141-L168) produces a coherent sequence. If the stages are finite discrete sets, two distinct sequences are separated by a coordinate cylinder that is both open and closed. A nontrivial connected sphere cannot result in that topology. The [internal bound](../04_CERTIFICATES/vp_smooth_manifold_internal_limit.py) on a geometric series does not identify a smooth limit either. See [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#what-survives-repeated-refinement) for the record being retained.
 
 For geometric realizations, distinguish a three-dimensional complex from a
-closed three-manifold. A complex can have singular
-links. A triangulated three-ball is simply connected
-but has a boundary. For a *closed, connected, simply
+closed three-manifold. A complex can have singular links. A triangulated three-ball is simply connected but has a boundary. For a *closed, connected, simply
 connected three-manifold*, the [Poincaré theorem](https://www.claymath.org/millennium/poincare-conjecture/)
 gives a space homeomorphic to $S^3$. Here [closed](https://www.claymath.org/wp-content/uploads/2022/06/poincare.pdf#page=1) means compact without boundary. An application at each finite stage
 requires the manifold and closedness hypotheses.
 
-Even when every stage is the same triangulated $S^3$, the bonding
-maps matter. Consider two towers with that common stage.
+Even when every stage is the same triangulated $S^3$, the bonding maps matter. Consider two towers with that common stage.
 
 - **Identity maps.** A coherent sequence is constant, with its value
   freely chosen on $S^3$. The inverse limit is a copy of $S^3$.
 - **Constant maps to a fixed vertex.** Every coordinate of a coherent
   sequence must be that vertex. The inverse limit is a point.
 
-Both choices of maps are simplicial and have finite descriptions.
-The second example is excluded if the contract requires
-surjections. Its purpose is to identify the role of bonding
+Both choices of maps are simplicial and have finite descriptions. The second example is excluded if the contract requires surjections. Its purpose is to identify the role of bonding
 hypotheses. It does not dismiss a stronger contract containing them.
 
 **What if the maps are onto?** Consider continuous bonding maps. Write a point on $S^3$ as $(z,y)\in\mathbb C\times\mathbb R^2$ with $|z|^2+\|y\|^2=1$. Keep $y$ fixed and send $z$ to $z^2/|z|$ for $z\ne0$ and $0$ to $0$.
 The modulus stays fixed, giving continuity at $z=0$. At positive modulus this map doubles the angle.
 Every such target has two preimages with positive local orientation, so the map is onto and has degree two.
-The induced map on top homology multiplies by two. Iterated compositions have degree $2^j$ after
-$j$ steps. No stage has a noncontractible loop.
+The induced map on top homology multiplies by two. Iterated compositions have degree $2^j$ after $j$ steps. No stage has a noncontractible loop.
 
 The inverse limit in this example fails even local connectedness away from $z=0$. Restrict $y$ to an open disk inside the unit disk and the initial angle to a short open arc.
 Each successive angle has two continuous inverse branches over each previous choice. Thus this open set of sequences is a product of the disk, the arc and an infinite binary sequence space. Fixing any finite list of choices gives an open cylinder. Every connected subset has a single binary sequence, but no such fibre contains a neighbourhood.
 Both towers have simply connected stages. This comparison tests stagewise loop data and surjectivity only.
 It does not assert compatible choices of all the proposed contractions or a simplicial self-map on one fixed triangulation.
 
-To use a proposed $\kappa$-stability criterion, specify
-what the tests preserve, which bonding maps are allowed
-and the comparison between stages. Prove the asserted
-pro-homotopy equivalence or homeomorphism in the specified
-category. A sufficient special case for a
-homeomorphism is a tower of spheres whose bonding maps are
-all homeomorphisms. The first coordinate then determines
-a unique coherent lift, continuous in each coordinate.
+To use a proposed $\kappa$-stability criterion, specify what the tests preserve, which bonding maps are allowed and the comparison between stages. Prove the asserted
+pro-homotopy equivalence or homeomorphism in the specified category. A sufficient special case for a homeomorphism is a tower of spheres whose bonding maps are
+all homeomorphisms. The first coordinate then determines a unique coherent lift, continuous in each coordinate.
 
-The proposed conclusion for the wider class remains
-open. It has no role in the physical source equation.
+The proposed conclusion for the wider class remains open. It has no role in the physical source equation.
 
 ### 07.33.2 Minimal plaquette and the gauge mass gap
 
-**Proof target.** A finite set of positive cycle costs has a
-positive minimum when nonempty. The open step is a lower bound on a
-Hamiltonian spectrum, including a uniform comparison if the scene
-is refined. A positive cost for one plaquette is insufficient.
+**Proof target.** A finite set of positive cycle costs has a positive minimum when nonempty. The open step is a lower bound on a Hamiltonian spectrum, including a uniform comparison if the scene is refined. A positive cost for one plaquette is insufficient.
 
-**What a plaquette measures.** The [six assignments of the three nonzero roles](../03_FORMALIZATION/D0/Geometry/SpatialCrossRoleFluxCanonicity.lean#L114-L147) all give the Boolean flux $i\ne j$ on spatial axes. This fixes a readout under relabelling. It leaves the transport and its energy to be specified.
+**What a plaquette measures.** The [six assignments of the nonzero roles](../03_FORMALIZATION/D0/Geometry/SpatialCrossRoleFluxCanonicity.lean#L144-L150) give the same Boolean flux $i\ne j$ on spatial axes (`D0-ARCHIVE-CROSS-ROLE-CURVATURE-ORIGIN-001`). This [forces the readout](../03_FORMALIZATION/D0/Geometry/SpatialCrossRoleFluxCanonicity.lean#L123-L137) within that class of relabellings (`D0-SPATIAL-CROSS-ROLE-FLUX-CANONICITY-001`). It leaves the transport and its energy to be specified.
 
-The proposal uses a symmetry of outgoing labels invisible
-to the local tests. For a group-valued transport
-$q(\gamma)$, a loop with $q(\ell)\ne1$ can carry a detectable
-excitation if the chosen tests distinguish that holonomy. A change of basis conjugates the loop at its base. A gauge-invariant test must therefore agree on conjugate elements.
+The proposal uses a symmetry of outgoing labels invisible to the local tests. For a group-valued transport $q(\gamma)$, a loop with $q(\ell)\ne1$ can carry a detectable excitation if the chosen tests distinguish that holonomy. A change of basis conjugates the loop at its base. A gauge-invariant test must therefore agree on conjugate elements.
 
-In the [link convention](../03_FORMALIZATION/D0/Geometry/ArchiveChainConnection.lean#L25-L37), $U_r(x)$ maps the fibre at $x+r$ to the fibre at $x$. The two [path products](../03_FORMALIZATION/D0/Geometry/ArchiveChainCurvature.lean#L22-L39) $A=U_r(x)U_s(x+r)$ and $B=U_s(x)U_r(x+s)$ both start at $x+r+s$. The difference $F=A-B$ changes endpoints, while $P=AB^{-1}$ acts at $x$. This gives $F=(P-I)B$ by [composition](../03_FORMALIZATION/D0/Geometry/ArchiveChainCurvature.lean#L84-L113). For the constant [shear links](../03_FORMALIZATION/D0/Geometry/ArchiveChainCurvature.lean#L148-L158), $F=\operatorname{diag}(1,-1)$ and $P=\left(\begin{smallmatrix}3&-1\\1&0\end{smallmatrix}\right)$. A nonidentity $P$ can still [preserve a given bilinear form](../03_FORMALIZATION/D0/Geometry/A4DPathCovariantHodge.lean#L86-L123).
+In the [link convention](../03_FORMALIZATION/D0/Geometry/ArchiveChainConnection.lean#L25-L37), $U_r(x)$ maps the fibre at $x+r$ to the fibre at $x$ ([`D0-FINITE-CHAIN-LINK-TRANSPORT-001`](../03_FORMALIZATION/D0/Geometry/ArchiveChainConnection.lean#L55-L76)). The two [path products](../03_FORMALIZATION/D0/Geometry/ArchiveChainCurvature.lean#L22-L39) $A=U_r(x)U_s(x+r)$ and $B=U_s(x)U_r(x+s)$ both start at $x+r+s$. The difference $F=A-B$ changes endpoints, while $P=AB^{-1}$ acts at $x$. This gives $F=(P-I)B$ by [composition](../03_FORMALIZATION/D0/Geometry/ArchiveChainCurvature.lean#L84-L113) (`D0-FINITE-CHAIN-CURVATURE-001`). For the constant [shear links](../03_FORMALIZATION/D0/Geometry/ArchiveChainCurvature.lean#L148-L158), $F=\operatorname{diag}(1,-1)$ and $P=\left(\begin{smallmatrix}3&-1\\1&0\end{smallmatrix}\right)$. A nonidentity $P$ can still [preserve a given bilinear form](../03_FORMALIZATION/D0/Geometry/A4DPathCovariantHodge.lean#L86-L123) (`D0-PATH-HODGE-STABILIZER-001`).
 
-With the link fibre separate from the exterior algebra, [the square of the covariant differential](../03_FORMALIZATION/D0/Geometry/ArchiveCovariantCubicalDifferential.lean#L421-L425) contains the transport commutators. In particular $[d\iota+\iota d,d]=\iota d^2-d^2\iota$ by expansion. Dropping the right side needs a justification. The [centred generator on five sites](../03_FORMALIZATION/D0/Geometry/ArchiveCartanLinkNoGo.lean#L41-L62) can reach distance two where a variation of one link cannot. For the [shift variation](../03_FORMALIZATION/D0/Geometry/A4DCrossedDerivationIntegrability.lean#L256-L261) at period at least three, preserving the cycle relation requires zero sums around each cycle. Preserving commuting shifts also requires [equal mixed increments](../03_FORMALIZATION/D0/Geometry/A4DCrossedDerivationIntegrability.lean#L331-L336). These are compatibility tests for a specified transport.
+**What is lost in the linear part?** Write an affine map as $(U,a)$ acting by $z\mapsto Uz+a$. The [product](../03_FORMALIZATION/D0/Geometry/ArchiveAffineCartanConnection.lean#L65-L69) with $(V,b)$ on its right is $(UV,a+Ub)$. Thus if the two paths above have shifts $a,b$, the loop has shift $a-Pb=(a-b)+(I-P)b$. Using only the open difference $a-b$ would drop the [endpoint term](../03_FORMALIZATION/D0/Geometry/ArchiveAffineCartanConnection.lean#L603-L611) (`D0-AFFINE-CARTAN-PATH-CLOSURE-001`).
 
-**From cost to energy.**
+With the link fibre separate from the exterior algebra, [the square of the covariant differential](../03_FORMALIZATION/D0/Geometry/ArchiveCovariantCubicalDifferential.lean#L421-L425) contains the transport commutators (`D0-COEFFICIENT-COVARIANT-DIFFERENTIAL-001`). In particular $[d\iota+\iota d,d]=\iota d^2-d^2\iota$ by expansion. Dropping the right side needs a justification. The [centred generator on five sites](../03_FORMALIZATION/D0/Geometry/ArchiveCartanLinkNoGo.lean#L41-L62) gives $5/2$ at entry $(0,2)$, where a one-link tangent vanishes (`D0-CARTAN-LINK-SCOPED-NOGO-001`).
 
-Take positive step weights $W_{\rm ext}=\varphi^{-1}$
-and $W_{\rm int}=\varphi^{-2}$. For a nonempty cycle
-charged additively, with no subtraction, the cost is at
+For the scalar [shift variation](../03_FORMALIZATION/D0/Geometry/A4DCrossedDerivationIntegrability.lean#L256-L261) at period at least three, preserving the cycle relation requires zero sums around each cycle. Preserving commuting shifts also requires [equal mixed increments](../03_FORMALIZATION/D0/Geometry/A4DCrossedDerivationIntegrability.lean#L331-L336). These are necessary tests for this first variation (`D0-A4D-CROSSED-DERIVATION-INTEGRABILITY-001`).
+
+For period $L\ge4$ the [radius-one symbol test](../03_FORMALIZATION/D0/Geometry/A4DStaggeredHodgeSelector.lean#L652-L664) identifies exactly the flat curls within its rational ansatz (`D0-RADIUS-ONE-WARD-KERNEL-001`). The [path calculation](../03_FORMALIZATION/D0/Geometry/A4DCrossedPathAlgebraBoundary.lean#L19-L38) at these periods exhibits a commutator outside the one-letter sector and a first variation represented by a sum with maximum word length two. The two specified even quadratic factors agree at zero and have different second differences (`D0-A4D-CROSSED-PATH-ALGEBRA-BOUNDARY-001`). The tests leave the physical energy open.
+
+**From cost to energy.** Take positive step weights $W_{\rm ext}=\varphi^{-1}$ and $W_{\rm int}=\varphi^{-2}$. For a nonempty cycle charged additively, with no subtraction, the cost is at
 least the [smaller weight](../03_FORMALIZATION/D0/Gauge/MassGapCostQuantum.lean#L24-L45). In the [two commutator tests](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#finite-arithmetic-and-physical-identification), the value $2$ is a squared norm at fixed generators. In [one calculation](../04_CERTIFICATES/vp_nonabelian_seam_gap.py#L35-L50) the commutator is $\operatorname{diag}(-1,1)$. The reported `gap_proxy` is a fallback $0.1$ for a zero off-diagonal entry. It gives no bound on an eigenvalue. The [rescaling test](../04_CERTIFICATES/vp_gauge_mass_gap_plaquette.py#L26-L39) illustrates the need to fix admissible generators too. Three questions remain.
 
-1. Is every physical excitation detected by such a loop?
-   Test-invisible modes require a specified quotient.
-2. Does the comparison with vacuum retain a positive difference?
-   Two distinct cycles of equal cost can have different holonomies.
+1. Is every physical excitation detected by such a loop? Test-invisible modes require a specified quotient.
+2. Does the comparison with vacuum retain a positive difference? Two distinct cycles of equal cost can have different holonomies.
 3. How does the action difference compare with the excitation energy of the actual Hamiltonian?
 
 For the third step define $\Delta S_{\min}$ as a lower bound on the excess action of all allowed excitations over the vacuum. Identifying it with the cost of one step requires a separate argument. The proposed inequality for $c>0$ is
@@ -1570,18 +1455,11 @@ $$
 E_1-E_0\ \ge\ c\,\Delta S_{\min}>0.
 $$
 
-In a finite spectrum $E_0$ is the ground energy and $E_1$ the lowest level strictly above the full ground space, when such a level exists. A bound uniform over a sequence of
-systems requires fixed units and a positive lower bound
-on $c\,\Delta S_{\min}$ independent of resolution.
+In a finite spectrum $E_0$ is the ground energy and $E_1$ the lowest level strictly above the full ground space, when such a level exists. A bound uniform over a sequence of systems requires fixed units and a positive lower bound on $c\,\Delta S_{\min}$ independent of resolution.
 
-The [commutator and leakage calculation in Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#04cvftgauge-boundary-commutator-obstruction) and the
-[two resolvents in Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0527-cvft-operator-admissibility) concern loss, return and the location
-of specified poles. Absence of a selected pole does not bound every
-excitation energy. A comparison of the two operators is required.
+The [commutator and leakage calculation in Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#04cvftgauge-boundary-commutator-obstruction) and the [two resolvents in Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0527-cvft-operator-admissibility) concern loss, return and the location of specified poles. Absence of a selected pole does not bound every excitation energy. A comparison of the two operators is required.
 
-**A size test.** Keep the step cost fixed and vary the size of
-a simple cycle. Then the smallest nonzero eigenvalue
-can decrease even while the local rule is unchanged.
+**A size test.** Keep the step cost fixed and vary the size of a simple cycle. Then the smallest nonzero eigenvalue can decrease even while the local rule is unchanged.
 
 On a simple cycle with $N\ge3$ let $L$ be the unit Laplacian. Acting with $wL$, $w=\varphi^{-2}$, on $e^{2\pi i k j/N}$ at site $j$ gives the multiplier $w(2-2\cos(2\pi k/N))$. The lowest nonconstant modes have $k=\pm1$ modulo $N$. Thus
 
@@ -1683,21 +1561,25 @@ The [directed cut of §07.21](#0721-boundary-counts-and-the-proposed-area-law) (
 
 For `D0-FOURCOLOR-HORIZON-CAPACITY-001` the [colouring check](../04_CERTIFICATES/vp_fourcolor_horizon_capacity.py#L12-L24) rules out all $3^4$ assignments of three colours on $K_4$. The scene admits three colours and contains the triangle $(0,9,20)$. Neither chromatic number fixes the capacity per edge.
 
-The [entropic gravity assumption](../03_FORMALIZATION/D0/Bridge/VerlindeEntropicBridge.lean#L13-L25) supplies the relation between the two physical responses. `D0-GRAVITY-MACRO-EINSTEIN-INTERFACE-001` packages the finite hypotheses of [§07.18](#0718-how-to-test-a-continuum-interpretation). Applying the construction of [§07.0](#070-from-verification-to-the-field-equations) to such a graph would require a map preserving the physical source, action variation and independent equations.
+The [entropic gravity assumption](../03_FORMALIZATION/D0/Bridge/VerlindeEntropicBridge.lean#L13-L25) supplies both the archive entropy proposition and its joint physical reading (`D0-ENTROPIC-DARK-GRAVITY-001`).
+
+In [`D0-TRACE-HEAT-CAPACITY-GRAVITY-001`](../03_FORMALIZATION/D0/Dynamics/TraceHeatCapacityGravity.lean#L40-L77), `RequiresBoundaryEncoding` is defined as saturation. The [last implication](../03_FORMALIZATION/D0/Dynamics/TraceHeatCapacityGravity.lean#L84-L103) uses the supplied gravity witness `W`. Its proof never uses `_hsat`. Thus a measurement of saturation alone cannot establish the gravity properties. `D0-GRAVITY-MACRO-EINSTEIN-INTERFACE-001` packages the finite hypotheses of [§07.18](#0718-how-to-test-a-continuum-interpretation). Applying the construction of [§07.0](#070-from-verification-to-the-field-equations) to such a graph would require a map preserving the physical source, action variation and independent equations.
 
 ## 07.41 From heat traces to a finite response
 
 For the combinatorial Laplacian $\Delta$ and $u\ge0$ consider $I(S,u)=\sum_{i\in S}(\exp(-u\Delta))_{ii}$. The [region record](../03_FORMALIZATION/D0/Dynamics/TraceHeatCapacityGravity.lean#L8-L40) accepts nonnegative heat content as input. It tests $I(S,u)\ge C(\partial S)$ for saturation and equality for `HorizonRegion`. Here $C$ is [cut weight divided by four](#0740-capacity-flux-and-a-macroscopic-interpretation).
 
-**What the scene gives.** In $K(9,11,13)$ a zone of size $n$ has degree $d=33-n$. Set $x=e^{-u}$. The space splits orthogonally into constants, zone constants of global sum zero, and zero-sum fluctuations within each zone. The Laplacian has eigenvalues $0,33,d$ there respectively. Indeed the neighbours of a vertex are precisely those outside its zone. The [three projectors](../03_FORMALIZATION/D0/Synthesis/SceneHeatKernel.lean#L78-L99) have diagonal $1/33,1/n-1/33,1-1/n$ at that vertex. Multiplying by $n$ gives the [zone sum](../03_FORMALIZATION/D0/Synthesis/SceneHeatKernel.lean#L130-L147)
+**What the scene gives.** In $K(9,11,13)$ a zone of size $n$ has degree $d=33-n$. Set $x=e^{-u}$. The space splits orthogonally into constants, zone constants of global sum zero, and zero-sum fluctuations within each zone. The Laplacian has eigenvalues $0,33,d$ there respectively. Indeed the neighbours of a vertex are precisely those outside its zone. The [three projectors](../03_FORMALIZATION/D0/Synthesis/SceneHeatKernel.lean#L78-L99) have diagonal $1/33,1/n-1/33,1-1/n$ at that vertex. Multiplying by $n$ gives the [zone sum](../03_FORMALIZATION/D0/Synthesis/SceneHeatKernel.lean#L130-L147) (`D0-SCENE-HEAT-KERNEL-001`)
 
 $$
 I_z=\frac n{33}+\left(1-\frac n{33}\right)x^{33}+(n-1)x^d.
 $$
 
-For $0\le x\le1$ this is at most $n$. The [zone capacities](../03_FORMALIZATION/D0/Synthesis/SceneTraceHeatCapacity.lean#L136-L154) $54,121/2,65$ all exceed their respective zone sizes. The Lean statements use rational $x$. The same polynomial bound holds over the real interval by the displayed nonnegative coefficients.
+For $0\le x\le1$ this is at most $n$. The [zone capacities](../03_FORMALIZATION/D0/Synthesis/SceneTraceHeatCapacity.lean#L136-L154) $54,121/2,65$ all exceed their respective zone sizes. These Lean statements use rational $x$ (`D0-SCENE-TRACE-HEAT-CAPACITY-001`). The same polynomial bound holds over the real interval by the displayed nonnegative coefficients.
 
 At $u=0$ removing vertex 32 leaves [heat content 32 and capacity 5](../03_FORMALIZATION/D0/Synthesis/SceneTraceHeatCapacity.lean#L234-L277). The [whole graph](../03_FORMALIZATION/D0/Synthesis/SceneTraceHeatCapacity.lean#L171-L197) has heat content at least one from the constant mode and zero capacity. Thus saturation can hold strictly without an obstruction to causal access. At $x=1$ subtracting a [supplied Lucas moment of three](../03_FORMALIZATION/D0/Synthesis/SceneTraceHeatCapacity.lean#L282-L305) gives $33-3=30$. Agreement with the scene archive dimension still needs a map of observables.
+
+**Which space carries the response?** The [inventory](../03_FORMALIZATION/D0/Geometry/PhysicalCarrierInventory.lean#L79-L92) (`D0-CARRIER-CENSUS-001`) checks arithmetic on named dimensions. The [incidence maps](../03_FORMALIZATION/D0/Geometry/SceneCochainComplex.lean#L57-L91) give 33 vertices, 359 edges, 1287 triangles and boundary ranks 32 and 327. These counts do not establish a unique smallest common space for gravity and matter.
 
 ### Three tests of a four-dimensional grid
 
@@ -1846,7 +1728,7 @@ The [block identity](../03_FORMALIZATION/D0/VNext2/GaugeBoundaryCommutator.lean#
 
 ## 07.46 A laboratory comparison
 
-The [dusty-plasma experiment](https://doi.org/10.1063/5.0310772) discussed in [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#an-experimental-analogy) offers a way to distinguish attraction near the beam periphery from clearing in the core. Testing an analogous rule here requires a map from the local force balance to a specified transition probability. The analogy alone predicts neither a jet nor its power.
+The [published abstract](https://api.crossref.org/works/10.1063/5.0310772) of the dusty-plasma experiment (DOI `10.1063/5.0310772`) discussed in [Book 06](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#an-experimental-analogy) offers a way to distinguish attraction near the beam periphery from clearing in the core. Testing an analogous rule here requires a map from the local force balance to a specified transition probability. The analogy alone predicts neither a jet nor its power.
 
 ## 07.47 Three different order tests
 
@@ -2200,7 +2082,7 @@ $$
 \end{aligned}
 $$
 
-The coefficient matrix has determinant $4/315^2$. Bounds $\epsilon$ on the absolute errors of both $d_2$ and $d_3$ give bounds $1575\epsilon$ on the induced error in $R$ and $945\epsilon/2$ in $R_{uu}$ before geometric truncation error. A mean count alone gives no such accuracy. The [26 conformal tests](../05_EXPERIMENTS/CausalIntervals/check_interval.py#L125-L144) check the triple coefficients separately.
+The coefficient matrix has determinant $4/315^2$. Bounds $\epsilon$ on the absolute errors of both $d_2$ and $d_3$ give bounds $1575\epsilon$ on the induced error in $R$ and $945\epsilon/2$ in $R_{uu}$ before geometric truncation error. A mean count alone gives no such accuracy. To transfer this finite calculation to the [physical family](#the-two-directions-of-the-limit), bound the errors of the actual event sample as the mesh and interval shrink. A match at one resolution gives no such rate. The [26 conformal tests](../05_EXPERIMENTS/CausalIntervals/check_interval.py#L125-L144) check the triple coefficients separately.
 
 ### Three averages of the same two fields
 
@@ -2660,7 +2542,7 @@ curvature, solutions and gain positivity, with two-sided bounds on the weighted 
 To use it for new matter, supply the new equations and verify the maps.
 In the [42-component example](../03_FORMALIZATION/D0/GRClosure/Curved4DRealization.lean#L165-L190)
 the gain is one, the curvature is a label and each probe asks whether the same sequence tends to zero.
-The [finite reading](https://github.com/gvakhrushev/d0_15/blob/07b1c2c96407bf8a826e9abf9913e10f6ae59421/03_FORMALIZATION/D0/GRClosure/GRFinishWiring.lean#L221-L242) illustrates a different issue rule. A unit spike at stage one followed by zeros converges, yet violates the prescribed bound $1/(1+1)=1/2$ there. Repeating a single norm test at all 74 indices still leaves the independent measurements to be justified.
+The [finite reading](../03_FORMALIZATION/D0/GRClosure/GRFinishWiring.lean#L221-L242) illustrates a different issue rule ([original version](https://github.com/gvakhrushev/d0_15/blob/07b1c2c96407bf8a826e9abf9913e10f6ae59421/03_FORMALIZATION/D0/GRClosure/GRFinishWiring.lean#L221-L242)). A unit spike at stage one followed by zeros converges, yet violates the prescribed bound $1/(1+1)=1/2$ there. Repeating a single norm test at all 74 indices still leaves the independent measurements to be justified.
 
 ### Two checks before changing the field theory
 
