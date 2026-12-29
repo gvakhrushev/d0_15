@@ -536,7 +536,7 @@ $$R_\mu^{\rm Lucas}=L_{11}+L_4+2\varphi^{-2}=209-\sqrt5.$$
 
 ### The operator-origin coefficient row
 
-One [archived candidate](https://github.com/gvakhrushev/d0_15/tree/4f12d7d340234f388c719a9c7b42dd9ba3c51bdf/90_ARCHIVE/d0_branch_recovery_2026_12_04/snapshots/archive-d0v15-main/05_CERTS/ported_legacy_primary/D0-LEPTON-002) (gate mass operator, lines 30–48) uses $D_\ell=\operatorname{diag}(4,3,1)$ and $G_R^+=Q^T L_{\rm sym}^+ Q$, where $+$ denotes the Moore–Penrose inverse. To test it, take $Q$ to have the three [normalized zone indicators](#the-spectral-operator-the-matter-book-reads-from) as columns in order $9,11,13$. Set $\kappa$ so that the lowest eigenvalue is one.
+One [archived candidate](https://github.com/gvakhrushev/d0_15/tree/4f12d7d340234f388c719a9c7b42dd9ba3c51bdf/90_ARCHIVE/d0_branch_recovery_2026_12_04/snapshots/archive-d0v15-main/05_CERTS) (`ported_legacy_primary/D0-LEPTON-002`, gate mass operator, lines 30–48) uses $D_\ell=\operatorname{diag}(4,3,1)$ and $G_R^+=Q^T L_{\rm sym}^+ Q$, where $+$ denotes the Moore–Penrose inverse. To test it, take $Q$ to have the three [normalized zone indicators](#the-spectral-operator-the-matter-book-reads-from) as columns in order $9,11,13$. Set $\kappa$ so that the lowest eigenvalue is one.
 
 $$M_\ell^{D0}=D_\ell^TG_R^+D_\ell+\kappa I.$$
 
@@ -559,7 +559,7 @@ In the coordinates $\log R_g$ the Hessian is $2I$. Each square vanishes at the u
 | Source of the factors | $B_\mu$ | $B_\tau$ | $R_\mu$ | $R_\tau$ |
 |---|---:|---:|---:|---:|
 | [Lean row](../03_FORMALIZATION/D0/Matter/Book04CoefficientOrigin.lean#L55-L84) | 1 | 1 | 265.975830 | 2893.412205 |
-| [Archived action](https://github.com/gvakhrushev/d0_15/tree/4f12d7d340234f388c719a9c7b42dd9ba3c51bdf/90_ARCHIVE/d0_branch_recovery_2026_12_04/snapshots/archive-d0v15-main/05_CERTS/ported_legacy_primary/D0-LEPTON-002) dated 20260522, lines 4–18 | 0.777401418 | 1.201820225 | 206.769987 | 3477.361307 |
+| [Archived action](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0242-charged-lepton-generation-action) dated 20260522, lines 4–18 | 0.777401418 | 1.201820225 | 206.769987 | 3477.361307 |
 
 Use unrounded inputs. The second calculation sets $B_\mu=(T_W/T_Z)(1+\delta_0^3/(2-\delta_0))$ and $B_\tau=1+\delta_0+\delta_0/\varphi+\delta_0^2-(2-\delta_0)\delta_0^3$. It gives [the benchmark in Book 00](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#0010-benchmark-closure-table). Deriving the coefficients and these corrections from a single physical rule remains open.
 ### What the shell resolvent determines
