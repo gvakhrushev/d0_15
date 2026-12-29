@@ -445,7 +445,7 @@ The decay estimate [^b04-64] uses the separate count of §04.1.START. If $\#\Ome
 
 ## 04.7 Electroweak radial depth as a concrete finite variational selector
 
-Depth 35 appears in three different calculations in [the Lean matter modules](../03_FORMALIZATION/D0/Matter/).
+Compare the [three candidates](../03_FORMALIZATION/D0/Matter/Book04ConcreteSelectors.lean#L46-L79), the [full support](../03_FORMALIZATION/D0/Matter/Book04FullSupportSelectors.lean#L36-L59) and the [radius calculation](../03_FORMALIZATION/D0/Matter/Book04CombinatorialSelectorOrigins.lean#L26-L57). In each case check where 35 first enters.
 
 | Module | Hypothesis | Result |
 |---|---|---|
@@ -453,7 +453,7 @@ Depth 35 appears in three different calculations in [the Lean matter modules](..
 | `Book04FullSupportSelectors` | Score $1_{d\ne35}$ on $0,\ldots,70$ | `electroweakDepth35FullSupportClaim` and `electroweak_depth35_full_support_no_free_alternative` |
 | `Book04CombinatorialSelectorOrigins` | Centred support with radius `DEW` | `ew35` gives $\varphi_{\rm Euler}(710)/8=280/8=35$ |
 
-The third calculation supplies the radius from return data. A physical derivation must explain why this support and its centre control the weak sector. The model uses the dimensionless ratio
+The [return model](../03_FORMALIZATION/D0/Combinatorics/PhaseUnfolding.lean#L7-L24) sets $L=2\cdot33+5=71$ and $q_{EW}=2\cdot5L=710$. Its totient is $(2-1)(5-1)(71-1)=280$. The divisor eight and the use of a centred support need physical justification. The [common energy scale](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0311-electroweak-and-photon-channels-as-action-layers) cancels in the ratio below. Take $T_W/T_Z$ as an input and define the angle by its complement.
 
 ```math
 {M_W^2\over M_Z^2}=T_W/T_Z=0.7767227212877189,
@@ -461,13 +461,13 @@ The third calculation supplies the radius from return data. A physical derivatio
 \sin^2\theta_W^{D0}=0.2232772787122811.
 ```
 
-The bare radial expression is
+For the $Z$ channel use the [proposed squared level](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0241-electroweak-radial-depth)
 
 ```math
 \lambda_Z^{D0}=\varphi^{35}\left(1+{\delta_0\over\varphi}-\varphi^2\delta_0^3\right).
 ```
 
-The comparison in GeV requires the Book 03 calibration. The Higgs and Yukawa comparison also requires a scalar projector and a map to electroweak observables.
+With [the calibration](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units) $\Lambda_{\rm act}=38m_ec^2=19.4179601262866254$ MeV, the level $22049582.62500039\ldots$ gives $M_Z=\Lambda_{\rm act}\sqrt{\lambda_Z^{D0}}\simeq91180.882562$ MeV and $M_W=M_Z\sqrt{T_W/T_Z}\simeq80359.420522$ MeV. These [bare energies](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#0010-benchmark-closure-table) need a map to pole masses. The [Higgs and Yukawa comparison](#0416-what-determines-a-yukawa-hierarchy) also requires a scalar projector.
 
 ### 04.7.1 Electron reference and the two expressions for the index
 
@@ -491,34 +491,34 @@ The M1 proposal [^b04-82] requires a rule for the ratios that can be fixed befor
 2. **Winding (04.8.M.rest).** The proposal $m_{\rm rest}=m_0 W$ [^b04-87] requires the charge, winding and clock of the internal loop. Zero address motion alone fixes none of these. With $W$ windings per period the frequency would be $W/\tau$.
 3. **Path length (04.8.L.1.B).** Concatenation at a common endpoint gives $Z(\gamma_1\circ\gamma_2)=Z(\gamma_1)+Z(\gamma_2)$ for edge count $Z$ [^b04-90]. A mass proportional to length and one proportional to inverse period give opposite orderings when each edge costs one tick.
 
-Any comparison needs a choice among these observables or a proof relating them on the same dynamics.
+**Check the return rule.** If $X\sim Y$ implies $\Pi X\sim\Pi Y$, the quotient has a well-defined update and a returning orbit repeats its primitive cycle. Otherwise the first match can misstate the frequency. On a three-cycle with labels $0,0,1$ start at the first zero and compare only labels. The first match is one tick later, yet zero occupies two ticks in three. Relating period, winding and length requires a common dynamics and readout.
 
 ### Lucas counts and the three-family proposal
 
 For the transfer matrix of §04.0 the signed trace is $(-1)^n L_n$ [^b04-88]. Integrality by itself allows many other sequences. The threshold test in §04.4 does not derive a cutoff at 15. The independent algebraic question is whether an actual representation supplies three families.
 
-**04.8.SEDENION.3.** The deprecated `D0-SEDENIONS-THREE-GENERATIONS-001` constructs three labels with permutations. The following statements specify the algebra that can be used instead.
+**04.8.SEDENION.3.** The deprecated `D0-SEDENIONS-THREE-GENERATIONS-001` supplies [three labels](../03_FORMALIZATION/D0/Algebra/Sedenions.lean#L106-L147) (`D0-SEDENION-BRANCH-THREESET-SCAFFOLD-001`). Both $(x,y)\mapsto x$ and $(x,y)\mapsto y$ respect every permutation of the labels. The action alone leaves even the product unspecified.
 
-- `D0-CAYLEY-DICKSON-TOWER-001` doubles the integer algebra by $(a,b)(c,d)=(ac-\bar d b,da+b\bar c)$ and $\overline{(a,b)}=(\bar a,-b)$. [Book 02 §02.18.3](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02183-the-dimension-8-forcing-network-synthesis) proves the norm criterion at every depth. `D0-SEDENION-ALGEBRAIC-CORE-001` checks quaternion basis associativity, an octonion associativity failure, a pair of zero divisors at rank 16, failure of alternativity and three closed eight-basis blocks meeting in $H=\{0,1,2,3\}$.
-- `D0-SEDENION-SIGNED-BASIS-S3-NOGO-001` fixes $H$ setwise. The index law $e_ie_j=\pm e_{i\oplus j}$ restricts permutations to $GL(4,2)$. There are 576 preserving $H$, with 16 generator sign choices each. Of 9,216 candidates, 384 preserve multiplication and all 384 stabilize each of those blocks. Every sign lift of the generator swap $4\leftrightarrow8$ fails.
-- Over $\mathbb Q(\sqrt3)$, `D0-SEDENION-BROWN-S3-SCALAR-EXTENSION-001` uses a different action. The generator $\psi$ fixes $e_0,e_8$ and rotates $(e_i,e_{i+8})$ by $-2\pi/3$ for $1\le i\le7$. The involution $\epsilon$ negates the second half. Lean checks basis multiplication, $\psi^3=\epsilon^2=1$ and $\epsilon\psi=\psi^2\epsilon$. The three closed blocks here are $\{0,j,4,4+j,8,8+j,12,12+j\}$ for $j=1,2,3$. Their common quaternion block is $\{0,4,8,12\}$. Each span is stable under the generators.
+- `D0-CAYLEY-DICKSON-TOWER-001` uses [integer doubling](../03_FORMALIZATION/D0/Algebra/CayleyDickson.lean#L26-L38) with $(a,b)(c,d)=(ac-\bar d b,da+b\bar c)$ and $\overline{(a,b)}=(\bar a,-b)$. See [Book 02 §02.18.3](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02183-the-dimension-8-forcing-network-synthesis) for composition of the norm. [The rank-16 test](../03_FORMALIZATION/D0/Algebra/SedenionTower.lean#L75-L170) exhibits $(e_1+e_{10})(e_4-e_{15})=0$, failure of left alternativity and three closed basis blocks $H\cup(k+H)$ with $H=\{0,1,2,3\}$ and $k=4,8,12$ (`D0-SEDENION-ALGEBRAIC-CORE-001`).
+- `D0-SEDENION-SIGNED-BASIS-S3-NOGO-001` fixes $H$ setwise. Since $e_ie_j=\pm e_{i\oplus j}$, a signed basis automorphism induces an invertible binary linear map. There are $3\cdot2$ choices for an ordered basis of $H$, then $12\cdot8$ choices to complete it, giving 576 maps. The signs on the four generators determine all other signs. [Of 9,216 candidates](../04_CERTIFICATES/vp_sedenion_signed_basis_s3_nogo.py#L175-L259), 384 preserve multiplication and each stabilizes all three blocks. Every sign lift of the generator swap $4\leftrightarrow8$ fails.
+- Over $\mathbb Q(\sqrt3)$ the [Brown action](../03_FORMALIZATION/D0/Algebra/SedenionBrownS3.lean#L131-L189) (`D0-SEDENION-BROWN-S3-SCALAR-EXTENSION-001`) mixes basis elements. The generator $\psi$ fixes $e_0,e_8$ and rotates $(e_i,e_{i+8})$ by $-2\pi/3$ for $1\le i\le7$. The involution $\epsilon$ negates the second half. Lean checks basis multiplication, $\psi^3=\epsilon^2=1$ and $\epsilon\psi=\psi^2\epsilon$. The [three closed blocks here](../03_FORMALIZATION/D0/Algebra/SedenionBrownS3.lean#L197-L258) are $\{0,j,4,4+j,8,8+j,12,12+j\}$ for $j=1,2,3$. Their common quaternion block is $\{0,4,8,12\}$. Each span is stable under both generators.
 
-**How to count the spaces.** `D0.Algebra.SedenionClifford8` checks $\{L_j,L_k\}=-2\delta_{jk}I$ for $1\le j,k\le8$, the monomial traces and integer CAR. With $a_j=(-L_j+iL_{j+4})/2$ for $1\le j\le4$ the mixed anticommutator is $\delta_{jk}I$. The 256 monomials have Frobenius Gram $16I$ and span $M_{16}(\mathbb R)$. Work over its complexification.
+**How to count the spaces.** Let $L_j$ denote left multiplication by $e_j$. [Lean checks](../03_FORMALIZATION/D0/Algebra/SedenionClifford8.lean#L72-L154) $\{L_j,L_k\}=-2\delta_{jk}I$ for $1\le j,k\le8$, the monomial traces and integer CAR. The [Gram test](../04_CERTIFICATES/vp_sedenion_clifford8_car.py#L29-L58) gives $16I$ for the 256 ordered monomials, so they span $M_{16}(\mathbb R)$. After complexification use $a_j=(-L_j+iL_{j+4})/2$ for $1\le j\le4$. Dividing each integer ladder operator by two changes the mixed anticommutator from $4\delta_{jk}I$ to $\delta_{jk}I$.
 
-1. Write $vv^*=\prod_j a_ja_j^\dagger$, with $v$ the unit vacuum, and let $B$ span its eight even creation states. Compare $Bv^*$, its extension by right multiplication $Bv^*+B(a_4^\dagger v)^*$ and the full left ideal $\mathbb C^{16}v^*$. Right multiplication changes the row. A full ideal lets the column vary freely.
-2. Take each space and its first two conjugates. For the Brown rotation $P=\psi$, the three sums have dimensions **24, 46, 48** in that order. The old four-term generator formula uses $T=P(-I+\sqrt3L_8)/2$ and gives **24, 48, 32**. `vp_sedenion_clifford8_car.py` checks both actions exactly over $\mathbb Q(i,\sqrt3)$ using $\langle bu^*,cz^*\rangle=(b^*c)(z^*u)$. For full ideals multiply the rank of the three rows by 16.
-3. The row of $\epsilon v$ lies outside the three Brown rows. Choosing $w=v+\epsilon v=e_0+i e_4$ gives a reflection-fixed line. In `D0.Algebra.CliffordThreeFamilies` the entries at $0,4,12$ recover all three columns in $\sum_{j=0}^2 x_j(P^jw)^*$. These three minimal left ideals are independent. Conjugation by $P$ cycles them and $\epsilon$ exchanges the last two. This extra projection still needs physical justification (`D0-CLIFFORD-THREE-INDEPENDENT-FAMILIES-001`).
-4. The proposed $W=N_3-N_2$ with $N_j=a_j^\dagger a_j$ fails the commuting color test. For $C=a_2^\dagger a_3$, $[W,C]=-2C\ne0$. A common gauge action (`D0-CLIFFORD-SINGLE-GAUGE-SECTOR-001`) and the equivariant map to D0 (`D0-SEDENION-D0-REPRESENTATION-FUNCTOR-001`) remain open. Equal group orders cannot identify this action with triality (`D0-TRIALITY-SEDENION-S3-DISJOINTNESS-GUARD-001`).
+1. Write $vv^*=\prod_j a_ja_j^\dagger$, with $v$ the unit vacuum, and let $B$ span the eight states obtained by an even number of distinct creations, including $v$. Compare $Bv^*$, its [extension by right multiplication by $a_4$](../04_CERTIFICATES/vp_sedenion_clifford8_car.py#L60-L68) to $Bv^*+B(a_4^\dagger v)^*$ and the full left ideal $\mathbb C^{16}v^*$. Right multiplication changes the row. A full ideal lets the column vary freely.
+2. For each space sum its conjugates by $I,g,g^2$. For the Brown rotation $g=P=\psi$, the dimensions are **24, 46, 48** in that order. The old four-term formula uses $g=T=P(-I+\sqrt3L_8)/2$ and gives **24, 48, 32**. [The exact calculation](../04_CERTIFICATES/vp_sedenion_clifford8_car.py#L78-L139) works over $\mathbb Q(i,\sqrt3)$ using $\langle bu^*,cz^*\rangle=(b^*c)(z^*u)$. For full ideals multiply the rank of the three rows by 16.
+3. [The vectors](../04_CERTIFICATES/vp_sedenion_clifford8_car.py#L137-L146) $v,Pv,P^2v,\epsilon v$ have rank four, so the three vacuum rows do not close under reflection. Choosing $w=v+\epsilon v=e_0+i e_4$ gives a reflection-fixed line. [Entries at $0,4,12$](../03_FORMALIZATION/D0/Algebra/CliffordThreeFamilies.lean#L35-L74) recover all three columns in $\sum_{j=0}^2 x_j(P^jw)^*$. These three minimal left ideals are independent. [Conjugation](../03_FORMALIZATION/D0/Algebra/CliffordThreeFamilies.lean#L107-L132) by $P$ cycles them and $\epsilon$ exchanges the last two. The new row still needs physical justification (`D0-CLIFFORD-THREE-INDEPENDENT-FAMILIES-001`).
+4. With $N_j=a_j^\dagger a_j$, $W=N_3-N_2$ and $C=a_2^\dagger a_3$, [the color test](../04_CERTIFICATES/vp_sedenion_clifford8_car.py#L70-L74) gives $[W,C]=-2C\ne0$. [Lean](../03_FORMALIZATION/D0/Algebra/CliffordThreeFamilies.lean#L154-L171) uses $4W$ and $4C$, giving $-8(4C)$. A common gauge action (`D0-CLIFFORD-SINGLE-GAUGE-SECTOR-001`) and a map to D0 preserving the action and adjoints (`D0-SEDENION-D0-REPRESENTATION-FUNCTOR-001`) remain open. Matching traces or group orders cannot supply such a map. [The triality check](../03_FORMALIZATION/D0/Algebra/Sedenions.lean#L172-L196) compares natural and trivial actions of the same group (`D0-TRIALITY-SEDENION-S3-DISJOINTNESS-GUARD-001`). It leaves the actual triality comparison open.
 
 <a name="majorana-albert-charge"></a>
 
 **04.8.JORDAN.BL. Which charge does a Majorana pair remove?** (`D0-ALBERT-JORDAN-BL-ELIMINATION-001`)
 
-In `D0.Algebra.AlbertJordan` the pair has charge $2X_{\nu^c}$. On the branch $X=uY+b(B-L)$ this equals $2b$. Neutrality of the pair forces $b=0$. This branch is one of [three solution planes](#five-fields-and-six-fields-give-different-problems).
+In [AlbertJordan](../03_FORMALIZATION/D0/Algebra/AlbertJordan.lean#L40-L65) the pair has charge $2X_{\nu^c}$. On the branch $X=uY+b(B-L)$ this equals $2b$ since $Y_{\nu^c}=0$ and $(B-L)_{\nu^c}=1$. Neutrality of the pair forces $b=0$. This branch is one of [three solution planes](#five-fields-and-six-fields-give-different-problems).
 
-To start on the full locus, use `normalized_neutral_iff`. Among anomaly-free rows the conditions $2X_{\nu^c}=0$, $X_{e^c}=1$ and $X_{u^c}<X_{d^c}$ together are equivalent to $X=Y$. The first two fix $a=1/6$ and $s=1/2$ in §04.11. The order fixes $t=-1/2$. All three conditions are inputs.
+On the full six-field locus [`normalized_neutral_iff`](../03_FORMALIZATION/D0/Algebra/AlbertJordan.lean#L123-L137) says that among anomaly-free rational rows, $2X_{\nu^c}=0$, $X_{e^c}=1$ and $X_{u^c}<X_{d^c}$ together are equivalent to $X=Y$. The first two give $3a-s=0$ and $3a+s=1$ in §04.11, hence $a=1/6$ and $s=1/2$. The cubic permits $t=\pm1/2$. The order fixes $t=-1/2$. All three conditions are inputs.
 
-The charged-scalar control `D0-MAJORANA-BL-SCALAR-COMPENSATION-NOGO-001` permits `2b + qφ = 0` through `qφ = -2b`. The charge theorem takes uncompensated neutrality as a premise. The [frozen-scene calculation in §04.11](#majorana-frozen-scene) tests whether the fixed carrier supplies that premise.
+The [charged-scalar control](../03_FORMALIZATION/D0/Algebra/AlbertJordan.lean#L73-L83) (`D0-MAJORANA-BL-SCALAR-COMPENSATION-NOGO-001`) permits $2b+q_\phi=0$ through $q_\phi=-2b$. The charge theorem takes uncompensated neutrality as a premise. The [frozen-scene calculation in §04.11](#majorana-frozen-scene) tests whether the fixed carrier supplies that premise.
 
 ### Muon ratio from the Lucas proposal
 
@@ -530,48 +530,48 @@ $$R_\mu^{\rm Lucas}=L_{11}+L_4+2\varphi^{-2}=209-\sqrt5.$$
 
 - `lucasRatio_eq` and `lucasRatio_algebraic` give the radical form and $x^2-418x+43676=0$.
 - `lucasRatio_interval` places it in $(206.7639,206.76394)$.
-- `lucasRatio_pdg_defect` puts the difference from the frozen external reference $206.7682830$ in $(0.00434,0.00436)$.
+- `lucasRatio_pdg_defect` puts the frozen reference $206.7682830$ minus $209-\sqrt5$ in $(0.00434,0.00436)$.
 
-The measurement and the proposed ratio differ. The next calculation uses different inputs and cannot serve as an independent proof of the Lucas rule.
+[Recompute](../04_CERTIFICATES/vp_charged_lepton_transfer_certificate.py#L35-L57) the proposed value $206.7639320\ldots$ and the gap $0.00435098$ (rounded). The coefficient calculation below uses different inputs and supplies no independent proof of the Lucas rule.
 
 ### The operator-origin coefficient row
 
-The proposed generation operator is
+One [archived candidate](https://github.com/gvakhrushev/d0_15/tree/4f12d7d340234f388c719a9c7b42dd9ba3c51bdf/90_ARCHIVE/d0_branch_recovery_2026_12_04/snapshots/archive-d0v15-main/05_CERTS/ported_legacy_primary/D0-LEPTON-002) (gate mass operator, lines 30–48) uses $D_\ell=\operatorname{diag}(4,3,1)$ and $G_R^+=Q^T L_{\rm sym}^+ Q$, where $+$ denotes the Moore–Penrose inverse. To test it, take $Q$ to have the three [normalized zone indicators](#the-spectral-operator-the-matter-book-reads-from) as columns in order $9,11,13$. Set $\kappa$ so that the lowest eigenvalue is one.
 
-```math
-M_\ell^{D0}=D_\ell^TG_R^+D_\ell+\kappa I.
-```
+$$M_\ell^{D0}=D_\ell^TG_R^+D_\ell+\kappa I.$$
+
+With this choice the unshifted matrix is positive semidefinite of rank two, so $\kappa=1$. The other two eigenvalues of $M_\ell^{D0}$ are approximately $3.881432868104724$ and $10.318348325399361$. They agree closely with the table below. The exact decimals in the table do **not** solve $128881x^2-1830082x+5161681=0$ for these eigenvalues. Swapping the last two zone assignments with $D_\ell$ fixed gives about $3.77663$ and $10.154997$. Selecting the operator, ordering and precision remains open.
 
 For $\mathcal G_\ell=\{e,\mu,\tau\}$, [`Book04CoefficientOrigin.lean`](../03_FORMALIZATION/D0/Matter/Book04CoefficientOrigin.lean) ranks the operator, depth-only and free-Yukawa rows by $(0,1,2)$. The selected row in `concreteChargedLeptonCoefficientOrigin` sets
 
 $$r=(1,3.8814328681047283,10.3183483253993735),\quad p=(0,1/4,1/3),\quad B=(1,1,1).$$
 
-The entries are literal rational data. `charged_lepton_coefficient_origin_row_unique`, `charged_lepton_coefficient_table_forced`, `charged_lepton_coefficients_no_free_retuning` and `charged_lepton_mass_transfer_no_free_retuning` enforce this record once the score and equations defining `ChargedLeptonCoefficientOrigin` are supplied. The comparison in `vp_charged_lepton_transfer_certificate.py` checks the integer sum and exponent row and records the decimal and Lucas proposals separately.
+[Uniqueness and no retuning](../03_FORMALIZATION/D0/Matter/Book04CoefficientOrigin.lean#L90-L156) follow from the score and the equations binding each function to its row. [`chargedLeptonMassTransferRatio`](../03_FORMALIZATION/D0/Matter/ChargedLeptonMassTransfer.lean#L12-L28) stores $r_gB_g$ and the transfer record stores $p_g$ separately. The [certificate](../04_CERTIFICATES/vp_charged_lepton_transfer_certificate.py#L17-L57) compares the literal $r,p$ entries with the assigned data and checks the [Lucas proposal](#muon-ratio-from-the-lucas-proposal) (`D0-LEPTON-002`).
 
-For positive arguments the generation action is
+For $R_g=m_g/m_e$ and positive $R_g,r_g,A_{EW},B_g$ consider the additional real-valued action
 ```math
 \mathcal S_{\ell,gen}[R]
 =\sum_{g\in\mathcal G_\ell}\left(\log R_g-\log r_g-p_g\log A_{EW}-\log B_g\right)^2.
 ```
 
-In the coordinates $\log R_g$ its Hessian is $2I$. The unique minimizer satisfies
+In the coordinates $\log R_g$ the Hessian is $2I$. Each square vanishes at the unique minimizer $R_g^{D0}=r_gA_{EW}^{p_g}B_g$. For [the depth in §04.7](#047-electroweak-radial-depth-as-a-concrete-finite-variational-selector) set $A_{EW}=\lambda_Z^{D0}$ and compare the two inputs below.
 
-```math
-R_g^{D0}=r_gA_{EW}^{p_g}B_g.
-```
+| Source of the factors | $B_\mu$ | $B_\tau$ | $R_\mu$ | $R_\tau$ |
+|---|---:|---:|---:|---:|
+| [Lean row](../03_FORMALIZATION/D0/Matter/Book04CoefficientOrigin.lean#L55-L84) | 1 | 1 | 265.975830 | 2893.412205 |
+| [Archived action](https://github.com/gvakhrushev/d0_15/tree/4f12d7d340234f388c719a9c7b42dd9ba3c51bdf/90_ARCHIVE/d0_branch_recovery_2026_12_04/snapshots/archive-d0v15-main/05_CERTS/ported_legacy_primary/D0-LEPTON-002) dated 20260522, lines 4–18 | 0.777401418 | 1.201820225 | 206.769987 | 3477.361307 |
 
-This derives the transfer given its coefficients. Obtaining those coefficients from $M_\ell^{D0}$ remains open.
-
+Use unrounded inputs. The second calculation sets $B_\mu=(T_W/T_Z)(1+\delta_0^3/(2-\delta_0))$ and $B_\tau=1+\delta_0+\delta_0/\varphi+\delta_0^2-(2-\delta_0)\delta_0^3$. It gives [the benchmark in Book 00](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#0010-benchmark-closure-table). Deriving the coefficients and these corrections from a single physical rule remains open.
 ### What the shell resolvent determines
 
-1. **Cover.** The supplied companions satisfy $C_4^4=\lambda I$, $R_3^3=\lambda I$ (`D0-EDGE-RAMIFICATION-001`, `D0-LEPTON-GREEN-PUISEUX-OPERATOR-001`, `D0.Matter.LeptonGreenPuiseuxOwner`, `vp_lepton_green_puiseux_operator.py`). The roots of $x^n=\lambda$ have exponent $1/n$. Replacing the corner entry $\lambda$ by $\lambda^n$ gives $x^n=\lambda^n$ and exponent 1. The two families agree at 0 and 1, even as matrices ([cycle test](../04_CERTIFICATES/vp_lepton_branch_index_unique.py), `D0-LEPTON-CYCLIC-GENERATOR-001`). The genus test $2-2g=2n-2(n-1)=2$ for a connected sphere cover totally ramified at just two points also leaves $n$ free (`D0-LEPTON-RIEMANN-HURWITZ-BRANCH-INDEX-001`).
-2. **Resolvent.** For either block $C_n^n=\lambda I$, multiply $I-zC_n$ by $\sum_{k=0}^{n-1}(zC_n)^k$ to obtain $(1-\lambda z^n)I$. At $\lambda=1$, $U=\operatorname{diag}(P_4,P_3)$ has order 12. Since $\det(I-zU)=(1-z^4)(1-z^3)$, $G(z)=(I-zU)^{-1}$ exists away from these zeros (`D0-LEPTON-FINITE-GREEN-RESOLVENT-OWNER-001`, `D0.Matter.LeptonFiniteGreenResolventOwner`). Its entries are rational in $z$. The fractional powers above concern variation in $\lambda$.
-3. **Coordinates.** The 420 order-12 permutations on seven points are conjugate. There are 35 choices of the four-element orbit and 20 if it contains point zero. Each choice leaves 12 permutations (`D0-LEPTON-BRANCH-ROW-MINIMAL-EXTENSION-001`). In fixed coordinates $U=G'(0)$. The determinant loses those labels (`D0-LEPTON-RAW-GRAPH-COEFFICIENT-OWNER-001`, `vp_lepton_raw_graph_coefficient_nogo.py`). Two companions for $x^4-\lambda$ likewise differ by basis reversal (`D0-LEPTON-PUISEUX-UNIQUENESS-OBSTRUCTION-001`, `D0.Matter.LeptonPuiseuxUniquenessObstruction`, `vp_lepton_puiseux_uniqueness_obstruction.py`). This leaves invariant readouts open.
-4. **Decimals.** `D0-BARE-GRAPH-DECIMAL-NOGO-001` (`vp_bare_graph_decimal_nogo.py`) excludes eight specific expressions for $r_\mu$. A finite decimal itself lies in $\mathbb Q$. A finite search cannot exclude all graph invariants or show that a value came from measured masses. `D0-LEPTON-STURMIAN-PUISEUX-COEFFICIENTS-001` generates a finite coefficient sequence from $a\mapsto ab,\ b\mapsto a$ (`vp_lepton_sturmian_puiseux_coefficients.py`). Identifying its output with the physical row remains open.
-
-**Required step.** Derive the extra constant, the choice and assignment of the two families, the coefficient values and a matching rule. `D0-LEPTON-INDIRECT-COEFFICIENT-OWNER-001` and `D0-LEPTON-PUISEUX-DECIMAL-SECTION-001` track this problem (`vp_lepton_indirect_coefficient_owner.py`, `vp_lepton_ramification_puiseux.py`). `ASSUMP-EFT-IR-MATCHING-SCHEME` is a proposal in this book with no corresponding Lean assumption.
-
-For related work see the inventory `D0-LEPTON-INDIRECT-GREEN-PUISEUX-SCOUT-001` (`vp_lepton_green_puiseux_scout.py`), the edge targets `D0-EDGE-002` and `D0-EDGE-ALPHA-001`, and the Feshbach transfer `D0-GENERATIVE-DYNAMICS-001` (`vp_feshbach_residue_amplitudes.py`).
+1. **Cover.** The [assigned companions](#0453-the-companion-blocks) have $C_n^n=\lambda I$ for $n=4,3$ (`D0-EDGE-RAMIFICATION-001`, [`D0-LEPTON-GREEN-PUISEUX-OPERATOR-001`](../03_FORMALIZATION/D0/Matter/LeptonGreenPuiseuxOwner.lean#L23-L50)). Replacing the corner entry $\lambda$ by $\lambda^n$ changes the exponent of $\lambda$ in a root from $1/n$ to 1. The two families agree at 0 and 1 even as matrices ([cycle test](../04_CERTIFICATES/vp_lepton_branch_index_unique.py), `D0-LEPTON-CYCLIC-GENERATOR-001`). For a connected degree-$n$ sphere cover totally ramified at just two points, the [genus calculation](../03_FORMALIZATION/D0/Matter/LeptonRiemannHurwitzBranchIndex.lean#L55-L88) $2-2g=2n-2(n-1)=2$ also leaves $n$ free (`D0-LEPTON-RIEMANN-HURWITZ-BRANCH-INDEX-001`).
+2. **Resolvent.** Multiplying $I-zC_n$ by $\sum_{k=0}^{n-1}(zC_n)^k$ gives $(1-\lambda z^n)I$. At $\lambda=1$, $U=\operatorname{diag}(P_4,P_3)$ has order $\operatorname{lcm}(4,3)=12$. [Lean](../03_FORMALIZATION/D0/Matter/LeptonFiniteGreenResolventOwner.lean#L31-L67) checks $U^{12}=I$, invertibility and regularity at zero. [The polynomial calculation](../04_CERTIFICATES/vp_lepton_finite_green_resolvent_owner.py#L11-L30) gives $\det(I-zU)=(1-z^4)(1-z^3)$. Off these zeros, $G(z)=(I-zU)^{-1}$ is rational in $z$ (`D0-LEPTON-FINITE-GREEN-RESOLVENT-OWNER-001`). The fractional powers concern variation in $\lambda$.
+3. **Coordinates.** An order-12 permutation on seven points needs disjoint cycles of lengths four and three. There are $\binom74=35$ placements of the four-cycle, $\binom63=20$ if it contains point zero, and $3!2!=12$ permutations per placement ([420 in all](../04_CERTIFICATES/d0_branch_row_minimal_extension_verify.py), `D0-LEPTON-BRANCH-ROW-MINIMAL-EXTENSION-001`). In fixed coordinates $U=G'(0)$. The [determinant](../04_CERTIFICATES/vp_lepton_raw_graph_coefficient_nogo.py) loses the labels (`D0-LEPTON-RAW-GRAPH-COEFFICIENT-OWNER-001`). The [two companions](../04_CERTIFICATES/vp_lepton_puiseux_uniqueness_obstruction.py#L23-L40) for $x^4-\lambda$ differ by basis reversal (`D0-LEPTON-PUISEUX-UNIQUENESS-OBSTRUCTION-001`).
+4. **Where the constant enters.** An [eighth point](../03_FORMALIZATION/D0/TasksCenterAttack/LeptonWitnessBranchConstruction.lean#L30-L74) supplies one fixed orbit (`D0-LEPTON-WITNESS-BRANCH-001`). The [rank readout](../03_FORMALIZATION/D0/LeptonClosure/ObservableBranchCanonicity.lean#L43-L103) sends rank one to zero and ranks four and three to their reciprocals. Both `rawReadout` and [`terminalExponentRow`](../03_FORMALIZATION/D0/Edge/HolonomyRamificationSeparation.lean#L166-L180) return the same list by definition (`D0-LEPTON-OBSERVABLE-BRANCH-CANONICITY-001`, `D0-LEPTON-HOLONOMY-BLIND-EXPONENT-CANONICITY-001`). Neither identifies a physical electron.
+5. **Holonomy.** In the [deformation](../03_FORMALIZATION/D0/Edge/HolonomyRamificationSeparation.lean#L38-L78) use $\lambda=th$ with unit holonomy $h$. At $t=1$ the $z^3$ coefficient of the determinant is $-h$. Both $h=1$ and $h=-1$ are admissible and give different readings (`D0-EDGE-HOLONOMY-ADMISSIBLE-FAMILY-001`). The [earlier control](../03_FORMALIZATION/D0/Integration/V15/EdgeAudit.lean#L24-L42) uses 1 and 2 (`D0-EDGE-COVER-FAMILY-001`). The latter has modulus two.
+6. **Feedback.** The [finite composition](../03_FORMALIZATION/D0/UnifiedFiniteCore/UnifiedTheorem.lean#L29-L54) checks terminal traces, return powers, a cubic for the commutator and a replication law. The [numerical example](../04_CERTIFICATES/verify_unified_feedback.py#L97-L117) chooses $h=e^{0.7i}$ and a balanced rotation $R_*$ between the seven states and a copy. It gives feedback $I_7/2$ on that branch. For the separate resolvent transfer see `D0-GENERATIVE-DYNAMICS-001`. Deriving this coupling, contact and holonomy remains open (`D0-UNIFIED-EDGE-SPINE-001`). The [edge trace](#04cvftedge-sector-electromagnetic-coefficient-target) (`D0-EDGE-ALPHA-001`) also assumes its seam and does not select the seven coordinates (`D0-EDGE-002`).
+7. **Decimals.** [Eight exclusions](../04_CERTIFICATES/vp_bare_graph_decimal_nogo.py#L11-L25) for $r_\mu$ (`D0-BARE-GRAPH-DECIMAL-NOGO-001`) leave other invariants open. The [Fibonacci word](../04_CERTIFICATES/vp_lepton_sturmian_puiseux_coefficients.py#L52-L75) from $a\mapsto ab,\ b\mapsto a$ supplies eight signs via $a\mapsto1,\ b\mapsto-1$ (`D0-LEPTON-STURMIAN-PUISEUX-COEFFICIENTS-001`). A map from these signs to the coefficients is missing. The [Vandermonde determinant](../03_FORMALIZATION/D0/Integration/V15/BranchAudit.lean#L65-L76) at $0,1/4,1/3$ is $1/144$. One can interpolate any three log ratios by a quadratic and exponentiate it (`D0-LEPTON-DECIMAL-MASS-RATIOS`).
+8. **Required step.** Keep $G$ fixed and swap the assignments of the two powers. With $B_g=1$ and the same depth this gives $R_\mu\simeq1088.41$ and $R_\tau\simeq707.07$. Derive the projectors or an equivalent readout (`D0-LEPTON-INDIRECT-COEFFICIENT-OWNER-001`). Even with the powers fixed, [changing $r_g$ changes the ratios](../04_CERTIFICATES/vp_lepton_puiseux_decimal_section.py#L20-L31) (`D0-LEPTON-PUISEUX-DECIMAL-SECTION-001`). A physical matching rule remains open. `ASSUMP-EFT-IR-MATCHING-SCHEME` is a proposal here without a corresponding Lean assumption. The [inventory](../04_CERTIFICATES/vp_lepton_green_puiseux_scout.py) (`D0-LEPTON-INDIRECT-GREEN-PUISEUX-SCOUT-001`) and [status check](../04_CERTIFICATES/vp_lepton_indirect_coefficient_owner.py) track scope.
 
 ## 04.9 Neutrino leakage sector
 
