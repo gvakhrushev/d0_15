@@ -1,0 +1,8 @@
+12 systems: ranks 12, 16, 15 (one scalar dropped)
+unknown shift: one column misses a nonzero P on a null axis
+old edge: two noncommuting turns, both endpoint signs, reversed order
+pairs 01 and 23: both signs recover the product, including y=0
+labels: 9 refinements, both directions, 48-word Y, two-level trap detected
+products: independent storage and reading errors, gaps 1, 9, 52, 243
+sampled levels pass. Missing levels 8, 32, 128, 512: ratio >= 2^(1+level/2)
+n=65536 at the origin: 148 exact zero changes, S/h^(3/2) = 32
