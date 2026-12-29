@@ -387,30 +387,71 @@ The [charged-lepton masses](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.m
 
 ## 08.45 IceCube
 
-For fixed nonnegative incident intensities $w_i$ and detector response $R_{bi}$, damping changes $\sum_i R_{bi}w_i$ to $\sum_i R_{bi}D_iw_i$. A positive contribution at positive depth makes this count strictly smaller. With a free spectrum, replacing $w_i$ by $w_i/D_i$ restores every undamped count simultaneously, even with the same response ([proof](../03_FORMALIZATION/D0/Passport/IceCubePhasonDecoherence.lean), `D0-ICECUBE-001`). The [HESE replay](../05_EXPERIMENTS/IceCube/README_DATA_REQUIREMENTS.md) uses the numerical energy field $x$ and sets $z=x/10^6$. This supplies no independent propagation distance. The three bins contain 127, 33 and 4 events, including the sample minimum once lost to rounding. The high-bin mean damping is 0.99933634. The extrapolation changes from 8.57480 to 8.56911. It uses those same four observed events. `D0-PASSPORT-ICECUBE-HESE-001` still needs independent flux and exposure.
+For nonnegative incident intensities $w_i$, detector responses $R_{bi}$ and depths $z_i$, [damping](#0842-global-pressure-and-local-propagation) changes the expected signal $\sum_i R_{bi}w_i$ to $\sum_i R_{bi}D_iw_i$. Row $b$ decreases strictly if it has at least one term with $R_{bi}w_i>0$ and $z_i>0$. If the incident spectrum is free, the **same** replacement $w_i\mapsto w_i/D_i$ restores every row, since $D_i>0$. For a constrained spectrum check whether this replacement is admissible ([proof](../03_FORMALIZATION/D0/Passport/IceCubePhasonDecoherence.lean#L27-L64), `D0-ICECUBE-001`). This is a separate question from the [mass assignment](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0492-distinct-inputs-to-the-comparison).
+
+The [12-year HESE release, V2](https://datasetcatalog.nlm.nih.gov/dataset?q=0000113453) reports visible energy. [The replay](../05_EXPERIMENTS/IceCube/README_DATA_REQUIREMENTS.md) reads the numerical `energy` column $x$ in the [pinned table](../05_EXPERIMENTS/IceCube/icecube_manifest.json) without conversion, with $u=x/\varphi^2$ and $z=x/10^6$. This sets a numerical phase scale and supplies no independent source distance. The 109 showers and 55 tracks refer to reconstruction methods.
+
+[Bin the sample](../04_CERTIFICATES/vp_icecube_hese_baseline_comparison.py#L17-L48) between $x_{\min}=19719.76$ (event 8) and $x_{\max}=4802843$ (event 135) with internal cuts $x_{\min}(x_{\max}/x_{\min})^{j/3}$ for $j=1,2$. Count both endpoints, assigning equality at a cut to the higher bin. The counts are 127, 33 and 4. The previous rounding of the lower endpoint lost event 8. A geometric extrapolation from the first two bins gives $33^2/127\simeq8.57480$. The [damped value](../05_EXPERIMENTS/IceCube/icecube_hese_baseline_summary.json) $8.56911$ uses the mean factor $0.99933634$ **estimated on the same four events** 14, 20, 35 and 135.
+
+As a check of units, divide $x$ by 1000 only in the phase while keeping the sample and $z$ fixed. The high-bin mean changes to $0.99915286$. Changing units requires transforming the phase scale too. The [baseline protocol](../05_EXPERIMENTS/IceCube/icecube_baseline_protocol.md#L14-L40) still requires an independent flux and exposure comparison. A successful `--check` verifies the arithmetic while `D0-PASSPORT-ICECUBE-HESE-001` reports `SKIP_NEUTRINO_PHASON_DECOHERENCE_BASELINE_REQUIRED`.
 
 ## 08.46 Cosmic microwave background
 
-A prediction needs an initial covariance, an evolution law and a map to multipoles. The proposed two-mode spectrum has no established $K_0$ labels. The scale and smoothing ambiguity is explicit in §08.49. A later comparison needs a fixed map release, sky mask, foreground treatment, multipole range, covariance and statistic. There is no CMB likelihood result here.
+A prediction needs an initial covariance, an evolution law and a map to multipoles. The proposed two-mode spectrum has [no established $K_0$ labels](#08123-what-a-gap-label-would-require). Check the choices of [scale](#a-scale-choice-and-a-transfer-obstruction) and [smoothing](#why-the-mode-list-leaves-the-tilt-open) before fitting a tilt. A later comparison needs a fixed map release, sky mask, foreground treatment, multipole range, covariance and statistic. There is no CMB likelihood result here.
 
 ## 08.47 SPARC rotation curves
 
-The [replay](../05_EXPERIMENTS/SPARC/README.md) uses 171 of 175 galaxies under the five-point minimum. With signed gas contributions and unit stellar mass-to-light ratios the radial response has positive correlation on 66 of 163 defined curves. The median is $-0.310425$. One global fitted scale lowers RMS error from 10727.96 to 10698.69 in $(\mathrm{km/s})^2/\mathrm{kpc}$, short of the required 2%. The unsigned convention also fails. The proposed hull-boundary and lensing maps remain open (`D0-PASSPORT-SPARC-001`).
+The [mass models](../05_EXPERIMENTS/SPARC/sparc_manifest.json) give 3,391 measurements in 175 galaxies. Requiring five points leaves 3,375 rows in 171 galaxies. Take unit disk and bulge mass-to-light ratios in solar units at $3.6\,\mu{\rm m}$. For gas, disk and bulge take $v_{ij}$ in km/s and the radius $r_i$ in kpc. In increasing radius order use the [signed convention of Eq. 2](https://arxiv.org/pdf/1606.09251#page=5) with
 
-[The feedback classifier](../03_FORMALIZATION/D0/Cosmology/SDEFeedbackReduction.lean) takes seven flags, including two survey failures, a nonzero trace derivative and the rejection of an arbitrary kernel. It returns the derivative label on that branch by definition. The data do not establish those premises or uniqueness of the proposed correction.
+$$
+b_i=\frac{\sum_j v_{ij}|v_{ij}|}{r_i},\qquad y_i=\max\left(\frac{v_{{\rm obs},i}^2}{r_i}-b_i,0\right).
+$$
+
+This retains 361 negative gas contributions. Both negative totals occur in UGC01281. At $r=0.08$, $b=(-5.85^2+1.50^2)/0.08=-399.65625$. At $r=0.23$ the disk term uses $3.55$ and $b=-94$. The [radial model](../04_CERTIFICATES/vp_sparc_hull_boundary_response_kernel.py#L48-L90) sums positive increments, starting each galaxy with $x_0=b_0=r_0=0$,
+
+$$
+x_i=e^{-(r_i-r_{i-1})\varphi/r_{\max}}x_{i-1}+\max(b_i-b_{i-1},0).
+$$
+
+Eight galaxies have $y$ identically zero. These rows enter the global fit but supply no within-curve correlation. Of the 163 defined Pearson correlations, 66 are positive with median $-0.310425$. The [original SPARC criteria](../90_ARCHIVE/withdrawn_comparisons_2026_12_21/README.md#model-sources) (lines 119–158 of the linked SPARC script) require a positive median and a positive majority.
+
+The [replay](../05_EXPERIMENTS/SPARC/README.md) fits $\gamma=(x^\top y)/(x^\top x)\simeq0.012512$ using **all** retained rows with equal weights. The RMS error relative to $y$ goes from $10727.96$ at zero to $10698.69$ at $\gamma x$, in $(\mathrm{km/s})^2/\mathrm{kpc}$. This is a $0.273\%$ reduction. The second criterion requires an RMS ratio strictly below 0.98. [Squaring every component](../05_EXPERIMENTS/SPARC/sparc_radial_comparison.json) also fails both tests. As an additional sensitivity check, estimating $\gamma$ without each galaxy in turn and pooling only its omitted residuals gives $10713.90$ in the signed case, a $0.131\%$ reduction.
+
+For the commands and independent sum see [the replay notes](../02_REGISTRY/research/sources/d0_books_maintenance/REVIEW_RU.md#повтор-hese-sparc-и-desi-dr2). Neither score uses observational uncertainties. A physical transfer from a hull boundary to velocities or lensing remains open (`D0-PASSPORT-SPARC-001`).
+
+The [seven-flag classifier](#0811-the-window-and-the-derivative) takes two survey failures as inputs. The radial model fails, but the [distance comparison](#0848-desi-baryon-acoustic-oscillations) below supplies no corresponding rejection of the two windows. These observations cannot select a unique feedback correction.
 
 ## 08.48 DESI baryon acoustic oscillations
 
-The old three-row diagnostic compared observations to themselves in the reference case. Its reported rejection is withdrawn. The [DR2 replay](../05_EXPERIMENTS/DESI/desi_bao_sde_real_data_summary.md) uses all 13 distances and their full covariance. It fixes $\Omega_m=0.31559480312316$ and compares the flat matter and cosmological-constant background to §08.12.1. It profiles **one** scale $c/(H_0r_d)$ for each fixed shape.
+The [old three-row diagnostic](../90_ARCHIVE/withdrawn_comparisons_2026_12_21/DESI/desi_bao_sde_real_data_summary.md) used [the observations themselves](https://github.com/gvakhrushev/d0_15/blob/5992a8cb3a75ca1789feede4f0875129675cc0a4/04_CERTIFICATES/vp_desi_bao_sde_real_data.py#L105-L117) as its reference. Its reference residual was therefore identically zero. Its rejection is withdrawn. The [current replay](../05_EXPERIMENTS/DESI/desi_bao_sde_real_data_summary.md) uses the [DR2 release](https://data.desi.lbl.gov/public/papers/y3/bao-cosmo-params/README.html#bao-likelihoods). The [manifest](../05_EXPERIMENTS/DESI/phi_step_h_desi_dr2_manifest.json) pins both the mean vector and covariance $C$ by SHA-256. Check the [order](../04_CERTIFICATES/vp_desi_bao_sde_real_data.py#L29-L33) of all 13 dimensionless distances in units of the sound horizon at the drag epoch $r_d$. One $D_V$ at $z=0.295$ precedes five pairs $(D_M,D_H)$ at $0.510,0.706,0.934,1.321,1.484$. At $2.33$ the final pair is **reversed**.
 
-| Shape | $\chi^2$ for 12 residual degrees of freedom |
-|---|---:|
-| Flat reference | 14.413197 |
-| Log-Gaussian pair | 4.254112 |
-| Both centres shifted down by one half-gap in $\lambda$ | 9.806712 |
-| Both centres shifted up by one half-gap in $\lambda$ | 10.560010 |
+The [historical D0-COSMO-004 matter fraction](../90_ARCHIVE/withdrawn_comparisons_2026_12_21/README.md#model-sources) $\Omega_m=0.31559480312316$ is fixed in this calculation. Neglect radiation and curvature, with $H_{\rm ref}(z)/H_0=\sqrt{1+\Omega_m[(1+z)^3-1]}$. For each [specified correction](#08121-a-log-gaussian-comparison) form
 
-Both principal shapes are compatible in this retrospective calculation. The difference $-10.159085$ compares two non-nested fixed shapes. No discovery significance follows. The result is conditional on the chosen background, transfer and normalization. `D0-PASSPORT-DESI-BAO-001` still needs independent physical validation. The separate redshift-step test appears in §08.51.1.
+$$
+g_H=\frac{H_0 e^{-\Theta(z)}}{H_{\rm ref}(z)},\qquad
+g_M=\int_0^z g_H(t)\,dt,\qquad g_V=(z g_M^2 g_H)^{1/3}.
+$$
+
+Use $\Theta=0$ for the flat reference. The controls shift both centres by $\pm\varphi\sqrt{10}/40$ in redshift, recomputing $\theta_0$ while retaining both amplitudes and widths. Stack $g$ in data order. For data $y$ minimize $(y-ag)^\top C^{-1}(y-ag)$, with $a=c/(H_0 r_d)$, using consistent length units and $c$ in the same velocity units as $H_0$ times length. The [weighted projection](../04_CERTIFICATES/vp_desi_bao_sde_real_data.py#L51-L85) gives
+
+$$
+\hat a=\frac{g^\top C^{-1}y}{g^\top C^{-1}g}>0
+$$
+
+for each of these shapes. Despite the shared manifest's `no_refit` field, the calculation estimates **one scale for each shape on the same 13 rows**. It cannot separate $H_0$ and $r_d$.
+
+| Shape | Fitted scale $\hat a$ | $\chi^2$ for 12 residual degrees of freedom |
+|---|---:|---:|
+| Flat reference | 29.933961 | 14.413197 |
+| Log-Gaussian pair | 30.236240 | 4.254112 |
+| Both centres down by one half-gap in $\lambda$ | 30.226024 | 9.806712 |
+| Both centres up by one half-gap in $\lambda$ | 30.243425 | 10.560010 |
+
+The [stored scores](../05_EXPERIMENTS/DESI/desi_bao_sde_real_data_summary.json) give upper-tail probabilities 0.2751 and 0.9784 for the first two rows, conditional on the fixed shapes and a Gaussian model. The difference $-10.159085$ compares non-nested shapes chosen retrospectively. It has no assigned discovery significance.
+
+A [sensitivity test](https://github.com/gvakhrushev/d0_15/blob/7d529b70bf5b4827c243f81144e829e5815d850c/02_REGISTRY/audit_2026_12_29/inputs/bao_control.py#L36-L77) refits on six of the seven redshift groups and scores the omitted group using its covariance block. Cross-group covariances vanish in the supplied matrix. With fixed $\Omega_m$ the seven held-out scores sum to 17.291 for the reference and 5.044 for the pair. If each model also fits $\Omega_m$ in $[0.05,0.65]$ on each training set, these sums become 12.967 and 5.856. [Six groups favour the pair](https://github.com/gvakhrushev/d0_15/blob/7d529b70bf5b4827c243f81144e829e5815d850c/02_REGISTRY/audit_2026_12_29/inputs/bao.json#L203-L230). The exception is $z=0.295$. At $z=0.706$ the gain is 5.055 of the total 7.111 in the latter comparison. The training sets overlap, and the same release informed the choice of models.
+
+For `D0-PASSPORT-DESI-BAO-001`, see the [scope of the numerical check](../04_CERTIFICATES/vp_desi_bao_sde_failure_diagnostics.py#L17-L43) and the [release contract](../05_EXPERIMENTS/BAO_SDE_REPRODUCIBILITY_CONTRACT/D0_V11_34_BAO_SDE_REPRODUCIBILITY_CONTRACT.md). Physical validation of the map remains open. The [step test](#08511-two-tests-of-the-redshift-proposal) makes a different prediction on six radial distances from this same vector.
 
 ## 08.49 Rank, heat and the CMB proxy
 

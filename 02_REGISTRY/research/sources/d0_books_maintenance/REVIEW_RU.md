@@ -1192,3 +1192,106 @@ do
   python3 -B "04_CERTIFICATES/vp_$cert.py"
 done
 ```
+
+### Повтор HESE, SPARC и DESI DR2
+
+На `16d3547a980e204fad864ca054fa0097913f8437` использованы закреплённые входы с проверкой SHA-256. Из корня выполнить следующие команды. При первом получении данных добавить `--fetch` в первой, третьей и четвёртой строках с программами. Для HESE сервер при прямой загрузке вернул HTTP 403. В этом повторе оба файла взяты из сохранённого местного набора после сверки сумм с манифестом. Версию 2.0 и смысл поля энергии сверил с [описанием выпуска](https://api.datacite.org/dois/10.7910/DVN/PZNO2T).
+
+```sh
+set -e
+python3 -B 04_CERTIFICATES/vp_neutrino_phason_decoherence_passport.py --mode hese12
+python3 -B 04_CERTIFICATES/vp_icecube_hese_baseline_comparison.py --check
+python3 -B 04_CERTIFICATES/vp_sparc_hull_boundary_response_kernel.py --check
+python3 -B 04_CERTIFICATES/vp_desi_bao_sde_real_data.py --check
+python3 -B 04_CERTIFICATES/vp_desi_bao_sde_failure_diagnostics.py
+```
+
+Дополнительный контроль на Python 3.11.15. При замене единицы меняется только аргумент фазы. Для SPARC использована прямая сумма по радиусам. В режиме `omit` из оценки масштаба исключена вся галактика, по которой берутся ошибки. Все 3375 строк входят в итог с одним и тем же весом. Повтор со знаками и без них в 50-значной арифметике подтвердил оба штатных расчёта.
+
+```sh
+python3 -B - <<'PY'
+from collections import defaultdict
+from pathlib import Path
+from math import exp, fsum, sqrt, log1p
+from statistics import mean, median, correlation
+import csv, hashlib, json
+
+root = Path('05_EXPERIMENTS')
+def read(name):
+    return json.loads((root/name).read_text())
+def pinned(item):
+    path = Path(item['local_path'])
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == item['sha256']
+    return path
+
+phi = (1 + sqrt(5))/2
+delta = (sqrt(5) - 2)/2
+events, license_file = map(pinned, read('IceCube/icecube_manifest.json')['files'])
+with events.open() as stream:
+    values = [(float(r['energy']), int(r['id'])) for r in csv.DictReader(stream, delimiter='\t')]
+lo, hi = min(values)[0], max(values)[0]
+cut = lo*(hi/lo)**(2/3)
+high = [(x, i) for x, i in values if x >= cut]
+assert sorted(i for x, i in high) == [14, 20, 35, 135]
+for scale in (1, 1/1000):
+    def damping(x):
+        u = scale*x/phi**2
+        return exp(-delta**2*log1p(x/1e6)/(1+100*abs(u-round(u))))
+    print('HESE', scale, mean(damping(x) for x, i in high))
+
+data = pinned(read('SPARC/sparc_manifest.json')).read_text().splitlines()[25:]
+groups = defaultdict(list)
+for line in data:
+    name, _, r, obs, _, gas, disk, bulge, _, _ = line.split()
+    groups[name].append(tuple(map(float, (r, obs, gas, disk, bulge))))
+curves, pearson = [], []
+for rows in groups.values():
+    if len(rows) < 5:
+        continue
+    rows.sort()
+    radius = [row[0] for row in rows]
+    b = [fsum(v*abs(v) for v in parts)/r for r, obs, *parts in rows]
+    y = [max(0, row[1]**2/row[0]-v) for row, v in zip(rows, b)]
+    step = [max(0, v-w) for v,w in zip(b,[0]+b)]
+    x = [fsum(step[j]*exp(-phi*(r-radius[j])/radius[-1]) for j in range(i+1))
+         for i,r in enumerate(radius)]
+    if min(x)<max(x) and min(y)<max(y):
+        pearson.append(correlation(x,y))
+    curves.append(list(zip(x,y)))
+assert (len(curves), len(pearson), sum(c>0 for c in pearson)) == (171,163,66)
+print('median', median(pearson))
+def fit(rows):
+    return fsum(x*y for x,y in rows)/fsum(x*x for x,y in rows)
+all_rows = [p for curve in curves for p in curve]
+fixed = fit(all_rows)
+for mode in ('zero','same','omit'):
+    errors = []
+    for k, curve in enumerate(curves):
+        g = fit([p for j,c in enumerate(curves) if j!=k for p in c]) if mode=='omit' else fixed
+        errors.extend(((0 if mode=='zero' else g)*x-y)**2 for x,y in curve)
+    assert len(errors)==3375
+    print(mode, sqrt(mean(errors)))
+PY
+```
+
+Проверка DR2 из [#560](https://github.com/gvakhrushev/d0_15/blob/7d529b70bf5b4827c243f81144e829e5815d850c/02_REGISTRY/audit_2026_12_29/data.md#L115-L129) требует доступного объекта Git. Прочитать [код](https://github.com/gvakhrushev/d0_15/blob/7d529b70bf5b4827c243f81144e829e5815d850c/02_REGISTRY/audit_2026_12_29/inputs/bao_control.py) и запустить из корня после проверки входов DR2. Прямое решение с обратной ковариацией воспроизводит все четыре χ² с точностью 10⁻⁸. В указанном окружении весь JSON совпал побайтно. При другой арифметике сравнить числовые поля отдельно.
+
+```sh
+set -e
+src=7d529b70bf5b4827c243f81144e829e5815d850c:02_REGISTRY/audit_2026_12_29/inputs
+out=$(mktemp -d)
+git show "$src/bao_control.py" > "$out/control.py"
+OPENBLAS_NUM_THREADS=1 python3 -B "$out/control.py" > "$out/actual.json"
+git show "$src/bao.json" > "$out/expected.json"
+cmp "$out/actual.json" "$out/expected.json"
+```
+
+| Строки | Раздел | Переход, исправление и граница результата |
+|---|---|---|
+| 341–344 | §08.45 | Указаны [реакция на фиксированный спектр и его свободная замена](../../../../03_FORMALIZATION/D0/Passport/IceCubePhasonDecoherence.lean#L27-L64). Проверено 164 события. Сохранён минимум 8. Пересчёт фазы для событий 14,20,35,135 даёт 0.99933634 и 0.99915286. [Экспозиция](../../../../05_EXPERIMENTS/IceCube/icecube_baseline_protocol.md#L14-L40) остаётся основанием SKIP. |
+| 345–348 | §08.46 | К [проверке щели](../../../../01_BOOKS/BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#08123-what-a-gap-label-would-require) добавлены ссылки на выбор сглаживания и карту наблюдений. Правдоподобие CMB не вычислено. |
+| 349–352 | §08.47 | [Знаки и размерность](../../../../05_EXPERIMENTS/SPARC/README.md) сверены с таблицей и формулой (2). 4 кривые короче пяти точек исключены, 8 с нулевой целью сохранены в подгонке. Проверены обе отрицательные суммы UGC01281. RMS 10727.96, 10698.69, 10713.90 без отклика, при подгонке и при исключении галактик. Оба исходных критерия не выполнены. |
+| 353–354 | Условия классификации | Объяснение семи флагов [из прежнего абзаца](https://github.com/gvakhrushev/d0_15/blob/4f12d7d340234f388c719a9c7b42dd9ba3c51bdf/01_BOOKS/BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#L353-L354) заменено ссылкой на [§08.11](../../../../01_BOOKS/BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0811-the-window-and-the-derivative). Та же посылка об отказе двух сравнений разобрана там по коду. Сохранена причина неприменимости после обновления BAO. |
+| 355–358 | §08.48 | Указаны [источник нулевого остатка](https://github.com/gvakhrushev/d0_15/blob/5992a8cb3a75ca1789feede4f0875129675cc0a4/04_CERTIFICATES/vp_desi_bao_sde_real_data.py#L105-L117), вход Ωₘ и порядок 13 расстояний. [Матрица и вектор](../../../../05_EXPERIMENTS/DESI/phi_step_h_desi_dr2_manifest.json) закреплены. Формула проекции оценивает один масштаб на этих данных. |
+| 359–365 | Таблица DR2 | Для [четырёх форм](../../../../04_CERTIFICATES/vp_desi_bao_sde_real_data.py#L87-L115) пересчитаны масштабы 29.933961, 30.236240, 30.226024 и 30.243425. Сдвиг обоих центров сохраняет амплитуды и ширины, поправка при нуле пересчитывается. |
+| 366–367 | Сопоставление | Разность −10.159085 не даёт значимости открытия. Для [семи блоков](https://github.com/gvakhrushev/d0_15/blob/7d529b70bf5b4827c243f81144e829e5815d850c/02_REGISTRY/audit_2026_12_29/inputs/bao.json#L203-L230) со свободной Ωₘ выигрыш 5.055 из 7.111 приходится на z=0.706. Один блок предпочитает фон. Подбор при исключении строк остаётся ретроспективным. |
