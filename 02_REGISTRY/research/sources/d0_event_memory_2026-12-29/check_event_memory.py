@@ -282,10 +282,74 @@ def low_capacity():
     assert both == {(6,6,3)}
     return both
 
+
+def copy_refresh():
+    """Enumerate independent two-bit instructions. Compare to the closed pair law."""
+    cases = 0
+    for d in range(1,8):
+        paths = Counter()
+        for first in (0,1):
+            for instructions in product(range(4), repeat=d):
+                last = first
+                for code in instructions:
+                    if code >= 2:  # otherwise carry the previous sign
+                        last = code % 2
+                paths[first,last] += 1
+        k = 2**d
+        for s,t in product((0,1), repeat=2):
+            assert 2*paths[s,t] == k*(k+(1 if s == t else -1))
+        for order in (False,True):
+            for s in (0,1):
+                w = [0,0,0]
+                for (i,j),count in paths.items():
+                    if order:
+                        i,j = j,i
+                    w[0 if i != s else 1+(j != s)] += count
+                assert profile(w) == 5 and 2*w[0] == sum(w)
+                cases += 1
+    # Conditional on the last revealed sign, the next two positions.
+    assert options(9,3,1,3) == (6,6)
+    return cases
+
+
+def no_fair_after_any_event():
+    """Independently test masses of all old events and fair splits of every union."""
+    cases = 0
+    for n in range(2,6):
+        for w in product(range(1,5), repeat=n):
+            mass = [sum(w[i] for i in range(n) if a >> i & 1) for a in range(1 << n)]
+            fair = any(2*mass[sub] == mass[total]
+                       for total in range(1,len(mass)) for sub in range(1,total)
+                       if sub & total == sub)
+            assert fair == (len(set(mass)) != len(mass))
+            if not fair:
+                assert profile(w) == (1 << n)-2
+            if n == 3:
+                # Two bits require a tie between leaves; a fair union then exists.
+                assert (profile(w) <= 4) == (len(set(w)) < 3)
+            cases += 1
+    return cases
+
+
+def or_no_half():
+    """Bit s of 'possible' marks an attainable mass numerator s on the OR tape."""
+    for n in range(1,10):
+        possible = 1
+        for k in range(n+1):
+            for _ in range(comb(n,k)):
+                possible |= possible << (3**k)
+        assert possible.bit_length() == 4**n+1
+        assert not ((possible >> (4**n//2)) & 1)
+    return n
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so the assertions are enabled.")
     controls()
+    print("copy or refresh: ordered choices checked =", copy_refresh())
+    print("conditional balance: weight tables =", no_fair_after_any_event())
+    print("OR tests without half through depth", or_no_half())
     print("first bit, OR (two splits each) =", verify_lines())
     print("same pair, two conditional profiles =", triple_control())
     print("total and retained, golden and fair =", memory_after_split())
