@@ -1,0 +1,10 @@
+spatial flags isolated on each mixed square. Affine loss / h = -r1/4
+all raw rotations and 6 generator directions: mixed quadratic entries vanish
+all face types: reverse shifts equal, four-start sum zero on every varied edge
+n=256, rough=0, m=(0, 0, 0, 0): all 148 numerical changes zero in each meter
+n=256, rough=1, m=(0, 0, 0, 0): all 148 numerical changes zero in each meter
+n=256, rough=1, m=(0, 2, 0, 0): all 148 numerical changes zero in each meter
+n=256, rough=1, m=(0, 2, 0, -1): all 148 numerical changes zero in each meter
+n=256, rough=1, m=(-1, 2, 0, 0): all 148 numerical changes zero in each meter
+n=1024, rough=1, m=(0, 10, 0, 0): all 148 numerical changes zero in each meter
+S(+0,+1)r1: pass versus refusal on both signed y0 probes, both meters

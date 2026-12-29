@@ -13,6 +13,7 @@ import generate_lean_views as views
 import gr_finish as finish
 import gr_firewall as guard
 import gr_drafts
+import gr_archive
 
 SOURCES = guard.RESEARCH + "sources/"
 PILOT = SOURCES + "d0_two_agent_pilot_2026-11-13/"
@@ -243,6 +244,9 @@ def summary(change):
         lines.append(f'- Reviewed exclusion `{name}` · no positive credit')
     if not change["gained"] and not change["lost"]:
         lines.append("No change in accepted GR obligations.")
+    if archive := change.get("archive_transfer"):
+        lines.append(f'Archive copies verified against `{archive["tag"]}` · '
+                     f'{archive["copies"]} files · SHA-256 `{archive["receipt"]}`.')
     if receipt := change.get("draft_material"):
         lines.append(f'Published as a research draft only · `{receipt["batch"]}` · '
                      f'{receipt["paths"]} files · SHA-256 `{receipt["receipt"]}`.')
@@ -264,6 +268,9 @@ def ci(root):
     if batch:
         change["draft_material"] = gr_drafts.verify(root, change, batch, match.group(1) if match else None)
         gate = "verified draft material"
+    elif change["pr"] == gr_archive.NUMBER and change["head"] == gr_archive.HEAD:
+        change["archive_transfer"] = gr_archive.verify(root, change, match.group(1) if match else None)
+        gate = "verified archive transfer"
     elif change["scope"] == "outside":
         gate = "informational"
     elif change["lost"]:

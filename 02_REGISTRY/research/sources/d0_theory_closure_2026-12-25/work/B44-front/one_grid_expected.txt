@@ -1,0 +1,7 @@
+shifted identity on 48 ordered signed squares, symbolic ratios
+opposite-word identity to second-order error, all 16 matrix entries
+cuts=7, exceptional normalized matrices=6, det-2 bases=312, connected unbalanced masks=3530
+linear fillings on 16 parities: dimension 2 at I, 3 at each block, 2 with the list
+n=1024, classes=96, all 148 raw changes zero, scalar S=[-2/5, 0, 1/2]
+equal rounded 4x4 reports=168960 across matching versions, k=3 list separates
+single ordered words admitting a missed refusal=48

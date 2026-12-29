@@ -1,0 +1,13 @@
+n=   4 single y15 change, all 96 loop contributions unchanged, magnitude 0.926971435547
+n=  16 single y15 change, all 96 loop contributions unchanged, magnitude 1.111867837608
+n=  64 single y15 change, all 96 loop contributions unchanged, magnitude 1.124176226540
+n= 256 single y15 change, all 96 loop contributions unchanged, magnitude 1.124948502373
+n=  64 old signed y0 -0.000017901 y15 -0.000029800 rejected  0/0 max new 0.0019177038
+n=  64 new signed y0 -0.312072910 y15 0.312014189 rejected 10/0 max new 0.0020574316
+n= 256 old signed y0 -0.000001119 y15 -0.000001862 rejected  0/0 max new 0.00047944942
+n= 256 new signed y0 -0.312022238 y15 0.312018568 rejected 10/0 max new 0.00051433867
+n=1024 old signed y0 -0.000000070 y15 -0.000000116 rejected  0/0 max new 0.00011986282
+n=1024 new signed y0 -0.312019071 y15 0.312018842 rejected 10/0 max new 0.00012858425
+n=4096 old signed y0 -0.000000004 y15 -0.000000007 rejected  0/0 max new 2.9965713e-05
+n=4096 new signed y0 -0.312018874 y15 0.312018859 rejected 10/0 max new 3.2146057e-05
+every integer baseline compared with issued_differences
