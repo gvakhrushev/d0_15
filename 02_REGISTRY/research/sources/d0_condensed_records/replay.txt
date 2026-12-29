@@ -1,5 +1,6 @@
 Archive section | 16 raw words | non-composite modulo control OK
 h=1..9 | last insufficient archive level | separating program of length h-1
+h=0..8 | 2044 preparations | clipped action | identity fails at h=2
 h=0..12 | both endpoints | 26414 program answers | all coarsenings
 h=0..17 | two fine inputs over one coarse pair | z alone fails both diagrams
 h=1..18 | 35416 noisy endpoints | sharp triples | minimax | h=1 arbitrary error

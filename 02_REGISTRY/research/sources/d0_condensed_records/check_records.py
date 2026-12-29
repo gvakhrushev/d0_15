@@ -105,6 +105,33 @@ def first_lifts():
     print("h=1..9 | last insufficient archive level | separating program of length h-1")
 
 
+def action_controls():
+    tested = 0
+    for h in range(9):
+        for s in product("AB", repeat=h + 2):
+            word = "".join(s)
+            wanted = cut(word, h)
+            remaining, actual = h, word
+            for j in range(h + 3):
+                seen = actual[0] if remaining else "!"
+                expected = wanted[j] if j < len(wanted) else "!"
+                check(seen == expected, ("clipped command", h, word, j))
+                if remaining:
+                    remaining = max(0, remaining - cost(seen))
+                    actual = cut(actual[1:], h) + "A" * (h + 2)
+            tested += 1
+        shifted = "B" * (h + 2)
+        clipped = cut(shifted, h) + "A" * (h + 2)
+        check(clipped[h] != shifted[h], ("changed far tail", h))
+    # Identity agrees on the only visible letter at h=1, and fails
+    # after one action on AB... at h=2.
+    for h in (1, 2):
+        expected = cut("AB", h)
+        actual = "A" * h
+        check((actual == expected) == (h == 1), ("identity command", h))
+    print("h=0..8 |", tested, "preparations | clipped action | identity fails at h=2")
+
+
 def endpoints():
     checks = 0
     for h in range(13):
@@ -223,6 +250,7 @@ def criteria():
 if __name__ == "__main__":
     check_archive()
     first_lifts()
+    action_controls()
     endpoints()
     extension_failure()
     errors()
