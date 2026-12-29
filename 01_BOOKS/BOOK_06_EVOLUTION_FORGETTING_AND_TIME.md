@@ -1188,73 +1188,95 @@ For $g_k=g_0+ck$ the slope is $-c/\log\varphi$. The [smooth curves](../03_FORMAL
 
 ## 06.31a Gap-labeled RG bands
 
-A spectral gap belongs to an operator on a specified hull. For $p=1/\varphi$, `D0.Claims.KTheoryGapModule` proves $p^2=1-p$ and $0<p<1$. Hence $\mathbb Z+\mathbb Zp$ is a countable ring. [On a ring of 987 Fibonacci sites](../04_CERTIFICATES/vp_gap_labeling_d0_tiling_hull.py) we rank adjacent eigenvalue spacings numerically. For the 25 widest at coupling 1, the count $k$ below each spacing satisfies $k=610m\bmod 987$ and $|k-987(n+mp)|<2$ with the same $|m|\le34$.
+A spectral gap belongs to an operator on a specified hull. For $p=1/\varphi$, [`D0.Claims.KTheoryGapModule`](../03_FORMALIZATION/D0/Claims/KTheoryGapModule.lean#L23-L49) proves $p^2=1-p$ and $0<p<1$. Thus products reduce to the same form $n+mp$ with integers $n,m$ and $\mathbb Z+\mathbb Zp$ is a countable ring.
 
-The [comparison](../04_CERTIFICATES/vp_fibonacci_gap_labeling_owner_edge.py) also passes at coupling 4. On a 577-site silver chain at coupling 1, compare only the distance test at the same 15 widest spacings. The slope $1-1/\sqrt{2}$ fits all 15 and $p$ fits eight. This finite comparison leaves open which gaps persist. Identifying the integrated density of states with a $K_0$ trace requires the hypotheses of the gap-labeling theorem. Book 04 discusses the proposed particle applications.
+[On a ring of 987 Fibonacci sites](../04_CERTIFICATES/vp_gap_labeling_d0_tiling_hull.py#L13-L56), use unit hopping to both neighbours and put the coupling on the diagonal at each `b`. Rank adjacent eigenvalue spacings numerically. For the 25 widest at coupling 1 the number $k$ below the spacing satisfies
+
+$$
+k\equiv610m\pmod{987},\qquad |k-987(n+mp)|<2,\qquad n=-\lfloor mp\rfloor
+$$
+
+for the same $|m|\le34$ in both tests. Here 610 counts `a`. The [strict tolerance](../04_CERTIFICATES/vp_ktheory_gap_labels_finite.py#L20-L29) is checked exactly after ranking. [The stored labels](../02_REGISTRY/gap_labels.json) use this ordering by $k$.
+
+The [joint test](../04_CERTIFICATES/vp_fibonacci_gap_labeling_owner_edge.py#L31-L54) also passes at coupling 4. Drop the congruence for **both** slopes to compare distance alone. Then $p$ fits all 25 spacings at each coupling and $1-1/\sqrt2$ fits 9 and 7 respectively. On a 577-site silver ring ($a\mapsto aab$, $b\mapsto a$) at coupling 1 the silver slope fits all 15 widest spacings and $p$ fits eight. This leaves open which gaps persist. Identifying the integrated density of states with a $K_0$ trace requires the [gap-labeling hypotheses](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02k-k-theory--gap-labeling-proof-spine) before the [proposed particle applications](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#04u-matter-as-defects-and-gap-labeled-spectra-of-the-φ-quasicrystal-hull).
 
 ## 06.32 Canonical cyclic phase distance and forgetting geometry
 
 On an $N$-cycle with $N>0$, use representatives $0,\ldots,N-1$ and divide edge distance by $N$.
+
 $$
 d_{\rm phase}(i,j)=\frac{\min((i-j)\bmod N,(j-i)\bmod N)}{N}.
 $$
-`D0.Geometry.ArchivePhaseDistance` proves nonnegativity, symmetry and separation. The triangle inequality follows by concatenating shortest paths. A different cyclic order can change the distances between labelled points.
+
+[`D0.Geometry.ArchivePhaseDistance`](../03_FORMALIZATION/D0/Geometry/ArchivePhaseDistance.lean#L8-L86) gives nonnegativity, symmetry and separation for the [archive sizes $N=n+2$](../03_FORMALIZATION/D0/Geometry/ArchiveRefinementTower.lean#L12-L16). For arbitrary $N>0$ the same minimum is zero exactly for equal residues. The triangle inequality follows by concatenating shortest paths. With the order $0,1,2,3$ the distance from 0 to 1 is $1/4$. In the order $0,2,1,3$ it is $1/2$.
 
 ## 06.32.1 Boundary status for Hurwitz, Bianchi and gauge transformations
 
-`D0.Algebra.D0InternalDimensionSelector` works in the declared dimension class $1,2,4,8$. Cyclic distance uses no classification of division algebras.
+**Dimensions.** [`D0.Algebra.D0InternalDimensionSelector`](../03_FORMALIZATION/D0/Algebra/D0InternalDimensionSelector.lean#L124-L189) ranges over all iterated integer Cayley–Dickson doubles, including the starting level. Multiplicativity of the squared norm selects ranks $1,2,4,8$. It descends from rank eight and fails from rank sixteen onwards because [a pair of nonzero factors with zero product](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02183-the-dimension-8-forcing-network-synthesis) persists. Cyclic distance uses no classification of real division algebras.
 
-For real skew matrices $A,B$, $(A\otimes B)^\top=A\otimes B$. In contrast $[A,B]^\top=-[A,B]$. The difference matters when forming the finite curvature. The following modules distinguish this calculation from gauge transformations and the ungraded Bianchi residual.
+**Which curvature?** For real skew matrices the [tensor product](../03_FORMALIZATION/D0/Gauge/FlatTensorNoGo.lean#L8-L24) satisfies $(A\otimes B)^\top=(-A)\otimes(-B)=A\otimes B$. For skew matrices of the same size $[A,B]^\top=-[A,B]$, where $[A,B]=AB-BA$. In particular the ungraded [single-matrix expression](../03_FORMALIZATION/D0/Gauge/NonAbelianDiscreteCurvature.lean#L52-L81) is $K=[D,A]+\tfrac12[A,A]=[D,A]$. This cancellation is the [stated boundary](../03_FORMALIZATION/D0/Matter/GaugeCurvatureOrigin.lean#L51-L56). A commutator of [distinct quaternionic generators](../03_FORMALIZATION/D0/Geometry/QuaternionMixedCurvature.lean#L126-L146) can be nonzero.
 
-```text
-D0.Gauge.FlatTensorNoGo
-D0.Gauge.NonAbelianDiscreteCurvature
-D0.Gauge.BianchiResidual
-D0.Gauge.YangMillsKillingPositivity
-D0.Gauge.MatrixRepGaugeTransform
-```
+**Two Bianchi tests.** The [ungraded residual](../03_FORMALIZATION/D0/Gauge/BianchiResidual.lean#L14-L24) expands to $[D,K]+[A,K]$. In the [two-dimensional counterexample](../03_FORMALIZATION/D0/Gauge/GradedBianchiIdentity.lean#L23-L45) take $D=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ and $A=\operatorname{diag}(1,0)$. Then
 
-`D0.Gauge.GradedBianchiIdentity` uses the graded incidence complex. `D0.Gauge.WilsonLinkGaugeCovariance` uses associative group multiplication on links. An octonionic construction would need to specify an associative group action, for example through automorphisms. Neither result applies directly to ungraded matrix products of arbitrary octonions.
+$$
+[D,K]=\operatorname{diag}(-2,2),\qquad [D,K]+[A,K]=\begin{pmatrix}-2&-1\\1&2\end{pmatrix}.
+$$
+
+The cited theorem tests the double commutator on the left. Here $D$ is skew and $A$ is symmetric. For two skew inputs [Lean proves skew symmetry of the residual](../03_FORMALIZATION/D0/Gauge/BianchiResidual.lean#L29-L38). For a direct check use [the three-dimensional matrices](../03_FORMALIZATION/D0/Gauge/WilsonLinkGaugeCovariance.lean#L52-L61) $D=E_{01}-E_{10}$ and $A=E_{12}-E_{21}$ with matrix units $E_{ij}$. Then $K=E_{02}-E_{20}$, $[D,K]=-A$ and $[A,K]=D$, so the residual $D-A$ is skew and nonzero.
+
+On a [graded complex](../03_FORMALIZATION/D0/Topology/GradedIncidenceComplex.lean#L10-L46), successive incidence matrices compose to zero by hypothesis. Multiplying by the vertex data gives $d_1 d_0 f=0$. The [higher identity](../03_FORMALIZATION/D0/Topology/GradedIncidenceComplex.lean#L72-L84) uses the next boundary relation.
+
+**Action and transformations.** For a skew $K$, $-\operatorname{Tr}(K^2)=\operatorname{Tr}(K^\top K)\ge0$. With a general [Killing form](../03_FORMALIZATION/D0/Gauge/YangMillsKillingPositivity.lean#L9-L26) the nonpositive diagonal is a premise. [Matrix conjugation by an orthogonal $U$](../03_FORMALIZATION/D0/Gauge/MatrixRepGaugeTransform.lean#L48-L78) preserves skew symmetry. In fact the transpose calculation for $UAU^\top$ works for any real square $U$. The [older name](../03_FORMALIZATION/D0/Gauge/MatrixRepGaugeTransform.lean#L92-L99) refers to this matrix result. The theorem makes no assertion about all possible actions of an abstract Lie ring.
+
+For a link $i\to j$ in a group, replacing $U_{ij}$ by $g_i^{-1}U_{ij}g_j$ cancels the internal factors on a [triangular loop](../03_FORMALIZATION/D0/Gauge/WilsonLinkGaugeCovariance.lean#L28-L42). The result is conjugation at the starting vertex. A [different matrix rule](../03_FORMALIZATION/D0/Gauge/WilsonLinkGaugeCovariance.lean#L44-L71), $A\mapsto UAU+[D,U]$, can change zero curvature to nonzero curvature. Its displayed $U$ has a zero first row, so this example cannot refute the group identity. Using octonions for links would require specifying an associative group action, for instance through automorphisms.
 
 ## 06.33 Renormalized archive Laplacian as finite forgetting
 
-Let $L_N$ be the unweighted graph Laplacian on the $N$-cycle, $N\ge3$. For the phase projection $j\mapsto j\bmod N$, the lift duplicates $x_0$.
+Let $L_N$ be the unweighted graph Laplacian on the simple $N$-cycle, $N\ge3$. For the phase projection $j\mapsto j\bmod N$ from $N+1$ sites to $N$, lift real vertex data by duplicating $x_0$.
 
 $$
 B x=(x_0,\ldots,x_{N-1},x_0),\qquad
 (Bx)^\top L_{N+1}(Bx)=\sum_{j=0}^{N-1}(x_{j+1\bmod N}-x_j)^2.
 $$
 
-The added edge contributes zero. [Sampling fixed frequencies](#06spectral1-what-converges-under-fresh-sampling) uses a different comparison between levels.
+The last two edges give $x_0-x_{N-1}$ and $x_0-x_0=0$. Thus the pullback preserves this energy. [Sampling fixed frequencies](#06spectral1-what-converges-under-fresh-sampling) uses a different comparison between levels.
 
-By polarization $B^\top L_{N+1}B=L_N$. This equality compares quadratic forms. The lift is not an isometry in counting measure, since $B^\top B=I+e_0 e_0^\top$.
+By polarization $B^\top L_{N+1}B=L_N$. The [counting Gram matrix](../02_REGISTRY/research/certificates/a4d_native_cochain_refinement.lean#L14-L37) is $B^\top B=I+e_0 e_0^\top$, so the lift is not an isometry. The [four-role operator](../03_FORMALIZATION/D0/Geometry/ArchiveProductLaplacian.lean#L18-L39) sums four directional Laplacians. Pullback contributes a factor of $B^\top B$ in each of the other three directions ([§07.29](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0729-the-seam-in-one-and-four-dimensions)).
 
 ## 06.34 Refinement seam as archive forgetting boundary
 
-**Which projection?** Write $L=n+2$ with $n\ge2$, so $L\ge4$. The flat map reduces modulo $L^4$. Each fibre has at most six points since $(L+1)^4\le6L^4$ for $L\ge2$ (it fails at $L=1$, which the depth hypothesis excludes). Coordinate reduction modulo $L$ on four roles sends all $2^4$ choices of $0,L$ to zero. [No injection](../03_FORMALIZATION/D0/Geometry/ArchiveFlatProductBondingNoGo.lean) of the fine product into the flat level commutes with these projections, even with arbitrary coarse labels (`D0-ARCHIVE-FLAT-PRODUCT-BONDING-NOGO-001`).
+**Which projection?** Write $L=n+2$ with $n\ge0$. The [flat map](../03_FORMALIZATION/D0/Geometry/ArchiveRefinementTower.lean#L65-L72) reduces labels $0,\ldots,(L+1)^4-1$ modulo $L^4$. Each fibre has at most six points since $(1+1/L)^4\le(3/2)^4<6$. Coordinate reduction modulo $L$ on four roles sends all $2^4$ choices of $0,L$ to zero. At $L=2$ the flat fibre over zero has labels $0,16,\ldots,80$, giving [six versus sixteen](../03_FORMALIZATION/D0/Geometry/A4DGoldenCarrierWeldBoundary.lean#L57-L74). At any $L\ge2$ a commuting injection would put sixteen distinct labels in one fibre of size at most six. This [rules out injection](../03_FORMALIZATION/D0/Geometry/ArchiveFlatProductBondingNoGo.lean#L82-L112) even with arbitrary coarse labels (`D0-ARCHIVE-FLAT-PRODUCT-BONDING-NOGO-001`).
 
-**Complete histories.** A positive coordinate has only one lift. Each of the four coordinates eventually stays fixed, so there are only countably many compatible addresses. For the flat record start at $n=2$, put $j=(n+2)^2+1$ and keep the label $x$ until $j$. At $j+1$ choose $x$ or $x+(j+2)^4$. Both fit because $(j+3)^4-(j+2)^4\ge(n+2)^4$. Each projects back to $x$. Restart at $n=j+1$. Reading the upper or lower choice recovers every bit. Thus flat histories are [uncountable](../03_FORMALIZATION/D0/Geometry/ArchiveTwoLimitSeparation.lean). The [original proof](../02_REGISTRY/research/A4D_NATIVE_ARCHIVE_RECORD_BRIDGE.md#2-explicit-quotient-and-section-of-the-actual-archive-tower) separates site addresses from fields on sites.
+**Complete histories.** A positive coordinate has only one lift. A zero coordinate can stay at zero or leave it once. Thus all four coordinates eventually stabilize and the final four integers determine every earlier label by projection. This gives [countably many compatible addresses](../03_FORMALIZATION/D0/Geometry/ArchiveTwoLimitSeparation.lean#L69-L80).
+
+For the flat record start with label zero through $n=2$. Given $0\le x<(n+2)^4$ at level $n$, put $j=(n+2)^2+1$ and keep $x$ through $j$. At $j+1$ choose $x$ or $x+(j+2)^4$. Both fit because $(j+3)^4-(j+2)^4\ge(n+2)^4$. Each projects back to $x$. Restart at $n=j+1$ with the chosen label. Reading the upper or lower choice at each prescribed level recovers every bit. Thus flat histories are [uncountable](../03_FORMALIZATION/D0/Geometry/ArchiveTwoLimitSeparation.lean#L158-L196). The [original proof](../02_REGISTRY/research/A4D_NATIVE_ARCHIVE_RECORD_BRIDGE.md#2-explicit-quotient-and-section-of-the-actual-archive-tower) separates site addresses from fields on sites.
 
 ### What survives repeated refinement?
 
-For $N\ge3$ the only nonzero rows of $C_N=L_{N+1}B-BL_N$ are zero and $N$, giving $x_{N-1}-x_0$ and $x_1-x_0$. At $N=2$ the simple graph energy doubles and only the middle row survives, giving $x_1-x_0$. Constants lie in the kernel (`vp_archive_seam_curvature_action.py` and §07.29).
+For $N\ge3$ the only nonzero rows of $C_N=L_{N+1}B-BL_N$ are $0$ and $N$, giving $x_{N-1}-x_0$ and $x_1-x_0$. These independent rows give rank two. At $N=2$ the simple graph energy doubles and only the middle row survives, giving $x_1-x_0$. Constants lie in the kernel ([`vp_archive_seam_curvature_action.py`](../04_CERTIFICATES/vp_archive_seam_curvature_action.py) and [§07.29](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0729-the-seam-in-one-and-four-dimensions)).
 
-On a cycle of length $L$, copy the first vertex at the end ($B_0$) and append a zero edge ($B_1$). The oriented difference satisfies $\partial_{L+1} B_0=B_1\partial_L$. At $L=2$ it counts both orientations (`D0-ARCHIVE-1D-COCHAIN-REFINEMENT-001`). In a sector $S$ with $k$ occupied roles, write $B_S$ for the product of $B_1$ on those roles and $B_0$ elsewhere. The differential in §06.spectral includes $L$. Each creation raises $k$ by one. With $c=(L+1)/L$ the identity $(L+1)c^k=Lc^{k+1}$ gives
+On a cycle of length $L\ge2$ copy the first vertex at the end ($B_0$) and append a zero edge ($B_1$). The oriented difference $\partial_L f(i)=f(i+1\bmod L)-f(i)$ satisfies [the incidence identity](../02_REGISTRY/research/certificates/a4d_native_cochain_refinement.lean#L27-L58) $\partial_{L+1}B_0=B_1\partial_L$. At $L=2$ it counts both orientations. The earlier [trace comparison](../03_FORMALIZATION/D0/Geometry/Archive1DCochainRefinement.lean#L24-L44) in `D0-ARCHIVE-1D-COCHAIN-REFINEMENT-001` gives 3 and 2 at that size.
+
+In a sector $S$ with $k$ occupied roles, let $B_S$ act by $B_1$ on those roles and $B_0$ elsewhere. The differential in [§06.spectral](#06spectral-which-site-weights-preserve-the-differential) includes $L$. Each creation raises $k$ by one. With $c=(L+1)/L$ the identity $(L+1)c^k=Lc^{k+1}$ gives
 
 $$
 \widehat B_S=c^k B_S,\qquad d_{L+1}\widehat B=\widehat B d_L.
 $$
 
-[Lean](../03_FORMALIZATION/D0/Geometry/ArchiveCochainRefinement.lean) proves the identity on all sixteen sectors and their compositions (`D0-ARCHIVE-GRADED-REFINEMENT-CHAIN-MAP-001`). Yet a constant unit one-form transported from $L$ to $2L$ has value two on the old edges
-and zero on the new ones. Its absolute error against fresh sampling is **one at every site**, for every $L$. This rules out that [choice of continuum comparison](../02_REGISTRY/research/A4D_NATIVE_COCHAIN_REFINEMENT.md#5-one-step-estimates-and-composed-fixed-torus-failure).
+[Lean](../03_FORMALIZATION/D0/Geometry/ArchiveCochainRefinement.lean#L110-L127) proves the identity on all sixteen sectors and [its iteration](../03_FORMALIZATION/D0/Geometry/ArchiveCochainRefinement.lean#L278-L296) (`D0-ARCHIVE-GRADED-REFINEMENT-CHAIN-MAP-001`). This uses adjacent lifts. For example from length four down to two, index 3 maps to 0 via length three, whereas direct reduction modulo two gives 1.
 
-For $B_S$ the counting Gram trace is $L^k(L+1)^{4-k}$ per sector. At $L=2$ the sum is **625**. Dividing each trace by $L^k$ gives **256** in total. For $\widehat B_S$ the factor is $c^{2k}$ instead and the total is **50625/16** (`D0-ARCHIVE-REFINEMENT-HODGE-WEIGHTS-001`).
+**Check the component.** Compare a constant unit one-form in direction $r$ with fresh samples on the same unit torus. After one lift its component is $1+1/L$ on the old edges and zero on the added edge. The mean absolute error is $(L\cdot(1/L)+1)/(L+1)=2/(L+1)$ and the mean squared error is $1/L$. Now compose $L$ lifts. The scale factors telescope to $2L/L=2$. At each site $x$ the transported component is 2 if $x_r<L$
+and zero otherwise. The [absolute error is **one at every site**](../03_FORMALIZATION/D0/Geometry/ArchiveCochainRefinement.lean#L322-L333), for every $L$. Even the normalized pairing of the signed error with $\sin(2\pi x_r/(2L))$ equals $\cot(\pi/(2L))/L\to2/\pi$, by summing the sines on the two halves. This rules out [this component comparison](../02_REGISTRY/research/A4D_NATIVE_COCHAIN_REFINEMENT.md#5-one-step-estimates-and-composed-fixed-torus-failure). Other physical readouts need their own transfer estimates.
 
-Identifying $\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$ in `D0-DELTA-ALPHA-EXACT-001` with a statistic of $C_N$ would require a map, units and sign convention. Inferring a time direction from M1 requires a separate argument.
+**Which trace?** For the lift $a^kB_S$ with $a>0$, the counting Gram trace is $a^{2k}L^k(L+1)^{4-k}$ per sector, since each occupied direction copies $L$ edges and each other direction copies $L+1$ vertices. Weighting this trace by $b^k$ and summing all sectors gives $(L+1+ba^2 L)^4$ by the binomial theorem. At $L=2$ the choices $(a,b)=(1,1),(1,1/L),(c,1)$ give **625**, **256** and **50625/16** respectively ([`D0-ARCHIVE-REFINEMENT-HODGE-WEIGHTS-001`](../03_FORMALIZATION/D0/Geometry/ArchiveCochainRefinement.lean#L201-L239), [`vp_archive_hodge_weight_owner.py`](../04_CERTIFICATES/vp_archive_hodge_weight_owner.py)).
+
+Locally $m_r(x)=2$ at $x_r=0$ and 1 elsewhere. With $\mu(x)=\prod_r m_r(x)$ the [diagonal Gram weight](../03_FORMALIZATION/D0/Geometry/ArchiveCochainRefinement.lean#L241-L264) is $a^{2k}\prod_{r\notin S}m_r=\mu^{1-k}\prod_{r\in S}(a^2\mu/m_r)$. This gives one choice of masses and conductances. It does not select a physical law.
+
+Identifying the [signed difference](../03_FORMALIZATION/D0/Spectral/DeltaAlphaExact.lean#L64-L71) $\Delta_\alpha=\alpha_{\rm top}^{-1}-\alpha_{\rm alg}^{-1}$ in `D0-DELTA-ALPHA-EXACT-001` with a statistic of $C_N$ would require a map, units and sign convention. Inferring a time direction from M1 requires a separate argument.
 
 ### 06.34a Four finite calculations for a proposed dynamics
 
-`D0-GENERATIVE-DYNAMICS-001` combines four calculations. They use different inputs. To apply them together one must identify those inputs on the same history.
+`D0-GENERATIVE-DYNAMICS-001` groups four calculations with different inputs. To apply them together one must identify those inputs on the same history. Similarly, the commutator in [§06.8.S](#068s-static-to-dynamics-closure) has no specified spatial links. The [dimension check](../03_FORMALIZATION/D0/Geometry/ArchiveJYToPlaquetteBoundary.lean#L18-L32) evaluates two constants, 4 and 2. To infer a plaquette holonomy one still needs a map to links and a transport law.
 
 **Eliminating a block.** Let $M=\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)$ and take $z$ outside the spectrum of $D$. Eliminating the second component gives
 
@@ -1263,8 +1285,8 @@ W_{\rm eff}(z)=A-B(D-zI)^{-1}C,\qquad
 \det(M-zI)=\det(D-zI)\det(W_{\rm eff}(z)-zI).
 $$
 
-On this domain the eigenvalues of $M$ are the zeros of the reduced determinant. At $z\in\sigma(D)$ one must check the full matrix. In `vp_feshbach_schur_dynamics.py`,
-$W_{\rm eff}$ has a double pole in one entry at $z=1$ while $\det(M-I)=11$. With zero couplings an eigenvalue of $D$ can instead survive without appearing in $W_{\rm eff}$.
+On this domain the eigenvalues of $M$ are the zeros of the reduced determinant. At $z\in\sigma(D)$ one must check the full matrix. In [`vp_feshbach_schur_dynamics.py`](../04_CERTIFICATES/vp_feshbach_schur_dynamics.py#L13-L47),
+$(W_{\rm eff})_{01}=1/(z-1)^2$ while $\det(M-I)=11$. With zero couplings an eigenvalue of $D$ can instead survive without appearing in $W_{\rm eff}$.
 
 For $|z|>\rho(D)$,
 
@@ -1272,7 +1294,7 @@ $$
 W_{\rm eff}(z)=A+\sum_{k\ge0} z^{-k-1}BD^k C.
 $$
 
-The $k=0$ term already includes entry and exit. The example has dimensions $3+2$ and checks the exact tail after 40 terms at $z=10$. For the adjacency operator of $K(9,11,13)$ the
+The $k=0$ term already includes entry and exit as in [§06.8.F](#068f-the-feshbachschur-archive-circulation-delay). The example has dimensions $3+2$. After 40 terms at $z=10$ the exact tail $B(D/10)^{40}(10I-D)^{-1}C$ has maximum absolute entry about $4.679\times10^{-40}$. For the adjacency operator of $K(9,11,13)$ the
 image and kernel have dimensions $3+30$. In that operator's own spectral splitting the off-diagonal blocks vanish. A nonzero coupling requires specifying which other operator acts.
 
 **A different lift.** On the three-vertex path take the combinatorial Laplacian $L$ and $B=\left(\begin{smallmatrix}1&0\\1&1\\0&1\end{smallmatrix}\right)$. Then
@@ -1282,36 +1304,38 @@ B^\top L B=I_2,\qquad LB-BI_2=
 \begin{pmatrix}-1&-1\\0&0\\-1&-1\end{pmatrix}.
 $$
 
-This is the content of `D0.Claims.GluingAnomalyTime` (nonvanishing follows from entry $(0,0)$). `vp_gluing_anomaly_time.py` also checks the entries. The restricted operator sends the constant vector to itself, so it differs from a graph Laplacian. The defect has rank one here. The cycle in §06.34 had rank two.
+[`D0.Claims.GluingAnomalyTime`](../03_FORMALIZATION/D0/Claims/GluingAnomalyTime.lean#L42-L60) proves the restriction identity and nonvanishing via entry $(0,0)$. [`vp_gluing_anomaly_time.py`](../04_CERTIFICATES/vp_gluing_anomaly_time.py) also checks the entries. The restricted operator sends the constant vector to itself, so it differs from a graph Laplacian. The defect here has rank one, compared with rank two for the simple cycles of §06.34 with $N\ge3$. Neither rank supplies a clock.
 
-**Resolution.** Given weights $w_k=\varphi^{-2k}$ and threshold $\varepsilon^2=\varphi^{-16}=(2207-987\sqrt5)/2$, equality holds at $k=8$. The first term below the threshold is $w_9$. Discarding all later terms removes
+**Resolution.** Given weights $w_k=\varphi^{-2k}$ and threshold $\varepsilon^2=\varphi^{-16}=(2207-987\sqrt5)/2$, equality holds at $k=8$. The first term strictly below the threshold is $w_9$. Discarding $w_9$ and every following term removes
 
 $$
 \sum_{k\ge9}w_k=\frac{\varphi^{-18}}{1-\varphi^{-2}}=\varphi^{-17}>0.
 $$
 
-`vp_loop_floor_epsilon.py` also verifies $0<|\Delta_\alpha|<\varepsilon^2$. The threshold is a resolution policy. Bounding a matrix series or a continuum ultraviolet limit needs estimates on the actual terms.
+[`vp_loop_floor_epsilon.py`](../04_CERTIFICATES/vp_loop_floor_epsilon.py) also verifies $0<|\Delta_\alpha|<\varepsilon^2$. The threshold is a resolution policy. The nonzero scalar tail alone cannot bound a matrix series or a continuum ultraviolet limit.
 
-**Forgetting.** Suppose $g_k=\pi(g_{k+1})+r_k$. For the identity on coupling values and the affine samples of §06.31, $r_k=-c$ and the slope is $r_k/\log\varphi$. `vp_rg_forgetting.py`
-tests both signs and an example exceeding the proposed bound $(\sqrt5-2)/2$. The branching identity $p+p^2=1$ holds in all of them, so it supplies no universal bound on $r_k$.
+**Forgetting.** Suppose $g_k=\pi(g_{k+1})+r_k$. For the identity on coupling values and the affine samples of [§06.31](#0631-φ-discrete-rg-as-a-typed-forgetting-step), $r_k=-c$ and the slope is $r_k/\log\varphi$. [`vp_rg_forgetting.py`](../04_CERTIFICATES/vp_rg_forgetting.py)
+tests both signs. For example $c=1/5$ gives $|r_k|=1/5>(\sqrt5-2)/2$. The branching identity $p+p^2=1$ holds in all tests, so it supplies no such universal bound on $r_k$.
 
 **Physical use.** A scattering interpretation needs specified states and observables, an evolution law, a scattering map and a controlled limit. For
-gravity, first identify which order and return data later tests must recover on the physical execution. Book 03 §03.27 then asks what that execution costs.
+gravity, first identify which order and return data later tests must recover on the physical execution. [Book 03 §03.27](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0327-applying-the-action-to-gravity) then asks what that execution costs.
+
 ## 06.35 Internal cone speed and the role of time
 
-If one evolution step only connects vertices at graph distance at most one, an induction gives propagation by at most $k$ layers in $k$ steps.
-This support condition has to be checked on the step operator. A power series in that operator may connect distant vertices in a single evaluation.
+If one step only connects vertices at graph distance at most one, a product of $k$ steps can have a nonzero entry only along a walk of at most $k$ edges, allowing stays. Hence propagation is bounded by $k$ layers.
+Check this support condition on the **step operator**. For example, if $A$ is path adjacency on three vertices, $(A^2)_{13}=1$ in one-based indexing. A single evaluation of $I+A+A^2$ can therefore reach two layers away.
 
-**Units.** Under the common tick convention $\ell_0=\tau_0>0$, the internal ratio $c_{\rm D0}=\ell_0/\tau_0$ equals one. The theorem
-`internal_cone_speed_eq_one` takes that equality as input. Rescaling the tick in an archive response preserves all raw exponentials precisely when the response operator rescales with it ([`raw_tick_response_iff`](../03_FORMALIZATION/D0/Geometry/ArchiveTickGaugeFixing.lean)). Book 08 §08.37 describes the additional ambiguity after normalization. The SI value $299\,792\,458\ \mathrm{m/s}$ is a metrological definition (Book 03).
+**Units.** Under the common tick convention $\ell_0=\tau_0>0$ for dimensionless tick sizes, the internal ratio $c_{\rm D0}=\ell_0/\tau_0$ equals one. The theorem
+[`internal_cone_speed_eq_one`](../03_FORMALIZATION/D0/Bridge/InternalConeSpeed.lean#L11-L26) takes this equality as input. In the [raw exponentials](../03_FORMALIZATION/D0/Geometry/ArchiveTickGaugeFixing.lean#L7-L16), equality of $e^{\eta G(x)_i}$ and $e^{H(x)_i}$ for all $x,i$ is equivalent to $H=\eta G$ by real injectivity. [Book 08 §08.37](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0837-results-available-for-a-transfer) describes the common additive ambiguity of the scores after normalization. The SI value $299\,792\,458\ \mathrm{m/s}$ is a [metrological definition](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units).
 
 **Connectivity.** For the combinatorial Laplacian of $K(9,11,13)$, vectors supported in one part with zero sum have eigenvalue $33-n_i$ for part size $n_i$. These give eigenvalues $24,22,20$ with
-multiplicities $8,10,12$. On vectors constant on each part there is one global constant and a two-dimensional total-zero space of eigenvalue $33$. The 33 dimensions are exhausted. The gap is therefore $20$.
+multiplicities $8,10,12$. For a vector with value $a_i$ on each part and total $s=\sum_i n_i a_i$, the Laplacian returns $33a_i-s$. This gives one constant zero mode and a two-dimensional total-zero space of eigenvalue $33$. The 33 dimensions are exhausted. The gap is $20$ and the trace is $24\cdot8+22\cdot10+20\cdot12+33\cdot2=718$.
 
-`D0.Cosmology.CLightconePercolationOwner` checks eigenvectors for $0,20$, the trace and bounds on a specified list. The decomposition above
+[`D0.Cosmology.CLightconePercolationOwner`](../03_FORMALIZATION/D0/Cosmology/CLightconePercolationOwner.lean#L189-L202) checks eigenvectors for $0,20$, the trace and bounds on a specified list. The decomposition above
 explains why the list is complete. The gap concerns connectivity. It supplies no bound on how quickly an arbitrary generator sends a signal.
 
-See `D0-CONNECTIVITY-SPECTRAL-GAP-SPEED-001` and `D0-C-LIGHTCONE-PERCOLATION-OWNER-001`, with `vp_connectivity_spectral_gap_speed.py` and `vp_c_lightcone_percolation_owner.py`.
+See `D0-CONNECTIVITY-SPECTRAL-GAP-SPEED-001` and `D0-C-LIGHTCONE-PERCOLATION-OWNER-001`, with [`vp_connectivity_spectral_gap_speed.py`](../04_CERTIFICATES/vp_connectivity_spectral_gap_speed.py) and [`vp_c_lightcone_percolation_owner.py`](../04_CERTIFICATES/vp_c_lightcone_percolation_owner.py).
+
 ## 06.36 Finite discrete evolution step-gauge closure
 
 A finite causal section expresses the common tick convention through a third, positive quantity.
