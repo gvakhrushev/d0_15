@@ -828,7 +828,7 @@ whether it charges both ends of a completed cycle.
 
 Let $L$ be a real symmetric matrix of size $n>0$ with entries bounded by $B$ in modulus. Choose $\rho_i\ge\rho_*>0$ and $W_{ii}=\rho_i^{-1/2}$ with $W$ diagonal.
 
-For $A=WLW$, the first two moments and a bound for $k\ge3$ are
+For $A=WLW$ the entry $A_{ij}=L_{ij}/\sqrt{\rho_i\rho_j}$ gives the first trace. Pair $A_{ij}$ with $A_{ji}$ in the second. For $k\ge3$ bound every product in the trace by $(B/\rho_*)^k$. There are $n^k$ index tuples, so even the looser bound stated below follows.
 
 ```math
 \operatorname{Tr} A=\sum_i L_{ii}/\rho_i,\qquad
@@ -837,14 +837,14 @@ For $A=WLW$, the first two moments and a bound for $k\ge3$ are
 |\operatorname{Tr}A^k|\le n^{k+1}(B/\rho_*)^k.
 ```
 
-The off-diagonal part counts both orientations of each undirected edge.
+The [factor of two](../03_FORMALIZATION/D0/Geometry/HeatTraceA2Decomposition.lean#L21-L47) counts both orientations of each undirected edge. For the two-point swap and unit weights the diagonal term is zero, $S_{\rm off}=1$ and the trace of the square is two.
 
 ```math
 S_{\rm off}=\frac12
 \sum_{i\ne j}\frac{L_{ij}^2}{\rho_i\rho_j}.
 ```
 
-These are finite proxies for volume and curvature. The bound can grow with $n$. Neither a continuum limit nor suppression of higher powers follows without additional estimates. The formal statements are
+The [finite moments](../03_FORMALIZATION/D0/Geometry/SpectralActionLadder.lean#L22-L48) serve as proxies for volume and curvature. The [bound](../03_FORMALIZATION/D0/Geometry/HigherCurvatureSuppression.lean#L63-L77) can grow with $n$. A continuum limit and suppression of higher powers require additional estimates. The formal statements are
 
 ```text
 D0.Geometry.HeatTraceA2Decomposition.heat_trace_sq_exact_decomposition
@@ -855,39 +855,39 @@ D0.Geometry.SpectralActionLadder.a2_is_eh_proxy
 D0.Geometry.SpectralActionLadder.higher_powers_floor_bounded
 ```
 
+**Logarithmic trace.** The [polynomial in Book 02](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#L1106-L1112) has coefficients $(0,1/3,12288/5)$ (`D0-DELTA-ALPHA-MOMENT-001`, `D0-ALPHA-MU2-FULL-LEDGER-001`). The last equals $2048\cdot6/5$ when all eleven bits switch independently and each subset is counted once at weight $6/5$. Realizing these coefficients as trace moments is a separate problem.
+A summable sequence has bounded partial sums. With 2048 values per level through level $K$, division by $\log(1+2048(K+1))$ therefore gives [limit zero](../03_FORMALIZATION/D0/Spectral/AlphaProfiniteTowerNoGo.lean#L40-L86) (`D0-ALPHA-PROFINITE-TOWER-NOGO-001`). The [conditional residue theorem](../03_FORMALIZATION/D0/Bridge/DixmierTraceBridge.lean#L13-L26) takes both a candidate and recovery of the multiplicity as inputs (`D0-DIXMIER-RESIDUE-OWNER-001`, `ASSUMP-DIXMIER-TRACE`). The application `D0-ALPHA-FESHBACH-DIXMIER-OWNER-001` remains open. See the [alpha frontier](../02_REGISTRY/frontier/alpha_dixmier_frontier.csv).
 
-**Logarithmic trace.** The proposed moments are $(0,1/3,12288/5)$ (`D0-DELTA-ALPHA-MOMENT-001`, `D0-ALPHA-MU2-FULL-LEDGER-001`). A summable sequence has bounded partial sums, so dividing by $\log(1+K)$ gives zero (`D0-ALPHA-PROFINITE-TOWER-NOGO-001`). Residue extraction uses `D0-DIXMIER-RESIDUE-OWNER-001` and `ASSUMP-DIXMIER-TRACE`. The application `D0-ALPHA-FESHBACH-DIXMIER-OWNER-001` remains open. See the [alpha frontier](../02_REGISTRY/frontier/alpha_dixmier_frontier.csv).
+**Growth assumption.** Weight each entry at level $N$ by $\varphi^{-3N}$. If the multiplicity is at most $C\varphi^{aN}$, the level sum is bounded by $C(\varphi^{a-3})^N$. For natural $a\le2$ the [majorant is summable](../03_FORMALIZATION/D0/Spectral/AlphaPresentCoreMaximalityNoGo.lean#L30-L65). At $a=3$ its ratio equals one (`D0-ALPHA-PRESENT-CORE-MAXIMALITY-NOGO-001`). An upper bound alone at that exponent leaves convergence undecided.
 
-**Growth assumption.** For level weights $\varphi^{-3N}$ and multiplicity growing as $\varphi^{aN}$, the block ratio is $\varphi^{a-3}$. For natural $a\le2$ the geometric sum converges. At $a=3$ the ratio equals one (`D0-ALPHA-PRESENT-CORE-MAXIMALITY-NOGO-001`). Applying the exclusion to a proposed carrier requires its growth bound.
-
-[The critical example](../03_FORMALIZATION/D0/Spectral/PerronPhi3Carrier.lean), `D0-PERRON-PHI3-STRUCTURAL-CRITICALITY-001`, uses real weights $\varphi^{3N}$, with independent level constant $c>0$. These weights are generally irrational. Using the calculation for singular values requires a separate theorem on their integer multiplicities.
+[The critical example](../03_FORMALIZATION/D0/Spectral/PerronPhi3Carrier.lean#L36-L62), `D0-PERRON-PHI3-STRUCTURAL-CRITICALITY-001`, multiplies a real weight $\varphi^{3N}$ by $c\varphi^{-3N}$ with $c>0$. For $N>0$ the weight is irrational. Application to singular values needs an actual operator and integer multiplicities with controlled growth.
 - Each level contributes $c$, hence the partial sums diverge.
 - For $M_K=\sum_{N=0}^K\varphi^{3N}$ we have $\log(1+M_K)/(K+1)\to3\log\varphi$.
-- The logarithmic average tends to $y$ exactly when $c=3y\log\varphi$ (`logCesaroPhi3_tendsto_iff`). This follows by uniqueness of the limit $c/(3\log\varphi)$.
+- The [logarithmic average](../03_FORMALIZATION/D0/Spectral/PerronPhi3Carrier.lean#L161-L191) $c(K+1)/\log(1+M_K)$ tends to $y$ exactly when $c=3y\log\varphi$ (`logCesaroPhi3_tendsto_iff`). This follows by uniqueness of the limit $c/(3\log\varphi)$.
 
-At $c=1$ the coefficient is less than one (`D0-ALPHA-LOG-CESARO-MEASURABILITY-NOGO-001`). Setting $c=3\mu_2\log\varphi$ calibrates the answer (`perron_phi3_calibration_is_normalized`). `D0-PERRON-PHI3-NORMALIZATION-ORIGIN-001` asks for an independent derivation of $c$.
+At $c=1$ the coefficient is less than one since $\log\varphi\ge 1-1/\varphi>1/3$ (`D0-ALPHA-LOG-CESARO-MEASURABILITY-NOGO-001`). Setting $c=3\mu_2\log\varphi$ [calibrates the answer](../03_FORMALIZATION/D0/Spectral/PerronPhi3Carrier.lean#L195-L208) (`perron_phi3_calibration_is_normalized`). `D0-PERRON-PHI3-NORMALIZATION-ORIGIN-001` asks for an independent derivation of $c$.
 
 **Withdrawn proposal (`D0-SOLID-PHI-CYCLOTOMIC-TRACE-001`, DEPRECATED).**
 The current [arithmetic proof](../03_FORMALIZATION/D0/Condensed/SolidPhi.lean)
 (`D0-ZPHI-ARITHMETIC-OWNER-001`) checks operations on integer pairs and the positive constant.
-The legacy name `solid_phi_cyclotomic_trace_owner` refers to that calculation.
+The legacy name [`solid_phi_cyclotomic_trace_owner`](../03_FORMALIZATION/D0/Condensed/SolidPhi.lean#L83-L117) refers to that calculation. The rational number $\mu_2$ is defined there.
 
 A realization by the cyclotomic trace would require an actual map and
 evaluation on the tower. This remains `D0-CYCLOTOMIC-MU2-REALIZATION-001`.
 
 ### AF martingale Dirac tower and scene comparison
 
-The proposed approximately finite-dimensional (AF) model uses successive difference projections $\Delta_N$ and a Dirac operator $D_{\rm AF}=\sum_N\lambda_N\Delta_N$. Book 05 §05.6 specifies the required comparisons.
+In the approximately finite-dimensional (AF) model take the nested orthogonal projections $P_N$ onto successive levels, with $P_{-1}=0$. Then $\Delta_N=P_N-P_{N-1}$ projects onto the new directions. Define $D_{\rm AF}=\sum_N\lambda_N\Delta_N$ first on finite level vectors. [Book 05](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#af-tower-scene-anchor-and-refinement-boundaries) specifies the required comparisons.
 
-The filtration leaves the scale underdetermined (`D0-VNEXT-MARTINGALE-DIRAC-OWNER-001`). To transfer the active/archive split one needs a compatible map $\Xi_N$ (`D0-VNEXT-FESHBACH-TOWER-COMPATIBILITY-OWNER-001`).
+Both $\varphi^N$ and $2^N$ increase strictly. [The filtration](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02154-afgns-tower-and-its-formal-boundary) leaves the scale underdetermined (`D0-VNEXT-MARTINGALE-DIRAC-OWNER-001`). To transfer the active/archive split one needs a compatible map $\Xi_N$ (`D0-VNEXT-FESHBACH-TOWER-COMPATIBILITY-OWNER-001`).
 
-The specified Perron scale has step ratio $\varphi$ (`D0-PERRON-SCALE-FLOW-OWNER-001`). If the nonzero Dirac scales inherit that ratio, induction gives $\lambda_N=\lambda_0\varphi^N$ and excludes $2^N$. See [the precise condition](../03_FORMALIZATION/D0/VNext/CanonicalMartingaleDiracScale.lean) and `vp_vnext_canonical_dirac_scale_owner.py`. `D0-VNEXT-MARTINGALE-DIRAC-CANONICAL-SCALE-OWNER-001` is a historical alias. The inheritance assumption needs independent justification.
+The specified Perron scale has step ratio $\varphi$ (`D0-PERRON-SCALE-FLOW-OWNER-001`). If nonzero Dirac scales inherit that ratio, induction gives $\lambda_N=\lambda_0\varphi^N$ and excludes $2^N$. See [the precise condition](../03_FORMALIZATION/D0/VNext/CanonicalMartingaleDiracScale.lean#L21-L55) and [the check](../04_CERTIFICATES/vp_vnext_canonical_dirac_scale_owner.py#L13-L37). `D0-VNEXT-MARTINGALE-DIRAC-CANONICAL-SCALE-OWNER-001` is a historical alias. The inheritance assumption needs independent justification.
 
-[The proposed anchor](../03_FORMALIZATION/D0/VNext/AFD0SpectralInvariantComparison.lean) gives multiplicities $[1,3,8,21]$ after reduction, versus $[1,2,8,10,12]$ on the scene. Rescaling cannot remove this mismatch (`D0-VNEXT-JOINT-DIRAC-ANCHOR-NOGO-001`).
+[The proposed anchor](../03_FORMALIZATION/D0/VNext/AFD0SpectralInvariantComparison.lean#L23-L57) takes levels of dimensions $2,5,13,34$ and removes the trace line at the first. The remaining increments $1,3,8,21$ total 33. A scalar on each block gives at most four eigenvalues, while the scene Laplacian has five with multiplicities $1,12,10,8,2$ at $0,20,22,24,33$. Rescaling cannot remove this mismatch (`D0-VNEXT-JOINT-DIRAC-ANCHOR-NOGO-001`).
 
 ## 03.21a Gap labels do not create new action sections
 
-A gap label belongs to an already specified operator (§03.6a). Changing its overall scale to match the scene would still leave the multiplicity obstruction.
+A [gap label](#036a-gap-labels-do-not-create-action-sections) belongs to an already specified operator. Changing its overall scale to match the scene would still leave the multiplicity obstruction.
 
 ## 03.22 Action-to-selector closure rule
 
@@ -900,7 +900,7 @@ finite action support
 → observable transfer only after the internal object is fixed.
 ```
 
-Scores need an extremum and its domain. Probability ratios need a detector and normalization. Mass comparisons need an energy map.
+Scores need an extremum and a domain. [A selector centred at a supplied target](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#04131-full-support-replacement-of-local-finite-variational-selector-windows) can certify a unique minimum while leaving the choice of target open. Probability ratios need a detector and normalization. Mass comparisons need an energy map.
 ## 03.23 K(9,11,13) Torus Shell Interpretation
 
 The same three numbers appear in several constructions. Here
@@ -912,7 +912,7 @@ T=\begin{pmatrix}0&1\\1&-1\end{pmatrix},\qquad
 \operatorname{spec}(T)=\{\varphi^{-1},-\varphi\}.
 ```
 
-Its signed traces give the following counts.
+The characteristic polynomial is $x^2+x-1$. Starting at $t_0=2$ and $t_1=-1$, compute $t_{n+2}=t_n-t_{n+1}$ for $t_n=\operatorname{Tr}(T^n)$. See [the signed Lucas identity](../03_FORMALIZATION/D0/Dynamics/MasterEvolutionTheorem.lean#L94-L109).
 
 | $n$ | $\operatorname{Tr}(T^n)$ | Proposed use of the magnitude |
 |---:|---:|---|
@@ -928,7 +928,7 @@ The interpretation attaches three zone sizes to radii.
 13  outer boundary     R + r
 ```
 
-For the chosen aspect ratio, fix the length unit by $R-r=1$.
+For the chosen outer-to-inner radius ratio, fix the length unit by $R-r=1$.
 Then
 
 ```math
@@ -936,8 +936,8 @@ Then
 R=\frac{\varphi^5+1}{2},\qquad r=\frac{\varphi^5-1}{2}.
 ```
 
-The integers are labels. Reading them as lengths
-would instead give $13/9$ for the aspect ratio.
+The integers are labels. [The Lean radius identities](../03_FORMALIZATION/D0/Geometry/TorusCore13GeometryOrigin.lean#L11-L52) take a rational ratio $a>1$. Here $\varphi^5=5\varphi+3$ is irrational. The displayed formulas use real arithmetic and [the numerical test](../04_CERTIFICATES/vp_torus_core13_geometry_origin.py#L31-L49) evaluates them in floating point.
+Reading 9 and 13 as lengths would instead give the ratio $13/9$. The ratio of major to minor radius is a different number, $R/r=(\varphi^5+1)/(\varphi^5-1)$.
 
 ### 03.23.1 Four roles and the ABCD label
 
@@ -971,7 +971,7 @@ and show how a step acts on the decoded role.
 
 A winding number records a value [^b03-42]. If a read leaves $k$ unchanged and a
 write ends at $k$, that value alone does not identify the last operation. For the
-counters of [Book 01 §01.6.1c](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#L622-L663),
+counters of [Book 01 §01.6.1c](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#L622-L639),
 $RW$ and $WR$ have the same final value and length.
 
 To store a value $k$ and an access bit $m$, one integer is enough with unrestricted coding.
@@ -979,7 +979,7 @@ To store a value $k$ and an access bit $m$, one integer is enough with unrestric
 $$n=2k+m,\qquad m\in\{0,1\}.$$
 
 Parity recovers $m$ and $(n-m)/2$ recovers $k$. The
-[Lean proof](../03_FORMALIZATION/D0/Foundation/CascadeFloorOneLoop.lean) calls this `value_mode_injective`.
+[Lean proof](../03_FORMALIZATION/D0/Foundation/CascadeFloorOneLoop.lean#L85-L105) calls this `value_mode_injective`.
 
 Two independent integer winding counts pose a different problem. An
 additive map $\mathbb Z^2\to\mathbb Z$ sends $(x,y)$ to $ax+by$.
@@ -991,7 +991,7 @@ no such map is injective (`winding_pair_no_additive_embedding`).
 Restrict to connected closed orientable surfaces [^b03-43].
 The genus $g$ presentation has $2g$ generators and a single
 relation given by the product of their commutators.
-Abelianization makes that relation trivial. Hence
+Abelianization makes that relation trivial. Thus by [Hatcher, Example 2A.2](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf#page=177),
 
 ```math
 H_1(\Sigma_g;\mathbb Z)\simeq\mathbb Z^{2g}.
@@ -1015,11 +1015,11 @@ On the closed torus,
 
 The two classes coincide. Any function of that class alone fails the test.
 
-Removing one point allows a retraction to the two generating circles joined at the basepoint.
+Represent the torus by a square with opposite sides identified. Remove its centre and retract radially to the boundary, keeping the boundary fixed. After the identifications this gives a deformation retraction to the two generating circles joined at the basepoint.
 The fundamental group is free on $a,b$.
 Now the two words are different.
-Mapping $a,b$ to $i,j$ in $Q_8$ sends them to $k,-k$.
-Section 03.1.3 gives a detector that can read their relative sign.
+Assign $a,b$ to $i,j$ in $Q_8$ in written product order. Then $ab,ba$ map to $k,-k$. Reversing the convention exchanges the signs.
+[§03.1.3](#0313-path-memory-and-a-wavefunction-model-the-412) gives a detector for the relative sign under a coherent comparison.
 
 One puncture is therefore sufficient within this model.
 The obstruction used only homotopy-class storage.
@@ -1051,7 +1051,7 @@ whose scale change obeys this recursion.
 
 ### 03.23.6 Orientation and the address step
 
-The signed Lucas formulas of Book 02 use
+The [signed Lucas formulas](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0234-master-evolution-and-φ-quasicrystal-proof-spine) use
 $\psi=-\varphi^{-1}$ and $L_n=\varphi^n+\psi^n$.
 For the matrix $T$ above,
 
@@ -1060,7 +1060,7 @@ For the matrix $T$ above,
 \det(T^n)=(-1)^n.
 ```
 
-The error of replacing $\varphi^n$ by $L_n$ has the opposite sign to the determinant.
+Define the error as the exact value minus the Lucas estimate. Its sign is opposite to the determinant.
 
 ```math
 \varepsilon_n=\varphi^n-L_n
@@ -1078,7 +1078,7 @@ For every $n$ the following two checks apply.
 
 All even steps preserve both signs.
 Requiring the least positive preserving step selects two.
-Using the sign as the central element of $Q_8$ requires the identification in Book 02 §02.34.
+Using the sign as a central element of $Q_8$ still requires an action on records and a test of its two outcomes, as discussed in [Book 02 §02.34](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0234-master-evolution-and-φ-quasicrystal-proof-spine).
 
 With a start of five and four role addresses,
 the proposed additive convention gives
@@ -1114,16 +1114,16 @@ Disjoint graph zones cannot be substituted for nested sets without a map.
 
 ### 03.23.8 Embedding boundary
 
-A comparison with the PDG Core-13 masses tests an embedding into a selected data set.
-Keep the scene, the aspect and the assignment fixed for that comparison.
-An alternative assignment that fits the same
+The [Core-13 diagnostic](../04_CERTIFICATES/vp_core13_shell_geometry_passport.py#L149-L190) maps selected masses from the [pinned PDG data](../05_EXPERIMENTS/PDG/pdg_dataset_manifest.json) to lattice coordinates. Slot 1 is assigned to a light node. The script fits three circles to overlapping groups of five, four and four nodes. The three radii are fitted here, independently of $R,r$ above.
+It uses the fitted B radius to scale the other two comparisons. The normalized A and C ratios are about 1.06945 and 0.97326, both within the specified interval $(0.5,1.5)$. This fit does not apply the [separate holdout split](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#05151-pdg-strict-passport-protocol).
+Keep the scene, aspect and assignment fixed. An alternative assignment that fits the same
 observations leaves the embedding underdetermined.
 
-The flavour application in Book 04 §04.T needs an independent rule for the assignment.
+The [flavour application in Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#04t-toruscore13-matter-integration-boundary) needs an independent rule for the assignment.
 ## 03.24 Anti-periodic counts from the time ladder
 
-On $\mathbb R^2/\mathbb Z^2$ the equation $T^n x=-x$ has $N_{\rm Fermion}(n)=|\det(T^n+I)|$ solutions
-when the determinant is nonzero. Use $1+\operatorname{Tr}(T^n)+(-1)^n$ inside the absolute value.
+On $\mathbb R^2/\mathbb Z^2$ put $B=T^n+I$. The solutions of $T^nx=-x$ are $B^{-1}\mathbb Z^2/\mathbb Z^2$ when $\det B\ne0$. Multiplication by $B$ identifies this group with $\mathbb Z^2/B\mathbb Z^2$. Its index gives $N_{\rm Fermion}(n)=|\det B|$.
+Compute $\det B=1+\operatorname{Tr}(T^n)+(-1)^n$ using [§03.23](#0323-k91113-torus-shell-interpretation).
 
 ```text
 NFermion(3)=4
@@ -1133,20 +1133,20 @@ NFermion(3)+NFermion(4)=13
 NFermion(6)=20
 ```
 
-The 13 is a sum of two counts. A sector interpretation requires a rule combining
+The two sets at $n=3,4$ both contain the origin. Thus 13 counts level-labelled solutions, with the common point counted at each level. A sector interpretation requires a rule combining
 those two levels. These counts alone give no particle multiplicities.
 
 ## 03.25 CVFT master bootstrap action
 
-With $\beta>0$, finite self-adjoint $\Delta_N(V)$ and the determinant domain of §03.0, use
+With $\beta>0$, a self-adjoint $\Delta_N(V)$ on a nonempty finite space and the [logarithm convention](#030-active-actionvariation-layer), define the following functional of a parameter $V$. For a real variational problem take a positive determinant.
 ```math
 \mathcal B_N=H+J
 =\beta^{-1}\log\operatorname{Tr}(e^{-\beta\Delta_N(V)})-\log\det(I-zF_N(V)).
 ```
-Here $\beta^{-1}$ multiplies only the heat term. At fixed $\beta,z$ stationarity requires
+Here $\beta^{-1}$ multiplies only the heat term. At fixed $\beta,z$ the derivative of the heat trace follows by differentiating the exponential series under the trace. Cyclicity makes all insertions in a given power equal. **If** the total is stationary, then
 $0=-\operatorname{Tr}(e^{-\beta\Delta_N}\delta\Delta_N)/\operatorname{Tr}(e^{-\beta\Delta_N})+\operatorname{Tr}(\Pi_{\rm fb}\delta F_N)$
-on every allowed smooth variation, by cyclicity even for noncommuting changes. For $V_N=\operatorname{rank}P_N$, the step $\mathcal B_{N+1}-\mathcal B_N$ is per unit rank only if $V_{N+1}-V_N=1$.
-An ordinary derivative can vanish along every continuous path of exact names while a [finite comparison gives $3/16$](../02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md). Even [equal prices on a matter wave](../02_REGISTRY/gr_assembly/reviews/central-bill-does-not-fix-matter-response.md) allow different responses. Check the cost at both ends of each signed comparison. For [the proposed clock](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) the relevant loss is a sum over active inputs. An average per input must be multiplied by their number. A [hidden change in relative prices](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#joint-limit) can alter the coupling of two matter fields even when their common gain is known.
+on every allowed smooth variation, including noncommuting changes. A minimum over implementations at each fixed field does not impose this equation across fields. For $V_N=\operatorname{rank}P_N$, use $(\mathcal B_{N+1}-\mathcal B_N)/(V_{N+1}-V_N)$ for a difference per unit rank when the denominator is nonzero.
+An ordinary derivative can vanish on all continuous paths of exact names while a [normalized finite comparison gives $3/16$](../02_REGISTRY/gr_assembly/reviews/sharp-receipts-do-not-select-fields.md). With common access to the settings $Y$, [equal prices on a matter wave](../02_REGISTRY/gr_assembly/reviews/central-bill-does-not-fix-matter-response.md) permit different responses. Check the cost at both ends of each signed comparison. For [the active loss test, (Ск86с)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах), multiply a uniform mean loss by the number of active inputs. The bound assumes contraction on the entire active space at the stated scale. A [change in relative prices](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#joint-limit) can alter the coupling of two matter fields even when their common gain is known.
 
 ## 03.26 Golden tick gate
 
@@ -1168,27 +1168,27 @@ F_N=p^2P_N=\varphi^{-2}P_N,
 U_{\rm eff}^\dagger U_{\rm eff}=pP_N=\varphi^{-1}P_N
 ```
 
-Hence $J=-\operatorname{rank}(P_N)\log(1-zp^2)$ on this block. A rotation preserving this law and the rank gives $\delta J=0$. The heat term can still vary. Changing the angle of the splitter would require differentiating $J$ too.
+The determinant is $(1-zp^2)^{\operatorname{rank}P_N}$. On the branch from $z=0$ within $|z|p^2<1$ this gives $J=-\operatorname{rank}(P_N)\log(1-zp^2)$. A rotation preserving the loss law and the rank gives $\delta J=0$ at fixed $z$. The heat term can still vary. Changing the splitter angle would require differentiating $J$ too.
 
 ### 03.26.1 Forward-only order comparison with an internal stage register
 
 Here $X=\operatorname{diag}(I,L_i)$ acts on one port and $Y=\operatorname{diag}(L_j,L_j)$ on both. These are spin operations, distinct from the operators of §03.3.1. Then $X^2=Z=\operatorname{diag}(I,-I)$, $X^4=Y^4=I$ and $ZU_\varphi Z=U_\varphi^{-1}$. Local access to $X$ implements the inverse with the forward sequence `X X Uφ X X`.
 
-In chronological order, `X X X X Y Y Y Y` and `X Y X X X Y Y Y` give $I$ and $Z$. Both use four of each letter. Prepare $(v,0)$ with $v\ne0$, split, run a word and implement the inverse. These 14 operations are followed by `(arm,r) ↦ (arm,r XOR arm)` on a blank record. The weights are $(1,0)$ and $(p^6,4p^3)$. Equal letter counts ensure equal costs only under the corresponding accounting rule.
+In chronological order, [`X X X X Y Y Y Y` and `X Y X X X Y Y Y`](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L150-L173) give $I$ and $Z$. Both use four of each letter. Prepare $(v,0)$ with $v\ne0$, split, run a word and implement the inverse. These $1+8+5=14$ operations are followed by `(arm,r) ↦ (arm,r XOR arm)` on a blank record. The normalized weights are $(1,0)$ and $(p^6,4p^3)$. Equal letter counts ensure equal costs only under the corresponding accounting rule.
 
 Store 16 stage labels, including a final idle slot, and advance by $W=\sum_c |c+1\rangle\langle c|\otimes U_c$ cyclically. A program bit selects the word. Program, stage, port, spin and record require $2\cdot16\cdot2\cdot4\cdot2=512$ real coordinates in this implementation. The result is read after 15 transitions, before wrap.
 
-Every product of common port maps `diag(A,A)` and mixers `[[aI,−pI],[pI,aI]]` commutes with `[[0,−I],[I,0]]`. Since $Z$ fails this test, neither $Z$ nor its square root $X$ can be synthesized from these operations. Replacing the local $i$ by a global $i$ preserves norm and removes the contrast.
+Every product of common port maps `diag(A,A)` and mixers `[[aI,−pI],[pI,aI]]` commutes with `[[0,−I],[I,0]]`. Since $Z$ fails this test, neither $Z$ nor its square root $X$ can be synthesized from [these operations](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L91-L148). Replacing local $i$ by global $i$ throughout gives weight $4p^3$ on the second port for [both stored programs](../04_CERTIFICATES/order_memory_control_verify.py#L115-L165). The [clock](../03_FORMALIZATION/D0/Representation/FiniteProtocolClock.lean#L22-L82) assumes the preparation and commands.
 
-See [OrderMemoryControl](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean), [FiniteProtocolClock](../03_FORMALIZATION/D0/Representation/FiniteProtocolClock.lean) and [the intermediate states](../04_CERTIFICATES/order_memory_control_verify.py). The preparation and physical commands are inputs.
+**Which observation must survive?** For port weights alone, [`X Y X` and `Y X X`](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L1039-L1064) give $Y$ and $ZY$. The common $Y$ commutes with the mixer and preserves both norms. Appending [`Y Y Y`](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L1093-L1118) gives the full operators $I,Z$. [Six letters are minimal](../03_FORMALIZATION/D0/Representation/OrderMemoryControl.lean#L1319-L1374) for that pair with equal counts using only $X,Y$. These shorter programs change the intermediate history and clock.
 
 ### 03.26.2 Ports and interaction from the source operators
 
-In `RawZone` let $K=[D,A]$, $P=-K^2/2840$, $E_{24}=(D-22I)(D-20I)/8$, $R=PE_{24}P/\operatorname{tr}(PE_{24}P)$ and $Q=P-R$. The denominator is $567/710$. Both are rank-one $G$-orthogonal projectors, with $Qv=((11v_1+26v_2)/63)(0,1,2)$. This recovers the input direction given the maximum-degree criterion.
+Use the three zone values $v=(v_0,v_1,v_2)$ and [the matrices](../03_FORMALIZATION/D0/Integration/V15/RawZone.lean#L50-L85) $D=\operatorname{diag}(24,22,20)$, $G=\operatorname{diag}(9,11,13)$ and $A$ with rows $(0,11,13),(9,0,13),(9,11,0)$. Set $K=[D,A]$, $P=-K^2/2840$, $E_{24}=(D-22I)(D-20I)/8$, $R=PE_{24}P/\operatorname{tr}(PE_{24}P)$ and $Q=P-R$. The denominator is $567/710$. Here $R,Q$ are the two rank-one $G$-orthogonal ports **within** $P$. The input port has $Qv=((11v_1+26v_2)/63)q$ for $q=(0,1,2)$.
 
-The reflection $Z=I-2R$ preserves $G$ and the neutral sector, and $ZKZ=-K$. In an orthonormal frame on the plane, every reflection reverses the quarter-turn $J$, so $Z(aI+bJ)Z=aI-bJ$.
+The reflection $Z=I-2R$ preserves $G$ and the neutral sector, and $ZKZ=-K$. In an orthonormal frame on the plane, every reflection reverses the quarter-turn $J$, so $Z(aI+bJ)Z=aI-bJ$. The [degree 22 and 20 controls](../04_CERTIFICATES/order_memory_source_verify.py#L105-L122) also reverse the flow. The maximum-degree rule selects one frame.
 
-On scene times spin, $H_{\rm int}=R\otimes L_i$ is metric-skew and $H_{\rm int}^2=-R\otimes I$. Thus $X=I+H_{\rm int}+H_{\rm int}^2=(I-R)\otimes I+R\otimes L_i$. In the frame $[q,Kq/\sqrt{2840}]$ this is §03.26.1. A realignment minor is $5657/8946$, whereas all such minors vanish for a product $A\otimes B$.
+On scene times spin, $H_{\rm int}=R\otimes L_i$ is metric-skew and $H_{\rm int}^2=-R\otimes I$. Thus $X=I+H_{\rm int}+H_{\rm int}^2=(I-R)\otimes I+R\otimes L_i$. The columns of $B=[q,Kq/\sqrt{2840}]$ satisfy $B^\top GB=63I$. In this frame $X$ restricts to the local gate of §03.26.1. A [realignment minor](../03_FORMALIZATION/D0/Representation/SourcePortPreparation.lean#L130-L147) is $5657/8946$, whereas such minors vanish for a product $M\otimes N$.
 
 Retaining both branches gives $Q^\top GQ+(I-Q)^\top G(I-Q)=G$. Under injective complete dynamics a reset to one state must leave an injective archive record. Also, product dynamics with a fixed detector input leaves that detector independent of the system input. These facts require retention and interaction under the stated tasks. They leave the choice of interaction open.
 
@@ -1196,41 +1196,41 @@ See [SourcePortPreparation](../03_FORMALIZATION/D0/Representation/SourcePortPrep
 
 ### 03.26.3 Three-reference identification and whole-apparatus equivalence
 
-For $B=xL_i+yL_j+zL_k$ with $x^2+y^2+z^2=1$, compare against $a=i,j,k$ in separate experiments. The commutator word obeys $(C_a-I)^\top(C_a-I)=4(1-x_a^2)I$, so $w_a=4p^3(1-x_a^2)$ and $\sum w_a=8p^3=8\beta(1-\beta)$ with one-splitter weight $\beta=p^2$ (local notation). Two readings determine the squared components. The third tests the sum. Relative signs remain hidden.
+For $B=xL_i+yL_j+zL_k$ with $x^2+y^2+z^2=1$, compare against $a=i,j,k$ in separate experiments. Set $(x_i,x_j,x_k)=(x,y,z)$. The inverse signs cancel in $C_a=L_a^{-1}B^{-1}L_aB=L_aBL_aB$. Using $L_aB+BL_a=-2x_aI$ gives $(C_a-I)^\top(C_a-I)=4(1-x_a^2)I$. The second-port weight is $w_a=4p^3(1-x_a^2)$, so $\sum_a w_a=8p^3=8\beta(1-\beta)$ with one-splitter weight $\beta=p^2$ (local notation). At fixed $p$, two readings determine the squared components. The third tests the sum. Relative signs remain hidden.
 
-Restricting to $Q_8$ actions squaring to $-1$ gives the unordered profile $(0,4p^3,4p^3)$. The mixed axis $(3i+4k)/5$ belongs only to the larger class.
+Restricting to $Q_8$ actions squaring to $-1$ gives the unordered profile $(0,4p^3,4p^3)$. The mixed axis $(3i+4k)/5$ belongs only to the larger class and gives $4p^3(16/25,1,9/25)$ in reference order.
 
-The orthogonal map $T(a,b,c,d)=(a,d,-c,b)$ implements $i\mapsto k$, $j\mapsto-j$, $k\mapsto i$. Transporting the input, references and source together conjugates the words and leaves the mixer and readout unchanged. With references held fixed, changing the interaction can be detected.
+The orthogonal map $T(a,b,c,d)=(a,d,-c,b)$ implements $i\mapsto k$, $j\mapsto-j$, $k\mapsto i$. Transporting the input, references and source together conjugates the words and leaves the mixer and readout unchanged. With fixed references, $i$ and $k$ give the same $j$ reading but different $i$ readings.
 
-See [CouplingAxisReadout](../03_FORMALIZATION/D0/Representation/CouplingAxisReadout.lean) and [the circuit check](../04_CERTIFICATES/order_memory_axis_verify.py). The equivalence concerns this apparatus.
+See [CouplingAxisReadout](../03_FORMALIZATION/D0/Representation/CouplingAxisReadout.lean#L44-L149) and [the circuit check](../04_CERTIFICATES/order_memory_axis_verify.py#L49-L100). The equivalence concerns this apparatus.
 
 ### 03.26.4 Golden transfer into retained correlations
 
-With `δ₀=(p−p²)/2`, the golden identity gives `2δ₀=p³`. Consequently the coherent
-order-sign detector weights are `(4δ₀²,8δ₀)`. Independently, the squared-entry
+With $\delta_0=(p-p^2)/2$, the golden identity gives $2\delta_0=p^3$. Consequently the coherent
+order-sign detector weights are $(4\delta_0^2,8\delta_0)$. Independently, the squared-entry
 kernel of the golden gate preserves total diagonal weight and multiplies its
-difference by `2δ₀`. This kernel describes diagonal inputs, not unrestricted
-coherent evolution (`D0.Representation.GoldenRelativeChannel`, separately built).
+difference by $2\delta_0$. Iteration requires diagonal inputs at every step. See
+[`D0.Representation.GoldenRelativeChannel`](../03_FORMALIZATION/D0/Representation/GoldenRelativeChannel.lean#L15-L44).
 
-The complete gate followed by reversible recording into an internal blank bit
-is the orthogonal matrix `W=CNOT·(G⊗I)`. For input Bloch coordinates `(x,y,z)`, set
-`c=p−p²=2δ₀` and `s=2√p·p`. The local readout `Z⊗I` is `z′=cz−sx`; the joint
-readouts `X⊗X` and `Y⊗X` are `Cₓ=sz+cx` and `Cᵧ=y`. Thus
+Here $G$ is the two-port golden gate and $X,Y,Z$ denote Pauli matrices. Reversible recording of its output into a blank bit uses the orthogonal matrix
+$W=\mathrm{CNOT}\,(G\otimes I)$. For an input density matrix $(I+xX+yY+zZ)/2$ with $x^2+y^2+z^2\le1$, set
+$c=p-p^2=2\delta_0$ and $s=2p\sqrt p$. The local readout $Z\otimes I$ gives $z'=cz-sx$. The joint
+readouts $X\otimes X$ and $Y\otimes X$ give $C_x=sz+cx$ and $C_y=y$. Since $c^2+s^2=1$,
 
-`z′²+Cₓ²+Cᵧ²=x²+y²+z²`,
+$$ (z')^2+C_x^2+C_y^2=x^2+y^2+z^2, $$
 
-with exact reconstruction `x=cCₓ−sz′`, `z=sCₓ+cz′`, `y=Cᵧ`.
+with exact reconstruction $x=cC_x-sz'$, $z=sC_x+cz'$, $y=C_y$.
 For diagonal input, the contributions to squared contrast are
-`z′²=4δ₀²z²` and `Cₓ²=8δ₀z²`. The locally inaccessible component is retained in
-joint correlations; a separate memory marginal alone does not reconstruct it.
-These are squared readout coordinates, not entropy or cosmological matter fractions.
+$(z')^2=4\delta_0^2z^2$ and $C_x^2=8\delta_0z^2$. In that restricted family $z=z'/c$ is recoverable from an exact local reading.
+For general inputs the origin and $(x,y,z)=(c,0,s)$ both give $z'=0$ but have $C_x=0$ and $1$ respectively. Each separate marginal is the same in these two cases.
+These squares measure contrast. Identifying them with entropy or cosmological matter fractions would require a separate argument.
 
 [GoldenCoherentMemory](../03_FORMALIZATION/D0/Representation/GoldenCoherentMemory.lean) proves orthogonality and the reconstruction identities.
-[GoldenCoherentReadout](../03_FORMALIZATION/D0/Representation/GoldenCoherentReadout.lean) exhibits equal local readings with different joint answers.
+[GoldenCoherentReadout](../03_FORMALIZATION/D0/Representation/GoldenCoherentReadout.lean#L53-L69) exhibits the two inputs with equal local readings.
 [The matrix check](../04_CERTIFICATES/relational_coherent_verify.py) tests
 the complex Pauli readouts, partial trace and five successive recordings.
 
-For diagonal input the local contrast is $\varphi^{-3n}z_0$.
+For diagonal input the local contrast after $n$ recordings is $\varphi^{-3n}z_0$. Recovering $z_0$ from it amplifies absolute errors by $\varphi^{3n}$.
 The two joint states from opposite basis inputs remain orthogonal.
 Each step uses a fresh blank and retains earlier records.
 The calculation assumes those resources and access to the joint test.
