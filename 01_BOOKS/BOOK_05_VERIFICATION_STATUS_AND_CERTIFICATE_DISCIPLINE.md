@@ -242,6 +242,10 @@ The scene data (`D0-VNEXT2-SCENE-FINGERPRINT-OWNER-001`) allow ordinary walks an
 
 Start with the space and allowed operations. Establish the result, integrate it in the relevant book and record its scope in the registry. Add an external comparison if the claim concerns measurements. Reopen the affected statement when a premise fails or the evidence proves less than the stated result. Keep every part that remains valid.
 
+For example, [row 36 of the continuation table](../02_REGISTRY/frontier/continuation_frontier.csv#L36) names a missing normalization. [The table check](../04_CERTIFICATES/vp_final_continuation_dependency_graph.py#L11-L15) compares registered references, statuses and dependencies and [tests altered rows](../tools/frontier_links.py#L96-L123) (`D0-CONTINUATION-FINAL-BLOCKER-GRAPH-001`). An open item in this table becomes a prerequisite of an application only when the application needs it.
+
+The [owner check](../04_CERTIFICATES/vp_continuation_no_status_only_diff.py#L19-L46) reads a single snapshot. For `CERT-CLOSED`, `NO-GO`, `NO_GO_PROVED` and `PASSPORT-CLOSED` it requires a nonempty module or certificate field. The last class must name a certificate. A planted row with both fields empty fails. A misspelled but nonempty filename passes this particular test (`D0-CONTINUATION-NO-STATUS-ONLY-DIFF-001`). Follow the reference and inspect the result.
+
 ## 05.8 Forbidden shortcuts
 
 | Available result | Missing step for a stronger claim |
@@ -257,6 +261,7 @@ Start with the space and allowed operations. Establish the result, integrate it 
 
 A claim of necessity has to cover all alternatives it quantifies over. To establish uniqueness up to the required equivalence, show that the admissible choices all belong to one class. If only an observable matters, equality of that observable across the class of alternatives can suffice. Optimization needs a specified objective and constraints, a proof of attainment and, for uniqueness, control of ties. Choosing the objective to recover a desired answer leaves the physical question open.
 
+- For positive multiplicities bounded above and below by fixed positive multiples of $\varphi^{an}$, a weight $\varphi^{-3n}$ per copy gives a total at level $n$ comparable to $(\varphi^{a-3})^n$. At $a=3$ it stays bounded away from zero. An upper bound alone would also allow multiplicity one at every level. See [§05.8.W](#058w-extremality-and-its-domain) for the sharp threshold.
 - In [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#016-minimal-positive-response-closure-and-the-equation-pp21), $p+p^2=1$ fixes the positive root $\varphi^{-1}$. The argument counts two disjoint terminal events, direct and first return. It multiplies the same weight twice for the return and normalizes their sum to one. Rank three and nullity thirty for $K(9,11,13)$ likewise apply once the graph is given.
 - In [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0320-what-the-adjacent-counts-test), a specified traversal has ten outbound visits and nine return visits in each orientation. Charging both endpoints gives $2(10+9)=38$. Identifying the final visit with the first in each list gives 36. A universal claim needs a reason for the traversal and the counting convention.
 
@@ -331,6 +336,15 @@ The [50-site spectrum](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#044
 
 Fix an internal object $O$, a map $B$ to the measured quantity and a discrepancy $d$. Report $d(B(O),O_{\rm obs})$ with the data version, units, uncertainties, selection procedure and number of adjustable inputs. For quantum field theory, specify the scheme, both scales, running, thresholds and matching. Freeze phase and permutation conventions before measuring the residual.
 
+**Example from cosmic nuclei.** For rigidity $R$, AMS fits $\Phi_X(R)=a_X\Phi_{\rm Si}(R)+b_X\Phi_{\rm F}(R)$. The coefficient $b_X$ scales the fluorine flux. The secondary fraction of species $X$ is $b_X\Phi_{\rm F}(R)/\Phi_X(R)$, which can vary with $R$. Read the fit limits in Fig. 4 and the coefficients in [Table I of the AMS paper](https://journals.aps.org/prl/pdf/10.1103/d2vf-fw3v#page=6) (Phys. Rev. Lett. **136**, 241002).
+
+| Rigidity used in the fit | Species $X$ | Fitted $b_X$ in the same order |
+|---|---|---|
+| Above 10 GV | P, Cl, K | $0.33\pm0.01$, $0.30\pm0.02$, $0.47\pm0.02$ |
+| Above 2.15 GV | S, Ar, Ca | $0.33\pm0.04$, $0.48\pm0.02$, $0.45\pm0.03$ |
+
+[The passport](../03_FORMALIZATION/D0/Integration/V15/PhysicalBoundary.lean#L55-L67) stores $1/3$ for P, S and Cl and $1/2$ for Ar, K and Ca (`D0-AMS-HEAVY-NUCLEI-PASSPORT-001`). These are rough comparison values. Lean unfolds the definitions and the flag recording the missing internal model. A prediction would require a nuclear transport operator and an independent test.
+
 ## 05.11a Risky prediction passport discipline
 
 For an empirical claim, preserve the prediction made before testing, the data manifest and hashes, the statistic, null, systematics, controls, independent baseline and decision threshold. If the data influenced any of these choices, describe the comparison as exploratory and reserve independent data for testing.
@@ -344,6 +358,14 @@ Ask which proof can use the change. A derivation can remove an assumption. A cou
 Modify one assumption and identify the invariant that fails. In the [shell model](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#04v-nuclear-shell-contact-src-operator) the contact counts are $0,0,6$ for Ca-40, Ca-48 and Fe-54 (`D0-SRC-NOGO-001`). Compare [two order tests](../03_FORMALIZATION/D0/Matter/NuclearShellContactSRC.lean#L79-L103). The larger mass increment 8 produces the smaller contact increment. The larger neutron excess 8 belongs to the lower of the last two counts. These comparisons exclude a contact **increment** nondecreasing with mass increment and a contact **count** nondecreasing with neutron excess. A contact count nondecreasing with total mass fits all three points. There is no density observable in this test.
 
 For [the tower questions](#0561-which-questions-remain-open), let a relabelling exchange the chosen copy with another. A unique invariant selection would have to fix the chosen copy under that exchange (`D0-REPEATED-ZONE-M1-NOGO-001`). Marking the first copy removes this symmetry. For $p=\varphi^{-1}$ every $p^n$ belongs to the rational span of $1,p$, yet $0<p<1$ makes the sequence strictly decreasing (`D0-DEGREE2-VALUE-EXHAUSTION-NOGO-001`). Neither test rules out all possible new roles.
+
+**Test the stated class.** In the [four finite tests](../03_FORMALIZATION/D0/NoGo/StressTestSuite.lean#L121-L133) a single label gives only one ordered triple. It cannot replace either the three generation labels or the ten symmetric triples. The signature test uses the [assigned counts](../03_FORMALIZATION/D0/Algebra/LorentzNoGo.lean#L5-L19) $(1,3)$ to exclude $(4,0)$. The [tick argument](../03_FORMALIZATION/D0/Bridge/TickGaugeLorentz.lean#L31-L40) is unused in that exclusion.
+
+The fourth test takes [coordinate masks](../03_FORMALIZATION/D0/NoGo/StressTestSuite.lean#L34-L56). Swapping the two coordinates exchanges the two rank-one masks. Only the empty and full masks commute with the swap. For general real orthogonal projectors the line spanned by $(1,1)$ has rank-one projector $\tfrac12\left(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\right)$ commuting with the swap. This shows why [the finite test](../04_CERTIFICATES/vp_no_go_stress_test_suite.py#L21-L62) needs its domain (`D0-NO-GO-STRESS-SUITE-001`). Commutation with one swap does not establish invariance under the full group.
+
+**Check what is observed.** The [common section](../03_FORMALIZATION/D0/Bridge/InternalConeSpeed.lean#L43-L60) equates both tick sizes to the same positive rational. Rescaling both by one positive rational preserves their ratio of one. In a separate two-site model the [local ratio](../03_FORMALIZATION/D0/Bridge/LocalTickGaugeDiscrimination.lean#L41-L80) differs from one when the two durations differ (`D0-LOCAL-TICK-GAUGE-DISCRIMINATION-001`). For durations 1 and 2 it is $1/2$. Observing only their sum would give the same answer after exchanging them. A physical clock field requires an operational readout and a law for those durations.
+
+**Check the index.** The [list of six references](../03_FORMALIZATION/D0/Integration/V15/PhysicalBoundary.lean#L45-L51) has a proof of its length (`D0-PRESENT-CORE-LIMITS-REGRESSION-V15`). Its second entry, `D0-ALPHA-FESHBACH-DIXMIER-OWNER-001`, is still a [proof target](../02_REGISTRY/claims.csv#L339). The [manifest](../04_CERTIFICATES/vp_alpha_feshbach_dixmier_owner.py#L42-L64) names the missing normalization. A finite heat trace, a finite polynomial and a normalized residue on a tower require different arguments.
 
 ## 05.13 Current inherited priority gates
 
@@ -572,7 +594,7 @@ For [each proposed repair](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md
 
 The [entry contract](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#0010-benchmark-closure-table)
 separates a proposed test from the evidence for it. Here the last column
-separates a proposed test from the evidence for it. Read each row from
+lists the inputs needed to repeat each calculation. Read each row from
 the inputs on the right to the result. A reference absent from the final
 formula could still have influenced the choice of operator or parameters.
 
