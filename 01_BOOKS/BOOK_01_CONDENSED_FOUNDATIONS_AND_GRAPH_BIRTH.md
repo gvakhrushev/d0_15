@@ -848,9 +848,9 @@ The factor 2 converts the half-gap to the full gap. The recursion in $n$ decreas
 The split is unique under §01.6. The continued-fraction and fusion interpretations use the further assumptions in §§01.6.1a–b.
 ## 01.7 Four roles of the terminal operators
 
-The pair `\varphi,\psi` gives a scalar presentation of the quadratic relation, but D0 does not use the four `A,B,C,D` entries merely as four algebraic equations.  At the scalar level some relations imply others.  At the detector level, however, the four entries are four typed operator roles in one completed readout cycle.
+The [scalar identities](../03_FORMALIZATION/D0/Core/Phi.lean#L30-L49) concern the conjugate roots $\varphi,\psi$ of $x^2=x+1$. Since $\psi=-p$, this pair differs from the two positive channel weights $p,p^2$ of §01.6. Here $A,B,C,D$ are names for four checks in a proposed readout cycle. The letters $A,B$ used to form address words have a different role.
 
-Let `T_\varphi` and `T_\psi` denote the two conjugate branch operators acting on the finite two-branch comparison module.  The four `A,B,C,D` roles are:
+Take two endomorphisms $T_\varphi,T_\psi$ of the same finite-dimensional space. At each stage impose the following values on the four expressions in §01.4.2, with $I$ the identity.
 
 $$
 A_\Sigma:\quad T_\varphi+T_\psi=I,
@@ -868,7 +868,7 @@ $$
 D_-:\quad T_\psi^2=T_\psi+I.
 $$
 
-They reduce on scalar representatives to
+Taking $T_\varphi=\varphi I$ and $T_\psi=\psi I$ reduces these checks to
 
 $$
 A:\ \varphi+\psi=1,
@@ -889,9 +889,9 @@ The four labels identify what each relation checks.
 | `C_+` | forward quadratic | forward recurrence |
 | `D_-` | conjugate quadratic | return recurrence |
 
-The first equation gives `T_ψ=I−T_φ`. Substituting in the second gives the forward quadratic and then the return quadratic. The algebra therefore allows redundant checks. Proving that each role is needed in an implementation requires distinct operational failure tests.
+The sum gives $T_\psi=I-T_\varphi$. Then the product is $T_\varphi-T_\varphi^2=-I$. Substitution gives $T_\psi^2=I-T_\varphi+I=T_\psi+I$. Thus two equations suffice here. Conversely, the two quadratic equations alone allow $T_\varphi=T_\psi=\varphi I$. Proving that each role is needed in an implementation requires distinct operational failure tests.
 
-**Example.** With a unit sum and the measured half-gap
+**Example.** Return to the two positive weights. Given their unit sum and signed half-difference
 `δ₀`, both branch weights can be reconstructed.
 
 $$
@@ -915,17 +915,17 @@ substitute `δ₀ = (√5−2)/2`. One obtains
 `(√5−1)/2` for the direct branch and `(3−√5)/2`
 for the return, exactly as in §01.6.
 
-The dimension-graded quantum follows from the same centered split:
+The additional scaling rule of §01.6.2 can be checked by its initial value and ratio.
 
 $$
-Q(D)=2\delta_0\varphi^{D-1}=\varphi^{D-4}.
+Q(1)=2\delta_0=\varphi^{-3},\qquad Q(D+1)/Q(D)=\varphi.
 $$
 
-This is the active `\varphi`-ladder relation used downstream.
+Thus $Q(4)=1$. The branch weights alone fix only the initial gap.
 
 ### 01.7.1 Terminal two-port realization of `\{A,B,C,D\}`
 
-The physical two-port detector gives a terminal representation of the same four-role cycle.  For two inputs and two outputs there are four terminal registration roles:
+Suppose two distinguishable input lines each report one of the ports 3 and 4. Keep both addresses in input order and allow all pairs. Encoding $3\mapsto0,4\mapsto1$ gives the [four roles](../03_FORMALIZATION/D0/Core/DyadABCD.lean#L5-L17)
 
 $$
 A=(3,3),\qquad
@@ -934,16 +934,16 @@ C=(3,4),\qquad
 D=(4,3).
 $$
 
-Two coincident and two separated outcomes give four ordered labels. Adding a sign produces
+Two coincident and two separated outcomes give four ordered labels. If only port occupancies are retained, the two separated outcomes coincide. Keeping the order and allowing both signs for each pair gives
 
 $$
 \Omega_8=\{A,B,C,D\}\times\{+,-\}.
 $$
 
-The associated role representatives are recorded as
+In the quaternion representation of §01.7.1A let $I,J,K$ now denote the three imaginary units and $\mathrm{Id}$ the identity. Assign the representatives
 
 $$
-U_A=Id,
+U_A=\mathrm{Id},
 \qquad
 U_B=I,
 \qquad
@@ -952,11 +952,11 @@ U_C=J,
 U_D=K.
 $$
 
-The detector has eight signed outputs. Counting them as sites needs the construction in §01.8.
+This assigns eight signed labels. Realizing all eight as distinguishable outputs needs a preparation and a test. Counting them as sites needs the construction in §01.8.
 
 ### 01.7.1A The quaternion representation of the signed roles
 
-Give the eight signed terminal labels the quaternion multiplication table by the correspondence
+Give the eight signed labels a product by transporting quaternion multiplication along the following assignment in the **book convention**.
 
 $$
 A\mapsto 1,\qquad B\mapsto i,\qquad C\mapsto j,\qquad D\mapsto k,
@@ -969,14 +969,14 @@ under conjugation. This extra condition does not follow from M1. Given a group e
 
 The commutator $z=xyx^{-1}y^{-1}$ is nontrivial. Normality of $\langle x\rangle$ puts $z=x(yx^{-1}y^{-1})$ in that subgroup. Normality of $\langle y\rangle$ puts it in the other one.
 
-Both cyclic subgroups are proper, so each has order at most four. Write $z=x^i$ with $0<i<\operatorname{ord}(x)$. The first and last possible powers are
-excluded. If $x$ or $x^{-1}$ belonged to $\langle y\rangle$, the pair would commute. Only order four and $i=2$ remain. Exchanging the generators gives $z=x^2=y^2$.
+Both cyclic subgroups are proper, so each has order at most four by Lagrange's theorem. Write $z=x^i$ with $0<i<\operatorname{ord}(x)$. The first and last possible powers are
+excluded. If $x$ or $x^{-1}$ belonged to $\langle y\rangle$, the pair would commute. Only order four and $i=2$ remain. Applying the same argument to $z\in\langle y\rangle$ gives $z=x^2=y^2$.
 
-It follows that $xy=yx^{-1}$. The eight words $x^i,yx^i$ for $0\le i<4$ are distinct since $y\notin\langle x\rangle$. They exhaust $G$ and multiply by the quaternion rules. Conversely,
+Now $xy=zyx=yx^3=yx^{-1}$. The eight words $x^i,yx^i$ for $0\le i<4$ are distinct since $y\notin\langle x\rangle$. They exhaust $G$ and multiply by the quaternion rules. Conversely,
 conjugation in $Q_8$ fixes or inverts each element. See the [proof and table map](../03_FORMALIZATION/D0/Foundation/CascadeFloorOrderMemory.lean) (`D0-Q8-DEDEKIND-MINIMALITY-001`).
 
 **Controls.** The [subgroup check](../04_CERTIFICATES/vp_q8_dedekind_minimality.py) finds three nonnormal subgroups in $S_3$ and four in the dihedral group of order eight. The cyclic group passes normality but commutes. A different test compares the square of
-a lift. In the typed product the central sign is $x^2+xy+y^2$ on $\mathbb F_2^2$ (`typed_square`), equal to one on every nonzero pair. The split form $xy$ vanishes at $(1,0)$ (`D0-Q8-ANISOTROPY-SELECT-001`). Excluding such directions needs a separate reason.
+a lift. In the typed product the bit for the central sign is $x^2+xy+y^2$ on $\mathbb F_2^2$ ([`typed_square`](../03_FORMALIZATION/D0/Representation/OrientationZoneDescentNoGo.lean#L193-L210)), equal to one on every nonzero pair. The split form $xy$ vanishes at $(1,0)$ (`D0-Q8-ANISOTROPY-SELECT-001`). Excluding such directions needs a separate reason.
 
 ### 01.7.1B Which operations leave the same two signs?
 
@@ -986,19 +986,19 @@ $$
 [Q_8,Q_8]=Z(Q_8)=\Phi(Q_8)=\{\pm1\}.
 $$
 
-On $Q_8/Z(Q_8)$ the commutator defines an alternating form on $\mathbb F_2^2$. Its matrix has off-diagonal entry $a$ and determinant $a$ (`D0-BRANCH-SYMPLECTIC-FORCING-001`). The relation $ij=-ji$ gives $a=1$. The matrix calculation presupposes the plane and cannot select the group.
+Identify $-1$ with the bit 1. Since commutators are central, multiplying either lift by a sign leaves the commutator unchanged and products in either argument add the bits. The resulting form on $Q_8/Z(Q_8)\simeq\mathbb F_2^2$ is alternating. In the basis of $i,j$, the off-diagonal entry is $a=1$ since $ij=-ji$. The [determinant](../03_FORMALIZATION/D0/Foundation/BranchSymplecticForcing.lean#L18-L34) is $-a^2=a$ (`D0-BRANCH-SYMPLECTIC-FORCING-001`). In [role coordinates](../03_FORMALIZATION/D0/Core/RoleAlternatingPairing.lean#L40-L60) the bit is 1 exactly on two distinct nonzero roles. The calculation presupposes the plane and cannot select the group.
 
 | object | what it records |
 |---|---|
-| `[Q_8,Q_8]` | The signs of differences between the two orders of multiplication |
+| `[Q_8,Q_8]` | The possible signs relating the products in opposite orders |
 | `Z(Q_8)` | The elements commuting with every signed unit (`D0-OMEGA8-CENTER-001`) |
 | `\Phi(Q_8)` | The two elements common to all three maximal subgroups |
 
-For example, `ij=k` while `ji=−k`. The sign records the difference of these two orders. It cannot recover every word, since `i⁴=1` also represents the empty product.
+For example, $ij=k$ while $ji=-k$. The sign cannot recover every word, since $i^4=1$ also represents the empty product. Each noncentral element generates one of $\langle i\rangle,\langle j\rangle,\langle k\rangle$. Two different such subgroups generate the whole group, so these three are exactly the maximal subgroups.
 
 ### 01.7.1C Quaternion signs and the rotation interpretation
 
-Under the unit-quaternion double cover of spatial rotations, a lifted half-turn squares to `−1`. Along the same lifted path,
+Under the unit-quaternion double cover of spatial rotations choose a unit imaginary axis $u$ and the lift $q(\theta)=\cos(\theta/2)+u\sin(\theta/2)$ starting at 1. Thus $q(\pi)^2=u^2=-1$ and
 
 $$
 q(2\pi)=-1,\qquad q(4\pi)=1.
@@ -1020,19 +1020,19 @@ An algebra dimension, a group order and an adjacency rank can coincide while ref
 \Omega_8=\{A,B,C,D\}\times\{+,-\}\ \cong\ Q_8,
 ```
 
-where the sign implements multiplication by a central element.
+where the sign implements multiplication by the central element $-1$. The direct product with the additive group of two bits would be commutative.
 
-**Support.**  The support is the terminal four-role readout algebra obtained after the `\varphi` halt quotient.  Its two-port representation is
+**Support.** In the two-port model the test forgetting the order and sign sends both separated outputs to the same occupancy vector. For port occupancies in the order $(3,4)$ it gives
 
 ```math
-A=(3,3),\qquad B=(4,4),\qquad C=(3,4),\qquad D=(4,3).
+A\mapsto(2,0),\quad B\mapsto(0,2),\quad C,D\mapsto(1,1).
 ```
 
-**Test.** Read both output addresses and the orientation. Collapsing the two separated outputs erases their order.
+**Test.** To distinguish $C$ from $D$, read both addresses in order. A further reading must distinguish the two signs if both survive the halt.
 
 **Operators.** The four relations of §01.7 give normalization, coupling and the two recurrences. Check which ones are read by the detector.
 
-**Readout.** Assign a positive response to the channel for each outcome. Exchange symmetry, when imposed, restricts the two-particle sector.
+**Readout.** Specify nonnegative responses for the channels with positive total. Exchange symmetry, when imposed, restricts the two-particle sector. A channel of zero response cannot be observed in that preparation.
 
 **Halt.** The signed output must remain accessible after the terminal step. The graph adds a distinct basepoint.
 
@@ -1040,34 +1040,34 @@ A=(3,3),\qquad B=(4,4),\qquad C=(3,4),\qquad D=(4,3).
 
 ## 01.8 From eight oriented terminal-role states Ω8 to V9 and construction of the finite incidence graph
 
-To record a separate halt state, extend the signed set by a point.
+To record a separate halt state, extend the signed set by a point. The [finite types](../03_FORMALIZATION/D0/Core/FiniteTypes.lean#L9-L37) use $V_{11}=V_9\sqcup\mathrm{Dyad}$ and $V_{13}=V_9\sqcup\mathrm{Role}$. The graph takes **disjoint copies** of all three sets.
 
 $$
 V_9=\Omega_8\sqcup\{\omega_0\}.
 $$
 
-**What survives a change of labels?** Keep the four pair names and $A_+$ fixed. There are eight ways to choose the other signs. Preserving the product $BC=D$ leaves four. Specifying the positive member of every pair leaves one. None of this assigns a detector state to a particular graph vertex.
+**What survives a change of labels?** Keep the four pair names and $A_+$ fixed. There are [eight ways](../03_FORMALIZATION/D0/Representation/OrientationZoneDescentNoGo.lean#L241-L277) to choose the other signs. In the book convention, preserving $BC=D$ requires the flip of $D$ to be the sum of the flips of $B,C$ modulo two. This leaves four choices. Specifying the positive member of every pair leaves one. None of this assigns a detector state to a particular graph vertex.
 
-The [projectors on the nine points](../03_FORMALIZATION/D0/Representation/OrientationZoneDescentNoGo.lean) are independent of those signs. Split off the added point, the mean over the eight states, the three even contrasts and the four odd directions. To pass to functions of mean zero on all nine points, replace the first two lines by their single contrast
+The [projectors on the nine points](../03_FORMALIZATION/D0/Representation/OrientationZoneDescentNoGo.lean#L279-L352) are independent of those signs. Split off the added point, the mean over the eight states, the three even contrasts and the four odd directions. To pass to functions of mean zero on all nine points, replace the first two lines by their single contrast of squared norm $8^2+8=72$.
 
 $$
 v(\omega_0)=8,\qquad v(x)=-1\quad(x\in\Omega_8),\qquad P_v=vv^\top/72.
 $$
 
-The resulting ranks are $1,3,4$. On the original eight states the [left action and axis cycle](../04_CERTIFICATES/vp_q8_holomorph_module.py) preserve the same three sectors. Their restrictions realize cycles of lengths four and three on different spaces.
+The resulting ranks are $1,3,4$. On the original eight states the [action check](../04_CERTIFICATES/vp_q8_holomorph_module.py) uses the constant line in place of the contrast. The axis cycle permutes three even character lines. Left multiplication by $i$ cycles the basis indexed by $1,i,-1,-i$. That four-dimensional span contains both even and odd vectors.
 
 A bijective label fixed by a nontrivial sign change would identify two different points. Fixing all signs removes that particular obstruction. The table itself has exponent four and supplies no translation of order eight. See [Book 05 §05.8.V](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#058v-within-zone-labels) for a test on the response.
 
-The following consistency check encodes the proposed capacities.
+The following consistency check encodes the proposed capacities. Write $\Omega$ for the number of signed labels and $J_{\rm coup}$ for a further coupling penalty.
 
 $$
-J_{scene}=(\Omega-8)^2+(n_1-\Omega-1)^2+(n_2-n_1-2)^2+(n_3-n_2-2)^2+J_{coup}.
+J_{\rm scene}=(\Omega-8)^2+(n_1-\Omega-1)^2+(n_2-n_1-2)^2+(n_3-n_2-2)^2+J_{\rm coup}
 $$
 
-with admissible order constraint
+with the order constraint
 
 $$
-0<\Omega<n_1<n_2<n_3,
+0<\Omega<n_1<n_2<n_3.
 $$
 
 If `J_coup` is nonnegative and vanishes at the proposed tuple, the sum of squares has the unique zero
@@ -1078,7 +1078,7 @@ $$
 
 Each square specifies the required value or difference. The minimum checks consistency of the inputs 8, 1, 2, 2. See §01.7 for the signed roles and §§01.20–22 for the proposed capacity rule. `D0-SCENE-002` is a historical label.
 
-The incidence rule excludes every within-zone edge and includes every cross-zone edge (`D0-CARRIER-FULL-FORCING-001`). Forbidding loops at individual vertices would still allow edges between neighbours in one zone. On [three pairs](../04_CERTIFICATES/vp_carrier_full_forcing.py) the swap symmetries admit 64 loopless graphs, eight with all cross-edges and one with no internal edges among those eight. With the full rule,
+The [incidence rule](../03_FORMALIZATION/D0/Synthesis/CarrierForcing.lean#L13-L38) excludes every within-zone edge and includes every cross-zone edge (`D0-CARRIER-FULL-FORCING-001`). Forbidding loops at individual vertices would still allow edges between neighbours in one zone. On [three pairs](../04_CERTIFICATES/vp_carrier_full_forcing.py) the independent swaps give six unordered nonloop orbits. The 64 invariant simple graphs include eight with all cross-edges and just one of those has no internal edges. With the full rule,
 
 $$
 \Omega_8\rightarrow (V_9,V_{11},V_{13})\rightarrow K(9,11,13).
@@ -1094,38 +1094,38 @@ $$
 |T|=9\cdot11\cdot13=1287.
 $$
 
-Among positive ordered tripartite sizes the individual counts admit [91, 19 and 10 triples](../04_CERTIFICATES/vp_scene_invariant_overdetermination.py). Any two of these counts together select $(9,11,13)$ (`D0-SCENE-INVARIANT-OVERDETERMINATION-001`). Changing the edge count to 360 at fixed vertex count gives both $(9,12,12)$ and $(10,10,13)$. Downstream calculations use
+For positive integers $a\le b\le c$ the individual counts admit [91, 19 and 10 triples respectively](../04_CERTIFICATES/vp_scene_invariant_overdetermination.py). [Any two counts](../03_FORMALIZATION/D0/Synthesis/SceneInvariantOverdetermination.lean#L97-L110) together select $(9,11,13)$ (`D0-SCENE-INVARIANT-OVERDETERMINATION-001`). Changing the edge count to 360 at fixed vertex count gives both $(9,12,12)$ and $(10,10,13)$. Now take $A$ to be the rational adjacency matrix. Its rows are constant within each part, and choosing one vertex per part gives a [principal minor of determinant 2](../03_FORMALIZATION/D0/Claims/Signature31Split.lean#L77-L112). Hence
 
 $$
-|V|=33,\qquad rank(A)=3,\qquad nullity(A)=30,\qquad \gamma=10,
+|V|=33,\qquad \operatorname{rank}(A)=3,\qquad \operatorname{nullity}(A)=30,\qquad \gamma=\frac{\operatorname{nullity}(A)}{\operatorname{rank}(A)}=10.
 $$
 
-and the shell degrees
+A [basis of the kernel](../04_CERTIFICATES/vp_kernel_zone_split.py) consists of the $8+10+12$ differences from one fixed vertex per part. The degree on a part of size $s$ is $33-s$, giving
 
 $$
 d_9=24,\qquad d_{11}=22,\qquad d_{13}=20.
 $$
 
-Fix this graph before using it in action, matter, gravity or cosmology calculations.
+**From records to the graph.** For the converse test, attach a history to each sampled site. Require an edge exactly when the verified comparison of §01.1 distinguishes their full future profiles. Then equal-profile classes are the parts. [`verified_scene`](../03_FORMALIZATION/D0/Synthesis/VerifiedScene.lean#L245-L266) recovers their sizes if there are exactly 7,722 oriented closed three-step walks and, for example, 660–724 directed edges. [Book 02 §02.34a](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0234a-operator-recognition-without-a-preselected-tripartite-class) gives a second sufficient range using two-step walks. Deriving these readings from the proposed graph checks consistency only. They need independent justification to select the graph for action, matter, gravity or cosmology.
 
 ### 01.8.1 Homology reads the quotient scene, not a preferred label
 
-Several inverse questions have different
-answers. Start with the top Betti
-number and vertex count, keeping three zones and ordering their sizes.
+Take the clique complex of the complete tripartite graph. Each triangle uses one site from each part, so there is [no tetrahedron](../03_FORMALIZATION/D0/Combinatorics/Tripartite.lean#L16-L26).
+The graph alone has no two-chains. Here the triangles are filled and $\partial_3=0$. Start with the top Betti
+number and vertex count. Locally $p,q,r$ denote nonnegative integers, each one less than a part size.
 
 $$
 K(p+1,q+1,r+1),\qquad p\le q\le r.
 $$
 
-The pair of intrinsic coordinates
+Consider two readings of this complex,
 
 $$
 |V|=33,\qquad
 \beta_2=\dim_{\mathbb Q}\ker\partial_2=960
 $$
 
-give a unique preimage in this class,
+which have a unique preimage in this ordered class,
 
 $$
 (p,q,r)=(8,10,12),
@@ -1133,14 +1133,14 @@ $$
 (|V_1|,|V_2|,|V_3|)=(9,11,13).
 $$
 
-The boundary calculation gives $\beta_2=pqr$. The two values together therefore define an
-`M1Forced` answer in this class (`D0-M1-HOMOLOGICAL-SCENE-READING-001`). For $(p,q,r)$ the vertex
+The [boundary calculation](../03_FORMALIZATION/D0/Topology/GenericTripartiteHomology.lean#L930-L944) gives $\beta_2=pqr$. With $p+q+r=30$ and the given order, the two readings define an
+[`M1Forced` answer](../03_FORMALIZATION/D0/Synthesis/M1HomologicalSceneReading.lean#L72-L110) in this class (`D0-M1-HOMOLOGICAL-SCENE-READING-001`). For $(p,q,r)$ the vertex
 constraint alone permits $(7,10,13)$, and the Betti constraint alone permits $(8,8,15)$. If
-the number of zones is free, sizes $(3,5,9,16)$ give the same sum 33 and reduced product 960.
+the number of zones is free, sizes $(3,5,9,16)$ give the same sum 33 and reduced product 960. The top simplices now have dimension three, so this is a collision of numerical inputs across different dimensions.
 
-In the three-level calculation (`D0-HODGE-THREE-LEVEL-SPECTRUM-001`) the top polynomial is $(8+x^9)(10+x^{11})(12+x^{13})$. The alternating sum of the three
-polynomials is the constant 961. Identifying the middle polynomial with the actual
-one-chain spectrum additionally requires the boundary maps and their eigenspaces.
+In the [three-level calculation](../03_FORMALIZATION/D0/Synthesis/HodgeThreeLevelSpectrum.lean#L63-L96) (`D0-HODGE-THREE-LEVEL-SPECTRUM-001`) powers of $x$ label eigenvalues and coefficients count multiplicities. Here $P_2=(8+x^9)(10+x^{11})(12+x^{13})$ and $P_0=1+12x^{20}+10x^{22}+8x^{24}+2x^{33}$.
+The polynomial identity $P_1=(P_0-1)+(P_2-960)$ gives $P_0-P_1+P_2=961$. The spectral interpretation of $P_1$ additionally uses the [exact and coexact splitting](../03_FORMALIZATION/D0/Geometry/SceneHodgeDecomposition.lean#L125-L157).
+On edges, $\Delta_1=\partial_1^{\mathsf T}\partial_1+\partial_2\partial_2^{\mathsf T}$. Since $\partial_1\partial_2=0$, the maps $\partial_1^{\mathsf T}$ and $\partial_2$ carry positive modes from their respective neighbours with unchanged eigenvalues. Their orthogonal images have dimensions $33-1$ and $1287-960$, accounting for all 359 edges.
 
 To replace the supplied vertex count
 by operator data,
@@ -1150,7 +1150,7 @@ $$
 \Delta_2=\partial_2^{\mathsf T}\partial_2
 $$
 
-on top chains, and write
+on rational triangle chains with the oriented simplices orthonormal. Count each distinct eigenvalue with its multiplicity and set
 
 $$
 D=\dim C_2,\qquad
@@ -1159,8 +1159,8 @@ M_2=\sum_{\lambda\in\operatorname{spec}(\Delta_2)}
        \operatorname{mult}(\lambda)\lambda^2 .
 $$
 
-The proved complete tensor eigenbasis gives, for zone sizes
-$a=p+1,b=q+1,c=r+1$,
+[Applying $\Delta_2$](../03_FORMALIZATION/D0/Topology/GenericTripartiteTopHodgeSpectrum.lean#L259-L313) adds three sums, each over one vertex with the other two fixed. In a factor of size $a$ the sum has eigenvalue $a$ on constants and 0 on the $a-1$ differences. Tensor products give a basis and the three eigenvalues add. For zone sizes
+$a=p+1,b=q+1,c=r+1$ this gives
 
 $$
 D=abc,\qquad
@@ -1168,7 +1168,7 @@ H=(a-1)(b-1)(c-1),\qquad
 M_2=D(a+b+c+6).
 $$
 
-Consequently the spectrum recovers all three elementary scene counts:
+Summing the squares gives $D(a+b+c)$ from the three diagonal terms and $6D$ from the cross terms. Expanding $H=T-E+V-1$ then gives the [three counts](../03_FORMALIZATION/D0/Synthesis/TopHodgeSpectralSceneReconstruction.lean#L79-L162).
 
 $$
 T=D,\qquad
@@ -1182,54 +1182,54 @@ $$
 x^3-Vx^2+Ex-T.
 $$
 
-For the source spectrum
+For the [source spectrum](../03_FORMALIZATION/D0/Topology/GenericTripartiteTopHodgeSpectrum.lean#L345-L367) the data are
 
 $$
 (D,H,M_2)=(1287,960,50193)
 $$
 
-this gives
+and the reconstruction gives
 
 $$
 (V,E,T)=(33,359,1287),\qquad
-x^3-33x^2+359x-1287=(x-9)(x-11)(x-13),
+x^3-33x^2+359x-1287=(x-9)(x-11)(x-13).
 $$
 
 **In this case the second moment alone suffices.** In the positive complete tripartite family
-$M_2=50193$ forces $\{a,b,c\}=\{9,11,13\}$, including the multiplicities.
+$M_2=50193$ [fixes the multiset](../03_FORMALIZATION/D0/Synthesis/TopHodgeSpectralSceneReconstruction.lean#L276-L307) $\{a,b,c\}=\{9,11,13\}$.
 [Book 02, §02.34](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0234-master-evolution-and-φ-quasicrystal-proof-spine) gives the divisor argument
 (`D0-TOP-HODGE-SPECTRAL-SCENE-RECONSTRUCTION-001`).
 
-The generic inverse uses all three coordinates (`D0-TOP-HODGE-INVERSE-SPECTRAL-RIGIDITY-001`).
-For instance, $K(2,6,6)$ and $K(3,3,8)$ share $D=72$ and $M_2=1440$ but have $H=25$ and $H=28$.
+The [general inverse and controls](../03_FORMALIZATION/D0/Synthesis/TopHodgeInverseSpectralRigidity.lean#L133-L217) use all three coordinates (`D0-TOP-HODGE-INVERSE-SPECTRAL-RIGIDITY-001`). Dropping $D$ permits both $(3,17,22)$ and $(4,8,33)$. Dropping $M_2$ permits $(2,15,15)$ and $(3,3,50)$.
+Dropping $H$ permits $K(2,6,6)$ and $K(3,3,8)$, with $D=72$ and $M_2=1440$ but $H=25$ and $H=28$ respectively.
 
-The number of parts matters for the one-moment test. With $k$ parts, each top simplex has diagonal
-entry $k$ and $\sum_i(n_i-1)$ neighbors sharing a facet, each contributing one squared entry.
+The number of parts matters for the one-moment test. With $k\ge2$ positive parts, each top simplex has diagonal
+entry $k$ in the top Laplacian and $\sum_i(n_i-1)$ neighbours sharing a facet. Each contributes one squared off-diagonal entry to the trace of the square.
 Thus $M_2=(\prod_i n_i)(k^2+\sum_i(n_i-1))$. For $K(1,1,1,3,117)$ this is also $351\cdot143=50193$.
 
 **At the stated values two products suffice, even with no prescribed number of zones.** Suppose a list of natural sizes satisfies
 $$
 \prod_i n_i=1287,\qquad \prod_i(n_i-1)=960 .
 $$
-Every part divides $1287=3^2\cdot11\cdot13$ and exceeds one. Among these divisors only 11 gives
+Each part divides $1287=3^2\cdot11\cdot13$ and exceeds one. Among the divisors greater than one, only 11 gives
 $5\mid n_i-1$ and only 13 gives $3\mid n_i-1$. Since $5$ and $3$ divide 960, both parts occur.
 
 The remaining products are 9 and 8. If a part $a$ has remaining cofactor $b$, reducing all
 factors by one gives at most $(a-1)b=9-b$. Hence $b=1$, and 9 is the only remaining part. The
-[proof for arbitrary lists](../03_FORMALIZATION/D0/Synthesis/ZoneCountCompleteness.lean) (`D0-ZONE-COUNT-MULTIPLICATIVE-001`)
+[proof for arbitrary lists](../03_FORMALIZATION/D0/Synthesis/ZoneCountCompleteness.lean#L74-L145) (`D0-ZONE-COUNT-MULTIPLICATIVE-001`)
 recovers exactly three parts up to permutation. Applying this test
 to a physical scene requires independent reasons for both products.
 
-The same spectral triple also determines the normalized dynamics on the
-three quotient cells.  For a positive complete-tripartite scene write
+The spectral triple also determines the normalized quotient up to a permutation of coordinates. This uses the prescribed random walk on the
+three parts. For a positive complete tripartite scene write
 
 $$
 V=a+b+c,\qquad E=ab+ac+bc,\qquad T=abc
 $$
 
-and let $L=I-M$, where $M$ is the row-normalized equitable quotient.
-Direct computation of the actual $3\times3$ determinant gives the generic
-identity
+and let $L=I-M$. In row $i$ of the [equitable quotient](../03_FORMALIZATION/D0/Synthesis/TopHodgeNormalizedQuotientSpectrum.lean#L72-L90), set $M_{ii}=0$ and $M_{ij}=n_j/(V-n_i)$ for $j\ne i$, with $(n_1,n_2,n_3)=(a,b,c)$.
+For positive sizes each pair sum is nonzero.
+The [determinant calculation](../03_FORMALIZATION/D0/Synthesis/TopHodgeNormalizedQuotientSpectrum.lean#L153-L173) then gives
 
 $$
 \det(xI-L)
@@ -1238,8 +1238,8 @@ $$
 VE-T=(a+b)(a+c)(b+c)>0.
 $$
 
-Since the top-Hodge data recover $V,E,T$, they therefore recover the whole
-active characteristic polynomial, not just the scene cardinalities.  For
+The factor $x$ comes from the constant vector, since $M\mathbf 1=\mathbf 1$.
+The data $V,E,T$ determine both coefficients of the remaining quadratic. For
 $(D,H,M_2)=(1287,960,50193)$ the active product is
 
 $$
@@ -1252,31 +1252,31 @@ $$
 x^2-3x+\frac{359}{160},
 $$
 
-the characteristic polynomial of the owned two-mode $S_{DE}$ transfer
-(`D0-TOP-HODGE-NORMALIZED-QUOTIENT-SPECTRUM-001`).  This implication is
-operator-level: Lean proves the determinant of the generic normalized
-quotient and then composes it with the actual top-Hodge reconstruction.
-The previous control pair remains destructive at this stronger level:
+the characteristic polynomial of the two-mode $S_{DE}$ transfer
+(`D0-TOP-HODGE-NORMALIZED-QUOTIENT-SPECTRUM-001`). [Lean](../03_FORMALIZATION/D0/Synthesis/TopHodgeNormalizedQuotientSpectrum.lean#L317-L367) compares the determinants.
+For the actual change of coordinates see [Book 08 §08.12.5](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#08125-exact-normalized-conjugacy).
+Scaling an intertwiner by two preserves the intertwining equation.
+Equal $D,M_2$ alone need not even give the same active quadratic.
 $K(2,6,6)$ and $K(3,3,8)$ have active products $35/16$ and $266/121$.
-Thus omitting $H$ changes the dynamics even when $D$ and $M_2$ agree.
+Thus $H$ matters for the generic reconstruction.
 
-There is a deeper cross-dimensional product law.  Put
+To check how normalization affects the product, put
 
 $$
 d_a=b+c,\qquad d_b=a+c,\qquad d_c=a+b,\qquad
 S=ad_a+bd_b+cd_c=2E
 $$
 
-and let $\delta$ be the second characteristic coefficient of $L$, hence
-the product of its two nonzero eigenvalues.  The complete top-Hodge
-eigenbasis splits its positive pseudodeterminant into a low factor and
+and let $\delta=2VE/(VE-T)$ be the coefficient of $x$ in $\det(xI-L)$, hence
+the product of its two nonzero eigenvalues. In the [tensor basis](../03_FORMALIZATION/D0/Synthesis/TopHodgeKirchhoffStationaryBridge.lean#L86-L133) multiply all positive eigenvalues of $\Delta_2$ with multiplicities.
+Modes with one constant factor contribute $K_{\rm low}=a^{(b-1)(c-1)}b^{(a-1)(c-1)}c^{(a-1)(b-1)}$. Those with two or three constant factors contribute
 
 $$
 K_{\rm high}
   =(a+b+c)d_a^{a-1}d_b^{b-1}d_c^{c-1}.
 $$
 
-Lean proves the exact restoration identity
+Since $\delta=(a+b+c)S/(d_ad_bd_c)$ we have
 
 $$
 K_{\rm high}
@@ -1291,17 +1291,17 @@ $$
    \delta\,\frac{d_a^a d_b^b d_c^c}{S}
 $$
 
-from the actual complete eigenbasis
-(`D0-TOP-HODGE-KIRCHHOFF-STATIONARY-BRIDGE-001`).  Thus the upper-Hodge
-spectral volume and the normalized active relaxation are two normalizations
-of one finite invariant; the stationary mass and literal degree volume carry
-the scale discarded by $M$.  The control $K(1,1,1)$ versus $K(2,2,2)$
-keeps the same $\delta=9/4$ but changes $K_{\rm high}$ from $3$ to
-$384$, proving those restoration factors necessary.
+from the [product identity](../03_FORMALIZATION/D0/Synthesis/TopHodgeKirchhoffStationaryBridge.lean#L253-L289)
+(`D0-TOP-HODGE-KIRCHHOFF-STATIONARY-BRIDGE-001`). The stationary row of $M$ can be taken as $(ad_a,bd_b,cd_c)$.
+Its sum is $S$. A common scaling of all part sizes leaves $M$ unchanged
+and can change the degree product.
+For instance $K(1,1,1)$ and $K(2,2,2)$
+have the same $\delta=9/4$ but $K_{\rm high}$ changes from $3$ to
+$384$. This rules out recovery from $\delta$ alone. It leaves open other ways of supplying scale.
 
-The operator half of the classical Matrix-Tree reading is now internal.
-Starting from the actual `SimpleGraph` $K(a,b,c)$, Lean forms its literal
-graph Laplacian, deletes one vertex, and proves
+**Which Laplacian gives this cofactor?** Return to the full, unnormalized graph Laplacian $L_G=\operatorname{diag}(\deg)-A$.
+On the [complete tripartite graph](../03_FORMALIZATION/D0/Synthesis/CompleteTripartiteMatrixTreeBridge.lean#L192-L222), Lean deletes the row and column of the first vertex in part $a$,
+retaining the original degrees. For this minor,
 
 $$
 \det\widehat L_{K(a,b,c)}
@@ -1309,33 +1309,33 @@ $$
   =K_{\rm high}
 $$
 
-by a diagonal-plus-rank-three factorization and a $3\times3$ determinant
-compression
-(`D0-COMPLETE-TRIPARTITE-LAPLACIAN-COFACTOR-BRIDGE-001`).  What remains is
-now exactly combinatorial: the current Lean dependency graph still contains
-no theorem equating this cofactor with the cardinality of spanning trees.
-Thus the cofactor identity is formalized, while the spanning-tree count is
-not promoted.
+by a diagonal factorization followed by a correction of rank at most three.
+After factoring out $d_a^{a-1}d_b^b d_c^c$, the [compressed determinant](../03_FORMALIZATION/D0/Synthesis/CompleteTripartiteMatrixTreeBridge.lean#L419-L464) is $(a+b+c)/(d_b d_c)$
+(`D0-COMPLETE-TRIPARTITE-LAPLACIAN-COFACTOR-BRIDGE-001`).
+This proves the cofactor formula without enumerating trees. In particular, the minor still counts connections to the removed site in its diagonal.
+Equating its determinant with the number of spanning trees requires
+the combinatorial Matrix–Tree theorem.
+The cited Lean result ends at the determinant.
 
 A unique answer to a symmetry-invariant question must be fixed by each
 allowed symmetry (`D0-EQUIVARIANT-M1-001`,
-`D0.Foundation.EquivariantM1.m1_forced_is_fixed_under_symmetry`).
-The group $S_9\times S_{11}\times S_{13}$ moves every vertex.
+[`m1_forced_is_fixed_under_symmetry`](../03_FORMALIZATION/D0/Foundation/EquivariantM1.lean#L35-L55)).
+For every vertex there is a transposition in $S_9\times S_{11}\times S_{13}$ moving it.
 So an invariant predicate cannot force a particular vertex
-(`no_invariant_m1_forced_scene_vertex`). A complete labelling would also
-have to survive a transposition (`D0-CANONICAL-WITHIN-ZONE-SELECTOR-M1-NOGO-001`).
+([`no_invariant_m1_forced_scene_vertex`](../03_FORMALIZATION/D0/Synthesis/M1HomologicalSceneReading.lean#L191-L233)). A complete labelling would also
+have to survive a transposition (`D0-CANONICAL-WITHIN-ZONE-SELECTOR-M1-NOGO-001`). A label that is fixed under that swap must agree at its two sites, contradicting injectivity.
 
 The unordered part sizes can still be read.
 Writing $(9,11,13)$ chooses the increasing order.
 For the one-moment calculation we assume the positive complete tripartite family and
 $M_2=50193$. This numerical input does not follow from M1 alone.
 
-**Which vertex questions survive?** Take the [30 adjacent swaps](../03_FORMALIZATION/D0/Foundation/InvariantMinimal.lean).
-The list omits the two boundaries. Each move preserves the degree.
+**Which vertex questions survive?** Take the [30 adjacent swaps](../03_FORMALIZATION/D0/Foundation/InvariantMinimal.lean#L103-L180) in the ordered list of sites.
+The list omits swaps across the two part boundaries. Each remaining move preserves the degree.
 Conversely, two vertices of equal degree lie in the same interval,
 and successive swaps join them (`D0-ZONE-CONNECTIVITY-001`).
 Thus every classifier fixed by these swaps that separates unequal
-degrees has exactly three fibres (`D0-P-INVARIANT-MINIMAL-001`).
+degrees has exactly three fibres. The physical choice of classifier and allowed symmetries remains open (`D0-P-INVARIANT-MINIMAL-001`).
 A constant classifier shows why separation matters.
 
 Graph automorphisms preserve degrees. Every swap inside a part is
@@ -1352,10 +1352,10 @@ For each such function there is a unique triple $(a,b,c)$ with
 $f(v)=a+b\deg(v)+c\deg(v)^2$. The values $20,22,24$ determine the
 three coefficients. Two degrees would admit different quadratics
 with the same restriction (`D0-SCENE-DEGREE-INVARIANT-ALGEBRA-001`,
-`D0.Foundation.InvariantAlgebraDegree.degree_generates_full_invariant_algebra`).
+[`degree_generates_full_invariant_algebra`](../03_FORMALIZATION/D0/Foundation/InvariantAlgebraDegree.lean#L161-L225)).
 
-**Inclusion and equality.** A unital rational algebra on a finite vertex set
-contains every function constant on the classes it distinguishes
+**Inclusion and equality.** For a unital rational subalgebra of vertex functions, put $v\sim w$ when all its functions agree at $v,w$. On a finite set the algebra
+contains exactly the functions constant on these [classes](../03_FORMALIZATION/D0/Foundation/PartitionAlgebra.lean#L151-L159)
 (`D0-PARTITION-ALGEBRA-001`). If it separates unequal degrees, it therefore
 contains the whole invariant algebra above. If the swaps also fix every
 member individually, the two algebras are equal by
@@ -1365,25 +1365,25 @@ a stable algebra, including single-vertex indicators that the swaps move.
 A retained address can change the allowed swaps. The physical preparation
 must establish which addresses are available.
 
-The quotient itself is now reconstructed with the same intrinsic discipline.
-The three Lagrange projectors of the literal $33\times33$ degree operator
-recover the degree fibres and their masses $9,11,13$.  Their diagonal
-indicator $C:\mathbb Q^3\to\mathbb Q^{33}$ and orbit-average restriction
+**From degree fibres to the quotient.** For $D_*=\{20,22,24\}$ and $d\in D_*$ evaluate $\prod_{e\in D_*\setminus\{d\}}\frac{x-e}{d-e}$ at the diagonal degree matrix.
+The resulting [three projectors](../03_FORMALIZATION/D0/Synthesis/IntrinsicQuotientReconstruction.lean#L53-L147)
+recover the degree fibres. In degree order $24,22,20$ their sizes are $9,11,13$. Use the three indicator columns
+for $C:\mathbb Q^3\to\mathbb Q^{33}$ and let $R_{iv}=C_{vi}/n_i$ for part size $n_i$. The lift and averaging restriction
 $R:\mathbb Q^{33}\to\mathbb Q^3$ choose no representative vertex and obey
 
 $$
 RC=I_3,\qquad CR=P_{\rm Reynolds}.
 $$
 
-Compression by $R(-)C$ recovers the already-owned quotient adjacency,
-degree, random walk and normalized Laplacian.  At full-scene level,
+Compression by $R(-)C$ recovers the quotient adjacency,
+degree, random walk and normalized Laplacian. For $L_{\rm full}=I-\operatorname{diag}(\deg)^{-1}A$ the walk first averages on each part, so
 
 $$
 L_{\rm full}=(I-CR)+C\,L_{\rm quot}\,R,
 $$
 
 and $I-CR$ is an exact two-sided eigenvalue-one block
-(`D0-INTRINSIC-QUOTIENT-RECONSTRUCTION-001`).  Combining this with the
+([`D0-INTRINSIC-QUOTIENT-RECONSTRUCTION-001`](../03_FORMALIZATION/D0/Synthesis/IntrinsicQuotientReconstruction.lean#L476-L514)). Combining this with the
 stationary/active quotient split gives three pairwise-annihilating projectors
 of traces $30,1,2$ and the exact operator factorization
 
@@ -1392,22 +1392,22 @@ $$
 L_{\rm full}\simeq I_{30}\oplus 0\oplus T_{S_{DE}}.
 $$
 
-Here the active embedding and retraction are explicit and the top-Hodge data
-force the active coefficient $359/160$
-(`D0-AUTOMORPHISM-HODGE-SDE-DECOMPOSITION-001`).  The three summands and the
-active similarity class are canonical; a basis on the active plane and
-physical names for the degree fibres are not.
+Use the [embedding $X$ and retraction $Y$](../03_FORMALIZATION/D0/Synthesis/PhasonActiveSceneConjugacy.lean#L61-L112) on the quotient. The three projectors are $I-CR$, $C(I-XY)R$ and $CXYR$. The [full operator identity](../03_FORMALIZATION/D0/Synthesis/AutomorphismHodgeSDEDecomposition.lean#L457-L517) uses the active coefficient
+$359/160$ recovered above
+(`D0-AUTOMORPHISM-HODGE-SDE-DECOMPOSITION-001`). For this normalized walk the three summands and the
+active similarity class are intrinsic. Neither a basis on the active plane nor
+physical names for the degree fibres follow from this decomposition. [Book 08 §08.12.4](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#08124-why-the-unnormalized-cubic-cannot-supply-the-same-operator) explains why the unnormalized adjacency has a different polynomial.
 
-There is also a sharp orientation boundary.  Within-zone relabelings act on
+**Can a permutation change the sign on top homology?** Within-zone relabellings act on
 the actual integral top-homology lattice
 
 $$
-H_2\!\left(K(9,11,13);\mathbb Z\right)\cong\mathbb Z^{960}
+H_2\!\left(\operatorname{Cl} K(9,11,13)\,;\mathbb Z\right)\cong\mathbb Z^{960}
 $$
 
-by pullback of 2-chains.  In the explicit octahedral basis the action matrix is
+of the clique complex $\operatorname{Cl} K$ by pullback of 2-chains. In the octahedral basis the action matrix is
 the triple Kronecker product of the three augmentation-zero permutation
-actions.  Its determinant is
+actions. Denote their reduced matrices by $A,B,C$. The determinant on top homology is
 
 $$
 \det(A)^{10\cdot12}\,
@@ -1415,53 +1415,53 @@ $$
 \det(C)^{8\cdot10}=+1
 $$
 
-for every $(A,B,C)\in S_9\times S_{11}\times S_{13}$: each reduced integral
+for every triple of permutations in $S_9\times S_{11}\times S_{13}$. Each reduced integral
 determinant is $\pm1$, while all three exponents are even
 (`D0-SCENE-TOP-HOMOLOGY-ORIENTATION-TRIVIAL-001`, Lean
-`D0.Topology.SceneTopHomologyOrientation.scene_topHomologyAction_det_one`).
-The determinant line of $H_2$ is therefore trivial; it cannot be a hidden
-source of the D0 orientation bit.  This is not true for every tripartite
-complex: the formal negative control $K(2,2,2)$ has a one-zone swap acting
-with determinant $-1$.  The no-go is specific to the parity of
-$(8,10,12)$, not an artefact of the construction.
+[`scene_topHomologyAction_det_one`](../03_FORMALIZATION/D0/Topology/SceneTopHomologyOrientation.lean#L233-L292)).
+The action on the determinant line of $H_2$ is therefore trivial. It cannot distinguish
+the two signs of a role exchanged by a within-zone permutation. For comparison, in
+the octahedral complex of $K(2,2,2)$ a swap in one zone acts
+with determinant $-1$. The difference comes from the parity of the products
+of the reduced sizes.
 
 ### 01.8.2 Scene-free class selection by comparison statistics
 
-Let $n_i$ be positive class sizes, $N=\sum n_i$ and $P_j=\sum(n_i/N)^j$. At $N=33$ and $P_2=371/1089$, exactly 17 unordered partitions qualify. The unique minimum of $P_3$ is (`D0-SCENE-FREE-PARTITION-SELECTOR-001`)
+Let $n_i$ be positive integers, $N=\sum n_i$ and $P_j=\sum(n_i/N)^j$. For $j\ge2$, this is the probability of one common label in $j$ independent uniform draws from the $N$ sites. At $N=33$ and $P_2=371/1089$, [17 unordered partitions](../04_CERTIFICATES/vp_scene_free_class_selection.py) qualify. The unique minimizer of $P_3$ and its value are (`D0-SCENE-FREE-PARTITION-SELECTOR-001`)
 $$
 (n_1, n_2, n_3) = (9, 11, 13),\qquad P_3 = \frac{4257}{35937} = \frac{43}{363}.
 $$
-**Why just three classes?** For $m\ge9$, fix $\sum n_i=3m$ and $\sum n_i^2=3m^2+8$. Matching or beating the cube sum $3m^3+24m$ of $(m-2,m,m+2)$ gives $\sum f(n_i)\le35m-32$ for $f(x)=x(2x-2m-1)^2$. On $[1,m-3]$ the graph lies above its chord, by the factor $(x-1)(m-3-x)(4(m-x)+12)$. Both endpoints exceed the bound. Every part is therefore at least $m-2$, so four cannot fit. Cauchy excludes one and two parts. The three integral deviations from $m$ sum to zero and their squares sum to eight, forcing $-2,0,2$. See [`cubic_minimum`](../03_FORMALIZATION/D0/Synthesis/ZoneCountCompleteness.lean).
+**Why just three classes?** For integer $m\ge9$, fix $\sum n_i=3m$ and $\sum n_i^2=3m^2+8$. Matching or beating the cube sum $3m^3+24m$ of $(m-2,m,m+2)$ gives $\sum f(n_i)\le35m-32$ by expansion with $f(x)=x(2x-2m-1)^2$. On $[1,m-3]$ the excess above the chord is $(x-1)(m-3-x)(4(m-x)+12)\ge0$. Both endpoints exceed the bound. Every part is at least $m-2$, so four cannot fit. One or two parts would give $9m^2\le2(3m^2+8)$ by Cauchy. The three integral deviations sum to zero with squares summing to eight, forcing $-2,0,2$. See [`cubic_minimum`](../03_FORMALIZATION/D0/Synthesis/ZoneCountCompleteness.lean#L173-L262).
 
-**Why cubes?** Draw $L$ times independently with replacement. Let $\hat U_2$ be the mean of the $\binom L2$ indicators for matching labels. Each has mean $P_2$. For any pair there are $2(L-2)$ others with one shared draw, giving joint expectation $P_3$. Disjoint pairs are independent. Counting ordered covariance terms gives (`D0-COMPOSITIONAL-U-STATISTICS-VARIANCE-001`)
+**Why cubes?** Take $L\ge2$ independent uniform draws with replacement. Let $\hat U_2$ be the mean of the $\binom L2$ pair-match indicators. Each has mean $P_2$. For any pair there are $2(L-2)$ others sharing a draw, with joint expectation $P_3$. Disjoint pairs are independent. Counting ordered covariance terms gives ([`D0-COMPOSITIONAL-U-STATISTICS-VARIANCE-001`](../04_CERTIFICATES/vp_compositional_statistics_and_native_size.py#L15-L41))
 $$
 \operatorname{Var}(\hat U_2) = \frac{2}{L(L-1)}P_2(1 - P_2) + \frac{4(L-2)}{L(L-1)}(P_3 - P_2^2).
 $$
 At fixed $P_2$, variance increases strictly with $P_3$ for $L\ge3$. Two draws give a tie. The graph additionally requires the rule joining exactly the pairs in different classes.
 
-**Why charge for capacity?** Uniform replication preserves the law of every label comparison, even for adaptive choices based only on earlier matches. At the same $P_2$, $(61,83,87)$ uses 231 atoms and has smaller $P_3$. On two copies the nine products $n_i n_j$ lose by 110,592 in cube sum to $(73,99,99,117,117,143,143,145,153)$ at equal size 1089 and equal second moment. The rival changes the preparation (`D0-NATIVE-SIZE-COMPOSITIONAL-LIMIT-NOGO-001`).
+**Why charge for capacity?** Uniform replication leaves $n_i/N$ unchanged. Couple the label draws identically, so even adaptive choices based only on earlier matches see the same answers. At the same $P_2$, $(61,83,87)$ uses 231 atoms and has smaller $P_3$. For two independent copies the nine sizes $n_i n_j$ have cube sum 18,122,049. The [competing sizes](../04_CERTIFICATES/vp_compositional_statistics_and_native_size.py#L51-L77) $(73,99,99,117,117,143,143,145,153)$ lower this by 110,592 at the same total 1089 and square sum 137,641. They change the preparation (`D0-NATIVE-SIZE-COMPOSITIONAL-LIMIT-NOGO-001`).
 
 **One conditional solution.** For $\rho_L=\operatorname{Var}(\hat U_2)/P_2^2$, charge (`D0-FINITE-COST-COMPOSITIONAL-SELECTOR-001`)
 $$
-\mathcal C_{\lambda, L} = \log N + \lambda \log(1 + \rho_L),\qquad 0 < \lambda \le 1,
+\mathcal C_{\lambda, L} = \log N + \lambda \log(1 + \rho_L),\qquad 0 < \lambda \le 1.
 $$
-At $P_2=371/1089$ and $L\ge3$, this cost has the unique minimum $(9,11,13)$ over **all** positive integer capacities. Every larger feasible capacity is at least 66, while the triple costs strictly less than $\log 66$. See Book 02 §02.34b. The choice of cost and attainment by the actual process remain assumptions.
+At $P_2=371/1089$ and $L\ge3$, [the unique minimizer up to order](../03_FORMALIZATION/D0/Synthesis/ZoneCountCompleteness.lean#L341-L380) over all positive integer capacities is $(9,11,13)$. The reduced denominator forces $33\mid N$, while the triple costs strictly less than $\log 66$. See [Book 02 §02.34b](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0234b-scene-selection-from-comparison-statistics-without-rank-bounds). The choice of cost and attainment by the actual process remain assumptions.
 
 ### 01.8.3 Typed memory from future continuations and atomicity boundary
 
-In `D0-TYPED-MEMORY-CONTINUATION-MINIMALITY-001`, the memory required to maintain distinguishable records is reconstructed without assuming an ad-hoc state space. Under independent line filling and distinguishability under future write continuations, the minimal memory for $r$ lines with an alphabet of size $q$ is uniquely isomorphic to partial assignments:
+In the [write model](../04_CERTIFICATES/vp_typed_memory_and_atomicity.py#L11-L73) (`D0-TYPED-MEMORY-CONTINUATION-MINIMALITY-001`), start with $r$ blank lines. Each command overwrites one chosen line with a letter from an alphabet of size $q\ge1$. A read reports the tuple if complete and a single failure symbol otherwise. All partial assignments are reachable. For any unequal pair, keep a differing line untouched and write 0 on every other line. Reading now distinguishes them. Hence the minimal deterministic memory, up to renaming reachable states, is
 $$
 M_r \simeq \{\bot, 0, \ldots, q-1\}^r,\qquad |M_r| = (q+1)^r.
 $$
-For two binary lines the nine states can be distinguished by at most one future write. On the eight nonempty partial assignments, swapping lines fixes $(0,0)$ and $(1,1)$. On signed complete assignments it fixes both pairs with either sign. These carriers admit no swap-equivariant bijection. [The check](../04_CERTIFICATES/vp_typed_memory_and_atomicity.py) also distinguishes a choice of masks from the quotient of whole records (§01.22a).
+For two binary lines at most one future write suffices. The two records $(\bot,\bot),(0,\bot)$ both fail now. Writing 0 on the second line separates them. Merging all incomplete records gives five snapshots instead of nine continuation states. On the eight nonempty partial assignments the swap fixes $(0,0),(1,1)$. On signed complete assignments it fixes both pairs with either sign. Thus there is no swap-equivariant bijection. [The check](../04_CERTIFICATES/vp_typed_memory_and_atomicity.py#L132-L174) tests $q=2,3$ and $0\le r\le4$ and distinguishes masks from orbits of whole records ([§01.22a](#0122a-two-channel-origin-of-the-scene-toral-return-groups-and-typed-preparation)).
 
 ### 01.8.4 Compositional multi-register algebra, AF-tower and reference frame threshold
 
-Let $G=S_9\times S_{11}\times S_{13}$ permute the 33 basis vectors of $H$. For the diagonal action on $H^{\otimes k}$ write $\mathcal A_k=\operatorname{End}_G(H^{\otimes k})$ (`D0-COMPOSITIONAL-SCENE-ALGEBRA-TOWER-001`). Each $\dim\mathcal A_k$ counts the orbits on ordered $2k$-tuples. Thus $\dim\mathcal A_1=12$ and $\dim\mathcal A_2=309>12^2$. A tuple with trivial pointwise stabilizer must name all but at most one vertex per zone. This needs exactly $8+10+12=30$ slots.
+Let $H=\mathbb C^{33}$ and let $G=S_9\times S_{11}\times S_{13}$ permute its vertex basis. For the diagonal action on $H^{\otimes k}$ write $\mathcal A_k=\operatorname{End}_G(H^{\otimes k})$ (`D0-COMPOSITIONAL-SCENE-ALGEBRA-TOWER-001`). Matrix entries must be constant on orbits of ordered pairs of $k$-tuples, with one free value per orbit. Thus $\dim\mathcal A_1=12$ and $\dim\mathcal A_2=309>12^2$. A tuple with trivial pointwise stabilizer must name all but at most one vertex per zone, since two omitted vertices can be swapped. Naming $8+10+12=30$ distinct vertices in this distribution suffices.
 
 **Blocks at two copies.** Let $W_i$ be the zero-sum subspace in zone $i$. The three constant lines and three $W_i$ give $H$. In $H^{\otimes2}$ the trivial constituent occurs 12 times, each $W_i$ seven times, each $W_i\otimes W_j$ for $i<j$ twice, and the six constituents from $\wedge^2W_i$ and $\operatorname{Sym}^2W_i-\mathbf1-W_i$ once each. Thus $\mathcal A_2\simeq M_{12}(\mathbb C)\oplus M_7(\mathbb C)^{\oplus3}\oplus\mathbb C^6\oplus M_2(\mathbb C)^{\oplus3}$.
 
-[The exact check](../04_CERTIFICATES/vp_compositional_closure_spectral_limit.py) computes the character inner products using fixed points and two-cycles. The 13 virtual characters have Gram matrix $I$, positive dimensions and exhaust $33^2$ dimensions with the stated multiplicities. This verifies irreducibility and completeness. Book 02 §02.34c specifies the tower and its scale.
+[The exact check](../04_CERTIFICATES/vp_compositional_closure_spectral_limit.py) computes character inner products using fixed points and two-cycles. Each of the 13 integral virtual characters has norm one, so it is an irreducible character up to sign. Positive dimension fixes the sign and orthogonality distinguishes the constituents. The multiplicities exhaust $33^2$ dimensions. [Book 02 §02.34c](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0234c-covariant-active-archive-channels-memory-dimension-31-and-degree-preservation) specifies the tower and its scale.
 
 ## 01.9 Internal causality and the single line/tick section
 
