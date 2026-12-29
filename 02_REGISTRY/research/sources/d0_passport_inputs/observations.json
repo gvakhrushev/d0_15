@@ -1,0 +1,1081 @@
+{
+  "cases": [
+    {
+      "case": "baseline",
+      "edits": {},
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py",
+      "rc": 0,
+      "reads": [],
+      "stdout_sha256": "71a9bd83fc1bbf0f21475fc3858d5badf680adac8a9e8271eae63d7695fdbfe1"
+    },
+    {
+      "case": "no project files",
+      "edits": {
+        "02_REGISTRY/claims.csv": null,
+        "04_CERTIFICATES/golden_arithmetic.py": null,
+        "04_CERTIFICATES/vp_canonical_refinement_scale.py": null,
+        "04_CERTIFICATES/vp_inductive_spectral_triple_isometric_leg.py": null,
+        "04_CERTIFICATES/vp_inductive_spectral_triple_tower.py": null,
+        "04_CERTIFICATES/vp_vnext_canonical_dirac_scale_selection.py": null,
+        "04_CERTIFICATES/vp_vnext_perron_gns_tower.py": null
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py",
+      "rc": 0,
+      "reads": [],
+      "stdout_sha256": "71a9bd83fc1bbf0f21475fc3858d5badf680adac8a9e8271eae63d7695fdbfe1"
+    },
+    {
+      "case": "drop golden_arithmetic.py",
+      "edits": {
+        "04_CERTIFICATES/golden_arithmetic.py": null
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py",
+      "rc": 0,
+      "reads": [],
+      "stdout_sha256": "71a9bd83fc1bbf0f21475fc3858d5badf680adac8a9e8271eae63d7695fdbfe1"
+    },
+    {
+      "case": "drop vp_inductive_spectral_triple_isometric_leg.py",
+      "edits": {
+        "04_CERTIFICATES/vp_inductive_spectral_triple_isometric_leg.py": null
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py",
+      "rc": 0,
+      "reads": [],
+      "stdout_sha256": "71a9bd83fc1bbf0f21475fc3858d5badf680adac8a9e8271eae63d7695fdbfe1"
+    },
+    {
+      "case": "drop vp_inductive_spectral_triple_tower.py",
+      "edits": {
+        "04_CERTIFICATES/vp_inductive_spectral_triple_tower.py": null
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py",
+      "rc": 0,
+      "reads": [],
+      "stdout_sha256": "71a9bd83fc1bbf0f21475fc3858d5badf680adac8a9e8271eae63d7695fdbfe1"
+    },
+    {
+      "case": "drop vp_vnext_perron_gns_tower.py",
+      "edits": {
+        "04_CERTIFICATES/vp_vnext_perron_gns_tower.py": null
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py",
+      "rc": 0,
+      "reads": [],
+      "stdout_sha256": "71a9bd83fc1bbf0f21475fc3858d5badf680adac8a9e8271eae63d7695fdbfe1"
+    },
+    {
+      "case": "drop vp_canonical_refinement_scale.py",
+      "edits": {
+        "04_CERTIFICATES/vp_canonical_refinement_scale.py": null
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py",
+      "rc": 0,
+      "reads": [],
+      "stdout_sha256": "71a9bd83fc1bbf0f21475fc3858d5badf680adac8a9e8271eae63d7695fdbfe1"
+    },
+    {
+      "case": "drop vp_vnext_canonical_dirac_scale_selection.py",
+      "edits": {
+        "04_CERTIFICATES/vp_vnext_canonical_dirac_scale_selection.py": null
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py",
+      "rc": 0,
+      "reads": [],
+      "stdout_sha256": "71a9bd83fc1bbf0f21475fc3858d5badf680adac8a9e8271eae63d7695fdbfe1"
+    },
+    {
+      "case": "no registry",
+      "edits": {
+        "02_REGISTRY/claims.csv": null
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py",
+      "rc": 0,
+      "reads": [],
+      "stdout_sha256": "71a9bd83fc1bbf0f21475fc3858d5badf680adac8a9e8271eae63d7695fdbfe1"
+    },
+    {
+      "case": "baseline",
+      "edits": {},
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "no registry",
+      "edits": {
+        "02_REGISTRY/claims.csv": null
+      },
+      "last_error": "FileNotFoundError: [Errno 2] No such file or directory: '<scratch>/02_REGISTRY/claims.csv'",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 1,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "e7cf7f5257ecc53b03351613ba66dc709a7e6464c964834c1522ec29d9447563"
+    },
+    {
+      "case": "no provider",
+      "edits": {
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean": null
+      },
+      "last_error": "FileNotFoundError: [Errno 2] No such file or directory: '<scratch>/03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean'",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 1,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean"
+      ],
+      "stdout_sha256": "328a5f161b2139958bcdd54da5362dbb73ebe0497a77a04fdb6bac650d9a7b78"
+    },
+    {
+      "case": "comments",
+      "edits": {
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean": "34515f259b8a6c8a57df29c2a88a9e0167d1c5351ae7b567385119d5e1ea0bb9"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "dimensions",
+      "edits": {
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean": "e6aff3427f5536699ebc42d29daf61519e8f5b149614168e4e1fcba6f2d2cccd"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "proposition",
+      "edits": {
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean": "340d405ad99a204835331e6e09201b467d34251f9cc763e3de020f951f59f8d5"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "assumption",
+      "edits": {
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean": "7d147e8267cf9faaacac023a18fe9dafecae985275bddf2de797fdbdbd9736d3"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "omit s41567-026-03317-0",
+      "edits": {
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean": "e4e4580dd48c3560b6b7fa4a003cbdff7252602888a5e24dbd97e082d1e17d58"
+      },
+      "last_error": "AssertionError: article DOI s41567-026-03317-0 must be recorded in the bridge module",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 1,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean"
+      ],
+      "stdout_sha256": "328a5f161b2139958bcdd54da5362dbb73ebe0497a77a04fdb6bac650d9a7b78"
+    },
+    {
+      "case": "omit Moessner",
+      "edits": {
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean": "b31163e37a7a130508fb70062b15ff4632d77b0bd3ef7739f556cbfdc8c86fd5"
+      },
+      "last_error": "AssertionError: article metadata token 'Moessner' missing",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 1,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean"
+      ],
+      "stdout_sha256": "328a5f161b2139958bcdd54da5362dbb73ebe0497a77a04fdb6bac650d9a7b78"
+    },
+    {
+      "case": "row 0 absent",
+      "edits": {
+        "02_REGISTRY/claims.csv": "58e0e4e5361da3c2bd8abec0886ec5b61f9f2ece1c95661ca61718826af0f688"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "d2cd3b0924bfb70a5e46c186a521898eda0e5ea90176251638b72ef88a3871f1"
+    },
+    {
+      "case": "row 0 unrelated",
+      "edits": {
+        "02_REGISTRY/claims.csv": "6aea7d1800153ad0b15f8d5c2214a2808e1c1ffce0b6f7243bf66e5aaa67e992"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "d2cd3b0924bfb70a5e46c186a521898eda0e5ea90176251638b72ef88a3871f1"
+    },
+    {
+      "case": "row 0 duplicate",
+      "edits": {
+        "02_REGISTRY/claims.csv": "a66f3b513c4458217f60d01c44e0ddb37c670315713d48312ef1080d197abf9f"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 0 promote",
+      "edits": {
+        "02_REGISTRY/claims.csv": "e21d832e9c978ffc82d241fc8269ce31136c4be1769434c582f632a8bd815e6e"
+      },
+      "last_error": "AssertionError: D0-CONSTRAINED-HAMILTONIAN-EMBEDDING-PASSPORT-001 must NOT be CORE (got CORE-FORMALIZED)",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 1,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "e7cf7f5257ecc53b03351613ba66dc709a7e6464c964834c1522ec29d9447563"
+    },
+    {
+      "case": "row 0 open",
+      "edits": {
+        "02_REGISTRY/claims.csv": "860ee555bc65199acf5b5c4d27ff9fe8f2e14a7cebd52a746fcb16dec5e32512"
+      },
+      "last_error": "AssertionError: D0-CONSTRAINED-HAMILTONIAN-EMBEDDING-PASSPORT-001 must carry a passport/bridge status (got OPEN)",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 1,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "e7cf7f5257ecc53b03351613ba66dc709a7e6464c964834c1522ec29d9447563"
+    },
+    {
+      "case": "row 0 other release",
+      "edits": {
+        "02_REGISTRY/claims.csv": "9905c0e70dd6ed66a872943f95118d09facbfc88a7623f0e3d57eb309d4f8efc"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "ef906612a0c763da6e4f53ff4533455313e9056f91396bec096ada20619de1fa"
+    },
+    {
+      "case": "row 0 other Lean status",
+      "edits": {
+        "02_REGISTRY/claims.csv": "3bb28d60a091b793dbfa9f9bb65167fe713eb075b83646cc20f8a86a9594fe72"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 0 other module",
+      "edits": {
+        "02_REGISTRY/claims.csv": "5d0ad3291443b12407d2257643d26414d191a500827f7d4ed25f9a1e91f23564"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 0 other theorem",
+      "edits": {
+        "02_REGISTRY/claims.csv": "b5f7bad4fb9fc03ed154295272ca37a47c494d5793289a2b9c9c72aafbf9a41b"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 0 other certificate",
+      "edits": {
+        "02_REGISTRY/claims.csv": "04867ec685cabef3557420571ee577ec657f7a0fca6be911f387cd2dc44a2844"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 0 overclaim",
+      "edits": {
+        "02_REGISTRY/claims.csv": "b00918ca5d4bbc07a73a26fa9c0f128e911d63e2377e9fe010c062387c15e1fb"
+      },
+      "last_error": "AssertionError: over-claim phrase(s) in the bridge registry notes: ['Nature confirms D0']",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 1,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "36ed76d9808bba12bc8bdbcb3a45ef8d48fa25ffa26a5a8e44e17b821f6aa3dc"
+    },
+    {
+      "case": "row 1 absent",
+      "edits": {
+        "02_REGISTRY/claims.csv": "de2f53fe9e276e8406e6f0b8c3ce5ec9e87d372af26582a4d29bf31d1047f57f"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 1 unrelated",
+      "edits": {
+        "02_REGISTRY/claims.csv": "e513565d529b2de5d3bf0167fab000694fa1e661f69ea86ab018826322c4a5f5"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 1 duplicate",
+      "edits": {
+        "02_REGISTRY/claims.csv": "0862c4ecd30b974117866a0290396efdc29b4635f6bb577028cbd158b0a8073b"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 1 promote",
+      "edits": {
+        "02_REGISTRY/claims.csv": "89455a66a4c21b6207407f813781dcb614bd415e21f81c36f80f6456aa05dcc7"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 1 open",
+      "edits": {
+        "02_REGISTRY/claims.csv": "1704d7b7b286445f1be46048e4442d1dcc29e487ffd65546cf73a6136123b779"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 1 other release",
+      "edits": {
+        "02_REGISTRY/claims.csv": "f9215c1b1dd2a5ef8199bafe19475e7adf0733a24ed4d99a1504bc89febf25e0"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 1 other Lean status",
+      "edits": {
+        "02_REGISTRY/claims.csv": "f87b33bf8a2b2d1af6ca301411ebca500d91944fd9be5ec73e879166e57979cb"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 1 other module",
+      "edits": {
+        "02_REGISTRY/claims.csv": "0dc5dadc57ca06c32d09f837d0f7ec9db56186e5d5528d94b2d223e6c5626a73"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 1 other theorem",
+      "edits": {
+        "02_REGISTRY/claims.csv": "24be823112bfae590029598d1b653e896f3f17d8c917152ce56e96d3dffa6e90"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 1 other certificate",
+      "edits": {
+        "02_REGISTRY/claims.csv": "9230caa220245921435c18f80ebfc6839358ea1118ef4050b76708bc67d6b4cc"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 1 overclaim",
+      "edits": {
+        "02_REGISTRY/claims.csv": "da745810ec9bc7262921c0c205b38e58e2aae7dabee0d5ece5f895dc91f685a5"
+      },
+      "last_error": "AssertionError: over-claim phrase(s) in the bridge registry notes: ['Nature confirms D0']",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 1,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "36ed76d9808bba12bc8bdbcb3a45ef8d48fa25ffa26a5a8e44e17b821f6aa3dc"
+    },
+    {
+      "case": "row 2 absent",
+      "edits": {
+        "02_REGISTRY/claims.csv": "f6aa08b9b33f6b23c3e82b1a294a5bd2b3f62875ce32558d93fe41c521c41fb1"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 2 unrelated",
+      "edits": {
+        "02_REGISTRY/claims.csv": "b6eecf3ba15fbaef149538f1e06975c34550f6c98ef10fc53d9f03335d5ff5fc"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 2 duplicate",
+      "edits": {
+        "02_REGISTRY/claims.csv": "0c009be90ed28b5645d12e1906abefba6e9aee960dc7b05953aa003345a68111"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 2 promote",
+      "edits": {
+        "02_REGISTRY/claims.csv": "be47d8cc6f5a85e93ba7fbc593a09091e24a2d2ba72fd45fcd244d86403d3e4c"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 2 open",
+      "edits": {
+        "02_REGISTRY/claims.csv": "13db929a1e81c9871a2c5a6e87b34df8fc75ad10b29813cea7c39497eeaf4224"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 2 other release",
+      "edits": {
+        "02_REGISTRY/claims.csv": "75fc6969cfb5dd2fa3c340f1fb1a5c6d2cc4e2a4b85b01d8b33bae06d62989bc"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 2 other Lean status",
+      "edits": {
+        "02_REGISTRY/claims.csv": "0fe139f294fb8dbb70d760ff3fe9d8bbb0b41e2680eb1a7c5d95ef41057b4d13"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 2 other module",
+      "edits": {
+        "02_REGISTRY/claims.csv": "89169da45e50a47e02496bb4fa148531caaa7c33c656d2659893910ba2154e0b"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 2 other theorem",
+      "edits": {
+        "02_REGISTRY/claims.csv": "156875b74b4b17d3ba4cea0c15aae874db6c055e3102c251ff5e617b42207a27"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 2 other certificate",
+      "edits": {
+        "02_REGISTRY/claims.csv": "e7d273d060cb5e967dbccbf73e80b5fbb4f39e44539e88325994b28ea023e079"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 2 overclaim",
+      "edits": {
+        "02_REGISTRY/claims.csv": "dbf711fdaf68ff8abec15dbeaf7e0bfbac5d51b7821d96017296271daa2915a7"
+      },
+      "last_error": "AssertionError: over-claim phrase(s) in the bridge registry notes: ['Nature confirms D0']",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 1,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "36ed76d9808bba12bc8bdbcb3a45ef8d48fa25ffa26a5a8e44e17b821f6aa3dc"
+    },
+    {
+      "case": "row 3 absent",
+      "edits": {
+        "02_REGISTRY/claims.csv": "3e913f8b28c29c8b5d0227c870c445cddede6fc3a8f012cd6f7d7bc03e3b4ebb"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 3 unrelated",
+      "edits": {
+        "02_REGISTRY/claims.csv": "9120b9f86eba4b316b4505315a1205674b4298820e0005efdfd3869ab3373d47"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 3 duplicate",
+      "edits": {
+        "02_REGISTRY/claims.csv": "c9d1cce5397ae1530ca72614c359e9c2cd58dbbd28c97a8a8f3f44ffbb23423d"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 3 promote",
+      "edits": {
+        "02_REGISTRY/claims.csv": "3dc89adfe45f4f1f2422acfec53de2c364d399a33e63aca4f33b6456c44fa320"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 3 open",
+      "edits": {
+        "02_REGISTRY/claims.csv": "21ede1c7c86ef1c1ae5866f35a60ee6dc8bcedeade74c413fec5352b435bced1"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 3 other release",
+      "edits": {
+        "02_REGISTRY/claims.csv": "b1b22bc6975942eb4fa2a682f0569643c41f16f37b4e9b8c33f9f1cb84bac784"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 3 other Lean status",
+      "edits": {
+        "02_REGISTRY/claims.csv": "bb5a2bd321606086b1f7539cf0608177c7b80809dabb6a0372ee7cbd0be3a5fd"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 3 other module",
+      "edits": {
+        "02_REGISTRY/claims.csv": "83df0b730748c5ac0e1aef4b1cb09107d10a0e601db20aae4526e01497ce7b7a"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 3 other theorem",
+      "edits": {
+        "02_REGISTRY/claims.csv": "86a9e83389b5ad2f04eb04c402be77942a7e57eb0294dc9958676f1e974f8b80"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 3 other certificate",
+      "edits": {
+        "02_REGISTRY/claims.csv": "c68aa9cd4b39ae417ab46e4b3eb865caf7e978da57f953ced40a40b70f1927a9"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 0,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253"
+    },
+    {
+      "case": "row 3 overclaim",
+      "edits": {
+        "02_REGISTRY/claims.csv": "2a781bfe7f04471addda4f3827e4f8c01b27dff4f3acc47a53f33a25db48bd64"
+      },
+      "last_error": "AssertionError: over-claim phrase(s) in the bridge registry notes: ['Nature confirms D0']",
+      "program": "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py",
+      "rc": 1,
+      "reads": [
+        "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean",
+        "02_REGISTRY/claims.csv",
+        "02_REGISTRY/claims.csv"
+      ],
+      "stdout_sha256": "36ed76d9808bba12bc8bdbcb3a45ef8d48fa25ffa26a5a8e44e17b821f6aa3dc"
+    },
+    {
+      "case": "row 4 absent",
+      "edits": {
+        "02_REGISTRY/claims.csv": "b81041b78b19bb50d64f1c2fcc70b55c0f42f0032e7f2381b5d4ed1a18e99a62"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py",
+      "rc": 0,
+      "reads": [],
+      "stdout_sha256": "71a9bd83fc1bbf0f21475fc3858d5badf680adac8a9e8271eae63d7695fdbfe1"
+    },
+    {
+      "case": "row 4 unrelated",
+      "edits": {
+        "02_REGISTRY/claims.csv": "ce6fe253ee8a065fc2bf0b4d6675cc22b67a45656c73ecb6cf19e20de48eb958"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py",
+      "rc": 0,
+      "reads": [],
+      "stdout_sha256": "71a9bd83fc1bbf0f21475fc3858d5badf680adac8a9e8271eae63d7695fdbfe1"
+    },
+    {
+      "case": "row 4 duplicate",
+      "edits": {
+        "02_REGISTRY/claims.csv": "66b8d6ed5513c0f58d2cff70ade7f938a174d3cc61850fea5fe6d8f3afab84a2"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py",
+      "rc": 0,
+      "reads": [],
+      "stdout_sha256": "71a9bd83fc1bbf0f21475fc3858d5badf680adac8a9e8271eae63d7695fdbfe1"
+    },
+    {
+      "case": "row 4 promote",
+      "edits": {
+        "02_REGISTRY/claims.csv": "7e9c1bba19fc8b59a4b6fc6c817450007d4edbb949f63192d7676ee406afa267"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py",
+      "rc": 0,
+      "reads": [],
+      "stdout_sha256": "71a9bd83fc1bbf0f21475fc3858d5badf680adac8a9e8271eae63d7695fdbfe1"
+    },
+    {
+      "case": "row 4 open",
+      "edits": {
+        "02_REGISTRY/claims.csv": "a6da95deef0afde4400d6e9b409c6f6cf0640d81d69fa194ec46b02618cb25e7"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py",
+      "rc": 0,
+      "reads": [],
+      "stdout_sha256": "71a9bd83fc1bbf0f21475fc3858d5badf680adac8a9e8271eae63d7695fdbfe1"
+    },
+    {
+      "case": "row 4 other release",
+      "edits": {
+        "02_REGISTRY/claims.csv": "bd53299100fd56961c636083128e94623ec424ca05875d8e18648f8c003f0244"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py",
+      "rc": 0,
+      "reads": [],
+      "stdout_sha256": "71a9bd83fc1bbf0f21475fc3858d5badf680adac8a9e8271eae63d7695fdbfe1"
+    },
+    {
+      "case": "row 4 other Lean status",
+      "edits": {
+        "02_REGISTRY/claims.csv": "325e16e0fd54b0423f2f78873b6a60c343cfea8b14753f69596200870bb90b77"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py",
+      "rc": 0,
+      "reads": [],
+      "stdout_sha256": "71a9bd83fc1bbf0f21475fc3858d5badf680adac8a9e8271eae63d7695fdbfe1"
+    },
+    {
+      "case": "row 4 other module",
+      "edits": {
+        "02_REGISTRY/claims.csv": "302d4a1ca83a70c2961769e8115a3130cf2fa4ae123dd6c7ac2e616934278201"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py",
+      "rc": 0,
+      "reads": [],
+      "stdout_sha256": "71a9bd83fc1bbf0f21475fc3858d5badf680adac8a9e8271eae63d7695fdbfe1"
+    },
+    {
+      "case": "row 4 other theorem",
+      "edits": {
+        "02_REGISTRY/claims.csv": "b94d90040157561ff14fedcf1b10fd263f1ceff18c1e89598fa92e16eef275d9"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py",
+      "rc": 0,
+      "reads": [],
+      "stdout_sha256": "71a9bd83fc1bbf0f21475fc3858d5badf680adac8a9e8271eae63d7695fdbfe1"
+    },
+    {
+      "case": "row 4 other certificate",
+      "edits": {
+        "02_REGISTRY/claims.csv": "634831afcfcf09066d2460c80cf5f56c11c496cde1e332bcecf1e16980eecb9f"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py",
+      "rc": 0,
+      "reads": [],
+      "stdout_sha256": "71a9bd83fc1bbf0f21475fc3858d5badf680adac8a9e8271eae63d7695fdbfe1"
+    },
+    {
+      "case": "row 4 overclaim",
+      "edits": {
+        "02_REGISTRY/claims.csv": "2e639b0676dd63f656cf98c9e19c3efce25b06632f9d51a7858c7a5e0f611736"
+      },
+      "last_error": "",
+      "program": "04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py",
+      "rc": 0,
+      "reads": [],
+      "stdout_sha256": "71a9bd83fc1bbf0f21475fc3858d5badf680adac8a9e8271eae63d7695fdbfe1"
+    }
+  ],
+  "programs": {
+    "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py": [
+      "D0-CONSTRAINED-HAMILTONIAN-EMBEDDING-PASSPORT-001",
+      "D0-NONRECIPROCAL-ACTIVE-DYNAMICS-FORMALISM-BRIDGE-001",
+      "D0-FESHBACH-CONSTRAINT-SUBMANIFOLD-BRIDGE-001",
+      "D0-FLOQUET-NONRECIPROCAL-DYNAMICS-BRIDGE-001"
+    ],
+    "04_CERTIFICATES/vp_d0_composition_real_quotient.py": [
+      "D0-COMPOSITION-REAL-QUOTIENT-EQUIVALENCE-001"
+    ],
+    "04_CERTIFICATES/vp_final_external_passports.py": [
+      "D0-EXTERNAL-DIXMIER-WODZICKI-PASSPORT-001",
+      "D0-ADLER-WEISS-WILLIAMS-PASSPORT-001",
+      "D0-FINITE-SPECTRAL-TRIPLE-REPRESENTATION-PASSPORT-001",
+      "D0-HYPERCHARGE-FLOW-ORIGIN-PASSPORT-001"
+    ],
+    "04_CERTIFICATES/vp_inductive_spectral_triple_tower.py": [
+      "D0-SMOOTH-QUANTUM-METRIC-PASSPORT-001"
+    ],
+    "04_CERTIFICATES/vp_neutrino_mass_passport.py": [
+      "D0-NEUTRINO-MASS-PASSPORT-001"
+    ],
+    "04_CERTIFICATES/vp_phason_wz_cpl_passport.py": [
+      "D0-PHASON-WZ-CPL-PASSPORT-001"
+    ],
+    "04_CERTIFICATES/vp_phi_cstar_passport.py": [
+      "D0-PHI-CSTAR-PASSPORT-001"
+    ],
+    "04_CERTIFICATES/vp_smooth_manifold_formalism_passport.py": [
+      "D0-SMOOTH-MANIFOLD-FORMALISM-PASSPORT-001"
+    ],
+    "04_CERTIFICATES/vp_smooth_manifold_internal_limit.py": [
+      "D0-SMOOTH-MANIFOLD-INTERNAL-LIMIT-001"
+    ],
+    "04_CERTIFICATES/vp_smooth_manifold_passport.py": [
+      "D0-SMOOTH-MANIFOLD-PASSPORT-001"
+    ],
+    "04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py": [
+      "D0-VNEXT-QUANTUM-METRIC-EXTENSION-PASSPORT-001"
+    ]
+  },
+  "rows": [
+    "D0-CONSTRAINED-HAMILTONIAN-EMBEDDING-PASSPORT-001",
+    "D0-NONRECIPROCAL-ACTIVE-DYNAMICS-FORMALISM-BRIDGE-001",
+    "D0-FESHBACH-CONSTRAINT-SUBMANIFOLD-BRIDGE-001",
+    "D0-FLOQUET-NONRECIPROCAL-DYNAMICS-BRIDGE-001",
+    "D0-VNEXT-QUANTUM-METRIC-EXTENSION-PASSPORT-001"
+  ],
+  "sha256": {
+    "02_REGISTRY/claims.csv": "ed88b7b827b466ae0d0bcea091d5e747774e2020a6a12d068c0a1fa6607b0156",
+    "03_FORMALIZATION/D0/Bridge/ConstrainedHamiltonianEmbeddingPassport.lean": "5a255f31f8b8aabd009373e38094e5f53576db7d20d4f8fca028b7bdb9ab4354",
+    "04_CERTIFICATES/golden_arithmetic.py": "198895e9575f4523ec3c6fe38c63d672917981bcf5b556242718160b74da52d6",
+    "04_CERTIFICATES/vp_canonical_refinement_scale.py": "a074d2c39058ab5177bfa65301a2018da5ee1980e541c4e642889083c83229ce",
+    "04_CERTIFICATES/vp_constrained_hamiltonian_embedding_passport.py": "4e983c5aced94020aff3c273cf156fb2daffa906d85b8af622ef342b94c30aff",
+    "04_CERTIFICATES/vp_inductive_spectral_triple_isometric_leg.py": "96a029db079c00f964667bc2d42bf867287fe2506fcd8875fbd1ff08c0aaece1",
+    "04_CERTIFICATES/vp_inductive_spectral_triple_tower.py": "efde38b2871754db945e8def6a9bdc899653a82dcb964c46d8a0037055748cd0",
+    "04_CERTIFICATES/vp_vnext_canonical_dirac_scale_selection.py": "834eb5cf283697d76e9fe3803000a0d4d89784293c0a61029662dcfc0fcb6183",
+    "04_CERTIFICATES/vp_vnext_perron_gns_tower.py": "3c0bf604a30bdb2fb94b93a74689b22f000850d92a14a8c6be83be9e3530f098",
+    "04_CERTIFICATES/vp_vnext_quantum_metric_extension_passport.py": "c2daf98d1117ca7ff849ef55b4045b2c8e251de405b74d3baa3cb43e5105da04"
+  },
+  "stdout": {
+    "328a5f161b2139958bcdd54da5362dbb73ebe0497a77a04fdb6bac650d9a7b78": "=== vp_constrained_hamiltonian_embedding_passport  FORMALISM bridge (never CORE) ===\nSTRUCTURE_FIXED_BEFORE_NUMBER: the bridge is fixed first as FORMALISM/PASSPORT -- enlarged Hamiltonian/symplectic structure upstairs + a preserved per-pair constraint; the D0 active dynamics is read on the constrained submanifold; the archive is NOT the article's auxiliary bath; never CORE -- before any number.\n",
+    "36ed76d9808bba12bc8bdbcb3a45ef8d48fa25ffa26a5a8e44e17b821f6aa3dc": "=== vp_constrained_hamiltonian_embedding_passport  FORMALISM bridge (never CORE) ===\nSTRUCTURE_FIXED_BEFORE_NUMBER: the bridge is fixed first as FORMALISM/PASSPORT -- enlarged Hamiltonian/symplectic structure upstairs + a preserved per-pair constraint; the D0 active dynamics is read on the constrained submanifold; the archive is NOT the article's auxiliary bath; never CORE -- before any number.\nPASS_ARTICLE_METADATA  Nature Physics 2026 (s41567-026-03317-0), non-reciprocal embedding, recorded.\nPASS_D0_MAPPING  active/retained P_N, auxiliary extension, mirror constraint, constrained submanifold, symplectic, Floquet -- all mapped.\nPASS_STATUS_NOT_CORE  D0-CONSTRAINED-HAMILTONIAN-EMBEDDING-PASSPORT-001 registered at PASSPORT-CLOSED (firewall: never CORE).\n",
+    "71a9bd83fc1bbf0f21475fc3858d5badf680adac8a9e8271eae63d7695fdbfe1": "=== vp_vnext_quantum_metric_extension_passport  external quantum-metric test over a frozen AF tower ===\nSTRUCTURE_FIXED_BEFORE_NUMBER: the frozen AF tower (A_N,H_N^GNS,D_N^AF,tau_N) is the internal object; the external propinquity/Lip-norm formalism is the map; PASSPORT-CLOSED, never a CORE smooth manifold.\nPASS_INTERNAL_OBJECT  frozen AF tower (A_N,H_N^GNS,D_N^AF,tau_N) supplied as the internal object.\nPASS_PASSPORT  external Lip-norm/propinquity limit is TESTABLE from the frozen AF tower (formalism).\nFAIL_SMOOTH_MANIFOLD_CORE_REJECTED  declaring a primitive smooth manifold in CORE is caught.\nFAIL_PROPINQUITY_WITHOUT_AF_REJECTED  a propinquity theorem imported without AF data is caught.\nPASS_VNEXT_QUANTUM_METRIC_EXTENSION_PASSPORT\n",
+    "c8f0435912e9e7a3a5ffa0334574fa729ce5b1e625f4dc6c0aa01dc0f5990253": "=== vp_constrained_hamiltonian_embedding_passport  FORMALISM bridge (never CORE) ===\nSTRUCTURE_FIXED_BEFORE_NUMBER: the bridge is fixed first as FORMALISM/PASSPORT -- enlarged Hamiltonian/symplectic structure upstairs + a preserved per-pair constraint; the D0 active dynamics is read on the constrained submanifold; the archive is NOT the article's auxiliary bath; never CORE -- before any number.\nPASS_ARTICLE_METADATA  Nature Physics 2026 (s41567-026-03317-0), non-reciprocal embedding, recorded.\nPASS_D0_MAPPING  active/retained P_N, auxiliary extension, mirror constraint, constrained submanifold, symplectic, Floquet -- all mapped.\nPASS_STATUS_NOT_CORE  D0-CONSTRAINED-HAMILTONIAN-EMBEDDING-PASSPORT-001 registered at PASSPORT-CLOSED (firewall: never CORE).\nPASS_NO_OVERCLAIM_NO_IDENTIFICATION  module carries the disclaimers (never CORE, does not prove D0, archive != auxiliary); registry notes carry no over-claim phrase.\nFAIL_NATURE_CONFIRMS_D0_REJECTED  a planted 'Nature confirms D0' phrase is caught (reachable).\nFAIL_BRIDGE_PROMOTED_TO_CORE_REJECTED  a core-confirmation status (!= passport) would be rejected.\nFAIL_AUX_EQ_ARCHIVE_REJECTED  identifying the auxiliary variables with the D0 archive/bath is caught (the bridge records identifiesArchiveWithAuxiliary = false).\nPASS_CONSTRAINED_HAMILTONIAN_EMBEDDING_PASSPORT\n",
+    "d2cd3b0924bfb70a5e46c186a521898eda0e5ea90176251638b72ef88a3871f1": "=== vp_constrained_hamiltonian_embedding_passport  FORMALISM bridge (never CORE) ===\nSTRUCTURE_FIXED_BEFORE_NUMBER: the bridge is fixed first as FORMALISM/PASSPORT -- enlarged Hamiltonian/symplectic structure upstairs + a preserved per-pair constraint; the D0 active dynamics is read on the constrained submanifold; the archive is NOT the article's auxiliary bath; never CORE -- before any number.\nPASS_ARTICLE_METADATA  Nature Physics 2026 (s41567-026-03317-0), non-reciprocal embedding, recorded.\nPASS_D0_MAPPING  active/retained P_N, auxiliary extension, mirror constraint, constrained submanifold, symplectic, Floquet -- all mapped.\nINFO_NOT_YET_REGISTERED  D0-CONSTRAINED-HAMILTONIAN-EMBEDDING-PASSPORT-001 not in registry yet; the Lean status enum is the owner.\nPASS_NO_OVERCLAIM_NO_IDENTIFICATION  module carries the disclaimers (never CORE, does not prove D0, archive != auxiliary); registry notes carry no over-claim phrase.\nFAIL_NATURE_CONFIRMS_D0_REJECTED  a planted 'Nature confirms D0' phrase is caught (reachable).\nFAIL_BRIDGE_PROMOTED_TO_CORE_REJECTED  a core-confirmation status (!= passport) would be rejected.\nFAIL_AUX_EQ_ARCHIVE_REJECTED  identifying the auxiliary variables with the D0 archive/bath is caught (the bridge records identifiesArchiveWithAuxiliary = false).\nPASS_CONSTRAINED_HAMILTONIAN_EMBEDDING_PASSPORT\n",
+    "e7cf7f5257ecc53b03351613ba66dc709a7e6464c964834c1522ec29d9447563": "=== vp_constrained_hamiltonian_embedding_passport  FORMALISM bridge (never CORE) ===\nSTRUCTURE_FIXED_BEFORE_NUMBER: the bridge is fixed first as FORMALISM/PASSPORT -- enlarged Hamiltonian/symplectic structure upstairs + a preserved per-pair constraint; the D0 active dynamics is read on the constrained submanifold; the archive is NOT the article's auxiliary bath; never CORE -- before any number.\nPASS_ARTICLE_METADATA  Nature Physics 2026 (s41567-026-03317-0), non-reciprocal embedding, recorded.\nPASS_D0_MAPPING  active/retained P_N, auxiliary extension, mirror constraint, constrained submanifold, symplectic, Floquet -- all mapped.\n",
+    "ef906612a0c763da6e4f53ff4533455313e9056f91396bec096ada20619de1fa": "=== vp_constrained_hamiltonian_embedding_passport  FORMALISM bridge (never CORE) ===\nSTRUCTURE_FIXED_BEFORE_NUMBER: the bridge is fixed first as FORMALISM/PASSPORT -- enlarged Hamiltonian/symplectic structure upstairs + a preserved per-pair constraint; the D0 active dynamics is read on the constrained submanifold; the archive is NOT the article's auxiliary bath; never CORE -- before any number.\nPASS_ARTICLE_METADATA  Nature Physics 2026 (s41567-026-03317-0), non-reciprocal embedding, recorded.\nPASS_D0_MAPPING  active/retained P_N, auxiliary extension, mirror constraint, constrained submanifold, symplectic, Floquet -- all mapped.\nPASS_STATUS_NOT_CORE  D0-CONSTRAINED-HAMILTONIAN-EMBEDDING-PASSPORT-001 registered at BRIDGE-CLOSED (firewall: never CORE).\nPASS_NO_OVERCLAIM_NO_IDENTIFICATION  module carries the disclaimers (never CORE, does not prove D0, archive != auxiliary); registry notes carry no over-claim phrase.\nFAIL_NATURE_CONFIRMS_D0_REJECTED  a planted 'Nature confirms D0' phrase is caught (reachable).\nFAIL_BRIDGE_PROMOTED_TO_CORE_REJECTED  a core-confirmation status (!= passport) would be rejected.\nFAIL_AUX_EQ_ARCHIVE_REJECTED  identifying the auxiliary variables with the D0 archive/bath is caught (the bridge records identifiesArchiveWithAuxiliary = false).\nPASS_CONSTRAINED_HAMILTONIAN_EMBEDDING_PASSPORT\n"
+  }
+}
