@@ -58,13 +58,21 @@ Preserve both signs, all 74 coordinates,
 the same gain and both limits when checking the argument. Distinguish the
 independent AI reviews from the conditional Lean theorem and external review.
 
-**Measure the actual change.** Before a GR research PR goes to Ready, run
+**Measure the actual change.** Before a GR proof PR goes to Ready, run
 `python3 -B tools/gr_assembly.py progress --base origin/main --require-increase`.
 Each mandatory obligation counts once after independent acceptance. Record the
 newly discharged IDs and pinned decisions. If the change is zero, keep the PR
 in Draft for review. A scoped exclusion can direct the next attempt within it.
 Other PRs show the change without a growth requirement. See the
 [metric and scope](02_REGISTRY/gr_assembly/README.md#gr-progress).
+
+The owner permits [verified draft material](02_REGISTRY/gr_assembly/README.md#verified-draft-material)
+on main after the declared family is complete. Use this separate delivery rule
+only for an exact change already pinned on the base. Run the standard progress
+comparison and `python3 -B tools/gr_drafts.py BATCH --base origin/main`.
+The scientific status stays draft. All proof changes retain the strict growth
+requirement. Never change the accepted application, §7 or its evidence in a
+draft delivery.
 
 For the shared D0 → GR results, start with the [current evidence index](02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) from [PR #334](https://github.com/gvakhrushev/d0_15/pull/334). The [replay and version index](90_ARCHIVE/d0_consolidation_2026_12_23/README.md) preserves the different source revisions. Check the current branch head and the indexed work before repeating a calculation. Publish new results and corrections in that same research line with a reproducible check and an explicit scientific status.
 

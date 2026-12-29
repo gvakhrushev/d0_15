@@ -1606,6 +1606,98 @@ class AssemblyTests(unittest.TestCase):
         self.assertIn(data["ref"], summary.read_text())
         return code, data
 
+    def test_draft_delivery_requires_a_prior_exact_receipt_and_gives_no_credit(self):
+        import gr_drafts as delivery
+
+        self.finish_fixture()
+        self.add_result("proof")
+        for ob in "ABCD":
+            self.sign(self.add_app(ob.lower(), "proof", ob))
+        self.save()
+        self.git("add", ".")
+        self.git("commit", "-qm", "complete test goal")
+        base = self.git("rev-parse", "HEAD").strip()
+        folder = self.root / delivery.PACKAGE
+        folder.mkdir(parents=True)
+        notice = folder / "DRAFT_C_RU.md"
+        notice.write_text(delivery.NOTICE + "\n", encoding="utf-8")
+        proof = folder / "work/C3/GR_example.md"
+        proof.parent.mkdir(parents=True)
+        proof.write_text("Source with no scientific acceptance\n")
+        self.git("add", delivery.PACKAGE)
+        self.git("commit", "-qm", "candidate")
+        change = gr.gr_progress.compare(self.root, base)
+        key = "december-c"
+        task = "CONTROL-PLANE"
+        digest, _ = delivery.receipt(self.root, base, "HEAD")
+        with self.assertRaisesRegex(ValueError, "receipt"):
+            delivery.verify(self.root, change, key, task)
+
+        # The authority lands before the material, never inside it.
+        self.git("switch", "-qc", "approved", base)
+        (self.root / delivery.GUIDE).write_text(f"| `{key}` | `{digest}` | approved delta |\n")
+        self.git("add", delivery.GUIDE)
+        self.git("commit", "-qm", "pin reviewed candidate")
+        approved = self.git("rev-parse", "HEAD").strip()
+        self.git("checkout", change["ref"], "--", delivery.PACKAGE)
+        self.git("commit", "-qm", "deliver identical candidate")
+        head = self.git("rev-parse", "HEAD").strip()
+        signed = gr.gr_progress.compare(self.root, approved)
+        self.assertEqual(delivery.verify(self.root, signed, key, task)["receipt"], digest)
+        self.assertEqual(self.progress_event(approved)[0], 2)
+        self.assertEqual(self.cli("progress", "--base", approved, "--require-increase")[0], 2)
+        event = self.root / "draft-event.json"
+        event.write_text(json.dumps({"number": 888, "pull_request": {
+            "base": {"sha": approved}, "head": {"sha": head}, "draft": False,
+            "body": f"Task: `{task}`\nDraft-Material: {key}\r\n"}}))
+        with patch.object(gr.gr_firewall, "ROOT", self.root.resolve()), patch.dict(
+                os.environ, GITHUB_EVENT_PATH=str(event)):
+            code, output, _ = self.cli("progress", "--ci")
+        data = json.loads(output)
+        self.assertEqual((code, data["gate"], data["gained"]), (0, "verified draft material", []))
+        self.assertFalse(data["scientific_promotion"])
+        self.assertFalse(data["increased"])
+        self.assertIn(digest, gr.gr_progress.summary(data))
+        for modified in (dict(signed, lost=["A"]), dict(signed, reviewed_exclusions=["r"]),
+                         dict(signed, after=dict(signed["after"], witnesses={})),
+                         dict(signed, scope="GR task"), dict(signed, base=base)):
+            with self.assertRaises(ValueError):
+                delivery.verify(self.root, modified, key, task)
+        with self.assertRaises(ValueError):
+            delivery.verify(self.root, signed, key, TASK)
+        proof.write_text("Changed after review\n")
+        self.git("add", str(proof))
+        self.git("commit", "-qm", "stale receipt")
+        with self.assertRaisesRegex(ValueError, "receipt"):
+            delivery.verify(self.root, gr.gr_progress.compare(self.root, approved), key, task)
+        notice.write_text("Undeclared status\n")
+        self.git("add", str(notice))
+        self.git("commit", "-qm", "lost boundary")
+        with self.assertRaisesRegex(ValueError, "scientific boundary"):
+            delivery.verify(self.root, gr.gr_progress.compare(self.root, approved), key, task)
+
+    def test_draft_delivery_rejects_mixed_and_ambiguous_submissions(self):
+        import gr_drafts as delivery
+
+        key = "december-b"
+        field = f"Draft-Material: {key}\n"
+        for body in (field + field, field + "draft-material: \n", "Draft-Material: ../other"):
+            with self.assertRaises(ValueError):
+                delivery.declaration(body)
+        addition = ("000000", "100644", "A")
+        notice = delivery.PACKAGE + "DRAFT_B_RU.md"
+        name = delivery.PACKAGE + "work/B1/file.py"
+        for path in (gr.gr_firewall.ARGUMENT, gr.gr_firewall.INTAKE, delivery.GUIDE,
+                     gr.gr_finish.CONSUMER, "02_REGISTRY/claims.csv", "AGENTS.md", "01_BOOKS/X.md",
+                     "tools/gr_progress.py", delivery.PACKAGE + "work/C2/file.py",
+                     delivery.PACKAGE.rstrip("/") + "_copy/file.md"):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                delivery.check_paths(key, {notice: addition, name: addition, path: addition})
+        for mode in (("100644", "000000", "D"), ("100644", "100644", "M"),
+                     ("000000", "120000", "A"), ("000000", "100755", "A")):
+            with self.assertRaises(ValueError):
+                delivery.check_paths(key, {notice: addition, name: mode})
+
     def test_progress_covers_gr_modules_pilot_and_registered_sources_only(self):
         p = gr.gr_progress
         self.add_result()
