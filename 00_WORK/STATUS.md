@@ -8,8 +8,8 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 |---|---|---|---|---|---|---|
 | CONTROL | 1 | 0 | 0 | 1 | 2 | 1 / 2 |
 | EXPENSIVE | 3 | 0 | 0 | 0 | 3 | 0 / 3 |
-| WORKER | 7 | 0 | 0 | 0 | 7 | 0 / 10 |
-| **Total** | **11** | **0** | **0** | **1** | **12** | **1 / 15** |
+| WORKER | 6 | 0 | 0 | 0 | 6 | 0 / 10 |
+| **Total** | **10** | **0** | **0** | **1** | **11** | **1 / 15** |
 
 ## Очередь для агентов
 
@@ -24,7 +24,6 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 | operators | [WRK-D0-LIQUID-MEASURES](tasks/WRK-D0-LIQUID-MEASURES.md) | PLANNED |
 | books | [WRK-D0-MATERIALS-CLEANUP](tasks/WRK-D0-MATERIALS-CLEANUP.md) | PLANNED |
 | operators | [WRK-D0-COFRAME-INCREMENTS](tasks/WRK-D0-COFRAME-INCREMENTS.md) | PLANNED |
-| matter | [WRK-D0-CHARGE-LOCALIZATION](tasks/WRK-D0-CHARGE-LOCALIZATION.md) | PLANNED |
 
 ## Repository Queue / Control Tasks
 
@@ -41,7 +40,6 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 | WRK-D0-LIQUID-MEASURES | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-LEAN-CORE-001 |
 | WRK-D0-MATERIALS-CLEANUP | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-LEAN-CORE-001, D0-M1-UNIVERSALITY-001 |
 | WRK-D0-COFRAME-INCREMENTS | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-LEAN-CORE-001, D0-LEAN-BRIDGE-001 |
-| WRK-D0-CHARGE-LOCALIZATION | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-HYPERCHARGE-BL-DIRECTION-BRIDGE-001, D0-MATTER-LOCALIZATION-OBSERVABLE-CANONICITY-001 |
 
 ## Registry Health & Metrics
 
