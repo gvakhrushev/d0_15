@@ -1,0 +1,16 @@
+{
+  "scope": "supplied cases only",
+  "cases": 3,
+  "rejected_valid": {},
+  "admitted_invalid": [],
+  "ok": true,
+  "removable_individually": [],
+  "keep": [
+    "uniform_columns",
+    "vanishing_rows"
+  ],
+  "loss_if_removed": {
+    "vanishing_rows": "collect",
+    "uniform_columns": "growing"
+  }
+}

@@ -1,0 +1,7 @@
+h=0..12 | 11237 nested deliveries | minimax, mean, joins, carry
+gap | 144 words | 10296 pairs per instrument
+clip | noise=10^(-1,-2,-3,-4,-6) | h=[2, 7, 11, 16, 26]
+linear | noise=10^(-1,-2,-3,-4,-6) | h=[4, 7, 11, 15, 24]
+parity | 108 comparisons | fair and changing-credit controls | rare charge 322 at h=12
+continuation | 125 signed price tables | equality only at zero | orientation and missing-stop controls
+adaptive | 3411 stopping rules on W_6 | conserved total

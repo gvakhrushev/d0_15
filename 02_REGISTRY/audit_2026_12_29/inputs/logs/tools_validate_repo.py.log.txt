@@ -1,0 +1,15 @@
+glued_headings=0
+tables=0
+fences=0
+math=0
+footnotes_in_code=0
+certificates=0
+selector_identifiers=0
+footnotes=0
+links=0
+PASS book markdown audit
+PASS claim-strength lint
+PASS lean_reference_names=2970
+PASS generated views
+claims=889 assumptions=31 aliases=62 formal_support=195 lean_closure=1055
+PASS warnings=0

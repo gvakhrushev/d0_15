@@ -1,0 +1,2 @@
+'D0Audit.Drift.fixed_shape_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0Audit.Drift.signed_rate_test' depends on axioms: [propext, Classical.choice, Quot.sound]
