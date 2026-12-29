@@ -83,6 +83,10 @@ TRACK_BATCHES = {
         23: ("vp_track23_einstein_maxwell_spectral_a4.py",
              ("D0.GRClosure.EinsteinMaxwellCoupling", "D0.GRClosure.CurvedSpectralActionA4")),
     }),
+    "core-friedmann-scaling": ((23, "vp_track23_einstein_maxwell_spectral_a4.py"), {
+        24: ("vp_track24_friedmann_gilkey_ym.py",
+             ("D0.GRClosure.EinsteinFriedmannCosmology", "D0.GRClosure.SpectralActionGaugeCurvature")),
+    }),
 }
 
 
@@ -174,6 +178,21 @@ WIDTH_MERGE = "138f34311367dd34e9aae856a6bc237e08b9517b"
 
 
 def check_paths(batch, paths):
+    if batch == "december-b42":
+        folder = PACKAGE + "work/B42/"
+        expected = {folder + f: ("100644", "100644", "M")
+                    for f in ("RESULT_RU.md", "margin_near.py")}
+        if paths != expected:
+            raise ValueError("Only the B42 margin command and its replay instructions may change")
+        return folder + "RESULT_RU.md"
+    if batch == "december-replay":
+        scripts = PACKAGE + "scripts/"
+        expected = {scripts + f: ("100644", "100644", "M")
+                    for f in ("README.md", "lattice_spectrum.py", "run.py")}
+        expected[scripts + "test_replay.py"] = ("000000", "100644", "A")
+        if paths != expected:
+            raise ValueError("Outside the four approved December replay files")
+        return scripts + "README.md"
     if batch == "december-width":
         if paths != {WIDTH_NOTICE: ("000000", "100644", "A")}:
             raise ValueError("Only the historical width notice may enter the checkout")

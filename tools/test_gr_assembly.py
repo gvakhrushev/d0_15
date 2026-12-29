@@ -1763,6 +1763,41 @@ class AssemblyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 delivery.check_paths(key, {notice: addition, name: mode})
 
+    def test_b42_margin_delivery_excludes_expected_results_and_operators(self):
+        import gr_drafts as d
+
+        folder = d.PACKAGE + "work/B42/"
+        key = "december-b42"
+        paths = {folder + f: ("100644", "100644", "M")
+                 for f in ("margin_near.py", "RESULT_RU.md")}
+        self.assertEqual(d.check_paths(key, paths), folder + "RESULT_RU.md")
+        for p in paths:
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                d.check_paths(key, {f: mode for f, mode in paths.items() if f != p})
+            with self.subTest(replaced=p), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, p: ("100644", "120000", "T")})
+        for p in ("near_output.txt", "symbol_check.py", "kernel_check.py"):
+            with self.subTest(changed=p), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, folder + p: ("100644", "100644", "M")})
+
+    def test_cold_replay_cannot_deliver_other_calculations_or_reports(self):
+        import gr_drafts as d
+
+        scripts = d.PACKAGE + "scripts/"
+        paths = {scripts + f: ("100644", "100644", "M")
+                 for f in ("lattice_spectrum.py", "run.py", "README.md")}
+        paths[scripts + "test_replay.py"] = ("000000", "100644", "A")
+        key = "december-replay"
+        self.assertEqual(d.check_paths(key, paths), scripts + "README.md")
+        for p in paths:
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                d.check_paths(key, {f: mode for f, mode in paths.items() if f != p})
+            with self.subTest(replaced=p), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, p: ("100644", "120000", "T")})
+        for p in ("axis.py", "frame_rows.py", "expected/axis.txt", "expected/frame_rows.txt"):
+            with self.subTest(changed=p), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, scripts + p: ("100644", "100644", "M")})
+
     def test_width_delivery_requires_the_actual_historical_merge(self):
         import gr_drafts as d
         from unittest.mock import patch
@@ -1847,6 +1882,9 @@ class AssemblyTests(unittest.TestCase):
 
     def test_charged_draft_preserves_sources_and_existing_checks(self):
         self.check_example_batch("core-charged-series", 8, 22, "vp_track22_inhomogeneous_gr_spectral_action.py")
+
+    def test_friedmann_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-friedmann-scaling", 8, 23, "vp_track23_einstein_maxwell_spectral_a4.py")
 
     def check_example_batch(self, batch, count, previous, script_before):
         import gr_drafts as d
