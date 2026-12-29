@@ -556,40 +556,50 @@ The [dusty-plasma comparison](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0746-
 
 ### Displacing the cut
 
-Choose the two-dimensional lattice and one-dimensional physical projection of Book 01 §01.19a. The transverse space is one-dimensional. Call a displacement of the window in this space a **phason shift**.[^b08-8] With $\alpha=\varphi^{-2}$ and intercept $r$, the word is
+To specify the projection left open in [Book 01 §01.19a](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0119a-cut-and-project-origin-of-visible-branches), take $(j,m)\in\mathbb Z^2$, $\alpha=\varphi^{-2}$, physical coordinate $j+\alpha m$ and transverse coordinate $j\alpha-m$. Keep the points with $-r\le j\alpha-m<1-r$. A translation of this window along the transverse line is called a **phason shift**.[^b08-8] At each $j$ the unique retained height is $m_j=\lfloor j\alpha+r\rfloor$. The physical coordinate increases by $1$ or $1+\alpha$. Record which gap occurs by
 
 $$
 a_j(r)=\lfloor(j+1)\alpha+r\rfloor-\lfloor j\alpha+r\rfloor .
 $$
 
-Summing telescopes. In $N$ letters the number of ones differs from $N\alpha$ by less than one, yet the first letter can change. For each length $k$ the factors depend on which interval contains $\{j\alpha+r\}$ among the $k+1$ cuts $\{-i\alpha\}$, $0\le i\le k$. Irrational rotation visits every such interval. The half-open convention at a cut gives the factor on its right. Thus changing $r$ preserves the language of the infinite word.
+Here $j\ge0$. Taking $r=\alpha$ gives the indicator of `b` at $k=j+1$ in [the rotation code](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0119a2-comparing-substitution-rotation-and-toral-return). Summing $N$ consecutive letters gives $m_{j+N}-m_j$. The discrepancy from $N\alpha$ is a difference of fractional parts and has magnitude less than one.
 
-The [finite test](../04_CERTIFICATES/vp_phason_forcing.py) uses four 400-letter words. They have the same factors through length eight, counts $152,153,153,153$ and different costs for the tagged observable $a_0$. A rational slope $2/5$ gives only five length-five factors. These checks delimit `D0-PHASON-FORCING-001`. To infer a gapless excitation one needs a dynamics, a symmetry of its energy and a long-wavelength limit. To infer darkness one needs a coupling law. [Baggioli and Landry](https://arxiv.org/abs/2008.05339) study diffusive phasons in a specified effective theory. D0 has no transfer of that theory to this word.
+For a factor of length $k$, write $t=\{j\alpha+r\}$. Its first $i$ letters sum to $\lfloor i\alpha+t\rfloor$ for $1\le i\le k$. These prefix sums determine the factor by subtraction. The cuts $0$ and $\{-i\alpha\}$ are distinct. Moving right across an interior cut increases one prefix sum, so the $k+1$ half-open intervals give different factors, including the left endpoint of each. Every interval is visited. Indeed, pigeonholing the phases of $0,\alpha,\ldots,M\alpha$ gives a positive step count whose rotation is within $1/M$ of zero on the circle and nonzero. Repeat that count to cover a turn in the resulting direction with gaps at most $1/M$. Taking $M$ large enough proves that the infinite word has the same factors for every $r$.
+
+The [finite test](../04_CERTIFICATES/vp_phason_forcing.py#L23-L48) at $r=0,31/100,67/100,1/2$ gives four 400-letter words. Their counts are $152,153,153,153$ and the values of $a_0$ are $0,0,1,0$. Their factor sets agree through length eight. With rational slope $2/5$ there are only five length-five factors, against six here. This delimits `D0-PHASON-FORCING-001`. Equal languages allow a cost depending on a tagged cell to change.
+
+To infer a gapless excitation one needs a dynamics, a symmetry of its energy and a long-wavelength limit. To infer darkness one needs a coupling law. [Baggioli and Landry](https://arxiv.org/abs/2008.05339) obtain long-wavelength diffusion in a dissipative effective theory at finite temperature. Its transfer to this word remains open.
 
 ### What fixes a pressure ratio?
 
-With energy $\rho\ne0$ the ratio $w=p/\rho$ is defined. The same kernel can carry $(\rho,p)=(1,-1)$ or $(1,-1/2)$. The [two Lean results](../03_FORMALIZATION/D0/Cosmology/PhasonWZTransfer.lean) use an arbitrary kernel parameter (`D0-PHASON-PRESSURE-EOS-SCAFFOLD-001`, `D0-PHASON-WZ-KERNEL-ONLY-NOGO-001`). Knowing its dimension supplies neither argument of the ratio.
+For $\rho\ne0$ define $w=p/\rho$. The [Lean example](../03_FORMALIZATION/D0/Cosmology/PhasonWZTransfer.lean#L25-L51) fixes a kernel record of dimension 30. No relation binds that record to the two rational inputs, so $(\rho,p)=(1,-1)$ and $(1,-1/2)$ are both allowed (`D0-PHASON-PRESSURE-EOS-SCAFFOLD-001`, `D0-PHASON-WZ-KERNEL-ONLY-NOGO-001`).
 
-Use $R_n$ of §08.6.1 (`D0-IM-COSMO-001`). The sign law in `D0-IM-COSMO-002` allows $\Delta p_n=c_R\Delta^2R_n$ for any fixed $c_R>0$. Taking $p_n=\Delta R_n$ additionally fixes the scale and offset. With $\rho_n=R_n$ this gives, for $n\ge1$,
+Take $R_n=\varphi^n-1$ and the forward difference of [§08.6.1](#0861-relative-and-absolute-changes) (`D0-IM-COSMO-001`). The [coupling](../03_FORMALIZATION/D0/IM/ArchivePressureCoupling.lean#L26-L52) in `D0-IM-COSMO-002` gives a positive increment if $\Delta p_n=c_R\Delta^2R_n$ with fixed $c_R>0$. Then $p_n-c_R\Delta R_n$ is constant, say $C$. For $\rho_n=R_n$ and $n\ge1$ this gives
+
+$$
+\frac{p_n}{\rho_n}=\frac{c_R}{\varphi}+\frac{C+c_R/\varphi}{\varphi^n-1}.
+$$
+
+In particular, $C=-c_R/\varphi$ makes the ratio constant even though pressure increases. Smaller offsets give an increasing ratio. For the specific choice $c_R=1$, $C=0$, use $\Delta R_n=\varphi^n(\varphi-1)=\varphi^{n-1}$ to obtain
 
 $$
 w_n=\frac{\varphi^{n-1}}{\varphi^n-1}=
 \frac1\varphi+\frac1{\varphi(\varphi^n-1)} .
 $$
 
-Thus $w_1=\varphi$, $w_2=1$ and $w_n$ decreases strictly to $\varphi^{-1}$. These are elements of $\mathbb Q(\varphi)$ (`D0-PHASON-WZ-FINITE-SEQUENCE-SCAFFOLD-001`, [proof](../03_FORMALIZATION/D0/VNext2/PhasonWZSequence.lean)). The [redshift file](../03_FORMALIZATION/D0/Cosmology/PhasonArchiveCapacityRedshift.lean) starts its sequence at index $n+1$ to avoid the zero denominator (`D0-PHASON-ARCHIVE-CAPACITY-REDSHIFT-001`).
+All these $w_n$ lie in $\mathbb Q(\varphi)$. [Lean](../03_FORMALIZATION/D0/VNext2/PhasonWZSequence.lean#L48-L83) checks the excess over $\varphi^{-1}$ and strict decrease (`D0-PHASON-WZ-FINITE-SEQUENCE-SCAFFOLD-001`). Since $\varphi>1$, the denominator in the excess tends to infinity, proving the limit. In the [redshift file](../03_FORMALIZATION/D0/Cosmology/PhasonArchiveCapacityRedshift.lean#L84-L108) `wN n` is $w_{n+1}$ to avoid $R_0=0$. Thus `wN 0` equals $\varphi$ and `wN 1` equals one (`D0-PHASON-ARCHIVE-CAPACITY-REDSHIFT-001`).
 
-Assume a continuous positive multiplicative interpolation $g(s+t)=g(s)g(t)$, $g(1)=\varphi$. Additivity and continuity of $\log g$ give $g(s)=\exp(s\log\varphi)$. Then for $s>0$ and **internal** $1+z=g(s)$,
+To interpolate, suppose $g$ is positive and continuous on $[0,\infty)$, with $g(s+t)=g(s)g(t)$ and $g(1)=\varphi$. For integers $m\ge0$, $k>0$, we have $k\log g(m/k)=m\log\varphi$. Continuity extends this equality from rational inputs to give $g(s)=\exp(s\log\varphi)$. For $s>0$ put **internal** $1+z=g(s)$ and use the same forward increment of length one,
 
 $$
-w(s)=\frac1{\varphi(1-e^{-s\log\varphi})}=\frac{1+z}{\varphi z}.
+w(s)=\frac{g(s+1)-g(s)}{g(s)-1}=\frac1{\varphi(1-e^{-s\log\varphi})}=\frac{1+z}{\varphi z}.
 $$
 
-The [continuum result](../03_FORMALIZATION/D0/Cosmology/PhasonContinuumEnvelope.lean) verifies the integer restriction (`D0-PHASON-CONTINUUM-ENVELOPE-OWNER-001`). The [exact sequence check](../04_CERTIFICATES/vp_phason_wz_explicit_function.py) also samples the extension. The limit $\varphi^{-1}$ occurs at large $z$. At $z\downarrow0$ the function diverges.
+The [continuum lemma](../03_FORMALIZATION/D0/Cosmology/PhasonContinuumEnvelope.lean#L48-L69) verifies restriction to the positive integers (`D0-PHASON-CONTINUUM-ENVELOPE-OWNER-001`). The [finite test](../04_CERTIFICATES/vp_phason_wz_explicit_function.py#L17-L53) compares exact ratios and floating-point values at integers, and checks intermediate values at half steps. The last expression decreases to $\varphi^{-1}$ at large $z$ and diverges at $z\downarrow0$. Differentiating instead of taking a unit step would give $g'(s)/(g(s)-1)=(\log\varphi)(1+z)/z$.
 
 ### Conjugation and the real limit
 
-Let $\psi=1-\varphi=-1/\varphi$ and $\sigma(\varphi)=\psi$. The [defined retained reading](../03_FORMALIZATION/D0/Cosmology/PhasonWDESignNormalization.lean) is $\psi^{-1}=-\varphi$, distinct from $-\varphi^{-1}$ (`D0-PHASON-WDE-SIGN-NORMALIZATION-OWNER-001`). The order of operations matters.
+Let $\psi=1-\varphi=-1/\varphi$ and $\sigma(\varphi)=\psi$ under conjugation in $\mathbb Q(\varphi)$. The [defined retained reading](../03_FORMALIZATION/D0/Cosmology/PhasonWDESignNormalization.lean#L38-L86) is $\psi^{-1}=-\varphi$, distinct from $-\varphi^{-1}$ (`D0-PHASON-WDE-SIGN-NORMALIZATION-OWNER-001`). The order of operations matters.
 
 $$
 \sigma\!\left(\lim_{n\to\infty}w_n\right)=-\varphi,\qquad
@@ -597,46 +607,58 @@ $$
 \lim_{n\to\infty}\sigma(w_n)=0 .
 $$
 
-The denominator has magnitude at least $1-\varphi^{-2}$ for even $n$ and at least one for odd $n$. The terms are positive for even $n$, negative for odd $n$, with magnitude bounded by $2\varphi^{1-n}$ ([check](../04_CERTIFICATES/vp_phason_wde_sign_normalization_owner.py)). The field automorphism does not commute with this real limit. Interpreting the first number as a measured pressure ratio requires a physical choice of reading.
+The denominator has magnitude at least $1-\varphi^{-2}$ for even $n\ge2$ and at least one for odd $n$. The terms are positive for even $n$, negative for odd $n$, with magnitude bounded by $2\varphi^{1-n}$ ([first 64 terms](../04_CERTIFICATES/vp_phason_wde_sign_normalization_owner.py#L7-L21)). Thus $\sigma$ fails to be continuous in this real embedding. Interpreting the conjugate of the limit as a measured pressure ratio requires a physical choice of reading.
 
-Even granting an anchor $w(0)=-\varphi$ and negativity on $z\ge0$, both $-\varphi-z$ and $-\varphi-2z$ obey them (`D0-PHASON-MAGNITUDE-MAXIMALITY-NOGO-001`, `D0-PHASON-WDE-Z-MAP-OWNER-001`). This leaves `D0-PHASON-WZ-EXPLICIT-FUNCTION-001` open.
+A separate hypothesis might assign a finite value $w_{\rm DE}(0)=-\varphi$ at observed redshift zero and require negativity on $z\ge0$. Both $-\varphi-z$ and $-\varphi-2z$ satisfy these conditions and [differ at one](../03_FORMALIZATION/D0/Cosmology/PhasonMagnitudeMaximalityNoGo.lean#L23-L50) ([check](../04_CERTIFICATES/vp_phason_wde_z_map_owner.py), `D0-PHASON-MAGNITUDE-MAXIMALITY-NOGO-001`, `D0-PHASON-WDE-Z-MAP-OWNER-001`). This anchor uses neither endpoint of the positive internal profile as a measured value. `D0-PHASON-WZ-EXPLICIT-FUNCTION-001` remains open.
 
 ### Operators and roles
 
-* On the within-zone archive the integer Laplacian has spectral radius 24. Hence its powers do not contract (`D0-ARCHIVE-CONTRACTION-NOGO-001`). This test says nothing about a separately specified compression $QUQ$.
-* None of $24,22,20$ solves the window quadratic (§08.12.2). An exact intertwiner from this archive to the two-mode block annihilates every eigenvector, so is zero. This is the scope of [spectral disjointness](../03_FORMALIZATION/D0/Extensions/ArchiveCommonSectorConstruction.lean), `D0-PHASON-WZ-TRANSFER-OWNER-001`. The normalized **active** plane already realizes the quadratic. Whether a loop derivative on the same physical process realizes those modes remains open (`vp_phason_wz_logdet_window_owner.py`).
-* The product $359/160$ alone survives swapping the two roles. Their [two ratios](../04_CERTIFICATES/vp_phason_wz_transfer_owner.py) are $(361\mp12\sqrt{10})/359$ and are reciprocal. The Lean theorem `archive_common_sector_P1C` proves the product. It excludes no arbitrary dilation or response map (`D0-PHASON-PRESSURE-ENERGY-MAXIMALITY-NOGO-001`).
-* An internal coordinate needs a law and a normalization. The witnesses $z(1)=\varphi-1$ and $z(1)=1$ differ. Taking $z(s)=s$ fails the multiplicative law for $1+z$, whereas $1+z=2^s$ preserves it and changes the normalization. The [extension](../03_FORMALIZATION/D0/Extensions/ArchiveCoordinateExtension.lean) checks the product and a one-step difference (`D0-POSTCORE-PHASON-EXTENSION-MAXIMALITY-NOGO-001`). An observed coordinate is still missing (`D0-PHASON-COORDINATE-FUNCTOR-OWNER-001`).
+* On the within-zone archive $\ker R$ of [§08.12.5](#08125-exact-normalized-conjugacy) the integer Laplacian $L$ has [eigenvalues 24, 22 and 20](../03_FORMALIZATION/D0/Cosmology/ArchiveContractionCriterion.lean#L34-L45). Its powers grow as $24^m$ on the first block (`D0-ARCHIVE-CONTRACTION-NOGO-001`). A compression $P_{\rm arch}UP_{\rm arch}$ of a separately specified evolution $U$ needs its own bound. On this graph $P_{\rm arch}=I-CR$, whereas §08.49 uses $Q=CR$ for averaging.
+* Write $h(x)=160x^2-480x+359$ for the scaled [window polynomial](#08122-the-two-roots). [Lean checks](../03_FORMALIZATION/D0/Extensions/ArchiveCommonSectorConstruction.lean#L33-L36) that $h$ is nonzero on all three archive levels (`D0-PHASON-WZ-TRANSFER-OWNER-001`). Suppose $SL=T_2S$ for a linear map from this archive to the active plane. Then $Sh(L)=h(T_2)S=0$ by the characteristic equation. As $h(L)$ is invertible there, $S=0$. The **normalized** operator already realizes $T_2$ on another subspace. Its identification with a [loop derivative](#0862-logarithmic-derivative-of-a-loop) on the same physical process remains open.
+* Swapping the roles of the two positive roots preserves their product $359/160$. The [two ratios](../04_CERTIFICATES/vp_phason_wz_transfer_owner.py#L8-L20) are $(361\mp12\sqrt{10})/359$ and are reciprocal. [`archive_common_sector_P1C`](../03_FORMALIZATION/D0/Extensions/ArchiveCommonSectorConstruction.lean#L21-L23) proves the product. Neither the product nor the argument about $SL=T_2S$ excludes arbitrary dilations or response maps (`D0-PHASON-PRESSURE-ENERGY-MAXIMALITY-NOGO-001`).
+* An internal coordinate needs a law and a normalization. The [extension](../03_FORMALIZATION/D0/Extensions/ArchiveCoordinateExtension.lean#L25-L43) checks the product and $\varphi-1\ne1$ (`D0-POSTCORE-PHASON-EXTENSION-MAXIMALITY-NOGO-001`). Taking $z(s)=s$ gives $1+z(2)=3$ while $(1+z(1))^2=4$. Taking $1+z=2^s$ restores multiplicativity but changes $z(1)$ from $\varphi-1$ to 1. The [one-step inequality](../03_FORMALIZATION/D0/Extensions/PhasonCoordinateFunctorConstruction.lean#L20) leaves the observed coordinate open (`D0-PHASON-COORDINATE-FUNCTOR-OWNER-001`).
 
-The `D0-X5` contracts name the added hypotheses. `D0-X5-PHASON-PE-CONTRACT-001` registers `PRIM-PHASON-PRESSURE-ENERGY-ROLE-ASSIGNMENT`. `D0-X5-PHASON-COORDINATE-CONTRACT-001` registers `PRIM-PHASON-COORDINATE-FUNCTOR`. Their model and deletion records check the stated fields and counts. A physical construction must still supply the assignments.
+The [pressure contract](../03_FORMALIZATION/D0/Extensions/X5/Phason.lean#L20-L46) `D0-X5-PHASON-PE-CONTRACT-001` registers `PRIM-PHASON-PRESSURE-ENERGY-ROLE-ASSIGNMENT`. The [coordinate contract](../03_FORMALIZATION/D0/Extensions/X5/Coordinate.lean#L18-L39) `D0-X5-PHASON-COORDINATE-CONTRACT-001` registers `PRIM-PHASON-COORDINATE-FUNCTOR`. Inspect the [record definitions](../03_FORMALIZATION/D0/Extensions/X5/PrimitiveContract.lean#L22-L46). The models store dimension, law count and a flag, respectively $(2,5,\mathrm{true})$ and $(1,4,\mathrm{true})$. Each deletion record reports two survivors, meeting the threshold `lawNecessary`. To establish necessity one would still have to construct the alternatives and verify all retained laws. The physical assignments remain hypotheses.
 
 ### Two discrete models
 
-Assign a whole block of each size $8,10,12$ to one of two roles. Then $s$, the size in the first role, lies in $\{0,8,10,12,18,20,22,30\}$. The two readings of `D0-DARK-EOS-DISCRETE-SET-001` have different hypotheses.
+Assign each whole block of size $8,10,12$ to one of two roles. The size $s$ in the first role is zero, one of the three sizes, the complement of one size in 30, or 30 itself. Thus $s\in\{0,8,10,12,18,20,22,30\}$. The two readings of `D0-DARK-EOS-DISCRETE-SET-001` have different hypotheses.
 
 | Reading | Consequence within the model |
 |---|---|
-| [Mean](../03_FORMALIZATION/D0/Synthesis/DarkEOSDiscreteSet.lean) of $-\varphi^{-1}$ on $s$ and $-\varphi$ on $30-s$ | $w=-\varphi+s/30$ is irrational. The nearest value to $-1$ is $3/5-\varphi$ at $s=18$. |
-| [Normalized ratio](../03_FORMALIZATION/D0/Synthesis/DarkEOSMagnitudeFree.lean) $w=-s/(30-s)$, $0<s<30$ | Equality to $-1$ requires $s=15$, absent from the list. The nearest value is $-2/3$. |
+| [Mean](../03_FORMALIZATION/D0/Synthesis/DarkEOSDiscreteSet.lean#L73-L103) of $-\varphi^{-1}$ on $s$ and $-\varphi$ on $30-s$ | Since $\varphi-\varphi^{-1}=1$, $w=-\varphi+s/30$. This is [irrational](../03_FORMALIZATION/D0/Synthesis/LambdaCDMExcluded.lean#L48-L61). The nearest value to $-1$ is $3/5-\varphi$ at $s=18$. |
+| [Normalized ratio](../03_FORMALIZATION/D0/Synthesis/DarkEOSMagnitudeFree.lean#L76-L98) $w=-s/(30-s)$, $0<s<30$ | Equality to $-1$ requires $s=15$, absent from the list. The nearest value is $-2/3$ at $s=12$, at distance $1/3$. |
 
-For the second formula Lean proves $w(s)w(30-s)=1$. Replacing the numerator and denominator weights by $v$ and $1/v$ multiplies the ratio by $v^2$. Their cancellation would need an additional normalization. Splitting the blocks also changes the admissible set. Neither calculation excludes a physical cosmological constant.
+For the mean, minimize the distance of $s/30$ from $\varphi-1$. We have $3/5<\varphi-1<3/5+1/30$, with the upper bound halfway to $20/30$ ([lower bound](../03_FORMALIZATION/D0/Synthesis/LambdaCDMExcluded.lean#L74-L89), [upper bound](../03_FORMALIZATION/D0/Synthesis/RoleModelDiscrimination.lean#L84-L91)). This compares the eight values with a specified target. It supplies no choice of physical roles.
 
-The [CPL check](../04_CERTIFICATES/vp_phason_wz_cpl_passport.py) varies two synthetic curves independently of the ratio (`D0-PHASON-WZ-CPL-PASSPORT-001`). `vp_phason_wz_no_survey_tuning.py` and `vp_phason_wz_passport_boundary.py` check literal examples. `vp_phason_energy_pressure_compatibility.py` checks the ratio and shows how adding one to pressure changes it while preserving every pressure increment. None of these evaluates a likelihood.
+For the ratio, the [reciprocity lemma](../03_FORMALIZATION/D0/Synthesis/DarkEOSMagnitudeFree.lean#L67-L73) proves $w(s)w(30-s)=1$. Weight the numerator by $v>0$ and denominator by $1/v$. The ratio becomes $-v^2s/(30-s)$. At $s=10$ it equals $-1/2$ for $v=1$ and $-1$ for the real weight $v=\sqrt2$. Even at $v=1$ a split block could allow $s=15$. The exclusions depend on the model. Neither excludes a physical cosmological constant.
+
+The [synthetic comparison](../04_CERTIFICATES/vp_phason_wz_cpl_passport.py#L6-L22) changes the CPL curve $w_0+w_a z/(1+z)$ while keeping $w_2=1$ (`D0-PHASON-WZ-CPL-PASSPORT-001`). The [survey](../04_CERTIFICATES/vp_phason_wz_no_survey_tuning.py) and [parameter](../04_CERTIFICATES/vp_phason_wz_passport_boundary.py) checks scan for selected phrases. The [pressure check](../04_CERTIFICATES/vp_phason_energy_pressure_compatibility.py#L21-L36) adds one to pressure, changing $w_n$ by $1/R_n$ while preserving every pressure increment. None of these evaluates a likelihood.
 
 ### A detector protocol
 
-With $1+z(o,e)=\varphi^{o-e}$ the next observation gives $\Delta z=(\varphi-1)(1+z)$. At $e=0$ this is the increment of $R_o$. The dynamic fraction is $f_{\rm arch}=z/(1+z)$, equal to $\varphi^{-2}$ on the first step, distinct from $30/33$. See Book 06 §06.40, `D0-SELF-UNFOLDING-OBSERVABLE-RELATIONS-001` and `D0-DYNAMIC-ARCHIVE-MEASURE-REDSHIFT-RELATION-001`.
+Fix the emission record at depth $e$ and observe at depths $o\ge e$ and $o+1$. With $1+z(o,e)=\varphi^{o-e}$ the second observation gives $\Delta z=(\varphi-1)(1+z)$. At $e=0$ this is [the increment of $R_o$](../03_FORMALIZATION/D0/Cosmology/SelfUnfoldingObservableRelations.lean#L157-L177) (`D0-SELF-UNFOLDING-OBSERVABLE-RELATIONS-001`). For the split starting at $B_0=0$ in [Book 06 §06.40](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0640-time-as-completed-trace-production), the [dynamic fraction](../03_FORMALIZATION/D0/Cosmology/SelfUnfoldingObservableRelations.lean#L179-L213) is
 
-For a positive constant frequency multiplier satisfying $p+p^2=1$ we obtain $p=\varphi^{-1}$. With a common calibration, $\nu_e/\nu_o=\varphi^{o-e}$ (`D0-PHYSICAL-REDSHIFT-DETECTION-PASSPORT-001`). The quarter-turn model has $J^4=I$ and $J^3\ne I$. Fix $N>0$ complete cycles and gates $W_n=W\varphi^n$ in advance. Then $\nu_n=N/W_n$ obeys exactly this recurrence (`D0-FINITE-PHASE-CYCLE-FREQUENCY-REALIZATION-001`, `vp_phase_cycle_frequency_realization.py`).
+$$
+f_{\rm arch}(o)=\frac{B_o}{A_o+B_o}=1-\varphi^{-o}=\frac{z(o,0)}{1+z(o,0)}.
+$$
 
-For arbitrary positive readings put $C_n=\nu_n\varphi^n$. For actual counts set $\bar W_n=W_n/\varphi^n$. Then
+This gives $\varphi^{-2}$ at the first step, distinct from the dimension fraction $30/33$ (`D0-DYNAMIC-ARCHIVE-MEASURE-REDSHIFT-RELATION-001`). Using $z(o,e)$ with $e>0$ gives the fraction for the **interval** of length $o-e$ starting with an empty archive.
+
+A [preregistered protocol](../03_FORMALIZATION/D0/Cosmology/PhysicalRedshiftDetectionPassport.lean#L78-L92) imposes $\nu_{n+1}=p\nu_n$ with $\nu_0>0$ and a common $p>0$ satisfying $p+p^2=1$. Hence $p=\varphi^{-1}$ and $\nu_e/\nu_o=\varphi^{o-e}$. Its [application to a detector](../03_FORMALIZATION/D0/Bridge/PhysicalRedshiftDetection.lean#L16-L37) requires a representation of the apparatus by that protocol (`D0-PHYSICAL-REDSHIFT-DETECTION-PASSPORT-001`).
+
+For example, a [quarter turn](../03_FORMALIZATION/D0/Cosmology/PhaseCycleFrequencyRealization.lean#L38-L78) has $J^4=I$ and $J^3\ne I$. Fix $N>0$ complete cycles and gate durations $W_n=W\varphi^n$ with $W>0$ in advance. Then $\nu_n=N/W_n$ [obeys the recurrence](../03_FORMALIZATION/D0/Cosmology/PhaseCycleFrequencyRealization.lean#L96-L123) by the chosen gate scaling (`D0-FINITE-PHASE-CYCLE-FREQUENCY-REALIZATION-001`, [check](../04_CERTIFICATES/vp_phase_cycle_frequency_realization.py)). Four turns alone fix no gate duration.
+
+For arbitrary positive readings put $C_n=\nu_n\varphi^n$. For counts $N_n>0$ in gates $W_n>0$, set $\nu_n=N_n/W_n$ and $\bar W_n=W_n/\varphi^n$. Then
 
 $$
 \frac{\nu_e}{\nu_o}=\frac{C_e}{C_o}\varphi^{o-e}
 =\frac{N_e}{N_o}\frac{\bar W_o}{\bar W_e}\varphi^{o-e}.
 $$
 
-Thus any positive ratio is possible without the calibration constraints (`D0-RAW-DOUBLE-DETECTION-REDSHIFT-NOGO-001`, `D0-RAW-CYCLE-WINDOW-REDSHIFT-NOGO-001`). The telescope must independently realize the proposed gate and count protocol. When several records must use one monotone calibration, [Book 09 §09.05](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0905-which-quantity-would-be-tested) gives the least relative error compatible with their order.
+For a pair, the internal prediction holds exactly when $C_e=C_o$. In the [count model](../03_FORMALIZATION/D0/Cosmology/PhaseCycleFrequencyRealization.lean#L197-L231) this is equivalent to $N_e/\bar W_e=N_o/\bar W_o$. Equal counts and equal normalized windows suffice. Doubling both at the observer also preserves the ratio.
+
+Without a calibration law, even at $e=0,o=1$ any $r>0$ is possible. Take [readings](../03_FORMALIZATION/D0/Cosmology/PhysicalRedshiftDetectionPassport.lean#L238-L256) $(r,1)$ or [unit counts](../03_FORMALIZATION/D0/Cosmology/PhaseCycleFrequencyRealization.lean#L233-L255) with gate durations $(1,r)$ (`D0-RAW-DOUBLE-DETECTION-REDSHIFT-NOGO-001`, `D0-RAW-CYCLE-WINDOW-REDSHIFT-NOGO-001`). A telescope must independently realize the proposed protocol. For several records with increasing pairs and one nondecreasing calibration, [Book 09 §09.05](BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0905-which-quantity-would-be-tested) gives the least relative error in a common step compatible with their order.
 
 ### 08.51.1 Two tests of the redshift proposal
 
