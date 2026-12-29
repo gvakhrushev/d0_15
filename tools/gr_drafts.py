@@ -272,6 +272,23 @@ def check_paths(batch, paths):
         if paths != {p: ("000000", "100644", "A") for p in D18_D19}:
             raise ValueError("Only the reviewed D18 and D19 additions may be delivered")
         return D18_D19_NOTICE
+    if batch == "experiment-references":
+        files = (
+            "04_CERTIFICATES/vp_critical_collapse_dss_echo_lattice.py",
+            "05_EXPERIMENTS/BlackHoleCapacity/bh_capacity_manifest.json",
+            "05_EXPERIMENTS/BlackHoleCapacity/bh_capacity_summary.json",
+            "05_EXPERIMENTS/CriticalCollapseDSS/dss_echo_lattice_summary.json",
+            "05_EXPERIMENTS/CriticalCollapseDSS/dss_prl2026_manifest.json",
+            "05_EXPERIMENTS/FiniteHodgeComplex/finite_hodge_manifest.json",
+            "05_EXPERIMENTS/FiniteHodgeComplex/finite_hodge_summary.json",
+            "05_EXPERIMENTS/FiniteHodgeComplex/no_axion_finite_cochain_summary.json",
+            "05_EXPERIMENTS/GravityEH/eh_response_manifest.json",
+            "05_EXPERIMENTS/GravityEH/eh_response_summary.json",
+            "tools/test_cert_artifact_freshness.py",
+        )
+        if paths != {p: ("100644", "100644", "M") for p in files}:
+            raise ValueError("Expected nine experiment records, the DSS reader and its regression tests")
+        return GUIDE
     if batch == "affine-replay":
         if paths != {p: ("100644", "100644", "M") for p in AFFINE_REPLAYS}:
             raise ValueError("Only the three pinned research replay repairs may change")
