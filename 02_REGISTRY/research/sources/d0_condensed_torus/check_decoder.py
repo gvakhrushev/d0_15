@@ -66,9 +66,20 @@ class Q:
 
 ZERO, ONE, HALF = Q(0), Q(1), Q(1, 0, 2)
 R, PHI, INV_ROOT = Q(-1, 1, 2), Q(1, 1, 2), Q(0, 1, 5)
-P = [ONE]
-for _ in range(20):
-    P.append(P[-1]*R)
+
+def power(n):
+    """Exact r^n without a horizon-dependent power table."""
+    result, a = ONE, R
+    while n > 0:
+        if n % 2:
+            result = result*a
+        a = a*a
+        n //= 2
+    return result
+
+
+# Small fixed powers used only in the independent finite checks.
+P = tuple(power(i) for i in range(13))
 
 
 def to_plane(p, q):
@@ -88,12 +99,15 @@ def close(a, b, eps):
 
 
 def position(v):
-    return sum((P[i] for i, bit in enumerate(v) if bit == '1'), ZERO)
+    result = ZERO
+    for bit in reversed(v):
+        result = result*R + (ONE if bit == '1' else ZERO)
+    return result
 
 
 def box(v):
     p = position(v)
-    return p, p + P[len(v) - 1 + int(v[-1])], -P[2] if v[0] == '1' else -ONE, R
+    return p, p + power(len(v) - 1 + int(v[-1])), -P[2] if v[0] == '1' else -ONE, R
 
 
 def tag(v, i):
@@ -150,7 +164,7 @@ def expanded(h, colour, eps):
                  for v, t, (a, b, c, d) in table(h) if t == colour)
 
 
-def candidates(h, colour, point, eps):
+def enumerate_boxes(h, colour, point, eps):
     """All compatible outer boxes, without knowledge of the true lift."""
     x, y = wrap(*point)
     result = set()
@@ -162,13 +176,105 @@ def candidates(h, colour, point, eps):
     return result
 
 
+def skip_counts(h):
+    """Weights for the 0-subtrees in a lexicographic walk. Two live integers."""
+    a, b = 1, 1
+    for _ in range(h):
+        a, b = b, a+b
+    for _ in range(h):
+        yield a
+        a, b = b-a, a
+
+
+def encode(v):
+    """The sender sees just the finite block."""
+    if not v or '11' in v or set(v) - set('01'):
+        raise ValueError(v)
+    rank = sum(skip for bit, skip in zip(v, skip_counts(len(v))) if bit == '1')
+    return tag(v, rank)
+
+
+def candidates(h, colour, point, eps, check_size=False):
+    """Walk only surviving prefixes, without access to the source or its lift."""
+    x, y = wrap(*point)
+    dx, dy = PHI*eps, PHI*PHI*eps
+    result = set()
+    for m, n in product(range(-1, 2), repeat=2):
+        p, q = inverse(x+Q(m), y+Q(n))
+        if not (-dx <= p <= PHI+dx and -ONE-dy <= q <= R+dy):
+            continue
+        left, right = p-dx, p+dx
+        active, place = [('', 0, ZERO)], ONE
+        for skip in skip_counts(h):
+            following = []
+            next_place = place*R
+            for v, i, a in active:
+                if left <= a+place and a <= right:
+                    following.append((v+'0', i, a))
+                if v.endswith('1') or (not v and q < -R*R-dy):
+                    continue
+                start = a+place
+                if left <= start+next_place and start <= right:
+                    following.append((v+'1', i+skip, start))
+            if check_size:
+                check(len(following) <= 2, 'prefix bound', h, p, q)
+            if not following:
+                active = []
+                break
+            active, place = following, next_place
+        result.update(v for v, i, _ in active if tag(v, i) == colour)
+    return result
+
+
 def decode(h, colour, point, eps):
-    if not (1 <= h <= 10 and (eps == ZERO or h >= 5 and ZERO < eps and eps+eps < P[h+1])):
+    """Public interface. None is allowed on impossible input."""
+    if not (h >= 1 and (eps == ZERO or h >= 5 and ZERO < eps and eps+eps < power(h+1))):
         raise ValueError((h, eps))
-    possible = candidates(h, colour, point, eps)
+    possible = candidates(h, colour, point, eps, check_size=True)
     if len(possible) > 1:
         raise ArithmeticError(('ambiguous', h, colour, point, eps, possible))
     return possible.pop() if possible else None
+
+
+def unpack(v):
+    """Return the shortest raw cut, including a possible final B."""
+    i, word = 0, []
+    while i < len(v):
+        word.append('A' if v[i] == '0' else 'B')
+        i += 1 if v[i] == '0' else 2
+    return ''.join(word)
+
+
+def answer(h, colour, point, eps, commands):
+    """One action type. Any length past exhaustion returns None."""
+    if commands < 0:
+        raise ValueError(commands)
+    v = decode(h, colour, point, eps)
+    if v is None:
+        return None
+    word = unpack(v)
+    return word[commands] if commands < len(word) else None
+
+
+def checked_read(v, colour, point, eps):
+    h = len(v)
+    result = decode(h, colour, point, eps)
+    check(result == v, 'reading', h, colour, point, eps)
+    check(enumerate_boxes(h, colour, point, eps) == {result}, 'full enumeration', h, point)
+
+
+def long_read():
+    """Beyond the census: avoid a table with F_130 entries."""
+    v = '0010'*32
+    h, t = len(v), encode(v)
+    p = position(v)
+    scale = 1 << 100
+    eps = Q(1, 0, scale)
+    point = wrap(*(Q((x*Q(scale)).floor(), 0, scale) for x in to_plane(p, ZERO)))
+    check(decode(h, t, point, eps) == v, 'long read')
+    for command, expected in ((0, 'A'), (2, 'B'), (95, 'B'), (96, None), (1000, None)):
+        check(answer(h, t, point, eps, command) == expected, 'raw answer', command)
+    print('h=128 | 2^-100 rounding | <=2 active prefixes per lift | AAB x 32 then stop')
 
 
 def sample_readings(h):
@@ -182,14 +288,14 @@ def sample_readings(h):
         for p, q in list(product((a, b), (c, d))) + [((a+b)*HALF, (c+d)*HALF)]:
             exact = to_plane(p, q)
             check(inverse(*exact) == (p, q), 'inverse', h, v)
-            check(decode(h, t, exact, ZERO) == v, 'exact decoder', h, v, exact)
+            checked_read(v, t, exact, ZERO)
             if eps == ZERO:
                 continue
             for step in (0, 1):
                 # Both dyadic roundings, including the two sides of the seam.
                 y = wrap(*(Q((x*Q(scale)).floor()+step, 0, scale) for x in exact))
                 check(close(y, exact, eps), 'bad test measurement', h, v)
-                check(decode(h, t, y, eps) == v, 'finite precision', h, v, y)
+                checked_read(v, t, y, eps)
                 size += 1
     if h >= 5:
         check(decode(h, 0, (ONE-eps, ONE-eps), eps) == '0'*h, 'seam', h)
@@ -238,6 +344,7 @@ def check_all():
         rows = table(h)
         check(len(rows) == b, 'Fibonacci', h)
         a, b = b, a+b
+        check(all(t == encode(v) for v, t, _ in rows), 'sender rank', h)
         edges, same = {}, 0
         for i, j in combinations(range(len(rows)), 2):
             _, ti, u = rows[i]
@@ -268,6 +375,7 @@ def check_all():
             half_distance(h)
         scale, size = sample_readings(h)
         print(h, len(rows), len(edges), same, len({row[1] for row in rows}), scale, size)
+    long_read()
     print('OK | 7 shifts | h=4 missing (4,6),(5,7) | all 15 merges fail')
     print('OK | zero past and interior collisions | seam | midpoint tie for this tag h=5..10')
 

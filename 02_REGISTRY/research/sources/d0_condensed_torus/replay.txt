@@ -10,5 +10,6 @@ clique shifts (i,j,m,n) for j minus i: 0,1,0,0 0,2,1,0 0,3,1,0 0,4,0,1 0,5,0,1 1
 8 55 218 228 6 256 550
 9 89 354 624 6 256 890
 10 144 574 1678 6 512 1440
+h=128 | 2^-100 rounding | <=2 active prefixes per lift | AAB x 32 then stop
 OK | 7 shifts | h=4 missing (4,6),(5,7) | all 15 merges fail
 OK | zero past and interior collisions | seam | midpoint tie for this tag h=5..10
