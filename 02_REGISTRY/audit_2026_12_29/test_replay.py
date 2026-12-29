@@ -1,5 +1,7 @@
 """Exercise the published replay checks on isolated copies, including both E(2) inputs."""
 import ast
+import csv
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -165,6 +167,61 @@ class ReplayTests(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn("AssertionError", result.stderr)
                 self.assertEqual(result.stdout, "")
+
+    def test_unambiguous_integer_witnesses(self):
+        # Python equality identifies 1 with true and can hide rounding of a
+        # non-integral number. A repeated key also hides the first value.
+        for name, command, before, after in [
+            ("gw-switch.json", COMMANDS[1], '"minimum":52', '"minimum":0,"minimum":52'),
+            ("gw-switch.json", COMMANDS[1], '"minimum":52', '"minimum":52.000000000000000001'),
+            ("gw-switch.json", COMMANDS[1], '"minimum":1,', '"minimum":true,'),
+            ("warp-dual.json", COMMANDS[2], '"power":7', '"power":6,"power":7'),
+            ("warp-dual.json", COMMANDS[2], '"power":7', '"power":7.000000000000000001'),
+            ("warp-dual.json", COMMANDS[2], '[[1,[', '[[true,['),
+        ]:
+            with self.subTest(name=name, change=after):
+                data = json.loads((INPUTS / name).read_bytes())
+                raw = json.dumps(data, separators=(",", ":"))
+                self.assertIn(before, raw)
+                (self.folder / name).write_text(raw.replace(before, after, 1))
+                result = self.invoke(command)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("AssertionError", result.stderr)
+                self.assertEqual(result.stdout, "")
+
+    def test_exchange_endpoints_and_change_the_report_digest(self):
+        # Neither event occurs in a k=0 witness. Exchanging all four
+        # endpoints leaves the totals, minima, margins and witnesses intact.
+        table = self.folder / "gw-switch-bounds.csv"
+        report = self.folder / "gw-switch.json"
+        data = json.loads(report.read_bytes())
+        with table.open(newline="") as f:
+            rows = list(csv.reader(f))
+        a, b = [r for r in rows if r[1] == "0" and r[0] in
+                ("GW190408_181802-v2", "GW190413_052954-v2")]
+        self.assertNotEqual(a[2:], b[2:])
+        a[2:], b[2:] = b[2:], a[2:]
+        with table.open("w", newline="") as f:
+            csv.writer(f).writerows(rows)
+        data["bounds_sha256"] = hashlib.sha256(table.read_bytes()).hexdigest()
+        report.write_text(json.dumps(data))
+        result = self.invoke(COMMANDS[1])
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("unexpected event endpoints", result.stderr)
+        self.assertEqual(result.stdout, "")
+
+    def test_equivalent_witnesses(self):
+        report = self.folder / "gw-switch.json"
+        report.write_text(json.dumps(json.loads(report.read_bytes()), sort_keys=True))
+        gw = self.invoke(COMMANDS[1])
+        self.assertEqual(gw.returncode, 0, gw.stderr)
+        # The polynomial witness may be scaled and rows supplied in any order.
+        dual = json.loads((self.folder / "warp-dual.json").read_bytes())
+        dual["scale"] *= 2
+        dual["rows"] = [[i, [2*x for x in row]] for i, row in reversed(dual["rows"])]
+        (self.folder / "other.json").write_text(json.dumps(dual, sort_keys=True))
+        result = self.invoke(("warp_verify.py", "other.json"))
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_changed_or_missing_evidence(self):
         def bad_determinant(data):

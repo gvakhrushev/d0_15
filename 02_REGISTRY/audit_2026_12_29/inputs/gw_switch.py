@@ -4,6 +4,7 @@ Recheck combinatorics from the bundled interval endpoints: add --verify (no raw 
 All decimals in the source JSON are treated as exact catalogue values, not true masses.
 """
 from fractions import Fraction as F
+from io import StringIO
 from pathlib import Path
 from math import isqrt
 import hashlib,json,csv,sys
@@ -15,6 +16,13 @@ E=Path(__file__).resolve().parent
 cache=Path('05_EXPERIMENTS/_EXTERNAL_DATA_CACHE/gwosc/GWTC-v25.json')
 csvfile=E/'gw-switch-bounds.csv'
 sha='781bb3c1811dddc342f093c9f8ee803a78e7f21e894410d6ac328907fa28371a'
+# Bind the historical endpoints independently of the report under test.
+bounds_sha='75d3fba10727a02e1b97cc5f68bfd387a9b2ab9500d40ec8133955ad7e1fbb10'
+def unique(pairs):
+    result=dict(pairs)
+    assert len(result)==len(pairs), 'duplicate JSON key'
+    return result
+
 T=10**40
 ks=('0','1/2','5/8','2/3')
 def floor(x):return x.numerator//x.denominator
@@ -31,12 +39,15 @@ def score_bounds(p,q,y):
     c=[i*j for i in a for j in b]
     return floor(T*min(c)),ceil(T*max(c))
 def inputs():
-    assert hashlib.sha256(cache.read_bytes()).hexdigest()==sha
-    entries=json.loads(cache.read_text(),parse_float=F,parse_int=F)['events']
+    raw=cache.read_bytes()
+    assert hashlib.sha256(raw).hexdigest()==sha
+    entries=json.loads(raw,parse_float=F,parse_int=F,object_pairs_hook=unique)['events']
     assert len(entries)==492
-    with open('05_EXPERIMENTS/GWOSC/ligo_current_mass_defect_results.csv') as f:
-        clean={u['event_id'] for u in csv.DictReader(f)}
-    assert len(clean)==315
+    with open('05_EXPERIMENTS/GWOSC/ligo_current_mass_defect_results.csv',newline='') as f:
+        rows=csv.DictReader(f,strict=True)
+        assert rows.fieldnames.count('event_id')==1
+        clean=[u['event_id'] for u in rows]
+    assert len(clean)==len(set(clean))==315
     g0,g1=roots(F(5))
     out=[]
     for name in sorted(clean):
@@ -56,10 +67,13 @@ def inputs():
             lo,hi=score_bounds(p,q,y)
             l2,h2=score_bounds(p,q,z)
             out.append((name,k,lo,hi,l2,h2))
-    with csvfile.open('w',newline='') as f:
+    with StringIO(newline='') as f:
         w=csv.writer(f)
         w.writerow(['event','k','A_lo','A_hi','B_lo','B_hi'])
         w.writerows(out)
+        raw=f.getvalue().encode('utf-8')
+    assert hashlib.sha256(raw).hexdigest()==bounds_sha, 'unexpected event endpoints'
+    csvfile.write_bytes(raw)
 def subset(a,b,names):
     # Start with positive total. A sign change requires removing more than that
     # amount. Bound every r-1 element set with the sorted upper gains, then
@@ -80,8 +94,9 @@ def subset(a,b,names):
                         witness=[names[j] for j in descending[:t]])
     raise AssertionError('not resolved')
 def check():
-    with csvfile.open() as f:
-        t=list(csv.reader(f))[1:]
+    raw=csvfile.read_bytes()
+    assert hashlib.sha256(raw).hexdigest()==bounds_sha, 'unexpected event endpoints'
+    t=list(csv.reader(StringIO(raw.decode('utf-8'),newline='')))[1:]
     names=sorted({v[0] for v in t})
     assert len(names)==315 and len(t)==1260
     result={}
@@ -108,13 +123,15 @@ def check():
         result[k]=dict(sum_A=origA,sum_B=origB,lambda_times_1e10=[x,y],
             replace_A=subset(a,b,names),replace_B=subset(inv(b),inv(a),names),
             drop_A=subset(a,zero,names),drop_B=subset(inv(b),zero,names))
-    return dict(sha256=sha,n=len(names),scale=T,bounds_sha256=hashlib.sha256(csvfile.read_bytes()).hexdigest(),controls=result)
+    return dict(sha256=sha,n=len(names),scale=T,bounds_sha256=bounds_sha,controls=result)
 
 if __name__=='__main__':
     target=E/'gw-switch.json'
     if sys.argv[1:]==['--verify']:
         res=check()
-        assert json.loads(target.read_text())==res
+        saved=json.loads(target.read_text(),object_pairs_hook=unique)
+        # Equality of Python values alone accepts true as 1 and rounded floats as integers.
+        assert json.dumps(saved,sort_keys=True)==json.dumps(res,sort_keys=True)
     else:
         assert len(sys.argv)==1
         inputs()
