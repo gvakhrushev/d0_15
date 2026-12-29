@@ -1,0 +1,9 @@
+48 oriented pairs with positive common sign; 15/16/17 frequencies, sine span and isolation
+Passive K transverse coefficient zero; projected Y before scalar amplitudes = d/4 (exact)
+27-site scalar solve at the origin. Inner coefficient of d divided by t^5
+    t          K(a)        Im Y(a)     Im Y(a), linear tuning
+  0.10      0.000000     -0.194665           -0.180776
+  0.06      0.000000     -0.170355           -0.164090
+  0.04      0.000000     -0.160576           -0.156909
+  0.02      0.000000     -0.151976           -0.150354
+Limit        0            -0.144338           -0.144338

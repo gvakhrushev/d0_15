@@ -181,6 +181,12 @@ label nor a digest supplied in a PR description grants permission. The command
 | `core-grid-heat` | `c534949265304a93bb158496179b03169522d081f6d00fc065c8a43c3f45206f` | Matrix observations, heat sums, commutators and grid estimates (11 paths) |
 | `core-flrw-series` | `e897981d966e05ca60246e28db7bfb095d41d4619fd51344a9ddea4153ee8b6b` | Spatially flat FLRW calculations and a prescribed infinite heat series (8 paths) |
 | `core-typed-readings` | `8b2e72953c0e57ef9ef6557f92a77e950449eccea991f8d89cf3c6ea0feda77e` | Seven separate examples and a repeated finite norm predicate (8 paths) |
+| `core-radial-action` | `9dc8dbddac2c47e5fb82bf2aec3905ff72bbc52063dcc5e20b40e36798ab0162` | Radial component identities and a product of prescribed heat series (8 paths) |
+| `core-charged-series` | `405648bad88c56c65ca76460a1f6ebe01a0d2c2639e64e69523735bcca1b43aa` | Charged profiles, a fourth heat coefficient and an exact quartic (8 paths) |
+| `core-friedmann-scaling` | `b7d36fd8d7ac84312c8eaf881f09e63c9410b8052af4913816b0e646478f459b` | Fluid equations on FLRW and a prescribed scaling law (8 paths) |
+| `december-additions` | `161119d6c92b622d349a3898bef1f9851bbc89f7bb8759b01fa82f9a2f36b377` | C3, D8 and D10 working files with a draft notice and separate replay (12 paths) |
+| `december-replay` | `cde75b05f9852f89e7e217de9834379c5c672c7365033bed23107a768f0fd494` | Clean table initialization, finite comparisons, regression tests and guide. No reference outputs (4 paths) |
+| `december-width` | `b9870f69e5c7683f3cb18d22d0c74bed660a1df4ee150aacb29c27699cbd21c4` | One archive guide and the exact merge retaining three historical inputs, including seven width files |
 | `december-b409` | `b1967157b5e4003f6c6337c0dc1561ff61f90ebeabcc45f21324bf70420b8206` | B4-09 imports, finite Ricci checks and replay instructions (4 paths) |
 
 The Core Paper delivery adapts [the proposed supporting modules](https://github.com/gvakhrushev/d0_15/tree/3f81a30f99e5fbe094bfe963397e977c035c966d/03_FORMALIZATION/D0/GRClosure)

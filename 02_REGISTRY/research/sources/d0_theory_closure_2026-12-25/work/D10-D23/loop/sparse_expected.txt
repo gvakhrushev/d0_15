@@ -1,0 +1,8 @@
+log2 of end 8 distinct checks through end+2 72
+log2 of end 32 distinct checks through end+2 484
+log2 of end 128 distinct checks through end+2 2272
+log2 of end 1024 distinct checks through end+2 19647
+log2 of end 4096 distinct checks through end+2 79782
+Storage cost: both moments and block boundaries
+Switch on v=2u+1 allowed in L2 storage, on v=2u forbidden
+Late answer and exact inverse pair: scaling on four grids

@@ -1,0 +1,8 @@
+45 decimal digits, Eq. (1058), tuned jump divided by unmodified jump
+ k lift         ratio
+ 4   0    0.090177795
+ 4   1    5.355539170
+ 8   0    0.059951981
+ 8   1    5.414353375
+16   0    0.003611339
+16   1    4.837202138

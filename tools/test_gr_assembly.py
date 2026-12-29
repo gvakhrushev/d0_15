@@ -1763,6 +1763,68 @@ class AssemblyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 delivery.check_paths(key, {notice: addition, name: mode})
 
+    def test_cold_replay_cannot_deliver_other_calculations_or_reports(self):
+        import gr_drafts as d
+
+        scripts = d.PACKAGE + "scripts/"
+        paths = {scripts + f: ("100644", "100644", "M")
+                 for f in ("lattice_spectrum.py", "run.py", "README.md")}
+        paths[scripts + "test_replay.py"] = ("000000", "100644", "A")
+        key = "december-replay"
+        self.assertEqual(d.check_paths(key, paths), scripts + "README.md")
+        for p in paths:
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                d.check_paths(key, {f: mode for f, mode in paths.items() if f != p})
+            with self.subTest(replaced=p), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, p: ("100644", "120000", "T")})
+        for p in ("axis.py", "frame_rows.py", "expected/axis.txt", "expected/frame_rows.txt"):
+            with self.subTest(changed=p), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, scripts + p: ("100644", "100644", "M")})
+
+    def test_width_delivery_requires_the_actual_historical_merge(self):
+        import gr_drafts as d
+        from unittest.mock import patch
+
+        key = "december-width"
+        addition = ("000000", "100644", "A")
+        paths = {d.WIDTH_NOTICE: addition}
+        self.assertEqual(d.check_paths(key, paths), d.WIDTH_NOTICE)
+        for other in ({}, {d.WIDTH_NOTICE: ("100644", "100644", "M")},
+                      {d.WIDTH_NOTICE: ("000000", "120000", "A")},
+                      {**paths, d.GUIDE: addition},
+                      {**paths, "90_ARCHIVE/d0_m1_necessity_2026_12_23/tower/Tower.lean": addition}):
+            with self.subTest(paths=other), self.assertRaises(ValueError):
+                d.check_paths(key, other)
+        status = {"assembly_complete": True}
+        change = dict(base="base", ref="copy", scope="GR research", before=status,
+                      after=status, gained=[], lost=[], reviewed_exclusions=[])
+        with patch.object(d, "receipt", return_value=("a" * 64, paths)), \
+                patch.object(d.guard, "git", return_value=d.WIDTH_MERGE + "\n") as git:
+            with self.assertRaisesRegex(ValueError, "Missing the reviewed width history"):
+                d.verify(None, change, key, "CONTROL-PLANE")
+            git.assert_called_once_with(None, "rev-list", "--max-count=1", d.WIDTH_MERGE,
+                                        "--not", "copy")
+
+    def test_additional_drafts_only_allow_twelve_new_regular_files(self):
+        import gr_drafts as d
+
+        key = "december-additions"
+        add = ("000000", "100644", "A")
+        paths = {p: add for p in d.ADDITIONS}
+        self.assertEqual(len(paths), 12)
+        self.assertEqual(d.check_paths(key, paths), d.PACKAGE + "DRAFT_ADDITIONS_RU.md")
+        for p in paths:
+            with self.subTest(missing=p), self.assertRaises(ValueError):
+                d.check_paths(key, {name: add for name in paths if name != p})
+            for mode in (("100644", "100644", "M"), ("000000", "120000", "A"),
+                         ("000000", "100755", "A"), ("100644", "000000", "D")):
+                with self.subTest(path=p, mode=mode), self.assertRaises(ValueError):
+                    d.check_paths(key, {**paths, p: mode})
+        for extra in (d.GUIDE, d.PACKAGE + "DRAFT_D_RU.md", d.PACKAGE + "work/D8/OUTPUT.txt",
+                      d.PACKAGE + "work/D8/transport/GRID_RU.md", "tools/gr_drafts.py"):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, extra: add})
+
     def test_b409_replay_repair_preserves_programs_and_outputs(self):
         import gr_drafts as d
 
@@ -1797,6 +1859,15 @@ class AssemblyTests(unittest.TestCase):
 
     def test_typed_draft_preserves_sources_and_existing_checks(self):
         self.check_example_batch("core-typed-readings", 8, 20, "vp_track20_curved_bianchi_seeley_dewitt.py")
+
+    def test_radial_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-radial-action", 8, 21, "vp_track21_typed_bridges_grfinish_wiring.py")
+
+    def test_charged_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-charged-series", 8, 22, "vp_track22_inhomogeneous_gr_spectral_action.py")
+
+    def test_friedmann_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-friedmann-scaling", 8, 23, "vp_track23_einstein_maxwell_spectral_a4.py")
 
     def check_example_batch(self, batch, count, previous, script_before):
         import gr_drafts as d

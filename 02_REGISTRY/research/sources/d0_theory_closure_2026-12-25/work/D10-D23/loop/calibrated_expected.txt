@@ -1,0 +1,6 @@
+48 words, 24+4 free entries. Moments B0 = -A0 = (0, 8*p20) and A+ = 4, 4*y0-4*p6.
+n=65536, height=0. Five stencils, 2 x 48 center words per stencil, zero totals, no ties.
+All 148 sides per stencil pass. Both signs and markers, maximum errors (stripe, even, scalar, unchanged) x 10^9 rounded up: 833 4291 1 1
+n=65536, height=1. Five stencils, 2 x 48 center words per stencil, zero totals, no ties.
+All 148 sides per stencil pass. Both signs and markers, maximum errors (stripe, even, scalar, unchanged) x 10^9 rounded up: 5060 4291 1 1
+Control: with the unchanged scalar frame the reflected totals coincide exactly.

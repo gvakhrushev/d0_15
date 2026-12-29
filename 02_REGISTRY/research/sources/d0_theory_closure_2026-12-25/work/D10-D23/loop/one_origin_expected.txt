@@ -1,0 +1,9 @@
+period 3: 384 offsets, one subtotal and exact filter; period 2 overlaps
+48 words, frozen first moment and 4 quadratics OK; diagonals alone fail
+mixed 148/148, 2 marks, 33 origins, both signs agree with old global totals
+parity0 148/148, 2 marks, 33 origins, both signs agree with old global totals
+parity1 148/148, 2 marks, 33 origins, both signs agree with old global totals
+blind+0 148/148, 2 marks, 33 origins, both signs agree with old global totals
+blind-1 148/148, 2 marks, 33 origins, both signs agree with old global totals
+blind+1 148/148, 2 marks, 33 origins, both signs agree with old global totals
+all 148 increments zero at either parity; single-origin responses 0, -1, +1

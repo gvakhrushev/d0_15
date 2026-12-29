@@ -1,0 +1,342 @@
+--- check_geometry.py ---
+Ricci from Christoffel: R=0, (1+x^0)^2 G00=15/4, matter=0
+active bases: 433 distinct words of up to two unit shears, raw frames fit, all delivered entries exceed 10 in modulus
+even lattice index=2; 0,4,8 interpolation determinant=64; 81 tensor monomials
+exact Gram expansion and rank-one split up to boost factor 2^80
+--- check_corners.py ---
+48 affine corners: shift nonzero, inverse frame and rank-one identity exact
+48 ordered loops: Gram cancellation, reversal and even/odd translation exact
+active tests: 240 primitive pairs; confluent determinant unit=B**(-8); order=14
+24 exact angular secant pairs on both orientations
+--- check_range.py ---
+120 exact pairs of secants including t=2/M
+n=64 constant, t=2/M: 148 original integer differences = 0
+n=64 compression: original guard = threshold reserve
+n=64 singular: original guard = threshold reserve
+n=64 singular: 167 exact output matrices, min |v|>54, all saturated signs cancel
+n=64 conformal: original guard = threshold reserve
+n=64 conformal: 167 exact output matrices, min |v|>30, all saturated signs cancel
+n=256 constant, t=2/M: 148 original integer differences = 0
+n=256 compression: original guard = threshold reserve
+n=256 singular: original guard = threshold reserve
+n=256 singular: 167 exact output matrices, min |v|>990, all saturated signs cancel
+n=256 conformal: original guard = threshold reserve
+n=256 conformal: 167 exact output matrices, min |v|>30, all saturated signs cancel
+n=19342813113834066795298816 constant, t=2/M: 148 original integer differences = 0
+n=19342813113834066795298816 compression: original guard = inlet bound
+--- check_normal.py ---
+30 exact diagonal pairings, h/d up to 2^160; all three negative controls grow
+reverse Gram, symmetric rank-one norm, last vertex and even/odd split exact
+--- check_hodge.py ---
+48 loops: 24 angular and 12 ordered shift stencils, Laurent identities; complementary minors exact
+Hodge on areas: Laplacian symbol exact; at (1,1,0,0) Euclidean rank 6, Lorentz rank 4
+d(E wedge E) -> dE: 24x24 |det|=16; contracted shift coefficient=3
+15 parity modes erased by averaging; conformal steps allow inverse norm 4^16 before using rows
+--- check_projection.py ---
+256 relative Lorentz maps: boost norm on areas and two-ruler edge identity exact
+Three self-dual sums give |s|^2 I - s s^t, all polynomial coefficients exact
+Reduced rank 38 at 12 substitutions, including four null axes; deletion ranks [37, 35, 16]
+--- check_metric.py ---
+f: all 24 two-restriction identities exact; one-restriction alias survives
+W: unequal directed edge factors 225601/57600, 150721/57600; boost excess 9/16
+possible disjoint nonempty masks at depths 1..5: [15, 50, 60, 24, 0]
+scale, n=64, parity=0: 148 original integer differences = 0
+scale, n=64, parity=1: 148 original integer differences = 0
+scale, n=16384, parity=0: 148 original integer differences = 0
+scale, n=16384, parity=1: 148 original integer differences = 0
+turn, n=64, parity=0: 148 original integer differences = 0
+turn, n=64, parity=1: 148 original integer differences = 0
+turn, n=16384, parity=0: 148 original integer differences = 0
+turn, n=16384, parity=1: 148 original integer differences = 0
+--- check_tail_free.py ---
+All six skew components: 16 central frame secants, 4 origin secants and weighted scale secant exact.
+Incoming contribution cancelled, remaining root contribution doubled.
+Plane cutoff: both signs, disjoint difference layers.
+--- check_tail_counter.py ---
+n 64 support 88 norm2/n 7/1024 fresh centres 8
+n 64 site (2, 2, 2) 148 old comparisons, peak over slots 0
+n 64 site (3, 2, 2) 148 old comparisons, peak over slots 1/301989888
+n 64 site (3, 3, 2) 148 old comparisons, peak over slots 0
+n 64 site (8, 8, 8) 148 old comparisons, peak over slots 0
+n 256 support 1320 norm2/n 105/8192 fresh centres 32
+n 256 site (2, 2, 2) 148 old comparisons, peak over slots 0
+n 256 site (3, 2, 2) 148 old comparisons, peak over slots 1/77309411328
+n 256 site (3, 3, 2) 148 old comparisons, peak over slots 0
+n 256 site (8, 8, 8) 148 old comparisons, peak over slots 0
+n 1024 support 15928 norm2/n 1183/65536 fresh centres 128
+--- check_compact_threshold.py ---
+sign and angular Hessian, both orders and every base = 2016 -2264
+sign and angular Hessian, both orders and every base = 2016 2248
+signed y gradients in 81 stars, both loop orders and all four axes passed.
+44 refinements with varying even divisors: exact affine trap and diverging slope, mean controls passed.
+tent 9 sites * 148 original paid checks, worst fraction 8.27842288547092e-10
+slab 9 sites * 148 original paid checks, worst fraction 8.27842288547092e-10
+jump 9 sites * 148 original paid checks, worst fraction 8.27842288547092e-10
+--- check_two_sides.py ---
+Original one/two affine legs, both marks and both orientations: 48 axial and 144 transverse vector identities
+88 noncommuting straight segments, primal and inverse second differences, determinant, 96 integrated identities
+Three exact totals W and 48 reciprocal identities
+Two independent negative controls: first sum only and neutral signature
+--- check_one_side.py ---
+60 restricted symbols full column rank at identity, 16 exact constant solutions.
+Omitting the scalar row loses rank in 8 restricted symbols.
+Four one-axis Laurent scalar rows checked against all 48 words.
+105 exact matrix Laplacians in seven weighted summation by parts tests
+--- check_one_four.py ---
+m=2 zero B: determinant = A**8*B**6 + A**6*B**8 mod 2
+m=2 nonzero B: resultant = A**5*B**4 + A**4*B**5 mod 2
+m=3 last case = A*B mod 2
+m=2 both mixed blocks for equal and distinct cosines
+60 order three signatures with free scalar, full column rank
+--- check_six.py ---
+66 two-leg words, 792 one-sided quadratic polarizations and central checks, 30 unique positive edges, 16 tests of both sums
+24 null-hyperplane triples and 8 regular triples, both branches exact
+36 null static lengths, 24 different vector responses
+Impulse n=64, layer=1/4, C mass=0.5826817, inverse C mass in strip=0.6048852
+Impulse n=256, layer=1/4, C mass=0.5833343, inverse C mass in strip=0.5930166
+Impulse n=1024, layer=1/4, C mass=0.5834151, inverse C mass in strip=0.5878771
+Impulse n=4096, layer=1/4, C mass=0.5833945, inverse C mass in strip=0.5855185
+Impulse n=65536, layer=1/4, C mass=0.5833524, inverse C mass in strip=0.5838585
+--- check_one_mark.py ---
+Exact two-label rank/capacity comparisons: 7500
+Actual IMPULSE old counters n=64, J=H=0 on temporal line, n S/T = 0.29728900 / 0.29927691
+Actual IMPULSE old counters n=256, J=H=0 on temporal line, n S/T = 0.32285620 / 0.32482591
+Actual IMPULSE old counters n=1024, J=H=0 on temporal line, n S/T = 0.33341509 / 0.33554926
+Actual IMPULSE old counters n=4096, J=H=0 on temporal line, n S/T = 0.33339448 / 0.33640871
+Exact STORED projected first variation across complete periods to age 5: 32736
+--- check_late_bit.py ---
+Best late answers, 609 classical encoders; earlier masks need two labels
+Four noncommuting sequential effects, sum I; failure bounded on all density matrices
+Dimension two with prior memory: four exact names; eight names bias 17/50, joint success 93/400
+13 exponential coefficients, original bits H2(1/128) < 2/27 exactly
+256 exact Fibonacci deadlines, 1024 late-list bounds, 10 genuine grid scales
+--- check_three_grids.py ---
+Three scales: exact Laurent identities, cubic elimination, 1000 nonzero sums
+Two scales: 64 restrictions, 512 exact origin rows, nonconstant unit
+n 64 and 256 paid sides 2664 worst fraction 0
+n 256 and 1024 paid sides 2664 worst fraction 0
+--- check_sum.py ---
+Palatini Hessian rank 24 on four forms, sixteen independent scalar tests including null covectors
+Mask itinerary test: four hits possible, five impossible, 1296 assignments
+96 curvature product identities, arbitrary marks, exact scale removal
+Separable cutoff: exact first and second kernel differences through R=4096, 9 product rules
+--- check_rare.py ---
+Null sheet: all 48 oriented starting responses, symbolic minor -110592, three parameters and exact operator -v² J[1,0]
+Actual Cayley germ on 48 oriented loops: second coefficient has exactly the same sign and normalization
+Restricted column support and absence of normal differences: 96 tests
+Nondegenerate three-fold restricted torsion and trace equations: 18 rational cases
+Dyadic clipping bounds across arbitrary jumps: 4225 signed pairs
+--- check_levels.py ---
+Zero subsums: 216 marked points, 36864 chains; three equal ratio lists in distinct components
+Three different refinements, all nine ordered gaps: positive images and divisibilities
+Density and precision budgets: 6144 prefix tests; sparse and positive-density penalties separated
+Old-site restriction at 4^1 through 4^4, two norms: amplification required
+Different background registers: 729 pairs of complete parity tasks
+--- check_smoothed.py ---
+K-only kernel: dimension 6, both signs. K plus old y: -v^2 J[1,0] with the same normalization.
+Column cancellation on the whole kernel by a polynomial identity before imposing stationarity.
+Signed scalar shifts and free single-column variations: 192 ordered pairs of distinct axes at 16 starts.
+Exact transverse projection bounds: 256 supports.
+--- check_old_pressure.py ---
+n 64 target [-1, -4] errors 8795824603135/144115188075855872 562812531240961/576460752303423488
+n 64 target [-1, 1] errors 8795824603135/144115188075855872 8796629909505/144115188075855872
+n 256 target [-1, -4] errors 36028659580272639/9444732965739290427392 36892925201760583681/604462909807314587353088
+n 256 target [-1, 1] errors 36028659580272639/9444732965739290427392 36028934458179585/9444732965739290427392
+n 1024 target [-1, -4] errors 147573917405308518399/618970019642690137449562112 2417849333387348646297601/633825300114114700748351602688
+n 1024 target [-1, 1] errors 147573917405308518399/618970019642690137449562112 147573987774052696065/618970019642690137449562112
+--- check_nostore.py ---
+n 64 u 0 all 148 sides pass, every second response <8h², every storage error <4h/j
+n 64 u 1/16 all 148 sides pass, every second response <8h², every storage error <4h/j
+n 256 u 0 all 148 sides pass, every second response <8h², every storage error <4h/j
+n 256 u 1/16 all 148 sides pass, every second response <8h², every storage error <4h/j
+n 1024 u 0 all 148 sides pass, every second response <8h², every storage error <4h/j
+n 1024 u 1/16 all 148 sides pass, every second response <8h², every storage error <4h/j
+--- check_current.py ---
+Three-dimensional face flux: derivative of all 96 noncommuting ordered loops, exact weights and factor Z/4.
+Exact tensor reconstruction and the common current for an arbitrary two-row gradient.
+FLRW n 64 t 0 all 148 sides pass, all components <8h², M errors <4h/j
+FLRW n 64 t 1/16 all 148 sides pass, all components <8h², M errors <4h/j
+FLRW n 256 t 0 all 148 sides pass, all components <8h², M errors <4h/j
+FLRW n 256 t 1/16 all 148 sides pass, all components <8h², M errors <4h/j
+FLRW n 1024 t 0 all 148 sides pass, all components <8h², M errors <4h/j
+FLRW n 1024 t 1/16 all 148 sides pass, all components <8h², M errors <4h/j
+--- check_alternating.py ---
+n 64 all 3996 raw integers are zero on 27 temporal triples, opposite reflected second mark
+n 256 all 3996 raw integers are zero on 27 temporal triples, opposite reflected second mark
+n 256 active time layers 8 sum of central jumps without divisor 16 all inherited values constant
+n 1024 active time layers 16 sum of central jumps without divisor 32 all inherited values constant
+n 4096 active time layers 32 sum of central jumps without divisor 64 all inherited values constant
+n 16384 active time layers 64 sum of central jumps without divisor 128 all inherited values constant
+--- check_no_phi.py ---
+Null G, arbitrary p: minor 4096, full kernel dimension 6, L_j=3(Z_j)_00 and L_K=4v, zero commutators on the joint kernel.
+Transverse transfer, both orders and four orientations: 48 arbitrary-matrix Laurent identities including the scalar sign.
+K0 shift: (13), (14) at all Laurent frequencies, arbitrary trace-free spatial block.
+Angular K0: full mixed derivative and curl including the factor (1+T0)/2, arbitrary symmetric G, both probe and background axes.
+--- check_observed.py ---
+Positive integer weights 64, 256, 4096, all masks and all thirds. Sites and box lengths: [(32, (4, 2, 2, 2)), (80, (4, 4, 4, 4)), (297, (5, 5, 5, 5))]
+Identity (5) for arbitrary symmetric G, weighted sum and right contraction.
+24 angular rows (7) on 4 full mask families and 16 mixed sign modes, scalar and joint frame rows.
+n 64 pass 888 sides < 1e-6 budget. Rejections (changed cosine, flipped beginning): [(24, 24), (8, 8)]
+n 256 pass 888 sides < 1e-6 budget. Rejections (changed cosine, flipped beginning): [(24, 24), (8, 8)]
+n 1024 pass 888 sides < 1e-6 budget. Rejections (changed cosine, flipped beginning): [(24, 24), (8, 8)]
+--- check_open_loss.py ---
+Exact rational frame, Cayley edge 1 and the two null rotations.
+All unrounded K derivatives exactly zero, both phases. All spatial displacements and phase-independent axial shifts exact.
+Ric_11=-2*kappa^2/(1+kappa^2*v^2)^2, sources zero.
+n 64 : 888 old integer sides, max/budget 9.872226453606143e-08 straight trace, endpoint, displacement and closed tests verified.
+n 256 : 888 old integer sides, max/budget 1.0348344403610099e-10 straight trace, endpoint, displacement and closed tests verified.
+n 1024 : 888 old integer sides, max/budget 6.467517879274156e-12 straight trace, endpoint, displacement and closed tests verified.
+--- check_closed_cost.py ---
+Raw y one-side subtraction, opposite returns and exact Lorentz trace identity.
+Six two-step probes yield the single signed sum without reading M.
+n 64 444 old scalar sides exactly zero. Null wave angular price over h^2 0.3124997615823304
+n 256 444 old scalar sides exactly zero. Null wave angular price over h^2 0.31249998509884236
+n 1024 444 old scalar sides exactly zero. Null wave angular price over h^2 0.3124999990686774
+--- check_one_net.py ---
+exact determinants of 10 forms and 4 shifts 2048 2 g00 ambiguity on six values 1 5/4
+Clipped jumps, pure second-difference averaging exact.
+n 64 888 genuine sides. max/budget 0.00018873844959625208 Both lifts: Q-I and offset of M < 4 h^2. Slow metric offset / sqrt(h) in [1,2).
+n 256 888 genuine sides. max/budget 8.427758787602822e-05 Both lifts: Q-I and offset of M < 4 h^2. Slow metric offset / sqrt(h) in [1,2).
+n 1024 888 genuine sides. max/budget 3.969572911400348e-05 Both lifts: Q-I and offset of M < 4 h^2. Slow metric offset / sqrt(h) in [1,2).
+--- check_flat_closed.py ---
+Proper rotations, averaged columns, complementary bivectors and Ricci exact.
+n 64 1184 old signed sides passed, max/budget 2.102417634348524e-08 loop rotation error <80h^6, shift error <80h^7, min peak C 0.5169829790978795 upper signed cost per mark -0.15323965185648367
+n 256 1184 old signed sides passed, max/budget 1.013055911546788e-10 loop rotation error <80h^6, shift error <80h^7, min peak C 0.5169829790847402 upper signed cost per mark -0.15342311217798163
+n 1024 1184 old signed sides passed, max/budget 2.3341997622704314e-13 loop rotation error <80h^6, shift error <80h^7, min peak C 0.5169829790847401 upper signed cost per mark -0.15346864458197193
+--- check_two_closed.py ---
+Exact rank-one correction and invisible complementary plane.
+n 64 exact reconstruction of both integer frames and all K. max raw slot error 0.2770787943710499
+n 64 max known angle error / h^6 0.20671616957982694 max hidden angle or N error / h^2 0.0009482809142419246
+n 64 296 original sides, exact angular return, |C|>1/2.
+n 256 exact reconstruction of both integer frames and all K. max raw slot error 0.19276399008335826
+n 256 max known angle error / h^6 0.10452275449881343 max hidden angle or N error / h^2 0.0009486014480381997
+n 256 296 original sides, exact angular return, |C|>1/2.
+n 1024 exact reconstruction of both integer frames and all K. max raw slot error 0.1598084523417989
+n 1024 max known angle error / h^6 0.05417242068462459 max hidden angle or N error / h^2 0.00094868180021267
+n 1024 296 original sides, exact angular return, |C|>1/2.
+--- check_mean.py ---
+Four signs, two orders and all 12 derivative identities on a single grid.
+Unimodular shape and conformal covector, all independent metric increments.
+n 64 1776 sides, amplitude 1 and sqrt(h); max/budget 9.597686018634601e-08 all metric and reciprocal-square averages within 3 raw ticks.
+n 64 open-loss return on both measures: 1/64 < p/h^2 < 1 on each 0j.
+n 256 1776 sides, amplitude 1 and sqrt(h); max/budget 6.140675061874855e-10 all metric and reciprocal-square averages within 3 raw ticks.
+n 256 open-loss return on both measures: 1/64 < p/h^2 < 1 on each 0j.
+n 1024 1776 sides, amplitude 1 and sqrt(h); max/budget 9.740145404765801e-12 all metric and reciprocal-square averages within 3 raw ticks.
+n 1024 open-loss return on both measures: 1/64 < p/h^2 < 1 on each 0j.
+--- check_shear_archive.py ---
+Two families, signed cycles, projected columns, ranks, old costs and Ricci00 exact.
+Raw storage at old origins, both signs, 48 loops, affine shifts, failure of 4-child rotation.
+n 64 2664 exact zero signed differences
+n 256 2664 exact zero signed differences
+n 1024 2664 exact zero signed differences
+--- check_slabs.py ---
+RESERVE: both time orientations, primal and dual third differences, noncommuting sums.
+SLABS: 4009 locations, eight signs, adjacent slices, maximal difference 1/R.
+--- check_secant.py ---
+rank-three W, inverse pole n 64 D1/n 1.0039215690931087
+rank-three W, exact raw K n 64 error in step units 0.12468791949471253
+rank-three W, inverse pole n 256 D1/n 1.0009775171070041
+rank-three W, exact raw K n 256 error in step units 0.04434882710830643
+rank-three W, inverse pole n 1024 D1/n 1.0002442002442007
+rank-three W, exact raw K n 1024 error in step units 0.01747093176454575
+rank-three W, inverse pole n 4096 D1/n 1.0000610388817677
+rank-three W, exact raw K n 4096 error in step units 0.014198162615178733
+--- check_volume.py ---
+48 original words; frame variation and all 1440 tests of the angular variation.
+n 64 17760 original sides; worst/budget 1.235908918746325e-07 31 sites: error < 6/n^6; one box: derivative +/-1/4.
+n 256 17760 original sides; worst/budget 6.911147423756356e-10 31 sites: error < 6/n^6; one box: derivative +/-1/4.
+n 1024 17760 original sides; worst/budget 5.126067356170266e-12 31 sites: error < 6/n^6; one box: derivative +/-1/4.
+All 15 nontrivial characters, four first moments, two sheets, both signs.
+--- check_mixed.py ---
+7 наборов. Оба знака направлений. Прямой ряд, компенсация, производная обратной формы и остаток из двух собственных квадратов проверены точно.
+--- check_layer.py ---
+В 5 слоях нулевые 16 + 2(24+4+1) производных. Мерка нулевая тождественно по y=0. Начала и углы проверены отдельно у каждой мерки.
+--- check_layer_int.py ---
+n 64 sides 1480 max/budget 0.0 single axis, 3 < p02/h < 4.
+n 256 sides 1480 max/budget 0.0 single axis, 3 < p02/h < 4.
+n 1024 sides 1480 max/budget 0.0 single axis, 3 < p02/h < 4.
+--- check_boxing.py ---
+exact weighted pair checks 252
+--- check_nullbox.py ---
+null row 0 support [1] rank 80 failed single columns [(1, 2), (1, 3)]
+null row 0 support [1] rank 80 failed single columns [(1, 2), (1, 3)]
+null row 0 support [1, 2] rank 84 failed single columns []
+null row 0 support [1, 2, 3] rank 84 failed single columns []
+--- check_skew_sum.py ---
+Exact diagonal pressure and e rows, common derivative and commutator passed.
+--- check_pair.py ---
+Exact transverse K tests and both signed terms passed.
+--- check_unit.py ---
+n=64, 2368 exact zero signed differences, actual gain and tolerances
+n=256, 2368 exact zero signed differences, actual gain and tolerances
+n=1024, 2368 exact zero signed differences, actual gain and tolerances
+j=3, lower bound for mean absolute derivative > 1/80, two different clocks
+j=4, lower bound for mean absolute derivative > 1/20, two different clocks
+j=5, lower bound for mean absolute derivative > 1/20, two different clocks
+j=8, lower bound for mean absolute derivative > 4/5, two different clocks
+j=16, lower bound for mean absolute derivative > 1024/5, two different clocks
+j=24, lower bound for mean absolute derivative > 262144/5, two different clocks
+j=36, lower bound for mean absolute derivative > 1073741824/5, two different clocks
+--- check_two_weights.py ---
+Exact 48-word coefficients with scalar cancellation, 1792 matrix derivative probes.
+Trace-free and trace exponents verified: 448 quadratic tests, swapped weights fail 180 21
+--- check_six_flux.py ---
+96 exact 48-loop insertions, full alternating mode invisible, 32 one-axis modes distinguished.
+n=64: 888 exact zero signed differences; two equal marked units, nonvanishing contrast.
+n=256: 888 exact zero signed differences; two equal marked units, nonvanishing contrast.
+n=1024: 888 exact zero signed differences; two equal marked units, nonvanishing contrast.
+--- check_unit_filter.py ---
+Corners, first moments, circles, transverse first moments, failures: [0, 4, 0, 0] [0, 0, 0, 0] [0, 0, 1, 1] [0, 0, 0, 1]
+Exact quotients: 152 tests on RP, failure of P and both split rules.
+n=64, 3552 actual signed differences, 292 nonzero and inside tolerance.
+n=256, 3552 actual signed differences, 292 nonzero and inside tolerance.
+n=1024, 3552 actual signed differences, 292 nonzero and inside tolerance.
+--- check_flux_edges.py ---
+4000 two-path cases with arbitrary nonsymmetric q, V checked separately for both raw components
+--- check_flux_tensor.py ---
+16 phases x 24 independent K, exact cancellation at leading order. Z and 24 moments verified.
+n 1024 period 256 sides 2368 max/budget 0.006589264135854987
+K failures after only y is zeroed 24 24
+n 65536 period 4096 sides 2368 max/budget 0.012864246804676256
+K failures after only y is zeroed 24 24
+n 16777216 period 524288 sides 2368 max/budget 0.003213436345756778
+K failures after only y is zeroed 24 24
+n 1099511627776 period 4294967296 sides 2812 max/budget 0.0008031930876818269
+K failures after only y is zeroed 24 24
+--- check_flux_diag.py ---
+K currents all zero, diagonal excess [Fraction(0, 1), Fraction(1, 120), Fraction(-1, 120), Fraction(0, 1)] raw Z zero.
+n 64 sides 2368 max/budget 0.0
+n 256 sides 2368 max/budget 0.0
+n 1024 sides 2368 max/budget 0.0
+--- check_majority.py ---
+Exact frequencies 37890 compatible 17218 maximal tested depth 21
+Strict majorities with refusals 3905 compatible 163 maximal depth 629
+Interpolation witnesses 9216 two-wise test uses 64 of 256 possible texts.
+--- check_two_legs.py ---
+flat d 3 types 2048 coefficient multiplier of q^2 9/256
+flat d 4 types 8192 coefficient multiplier of q^2 1/64
+flat d 5 types 16384 coefficient multiplier of q^2 25/2048
+flat d 7 types 65536 coefficient multiplier of q^2 49/8192
+flat d 9 types 131072 coefficient multiplier of q^2 81/16384
+old null wave n 64 matrix*n, shift*n^2 0.00112082 0.00284044
+old null wave n 256 matrix*n, shift*n^2 0.00111945 0.00284067
+old null wave n 1024 matrix*n, shift*n^2 0.00111911 0.00284063
+old flux n 1024 matrix, mark 0.02033461 0.00508365
+old flux n 65536 matrix, mark 0.02033499 0.00508375
+1184 original sides, all pass, two different failures of the extra question.
+--- check_return_vote.py ---
+6 6+4 x 148=0, exact trapezoids, one return times n^2 [0.2760204947328289, 0.2760397558980618]
+9 6+4 x 148=0, exact trapezoids, one return times n^2 [19.381315385680743, 19.381334003071927]
+12 6+4 x 148=0, exact trapezoids, one return times n^2 [620.0395957549237, 620.0396136800914]
+32 6+4 x 148=0, exact trapezoids, one return times n^2 [2303963561358.8613, 2303963561358.8613]
+32 z > 3.749999888059392 r >= 0.9288888846434374
+33 z > 7.499999888059392 r >= 0.9822222216915408
+40 z > 959.9999998880594 r >= 0.9999989149305553
+--- check_discrimination.py ---
+3905 ordered tables, strict advantage of best plan on 1098
+Optimal admissible before refusals 62 with real refusals 7872 of 11715
+Cases changed by refused draws 7686
+sheet j 4 majority drift 0.06196481 S 0.56764326
+sheet j 8 majority drift 0.0172002 S 9.07729278
+sheet j 12 majority drift 0.00600979 S 145.23553072
+4440 original sides identically zero on the concentrated data.

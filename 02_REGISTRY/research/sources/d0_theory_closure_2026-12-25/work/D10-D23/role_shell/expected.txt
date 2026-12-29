@@ -1,0 +1,6 @@
+inertia: four orthogonal operators, smaller multiplicity d/4 attained
+S3 with separate signs: inversion inertia (5,1), no opposite name pair
+two comparisons alone: always a counterexample under the first command right
+OXDI: same signed names and metric, different off-plane loss
+all signed tables and second inputs 704 => XXX, DDD for either orientation
+shell: mixed stencil moment and anisotropic harmonic contraction exact

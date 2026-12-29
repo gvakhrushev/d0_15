@@ -1,0 +1,10 @@
+first scale 27/80 173/400 7/8
+first curl 7/25000 1/500
+second curl 53/400000 3/4000 1739/4000
+product 3/2000 97/200 967/2000
+fixed first 91/800000 1/2000
+fixed second 3/160000 163/160000 15259/40000
+smoothing 1/2000 1/10000
+volume, envelope and H1 2 2744 constant extension: gradient cost squared 2
+volume, envelope and H1 4 21952 constant extension: gradient cost squared 4
+volume, envelope and H1 8 175616 constant extension: gradient cost squared 8

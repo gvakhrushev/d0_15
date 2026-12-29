@@ -75,6 +75,18 @@ TRACK_BATCHES = {
         21: ("vp_track21_typed_bridges_grfinish_wiring.py",
              ("D0.GRClosure.TypedBridgeInterfaces", "D0.GRClosure.GRFinishWiring")),
     }),
+    "core-radial-action": ((21, "vp_track21_typed_bridges_grfinish_wiring.py"), {
+        22: ("vp_track22_inhomogeneous_gr_spectral_action.py",
+             ("D0.GRClosure.InhomogeneousLorentzianBianchi", "D0.GRClosure.CurvedSpectralAction")),
+    }),
+    "core-charged-series": ((22, "vp_track22_inhomogeneous_gr_spectral_action.py"), {
+        23: ("vp_track23_einstein_maxwell_spectral_a4.py",
+             ("D0.GRClosure.EinsteinMaxwellCoupling", "D0.GRClosure.CurvedSpectralActionA4")),
+    }),
+    "core-friedmann-scaling": ((23, "vp_track23_einstein_maxwell_spectral_a4.py"), {
+        24: ("vp_track24_friedmann_gilkey_ym.py",
+             ("D0.GRClosure.EinsteinFriedmannCosmology", "D0.GRClosure.SpectralActionGaugeCurvature")),
+    }),
 }
 
 
@@ -147,7 +159,41 @@ def check_b409_sources(old, new):
         raise ValueError("Only the Ricci check may change in one_coord.py")
 
 
+ADDITIONS_NOTICE = PACKAGE + "DRAFT_ADDITIONS_RU.md"
+ADDITIONS = {
+    ADDITIONS_NOTICE, PACKAGE + "replay_additions.py",
+    *(PACKAGE + "work/C3/" + name for name in (
+        "EXCHANGE_BEAT_RU.md", "EXCHANGE_BEAT_RAYS_RU.md", "EXCHANGE_BEAT_TRANSPORT_RU.md",
+        "EXCHANGE_BEAT_READ_RU.md", "exchange_beat.py")),
+    *(PACKAGE + "work/D8/" + name for name in ("GRID_RU.md", "check_grid.py")),
+    *(PACKAGE + "work/D10-D23/roles/" + name for name in (
+        "PRICE_SUPPORT_RU.md", "check_price_support.py", "price_support_expected.txt")),
+}
+
+
+WIDTH_NOTICE = "90_ARCHIVE/d0_consolidation_2026_12_23/GR_WIDTH_RU.md"
+# This exact commit retains the three historical parents, including the seven
+# original width files. Copying the page alone cannot deliver the programs.
+WIDTH_MERGE = "138f34311367dd34e9aae856a6bc237e08b9517b"
+
+
 def check_paths(batch, paths):
+    if batch == "december-replay":
+        scripts = PACKAGE + "scripts/"
+        expected = {scripts + f: ("100644", "100644", "M")
+                    for f in ("README.md", "lattice_spectrum.py", "run.py")}
+        expected[scripts + "test_replay.py"] = ("000000", "100644", "A")
+        if paths != expected:
+            raise ValueError("Outside the four approved December replay files")
+        return scripts + "README.md"
+    if batch == "december-width":
+        if paths != {WIDTH_NOTICE: ("000000", "100644", "A")}:
+            raise ValueError("Only the historical width notice may enter the checkout")
+        return WIDTH_NOTICE
+    if batch == "december-additions":
+        if paths != {p: ("000000", "100644", "A") for p in ADDITIONS}:
+            raise ValueError("Outside the fixed C3, D8 and D10 additions")
+        return ADDITIONS_NOTICE
     if batch == "december-b409":
         notice = B409 + "README.md"
         edit = ("100644", "100644", "M")
@@ -188,6 +234,9 @@ def verify(root, change, batch, task):
     base, ref = change["base"], change["ref"]
     digest, paths = receipt(root, base, ref)
     notice = check_paths(batch, paths)
+    if batch == "december-width" and guard.git(
+            root, "rev-list", "--max-count=1", WIDTH_MERGE, "--not", ref).strip():
+        raise ValueError("Missing the reviewed width history and original inputs")
     old, new = guard.GitTree(root, base), guard.GitTree(root, ref)
     if batch == "core-support":
         check_core_indexes(paths, old, new)

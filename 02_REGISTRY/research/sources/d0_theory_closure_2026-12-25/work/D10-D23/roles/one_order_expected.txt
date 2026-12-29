@@ -1,0 +1,12 @@
+four: group=8, visible=(3, 3, 3), rows=7
+four early+right: states=16, forced_merges=120, deleting_any_early=counterexample
+four: U=188, single_c=[14168, 3008], occupied=[124688, 49152], full=[124688, 49152], field=240
+seven: group=32, visible=(6, 6, 6), rows=13
+seven early+right: states=64, forced_merges=2016, deleting_any_early=counterexample
+seven: U=376, single_c=[74128, 10528], occupied=[1023264, 365568], full=[1216800, 559104], field=224
+incomplete: group=32, visible=(3, 3, 3), rows=7
+split: group=64, visible=(1, 2, 2), rows=5
+split: U=60, single_c=[12888, 960], occupied=[112656, 32768], full=[129040, 49152], field=-16
+n=4: angular_full=(961/2048,1921/4096), angular_single_c=(0,0), angular_split=(0,0)
+n=64: angular_full=(268369923/536870912,268369923/536870912), angular_single_c=(0,0), angular_split=(0,0)
+n=256: angular_full=(68718428163/137438953472,68718428163/137438953472), angular_single_c=(0,0), angular_split=(0,0)

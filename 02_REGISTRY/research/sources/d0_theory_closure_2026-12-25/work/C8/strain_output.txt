@@ -1,0 +1,3 @@
+Six dyadic refinements: symmetric probes retain both old rectangles
+Original stencil closes at every refinement, clipped continuation fails at 1/2
+Exact reconstruction, all three pairs detect each of four components

@@ -1,0 +1,17 @@
+Ricci Hessian = (7), pure coordinate kernel, polynomial in four momenta
+matrix probe (10) through the cone; replacing the adjoint fails
+null kernel 4+4, mixed term cancels, frame rotation contributes its commutator
+same Ric_uu = 75/4096 opposite Im D14, beat correction (П6) exact
+nonparallel null pair and gauge: 36 cancellations; first split (32, -32, 0)
+parallel: 27 tensor/scalar tests vanish term by term
+off-shell control: scalar coefficient 4
+split rank=4, merged rank=1, mean=11/2048, uncorrected bias*N -> 35/1024
+n=4096 freq=8 sign=+1 sides=444 peak/slots=0.0347255
+n=4096 freq=8 sign=-1 sides=444 peak/slots=0.0347255
+n=65536 freq=16 sign=+1 sides=444 peak/slots=0.034723
+n=65536 freq=16 sign=-1 sides=444 peak/slots=0.034723
+n=1048576 freq=32 sign=+1 sides=444 peak/slots=0.0347224
+n=1048576 freq=32 sign=-1 sides=444 peak/slots=0.0347224
+wrong second origin, rejected (zero-based) [[1, 5, 46, 53, 55, 60, 62], [1, 5, 46, 53, 55, 60, 62]]
+tensor-only n=65536 L=4096 handedness=+1 sides=296
+tensor-only n=65536 L=4096 handedness=-1 sides=296

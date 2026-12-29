@@ -1,0 +1,4 @@
+Fourier coefficients from 48 signed words, both ends of each side: exact.
+Weighted identity with a time pole, a zero cosine and a general metric: exact.
+All 16 signs at cos=1/3 survive the equations and the 8-site mean.
+The positive 16-site mean kills that mode and all three spatial poles.

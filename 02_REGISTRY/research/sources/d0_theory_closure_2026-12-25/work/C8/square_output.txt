@@ -1,0 +1,7 @@
+C2: angular symbol rank 12 and six gauge signs on 1,2,3 active frequencies
+finite tori 6,8,14: both vertex and edge potentials transfer with 1/2; omission fails
+nonzero coordinates 1 branches 2 sharp one-level norm-square factor 2
+nonzero coordinates 2 branches 4 sharp one-level norm-square factor 2
+nonzero coordinates 3 branches 8 sharp one-level norm-square factor 3/2
+axis before excluding branches with extra pi: factor 1/2 instead of 2
+all 1277 nonzero points on three tori: pi children classified; singular K control detected
