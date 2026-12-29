@@ -47,13 +47,15 @@ structure CondensedPhiVacuum where
   electroweakDepth : D0.DEW = 35
 
 /-- Concrete condensed phi-vacuum support. -/
-def condensedPhiVacuum : CondensedPhiVacuum where
-  quasicrystalSupport := D0.Geometry.quasicrystal_order_not_periodic_lattice
-  terminalModulus := D0.lcm_abcd_v11
-  terminalBranches := D0.Geometry.terminal_return_branch_count
-  electroweakModulus := D0.qEW_forced
-  electroweakBranches := D0.Geometry.electroweak_return_branch_count
-  electroweakDepth := D0.Geometry.electroweak_return_depth_eq_35
+def condensedPhiVacuum : CondensedPhiVacuum := by
+  -- Use the coprime factors of 710 to keep the calculation within the kernel.
+  have h710 : Nat.totient 710 = 280 :=
+    (Nat.totient_mul (show Nat.Coprime 10 71 by decide)).trans (by decide)
+  have phase := Geometry.phi_phase_is_nonperiodic
+  have depth : DEW = 35 := by rw [DEW, h710]
+  -- The phase order also contains the finite windows, so certify both copies here.
+  exact ⟨⟨⟨phase, by decide, by decide, by decide, depth⟩, fun lock => lock phase⟩,
+    by decide, by decide, by decide, h710, depth⟩
 
 /-- Finite cut-and-project quasicrystal readout over the condensed phi-vacuum. -/
 structure CutProjectQuasicrystal where
