@@ -1,0 +1,137 @@
+# Reading proof targets and open formalizations
+
+The [claims ledger](claims.csv) records the formal result and the release
+decision in different columns. Here we select every row where
+`release_status` is `PROOF-TARGET` **or** `lean_status` is `OPEN`.
+Of the 889 registered rows, 77 satisfy at least one test.
+
+* 74 are proof targets. Of those, 54 have Lean status `OPEN`, 19 have
+  `LEAN_PROVED` and one has `UNPROVED`. A proved lemma can leave its
+  intended physical use open.
+* Three more rows have Lean status `OPEN`. Two have release status
+  `CERT-CLOSED` and one is `DEPRECATED`. This index leaves those decisions
+  in force. In particular, it creates no assignment to revive a withdrawn
+  proposal.
+
+The [earlier review](https://github.com/gvakhrushev/d0_15/blob/3b162c2f9b1b9a0f0543385dbc21a6a36104d020/02_REGISTRY/OPEN_PROOF_TARGETS_AUDIT.md)
+examined 27 single-book rows. The tables also include 22 shared rows
+and 28 single-book rows from the application volumes. Find the full
+statement in `notes`, then inspect the named declarations, assumptions
+and calculation before using a result. The [book index](book_claim_coverage.csv)
+and [assumption index](ASSUMPTIONS_STRATIFICATION.md) help locate the inputs.
+
+## Single-book entries from the original review
+
+| Claim | Book | Section | Lean status | Release status | What still needs checking |
+|---|---|---|---|---|---|
+| `D0-M1-UNIVERSALITY-001` | `BOOK_00` | `§00.9` | `LEAN_PROVED` | `PROOF-TARGET` | Does the map of target sentences preserve every required physical test? |
+| `D0-GAP-E-PORT-EXHAUSTION-001` | `BOOK_01` | `§01.20` | `LEAN_PROVED` | `PROOF-TARGET` | Physical identification of binary ladder ports |
+| `D0-GAP-W-COPY-CAP-M1-001` | `BOOK_01` | `§01.20` | `LEAN_PROVED` | `PROOF-TARGET` | Which operation distinguishes the proposed selection from other permutations? |
+| `D0-P-INVARIANT-MINIMAL-001` | `BOOK_01` | `§01.8.1` | `LEAN_PROVED` | `PROOF-TARGET` | Operational realization of degree-fiber classifier |
+| `D0-QUANT-MET-004` | `BOOK_01` | `§01.19a.2` | `OPEN` | `PROOF-TARGET` | Requires calibrated Bragg spectrum & measurement protocol |
+| `D0-WINDOW-9-13-DISSOLVE-001` | `BOOK_01` | `§01.19a.2` | `OPEN` | `CERT-CLOSED` | The finite check has its own certificate. The Lean column remains open. |
+| `D0-ZONE-TOWER-READING-FORK-001` | `BOOK_01` | `§01.20` | `OPEN` | `PROOF-TARGET` | Explicit metric-preserving embedding map between `V11` and `V13` over `V9` |
+| `D0-ALPHA-FESHBACH-DIXMIER-OWNER-001` | `BOOK_02` | `§02.13.7` | `OPEN` | `PROOF-TARGET` | Concrete effective operator whose Dixmier trace yields `Delta_alpha` (`ASSUMP-DIXMIER-TRACE`). naive trace-class tower excluded by `D0-ALPHA-PROFINITE-TOWER-NOGO-001` |
+| `D0-ALPHA-SEAM-FORM-FORCED-001` | `BOOK_02` | `§02.13.h` | `OPEN` | `PROOF-TARGET` | Identify the crossings, detector and entropy rate on one physical record. |
+| `D0-HBAR-SYMPLECTIC-CAPACITY-MECH-LIMIT-001` | `BOOK_02` | `§02.9A` | `OPEN` | `PROOF-TARGET` | Identify the symplectic domain, capacity and dimensional conversion on the same data. |
+| `D0-VNEXT-ISOMETRIC-DIRAC-TOWER-OWNER-001` | `BOOK_02` | `§02.15.3` | `LEAN_PROVED` | `PROOF-TARGET` | Physical scale, carrier, and comparison map |
+| `D0-VNEXT2-ENDPOINT-CONDITIONAL-EXPECTATION-OWNER-001` | `BOOK_02` | `§02.15.5` | `OPEN` | `PROOF-TARGET` | Physical history law selecting between `11/24` and `10/23` endpoint conditioning |
+| `D0-VNEXT2-SCENE-DIRAC-COVARIANCE-OWNER-001` | `BOOK_02` | `§02.15.3` | `OPEN` | `PROOF-TARGET` | Scale condition deriving step ratio `phi` from the physical history law |
+| `D0-VNEXT2-SCENE-FESHBACH-LIFT-OWNER-001` | `BOOK_02` | `§02.15.5` | `OPEN` | `PROOF-TARGET` | Joint derivation of physical transfer, projection, and reduced resolvent memory term |
+| `D0-VNEXT2-SCENE-SPECTRAL-LIFT-OWNER-001` | `BOOK_02` | `§02.15.5` | `OPEN` | `PROOF-TARGET` | Physical transfer operator satisfying `U J = J P` and observable preservation |
+| `D0-PERRON-PHI3-NORMALIZATION-ORIGIN-001` | `BOOK_03` | `§03.21` | `OPEN` | `PROOF-TARGET` | Derive the normalization independently of the target value. |
+| `D0-ARCHIVE-CAR-DIRAC-SQUARE-001` | `BOOK_06` | `§06.spectral` | `LEAN_PROVED` | `PROOF-TARGET` | Continuum Dirac-square normalization beyond lattice |
+| `D0-ARCHIVE-CAR-SPECTRUM-AMPLIFICATION-001` | `BOOK_06` | `§06.spectral` | `LEAN_PROVED` | `PROOF-TARGET` | Control the remaining spectrum beyond the tested harmonic shell. |
+| `D0-ARCHIVE-CAR-ZERO-MODE-OWNER-001` | `BOOK_06` | `§06.spectral` | `LEAN_PROVED` | `PROOF-TARGET` | Does the finite-dimensional kernel persist through the proposed continuum comparison? |
+| `D0-ARCHIVE-CONCRETE-SPECTRAL-PROPINQUITY-001` | `BOOK_06` | `§06.spectral` | `OPEN` | `PROOF-TARGET` | Establish the quantum distance bound for the stated spectral data. |
+| `D0-ARCHIVE-DIRAC-HEATTRACE-MULTIPLICITY-001` | `BOOK_06` | `§06.spectral` | `LEAN_PROVED` | `PROOF-TARGET` | Supply the smooth expansion of the heat trace and justify its use here. |
+| `D0-ARCHIVE-LATREMOLIERE-TORUS-INSTANTIATION-001` | `BOOK_06` | `§06.spectral` | `OPEN` | `PROOF-TARGET` | Match the representations, twist, Lip-norms and metric estimates on the stated torus. |
+| `D0-PORT-GOLDEN-SPLIT-BRIDGE-001` | `BOOK_06` | `§06.6.A` | `OPEN` | `PROOF-TARGET` | Physical port count and signed-comparison reuse beyond the proved algebraic `G = Z + Zx` theorem (`D0.Phi`) |
+| `D0-QUANT-MET-003` | `BOOK_06` | `§06.V16-TWO-SPLIT-RULE` | `OPEN` | `PROOF-TARGET` | Requires calibrated physical flux comparison |
+| `D0-STURMIAN-REFINEMENT` | `BOOK_06` | `§06.6.C` | `LEAN_PROVED` | `PROOF-TARGET` | Identification of Fibonacci substitution maps with physical refinement |
+| `D0-LATREMOLIERE-QUANTUM-PROPINQUITY-TARGET-001` | `BOOK_07` | `§07.52` | `OPEN` | `PROOF-TARGET` | Concrete stage algebras, state spaces, valid Lip-norms, and stage-by-stage propinquity bound |
+| `D0-PASSPORT-LIGO-CATALOG-001` | `BOOK_07` | `§07.48` | `OPEN` | `PROOF-TARGET` | Verify the catalog version, selection and calibration before comparison. |
+
+## Entries shared by several books
+
+| Claim | Book | Section | Lean status | Release status |
+|---|---|---|---|---|
+| `D0-P-DEGREE2-EXHAUSTION-001` | `BOOK_00/01` | `§01.14` | `OPEN` | `PROOF-TARGET` |
+| `D0-PHYSICAL-COMPARISON-REPRESENTATION-REDUCTION-001` | `BOOK_00/01` | `§01.14` | `LEAN_PROVED` | `PROOF-TARGET` |
+| `D0-CYCLOTOMIC-MU2-REALIZATION-001` | `BOOK_00/03` | `§03.21` | `OPEN` | `PROOF-TARGET` |
+| `D0-M2-NO-CANONICAL-CYCLIC-LABELING-V9-001` | `BOOK_01/05` | `§05.8.V` | `OPEN` | `PROOF-TARGET` |
+| `D0-M2-PHASE-LABELING-V9-SHELL-001` | `BOOK_01/05` | `§05.8.V` | `OPEN` | `PROOF-TARGET` |
+| `D0-P-ABELIAN-001` | `BOOK_01/05` | `§05.8.W` | `LEAN_PROVED` | `PROOF-TARGET` |
+| `D0-P-M1-SATURATION-001` | `BOOK_01/05` | `§05.8.W` | `LEAN_PROVED` | `PROOF-TARGET` |
+| `D0-WITHINZONE-GAUGE-ORGANIZING-LEMMA-001` | `BOOK_01/05` | `§05.8.V` | `OPEN` | `PROOF-TARGET` |
+| `D0-ISOTROPIZATION-MECH-001` | `BOOK_01/07` | `§07.10.1` | `LEAN_PROVED` | `PROOF-TARGET` |
+| `D0-VNEXT-FESHBACH-TOWER-COMPATIBILITY-OWNER-001` | `BOOK_02/03` | `§03.21` | `OPEN` | `PROOF-TARGET` |
+| `D0-ALBERT-SM-SUBGROUP-REPRESENTATION-OWNER-001` | `BOOK_02/04` | `§04.11` | `UNPROVED` | `PROOF-TARGET` |
+| `D0-CVFT-001B` | `BOOK_04/06/07/08` | `§04.1` | `OPEN` | `PROOF-TARGET` |
+| `D0-HODGE-LINKS-001` | `BOOK_04/07` | `§07.41` | `OPEN` | `PROOF-TARGET` |
+| `D0-CKM-K0-001` | `BOOK_04/08` | `§04.4.5` | `OPEN` | `PROOF-TARGET` |
+| `D0-CVFT-F5` | `BOOK_04/08` | `§04.4.9` | `OPEN` | `PROOF-TARGET` |
+| `D0-MESON-K0-001` | `BOOK_04/08` | `§04.4.3` | `OPEN` | `PROOF-TARGET` |
+| `D0-PASSPORT-ICECUBE-HESE-001` | `BOOK_04/08` | `§08.45` | `OPEN` | `PROOF-TARGET` |
+| `D0-TOWER-STOP-NOEXT-001` | `BOOK_05/01` | `§01.14` | `OPEN` | `PROOF-TARGET` |
+| `D0-INDUCTIVE-SPECTRAL-TRIPLE-OWNER-001` | `BOOK_07/02` | `§02.15.2` | `OPEN` | `PROOF-TARGET` |
+| `D0-DUSTY-PLASMA-001` | `BOOK_07/06` | `§06.40` | `OPEN` | `PROOF-TARGET` |
+| `D0-CVFT-F2` | `BOOK_07/08` | `§07.45` | `OPEN` | `PROOF-TARGET` |
+| `D0-PASSPORT-SPARC-001` | `BOOK_07/08` | `§08.47` | `OPEN` | `PROOF-TARGET` |
+
+## Single-book entries for Books 04, 08 and 09
+
+| Claim | Book | Section | Lean status | Release status |
+|---|---|---|---|---|
+| `D0-CLIFFORD-SINGLE-GAUGE-SECTOR-001` | `BOOK_04` | `§04.8` | `OPEN` | `PROOF-TARGET` |
+| `D0-CLIFFORD-THREE-INDEPENDENT-FAMILIES-001` | `BOOK_04` | `§04.8` | `OPEN` | `PROOF-TARGET` |
+| `D0-COMPLETION-RESIDUAL-COLLAPSE-001` | `BOOK_04` | `§04.0` | `LEAN_PROVED` | `PROOF-TARGET` |
+| `D0-CVFT-F3` | `BOOK_04` | `§04.CVFT.F3` | `OPEN` | `CERT-CLOSED` |
+| `D0-EDGE-001` | `BOOK_04` | `§04.8` | `OPEN` | `DEPRECATED` |
+| `D0-EDGE-002` | `BOOK_04` | `§04.8` | `OPEN` | `PROOF-TARGET` |
+| `D0-GRADING-MINIMAL-COMPLETION-SELECTION-001` | `BOOK_04` | `§04.0` | `LEAN_PROVED` | `PROOF-TARGET` |
+| `D0-HIGGS-PHASON-CONDENSATION-OWNER-001` | `BOOK_04` | `§04.16.7` | `OPEN` | `PROOF-TARGET` |
+| `D0-HYPERCHARGE-GRAPH-FLOW-OWNER-001` | `BOOK_04` | `§04.11` | `OPEN` | `PROOF-TARGET` |
+| `D0-INVARIANT-GENERATION-BRIDGE-001` | `BOOK_04` | `§04.4.1` | `LEAN_PROVED` | `PROOF-TARGET` |
+| `D0-LEPTON-INDIRECT-COEFFICIENT-OWNER-001` | `BOOK_04` | `§04.8` | `OPEN` | `PROOF-TARGET` |
+| `D0-LEPTON-PUISEUX-DECIMAL-SECTION-001` | `BOOK_04` | `§04.8` | `OPEN` | `PROOF-TARGET` |
+| `D0-LEPTON-YUKAWA-HIERARCHY-OWNER-001` | `BOOK_04` | `§04.16.7` | `OPEN` | `PROOF-TARGET` |
+| `D0-PMNS-DELTACP-PI0-001` | `BOOK_04` | `§04.5.5` | `OPEN` | `PROOF-TARGET` |
+| `D0-PRIM-HIGGS-SSB-SIGN-001` | `BOOK_04` | `§04.16.7` | `OPEN` | `PROOF-TARGET` |
+| `D0-PRIM-WINDING-METRIC-001` | `BOOK_04` | `§04.16.2` | `OPEN` | `PROOF-TARGET` |
+| `D0-SEDENION-D0-REPRESENTATION-FUNCTOR-001` | `BOOK_04` | `§04.8` | `OPEN` | `PROOF-TARGET` |
+| `D0-UNIFIED-EDGE-SPINE-001` | `BOOK_04` | `§04.8` | `LEAN_PROVED` | `PROOF-TARGET` |
+| `D0-CMB-IDS-SMOOTHING-OWNER-001` | `BOOK_08` | `§08.COSMOLOGY-CLOSURE` | `OPEN` | `PROOF-TARGET` |
+| `D0-CMB-PHASON-SPECTRUM-OWNER-001` | `BOOK_08` | `§08.COSMOLOGY-CLOSURE` | `OPEN` | `PROOF-TARGET` |
+| `D0-CVFT-F8` | `BOOK_08` | `§08.12` | `OPEN` | `PROOF-TARGET` |
+| `D0-H0-EVOLVING-W-001` | `BOOK_08` | `§08.13` | `OPEN` | `PROOF-TARGET` |
+| `D0-INFLATIONLESS-EARLY-UNIVERSE-OWNER-001` | `BOOK_08` | `§08.49` | `OPEN` | `PROOF-TARGET` |
+| `D0-PASSPORT-DESI-BAO-001` | `BOOK_08` | `§08.48` | `OPEN` | `PROOF-TARGET` |
+| `D0-PHASON-COORDINATE-FUNCTOR-OWNER-001` | `BOOK_08` | `§08.51` | `LEAN_PROVED` | `PROOF-TARGET` |
+| `D0-PHASON-WZ-EXPLICIT-FUNCTION-001` | `BOOK_08` | `§08.51` | `OPEN` | `PROOF-TARGET` |
+| `D0-PHASON-WZ-LOGDET-WINDOW-OWNER-001` | `BOOK_08` | `§08.12.5` | `OPEN` | `PROOF-TARGET` |
+| `D0-SDE-K0-001` | `BOOK_08` | `§08.12.3` | `OPEN` | `PROOF-TARGET` |
+
+## Check the scope against the ledger
+
+Run from the repository root. The comparison includes repeated rows
+and verifies both status columns along with the recorded book and section.
+
+```sh
+python3 -B - <<'PY'
+from collections import Counter
+from pathlib import Path
+import csv
+reg = Path("02_REGISTRY")
+fields = ("claim_id", "book", "section", "lean_status", "release_status")
+with (reg / "claims.csv").open(encoding="utf-8", newline="") as f:
+    expected = Counter(tuple(row[k] for k in fields) for row in csv.DictReader(f)
+                       if row["release_status"] == "PROOF-TARGET" or row["lean_status"] == "OPEN")
+text = (reg / "OPEN_PROOF_TARGETS_AUDIT.md").read_text(encoding="utf-8")
+actual = Counter(tuple(s.strip().strip("`") for s in line.split("|")[1:6])
+                 for line in text.splitlines() if line.startswith("| `D0-"))
+if actual != expected:
+    raise SystemExit((expected - actual, actual - expected))
+print(sum(actual.values()), "matching rows")
+PY
+```
