@@ -2695,7 +2695,7 @@ The [review for one family](../02_REGISTRY/gr_assembly/reviews/one-history-gr-co
 ## 02.43 A word refinement with a fixed graph fiber
 
 A raw vertex walk and a word refinement count different objects. In
-§02.15.2 distinct rules for continuing a walk give different counts.
+[§02.15.5](#02155-what-an-endpoint-forgets) allowing or forbidding immediate returns gives 15,708 or 14,990 walks of length two.
 For the following test keep the 33 graph vertices as labels at every
 level and choose four copies of the binary language with no adjacent
 ones as a base. This choice of base and multiplicity is an input.
@@ -2712,18 +2712,18 @@ can be checked one step at a time.
 * Give a nonempty word ending in 0 mass $\varphi^{-n}$ and a word ending
   in 1 mass $\varphi^{-(n+1)}$. At a 0 the two children split the mass
   in the ratio $\varphi^{-1}$ to $\varphi^{-2}$ by the
-  [partition identity](../03_FORMALIZATION/D0/GRClosure/M1InvolutiveReturn.lean).
+  [partition identity](../03_FORMALIZATION/D0/GRClosure/M1InvolutiveReturn.lean#L21-L29).
   At a 1 the only child ends in 0 and retains the mass. In lexicographic
   order the left endpoint of a cylinder therefore agrees with that of
   its 0-child. Track 1 checks levels 1 through 9 in the golden field.
-* For the weighted path, constrain each successive difference by the
+* On the [weighted path](../04_CERTIFICATES/vp_track1_m1_base_fiber_refinement.py#L186-L213), bound the absolute value of each successive difference by the
   corresponding cylinder mass. Summing the bounds gives the distance
   between left endpoints, attained by the endpoint coordinate itself.
   This calculation uses the weighted difference operator. The diagonal
-  operator of §02.15.2 still commutes with the projection in that example.
+  operator of [§02.15.2](#02152-bratteli-refinement-and-the-finite-dirac-compatible-leg) still commutes with its initial projection.
 * A nearest-neighbor walk can move at most one edge per step. Track 1
-  checks the specified integer walk through step 7. In the Lean ratio
-  `m1_dynamical_light_cone_unity` the same positive scale appears in
+  checks the [integer walk and a two-edge control](../04_CERTIFICATES/vp_track1_m1_base_fiber_refinement.py#L246-L277) through step 7 and step 1 respectively. In the draft Lean ratio
+  [`m1_dynamical_light_cone_unity`](../03_FORMALIZATION/D0/GRClosure/M1InvolutiveReturn.lean#L31-L36) the same positive scale appears in
   numerator and denominator. Physical units of length and duration
   require an independent comparison.
 
@@ -2731,16 +2731,16 @@ can be checked one step at a time.
 
 Use the [registered questions](../02_REGISTRY/frontier/root_operator_frontier.csv)
 and [finite examples](../04_CERTIFICATES/vp_track4_root_frontier_q8_resolution.py)
-together. `D0-ROOT-OPERATOR-COMPLETION-PROGRAM-001` keeps the following
-distinctions.
+together. Each row starts with the obstruction in `D0-ROOT-OPERATOR-COMPLETION-PROGRAM-001`.
+The additional examples change the operators, data or normalizations. Their conclusions apply to the changed inputs.
 
-| Question | What is tested | Remaining application |
+| Question | Registered test and comparison | Remaining application |
 |---|---|---|
-| R1 · `D0-REPRESENTATION-RECONSTRUCTION-MAXIMALITY-NOGO-001` | On the three zone coordinates the joint commutant of the chosen degree and adjacency matrices has dimension one. The equal-size control has dimension five. | Specify the representation and permitted tests on the full carrier. |
-| R2 · `D0-ARCHIVE-CONTRACTION-NOGO-001` | The row-normalized example puts both nonconstant quotient eigenvalues in $(-4/5,0)$. | Derive the normalization and the controlled sector for the physical transfer. |
-| R3 · `D0-SCENE-NATIVE-MULTISCALE-TOWER-NOGO-001` | The word refinement changes the continuation rule. | Identify the physically realized refinement and its spectral comparison. |
-| R4 · `D0-LEPTON-BRANCH-SELECTOR-MAXIMALITY-NOGO-001` | The chosen score distinguishes six assignments on the test data. | Derive the score and the admissible assignment before testing a physical branch. |
-| R5 · `D0-ALPHA-LOG-CESARO-MEASURABILITY-NOGO-001` | The [multiplicity calculation](../03_FORMALIZATION/D0/GRClosure/R5CliffordFockDichotomy.lean) fixes dimension seven at normalization $1/5$. Allowing the normalization to vary admits a rational weight at every dimension. | Justify a weight independently of the target. The exclusion for natural logarithms retains its hypothesis about $\log\varphi$. |
+| R1 · `D0-REPRESENTATION-RECONSTRUCTION-MAXIMALITY-NOGO-001` | [Three trivial copies](../03_FORMALIZATION/D0/Representation/FinitePathRepresentation.lean#L24-L57) leave a nine-dimensional matrix block. On these three coordinates the joint commutant of the chosen degree and adjacency matrices has dimension one. The equal-size control gives five. | Specify the representation and permitted tests on the full carrier. |
+| R2 · `D0-ARCHIVE-CONTRACTION-NOGO-001` | The [archive Laplacian](../03_FORMALIZATION/D0/Cosmology/ArchiveContractionCriterion.lean#L20-L66) has radius 24. For the row-normalized adjacency the two nonconstant quotient eigenvalues lie in $(-4/5,0)$. | Derive the normalization, norm and controlled sector for the physical transfer. |
+| R3 · `D0-SCENE-NATIVE-MULTISCALE-TOWER-NOGO-001` | On the full graph the constant vector gives the [Rayleigh quotient](../03_FORMALIZATION/D0/Spectral/SceneNativeMultiscaleTower.lean#L23-L52) $718/33>\varphi^3$. The [word refinement](#0243-a-word-refinement-with-a-fixed-graph-fiber) counts a different set of histories. | Identify the physically realized refinement and its spectral comparison. |
+| R4 · `D0-LEPTON-BRANCH-SELECTOR-MAXIMALITY-NOGO-001` | On seven points [two labelled permutations](../04_CERTIFICATES/vp_root_r4_lepton_branch.py) have the same cycle type $(4,3)$. On three zone coordinates the score $\operatorname{Tr}(D^2PDP^{-1})$ with $D=\operatorname{diag}(24,22,20)$ distinguishes six permutation matrices $P$. | Justify the readout and relate the two sets of labels before assigning generations. |
+| R5 · `D0-ALPHA-LOG-CESARO-MEASURABILITY-NOGO-001` | The [unit limit](../03_FORMALIZATION/D0/Spectral/AlphaLogCesaroMeasurability.lean#L19-L44) is $1/(3\log\varphi)<1<12288/5$. In the [draft multiplicity calculation](../03_FORMALIZATION/D0/GRClosure/R5CliffordFockDichotomy.lean#L165-L179) the target gives $c\,2^d=128/5$. At $c=1/5$ the internal dimension is seven. Every $d\ge0$ admits a rational $c$. | Justify the weight independently of the target. The [stronger exclusion](../03_FORMALIZATION/D0/GRClosure/R5CliffordFockDichotomy.lean#L60-L63) for nonzero rational weights assumes $\log\varphi\notin\mathbb Q(\varphi)$. |
 
 
 **What the selector tests establish.** Freeze the input before running
@@ -2753,10 +2753,10 @@ candidate, bases or coefficients first.
 
 Historical manuscript provenance has been moved to [02_REGISTRY/LEGACY_CROSSWALK.md](../02_REGISTRY/LEGACY_CROSSWALK.md). Use the hypotheses in the revised sections and the [current evidence register](../02_REGISTRY/claims.csv) when citing a result.
 
-[^b02-9]: Q8 hamiltonian minimality; forcing: D0-Q8-DEDEKIND-MINIMALITY-001, Dedekind 1897
-[^b02-12]: forcing: D0-DIM-LADDER-COMPACT-001
+[^b02-9]: For `D0-Q8-DEDEKIND-MINIMALITY-001` compare the [argument at order at most eight](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0171a-the-quaternion-representation-of-the-signed-roles) and the [table calculations](../03_FORMALIZATION/D0/Claims/Q8DedekindMinimality.lean#L129-L208). The [earlier note](https://github.com/gvakhrushev/d0_15/blob/4f12d7d340234f388c719a9c7b42dd9ba3c51bdf/01_BOOKS/BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#L2707) attributes the historical result to Dedekind.
+[^b02-12]: [`D0-DIM-LADDER-COMPACT-001`](../03_FORMALIZATION/D0/Claims/DimLadderCompact.lean#L46-L79) uses a prescribed step ratio. The value at $D=4$ is a normalization test.
 [^b02-18]: The finite order witness is explicit. The physical capacity map remains open.
-[^b02-38]: forcing: BOOK_02 §02.13
+[^b02-38]: [§02.13.7](#02137-laboratory-isolation-operator-lemma) proves the projection inequality directly. The numerical lower bound requires the additional clock-sector hypothesis or its restriction to the laboratory.
 [^b02-42]: The three physical identifications require separate maps from the cochain spaces.
 
 ## 02.V16-CHANNEL-BALANCE — fixed-tick finite budget

@@ -79,7 +79,7 @@ A theory using the [verification contract](../03_FORMALIZATION/D0/Foundation/Ver
 | experiment | OBS | result code `c_OBS` in frame `L_n` | what to compare on repetition |
 | theory | SYS | rules generating the assertions, when finitely presentable | which rules and assertions are in force |
 
-The table motivates typing. Within a fixed encoding, one can choose `Can(s) := min_⪯ [s]_≡` if the order is well founded. An effective choice additionally needs a way to find the minimum.
+With the total order above, choose `Can(s) := min_⪯ [s]_≡`. An effective choice additionally needs a way to find the minimum.
 
 ### 01.1.1 Σ is not a tautology (per-component bottom-reduction)
 
@@ -2148,7 +2148,7 @@ A=\begin{pmatrix}
 \end{pmatrix},
 $$
 
-The off-diagonal blocks consist entirely of ones. This uses the incidence rule in §01.8.
+All the off-diagonal blocks consist of ones by C2 and C3. This recovers the incidence rule of §01.8 for the given partition.
 
 ### Carrier invariants and honest spectrum
 
@@ -2976,11 +2976,11 @@ readable records at each step.
 
 | Question | Further input to test | Consequence within the stated model |
 |---|---|---|
-| Can the readers disagree with a prediction? | Both alternatives are possible and the comparison must be exact. | Records that require opposite answers must remain distinguishable. Orthogonality uses the measurement model in Book 00 §00.3a. |
-| Which relative scale survives reuse? | Require $xG_x=G_x$ for $G_x=\mathbb Z+\mathbb Zx$ and the hypotheses in §01.6. | The golden split has $p=\varphi^{-1}$ and $1-p=p^2$. |
+| Can the readers disagree with a prediction? | Both alternatives are possible and the comparison must be exact. | Records that require opposite answers must remain distinguishable. Orthogonality uses the [measurement model in Book 00 §00.3a](BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#003a-exact-verification-forces-orthogonal-registration-supports). |
+| Which relative scale survives reuse? | Take $1/2\le x<1$, independent repetitions and $xG_x=G_x$ for $G_x=\mathbb Z+\mathbb Zx$. | The [integer comparison test](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#066a-step-weights-and-the-golden-split) gives $x=p=\varphi^{-1}$ and $1-p=p^2$. |
 | When can one record recover the initial signed role? | Use the eight states, the specified left translations and a sign-sensitive detector (§§01.7.1A, 01.25). | The quaternion model admits a separating record. |
-| What do two timing cuts cost? | Fix the two-bit row, allow both questions, and require exact one-way recovery with the query either known or unknown when sending. | Two messages suffice after the question, four are needed before it. Appending these budgets to a common nine-state shell gives counts 11 and 13. |
-| Which edges follow? | Exclude all within-zone edges and require every cross-zone pair (§01.22a). | The resulting graph is $K(9,11,13)$. |
+| What do two timing cuts cost? | Fix the two-bit row, allow both questions, and require exact one-way recovery with the query either known or unknown when sending. | [Two messages suffice after the question, four are needed before it](#how-many-messages-must-arrive-before-the-question). Appending these budgets to a common nine-state shell gives counts 11 and 13. |
+| Which edges follow? | In a simple undirected graph with parts of these sizes require [C2 and C3 in §01.20](#orbital-rigidity-for-a-fixed-partition). | Neighbourhood equality propagates one edge between each pair of parts to the whole block and excludes internal edges. The graph is $K(9,11,13)$. |
 
 For instance, equal weights pass a normalized two-way split. They fail
 the additional scale test because $G_{1/2}=\tfrac12\mathbb Z$ and
@@ -2997,7 +2997,7 @@ and for the observations required after the step.
 
 ### Checking a detector along a tower
 
- Start with
+Start with
 [finite observations](../03_FORMALIZATION/D0/Condensed/LightVerificationSheaf.lean)
 and check that pulling an observation to a finer stage preserves its value.
 The [column-finite matrices](../03_FORMALIZATION/D0/Condensed/ColumnFiniteSolidTower.lean)
@@ -3011,7 +3011,7 @@ the bound and the compatible readouts.
 
 ### Which map is available?
 
- The registered claim
+The registered claim
 `D0-ADLER-WEISS-PARTITION-OWNER-001` uses `ASSUMP-ADLER-WEISS`.
 [Its Lean interface](../03_FORMALIZATION/D0/Bridge/AdlerWeissBridge.lean)
 accepts two propositions as inputs. For the specific matrix acting by
@@ -3024,17 +3024,17 @@ $(x,y)\mapsto(y,x+y)$ the following constructions give a direct test.
    integer vector, so the two actions agree on the quotient.
 3. [Check surjectivity](../03_FORMALIZATION/D0/Condensed/GoldenTorusSurjectivity.lean)
    using `torusCode_surjective`.
-4. [Examine possible ambiguity](../03_FORMALIZATION/D0/Condensed/TorusMeasureUniqueness.lean).
-   Equality in the open unit square identifies planar representatives.
-   Uniqueness of the words representing a point requires a separate argument.
+4. [Examine possible ambiguity](../03_FORMALIZATION/D0/Condensed/TorusMeasureUniqueness.lean#L128-L139).
+   Equal torus points with both representatives in the open unit square have the same representative.
+   Even there, [two distinct words](#01212-from-a-word-to-a-dynamical-system) can have that representative.
    The boundary lines and their countably many translates have zero area.
    The unique normalized stationary pair in `parryArea_stationary_unique`
    solves a two-state equation. Identifying the pushforward of a symbolic
    measure with Haar measure and assigning a physical clock remain separate
    questions.
 
-Check the sign of the matrix before using this construction for the
-return map in Book 06 §06.30a.1.
+For [Book 06 §06.30a.1](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0630a1-toral-markov-coding-and-its-boundary), use the
+[inverse matrix and coordinate swap](#01214-growth-rate-and-symbolic-coding) and check access to the past.
 
 ## Apparatus — sources & open obligations
 

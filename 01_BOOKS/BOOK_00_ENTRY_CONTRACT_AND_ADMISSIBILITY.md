@@ -816,14 +816,14 @@ makes its assumptions explicit. Two distinct line labels there express
 an input of the model. Establishing independent access still requires
 an experiment or a proof about the proposed apparatus.
 
-**An additional normalization test.** Suppose a complete cut has two
+**An additional normalization test.** Apply [§00.3](#003-admissible-measurement-skeleton) to a complete cut with two
 alternatives of cost $c$ and $2c$, where $c>0$. Assume positive
 multiplicative weights on the integer multiples of $c$ and require the
 weights of the two alternatives to sum to one. Writing $p=w(c)$ gives
 $p+p^2=1$, so $p=\varphi^{-1}$ and $w(nc)=p^n$. At this *fixed*
 unit, the pair $(2c,4c)$ has sum $p^2+p^4=7-4\varphi<1$. If the unit
-is free, taking $c'=2c$ gives a normalized cut again. The calculation
+is free, take $c'=2c$ and **rescale the weight** to $w'(nc')=p^n$. This restores normalization. The calculation
 leaves the absolute price, the choice of exhaustive cut and the two-use
 rule open. Extending the weight to arbitrary real costs needs a further
-condition such as monotonicity. Compare the [finite checks](../04_CERTIFICATES/vp_track3_endogenous_action_unification.py)
+condition such as monotonicity. Compare the [finite checks at depths 1 through 8](../04_CERTIFICATES/vp_track3_endogenous_action_unification.py#L130-L159)
 and [the price of a history](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0330a-work-and-information-along-a-history).
