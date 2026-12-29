@@ -313,3 +313,202 @@ theorem paid_cut_law (p : ℝ) (hp : 0 < p) (hp1 : p < 1) (base : ℕ)
 #print axioms paid_cut_law
 
 end D0.PaidPreparation
+
+/-! Checking a statement with an untrusted line, ONE_COMPARISON_RU (247)–(256).
+The reduction from almost sure success to absence of a profitable old packet
+uses the repeated experiment in the text. In particular it is NOT assumed
+that admission of a formal address makes it physically readable. -/
+namespace D0.PaidPreparation
+
+/-- A positive decision on the observations must be sound for the entire
+fibre. Losing the current reading need only permit *one* false alternative. -/
+theorem requires_origin {S Z : Type*} (read : S → Z) (equal live : S → Prop) (z : Z)
+    (honest : ∀ s, read s = z → live s → equal s)
+    (replace : ∀ s, read s = z → ¬ live s → ∃ t, read t = z ∧ ¬ equal t) :
+    (∃ accept : Z → Bool, accept z = true ∧ ∀ s, accept (read s) = true → equal s) ↔
+    ∀ s, read s = z → live s := by
+  classical
+  constructor
+  · rintro ⟨accept, yes, sound⟩ s hs
+    by_contra dead
+    obtain ⟨t, ht, no⟩ := replace s hs dead
+    exact no (sound t (by rw [ht, yes]))
+  · intro all
+    refine ⟨fun y => decide (y = z), by simp, ?_⟩
+    intro s ok
+    have h : read s = z := of_decide_eq_true ok
+    exact honest s h (all s h)
+
+/-- Before each next packet the consumed signs plus its full price are
+already covered by the seed and past slots. No borrowing from later clocks. -/
+theorem prefetched (cost slots : ℕ → ℝ) (D q : ℝ)
+    (bound : ∀ i, cost i ≤ D)
+    (reserve : ∀ n, -q ≤ ∑ i ∈ Finset.range n, (slots i - cost i)) (n : ℕ) :
+    ∑ i ∈ Finset.range (n+1), cost i ≤ D + q + ∑ i ∈ Finset.range n, slots i := by
+  have h := reserve n
+  rw [Finset.sum_sub_distrib] at h
+  rw [Finset.sum_range_succ]
+  linarith [bound n]
+
+/-- Extra signs required to keep the first n packet budgets nonnegative. -/
+noncomputable def shortage : ℕ → (ℕ → ℝ) → ℝ
+  | 0, _ => 0
+  | n+1, x => max 0 (shortage n (fun i => x (i+1)) - x 0)
+
+theorem shortage_iff (n : ℕ) (x : ℕ → ℝ) (a : ℝ) :
+    shortage n x ≤ a ↔ ∀ m ≤ n, -a ≤ ∑ j ∈ Finset.range m, x j := by
+  induction n generalizing x a with
+  | zero => simp [shortage]
+  | succ n ih =>
+    rw [shortage, max_le_iff, sub_le_iff_le_add, ih]
+    constructor
+    · rintro ⟨ha, h⟩ (_|m) hm
+      · simpa using ha
+      · rw [Finset.sum_range_succ']
+        linarith [h m (by omega)]
+    · intro h
+      refine ⟨by simpa using h 0 (Nat.zero_le _), ?_⟩
+      intro m hm
+      have k := h (m+1) (by omega)
+      rw [Finset.sum_range_succ'] at k
+      linarith
+
+/-- At a fixed window the observable is whether a verdict is still
+unavailable. Stationarity is only used on the shorter, overlapping windows. -/
+theorem drift_bound {V : Type*} [Fintype V] (n : ℕ) (w : V → ℝ) (x : V → ℕ → ℝ)
+    (B : ℝ) (pending : V → ℝ) (hw : ∀ v, 0 ≤ w v) (hb : 0 ≤ B)
+    (upper : ∀ v, x v 0 ≤ B) (pos : ∀ v, 0 ≤ pending v)
+    (unresolved : ∀ v, (∀ m ≤ n+1, 0 ≤ ∑ j ∈ Finset.range m, x v j) → 1 ≤ pending v)
+    (shift : (∑ v, w v * shortage n (fun i => x v (i+1))) =
+      ∑ v, w v * shortage n (x v)) :
+    ∑ v, w v * x v 0 ≤ B * ∑ v, w v * pending v := by
+  have point (v : V) : x v 0 ≤ shortage n (fun i => x v (i+1)) - shortage n (x v) +
+      B * pending v := by
+    have mono : shortage n (x v) ≤ shortage (n+1) (x v) := by
+      apply (shortage_iff _ _ _).mpr
+      intro m hm
+      exact (shortage_iff _ _ _).mp le_rfl m (by omega)
+    have nn (y : ℕ → ℝ) : 0 ≤ shortage n y := by
+      have h := (shortage_iff n y _).mp le_rfl 0 (Nat.zero_le _)
+      simpa using h
+    by_cases h : shortage (n+1) (x v) ≤ 0
+    · have k := unresolved v (by simpa using (shortage_iff _ _ _).mp h)
+      have m := mul_le_mul_of_nonneg_left k hb
+      linarith [nn (fun i => x v (i+1)), upper v]
+    · rw [shortage] at h mono
+      rw [max_eq_right (by simp only [max_le_iff, le_refl, true_and] at h
+                           exact le_of_not_ge h)] at mono
+      linarith [mul_nonneg hb (pos v)]
+  have le := Finset.sum_le_sum (s := Finset.univ) (fun v _ =>
+    mul_le_mul_of_nonneg_left (point v) (hw v))
+  simp only [mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib, shift,
+    sub_self, zero_add, mul_left_comm (w _) B, ← Finset.mul_sum] at le
+  exact le
+
+/-- Repeated finite experiments after a funded beginning. No rate is
+specified for the decreasing mass of inconclusive observations. -/
+def eventualTest (drift : ℝ) : Prop :=
+  ∃ B : ℝ, 0 ≤ B ∧ ∀ ε : ℝ, 0 < ε →
+    ∃ (n m : ℕ) (w : Fin m → ℝ) (x : Fin m → ℕ → ℝ) (pending : Fin m → ℝ),
+      (∀ v, 0 ≤ w v) ∧ (∑ v, w v) = 1 ∧ (∀ v, x v 0 ≤ B) ∧ (∀ v, 0 ≤ pending v) ∧
+      (∀ v, (∀ l ≤ n+1, 0 ≤ ∑ j ∈ Finset.range l, x v j) → 1 ≤ pending v) ∧
+      (∑ v, w v * shortage n (fun i => x v (i+1))) = (∑ v, w v * shortage n (x v)) ∧
+      (∑ v, w v * x v 0) = drift ∧ (∑ v, w v * pending v) ≤ ε
+
+theorem no_gain_of_test {d : ℝ} (h : eventualTest d) : d ≤ 0 := by
+  obtain ⟨B, hb, test⟩ := h
+  by_contra! hd
+  have b : 0 < B + 1 := by linarith
+  obtain ⟨n, _, w, x, p, hw, _, up, pos, unresolved, shift, eq, small⟩ :=
+    test (d/(B+1)) (div_pos hd b)
+  have le := drift_bound n w x B p hw hb up pos unresolved shift
+  rw [eq] at le
+  have a := le.trans (mul_le_mul_of_nonneg_left small hb)
+  rw [← mul_div_assoc, le_div_iff₀ b] at a
+  nlinarith
+
+/-- The code need only attain the entropy rate arbitrarily closely for
+one finite size at a time. All packet costs here are expected costs. -/
+theorem port_ceiling (slots entropy : ℝ) (admit : ℕ → ℝ → Prop)
+    (codes : ∀ ε : ℝ, 0 < ε → ∃ k : ℕ, 0 < k ∧ ∃ c, admit k c ∧ c < k * (entropy + ε))
+    (noSaving : ∀ k c, admit k c → k * slots ≤ c) :
+    slots ≤ entropy := by
+  by_contra! h
+  obtain ⟨k, hk, c, a, small⟩ := codes (slots-entropy) (sub_pos.mpr h)
+  rw [show entropy + (slots - entropy) = slots by ring] at small
+  exact (not_lt_of_ge (noSaving k c a)) small
+
+/-- Strict relative entropy including zero actual masses. -/
+private theorem atom_gap {x y : ℝ} (hx : 0 ≤ x) (hy : 0 < y) :
+    0 ≤ y-x + x*Real.log x - x*Real.log y ∧
+    (y-x + x*Real.log x - x*Real.log y ≤ 0 → x = y) := by
+  by_cases h : x = y
+  · subst x
+    simp
+  suffices k : 0 < y-x + x*Real.log x - x*Real.log y from
+    ⟨k.le, fun bad => False.elim (k.not_ge bad)⟩
+  rcases hx.eq_or_lt with h0 | pos
+  · rw [← h0]
+    simpa using hy
+  have ne : y / x ≠ 1 := fun e => h ((div_eq_one_iff_eq pos.ne').mp e).symm
+  have d := mul_lt_mul_of_pos_left (Real.log_lt_sub_one_of_pos (div_pos hy pos) ne) pos
+  rw [Real.log_div hy.ne' pos.ne', mul_sub, mul_sub, mul_div_cancel₀ _ pos.ne'] at d
+  linarith
+
+variable {W : Type*} [Fintype W]
+
+/-- (256) pays for one extra sign on each late trial. Even one missing
+word or a positive probability of delay gives a strict contradiction. -/
+theorem entropy_clock (p : ℝ) (hp : 0 < p) (hp1 : p < 1)
+    (len : W → ℕ) (s : W → ℝ) (late : ℝ) (hl : 0 ≤ late) (hs : ∀ i, 0 ≤ s i)
+    (mass : ∑ i, s i = 1) (norm : ∑ i, p ^ len i = 1)
+    (limit : (∑ i, s i * (len i : ℝ)) + late ≤
+      -(∑ i, s i * Real.log (s i)) / (-Real.log p)) :
+    late = 0 ∧ s = fun i => p ^ len i := by
+  have hn : 0 < -Real.log p := neg_pos.mpr (Real.log_neg hp hp1)
+  let gap (i : W) := p ^ len i - s i + s i * Real.log (s i) - s i * Real.log (p ^ len i)
+  have each (i : W) : 0 ≤ gap i := (atom_gap (hs i) (pow_pos hp (len i))).1
+  have total : (∑ i, gap i) + late * (-Real.log p) ≤ 0 := by
+    have z := (le_div_iff₀ hn).mp limit
+    simp only [gap, Finset.sum_sub_distrib, Finset.sum_add_distrib, norm, mass,
+      Real.log_pow, ← mul_assoc, ← Finset.sum_mul]
+    linarith
+  have nonneg : 0 ≤ ∑ i, gap i := Finset.sum_nonneg (fun i _ => each i)
+  have zl : late * (-Real.log p) = 0 :=
+    le_antisymm (by linarith) (mul_nonneg hl hn.le)
+  refine ⟨(mul_eq_zero.mp zl).resolve_right hn.ne', ?_⟩
+  funext i
+  apply (atom_gap (hs i) (pow_pos hp (len i))).2
+  have h := Finset.single_le_sum (s := Finset.univ) (fun j _ => each j) (Finset.mem_univ i)
+  exact h.trans (by linarith)
+
+/-- Composition with the existing deadline test and paid history theorem.
+A clock per word is used here only after the physical timing test. -/
+theorem origin_paid_cut (p : ℝ) (hp : 0 < p) (hp1 : p < 1) (base : ℕ)
+    (len clock : W → ℕ) (s : W → ℝ) (late : ℝ) (hl : 0 ≤ late) (hs : ∀ i, 0 ≤ s i)
+    (mass : ∑ i, s i = 1) (norm : ∑ i, p ^ len i = 1)
+    (floor : ∀ i, base + 2 * len i ≤ clock i)
+    (timely : late = 0 → ∀ i, 0 < s i → clock i ≤ base + 2 * len i)
+    (admit : ℕ → ℝ → Prop)
+    (codes : ∀ ε : ℝ, 0 < ε → ∃ k : ℕ, 0 < k ∧ ∃ c, admit k c ∧
+      c < k * (-(∑ i, s i * Real.log (s i)) / (-Real.log p) + ε))
+    (test : ∀ k c, admit k c → eventualTest (k * ((∑ i, s i * (len i : ℝ)) + late) - c)) :
+    late = 0 ∧ (∀ i, clock i = base + 2 * len i) ∧
+      (∀ i, s i = p ^ (clock i - len i) / p ^ base) ∧
+      (∑ i, s i * (len i : ℝ)) = -(∑ i, s i * Real.log (s i)) / (-Real.log p) := by
+  obtain ⟨zl, law⟩ := entropy_clock p hp hp1 len s late hl hs mass norm
+    (port_ceiling _ _ admit codes (fun k c a => sub_nonpos.mp (no_gain_of_test (test k c a))))
+  have full : (∑ i, s i) + late = 1 := by rw [mass, zl, add_zero]
+  apply paid_cut_law p hp hp1 base len clock s late full norm floor (timely zl)
+  exact (paired_iff s _ late (fun i => pow_pos hp _) full norm).mpr ⟨zl, law⟩
+
+#print axioms requires_origin
+#print axioms prefetched
+#print axioms shortage_iff
+#print axioms drift_bound
+#print axioms no_gain_of_test
+#print axioms port_ceiling
+#print axioms entropy_clock
+#print axioms origin_paid_cut
+
+end D0.PaidPreparation
