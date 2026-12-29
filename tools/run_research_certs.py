@@ -34,6 +34,9 @@ import pilot_historical_inputs
 import receipt_inputs
 
 ROOT = Path(__file__).resolve().parents[1]
+# Git can enumerate a sibling's half-created or disappearing commondir.
+# Only registration and removal share this lock. Certificates run in parallel.
+_WORKTREE_LOCK = threading.Lock()
 CERT_DIR = "02_REGISTRY/research/certificates"
 TIMEOUT_DECL = re.compile(r"# D0_CI_TIMEOUT_SECONDS=([0-9]+)")
 
@@ -216,7 +219,10 @@ def run_certificate(repo: Path, commit: str, cert: str, log_dir: Path,
         with tempfile.TemporaryDirectory(prefix="d0-research-cert-") as temp:
             sandbox = Path(temp).resolve() / "tree"
             try:
-                git(repo, "worktree", "add", "--detach", str(sandbox), replay_commit)
+                with _WORKTREE_LOCK:
+                    if cancelled.is_set():
+                        raise CancelledError()
+                    git(repo, "worktree", "add", "--detach", str(sandbox), replay_commit)
                 source = sandbox / cert
                 if not source.resolve().is_relative_to(sandbox):
                     raise ValueError("Certificate must resolve inside its isolated worktree")
@@ -290,7 +296,8 @@ def run_certificate(repo: Path, commit: str, cert: str, log_dir: Path,
                     result["status"] = "MUTATION"
             finally:
                 if sandbox.exists():
-                    git(repo, "worktree", "remove", "--force", str(sandbox))
+                    with _WORKTREE_LOCK:
+                        git(repo, "worktree", "remove", "--force", str(sandbox))
     except CancelledError:
         result["status"] = "CANCELLED"
     except Exception as error:

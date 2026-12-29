@@ -11,6 +11,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from unittest.mock import patch
@@ -302,6 +303,37 @@ class ReplayTests(unittest.TestCase):
         self.assertNotEqual(result["head_after"], result["commit"])
         self.assertIn(b"committed change", (logs / "tracked.patch").read_bytes())
 
+    def test_worktree_changes_are_serialized_even_on_certificate_failure(self) -> None:
+        original_git = runner.git
+        operations = []
+
+        def observe(repo, *args):
+            if args[:2] in (("worktree", "add"), ("worktree", "remove")):
+                operations.append((args[1], runner._WORKTREE_LOCK.locked()))
+            return original_git(repo, *args)
+
+        with patch.object(runner, "git", observe):
+            result, _ = self.run_one("fail.py", "raise SystemExit(7)\n")
+        self.assertEqual((result["status"], result["returncode"]), ("FAIL", 7), result)
+        self.assertEqual(operations, [("add", True), ("remove", True)])
+        self.assertFalse(runner._WORKTREE_LOCK.locked())
+
+    def test_cancelled_waiter_does_not_register_a_worktree(self) -> None:
+        cert = self.certificate("waiting.py", "raise SystemExit(1)\n")
+        commit = self.commit()
+        cancelled = threading.Event()
+
+        @contextlib.contextmanager
+        def cancel_before_checkout():
+            cancelled.set()
+            yield
+
+        with patch.object(runner, "_WORKTREE_LOCK", cancel_before_checkout()), \
+                patch.object(runner, "git", wraps=runner.git) as calls:
+            result = runner.run_certificate(self.repo, commit, cert, self.root / "logs", cancelled)
+        self.assertEqual(result["status"], "CANCELLED", result)
+        self.assertFalse(any(call.args[1:3] == ("worktree", "add") for call in calls.call_args_list))
+
     def test_parallel_generators_have_independent_products(self) -> None:
         barrier = self.root / "barrier"
         barrier.mkdir()
@@ -323,7 +355,7 @@ class ReplayTests(unittest.TestCase):
         logs = self.root / "parallel-logs"
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             results = runner.replay(self.repo, commit, certs, 2, logs)
-        self.assertEqual([result["status"] for result in results], ["PASS", "PASS"])
+        self.assertEqual([result["status"] for result in results], ["PASS", "PASS"], results)
         self.assertFalse((self.repo / "common-product.json").exists())
         self.assertEqual(json.loads((logs / "results.json").read_text())["commit"], commit)
         self.assertEqual(self.git("worktree", "list", "--porcelain").count("worktree "), 1)

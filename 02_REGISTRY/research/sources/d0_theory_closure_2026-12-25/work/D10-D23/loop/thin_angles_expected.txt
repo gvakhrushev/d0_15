@@ -1,0 +1,4 @@
+Four frames. Odd rank 34/40, six even rows 40/40, five 39/40.
+j=2: 72 signed probes, replacing A by I fails in 10, reversing the correction in 12.
+j=6: 72 signed probes, replacing A by I fails in 10, reversing the correction in 12.
+Square signs: 8/256 meet both rows, 28 further cases meet only the first.

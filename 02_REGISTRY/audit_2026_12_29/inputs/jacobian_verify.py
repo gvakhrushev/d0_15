@@ -1,8 +1,13 @@
 """Independent, standard-library rank and determinant check of the exported rational matrices."""
 from pathlib import Path
 import json,sys
+from hashlib import sha256
 from fractions import Fraction as Q
 from math import lcm
+
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE. Verification needs assertions.")
+
 def eliminate(mat):
     B,scale=[],1
     for row in mat:
@@ -29,10 +34,31 @@ def eliminate(mat):
 assert eliminate([[Q(0),Q(1,3)],[Q(2,5),Q(4)]])==(2,Q(-2,15))
 assert eliminate([[Q(1,7),Q(2,3)],[Q(2,7),Q(4,3)]])==(1,Q(0))
 source=Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).with_name('degree_jacobian.json')
-D=json.loads(source.read_text())
-assert D['selected_internal']==list(range(8)) and list(map(Q,D['point'].values()))==[Q(1,7)+Q(i,11) for i in range(14)]
+def unique(pairs):
+    result = dict(pairs)
+    assert len(result) == len(pairs), 'duplicate JSON key'
+    return result
+
+D=json.loads(source.read_text(), object_pairs_hook=unique)
+assert D['revision'] == '1cc7a6992de75eafaacb1e1072604421b3f9aca2'
+assert D['input'] == ('02_REGISTRY/research/certificates/'
+                      'a4d_resolved_curved_stationary_e2_stationarity_deg_reduce_check.py')
+names = ('forward_step_1_50', 'rational_exact', 'cleared_exact', 'reduced_exact')
+assert set(D['matrices']) == set(names)
+assert D['selected_internal'] == list(range(8))
+assert {k: Q(v) for k, v in D['point'].items()} == {
+    f'f{i}': Q(1,7) + Q(i,11) for i in range(14)
+}
+# A change outside the 8+6 minor can leave every rank and determinant intact.
+# Pin the full published export, ignoring whitespace and object key order.
+canonical = json.dumps(D, sort_keys=True, separators=(',', ':')).encode()
+assert sha256(canonical).hexdigest() == (
+    'd3d70044829165783eacc083991be3bb5d59fcb542d659d3a17664f6ea931e4f'
+), 'different E(2) export'
+
 A={}
-for name,M in D['matrices'].items():
+for name in names:
+    M = D['matrices'][name]
     L=A[name]=[list(map(Q,row)) for row in M['rows']]
     assert len(L)==20 and all(len(row)==14 for row in L)
     ranks=[]

@@ -8,7 +8,7 @@ python3 -B run.py --write …  записать вывод вместо свер
 
 Числа сверяются с относительным допуском 1e-6 и абсолютным 1e-9, остальной текст дословно.
 """
-import os, re, subprocess, sys, time
+import math, os, re, subprocess, sys, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -30,6 +30,7 @@ SLOW = {"lattice_modes": [], "retained_letters": [], "flat_spectrum": [], "frame
 }
 SCRIPT = {"staggered_A": "staggered", "staggered_C": "staggered"}
 NUM = re.compile(r"[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
+NONFINITE = re.compile(r"(?<!\w)(?:nan|inf(?:inity)?)(?!\w)", re.IGNORECASE)
 
 
 def same(got, want):
@@ -37,9 +38,12 @@ def same(got, want):
     if len(a) != len(b):
         return f"разное число слов: {len(a)} и {len(b)}"
     for x, y in zip(a, b):
+        p, q = NUM.findall(x), NUM.findall(y)
+        if (NONFINITE.search(x) or NONFINITE.search(y)
+                or any(not math.isfinite(float(number)) for number in p + q)):
+            return f"нечисловой или бесконечный результат: {x!r}, {y!r}"
         if x == y:
             continue
-        p, q = NUM.findall(x), NUM.findall(y)
         if NUM.sub("#", x) != NUM.sub("#", y) or len(p) != len(q):
             return f"{x!r} вместо {y!r}"
         for u, v in zip(map(float, p), map(float, q)):
