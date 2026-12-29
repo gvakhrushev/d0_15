@@ -770,7 +770,7 @@ At level $n$ use $M_n=(n+2)^4$ labels. Project one step by reducing modulo $M_n$
 
 ### 02.10.3 Finite strict-selection note (millennium P vs NP framing archived)
 
-> **Archived (`millennium_legacy`):** The historical P vs NP complexity discussion (`D0-PVSNP-LYAPUNOV-M1-001`, `ASSUMP-GLOBAL-LYAPUNOV-POTENTIAL`, [HeatTraceLyapunov](../03_FORMALIZATION/D0/Complexity/HeatTraceLyapunov.lean)) has been moved to 90_ARCHIVE/millennium_legacy/README.md. Only the elementary finite uniqueness conditional on a supplied strict selector survives.
+> **Archived (`millennium_legacy`):** The historical P vs NP complexity discussion (`D0-PVSNP-LYAPUNOV-M1-001`, `ASSUMP-GLOBAL-LYAPUNOV-POTENTIAL`, [HeatTraceLyapunov](../03_FORMALIZATION/D0/Complexity/HeatTraceLyapunov.lean)) has been retired from the active core scope (legacy archive removed). Only the elementary finite uniqueness conditional on a supplied strict selector survives.
 ## 02.11 Matter, baryon, meson and hadron proof blocks
 
 *Status: Frozen empirical cross-reference (Book 04).* Distinguish three types of matter calculation, detailed in [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md).
@@ -1987,7 +1987,7 @@ This is an identity in the chosen representation. Using it for probabilities sti
 
 ### 02.27.1 Fixed-resolution matrix trace bound (Navier–Stokes framing archived)
 
-> **Archived (`millennium_legacy`):** The historical fluid-regularity framing (`D0-HYDRO-NO-BLOWUP-KAPPA-001`, [LatticeHydroNoBlowup](../03_FORMALIZATION/D0/Dynamics/LatticeHydroNoBlowup.lean)) has been moved to 90_ARCHIVE/millennium_legacy/README.md. No continuum fluid regularity claim follows from a fixed-resolution matrix bound.
+> **Archived (`millennium_legacy`):** The historical fluid-regularity framing (`D0-HYDRO-NO-BLOWUP-KAPPA-001`, [LatticeHydroNoBlowup](../03_FORMALIZATION/D0/Dynamics/LatticeHydroNoBlowup.lean)) has been retired from the active core scope (legacy archive removed). No continuum fluid regularity claim follows from a fixed-resolution matrix bound.
 ## 02.28 Born/EPR assumption split
 
 Finite normalization (§02.22.1) needs nonnegative responses with positive sum and the recovery equation $p_i\sum_j r_j=r_i$. Using a trace requires specified effects
@@ -2007,7 +2007,7 @@ The [finite check](../04_CERTIFICATES/vp_d0_composition_real_quotient.py) uses a
 
 ### Conditional two-label selector note (Hodge framing archived)
 
-> **Archived (`millennium_legacy`):** The historical Hodge-analogy two-label selector (`D0-HODGE-M1-REDUCTIO-001`, `ASSUMP-HODGE-ALGEBRAIC-FORCING`, [HodgeAlgebraicRealization](../03_FORMALIZATION/D0/Topology/HodgeAlgebraicRealization.lean)) has been moved to 90_ARCHIVE/millennium_legacy/README.md. Section `§02.28 Born/EPR assumption split` above is unaffected.
+> **Archived (`millennium_legacy`):** The historical Hodge-analogy two-label selector (`D0-HODGE-M1-REDUCTIO-001`, `ASSUMP-HODGE-ALGEBRAIC-FORCING`, [HodgeAlgebraicRealization](../03_FORMALIZATION/D0/Topology/HodgeAlgebraicRealization.lean)) has been retired from the active core scope (legacy archive removed). Section `§02.28 Born/EPR assumption split` above is unaffected.
 ## 02.29 Phase-unfolding and residue-branch theorem
 
 For a tick `n↦n+1` and phase circumference `τ`, write `n=a+tq`. Relative to `a` the phase is `t(q−mτ)` modulo `τ`. Near a return this gives a slowly drifting branch for each residue class.
@@ -2030,7 +2030,7 @@ The quotient `280/8=35` is an average. Interpreting it as a common count per sig
 
 ### Spectral reflection note (Riemann framing archived)
 
-> **Archived (`millennium_legacy`):** The historical reflection fixed-point note (`D0-RIEMANN-AXIS-M1-001`, `ASSUMP-PACKAGING-REFLECTION-SYMMETRY`, [CriticalAxisM1](../03_FORMALIZATION/D0/Spectral/CriticalAxisM1.lean)) has been moved to 90_ARCHIVE/millennium_legacy/README.md. The Riemann hypothesis lies outside the finite calculation.
+> **Archived (`millennium_legacy`):** The historical reflection fixed-point note (`D0-RIEMANN-AXIS-M1-001`, `ASSUMP-PACKAGING-REFLECTION-SYMMETRY`, [CriticalAxisM1](../03_FORMALIZATION/D0/Spectral/CriticalAxisM1.lean)) has been retired from the active core scope (legacy archive removed). The Riemann hypothesis lies outside the finite calculation.
 ## 02.30 Phase-unfolding master chain
 
 For comparison across scales write the registration and phase as
@@ -2081,7 +2081,7 @@ Each use needs a return criterion, a visibility filter and the map from residues
 
 ### Scene adjacency nullity note (BSD framing archived)
 
-> **Archived (`millennium_legacy`):** The historical BSD-analogy framing (`D0-BSD-RANK-PASSPORT-001`, `D0-KERNEL-ZONE-SPLIT-001`, [BSDRankNullityPassport](../03_FORMALIZATION/D0/Synthesis/BSDRankNullityPassport.lean)) has been moved to 90_ARCHIVE/millennium_legacy/README.md. The active finite fact is simply that the adjacency matrix of $K(9,11,13)$ has rank 3 and nullity $(9-1)+(11-1)+(13-1)=30$.
+> **Archived (`millennium_legacy`):** The historical BSD-analogy framing (`D0-BSD-RANK-PASSPORT-001`, `D0-KERNEL-ZONE-SPLIT-001`, [BSDRankNullityPassport](../03_FORMALIZATION/D0/Synthesis/BSDRankNullityPassport.lean)) has been retired from the active core scope (legacy archive removed). The active finite fact is simply that the adjacency matrix of $K(9,11,13)$ has rank 3 and nullity $(9-1)+(11-1)+(13-1)=30$.
 ## 02.31 Φ as primitive positive-response capacity
 
 To apply §02.9 to an evolution, identify the one-use weight `p` and the two-use weight `p²` and show that these are the complete outcomes at the first stop. Normalization gives

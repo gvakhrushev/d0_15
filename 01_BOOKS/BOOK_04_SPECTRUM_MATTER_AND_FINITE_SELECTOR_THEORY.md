@@ -520,7 +520,7 @@ In `D0.Algebra.AlbertJordan` the pair has charge $2X_{\nu^c}$. On the branch $X=
 
 To start on the full locus, use `normalized_neutral_iff`. Among anomaly-free rows the conditions $2X_{\nu^c}=0$, $X_{e^c}=1$ and $X_{u^c}<X_{d^c}$ together are equivalent to $X=Y$. The first two fix $a=1/6$ and $s=1/2$ in §04.11. The order fixes $t=-1/2$. All three conditions are inputs.
 
-The charged-scalar control `D0-MAJORANA-BL-SCALAR-COMPENSATION-NOGO-001` permits `2b + qφ = 0` through `qφ = -2b`. The charge theorem takes uncompensated neutrality as a premise. The [frozen-scene calculation in §04.11](#majorana-frozen-scene) tests whether the fixed carrier supplies that premise.
+The charged-scalar control `D0-MAJORANA-BL-SCALAR-COMPENSATION-NOGO-001` permits `2b + qφ = 0` through `qφ = -2b`. The charge theorem takes uncompensated neutrality as a premise. The [frozen-scene calculation in §04.11](#0411-sm-facing-finite-gauge-decomposition) tests whether the fixed carrier supplies that premise.
 
 ### Muon ratio from the Lucas proposal
 
@@ -712,7 +712,7 @@ The [zone test](../04_CERTIFICATES/vp_hypercharge_flow_weyl_nogo.py) and [curren
 **A sufficient condition.** Supply the six states, a common charge readout through the three zone sums with zero value at zero, and a sixth state in the adjacency kernel (`ASSUMP-KERNEL-CHARGE-LOCALIZATION`). All three sums then vanish for that state, hence $b=0$ on the chosen plane (`D0-HYPERCHARGE-BL-DIRECTION-BRIDGE-001`). The [converse fails](../04_CERTIFICATES/vp_hypercharge_bl_direction_bridge.py) if one reads only the first zone and the state is supported at a single vertex in the second. Neither the physical readout nor the branch follows from the graph.
 <a name="majorana-frozen-scene"></a>
 
-**Does the graph require a Majorana term?** The [charge result of §04.8](#majorana-albert-charge) assumes uncompensated neutrality. It implies $2b=0$. Conversely, $b=0$ permits the term but cannot force a nonzero mass.
+**Does the graph require a Majorana term?** The [charge result of §04.8](#048-charged-leptons-as-a-concrete-finite-variational-selector-family) assumes uncompensated neutrality. It implies $2b=0$. Conversely, $b=0$ permits the term but cannot force a nonzero mass.
 
 1. The rank-four sector contains two copies of the two-dimensional representation, with square average $-1$ per copy. A separate [test of a proposed pairing](../03_FORMALIZATION/D0/Representation/RoleRealStructureNoGo.lean) uses the regular carrier with multiplicities. If a surjective $J$ sends $R_i$ into the left convolution algebra, its image commutes with $R_j$. Neither $R_i$ nor $R_i^{-1}$ does, since $ij=-ji$. Thus this $J$ cannot preserve the specified axis up to inversion. This leaves other pairing conditions open.
 2. In the 33-dimensional vertex representation, the adjacency kernel consists of vectors summing to zero on each zone. Every automorphism-invariant covector is zone-constant and annihilates this kernel. A singlet coordinate in the six-field charge space is a different object. Comparing codimensions on different spaces cannot prove or disprove the required identification.
@@ -1140,7 +1140,7 @@ $$
  B=2\frac{\ell_+ -\ell_c}{\ell_++\ell_c},\qquad D=B-A,\quad P=I-\frac{DD^\top}{D^\top D}.
 $$
 
-Each ratio is $2\tanh(\Delta\Phi/2)=\Delta\Phi+O(|\Delta\Phi|^3)$. For $E=\lambda g$ on the patch the [rational estimator](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/delivery.py) is
+Each ratio is $2\tanh(\Delta\Phi/2)=\Delta\Phi+O(|\Delta\Phi|^3)$. For $E=\lambda g$ on the patch the rational estimator is
 
 $$
  \widehat K=\frac{P(A+B)}{-A\cdot B},\qquad
@@ -1158,13 +1158,13 @@ $$
 
 Use $P(A+B)=2\det(B,A)(-D_2,D_1)/|D|^2$ in coordinates $1,2$. The determinant is $ac(a+c)\det(T,K)/2+O(ac(a+c)^2)$ and $-A\cdot B\sim ac$. Hence $\widehat K=K+O(a+c)$ even for unequal spacings. The second quotient gives the signed derivative along the tangent. For a smooth symmetric step $\pm h$ the errors are $O(h^2)$ by parity and Taylor expansion. With comparable spacings of order $h$, errors $o(h^2)$ in the scales and $o(h)$ in the two endpoint values of $\lambda$ suffice for convergence at a fixed nonzero speed.
 
-These are limits. Even with the metric fixed, reflecting a circular arc in its chord preserves its two endpoint readings and all kinetic tensors, while changing the curvature vector. The metric condition, the rank and the regularity have to be checked independently. The [integer comparison](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_fields.py) keeps both signs and tests the two sectors before combining them.
+These are limits. Even with the metric fixed, reflecting a circular arc in its chord preserves its two endpoint readings and all kinetic tensors, while changing the curvature vector. The metric condition, the rank and the regularity have to be checked independently. The integer comparison keeps both signs and tests the two sectors before combining them.
 
 ### Comparing the two field conventions
 
-In the circle and line calculation the logarithms of the two test fields are rotated by $U=\tfrac15\left(\begin{smallmatrix}3&-4\\4&3\end{smallmatrix}\right)$. In the [unrotated comparison](https://github.com/gvakhrushev/d0_15/blob/66386793c6d1aa5543ab3f562102f8082a2c9124/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L7239-L7323) the signed price has the opposite sign to the action $W$. First restore the sign of $W$. If $x_a$ is the local derivative density with respect to $\ell_a$, the covector in log coordinates is $z_a=\ell_a x_a$. Its limit is $3\det(e)b_a$ by §07.53. Thus $z'=Uz$ in the limit, while $x'=Ux$ generally fails.
+In the circle and line calculation the logarithms of the two test fields are rotated by $U=\tfrac15\left(\begin{smallmatrix}3&-4\\4&3\end{smallmatrix}\right)$. In the unrotated comparison the signed price has the opposite sign to the action $W$. First restore the sign of $W$. If $x_a$ is the local derivative density with respect to $\ell_a$, the covector in log coordinates is $z_a=\ell_a x_a$. Its limit is $3\det(e)b_a$ by §07.53. Thus $z'=Uz$ in the limit, while $x'=Ux$ generally fails.
 
-At the common centre of the circle $|z|^2\to 2$ in either convention. For both signs at $n=256,1024,4096$ the [finite error](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md#три-показания-двух-полей) $\|z'-Uz\|_\infty$ is below $3/(4n^2)$ for the circle and the line. Omitting the factors $\ell_a$ gives an error above $1/10$ for the circle on every tested mesh. This comparison does not rotate the physical addresses or exchange their payment rights.
+At the common centre of the circle $|z|^2\to 2$ in either convention. For both signs at $n=256,1024,4096$ the [finite error](../05_EXPERIMENTS/CausalIntervals/README.md) $\|z'-Uz\|_\infty$ is below $3/(4n^2)$ for the circle and the line. Omitting the factors $\ell_a$ gives an error above $1/10$ for the circle on every tested mesh. This comparison does not rotate the physical addresses or exchange their payment rights.
 
 ## Apparatus — sources & open obligations
 

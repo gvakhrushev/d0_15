@@ -1917,7 +1917,7 @@ For length $m$ per chain the counts are $10\binom m2$ and $10\binom m3$. A match
 | 0, 1, 2, 3 | 4 | $5/12,1/12$ | $17/42,19/210$ |
 | 0, 2, 1, 3 | 5 | $3/10,1/30$ | $5/18,5/126$ |
 
-Restriction to the old vertices restores exactly the original order. The [two-wire test](https://github.com/gvakhrushev/d0_15/blob/66386793c6d1aa5543ab3f562102f8082a2c9124/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L5978-L6035) has width two for any positive number of turns. Even counting only chains on each wire gives limiting lower bounds $1/4,1/24$. This rules out using those coordinates directly as a volume sample. [The next test](#0642-a-test-using-only-the-event-order) also handles interacting chains.
+Restriction to the old vertices restores exactly the original order. The two-wire test has width two for any positive number of turns. Even counting only chains on each wire gives limiting lower bounds $1/4,1/24$. This rules out using those coordinates directly as a volume sample. [The next test](#0642-a-test-using-only-the-event-order) also handles interacting chains.
 
 **The measure must come from an independent registration rule.** On one coordinate region $\Omega^2\eta$ at constant intensity $\rho$ per physical volume and $\eta$ at intensity $\rho\Omega^4$ produce the same Poisson law in coordinates. Conformal rescaling preserves causal order. No count of chains can distinguish the resulting data. Separate the number of names, their Golden mass and the calibrated volume. Changing an encoding must not create new physical volume without a measured reason.
 
@@ -1941,7 +1941,7 @@ $$
  \psi=-9000(A^2+B^2)-10800AB+6480(A+B)-1080 .
 $$
 
-The [flat integrals](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_clocks.py) give $\langle\psi^2\rangle=712800/7$. The linearized standard deviation of the energy estimate is about $319.1/(\tau^2\sqrt N)$. A single pass saves work. It still takes many points to resolve a small signal.
+The flat integrals give $\langle\psi^2\rangle=712800/7$. The linearized standard deviation of the energy estimate is about $319.1/(\tau^2\sqrt N)$. A single pass saves work. It still takes many points to resolve a small signal.
 
 For a deterministic comparison the errors in dimensionless moments must be $o(\tau^2)$. Uniform absolute errors $o(\tau^4)$ in both squared durations and $o(\tau^2)$ in the fields suffice with the correct measure and sample. A common constant clock factor preserves the zero test. A bias varying with the event need not. [Metric cell volumes and the cone boundary](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#comparing-one-issued-record-with-its-price) give an alternative on a regular grid.
 
@@ -1951,13 +1951,13 @@ For a deterministic comparison the errors in dimensionless moments must be $o(\t
 
 There is a sharper limitation even with fixed directions. In flat space let $g_{ij}=g(v_i,v_j)$. Add $c\,t^4(g_{ij}^2-1)/3$ to every squared chord time at $t=r$ and $t=r/2$. The estimate of every scalar product is unchanged. The inferred sectional data become $c(1-g_{ij}^2)$, precisely those of $R_{abcd}=c(g_{ac}g_{bd}-g_{ad}g_{bc})$. The Bianchi identity and the unused chord still agree. Constant fields now give the false result $E=-3cg$. Even the same-ray times are unaltered.
 
-The [exact control](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_geodesics.py) uses $c=1$. It explains the fourth-order accuracy requirement on the squared times. A common change of unit acts on the radii as well. It cannot turn zero curvature into this signal.
+The exact control uses $c=1$. It explains the fourth-order accuracy requirement on the squared times. A common change of unit acts on the radii as well. It cannot turn zero curvature into this signal.
 
 ## 06.42 A test using only the event order
 
 **Pairs and triples can both be right on the wrong order.** Here is a finite example. Take 25 chains of nine vertices each. Choose 202 different ordered pairs of chains. Add one arrow per pair, from the last of the bottom $a$ vertices of the first chain to the first of the top $b$ vertices of the second. Use $(a,b)=(2,4)$ on 200 pairs, $(4,4)$ on one and $(2,2)$ on one. Take the transitive closure.
 
-The central vertices form an antichain of size 25. No chain can cross twice. Each added arrow contributes $ab$ pairs and $ab(a+b-2)/2$ triples. If $C_k$ counts strict chains in increasing order and $f_k=C_k/(N)_k$ uses the falling factorial, the [225 events](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_order.py) give
+The central vertices form an antichain of size 25. No chain can cross twice. Each added arrow contributes $ab$ pairs and $ab(a+b-2)/2$ triples. If $C_k$ counts strict chains in increasing order and $f_k=C_k/(N)_k$ uses the falling factorial, the 225 events give
 
 $$
  C_2=2520,\quad C_3=5352,\quad C_4=6019,\qquad
@@ -2007,7 +2007,7 @@ $$
 
 Indeed one can split a smaller cover to size $w$. For each ordered composition of $N$ the expected number of labelled partitions is $N!\prod_i\chi_{n_i}$. The ratios $\chi_{k+1}/\chi_k$ decrease, so balancing maximizes the product. Divide by $w!$ and bound the probability of at least one partition by its expected count.
 
-For $N=225$ and $w=25$ this is below $3.15\cdot10^{-140}$. The bound is for a fixed sampling model and a fixed test. Selection after searching intervals, correlations or a different measure require their own analysis. The [order command](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md#проверить-только-порядок) needs no clock to falsify this specific sampling model. A compatible order alone supplies neither volume nor a dynamical law.
+For $N=225$ and $w=25$ this is below $3.15\cdot10^{-140}$. The bound is for a fixed sampling model and a fixed test. Selection after searching intervals, correlations or a different measure require their own analysis. The [order command](../05_EXPERIMENTS/CausalIntervals/README.md) needs no clock to falsify this specific sampling model. A compatible order alone supplies neither volume nor a dynamical law.
 
 For example, pass `{"N":5,"edges":[[0,1],[0,2],[1,3],[2,3],[3,4]]}` as the contents of `order.json` to `interval.py --order order.json`. The two chains `(0,1,3,4)` and `(2)` cover all events. The incomparable pair `(1,2)` proves that one chain cannot suffice.
 
@@ -2049,7 +2049,7 @@ $$
 
 Consequently a stage with no increase in the number of occupied names is a permutation with unit transmission. If the initial mass is one and each binary split uses one codeword of integer length per transition, $p^a+p^b=p^m$ forces the child lengths to be $m+1,m+2$. Both exceed $m$ and $2p^{m+2}<p^m$. This argument neither determines the order of the two letters nor covers a split into packets of codewords.
 
-Multiplying every amplitude at a stage by the same factor below one leaves a normalized report unchanged. The absolute bound can then fail. Also, when paths interfere, a reported terminal name need not resolve them. The [balance with a common output](https://github.com/gvakhrushev/d0_15/blob/4c084f7ead7b8272a39009a9694a67aa1f3ca204/90_ARCHIVE/d0_m1_necessity_2026_12_23/independence/FLOW_RU.md#3-если-несколько-путей-дают-один-результат) specifies the extra evidence needed from the credits. The [two experiments in Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price) retain their own calibration. Neither experiment requires recording the path during coherent transfer.
+Multiplying every amplitude at a stage by the same factor below one leaves a normalized report unchanged. The absolute bound can then fail. Also, when paths interfere, a reported terminal name need not resolve them. The balance with a common output specifies the extra evidence needed from the credits. The [two experiments in Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price) retain their own calibration. Neither experiment requires recording the path during coherent transfer.
 
 ### 06.43.1 Operational derivation of no-amplification from M1 and the first-return deadline
 
