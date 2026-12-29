@@ -6,7 +6,7 @@ import math
 import re
 import tarfile
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from fractions import Fraction as F
 from statistics import NormalDist
 
@@ -68,8 +68,10 @@ def darling(text):
     for line in text.splitlines():
         if not line.startswith(r"{\bf ") or "&" not in line:
             continue
-        label, z, _, _, _, days, zdot, vdot = columns(line)
+        label, z, lines, epochs, _, days, zdot, vdot = columns(line)
         name = label[5:-1].replace("$-$", "-").replace(" ", "_")
+        if name == "0738+313_B":
+            require((lines, epochs) == ("1", "2"), "two-epoch single component")
         dz, sz, half_z = value_error(zdot)
         dv, sv, half_v = value_error(vdot)
         row = Rate("GBT_HI", name, F(z.split("(")[0]), F(days), dz, sz, dv, sv,
@@ -82,7 +84,7 @@ def darling(text):
 
 def dates(text):
     labels = [str(k) + chr(65+i) for k, n in enumerate((5, 8, 10), 1) for i in range(n)]
-    observations, mismatch = {}, []
+    observations, utc, mismatch = {}, {}, []
     for line in text.splitlines():
         fields = columns(line)
         if len(fields) != 10 or not re.fullmatch(r"[123][A-Z]", fields[2]):
@@ -91,21 +93,30 @@ def dates(text):
         sn = F(fields[9].split()[0])
         require(name not in observations and sn > 0, "exposure " + name)
         observations[name] = (mjd, sn)
+        # Diagnostic reading of the anomalous separator in the printed 1E start.
+        stamp = datetime.fromisoformat(fields[3].replace("00:54.53", "00:54:53"))
+        utc[name] = F((stamp-datetime(1858, 11, 17)) // timedelta(seconds=1), 86400)
         if day != date(1858, 11, 17) + timedelta(days=int(mjd)):
             mismatch.append(name)
     require(list(observations) == labels, "exposure set")
     require(mismatch == ["1D", "1E"], "unexpected MJD/calendar discrepancy")
     starts = [mjd for mjd, sn in observations.values()]
     require((min(starts), max(starts)) == (starts[0], starts[-1]), "endpoints")
+    require(r"$509 - 603~\nm$" in text and 509*F(8, 5) > 603, "forest window after a phi step")
     require("weighting the observation dates of the individual exposures by their S/N" in text,
             "exposure weights")
-    epochs = []
+    epochs, calendar = [], []
     for k in ("1", "2", "3"):
         batch = [obs for label, obs in observations.items() if label.startswith(k)]
-        epochs.append(sum(t*w for t, w in batch) / sum(w for t, w in batch))
+        weight = sum(w for t, w in batch)
+        epochs.append(sum(t*w for t, w in batch) / weight)
+        calendar.append(sum(utc[n]*w for n, (t, w) in observations.items() if n.startswith(k)) / weight)
     quoted = re.findall(r"\\Delta t_([23])=\s*([\d.]+) ~\{\\rm yr\}", text)
     require(quoted == [("2", "0.87"), ("3", "1.96")], "reported epochs")
+    utc_years = [(e-calendar[0])/YEAR for e in calendar[1:]]
+    require([round(v, 2) for v in utc_years] == [F(v) for k, v in quoted], "UTC epoch check")
     return dict(days_1A_3J=starts[-1] - starts[0], calendar_mismatch=mismatch,
+                utc_days=utc["3J"]-utc["1A"], utc_years=utc_years,
                 printed_sn_years=[(e - epochs[0]) / YEAR for e in epochs[1:]],
                 quoted_years=[F(v) for k, v in quoted])
 
@@ -163,10 +174,30 @@ def discrete(low, high, timing, ref):
     minimum = min(gbt, key=gbt.get)
     close(gbt[minimum], ref, "minimum_separation_factor")
     lengths = dict(csv=timing["csv_days"] / YEAR, first_last=timing["days_1A_3J"] / YEAR,
-                   epochs=timing["quoted_years"][-1], printed_sn=timing["printed_sn_years"][-1])
+                   epochs=timing["quoted_years"][-1], printed_sn=timing["printed_sn_years"][-1],
+                   utc=timing["utc_days"]/YEAR, utc_epochs=timing["utc_years"][-1])
     tests = {r.name: {label: one_jump(r, years) for label, years in lengths.items()} for r in high}
     require(all(min(values.values()) > gbt[minimum] for values in tests.values()), "binding row")
     return dict(binding=minimum, minimum=gbt[minimum], low=gbt, high=tests)
+
+
+def response_control(low, high, timing):
+    # If labelled z lies between first and last usable redshifts, a complete
+    # phi step has amplitude >= (1-1/phi)*(1+z) > (3/8)*(1+z).
+    margin = []
+    for r in low + high:
+        years = (r.days if r in low else max(timing["csv_days"], timing["utc_days"])) / YEAR
+        envelope = (abs(r.dz) + 5*r.sz)*years
+        margin.append(F(3, 8)*(1+r.z)/envelope)
+    require(min(margin) > 30000, "conservative single-step margin")
+    # Three times (0,1/2,1), errors represented by weights (eps,1,1).
+    # A jump just after the first time is weakly visible to the fitted slope.
+    eps = F("1e-8")
+    response = 6*eps/(1+5*eps)
+    row, = [r for r in low if r.name == "B0218+357"]
+    envelope = (abs(row.dz) + 5*row.sz)*row.days/YEAR
+    require(response*(1+row.z) < envelope, "small slope despite a full step")
+    return dict(conservative_margin=min(margin), three_epoch_response=response)
 
 
 def tails(z):
@@ -274,7 +305,14 @@ def covariance_controls(low, high):
     robust = {r.name: fit([best, r]) for r in high}
     intervals = {r.name: rounding([best, r]) for r in high}
     require(all(hi < -Q999 for lo, hi in intervals.values()), "exploratory minimax sensitivity")
+    # Also stress the independence assumption with the two chosen weights held fixed.
+    sb = high[0].sv
+    total = 1/best.sv**2 + 1/sb**2
+    variance = (total + 2*F("0.13")/(best.sv*sb))/total**2
+    cross = sensitivity(robust[high[0].name]["A"], math.sqrt(variance))
+    require(cross["p_exclude"] > ALPHA, "instrument independence matters")
     return dict(hypothetical_pair=tests, fixed_worst_case=worst, minimax_gbt=best.name,
+                fixed_pair_at_cross_correlation_013=cross,
                 exploratory_minimax=robust, minimax_rounding_z=intervals)
 
 
@@ -285,5 +323,6 @@ def run():
     low, high, timing = reconcile(csv_data, source_text(source1, "ms-emulapj.tex"),
                                   source_text(source2, "ESPRESSO_DRIFT_3.tex"))
     return dict(timing=timing, discrete=discrete(low, high, timing, reference["leg_a_literal_discrete_tick"]),
+                response=response_control(low, high, timing),
                 registered=continuous(low, high, reference["leg_b_continuous_si_bridge"]),
                 exploratory=covariance_controls(low, high))

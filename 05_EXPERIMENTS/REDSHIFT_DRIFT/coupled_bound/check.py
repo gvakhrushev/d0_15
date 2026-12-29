@@ -10,6 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import direct
+import radial
 
 
 def encode(value):
@@ -23,6 +24,7 @@ def main():
     parser.add_argument("--json", action="store_true", help="include intermediate values and controls")
     args = parser.parse_args()
     report = dict(direct=direct.run())
+    report["radial"] = radial.run(report["direct"]["registered"]["joint"])
     if args.json:
         print(json.dumps(report, indent=2, sort_keys=True, default=encode, allow_nan=False))
         return
@@ -39,6 +41,16 @@ def main():
     print("Exploratory only, arbitrary GBT correlations, independent instruments")
     print(f"fixed worst p = {tests['fixed_worst_case']['p_exclude']:.9g}, "
           f"minimax p = {tests['exploratory_minimax']['SB2_pixel']['p_exclude']:.9g}")
+
+    rc = report["radial"]
+    fit = rc["fits"]["joint"]
+    print(f"D0-RDEC-01 GLS Q = {fit['chi2']:.9f}, df = 5, p = {fit['p_value']:.9g}")
+    print(f"Six means Q <= 25, df = 6, tail = {rc['coverage']['tail']:.9g}")
+    print("Under the shared ruler and drift identities, k*(rho_3 - rho_6) > 1/400")
+    for comparison in ("pair", "all_six"):
+        for key, values in rc["sharp"][comparison].items():
+            lower, upper = values["interval"]
+            print(f"{comparison:8} {lower} < {key} < {upper}")
 
 
 if __name__ == "__main__":
