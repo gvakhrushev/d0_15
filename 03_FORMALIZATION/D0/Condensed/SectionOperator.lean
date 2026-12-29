@@ -1,4 +1,5 @@
 import D0.Condensed.SectionGolden
+import D0.Condensed.SectionChannels
 
 /-!
 # Golden operators on glued sections
