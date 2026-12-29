@@ -981,19 +981,19 @@ The [integer step law](../03_FORMALIZATION/D0/Bridge/PhiDiscreteRG.lean#L6-L21) 
 
 ## 06.26 Fluctuations of a finite archive source
 
-Assume a centered real readout $|\mathsf A_k|\le a=\delta_0^8/30$. Set $Z_k=\mathsf A_k/a$. Bounding $e^{tz}$ by its chord on $[-1,1]$ gives $\mathbb E e^{tZ_k}\le\cosh t\le e^{t^2/2}$. [Lean](../03_FORMALIZATION/D0/Probability/SubgaussianArchive.lean) proves the projection bound for centered finite laws.
+Assume a centered real readout $|\mathsf A_k|\le a=\delta_0^8/30$. Set $Z_k=\mathsf A_k/a$. For $z\in[-1,1]$ the chord bound $e^{tz}\le\cosh t+z\sinh t$ gives $\mathbb E e^{tZ_k}\le\cosh t\le e^{t^2/2}$. [Lean](../03_FORMALIZATION/D0/Probability/SubgaussianArchive.lean#L55-L105) proves the projection estimate for a centered finite law and a supplied positive bound. The scale $a$ is an input.
 
-For $N^{-1/2}\sum_{k=1}^N Z_k$, independence or conditional centering given the past lets us iterate the bound at $t/\sqrt N$. Marginal centering alone fails. If every $Z_k$ repeats the same fair sign, the variance of the sum after rescaling is $N$.
+For $N^{-1/2}\sum_{k=1}^N Z_k$ with $N\ge1$, independence or conditional centering given the past lets us iterate the bound at $t/\sqrt N$. The conditional factor is at most $e^{t^2/(2N)}$ at each step. Marginal centering alone fails. If every $Z_k$ repeats the same fair sign, the variance of the sum after rescaling is $N$.
 
-**Exact Gaussian comparison for one law.** In `D0-HST-ARCHIVE-001` the same eight atoms $x_i=\pm e_j/5$ carry mass $1/8$ at every stage. Let $G$ be standard Gaussian in four dimensions. Independently choose a uniform axis $J$ and put $X=e_J\operatorname{sign}(G_J)/5$. For $c=\sqrt{\pi/2}/5<1$,
+**Exact Gaussian comparison for one law.** In `D0-HST-ARCHIVE-001` the [same eight atoms](../03_FORMALIZATION/D0/Probability/FiniteArchiveMeasure.lean#L21-L52) $x_i=\pm e_j/5$, $1\le j\le4$, carry mass $1/8$ at every stage. Let $G$ be standard Gaussian in four dimensions. Independently choose a uniform axis $J$ and put $X=e_J\operatorname{sign}(G_J)/5$. For $c=\sqrt{\pi/2}/5<1$,
 
 $$
 \mathbb E[cG\mid X]=X,\qquad \mathbb E f(X)\le\mathbb E f(cG).
 $$
 
-The first identity uses $\mathbb E|G_j|=\sqrt{2/\pi}$ and independence. The second follows by conditional Jensen for every integrable convex test. [Hua, Song and Tudose, Proposition 3.3](https://arxiv.org/pdf/2605.10908v2#page=7) therefore applies. Their strict comparison is stronger than a bound on selected moments.
+The first identity uses $\mathbb E|G_j|=\sqrt{2/\pi}$ and independence. Conditional Jensen gives the second for each integrable convex test. Ordinary domination by $G$ follows too, since $\mathbb E f(cG)\le c\,\mathbb E f(G)+(1-c)f(0)\le\mathbb E f(G)$ for integrable convex $f$. The Gaussian has a density and finite first moments. Thus [Hua, Song and Tudose, Proposition 3.3](https://arxiv.org/pdf/2605.10908v2#page=7) applies with slack $1-c$. Their densities $f_i$ give posterior probabilities $q_i=f_i/8$. In Lean the [contracted comparison](../03_FORMALIZATION/D0/Probability/HSTExternalInterface.lean#L29-L42) and [external theorem](../03_FORMALIZATION/D0/Bridge/Assumptions/ExternalHST.lean#L5-L13) are explicit inputs to existence. The projection bound alone does not check these hypotheses.
 
-**A direct solution for these atoms.** Write $q_i(y)\propto\exp(\beta x_i\cdot y)$ with $\sum_iq_i=1$. Symmetry gives $\mathbb E q_i(G)=1/8$ and $\mathbb E[G q_i(G)]$ parallel to $x_i$ with one common coefficient. Requiring $\mathbb E[Gq_i(G)]=x_i/8$ reduces to
+**A direct solution for these atoms.** In a new coupling, set $q_i(y)=\Pr(X=x_i\mid G=y)\propto\exp(\beta x_i\cdot y)$ with $\sum_i q_i(y)=1$. Here the Gaussian is **unscaled**. Symmetry under signed permutations gives $\mathbb E q_i(G)=1/8$ and $\mathbb E[G q_i(G)]=b x_i$ for a common $b$. The [martingale constraint](../03_FORMALIZATION/D0/Probability/HSTExternalInterface.lean#L44-L60) is $b=1/8$. Since every squared radius is $1/25$, this is equivalent to
 
 $$
 \mathbb E\sum_i q_i(G)\, x_i\cdot G=1/25.
@@ -1001,61 +1001,66 @@ $$
 
 The left side starts at zero. Its derivative is the expected conditional variance of $x_i\cdot G$, strictly positive at every finite $\beta$. Its limit is $\mathbb E\max_j |G_j|/5\ge\sqrt{2/\pi}/5>1/25$. Gaussian first and second moments justify the limit and differentiation. Thus one positive $\beta$ works.
 
-For any competitor $p$ with these masses and moments, $\mathbb E[H(q)-H(p)]=\mathbb E D_{\rm KL}(p\Vert q)\ge0$ since the expected logit terms cancel. [Lean](../03_FORMALIZATION/D0/Probability/EntropyCouplingKernel.lean) proves the entropy bound and equality if and only if the posteriors agree almost everywhere (`D0-ARCHIVE-ENTROPY-001`).
+For any competing posterior $p$ with the same masses and moments, $\mathbb E[H(q)-H(p)]=\mathbb E D_{\rm KL}(p\Vert q)\ge0$. Indeed $\log q_i$ is affine in $y$ up to a common normalizer, which cancels by the row sums. [Lean](../03_FORMALIZATION/D0/Probability/EntropyCouplingKernel.lean#L101-L115) assumes a feasible positive kernel of this form and integrable entropies. It proves the bound and that equality implies agreement almost everywhere (`D0-ARCHIVE-ENTROPY-001`). The converse follows by integration. The [quadrature check](../04_CERTIFICATES/vp_archive_entropy_softmax_coupling.py#L43-L84) gives $\beta\simeq1.01010268$ at orders 7 and 11 and rejects $0.9\beta$.
 
-**From the model to an instrument.** An atom label need not be a physical record. The map from the archive operator to the eight-point law remains open. A detector reading factors through a chosen posterior exactly when it agrees on inputs with that same posterior. Almost-everywhere uniqueness leaves exceptional inputs to the protocol (`D0-ARCHIVE-GAUSSIAN-CHANNEL-001`).
+**From the model to an instrument.** The map from the archive operator to the eight-point law remains open. For a given posterior, the [factorization test](../03_FORMALIZATION/D0/Probability/ArchiveClassicalGaussianChannel.lean#L22-L31) of §06.22 applies to the detector's signature **bound**. The bound must agree for every pair of states with the same posterior. Almost-everywhere uniqueness leaves exceptional inputs to the protocol (`D0-ARCHIVE-GAUSSIAN-CHANNEL-001`).
 
-In `D0-DM-CLASSICALITY-001` the assumed bound is $\eta B/\sqrt m$ for $m>1$ averaged modes, raw bound $B$ and coupling $\eta$. Even with $m=4$, $\eta=1$ and noise 1, the choices $B=0,1$ give different
-bounds below noise at one input. This [counterexample](../03_FORMALIZATION/D0/Probability/ArchiveClassicalGaussianChannel.lean) excludes a deduction of factorization from noise suppression alone.
+In `D0-DM-CLASSICALITY-001` the [assumed bound](../03_FORMALIZATION/D0/Detector/WeakCouplingClassicalization.lean#L14-L44) is $\eta B/\sqrt m$ for $m>1$ averaged modes, raw bound $B\ge0$ and coupling $\eta\ge0$. For $m=4$, $\eta=1$ and noise 1, two states with the same archive input zero but $B=0,1$ give
+bounds $0,1/2$, both below noise. This [counterexample](../03_FORMALIZATION/D0/Probability/ArchiveClassicalGaussianChannel.lean#L33-L46) excludes a deduction of factorization from noise suppression alone. Correlated modes can also invalidate the assumed averaging law.
 
 ## 06.27 Lepton magnetic moment as RG/forgetting bridge
 
-The lepton anomalous magnetic moment $a_\ell=(g_\ell-2)/2$ is an observable. Intermediate parameters, matching and truncation of the [reference calculation](https://arxiv.org/abs/2505.21476) can depend on scheme and scale. Write the proposed additional contribution as
+The lepton anomalous magnetic moment $a_\ell=(g_\ell-2)/2$ is an observable. Intermediate parameters, matching and truncation can depend on scheme $\mathsf S$ and scale $\mu$. Write the proposed total as
 
 $$
-a_\ell^{D0,S}(\mu)=a_\ell^{S,baseline}(\mu)+K_{g-2}^{D0}(\mu)\mathcal R_{residual}^{D0,S}.
+a_\ell^{\rm D0,\mathsf S}(\mu)=a_\ell^{\mathsf S,\rm baseline}(\mu)+K_{g-2}^{\rm D0}(\mu)\mathcal R_{\rm residual}^{\rm D0,\mathsf S}.
 $$
 
-The [comparison protocol](../05_EXPERIMENTS/LEPTON_GM2_PASSPORT/D0_LEPTON_GM2_ANOMALOUS_ROTATION_PASSPORT.md) specifies a finite holonomy and a kernel. Check the reference calculation, uncertainty, input scale and whether any term has already been included. A numerical residual alone cannot identify a new field.
+The [comparison protocol](../05_EXPERIMENTS/LEPTON_GM2_PASSPORT/D0_LEPTON_GM2_ANOMALOUS_ROTATION_PASSPORT.md#executed-bridge-kernel) specifies $K=\alpha\delta_0^4\log(\mu/\Lambda_{\rm act})/(60\pi)$. The muon comparison runs **up** in energy. Take $\mu=105.6583755$ MeV and the protocol's rounded $\Lambda_{\rm act}=19.4179601$ MeV. Using [CODATA 2018](https://physics.nist.gov/cuu/Constants/ArchiveASCII/allascii_2018.txt), $1/\alpha=137.035999084$, reproduces $K\simeq1.272943645057606\times10^{-8}$. These digits identify a reproducible input choice. The protocol does not specify the edition of $\alpha$.
+
+The [2025 Standard Model comparison, version 3](https://arxiv.org/abs/2505.21476v3) uses a lattice average for the leading hadronic vacuum polarization and reports $a_\mu^{\rm exp}-a_\mu^{\rm SM}=38(63)\times10^{-11}$. The difference is within one quoted standard uncertainty. To compare the additional term, derive $\mathcal R_{\rm residual}$ from the [specified finite trace](../05_EXPERIMENTS/LEPTON_GM2_PASSPORT/D0_LEPTON_GM2_ANOMALOUS_ROTATION_PASSPORT.md#proof-cell-obligations) and exclude contributions already included in the baseline. Neither $K$ alone nor a residual fitted to that difference tests a new field.
 
 ## 06.28 Tick-to-space unfolding
 
-An ordered index $n$ and a modulus $q>0$ give a map $n\mapsto(n,n\bmod q)$. Its branches are arithmetic progressions. A near return motivates a particular modulus only after a phase, tolerance and selection rule have been specified. Distances and a physical spatial interpretation need further structure.
+For an ordered registration index $n\in\mathbb N$ and an integer modulus $q>0$, the map $n\mapsto(n,n\bmod q)$ is injective by its first coordinate. Keeping only the second identifies $r+kq$ for fixed $0\le r<q$ and all $k\ge0$. A near return motivates a particular modulus only after a phase, tolerance and selection rule have been specified. Distances and a physical spatial interpretation need further structure.
 
 ## 06.29 Phase unfolding and return windows
-Book 01 §01.19 describes the residue classes. Section 06.8 supplies a matrix with traces $(-1)^n L_n$. The phase rotation in §01.21 instead adds $\alpha_{\rm D0}=\varphi^{-2}$ modulo one. An irrational rotation has no exact positive period. The toral automorphism itself has periodic points, including the origin.
 
-The conventions of §§01.22 and 07.23 give the windows $(44,7)$ and $(710,113)$. In `D0-PHASE-UNFOLD-002` the totients $\varphi_E(44)=20=d_{13}$
-and $\varphi_E(710)=280=8\cdot35$ count coprime residue classes. Check the rotation before interpreting a numerator as a physical winding.
+[Book 01 §01.19](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0119-phase-unfolding-master-chain) describes the residue classes. [Section 06.8](#068-normalized-discrete-evolution-step-operator) supplies a matrix with traces $(-1)^n L_n$. The rotation of §01.21 adds $\alpha_{\rm phase}=\varphi^{-2}$ modulo one. The Lean name `alphaD0` here denotes a phase step, distinct from the coupling in §06.12. The toral automorphism has periodic points, including the origin.
+
+The conventions of [§01.22](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0122-candidate-return-windows-from-terminal-capacity) and [§07.23](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0723-return-windows-and-residue-counts) give the pairs $(q,m)=(44,7)$ and $(710,113)$. In [`D0-PHASE-UNFOLD-002`](../03_FORMALIZATION/D0/Phase.lean#L16-L27) the totients $\varphi_E(44)=20=d_{13}$
+and $\varphi_E(710)=280=8\cdot35$ count coprime residue classes. [The alternatives](../04_CERTIFICATES/vp_v1143_forced_return_windows_capacity.py#L20-L48) 355 and 568 also give 280.
+
+Which turns are being counted? For one radian per step, $q/(2\pi)$ is about $7.00282$ or $113.00001$. For $\alpha_{\rm phase}$ **turns** per step the corresponding counts are about $16.80650$ and $271.19587$. These are different tests.
 
 ## 06.30 Irrational rotation and the choice of phase
 
-Book 01 §01.21 distinguishes a Diophantine class from the choice of a representative. For the selected
+[Book 01 §01.21](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0121-hurwitz-rigid-phase-generator-and-non-resonant-spatial-unfolding) distinguishes a Diophantine class from the choice of a representative. For the selected
 irrational $\varphi^{-2}$, a period $n>0$ would make $n\varphi^{-2}$ integral, which is impossible.
 
-[PhaseUnfoldingQuasicrystal.lean](../03_FORMALIZATION/D0/Geometry/PhaseUnfoldingQuasicrystal.lean)
-assembles trace and return data in `toral_runtime_supplies_quasicrystal_order`. Its
+[PhaseUnfoldingQuasicrystal.lean](../03_FORMALIZATION/D0/Geometry/PhaseUnfoldingQuasicrystal.lean#L17-L63) proves density for integer multiples on the unit circle and
+assembles the traces $3,-4,-11$ with separate return data in `toral_runtime_supplies_quasicrystal_order`. Its
 `quasicrystal_order_not_periodic_lattice` uses the irrational phase to exclude the specified periodic
-lock. Applying this to a tiling still requires a map
+lock. An observer retaining just $n\bmod q$ sees an exact period $q$. Applying the circle result to a tiling still requires a map
 from the finite registration sequence to that tiling.
 
 ## 06.30a Time evolution over the φ-quasicrystalline hull
 
-Section 06.6.C identifies the Fibonacci substitution hull. Assigning
+[Section 06.6.C](#066c-from-steps-to-continuous-and-symbolic-descriptions) identifies the Fibonacci substitution hull. Assigning positive
 lengths to its tiles permits translations by a real distance. A
 discrete symbol shift, a translation through that distance, a phase
 on a circle and a heat parameter are four different operations.
 
 ### Which scale is used?
 
-In the heat calculation we choose $u=\varepsilon^2 t=\varphi^{-16}t$ as in §06.1. A
+In the heat calculation we choose $u=\varepsilon^2 t=\varphi^{-16}t$ as in [§06.1.1](#0611-heat-trace-operator-and-the-ut-bridge). A
 diffusion can naturally involve the square of a length step, but multiplying its generator by a
 positive constant changes the clock rate without changing the eigenvectors. This choice therefore
-needs a normalization rule. Section 06.30a below tests the effect of the generator normalization.
+needs a normalization rule. The [threshold calculation](#heat-trace-time-and-direction-of-diffusion) below tests two such choices.
 
 ### Connectivity defect and the fiber factorization (heat-trace building blocks)
 
-For the nonnegative eigenvalues $\widehat\lambda_i$ of a specified scene generator define
+For the $N>0$ nonnegative eigenvalues $\widehat\lambda_i$ of a finite self-adjoint scene generator, counted with multiplicities, define
 
 $$
 \mathrm{HeatTrace}(u)=\sum_i e^{-u\widehat\lambda_i},
@@ -1063,14 +1068,16 @@ $$
 D(u)=1-\frac{1}{N}\sum_i e^{-u\widehat\lambda_i}.
 $$
 
-For a diffusion this is a mean return deficit. On a connected finite graph it tends to $1-1/N$ even though every vertex is reachable. To combine independent spatial and scene diffusions use a **tensor product** with commuting lifted generators,
+For a Markov diffusion this is a mean return deficit, averaging the starting vertex uniformly. The symmetric normalized graph Laplacian gives the same diagonal heat entries as the random-walk Laplacian by diagonal similarity when degrees are positive. With $r$ zero modes the deficit tends to $1-r/N$ as $u\to\infty$. For a connected graph with the usual Laplacian, $r=1$ even though every vertex is reachable.
+
+To combine independent finite spatial and scene diffusions use a **tensor product** with commuting lifted generators,
 
 $$
 G_{\rm fib}=G_{\rm space}\otimes I+I\otimes(\varepsilon^2 G_{\rm scene}),
 \qquad u=\varepsilon^2 t,
 $$
 
-so the exponential factors into a tensor product. Normalized traces multiply and logarithmic derivatives add,
+so the exponential factors into a tensor product. Write $P(t)$ for the heat trace divided by dimension and $d(t)=-2t\,\partial_t\log P(t)$. Normalized traces multiply and logarithmic derivatives add by the chain rule,
 
 $$
 P_{\mathrm{fib}}(t)=P_{\mathrm{space}}(t)\cdot P_{\mathrm{scene}}(\varepsilon^2 t),
@@ -1082,7 +1089,7 @@ A direct sum of generators on two separate spaces would give a sum of unnormaliz
 
 ### Heat-trace time and direction of diffusion
 
-Taking the negative logarithm gives
+With $I=-\log P$ this gives
 
 $$
 I_{\mathrm{fib}}(t)=I_{\mathrm{space}}(t)+I_{\mathrm{scene}}(\varepsilon^2 t).
@@ -1090,15 +1097,15 @@ $$
 
 Both summands are nondecreasing for nonnegative times. This supplies a monotone diagnostic once the direction of diffusion is specified. Matching that direction to the order of retained records is a further step.
 
-For one generator, differentiate the finite sum directly,
+For one generator with argument $t$ and eigenvalues $\widehat\lambda_i$, differentiate the finite sum directly,
 
 $$
 d_S(t)=2t\frac{\sum_i \widehat\lambda_i\,e^{-t\widehat\lambda_i}}{\sum_i e^{-t\widehat\lambda_i}}.
 $$
 
-For a fixed finite spectrum $d_S(t)\to0$ as $t\downarrow0$. A four-dimensional Weyl law needs an actual family and a limit. [The old interface](../03_FORMALIZATION/D0/Geometry/ArchiveWeylDimensionVacuityNoGo.lean) accepts every tower because its fields store propositions, even `False`, without proofs (`D0-ARCHIVE-WEYL-DIMENSION-VACUITY-NOGO-001`, formerly `D0-ARCHIVE-WEYL-INTERFACE-VACUITY-NOGO-001`).
+For a fixed finite spectrum $d_S(t)\to0$ as $t\downarrow0$. Indeed $0\le d_S(t)\le 2t\max_i\widehat\lambda_i$. A four-dimensional Weyl law needs an [actual family and limit](#06spectral1-what-converges-under-fresh-sampling). [The old interface](../03_FORMALIZATION/D0/Geometry/ArchiveWeylDimensionVacuityNoGo.lean#L19-L50) accepts every tower because its fields store propositions, even `False`, without proofs (`D0-ARCHIVE-WEYL-DIMENSION-VACUITY-NOGO-001`, formerly `D0-ARCHIVE-WEYL-INTERFACE-VACUITY-NOGO-001`).
 
-**Reproducing the four thresholds**. Take $L_{\rm norm}$ on $K(9,11,13)$ with eigenvalues $0$, $1$ repeated 30 times and $3/2\pm\sqrt{10}/40$ (`D0-SCENE-ACTIVE-EIGENVALUES-001`). Solve $D(\varepsilon^2 t)=\kappa$ by monotone bisection. The last column recovers the historical table.
+**Reproducing the four thresholds**. Take $L_{\rm norm}$ on $K(9,11,13)$ with eigenvalues $0$, $1$ repeated 30 times and $3/2\pm\sqrt{10}/40$. See the [reduction to three zones](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#the-spectral-operator-the-matter-book-reads-from) and the [two polynomial roots](../03_FORMALIZATION/D0/Geometry/SceneActiveEigenvalues.lean#L17-L37) (`D0-SCENE-ACTIVE-EIGENVALUES-001`). For each generator below $D(\varepsilon^2 t)$ increases strictly from zero towards $32/33$. All four levels $\kappa$ lie inside this range, so bisection selects a unique time. The last column recovers the [historical table](https://github.com/gvakhrushev/d0_15/blob/4f12d7d340234f388c719a9c7b42dd9ba3c51bdf/02_REGISTRY/research/sources/d0_editorial_book_inputs_2026-11-25/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#L1041-L1048).
 
 | Threshold $\kappa$ | $G_{\rm scene}=L_{\rm norm}$ | $G_{\rm scene}=\varphi^{-1}L_{\rm norm}$ |
 |---|---:|---:|
@@ -1107,15 +1114,15 @@ For a fixed finite spectrum $d_S(t)\to0$ as $t\downarrow0$. A four-dimensional W
 | $\xi_5=\varphi^{-5}$ | 209.0166 | 338.1960 |
 | $\delta_0$ | 278.0226 | 449.8500 |
 
-[Replay both columns](../04_CERTIFICATES/vp_scene_active_eigenvalues_exact.py). The factor $\varphi^{-1}$ in the generator multiplies all four times by $\varphi$. This reconstructs a convention
+[Replay both columns](../04_CERTIFICATES/vp_scene_active_eigenvalues_exact.py#L32-L58). Multiplying the generator by $\varphi^{-1}$ replaces $t$ by $t/\varphi$ in the exponent and multiplies each required time by $\varphi$. This reconstructs a convention
 compatible with the published numbers. The scene-only equation has no dependence on a spatial side length such as 129. Assigning the rows to cosmological epochs requires an independent time map.
 
 ### Field degree, state space and signature
 
-The polynomial $x^2-x-1$ has nonsquare discriminant 5. Its roots satisfy $\varphi>1$ and $-1<\psi<0$.
-[Time2DPisot.lean](../03_FORMALIZATION/D0/Claims/Time2DPisot.lean) checks the corresponding arithmetic (`D0-TIME-2D-PISOT-001`).
+The polynomial $x^2-x-1$ has nonsquare discriminant 5, since $2^2<5<3^2$. Its roots satisfy $\varphi>1$ and $-1<\psi<0$.
+[Time2DPisot.lean](../03_FORMALIZATION/D0/Claims/Time2DPisot.lean#L71-L105) checks the root identities, brackets, coefficient count and a bounded square test (`D0-TIME-2D-PISOT-001`). The root $\psi=-p$ belongs to this polynomial. The contracting eigenvalue of $T$ is $p=|\psi|$ and solves $x^2+x-1=0$.
 
-Multiplication by a unit on the rank-two lattice $\mathbb Z[\varphi]$ gives a way to build a two-dimensional toral model. A choice of coordinates, lattice
+In the basis $(1,\varphi)$ of $\mathbb Z[\varphi]$, multiplication by $\varphi$ has columns $(0,1)$ and $(1,1)$. Its determinant is $-1$, so it preserves the lattice bijectively. A choice of coordinates, lattice
 and quotient is needed to realize that model. Field degree alone specifies neither the physical space nor the regularity of a Markov partition.
 
 Three counts often enter a proposed signature argument.
@@ -1127,49 +1134,57 @@ Three counts often enter a proposed signature argument.
 These facts concern different spaces. The inverse toral map also has one contracting direction. A real graph spectrum is compatible with
 both reversible and dissipative evolution. To extract a causal form one must specify the dynamics and how these spaces enter the form.
 
-**Causal form.** `D0-RANK3-CAUSAL-CONE-FORCING-001` evaluates the supplied $Q(t,x,y,z)=t^2-x^2-y^2-z^2$ on the four coordinate vectors and $(1,1,0,0)$. [The theorem](../03_FORMALIZATION/D0/Synthesis/RankCausalConeForcing.lean) also gives $|\psi|<1$ and $6185264>0$. A distinguished coordinate and three others also admit the positive form $2t^2+x^2+y^2+z^2$. Even for $Q$, both $(1,0,0,0)$ and $(5,3,0,0)$ are timelike. The physical identification of the modes and the proposed compactness ratio $3/8$ need further work in Book 07 §07.51.3.
+**Causal form.** `D0-RANK3-CAUSAL-CONE-FORCING-001` evaluates the supplied $Q(t,x,y,z)=t^2-x^2-y^2-z^2$ on the four coordinate vectors and $(1,1,0,0)$. [The theorem](../03_FORMALIZATION/D0/Synthesis/RankCausalConeForcing.lean#L61-L68) also gives $|\psi|<1$ and $6185264>0$. A distinguished coordinate and three others also admit the positive form $2t^2+x^2+y^2+z^2$. Even for $Q$, both $(1,0,0,0)$ and $(5,3,0,0)$ are timelike. The physical identification of the modes and the proposed compactness ratio $3/8$ need further work in [Book 07 §07.51.3](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#07513-which-quadratic-form).
 
-**Modular flow.** The structure in [TomitaTakesakiBridge.lean](../03_FORMALIZATION/D0/Bridge/TomitaTakesakiBridge.lean) takes `timeEqualsModularFlow` and its witness as inputs. `D0-TIME-MODULAR-FLOW-OWNER-001` is conditional on `ASSUMP-TOMITA-TAKESAKI`. The application to a particular physical state is the issue in §06.8.M.
+**Modular flow.** The structure in [TomitaTakesakiBridge.lean](../03_FORMALIZATION/D0/Bridge/TomitaTakesakiBridge.lean#L12-L25) takes `timeEqualsModularFlow` and its witness as inputs. `D0-TIME-MODULAR-FLOW-OWNER-001` is conditional on `ASSUMP-TOMITA-TAKESAKI`. The application to a particular physical state is the issue in §06.8.M.
 
-**Modular group.** This term also refers to a discrete matrix group. The square $T^2$ has determinant one. In the [level-five quotient](https://arxiv.org/abs/1812.02158) $\mathrm{PSL}(2,5)\cong A_5$ its class generates five elements among sixty (`D0-MODULAR-TIME-FLAVOR-001`, `vp_modular_time_flavor.py`). No representation on physical flavours is selected by this order. Book 02 §02.13.h imports $\log\varphi$ as a stretch per turn (`D0-SEAM-HOLONOMY-001`). The solar formula $1/3-2\delta_0^2=0.305469\ldots$ uses the separate sign rule `D0-PMNS-SEAM-TOPOLOGY-001` in Book 04. See the [PMNS comparison](../05_EXPERIMENTS/passport_pmns.md).
+**Modular group.** This term also refers to a discrete matrix group. The square $T^2$ has determinant one. Reducing modulo five gives $\left(\begin{smallmatrix}1&4\\4&2\end{smallmatrix}\right)$. Its class generates five elements among sixty in $\mathrm{PSL}(2,5)$ (`D0-MODULAR-TIME-FLAVOR-001`, [`vp_modular_time_flavor.py`](../04_CERTIFICATES/vp_modular_time_flavor.py)). The check counts matrices modulo sign. For the [level-five identification with $A_5$](https://arxiv.org/pdf/1812.02158#page=3), additional structure is needed beyond equal cardinalities. No representation on physical flavours is selected by this order.
 
-**Two rotations.** For complex unitaries $VU^T=I$ requires $V=\overline U$. In the real two-angle example $R(13.04^\circ)R(33.60^\circ)^T=R(-20.56^\circ)$. The sum $46.64^\circ$ differs from $45^\circ$ by $1.64^\circ$. This numerical comparison (`D0-CKM-PMNS-COMPLEMENTARITY-001`, `vp_ckm_pmns_orthogonality.py`) supplies no identity between full mixing matrices.
+[Book 02 §02.13.h](BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#0213h-seam-closure-holonomy-the-closure-holonomy-law) imports $\log\varphi$ as a stretch per turn (`D0-SEAM-HOLONOMY-001`). The [solar proposal](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0455-the-units-modulo-44-and-the-cabibbo-comparison) $\sin^2\theta_{12}=1/3-2\delta_0^2=0.305469\ldots$ uses the separate sign rule `D0-PMNS-SEAM-TOPOLOGY-001`. The script compares three formulas against a fixed central value $0.307$. See the [PMNS comparisons](../05_EXPERIMENTS/passport_pmns.md#comparisons-at-fixed-normal-ordering) for the separate data selections.
+
+**Two rotations.** For complex unitaries $VU^{\mathsf T}=I$ requires $V=(U^{\mathsf T})^{-1}=\overline U$. This can differ from $U$, as with $U=\operatorname{diag}(i,1)$. In the real two-angle example $R(13.04^\circ)R(33.60^\circ)^{\mathsf T}=R(-20.56^\circ)$. The sum $46.64^\circ$ differs from $45^\circ$ by $1.64^\circ$. This numerical comparison (`D0-CKM-PMNS-COMPLEMENTARITY-001`, [`vp_ckm_pmns_orthogonality.py`](../04_CERTIFICATES/vp_ckm_pmns_orthogonality.py)) supplies no identity between full mixing matrices.
 
 ### 06.30a.1 Toral Markov coding and its boundary
 
-`D0-ADLER-WEISS-INTERNAL-CONSTRUCTION-001` supplies an interval model. The period-three orbit in Book 01 §01.14 is invariant under $T$. An equivariant choice of one of its points would have to be fixed by $T$, which is impossible. A construction of rectangles from the whole orbit remains open (`D0-TORAL-CANONICAL-MARKOV-PARTITION-NOGO-001`, `D0-ADLER-WEISS-PARTITION-OWNER-001`).
+The period-three orbit of nonzero half-lattice points in [§01.14](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0114-integrated-theorem-φ-rigidity-and-dimension-graded-detector-quantum) is invariant under $T$. An equivariant choice of one point would have to be fixed by $T$, which is [impossible](../03_FORMALIZATION/D0/Geometry/ToralLucasPeriodicSeed.lean#L151-L155). A construction of rectangles from the whole orbit remains open (`D0-TORAL-CANONICAL-MARKOV-PARTITION-NOGO-001`).
 
-**Trace data.** `D0-LUCAS-VORONOI-MARKOV-PARTITION-001`, `D0.Geometry.LucasVoronoiMarkovPartition` and `vp_lucas_voronoi_markov_partition.py` give $L_2=3,L_3=4,L_5=11$, determinant identities and contraction bounds. A raw symbolic space is totally disconnected. The nontrivial torus is connected. This rules out a homeomorphism (`D0-TORAL-TIME-MARKOV-CONJUGACY-001`). A coding may identify boundary points.
+**Trace data.** [`D0-LUCAS-VORONOI-MARKOV-PARTITION-001`](../03_FORMALIZATION/D0/Geometry/LucasVoronoiMarkovPartition.lean#L58-L64) gives the traces $3,-4,-11$, the general signed Lucas identity, the squared determinant and the bound $|\psi|<1$. The unsigned values are $L_2=3,L_3=4,L_5=11$ ([`vp_lucas_voronoi_markov_partition.py`](../04_CERTIFICATES/vp_lucas_voronoi_markov_partition.py)). These checks do not construct the cells. The older suggestion of a future homeomorphism with the raw shift conflicts with the obstruction below.
 
-**Matrix identity.** For $U=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$, direct multiplication gives $UTU^{-1}=-S$ (`vp_adler_weiss_symbolic_owner.py`, `D0.VNext2.AdlerWeissInternalMarkov.conjugacy_T_negMphi`). Negative entries cannot serve as transition counts.
+**Matrix identity.** Use $S=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$ as in §06.6.C. For $U=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$ direct multiplication gives $UTU^{-1}=-S$ ([`vp_adler_weiss_symbolic_owner.py`](../04_CERTIFICATES/vp_adler_weiss_symbolic_owner.py)). The [integer identities](../03_FORMALIZATION/D0/VNext2/AdlerWeissInternalMarkov.lean#L27-L62) in `D0-ADLER-WEISS-INTERNAL-CONSTRUCTION-001` concern these matrices. Negative entries cannot serve as transition counts.
 
-**Interval model.** For $x\in[0,1)$ let $B(x)=\varphi x-\lfloor\varphi x\rfloor$. It sends $R_0=[0,p)$ onto $[0,1)$ and $R_1=[p,1)$ onto $[0,p)$, since $\varphi-1=p$. This gives the transition matrix $S$. For the corresponding two-sided shift of finite type the Parry distribution is proportional to the coordinatewise product of left and right Perron vectors. Since $S$ is symmetric it is $(\varphi^2,1)/(\varphi^2+1)$, distinct from the letter weights of §06.6.C. `vp_adler_weiss_internal_markov.py` checks interval endpoints, matrix identities and numerical values. The passage from the natural extension to a geometric toral partition remains separate.
+**Interval model.** For $x\in[0,1)$ let $B(x)=\varphi x-\lfloor\varphi x\rfloor$. It sends $R_0=[0,p)$ onto $[0,1)$ and $R_1=[p,1)$ onto $[0,p)$, since $\varphi-1=p$. This gives transition matrix $S$. Here $B(0)=B(p)=0$, so the interval map is many-to-one while $T$ is invertible.
 
-**Integer invariants.** $-T$ and $S$ have characteristic polynomial $X^2-X-1$. Both $I+T$ and $I-S$ are unimodular, so their cokernels vanish (`D0-WILLIAMS-SHIFT-EQUIVALENCE-OWNER-001`, `vp_toral_shift_equivalence.py`). The characteristic polynomial of $T$ is $X^2+X-1$.
+For the corresponding two-sided shift of finite type the Parry distribution is proportional to the coordinatewise product of left and right Perron vectors. Since $S$ is symmetric with Perron vector $(\varphi,1)$, this gives $(\varphi^2,1)/(\varphi^2+1)$, distinct from the substitution letter weights of [§06.6.C](#066c-from-steps-to-continuous-and-symbolic-descriptions). [`vp_adler_weiss_internal_markov.py`](../04_CERTIFICATES/vp_adler_weiss_internal_markov.py) checks interval endpoints, matrix identities and numerical values for the chosen $\varphi$. The passage from the natural extension to a geometric toral partition remains separate.
 
-**Symbolic equivalence.** Put $N_\tau=\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$, $R=\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$ and $V=R^\top$. Then $A=N_\tau^2=RV$, $B=S^2=VR$, $AR=RB$ and $VA=BV$. This is an elementary strong shift equivalence of the two nonnegative matrices $A,B$. Separately, $U'=\left(\begin{smallmatrix}-1&0\\1&1\end{smallmatrix}\right)$ satisfies $U'T^2=BU'$ (`vp_toral_shift_equivalence_supplied.py`). These operations on matrices supply no geometric partition.
+**Integer invariants.** $-T$ and $S$ have characteristic polynomial $X^2-X-1$. Both $I+T$ and $I-S$ have determinant $-1$, so their cokernels vanish ([`D0-WILLIAMS-SHIFT-EQUIVALENCE-OWNER-001`](../03_FORMALIZATION/D0/Dynamics/ToralShiftEquivalence.lean#L157-L173), [`vp_toral_shift_equivalence.py`](../04_CERTIFICATES/vp_toral_shift_equivalence.py)). The characteristic polynomial of $T$ is $X^2+X-1$.
 
-**Fixed points.** Since $T=S^{-1}$, the toral automorphisms have the same fixed points at every power. Their count is $|\det(I-S^n)|=|1-L_n+(-1)^n|$, where $L_n$ is the Lucas number. The golden shift has $L_n$ fixed points. At $n=2$ the counts are one and three. Even at the level of spaces a connected torus cannot be homeomorphic to a totally disconnected shift (`D0.Dynamics.ToralSFTConjugacyNoGo`, `D0-TORAL-TIME-MARKOV-CONJUGACY-001`).
+**Symbolic equivalence.** Put $N_\tau=\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)$, $R=\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$ and $V=R^\top$. Then $A=N_\tau^2=RV$, $B=S^2=VR$, $AR=RB$ and $VA=BV$. Here $B$ denotes a matrix. The two factorizations give an elementary strong shift equivalence of the two nonnegative matrices $A,B$. Separately, $U'=\left(\begin{smallmatrix}-1&0\\1&1\end{smallmatrix}\right)$ satisfies $U'T^2=BU'$ ([`vp_toral_shift_equivalence_supplied.py`](../04_CERTIFICATES/vp_toral_shift_equivalence_supplied.py)). These operations on matrices supply no geometric partition.
 
-**What a coding still needs.** A symbolic factor requires a map from sequences to points satisfying the intertwining relation. A quotient description must also specify identifications on boundaries. The three periodic seed points alone supply no such construction (`D0-TORAL-CANONICAL-MARKOV-PARTITION-NOGO-001`). See [the partition questions](../02_REGISTRY/frontier/toral_markov_frontier.csv). The interval construction belongs to `D0-ADLER-WEISS-INTERNAL-CONSTRUCTION-001` and the geometric input to `D0-ADLER-WEISS-PARTITION-OWNER-001`. See [the clock and coding calculation](#0644-checking-the-comparison-across-scales) for the direction of the shift.
+**Fixed points.** Since $T=S^{-1}$, the toral automorphisms have the same fixed points at each power $n\ge1$. Their count is $|\det(I-S^n)|=|1-L_n+(-1)^n|$, the index of $(I-S^n)\mathbb Z^2$ in $\mathbb Z^2$. The golden shift has $\operatorname{Tr}(S^n)=L_n$ fixed sequences under the $n$th shift by counting closed walks with a marked start. At $n=2$ the counts are one and three.
 
-**Labels.** `D0.Geometry.ToralSeedMarkovMaximalityNoGo` compares $S$, its relabelling $N_\tau$ and $A_3=\left(\begin{smallmatrix}1&1&0\\1&0&0\\0&1&0\end{smallmatrix}\right)$. Let $R$ be its first two columns and $Q=(I_2\ 0)$. Then [one elementary step](../03_FORMALIZATION/D0/Geometry/ToralSeedMarkovMaximalityNoGo.lean) gives $A_3=RQ$ and $S=QR$. The third symbol has no predecessor. Both zeta denominators are $1-z-z^2$. These presentations provide no evidence for a third rectangle (`D0-TORAL-SEED-MARKOV-MAXIMALITY-NOGO-001`).
+Independently, the connected torus cannot be homeomorphic to a totally disconnected shift with more than one point. [Lean](../03_FORMALIZATION/D0/Dynamics/ToralSFTConjugacyNoGo.lean#L78-L102) rules out the homeomorphism (`D0-TORAL-TIME-MARKOV-CONJUGACY-001`), using the relabelled matrix $N_\tau$.
+
+**What a coding still needs.** For a symbolic model of the torus, give a continuous surjection $\pi$ from the two-sided shift with $\pi\circ\sigma=T\circ\pi$ for the declared direction of $\sigma$. Describe which sequences represent the same boundary point. The three periodic seed points alone supply no such construction. [The conditional theorem](../03_FORMALIZATION/D0/Bridge/AdlerWeissBridge.lean#L18-L30) combines two supplied witnesses (`D0-ADLER-WEISS-PARTITION-OWNER-001`). See [the partition questions](../02_REGISTRY/frontier/toral_markov_frontier.csv) and [the clock and coding calculation](#0644-checking-the-comparison-across-scales) for the direction of the shift.
+
+**Labels.** `D0.Geometry.ToralSeedMarkovMaximalityNoGo` compares $S$, its relabelling $N_\tau$ and $A_3=\left(\begin{smallmatrix}1&1&0\\1&0&0\\0&1&0\end{smallmatrix}\right)$. Let $R$ be its first two columns and $Q=(I_2\ 0)$. Then [one elementary step](../03_FORMALIZATION/D0/Geometry/ToralSeedMarkovMaximalityNoGo.lean) gives $A_3=RQ$ and $S=QR$. With transitions from rows to columns, column three vanishes. The third symbol has no predecessor and cannot appear in a two-sided sequence. Both zeta denominators are $1-z-z^2$. These presentations provide no evidence for a third rectangle (`D0-TORAL-SEED-MARKOV-MAXIMALITY-NOGO-001`).
 
 ## 06.31 φ-discrete RG as a typed forgetting step
 
-Choose a reference scale $\Lambda_{\rm act}>0$. On a descending ladder set
+Choose a reference scale $\Lambda_{\rm act}>0$. On the descending [ladder of §06.25](#0625-rgforgetting-as-an-executed-finite-entropy-bridge) with $k\in\mathbb N$ set
 
-```text
-μ_k = Λ_act φ^{-k}.
+```math
+\mu_k=\Lambda_{\rm act}\varphi^{-k}.
 ```
 
-The slope between adjacent samples in logarithmic scale is
+Write $g_k$ for the coupling at $\mu_k$. The slope between adjacent samples in $\log(\mu_k/\Lambda_{\rm act})$ is
 
-```text
-β_φ(g_k) = (g_{k+1}-g_k)/(-log φ).
+```math
+\beta_\varphi(g_k)=\frac{g_{k+1}-g_k}{-\log \varphi}.
 ```
 
-For $g_k=g_0+ck$ the slope is $-c/\log\varphi$. The smooth curves $g_A(s)=g_0+cs+A\sin(2\pi s)$ give the same samples for every $A$. At the sample points their slopes with respect to $\log\mu$ differ from the affine slope by $-2\pi A/\log\varphi$. [GoldenRGFlow](../03_FORMALIZATION/D0/Condensed/GoldenRGFlow.lean) also gives a uniqueness test for the scale itself. A continuous positive $G$ satisfying $G(s+t)G(0)=G(s)G(t)$ and $G(1)=G(0)/\varphi$ must equal $G(0)\varphi^{-s}$. To compare couplings one still has to fix an interpolation law, field content, scheme and thresholds.
+For $g_k=g_0+ck$ the slope is $-c/\log\varphi$. The [smooth curves](../03_FORMALIZATION/D0/Condensed/GoldenRGFlow.lean#L67-L99) $g_A(s)=g_0+cs+A\sin(2\pi s)$ give the same samples for every $A$. At the sample points their slopes with respect to log scale differ from the affine slope by $-2\pi A/\log\varphi$.
+
+[GoldenRGFlow](../03_FORMALIZATION/D0/Condensed/GoldenRGFlow.lean#L132-L152) also gives a uniqueness test for the scale itself. A continuous positive $G$ on $\mathbb R$ satisfying $G(s+t)G(0)=G(s)G(t)$ and $G(1)=G(0)/\varphi$ must equal $G(0)\varphi^{-s}$, since $\log(G(s)/G(0))$ is continuous and additive. To compare couplings one still has to fix an interpolation law, field content, scheme and thresholds.
 
 ## 06.31a Gap-labeled RG bands
 
