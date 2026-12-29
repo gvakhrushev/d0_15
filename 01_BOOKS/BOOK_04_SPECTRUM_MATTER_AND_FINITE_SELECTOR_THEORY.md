@@ -907,13 +907,13 @@ Choosing $Q_0=\operatorname{diag}(1,0)$ gives [30 distinct idempotents](../04_CE
 
 ## 04.17 Photon scattering and finite resolution comparisons
 
-A restricted tree-level test considers
+For unpolarized beams take only the tree-level photon channel
 
 ```math
 e^+e^-\to\gamma^*\to\mu^+\mu^-.
 ```
 
-With negligible initial mass, $\beta_\mu=\sqrt{1-4m_\mu^2/s}$ and the model factor $(D_e^2)^n$, the proposed photon-only comparison is
+Let $s$ be the squared centre-of-mass energy in units with $\hbar=c=1$. Neglect the electron mass. For $s\ge4m_\mu^2$ put $\beta_\mu=\sqrt{1-4m_\mu^2/s}$. With [the proposed factor $D_e^2=1+\delta_0/3$](#045-terminal-matter-triad) and a specified exponent $n$, consider
 
 ```math
 \sigma^{(n)}(s)=
@@ -921,9 +921,11 @@ With negligible initial mass, $\beta_\mu=\sqrt{1-4m_\mu^2/s}$ and the model fact
 \left(1+{2m_\mu^2\over s}\right)(D_e^2)^n.
 ```
 
-Use $s\ge4m_\mu^2$ in natural units. The test omits $Z$ exchange, loops, event selection and detector cuts.
+**Which part comes from scattering theory?** In the [muon pair cross section](https://people.physik.hu-berlin.de/~fjeger/ll.pdf#page=127) take $m_e^2/s\to0$ at fixed $m_\mu^2/s$. For $t=\cos\theta$ the angular factor $1+t^2+(4m_\mu^2/s)(1-t^2)$ integrates to $\tfrac83(1+2m_\mu^2/s)$ on $[-1,1]$. Multiplication by $\pi\alpha^2\beta_\mu/(2s)$ gives the result at $n=0$ with the chosen $\alpha$.
 
-Baryon DIS/PDF readouts are finite-resolution responses of the baryon support sector:
+The [edge value $\alpha_{\rm top}$](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0312-spectral-action-reading-of-mass-and-α-the-zeta-residue-route-the-1542) and $n$ require separate justification. A change $n\to n+1$ rescales the full rate by $D_e^2$ while leaving the normalized angular shape unchanged. This comparison omits $Z$ exchange, loops, event selection and [detector cuts](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0317-scattering-and-decay-comparisons).
+
+**A proposed deep-inelastic readout.** Fix a normalized baryon state $\psi_{\rm bar}$, a self-adjoint generator $L_{B,2}$ on a finite support, a resolution projector $\Pi_{B,2}(\lambda)$ and a partition of the identity by channel projections $\Pi_i$. At $u\ge0$ consider
 
 ```math
 f_i^{D0}(\lambda,u)=
@@ -932,11 +934,17 @@ f_i^{D0}(\lambda,u)=
 \sum_j\langle\psi_{bar}|\Pi_j\Pi_{B,2}(\lambda)e^{-uL_{B,2}}|\psi_{bar}\rangle}.
 ```
 
-Normalization requires a nonzero denominator. Reality and positivity need proof when the factors fail to commute. A collider comparison also needs a sampling and factorization scheme.
+For mutually commuting factors the products are positive semidefinite by simultaneous diagonalization. A positive denominator then gives a probability vector.
+
+To test the role of commutation, set $u=0$, $\Pi_1=\operatorname{diag}(1,0)$, $\Pi_2=I-\Pi_1$, project onto $(1,1)/\sqrt2$ for the resolution cut and take $\psi_{\rm bar}=(1,-2)/\sqrt5$. The numerators are $-1/10,1/5$ and the normalized pair is $(-1,2)$. With $(1,i)/\sqrt2$ the first numerator becomes $(1+i)/4$. Interpreting these channels as parton distributions requires a map to the kinematic variables, a factorization scheme and a sampling model.
 
 ## 04.18 External carrier and string/F-theory comparison
 
-To compare an external carrier, fix the verification scale and test finite admissibility, orientation, chirality and the map to terminal observations. A choice of flux, multiplicity or scale obtained from the comparison cannot explain an internal D0 sign or spectrum.
+**Structural comparison.** The [three inputs to the filter](../04_CERTIFICATES/vp_ftheory_lw2016_d0_filter.py#L147-L222) (`D0-FTHEORY-001`) have different roles. Before lifting, $SU(3)\times SU(2)\times U(1)^2$ has rank five and the test lists two exotic sectors. Removing one abelian factor and lifting the exotics are assumptions of the second row. It leaves the number of free scales and the terminal dimension unknown. The third row supplies zero free scales and dimension 13 to test the acceptance rule.
+
+**Chiral indices.** Read [Lin and Weigand, §4.3, Tables 4.1 and 4.2](https://arxiv.org/pdf/1604.04292v2#page=24). Group the supplied signed entries as in the [recombination test](../04_CERTIFICATES/vp_ftheory_lw2016_chiral_recombination_layer.py#L77-L158) (`D0-FTHEORY-002`). For $Q,u^c,d^c,L+H_u+H_d,e^c$ the five sums in the first table's convention are $3,-2-1,1-4,-2+1-2,2+1+0$. Their absolute values are three. This checks an assignment of labels. The proposed lifting depends on the available vector-like states. The sign convention and the map to physical observations still need justification.
+
+**Source check.** The [flux record](../04_CERTIFICATES/vp_ftheory_lw2016_chiral_recombination_layer.py#L52-L74) states $\mathbb P^3$ and $H^3=1$. The example at [equations (4.3) and (4.5)](https://arxiv.org/pdf/1604.04292v2#page=23) uses $\operatorname{Bl}_1\mathbb P^3$ and $H^3=0$ in the indicated basis. A comparison of the flux expressions would also need a change of basis. The sums use only the table entries. The [printed decision](../04_CERTIFICATES/vp_ftheory_lw2016_chiral_recombination_layer.py#L159-L176) supplies no independent computation of their intersections.
 
 ## 04.19 Bare invariants and dressed comparison values
 
@@ -955,15 +963,15 @@ O_{SM}^{\mathsf S}(\mu)
 [O_{D0}^{bare}].
 ```
 
-Record the scheme, scale, fields, beta functions, threshold conventions, reference data, allowable variations and a failure criterion before evaluation. Introducing fields or thresholds after comparison changes the model.
+Record the scheme $\mathsf S$, scale $\mu$, fields, beta functions, threshold conventions, reference data, allowable variations and a failure criterion before evaluation. For example the [electron calibration](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03191-from-the-electron-slot-to-si-units) enters $\Lambda_{\rm act}$. A comparison using that same electron mass inherits this input. Introducing fields or thresholds after comparison changes the model.
 
 ## 04.20 Claim classification for the active matter book
 
 | Sector | Reusable result | Needed for a physical prediction |
 |---|---|---|
-| Photon | Massless line model and restricted scattering expression | Detector and radiative corrections |
+| [Photon](#0417-photon-scattering-and-finite-resolution-comparisons) | Massless line model and restricted scattering expression | Coupling, exponent, detector and radiative corrections |
 | Charged leptons | Finite transfer for a specified coefficient row | Coefficients, gap and physical matching |
-| Neutrinos | Conditional splitting ratios and one-mode comparison | Propagating modes and mass assignment |
+| [Neutrinos](#049-neutrino-leakage-sector) | Conditional splitting ratios and one-mode comparison | Propagating modes and mass assignment |
 | CKM and PMNS | Basis and overlap examples, numerical comparisons | Physical basis completion, phases and running |
 | Generations | Three degree lines and conditional order matching | Representation and exhaustivity |
 | Gauge | Fixed field ledger with anomaly cancellation | Origin of the ledger and singlet rule |
@@ -974,31 +982,34 @@ Record the scheme, scale, fields, beta functions, threshold conventions, referen
 
 ## 04.21 Falsification rules
 
-1. At fixed score and support a second strict minimum contradicts selection. Check every alternative in the declared domain.
-2. At fixed bases, ordering and convention a different matrix contradicts the transfer. Test a single permutation of all columns, including the requirement of distinct column indices.
+1. At fixed score and support, test the strict inequality against **every** other candidate. Even a tie with the proposed minimizer refutes [strict selection](../03_FORMALIZATION/D0/Matter/FiniteSelector.lean#L20-L49).
+2. At fixed bases, ordering and convention, a different matrix contradicts the transfer. To test a [permutation witness](../03_FORMALIZATION/D0/Matter/GenerationOverlapResponseOrigin.lean#L31-L38), require a single bijection of the column indices, with a one at the assigned column of each row and zeros elsewhere. Three equal rows $(1,0,0)$ pass the row count and fail this test.
 3. A support value used as a mass without a transfer, a second hidden calibration or a fit to the test data invalidates the predictive comparison. Preserve the resulting negative evidence at that scope.
 
 ## 04.22 Remaining matter operator frontiers
 
-The table in §04.20 separates internal derivations from external comparisons. Prioritize a missing physical map that changes a prediction. For the edge coefficient and lepton cover see §04.CVFT below. For gravitational use, a matter label needs the variation of its full action in Book 07.
+Start with the missing map in [§04.20](#0420-claim-classification-for-the-active-matter-book). For the [edge coefficient](#04cvftedge-sector-electromagnetic-coefficient-target) check which input sets the correction. For the [lepton cover](#what-the-shell-resolvent-determines) check the branch assignment. Gravitational use also needs the variation of the full matter action in [Book 07 §07.31](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0731-which-stress-is-visible-to-a-variation).
 
 ## 04.23 Finite transfer interfaces
 
 | Interface in `D0.Matter` | What a caller receives |
 |---|---|
-| `ChargedLeptonMassTransfer` | Transfer constrained to the coefficient record in §04.8 |
-| `FrozenCKMMatrixTransfer` | A matrix fixed by the selected ordered bases |
-| `HiggsYukawaProjectorBridge` | `higgs_section_iff` reduces this linear test to $P=I_2$, zero extra coefficient and a supplied transfer convention. |
+| [`ChargedLeptonMassTransfer`](../03_FORMALIZATION/D0/Matter/ChargedLeptonMassTransfer.lean#L12-L53) | At the fixed electron terminal and coefficient origin, the rational factors $r_g B_g$ and exponents are determined. For the depth and physical units see [§04.8](#the-operator-origin-coefficient-row). |
+| [`FrozenCKMMatrixTransfer`](../03_FORMALIZATION/D0/Matter/CKMExactTransfer.lean#L11-L30) | `origin_is_concrete` fixes the ordered bases. `matrix_eq` fixes how to read the [overlap](#0410-ckm-basis-selection-and-mixing). |
+| [`HiggsYukawaProjectorBridge`](../03_FORMALIZATION/D0/Matter/Book04OperatorBoundary.lean#L67-L96) | `higgs_section_iff` reduces this rational linear test to $P=I_2$, zero extra column and a supplied transfer convention. A common scale hidden in the input column escapes the test. |
 
 ## 04.24 How to apply the selection proofs
 
-`StrictSelectorCertificate` and `book04_selector_claim_no_free_alternative` give uniqueness for a supplied minimizer. In `CKMExactMatrixCertificate`, `concrete_ckm_matrix_entries_closed` and `frozen_ckm_exact_matrix_closed` put the ones at $(0,2),(1,0),(2,1)$ and all other entries at zero. `HiggsScalarProjectorConstructive` handles a single doublet and `D0.Claims.doublet_commutant` handles multiplicities. Sections 04.8, 04.10 and 04.16 give the remaining physical inputs.
+A [strict selector certificate](../03_FORMALIZATION/D0/Matter/FiniteSelector.lean#L57-L74) supplies the strict inequalities. [`book04_selector_claim_no_free_alternative`](../03_FORMALIZATION/D0/Matter/Book04Selectors.lean#L23-L44) excludes a second selection for the same score. In [`CKMExactMatrixCertificate`](../03_FORMALIZATION/D0/Matter/CKMExactMatrixCertificate.lean#L6-L30), `concrete_ckm_matrix_entries_closed` and `frozen_ckm_exact_matrix_closed` put the ones at $(0,2),(1,0),(2,1)$ and all other entries at zero. Each column occurs once. The physical basis choice remains in [§04.10](#0410-ckm-basis-selection-and-mixing).
+
+For a [single doublet](../03_FORMALIZATION/D0/Matter/HiggsScalarProjectorConstructive.lean#L48-L76) a nonzero idempotent commuting with the two specified matrices is the identity. With several copies, [`D0.Claims.doublet_commutant`](../03_FORMALIZATION/D0/Claims/HiggsYukawaBlock.lean#L37-L46) gives $\operatorname{diag}(A,A)$. A projector onto one copy already gives a proper nonzero choice. See [§04.16](#0416-what-determines-a-yukawa-hierarchy) for the additional selection problem.
 
 ## 04.T Torus/Core13 Matter Integration Boundary
 
-- `D0.Geometry.TorusCore13GeometryOrigin` gives noncommuting radial hopping and phase drift. The conclusion of `torus_shell_noncommutativity_forces_nonpermutation_overlap_source` in `GenerationOverlapResponseOrigin` is noncommutation. In `CKMNontrivialFlavourAlgebra`, `overlap_response_can_force_nonpermutation_transfer` takes a non-permutation overlap as a premise.
-- For $F_{\rm fl}=I-O$, `nontrivial_flavour_defect_positive_response` verifies nonnegative squared column norms. Use the lifted operator of §04.15 on the product carrier.
-- `BaryonS3Symmetrizer` supplies the shell triples (`BaryonTripleShellCarrier`, `baryon_triple_shell_card_eq_27`). Neither a shell radius nor a torus aspect ratio defines a Higgs observable.
+- For [rational $a>1$](../03_FORMALIZATION/D0/Geometry/TorusCore13GeometryOrigin.lean#L11-L29), [the three radii](../03_FORMALIZATION/D0/Geometry/TorusShellAttachment.lean#L39-L90) are $1,(a+1)/2,a$. The shell sizes 9, 11, 13 are assigned by name (`D0-TORUS-SHELL-ATTACHMENT-001`). Using the irrational $\varphi^5$ exactly would require a change of scalars.
+- The [commutator at $(0,1)$](../03_FORMALIZATION/D0/Geometry/TorusCore13GeometryOrigin.lean#L85-L99) is $(a-1)/2>0$ (`D0-TORUS-CORE13-GEOMETRY-001`, `D0-TORUS-GENERATION-SELECTOR-001`). The [overlap source](../03_FORMALIZATION/D0/Matter/GenerationOverlapResponseOrigin.lean#L85-L95) concludes noncommutation (`D0-TORUS-GENERATION-OVERLAP-001`). [Transferring a non-permutation response](../03_FORMALIZATION/D0/Matter/CKMNontrivialFlavourAlgebra.lean#L44-L50) requires that property as a premise. The [numerical test](../04_CERTIFICATES/vp_generation_selector_origin.py#L49-L79) chooses eigenbases of phase drift $D$ and $D+A_{\rm radial}$ at $a\approx\varphi^5$. For this pair a permutation of squared overlaps would make the eigenbases agree up to phases and ordering. The two operators would commute, contradicting the displayed entry. Other choices need their own comparison.
+- For $F_{\rm fl}=I-O$, [squared column norms](../03_FORMALIZATION/D0/Matter/CKMNontrivialFlavourAlgebra.lean#L55-L81) are nonnegative for every real $O$. Even the permutation in §04.24 gives three values of 2, since each column moves to a different coordinate. Use the [lift of §04.15](#0415-mesons-and-the-chiral-transfer) on the product carrier.
+- [`BaryonS3Symmetrizer`](../03_FORMALIZATION/D0/Matter/BaryonS3Symmetrizer.lean#L9-L23) counts $3^3=27$ ordered triples. The [Core-13 comparison](../04_CERTIFICATES/vp_core13_shell_geometry_passport.py#L149-L189) (`D0-PASSPORT-CORE13-001`) uses the [PDG masses](../05_EXPERIMENTS/PDG/pdg_dataset_manifest.json) to fit circles. Sets A and C in the [protocol](../05_EXPERIMENTS/PDG/core13_geometry_protocol.json) share indices 2 and 3. The two reported ratios use the same fitted radius B. Treating the two fits as independent evidence would require a covariance analysis. A Higgs observable needs its own readout.
 
 ## 04.V Nuclear shell-contact SRC operator
 
