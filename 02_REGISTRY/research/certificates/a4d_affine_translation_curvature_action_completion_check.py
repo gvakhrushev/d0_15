@@ -73,7 +73,16 @@ check("LOXODROMIC_DET_ONE", P_LOX.det() == 1)
 check("I_MINUS_P_INVERTIBLE", sp.factor(M_LOX.det()) == sp.Rational(-8, 3))
 
 t = sp.Matrix([1, 2, -1, 3])
-s = sp.Matrix([-2, 0, 4, 1])
+# The original target changes the Euclidean square but shares t's Lorentz
+# square. Keep that orbit point as a control for the distinction.
+old_s = sp.Matrix([-2, 0, 4, 1])
+old_c = M_LOX.inv() * (old_s - t)
+check("ORIGINAL_TRANSLATION_ORBIT", t + M_LOX * old_c == old_s)
+check("ORIGINAL_NORMS_CONTROL",
+      (t.T * t)[0] == 15 and (old_s.T * old_s)[0] == 21
+      and (t.T * ETA * t)[0] == (old_s.T * ETA * old_s)[0] == -13)
+
+s = sp.Matrix([-2, 0, 4, 2])
 c = sp.simplify(M_LOX.inv() * (s - t))
 check("PURE_TRANSLATION_TRANSITIVE",
       sp.simplify(t + M_LOX * c - s) == sp.zeros(4, 1))
@@ -85,6 +94,9 @@ check("EUCLIDEAN_OBSERVER_NORM_CHANGES",
       (t.T * t)[0] != (s.T * s)[0])
 check("LORENTZ_NORM_CHANGES",
       (t.T * ETA * t)[0] != (s.T * ETA * s)[0])
+check("TRANSLATION_WITNESS",
+      c == sp.Matrix([sp.Rational(1, 2), 2, 2, -3])
+      and (s.T * s)[0] == 24 and (s.T * ETA * s)[0] == -16)
 
 # Open torsion has T' = T - F c_far for a pure translation.  With square-B
 # linear map I, F=P-I is invertible on the same loxodromic control.

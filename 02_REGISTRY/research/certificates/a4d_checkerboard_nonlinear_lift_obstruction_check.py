@@ -15,7 +15,7 @@ This certificate:
 3. forms an arbitrary real physical null combination alpha*u + beta*v;
 4. uses the exact second-order Cayley/Lorentz jet
        L = I + t A + t^2 A^2/2 + O(t^3)
-   which agrees with any smooth Lorentz chart through quadratic order;
+   shared by the Cayley and exponential charts for the same generator;
 5. computes the O(t^2) zero-momentum solder-Euler source;
 6. proves that in every null sector the source is proportional to
        alpha^2 + beta^2,
@@ -236,6 +236,9 @@ PHYSICAL = {
     ),
 }
 
+check("ALL_THREE_NULL_SECTORS",
+      set(PHYSICAL) == {(-1, -1, 1, 1), (-1, 1, -1, 1), (-1, 1, 1, -1)})
+
 for signs, (u, v) in PHYSICAL.items():
     H = hessian(signs)
     G = gauge_matrix(signs)
@@ -243,6 +246,7 @@ for signs, (u, v) in PHYSICAL.items():
     tag = "".join("P" if s == 1 else "M" for s in signs)
     check("NULL_SHELL_RANK_28_" + tag, H.rank() == 28)
     check("GAUGE_RANK_10_" + tag, G.rank() == 10)
+    check("GAUGE_HESSIAN_NULL_" + tag, H * G == sp.zeros(40, 10))
     check("PHYSICAL_U_HESSIAN_NULL_" + tag, H * u == sp.zeros(40, 1))
     check("PHYSICAL_V_HESSIAN_NULL_" + tag, H * v == sp.zeros(40, 1))
     check("PHYSICAL_PAIR_INDEPENDENT_MOD_GAUGE_" + tag,
@@ -375,19 +379,34 @@ def second_order_solder_source(signs, u, v):
         for q in sources[0]
     ])
 
-EXPECTED_PATTERN = sp.Matrix([
+# The original array is the reference for the (0, 1) sector only.
+AXIS_ONE_PATTERN = sp.Matrix([
     -2, -2, 0, 0,
      2,  2, 0, 0,
      0,  0, 0, 0,
      0,  0, 0, 0,
 ])
 
+def differing_entries(actual, expected, alpha, beta):
+    """Row-major entries that differ as polynomials over Q."""
+    return [i for i, q in enumerate(actual - expected)
+            if not sp.Poly(q, alpha, beta, domain=sp.QQ).is_zero]
+
 for signs, (u, v) in PHYSICAL.items():
     alpha, beta, source = second_order_solder_source(signs, u, v)
     tag = "".join("P" if s == 1 else "M" for s in signs)
 
+    # Fix the spatial axis from the input character before comparing any
+    # coefficients. The site gradients stack four 4-vectors in row order.
+    j = signs.index(-1, 1)
+    e0, ej = I4[:, 0], I4[:, j]
+    scale = alpha**2 + beta**2
+    pattern = 2 * (ej - e0) * (ej + e0).T
     check("SECOND_ORDER_SOURCE_PATTERN_" + tag,
-          source == (alpha**2 + beta**2) * EXPECTED_PATTERN)
+          differing_entries(source, scale * pattern.reshape(16, 1), alpha, beta) == [])
+    check("FIXED_AXIS_CONTROL_" + tag,
+          differing_entries(source, scale * AXIS_ONE_PATTERN, alpha, beta)
+          == {1: [], 2: [1, 2, 4, 5, 8, 10], 3: [1, 3, 4, 5, 12, 15]}[j])
 
     nonzero_polys = list(dict.fromkeys([
         sp.factor(q)
