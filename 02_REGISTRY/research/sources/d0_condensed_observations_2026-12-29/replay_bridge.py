@@ -52,7 +52,7 @@ def main():
                 build(file)
         for name in ("LocalBalance.lean", "BalanceBridge.lean", "ContinuationArchive.lean",
                      "SensorBridge.lean", "Readiness.lean", "Continuation.lean",
-                     "ProspectiveReadiness.lean"):
+                     "ProspectiveReadiness.lean", "ArchiveReadiness.lean"):
             file = root / name
             file.write_bytes((HERE / name).read_bytes())
             build(file)

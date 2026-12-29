@@ -5,6 +5,7 @@ from fractions import Fraction as F
 from functools import lru_cache
 from itertools import combinations_with_replacement, product
 
+from check_observations import interval
 from check_precision_cost import G, ONE, P, ZERO, length, prefix, require, scale, total, words
 from check_scale_memory import fib
 
@@ -558,6 +559,358 @@ def retention():
     return shown, trials
 
 
+def archive_moves():
+    """Alter the future after nonzero actual archive coordinates, preserving all reductions."""
+    def modes(n):
+        return (n+2)**4
+
+    stage = [2]
+    for _ in range(13):
+        stage.append((stage[-1]+2)**2+2)
+
+    def lift(start, first, w):
+        pos = start
+        for j, a in enumerate(w, first):
+            low, high = stage[j], stage[j+1]-1
+            require(pos < modes(low) and low < high, "old position below every intervening modulus")
+            require(modes(low)+modes(high) <= modes(high+1), "room above selected stage")
+            moved = pos + (modes(high) if a == "B" else 0)
+            require(moved < modes(high+1), "lift fits")
+            require(moved % modes(high) == pos, "adjacent projection")
+            require((moved < modes(high)) == (a == "A"), "same raw detector")
+            pos = moved
+        return pos
+
+    def old_prefix(j, value):
+        start = value
+        seen = []
+        for t in reversed(range(stage[j])):
+            if t+1 in stage[1:j+1]:
+                seen.append("A" if value < modes(t) else "B")
+            value %= modes(t)
+        return "".join(reversed(seen)), (start, value)
+
+    trials = 0
+    for j in range(3):
+        first = [lift(x, 0, w) for x in (0, 1, 15) for w in product("AB", repeat=j)]
+        first.append(modes(stage[j])-1)
+        for z in first:
+            y, pre = old_prefix(j, z)
+            require(len(y) == j and pre[0] == z, "fixed real stage")
+            for h in range(1, 10):
+                rows = {lift(z, j, v): y+v for v in words(h)}
+                require(len(rows) == fib(h+2), "distinct completions")
+                require(all(prefix(w, length(y)+h) == w for w in rows.values()), "one cut")
+                require(seats(h) < len(rows) == seats(h+1), "one terminal word slot per old answer")
+                trials += len(rows)
+    return trials
+
+
+def passive_errors():
+    """Sharp two-error mixture and finite controls. No statistical estimates."""
+    trials = 0
+    for a in range(6):
+        for b in range(6-a):
+            false_diff, false_same = F(a, 8), F(b, 8)
+            q = false_diff+false_same
+            for horizon in range(1, 15):
+                # One setup choice. The two passive arms always give
+                # opposite constant replies, the active arm is exact.
+                for unequal in (0, 1):
+                    says_diff = false_diff+(1-q)*unequal
+                    wrong = 1-says_diff if unequal else says_diff
+                    require(wrong == (false_same if unequal else false_diff), "global error")
+                target = horizon*(1-q)
+                for delay in range(horizon):
+                    for removed in (0, q/2, q):
+                        work = removed*delay+(1-removed)*horizon
+                        require(work >= target, "whole interval, no repeated risk")
+                        require((work == target) == (removed == q and (q == 0 or delay == 0)),
+                                "sharp passive mixture")
+                        trials += 1
+            for eta in (F(1, 80), F(1, 40)):
+                high = q+3*eta
+                # On the competing tape as second input the same
+                # approximant must cross both sides if these rows meet.
+                lower, upper = high-false_same, false_diff
+                require(lower-eta > upper+eta, "two profiles cannot share this approximant")
+            # A random finite retained prefix. The bias is positive at
+            # every depth, without a strictly positive uniform margin.
+            for depth in range(1, 20):
+                old = F(1, 2**depth)
+                success = old+(1-old)/2
+                require(F(1, 2) < success == F(1, 2)+F(1, 2**(depth+1)), "nonuniform alternative")
+    return trials
+
+
+@lru_cache(maxsize=None)
+def comparison(u, v):
+    """Return None for a strict refutation, else the sharp tolerance."""
+    a, b = interval(u)
+    c, d = interval(v)
+    if b < c or d < a:
+        return None
+    return max(b-c, d-a)
+
+
+def exact_price(limit=9):
+    """Cheapest witnesses on actual equal-value pairs, both spellings."""
+    cases = 0
+
+    def best(x, y, h):
+        # Extend each concrete tape beyond any improving solution.
+        cap = 2*h+3
+        require(length(x) >= cap and length(y) >= cap, "complete search window")
+        left = [x[:k] for k in range(len(x)+1) if length(x[:k]) <= cap]
+        right = [y[:k] for k in range(len(y)+1) if length(y[:k]) <= cap]
+        answer = cap+1
+        for u, v in product(left, right):
+            work = length(u)+length(v)
+            if work >= answer:
+                continue
+            gap = comparison(u, v)
+            require(gap is not None, "equal endpoints may not be rejected")
+            if gap <= scale(h):
+                require(work >= 2*h, "width product")
+                answer = work
+        return answer
+
+    for h in range(1, limit+1):
+        for w in words(h):
+            for letter in "AB":
+                s = w+letter*(2*h+3)
+                require(best(s, s, h) == 2*length(w), "matching reads")
+                cases += 1
+        for b in range(h+2):
+            for w in words(b):
+                if length(w) != b:
+                    continue
+                x = w+"A"+"B"*(2*h+3)
+                y = w+"B"+"A"*(2*h+3)
+                price = (2*length(prefix(w, h)) if h <= b
+                         else 2*h+1 if h == b+1 else 2*h+3)
+                require(best(x, y, h) == price, "two different spellings")
+                cases += 1
+    require(comparison("AB", "") == P and comparison("B", "") > P, "orientation")
+    require(comparison("AB", "B") is not None and comparison("AA", "B") is None,
+            "closed endpoint vs strict test")
+    return cases
+
+
+def feasible(deadlines, start_u="", start_v=""):
+    """All causal sequential choices. Stop if either certificate suffices.
+    A failed child suffices to refute a proposed next measurement.
+    """
+    paid = length(start_u)+length(start_v)
+
+    @lru_cache(maxsize=None)
+    def win(u, v):
+        gap = comparison(u, v)
+        if gap is None:
+            return True
+        for h, stock in deadlines:
+            if gap > scale(h):
+                break
+        else:
+            return True
+        if length(u)+length(v)-paid+2 > stock:  # next letter may be B
+            return False
+        return ((win(u+"B", v) and win(u+"A", v)) or
+                (win(u, v+"B") and win(u, v+"A")))
+
+    return win(start_u, start_v)
+
+
+def uniform_price(limit=9):
+    checks = 0
+    for h in range(1, limit+1):
+        require(not feasible(((h, 2*h+2),)), "one stage too cheaply")
+        require(feasible(((h, 2*h+3),)), "single sharp threshold")
+        checks += 2
+        if h > 1:
+            require(not feasible(((h-1, 2*h+2), (h, 2*h+3))), "last surprise B")
+            require(feasible(((h-1, 2*h+3), (h, 2*h+3))), "one joint late threshold")
+            deadlines = tuple((j, 2*j+(3 if j == 1 else 4)) for j in range(1, h+1))
+            require(feasible(deadlines), "one continuing protocol")
+            checks += 3
+    return checks
+
+
+def residual_window(limit=5):
+    """Use only the old comparison, starting at arbitrary paid prefixes."""
+    cells = sorted(set().union(*(words(h) for h in range(limit+1))))
+    hits = credits = gains = 0
+    for u, v in product(cells, repeat=2):
+        if comparison(u, v) is None:
+            continue
+        old = length(u)+length(v)
+        # Include both endpoint parities. Check a common window before
+        # and after each paid move. No information-specific rule in win().
+        for h in (max(length(u), length(v))+4, max(length(u), length(v))+6):
+            target = 2*h+4-old
+            require(window(u, v, h, target) and not window(u, v, h, target-1),
+                    "exact residual stock")
+            hits += 1
+            for a in "AB":
+                for x, y in ((u+a, v), (u, v+a)):
+                    if comparison(x, y) is None:
+                        continue
+                    if max(length(x), length(y))+4 <= h:
+                        after = target-length(a)
+                        require(window(x, y, h, after) and not window(x, y, h, after-1),
+                                "reduction on the same three deadlines")
+                        credits += 1
+            # Dropping an old symbol enlarges the preparation again.
+            if u:
+                cost = target+length(u[-1])
+                require(window(u[:-1], v, h, cost) and not window(u[:-1], v, h, cost-1),
+                        "cost of losing a reading")
+                gains += 1
+    # Two adjacent levels can give the wrong debit for the same old state.
+    u, v, h = "A", "B", 7
+    b = 2*h+3-length(u)-length(v)
+    require(feasible(((h-1, b-2), (h, b)), u, v) and not window(u, v, h, b),
+            "third level needed on a touching pair")
+    return hits, credits, gains
+
+
+def window(u, v, h, stock):
+    return feasible(tuple((h-i, stock-2*i) for i in (2, 1, 0)), u, v)
+
+
+def continuation_law():
+    """All read choices at every reachable state, both adversarial replies."""
+    def can_follow(x, y, side):
+        old = length(x)+length(y)
+        gap = comparison(x, y)
+        h = max(length(x), length(y))+6
+        for a in "AB":
+            i, j = (x+a, y) if side == 0 else (x, y+a)
+            after = old+length(a)
+            budget = tuple((k, 2*k+4-after) for k in range(1, h+1) if gap > scale(k))
+            if budget[0][1] < 0 or not feasible(budget, i, j):
+                return False
+        return True
+
+    def test(x, y, expect):
+        for side in (0, 1):
+            require(can_follow(x, y, side) == expect[side], ("next permitted line", x, y, side))
+        m = max(length(x), length(y))
+        require(not window(x, y, m+4, 2*(m+4)+3-length(x)-length(y)), "single wasted tick")
+
+    leads = {"", "A", "B", "AA", "AB", "BA", "BB", "AAA", "AAB"}
+    seen = {""}
+    # Short or long, with literal histories. Also check closure after
+    # every enabled move and the adversarial letter of either cost.
+    todo = [""]
+    while todo:
+        w = todo.pop()
+        test("", w, (True, length(w) <= 2))
+        for a in "AB":
+            pairs = [("", w+a)] if length(w) <= 2 else []
+            if w:
+                pairs.append((a, w))
+            for u, v in pairs:
+                if v.startswith(u):
+                    tail = v[len(u):]
+                    if tail not in seen:
+                        seen.add(tail)
+                        todo.append(tail)
+                elif comparison(u, v) is not None:
+                    l, r = sorted((u, v))
+                    require(interval(l)[1] == interval(r)[0], "first touch")
+                    require(abs(length(l)-length(r)) <= 2, "admitted touch")
+    require(seen == leads, "all and only the reachable unmatched strings")
+    for g in range(-2, 3):
+        u, v = "ABB", "B"+"A"*(3-g)
+        require(length(u)-length(v) == g, "signed gap")
+        test(u, v, (g <= 0, g >= -1))
+    cycles = []
+    for path in product("LR", repeat=3):
+        g = cost = 0
+        for a in path:
+            g += 2 if a == "L" else -1
+            cost += 2 if a == "L" else 1
+            if abs(g) > 2:
+                break
+        else:
+            require(g == 0 and cost == 4, "restored balance")
+            cycles.append("".join(path))
+    require(cycles == ["LRR", "RLR", "RRL"], "all legal orders")
+    return len(seen), 5, cycles
+
+
+def current_depth(x, y):
+    gap = comparison(x, y)
+    if gap is None:
+        return None
+    j = 0
+    while gap <= scale(j+1):
+        j += 1
+    return j
+
+
+def joint_price(limit=8):
+    """Compare time to each precision against the largest interim bill.
+    No chosen probabilities. The long-first policy can miss early targets.
+    """
+    cells = set().union(*(words(h) for h in range(limit+1)))
+    minimum = {}
+    samples = 0
+    for x, y in product(cells, repeat=2):
+        j = current_depth(x, y)
+        if j is None:
+            continue
+        cost = length(x)+length(y)
+        minimum[j] = min(minimum.get(j, cost), cost)
+        if j:
+            if min(length(x), length(y)) < j:
+                u, v = prefix(x, j+1), prefix(y, j+1)
+            else:
+                u, v = prefix(x, j), prefix(y, j)
+            require(2*j <= length(u)+length(v) and max(length(u), length(v)) <= j+2,
+                    "truncate overlong evidence before a common future window")
+        samples += 1
+    require(all(minimum[h] == 2*h for h in range(limit+1)), "maximal public credit")
+    tests = 0
+    for n in range(1, limit+1):
+        for mode in ("balanced", "left first", "delay", "pause on contact"):
+            times = [0]*(n+1)
+            peak = 0
+
+            def visit(x, y, elapsed):
+                nonlocal peak
+                h = current_depth(x, y)
+                if h is None or h >= n:
+                    return
+                a, b = length(x), length(y)
+                if mode == "delay":
+                    elapsed += 1
+                if mode == "pause on contact" and not (x.startswith(y) or y.startswith(x)):
+                    elapsed += 2
+                peak = max(peak, elapsed-2*h)
+                left = a < n+2 if mode == "left first" else a <= b
+                for letter in "AB":
+                    u, v = (x+letter, y) if left else (x, y+letter)
+                    done = elapsed+length(letter)
+                    new = current_depth(u, v)
+                    for k in range(h+1, min(n, n if new is None else new)+1):
+                        times[k] = max(times[k], done)
+                    visit(u, v, done)
+
+            visit("", "", 0)
+            require(all(times[j] >= 2*j+3 for j in range(1, n+1)), "single accuracies")
+            require(peak == max(times[j]-2*j for j in range(1, n+1)), "peak Cost-Info")
+            if mode == "balanced":
+                require(peak == (3 if n == 1 else 4), "attains the peak")
+            tests += 1
+    require(current_depth("AB", "BA") == 1 and current_depth("AB", "BAA") == 2,
+            "one tick can settle two, by using earlier work")
+    require(all(current_depth("A"*j, "") == 0 for j in range(1, 16)),
+            "one-sided purchases do not verify equality")
+    return samples, tests
+
+
 def worked_example():
     rows = []
     for v in ("A"*7+"B", "A"*8):
@@ -591,6 +944,13 @@ def main():
     print("linear gain jumps through position 375", linear_clock())
     print("linear late recovery", linear_recovery())
     print("persistent errors and future work", retention())
+    print("future words in real stage fibres", archive_moves())
+    print("whole-interval risk controls", passive_errors())
+    print("equal value certificates", exact_price())
+    print("causal budget tests", uniform_price())
+    print("stocks, saved reads, dropped reads", residual_window())
+    print("nested, abutting, orders", continuation_law())
+    print("coarse credits and full trees", joint_price())
     print("PASS: serial settlement, one pending delivery, two paid time addresses")
 
 
