@@ -1,33 +1,30 @@
 {
   "passport_id": "D0-GRAV-DSS-001",
-  "title": "Critical Collapse Echo-Lattice Closure",
+  "claim_id": "D0-CRITICAL-COLLAPSE-001",
+  "title": "Analytic discrete self-similar solutions of Einstein-Klein-Gordon at large D",
+  "authors": [
+    "Christian Ecker",
+    "Florian Ecker",
+    "Daniel Grumiller"
+  ],
+  "journal": "Phys. Rev. Lett. 136, 191401 (2026)",
+  "year": 2026,
   "arxiv": "2601.14358",
   "doi": "10.1103/qgl5-5l3t",
-  "year": 2026,
-  "authors": "PRL authors (large-D analytic DSS)",
-  "source_type": "external_analytic_certificate",
-  "pinned_artifacts": [
-    "arXiv:2601.14358 HTML + source",
-    "ancillary NNNLOLargeD.nb"
-  ],
-  "d0_objects": [
-    "D0-GRAV-DSS-001 Critical Collapse Echo-Lattice Closure",
-    "D0-GRAV-DSS-002 Self-similar horizon is capacity-null boundary",
-    "D0-GRAV-DSS-003 Echo admissibility constraint",
-    "D0-GRAV-DSS-004 Spacetime Crystal Bridge",
-    "D0-GRAV-DSS-NOGO-001 Smooth Monotone Collapse Failure"
-  ],
+  "notebook": "NNNLOLargeD.nb",
+  "source_type": "external reference",
+  "pinned_artifacts": [],
   "cert_script": "04_CERTIFICATES/vp_critical_collapse_dss_echo_lattice.py",
   "lean_owners": [
-    "D0.Gravity.CriticalCollapseDSS",
-    "D0.Gravity.EchoCapacityHorizon"
+    "D0.Gravity.CriticalCollapseDSS"
   ],
-  "book_integration": [
-    "Book 07 §07.49",
-    "Book 06 (runtime recurrence cross-ref)",
-    "Book 05 (no-go row)",
-    "Book 08 (PBH bridge note)"
-  ],
-  "status": "PASS_CRITICAL_COLLAPSE_DSS_ECHO_LATTICE_BRIDGE",
-  "notes": "External GR source (analytic DSS family + NLO filtering) supplies the lattice; D0 supplies the finite readout / capacity / admissibility interpretation."
+  "archived_example": {
+    "snapshot": "https://github.com/gvakhrushev/d0_15/tree/a66b2e73421a3cf476c90e0e74a32f2bb21a8a1f/90_ARCHIVE/d0_branch_recovery_2026_12_04/snapshots/archive-d0v15-main",
+    "filename": "EchoCapacityHorizon.lean",
+    "git_blob": "cf28aff6bc7481959d598994f4815e75d29484c4"
+  },
+  "book": "Book 07 §07.49",
+  "status": "BRIDGE_RECORDED_CRITICAL_COLLAPSE_DSS_ECHO_LATTICE",
+  "notebook_repro": "SKIP_DSS_NOTEBOOK_REPRODUCTION_TOOL_REQUIRED",
+  "notes": "The local check compares citation fields. The Lean example sets the period to 1 and fills propositions with True. Establishing a physical correspondence with a detector remains open."
 }

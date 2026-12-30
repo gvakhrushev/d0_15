@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import base64
+import hashlib
 import json
 import pathlib
 import re
@@ -56,7 +58,65 @@ def info(pr):
                 title=pr.get("title", ""), branch=pr["head"]["ref"], sha=pr["head"]["sha"])
 
 
-def queue_rows(root, manifest, prs, refs, hold=""):
+def github_text(root, blob):
+    """One EXPENSIVE brief exceeds GitHub's GraphQL text limit."""
+    oid = blob["oid"]
+    if not re.fullmatch("[0-9a-f]{40}", oid):
+        raise ValueError("invalid queue blob ID")
+    if blob["isTruncated"] is True:
+        full = json.loads(run(root, "gh", "api", "--hostname", "github.com",
+                              f"repos/{REPO}/git/blobs/{oid}"))
+        if full["sha"] != oid or full["encoding"] != "base64":
+            raise ValueError(f"invalid GitHub blob {oid}")
+        raw = base64.b64decode("".join(full["content"].split()), validate=True)
+    elif blob["isTruncated"] is False and isinstance(blob["text"], str):
+        raw = blob["text"].encode("utf-8")
+    else:
+        raise ValueError(f"missing GitHub text for {oid}")
+    if hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest() != oid:
+        raise ValueError(f"incomplete or changed GitHub blob {oid}")
+    return raw.decode("utf-8")
+
+
+def published_texts(root, sha, paths):
+    """Use local Git objects when present. A new main may not be fetched yet."""
+    try:
+        return {p: run(root, "git", "--no-replace-objects", "cat-file", "blob", f"{sha}:{p}")
+                for p in paths}
+    except ValueError:
+        pass
+    owner, repo = REPO.split("/")
+    result = {}
+    for start in range(0, len(paths), 100):
+        batch = paths[start:start + 100]
+        fields = " ".join(
+            f"p{i}: object(expression:{json.dumps(sha + ':' + p)}) "
+            "{ ... on Blob { oid text isTruncated } }" for i, p in enumerate(batch))
+        query = (f'query {{ repository(owner:{json.dumps(owner)}, name:{json.dumps(repo)}) '
+                 f'{{ {fields} }} }}')
+        response = json.loads(run(root, "gh", "api", "--hostname", "github.com",
+                                  "graphql", "-f", f"query={query}"))
+        try:
+            if response.get("errors"):
+                raise ValueError(f"GitHub could not read the queue at {sha}")
+            objects = response["data"]["repository"]
+            for i, path in enumerate(batch):
+                result[path] = github_text(root, objects[f"p{i}"])
+        except (AttributeError, TypeError, KeyError) as exc:
+            raise ValueError(f"missing or invalid queue files at {sha}") from exc
+    return result
+
+
+def published_queue(root, sha):
+    """Read the manifest and briefs at the same revision without changing refs."""
+    manifest = json.loads(published_texts(root, sha, [MANIFEST])[MANIFEST])
+    paths = [t["brief"] for t in manifest["tasks"] if t["class"] != "CONTROL"]
+    if any(not isinstance(p, str) or not re.fullmatch(r"00_WORK/tasks/[^/]+\.md", p) for p in paths):
+        raise ValueError("expected task briefs directly under 00_WORK/tasks")
+    return manifest, published_texts(root, sha, paths)
+
+
+def queue_rows(root, manifest, prs, refs, hold="", *, briefs=None):
     """One first-in-line candidate per track. PRs stay visible through retirement."""
     rows, seen, busy, owners = [], set(), set(), {}
     for pr in prs:
@@ -67,8 +127,12 @@ def queue_rows(root, manifest, prs, refs, hold=""):
         tid, track = t["id"], t.get("track")
         if t["class"] == "CONTROL":
             continue
-        text = (root / t["brief"]).read_text(encoding="utf-8")
+        path = t["brief"]
+        text = briefs[path] if briefs is not None else (root / path).read_text(encoding="utf-8")
         branch = field(text, "Branch")
+        # A reservation without a PR is keyed by this name. Match validate_work.
+        if briefs is not None and track and branch != "wrk/" + tid[4:].lower():
+            raise ValueError(f"{tid}: expected canonical branch")
         row = dict(task=tid, track=track, role=t["class"], state=t["state"], branch=branch,
                    brief=t["brief"], goal=t["exit_condition"], pr=None, reason="", available=False)
         rows.append(row)
@@ -118,8 +182,28 @@ def queue_rows(root, manifest, prs, refs, hold=""):
                 other_prs=[info(p) for p in prs if p["number"] not in seen])
 
 
-def snapshot(root, manifest, prs=None, offline=False):
+def local_hold(root, published, briefs):
+    # These files are rewritten and staged by start. Git status can hide changes
+    # under assume-unchanged and skip-worktree, and git add can miss those paths.
+    entries = run(root, "git", "ls-files", "-v", "--", *VIEWS).splitlines()
+    if set(entries) != {"H " + path for path in VIEWS}:
+        return "check index flags on the queue views"
+    try:
+        if json.loads((root / MANIFEST).read_text(encoding="utf-8")) != published:
+            return "local manifest differs from origin/main"
+        for path, text in briefs.items():
+            if (root / path).read_text(encoding="utf-8").strip() != text.strip():
+                return f"local brief differs from origin/main: {path}"
+    except (OSError, ValueError):
+        return "local manifest or task brief unavailable"
+    return ""
+
+
+def snapshot(root, manifest=None, prs=None, offline=False):
+    """Start and display share the published queue. Only offline uses local rows."""
     if offline:
+        if manifest is None:
+            manifest = json.loads((root / MANIFEST).read_text(encoding="utf-8"))
         return queue_rows(root, manifest, [], {}, "UNVERIFIED (--offline)")
     if prs is None:
         prs = open_prs(root)
@@ -127,9 +211,15 @@ def snapshot(root, manifest, prs=None, offline=False):
     hold = ""
     if run(root, "git", "rev-parse", "HEAD") != refs["main"]:
         hold = "use fresh worktree at origin/main"
-    elif run(root, "git", "status", "--porcelain", "--untracked-files=normal"):
+    elif run(root, "git", "--no-replace-objects", "status", "--porcelain", "--untracked-files=normal"):
         hold = "use a clean worktree"
-    return queue_rows(root, manifest, prs, refs, hold)
+    if manifest is not None and hold:
+        raise ValueError(hold)
+    published, briefs = published_queue(root, refs["main"])
+    hold = hold or local_hold(root, published, briefs)
+    if manifest is not None and (hold or manifest != published):
+        raise ValueError(hold or "start manifest differs from origin/main")
+    return queue_rows(root, published, prs, refs, hold, briefs=briefs)
 
 
 def require_start(root, manifest, tid, prs=None, *, check_branch=False):
@@ -258,7 +348,8 @@ def display(board, all_prs):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     action = ap.add_mutually_exclusive_group()
-    action.add_argument("--offline", action="store_true")
+    action.add_argument("--offline", action="store_true",
+                        help="show the unverified local plan instead of the published main queue")
     action.add_argument("--claim", metavar="TASK")
     action.add_argument("--enqueue", metavar="TASK")
     ap.add_argument("--track")
@@ -269,8 +360,8 @@ def main(argv=None):
     ap.add_argument("--all-prs", action="store_true")
     args = ap.parse_args(argv)
     try:
-        manifest = json.loads((ROOT / MANIFEST).read_text(encoding="utf-8"))
         if args.claim or args.enqueue:
+            manifest = json.loads((ROOT / MANIFEST).read_text(encoding="utf-8"))
             if args.json or args.all_prs or (args.claim and args.track):
                 ap.error("choose either a view or a single explicit mutation")
             if args.claim:
@@ -278,7 +369,7 @@ def main(argv=None):
             else:
                 enqueue(ROOT, manifest, args)
         else:
-            board = snapshot(ROOT, manifest, offline=args.offline)
+            board = snapshot(ROOT, offline=args.offline)
             if args.track:
                 board["rows"] = [r for r in board["rows"] if r["track"] == args.track]
                 if not board["rows"]:
