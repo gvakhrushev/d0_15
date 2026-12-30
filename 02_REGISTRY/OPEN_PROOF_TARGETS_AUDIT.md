@@ -22,6 +22,13 @@ and [assumption index](ASSUMPTIONS_STRATIFICATION.md) help locate the inputs.
 
 ## Applying a model calculation to a proof target
 
+For the [four-coordinate test](../00_CORE_PAPER/D0_CORE_PAPER.md#what-can-two-reports-establish)
+identify the permitted comparisons and the origin of the threshold.
+The [Lean family](../03_FORMALIZATION/D0/Condensed/CondensedGRFinishRealization.lean)
+allows different residual vectors at exactly the same radial parameters.
+A physical application must connect the residual to the equations of
+the chosen field and preserve the comparison through both limits.
+
 The heat-trace entry in the table below illustrates the distinction.
 The [series calculation](../00_CORE_PAPER/D0_CORE_PAPER.md#which-spectral-information-survives-the-limit)
 supplies three coefficients at a fixed positive radius. Applying them to
@@ -29,6 +36,40 @@ an archive requires identifying the operator and controlling the joint
 refinement and small-time limit. For a gravitational source the comparison
 must also cover the first variation. [Book 07, §07.6](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#076-geometric-heat-trace-and-einstein-interface)
 explains why convergence of scalar values is insufficient.
+
+The [grid model](../00_CORE_PAPER/D0_CORE_PAPER.md#what-converges-in-the-sequence-and-grid-models)
+gives a concrete instance of the record named in
+`D0-LATREMOLIERE-QUANTUM-PROPINQUITY-TARGET-001`. Its two proposition
+fields are choices. In this instance two distinct indices have the same
+type of observables and strictly positive assigned distance. To use the
+estimate for quantum propinquity, construct admissible comparisons and
+bound their extent for the intended algebras.
+
+The [comparison with right inverses](../00_CORE_PAPER/D0_CORE_PAPER.md#when-do-local-metric-readings-give-one-continuous-field)
+has to hold for the lifts under study. Quantifying instead over every
+bounded operator family would force all these lifts to vanish. The
+pointwise Kottler calculation takes the mass and cosmological term
+as inputs. Applying it to records still requires a construction of
+that family with the same physical source and comparison.
+
+The [matrix variation](../03_FORMALIZATION/D0/Condensed/CondensedSpectralActionGravity.lean)
+leaves open how to account for the derivative of metric-dependent
+curvature and the boundary terms. To use the
+[wave profiles](../03_FORMALIZATION/D0/Condensed/CondensedLorentzianCausalWave.lean)
+in the same argument, derive the wave operator and the data it acts on
+from the same evolution.
+
+For the [slice calculation](../03_FORMALIZATION/D0/Condensed/CondensedADMHamiltonianGR.lean)
+identify the curvature data, derive the momentum constraints and prove
+constraint propagation. The [expansion estimate](../03_FORMALIZATION/D0/Condensed/CondensedGeodesicRaychaudhuri.lean)
+requires a congruence realizing its evolution and global hypotheses
+before one can conclude geodesic incompleteness.
+
+To turn the [radial calculation](../03_FORMALIZATION/D0/Condensed/CondensedPositiveEnergyADM.lean)
+into a geometric mass bound, identify the boundary integral and justify
+its sign on the same data. For the [Kerr–Newman parameters](../03_FORMALIZATION/D0/Condensed/CondensedKerrNewmanBH.lean),
+relate the roots of the polynomial to the causal structure of a spacetime
+before drawing conclusions about visibility.
 
 The [fluid and charged examples](../00_CORE_PAPER/D0_CORE_PAPER.md#what-changes-when-a-source-is-specified)
 start with their own clocks, metric profiles and source formulas. To
@@ -47,6 +88,15 @@ gives a criterion for zeros at positive radius. A claim about formation
 under evolution requires control of solutions from admissible initial
 data. Likewise, a [vanishing component of a rate](../00_CORE_PAPER/D0_CORE_PAPER.md#does-a-zero-rate-give-a-fixed-point)
 leaves the evolution of the other variables to check.
+
+For [the extension to 42 coordinates](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#what-do-74-addresses-determine)
+check the signed source separately from the threshold readings. Two
+issued histories can agree on every reading while their finite prices
+differ. Outside issuance even stationarity can differ. The [local
+access test](../00_CORE_PAPER/D0_CORE_PAPER.md#which-distinctions-reach-each-reader)
+specifies the extra evidence required for exact late answers. Neither
+the threshold result nor the channel count establishes a physical
+identification or changes the ledger below.
 
 ## Single-book entries from the original review
 

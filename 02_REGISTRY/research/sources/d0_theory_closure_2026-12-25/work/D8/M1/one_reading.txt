@@ -1,0 +1,5 @@
+16368 square and two-step tests; 24 accumulated errors for the bad rule
+16 same-cost controls, strict same sign on both inputs; 20 disjoint supports
+16380 continuations to N=12, exactly one raw letter of lookahead
+66 raw cuts/tail lengths, 81924 named inputs; optimal laws for m=0..256
+conjugate control: 33 unchanged gaps, 3419 masked pairs, 32 sharp scales

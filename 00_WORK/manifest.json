@@ -55,7 +55,7 @@
       "affected_claims": [
         "D0-A4D-SECOND-ORDER-ENERGY-COVARIANCE-001"
       ],
-      "exit_condition": "Derive the exact Laurent factorization of the owned holomorphic A(z), certify the generic kernel rank on every irreducible divisor component and the full higher-codimension rank/nullity strata on (C^×)^4, and explicitly reject the refuted phase-count law.",
+      "exit_condition": "Derive the exact Laurent factorization of the owned holomorphic A(z), certify the generic kernel rank on every irreducible divisor component and the full higher-codimension rank/nullity strata on (C^\u00d7)^4, and explicitly reject the refuted phase-count law.",
       "brief": "00_WORK/tasks/EXP-A4D-RESONANCE-DIVISOR-STRATIFICATION.md"
     },
     {
@@ -74,27 +74,39 @@
       "id": "CTRL-D0-PARALLEL-PROGRAM",
       "class": "CONTROL",
       "parent": "ROOT",
-      "state": "IN_PROGRESS",
+      "state": "PLANNED",
       "affected_claims": [],
       "exit_condition": "Integrate reviewed record and operator applications at their stated scope, confirm or qualify analytic and metric extensions, and reconcile ten books and their active references without losing evidence. Retire the parent only after child dispositions are recorded in merged PRs.",
       "brief": "00_WORK/tasks/CTRL-D0-PARALLEL-PROGRAM.md"
     },
     {
-      "id": "WRK-D0-BOOKS-AND-CLEANUP",
+      "id": "WRK-D0-EDGE-STIFFNESS",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",
       "state": "PLANNED",
       "affected_claims": [
-        "D0-M1-UNIVERSALITY-001",
-        "D0-CONDENSED-GOLDEN-WEIGHT-ANCHOR-001",
-        "D0-LEAN-CORE-001"
+        "D0-OPERATOR-EDGE-STIFFNESS-ORIGIN-001",
+        "D0-NO-GO-EDGE-STIFFNESS-SCALAR-LEAKAGE-001"
       ],
-      "exit_condition": "Reread and revise all ten current books, verify the status and sources of their arguments, repair navigation and obsolete passages, and document section coverage and exceptions against exact blobs.",
-      "brief": "00_WORK/tasks/WRK-D0-BOOKS-AND-CLEANUP.md",
-      "track": "books"
+      "exit_condition": "\u0423\u0431\u0440\u0430\u0442\u044c \u0432\u0445\u043e\u0434\u043d\u043e\u0435 \u0440\u0430\u0432\u0435\u043d\u0441\u0442\u0432\u043e \u0441\u043b\u0435\u0434\u043e\u0432 \u0438\u0437 \u043f\u0440\u0438\u043c\u0435\u043d\u0435\u043d\u0438\u044f \u043a \u043e\u043f\u0435\u0440\u0430\u0442\u043e\u0440\u0443 \u0440\u0451\u0431\u0435\u0440, \u043f\u0440\u043e\u0432\u0435\u0441\u0442\u0438 \u0435\u0433\u043e \u0447\u0435\u0440\u0435\u0437 \u0441\u043b\u0430\u0431\u043e\u0435 \u0443\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u0435 \u0438 \u043e\u043f\u0440\u0435\u0434\u0435\u043b\u0438\u0442\u044c, \u043a\u0430\u043a\u0443\u044e \u0447\u0430\u0441\u0442\u044c \u0440\u0435\u0448\u0435\u043d\u0438\u044f \u0444\u0438\u043a\u0441\u0438\u0440\u0443\u0435\u0442 \u043e\u0434\u043d\u0430 \u0438 \u0442\u0430 \u0436\u0435 \u043d\u0430\u0433\u0440\u0443\u0437\u043a\u0430.",
+      "brief": "00_WORK/tasks/WRK-D0-EDGE-STIFFNESS.md",
+      "track": "operators"
     },
     {
-      "id": "WRK-D0-CONDENSED-TORUS",
+      "id": "WRK-D0-SI-READOUT",
+      "class": "WORKER",
+      "parent": "CTRL-D0-PARALLEL-PROGRAM",
+      "state": "PLANNED",
+      "affected_claims": [
+        "D0-BRIDGE-SI-CALIBRATION-CLOSURE-001",
+        "D0-INTERPRETATION-SPINE-001"
+      ],
+      "exit_condition": "\u041d\u0430 \u0444\u0438\u043a\u0441\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0445 \u044f\u0434\u0440\u0435, \u043f\u0430\u043a\u0435\u0442\u0435 \u0438\u043d\u0442\u0435\u0440\u043f\u0440\u0435\u0442\u0430\u0446\u0438\u0438 \u0438 \u043a\u043e\u044d\u0444\u0444\u0438\u0446\u0438\u0435\u043d\u0442\u0430\u0445 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u0438\u0442\u044c, \u043a\u043e\u0433\u0434\u0430 \u0434\u043e\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c\u043d\u0430\u044f \u0437\u0430\u043f\u0438\u0441\u044c \u043e\u043f\u0440\u0435\u0434\u0435\u043b\u044f\u0435\u0442 \u0442\u0440\u043e\u0439\u043a\u0443 H\u2080, G_N, \u039b. \u0421\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c \u0434\u0432\u0430 \u0440\u0430\u0437\u043b\u0438\u0447\u043d\u044b\u0445 \u043f\u043e\u043b\u043e\u0436\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0445 \u043e\u0442\u0432\u0435\u0442\u0430 \u043f\u0440\u0438 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0438 \u0441\u0442\u0430\u0440\u044b\u0445 \u043f\u043e\u043a\u0430\u0437\u0430\u043d\u0438\u0439.",
+      "brief": "00_WORK/tasks/WRK-D0-SI-READOUT.md",
+      "track": "constants"
+    },
+    {
+      "id": "WRK-D0-RECORDS-REPLAY",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",
       "state": "PLANNED",
@@ -102,99 +114,36 @@
         "D0-CONDENSED-GOLDEN-WEIGHT-ANCHOR-001",
         "D0-LEAN-CORE-001"
       ],
-      "exit_condition": "Construct and verify a six-label torus decoder, prove the sharp uniform obstruction at h=4 and the sufficient accuracy for h>=5, and replay exact seam and noise controls.",
-      "brief": "00_WORK/tasks/WRK-D0-CONDENSED-TORUS.md",
+      "exit_condition": "\u0412\u043e\u0441\u043f\u0440\u043e\u0438\u0437\u0432\u0435\u0441\u0442\u0438 \u043e\u0442\u0432\u0435\u0442\u044b \u0434\u0432\u0443\u0445 \u043a\u043d\u043e\u043f\u043e\u043a \u0438\u0437 \u043e\u0434\u043d\u043e\u0439 \u0437\u0430\u043f\u0438\u0441\u0438, \u043f\u0440\u043e\u0432\u0435\u0440\u0438\u0442\u044c \u043f\u043e\u0434\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0443 \u0432 Receiver.ready22 \u0438 \u0434\u043e\u043a\u0430\u0437\u0430\u0442\u044c \u0438\u043b\u0438 \u043e\u043f\u0440\u043e\u0432\u0435\u0440\u0433\u043d\u0443\u0442\u044c \u0442\u043e\u0447\u043d\u0443\u044e \u0446\u0435\u043d\u0443 \u0434\u043e\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0433\u043e \u0438\u0437\u043c\u0435\u0440\u0435\u043d\u0438\u044f \u043f\u0440\u0438 \u043a\u043e\u043d\u0435\u0447\u043d\u043e\u043c \u0434\u043e\u0441\u0442\u0443\u043f\u0435.",
+      "brief": "00_WORK/tasks/WRK-D0-RECORDS-REPLAY.md",
       "track": "records"
     },
     {
-      "id": "WRK-D0-LIQUID-MEASURES",
+      "id": "WRK-D0-ORDER-TRIALS",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",
       "state": "PLANNED",
       "affected_claims": [
-        "D0-LEAN-CORE-001"
+        "D0-SCENE-001",
+        "D0-M1-AS-VERIFIABILITY-NECESSITY-001"
       ],
-      "exit_condition": "Formalize the natural zero-total-mass tower equivalence in Lean and supply a separate analytic justification of (11) and the p-liquid extension, with its exact external hypotheses.",
-      "brief": "00_WORK/tasks/WRK-D0-LIQUID-MEASURES.md",
-      "track": "operators"
-    },
-    {
-      "id": "WRK-D0-MATERIALS-CLEANUP",
-      "class": "WORKER",
-      "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "PLANNED",
-      "affected_claims": [
-        "D0-LEAN-CORE-001",
-        "D0-M1-UNIVERSALITY-001"
-      ],
-      "exit_condition": "Repair the active supporting materials and navigation identified by the book pass, deliver a repeatable link check and show evidence preservation for every displaced reference.",
-      "brief": "00_WORK/tasks/WRK-D0-MATERIALS-CLEANUP.md",
+      "exit_condition": "\u041f\u0440\u043e\u0432\u0435\u0440\u0438\u0442\u044c \u0432\u044b\u0432\u043e\u0434 P10, \u0446\u0435\u043d\u044b \u043e\u0434\u043d\u043e\u0433\u043e \u0430\u0434\u0440\u0435\u0441\u0430 \u0438 \u043e\u043f\u0442\u0438\u043c\u0430\u043b\u044c\u043d\u043e\u0441\u0442\u0438 \u043d\u0430 \u043a\u043e\u043d\u0435\u0447\u043d\u043e\u043c \u0433\u043e\u0440\u0438\u0437\u043e\u043d\u0442\u0435 \u0438\u0437 \u0440\u0430\u0437\u0440\u0435\u0448\u0451\u043d\u043d\u044b\u0445 \u0438\u0441\u043f\u044b\u0442\u0430\u043d\u0438\u0439 \u043e\u0434\u043d\u043e\u0439 \u043b\u0438\u043d\u0438\u0438, \u0443\u043a\u0430\u0437\u0430\u0432 \u043d\u0435\u043e\u0431\u0445\u043e\u0434\u0438\u043c\u044b\u0435 \u043f\u0440\u0430\u0432\u0430 \u043d\u0430 \u043f\u043e\u0434\u0441\u0442\u0430\u043d\u043e\u0432\u043a\u0443 \u0438 \u043e\u043f\u043b\u0430\u0442\u0443.",
+      "brief": "00_WORK/tasks/WRK-D0-ORDER-TRIALS.md",
       "track": "books"
     },
     {
-      "id": "WRK-D0-COFRAME-INCREMENTS",
+      "id": "WRK-D0-BORN-RETENTION",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",
       "state": "PLANNED",
       "affected_claims": [
-        "D0-LEAN-CORE-001",
-        "D0-LEAN-BRIDGE-001"
+        "D0-BORN-QUADRATIC-ORIGIN-001",
+        "D0-QM-BORN-001",
+        "D0-M1-AS-VERIFIABILITY-NECESSITY-001"
       ],
-      "exit_condition": "Recover a metric from ten increment streams in Lean, derive the determinant estimate and signature near the fixed background, apply the actual limit theorem and separate pointwise from uniform convergence.",
-      "brief": "00_WORK/tasks/WRK-D0-COFRAME-INCREMENTS.md",
-      "track": "operators"
-    },
-    {
-      "id": "WRK-D0-CORE13-JOINT-ERRORS",
-      "class": "WORKER",
-      "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "PLANNED",
-      "affected_claims": [
-        "D0-PASSPORT-CORE13-001",
-        "D0-TORUS-CORE13-GEOMETRY-001"
-      ],
-      "exit_condition": "\u041f\u0435\u0440\u0435\u043d\u0435\u0441\u0442\u0438 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0443 Core-13 \u043d\u0430 \u0441\u043e\u0432\u043c\u0435\u0441\u0442\u043d\u044b\u0435 \u0441\u0434\u0432\u0438\u0433\u0438 b \u0438 d \u0441 \u043a\u043e\u043d\u0442\u0440\u043e\u043b\u0435\u043c \u0433\u0440\u0430\u043d\u0438\u0446 \u044f\u0447\u0435\u0435\u043a \u0438 \u043f\u043e\u0434\u0433\u043e\u043d\u043a\u0438.",
-      "brief": "00_WORK/tasks/WRK-D0-CORE13-JOINT-ERRORS.md",
-      "track": "spectra"
-    },
-    {
-      "id": "WRK-D0-CHARGE-LOCALIZATION",
-      "class": "WORKER",
-      "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "PLANNED",
-      "affected_claims": [
-        "D0-HYPERCHARGE-BL-DIRECTION-BRIDGE-001",
-        "D0-MATTER-LOCALIZATION-OBSERVABLE-CANONICITY-001"
-      ],
-      "exit_condition": "\u041f\u0440\u043e\u0432\u0435\u0440\u0438\u0442\u044c \u0432\u044b\u0431\u043e\u0440 \u0441\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u0439 \u0434\u043e \u0437\u0430\u0434\u0430\u043d\u0438\u044f \u0437\u0430\u0440\u044f\u0434\u043e\u0432 \u0438 \u043e\u0442\u0434\u0435\u043b\u0438\u0442\u044c \u0435\u0433\u043e \u043e\u0442 \u0441\u0443\u0449\u0435\u0441\u0442\u0432\u043e\u0432\u0430\u043d\u0438\u044f \u043b\u043e\u043a\u0430\u043b\u0438\u0437\u0430\u0446\u0438\u0438 \u043f\u043e\u0441\u043b\u0435 \u0432\u044b\u0431\u043e\u0440\u0430 X.",
-      "brief": "00_WORK/tasks/WRK-D0-CHARGE-LOCALIZATION.md",
-      "track": "matter"
-    },
-    {
-      "id": "WRK-D0-CERTIFICATE-OUTCOMES",
-      "class": "WORKER",
-      "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "PLANNED",
-      "affected_claims": [
-        "D0-TRACEABILITY-STATUS-TAXONOMY-001",
-        "D0-GRAV-QNM-001"
-      ],
-      "exit_condition": "\u0420\u0430\u0437\u043b\u0438\u0447\u0438\u0442\u044c \u0442\u0435\u0445\u043d\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0443\u0441\u043f\u0435\u0445 \u0438 \u0441\u043e\u0434\u0435\u0440\u0436\u0430\u043d\u0438\u0435 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u0430 Python \u043f\u043e \u0434\u0435\u0439\u0441\u0442\u0432\u0443\u044e\u0449\u0438\u043c \u0441\u0441\u044b\u043b\u043a\u0430\u043c \u0440\u0435\u0435\u0441\u0442\u0440\u0430 \u0438 \u043e\u0442\u0440\u0438\u0446\u0430\u0442\u0435\u043b\u044c\u043d\u044b\u043c \u043a\u043e\u043d\u0442\u0440\u043e\u043b\u044f\u043c.",
-      "brief": "00_WORK/tasks/WRK-D0-CERTIFICATE-OUTCOMES.md",
-      "track": "passports"
-    },
-    {
-      "id": "WRK-D0-DRIFT-BOUND",
-      "class": "WORKER",
-      "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "PLANNED",
-      "affected_claims": [
-        "D0-DIRECT-REDSHIFT-DRIFT-PASSPORT-001",
-        "D0-REDSHIFT-DRIFT-EXPANSION-COUPLED-PASSPORT-001"
-      ],
-      "exit_condition": "\u0421\u0432\u044f\u0437\u0430\u0442\u044c \u0433\u0440\u0430\u043d\u0438\u0446\u0443 \u043d\u0430 \u0440\u0430\u0437\u043d\u043e\u0441\u0442\u044c \u0447\u0430\u0441\u0442\u043e\u0442 \u0441 \u043f\u043e\u043b\u043d\u043e\u0439 \u043e\u0431\u043b\u0430\u0441\u0442\u044c\u044e \u043e\u0448\u0438\u0431\u043e\u043a \u0438 \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u043e \u043f\u0440\u043e\u0432\u0435\u0440\u0438\u0442\u044c \u043f\u0440\u044f\u043c\u044b\u0435 \u043d\u0430\u0431\u043b\u044e\u0434\u0435\u043d\u0438\u044f \u0434\u0440\u0435\u0439\u0444\u0430.",
-      "brief": "00_WORK/tasks/WRK-D0-DRIFT-BOUND.md",
-      "track": "cosmology"
+      "exit_condition": "\u041e\u043f\u0440\u0435\u0434\u0435\u043b\u0438\u0442\u044c, \u043c\u043e\u0436\u043d\u043e \u043b\u0438 \u0437\u0430\u043c\u0435\u043d\u0438\u0442\u044c \u0432 \u043a\u0440\u0438\u0442\u0435\u0440\u0438\u0438 \u043a\u0432\u0430\u0434\u0440\u0430\u0442\u0430 \u0441\u043e\u0445\u0440\u0430\u043d\u0435\u043d\u0438\u0435 \u0447\u0430\u0441\u0442\u043e\u0442 \u0441\u043e\u0445\u0440\u0430\u043d\u043d\u043e\u0441\u0442\u044c\u044e \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u044b\u0445 \u043f\u0440\u0435\u0436\u043d\u0438\u0445 \u043e\u0442\u0432\u0435\u0442\u043e\u0432 \u043d\u0430 \u043e\u0434\u043d\u043e\u0439 \u043c\u0435\u0442\u043a\u0435. \u041f\u0440\u043e\u0432\u0435\u0440\u0438\u0442\u044c \u0433\u0440\u0430\u043d\u0438\u0446\u0443 \u043c\u0435\u0436\u0434\u0443 \u0434\u0432\u0443\u043c\u044f \u0438 \u0442\u0440\u0435\u043c\u044f \u0432\u043e\u043f\u0440\u043e\u0441\u0430\u043c\u0438 \u043d\u0430 \u043a\u043e\u043d\u0435\u0447\u043d\u044b\u0445 \u043f\u0440\u043e\u0434\u043e\u043b\u0436\u0435\u043d\u0438\u044f\u0445 \u0438 \u0440\u043e\u043b\u044c \u043f\u0440\u043e\u0438\u0437\u0432\u043e\u043b\u044c\u043d\u043e\u0439 \u0440\u0430\u0441\u0448\u0438\u0444\u0440\u043e\u0432\u043a\u0438.",
+      "brief": "00_WORK/tasks/WRK-D0-BORN-RETENTION.md",
+      "track": "born"
     }
   ]
 }

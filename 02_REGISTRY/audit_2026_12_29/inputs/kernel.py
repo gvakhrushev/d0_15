@@ -2,11 +2,13 @@
 Run from pinned repository: python3 -B kernel.py LOGS OUTPUT kernel-all [kernel-more ...]
 The label ALTERNATIVE_PROOF is reserved for a separate checked Lean proof.
 """
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 import collections, csv, json,sys,subprocess
 from pathlib import Path
 logs, out=map(Path,sys.argv[1:3]); passes=sys.argv[3:]
 sha='1cc7a6992de75eafaacb1e1072604421b3f9aca2'
-assert __debug__ and subprocess.check_output(['git','rev-parse','HEAD']).decode().strip()==sha
+assert subprocess.check_output(['git','rev-parse','HEAD']).decode().strip()==sha
 url='https://github.com/gvakhrushev/d0_15/blob/'+sha+'/03_FORMALIZATION/'
 def read(n):
  with open(out/n,encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))

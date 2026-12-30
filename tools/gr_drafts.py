@@ -107,6 +107,32 @@ TRACK_BATCHES = {
         29: ("vp_track29_condensed_to_gr.py",
              ("D0.Condensed.CondensedEinsteinBianchi", "D0.Condensed.CondensedLorentzianDescent")),
     }),
+    "core-variation-focusing-and-mass": ((29, "vp_track29_condensed_to_gr.py"), {
+        30: ("vp_track30_condensed_variational_gr_wave.py",
+             ("D0.Condensed.CondensedLorentzianCausalWave", "D0.Condensed.CondensedSpectralActionGravity")),
+        31: ("vp_track31_condensed_adm_raychaudhuri.py",
+             ("D0.Condensed.CondensedADMHamiltonianGR", "D0.Condensed.CondensedGeodesicRaychaudhuri")),
+        32: ("vp_track32_condensed_positive_energy_kerr_newman.py",
+             ("D0.Condensed.CondensedKerrNewmanBH", "D0.Condensed.CondensedPositiveEnergyADM")),
+    }),
+    "core-agreement-and-row-error": ((32, "vp_track32_condensed_positive_energy_kerr_newman.py"), {
+        33: ("vp_track33_two_verifier_condensed_gr_finish.py",
+             ("D0.Condensed.TwoVerifierReproducibilityDescent", "D0.Condensed.CondensedGRFinishRealization")),
+    }),
+    "core-comparison-boundaries": ((33, "vp_track33_two_verifier_condensed_gr_finish.py"), {
+        34: ("vp_track34_two_verifier_contradiction_seams.py",
+             ("D0.Condensed.TwoVerifierContradictionSeams",)),
+    }),
+    "core-local-evidence": ((34, "vp_track34_two_verifier_contradiction_seams.py"), {
+        35: ("vp_track35_resource_closure_and_42_realization.py",
+             ("D0.Condensed.ResourceClosedChannelBound", "D0.Condensed.CondensedGRFinish42Realization")),
+    }),
+    "core-frame-response": ((35, "vp_track35_resource_closure_and_42_realization.py"), {
+        36: ("vp_track36_missing_energy_and_master_bridge.py",
+             ("D0.Condensed.MissingEnergyBianchiClosure", "D0.Condensed.CondensedTwoVerifierGRMasterBridge")),
+        37: ("vp_track37_causal_interval_and_geodesic_closure.py",
+             ("D0.Condensed.CausalIntervalAndGeodesicCurvatureClosure",)),
+    }),
 }
 
 
@@ -252,6 +278,9 @@ AFFINE_REPLAYS = {
 
 
 def check_paths(batch, paths):
+    if batch == "comparison-receipts":
+        # The bill revisions have their own digest but the same four paths as the reserve.
+        return check_paths("comparison-reserve", paths)
     if batch == "comparison-clocks":
         folder = guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/"
         additions = (
@@ -272,18 +301,61 @@ def check_paths(batch, paths):
         if paths != {p: ("000000", "100644", "A") for p in D18_D19}:
             raise ValueError("Only the reviewed D18 and D19 additions may be delivered")
         return D18_D19_NOTICE
+    if batch == "experiment-references":
+        files = (
+            "04_CERTIFICATES/vp_critical_collapse_dss_echo_lattice.py",
+            "05_EXPERIMENTS/BlackHoleCapacity/bh_capacity_manifest.json",
+            "05_EXPERIMENTS/BlackHoleCapacity/bh_capacity_summary.json",
+            "05_EXPERIMENTS/CriticalCollapseDSS/dss_echo_lattice_summary.json",
+            "05_EXPERIMENTS/CriticalCollapseDSS/dss_prl2026_manifest.json",
+            "05_EXPERIMENTS/FiniteHodgeComplex/finite_hodge_manifest.json",
+            "05_EXPERIMENTS/FiniteHodgeComplex/finite_hodge_summary.json",
+            "05_EXPERIMENTS/FiniteHodgeComplex/no_axion_finite_cochain_summary.json",
+            "05_EXPERIMENTS/GravityEH/eh_response_manifest.json",
+            "05_EXPERIMENTS/GravityEH/eh_response_summary.json",
+            "tools/test_cert_artifact_freshness.py",
+        )
+        if paths != {p: ("100644", "100644", "M") for p in files}:
+            raise ValueError("Expected nine experiment records, the DSS reader and its regression tests")
+        return GUIDE
     if batch == "affine-replay":
         if paths != {p: ("100644", "100644", "M") for p in AFFINE_REPLAYS}:
             raise ValueError("Only the three pinned research replay repairs may change")
         # The three programs retain their Research-only docstrings. The detailed
         # notice in the guide is pinned before delivery and cannot be edited here.
         return GUIDE
+    if batch == "comparison-funding":
+        # The paths match the previous revision. verify() checks each receipt under its own name.
+        return check_paths("comparison-reserve", paths)
+    if batch == "comparison-reserve":
+        folder = guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/"
+        files = ("PRECISION_COST_RU.md", "PRICE_OF_ORDER_RU.md",
+                 "Preparation.lean", "check_scene_clock.py")
+        if paths != {folder + p: ("100644", "100644", "M") for p in files}:
+            raise ValueError("Expected only the four late comparison revisions from PR 535")
+        return GUIDE
+    if batch == "comparison-carry":
+        # Reuse the path check only. The carry receipt binds its own before and after blobs.
+        return check_paths("comparison-reserve", paths)
+    if batch == "comparison-observers":
+        # Same four files as comparison-carry, with a distinct pair of versions.
+        return check_paths("comparison-reserve", paths)
     if batch == "december-links":
         expected = {PACKAGE + "work/" + name + "_RU.md": ("100644", "100644", "M")
                     for name in LINK_REPAIRS}
         if paths != expected:
             raise ValueError("Only the sixteen reviewed documents may receive link fixes")
         return B_NOTICE
+    if batch == "core-published-examples":
+        if paths != {CORE_NOTICE: ("100644", "100644", "M")}:
+            raise ValueError("Only the reviewed source links in the core guide may change")
+        return CORE_NOTICE
+    if batch == "core-prefix-arithmetic":
+        files = ("04_CERTIFICATES/vp_track28_condensed_liquid_propinquity.py",
+                 "04_CERTIFICATES/vp_track29_condensed_to_gr.py")
+        if paths != {p: ("100644", "100644", "M") for p in files}:
+            raise ValueError("Only the two reviewed Track 28 and 29 programs may change")
+        return CORE_NOTICE
     if batch == "core-regressions":
         files = (CORE_NOTICE, CORE_REPORT, CORE_DIR + "R5CliffordFockDichotomy.lean",
                  "04_CERTIFICATES/vp_track10_r5_selection_boundary.py",
@@ -297,6 +369,35 @@ def check_paths(batch, paths):
         if paths != {p: ("000000", "100644", "A") for p in OBSERVATIONS_535}:
             raise ValueError("Only the forty reviewed additions from PR 535 may be delivered")
         return GUIDE
+    if batch in {"december-m1-repetition", "december-m1-carried"}:
+        folder = PACKAGE + "work/D8/M1/"
+        names = (("REPEAT_ORIGIN_RU.md", "check_repeat_origin.py")
+                 if batch == "december-m1-repetition" else
+                 ("CARRIED_RU.md", "check_carried.py", "carried.txt"))
+        if paths != {folder + name: ("000000", "100644", "A") for name in names}:
+            raise ValueError("Only the additions for the selected D8 study may be delivered")
+        return GUIDE
+    if batch == "december-m1-two-signs":
+        folder = PACKAGE + "work/D8/M1/"
+        names = ("TWO_SIGNS_RU.md", "check_two_signs.py", "two_signs.txt")
+        if paths != {folder + name: ("000000", "100644", "A") for name in names}:
+            raise ValueError("Only the three additions for the D8 two-sign test may be delivered")
+        return GUIDE
+    if batch == "december-m1-substitution":
+        folder = PACKAGE + "work/D8/M1/"
+        names = ("SUBSTITUTION_RU.md", "check_substitution.py", "substitution.txt")
+        if paths != {folder + name: ("000000", "100644", "A") for name in names}:
+            raise ValueError("Only the D8 substitution note, its check and its transcript may be added")
+        return GUIDE
+    if batch == "december-m1-jump":
+        folder = PACKAGE + "work/D8/M1/"
+        edits = ("M1_LEDGER_RU.md", "check_m1.py", "replay.txt")
+        expected = {folder + p: ("100644", "100644", "M") for p in edits}
+        for script in ("check_jump_profile.py", "check_paid_lift.py"):
+            expected[folder + script] = ("000000", "100644", "A")
+        if paths != expected:
+            raise ValueError("Expected only the M1 jump argument, checks and replay in D8")
+        return GUIDE
     if batch == "december-b10c":
         work = PACKAGE + "work/"
         expected = {work + f: ("100644", "100644", "M")
@@ -305,6 +406,23 @@ def check_paths(batch, paths):
         if paths != expected:
             raise ValueError("Only the B10c replay, input reader, tests and draft note may change")
         return work + "B10c/RESULT_RU.md"
+    if batch in {"december-m1-one-reading", "december-m1-fixed-comparison", "december-m1-handover"}:
+        folder = PACKAGE + "work/D8/M1/"
+        if batch == "december-m1-one-reading":
+            names = ("ONE_READING_RU.md", "check_one_reading.py", "one_reading.txt")
+        elif batch == "december-m1-fixed-comparison":
+            names = ("FIXED_COMPARISON_RU.md", "check_fixed_comparison.py")
+        else:
+            names = ("HANDOVER_RU.md", "check_handover.py")
+        if paths != {folder + name: ("000000", "100644", "A") for name in names}:
+            raise ValueError("Expected only the reviewed additions for this D8 comparison")
+        return GUIDE
+    if batch == "december-m1-amplitude":
+        folder = PACKAGE + "work/D8/M1/"
+        names = ("AMPLITUDE_RU.md", "check_amplitude.py", "amplitude.txt")
+        if paths != {folder + name: ("000000", "100644", "A") for name in names}:
+            raise ValueError("Only the D8 amplitude note, its check and its transcript may be added")
+        return GUIDE
     if batch == "december-b42":
         folder = PACKAGE + "work/B42/"
         expected = {folder + f: ("100644", "100644", "M")
@@ -312,6 +430,15 @@ def check_paths(batch, paths):
         if paths != expected:
             raise ValueError("Only the B42 margin command and its replay instructions may change")
         return folder + "RESULT_RU.md"
+    if batch == "december-checks":
+        scripts = PACKAGE + "scripts/"
+        names = ("README.md", "run.py", "test_replay.py", "lattice_modes.py",
+                 "length_test.py", "order_names.py", "order_question.py", "repaired_star.py",
+                 "repo_crosscheck.py", "retained_letters.py", "skew.py", "staggered.py",
+                 "weak_limit.py")
+        if paths != {scripts + f: ("100644", "100644", "M") for f in names}:
+            raise ValueError("Only the December runner, guide, tests and ten checks may change")
+        return scripts + "README.md"
     if batch == "december-replay":
         scripts = PACKAGE + "scripts/"
         expected = {scripts + f: ("100644", "100644", "M")
@@ -320,6 +447,16 @@ def check_paths(batch, paths):
         if paths != expected:
             raise ValueError("Outside the four approved December replay files")
         return scripts + "README.md"
+    if batch == "book-review":
+        journal = guard.RESEARCH + "sources/d0_books_maintenance/REVIEW_RU.md"
+        if paths != {journal: ("000000", "100644", "A")}:
+            raise ValueError("Only the new book review journal from PR 532 may be delivered")
+        return GUIDE
+    if batch == "book-review-sources":
+        journal = guard.RESEARCH + "sources/d0_books_maintenance/REVIEW_RU.md"
+        if paths != {journal: ("100644", "100644", "M")}:
+            raise ValueError("Expected only the seven pinned citations in the existing review journal")
+        return GUIDE
     if batch == "december-width":
         if paths != {WIDTH_NOTICE: ("000000", "100644", "A")}:
             raise ValueError("Only the historical width notice may enter the checkout")
