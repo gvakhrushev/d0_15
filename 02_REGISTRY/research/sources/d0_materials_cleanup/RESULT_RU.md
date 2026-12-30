@@ -7,6 +7,70 @@
 При начале второго прохода дерево книг `11a81719eef270c81914790b253a8004b55934c6`
 и журнал `dbaace320f30e70436c21fb62bc8c28225a05534` совпали с принятыми.
 
+## По одной проверке из каждой книги
+
+Выберите строку и команду с тем же номером. Все команды запущены из корня
+на `3cf2f31ff29aa7aacd87f632274484ac2dfbccd7` с [зависимостями проекта](../../../../requirements.txt).
+Здесь использованы Python 3.11.15, NumPy 2.4.6, SciPy 1.17.1 и SymPy 1.14.0.
+Оставьте проверки `assert` включёнными. Успешный повтор может воспроизводить
+отказ гипотезы, как в строках 07 и 08.
+
+| Книга и вопрос | Участок программы | Что сверить и где кончается вывод |
+|---|---|---|
+| [00. Две схемы памяти](../../../../01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#003a-exact-verification-forces-orthogonal-registration-supports) | [Расчёт](../../../../04_CERTIFICATES/vp_verifiable_registration_metric_closure.py#L138-L147) | 30 при пропуске среднего архива, 31 при включении всех трёх по одной копии. Это размеры двух конструкций с разными условиями. |
+| [01. Каталог детектора](../../../../01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#0161c-which-implications-survive) | [Расчёт](../../../../04_CERTIFICATES/vp_detector_catalogue_freedom.py#L22-L45) | Для входа (0, 1) равенство внешних меток даёт 1001. Условия [факторизации](../../../../03_FORMALIZATION/D0/Synthesis/DetectorCatalogueFreedom.lean#L57-L86) допускают порядок, вычисляемый по самому входу. |
+| [02. Пять собственных значений](../../../../01_BOOKS/BOOK_02_MATHEMATICAL_PROOF_SPINE_AND_INVARIANT_CALCULUS.md#02153-scene-matched-owners-and-spectral-obstructions) | [Расчёт](../../../../04_CERTIFICATES/vp_scene_laplacian_spectrum_forced.py#L73-L123) | Для ненормированного лапласиана графа с долями 9, 11, 13 получены 0¹, 20¹², 22¹⁰, 24⁸, 33². Размеры долей даны на входе. |
+| [03. Скачок ранга](../../../../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0325-cvft-master-bootstrap-action) | [Расчёт](../../../../04_CERTIFICATES/vp_master_bootstrap_and_volume_derivative.py#L148-L165) | При добавлении одной моды в примере $x< -\log(1-x)<x/(1-x)$, где $x=p^2/4$. Отклик на каждом конце отличается от конечного приращения. Для иного проектора нужен свой расчёт. |
+| [04. Квадрат малой разности](../../../../01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#a-neutral-leakage-scale) | [Расчёт](../../../../04_CERTIFICATES/vp_neutrino_delta_alpha_norm_square.py#L36-L56) | В поле золотого сечения числитель равен $303106850293-187330335704\varphi$, знаменатель 225. Связь с измеряемой массой нейтрино остаётся отдельной гипотезой. |
+| [05. Ранг один](../../../../01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0512a-destructive-no-go-stress-tests) | [Расчёт](../../../../04_CERTIFICATES/vp_no_go_stress_test_suite.py#L31-L45) | Обе координатные маски ранга один нарушают симметрию обмена. Проектор на прямую (1, 1) коммутирует с обменом и лежит вне этого класса. |
+| [06. Квадрат оператора](../../../../01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#which-operator-has-sixteen-copies) | [Расчёт](../../../../04_CERTIFICATES/vp_archive_car_dirac_square.py#L66-L88) | Для сторон 2, 3 и 4 квадрат равен тензорному произведению лапласиана с единицей размерности 16. Изменение знака нарушает равенство. При стороне 2 ориентированный счёт удваивает простой. |
+| [07. Первый возврат](../../../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0757-a-worked-test-of-the-gravity-claim) | [Расчёт](../../../../05_EXPERIMENTS/CausalIntervals/check_price.py#L218-L237) | Сверены 4 440 односторонних плотностей. На ветви `extra` при $n=256$ у временной координаты с обеих сторон получается около −0,937501. Модуль превышает 9/128. Отказ относится к проверяемой оценке данной ветви. |
+| [08. Дрейф и расширение](../../../../01_BOOKS/BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#08513-drift-and-expansion-together) | [Расчёт](../../../../04_CERTIFICATES/vp_redshift_drift_expansion_coupled.py#L95-L116) | На [шести радиальных измерениях](../../../../05_EXPERIMENTS/COUPLED_REDSHIFT_EXPANSION/D0_RDEC_01_PROTOCOL.md#frozen-inputs-and-statistic) подгонка одного масштаба для $1/(1+z)$ дала χ²=132,01316 при пяти степенях свободы. Отклонена связка с постоянным темпом. Независимый тёмный отклик не проверялся. |
+| [09. Место в таблице](../../../../01_BOOKS/BOOK_09_GRAVITATIONAL_WAVES_AND_QUANTUM_INTERFEROMETRY.md#0906-replaying-the-score-table) | [Расчёт](../../../../04_CERTIFICATES/vp_ligo_discovery_negative_control.py#L31-L61) | По [шести событиям V10](../../../../05_EXPERIMENTS/GWOSC_LIGO/MERS_V10/mers_v10_population_alpha_sweep_raw.csv) у 151 точки среднее выше, чем при α=1. Ранг равен 152. Входом служат оценки из таблицы, повторной обработки сигнала здесь нет. |
+
+```sh
+python3 -B 04_CERTIFICATES/vp_verifiable_registration_metric_closure.py  # 00
+python3 -B 04_CERTIFICATES/vp_detector_catalogue_freedom.py  # 01
+python3 -B 04_CERTIFICATES/vp_scene_laplacian_spectrum_forced.py  # 02
+python3 -B 04_CERTIFICATES/vp_master_bootstrap_and_volume_derivative.py  # 03
+python3 -B 04_CERTIFICATES/vp_neutrino_delta_alpha_norm_square.py  # 04
+python3 -B 04_CERTIFICATES/vp_no_go_stress_test_suite.py  # 05
+python3 -B 04_CERTIFICATES/vp_archive_car_dirac_square.py  # 06
+python3 -B 05_EXPERIMENTS/CausalIntervals/check_price.py  # 07
+python3 -B 04_CERTIFICATES/vp_phi_step_h_desi_dr2.py --fetch --check  # данные для 08
+python3 -B 04_CERTIFICATES/vp_redshift_drift_expansion_coupled.py  # 08
+python3 -B 04_CERTIFICATES/vp_ligo_discovery_negative_control.py  # 09
+```
+
+**Подготовка к 08.** На пустом кеше без [шага загрузки](../../../CERTIFICATE_INVENTORY.md#как-читать-протокол)
+программа остановилась с `missing pinned input`. Для повтора с пустым кешем
+здесь применялся также `python3 -B 04_CERTIFICATES/vp_desi_bao_sde_real_data.py --fetch --check`.
+[Загрузчик](../../../../04_CERTIFICATES/cert_runtime.py#L109-L138)
+сверил оба файла. У [двух таблиц DESI](../../../../05_EXPERIMENTS/DESI/phi_step_h_desi_dr2_manifest.json)
+пути и SHA-256 совпадают с [манифестом 08](../../../../05_EXPERIMENTS/COUPLED_REDSHIFT_EXPANSION/d0_rdec_01_manifest.json).
+С заполненным кешем выполнена и команда из инструкции. Сравнение двух окон,
+ступенчатая форма и закон с постоянным темпом имеют разные статистики.
+
+**Полный перебор для 01.** Штатная программа проверяет примеры.
+Второй наблюдатель может перебрать все таблицы на том же носителе.
+Получены 16 таблиц из 65 536 и строка `1001`. Каждая независимая
+от каталога таблица повторяет один блок из четырёх битов четыре раза.
+
+```sh
+python3 -B - <<'PY'
+import sys
+sys.path.insert(0, "04_CERTIFICATES")
+from vp_detector_catalogue_freedom import CATALOGUES, is_catalogue_free, order_comparison
+def test(mask):
+    def answer(o, x, y):
+        shift = 4 * CATALOGUES.index(o) + 2*x + y
+        return (mask >> shift) & 1
+    return is_catalogue_free(answer)
+print(sum(map(test, range(1 << 16))))
+print("".join(str(int(order_comparison(c, 0, 1))) for c in CATALOGUES))
+PY
+```
+
 ## Какие версии проверялись
 
 [База второго прохода](https://github.com/gvakhrushev/d0_15/tree/06edfabc016923892e7c2985d202d6ec4dc2e62a)
