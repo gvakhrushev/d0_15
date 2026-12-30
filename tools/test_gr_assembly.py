@@ -2107,6 +2107,36 @@ class AssemblyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             d.check_paths(key, {**paths, folder + "B10c/test_tree.py": edit})
 
+    def test_d8_reading_and_reference_are_separate_additions(self):
+        import gr_drafts as d
+
+        folder = d.PACKAGE + "work/D8/M1/"
+        add = ("000000", "100644", "A")
+        edit = ("100644", "100644", "M")
+        reading = ("ONE_READING_RU.md", "check_one_reading.py", "one_reading.txt")
+        reference = ("FIXED_COMPARISON_RU.md", "check_fixed_comparison.py")
+        both = {folder + name: add for name in reading + reference}
+        for key, names in (("december-m1-one-reading", reading),
+                           ("december-m1-fixed-comparison", reference)):
+            paths = {folder + name: add for name in names}
+            self.assertEqual(d.check_paths(key, paths), d.GUIDE)
+            other = {p: add for p in both if p not in paths}
+            for wrong in (both, other):
+                with self.subTest(batch=key, files=wrong), self.assertRaises(ValueError):
+                    d.check_paths(key, wrong)
+            for path in paths:
+                missing = paths.copy()
+                del missing[path]
+                with self.subTest(removed=path), self.assertRaises(ValueError):
+                    d.check_paths(key, missing)
+                for mode in (edit, ("000000", "100755", "A"), ("000000", "120000", "A")):
+                    with self.subTest(path=path, mode=mode), self.assertRaises(ValueError):
+                        d.check_paths(key, {**paths, path: mode})
+            for extra in (folder + "check_m1.py", folder + "M1_LEDGER_RU.md", d.GUIDE,
+                          "02_REGISTRY/gr_assembly/GRFinish.lean", "00_WORK/manifest.json"):
+                with self.subTest(batch=key, extra=extra), self.assertRaises(ValueError):
+                    d.check_paths(key, {**paths, extra: edit})
+
     def test_amplitude_appendix_does_not_authorize_changes_to_the_m1_ledger(self):
         import gr_drafts as d
 
