@@ -1055,10 +1055,89 @@ def two_endpoints():
 
 
 
+def reset_probes():
+    """Identical tapes with different choices of which completed runs to compare."""
+    from math import gcd
+    def score(word):
+        return sum((x == (1,1))-(x[0] == 0) for x in word)
+
+    symbols = tuple(product(range(2),repeat=2))
+    trials = different = clocks = 0
+    for n in range(1,8):
+        for c in product(symbols,repeat=n):
+            first = c+c, c+c
+            other = c, c+c+c
+            assert first[0]+first[1] == other[0]+other[1] == c*4
+            old = [score(x) == score(y) for x,y in (first,other)]
+            assert old == [True,score(c) == 0]
+            trials += 1
+            different += int(old[0] != old[1])
+    assert score(((1,1),(1,1),(0,0),(1,0))) == 1
+    for n,m in product(range(1,10),repeat=2):
+        for a,b in product(range(-n,n+1),range(-m,m+1)):
+            # Compare two blocks of duration nm, made by independent repetition.
+            if m*a == n*b:
+                assert (a*gcd(n,m)) % n == 0
+                if gcd(n,m) == 1 and abs(a) < n:
+                    assert a == b == 0
+            clocks += 1
+    return trials,different,clocks
+
+
+def one_sided():
+    """All ordered pairs, all mixed contexts, no preassigned probabilities."""
+    fib = [0,1]
+    for _ in range(17):
+        fib.append(fib[-1]+fib[-2])
+    cases = signs = 0
+    witness = None
+    for n in range(2,9):
+        # Word entries are 1=H, 2=L. Each number is a multiplicity per full word.
+        counts = [(2**n+1)*fib[j+1]-(-1)**j*2**(n-j) for j in range(n+1)]
+        assert min(counts) > 0
+        if n == 2:
+            witness = counts
+        mass = Counter()
+        for word in product((1,2),repeat=n):
+            for keep in product((0,1),repeat=n):
+                mass[tuple(a*b for a,b in zip(word,keep))] += counts[word.count(1)]
+        all_visits = mass[(0,)*n]
+        assert all_visits == (2**n+1)*fib[2*n+1]-1
+        for h in mass:
+            open_set = [k for k,x in enumerate(h) if x == 0]
+            a,b = h.count(1),h.count(2)
+            for i,j in product(open_set,repeat=2):
+                if i == j:
+                    continue
+
+                def extend(x,y):
+                    w = list(h)
+                    w[i],w[j] = x,y
+                    return mass[tuple(w)]
+
+                d = extend(1,1)-extend(2,0)
+                assert (-1)**a*d == 2**b
+                if not b:
+                    assert abs(d) == 1
+                    tail = tuple(t or (0 if k in (i,j) else 2) for k,t in enumerate(h))
+                    k = n-a-2
+                    assert abs(d) <= mass[tail]
+                    assert 2**k*mass[tail] <= all_visits
+                    signs += 1
+                if not a:
+                    assert 2*extend(2,0) <= mass[h]
+                cases += 1
+    assert witness == [1,7,9]
+    return cases,signs,witness
+
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so the assertions are enabled.")
     controls()
+    print("reset tests, differing answers, clocks =", reset_probes())
+    print("mixed checks, strict one-sided tests, two positions =", one_sided())
     print("directed moves, prefix counts, five-cell result =", turn_check())
     print("cylinder counts and ordered tests =", two_endpoints())
     print("prefix test: words, causal width, block width =", prefix_capacity())

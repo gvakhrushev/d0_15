@@ -1428,6 +1428,158 @@ theorem fib_form (a b n : ℕ) :
 end Turn
 
 
+namespace Reset
+
+/-- The first bit says H. The second is still stored even if the leaf is L. -/
+def delta (x : PairBits) : ℤ := if x.1 then (if x.2 then 1 else 0) else -1
+def score (xs : List PairBits) : ℤ := (xs.map delta).sum
+
+theorem add (x y : List PairBits) : score (x ++ y) = score x + score y := by
+  simp [score]
+
+/-- One returning control state, all four inputs available. All old bits
+are recorded; the two checks read from opposite ends. -/
+def apparatus : VerificationProtocol where
+  State := List PairBits
+  Record := Unit × List PairBits
+  Line := Bool
+  Catalogue := Bool
+  stateDecidableEq := inferInstance
+  record := fun x => ((),x)
+  compare := fun l _ x y => if l then decide (x.2 ≠ y.2)
+    else decide (x.2.reverse ≠ y.2.reverse)
+
+theorem recorded : KillingTest apparatus where
+  prediction_violation := by
+    change ∃ x y : List PairBits, x ≠ y
+    exact ⟨[],[(true,true)],by decide⟩
+  two_witnesses := ⟨true,false,by simp⟩
+  runnable := ⟨false⟩
+  verdict := by
+    change ∀ (l _ : Bool) (x y : List PairBits),
+      (if l then decide (x ≠ y) else decide (x.reverse ≠ y.reverse)) = decide (x ≠ y)
+    intro l _ x y
+    cases l <;> simp
+
+theorem counter :
+    VerificationContract apparatus ∧
+    (∀ xs : List PairBits, (show Unit × List PairBits from apparatus.record xs).1 = ()) ∧
+    (∀ xs : List PairBits, (show Unit × List PairBits from apparatus.record xs).2 = xs) ∧
+    ¬ ∃ f : Unit → ℤ, ∀ x : PairBits, delta x = f () - f () := by
+  refine ⟨recorded.toContract,fun _ => rfl,fun _ => rfl,?_⟩
+  rintro ⟨f,h⟩
+  have := h (true,true)
+  simp [delta] at this
+
+/-- No extra delimiter survives. The decoder sees the entire concatenated
+tape, which may carry arbitrarily much other information. -/
+theorem unmarked_iff (closed : List PairBits → Prop)
+    (join : ∀ x y, closed x → closed y → closed (x ++ y)) :
+    (∃ check : List PairBits → Bool, ∀ x y, closed x → closed y →
+        check (x ++ y) = decide (score x = score y)) ↔
+      ∀ x, closed x → score x = 0 := by
+  constructor
+  · rintro ⟨check,ok⟩ x hx
+    have h2 := join x x hx hx
+    have h3 := join x (x ++ x) hx h2
+    have a := ok (x ++ x) (x ++ x) h2 h2
+    have b := ok x (x ++ (x ++ x)) hx h3
+    rw [List.append_assoc] at a
+    have same := a.symm.trans b
+    simp [add] at same
+    omega
+  · intro zero
+    exact ⟨fun _ => true,fun x y hx hy => by simp [zero x hx,zero y hy]⟩
+
+/-- Comparing two closed blocks at equal duration leaves a possible
+common linear drift. T n d means a clock interval n with signed score d. -/
+def EqualTime (T : ℕ → ℤ → Prop) : Prop :=
+  ∀ n a b, T n a → T n b → a = b
+
+theorem common_rate (T : ℕ → ℤ → Prop)
+    (repeatable : ∀ n a k, T n a → T (k*n) ((k:ℕ)*a))
+    (same : EqualTime T) {n m : ℕ} {a b : ℤ} (ha : T n a) (hb : T m b) :
+    (m:ℤ)*a = (n:ℤ)*b := by
+  apply same (m*n) _ _ (repeatable n a m ha)
+  rw [Nat.mul_comm]
+  exact repeatable m b n hb
+
+theorem integer_rate (T : ℕ → ℤ → Prop)
+    (repeatable : ∀ n a k, T n a → T (k*n) ((k:ℕ)*a))
+    (same : EqualTime T) {n m : ℕ} {a b u v : ℤ} (ha : T n a) (hb : T m b)
+    (bezout : u*(n:ℤ)+v*(m:ℤ) = 1) :
+    ∃ r : ℤ, ∀ t d, T t d → d = (t:ℤ)*r := by
+  refine ⟨u*a+v*b,fun t d hd => ?_⟩
+  have f := common_rate T repeatable same hd ha
+  have g := common_rate T repeatable same hd hb
+  calc
+    d = (u*n+v*m)*d := by rw [bezout,one_mul]
+    _ = u*((n:ℤ)*d)+v*((m:ℤ)*d) := by ring
+    _ = _ := by rw [f,g]; ring
+
+theorem no_integer_drift (T : ℕ → ℤ → Prop)
+    (rate : ∃ r : ℤ, ∀ t d, T t d → d = (t:ℤ)*r)
+    {n : ℕ} {a : ℤ} (ha : T n a) (small : |a| < (n:ℤ)) :
+    ∀ t d, T t d → d = 0 := by
+  obtain ⟨r,h⟩ := rate
+  rw [h n a ha,abs_mul,abs_of_nonneg (Int.natCast_nonneg n)] at small
+  have hz : r = 0 := by
+    by_contra hn
+    have e : (1:ℤ) ≤ |r| := by have := abs_pos.mpr hn; omega
+    have := mul_le_mul_of_nonneg_left e (Int.natCast_nonneg n)
+    linarith
+  intro t d hd
+  rw [h t d hd,hz,mul_zero]
+
+/-- z(A,B) is the oriented signed count with H fixed on A and L on B.
+The index type omits the two tested positions. The split relation already
+absorbs the parity change on the H child. -/
+theorem mixed {I : Type} [DecidableEq I] (z : Finset I → Finset I → ℤ)
+    (start : ∀ a, 0 ≤ z a ∅)
+    (split : ∀ a b i, Disjoint a b → i ∉ a → i ∉ b →
+      z a (insert i b) = z a b + z (insert i a) b)
+    (b a : Finset I) (sep : Disjoint a b) :
+    0 ≤ z a ∅ ∧ z a ∅ ≤ z a b := by
+  refine ⟨start a,?_⟩
+  induction b using Finset.induction_on generalizing a with
+  | empty => exact le_rfl
+  | @insert i b hi ih =>
+    rw [Finset.disjoint_insert_right] at sep
+    have h1 := ih a sep.2
+    have h2 := ih (insert i a) (by simp [Finset.disjoint_insert_left,hi,sep.2])
+    rw [split a b i sep.2 sep.1 hi]
+    linarith [start (insert i a)]
+
+/-- All-L restrictions halve the available mass at every new position. -/
+theorem halving {I : Type} [DecidableEq I] (w : Finset I → ℤ)
+    (step : ∀ b i, i ∉ b → 2*w (insert i b) ≤ w b)
+    (b : Finset I) : 2^b.card * w b ≤ w ∅ := by
+  induction b using Finset.induction_on with
+  | empty => simp
+  | @insert i b hi ih =>
+    rw [Finset.card_insert_of_notMem hi,pow_succ,mul_assoc]
+    exact le_trans (mul_le_mul_of_nonneg_left (step b i hi) (by positivity)) ih
+
+theorem defect_bound {I : Type} [DecidableEq I]
+    (z : Finset I → Finset I → ℤ) (w : Finset I → ℤ)
+    (start : ∀ a, 0 ≤ z a ∅)
+    (split : ∀ a b i, Disjoint a b → i ∉ a → i ∉ b →
+      z a (insert i b) = z a b + z (insert i a) b)
+    (step : ∀ b i, i ∉ b → 2*w (insert i b) ≤ w b)
+    (b a : Finset I) (sep : Disjoint a b) (dom : z a b ≤ w b) :
+    2^b.card * |z a ∅| ≤ w ∅ := by
+  have h := mixed z start split b a sep
+  rw [abs_of_nonneg h.1]
+  exact le_trans (mul_le_mul_of_nonneg_left (h.2.trans dom) (by positivity)) (halving w step b)
+
+/-- A finite family with strict inequalities and unit imbalance at every
+allowed H-only context. Its perturbation changes sign on each fresh H. -/
+theorem unit_defect (a b e : ℤ) :
+    (a+b-e) + (b+e) - (a+2*b-e) = e := by ring
+
+end Reset
+
+
 end D0.EventMemory.Scope
 #print axioms D0.EventMemory.Scope.verification_does_not_force_four
 #print axioms D0.EventMemory.Scope.pair_data_insufficient
@@ -1492,3 +1644,12 @@ end D0.EventMemory.Scope
 #print axioms D0.EventMemory.Scope.Turn.limit_gap
 #print axioms D0.EventMemory.Scope.Turn.two_orders
 #print axioms D0.EventMemory.Scope.Turn.fib_form
+#print axioms D0.EventMemory.Scope.Reset.counter
+#print axioms D0.EventMemory.Scope.Reset.unmarked_iff
+#print axioms D0.EventMemory.Scope.Reset.common_rate
+#print axioms D0.EventMemory.Scope.Reset.integer_rate
+#print axioms D0.EventMemory.Scope.Reset.no_integer_drift
+#print axioms D0.EventMemory.Scope.Reset.mixed
+#print axioms D0.EventMemory.Scope.Reset.halving
+#print axioms D0.EventMemory.Scope.Reset.defect_bound
+#print axioms D0.EventMemory.Scope.Reset.unit_defect
