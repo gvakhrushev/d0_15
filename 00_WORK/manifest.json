@@ -109,7 +109,7 @@
       "id": "WRK-D0-BORN-SPLITTER",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "PLANNED",
+      "state": "IN_PROGRESS",
       "affected_claims": [
         "D0-BORN-QUADRATIC-ORIGIN-001",
         "D0-SYMPLECTIC-GLEASON-001",
