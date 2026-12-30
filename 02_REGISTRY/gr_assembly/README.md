@@ -188,6 +188,7 @@ label nor a digest supplied in a PR description grants permission. The command
 | `december-b` | `0b43411e51333bae73899e5faa390d2191b16b4becf41430c966b76bf7460fd6` | B1, B2, B4, B44-front and the original study (993 paths) |
 | `december-c` | `f4d15c57a9dd42ddd7553604692ee8dbd79a0a116e7087270e36ab5668990561` | C1 through C12 (1370 paths) |
 | `december-d` | `c6287c177b29da19b04abb97a4dfb760cea03589838b5d97739c98d3f8b2cc63` | D3, D4 and D8 through D23 (962 paths) |
+| `core-variation-focusing-and-mass` | `85c2109519a40c617d4a09bd33c500cc82acbbd3ab1cc975a265a067bb51c01c` | Metric variation, waves, focusing, ADM and Kerr–Newman examples (14 paths) |
 | `core-support` | `45d313b118f8eac0e8a384ea85f9a5847340fa3c934d67229c9e2b39c0684ac5` | Scoped Core Paper modules, finite tests and reading guide (37 paths) |
 | `core-grid-heat` | `c534949265304a93bb158496179b03169522d081f6d00fc065c8a43c3f45206f` | Matrix observations, heat sums, commutators and grid estimates (11 paths) |
 | `core-flrw-series` | `e897981d966e05ca60246e28db7bfb095d41d4619fd51344a9ddea4153ee8b6b` | Spatially flat FLRW calculations and a prescribed infinite heat series (8 paths) |
@@ -200,7 +201,6 @@ label nor a digest supplied in a PR description grants permission. The command
 | `core-charge-rates` | `68830db807acc9ddc7b5a5424be7d9e9a5d44aab2b26c9b89c1e52206be6a92d` | Charged entropy derivatives and prescribed running rates (8 paths) |
 | `core-condensed-metrics` | `da552a30b753cf4b8ae588dd15a4996012b05737aebf4a063f415db649d6ffd0` | Sequence completeness and finite grid state comparisons (8 paths) |
 | `core-descent-and-metrics` | `6166008e434d2ef0f7a4e6d984521c66458a4243305fefb8d66ff18cf2c59606` | Metric descent, symmetric perturbations and pointwise model identities (8 paths) |
-| `core-variation-focusing-and-mass` | `85c2109519a40c617d4a09bd33c500cc82acbbd3ab1cc975a265a067bb51c01c` | Metric variation, waves, focusing, ADM and Kerr–Newman examples (14 paths) |
 | `december-additions` | `161119d6c92b622d349a3898bef1f9851bbc89f7bb8759b01fa82f9a2f36b377` | C3, D8 and D10 working files with a draft notice and separate replay (12 paths) |
 | `comparison-clocks` | `2f025a24fabc371b94795c292046f004c76a0becbf65382bcd76f9a3c34e968e` | Clock and order checks in [PR 535](https://github.com/gvakhrushev/d0_15/pull/535) after [PR 598](https://github.com/gvakhrushev/d0_15/pull/598), six additions and eight revisions |
 | `december-d18-d19` | `5e2b766435acde52ca4e87b3df583933754ea16979dc7216e3e5f288f45a7b5c` | D18 and D19 [original history](https://github.com/gvakhrushev/d0_15/commit/7621042d20d584ad1a559f29506fade9b1ca5848) and [verified delivery](https://github.com/gvakhrushev/d0_15/pull/571) (11 notes, 9 checks, 9 records, runner and notice) |
