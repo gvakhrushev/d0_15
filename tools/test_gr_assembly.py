@@ -2117,9 +2117,11 @@ class AssemblyTests(unittest.TestCase):
         reading = ("ONE_READING_RU.md", "check_one_reading.py", "one_reading.txt")
         reference = ("FIXED_COMPARISON_RU.md", "check_fixed_comparison.py")
         handover = ("HANDOVER_RU.md", "check_handover.py")
+        event = ("FIRST_EVENT_RU.md", "check_first_event.py")
         batches = (("december-m1-one-reading", reading),
                    ("december-m1-fixed-comparison", reference),
-                   ("december-m1-handover", handover))
+                   ("december-m1-handover", handover),
+                   ("december-m1-first-event", event))
         for key, names in batches:
             paths = {folder + name: add for name in names}
             self.assertEqual(d.check_paths(key, paths), d.GUIDE)
