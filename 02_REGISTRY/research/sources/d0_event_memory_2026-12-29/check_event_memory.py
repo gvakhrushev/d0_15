@@ -1293,10 +1293,158 @@ def atom_or_no_atom():
 
 
 
+def birth_rules():
+    """Classify every cheapest exact repair on six unordered input pairs."""
+    names = "ABC"
+    one = dict(zip(names, (1, 1, 0)))
+    both = dict(zip(names, (1, 0, 0)))
+    pairs = [(a, b) for a in names for b in names if a <= b]
+    options = []
+    for a, b in pairs:
+        feasible = [(i, j) for i, j in product(range(2), repeat=2)
+                    if (i != j) == (both[a] != both[b])]
+        edits = {(i, j): (i != one[a]) + (j != one[b]) for i, j in feasible}
+        options.append([ij for ij in feasible if edits[ij] == min(edits.values())])
+    rules = [dict(zip(pairs, row)) for row in product(*options)]
+    assert len(rules) == 4
+    assert {(m["A", "B"], m["B", "C"]) for m in rules} == set(
+        product([(1, 0), (0, 1)], [(0, 0), (1, 1)]))
+
+    def read(m, a, b):
+        return m[a, b] if a <= b else m[b, a][::-1]
+
+    # Two physical labels compared on all ordered inputs. Both mechanisms
+    # receive the same extra two verdicts, unused by the first mechanism.
+    comparisons = [int(i == j) for i, j in product(range(2), repeat=2)]
+    blocks = list(product(comparisons, repeat=2))
+    sizes = Counter("A" if i and j else "B" if i else "C" for i, j in blocks)
+    assert sizes == {"A": 4, "B": 4, "C": 8}
+    flags = [(i, j) == (0, 0) for i, j in blocks]
+    totals = []
+    for policy in (False, True, None):
+        ones = total = 0
+        for (i, j), (k, l), flag in product(blocks, blocks, flags):
+            a = "A" if i and j else "B" if i else "C"
+            b = "A" if k and l else "B" if k else "C"
+            choose_low = flag if policy is None else policy
+            m = next(m for m in rules if m["A", "B"] == (0, 1)
+                     and m["B", "C"][0] == int(not choose_low))
+            u, v = read(m, a, b)
+            assert (u != v) == (((i, j) == (1, 1)) != ((k, l) == (1, 1)))
+            assert (i != u) + (k != v) == ((i != k) != (u != v))
+            ones += u + v
+            total += 2
+        totals.append(F(ones, total))
+    assert totals == [F(9, 16), F(5, 16), F(1, 2)]
+
+    # Bounds for the deterministic three-step controller
+    # and the variant with three extra comparisons. Work in Q[q].
+    def move(x, r):
+        return x+x*(1-x)*((1-2*r)*(1-x)-x*x)
+
+    side = list(product(comparisons, repeat=3))
+    rare = F(side.count((0, 0, 0)), len(side))
+    assert rare == F(1, 8)
+    assert move(F(5, 8), 0) == F(5, 8)-F(15, 4096)
+    for u, v, r in [(F(1, 3), F(9, 20), 0), (F(9, 20), F(8, 15), 0),
+                    (F(8, 15), F(1, 3), 1)]:
+        assert move(u, r) > v
+
+    def quad(z):
+        return 4*z*z+3*z-3
+
+    lo, hi = F(1, 2), F(5, 8)
+    assert quad(lo) < 0 < quad(hi)
+    for _ in range(6):
+        assert lo < move(lo, rare) < move(hi, rare) < hi
+        lo, hi = move(lo, rare), move(hi, rare)
+        assert quad(lo) < 0 < quad(hi)
+
+    # (u + v*q)*q with q^2 = 3/4 - 3*q/4. Evaluate all truth tables
+    # using integer counts at each Hamming weight, up to four letters.
+    def next_h(z):
+        u, v = z
+        return 3*v/4, u-3*v/4
+
+    def next_l(z):
+        h0, h1 = next_h(z)
+        return z[0]-h0, z[1]-h1
+
+    weights = [(F(1), F(0))]
+    for size in range(1, 5):
+        weights = [next_l(weights[0])] + [next_h(z) for z in weights]
+        for counts in product(*(range(comb(size, i)+1) for i in range(size+1))):
+            value = tuple(sum(k*z[j] for k, z in zip(counts, weights)) for j in range(2))
+            assert value != (F(1, 2), F(0))
+
+
+    # Keep the input pair itself on each side of the replay. If we
+    # permit two unnecessary edits just on AA, fair input stays fair.
+    fixed = next(m for m in rules if m["B", "C"] == (1, 1))
+    costly = dict(fixed)
+    costly["A", "A"] = (0, 0)
+    for u, v in product(names, repeat=2):
+        i, j = read(costly, u, v)
+        assert (i != j) == (both[u] != both[v])
+        assert read(fixed, u, u) == (one[u], one[u])
+    assert sum(sizes[u]*sizes[v]*sum(read(costly, u, v))
+               for u, v in product(names, repeat=2)) == sum(sizes.values())**2
+
+    checks = 0
+    # Integer tables after any given prefix, including dependent children.
+    for total in range(3, 33):
+        for a in range(1, total-1):
+            for b in range(1, total-a):
+                c = total-a-b
+                w = dict(zip(names, (a, b, c)))
+                x, y = F(a+b, total), F(a, a+b)
+                direct = {}
+                for m in rules:
+                    n = sum(w[i]*w[j]*sum(read(m, i, j))
+                            for i, j in product(names, repeat=2))
+                    r = 1-m["B", "C"][0]
+                    z = F(n, 2*total**2)
+                    assert z == x+x*(1-y)*((1-2*r)*(1-x)-x*y)
+                    assert 0 < z < 1 and (not r or z < x)
+                    direct[r] = z
+                    checks += 1
+                for r in (F(1, 8), F(1, 4), F(3, 4)):
+                    z = (1-r)*direct[0]+r*direct[1]
+                    assert (x-z+x*(1-y)*(1-x-x*y))/(2*x*(1-y)*(1-x)) == r
+    return len(rules), checks, tuple(str(z) for z in totals)
+
+
+def birth_tree():
+    """A finite causal cone. At each update verify actual product counts."""
+    depth = 8
+    q = {w: F(1+sum((i+1)*(1+b) for i, b in enumerate(w)) % 4, 5)
+         for n in range(depth+1) for w in product(range(2), repeat=n)}
+    assert q[(0,)] != q[(1,)]
+    checked = 0
+    for t in range(depth):
+        new = {}
+        for w, x in q.items():
+            if w+(1,) not in q:
+                continue
+            y = q[w+(1,)]
+            a, b, c = x*y, x*(1-y), 1-x
+            r = F((sum(w)+t) % 3, 4*(1+t))
+            z = a*a + a*b + a*c + b*b + 2*(1-r)*b*c
+            assert z == x+b*((1-2*r)*c-a) and 0 < z < 1
+            new[w] = z
+            checked += 1
+        q = new
+    assert list(q) == [()]
+    return checked
+
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so the assertions are enabled.")
     controls()
+    print("birth rules, integer tests, three outputs =", birth_rules())
+    print("conditional birth updates =", birth_tree())
     print("nested comparison frequencies =", nested_comparisons())
     print("primitive comparison pairs =", comparison_signs())
     print("selector states, sign patterns, ordered readings =", all_orientations())
