@@ -80,19 +80,6 @@
       "brief": "00_WORK/tasks/CTRL-D0-PARALLEL-PROGRAM.md"
     },
     {
-      "id": "WRK-D0-MATERIALS-CLEANUP",
-      "class": "WORKER",
-      "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "IN_PROGRESS",
-      "affected_claims": [
-        "D0-LEAN-CORE-001",
-        "D0-M1-UNIVERSALITY-001"
-      ],
-      "exit_condition": "Repair the active supporting materials and navigation identified by the book pass, deliver a repeatable link check and show evidence preservation for every displaced reference.",
-      "brief": "00_WORK/tasks/WRK-D0-MATERIALS-CLEANUP.md",
-      "track": "books"
-    },
-    {
       "id": "WRK-D0-COFRAME-INCREMENTS",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",
