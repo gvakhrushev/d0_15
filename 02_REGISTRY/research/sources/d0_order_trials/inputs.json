@@ -1,0 +1,125 @@
+{
+  "files": {
+    "D0/Core/Phi.lean": {
+      "blob": "09d678ef8fbef7fd5b5ead6b854fda96ca07c813",
+      "path": "03_FORMALIZATION/D0/Core/Phi.lean",
+      "sha256": "661871661e23ea971e5d50de5c63772db22ecbb5e461640b1f597bb3b6c5e38a"
+    },
+    "D0/Foundation/CurrentDataFactorization.lean": {
+      "blob": "d053114083b559546613a6e87707f2ada8306a52",
+      "path": "03_FORMALIZATION/D0/Foundation/CurrentDataFactorization.lean",
+      "sha256": "347e4697788d07b218bc9dbbc8256e56fd912f9e784caa4ae6c8da81a7e8a4f5"
+    },
+    "D0/Foundation/DetectionCapabilityBoundary.lean": {
+      "blob": "7e5888a4a9ffbc1166d2cbc61fb5ab3ec772094e",
+      "path": "03_FORMALIZATION/D0/Foundation/DetectionCapabilityBoundary.lean",
+      "sha256": "ccd3dbd4a0ce079ad5cc1887942ed57ab963eb97411e06ab9e6bcd997422d329"
+    },
+    "D0/Foundation/EmpiricalTheoryFactorization.lean": {
+      "blob": "8d5a0d565504d3f0e16de0ea716bf452f45c1d96",
+      "path": "03_FORMALIZATION/D0/Foundation/EmpiricalTheoryFactorization.lean",
+      "sha256": "2097ab79c64fa719fe066a5545ca0f8b0f8944f9a4900268d0630643bb2618fd"
+    },
+    "D0/Foundation/EndogenousActionQuantum.lean": {
+      "blob": "605d451b74d5f76ad9a087f08cdd0af9acf4d9b1",
+      "path": "03_FORMALIZATION/D0/Foundation/EndogenousActionQuantum.lean",
+      "sha256": "5ca12d6190aca5f75a898e1e7a5c1296a71ed1ff04b963bd3df32f34e8569e94"
+    },
+    "D0/Foundation/FutureExecution.lean": {
+      "blob": "c0cbf1d446f428e166ae30f90f9caba1ce60c091",
+      "path": "03_FORMALIZATION/D0/Foundation/FutureExecution.lean",
+      "sha256": "15143b63f2bf1cc51493e3efb36c9da57c203d7e680e2f1370cf2311eb2e9ef1"
+    },
+    "D0/Foundation/GeneralComparisonGrammar.lean": {
+      "blob": "19d93925466bfb7978f854fb98429a8492f6e2e0",
+      "path": "03_FORMALIZATION/D0/Foundation/GeneralComparisonGrammar.lean",
+      "sha256": "9ac672c6e7d431747cfbd1b80bf09904cc1510c1fa60a67cd41c47dda6656593"
+    },
+    "D0/Foundation/InformationConnectivity.lean": {
+      "blob": "cf61cca41e25ac3deafdfdc1ac5f550269d355c2",
+      "path": "03_FORMALIZATION/D0/Foundation/InformationConnectivity.lean",
+      "sha256": "1203c5d50a6c085324708efd06f24ced4439466eb8fb732a4831a5a1e7fff427"
+    },
+    "D0/Foundation/M1ClassAdmissibility.lean": {
+      "blob": "4c59104c39152dad53c8264de9ae95eb99b0dba3",
+      "path": "03_FORMALIZATION/D0/Foundation/M1ClassAdmissibility.lean",
+      "sha256": "abb9ed9de2de239299b8fc64fdadff86945597b71fcc4c107af4d894648ce6a5"
+    },
+    "D0/Foundation/M1Predicate.lean": {
+      "blob": "8832a1ecac500c85422b3477e5888aee38876e61",
+      "path": "03_FORMALIZATION/D0/Foundation/M1Predicate.lean",
+      "sha256": "c9def19a8eff4db17acdfa0a89465b72809759698d81ef522f7aaa6ac2cd33c2"
+    },
+    "D0/Foundation/PopperianBootstrap.lean": {
+      "blob": "61f72c1e09b113aee15347385a1e91f0a3b6018c",
+      "path": "03_FORMALIZATION/D0/Foundation/PopperianBootstrap.lean",
+      "sha256": "df0a80b6c90b515dcadc206bfe4afc02f45aba89012b223acfbfe66fdb8a86a5"
+    },
+    "D0/Foundation/ProspectiveExecution.lean": {
+      "blob": "5bf153f4c74325366c8c57ce404dcdcb4fc87dc5",
+      "path": "03_FORMALIZATION/D0/Foundation/ProspectiveExecution.lean",
+      "sha256": "99db926c47864c53ecf8d43caf2518f86b96e42cdffccaaf26f6c93205155ed4"
+    },
+    "D0/Foundation/VerifiabilityNecessity.lean": {
+      "blob": "f0dbfcf6e99a24346fa1d9407b4ed49cc784a2e1",
+      "path": "03_FORMALIZATION/D0/Foundation/VerifiabilityNecessity.lean",
+      "sha256": "e851960cf5ed7c3abdb488dc70a2ed098d9a6bfb2ca0a60d2cbecda9f93da48d"
+    },
+    "D0/Foundation/VerificationCore.lean": {
+      "blob": "01b02ebbe81a62464e81d5c397c101fd60fff4f9",
+      "path": "03_FORMALIZATION/D0/Foundation/VerificationCore.lean",
+      "sha256": "382b2b506e17c6422623b6a2581756468e157def9ea783445f0943bd124a19d7"
+    },
+    "D0/Matter/FiniteSelector.lean": {
+      "blob": "c63d3807bfeeacfa7e972e249b49c0dac1b204ad",
+      "path": "03_FORMALIZATION/D0/Matter/FiniteSelector.lean",
+      "sha256": "36376218a1c49a176b7427a2584b421109ffcaacea1707f44be92bcfa0c3d1a2"
+    },
+    "D0/Synthesis/DetectionSceneBoundEquivalence.lean": {
+      "blob": "9625e4fab0939e0dca0aaacdf5fa6033b1c6a9a5",
+      "path": "03_FORMALIZATION/D0/Synthesis/DetectionSceneBoundEquivalence.lean",
+      "sha256": "123c0b0b95bdd6f11b011f17cc99fe71cb076d08346e349758fb4d4a0a92894a"
+    },
+    "D0/Synthesis/DetectorCatalogueFreedom.lean": {
+      "blob": "a755af58ca0bd6906b0df4e42ade8d76d802b60e",
+      "path": "03_FORMALIZATION/D0/Synthesis/DetectorCatalogueFreedom.lean",
+      "sha256": "0d4655a8f2a8ef04b2c2f0cf69da4936ec3f8910d181353d073522aa59619956"
+    },
+    "D0/Synthesis/DetectorLayerEquivalence.lean": {
+      "blob": "d74b92cd1008def0d45d47e794225224eff521ee",
+      "path": "03_FORMALIZATION/D0/Synthesis/DetectorLayerEquivalence.lean",
+      "sha256": "c310fd6c4ed1a9b69715aa1c88ba10d815c65471d10781f2c63bf3b86420ba57"
+    },
+    "D0/Tower/DetectionQuadratic.lean": {
+      "blob": "d92e92d04eb0ad645da7ff0b78b1bd2adecfa551",
+      "path": "03_FORMALIZATION/D0/Tower/DetectionQuadratic.lean",
+      "sha256": "b635a47a4116d1032eeca657efe0aebce22057255d35dcf0bc476ae6aadbb9d2"
+    },
+    "D0/Tower/NoExtension.lean": {
+      "blob": "0d78fe4a3b9c86f89b26f8d29985959dfcb6c0f1",
+      "path": "03_FORMALIZATION/D0/Tower/NoExtension.lean",
+      "sha256": "8a5278c1d56e493e51f0c76a981ba2f11d844be62bc61d24b701fef3e29ae631"
+    },
+    "D0/Tower/PortPowerExhaustion.lean": {
+      "blob": "7475a5337da5872b56984a7799a133e189a22bbe",
+      "path": "03_FORMALIZATION/D0/Tower/PortPowerExhaustion.lean",
+      "sha256": "99122fc0bfce868a9031c897ee79166db21af0c0e09e919b97099b058979a59c"
+    },
+    "Preparation.lean": {
+      "blob": "90d791abdfba2a2127630f0e4f69d48f097fc458",
+      "path": "02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29/Preparation.lean",
+      "sha256": "7312db2969e562998e21e066304284f11024ca44c19c9e5b4a3883ec414d22f7"
+    },
+    "lake-manifest.json": {
+      "blob": "4f78983abd890ef48912c16091957084095ab1d2",
+      "path": "03_FORMALIZATION/lake-manifest.json",
+      "sha256": "4ed211000f753c64c6b1fc155970f6b28c9500763f1ad520d8762ae165ac24fa"
+    },
+    "lean-toolchain": {
+      "blob": "af9e5d339aeb37e4e6ba2603fb873e637678e304",
+      "path": "03_FORMALIZATION/lean-toolchain",
+      "sha256": "54727eec5cba149c18842e6deb5c41b369d66455c93ce135d7d5347c782b2325"
+    }
+  },
+  "revision": "1865f927f10e8a38718fc982930bb8fd6b65a4b7"
+}
