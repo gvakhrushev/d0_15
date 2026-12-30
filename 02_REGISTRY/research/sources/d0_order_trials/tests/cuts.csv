@@ -1,0 +1,6 @@
+case,goal,early_cap,deadline,cross_cut
+paid,1,1,1,1
+early,0,0,1,1
+middle,0,1,0,1
+late,0,1,0,1
+reset,0,1,1,0
