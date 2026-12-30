@@ -83,7 +83,7 @@
       "id": "WRK-D0-MATERIALS-CLEANUP",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "PLANNED",
+      "state": "IN_PROGRESS",
       "affected_claims": [
         "D0-LEAN-CORE-001",
         "D0-M1-UNIVERSALITY-001"

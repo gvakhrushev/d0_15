@@ -312,7 +312,7 @@ live assignments. The block below is generated from the branch manifest.
 
 - **Tracked Queue/Control Tasks**: CONTROL: 2, EXPENSIVE: 3, WORKER: 3 (Total: 8)
 - **Runtime Execution**: see open GitHub pull requests; PR number = execution ID
-- **WIP Utilization**: CONTROL: 1/2, EXPENSIVE: 0/3, WORKER: 0/10
+- **WIP Utilization**: CONTROL: 1/2, EXPENSIVE: 0/3, WORKER: 1/10
 - **Legacy Scaffolds Remaining**: 0
 - **Detailed Status Report**: [00_WORK/STATUS.md](00_WORK/STATUS.md)
 - [Инструкции агентам](00_WORK/tasks/CTRL-D0-PARALLEL-PROGRAM.md) · Живая очередь `python3 -B tools/task_queue.py`
