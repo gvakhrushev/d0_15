@@ -62,19 +62,21 @@ python3 -B tools/run_registered_certs.py --workers 6 --timeout 90
 Из корня репозитория укажите коммит и базу сравнения. Для отчёта нужен новый путь.
 
 ```sh
-python3 -B tools/research_input_closure.py --ref HEAD --base origin/main --report /tmp/d0-inputs.json
+D=$(mktemp -d "${TMPDIR:-/tmp}/d0-inputs.XXXXXXXX")
+python3 -B tools/research_input_closure.py --ref HEAD --base origin/main --report "$D/paths.json"
+printf '%s\n' "$D/paths.json"
 python3 -B tools/gr_assembly.py impact --base origin/main
 ```
 
-Первая команда находит зависимые расчёты. При неясной зависимости расчёт
+В новом каталоге остаётся список зависимых расчётов. При неясной зависимости расчёт
 остаётся в списке. `match` означает совпадение с текущей версией,
 `historical-match` относится к закреплённой копии. В этом случае
 `read_revision`, `read_path` и `read_sha256` указывают её происхождение,
 а `actual_sha256` и `maintained_status` описывают текущий файл.
 У `unpinned` нет установленной контрольной суммы. `provenance_ok=true`
 показывает, что для найденных путей и сумм проверка не выявила расхождений.
-Вторая команда добавляет перечень применений, требующих пересмотра.
-Обе команды только читают данные.
+Команда `impact` выводит список применений, требующих пересмотра.
+Сами расчёты при этом не запускаются.
 
 ## Сверка с исходной версией
 
@@ -99,6 +101,48 @@ python3 -B tools/run_research_certs.py --ref HEAD --base origin/main --workers 2
 отчётов об активации и переносе записи. Успех воспроизведения относится к указанной паре
 версий. Применимость к текущим определениям проверяется отдельно
 [сборкой Lean](../03_FORMALIZATION/README.md#check-a-research-proof).
+
+### Когда программа ожидает старую редакцию книги
+
+[Проверка трёх результатов](research/certificates/a4d_native_complete_source_reduction_check.py#L74-L91)
+сначала сверяет все входы. При её прямом запуске с новыми книгами
+возникает `Frozen SHA256 changed` уже для книги 03. Для этой программы
+[связаны сразу две книги](research/sources/d0_pilot_historical_inputs_2026-11-29/MANIFEST.json#L321-L340)
+в редакции [2270d3eb](https://github.com/gvakhrushev/d0_15/commit/2270d3eb238e0c078c7696548ee3968106adf272).
+Сохраните книги и контрольные суммы в рабочем дереве. В отдельной копии
+[исполнитель](../tools/run_research_certs.py#L200-L248) сам подключает
+[прежние входы](../tools/pilot_historical_inputs.py).
+
+Для проверки именно этого случая выполните из корня чистой копии с Python
+3.11, NumPy и SciPy. Нужны Git и место для одного временного рабочего дерева.
+
+```sh
+python3 -B - <<'PY'
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+sys.path.insert(0, "tools")
+from run_research_certs import run_certificate
+
+root = Path.cwd()
+sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+name = "02_REGISTRY/research/certificates/a4d_native_complete_source_reduction_check.py"
+logs = Path(tempfile.mkdtemp(prefix="d0-pilot-"))
+out = run_certificate(root, sha, name, logs)
+print(out["status"], out["logs"])
+if out["status"] != "PASS":
+    raise SystemExit(1)
+PY
+```
+
+В указанном каталоге проверьте `historical-pilot-inputs.json`. У книг 03
+и 06 есть версия источника, её отпечаток и отпечаток действующего файла.
+В `stdout.log` ожидаются 100, 23 и 50 проверок. Это воспроизведение
+расчёта в прежних условиях. Физический выбор цены остаётся открытым.
+Точечный пример не заменяет проверку всех зависимых расчётов перед
+приёмкой их изменений.
 
 ## История проверки
 

@@ -1,4 +1,7 @@
 {
-  "summary": "Finite A2 variation + Bianchi + conserved stress selects the unique Einstein tensor class as macro response. EH bridge calibration replaced by closed finite-response theorem.",
-  "status": "CLOSED (finite A2 + Bianchi selects Einstein class)"
+  "related_claim_ids": [
+    "D0-SPECTRAL-EINSTEIN-001",
+    "D0-A2-EINSTEIN-DIVERGENCE-OBSTRUCTION-NOGO-001"
+  ],
+  "summary": "The defined response 2L is symmetric with zero row sums for a graph Laplacian L. In the independent edge variables the derivative 4M instead has row sums 96, 88 and 80 on the unit scene. Its entrywise maximum distance from any zero-row-sum matrix is at least 96/33 = 32/11. Diagonal completion changes the operator. These results leave the physical response to be justified."
 }

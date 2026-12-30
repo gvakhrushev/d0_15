@@ -257,6 +257,79 @@ jobs:
         if: steps.cert_scope.outputs.needs_certs == 'true'
         run: python -B 04_CERTIFICATES/vp_phi_step_h_desi_dr2.py --fetch --check
 
+      - name: Run finite Python checks for affected D0 audit applications
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          DRAFT: ${{ github.event.pull_request.draft }}
+          DESI_VERIFIED: ${{ steps.cert_scope.outputs.needs_certs }}
+        run: |
+          set -euo pipefail
+          certs=04_CERTIFICATES
+          exp=05_EXPERIMENTS
+          src=02_REGISTRY/research/sources
+          frozen=02_REGISTRY/audit_2026_12_29/inputs
+          audit_changed() {
+            [[ -z "$BASE" || "$BASE" =~ ^0+$ ]] ||
+              ! git diff --quiet "$BASE" HEAD -- requirements.txt \
+                "$@" ':(exclude)**/README.md'
+          }
+
+          if audit_changed tools/test_qnm_preregistration.py "$certs"/{cert_runtime,vp_qnm_delta0_overtone_ladder}.py \
+              "$certs"/schemas/qnm_{delta0_model,extracted_modes}.schema.json; then
+            python -I -B tools/test_qnm_preregistration.py
+          fi
+          if [[ "$DRAFT" == true ]]; then exit 0; fi
+
+          # Separate processes keep the applications' local imports independent.
+          if audit_changed "$src/d0_joint_price_calibration" tools/check_criteria.py; then
+            python -I -B "$src/d0_joint_price_calibration/controls.py"
+          fi
+          if audit_changed "$src/d0_charge_localization"; then
+            python -I -B "$src/d0_charge_localization/controls.py"
+          fi
+          if audit_changed "$src/d0_lepton_scale" "$frozen/LeptonScale.lean"; then
+            python -E -s -B "$src/d0_lepton_scale/test_scale.py"
+          fi
+          if audit_changed "$src/d0_passport_inputs" "$frozen/formal-passports.csv"; then
+            python -E -s -B "$src/d0_passport_inputs/test_inputs.py"
+          fi
+          # These compare a historical cohort. Changes elsewhere in the registry do not freeze it.
+          if audit_changed "$src/d0_certificate_outcomes" \
+              "$frozen"/{claims,registered,python-reviews,experiment-pointers,experiment-files}.csv; then
+            (cd "$src/d0_certificate_outcomes" && python -E -s -B -m unittest \
+              test_dependencies test_inventory test_outcomes test_pointers test_updates)
+            python -I -B "$src/d0_certificate_outcomes/probe.py"
+          fi
+          if audit_changed "$exp/GWOSC"/{sensitivity,gwosc_manifest.json,ligo_current_mass_defect_results.csv} \
+              "$frozen"/{gw_sensitivity.json,gw-switch.json,gw-switch-bounds.csv}; then
+            python -E -s -B "$exp/GWOSC/sensitivity/test_sensitivity.py" InputTests ArithmeticTests ArchivedAudit
+          fi
+          if audit_changed "$exp/PDG"/{coverage,data,pdg_dataset_manifest.json,pdg_strict_protocol.json} \
+              "$frozen/PDGCover.lean"; then
+            python -E -s -B "$exp/PDG/coverage/test_coverage.py"
+          fi
+          if audit_changed "$exp/PDG"/{core13_bounds,coverage/exact_grid.py,data,core13_geometry_protocol.json,pdg_dataset_manifest.json}; then
+            python -I -B "$exp/PDG/core13_bounds/test_check.py"
+          fi
+          if audit_changed "$exp/calibration_references" "$frozen/controls.json"; then
+            python -E -s -B "$exp/calibration_references/test_calibration.py"
+          fi
+          drift="$exp/REDSHIFT_DRIFT/coupled_bound"
+          if audit_changed "$exp/REDSHIFT_DRIFT"; then
+            python -I -B "$drift/test_check.py" DirectTests ExecutionTests
+          fi
+
+          # Never fetch data here. Both readers check the hashes again.
+          if [[ "$DESI_VERIFIED" == true ]]; then
+            if audit_changed "$exp/DESI" "$frozen/bao.json"; then
+              python -E -s -B "$exp/DESI/bao_validation/test_validation.py"
+            fi
+            if audit_changed "$exp/REDSHIFT_DRIFT" "$exp/COUPLED_REDSHIFT_EXPANSION" "$frozen/DriftBound.lean"; then
+              python -I -B "$drift/test_check.py" RadialTests
+              python -I -B "$drift/check.py" --json > /dev/null
+            fi
+          fi
+
       - name: Certificate artifact freshness and semantic mutations
         run: python tools/test_cert_artifact_freshness.py
 

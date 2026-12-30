@@ -1,0 +1,8 @@
+old data: 1023 vertices, four representatives, identical signed jumps and budget 1
+strict swaps on levels 1..4: 0 0 0 1 AABB/BABA at BA; one-slot tie at ABA
+overlap: 32 inverse checks; 3*raw gap = t*p^8 at ABAB, signs fixed by 13 letters
+fixed alignment 0 states 285 tail exclusions 822 one-sided terminal ties 13
+fixed alignment 1 states 420 tail exclusions 1046 one-sided terminal ties 0
+controlled block swap: 5456 words incl. inactive formats; 40320 paths, minimum 3
+pruned trees: 255 nonempty leaf sets, exact connection cost and lower bound
+distinct interior thresholds at lengths 1..7: 0 0 1 3 3 45 152 fixed 15 or adaptive 4 give error < 1/10

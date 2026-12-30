@@ -3,6 +3,9 @@
 1) квадратичная форма lattice_spectrum против 74 двусторонних откликов на случайных малых полях;
 2) шахматная запись: все 148 знаковых сравнений у чётного и нечётного центра.
 Запуск: python3 repo_crosscheck.py ПУТЬ_К_d0_closure_checks.py"""
+if not __debug__:
+    raise SystemExit("Для проверки нужны assert. Запустите без -O и PYTHONOPTIMIZE.")
+
 import sys, importlib.util, random
 import numpy as np
 from mpmath import mp, mpf
