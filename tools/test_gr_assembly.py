@@ -2479,6 +2479,9 @@ class AssemblyTests(unittest.TestCase):
     def test_frame_response_draft_preserves_sources_and_existing_checks(self):
         self.check_example_batch("core-frame-response", 10, 35, "vp_track35_resource_closure_and_42_realization.py")
 
+    def test_fixed_grid_readout_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-fixed-grid-readout", 7, 37, "vp_track37_causal_interval_and_geodesic_closure.py")
+
     def check_example_batch(self, batch, count, previous, script_before):
         import gr_drafts as d
 

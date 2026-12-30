@@ -189,6 +189,7 @@ label nor a digest supplied in a PR description grants permission. The command
 | `december-b` | `0b43411e51333bae73899e5faa390d2191b16b4becf41430c966b76bf7460fd6` | B1, B2, B4, B44-front and the original study (993 paths) |
 | `december-c` | `f4d15c57a9dd42ddd7553604692ee8dbd79a0a116e7087270e36ab5668990561` | C1 through C12 (1370 paths) |
 | `december-d` | `c6287c177b29da19b04abb97a4dfb760cea03589838b5d97739c98d3f8b2cc63` | D3, D4 and D8 through D23 (962 paths) |
+| `core-fixed-grid-readout` | `335f07c430479d8af11520f9c218ee494c996a8ef52180bb5cc4e4aa64b7bb3f` | Fixed scalar readings and transfer errors between finite torus grids (7 paths) |
 | `core-frame-response` | `1d704249e65481977a2d16e902c4a897988c994468559f79f3be9518f9100f04` | Paired counts, scalar currents, frame response and chord calibration (10 paths) |
 | `core-local-evidence` | `0769659891583a521e6ab704259058f9328f33711712921fec91924faeab55e1` | Local access, adaptive readings and 42 coordinate limits (8 paths) |
 | `core-comparison-boundaries` | `cbc9ac528b1f8631d4a65f5679ba4c13cf6459eb8387f74ebacc71ef41cf4a97` | Frequency, recoding, saturation and capacity examples (7 paths) |
