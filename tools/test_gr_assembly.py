@@ -2430,6 +2430,9 @@ class AssemblyTests(unittest.TestCase):
     def test_local_evidence_draft_preserves_sources_and_existing_checks(self):
         self.check_example_batch("core-local-evidence", 8, 34, "vp_track34_two_verifier_contradiction_seams.py")
 
+    def test_frame_response_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-frame-response", 10, 35, "vp_track35_resource_closure_and_42_realization.py")
+
     def check_example_batch(self, batch, count, previous, script_before):
         import gr_drafts as d
 

@@ -127,6 +127,12 @@ TRACK_BATCHES = {
         35: ("vp_track35_resource_closure_and_42_realization.py",
              ("D0.Condensed.ResourceClosedChannelBound", "D0.Condensed.CondensedGRFinish42Realization")),
     }),
+    "core-frame-response": ((35, "vp_track35_resource_closure_and_42_realization.py"), {
+        36: ("vp_track36_missing_energy_and_master_bridge.py",
+             ("D0.Condensed.MissingEnergyBianchiClosure", "D0.Condensed.CondensedTwoVerifierGRMasterBridge")),
+        37: ("vp_track37_causal_interval_and_geodesic_closure.py",
+             ("D0.Condensed.CausalIntervalAndGeodesicCurvatureClosure",)),
+    }),
 }
 
 
