@@ -115,6 +115,10 @@ TRACK_BATCHES = {
         32: ("vp_track32_condensed_positive_energy_kerr_newman.py",
              ("D0.Condensed.CondensedKerrNewmanBH", "D0.Condensed.CondensedPositiveEnergyADM")),
     }),
+    "core-agreement-and-row-error": ((32, "vp_track32_condensed_positive_energy_kerr_newman.py"), {
+        33: ("vp_track33_two_verifier_condensed_gr_finish.py",
+             ("D0.Condensed.TwoVerifierReproducibilityDescent", "D0.Condensed.CondensedGRFinishRealization")),
+    }),
 }
 
 
