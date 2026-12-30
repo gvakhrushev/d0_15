@@ -7,9 +7,20 @@
     "delta0_source": { "type": "string", "enum": ["D0.NumberTheory"] },
     "pre_registered_before_data": { "type": "boolean", "const": true },
     "mode_formula": { "type": "string" },
-    "free_parameters": { "type": "array", "items": { "type": "string" } },
+    "free_parameters": {
+      "type": "array",
+      "items": { "type": "string", "not": { "enum": ["delta0", "ladder_spacing", "generation_count"] } }
+    },
     "allowed_fit_parameters": { "type": "array", "items": { "type": "string", "enum": ["mass", "spin", "phase", "amplitude"] } },
-    "forbidden_fit_parameters": { "type": "array", "items": { "type": "string", "enum": ["delta0", "ladder_spacing"] } }
+    "forbidden_fit_parameters": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["delta0", "ladder_spacing", "generation_count"] },
+      "allOf": [
+        { "contains": { "const": "delta0" } },
+        { "contains": { "const": "ladder_spacing" } },
+        { "contains": { "const": "generation_count" } }
+      ]
+    }
   },
   "required": [
     "model_version",
