@@ -133,6 +133,10 @@ TRACK_BATCHES = {
         37: ("vp_track37_causal_interval_and_geodesic_closure.py",
              ("D0.Condensed.CausalIntervalAndGeodesicCurvatureClosure",)),
     }),
+    "core-fixed-grid-readout": ((37, "vp_track37_causal_interval_and_geodesic_closure.py"), {
+        38: ("vp_track38_genuine_latremoliere_propinquity.py",
+             ("D0.Condensed.GenuineLatremolierePropinquity",)),
+    }),
 }
 
 
