@@ -632,12 +632,99 @@ class QueueTests(unittest.TestCase):
              patch.object(q, "run", side_effect=local), contextlib.redirect_stdout(io.StringIO()):
             yield life, bodies
 
+    def test_edits_during_start_are_neither_overwritten_nor_published(self):
+        q = self.q
+        with self.local_publication() as (life, bodies):
+            before = self.git("rev-parse", "HEAD")
+            readme, status = self.root / "README.md", self.root / "00_WORK/STATUS.md"
+            expected = {p: p.read_bytes() + b"\nindependent edit\n" for p in (readme, status)}
+            lookup = q.published_queue
+
+            def edit_during_refresh(root, sha):
+                result = lookup(root, sha)
+                if self.git("branch", "--show-current") == self.branch:
+                    for path, data in expected.items():
+                        path.write_bytes(data)
+                    self.git("add", "--", "README.md")
+                return result
+
+            with patch.object(q, "published_queue", side_effect=edit_during_refresh):
+                with self.assertRaisesRegex(ValueError, "clean worktree"):
+                    q.claim(self.root, self.manifest, self.tid, "session-1")
+            self.assertEqual(self.git("rev-parse", "HEAD"), before)
+            self.assertEqual(self.git("show", ":README.md"), expected[readme].decode().strip())
+            self.assertEqual(self.git("diff", "--cached", "--name-only"), "README.md")
+            self.assertEqual({p: p.read_bytes() for p in expected}, expected)
+            self.assertEqual(life.load_manifest(), self.manifest)
+            self.assertNotIn(self.branch, q.remote(self.root))
+            self.assertFalse(bodies)
+
+    def test_transient_inputs_during_render_do_not_enter_the_commit(self):
+        q = self.q
+        with self.local_publication() as (life, bodies):
+            generate = life.generate_views
+            readme = self.root / "README.md"
+            claims = self.root / "02_REGISTRY/claims.csv"
+
+            def transient_edits(*args, **kw):
+                a, b = readme.read_bytes(), claims.read_bytes()
+                try:
+                    readme.write_bytes(a + b"\nunrelated text\n")
+                    claims.write_bytes(b + b"Y,OTHER\n")
+                    return generate(*args, **kw)
+                finally:
+                    readme.write_bytes(a)
+                    claims.write_bytes(b)
+
+            with patch.object(life, "generate_views", side_effect=transient_edits):
+                q.claim(self.root, self.manifest, self.tid, "session-1")
+            head = q.remote(self.root)[self.branch]
+            self.assertNotIn("unrelated text", self.git("show", head + ":README.md"))
+            self.assertNotIn("OTHER", self.git("show", head + ":00_WORK/STATUS.md"))
+            self.assertEqual(len(bodies), 1)
+
+    def test_late_changes_do_not_enter_the_reservation(self):
+        q = self.q
+        with self.local_publication() as (life, bodies):
+            readme = self.root / "README.md"
+            invoke = q.run
+
+            def edit_before_commit(root, *argv, **kw):
+                if argv[:2] == ("git", "commit"):
+                    readme.write_bytes(readme.read_bytes() + b"\nindependent edit\n")
+                return invoke(root, *argv, **kw)
+
+            with patch.object(q, "run", side_effect=edit_before_commit):
+                with self.assertRaisesRegex(ValueError, "start commit differs"):
+                    q.claim(self.root, self.manifest, self.tid, "session-1")
+            self.assertIn(b"independent edit", readme.read_bytes())
+            self.assertNotIn(self.branch, q.remote(self.root))
+            self.assertFalse(bodies)
+
+    def test_push_uses_only_the_checked_commit(self):
+        q = self.q
+        with self.local_publication() as (life, bodies):
+            invoke = q.run
+
+            def advance_before_push(root, *argv, **kw):
+                if argv[:2] == ("git", "push"):
+                    invoke(root, "git", "commit", "--allow-empty", "-qm", "other owner")
+                return invoke(root, *argv, **kw)
+
+            with patch.object(q, "run", side_effect=advance_before_push):
+                with self.assertRaisesRegex(ValueError, "local branch moved"):
+                    q.claim(self.root, self.manifest, self.tid, "session-1")
+            self.assertEqual(q.remote(self.root)[self.branch], self.git("rev-parse", "HEAD^"))
+            self.assertFalse(bodies)
+
     def test_real_claim_draft_contract_collision_and_retirement(self):
         import validate_pr_contract
         q = self.q
         with self.local_publication() as (life, bodies):
             q.claim(self.root, self.manifest, self.tid, "session-1")
             sha = self.git("rev-parse", "HEAD")
+            self.assertEqual(self.git("rev-parse", "--symbolic-full-name", "@{upstream}"),
+                             "refs/remotes/origin/" + self.branch)
             event = pr(task=self.tid, branch=self.branch)
             event.update(body=bodies[0], base={"sha": self.refs["main"]})
             event["head"]["sha"] = sha
