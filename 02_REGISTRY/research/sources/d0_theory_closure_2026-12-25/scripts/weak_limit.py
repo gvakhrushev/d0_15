@@ -3,6 +3,9 @@
 (первые разности e, Phi ограничены, полная вариация omega, y ограничена, третьих разностей нет).
 Поля зависят от x^1, период 1. Сравниваются dW_h[psi] конечной цены (точная формула петли, без округления)
 и первая вариация предельного действия (Ск36) в слабой форме. Запуск: python3 weak_limit.py"""
+if not __debug__:
+    raise SystemExit("Для проверки нужны assert. Запустите без -O и PYTHONOPTIMIZE.")
+
 import numpy as np, itertools
 eta=np.diag([1.,-1,-1,-1]); PAIRS=list(itertools.combinations(range(4),2)); rng=np.random.default_rng(5); I4=np.eye(4)
 def gen(v):

@@ -285,5 +285,242 @@ theorem one_bit_ne (s t : History) (k : ℕ)
 
 #print axioms one_bit_ne
 
+/-! A delayed comparison at the *actual* aperture. Long resumes need only
+one private replacement at the last paid position. No controller bound,
+posterior or early knowledge of a comparison word is used. -/
+
+private theorem allA_cut (n : ℕ) : cut n allA = List.replicate n true := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [cut_succ, show drop allA = allA by rfl, show allA 0 = true by rfl,
+      show n+1-cost true = n by simp [cost], ih, List.replicate_succ]
+
+private theorem allA_price (n : ℕ) :
+    D0.CondensedAnchor.weightExp (List.replicate n true) = n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [List.replicate_succ, weight_cons, ih, show cost true = 1 by rfl]
+    omega
+
+/-- The original archive coordinate (not only a model cut) can stay
+unchanged. Even just the test against all A must separate at n+1. -/
+theorem last_sign (n : ℕ) :
+    ∃ y : D0Continuum,
+      archiveStageProj (stage n) y = archiveStageProj (stage n) (embed allA) ∧
+      cut n (beta y) = cut n (beta (embed allA)) ∧
+      cut (n+1) (beta y) ≠ cut (n+1) (beta (embed allA)) := by
+  let t : History := fun j => if j = n then false else true
+  have he : Agree n t allA := fun j hj => if_neg (Nat.ne_of_lt hj)
+  obtain ⟨y, eq, old⟩ := (ArchiveReadiness.same_stage_iff (embed allA) n t).mpr
+    (by rw [beta_embed]; exact he)
+  have same := cut_of_agree n he
+  refine ⟨y, eq, ?_, ?_⟩
+  · rw [old, beta_embed, same]
+  · rw [old, beta_embed, cut_refine, cut_refine, same, allA_cut, allA_price]
+    simp [t, allA]
+
+variable {U : D0Continuum → D0Continuum}
+  (ok : ∀ h, SameAnswers U h)
+  (E : TheoryVerification (archiveSource U).futureEmpiricalTheory)
+  (l : E.protocol.Line) (c : E.protocol.Catalogue)
+
+include ok in
+theorem head_floor (n L : ℕ) {R : Type*}
+    (possible : D0Continuum → R → Prop) (judge : R → Bool)
+    (locality : ∀ x y, cut n (beta x) = cut n (beta y) →
+      ∃ r, possible x r ∧ possible y r)
+    (late : ∀ x r, possible x r → judge r =
+      E.protocol.compare l c (representedRecord E (L,x))
+        (representedRecord E (L,embed allA))) :
+    L ≤ n := by
+  by_contra! small
+  obtain ⟨y, _, pre, diff⟩ := last_sign n
+  obtain ⟨r, hy, hx⟩ := locality _ _ pre
+  have neq : (archiveSource U).profile (L,y) ≠ (archiveSource U).profile (L,embed allA) := by
+    intro eq
+    have same := (representedRecord_eq_iff E _ _).mpr eq
+    exact diff (coarsen small ((archive_verified ((all_budgets_iff U).mp ok) E L _ _).mp same))
+  have contradiction := (representedComparison_iff E l c _ _).mpr neq
+  rw [← late y r hy, late _ _ hx] at contradiction
+  exact ((representedComparison_iff E l c _ _).mp contradiction) rfl
+
+include ok in
+/-- The paid observation of a single comparison after closing the source
+determines all n signs, even if the last B is still missing its final zero.
+This constructs a mathematical decoder only on realizable inputs. -/
+theorem recover_exposed (n : ℕ) {R : Type*}
+    (possible : D0Continuum → R → Prop) (judge : R → D0Continuum → Bool)
+    (late : ∀ x r, possible x r → ∀ z, judge r z =
+      E.protocol.compare l c (representedRecord E (n,x)) (representedRecord E (n,z))) :
+    ∃ read : R → History, ∀ x r, possible x r → Agree n (read r) (tape (beta x)) := by
+  classical
+  let read (r : R) := if h : ∃ x, possible x r then tape (beta h.choose) else allA
+  refine ⟨read, fun x r hr => ?_⟩
+  have h : ∃ y, possible y r := ⟨x, hr⟩
+  dsimp only [read]
+  rw [dif_pos h]
+  apply (cut_eq_iff_tape n _ _).mp
+  apply (archive_verified ((all_budgets_iff U).mp ok) E n _ _).mp
+  apply (representedRecord_eq_iff E _ _).mpr
+  by_contra neq
+  have bad := (representedComparison_iff E l c _ _).mpr neq
+  rw [← late _ _ h.choose_spec, late x r hr] at bad
+  exact ((representedComparison_iff E l c _ _).mp bad) rfl
+
+include ok in
+/-- The head may respond to the old data. A single realized state suffices
+if every extension of its exposed prefix can reach the same state. At
+most the forced zero of the current B can still be unpaid. -/
+theorem local_floor (x : D0Continuum) (n L : ℕ) {R : Type*}
+    (possible : D0Continuum → R → Prop) (judge : R → D0Continuum → Bool)
+    (late : ∀ y r, possible y r → ∀ z, judge r z =
+      E.protocol.compare l c (representedRecord E (L,y)) (representedRecord E (L,z)))
+    (r : R) (locality : ∀ y, cut n (beta y) = cut n (beta x) → possible y r) :
+    L ≤ D0.CondensedAnchor.weightExp (cut n (beta x)) ∧ L ≤ n + 1 := by
+  obtain ⟨read, works⟩ := recover_exposed ok E l c L possible judge late
+  let u := cut n (beta x)
+  let next (a : Bool) := embed (prepend u (put a allA))
+  have admitted (a : Bool) : possible (next a) r := by
+    apply locality
+    rw [show beta (next a) = prepend u (put a allA) from beta_embed _]
+    exact cut_prepend n (beta x) _
+  have same : cut L (beta (next true)) = cut L (beta (next false)) :=
+    (cut_eq_iff_tape L _ _).mpr fun j hj =>
+      (works _ _ (admitted true) j hj).symm.trans (works _ _ (admitted false) j hj)
+  suffices le : L ≤ D0.CondensedAnchor.weightExp u from
+    ⟨le, le.trans (cut_weight _ _).2⟩
+  by_contra! short
+  have clash := coarsen (Nat.succ_le_of_lt short) same
+  dsimp only [next] at clash
+  rw [beta_embed, beta_embed, Nat.succ_eq_add_one,
+      ContinuationArchive.join, ContinuationArchive.join] at clash
+  have bad := List.append_cancel_left clash
+  rw [cut_put, cut_put, List.cons.injEq] at bad
+  exact Bool.false_ne_true bad.1.symm
+
+/-- One ordinary, causally appended impulse suffices. If a missing zero
+was the only reason the first cut was known, the extension cannot expose
+the next requested distinction. -/
+theorem one_more (s : History) (n t L : ℕ) (moves : n ≤ t) (speed : t ≤ n+1)
+    (old : L ≤ D0.CondensedAnchor.weightExp (cut n s))
+    (next : L+1 ≤ D0.CondensedAnchor.weightExp (cut t s)) :
+    L ≤ n := by
+  by_contra! late
+  have crossed : D0.CondensedAnchor.weightExp (cut n s) ≠ n := by omega
+  have same : cut t s = cut n s := by
+    rcases (show t = n ∨ t = n+1 by omega) with e|e
+    · rw [e]
+    · rw [e, cut_refine, if_neg crossed]
+  rw [same] at next
+  have bound := (cut_weight n s).2
+  omega
+
+#print axioms local_floor
+#print axioms one_more
+
+#print axioms last_sign
+#print axioms head_floor
+#print axioms recover_exposed
+
+include ok in
+/-- Comparing two *different* budgets. The old programs alone may agree
+before and after the last compulsory zero. -/
+theorem cross_cut (x y : D0Continuum) (h k : ℕ) :
+    representedRecord E (h,x) = representedRecord E (k,y) ↔
+      cut h (beta x) = cut k (beta y) := by
+  rw [representedRecord_eq_iff]
+  have law := (all_budgets_iff U).mp ok
+  constructor
+  · intro eq
+    apply play_injective
+    funext w
+    rw [← source_play, ← source_play, ← archive_source_profile U law,
+      ← archive_source_profile U law, eq]
+  · intro eq
+    funext w t
+    cases t
+    rw [archive_source_profile U law, archive_source_profile U law,
+      source_play, source_play, eq]
+
+def owes (s : History) (h : ℕ) : Bool :=
+  decide (h < D0.CondensedAnchor.weightExp (cut h s))
+
+include ok in
+theorem paid_record (x y : D0Continuum) (h k : ℕ) :
+    (representedRecord E (h,x) = representedRecord E (k,y) ∧
+      owes (beta x) h = owes (beta y) k) ↔
+    h = k ∧ cut h (beta x) = cut k (beta y) := by
+  rw [cross_cut ok E]
+  constructor
+  · rintro ⟨eq, debt⟩
+    refine ⟨?_, eq⟩
+    have a := cut_weight h (beta x)
+    have b := cut_weight k (beta y)
+    rw [eq] at a
+    unfold owes at debt
+    rw [eq] at debt
+    by_cases v : k < D0.CondensedAnchor.weightExp (cut k (beta y))
+    · simp [v] at debt
+      omega
+    · simp [v] at debt
+      omega
+  · rintro ⟨rfl, eq⟩
+    exact ⟨eq, by unfold owes; rw [eq]⟩
+
+include ok in
+theorem one_bit_needed :
+    representedRecord E (1,embed allB) = representedRecord E (2,embed allB) ∧
+    owes (beta (embed allB)) 1 ≠ owes (beta (embed allB)) 2 := by
+  rw [cross_cut ok E, beta_embed]
+  have first : cut 1 allB = [false] := by
+    rw [cut_succ, show 0+1-cost (allB 0) = 0 by decide, cut_zero]
+    rfl
+  have second : cut 2 allB = [false] := by
+    rw [cut_succ, show 1+1-cost (allB 0) = 0 by decide, cut_zero]
+    rfl
+  unfold owes
+  rw [first, second]
+  constructor <;> decide
+
+#print axioms cross_cut
+#print axioms paid_record
+#print axioms one_bit_needed
+
+include ok in
+/-- For one fixed old address, any number of possible physical outcomes
+is allowed at each duration. The bill descends to the same paid data
+exactly when all pulses have advanced the old head. -/
+theorem charge_iff (x : D0Continuum) (a L R base : ℕ)
+    (run : ℕ → ℕ → Prop) (available : ∀ j ≤ R, ∃ n, run j n)
+    (bounds : ∀ j ≤ R, ∀ n, run j n → L ≤ n ∧ n ≤ L+j) :
+    (∀ i ≤ R, ∀ j ≤ R, ∀ n k, run i n → run j k →
+      representedRecord E (a+n,x) = representedRecord E (a+k,x) →
+      owes (beta x) (a+n) = owes (beta x) (a+k) → base+2*L+i = base+2*L+j) ↔
+    ∀ j ≤ R, ∀ n, run j n → n = L+j := by
+  constructor
+  · intro same j
+    induction j using Nat.strong_induction_on with
+    | h j ih =>
+      intro hj n hn
+      have lim := bounds j hj n hn
+      by_contra wrong
+      let i := n-L
+      have hi : i < j := by dsimp [i]; omega
+      obtain ⟨k, hk⟩ := available i (by omega)
+      have eq := ih i hi (by omega) k hk
+      have e : k = n := by dsimp [i] at eq; omega
+      rw [e] at hk
+      have := same i (by omega) j hj n n hk hn rfl rfl
+      omega
+  · intro all i hi j hj n k hn hk recEq phaseEq
+    have pos := ((paid_record ok E x x (a+n) (a+k)).mp ⟨recEq,phaseEq⟩).1
+    have := all i hi n hn
+    have := all j hj k hk
+    omega
+
+#print axioms charge_iff
+
 end D0.ComparisonStorage
 end
