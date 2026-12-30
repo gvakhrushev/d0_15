@@ -1539,6 +1539,10 @@ def replay():
     overlap_surface()
     old_cell_rigidity()
     retained_knots()
+    from check_jump_profile import jump_profile
+    jump_profile()
+    from check_paid_lift import paid_lift
+    paid_lift()
 
 
 if __name__ == "__main__":
