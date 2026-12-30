@@ -22,6 +22,13 @@ and [assumption index](ASSUMPTIONS_STRATIFICATION.md) help locate the inputs.
 
 ## Applying a model calculation to a proof target
 
+For the [four-coordinate test](../00_CORE_PAPER/D0_CORE_PAPER.md#what-can-two-reports-establish)
+identify the permitted comparisons and the origin of the threshold.
+The [Lean family](../03_FORMALIZATION/D0/Condensed/CondensedGRFinishRealization.lean)
+allows different residual vectors at exactly the same radial parameters.
+A physical application must connect the residual to the equations of
+the chosen field and preserve the comparison through both limits.
+
 The heat-trace entry in the table below illustrates the distinction.
 The [series calculation](../00_CORE_PAPER/D0_CORE_PAPER.md#which-spectral-information-survives-the-limit)
 supplies three coefficients at a fixed positive radius. Applying them to

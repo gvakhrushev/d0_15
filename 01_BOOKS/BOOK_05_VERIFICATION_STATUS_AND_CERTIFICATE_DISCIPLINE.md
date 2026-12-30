@@ -79,7 +79,7 @@ Books 00–04 and 06–09 develop the mathematical and physical proposals. Here 
 
 ### What “admissible” means before a claim enters this chain
 
-Fix a task and the distinctions it requires. Specify a finite record, or a family of records with maps between levels, and how an independent comparison gives its verdict. Make any precision, basis, auxiliary catalogue or calibration explicit.
+Fix a task and the distinctions it requires. Specify a finite record, or a family of records with maps between levels, and how an independent comparison gives its verdict. Make any precision, basis, auxiliary catalogue or calibration explicit. [Agreement alone](../00_CORE_PAPER/D0_CORE_PAPER.md#what-can-two-reports-establish) allows a shared error. To check descent, specify which pairs of records an observer can actually compare.
 
 The historical uniqueness argument needs a restriction on alternatives. The same bit can be read from $x$ or from the first coordinate of $(x,x)$. Both rules are internal. For uniqueness up to the chosen equivalence, show that all successful encodings agree on the required tests. For uniqueness by cost, show that the selected class attains a strict optimum over all other admissible classes. Even a strictly cheaper encoding matters only if the process optimizes that cost.
 
