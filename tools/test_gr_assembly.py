@@ -2225,6 +2225,23 @@ class AssemblyTests(unittest.TestCase):
             with self.subTest(changed=p), self.assertRaises(ValueError):
                 d.check_paths(key, {**paths, scripts + p: ("100644", "100644", "M")})
 
+    def test_book_review_sources_only_updates_the_existing_journal(self):
+        import gr_drafts as d
+
+        journal = "02_REGISTRY/research/sources/d0_books_maintenance/REVIEW_RU.md"
+        key = "book-review-sources"
+        edit = ("100644", "100644", "M")
+        self.assertEqual(d.check_paths(key, {journal: edit}), d.GUIDE)
+        for mode in (("000000", "100644", "A"), ("100644", "100755", "M"),
+                     ("100644", "120000", "T"), ("100644", "000000", "D")):
+            with self.subTest(mode=mode), self.assertRaises(ValueError):
+                d.check_paths(key, {journal: mode})
+        for other in (d.GUIDE, "01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md",
+                      "03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean"):
+            for extra in ({other: edit}, {journal: edit, other: edit}):
+                with self.subTest(paths=extra), self.assertRaises(ValueError):
+                    d.check_paths(key, extra)
+
     def test_book_review_receipt_does_not_cover_the_worker_or_the_books(self):
         import gr_drafts as d
 
