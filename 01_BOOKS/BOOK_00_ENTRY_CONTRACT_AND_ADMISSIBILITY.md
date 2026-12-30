@@ -816,6 +816,24 @@ makes its assumptions explicit. Two distinct line labels there express
 an input of the model. Establishing independent access still requires
 an experiment or a proof about the proposed apparatus.
 
+**Look for a conflicting pair.** Keep the preparation rules and the
+deadline fixed. If two histories leave the same evidence at a reader
+but require opposite answers to the same question, an exact verifier
+would have to return both answers. List every internal record that can
+arrive in time before invoking M1. A shared table can only help if the
+reader has a way to choose the correct entry. In the [two-site example](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#how-much-do-local-records-save)
+the same archive costs four message states with local access and eight
+when the records are exchanged. Moving the question before the message
+would change the test.
+
+**Check the proposed rule as well.** A [single rewrite](../03_FORMALIZATION/D0/Condensed/TwoVerifierContradictionSeams.lean)
+can preserve a prediction even when two representatives of the same
+region disagree. A finite cyclic counter can retain a periodic answer
+after a saturating counter has lost it. Unbounded growth over all
+frequencies does not settle an experiment with a frequency cutoff.
+The arithmetic conclusion $s=2$ uses both $s\ge2$ and $s(s-1)/2\le1$.
+Each restriction on the apparatus or the allowed modes needs a source.
+
 **An additional normalization test.** Apply [§00.3](#003-admissible-measurement-skeleton) to a complete cut with two
 alternatives of cost $c$ and $2c$, where $c>0$. Assume positive
 multiplicative weights on the integer multiples of $c$ and require the

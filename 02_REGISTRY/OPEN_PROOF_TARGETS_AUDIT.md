@@ -89,6 +89,15 @@ under evolution requires control of solutions from admissible initial
 data. Likewise, a [vanishing component of a rate](../00_CORE_PAPER/D0_CORE_PAPER.md#does-a-zero-rate-give-a-fixed-point)
 leaves the evolution of the other variables to check.
 
+For [the extension to 42 coordinates](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#what-do-74-addresses-determine)
+check the signed source separately from the threshold readings. Two
+issued histories can agree on every reading while their finite prices
+differ. Outside issuance even stationarity can differ. The [local
+access test](../00_CORE_PAPER/D0_CORE_PAPER.md#which-distinctions-reach-each-reader)
+specifies the extra evidence required for exact late answers. Neither
+the threshold result nor the channel count establishes a physical
+identification or changes the ledger below.
+
 ## Single-book entries from the original review
 
 | Claim | Book | Section | Lean status | Release status | What still needs checking |
