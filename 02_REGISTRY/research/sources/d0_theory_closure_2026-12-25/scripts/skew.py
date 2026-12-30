@@ -3,6 +3,9 @@
 Веса целые: N + w, N=1/eps. old: w=(s+u)/2; time: w=знак шага по времени, только в плоскостях с осью 0; su: w=s*u.
 Точный целочисленный счёт репозитория, ширина T=n^12 sqrt n.
 Запуск: python3 skew.py ПУТЬ_К_d0_closure_checks.py n sqrt|n"""
+if not __debug__:
+    raise SystemExit("Для проверки нужны assert. Запустите без -O и PYTHONOPTIMIZE.")
+
 import sys, random
 import numpy as np
 from mpmath import mpf, mp
