@@ -132,11 +132,77 @@ def ticket(size, limits, next_pair):
     return None
 
 
+class Archive:
+    """Choose old preparations from availability alone, never from the answers.
+
+    Repeated identical access sets can be advanced as a single exact run for
+    tests. Use repeat=1 to decide a request at a time. Only powers 12 and 24
+    are used for the two calendars.
+    """
+    def __init__(self, start, power):
+        require(type(start) is int and start >= 1 and power in (12, 24), "calendar")
+        self.start = self.phase = start
+        self.power = power
+        self.mass = F(0)
+        self.last = 0
+
+    def assign(self, when, available, repeat=1):
+        require(type(when) is int and self.last < when and type(repeat) is int and repeat > 0,
+                "chronological requests")
+        choices = sorted(set(available))
+        require(all(type(j) is int and self.start <= j <= when for j in choices),
+                "only available old levels")
+        self.last = when+repeat-1
+        # Return successive (tested level, run length); None marks an unused time.
+        result = []
+        for j in choices:
+            if j < self.phase:
+                continue
+            den = 4**(self.power*j)
+            while repeat and j >= self.phase:
+                left = -((self.mass-1)*den // 1)
+                take = min(left, repeat)
+                require(take > 0, "strictly advancing phase")
+                result.append((j, take))
+                repeat -= take
+                self.mass += F(take, den)
+                if self.mass >= 1:
+                    self.phase += 1
+                    self.mass = F(0)
+            if not repeat:
+                break
+        if repeat:
+            result.append((None, repeat))
+        return result
+
+
+def archive_chunk(ordinal, risk_bits):
+    """Position among assigned *pairs* at one tested level, counted from 0.
+
+    Return the index, 4-pair block budget, risk exponent and offset in pairs.
+    """
+    require(type(ordinal) is int and ordinal >= 0 and type(risk_bits) is int
+            and risk_bits >= 1, "chunk input")
+    a = (ordinal//4+1).bit_length()-1
+    width = 1 << a
+    shift = ((a+1)*(a+2)-1).bit_length()
+    return a, width, risk_bits+shift, ordinal-4*(width-1)
+
+
 class Pooled:
     """Four fresh pairs per block. A record is (first label, second label)."""
     def __init__(self):
         self.energy = F(0)
         self.total = defaultdict(F)
+
+    def add_archive_pair(self, scale1, first, scale2, second):
+        """Consecutive anonymous pairs. Their tested levels may differ."""
+        require(all(isinstance(v, (int, F)) and v > 0 for v in (scale1, scale2)),
+                "positive rational scales")
+        scale = min(scale1, scale2)
+        self.energy += F(1, scale**2)
+        for x, y, sign in contrast(first, second):
+            self.total[x, y] += F(sign, 2*scale)
 
     def add(self, scale, four):
         require(isinstance(scale, (int, F)) and scale > 0, "positive rational scale")
@@ -415,20 +481,84 @@ def test_streams():
     print("retained-slot hard cap, blocks on an all-null stream:", cap, cost)
 
 
+def test_archive():
+    for power in (12, 24):
+        a = Archive(3, power)
+        hits = 4**(3*power)
+        more = 4**(4*power)
+        require(a.assign(3, [], 2) == [(None, 2)], "no hidden service")
+        require(a.assign(5, {3, 4}, hits-1) == [(3, hits-1)] and a.phase == 3,
+                "do not round up")
+        require(a.assign(a.last+1, {3, 4}, more+2) == [(3, 1), (4, more), (None, 1)]
+                and a.phase == 5, "two phase boundaries at the physical scales")
+        require(a.assign(a.last+1, {3}, 10**40) == [(None, 10**40)], "stale archive")
+        # The only stale level is ignored. The rest of the exposure is at
+        # the newest levels, bounded by a strict geometric sum.
+        b = Archive(3, power)
+        b.assign(3, {3}, hits)
+        for t in range(40):
+            now = b.last+1
+            # Use moderate levels above the phase for this exact check.
+            require(b.assign(now, {3, 4+t}) == [(4+t, 1)], "past the common prefix")
+        require(b.phase == 4 and 0 < b.mass < F(2, more), "summable tail")
+        # Assignment with sparse availability, compared to a literal update.
+        c = Archive(1, power)
+        d = Archive(1, power)
+        c.assign(2, {1}, 4**power-3)
+        d.assign(2, {1}, 4**power-3)
+        batch = c.assign(c.last+1, {1, 2, 3}, 12)
+        direct = [d.assign(d.last+1, {1, 2, 3})[0][0] for _ in range(12)]
+        require(direct == [x for x, count in batch for _ in range(count)] and
+                (c.mass, c.phase, c.last) == (d.mass, d.phase, d.last), "calendar compression")
+    for idx in range(16):
+        size = 2**idx
+        for offset in (0, 1, 4*size-1):
+            a, budget, bits, slot = archive_chunk(4*(size-1)+offset, 3)
+            require((a, budget, slot) == (idx, size, offset), "interleaved chunks")
+            require(2**(bits-3) >= (a+1)*(a+2), "summable false alarm shares")
+        for blocks in (2*size-1, 4*size-2):
+            require(4*size > blocks and 2*size-1 <= blocks < 4*size-1, "last whole chunk")
+
+    # Different old-letter mixtures and exposures, common control marginal.
+    U = ((F(1, 4), F(3, 4)), (F(2, 3), F(1, 3)))
+    V = ((F(7, 8), F(1, 8)), (F(1, 8), F(7, 8)))
+    pi = (F(3, 5), F(2, 5))
+    target = covariance(law(U, V, pi, pi, F(1)))
+    for u, v in product((F(0), F(1, 17), F(1)), repeat=2):
+        first = law(U, V, pi, (1, 0), u)
+        second = law(U, V, pi, (0, 1), v)
+        avg = defaultdict(F)
+        for p, q in product(first, second):
+            reader = Pooled()
+            reader.add_archive_pair(F(10, 3), p, F(3, 2), q)
+            require(reader.energy == F(4, 9), "mixed exposure energy")
+            for pos, value in reader.total.items():
+                avg[pos] += first[p]*second[q]*value
+        require(all(avg[pos] == (u+v)*t/3 for pos, t in target.items()),
+                "two different levels in one contrast")
+    print("archive: both exponents, stale level, 16 chunk sizes, 9 mixed-level laws")
+
+
 def test_counts():
     # Exhaust all settings on a small signed table. Realize two versions,
     # paired signs and one last mark (the same list is duplicated over m).
     N = 4
     tables = list(product((0, 1), repeat=N))
     best = {}
+    cut_errors = set()
     for first, second in product(tables, repeat=2):
         key = (sum(first), sum(second))
+        inside = sum(x-y for x, y in zip(first[:-1], second[:-1]))
+        err = inside - (key[0]-key[1])
+        require(abs(err) <= 1, "unseen mark changes the sum by at most its size")
+        cut_errors.add(err)
         for early in product((0, 1), repeat=N-1):
             bad = sum(early[k] != row[k] for k in range(N-1) for row in (first, second))
             best[key] = min(bad, best.get(key, 2*N))
             require(abs(key[0]-key[1]) <= 1+bad, "one bad signed delivery")
     for key, val in best.items():
         require(val == max(abs(key[0]-key[1])-1, 0), "sharp row matching")
+    require(cut_errors == {-1, 0, 1}, "both extremal truncation errors occur")
     require(len(best) == 25, "every pair of totals")
     # Preserve the actual row-66 density and labels from §7.7ж.5.
     for j in range(3, 25):
@@ -547,6 +677,7 @@ if __name__ == "__main__":
     test_sensors()
     test_addresses()
     test_streams()
+    test_archive()
     test_counts()
     if args.field:
         field()
