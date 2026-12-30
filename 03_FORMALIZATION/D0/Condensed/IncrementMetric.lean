@@ -1,6 +1,6 @@
 import D0.Condensed.IncrementMetricPrecision
 import D0.Condensed.IncrementMetricMissing
-import D0.Condensed.IncrementMetricInstrument
+import D0.Condensed.IncrementMetricContinuation
 import D0.Condensed.IncrementMetricControls
 
 /-!

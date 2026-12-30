@@ -7,7 +7,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | Group | Files | Code lines | Theorem or lemma headers |
 |---|---:|---:|---:|
 | Files explicitly listed for checking hypotheses | 8 | 499 | 25 |
-| GRClosure, Condensed and the extra named sources | 127 | 21058 | 1595 |
+| GRClosure, Condensed and the extra named sources | 129 | 21260 | 1610 |
 | Remaining Matter and Cosmology paths | 118 | 6979 | 710 |
 | Other sources under 45 nonblank code lines | 341 | 8334 | 1307 |
 | All remaining files | 567 | 109324 | 8636 |
@@ -31,10 +31,12 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [IncrementMetric.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetric.lean) | 43 | 2 |
 | [IncrementMetricArchive.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricArchive.lean) | 117 | 11 |
 | [IncrementMetricCompletion.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricCompletion.lean) | 151 | 10 |
+| [IncrementMetricContinuation.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricContinuation.lean) | 102 | 9 |
 | [IncrementMetricControls.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricControls.lean) | 98 | 8 |
 | [IncrementMetricDescent.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricDescent.lean) | 77 | 5 |
 | [IncrementMetricExample.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricExample.lean) | 90 | 12 |
 | [IncrementMetricExchange.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricExchange.lean) | 151 | 18 |
+| [IncrementMetricForecast.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricForecast.lean) | 100 | 6 |
 | [IncrementMetricFrame.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricFrame.lean) | 116 | 10 |
 | [IncrementMetricGeometry.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricGeometry.lean) | 65 | 8 |
 | [IncrementMetricInstrument.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricInstrument.lean) | 95 | 9 |
