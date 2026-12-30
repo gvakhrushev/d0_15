@@ -28,7 +28,8 @@ PINS = {
     "D0/Core/BornQuadraticOrigin.lean":
         "8f32214f018417c6e8f3e701a381256093dd612f770277cfcb7babe1a2ac95c0",
 }
-MODULES = "Fixed Local Transfer Instrument Angle Rotations Orbit Steering Application BookRead".split()
+MODULES = ("Fixed Local Transfer Instrument Angle Rotations Orbit Steering Application BookRead "
+           "Digits Tickets Irrational Wire TwoStops Sampler Model Protocol Precision").split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 TARGETS = {
     "D0Audit.Splitter.Rig.forced",
@@ -39,6 +40,13 @@ TARGETS = {
     "D0Audit.Splitter.Device.raw_iff",
     "D0Audit.Splitter.Device.rational_readout",
     "D0Audit.Splitter.Device.fine_labels",
+    "D0Audit.Splitter.Shift.forced",
+    "D0Audit.Splitter.Device.Routing.two_stops_affine",
+    "D0Audit.Splitter.Device.Routing.universal",
+    "D0Audit.Splitter.Device.Routing.two_records_iff",
+    "D0Audit.Splitter.realized",
+    "D0Audit.Splitter.Device.Protocol.square",
+    "D0Audit.Splitter.Device.Protocol.tail",
 }
 NEGATIVE = """
 open D0Audit.Splitter
@@ -50,6 +58,16 @@ example {I H : Type} [Fintype I] [DecidableEq I] {D : Device I H} {t p : ℝ}
   fail_if_success exact r.square_from_one_comparison G s f m y o j
   fail_if_success exact r.square_from_one_comparison G s f m y le_rfl d j
   exact r.square_from_one_comparison G s f m y o d j
+
+example {I H : Type} [Fintype I] [DecidableEq I] {D : Device I H} {t p : ℝ}
+    (r : D.Routing t p) (G : D.Golden t p)
+    (s : D.Reads r.start) (m : D.Reads r.tie)
+    (y : D.out r.start r.a = 1) (o : D.out r.tie r.a ≤ D.out r.tie r.b)
+    (u : H) (j : I) : D.out u j = ‖D.amp u j‖ ^ 2 := by
+  fail_if_success exact r.universal G s s y o u j
+  fail_if_success exact r.universal G m m y o u j
+  fail_if_success exact r.universal G s m y le_rfl u j
+  exact r.universal G s m y o u j
 """
 
 
