@@ -80,59 +80,6 @@
       "brief": "00_WORK/tasks/CTRL-D0-PARALLEL-PROGRAM.md"
     },
     {
-      "id": "WRK-D0-MATERIALS-CLEANUP",
-      "class": "WORKER",
-      "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "PLANNED",
-      "affected_claims": [
-        "D0-LEAN-CORE-001",
-        "D0-M1-UNIVERSALITY-001"
-      ],
-      "exit_condition": "Repair the active supporting materials and navigation identified by the book pass, deliver a repeatable link check and show evidence preservation for every displaced reference.",
-      "brief": "00_WORK/tasks/WRK-D0-MATERIALS-CLEANUP.md",
-      "track": "books"
-    },
-    {
-      "id": "WRK-D0-COFRAME-INCREMENTS",
-      "class": "WORKER",
-      "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "PLANNED",
-      "affected_claims": [
-        "D0-LEAN-CORE-001",
-        "D0-LEAN-BRIDGE-001"
-      ],
-      "exit_condition": "Recover a metric from ten increment streams in Lean, derive the determinant estimate and signature near the fixed background, apply the actual limit theorem and separate pointwise from uniform convergence.",
-      "brief": "00_WORK/tasks/WRK-D0-COFRAME-INCREMENTS.md",
-      "track": "operators"
-    },
-    {
-      "id": "WRK-D0-BORN-SPLITTER",
-      "class": "WORKER",
-      "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "PLANNED",
-      "affected_claims": [
-        "D0-BORN-QUADRATIC-ORIGIN-001",
-        "D0-SYMPLECTIC-GLEASON-001",
-        "D0-QM-BORN-001",
-        "D0-QM-BORN-002"
-      ],
-      "exit_condition": "\u0412\u044b\u0432\u0435\u0441\u0442\u0438 \u0438\u043b\u0438 \u043e\u043f\u0440\u043e\u0432\u0435\u0440\u0433\u043d\u0443\u0442\u044c \u043a\u0432\u0430\u0434\u0440\u0430\u0442\u0438\u0447\u043d\u043e\u0441\u0442\u044c \u043e\u0442\u043a\u043b\u0438\u043a\u0430 \u043d\u0430 \u0437\u043e\u043b\u043e\u0442\u043e\u043c \u0434\u0435\u043b\u0438\u0442\u0435\u043b\u0435 \u0431\u0435\u0437 \u043f\u0440\u0435\u0434\u043f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u044f \u043a\u0432\u0430\u0434\u0440\u0430\u0442\u0438\u0447\u043d\u043e\u0441\u0442\u0438, \u043f\u043e\u0434\u0441\u0442\u0430\u0432\u0438\u0442\u044c \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442 \u0432 \u043a\u043e\u043d\u0435\u0447\u043d\u0443\u044e \u043d\u043e\u0440\u043c\u0438\u0440\u043e\u0432\u043a\u0443 \u0438 \u043e\u0442\u0434\u0435\u043b\u0438\u0442\u044c \u043d\u0435\u043e\u0431\u0445\u043e\u0434\u0438\u043c\u044b\u0435 \u0444\u0438\u0437\u0438\u0447\u0435\u0441\u043a\u0438\u0435 \u043f\u0440\u0430\u0432\u0430 \u043e\u0442 \u043e\u0434\u043d\u043e\u0433\u043e M1.",
-      "brief": "00_WORK/tasks/WRK-D0-BORN-SPLITTER.md",
-      "track": "born"
-    },
-    {
-      "id": "WRK-D0-SCALE-INTERPOLATION",
-      "class": "WORKER",
-      "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "PLANNED",
-      "affected_claims": [
-        "D0-RG-001"
-      ],
-      "exit_condition": "\u041d\u0430 \u0442\u043e\u043c \u0436\u0435 \u0432\u0445\u043e\u0434\u0435 D0-RG-001 \u043f\u0440\u043e\u0432\u0435\u0441\u0442\u0438 \u0433\u043b\u0430\u0434\u043a\u043e\u0435 \u043f\u0440\u043e\u0434\u043e\u043b\u0436\u0435\u043d\u0438\u0435 \u0448\u043a\u0430\u043b\u044b \u0447\u0435\u0440\u0435\u0437 rgReadoutFromAnchors, \u043e\u0442\u0432\u0435\u0440\u0433\u043d\u0443\u0442\u044c \u043f\u043e\u0434\u043c\u0435\u043d\u0443 \u043d\u0430\u0447\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u0437\u043d\u0430\u0447\u0435\u043d\u0438\u044f \u0438 \u043e\u0442\u0434\u0435\u043b\u0438\u0442\u044c \u0435\u0434\u0438\u043d\u0441\u0442\u0432\u0435\u043d\u043d\u043e\u0441\u0442\u044c \u043f\u0440\u0438 \u0437\u0430\u043a\u043e\u043d\u0435 \u043a\u043e\u043c\u043f\u043e\u0437\u0438\u0446\u0438\u0438 \u043e\u0442 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u044f \u043d\u0430 \u0446\u0435\u043b\u044b\u0445 \u0448\u0430\u0433\u0430\u0445.",
-      "brief": "00_WORK/tasks/WRK-D0-SCALE-INTERPOLATION.md",
-      "track": "scale"
-    },
-    {
       "id": "WRK-D0-EDGE-STIFFNESS",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",

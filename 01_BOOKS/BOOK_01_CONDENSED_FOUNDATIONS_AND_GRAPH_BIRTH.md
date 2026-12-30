@@ -3036,6 +3036,35 @@ $(x,y)\mapsto(y,x+y)$ the following constructions give a direct test.
 For [Book 06 §06.30a.1](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0630a1-toral-markov-coding-and-its-boundary), use the
 [inverse matrix and coordinate swap](#01214-growth-rate-and-symbolic-coding) and check access to the past.
 
+### How much do local records save?
+
+In the [message-first question](#how-many-messages-must-arrive-before-the-question),
+allow the second reader at address $i$ to use old data $a_i(e)$.
+The [old knots in (76)](https://github.com/gvakhrushev/d0_15/blob/4593f254351d19d0f3bde068f600f009cc6d794d/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/M1_LEDGER_RU.md#L1671-L1706)
+give different internal lists with the same external transports.
+An old word $e$ and two freely chosen command signs at each site
+determine the charge verdicts $Y$. Encode plus by one. The second
+sign is $(\sigma_i\lor e_i)\oplus Y_i$, where $\sigma_i$ is the first.
+The price reader gets only the message and the address. The sign
+reader also has $a_i(e)$ and $\sigma_i$.
+
+On two sites take all four old words. If each reader sees its own
+bit, sending $Y$ suffices. If each sees only its neighbor's bit,
+send $Y$ and the parity of the old pair. With all first signs negative,
+changing just the first old bit at fixed $Y$ forces a different answer
+at the first address. The old observation there remains the same.
+Each of the four price words therefore requires at least two messages.
+Without any old access each word requires four. These minima assume
+the sender sees the old word. Parity already suffices at the sender
+in the exchanged case. No increase in message size can help a sender
+who sees neither the missing distinction nor any way to reconstruct it.
+
+The [general theorem](../03_FORMALIZATION/D0/Condensed/ResourceClosedChannelBound.lean)
+allows correlated words and restricted sender access. The [continuous
+descent theorem](../03_FORMALIZATION/D0/Condensed/TwoVerifierReproducibilityDescent.lean)
+concerns constancy on every fiber of a specified cover. Applying it
+requires a map that preserves the actual observations at each reader.
+
 ## Apparatus — sources & open obligations
 
 These notes preserve the source numbering of the earlier arguments. Use the hypotheses in the text, [claims.csv](../02_REGISTRY/claims.csv), and [ASSUMPTIONS_STRATIFICATION.md](../02_REGISTRY/ASSUMPTIONS_STRATIFICATION.md) when applying them.

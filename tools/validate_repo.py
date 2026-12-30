@@ -5,7 +5,7 @@ import argparse
 import subprocess
 from pathlib import Path
 import csv, re, sys, collections, os
-from csv_integrity import record_width_errors
+from csv_integrity import missing_support_files, record_width_errors
 from frontier_links import check_summaries, check_topics
 
 import audit_lean_claim_references
@@ -115,6 +115,8 @@ for r in support:
     f=r['lean_file'].strip(); p=LEAN/f
     if not p.exists(): err(f"formal_support: missing {f}")
     else: root_modules.add(p)
+    for ref in missing_support_files(ROOT, r.get('referenced_by', '')):
+        err(f"formal_support: {f} references a missing file {ref}")
 
 # All internal Lean imports resolve and all modules belong to release closure.
 imp_re=re.compile(r'^import\s+([A-Za-z0-9_.]+)', re.M)

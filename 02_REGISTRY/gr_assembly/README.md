@@ -189,6 +189,8 @@ label nor a digest supplied in a PR description grants permission. The command
 | `december-b` | `0b43411e51333bae73899e5faa390d2191b16b4becf41430c966b76bf7460fd6` | B1, B2, B4, B44-front and the original study (993 paths) |
 | `december-c` | `f4d15c57a9dd42ddd7553604692ee8dbd79a0a116e7087270e36ab5668990561` | C1 through C12 (1370 paths) |
 | `december-d` | `c6287c177b29da19b04abb97a4dfb760cea03589838b5d97739c98d3f8b2cc63` | D3, D4 and D8 through D23 (962 paths) |
+| `core-frame-response` | `1d704249e65481977a2d16e902c4a897988c994468559f79f3be9518f9100f04` | Paired counts, scalar currents, frame response and chord calibration (10 paths) |
+| `core-local-evidence` | `0769659891583a521e6ab704259058f9328f33711712921fec91924faeab55e1` | Local access, adaptive readings and 42 coordinate limits (8 paths) |
 | `core-comparison-boundaries` | `cbc9ac528b1f8631d4a65f5679ba4c13cf6459eb8387f74ebacc71ef41cf4a97` | Frequency, recoding, saturation and capacity examples (7 paths) |
 | `core-agreement-and-row-error` | `22d07e79ebcbc1f0c1c33957b186610c1cf4b46add47eddf55820376309e37e4` | Report agreement, fibre descent and a four-coordinate error estimate (8 paths) |
 | `core-variation-focusing-and-mass` | `85c2109519a40c617d4a09bd33c500cc82acbbd3ab1cc975a265a067bb51c01c` | Metric variation, waves, focusing, ADM and Kerr–Newman examples (14 paths) |
@@ -204,6 +206,10 @@ label nor a digest supplied in a PR description grants permission. The command
 | `core-charge-rates` | `68830db807acc9ddc7b5a5424be7d9e9a5d44aab2b26c9b89c1e52206be6a92d` | Charged entropy derivatives and prescribed running rates (8 paths) |
 | `core-condensed-metrics` | `da552a30b753cf4b8ae588dd15a4996012b05737aebf4a063f415db649d6ffd0` | Sequence completeness and finite grid state comparisons (8 paths) |
 | `core-descent-and-metrics` | `6166008e434d2ef0f7a4e6d984521c66458a4243305fefb8d66ff18cf2c59606` | Metric descent, symmetric perturbations and pointwise model identities (8 paths) |
+| `december-m1-one-reading` | `275bedeaa3b0ed9df3a12e217bf97044f6cc64b006b31150bbcecb2be0661574` | A single bounded reading and the letter clock in [PR 674](https://github.com/gvakhrushev/d0_15/pull/674) (3 paths) |
+| `december-m1-fixed-comparison` | `50920ff53a6105620a989e95d915b7d258e79c296f54d0e68992757446d7545f` | A fixed reference and the signed comparison in [PR 676](https://github.com/gvakhrushev/d0_15/pull/676) (2 paths) |
+| `december-m1-handover` | `de713768f17d1832ebb5d813ecdab3a567e1911882f5c09d0d7471e4e294cfda` | First handover and one conclusive comparison in [PR 687](https://github.com/gvakhrushev/d0_15/pull/687) (2 paths) |
+| `december-m1-first-event` | `5c6d44e384eac3f163686b8eb1f453a06eaadf8bc80cd064ca7725072bf3e8ff` | Input dependence and evidence of transmission on a particular trial in [PR 704](https://github.com/gvakhrushev/d0_15/pull/704) (2 paths) |
 | `december-m1-amplitude` | `6992a53cc8b2cb4be7ead1a2bca931cc6361874dc816c6cee7705b6dd945ab26` | Occupied addresses, amplitude and finite counterexamples in [PR 633](https://github.com/gvakhrushev/d0_15/pull/633) (3 paths) |
 | `december-additions` | `161119d6c92b622d349a3898bef1f9851bbc89f7bb8759b01fa82f9a2f36b377` | C3, D8 and D10 working files with a draft notice and separate replay (12 paths) |
 | `comparison-receipts` | `4796612ea95dbb5988fa22ec9d32110cc83e92dc5c54531512f2432e3d435cee` | Two prior bills and delayed credit in [PR 535](https://github.com/gvakhrushev/d0_15/pull/535) after [PR 632](https://github.com/gvakhrushev/d0_15/pull/632) |
@@ -216,6 +222,9 @@ label nor a digest supplied in a PR description grants permission. The command
 | `core-prefix-arithmetic` | `e1c061de3e8b1577610148188f221b4c2a87e4b7d7c2e7eedf7c27d766531dc3` | Preserve coordinate differences and matrix rank in the finite examples of Tracks 28 and 29 (2 existing programs) |
 | `core-regressions` | `a6b903819493366e8b46e2741555620e2f355251a03b235c532caa46bce45d15` | Exact R5 bounds and numerical checks for Tracks 10, 21, 22 and 23, with their guide and inventory (7 paths) |
 | `comparison-archive` | `d88fea7b0e0c85552f2217abde4c3bccace38fb44ea4f8f831d79007f879b8a8` | Preparation, observation and comparison from [PR 535](https://github.com/gvakhrushev/d0_15/pull/535), first reviewed snapshot (40 additions) |
+| `december-m1-repetition` | `776a0c3cfe71eb7beb65bf40d03deef6365eb16a16c1f6bba8161cf710578d06` | Calibration and loss on the first handover in [PR 646](https://github.com/gvakhrushev/d0_15/pull/646) (2 paths) |
+| `december-m1-two-signs` | `ff0bb5b09e64650bb37b9ac58f530902772a92e1a079696fcb451a04f12d978a` | Two signs on a fixed path and the obstruction for all routes in [PR 686](https://github.com/gvakhrushev/d0_15/commit/5e86afc9945a2bd7f8fe1d5d357109fa5f9195be) |
+| `december-m1-carried` | `90da5b12985ef6eba729c75cf960082876e2f0d13d063a2d04221fe42728b9d5` | Comparison after a change of readings in [PR 656](https://github.com/gvakhrushev/d0_15/pull/656) (3 paths) |
 | `december-m1-substitution` | `783305b832d45e9d4164c08705a66b96a8e7c1b2e36d0ea1b18a01546baf67e8` | Order comparisons under controlled swaps in [PR 644](https://github.com/gvakhrushev/d0_15/pull/644) (3 paths) |
 | `december-m1-jump` | `e1d66f238bc31088b65baaf03d8d83c7439133f57700865568f52f07977fb7b8` | D8 §§32–40 and their replay in [PR 625](https://github.com/gvakhrushev/d0_15/pull/625) |
 | `december-b10c` | `62186cc1a790adac9837937ed063c7b01fa7621f2aeaa2e395a7b42b3deec900` | Check the B10c continuation after SVD failure, close the B9 input file and test the solver. Preserve all original logs (4 paths) |
@@ -223,7 +232,9 @@ label nor a digest supplied in a PR description grants permission. The command
 | `december-checks` | `c54f45ae4f785074df60db56f86a2c7b59cfc9481db6096f7a1d9041e35fdc66` | Protect 13 assertions in ten programs and check the December runner, its tests and guide. Keep all 48 reference reports unchanged (13 paths) |
 | `december-replay` | `cde75b05f9852f89e7e217de9834379c5c672c7365033bed23107a768f0fd494` | Clean table initialization, finite comparisons, regression tests and guide. No reference outputs (4 paths) |
 | `comparison-carry` | `d474eef52cf9729acb057d348353bf5c7353c7d92e320cb4062d4bca733c687a` | Early charges and later comparisons in [PR 535](https://github.com/gvakhrushev/d0_15/pull/535) |
+| `comparison-observers` | `ca44a193eca3a57899d0317e92fa10cdb4b51e5ade374fc567dbddf1563143ad` | Two observers and the cost of a joint check in [PR 535](https://github.com/gvakhrushev/d0_15/pull/535) |
 | `book-review` | `f263970f347e82748c67afcad54b73d4917cd0f47536333da2b6f0f7454e8f66` | Reading journal for books 00–09 from [PR 532](https://github.com/gvakhrushev/d0_15/pull/532) (one addition) |
+| `book-review-sources` | `f6cdf8cabc684f7a13c997dac4daebea9ce7e0078c732cc17af6df58640dc314` | Fix seven citations in the [PR 603 journal](https://github.com/gvakhrushev/d0_15/pull/603) to the cut, DSS, SI and trace sources on its [original base](https://github.com/gvakhrushev/d0_15/tree/2334bff6b450380ad65adf70dd99ecd00923af61). The review text and hypotheses stay unchanged. |
 | `december-width` | `b9870f69e5c7683f3cb18d22d0c74bed660a1df4ee150aacb29c27699cbd21c4` | One archive guide and the exact merge retaining three historical inputs, including seven width files |
 | `december-b409` | `b1967157b5e4003f6c6337c0dc1561ff61f90ebeabcc45f21324bf70420b8206` | B4-09 imports, finite Ricci checks and replay instructions (4 paths) |
 
@@ -275,6 +286,37 @@ cross-coupled completions and disconnected finite-amplitude branches open.
 The programs retain their research status. No application or decision of
 the accepted family changes.
 
+**Two signs on the same route in [PR 686](https://github.com/gvakhrushev/d0_15/pull/686).**
+The note tests whether a fixed receiver can preserve both signs on
+every allowed route when each bit is read from a finite prefix of the
+full archive. The obstruction uses that class of routes and that access
+rule. The three additions are the argument, its finite check and the
+recorded output. Earlier readings and their evidence stay unchanged.
+
+**D8 readings and reference selection.**
+
+> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+
+[PR 674](https://github.com/gvakhrushev/d0_15/blob/4a80b97147af1687198388ca2b7c317625faefcd/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/ONE_READING_RU.md)
+tests whether one reading can separate the two cases when the proposed
+routes are available. A clock that requires a decision on the first
+letter can forbid an exchange allowed after a delay.
+[PR 676](https://github.com/gvakhrushev/d0_15/blob/7d729ea11131de404f41e9ca1290bed3323cd27d/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/FIXED_COMPARISON_RU.md)
+fixes the reference for a local comparison. An observer with access to
+the whole record can have more information than the local holder.
+[PR 687](https://github.com/gvakhrushev/d0_15/blob/e5297696b7644cc03471965d711becb76fda4b88/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/HANDOVER_RU.md)
+allows the receiver to withhold a verdict. A single conclusive match
+of two old lists excludes value changes for the binary receiver under
+independent fillings. M1 alone does not require such a match to be
+certifiable at that contact.
+[PR 704](https://github.com/gvakhrushev/d0_15/blob/33c03e4864cf4816eadf0c01aabc105a4285baac/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/FIRST_EVENT_RU.md)
+compares paired inputs at that receiver. Under the signed product
+preparation a single output gives no evidence of whether the old
+letter affected that trial. Repeating a shared input can provide
+statistical evidence. M1 leaves the required observation time open.
+The four receipts cover separate additions. None changes the ledger,
+the calibration of the accepted family or the status of its proof.
+
 **Address assignments and the response in [#633](https://github.com/gvakhrushev/d0_15/pull/633).**
 
 > **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
@@ -309,6 +351,19 @@ on the third continuation. An early signal changes the required reserve.
 The value 953 at step 49 is a conditional threshold. The physical
 application and the parent task remain open.
 
+**Two observers in [#535](https://github.com/gvakhrushev/d0_15/pull/535).**
+
+> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+
+The [seventh snapshot](https://github.com/gvakhrushev/d0_15/tree/1865f927f10e8a38718fc982930bb8fd6b65a4b7/02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29)
+updates the four files of [#642](https://github.com/gvakhrushev/d0_15/pull/642).
+Section 6ц of `PRECISION_COST_RU.md` asks whether reading a change
+affects the other observer's answer about the initial state. Bounds
+(233)–(236) require one procedure for all four inputs. Physical access
+to both checks on the same preparation remains open. The finite tests
+and Lean results leave the limiting argument and physical application
+for separate review. The parent task stays open.
+
 The Core Paper delivery adapts [the proposed supporting modules](https://github.com/gvakhrushev/d0_15/tree/3f81a30f99e5fbe094bfe963397e977c035c966d/03_FORMALIZATION/D0/GRClosure)
 on top of [the torus and coframe changes](https://github.com/gvakhrushev/d0_15/pull/523).
 It adds 15 Lean files with a draft notice, 18 Python files and an inventory
@@ -332,6 +387,18 @@ entries. The FLRW metric and the coefficients of the heat series are inputs.
 The time component detects the trace coefficient where the scalar derivative
 is nonzero. A positive constant scalar alone leaves the coefficient free.
 The large-radius density limit is distinct from the small-time expansion.
+
+**Two distinct D8 comparisons.**
+
+[PR 646](https://github.com/gvakhrushev/d0_15/pull/646) compares noisy readings
+against a shared standard. The [first handover](https://github.com/gvakhrushev/d0_15/blob/0cdc2b8ce515f31b5e309a505bcffe2c5ae67597/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/REPEAT_ORIGIN_RU.md)
+has its own test. A late comparison alone does not set the handover deadline.
+
+[PR 656](https://github.com/gvakhrushev/d0_15/pull/656) studies
+[transport of readings](https://github.com/gvakhrushev/d0_15/blob/fb4f507d069d71b60438e2510603813b5cc25a98/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/CARRIED_RU.md)
+under the extended comparison protocol of the D8 studies. Its counterexample
+shows why finite routes alone do not provide the required common comparison.
+Each receipt admits only its own new files. Both results remain drafts.
 
 **Controlled swaps in [#644](https://github.com/gvakhrushev/d0_15/pull/644).**
 
