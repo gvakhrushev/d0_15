@@ -2247,6 +2247,29 @@ class AssemblyTests(unittest.TestCase):
             with self.subTest(extra=other), self.assertRaises(ValueError):
                 d.check_paths(key, {path: add, other: ("100644", "100644", "M")})
 
+    def test_observer_receipt_is_specific_to_one_transition(self):
+        import gr_drafts as d
+
+        key = "comparison-observers"
+        folder = d.guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/"
+        paths = {folder + name: ("100644", "100644", "M") for name in (
+            "PRECISION_COST_RU.md", "PRICE_OF_ORDER_RU.md", "Preparation.lean",
+            "check_scene_clock.py")}
+        self.assertEqual(d.check_paths(key, paths), d.GUIDE)
+        for name in paths:
+            with self.subTest(omitted=name), self.assertRaises(ValueError):
+                d.check_paths(key, {p: mode for p, mode in paths.items() if p != name})
+        done = {"assembly_complete": True}
+        change = dict(base="old", ref="new", before=done, after=done, gained=[], lost=[],
+                      reviewed_exclusions=[], scope="GR dependency")
+        table = d.NOTICE + f"\n| `{key}` | `{'a' * 64}` | observers |"
+        stale = d.NOTICE + f"\n| `comparison-carry` | `{'a' * 64}` | carry |"
+        for prior in (d.NOTICE, stale, table.replace("a" * 64, "b" * 64), table + "\n" + table):
+            with self.subTest(prior=prior), patch.object(d, "receipt", return_value=("a" * 64, paths)), \
+                    patch.object(d.guard, "GitTree", side_effect=[lambda _: prior, lambda _: table]):
+                with self.assertRaisesRegex(ValueError, "receipt"):
+                    d.verify(self.root, change, key, "CONTROL-PLANE")
+
     def test_carry_receipt_rejects_swapped_approvals_for_the_same_four_paths(self):
         import gr_drafts as d
 

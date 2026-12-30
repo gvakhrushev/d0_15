@@ -331,6 +331,9 @@ def check_paths(batch, paths):
     if batch == "comparison-carry":
         # Reuse the path check only. The carry receipt binds its own before and after blobs.
         return check_paths("comparison-reserve", paths)
+    if batch == "comparison-observers":
+        # Same four files as comparison-carry, with a distinct pair of versions.
+        return check_paths("comparison-reserve", paths)
     if batch == "december-links":
         expected = {PACKAGE + "work/" + name + "_RU.md": ("100644", "100644", "M")
                     for name in LINK_REPAIRS}

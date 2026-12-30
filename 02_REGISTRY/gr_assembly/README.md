@@ -228,6 +228,7 @@ label nor a digest supplied in a PR description grants permission. The command
 | `december-checks` | `c54f45ae4f785074df60db56f86a2c7b59cfc9481db6096f7a1d9041e35fdc66` | Protect 13 assertions in ten programs and check the December runner, its tests and guide. Keep all 48 reference reports unchanged (13 paths) |
 | `december-replay` | `cde75b05f9852f89e7e217de9834379c5c672c7365033bed23107a768f0fd494` | Clean table initialization, finite comparisons, regression tests and guide. No reference outputs (4 paths) |
 | `comparison-carry` | `d474eef52cf9729acb057d348353bf5c7353c7d92e320cb4062d4bca733c687a` | Early charges and later comparisons in [PR 535](https://github.com/gvakhrushev/d0_15/pull/535) |
+| `comparison-observers` | `ca44a193eca3a57899d0317e92fa10cdb4b51e5ade374fc567dbddf1563143ad` | Two observers and the cost of a joint check in [PR 535](https://github.com/gvakhrushev/d0_15/pull/535) |
 | `book-review` | `f263970f347e82748c67afcad54b73d4917cd0f47536333da2b6f0f7454e8f66` | Reading journal for books 00–09 from [PR 532](https://github.com/gvakhrushev/d0_15/pull/532) (one addition) |
 | `december-width` | `b9870f69e5c7683f3cb18d22d0c74bed660a1df4ee150aacb29c27699cbd21c4` | One archive guide and the exact merge retaining three historical inputs, including seven width files |
 | `december-b409` | `b1967157b5e4003f6c6337c0dc1561ff61f90ebeabcc45f21324bf70420b8206` | B4-09 imports, finite Ricci checks and replay instructions (4 paths) |
@@ -327,6 +328,19 @@ answers diverge, the stated work on three intervals and an income bound
 on the third continuation. An early signal changes the required reserve.
 The value 953 at step 49 is a conditional threshold. The physical
 application and the parent task remain open.
+
+**Two observers in [#535](https://github.com/gvakhrushev/d0_15/pull/535).**
+
+> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+
+The [seventh snapshot](https://github.com/gvakhrushev/d0_15/tree/1865f927f10e8a38718fc982930bb8fd6b65a4b7/02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29)
+updates the four files of [#642](https://github.com/gvakhrushev/d0_15/pull/642).
+Section 6ц of `PRECISION_COST_RU.md` asks whether reading a change
+affects the other observer's answer about the initial state. Bounds
+(233)–(236) require one procedure for all four inputs. Physical access
+to both checks on the same preparation remains open. The finite tests
+and Lean results leave the limiting argument and physical application
+for separate review. The parent task stays open.
 
 The Core Paper delivery adapts [the proposed supporting modules](https://github.com/gvakhrushev/d0_15/tree/3f81a30f99e5fbe094bfe963397e977c035c966d/03_FORMALIZATION/D0/GRClosure)
 on top of [the torus and coframe changes](https://github.com/gvakhrushev/d0_15/pull/523).
