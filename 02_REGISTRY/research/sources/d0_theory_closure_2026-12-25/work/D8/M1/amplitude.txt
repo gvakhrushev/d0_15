@@ -1,0 +1,7 @@
+short registers: exhausted active length tables 6 72 no nonzero response
+depths 4..10: 8128 names per rule; equal length tables and rejection powers, aligned/zero/cross
+integer address envelopes: 19447 rows; all signs, 1..7 stages
+sharpness: prefix codes for 3/4/9/16 stages, 128 donors, V/L1 within 1 percent
+field direction: 8 cells, 19 disjoint swaps, two independent coefficients
+locality: third presentation, address counts, unit-gain obstruction, constant cancellation
+numerical relaxation: 32 gains, early bound holds, positive late loss below V=L1/2

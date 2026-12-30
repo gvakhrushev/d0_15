@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact tests of the scene clock and terminal receipts, PRICE_OF_ORDER_RU §§6к–6с."""
+"""Exact tests of the scene clock and terminal receipts, PRICE_OF_ORDER_RU §§6к–6ю."""
 from dataclasses import dataclass
 from fractions import Fraction as F
 from itertools import product
@@ -674,6 +674,870 @@ def phase_receipts(depth=12, horizon=128):
           "| distinct phase pairs 42.833448% to 42.833449%")
 
 
+def retained_stock(depth=128, sample=512):
+    """Finite witnesses for compulsory stock and the exact expiry of a refund."""
+    # Compare affine forms at certified bounds on kappa. Equality is
+    # used at the sharp deadline, so approximate sorting is insufficient.
+    def evaluate(pair, v=K[0]):
+        return pair[0]*v+pair[1]
+
+    def sub(a, b):
+        return a[0]-b[0], a[1]-b[1]
+
+    def add(a, b):
+        return a[0]+b[0], a[1]+b[1]
+
+    def negative(pair):
+        a, b = (evaluate(pair, v) for v in K)
+        require((a < 0) == (b < 0) and (a == 0) == (b == 0), "ambiguous comparison")
+        return a < 0
+
+    last = 2*depth+sample
+    base = [down(i*K[0]) for i in range(last+1)]
+    require(all(base[i] == down(i*K[1]) for i in range(last+1)), "floor envelope")
+    point = [(i, -x) for i, x in enumerate(base)]
+    zero, one = (0, 0), (0, 1)
+    blocks = {}
+    for d in range(1, depth+1):
+        a = max(range(1, d+1), key=lambda i: evaluate(point[i]))
+        j = next(i for i in range(d+1, last+1) if negative(sub(point[a], point[i])))
+        blocks[a] = j
+    require(blocks == {1: 2, 2: 7, 7: 12, 12: 17, 17: 22, 22: 49, 49: 174},
+            "wrong record sequence")
+
+    def gaps(length):
+        order = sorted(point[:length+1], key=evaluate)+[one]
+        return [sub(y, x) for x, y in zip(order, order[1:])]
+
+    def refunded(parts, threshold):
+        value = zero
+        for gap in parts:
+            delta = sub(gap, sub(one, threshold))
+            if not negative(delta):
+                value = add(value, delta)
+        return value
+
+    windows = rows = 0
+    for q, j in blocks.items():
+        after, before = gaps(j-1), gaps(j-2)
+        require(refunded(after, point[q]) == zero and
+                negative(sub(zero, refunded(before, point[q]))), "look-ahead threshold")
+        for i in range(j):
+            # Explicit later cut no farther than 1 - {q*kappa} clockwise.
+            k = i-q if i >= q else i+j-q
+            require(0 <= k < j and i != k, "rank range")
+            diff = sub(point[k], point[i])
+            step = add(diff, one) if negative(diff) else diff
+            require(not negative(sub(sub(one, point[q]), step)), "record gap")
+        for i in range(q, q+sample):
+            # The reserve is needed for any irreversible payment which
+            # leaves the next j deadlines attainable. Compare actual sums.
+            ordinals = range(i, i+j)
+            cap = min(2*(base[m]+1-(base[m-q]+1+base[q])) for m in ordinals)
+            require(cap == 0, "permanent transfer")
+            windows += 1
+
+    # For a check begun at d-1, compare the old packet budget with
+    # the actual clock on the compatible path, without resetting phase.
+    def spent(pos, index):
+        diff = pos-index
+        if diff <= 0:
+            return base[index]-base[-diff]
+        return base[index]+base[diff]+1
+
+    protected = fresh_extra = 0
+    for start in range(33):
+        chosen = VERTICES[ZONE[start]][0]
+        via = VERTICES[ZONE[chosen]][0]
+        require(chosen in VERTICES[ZONE[via]] and len(VERTICES[ZONE[chosen]]) > 1,
+                "unavailable late test")
+
+    # Reconstruct the actual stock on both sides of every finite cut.
+    for d in range(1, depth+1):
+        q = max(t for t in blocks if t <= d)
+        j = blocks[q]
+        for index in range(d+1):
+            word_cost = 0 if index == d else base[d-index]+1
+            used = word_cost+base[index]
+            stock = base[d]+1-used
+            require(stock in (0, 1) and not negative(sub(point[q], point[index])),
+                    "initial stock")
+            future = base[j-index]+1+base[index]
+            require(future == base[j]+1 and
+                    future-used == stock+(base[j]-base[d]), "wrong tight continuation")
+            # Each BA must already be present before its first reply.
+            opening = spent(d-1, index)
+            require(spent(d, index) == used and used-opening in (6, 7), "late start")
+            for group, end in enumerate(range(d, j, 2), 1):
+                require(spent(end, index)-opening >= 3*group, "failed open return")
+                protected += 1
+            if used-opening == 7 and base[d]-base[d-1] == 6 and d > 1:
+                require(base[d-1]+1-opening == 1, "missing stock from late reset")
+                fresh_extra += 1
+            rows += 1
+
+    require(fresh_extra > 0 and protected >= rows, "no late reset witness")
+    print(f"{protected} open packets at late starts | {fresh_extra} hidden restarts")
+
+    # Independent finite integration over rotation cells through level 2.
+    intervals = []
+    for length in range(7):
+        threshold = point[2]
+        expected = refunded(gaps(length), threshold)
+        # Breakpoints are {-i*kappa} and {2*kappa-i*kappa}. Use both
+        # types, including a wrap at zero.
+        cuts = {zero, one}
+        for i in range(length+1):
+            for edge in (zero, threshold):
+                offset = sub(edge, point[i])
+                cuts.add(add(offset, one) if negative(offset) else offset)
+        edges = sorted(cuts, key=evaluate)
+        mass = zero
+        for a, b in zip(edges, edges[1:]):
+            def test(v):
+                x = (evaluate(a, v)+evaluate(b, v))/2
+                return all((x+i*v) % 1 < evaluate(threshold, v) for i in range(length+1))
+            keep = test(K[0])
+            require(keep == test(K[1]), "cut location")
+            if keep:
+                mass = add(mass, sub(b, a))
+        require(mass == expected, "wrong mean refund")
+        intervals.append(mass)
+    require(intervals[0] == point[2] and intervals[1] == point[4] and
+            intervals[5] == point[5] and intervals[6] == zero, "two-step receipt")
+    phase = F(21, 25)
+    require([clock(i, phase) for i in (1, 2, 7)] == [6, 12, 45] and
+            [clock(i) for i in (1, 2, 7)] == [7, 13, 45], "next service misses one step")
+    # A single old address through seven pairs. On the eighth pair
+    # the price of that same prefix cannot be reached by its deadline.
+    first = 9
+    pairs = [(i, j) for i in VERTICES[ZONE[first]] for j in VERTICES[ZONE[i]]]
+    require(pairs[0][0] == 0 and (0, first) in pairs and (1, first) in pairs,
+            "choice of return")
+    long_packet = "1010"+write_tape(14, 0, 0, pairs.index((1, first)))
+    address = ""
+    margins = []
+    for j in range(1, 9):
+        address += "100" if j <= 3 else long_packet
+        require("11" not in address and address.endswith("0"), "debt on next packet")
+        margins.append(clock(2*j-1, phase)-len(address))
+    require(margins == [3, 13, 23, 18, 12, 7, 2, -3] and
+            len(address) == 99 and clock(15, phase) == 96, "finite decision")
+    print(f"issued through 7 | first failed group 8 at edge 17 | margins {margins}")
+    print(f"{rows} stock witnesses | {windows} future menus | rightmost cut -> next {blocks}")
+
+
+def indispensable_last_letters():
+    """All possible last-letter tables up to 4 by 4 and an actual old equality."""
+    from collections import Counter
+
+    def exposed(table):
+        rows = Counter(i for i, _ in table)
+        cols = Counter(j for _, j in table)
+        return [(i, j) for i, j in table if rows[i] >= 2 and cols[j] >= 2]
+
+    cases = 0
+    for r, s in product(range(2, 5), repeat=2):
+        grid = tuple(product(range(r), range(s)))
+        best = 0
+        for mask in range(1 << len(grid)):
+            edges = [e for k, e in enumerate(grid) if mask >> k & 1]
+            joint = len(exposed(edges))
+            require(len(edges)-joint <= r+s-2, "two independent erasures")
+            if not joint:
+                best = max(best, len(edges))
+            cases += 1
+        require(best == r+s-2, "sharp star bound")
+
+    # An order of length five, already authenticated through its return to 0.
+    orders = [(9, 0, a, b, c) for a in VERTICES[0] for b in VERTICES[ZONE[a]]
+              for c in VERTICES[ZONE[b]]]
+    require(len(set(orders)) == len(orders) == 11190 == sum(counts(3)[0]),
+            "distinct old labels")
+    # I_(6,6) = [x_2,1). No extra clock subcell through edge five.
+    pts = [(j*K[0]-down(j*K[0]), j*K[1]-down(j*K[0])) for j in range(1, 6)]
+    require(all(0 < lo <= hi < 1 for lo, hi in pts)
+            and all(hi < pts[1][0] for i, (_, hi) in enumerate(pts) if i != 1),
+            "clock labels at cut")
+    q = len(VERTICES[0])
+    size = len(orders)
+    limit = 2*q-2
+    ordinary, one_early, fixed_early = [width((size+k-1)//k)
+                                        for k in (q*q, limit, q)]
+    require((ordinary, one_early, fixed_early) == (7, 13, 14), "price to lose a reader")
+    for cost, lower in [(7, 10224), (9, 8660)]:
+        require(size-fib(cost+1)*limit == lower, "indispensable pairs")
+
+    # Fill actual Golden addresses. Fix the very same successful label
+    # and reference for both separate false comparisons.
+    pages = tuple(write_tape(7, 0, 0, k) for k in range(fib(8)))
+    require(len(set(pages)) == 21 and all(len(p) == 7 and p.endswith("0")
+            and "11" not in p for p in pages), "common address format")
+    rows = list(product(pages, VERTICES[0], VERTICES[0]))
+    assigned = dict(zip(rows, orders))
+    require(len(assigned) == size, "lost label")
+    matched = []
+    for page in pages:
+        table = [(a, b) for a, b in product(VERTICES[0], repeat=2)
+                 if (page, a, b) in assigned]
+        for a, b in exposed(table):
+            alt_a = next(c for c in VERTICES[0] if a != c and (page, c, b) in assigned)
+            alt_b = next(c for c in VERTICES[0] if b != c and (page, a, c) in assigned)
+            reference = assigned[page, a, b]
+            require(len({reference, assigned[page, alt_a, b],
+                         assigned[page, a, alt_b]}) == 3, "wrong false pair")
+            matched.append((reference, a, b))
+    require(len(matched) >= 10224, "indispensability in actual code")
+    # Start the future comparison at its entry (edge 3), with either
+    # pre-installed reply. It is the last edge of this n=1 transmission.
+    phase = F(21, 25)
+    require((clock(2, phase), clock(3, phase), clock(7, phase)) == (12, 19, 45)
+            and (clock(3), clock(7)-clock(3), clock(4)) == (20, 25, 26),
+            "one missing unit even after the last report")
+    # Price 3 for two selected returns, then price 18 each. The old
+    # script has only the time since entry; no earlier ticks are reused.
+    margins = [clock(3+2*i, phase)-clock(2, phase)-3*min(i+1, 2)-18*max(0, i-1)
+               for i in range(12)]
+    failure = next(i for i, v in enumerate(margins) if v < 0)
+    require(failure == 4 and margins[:failure+1] == [4, 14, 9, 3, -2],
+            "separation after deadline")
+    for origin in VERTICES[0]:
+        pairs = [(a, b) for a in VERTICES[ZONE[origin]] for b in VERTICES[ZONE[a]]]
+        returns = [pair for pair in pairs if pair[1] == origin]
+        require(len(returns) >= 2 and len(pairs) <= fib(15), "missing returns")
+        expensive = "1010"+write_tape(14, 0, 0, pairs.index(returns[1]))
+        tape = "100"*2+expensive*3
+        require("11" not in tape and tape.endswith("0") and len(tape) == 60,
+                "precommitted packet schedule")
+    print(f"{cases} erasure tables | {size} labels | costs {ordinary}/{one_early}/"
+          f"{fixed_early} | {len(matched)} exposed in one code | "
+          f"old margins {margins[:failure+1]}")
+
+
+def late_message_capacity():
+    """A short address may share a prefix with a more expensive, sparser page."""
+    from functools import lru_cache
+
+    @lru_cache(maxsize=None)
+    def choices(left):
+        # Compare a leaf and a split, allowing a two-tick overrun.
+        if left < 0:
+            return frozenset({(0, 0)})
+        out = {(int(left >= 2), int(left < 2))}
+        if left:
+            out.update((a+c, b+d) for a, b in choices(left-1)
+                       for c, d in choices(left-2))
+        return frozenset(out)
+
+    for q in (4, 20, 22, 24, 458):
+        for t in range(7):
+            best = max(a*q*q+b*(2*q-2) for a, b in choices(t+2))
+            require(best == fib(t+1)*q*q+fib(t)*(2*q-2), "adaptive page bound")
+    require(11190-fib(7)*576-(fib(8)+fib(9))*46 == 1172, "two late rivals")
+
+    # Second preparation: 0 -> 20, w = (6,), n = 2, T = 1. Timings
+    # are visible independently of any loss of the order on one port.
+    pts = [(j*K[0]-down(j*K[0]), j*K[1]-down(j*K[0])) for j in range(1, 8)]
+    rank = sorted(range(7), key=lambda i: pts[i][0])
+    require(all(0 < lo <= hi < 1 for lo, hi in pts) and
+            all(pts[i][1] < pts[j][0] for i, j in zip(rank, rank[1:])), "phase order")
+    active = [int(rank.index(i) >= rank.index(0)) for i in range(7)]
+    cells = sum(active[:3])
+    paths = [(a, b) for a in VERTICES[ZONE[20]] for b in VERTICES[ZONE[a]]]
+    q = len(set(paths))
+    labels = sum(active)*sum(counts(6)[ZONE[20]])
+    require((q, cells, sum(active), active[2], labels) == (458, 2, 5, 0, 513078070),
+            "second price inputs")
+    require(pts[2][1] < pts[0][0], "spare unit not common to the two schedules")
+    modes, single = (q*cells)**2, (2*q-2)*cells**2
+    t = width((labels+modes-1)//modes)-1
+    short = {write_tape(t, 0, 0, i) for i in range(fib(t+1))}
+    long = {write_tape(t-1, 0, 0, i)+"10" for i in range(fib(t))}
+    require(t == 14 and (len(short), len(long)) == (610, 377)
+            and all(w[:t] not in short for w in long), "free end marker")
+    require(all("11" not in w and w.endswith("0") for w in short | long), "invalid address")
+    stars = {(0, i) for i in range(1, q)} | {(i, 0) for i in range(1, q)}
+    require(len(stars)*cells**2 == single and
+            all((x == 0) != (y == 0) for x, y in stars), "which order to read")
+    require(labels-len(short)*modes == 1253910 and len(long)*single == 1378312 and
+            fib(t)*modes+fib(t-1)*single < labels <= len(short)*modes+len(long)*single,
+            "adaptive one-tick saving")
+    print(f"adaptive pages | {len(short)} ordinary + {len(long)} sparse | "
+          f"{labels} labels | net price {t} instead of {t+1}")
+
+
+def cut_accounts(depth=48):
+    """Rounding, real restarts, and a physically different shifted supply."""
+    b = [clock(i) for i in range(3*depth+1)]
+    lo = [i*K[0]-down(i*K[0]) for i in range(len(b))]
+    hi = [i*K[1]-down(i*K[0]) for i in range(len(b))]
+    require(all(v < 1 for v in hi), "upper clock")
+    order = sorted(range(len(b)), key=lo.__getitem__)
+    require(all(hi[i] < lo[j] for i, j in zip(order, order[1:])), "clock defect")
+    excess = 0
+    for m, k in product(range(1, depth+1), repeat=2):
+        e = b[m]+b[k]-b[m+k]
+        excess += e
+        require(e == int(hi[m] < lo[m+k]), "independent rounding")
+        for l in range(1, depth+1):
+            require(e+b[m+k]+b[l]-b[m+k+l] ==
+                    b[m]+b[k+l]-b[m+k+l]+b[k]+b[l]-b[k+l], "three cuts")
+    for q in range(1, depth+1):
+        for r in range(1, 3*depth//q+1):
+            require(0 <= r*(1-hi[q])-(r*b[q]-b[r*q]) < 1, "repeated fresh calendar")
+
+    # Same 6/7 work, different actual supply. Use rational eta strictly
+    # between 0 and x_1. Both start from 1, including at time zero.
+    eta = F(1, 5)
+    supply = [1+clock(i, eta) for i in range(len(b))]
+    require(all((hi[i] < eta or eta < lo[i]) and
+                supply[i]-b[i] == int(i == 0 or eta < lo[i]) for i in range(len(b))),
+            "supply surplus")
+    for i in range(len(b)):
+        for j in range(i+1, len(b)):
+            require(b[j-i]-1 <= supply[j]-supply[i] <= b[j-i], "funding clock rate")
+    require(eta < lo[1], "first clock witness")
+    for m in range(1, depth+1):
+        for a in range(m+1):
+            # Exact worst expenditure in a cell with left endpoint x_a.
+            slack = [supply[j]-(b[j]-int(hi[j] < lo[a] or j == a))
+                     for j in range(m, len(b))]
+            threshold = int(eta < lo[a])
+            require(min(slack) >= threshold, "permanent outside option")
+            if any(hi[a] < lo[j] and hi[j] < eta for j in range(m, len(b))) or (
+                    threshold and any(hi[a] < lo[j] for j in range(m, len(b)))):
+                require(min(slack) == threshold, "wrong deadline infimum")
+            if a < 2:
+                require(min(slack) == a, "first branch subsidy")
+    print(f"{depth**2} cuts | {excess} extra ticks from separate starts | "
+          f"{depth**3} triples | shifted funding refunds 0/1 per line")
+
+
+def financing_profiles(depth=24, tail=19):
+    """Check the two phase thresholds against a direct deadline-by-deadline budget."""
+    end = depth+tail
+    lo = [j*K[0]-down(j*K[0]) for j in range(end+1)]
+    hi = [j*K[1]-down(j*K[0]) for j in range(end+1)]
+    ids = sorted(range(end+1), key=lo.__getitem__)
+    require(all(x < 1 for x in hi) and all(hi[i] < lo[j] for i, j in zip(ids, ids[1:])),
+            "phase order for funding")
+    rank = [ids.index(i) for i in range(end+1)]
+    b = [clock(j) for j in range(end+1)]
+    shifted = [1]+[7+x for x in b[:-1]]  # 1 + ceil(j*kappa - {kappa})
+    require(all(shifted[i]-b[i] == int(i == 0 or rank[i] > rank[1])
+                for i in range(end+1)), "wrong shifted supply")
+    require((shifted[3], shifted[7], shifted[7]-shifted[3]) == (20, 46, 26),
+            "shifted calendar at the old test")
+    for i in range(end+1):
+        for j in range(i+1, end+1):
+            require(b[j-i]-1 <= shifted[j]-shifted[i] <= b[j-i],
+                    "shifted calendar outside window")
+    # h = 0, one shared tick, two coincident or separate thresholds,
+    # a constant stock and two nonmonotone general controls.
+    schedules = [[0]*(end+1), [3]*(end+1),
+                 [shifted[i]-b[i] for i in range(end+1)],
+                 [2*(shifted[i]-b[i]) for i in range(end+1)],
+                 [int(r > rank[1])+int(r > rank[2]) for r in rank],
+                 [(i*i+3) % 7 for i in range(end+1)],
+                 [1+(i % 3) for i in range(end+1)]]
+    pairs = grouped = 0
+    for idx, q in enumerate(schedules):
+        require(all(2*b[i]+q[i] <= 2*b[i+1]+q[i+1] for i in range(end)),
+                "supply decreases")
+        for m in range(1, depth+1):
+            dates = range(m, m+tail+1)
+            r = min(q[i] for i in dates)
+            a, c = [max(rank[i] for i in dates if q[i] <= r+k) for k in (0, 1)]
+            direct = {}
+            for x, y in product(rank[:m+1], repeat=2):
+                amount = min(q[i]+int(x >= rank[i])+int(y >= rank[i]) for i in dates)
+                levels = int(max(x, y) >= a)+int(min(x, y) >= a and max(x, y) >= c)
+                require(amount == r+levels, "finite funding criterion")
+                if idx == 3 and m >= 2:
+                    # For the two branches, a valid witness below the first
+                    # cut suffices on (7,), but is not always in a short menu.
+                    require(amount >= int(x >= rank[1])+int(y >= rank[1]),
+                            "loss of shifted reserve")
+                direct[x, y] = levels
+                pairs += 1
+            for d in range(min(4, m)+1):
+                edges = sorted(rank[:d+1])+[end+1]
+                for left, right in zip(edges, edges[1:]):
+                    cells = [x for x in rank[:m+1] if left <= x < right]
+                    L = len(cells)
+                    first = sum(x < a for x in cells)
+                    last = sum(x >= c for x in cells)
+                    freq = [first**2, 0, (L-first)**2-(L-first-last)**2]
+                    freq[1] = L**2-freq[0]-freq[2]
+                    actual = [0, 0, 0]
+                    for x, y in product(cells, repeat=2):
+                        actual[direct[x, y]] += 1
+                    require(actual == freq, "credits after restriction")
+                    # Each paired clock knows its own supplementary length.
+                    t = 7
+                    total = sum(freq[k]*fib(t+r+k+1) for k in range(3))
+                    require(total == sum(fib(t+r+direct[x, y]+1)
+                                         for x, y in product(cells, repeat=2)),
+                            "supplementary pages")
+                    grouped += 1
+
+    def greater(f, target):
+        top = G(1-f)*PHI*PHI
+        return G(target)*(G(f)+top) < top
+
+    require(greater(hi[1], F(79158549, 10**8)) and
+            not greater(lo[1], F(79158550, 10**8)),
+            "normalized shifted weight")
+    print(f"{pairs} deadline minima | {grouped} restricted price tables | "
+          "shifted weight (6) 79.158549% to 79.158550%")
+
+
+def equality_probe(depth=8, horizon=96):
+    """The old list and both meters are fixed before opening the reference."""
+    b = [clock(i) for i in range(horizon+1)]
+    lo = [i*K[0]-down(i*K[0]) for i in range(horizon+1)]
+    hi = [i*K[1]-down(i*K[0]) for i in range(horizon+1)]
+    order = sorted(range(horizon+1), key=lo.__getitem__)
+    require(all(t < 1 for t in hi) and all(hi[i] < lo[j] for i, j in zip(order, order[1:])),
+            "probe order")
+    rank = [order.index(i) for i in range(horizon+1)]
+    ids = sorted(range(1, depth+1), key=rank.__getitem__)
+    accepted = 0
+    for q in product(range(3), repeat=depth):
+        calibrated = all(2*(b[j-i]-1) <= 2*(b[j]-b[i])+q[j-1]-q[i-1] <= 2*b[j-i]
+                         for j in range(2, depth+1) for i in range(1, j))
+        ordered = [q[i-1] for i in ids]
+        require(calibrated == (ordered == sorted(ordered)), "phase versus funding order")
+        accepted += calibrated
+    require(accepted == (depth+1)*(depth+2)//2, "funding histories")
+
+    # Distinct phase intervals have certified positive lengths. Test
+    # both one and two steps in the pooled income, including equality
+    # at the cut, and the no-switch case.
+    thresholds = [rank[i] for i in ids]+[horizon+1]
+    checks = 0
+    for x, y in product(thresholds, repeat=2):
+        if x > y:
+            continue
+        q = [int(t > x)+int(t > y) for t in rank]
+        for m in range(1, depth+1):
+            cells = rank[:m+1]
+            price = {}
+            for a, c in product(cells, repeat=2):
+                worst = [q[j]+int(a >= rank[j])+int(c >= rank[j])
+                         for j in range(m, horizon+1)]
+                slack = min(worst)
+                require(worst[0]-slack <= 2 and slack == int(max(a, c) >= x) +
+                        int(min(a, c) >= x and max(a, c) >= y), "late price witness")
+                price[a, c] = 2-slack
+                checks += 1
+            right = max(cells)
+            require(price[0, 0]-price[right, right] == int(right >= x)+int(right >= y),
+                    "paired probe")
+    for start in (0, 1):
+        receipt = [2*b[i]+(start if i <= 1 else 1-start) for i in range(horizon+1)]
+        lower = all(receipt[j]-receipt[i] >= 2*(b[j-i]-1)
+                    for j in range(2, horizon+1) for i in range(1, j))
+        upper = all(receipt[j]-receipt[i] <= 2*b[j-i]
+                    for j in range(1, horizon+1) for i in range(j))
+        require((lower, upper) == (start == 0, start == 1), "missing one window bound")
+    paths = sum(counts(1)[0])
+    require(all(5*(2*i-2) < i*i for i in (9, 20, 22, 24)), "sparse address pages")
+    full = 4*sum(counts(3)[0])
+    d = width((full+paths**2-1)//paths**2)
+    short = fib(d)*paths**2
+    sparse = (fib(d+1)+fib(d+2))*(2*paths-2)
+    require((2*paths**2, full, d, full-short-sparse) == (1152, 44760, 10, 2362),
+            "full old list")
+    # Independently encode all values at both two-clock settings.
+    for n, t in [(2*paths**2, 2), (full, d)]:
+        addresses = [write_tape(t, 0, 0, i) for i in range(fib(t+1))]
+        messages = list(product(addresses, VERTICES[0], VERTICES[0]))[:n]
+        require(len(set(messages)) == n, "distinct full identifiers")
+        prices = []
+        for income in (b, [1]+[7+v for v in b[:-1]]):
+            for a in (0, rank[1]):
+                # Same initial receipt, transferable amount certified by
+                # a concrete deadline and a lower bound from the phase order.
+                grant = min(2*(income[j]-b[j]+int(a >= rank[j]))
+                            for j in range(1, horizon+1))
+                prices.append(t-grant)
+        require(prices == [t, t, t, t-2], "two different bills")
+        print(f"old equality {n} | new payments {prices}")
+    print(f"{3**depth} funding histories | {accepted} calibrated | {checks} paired probes")
+
+
+def earlier_receipts():
+    """Two old work windows cap new *recognized* income once. No new principal."""
+    from itertools import combinations
+
+    b = [clock(j) for j in range(85)]
+    shifted = [1]+[7+z for z in b[:-1]]
+    lo = [j*K[0]-down(j*K[0]) for j in range(len(b))]
+    hi = [j*K[1]-down(j*K[0]) for j in range(len(b))]
+    order = sorted(range(len(b)), key=lo.__getitem__)
+    require(all(x < 1 for x in hi) and all(hi[i] < lo[j] for i, j in zip(order, order[1:])),
+            "calendar phases")
+    rank = [order.index(i) for i in range(len(b))]
+    # Within each of the following elementary cells every reading is fixed.
+    phases = [(hi[i]+lo[j])/2 for i, j in zip(order, order[1:])]+[(hi[order[-1]]+1)/2]
+    prices = [[clock(i, f) for i in range(len(b))] for f in phases]
+
+    def between(a, b=None):
+        return range(rank[a], len(prices) if b is None else rank[b])
+
+    def bill(first, second):
+        return [x+y for x, y in zip(first, second)]
+
+    # Only the indicated cell boundaries occur through 22, so these
+    # are actual measured words, not narrower subsets of their phases.
+    cells = sorted(range(23), key=rank.__getitem__)
+    require(cells[cells.index(1)+1] == 6 and cells[-1] == 22 and
+            lo[22]-hi[6] > F(1, 2), "mixed phase words")
+    mixed = 0
+    for x, y in product(between(1, 6), between(22)):
+        w = bill(prices[x], prices[y])
+        require(prices[x][35]-prices[x][33] == prices[y][39]-prices[y][37] == 12,
+                "independent positions at 33 and 37")
+        require(w[34]-w[33] == w[39]-w[38] == 12, "two earlier work receipts")
+        require((w[40], w[41], w[42]) == (512, 525, 538), "mixed deadline costs")
+        due = 2*shifted[40]
+        require((due, 2*shifted[41], 2*shifted[42]) == (514, 528, 540), "actual income")
+        require((due+12-w[41], due+24-w[42]) == (1, 0), "one versus two receipts")
+        mixed += 1
+    # The single-window obstruction for every intervening phase cut in
+    # a finite menu. If the past had two short bills and the new prefix
+    # was short on both sides, the new part cannot be long on both.
+    singles = 0
+    for x, y in product(range(len(prices)), repeat=2):
+        if phases[y]-phases[x] < F(1, 2):
+            continue
+        w = bill(prices[x], prices[y])
+        for k in range(1, len(w)//2):
+            prior_min = w[k]
+            for j in range(k, len(w)-k):
+                prior_min = min(prior_min, w[j]-w[j-k])
+                if w[j] != 2*(b[j]-1):
+                    continue
+                require(w[j+k]-w[j] <= prior_min+1, "one old joint receipt")
+                singles += 1
+
+    # Left-hand calibration. The same two old bills can be chosen
+    # before the selected deadline. The two relevant phase types are
+    # independently prepared under the *same* first reading, 7.
+    sample = [F(3, 8), F(1, 32)]
+    flags = tuple(product(range(2), repeat=2))
+    left = {}
+    for a, c in flags:
+        w = [clock(i, sample[a])+clock(i, sample[c]) for i in range(16)]
+        require(w[1] == 14 and w[13] == 166+a+c and w[15]-w[13] == 26, "flags")
+        old = [w[i+1]-w[i] for i in range(1, 13)]
+        minimum = min(x+y for x, y in combinations(old, 2))
+        require(minimum == 24 and 2*shifted[13] == 2*b[13] == 168, "old pair")
+        left[a, c] = 2*shifted[13]+minimum-w[15]
+        require(left[a, c] == -a-c, "charge on left word")
+    no_change = []
+    for mask in range(1 << len(flags)):
+        allowed = [f for i, f in enumerate(flags) if mask >> i & 1]
+        if min([0]+[left[f] for f in allowed]) == 0:
+            no_change.append(allowed)
+    require(no_change == [[], [(0, 0)]], "independent calibration")
+    # On the right word a real late trial is needed to distinguish the
+    # two possible rules surviving a scalar left-price measurement.
+    w = [2*clock(i, F(21, 25)) for i in range(8)]
+    require((w[2]-w[1], w[4]-w[3], w[5], w[7]) == (12, 12, 64, 90),
+            "right-hand receipts")
+    for income in (b, shifted):
+        available = min(2*income[7], 2*income[5]+(w[2]-w[1])+(w[4]-w[3]))
+        require(available == w[7], "late release still possible")
+    # Reprice the *whole* original list. At each cut both possible
+    # stale scripts can still deliver the short returns, even if the
+    # two held signs were withheld on one side. No label can be dropped.
+    full, q = 4*sum(counts(3)[0]), len(VERTICES[0])
+    width_all = width((full+q*q-1)//(q*q))
+    for t, end in [(sample[0], 15), (sample[1], 15), (F(21, 25), 7), (F(21, 25), 17)]:
+        for step in range(2, end+1):
+            need = 3*((step-2)//2+1)
+            require(clock(step, t)-clock(1, t)-2*int(step == end) >= need,
+                    "premature proof from a missed scripted return")
+    results = {f: width_all-left[f] for f in flags}
+    # For a payment one below the claim, the initial spare and the
+    # charge together are <= 2; thus only widths d,d+1 can be long.
+    short = fib(width_all)*q*q
+    single = sum(fib(k+1) for k in (width_all, width_all+1))*(2*q-2)
+    require(full-short-single == 2362 and width_all == 10, "two-rival floor lost")
+    require(results == {(0, 0): 10, (0, 1): 11, (1, 0): 11, (1, 1): 12},
+            "full left price range")
+    right = width_all-(min(2*shifted[7], 2*shifted[5]+24)-w[7])
+    require(right == 10 and 2*shifted[7]-w[7] == 2, "right price after holding funds")
+    print(f"all {full} old labels | shifted 10/8 -> {results[0, 0]}/{right} | "
+          f"unrestricted left {max(results.values())}")
+    print(f"two paid receipts | {mixed} mixed refinements | {singles} single windows | "
+          f"left unchanged {no_change} | mixed prices 0/1/2")
+
+
+def displaced_readers(depth=384):
+    """Find two real old windows separately, followed by a jointly tight due date."""
+    lo = [j*K[0]-down(j*K[0]) for j in range(depth+1)]
+    hi = [j*K[1]-down(j*K[0]) for j in range(depth+1)]
+    order = sorted(range(depth+1), key=lo.__getitem__)
+    require(all(x < 1 for x in hi) and all(hi[i] < lo[j] for i, j in zip(order, order[1:])),
+            "shift order")
+    rank = [order.index(i) for i in range(depth+1)]
+    b = [clock(j) for j in range(depth+1)]
+    phases = [F(1, 32), F(3, 8), F(43, 100), F(21, 25), F(99, 100)]
+    cost = [[clock(i, f) for i in range(depth+1)] for f in phases]
+
+    def shifted(j):
+        return 2*(7+b[j-1])
+
+    def test(i, j, stop, length, m, left, right):
+        first, second = cost[i], cost[j]
+        mid = stop+length
+        one = first[left+length]-first[left]
+        two = second[right+length]-second[right]
+        require(m <= left and left+length <= right and right+length <= stop,
+                "overlapping, reversed or future receipt")
+        require(one == two == b[length]-1, "not two real short receipts")
+        old = first[stop]+second[stop]
+        new = first[mid]+second[mid]
+        require(shifted(stop) == 2*b[stop] and new-old == 2*b[length],
+                "uncertified trial")
+        cap = shifted(stop)+one+two
+        require(shifted(mid-1) <= cap <= shifted(mid) and shifted(mid)-cap <= 2,
+                "more than two signs held")
+        return min(cap, shifted(mid))-new
+
+    # m=1 left, four independently chosen flags. m=1 right and m=22 mixed.
+    for i, j in product(range(2), repeat=2):
+        require(test(i, j, 13, 2, 1, 5 if i == 0 else 1, 10 if j == 0 else 11)
+                == -(2-i-j), "left calibration")
+    require(test(3, 3, 15, 2, 1, 7, 12) == test(2, 4, 40, 2, 22, 33, 37) == 0,
+            "no discount after transfer")
+    # For all pairs of the 23 clock cells, test a repeated *single*
+    # nonzero displacement. Use a real late cut; never replay a credit.
+    start = 22
+    cuts = sorted(range(start+1), key=rank.__getitem__)
+    reps = [(hi[i]+(lo[j] if j is not None else 1))/2
+            for i, j in zip(cuts, cuts[1:]+[None])]
+    traces = [[clock(i, t) for i in range(depth+1)] for t in reps]
+    step, length = 3, 22
+    cold = [[] for _ in traces]
+    hot = [[] for _ in traces]
+    for a, row in enumerate(traces):
+        for j in range(start, depth-length+1):
+            if row[j+length]-row[j] == b[length]-1:
+                cold[a].append(j)
+            if rank[j] <= rank[1] and row[j] == b[j]-1 and row[j+length]-row[j] == b[length]:
+                hot[a].append(j)
+    count = 0
+    maximum = [0, 0]
+    for a, c in product(range(len(traces)), repeat=2):
+        dates = set(hot[a]).intersection(hot[c])
+        options = [(j, t-s, s, t) for s in cold[a] for t in cold[c]
+                   if t > s and (t-s) % step == 0
+                   for j in dates if j >= t+length]
+        require(options, f"no displaced old witnesses on cells {a},{c}")
+        j, delay, s, t = min(options)
+        first, second = traces[a], traces[c]
+        quote = first[s+length]-first[s]+second[t+length]-second[t]
+        due = first[j+length]+second[j+length]
+        require(shifted(j)+quote == due and
+                shifted(j+length-1) <= due <= shifted(j+length), "wrong held income")
+        maximum[0] = max(maximum[0], j+length)
+        maximum[1] = max(maximum[1], delay//step)
+        count += 1
+    print(f"{count} displaced pairs | stride {step}, repeated up to {maximum[1]} times | "
+          f"last due date {maximum[0]}")
+
+
+def settlement_areas():
+    """Integrate (141) by clipping rational polygons in each orientation."""
+    def clip(poly, a, b, c):
+        out = []
+        for (x, y), (s, t) in zip(poly, poly[1:]+poly[:1]):
+            first, last = a*x+b*y+c, a*s+b*t+c
+            if first >= 0:
+                out.append((x, y))
+            if (first < 0 < last) or (last < 0 < first):
+                ratio = first/(first-last)
+                out.append((x+ratio*(s-x), y+ratio*(t-y)))
+        return out
+
+    def area(f, shifts, lo, hi):
+        total = F(0)
+        for sign in (-1, 1):
+            marks = sorted({(sign*i*f) % 1 for i in shifts} | {F(1)})
+            require(marks[0] == 0, "these tests include the common position")
+            for left, right in zip(marks, marks[1:]):
+                for k, bias, half in [(1, F(0), -1), (0, f, 1)]:
+                    # Work in u <= v. The threshold is 1-v+k*u+bias.
+                    poly = [(lo, lo), (hi, lo), (hi, hi), (lo, hi)]
+                    for constraint in [(-1, 1, 0), (0, 1, -f), (half, 0, -half*f),
+                                       (-1-k, 2, -left-1-bias), (1-k, 0, right-1-bias)]:
+                        poly = clip(poly, *constraint)
+                    total += abs(sum((x*t-y*s for (x, y), (s, t)
+                                     in zip(poly, poly[1:]+poly[:1])), F(0)))/2
+        return total
+
+    f0, f1 = (v-6 for v in K)
+    for f in (f0, F(49, 120), F(2, 5), f1):
+        require(area(f, [0], f, F(1)) == 2*(F(1, 2)-f)**2, "one-position area")
+        require(area(f, [0, 1], F(0), F(1)) == ((1-f)**2+f**2)/8, "root triangles")
+        for shifts in ([0], [0, 1]):
+            require(area(f, shifts, F(0), f) == 0, "low cell")
+        require(area(f, [0, 1], f, F(1)) == 0, "high cell")
+        require(0 < area(f, [0, 1, 2, 3, 4], F(0), F(1))
+                < area(f, [0, 1], F(0), F(1)), "finite offsets")
+    # At f < 1/2 the area, relative area and normalized weight decrease
+    # as f increases. Bound the price shift by rational logarithms.
+    for f in (f0, f1):
+        shared = G(1)+(PHI-G(1))*G(2*((F(1, 2)-f)/(1-f))**2)
+        mass = shared*G(1-f)
+        require(G(F(59904336, 10**8))*(mass+G(f)) < mass <
+                G(F(59904337, 10**8))*(mass+G(f)), "one-position normalized weight")
+        factor = G(1)+(PHI-G(1))*G(((1-f)**2+f**2)/8)
+        require(G(F(103993382, 10**8)) < factor < G(F(103993383, 10**8)), "hidden factor")
+        _, _, p, P = enclosure(72)
+        lo, hi = 1+((1-f)**2+f**2)*(p-1)/8, 1+((1-f)**2+f**2)*(P-1)/8
+        require(F(8137182, 10**8) < logarithm(lo)[0]/logarithm(P)[1] <=
+                logarithm(hi)[1]/logarithm(p)[0] < F(8137183, 10**8), "initial charge")
+    print("24 exact polygon areas | one-position weight 0.59904336 to 0.59904337 | "
+          "two-position initial charge 0.08137182 to 0.08137183")
+
+
+def direct_settlements():
+    """Compare (141) with actual earlier and later windows, also without offset zero."""
+    phases = [F(i, 20) for i in (1, 3, 5, 6, 9, 12, 15, 17, 19)]
+    groups = [(0,), (1,), (0, 1), (0, 3), (0, 1, 2, 3, 4), (1, 3, 30)]
+    horizon, split, stop = 125, 900, 1660
+    last = stop+horizon+1
+    b = [clock(j) for j in range(last)]
+    earlier = (1 << (split-horizon-30))-2
+    future = (1 << stop)-(1 << split)
+
+    def mask(values):
+        return sum(1 << j for j, yes in enumerate(values) if yes)
+
+    bills = {t: [clock(j, t) for j in range(last)] for t in phases}
+    short = {t: mask(x < y for x, y in zip(row, b)) for t, row in bills.items()}
+    long_parts = {t: [mask(row[s+h]-row[s] == b[h] for s in range(stop))
+                      for h in range(1, horizon+1)] for t, row in bills.items()}
+    count = spare = 0
+    for alpha in (F(1, 8), F(2, 5), F(7, 10)):
+        minimum = future & mask(1+clock(j, alpha) == b[j] for j in range(last))
+        for x, y, shifts in product(phases, phases, groups):
+            low = minimum & short[x] & short[y]
+            other = minimum & (short[x] | short[y])
+            direct = 0 if other != minimum else (1 if low != minimum else 2)
+            for p, q in zip(long_parts[x], long_parts[y]):
+                if direct == 0:
+                    break
+                if not low:
+                    continue
+                need = 2 if low & p & q else int(bool(low & (p | q)))
+                for l in shifts:
+                    # At old start s the second reader uses s+l. Only
+                    # earlier completed windows can enter this quote.
+                    z = q >> l
+                    fee = 0 if earlier & ~p & ~z else (1 if earlier & ~(p & z) else 2)
+                    direct = min(direct, 2+fee-need)
+            u, v = sorted((x, y))
+            threshold = 1-v+min(u, alpha)
+            # Circular distance is 1-Lipschitz. Do not decide by sampling
+            # the endpoints alone: at offset zero equality is possible.
+            distances = []
+            for l in shifts:
+                delta = min((y-x-l*K[0]) % 1, (x-y+l*K[0]) % 1)
+                err = l*(K[1]-K[0])
+                require(delta-err >= threshold or delta+err < threshold,
+                        "ambiguous distance to an allowed offset")
+                distances.append(delta)
+            prediction = int(v >= alpha and min(distances) >= threshold)
+            if (alpha, x, y, shifts) == (F(1, 8), F(3, 4), F(3, 5), (1, 3, 30)):
+                # The small menu genuinely misses this witness. Bound the
+                # circular distance using the Lipschitz estimate at K[0].
+                require(direct == 1, "small menu changed")
+                delta, err = min(distances), max(shifts)*(K[1]-K[0])
+                s, l, j, h = 2955, 3, 21192, 4756
+                for length in range(1, h+1):
+                    lower = length*K[0] % 1
+                    upper = lower+length*(K[1]-K[0])
+                    require(upper < 1, "window straddles zero")
+                    if length < h:
+                        require(upper <= v-alpha or lower >= 1-delta+err, "earlier length")
+                    else:
+                        require(v-alpha < lower <= upper < 1-delta-err, "wrong crossing")
+                require(l in shifts and s+l+h <= j, "old choice made too late")
+                old = [clock(k+h, t)-clock(k, t) for k, t in [(s, x), (s+l, y)]]
+                new = [clock(j+h, t)-clock(j, t) for t in (x, y)]
+                require(old == [30476, 30476] and new == [30477, 30477], "long trial")
+                start = 2+2*clock(j, alpha)
+                cap = start+sum(old)
+                end = clock(j+h, x)+clock(j+h, y)
+                require(start == 271600 == 2*clock(j) and
+                        clock(j, x) == clock(j, y) == clock(j)-1 and
+                        2+2*clock(j+h-1, alpha) <= cap == 332552 == end and
+                        2+2*clock(j+h, alpha) == cap+2, "deadline witness")
+                direct = min(direct, cap-end)
+            require(prediction == direct,
+                    f"missed deadline or wrong area {alpha,x,y,shifts,direct,prediction}")
+            count += 1
+            spare += direct
+    print(f"{count} old-vs-new menus | {spare} retain one transferable unit")
+
+
+def restricted_windows():
+    """Falsify bounded settlement access and check the joint-receipt alternative."""
+    def phase(j):
+        lo = j*K[0] % 1
+        hi = lo+j*(K[1]-K[0])
+        require(hi < 1, "uncertain position on the circle")
+        return lo, hi
+
+    checked = hits = 0
+    for limit in (1, 2, 3, 6, 7, 12, 22, 49, 100):
+        eta = (1-max(phase(h)[1] for h in range(1, limit+1)))/4
+        j = next(s for s in range(1, 10000)
+                 if eta/2 < phase(s)[0] and phase(s)[1] < eta)
+        # At this minimum the left pair cannot surrender even one unit.
+        first, second = (1-eta/2, 1-eta/3)
+        require(1+clock(j, eta) == clock(j, eta/2) == clock(j),
+                "left clock must exhaust both units")
+        times = range(j, j+limit+128)
+        budget = {s: 2*(1+clock(s, eta)) for s in times}
+        work = {s: clock(s, first)+clock(s, second) for s in times}
+        require(all(budget[s]-work[s] >= 2 for s in times), "ordinary return lost")
+        for cut in range(j, j+128):
+            if work[cut] != 2*(clock(cut)-1):
+                continue
+            at_min = budget[cut] == 2*clock(cut)
+            for h in range(1, limit+1):
+                old_floor = 2*(clock(h)-1)
+                # Even using the cheapest conceivable pair, not necessarily
+                # available, cannot consume either unit on this high word.
+                cap = min(budget[cut+h], budget[cut]+old_floor)
+                require(cap-work[cut+h] >= 2, "right clock released a unit too early")
+                if at_min:
+                    require(work[cut+h]-work[cut] == old_floor, "long future at minimum")
+                    hits += 1
+                checked += 1
+    pairs = 0
+    for k in (1, 3, 5, 6, 11, 33, 60):
+        lo, hi = phase(k)
+        n = 2*up(1/(1-2*hi))
+        require(hi < F(1, 2) and 2*up(1/(1-2*lo)) == n and 2*up(n*hi) <= n-2,
+                "disjoint receipt bound")
+        for x, y in product((F(1, 32), F(3, 8), F(43, 100), F(21, 25), F(99, 100)), repeat=2):
+            work = [clock(s, x)+clock(s, y) for s in range(22, 23+n*k, k)]
+            parts = [b-a for a, b in zip(work, work[1:])]
+            low = 2*(clock(k)-1)
+            require(min(parts) >= low and sum(parts) <= n*low+n-2 and
+                    parts.count(low) >= 2 and 2*low == 2*(clock(2*k)-1), "two joint bills")
+            pairs += 1
+    print(f"{checked} bounded trials ({hits} at minima) | {pairs} disjoint receipt tests")
+
+
 if __name__ == "__main__":
     windows()
     settlement()
@@ -686,3 +1550,14 @@ if __name__ == "__main__":
     schedule_audit()
     past_clock()
     phase_receipts()
+    retained_stock()
+    indispensable_last_letters()
+    late_message_capacity()
+    cut_accounts()
+    financing_profiles()
+    equality_probe()
+    earlier_receipts()
+    displaced_readers()
+    settlement_areas()
+    direct_settlements()
+    restricted_windows()
