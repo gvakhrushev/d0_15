@@ -233,6 +233,7 @@ label nor a digest supplied in a PR description grants permission. The command
 | `comparison-carry` | `d474eef52cf9729acb057d348353bf5c7353c7d92e320cb4062d4bca733c687a` | Early charges and later comparisons in [PR 535](https://github.com/gvakhrushev/d0_15/pull/535) |
 | `comparison-observers` | `ca44a193eca3a57899d0317e92fa10cdb4b51e5ade374fc567dbddf1563143ad` | Two observers and the cost of a joint check in [PR 535](https://github.com/gvakhrushev/d0_15/pull/535) |
 | `book-review` | `f263970f347e82748c67afcad54b73d4917cd0f47536333da2b6f0f7454e8f66` | Reading journal for books 00–09 from [PR 532](https://github.com/gvakhrushev/d0_15/pull/532) (one addition) |
+| `book-review-sources` | `f6cdf8cabc684f7a13c997dac4daebea9ce7e0078c732cc17af6df58640dc314` | Fix seven citations in the [PR 603 journal](https://github.com/gvakhrushev/d0_15/pull/603) to the cut, DSS, SI and trace sources on its [original base](https://github.com/gvakhrushev/d0_15/tree/2334bff6b450380ad65adf70dd99ecd00923af61). The review text and hypotheses stay unchanged. |
 | `december-width` | `b9870f69e5c7683f3cb18d22d0c74bed660a1df4ee150aacb29c27699cbd21c4` | One archive guide and the exact merge retaining three historical inputs, including seven width files |
 | `december-b409` | `b1967157b5e4003f6c6337c0dc1561ff61f90ebeabcc45f21324bf70420b8206` | B4-09 imports, finite Ricci checks and replay instructions (4 paths) |
 

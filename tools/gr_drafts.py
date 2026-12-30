@@ -452,6 +452,11 @@ def check_paths(batch, paths):
         if paths != {journal: ("000000", "100644", "A")}:
             raise ValueError("Only the new book review journal from PR 532 may be delivered")
         return GUIDE
+    if batch == "book-review-sources":
+        journal = guard.RESEARCH + "sources/d0_books_maintenance/REVIEW_RU.md"
+        if paths != {journal: ("100644", "100644", "M")}:
+            raise ValueError("Expected only the seven pinned citations in the existing review journal")
+        return GUIDE
     if batch == "december-width":
         if paths != {WIDTH_NOTICE: ("000000", "100644", "A")}:
             raise ValueError("Only the historical width notice may enter the checkout")

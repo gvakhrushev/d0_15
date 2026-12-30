@@ -80,19 +80,6 @@
       "brief": "00_WORK/tasks/CTRL-D0-PARALLEL-PROGRAM.md"
     },
     {
-      "id": "WRK-D0-COFRAME-INCREMENTS",
-      "class": "WORKER",
-      "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "PLANNED",
-      "affected_claims": [
-        "D0-LEAN-CORE-001",
-        "D0-LEAN-BRIDGE-001"
-      ],
-      "exit_condition": "Recover a metric from ten increment streams in Lean, derive the determinant estimate and signature near the fixed background, apply the actual limit theorem and separate pointwise from uniform convergence.",
-      "brief": "00_WORK/tasks/WRK-D0-COFRAME-INCREMENTS.md",
-      "track": "operators"
-    },
-    {
       "id": "WRK-D0-EDGE-STIFFNESS",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",
