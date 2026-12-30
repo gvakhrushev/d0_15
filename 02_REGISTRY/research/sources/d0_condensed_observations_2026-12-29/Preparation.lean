@@ -2069,6 +2069,28 @@ end D0.PaidPreparation
 
 namespace D0.PaidPreparation
 
+/-- Common packing argument for a measured binary supplement. -/
+theorem probe_bound {X : Type*} (s short single : Finset X) (Q : ℕ)
+    (labels : s.card = 2 * Q^2) (price now grant cap : ℤ) (length : X → ℤ)
+    (realise : price ≤ 2 - grant) (delay : now+1 ≤ grant + cap)
+    (byCut : ∀ x ∈ s, length x ≤ now + price)
+    (one : short.card ≤ Q^2) (small : ∀ x ∈ s, length x < 2 → x ∈ short)
+    (sparse : (∀ x ∈ s, length x ≤ cap) → single.card < Q^2)
+    (paid : ∀ x ∈ s, x ∉ single → 2 ≤ length x →
+      ∃ B cost : ℤ, B - cost ≤ grant ∧ cost + length x ≤ B + price) :
+    price = 2 - grant := by
+  by_contra! fail
+  have count := sparse (by intro x hx; have := byCut x hx; omega)
+  have gap : short.card + single.card + (∅ : Finset X).card < s.card := by
+    rw [Finset.card_empty]
+    omega
+  have t : (2 : ℤ) ≤ price + grant := by
+    apply late_price s short single ∅ gap price 2 grant length small
+    intro x hx no _ ge
+    obtain ⟨B, cost, extra, fits⟩ := paid x hx no ge
+    exact ⟨cost, cost, B-cost, rfl, extra, by omega⟩
+  omega
+
 /-- A measured equality on two orders and one additional bit. The
 record is unrestricted except for a self-terminating address, the
 erasure bound on the long pages and the actual late cost certificate.
@@ -2083,25 +2105,140 @@ theorem probe_price {X : Type*} (s short single : Finset X) (Q : ℕ)
     (paid : ∀ x ∈ s, x ∉ single → 2 ≤ length x →
       ∃ B cost : ℤ, B - cost ≤ grant ∧ cost + length x ≤ B + price) :
     price = 2 - grant := by
-  by_contra! fail
-  have three : ∀ x ∈ s, length x ≤ 3 := by
-    intro x hx
-    have := byCut x hx
-    omega
-  have sparse := pages three
-  have bound : 5*(2*Q-2) < Q^2 := by
-    have h : 10*Q < Q^2 + 10 := by
-      nlinarith [Nat.mul_le_mul alphabet alphabet]
-    omega
-  have gap : short.card + single.card + (∅ : Finset X).card < s.card := by
-    rw [Finset.card_empty]
-    omega
-  have t : (2 : ℤ) ≤ price + grant := by
-    apply late_price s short single ∅ gap price 2 grant length small
-    intro x hx no _ ge
-    obtain ⟨B, cost, extra, fits⟩ := paid x hx no ge
-    exact ⟨cost, cost, B-cost, rfl, extra, by omega⟩
+  apply probe_bound s short single Q labels price now grant 3 length
+    realise (by omega) byCut one small _ paid
+  intro h
+  apply lt_of_le_of_lt (pages h)
+  have t : 10*Q < Q^2 + 10 := by nlinarith
   omega
 
+#print axioms probe_bound
 #print axioms probe_price
+end D0.PaidPreparation
+
+/-! One later settlement against two disjoint, already paid receipts.
+There are no new signs from the earlier windows. -/
+namespace D0.PaidPreparation
+
+/-- If the sum is at most n times the minimum plus n-2, two different
+parts must have attained the minimum. Parts can be disjoint by construction. -/
+theorem two_previous_bills {ι : Type*} (s : Finset ι) (fee : ι → ℕ) (base : ℕ)
+    (lower : ∀ i ∈ s, base ≤ fee i)
+    (small : (∑ i ∈ s, fee i) + 2 ≤ s.card * (base+1)) :
+    ∃ i ∈ s, ∃ j ∈ s, i ≠ j ∧ fee i = base ∧ fee j = base := by
+  classical
+  have exists_min (t : Finset ι) (sub : t ⊆ s)
+      (under : (∑ i ∈ t, fee i) < t.card * (base+1)) : ∃ i ∈ t, fee i = base := by
+    by_contra! all
+    have h : (∑ _i ∈ t, (base+1)) ≤ ∑ i ∈ t, fee i := by
+      apply Finset.sum_le_sum
+      intro i hi
+      have := all i hi
+      have := lower i (sub hi)
+      omega
+    simp only [Finset.sum_const, smul_eq_mul] at h
+    omega
+  obtain ⟨i, hi, eq⟩ := exists_min s (Finset.Subset.refl s) (by omega)
+  have e := Finset.sum_erase_add _ fee hi
+  have c := Finset.card_erase_add_one hi
+  have lt : (∑ j ∈ s.erase i, fee j) < (s.erase i).card * (base+1) := by
+    rw [← c, Nat.add_mul, Nat.one_mul] at small
+    omega
+  obtain ⟨j, hj, ej⟩ := exists_min (s.erase i) (Finset.erase_subset i s) lt
+  exact ⟨i, hi, j, (Finset.mem_erase.mp hj).2, (Finset.mem_erase.mp hj).1.symm, eq, ej⟩
+
+/-- A late check can temporarily recognize at most the sum of two
+receipts. Any ordinary income not recognized is returned after the deadline.
+d counts the long clocks before transfer. r bounds the retained excess
+from below, even if the income drops after the cut. -/
+theorem receipt_margin (b spent d q r low one two next income : ℤ)
+    (cut : spent = 2*b-2+d) (before : 0 ≤ d)
+    (first : low ≤ one) (second : low ≤ two)
+    (cap : next ≤ 2*low+2)
+    (atCut : r ≤ q) (funded : spent + next + r ≤ income) :
+    let slack := min income (2*b+q+one+two) - (spent+next)
+    r-d ≤ slack ∧
+    (q = r → one = low → two = low → next = 2*low+2 → slack = r-d) := by
+  dsimp only
+  rw [min_def]
+  split <;> constructor <;> intros <;> omega
+
+/-- On the leftmost clock cell an unchanged price and at least one
+authorized pair of flags determine the permitted rule in this model. -/
+theorem admissible_flags (ok : Bool → Bool → Prop) (base : ℤ)
+    (somePair : ∃ x y, ok x y)
+    (unchanged : ∀ x y, ok x y →
+      base + (if x then 1 else 0) + (if y then 1 else 0) ≤ base) :
+    ∀ x y, ok x y ↔ x = false ∧ y = false := by
+  have h (x y : Bool) (e : ok x y) : x = false ∧ y = false := by
+    have p := unchanged x y e
+    cases x <;> cases y <;> simp at p ⊢
+  obtain ⟨a,b,hab⟩ := somePair
+  obtain ⟨rfl,rfl⟩ := h a b hab
+  rintro x y
+  exact ⟨h x y, by rintro ⟨rfl,rfl⟩; exact hab⟩
+
+#print axioms two_previous_bills
+#print axioms receipt_margin
+#print axioms admissible_flags
+end D0.PaidPreparation
+
+namespace D0.PaidPreparation
+
+/-- A single older interval gives a common bill. At phase separation
+at least one half, two old short charges cannot be followed by two long
+ones of that length from a cut at which both cumulative charges were short. -/
+theorem mixed_receipt (a b pastLeft pastRight cut mark : ℝ)
+    (apart : 1 ≤ 2*(b-a))
+    (samePhases : pastRight-pastLeft = b-a ∨ pastRight-pastLeft = b-a-1)
+    (unitLeft : pastLeft < 1) (unitRight : pastRight < 1)
+    (shortLeft : mark ≤ pastLeft) (shortRight : mark ≤ pastRight)
+    (cutShort : cut ≤ a) : mark < b-cut := by
+  rcases samePhases with h | h <;> linarith
+
+/-- For a binary supplement, enough orders force one long page with
+two rivals even if a terminal check has raised the bill. -/
+theorem calibrated_probe {X : Type*} (s short single : Finset X) (Q : ℕ)
+    (alphabet : 35 ≤ Q) (labels : s.card = 2 * Q^2)
+    (price now r d : ℤ) (length : X → ℤ)
+    (realise : price ≤ 2 - r + d) (delay : now + d ≤ r + 4)
+    (byCut : ∀ x ∈ s, length x ≤ now + price)
+    (one : short.card ≤ Q^2) (small : ∀ x ∈ s, length x < 2 → x ∈ short)
+    (pages : (∀ x ∈ s, length x ≤ 5) → single.card ≤ 18*(2*Q-2))
+    (paid : ∀ x ∈ s, x ∉ single → 2 ≤ length x →
+      ∃ B cost : ℤ, B - cost ≤ r-d ∧ cost + length x ≤ B + price) :
+    price = 2 - r + d := by
+  rw [show (2:ℤ)-r+d = 2-(r-d) by ring]
+  apply probe_bound s short single Q labels price now (r-d) 5 length
+    (by omega) (by omega) byCut one small _ paid
+  intro h
+  apply lt_of_le_of_lt (pages h)
+  have t : 36*Q < Q^2 + 36 := by nlinarith
+  omega
+
+#print axioms mixed_receipt
+#print axioms calibrated_probe
+end D0.PaidPreparation
+
+namespace D0.PaidPreparation
+
+/-- The upper income bound alone propagates a minimum excess
+to every later lower phase. No lower bound for new credits is used. -/
+theorem later_low (incomeI incomeJ bI bJ r : ℤ)
+    (old : incomeI = 2*bI+r) (lower : 2*bJ+r ≤ incomeJ)
+    (window : incomeJ-incomeI ≤ 2*(bJ-bI)) :
+    incomeJ = 2*bJ+r := by omega
+
+/-- If allowed relative shifts miss an arc, a later long charge
+on the high side and two short earlier charges would place an
+allowed shift in that very arc. -/
+theorem missed_shifts (a b later cut mark gap : ℝ)
+    (old₁ : mark ≤ a) (old₂ : mark ≤ b) (first : a < 1) (second : b < 1)
+    (miss : gap ≤ |a-b|)
+    (high : 1 - gap + cut ≤ later) :
+    mark ≤ later - cut := by
+  rcases le_abs.mp miss with h | h <;> linarith
+
+#print axioms later_low
+#print axioms missed_shifts
 end D0.PaidPreparation
