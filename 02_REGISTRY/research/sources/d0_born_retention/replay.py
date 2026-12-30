@@ -16,8 +16,8 @@ PARENT = HERE.with_name("d0_born_splitter")
 # Parent 4cd75a78d7a9c80436a8db3d9fd2996838a51089, accepted in 70c9e25eb.
 CHECKER = "9664baaeac5c074b8f0d2609ac5dcd40e4999ec76f87cb3e697489bada0ce374"
 MANIFEST = "b484f4adfbb7fa8dab307acf20a2e570ca9ed09b8b75adddf1dd9a2fcc81937f"
-MODULES = "Route Answers Target Descent Three Interval Lottery Reader Criterion Example Relabel Agreement Joint Coupling Bound One Shuffle Common Diagonal Upper".split()
-TARGETS = "steer forced smaller vanishes three_zero no_three law_pick in_pool continues finishes two square_iff_pairs square_iff_single third_excluded zero_threshold inhabited common_table alternative agreement support recovered change_pairing any_iff_keep any_zero pairs_and_pairing hide_marginals hidden_cost half_or_overlap robust_event robust_depth impossible_at_zero best_guess one_trial detect single_bit_iff pairs_and_bit exchange_bit flat_retains flat_pairs common_success common_failure diagonal_join diagonal_cost on_image honest_event overlap_event paired_union robust_implement twice_overlap".split()
+MODULES = "Route Answers Target Descent Three Interval Lottery Reader Criterion Example Relabel Agreement Joint Coupling Bound One Shuffle Common Diagonal Upper Approx Plan Tree Finite Early".split()
+TARGETS = "steer forced smaller vanishes three_zero no_three law_pick in_pool continues finishes two square_iff_pairs square_iff_single third_excluded zero_threshold inhabited common_table alternative agreement support recovered change_pairing any_iff_keep any_zero pairs_and_pairing hide_marginals hidden_cost half_or_overlap robust_event robust_depth impossible_at_zero best_guess one_trial detect single_bit_iff pairs_and_bit exchange_bit flat_retains flat_pairs common_success common_failure diagonal_join diagonal_cost on_image honest_event overlap_event paired_union robust_implement twice_overlap paid end_probe fork_probe begin_probe build_list two_lists finite_three early_pair early_stop".split()
 
 CONTROL = """
 open D0Audit.Splitter D0Audit.Splitter.Board D0Audit.Splitter.Board.Retention
@@ -60,6 +60,18 @@ example {P : VerificationProtocol} {code : Bool → P.State}
     (V : VerificationContract P) (diff : code false ≠ code true)
     (init : D.amp s = start) : ¬ CanKeep (flat D) P code := by
   exact (common_failure A V diff init).2.2.1
+
+example (init : D.amp s = start) : Falsifier A {1,2,3} s 1 5 (1/512) (3/8) := by
+  fail_if_success have bad : (1:ℝ)/2 ≤ 2^4 * halfCell 1 ^ 2 := by norm_num [halfCell]
+  fail_if_success have bad : (6*(2:ℝ)^5-3)*(1/360) < 3/8 := by norm_num
+  exact finite_three A law init (i := 1) (j := 2) (k := 3)
+    (by decide) (by decide) (by decide)
+    (by norm_num [halfCell]) (by norm_num) (by norm_num) (by norm_num)
+
+example (init : D.amp s = start) :
+    ∃ R : D.Protocol uniform, (∀ h, R.Finishes h) ∧ Same R A 1 ∧ Same R A 2 ∧
+      (7:ℝ)/18 ≤ uniform.real (R.stopped s 1) := by
+  exact early_pair law A init (by decide : (1:Addr) ≠ 2)
 """
 
 
