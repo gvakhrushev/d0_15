@@ -1,7 +1,7 @@
 import D0.Condensed.IncrementMetricExample
 
 /-!
-# Exact minimax error on the residue archive for the concrete metric
+# Exact minimax error on the residue archive for every signed response
 
 An arbitrary decoder can use the entire permitted residue, including
 data beyond the visible letters. Two real archive threads agree even
@@ -54,68 +54,114 @@ theorem same_residue {s t : History} {n j : ℕ} (h : Agree n s t) (hj : j ≤ t
     apply Fin.ext
     rw [lift_step, lift_step, ih (by omega), if_congr he rfl rfl]
 
-def reverseAfter (n : ℕ) : D0Continuum := embed (fun i => decide (i < n))
+/-- The two histories have a common prefix and common final tail. They
+differ only on a *finite* block, with signs chosen for one tested entry. -/
+def block (A : ℕ → Mat) (n k : ℕ) (a b : Fin 4) (up : Bool) : History :=
+  fun i => if n ≤ i ∧ i < n+k then
+    (if up then decide (0 ≤ A i a b) else decide (A i a b < 0)) else true
 
-theorem agree_after (n j : ℕ) (h : j ≤ threshold n) :
-    archiveStageProj j allA = archiveStageProj j (reverseAfter n) :=
-  same_residue (n := n) (s := fun _ => true) (t := fun i => decide (i<n))
-    (fun _ hi => (decide_eq_true hi).symm) h
+theorem block_gap (A : ℕ → Mat) (n k : ℕ) (a b : Fin 4) (m : ℕ) (hm : n+k ≤ m) :
+    observed A m (embed (block A n k a b true)) a b -
+    observed A m (embed (block A n k a b false)) a b =
+      2 * ∑ i ∈ Finset.range k, |A (n+i) a b| := by
+  obtain ⟨l, rfl⟩ := Nat.exists_eq_add_of_le hm
+  simp only [observed, add_apply, add_sub_add_left_eq_sub, deviation_apply, beta_embed]
+  rw [← Finset.sum_sub_distrib, Finset.sum_range_add, Finset.sum_range_add]
+  rw [Finset.sum_eq_zero (s := Finset.range n) (fun i hi => by
+      have e : ¬ (n ≤ i ∧ i < n+k) := by have := Finset.mem_range.mp hi; omega
+      simp only [block, if_neg e, sub_self]), zero_add]
+  rw [Finset.sum_eq_zero (s := Finset.range l) (fun i _ => by
+      have e : ¬ (n ≤ n+k+i ∧ n+k+i < n+k) := by omega
+      simp only [block, if_neg e, sub_self]), add_zero, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i hi
+  have e : n ≤ n+i ∧ n+i < n+k := by have := Finset.mem_range.mp hi; omega
+  simp only [block, if_pos e]
+  rcases le_or_gt 0 (A (n+i) a b) with h | h
+  · simp [sign, h, not_lt.mpr h, abs_of_nonneg h, two_mul]
+  · simp [sign, h, not_le.mpr h, abs_of_neg h, two_mul, sub_eq_add_neg]
 
-theorem reverse_amount (n k : ℕ) :
-    amount (n+k) (reverseAfter n) = 1 - 2*(1/2 : ℝ)^n + (1/2 : ℝ)^(n+k) := by
-  induction k with
-  | zero =>
-    simp only [Nat.add_zero, amount, reverseAfter, beta_embed]
-    rw [show (∑ i ∈ Finset.range n, sign (decide (i<n)) * weight i) =
-        ∑ i ∈ Finset.range n, weight i from Finset.sum_congr rfl
-        (fun i hi => by simp [sign, Finset.mem_range.mp hi])]
-    rw [weight_sum]
-    ring
-  | succ k ih =>
-    unfold amount at *
-    rw [← Nat.add_assoc, Finset.sum_range_succ, ih]
-    have h : sign (beta (reverseAfter n) (n+k)) = -1 := by
-      simp [reverseAfter, sign]
-    rw [h, weight, pow_succ]
-    ring
+variable {p B : ℝ} {u : Data p B D0Continuum} {A : ℕ → Mat}
 
-theorem reverse_endpoint (n : ℕ) :
-    exampleData.endpoint (reverseAfter n) =
-      minkowski4 + (1 - 2*(1/2 : ℝ)^n) • sample := by
-  apply sample_limit
-  have h := dyadic_zero.const_add (1 - 2*(1/2 : ℝ)^n)
-  rw [add_zero] at h
-  apply h.congr'
-  filter_upwards [eventually_ge_atTop n] with m hm
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hm
-  exact (reverse_amount n k).symm
+/-- An exact test using only sums of absolute values on finite blocks.
+In particular any failed accuracy claim has a finite obstruction. -/
+theorem residue_iff (hp : 0 < p) (h1 : p ≤ 1) (hs : u.stage = observed A)
+    {n j : ℕ} (start : n = 0 ∨ Records.stage n ≤ j) (last : j ≤ threshold n) (ε : ℝ) :
+    (∃ f : ArchivePoints j → Mat, ∀ (x : D0Continuum) (a b : Fin 4),
+      |u.endpoint x a b - f (archiveStageProj j x) a b| ≤ ε) ↔
+      ∀ k (a b : Fin 4), (∑ i ∈ Finset.range k, |A (n+i) a b|) ≤ ε := by
+  have ht (x : D0Continuum) (a b : Fin 4) :
+      Tendsto (fun m => observed A m x a b) atTop (𝓝 (u.endpoint x a b)) := by
+    rw [← hs]
+    exact u.tendsto_entry hp h1 x a b
+  constructor
+  · rintro ⟨f, hf⟩ k a b
+    let x := embed (block A n k a b true)
+    let y := embed (block A n k a b false)
+    have he : archiveStageProj j x = archiveStageProj j y := by
+      apply same_residue _ last
+      intro i hi
+      simp [block, Nat.not_le.mpr hi]
+    have hd : u.endpoint x a b - u.endpoint y a b =
+        2 * ∑ i ∈ Finset.range k, |A (n+i) a b| := by
+      apply tendsto_nhds_unique ((ht x a b).sub (ht y a b))
+      apply tendsto_const_nhds.congr'
+      filter_upwards [eventually_ge_atTop (n+k)] with m hm
+      exact (block_gap A n k a b m hm).symm
+    have hu := (abs_le.mp (hf x a b)).2
+    rw [he] at hu
+    linarith [(abs_le.mp (hf y a b)).1]
+  · intro h
+    have read : ReadsAt j (observed A n) := by
+      rcases start with rfl | hn
+      · exact ⟨fun _ => minkowski4, fun x => by simp [observed, deviation]⟩
+      · exact (observed_reads A n).mono hn
+    obtain ⟨f, hf⟩ := read
+    refine ⟨f, fun x a b => ?_⟩
+    rw [hf]
+    apply le_of_tendsto ((ht x a b).sub_const _).abs
+    filter_upwards [eventually_ge_atTop n] with m hm
+    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hm
+    simp only [observed, add_apply, add_sub_add_left_eq_sub, deviation_apply,
+      Finset.sum_range_add, add_sub_cancel_left]
+    refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+    simpa only [abs_mul, abs_sign, one_mul] using h k a b
 
-theorem amount_error (n m : ℕ) (x : D0Continuum) (hm : n ≤ m) :
-    |amount m x - amount n x| ≤ (1/2 : ℝ)^n := by
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hm
-  rw [amount, amount, Finset.sum_range_add, add_sub_cancel_left]
-  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-  have he (i : ℕ) : |sign (beta x i) * weight i| = weight i := by
-    rw [abs_mul, abs_sign, one_mul, abs_of_nonneg (by unfold weight; positivity : 0 ≤ weight i)]
-  simp_rw [he]
-  have hs := weight_sum (n+k)
-  rw [Finset.sum_range_add, weight_sum] at hs
-  linarith [show (0 : ℝ) ≤ (1/2 : ℝ)^(n+k) by positivity]
+theorem exact_iff (hp : 0 < p) (h1 : p ≤ 1) (hs : u.stage = observed A) :
+    CommonStage u.endpoint ↔ ∃ n, ∀ i ≥ n, A i = 0 := by
+  constructor
+  · rintro ⟨n, hn⟩
+    obtain ⟨f, hf⟩ := hn.mono (stage_strict.id_le n)
+    have hz := (residue_iff hp h1 hs (Or.inr le_rfl) (before_threshold n).le 0).mp
+      ⟨f, fun x a b => by rw [hf, sub_self, abs_zero]⟩
+    refine ⟨n, fun i hi => ?_⟩
+    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hi
+    ext a b
+    have h := hz (k+1) a b
+    rw [Finset.sum_range_succ] at h
+    apply abs_nonpos_iff.mp
+    exact (le_add_of_nonneg_left (Finset.sum_nonneg (fun _ _ => abs_nonneg _))).trans h
+  · rintro ⟨n, hn⟩
+    obtain ⟨f, hf⟩ := (residue_iff hp h1 hs (Or.inr le_rfl) (before_threshold n).le 0).mpr
+      (fun k a b => by simp [hn _ (Nat.le_add_right n _)])
+    refine ⟨Records.stage n, f, fun x => ?_⟩
+    ext a b
+    exact (sub_eq_zero.mp (abs_nonpos_iff.mp (hf x a b))).symm
 
 lemma sample_bound (i j : Fin 4) : |sample i j| ≤ 13/40 := by
   have h := exampleData.endpoint_bound zero_lt_one le_rfl allA i j
   rw [sample_attains.1, add_apply, add_sub_cancel_left] at h
   simpa only [inv_one, Real.rpow_one] using h
 
-theorem example_error (n : ℕ) (x : D0Continuum) (a b : Fin 4) :
-    |exampleData.endpoint x a b - observed signal n x a b| ≤ (13/40) * (1/2 : ℝ)^n := by
-  apply le_of_tendsto
-    ((exampleData.tendsto_entry zero_lt_one le_rfl x a b).sub_const _).abs
-  filter_upwards [eventually_ge_atTop n] with m hm
-  unfold signal
-  rw [example_stage, observed_dyadic, add_apply, add_apply, add_sub_add_left_eq_sub,
-    smul_apply, smul_apply, smul_eq_mul, smul_eq_mul, ← sub_mul, abs_mul, mul_comm]
-  exact mul_le_mul (sample_bound a b) (amount_error n m x hm) (abs_nonneg _) (by norm_num)
+theorem sample_block (n k : ℕ) (a b : Fin 4) :
+    (∑ i ∈ Finset.range k, |signal (n+i) a b|) =
+      (1/2 : ℝ)^n * (1 - (1/2 : ℝ)^k) * |sample a b| := by
+  rw [← weight_sum, Finset.mul_sum, Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [signal, smul_apply, smul_eq_mul, abs_mul,
+    abs_of_nonneg (show 0 ≤ weight (n+i) by unfold weight; positivity)]
+  simp only [weight, Nat.add_assoc, pow_add]
 
 /-- Exact uniform error for any rule on a full observed residue. -/
 theorem archive_accuracy {n j : ℕ} (start : Records.stage n ≤ j) (last : j ≤ threshold n)
@@ -123,19 +169,21 @@ theorem archive_accuracy {n j : ℕ} (start : Records.stage n ≤ j) (last : j �
     (∃ readout : ArchivePoints j → Mat, ∀ (x : D0Continuum) (a b : Fin 4),
       |exampleData.endpoint x a b - readout (archiveStageProj j x) a b| ≤ ε) ↔
       13/40 * (1/2 : ℝ)^n ≤ ε := by
+  have he : exampleData.stage = observed signal := funext fun m =>
+    funext fun x => tower_stage _ _ signal_symm m x
+  rw [residue_iff zero_lt_one le_rfl he (Or.inr start) last]
+  simp_rw [sample_block]
   constructor
-  · rintro ⟨d, hd⟩
-    have h := (abs_le.mp (hd allA 1 1)).2
-    have k := (abs_le.mp (hd (reverseAfter n) 1 1)).1
-    rw [sample_attains.1, add_apply, agree_after n j last] at h
-    rw [reverse_endpoint, add_apply, smul_apply, smul_eq_mul] at k
-    rw [show sample 1 1 = 13/40 by rfl] at h k
-    linarith
   · intro h
-    obtain ⟨d, hd⟩ := (observed_reads signal n).mono start
-    refine ⟨d, fun x a b => ?_⟩
-    rw [hd]
-    exact (example_error n x a b).trans h
+    have ht := ((dyadic_zero.const_sub 1).const_mul ((1/2 : ℝ)^n)).mul_const |sample 1 1|
+    have hb := le_of_tendsto ht (Eventually.of_forall fun k => h k 1 1)
+    norm_num [show sample 1 1 = 13/40 by rfl] at hb
+    linarith
+  · intro h k a b
+    refine le_trans (mul_le_mul_of_nonneg_right
+      (mul_le_of_le_one_right (by positivity) (sub_le_self _ (by positivity))) (abs_nonneg _)) ?_
+    rw [mul_comm]
+    exact (mul_le_mul_of_nonneg_right (sample_bound a b) (by positivity)).trans h
 
 theorem no_exact_stage : ¬ CommonStage exampleData.endpoint := by
   rintro ⟨n, hn⟩
