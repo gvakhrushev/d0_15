@@ -124,7 +124,7 @@
       "id": "WRK-D0-SCALE-INTERPOLATION",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "PLANNED",
+      "state": "IN_PROGRESS",
       "affected_claims": [
         "D0-RG-001"
       ],
