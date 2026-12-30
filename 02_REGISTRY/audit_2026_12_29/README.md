@@ -97,6 +97,8 @@ python3 -B tools/task_queue.py --all-prs
 - Две отдельные приёмки охватили [81 модуль](https://github.com/gvakhrushev/d0_15/blob/4b747cc534558da9ef1bedf8d1b7045304f75afa/02_REGISTRY/research/sources/d0_proof_architecture_intake_2026_11_29/INPUTS.json) и [ещё 38](https://github.com/gvakhrushev/d0_15/blob/4b747cc534558da9ef1bedf8d1b7045304f75afa/02_REGISTRY/research/sources/d0_proof_architecture_compatible_intake_2026_12_05/manifest.json). Все 119 напрямую импортированы в [ProofArchitectureIntake](https://github.com/gvakhrushev/d0_15/blob/4b747cc534558da9ef1bedf8d1b7045304f75afa/03_FORMALIZATION/D0/Research/ProofArchitectureIntake.lean). У 117 файлов совпадают все байты, у двух удалены только пустые строки в конце.
 - При второй приёмке пять модулей не собрались, сборку 14 зависимых пропустили. Ещё два собрались, но остались за пределами приёмки из-за различия версий сертификата, на который ведёт символическая ссылка.
 
+[Изолированный повтор](../../90_ARCHIVE/d0_consolidation_2026_12_23/lean_402/README.md) собирает эти 21 модуль с их исходными зависимостями. В частности, в проверенной основной версии базис внешней алгебры упорядочен по `roleCode`, хотя комментарий называет `roleOrderIndex`. Знаки 12 из 32 разрешённых вставок расходятся до смены знаков базисных векторов. Повтор сохраняет границу прежней приёмки.
+
 В [исходном отчёте](https://github.com/gvakhrushev/d0_15/blob/e9a3a87dd0ce46e74e4a41fcfad26e98e7e0fe39/02_REGISTRY/research/D0_PROOF_ARCHITECTURE_AND_FORMALIZATION.md#L1-L5) не зафиксирован полный состав утверждений C0. Из числа модулей нельзя получить процент формализации теории.
 
 ## Что изменилось в ссылках Lean
