@@ -189,6 +189,8 @@ label nor a digest supplied in a PR description grants permission. The command
 | `december-b` | `0b43411e51333bae73899e5faa390d2191b16b4becf41430c966b76bf7460fd6` | B1, B2, B4, B44-front and the original study (993 paths) |
 | `december-c` | `f4d15c57a9dd42ddd7553604692ee8dbd79a0a116e7087270e36ab5668990561` | C1 through C12 (1370 paths) |
 | `december-d` | `c6287c177b29da19b04abb97a4dfb760cea03589838b5d97739c98d3f8b2cc63` | D3, D4 and D8 through D23 (962 paths) |
+| `core-local-evidence` | `0769659891583a521e6ab704259058f9328f33711712921fec91924faeab55e1` | Local access, adaptive readings and 42 coordinate limits (8 paths) |
+| `core-comparison-boundaries` | `cbc9ac528b1f8631d4a65f5679ba4c13cf6459eb8387f74ebacc71ef41cf4a97` | Frequency, recoding, saturation and capacity examples (7 paths) |
 | `core-agreement-and-row-error` | `22d07e79ebcbc1f0c1c33957b186610c1cf4b46add47eddf55820376309e37e4` | Report agreement, fibre descent and a four-coordinate error estimate (8 paths) |
 | `core-variation-focusing-and-mass` | `85c2109519a40c617d4a09bd33c500cc82acbbd3ab1cc975a265a067bb51c01c` | Metric variation, waves, focusing, ADM and Kerr–Newman examples (14 paths) |
 | `core-support` | `45d313b118f8eac0e8a384ea85f9a5847340fa3c934d67229c9e2b39c0684ac5` | Scoped Core Paper modules, finite tests and reading guide (37 paths) |
@@ -215,6 +217,8 @@ label nor a digest supplied in a PR description grants permission. The command
 | `core-prefix-arithmetic` | `e1c061de3e8b1577610148188f221b4c2a87e4b7d7c2e7eedf7c27d766531dc3` | Preserve coordinate differences and matrix rank in the finite examples of Tracks 28 and 29 (2 existing programs) |
 | `core-regressions` | `a6b903819493366e8b46e2741555620e2f355251a03b235c532caa46bce45d15` | Exact R5 bounds and numerical checks for Tracks 10, 21, 22 and 23, with their guide and inventory (7 paths) |
 | `comparison-archive` | `d88fea7b0e0c85552f2217abde4c3bccace38fb44ea4f8f831d79007f879b8a8` | Preparation, observation and comparison from [PR 535](https://github.com/gvakhrushev/d0_15/pull/535), first reviewed snapshot (40 additions) |
+| `december-m1-repetition` | `776a0c3cfe71eb7beb65bf40d03deef6365eb16a16c1f6bba8161cf710578d06` | Calibration and loss on the first handover in [PR 646](https://github.com/gvakhrushev/d0_15/pull/646) (2 paths) |
+| `december-m1-carried` | `90da5b12985ef6eba729c75cf960082876e2f0d13d063a2d04221fe42728b9d5` | Comparison after a change of readings in [PR 656](https://github.com/gvakhrushev/d0_15/pull/656) (3 paths) |
 | `december-m1-substitution` | `783305b832d45e9d4164c08705a66b96a8e7c1b2e36d0ea1b18a01546baf67e8` | Order comparisons under controlled swaps in [PR 644](https://github.com/gvakhrushev/d0_15/pull/644) (3 paths) |
 | `december-m1-jump` | `e1d66f238bc31088b65baaf03d8d83c7439133f57700865568f52f07977fb7b8` | D8 §§32–40 and their replay in [PR 625](https://github.com/gvakhrushev/d0_15/pull/625) |
 | `december-b10c` | `62186cc1a790adac9837937ed063c7b01fa7621f2aeaa2e395a7b42b3deec900` | Check the B10c continuation after SVD failure, close the B9 input file and test the solver. Preserve all original logs (4 paths) |
@@ -331,6 +335,18 @@ entries. The FLRW metric and the coefficients of the heat series are inputs.
 The time component detects the trace coefficient where the scalar derivative
 is nonzero. A positive constant scalar alone leaves the coefficient free.
 The large-radius density limit is distinct from the small-time expansion.
+
+**Two distinct D8 comparisons.**
+
+[PR 646](https://github.com/gvakhrushev/d0_15/pull/646) compares noisy readings
+against a shared standard. The [first handover](https://github.com/gvakhrushev/d0_15/blob/0cdc2b8ce515f31b5e309a505bcffe2c5ae67597/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/REPEAT_ORIGIN_RU.md)
+has its own test. A late comparison alone does not set the handover deadline.
+
+[PR 656](https://github.com/gvakhrushev/d0_15/pull/656) studies
+[transport of readings](https://github.com/gvakhrushev/d0_15/blob/fb4f507d069d71b60438e2510603813b5cc25a98/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/CARRIED_RU.md)
+under the extended comparison protocol of the D8 studies. Its counterexample
+shows why finite routes alone do not provide the required common comparison.
+Each receipt admits only its own new files. Both results remain drafts.
 
 **Controlled swaps in [#644](https://github.com/gvakhrushev/d0_15/pull/644).**
 
