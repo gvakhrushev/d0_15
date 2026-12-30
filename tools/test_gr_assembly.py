@@ -2005,6 +2005,37 @@ class AssemblyTests(unittest.TestCase):
             with self.subTest(extra=other), self.assertRaises(ValueError):
                 d.check_paths(key, {**paths, other: ("100644", "100644", "M")})
 
+    def test_repetition_and_carried_readings_have_separate_receipts(self):
+        import gr_drafts as d
+
+        root = d.PACKAGE + "work/D8/M1/"
+        addition = ("000000", "100644", "A")
+        edit = ("100644", "100644", "M")
+        studies = {
+            "december-m1-repetition": ("REPEAT_ORIGIN_RU.md", "check_repeat_origin.py"),
+            "december-m1-carried": ("CARRIED_RU.md", "check_carried.py", "carried.txt"),
+        }
+        for key, names in studies.items():
+            paths = {root + name: addition for name in names}
+            self.assertEqual(d.check_paths(key, paths), d.GUIDE)
+            for other in studies.keys() - {key}:
+                cross = {root + name: addition for name in studies[other]}
+                for wrong in (cross, {**paths, **cross}):
+                    with self.subTest(batch=key, cross=wrong), self.assertRaises(ValueError):
+                        d.check_paths(key, wrong)
+            for path in paths:
+                rest = paths.copy()
+                del rest[path]
+                with self.subTest(removed=path), self.assertRaises(ValueError):
+                    d.check_paths(key, rest)
+                for mode in (edit, ("000000", "100755", "A"), ("000000", "120000", "A")):
+                    with self.subTest(path=path, mode=mode), self.assertRaises(ValueError):
+                        d.check_paths(key, {**paths, path: mode})
+            for extra in (root + "check_m1.py", root + "SUBSTITUTION_RU.md", d.GUIDE,
+                          "02_REGISTRY/gr_assembly/GRFinish.lean", "00_WORK/manifest.json"):
+                with self.subTest(batch=key, extra=extra), self.assertRaises(ValueError):
+                    d.check_paths(key, {**paths, extra: edit})
+
     def test_substitution_appendix_does_not_authorize_changes_to_the_m1_ledger(self):
         import gr_drafts as d
 
