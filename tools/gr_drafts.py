@@ -377,6 +377,12 @@ def check_paths(batch, paths):
         if paths != {folder + name: ("000000", "100644", "A") for name in names}:
             raise ValueError("Only the additions for the selected D8 study may be delivered")
         return GUIDE
+    if batch == "december-m1-two-signs":
+        folder = PACKAGE + "work/D8/M1/"
+        names = ("TWO_SIGNS_RU.md", "check_two_signs.py", "two_signs.txt")
+        if paths != {folder + name: ("000000", "100644", "A") for name in names}:
+            raise ValueError("Only the three additions for the D8 two-sign test may be delivered")
+        return GUIDE
     if batch == "december-m1-substitution":
         folder = PACKAGE + "work/D8/M1/"
         names = ("SUBSTITUTION_RU.md", "check_substitution.py", "substitution.txt")

@@ -222,6 +222,7 @@ label nor a digest supplied in a PR description grants permission. The command
 | `core-regressions` | `a6b903819493366e8b46e2741555620e2f355251a03b235c532caa46bce45d15` | Exact R5 bounds and numerical checks for Tracks 10, 21, 22 and 23, with their guide and inventory (7 paths) |
 | `comparison-archive` | `d88fea7b0e0c85552f2217abde4c3bccace38fb44ea4f8f831d79007f879b8a8` | Preparation, observation and comparison from [PR 535](https://github.com/gvakhrushev/d0_15/pull/535), first reviewed snapshot (40 additions) |
 | `december-m1-repetition` | `776a0c3cfe71eb7beb65bf40d03deef6365eb16a16c1f6bba8161cf710578d06` | Calibration and loss on the first handover in [PR 646](https://github.com/gvakhrushev/d0_15/pull/646) (2 paths) |
+| `december-m1-two-signs` | `ff0bb5b09e64650bb37b9ac58f530902772a92e1a079696fcb451a04f12d978a` | Two signs on a fixed path and the obstruction for all routes in [PR 686](https://github.com/gvakhrushev/d0_15/commit/5e86afc9945a2bd7f8fe1d5d357109fa5f9195be) |
 | `december-m1-carried` | `90da5b12985ef6eba729c75cf960082876e2f0d13d063a2d04221fe42728b9d5` | Comparison after a change of readings in [PR 656](https://github.com/gvakhrushev/d0_15/pull/656) (3 paths) |
 | `december-m1-substitution` | `783305b832d45e9d4164c08705a66b96a8e7c1b2e36d0ea1b18a01546baf67e8` | Order comparisons under controlled swaps in [PR 644](https://github.com/gvakhrushev/d0_15/pull/644) (3 paths) |
 | `december-m1-jump` | `e1d66f238bc31088b65baaf03d8d83c7439133f57700865568f52f07977fb7b8` | D8 §§32–40 and their replay in [PR 625](https://github.com/gvakhrushev/d0_15/pull/625) |
@@ -282,6 +283,13 @@ are checked separately in each of the three planes. This calculation leaves
 cross-coupled completions and disconnected finite-amplitude branches open.
 The programs retain their research status. No application or decision of
 the accepted family changes.
+
+**Two signs on the same route in [PR 686](https://github.com/gvakhrushev/d0_15/pull/686).**
+The note tests whether a fixed receiver can preserve both signs on
+every allowed route when each bit is read from a finite prefix of the
+full archive. The obstruction uses that class of routes and that access
+rule. The three additions are the argument, its finite check and the
+recorded output. Earlier readings and their evidence stay unchanged.
 
 **D8 readings and reference selection.**
 
