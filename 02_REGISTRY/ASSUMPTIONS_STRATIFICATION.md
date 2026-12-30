@@ -67,6 +67,21 @@ check the remaining input.
   [determinant estimate](../03_FORMALIZATION/D0/Condensed/CondensedEinsteinBianchi.lean)
   passes a supplied gap to a limit of perturbations at a fixed coordinate.
   The background and the choice of coordinate matter for this statement.
+* The [density variation](../00_CORE_PAPER/D0_CORE_PAPER.md#what-varies-in-the-density)
+  fixes the symmetric matrix called `Ric` and supplies the source variation.
+  For stationary data, fibre agreement of the metric, cosmological term
+  and stress matrix implies agreement of the curvature matrix. The
+  [wave profiles](../00_CORE_PAPER/D0_CORE_PAPER.md#which-waves-have-a-domain-of-dependence)
+  assume their own propagation speed and initial data.
+* The [ADM split](../00_CORE_PAPER/D0_CORE_PAPER.md#what-does-the-constraint-on-a-slice-determine)
+  assumes scalar curvature and extrinsic data on the slice. Positive
+  determinant alone permits two negative spatial directions. The
+  [expansion bound](../00_CORE_PAPER/D0_CORE_PAPER.md#how-long-can-a-negative-expansion-stay-finite)
+  assumes the scalar evolution law and a sign condition on its source.
+* The [radial flux](../00_CORE_PAPER/D0_CORE_PAPER.md#what-does-the-radial-flux-determine)
+  recovers the mass parameter for either sign. The family supplies positive
+  mass and the area bound. The [radius formulas](../00_CORE_PAPER/D0_CORE_PAPER.md#when-do-the-radius-formulas-give-real-roots)
+  require $M^2\ge a^2+Q^2$ to give real roots.
 * [Matrix gluing](../03_FORMALIZATION/D0/GRClosure/NonlinearCurved4DGR.lean)
   assumes overlap agreement. It does not furnish a smooth metric or
   heat-trace asymptotics. Check the geometric hypotheses of reconstruction

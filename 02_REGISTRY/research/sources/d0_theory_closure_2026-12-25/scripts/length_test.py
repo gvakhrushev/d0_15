@@ -7,6 +7,9 @@
 5) нелокальная цена sqrt(V): степень однородности 2, проходит М1, но ячейка отдельно не повторяется
 6) локальность: конечный радиус разностей <=> сумма местных слагаемых (обращение Мёбиуса)
 7) ровная монета из неравных букв: p*p^2 = p^2*p в Q(sqrt5)"""
+if not __debug__:
+    raise SystemExit("Для проверки нужны assert. Запустите без -O и PYTHONOPTIMIZE.")
+
 import random, itertools
 from fractions import Fraction as F
 R=random.Random(5); D=range(4); eta=[1,-1,-1,-1]

@@ -19,7 +19,9 @@ if not __debug__:
 from vp_track20_curved_bianchi_seeley_dewitt import flrw_perturbed_div0
 from vp_track23_einstein_maxwell_spectral_a4 import check_source
 from vp_track25_kottler_sm_rg import check_kottler, profile
-from vp_track28_condensed_liquid_propinquity import finite_real, pliquid_dist as p_liquid_dist
+from vp_track28_condensed_liquid_propinquity import (
+    absolute_gap, finite_real, pliquid_dist as p_liquid_dist,
+)
 
 CONDENSED = Path(__file__).resolve().parents[1] / "03_FORMALIZATION" / "D0" / "Condensed"
 POINTS = tuple(itertools.product((0, 1), repeat=8))
@@ -66,28 +68,36 @@ PHI = (1.0 + math.sqrt(5.0)) / 2.0
 PHI_INV = 1.0 / PHI
 
 
-def mat_transpose(a: list[list[float]]) -> list[list[float]]:
+def mat_transpose(a):
     check_array(a)
     return [[a[j][i] for j in range(4)] for i in range(4)]
 
 
-def mat_mul(a: list[list[float]], b: list[list[float]]) -> list[list[float]]:
+def exact_matrix(a) -> list[list[F]]:
+    """Preserve the supplied entries, including the actual binary values of floats."""
     check_array(a)
-    check_array(b)
-    return [
+    return [[F(x) for x in row] for row in a]
+
+
+def mat_mul(a, b) -> list[list[F]]:
+    a, b = exact_matrix(a), exact_matrix(b)
+    out = [
         [sum(a[i][k] * b[k][j] for k in range(4)) for j in range(4)]
         for i in range(4)
     ]
+    check_array(out)
+    return out
 
 
-def mat_add(a: list[list[float]], b: list[list[float]]) -> list[list[float]]:
-    check_array(a)
-    check_array(b)
-    return [[a[i][j] + b[i][j] for j in range(4)] for i in range(4)]
+def mat_add(a, b) -> list[list[F]]:
+    a, b = exact_matrix(a), exact_matrix(b)
+    out = [[a[i][j] + b[i][j] for j in range(4)] for i in range(4)]
+    check_array(out)
+    return out
 
 
-def mat_det4(a: list[list[float]]) -> float:
-    check_array(a)
+def mat_det4(a) -> F:
+    a = exact_matrix(a)
     total = 0
     for perm in itertools.permutations(range(4)):
         inversions = sum(
@@ -103,13 +113,13 @@ def mat_det4(a: list[list[float]]) -> float:
     return total
 
 
-def mat_max_diff(a: list[list[float]], b: list[list[float]]) -> float:
+def mat_max_diff(a, b) -> float | F:
     check_array(a)
     check_array(b)
-    return max(abs(a[i][j] - b[i][j]) for i in range(4) for j in range(4))
+    return max(absolute_gap(a[i][j], b[i][j]) for i in range(4) for j in range(4))
 
 
-def coframe_metric(e: list[list[float]]) -> list[list[float]]:
+def coframe_metric(e) -> list[list[F]]:
     return mat_mul(mat_mul(mat_transpose(e), ETA4), e)
 
 
@@ -125,7 +135,7 @@ def lorentz_boost_x(beta: float) -> list[list[float]]:
     ]
 
 
-def sym4_of_vec(v: list[float]) -> list[list[float]]:
+def sym4_of_vec(v):
     if len(v) != 10 or not all(map(finite_real, v)):
         raise ValueError("expected ten finite coordinates")
     # (00, 01, 02, 03, 11, 12, 13, 22, 23, 33)
@@ -169,7 +179,7 @@ def test_29a_uniform_det_floor_and_effective_epi_descent() -> None:
         det_g = mat_det4(g)
         det_e = mat_det4(e)
         assert math.isclose(det_e, math.prod(e[i][i] for i in range(4)), rel_tol=1e-14)
-        assert abs(det_g - (-(det_e * det_e))) < 1e-12
+        assert det_g == -(det_e * det_e)
         assert det_g <= -(c_floor * c_floor) + 1e-12
         assert det_g < 0.0
 
@@ -186,7 +196,7 @@ def test_29a_uniform_det_floor_and_effective_epi_descent() -> None:
     for lam in boosts:
         assert mat_max_diff(coframe_metric(lam), ETA4) < 1e-13
 
-    descended: dict[tuple[int, ...], list[list[float]]] = {}
+    descended: dict[tuple[int, ...], list[list[F]]] = {}
     for t in POINTS:
         e_base = base_coframe(t)
         g_expected = coframe_metric(e_base)
@@ -294,7 +304,20 @@ def golden_transfer_sym4(src, u):
 
 
 def check_bad_inputs() -> None:
+    # Adjacent exact entries can have the same binary64 image.
+    n = 2**53
+    a = [[n + 1, float(n), 0, 0], [1., 1., 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+    b = [row[:] for row in a]
+    b[0][0] = float(n)
+    assert mat_max_diff(a, b) == mat_max_diff(b, a) == 1
+    assert mat_det4(a) == 1 and mat_det4(b) == 0
+    assert mat_det4(coframe_metric(a)) == -1 and mat_det4(coframe_metric(b)) == 0
+    assert mat_add(a, [[-x for x in row] for row in b])[0][0] == 1
+    assert mat_mul(a, [[1., 0, 0, 0], [-1., 1., 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])[0][0] == 1
     x = [[0.0, 1.0] for _ in range(10)]
+    u, v = [row[:] for row in x], [row[:] for row in x]
+    u[9][1], v[9][1] = n + 1, float(n)
+    assert p_liquid_sym4_dist(u, v, 1) == 1
     for bad in (x[:-1], x + x[:1], x[:-1] + [[0]], x[:-1] + [[math.nan, 1]],
                 x[:-1] + [[0, math.inf]], [[0]] * 10, [[]] * 10):
         for op, args in ((p_liquid_sym4_dist, (x, bad, 1)), (golden_transfer_sym4, (bad, x))):
