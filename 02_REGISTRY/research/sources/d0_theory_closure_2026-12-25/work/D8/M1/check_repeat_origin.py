@@ -172,6 +172,31 @@ def orders():
     print("rank pairs", len(tables)**2, "sharp example r=s=", witness)
 
 
+def repeated_slots():
+    """A signed witness fixes spectator bits. Count it once per visible mark."""
+    weights = (F(1, 8), F(1, 4), F(5, 8))
+    tables = list(product((0, 1), repeat=4))
+    failed_old_bound = False
+    for width in (2, 3, 8):
+        for a, b in product(tables, repeat=2):
+            # The last mark is exempt. The same rank rule holds for all
+            # fillings, but only one standardized filling witnesses a failure.
+            left = {(u, z): bit for u, bit in enumerate(a) for z in range(width)}
+            right = {(u, z): bit for u, bit in enumerate(b) for z in range(width)}
+            gap = abs(sum(left.values()) - sum(right.values()))
+            marks = {u for u, z in left if u < 3 and left[u, z] != right[u, z]}
+            mass = sum((weights[u] for u in marks), F(0))
+            d = max(k for k in range(4) if sum(weights[:k]) <= mass)
+            excess = max(0, gap - width)
+            need((excess + width - 1) // width <= len(marks) <= d,
+                 "multiplicity of standardized witnesses")
+            need(gap <= width + width*d, "corrected finite bound")
+            if (width, gap, d) == (2, 4, 1):
+                failed_old_bound = gap > width + d
+    need(failed_old_bound, "missing hostile control for duplicate witnesses")
+    print("repeated slots: G=2, d=1, gap=4, uncorrected bound 3, corrected 4")
+
+
 def cyclic():
     # One reader multiplies matrices, the other follows three signed paths.
     def matrix(g):
@@ -235,5 +260,6 @@ if __name__ == "__main__":
     trials()
     conditional_measurements()
     orders()
+    repeated_slots()
     if args.field:
         field()
