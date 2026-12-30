@@ -173,6 +173,122 @@ theorem edge_energy_zero_iff (B H : Matrix n n ℝ) (h : isSymmOffDiag H) :
 
 end
 
+/-! ## The raw equation and the observed answer
+
+T is the load. A check uses the *unprojected* anticommutator at half
+scale. The full class of variations is fixed before H is proposed.
+-/
+
+section
+variable {n : Type} [Fintype n] [DecidableEq n]
+
+def edgeWeak (P H T : Matrix n n ℝ) : Prop :=
+  ∀ K : Matrix n n ℝ, isSymmOffDiag K →
+    trace (K.transpose * ((1/2 : ℝ) • (H * P + P * H) - T)) = 0
+
+theorem edge_raw_test (P H T K : Matrix n n ℝ) (hK : isSymmOffDiag K) :
+    trace (K.transpose * ((1/2 : ℝ) • (H * P + P * H) - T)) =
+      trace (K.transpose * (edgeStiffness P H - T)) := by
+  unfold edgeStiffness
+  rw [hK.1, Matrix.mul_sub, Matrix.mul_sub, Matrix.mul_smul, Matrix.mul_smul,
+    trace_sub, trace_sub, trace_smul, trace_smul,
+    symmOffDiag_projection_trace_transparent K _ hK]
+
+/-- No sign or factorization assumption on P enters this step. -/
+theorem edge_weak_iff (P H T : Matrix n n ℝ)
+    (hH : isSymmOffDiag H) (hT : isSymmOffDiag T) :
+    edgeWeak P H T ↔ edgeStiffness P H = T := by
+  constructor
+  · intro hw
+    apply symmOffDiag_stationarity_implies_edge_equation_eq (edgeStiffness P) H T hH hT
+      (edge_stiffness_preserves_symmOffDiag P)
+    intro K hK
+    exact (edge_raw_test P H T K hK).symm.trans (hw K hK)
+  · intro he K hK
+    rw [edge_raw_test P H T K hK, he, sub_self, Matrix.mul_zero, trace_zero]
+
+/-- One explicit refutation for every wrong candidate. The observer forms
+the projected residual and uses that very matrix as a permitted test. -/
+theorem edge_failed_test (P H T : Matrix n n ℝ) (hT : isSymmOffDiag T)
+    (hne : edgeStiffness P H ≠ T) :
+    let K := edgeStiffness P H - T
+    isSymmOffDiag K ∧ 0 < trace (K.transpose * ((1/2 : ℝ) • (H * P + P * H) - T)) := by
+  intro K
+  have hK : isSymmOffDiag K := by
+    obtain ⟨hs, hd⟩ := edge_stiffness_output P H
+    exact ⟨by unfold K; rw [transpose_sub, hs, hT.1],
+      fun i => by simp [K, hd, hT.2]⟩
+  refine ⟨hK, ?_⟩
+  rw [edge_raw_test P H T K hK]
+  exact lt_of_le_of_ne (trace_transpose_mul_self_nonnegative K)
+    (Ne.symm (mt (trace_transpose_mul_self_eq_zero_iff K).mp (sub_ne_zero.mpr hne)))
+
+theorem edge_kernel_iff (B K : Matrix n n ℝ) (hK : isSymmOffDiag K) :
+    edgeStiffness (capacityCore B) K = 0 ↔ K * B = 0 := by
+  constructor
+  · intro he
+    apply (edge_energy_zero_iff B K hK).mp
+    rw [he, Matrix.mul_zero, trace_zero]
+  · intro hz
+    apply symmOffDiag_orthogonal_to_all_symmOffDiag_is_zero _ (edge_stiffness_output _ _)
+    intro D hD
+    rw [edge_pairing B D K hD hK, hz, Matrix.mul_zero, trace_zero]
+
+/-- All variations are real symmetric matrices with zero diagonal. -/
+def edgeVariations (n : Type) : Submodule ℝ (Matrix n n ℝ) where
+  carrier := {H | isSymmOffDiag H}
+  zero_mem' := ⟨transpose_zero, fun _ => rfl⟩
+  add_mem' := by
+    intro X Y hX hY
+    exact ⟨by rw [transpose_add, hX.1, hY.1], fun i => by rw [add_apply, hX.2, hY.2, add_zero]⟩
+  smul_mem' := by
+    intro a X hX
+    exact ⟨by rw [transpose_smul, hX.1], fun i => by rw [smul_apply, hX.2, smul_zero]⟩
+
+/-- The existing formula, bundled to use rank-nullity on the actual test space. -/
+noncomputable def edgeLinear (P : Matrix n n ℝ) :
+    edgeVariations n →ₗ[ℝ] edgeVariations n where
+  toFun H := ⟨edgeStiffness P H.val, edge_stiffness_output P H.val⟩
+  map_add' X Y := by
+    apply Subtype.ext
+    change edgeStiffness P (X.val + Y.val) = edgeStiffness P X.val + edgeStiffness P Y.val
+    unfold edgeStiffness
+    rw [Matrix.add_mul, Matrix.mul_add, ← smul_add]
+    congr 1
+    ext i j
+    simp only [symmOffDiagPart, add_apply]
+    split <;> ring
+  map_smul' a X := by
+    apply Subtype.ext
+    change edgeStiffness P (a • X.val) = a • edgeStiffness P X.val
+    unfold edgeStiffness
+    rw [Matrix.smul_mul, Matrix.mul_smul, smul_comm a]
+    congr 1
+    ext i j
+    simp only [symmOffDiagPart, add_apply, smul_apply, smul_eq_mul]
+    split <;> ring
+
+/-- Exactly the same loads are read exactly when H B agrees. -/
+theorem edge_load_iff (B H G : Matrix n n ℝ)
+    (hH : isSymmOffDiag H) (hG : isSymmOffDiag G) :
+    edgeStiffness (capacityCore B) H = edgeStiffness (capacityCore B) G ↔ H * B = G * B := by
+  let X : edgeVariations n := ⟨H, hH⟩
+  let Y : edgeVariations n := ⟨G, hG⟩
+  have he : edgeStiffness (capacityCore B) (H - G) =
+      edgeStiffness (capacityCore B) H - edgeStiffness (capacityCore B) G :=
+    congrArg Subtype.val (map_sub (edgeLinear (capacityCore B)) X Y)
+  have hk := edge_kernel_iff B (H - G) (X - Y).property
+  rwa [he, Matrix.sub_mul, sub_eq_zero, sub_eq_zero] at hk
+
+theorem edge_same_load_iff (B H H₀ T : Matrix n n ℝ)
+    (hH : isSymmOffDiag H) (h₀ : isSymmOffDiag H₀)
+    (hs : edgeStiffness (capacityCore B) H₀ = T) :
+    edgeWeak (capacityCore B) H T ↔ H * B = H₀ * B := by
+  subst T
+  exact (edge_weak_iff _ _ _ hH (edge_stiffness_output _ _)).trans (edge_load_iff B H H₀ hH h₀)
+
+end
+
 def edgeLeakP : Matrix (Fin 2) (Fin 2) ℝ :=
   ![![0, 1], ![1, 0]]
 
