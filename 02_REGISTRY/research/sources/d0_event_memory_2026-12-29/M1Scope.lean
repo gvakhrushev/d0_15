@@ -1268,6 +1268,166 @@ theorem fewer_marks :
 end Marks
 
 
+namespace Turn
+
+/-- An edge carries the signed increment for the fixed question, including its
+old condition. No probability distribution or ordering of edges is supplied. -/
+inductive Route {V : Type} (E : V → V → ℤ → Prop) : V → V → ℤ → Prop
+  | rest (x : V) : Route E x x 0
+  | edge {x y : V} {d : ℤ} : E x y d → Route E x y d
+  | join {x y z : V} {a b : ℤ} : Route E x y a → Route E y z b → Route E x z (a+b)
+
+theorem telescope {V : Type} {E : V → V → ℤ → Prop} (f : V → ℤ)
+    (edge : ∀ x y d, E x y d → d = f y - f x) {x y : V} {d : ℤ} (p : Route E x y d) :
+    d = f y - f x := by
+  induction p with
+  | rest => omega
+  | edge h => exact edge _ _ _ h
+  | join _ _ h g => omega
+
+theorem closed_iff {V : Type} (E : V → V → ℤ → Prop) (r : V)
+    (toState : ∀ x, ∃ a, Route E r x a) (fromState : ∀ x, ∃ b, Route E x r b) :
+    (∀ d, Route E r r d → d = 0) ↔
+    ∃ f : V → ℤ, ∀ x y d, E x y d → d = f y - f x := by
+  constructor
+  · intro zero
+    choose f hf using toState
+    refine ⟨f,fun x y d e => ?_⟩
+    obtain ⟨b,hb⟩ := fromState y
+    have one := zero _ ((hf y).join hb)
+    have two := zero _ (((hf x).join (.edge e)).join hb)
+    omega
+  · rintro ⟨f,h⟩ d p
+    have := telescope f h p
+    omega
+
+theorem stationary {V X : Type} [Fintype X] (src dst : X → V) (weight : X → ℝ)
+    (keep : ∀ g : V → ℝ, ∑ e, weight e * g (dst e) = ∑ e, weight e * g (src e))
+    (f : V → ℤ) (d : X → ℤ) (grad : ∀ e, d e = f (dst e) - f (src e)) :
+    ∑ e, weight e * (d e : ℝ) = 0 := by
+  simp_rw [grad, Int.cast_sub, mul_sub]
+  rw [Finset.sum_sub_distrib,keep (fun v => (f v : ℝ)),sub_self]
+
+/-- Complete legal transitions, parsed into atoms of one or two cells. -/
+inductive Atom
+  | h | l | splitL | joinHH
+  deriving DecidableEq
+
+def undo : Atom → Atom
+  | .h => .h
+  | .l => .l
+  | .splitL => .joinHH
+  | .joinHH => .splitL
+
+def source : Atom → List Bool
+  | .h => [true]
+  | .l | .splitL => [false]
+  | .joinHH => [true,true]
+
+theorem reverse_tick : Function.Involutive (List.map undo) := by
+  intro xs
+  have hu : undo ∘ undo = id := by funext a; cases a <;> rfl
+  simp [List.map_map,hu]
+
+def steps : ℕ → List (List Atom)
+  | 0 => [[]]
+  | 1 => [[.h]]
+  | n+2 =>
+    (steps (n+1)).map (Atom.h :: ·) ++
+    (steps n).map (Atom.l :: ·) ++
+    (steps n).map (Atom.splitL :: ·) ++
+    (steps n).map (Atom.joinHH :: ·)
+
+def Z : ℕ → ℕ
+  | 0 => 1
+  | 1 => 1
+  | n+2 => Z (n+1) + 3*Z n
+
+theorem number : ∀ n, (steps n).length = Z n
+  | 0 => rfl
+  | 1 => rfl
+  | n+2 => by
+    simp only [steps,List.length_append,List.length_map,number (n+1),number n]
+    rw [Z]
+    omega
+
+theorem pos : ∀ n, 0 < Z n
+  | 0 => by decide
+  | 1 => by decide
+  | n+2 => by
+    have h := pos (n+1)
+    rw [Z]
+    omega
+
+def leaves (xs : List Atom) : Fin 3 :=
+  match xs.flatMap source with
+  | false :: _ => 0
+  | true :: true :: _ => 1
+  | _ => 2
+
+def count (n : ℕ) (leaf : Fin 3) :=
+  ((steps n).filter (fun w => decide (leaves w = leaf))).length
+
+def flux (n : ℕ) (a : Atom) :=
+  ((steps n).filter (fun w => decide (w.head? = some a))).length
+
+theorem five :
+    (steps 5).length = 40 ∧
+    flux 5 .splitL = 7 ∧ flux 5 .joinHH = 7 ∧
+    count 5 0 = 14 ∧ count 5 1 = 18 ∧ count 5 2 = 8 ∧
+    good (values (count 5 0) (count 5 1) (count 5 2)) ∧
+    count 5 0 ≠ count 5 1 := by
+  exact ⟨by decide,by decide,by decide,by decide,by decide,by decide,
+    good_of_card (by decide),by decide⟩
+
+/-- Coefficients for a given source prefix. The second component allows
+the last H of the prefix to be paired with the first H of the suffix. -/
+def addH (w : ℕ × ℕ) := (w.1 + w.2,w.1)
+def addL (w : ℕ × ℕ) := (2*w.1,0)
+def mass (w : ℕ × ℕ) (n : ℕ) := w.1 * Z (n+1) + w.2 * Z n
+
+theorem difference (w : ℕ × ℕ) (n : ℕ) :
+    mass (addH (addH w)) n = mass (addL w) n +
+      w.2 * Z (n+1) + (w.1+w.2) * Z n := by
+  simp only [mass,addH,addL]
+  ring
+
+theorem strict (w : ℕ × ℕ) (hw : 0 < w.1) (n : ℕ) :
+    mass (addL w) n < mass (addH (addH w)) n := by
+  have h := Nat.mul_pos (show 0 < w.1 + w.2 by omega) (pos n)
+  rw [difference]
+  omega
+
+theorem limit_gap (t a b : ℝ) (ht : 0 < t) (ha : 0 < a) (hb : 0 ≤ b) :
+    0 < t^2 * (b + t*(a+b))/(a + t*b) := by positivity
+
+/-- The two orders after fixing all other outcomes imply symmetry and
+the Fibonacci relation. No normalization or independence is assumed. -/
+theorem two_orders (hh hl lh ll : ℝ) :
+    lh+ll = hh ∧ hl+ll = hh ↔ hl = lh ∧ hh = hl+ll := by
+  constructor <;> rintro ⟨h,g⟩ <;> constructor <;> linarith
+
+def completion (a b : ℕ) : ℕ → ℕ
+  | 0 => b
+  | 1 => a
+  | j+2 => completion a b (j+1) + completion a b j
+
+theorem fib_form (a b n : ℕ) :
+    completion a b (n+1) = Nat.fib (n+1) * a + Nat.fib n * b := by
+  induction n using Nat.twoStepInduction with
+  | zero => simp [completion]
+  | one => simp [completion]
+  | more n h g =>
+    change completion a b (n+1+2) = _
+    rw [completion,g,h]
+    change Nat.fib (n+2)*a + Nat.fib (n+1)*b + (Nat.fib (n+1)*a + Nat.fib n*b) =
+      Nat.fib (n+1+2)*a + Nat.fib (n+2)*b
+    rw [Nat.fib_add_two (n := n+1),Nat.fib_add_two (n := n)]
+    ring
+
+end Turn
+
+
 end D0.EventMemory.Scope
 #print axioms D0.EventMemory.Scope.verification_does_not_force_four
 #print axioms D0.EventMemory.Scope.pair_data_insufficient
@@ -1322,3 +1482,13 @@ end D0.EventMemory.Scope
 #print axioms D0.EventMemory.Scope.Marks.count
 #print axioms D0.EventMemory.Scope.Marks.four_profile
 #print axioms D0.EventMemory.Scope.Marks.fewer_marks
+#print axioms D0.EventMemory.Scope.Turn.closed_iff
+#print axioms D0.EventMemory.Scope.Turn.stationary
+#print axioms D0.EventMemory.Scope.Turn.reverse_tick
+#print axioms D0.EventMemory.Scope.Turn.number
+#print axioms D0.EventMemory.Scope.Turn.five
+#print axioms D0.EventMemory.Scope.Turn.difference
+#print axioms D0.EventMemory.Scope.Turn.strict
+#print axioms D0.EventMemory.Scope.Turn.limit_gap
+#print axioms D0.EventMemory.Scope.Turn.two_orders
+#print axioms D0.EventMemory.Scope.Turn.fib_form

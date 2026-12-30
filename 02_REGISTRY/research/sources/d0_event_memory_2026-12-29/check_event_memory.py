@@ -925,10 +925,142 @@ def periodic_labels():
 
 
 
+def tick_edges(m):
+    """A unit of time permits any family of disjoint local interchanges.
+    Enumerate actual changed boundaries on the board, without using Z.
+    """
+    for shape in tilings(m):
+        cuts = {0}
+        for a in shape:
+            cuts.add(max(cuts)+a)
+        sites = [i for i in range(1,m) if i-1 in cuts and i+1 in cuts]
+        for choose in product(range(2),repeat=len(sites)):
+            move = tuple(i for i,t in zip(sites,choose) if t)
+            if any(a+1 == b for a,b in zip(move,move[1:])):
+                continue
+            new = sorted(cuts.symmetric_difference(move))
+            other = tuple(b-a for a,b in zip(new,new[1:]))
+            yield shape,other,move
+
+
+def full_turn(edges):
+    """Make one periodic clock with no prescribed initial phase."""
+    graph = {}
+    for u,v,move in edges:
+        graph.setdefault(u,[]).append((u,v,move))
+    path = [(None, next(iter(graph)), None)]
+    tour = []
+    while path:
+        at = path[-1][1]
+        if graph[at]:
+            path.append(graph[at].pop())
+        else:
+            tour.append(path.pop())
+    tour = list(reversed(tour[:-1]))
+    assert Counter(tour) == Counter(edges)
+    assert all(a[1] == b[0] for a,b in zip(tour,tour[1:]+tour[:1]))
+    return tour
+
+
+def turn_check():
+    visits = contexts = 0
+    example = None
+    z = [1,1]
+    for m in range(2,11):
+        z.append(z[-1]+3*z[-2])
+        if m < 3:
+            continue
+        edges = list(tick_edges(m))
+        assert len(edges) == len({(a,b) for a,b,d in edges}) == z[m]
+        assert set(edges) == {(b,a,d) for a,b,d in edges}
+        tour = full_turn(edges)
+        visits += len(tour)
+        counts = Counter()
+        cross = Counter()
+        rate = Counter()
+        for u,v,d in tour:
+            if 1 in d:
+                rate[u[0]] += 1
+            for j in range(len(u)+1):
+                prefix = u[:j]
+                counts[prefix] += 1
+                if u[j:j+2] == (1,1):
+                    k = sum(prefix)
+                    cross[prefix] += int(k in d or k+2 in d)
+        assert rate[1] == rate[2] == z[m-2]
+        def ab(alpha):
+            a,b = 1,0
+            for x in alpha:
+                a,b = (a+b,a) if x == 1 else (2*a,0)
+            return a,b
+        for h in list(counts):
+            q = sum(h)
+            if q+3 > m:
+                continue
+            a,b = ab(h)
+            s,d,r = (counts[h+w] for w in ((2,),(1,1),(1,2)))
+            assert counts[h] == a*z[m-q]+b*z[m-q-1] == s+d+r
+            assert s == 2*a*z[m-q-2]
+            assert d-s == b*z[m-q-2]+(a+b)*z[m-q-3] == cross[h] > 0
+            contexts += 1
+        # Omitting every self-transition leaves a closed clock and the same defect.
+        active = full_turn([e for e in edges if e[2]])
+        def masses(run):
+            names = Counter(0 if u[0] == 2 else u[1] for u,v,d in run)
+            return tuple(names[x] for x in (0,1,2))
+        before,after = masses(tour),masses(active)
+        assert before == (2*z[m-2],2*z[m-2]+z[m-3],2*z[m-3])
+        assert after[1]-after[0] == z[m-3]
+        if m == 5:
+            example = before,after,rate[1],rate[2]
+            assert example == ((14,18,8),(11,15,6),7,7)
+            assert profile(before) == 6
+    return visits,contexts,example
+
+
+def two_endpoints():
+    """Independently sum exact full-word multiplicities over partial readings."""
+    conditions = orders = 0
+    fib = [0,1]
+    for _ in range(18):
+        fib.append(fib[-1]+fib[-2])
+    for n in range(2,9):
+        ends = []
+        for a,b in ((1,0),(0,1),(2,1)):
+            v = [b,a]
+            for _ in range(2*n-1):
+                v.append(v[-1]+v[-2])
+            agg = Counter()
+            for w in product((1,2),repeat=n):
+                num = v[w.count(1)]
+                for flags in product((0,1),repeat=n):
+                    agg[tuple(x*f for x,f in zip(w,flags))] += num
+            assert agg[(0,)*n] == fib[2*n]*a+fib[2*n-1]*b
+            for h,c in agg.items():
+                assert c == v[2*n-sum(h)]
+                conditions += 1
+                for i,j in combinations([k for k,t in enumerate(h) if not t],2):
+                    def val(x,y):
+                        q = list(h)
+                        q[i],q[j] = x,y
+                        return agg[tuple(q)]
+                    assert val(2,0) == val(1,1) == val(0,2)
+                    orders += 2
+            ends.append([F(v[2*n-s],v[-1]) for s in range(2*n+1)])
+        for s in range(2*n+1):
+            x,y,z = (e[s] for e in ends)
+            assert min(x,y) <= z <= max(x,y)
+            assert abs(x-y) == F(fib[s],fib[2*n]*fib[2*n-1])
+    return conditions,orders
+
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so the assertions are enabled.")
     controls()
+    print("directed moves, prefix counts, five-cell result =", turn_check())
+    print("cylinder counts and ordered tests =", two_endpoints())
     print("prefix test: words, causal width, block width =", prefix_capacity())
     print("periodic boards, conditions, exchanges, first counts =", periodic_labels())
     print("three separate obligations: inputs =", three_rights())
