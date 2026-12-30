@@ -83,7 +83,7 @@
       "id": "WRK-D0-EDGE-STIFFNESS",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "IN_PROGRESS",
+      "state": "BLOCKED",
       "affected_claims": [
         "D0-OPERATOR-EDGE-STIFFNESS-ORIGIN-001",
         "D0-NO-GO-EDGE-STIFFNESS-SCALAR-LEAKAGE-001"
