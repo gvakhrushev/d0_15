@@ -446,6 +446,341 @@ def lifts():
     print("Retained register, real work and bounded digit expansions checked")
 
 
+def ring_transfer():
+    # A periodic chain with one delivery edge. Test local incidence, stored
+    # energy and invertibility at each step, including the nonuniform front.
+    M, cap = 5, 3
+    edges = [(i, (i+1) % M) for i in range(M)] + [(0, M)]
+
+    def hop(n, b, sign):
+        if abs(n+sign) > cap:
+            return None
+        return n+sign, b-2*sign*n-1
+
+    assert hop(cap, 0, 1) is None and hop(-cap, 0, -1) is None
+    for n0 in (-1, 0, 1):
+        for direction in (1, -1):
+            n = [n0]*M + [0]
+            b = [cap**2-x*x for x in n]
+            start = sum(b)
+            pos = 0
+            order = range(M) if direction == 1 else reversed(range(M))
+            for j, e in enumerate(list(order)+[M], 1):
+                sign = direction if e != M else 1
+                src, dst = edges[e] if sign == 1 else edges[e][::-1]
+                assert pos == src
+                pos = dst
+                old = n[e], b[e]
+                n[e], b[e] = hop(*old, sign)
+                assert hop(n[e], b[e], -sign) == old
+                assert b[e] >= 0 and n[e]**2+b[e] == cap**2
+                boundary = [0]*(M+1)
+                for value, (u, v) in zip(n, edges):
+                    boundary[v] += value
+                    boundary[u] -= value
+                assert boundary == [int(i == pos)-int(i == 0) for i in range(M+1)]
+                x = min(j/M, 1)
+                close(sum(a*a for a in n[:M]), M*((n0+direction*x)**2+x*(1-x)))
+            assert sum(n[:M]) == M*(n0+direction)
+            assert start-sum(b) == M*(1+2*n0*direction)+1
+    print("Actual forward and reverse transfers, Gauss law and local energy checked")
+
+
+def coherent_meter():
+    # Use the path basis |+>, Y|+> and the ordinary ancilla basis.
+    step = 1e-5
+    for s in (-1, -0.3, 0, 0.8, 1):
+        def read(angle):
+            a, b = cos(angle/2), sin(angle/2)
+            x, y, z = a, b*sqrt(1-s*s), b*s
+            close(x*x+y*y+z*z, 1)
+            # Y on path, X on ancilla. Costs 2 and 5 ticks.
+            return 2*x*z, 3.5+1.5*(2*x*y)
+        left, right = read(-step), read(step)
+        phase, price_slope = [(v-u)/(2*step) for u, v in zip(left, right)]
+        close(phase, s)
+        close(phase**2 + (price_slope/1.5)**2, 1, 1e-9)
+
+    # Opposite internal rotations must produce opposite bias signs.
+    gamma = asin(p)
+    def nearest(target, stride):
+        return min(range(0, 90000, stride),
+                   key=lambda k: abs(cexp(1j*(k*gamma-target))-1))
+
+    def rot(k, x, y):
+        a, b = cos(k*gamma), sin(k*gamma)
+        return a*x-b*y, b*x+a*y
+
+    m = nearest(pi/4, 1)
+    for beta in (0.13, 0.01):
+        k = nearest(beta/2, 2)
+        for sign in (-1, 0, 1):
+            angle = -0.45
+            x, y = rot(-m, 1, cexp(1j*angle))
+            x, y = rot(sign*k, x, -1j*y)
+            x, y = rot(m, x, 1j*y)
+            close((x.conjugate()*y).imag, sin(angle+sign*beta), 0.001)
+    print("Coherent receipt tradeoff and detector bias orientation checked")
+
+
+def correlated_cost():
+    # Whole law of three words, a fresh hidden field for each sample.
+    L = 2
+    kappa = w*(1-r**L)/h
+    choices = [(p, (0.53, -0.41, 0.7)), (p*p, (0.25, 0.39, -0.62))]
+
+    def mixture(scale, offsets):
+        joint = {}
+        for weight, angles in choices:
+            laws = [labels(L, scale*t+u) for t, u in zip(angles, offsets)]
+            for a, b, c in product(*laws):
+                prob = weight*laws[0][a]*laws[1][b]*laws[2][c]
+                joint[a+b+c] = joint.get(a+b+c, 0) + prob
+        close(fsum(joint.values()), 1)
+        return bill(joint)
+
+    null = mixture(1, [0]*3)
+    component_bill = fsum(weight*sum(bill(labels(L, a)) for a in angles)
+                          for weight, angles in choices)
+    assert component_bill-null > 0.01
+    for scale in (1, 0.2, 0.02):
+        beta = 0.11*scale
+        mean = scale*fsum(m*sum(a) for m, a in choices)
+        second = scale**2*fsum(m*sum(t*t for t in a) for m, a in choices)
+        for sign in (-1, 1):
+            diff = mixture(scale, [sign*beta]*3)-mixture(scale, [0]*3)
+            target = kappa*(sign*beta*mean + 1.5*beta**2)
+            assert abs(diff-target) <= 12*kappa*beta*(second+3*beta**2)
+    # A 2pi sheet is invisible to every setting.
+    for u in (-0.35, 0, 0.35):
+        close(bill(labels(L, u)), bill(labels(L, u+2*pi)))
+    print("Joint cost with hidden correlations and invisible sheet checked")
+
+
+def mixed(c):
+    response = fsum(j*(c[j, 1]-c[j, -1]) for j in (1, -1))/4
+    control = fsum(c[j, 1]+c[j, -1]-2*c[j, 0] for j in (1, -1))/2
+    return response, control
+
+
+def charge_price():
+    # Box of length 2, transverse area 3, holding time 3. Equal oriented
+    # cells are grouped exactly. Use the limiting success probability w.
+    kappa = w/h
+    length, area, time = 2, 3, 3
+    K = length*time/area
+    answers = []
+    for eta in (1/r, 1/r+2*pi):
+        Z = eta*kappa
+        for n0 in (-1, 0, 2):
+            for n in (4, 8, 16, 64):
+                count = length*time*area*n**4
+                beta = 1/(n*n*area)
+                close(count*beta**2, K)
+                def price_at(q, s):
+                    return count*kappa*area_cost((q/Z+s)*beta)
+                c = {(j, s): price_at(n0+j, s)+7+2*j
+                     for j, s in product((-1, 1), (-1, 0, 1))}
+                R, B = mixed(c)
+                tol = 3*beta**2 + 1e-10
+                close(R, K/eta, tol)
+                close(B, kappa*K, tol)
+                close(R/(4*pi*B), 1/(4*pi*Z), tol)
+                close(price_at(n0+1, 0)+price_at(n0-1, 0)-2*price_at(n0, 0),
+                      R*R/B, tol)
+                # An orientation-dependent price of settings cannot be ignored.
+                R1, B1 = mixed({(j, s): v+0.3*j*s for (j, s), v in c.items()})
+                close(R1-R, 0.3)
+                close(B1, B)
+        answers.append((cexp(1j*eta), R, B))
+    close(answers[0][0], answers[1][0])
+    assert abs(answers[0][1]-answers[1][1]) > 0.1
+    close(answers[0][2], answers[1][2], 1e-8)
+    print("Same tick phases, different transfer responses", *(a[1] for a in answers))
+
+
+def concentration():
+    # Unit box, n^2 longitudinal-time positions. The treatment of the
+    # maximum |sin t|=1 uses the continuous endpoint value for the price.
+    def J(t):
+        return log(2) if abs(sin(t)) == 1 else area_cost(t)
+
+    def f(t):
+        return 0. if abs(sin(t)) == 1 else cos(t)*log_ratio(sin(t))/2
+
+    for u in (0.87, pi/2, 2*pi):
+        assert abs(f(u)) < u
+        for n in (8, 16, 32, 64):
+            beta = 1/n**2
+            for m in (1, n, n*n):
+                x = u/m
+                c = {(d, s): n*n*(m*J(d*x+s*beta)+(n*n-m)*J(s*beta))
+                     for d, s in product((-1, 1), repeat=2)}
+                for d in (-1, 1):
+                    c[d, 0] = n*n*m*J(d*x)
+                R, B = mixed(c)
+                close(R, m*f(x), 4*m*beta**2 + 1e-8)
+                if n == 64:
+                    close(B, 1, 0.003)
+                    if m == n*n:
+                        close(R/B, u, 1e-5)
+                    if m == 1:
+                        close(R/B, f(u), 0.002)
+    print("Localized, spread and full-turn flux controls checked")
+
+
+# Each generator below is a*I+b*X+c*Z. Direct exponentiation in two
+# dimensions tests the visibility identity without time discretization.
+def compose2(u, v):
+    return tuple(sum(u[2*i+k]*v[2*k+j] for k in range(2))
+                 for i in range(2) for j in range(2))
+
+
+def adj2(u):
+    return tuple(u[i].conjugate() for i in (0, 2, 1, 3))
+
+
+def wait2(H, n, t0):
+    a, b, c = H(n)
+    radius = sqrt(b*b+c*c)
+    x = cos(t0*radius)
+    y = -1j*sin(t0*radius)/radius if radius else 0
+    return tuple(cexp(-1j*a*t0)*v for v in (x+y*c, y*b, y*b, x-y*c))
+
+
+def compare_histories(H, n, t0):
+    first = compose2(wait2(H, n-1, t0), wait2(H, n+1, t0))
+    second = wait2(H, n, 2*t0)
+    return compose2(adj2(second), first)
+
+
+def visibility(H, t0, sectors):
+    matrices = [compare_histories(H, n, t0) for n in sectors]
+    phase = sum(m[0]+m[3] for m in matrices)/(2*len(matrices))
+    unit = phase/abs(phase)
+    defect = fsum(abs(x-y)**2 for m in matrices
+                  for x, y in zip(m, (unit, 0, 0, unit)))/(2*len(matrices))
+    close(defect, 2*(1-abs(phase)))
+    return phase, defect/2
+
+
+def history_controls():
+    ns = tuple(range(-3, 4))
+    def central(n):
+        return 3+0.3*n+0.4*n*n, 0, 0.17+0.08*n
+
+    def noncommuting(n):
+        return 2+n*n, n, 1
+
+    def nonquadratic(n):
+        return n**4, 0, 0
+
+    def missed(n):
+        return n*n+max(n-1, 0), 0, 0
+
+    for t0 in (0.019, 0.04, 0.13):
+        z, loss = visibility(central, t0, ns)
+        close(z, cexp(-0.8j*t0))
+        assert loss < 1e-25
+        assert visibility(missed, t0, ns)[1] > 1e-6
+        assert visibility(missed, t0, tuple(k for k in ns if k != 1))[1] < 1e-25
+        for n in ns:
+            relative = compose2(adj2(wait2(central, n-1, t0)), wait2(central, n+1, t0))
+            for i, sign in ((0, 1), (3, -1)):
+                close(relative[i], cexp(-2j*t0*(0.3+0.08*sign+0.8*n)))
+    for H, degree, dt in [(nonquadratic, 2, 0.001), (noncommuting, 4, 0.008)]:
+        loss = visibility(H, dt, ns)[1]
+        half = visibility(H, dt/2, ns)[1]
+        assert half > 0
+        close(loss/half, 2**degree, 0.003)
+    for period in range(1, 9):
+        profiles = {tuple((i+j) % period for j in range(period)) for i in range(32)}
+        assert len(profiles) == period
+    print("Full contrast, missing sectors and second/fourth order losses checked")
+
+
+def drive_controls():
+    # Two arms, the same four transfers. Both reservoir and flux return.
+    def branch(wait_after, bias, scale, n0, t0):
+        n, battery, phase, top = n0, 50, 1+0j, 100
+        for j, shift in enumerate((1, -1, -1, 1), 1):
+            battery -= 2*n*shift+1
+            n += shift
+            assert battery+n*n == 50+n0*n0 and 0 <= battery <= top
+            if j in wait_after:
+                energy = scale*(n*n+battery)
+                if bias:
+                    energy += scale*(top-battery)
+                phase *= cexp(-1j*t0*energy)
+        assert (battery, n) == (50, n0)
+        return phase
+
+    kappa = w/h
+    for eta in (1/r, 1/r+2*pi, 2*pi/3):
+        a = eta/(eta+2*pi)
+        c = 1/(eta*kappa)
+        for factor in (a, 1):
+            curv = factor*c
+            bill2 = kappa*curv**2
+            close((eta/factor)*bill2, curv)
+            for n in range(-4, 5):
+                for bias in (False, True):
+                    args = (bias, curv/2, n, 0.09)
+                    phase = branch((1, 3), *args)/branch((2, 4), *args)
+                    close(phase, cexp(-0.09j*curv) if bias else 1)
+
+    # A common ladder, eta1=delta, eta2=4 delta in units hbar=1.
+    delta = 2*pi/3
+    length = 1/(2*kappa*4*delta**2)
+    area = length**2
+    close(length/(2*kappa*area), 4*delta**2)
+    for m in (1, 4):
+        close(length/(2*kappa*area*m*delta), (4//m)*delta)
+    for n, j in product(range(-9, 10), repeat=2):
+        assert ((4-1)*n*n*j) % 3 == 0
+        close(cexp(-1j*j*4*delta*n*n), cexp(-1j*j*delta*n*n))
+    assert abs(cexp(-0.5j*delta)-cexp(-2j*delta)) > 1.9
+    print("Full reservoir cancellation, selective hold, scaled price and resonance checked")
+
+
+def charge_history_cost():
+    # Scalar shifts with a hidden two-state background. Compute the whole
+    # law by grouping records by the number of successes and positive signs.
+    # Conditional on these counts, the remaining labels are field independent.
+    from math import lgamma
+    def H(n):
+        return 3+0.3*n+0.4*n*n, 0, 0.17+0.08*n
+
+    kappa = w/h
+    for side in (2, 3, 4, 5):
+        cells = side**4
+        beta = 1/(side*side)
+        lf = [lgamma(k+1) for k in range(cells+1)]
+        # Each pair of log ratios comes from a real holding experiment.
+        def cost(n):
+            m0 = compose2(adj2(wait2(H, n-1, beta/2)), wait2(H, n+1, beta/2))
+            x, y = -m0[0].imag, -m0[3].imag
+            lx, ly = log1p(-x), log1p(-y)
+            dx, dy = log_ratio(x), log_ratio(y)
+            entries = []
+            for k in range(cells+1):
+                base = (lf[cells]-lf[cells-k] + k*log(w/2)
+                        + (cells-k)*log1p(-w))
+                for j in range(k+1):
+                    px, py = k*lx+j*dx, k*ly+j*dy
+                    logmix = max(px, py)+log1p(exp(-abs(px-py)))-log(2)
+                    entries.append(exp(base-lf[j]-lf[k-j]+logmix)*logmix)
+            return fsum(entries)/h
+
+        balance = cost(1)+cost(-1)-2*cost(0)
+        z, _ = visibility(H, 0.1, (-1, 0, 1))
+        c = -asin(z.imag)/0.1
+        close(c, 0.8)
+        close(balance, kappa*c*c, 2*beta**2)
+        close(balance/c, kappa*c, 3*beta**2)
+    print("Two hidden levels, charged histories to actual joint price", balance)
+
+
 if __name__ == "__main__":
     gates()
     comparisons()
@@ -454,3 +789,11 @@ if __name__ == "__main__":
     source()
     boundary()
     lifts()
+    ring_transfer()
+    coherent_meter()
+    correlated_cost()
+    charge_price()
+    concentration()
+    history_controls()
+    drive_controls()
+    charge_history_cost()
