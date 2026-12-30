@@ -7,46 +7,22 @@ import D0.Condensed.CondensedLiquidCompleteness
 import D0.Condensed.CondensedLorentzianDescent
 
 /-!
-# Track 31B: Exact Raychaudhuri Focusing, Penrose–Hawking Singularity Bound & Condensed Geodesic Uniformity
+# Track 31B. Scalar Raychaudhuri comparison and families of initial values
 
-Formalizes the exact analytic core of the Penrose (1965) / Hawking (1966) singularity theorems
-in Lean 4.30.0 (via `HasDerivAt` and `exists_deriv_eq_slope`) and lifts it into D0's
-`LightProfinite.{0}` / `PLiquidSeq p` condensed framework:
+Research draft. We assume a scalar differential equation for real functions.
+For positive `d` and negative initial value, a nonnegative sum of the two
+source terms gives the strict endpoint bound `T < d / (-θ 0)` on a closed
+interval of existence. The zero-source solution shows the bound is sharp.
+Its left limit at the critical time is negative infinity.
 
-1. **Exact Raychaudhuri Focusing Equation & Penrose–Hawking Finite-Time Focal Point Bound
-   (`raychaudhuri_focusing_inequality`, `raychaudhuri_reciprocal_growth`,
-    `penrose_hawking_incompleteness_bound`, `raychaudhuri_exact_blowup_solution`)**:
-   For any hypersurface-orthogonal (`ω = 0`) geodesic congruence of transverse dimension `d > 0`
-   (`d = 3` timelike, `d = 2` null) obeying
-   $$\frac{d\theta}{d\tau} = -\frac{1}{d}\theta^2 - \sigma^2 - R_{\mu\nu}u^\mu u^\nu$$
-   with `σ² ≥ 0` and `R_{μν} u^μ u^ν ≥ 0` (SEC / NEC) and initial convergence `θ(0) = θ₀ < 0`:
-   - `θ(τ) ≤ θ₀ < 0` on `[0, T]`,
-   - `1 / θ(τ) ≥ 1 / θ₀ + τ / d`,
-   - **Strict incompleteness bound**: `T < d / (-θ₀)` — no smooth congruence can extend to or past
-     the focal time `τ_* = d / |θ₀|`.
-2. **Hawking Null Area-Radius Concavity & 4D Schwarzschild Weyl Tidal Tensor
-   (`null_area_radius_concave`, `schwarzschild_tidal_tensor_traceless`)**:
-   - For null congruences (`d = 2`, `θ = 2 A'/A`, `A > 0`), Raychaudhuri implies `A'' ≤ 0`
-     (exact cross-sectional area-radius concavity).
-   - 4D Schwarzschild tidal eigenvalues `(-2M/r³, +M/r³, +M/r³)` are strictly traceless
-     (vacuum `R_{tt} = 0`) with non-zero Weyl tidal norm `6 M² / r⁶ > 0`.
-3. **Condensed `LightProfinite.{0}` Uniform Focal-Time Ceiling, `[EffectiveEpi π]` Descent &
-   `p`-Liquid Perturbation Completeness
-   (`condensed_uniform_focal_time_bound`, `condensed_focusing_effectiveEpi_descent`,
-    `pLiquid_raychaudhuri_limit_preserves_focusing`)**:
-   - Compactness of `T : LightProfinite.{0}` produces a **single uniform focal-time ceiling**
-     `τ_max > 0` such that *every* converging congruence fiber `t : T` must focus strictly before
-     `τ_max`.
-   - `p`-liquid Cauchy limits of non-negative shear/Ricci perturbation towers preserve
-     `σ²_∞ ≥ 0, Ric_∞ ≥ 0`, hence preserve the Penrose–Hawking focusing bound.
-4. **Sharp Negative Controls**:
-   - `negative_ricci_deSitter_avoids_focusing`: violating SEC with de Sitter `RicUU = -d H² < 0`
-     admits the global constant negative-expansion solution `θ(τ) = -d H < 0` for all `τ ∈ ℝ`,
-     surviving arbitrarily past `d / |θ₀| = 1/H`.
-   - `vorticity_counterexample_blocks_focusing`: nonzero vorticity `ω² > θ₀²/d` makes `θ'(0) > 0`,
-     reversing focusing and proving hypersurface-orthogonality (`ω = 0`) is essential.
+No spacetime, geodesic equation, congruence or Jacobi fields are constructed.
+Loss of a finite expansion scalar alone does not imply a geodesic ends.
+The historical theorem names do not establish a focal point, trapped surface
+or the global hypotheses and conclusion of a singularity theorem.
 
-Zero `sorry`, zero custom axioms, zero `native_decide`.
+Compactness bounds the scalar expression for a continuous family of initial
+values. A separate ℓᵖ calculation passes coordinate signs to a limit.
+Neither argument produces a solution of a spacetime evolution equation.
 -/
 
 namespace D0.Condensed
@@ -55,31 +31,31 @@ open CategoryTheory Filter Topology D0.GRClosure
 
 noncomputable section
 
-/-! ## Part 1: Exact Raychaudhuri Focusing & Penrose–Hawking Finite-Time Bound -/
+/-! ## Comparison for a scalar differential equation -/
 
-/-- The hypersurface-orthogonal (`ω = 0`) Raychaudhuri differential equation of transverse
-dimension `d > 0` (`d = 3` timelike, `d = 2` null) at proper/affine time `τ`:
-$$\frac{d\theta}{d\tau} = -\frac{\theta(\tau)^2}{d} - \sigma^2(\tau) - R_{\mu\nu}u^\mu u^\nu(\tau).$$ -/
+/-- Supplied scalar law at one time. Here `σSq` and `RicUU` are arbitrary
+real functions. Their signs and geometric interpretation are separate inputs. -/
 def RaychaudhuriEq (d : ℝ) (θ σSq RicUU : ℝ → ℝ) (τ : ℝ) : Prop :=
   HasDerivAt θ (-(θ τ) ^ 2 / d - σSq τ - RicUU τ) τ
 
-/-- **Raychaudhuri Focusing Inequality**:
-Under `d > 0`, `σ² ≥ 0`, and the energy condition `R_{μν} u^μ u^ν ≥ 0`, any solution satisfies
-`deriv θ τ ≤ -(θ τ)^2 / d ≤ 0`. -/
+/-- For the specified equation, the derivative bound uses exactly the
+sign of the sum. This equivalence is local to the comparison step. -/
+theorem raychaudhuri_comparison_iff_sum {d : ℝ} {θ σSq RicUU : ℝ → ℝ} {τ : ℝ}
+    (hEq : RaychaudhuriEq d θ σSq RicUU τ) :
+    deriv θ τ ≤ -(θ τ) ^ 2 / d ↔ 0 ≤ σSq τ + RicUU τ := by
+  rw [hEq.deriv]
+  constructor <;> intro h <;> linarith
+
+/-- Separate nonnegative source terms suffice for the comparison. -/
 theorem raychaudhuri_focusing_inequality
     (d : ℝ) (hd : 0 < d) (θ σSq RicUU : ℝ → ℝ) (τ : ℝ)
     (hEq : RaychaudhuriEq d θ σSq RicUU τ)
     (hσ : 0 ≤ σSq τ) (hRic : 0 ≤ RicUU τ) :
     deriv θ τ ≤ -(θ τ) ^ 2 / d ∧ deriv θ τ ≤ 0 := by
-  have hd_eq : deriv θ τ = -(θ τ) ^ 2 / d - σSq τ - RicUU τ := hEq.deriv
-  have hsq : 0 ≤ (θ τ) ^ 2 / d := div_nonneg (sq_nonneg (θ τ)) (le_of_lt hd)
-  rw [hd_eq]
-  constructor
-  · linarith
-  · have hneg : -(θ τ) ^ 2 / d = -((θ τ) ^ 2 / d) := by ring
-    linarith
+  have h := (raychaudhuri_comparison_iff_sum hEq).mpr (add_nonneg hσ hRic)
+  exact ⟨h, h.trans (div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (sq_nonneg _)) hd.le)⟩
 
-/-- Helper: if `f` has `HasDerivAt f (f' τ) τ` with `f' τ ≤ 0` on `[0, T]`, then `f T ≤ f 0`. -/
+/-- A nonpositive derivative on the closed interval orders its endpoint values. -/
 lemma nonincreasing_of_hasDerivAt_nonpos
     {f f' : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
     (hderiv : ∀ τ ∈ Set.Icc a b, HasDerivAt f (f' τ) τ)
@@ -103,7 +79,7 @@ lemma nonincreasing_of_hasDerivAt_nonpos
       rwa [div_mul_cancel₀ _ (ne_of_gt hpos)] at hm
     linarith
 
-/-- Helper: if `f` has `HasDerivAt f (f' τ) τ` with `0 ≤ f' τ` on `[a, b]`, then `f a ≤ f b`. -/
+/-- Apply the preceding comparison to the negative of the function. -/
 lemma nondecreasing_of_hasDerivAt_nonneg
     {f f' : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
     (hderiv : ∀ τ ∈ Set.Icc a b, HasDerivAt f (f' τ) τ)
@@ -113,17 +89,13 @@ lemma nondecreasing_of_hasDerivAt_nonneg
     (fun τ hτ => (hderiv τ hτ).neg) (fun τ hτ => neg_nonpos.mpr (hnonneg τ hτ))
   linarith
 
-/-- **Raychaudhuri Reciprocal Growth Inequality**:
-If `θ` solves the Raychaudhuri equation on `[0, T]` (`0 ≤ T`) with `d > 0`, `σ² ≥ 0`, `RicUU ≥ 0`,
-and initial convergence `θ 0 < 0`, then for every `τ ∈ [0, T]`:
-1. `θ τ ≤ θ 0 < 0`,
-2. `1 / θ τ ≥ 1 / θ 0 + τ / d`. -/
-theorem raychaudhuri_reciprocal_growth
+/-- For negative initial data the expansion stays negative, and its
+reciprocal grows at least linearly. Only the sum needs a sign. -/
+theorem raychaudhuri_reciprocal_growth_of_sum
     (d T : ℝ) (hd : 0 < d)
     (θ σSq RicUU : ℝ → ℝ)
     (hEq : ∀ τ ∈ Set.Icc 0 T, RaychaudhuriEq d θ σSq RicUU τ)
-    (hσ : ∀ τ ∈ Set.Icc 0 T, 0 ≤ σSq τ)
-    (hRic : ∀ τ ∈ Set.Icc 0 T, 0 ≤ RicUU τ)
+    (hsum : ∀ τ ∈ Set.Icc 0 T, 0 ≤ σSq τ + RicUU τ)
     (hinit : θ 0 < 0) :
     (∀ τ ∈ Set.Icc 0 T, θ τ ≤ θ 0 ∧ θ τ < 0) ∧
     (∀ τ ∈ Set.Icc 0 T, 1 / θ 0 + τ / d ≤ 1 / θ τ) := by
@@ -136,7 +108,7 @@ theorem raychaudhuri_reciprocal_growth
           have hsT : s ∈ Set.Icc 0 T := ⟨hs.1, le_trans hs.2 hτ.2⟩
           have hsq : 0 ≤ (θ s) ^ 2 / d := div_nonneg (sq_nonneg (θ s)) (le_of_lt hd)
           have hneg : -(θ s) ^ 2 / d = -((θ s) ^ 2 / d) := by ring
-          linarith [hσ s hsT, hRic s hsT])
+          linarith [hsum s hsT])
     exact ⟨hle, lt_of_le_of_lt hle hinit⟩
   refine ⟨hθ_neg, ?_⟩
   intro τ hτ
@@ -164,31 +136,39 @@ theorem raychaudhuri_reciprocal_growth
       field_simp [hθs_ne, ne_of_gt hd]
       ring
     rw [hsimp]
-    exact div_nonneg (add_nonneg (hσ s hsT) (hRic s hsT)) (le_of_lt hθ2)
+    exact div_nonneg (hsum s hsT) hθ2.le
   have hgrow := nondecreasing_of_hasDerivAt_nonneg hτ.1 hf_deriv hf_nonneg
   simp only [f, zero_div, sub_zero] at hgrow
   linarith
 
-/-- **Penrose–Hawking Finite-Time Focal Point / Geodesic Incompleteness Theorem**:
-Under the hypotheses of `raychaudhuri_reciprocal_growth`, **any** smooth solution on `[0, T]`
-must satisfy the strict upper bound
-$$T < \frac{d}{-\theta(0)} = \frac{d}{|\theta(0)|}.$$
-Consequently, no smooth geodesic congruence satisfying SEC/NEC with initial convergence
-`θ(0) < 0` can be extended to or past `τ_* = d / (-θ(0))`. -/
-theorem penrose_hawking_incompleteness_bound
-    (d T : ℝ) (hd : 0 < d) (hT : 0 ≤ T)
+/-- Original comparison with separate nonnegative sources. -/
+theorem raychaudhuri_reciprocal_growth
+    (d T : ℝ) (hd : 0 < d)
     (θ σSq RicUU : ℝ → ℝ)
     (hEq : ∀ τ ∈ Set.Icc 0 T, RaychaudhuriEq d θ σSq RicUU τ)
     (hσ : ∀ τ ∈ Set.Icc 0 T, 0 ≤ σSq τ)
     (hRic : ∀ τ ∈ Set.Icc 0 T, 0 ≤ RicUU τ)
     (hinit : θ 0 < 0) :
+    (∀ τ ∈ Set.Icc 0 T, θ τ ≤ θ 0 ∧ θ τ < 0) ∧
+    (∀ τ ∈ Set.Icc 0 T, 1 / θ 0 + τ / d ≤ 1 / θ τ) :=
+  raychaudhuri_reciprocal_growth_of_sum d T hd θ σSq RicUU hEq
+    (fun s hs => add_nonneg (hσ s hs) (hRic s hs)) hinit
+
+/-- A real-valued solution on the entire closed interval cannot reach
+the comparison time. The argument needs no separate source signs. -/
+theorem raychaudhuri_interval_bound_of_sum
+    (d T : ℝ) (hd : 0 < d) (hT : 0 ≤ T)
+    (θ σSq RicUU : ℝ → ℝ)
+    (hEq : ∀ τ ∈ Set.Icc 0 T, RaychaudhuriEq d θ σSq RicUU τ)
+    (hsum : ∀ τ ∈ Set.Icc 0 T, 0 ≤ σSq τ + RicUU τ)
+    (hinit : θ 0 < 0) :
     T < d / (-θ 0) := by
-  obtain ⟨hneg, hrec⟩ := raychaudhuri_reciprocal_growth d T hd θ σSq RicUU hEq hσ hRic hinit
+  obtain ⟨hneg, hrec⟩ :=
+    raychaudhuri_reciprocal_growth_of_sum d T hd θ σSq RicUU hEq hsum hinit
   have hT_mem : T ∈ Set.Icc 0 T := ⟨hT, le_rfl⟩
   have hθT_neg : θ T < 0 := (hneg T hT_mem).2
   have hinvT_neg : 1 / θ T < 0 := div_neg_of_pos_of_neg one_pos hθT_neg
   have hle : 1 / θ 0 + T / d < 0 := lt_of_le_of_lt (hrec T hT_mem) hinvT_neg
-  have hpos_mθ0 : 0 < -θ 0 := by linarith
   have hTd : T / d < 1 / (-θ 0) := by
     have heq : 1 / θ 0 = -(1 / (-θ 0)) := by field_simp [ne_of_lt hinit]
     linarith
@@ -196,9 +176,41 @@ theorem penrose_hawking_incompleteness_bound
   have hrhs : 1 / (-θ 0) * d = d / (-θ 0) := by ring
   linarith
 
-/-- **Exact Blow-Up Witness (`σ² = 0, RicUU = 0`)**:
-The exact solution `θ(τ) = θ₀ / (1 + θ₀ τ / d)` solves `RaychaudhuriEq d θ 0 0 τ` identically
-for every `τ` with `1 + θ₀ τ / d ≠ 0`, saturating the Penrose–Hawking focal time `τ_* = d / (-θ₀)`. -/
+/-- This historical name denotes a scalar interval bound only. -/
+theorem penrose_hawking_incompleteness_bound
+    (d T : ℝ) (hd : 0 < d) (hT : 0 ≤ T)
+    (θ σSq RicUU : ℝ → ℝ)
+    (hEq : ∀ τ ∈ Set.Icc 0 T, RaychaudhuriEq d θ σSq RicUU τ)
+    (hσ : ∀ τ ∈ Set.Icc 0 T, 0 ≤ σSq τ)
+    (hRic : ∀ τ ∈ Set.Icc 0 T, 0 ≤ RicUU τ)
+    (hinit : θ 0 < 0) :
+    T < d / (-θ 0) :=
+  raychaudhuri_interval_bound_of_sum d T hd hT θ σSq RicUU hEq
+    (fun s hs => add_nonneg (hσ s hs) (hRic s hs)) hinit
+
+/-- The same comparison holds with a vorticity term if the other terms
+dominate it throughout the interval. Vanishing vorticity is unnecessary. -/
+theorem raychaudhuri_interval_bound_with_vorticity
+    (d T : ℝ) (hd : 0 < d) (hT : 0 ≤ T)
+    (θ σSq RicUU ωSq : ℝ → ℝ)
+    (hEq : ∀ τ ∈ Set.Icc 0 T,
+      HasDerivAt θ (-(θ τ) ^ 2 / d - σSq τ + ωSq τ - RicUU τ) τ)
+    (hdom : ∀ τ ∈ Set.Icc 0 T, ωSq τ ≤ σSq τ + RicUU τ)
+    (hinit : θ 0 < 0) :
+    T < d / (-θ 0) := by
+  refine raychaudhuri_interval_bound_of_sum d T hd hT θ (fun τ => σSq τ - ωSq τ) RicUU
+    ?_ ?_ hinit
+  · intro τ hτ
+    unfold RaychaudhuriEq
+    convert hEq τ hτ using 1
+    ring
+  · intro τ hτ
+    linarith [hdom τ hτ]
+
+/-! ## Sharpness for the zero-source scalar equation -/
+
+/-- The rational expression solves the equation off its denominator zero.
+This identity alone does not assert a singularity for arbitrary initial data. -/
 theorem raychaudhuri_exact_blowup_solution
     (d θ₀ τ : ℝ) (hd : 0 < d) (hden : 1 + θ₀ * τ / d ≠ 0) :
     RaychaudhuriEq d (fun s => θ₀ / (1 + θ₀ * s / d)) (fun _ => 0) (fun _ => 0) τ := by
@@ -213,19 +225,63 @@ theorem raychaudhuri_exact_blowup_solution
   field_simp [hden, ne_of_gt hd]
   ring
 
-/-! ## Part 2: Hawking Null Area-Radius Concavity & Schwarzschild Weyl Tidal Tensor -/
+private theorem raychaudhuri_denominator_pos {d θ₀ τ : ℝ} (hd : 0 < d) (hθ : θ₀ < 0)
+    (hτ : τ < d / (-θ₀)) : 0 < 1 + θ₀ * τ / d := by
+  have h := (lt_div_iff₀ (neg_pos.mpr hθ)).mp hτ
+  apply pos_of_mul_pos_left _ hd.le
+  rw [add_mul, one_mul, div_mul_cancel₀ _ hd.ne']
+  linarith
 
-/-- **Hawking Null Cross-Section Area-Radius Concavity (`A'' ≤ 0`)**:
-For a null geodesic congruence (`d = 2`) with positive area-radius `A(τ) > 0` and expansion
-`θ(τ) = 2 A'(τ) / A(τ)`, obeying `RaychaudhuriEq 2 θ σSq RicKK τ` with `σSq ≥ 0, RicKK ≥ 0`
-forces `A''(τ) = -(1/2)(σ² + R_{μν}k^μ k^ν) A(τ) ≤ 0`. -/
-theorem null_area_radius_concave
+/-- Every shorter closed interval is attained with the two sources zero.
+No finite solution starting at zero time lasts to the critical time. -/
+theorem raychaudhuri_zero_source_interval_iff (d θ₀ T : ℝ)
+    (hd : 0 < d) (hθ : θ₀ < 0) (hT : 0 ≤ T) :
+    (∃ θ : ℝ → ℝ, θ 0 = θ₀ ∧
+      ∀ τ ∈ Set.Icc 0 T, RaychaudhuriEq d θ (fun _ => 0) (fun _ => 0) τ) ↔
+    T < d / (-θ₀) := by
+  constructor
+  · rintro ⟨θ, h0, hEq⟩
+    have h := penrose_hawking_incompleteness_bound d T hd hT θ _ _ hEq
+      (fun _ _ => le_rfl) (fun _ _ => le_rfl) (by rwa [h0])
+    rwa [h0] at h
+  · intro h
+    refine ⟨fun s => θ₀ / (1 + θ₀ * s / d), by simp, fun τ hτ => ?_⟩
+    exact raychaudhuri_exact_blowup_solution d θ₀ τ hd
+      (raychaudhuri_denominator_pos hd hθ (hτ.2.trans_lt h)).ne'
+
+/-- The explicit solution diverges to negative infinity from the left.
+No value of a division by zero enters this limit. -/
+theorem raychaudhuri_zero_source_left_limit {d θ₀ : ℝ} (hd : 0 < d) (hθ : θ₀ < 0) :
+    Tendsto (fun s => θ₀ / (1 + θ₀ * s / d)) (𝓝[<] (d / (-θ₀))) atBot := by
+  let D := fun s : ℝ => 1 + θ₀ * s / d
+  let t := d / (-θ₀)
+  have hzero : D t = 0 := by
+    unfold D t
+    field_simp [hd.ne', hθ.ne]
+    ring
+  have hcont : Continuous D := by unfold D; fun_prop
+  have hlim : Tendsto D (𝓝[<] t) (𝓝[>] 0) := by
+    refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
+    · simpa only [hzero] using
+        (hcont.tendsto t).mono_left (nhdsWithin_le_nhds : 𝓝[<] t ≤ 𝓝 t)
+    · filter_upwards [self_mem_nhdsWithin] with s hs
+      exact raychaudhuri_denominator_pos hd hθ hs
+  simpa only [div_eq_mul_inv, Pi.inv_apply, D, t] using
+    hlim.inv_tendsto_nhdsGT_zero.const_mul_atTop_of_neg hθ
+
+/-! ## A derivative identity and an algebraic triple -/
+
+/-- At the chosen point the supplied function `A'` agrees with the
+derivative of `A` and has derivative `A''`. To identify `A''` with the
+second derivative of `A`, it suffices to identify `A'` with its first
+derivative throughout a neighborhood. That hypothesis is absent here. -/
+theorem null_area_radius_nonpos_of_sum
     (A A' : ℝ → ℝ) (A'' : ℝ) (σSq RicKK : ℝ → ℝ) (τ : ℝ)
     (hA_pos : 0 < A τ)
     (hA : HasDerivAt A (A' τ) τ)
     (hA' : HasDerivAt A' A'' τ)
     (hRay : RaychaudhuriEq 2 (fun s => 2 * A' s / A s) σSq RicKK τ)
-    (hσ : 0 ≤ σSq τ) (hRic : 0 ≤ RicKK τ) :
+    (hsum : 0 ≤ σSq τ + RicKK τ) :
     A'' = -(1 / 2 : ℝ) * (σSq τ + RicKK τ) * A τ ∧ A'' ≤ 0 := by
   have hAne : A τ ≠ 0 := ne_of_gt hA_pos
   have hnum : HasDerivAt (fun s => 2 * A' s) (2 * A'' ) τ := hA'.const_mul 2
@@ -241,16 +297,26 @@ theorem null_area_radius_concave
     linarith
   refine ⟨hA''_eq, ?_⟩
   rw [hA''_eq]
-  nlinarith [add_nonneg hσ hRic]
+  exact mul_nonpos_of_nonpos_of_nonneg
+    (mul_nonpos_of_nonpos_of_nonneg (by norm_num) hsum) hA_pos.le
 
-/-- 4D Schwarzschild radial/transverse tidal eigenvalues `(-2M/r³, +M/r³, +M/r³)`. -/
+/-- The separate sign assumptions imply the same pointwise result. -/
+theorem null_area_radius_concave
+    (A A' : ℝ → ℝ) (A'' : ℝ) (σSq RicKK : ℝ → ℝ) (τ : ℝ)
+    (hA_pos : 0 < A τ)
+    (hA : HasDerivAt A (A' τ) τ)
+    (hA' : HasDerivAt A' A'' τ)
+    (hRay : RaychaudhuriEq 2 (fun s => 2 * A' s / A s) σSq RicKK τ)
+    (hσ : 0 ≤ σSq τ) (hRic : 0 ≤ RicKK τ) :
+    A'' = -(1 / 2 : ℝ) * (σSq τ + RicKK τ) * A τ ∧ A'' ≤ 0 :=
+  null_area_radius_nonpos_of_sum A A' A'' σSq RicKK τ hA_pos hA hA' hRay (add_nonneg hσ hRic)
+
+/-- Three prescribed entries motivated by Schwarzschild tidal values. -/
 def schwarzschildTidal (M r : ℝ) : Fin 3 → ℝ :=
   ![-(2 * M / r ^ 3), M / r ^ 3, M / r ^ 3]
 
-/-- **4D Schwarzschild Tidal Tensor Tracelessness & Non-Zero Weyl Stretching**:
-The tidal tensor is strictly traceless (`R_{tt} = 0`, vacuum Einstein equation), yet for `M > 0, r > 0`
-it exerts strictly negative radial stretching (`-2M/r³ < 0`), positive transverse compression
-(`+M/r³ > 0`), and strictly positive squared Weyl tidal norm `6 M² / r⁶ > 0`. -/
+/-- Sum, signs and squared norm of the given triple. No curvature tensor
+is computed and the vanishing sum gives no vacuum field equation here. -/
 theorem schwarzschild_tidal_tensor_traceless (M r : ℝ) (hM : 0 < M) (hr : 0 < r) :
     (∑ i : Fin 3, schwarzschildTidal M r i) = 0 ∧
     schwarzschildTidal M r 0 < 0 ∧
@@ -274,21 +340,18 @@ theorem schwarzschild_tidal_tensor_traceless (M r : ℝ) (hM : 0 < M) (hr : 0 < 
   · rw [hsq]
     exact div_pos (mul_pos (by norm_num) (sq_pos_of_pos hM)) hr6
 
-/-! ## Part 3: Condensed `LightProfinite.{0}` Uniform Focal-Time Ceiling & `p`-Liquid Stability -/
+/-! ## Compact families of initial data -/
 
-/-- A continuous condensed family of converging geodesic congruences over `T : LightProfinite.{0}`
-(e.g., a profinite family of trapped-surface rays with `θ₀(t) < 0` at every fiber `t : T`). -/
+/-- A positive real parameter and a continuous negative function.
+This record contains no trajectory or geometric fields. -/
 structure CondensedFocusingFamily (T : LightProfinite.{0}) where
   d : ℝ
   hd : 0 < d
   θ₀ : C(T, ℝ)
   hneg : ∀ t : T, θ₀ t < 0
 
-/-- **Automatic Uniform Focal-Time Ceiling from `LightProfinite.{0}` Compactness**:
-On any nonempty `T : LightProfinite.{0}`, compactness automatically produces a **single uniform
-focal-time ceiling `τ_max > 0`** such that for **every** fiber `t : T`, `d / (-θ₀ t) ≤ τ_max`,
-so **no** fiber congruence obeying the Raychaudhuri equation with `σ² ≥ 0, RicUU ≥ 0` can
-extend smoothly to time `τ_max`. -/
+/-- Compactness gives an upper bound for `d / (-θ₀)`. The strict comparison
+applies separately to each supplied scalar solution with that initial value. -/
 theorem condensed_uniform_focal_time_bound
     (T : LightProfinite.{0}) [Nonempty T] (F : CondensedFocusingFamily T) :
     ∃ τ_max : ℝ, 0 < τ_max ∧
@@ -314,10 +377,8 @@ theorem condensed_uniform_focal_time_bound
   rw [h0] at hlt
   exact lt_of_lt_of_le hlt (hbound t)
 
-/-- **Condensed `EffectiveEpi` Focusing-Family Descent**:
-A fiber-invariant `CondensedFocusingFamily S` on an `[EffectiveEpi π]` cover `π : S ⟶ T`
-descends uniquely to a `CondensedFocusingFamily T` on the base `T` with identical `d` and
-initial expansion `θ₀`. -/
+/-- The initial value function descends along a surjection if constant
+on each fiber. The real parameter is copied. No solutions are transported. -/
 theorem condensed_focusing_effectiveEpi_descent
     {S T : LightProfinite.{0}} (π : S ⟶ T) [EffectiveEpi π]
     (F : CondensedFocusingFamily S)
@@ -326,22 +387,18 @@ theorem condensed_focusing_effectiveEpi_descent
       FT.d = F.d ∧ ∀ s : S, FT.θ₀ (π s) = F.θ₀ s := by
   have hsurj : Function.Surjective π :=
     (LightProfinite.effectiveEpi_iff_surjective π).mp inferInstance
-  have hπ_cont : Continuous (π : S → T) := π.hom.hom.continuous
-  have hπ_quot : Topology.IsQuotientMap (π : S → T) :=
-    hπ_cont.isClosedMap.isQuotientMap hπ_cont hsurj
-  obtain ⟨θFun, hθEq, _⟩ := two_verifier_equalizer_descent π hsurj F.θ₀ hinv
-  let FT : CondensedFocusingFamily T :=
-    { d := F.d
-      hd := F.hd
-      θ₀ := ⟨θFun, by rw [hπ_quot.continuous_iff]; simpa [Function.comp_def, hθEq] using F.θ₀.continuous⟩
-      hneg := fun t => by obtain ⟨s, rfl⟩ := hsurj t; change θFun (π s) < 0; rw [hθEq s]; exact F.hneg s }
-  exact ⟨FT, rfl, fun s => hθEq s⟩
+  obtain ⟨g, hg, _⟩ :=
+    (Records.continuous_readout_iff (π : S → T) π.hom.hom.continuous hsurj
+      F.θ₀ F.θ₀.continuous).mp hinv
+  have hneg (t : T) : g t < 0 := by
+    obtain ⟨s, rfl⟩ := hsurj t
+    rw [hg s]
+    exact F.hneg s
+  exact ⟨⟨F.d, F.hd, g, hneg⟩, rfl, hg⟩
 
-/-- **`p`-Liquid Cauchy Completion Preserves Energy-Condition Focusing**:
-If a `p`-liquid Cauchy sequence `a : ℕ → PLiquidSeq p` (`0 < p ≤ 1`) represents non-negative
-shear/Ricci mode amplitudes (`∀ k n, 0 ≤ (a k).seq n`), then its unique `p`-liquid limit
-`a_∞ : PLiquidSeq p` is also non-negative at every mode (`∀ n, 0 ≤ a_∞.seq n`), preserving
-the Raychaudhuri energy-condition sign. -/
+/-- Nonnegativity passes to each coordinate of a real ℓᵖ limit.
+No map from these coordinates to the source functions of the differential
+equation is given. Only sequence fields are unique in this pseudometric. -/
 theorem pLiquid_raychaudhuri_limit_preserves_focusing
     {p : ℝ} (hp0 : 0 < p) (hp1 : p ≤ 1)
     (a : ℕ → PLiquidSeq p) (hcauchy : IsPLiquidCauchy a)
@@ -360,8 +417,7 @@ theorem pLiquid_raychaudhuri_limit_preserves_focusing
     refine ⟨N, fun k hk => ?_⟩
     have hdist : pLiquidDist (a k) L < ε ^ p := hN k hk
     have hterm : |(a k).seq n - L.seq n| ^ p ≤ pLiquidDist (a k) L :=
-      Summable.le_tsum (pLiquidDist_summable hp0 hp1 (a k) L) n
-        (fun m _ => Real.rpow_nonneg (abs_nonneg _) p)
+      pLiquid_coord_le_dist hp0 hp1 (a k) L n
     have hltp : |(a k).seq n - L.seq n| ^ p < ε ^ p := lt_of_le_of_lt hterm hdist
     have habs : |(a k).seq n - L.seq n| < ε := by
       by_contra hge
@@ -372,12 +428,11 @@ theorem pLiquid_raychaudhuri_limit_preserves_focusing
     simpa [Real.dist_eq] using habs
   exact ge_of_tendsto hpt (Eventually.of_forall fun k => hnonneg k n)
 
-/-! ## Part 4: Sharp Negative Controls -/
+/-! ## Limits of the comparison argument -/
 
-/-- **Negative Control 1 (SEC Violation / de Sitter `RicUU = -d H² < 0` Avoids Focal Blow-Up)**:
-When the energy condition is violated by `RicUU = -d H² < 0` (`H > 0, d > 0`), the constant
-converging congruence `θ(τ) = -d H < 0` solves `RaychaudhuriEq d θ 0 (-d H²) τ` globally
-for **all** `τ ∈ ℝ` — surviving strictly past the Penrose–Hawking focal time `d / (-θ₀) = 1 / H`. -/
+/-- A negative source cancels the quadratic term and allows a constant
+negative scalar solution for all times. The de Sitter label refers to
+the choice of numbers. No spacetime realization enters this example. -/
 theorem negative_ricci_deSitter_avoids_focusing (d H : ℝ) (hd : 0 < d) (hH : 0 < H) :
     (∀ τ : ℝ, RaychaudhuriEq d (fun _ => -(d * H)) (fun _ => 0) (fun _ => -(d * H ^ 2)) τ) ∧
     (-(d * H) < 0) ∧
@@ -394,10 +449,9 @@ theorem negative_ricci_deSitter_avoids_focusing (d H : ℝ) (hd : 0 < d) (hH : 0
     have : (1 : ℝ) / H < 2 / H := div_lt_div_of_pos_right (by norm_num) hH
     exact this
 
-/-- **Negative Control 2 (Non-Zero Vorticity `ω² > θ₀²/d` Reverses Focusing)**:
-In the full Raychaudhuri equation with vorticity `θ' = -θ²/d - σ² + ω² - RicUU`,
-taking `ω² > θ₀²/d` with `σ² = RicUU = 0` yields `θ' > 0`, proving that hypersurface-
-orthogonality (`ω = 0`) is strictly necessary for universal focusing. -/
+/-- An added term exceeding the quadratic contribution reverses the sign
+of this scalar expression at one point. This gives no trajectory and no
+necessity of zero vorticity. See `raychaudhuri_interval_bound_with_vorticity`. -/
 theorem vorticity_counterexample_blocks_focusing
     (d θ₀ ωSq : ℝ) (hω : θ₀ ^ 2 / d < ωSq) :
     0 < -(θ₀ ^ 2) / d + ωSq := by

@@ -7,49 +7,19 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import D0.Condensed.CondensedLorentzianDescent
-import D0.Condensed.CondensedEinsteinBianchi
 
 /-!
-# Track 30A: Exact 4D Jacobi / Einstein–Hilbert Variational Derivation & Condensed `EffectiveEpi` Descent
+# Track 30A. Pointwise variation of a matrix density with fixed Ricci data
 
-Establishes a genuine variational derivation of the 4D Einstein field equations from first
-principles in Lean 4.30.0 (with `HasDerivAt` and general `4 × 4` Lorentzian metrics), and lifts
-it directly into D0's `LightProfinite.{0}` condensed framework:
+We differentiate along g + ε • h. The determinant and inverse formulas apply to finite
+real square matrices. In dimension four we hold Ric and Λ fixed, and add a prescribed
+linear source term. Stationarity for all symmetric h then gives an algebraic equation
+under the symmetry conditions below. The family version descends continuous fields
+along a LightProfinite cover. The two-term spectral density is an input.
 
-1. **Exact General `n × n` Jacobi Determinant Derivative Formula
-   (`hasDerivAt_det_one_add_smul`, `hasDerivAt_det_add_smul`)**:
-   For **any** invertible real matrix `g` (`g.det ≠ 0`) and **any** perturbation `h`:
-   $$\left.\frac{d}{d\varepsilon}\right|_{\varepsilon=0} \det(g + \varepsilon h) = \det(g)\,\mathrm{Tr}(g^{-1} h).$$
-2. **Exact Lorentzian Volume Element & Metric Inverse Variations
-   (`hasDerivAt_sqrt_neg_det_add_smul`, `hasDerivAt_inv_add_smul`, `hasDerivAt_trace_inv_mul`)**:
-   For any 4D Lorentzian metric `g` (`g.det < 0`) and any perturbation `h`:
-   $$\left.\frac{d}{d\varepsilon}\right|_{\varepsilon=0} \sqrt{-\det(g + \varepsilon h)}
-     = \frac{1}{2}\sqrt{-\det g}\,\mathrm{Tr}(g^{-1} h), \qquad
-     \left.\frac{d}{d\varepsilon}\right|_{\varepsilon=0} (g + \varepsilon h)^{-1} = -g^{-1} h g^{-1}.$$
-3. **Exact First Variation of the 4D Einstein–Hilbert + Cosmological Lagrangian
-   (`hasDerivAt_einsteinHilbertLagrangian`)**:
-   For $\mathcal{L}_{\mathrm{EH}}(g, \mathrm{Ric}, \Lambda) = \sqrt{-\det g}\,(\mathrm{Tr}(g^{-1}\mathrm{Ric}) - 2\Lambda)$,
-   proves constructively via `HasDerivAt`:
-   $$\left.\frac{d}{d\varepsilon}\right|_{\varepsilon=0} \mathcal{L}_{\mathrm{EH}}(g + \varepsilon h, \mathrm{Ric}, \Lambda)
-     = -\sqrt{-\det g}\,\mathrm{Tr}\!\left(g^{-1}\bigl(\mathrm{Ric} - \tfrac{1}{2} R g + \Lambda g\bigr) g^{-1} h\right).$$
-4. **Fundamental Variational Equivalence (`variational_stationarity_iff_einstein_eq`)**:
-   For any symmetric 4D Lorentzian metric `g` (`g.IsSymm`, `g.det < 0`), symmetric `Ric`,
-   symmetric stress-energy `Tmat`, and constants `Λ, κ ∈ ℝ`:
-   $$\bigl(\forall h \in \mathrm{Sym}_4(\mathbb{R}),\;\delta\mathcal{L}_{\mathrm{EH}}[h] + \kappa\sqrt{-\det g}\,\mathrm{Tr}(g^{-1} T_{\mathrm{mat}} g^{-1} h) = 0\bigr)
-     \;\Longleftrightarrow\; G + \Lambda g = \kappa T_{\mathrm{mat}}.$$
-5. **Condensed Variational GR over `LightProfinite.{0}` (`condensed_variational_einstein_iff`,
-   `condensed_variational_effectiveEpi_descent`, `condensed_spectral_action_einstein_coupling`)**:
-   Lifts variational stationarity across profinite families, proves unique continuous descent
-   of stationary 4D Einstein solutions along any `[EffectiveEpi π]` cover, and couples the
-   Chamseddine–Connes spectral action cutoff ratio to effective `(Λ_eff, κ_eff)`.
-6. **Two Sharp Negative Controls**:
-   - `omitting_volume_variation_breaks_deSitter`: dropping $\delta\sqrt{-\det g}$ gives
-     `Ric = 0` instead of `G + Λ g = 0`, which fails on 4D de Sitter (`Ric = Λ g`, `Λ ≠ 0`)
-     while full $\delta\mathcal{L}_{\mathrm{EH}} = 0$ holds identically.
-   - `offShell_ricci_gives_nonzero_variation`: any off-shell tensor `G + Λ g ≠ κ Tmat`
-     admits an explicit symmetric perturbation `h` with strictly non-zero first variation.
-
-Zero `sorry`, zero custom axioms, zero `native_decide`.
+This calculation does not vary a metric-dependent Ricci tensor, connection, boundary
+term or matter action. It supplies neither an integrated field equation nor a spectral
+expansion or physical coupling law.
 -/
 
 namespace D0.Condensed
@@ -58,10 +28,9 @@ open CategoryTheory Filter Topology Matrix D0.GRClosure
 
 noncomputable section
 
-/-! ## Part 1: Exact General `n × n` Jacobi Determinant Derivative Formula -/
+/-! ## Jacobi’s determinant formula and the volume factor -/
 
-/-- Auxiliary lemma: if a permutation `σ : Equiv.Perm n` is not the identity, then for every
-index `j : n` there exists another index `i ≠ j` moved by `σ` (`σ i ≠ i`). -/
+/-- A nonidentity permutation moves an index different from any given j. -/
 lemma perm_ne_one_exists_moved_ne {n : Type*} [DecidableEq n]
     (σ : Equiv.Perm n) (hσ : σ ≠ 1) (j : n) :
     ∃ i : n, i ≠ j ∧ σ i ≠ i := by
@@ -80,9 +49,7 @@ lemma perm_ne_one_exists_moved_ne {n : Type*} [DecidableEq n]
     · intro hfix
       exact hj (σ.injective hfix)
 
-/-- **Exact Jacobi Formula at the Identity**:
-For any finite square real matrix `M : Matrix n n ℝ`,
-$$\left.\frac{d}{d\varepsilon}\right|_{\varepsilon=0} \det(1 + \varepsilon M) = \mathrm{Tr}(M).$$ -/
+/-- The derivative of the determinant at the identity is the trace. -/
 theorem hasDerivAt_det_one_add_smul {n : Type*} [Fintype n] [DecidableEq n]
     (M : Matrix n n ℝ) :
     HasDerivAt (fun ε : ℝ => (1 + ε • M).det) M.trace 0 := by
@@ -144,10 +111,7 @@ theorem hasDerivAt_det_one_add_smul {n : Type*} [Fintype n] [DecidableEq n]
   convert hsum using 1
   simp
 
-/-- **Exact General Jacobi Determinant Derivative Formula**:
-For any invertible real matrix `g : Matrix n n ℝ` (`g.det ≠ 0`) and any perturbation `h`:
-$$\left.\frac{d}{d\varepsilon}\right|_{\varepsilon=0} \det(g + \varepsilon h)
-  = \det(g)\,\mathrm{Tr}(g^{-1} h).$$ -/
+/-- Jacobi’s formula along a line through an invertible matrix. -/
 theorem hasDerivAt_det_add_smul {n : Type*} [Fintype n] [DecidableEq n]
     (g h : Matrix n n ℝ) (hg : g.det ≠ 0) :
     HasDerivAt (fun ε : ℝ => (g + ε • h).det) (g.det * (g⁻¹ * h).trace) 0 := by
@@ -163,10 +127,7 @@ theorem hasDerivAt_det_add_smul {n : Type*} [Fintype n] [DecidableEq n]
   rw [hfun]
   exact (hasDerivAt_det_one_add_smul (g⁻¹ * h)).const_mul g.det
 
-/-- **Exact Lorentzian Volume Element Variation**:
-For any Lorentzian metric `g : Matrix n n ℝ` with `g.det < 0` and any perturbation `h`:
-$$\left.\frac{d}{d\varepsilon}\right|_{\varepsilon=0} \sqrt{-\det(g + \varepsilon h)}
-  = \frac{1}{2}\sqrt{-\det g}\,\mathrm{Tr}(g^{-1} h).$$ -/
+/-- Variation of the real volume factor at a matrix with negative determinant. -/
 theorem hasDerivAt_sqrt_neg_det_add_smul {n : Type*} [Fintype n] [DecidableEq n]
     (g h : Matrix n n ℝ) (hg : g.det < 0) :
     HasDerivAt (fun ε : ℝ => Real.sqrt (-(g + ε • h).det))
@@ -185,7 +146,7 @@ theorem hasDerivAt_sqrt_neg_det_add_smul {n : Type*} [Fintype n] [DecidableEq n]
   rw [Real.sq_sqrt (by linarith)]
   ring
 
-/-! ## Part 2: Exact Metric Inverse Variation `(g + ε h)⁻¹` -/
+/-! ## Entrywise inverse variation -/
 
 /-- Entrywise differentiability of the adjugate matrix `ε ↦ adjugate (g + ε • h) i j`. -/
 lemma differentiableAt_adjugate_add_smul {n : Type*} [Fintype n] [DecidableEq n]
@@ -248,32 +209,16 @@ lemma differentiableAt_inv_add_smul {n : Type*} [Fintype n] [DecidableEq n]
   have hdet0 : (g + (0 : ℝ) • h).det ≠ 0 := by simpa using hg
   exact (hdet_diff.inv hdet0).mul (differentiableAt_adjugate_add_smul g h i j)
 
-/-- **Exact Matrix Inverse Derivative Formula**:
-For any invertible `g : Matrix n n ℝ` (`g.det ≠ 0`) and any perturbation `h`:
-$$\left.\frac{d}{d\varepsilon}\right|_{\varepsilon=0} (g + \varepsilon h)^{-1}_{ij}
-  = -(g^{-1} h g^{-1})_{ij}.$$ -/
+/-- Entrywise inverse derivative at any invertible real matrix. -/
 theorem hasDerivAt_inv_add_smul {n : Type*} [Fintype n] [DecidableEq n]
     (g h : Matrix n n ℝ) (hg : g.det ≠ 0) (i j : n) :
     HasDerivAt (fun ε : ℝ => (g + ε • h)⁻¹ i j) (-(g⁻¹ * h * g⁻¹) i j) 0 := by
   let D : Matrix n n ℝ := fun a b => deriv (fun ε : ℝ => (g + ε • h)⁻¹ a b) 0
   have hD : ∀ a b : n, HasDerivAt (fun ε : ℝ => (g + ε • h)⁻¹ a b) (D a b) 0 :=
     fun a b => (differentiableAt_inv_add_smul g h hg a b).hasDerivAt
-  have hdet_cont : Continuous (fun ε : ℝ => (g + ε • h).det) := by
-    have hfun : (fun ε : ℝ => (g + ε • h).det) =
-        fun ε : ℝ => ∑ σ : Equiv.Perm n,
-          ((Equiv.Perm.sign σ : ℤ) : ℝ) * ∏ k : n, (g (σ k) k + ε * h (σ k) k) := by
-      funext ε
-      rw [Matrix.det_apply]
-      refine Finset.sum_congr rfl fun σ _ => ?_
-      rw [Units.smul_def, zsmul_eq_mul]
-      simp [Matrix.add_apply, Matrix.smul_apply]
-    rw [hfun]
-    refine continuous_finsetSum _ fun σ _ => Continuous.const_mul ?_ _
-    refine continuous_finsetProd _ fun k _ => ?_
-    exact continuous_const.add (continuous_id.mul continuous_const)
   have hne_nhds : ∀ᶠ ε in 𝓝 (0 : ℝ), (g + ε • h).det ≠ 0 := by
     have h0 : (g + (0 : ℝ) • h).det ≠ 0 := by simpa using hg
-    exact hdet_cont.continuousAt.eventually_ne h0
+    exact (hasDerivAt_det_add_smul g h hg).continuousAt.eventually_ne h0
   have hprod_eq : ∀ a b : n,
       (fun ε : ℝ => ∑ k : n, (g a k + ε * h a k) * (g + ε • h)⁻¹ k b) =ᶠ[𝓝 0]
       (fun _ : ℝ => (1 : Matrix n n ℝ) a b) := by
@@ -311,9 +256,7 @@ theorem hasDerivAt_inv_add_smul {n : Type*} [Fintype n] [DecidableEq n]
   rw [hD_eq] at hij
   exact hij
 
-/-- **Exact Trace-Inverse Variation**:
-$$\left.\frac{d}{d\varepsilon}\right|_{\varepsilon=0} \mathrm{Tr}\bigl((g + \varepsilon h)^{-1} R\bigr)
-  = -\mathrm{Tr}\bigl(g^{-1} R g^{-1} h\bigr).$$ -/
+/-- Variation of the contraction with a fixed matrix R. -/
 theorem hasDerivAt_trace_inv_mul {n : Type*} [Fintype n] [DecidableEq n]
     (g h R : Matrix n n ℝ) (hg : g.det ≠ 0) :
     HasDerivAt (fun ε : ℝ => ((g + ε • h)⁻¹ * R).trace)
@@ -338,28 +281,21 @@ theorem hasDerivAt_trace_inv_mul {n : Type*} [Fintype n] [DecidableEq n]
   rw [← hcyc]
   simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, neg_mul, Finset.sum_neg_distrib]
 
-/-! ## Part 3: 4D Einstein–Hilbert + Cosmological Action First Variation -/
+/-! ## Four-dimensional density with fixed Ric and Λ -/
 
-/-- Scalar curvature `R(g, Ric) = Tr(g⁻¹ * Ric)` for a 4D metric `g` and Ricci tensor `Ric`. -/
+/-- Contraction of a given matrix Ric with the inverse of g. -/
 def scalarCurvature4 (g Ric : Matrix (Fin 4) (Fin 4) ℝ) : ℝ :=
   (g⁻¹ * Ric).trace
 
-/-- Exact 4D Einstein tensor `G(g, Ric) = Ric - (1/2) R g`. -/
+/-- Four-dimensional trace reversal of the supplied Ricci data. -/
 def einsteinTensor4 (g Ric : Matrix (Fin 4) (Fin 4) ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
   Ric - ((1 / 2 : ℝ) * scalarCurvature4 g Ric) • g
 
-/-- 4D Einstein–Hilbert + cosmological constant Lagrangian density:
-$$\mathcal{L}_{\mathrm{EH}}(g, \mathrm{Ric}, \Lambda)
-  = \sqrt{-\det g}\,\bigl(\mathrm{Tr}(g^{-1}\mathrm{Ric}) - 2\Lambda\bigr).$$ -/
+/-- Pointwise Einstein–Hilbert density with independent Ric and Λ. -/
 def einsteinHilbertLagrangian (g Ric : Matrix (Fin 4) (Fin 4) ℝ) (Λ : ℝ) : ℝ :=
   Real.sqrt (-g.det) * (scalarCurvature4 g Ric - 2 * Λ)
 
-/-- **Exact First Variation of the 4D Einstein–Hilbert Action**:
-For any 4D Lorentzian metric `g` (`g.det < 0`), Ricci tensor `Ric`, cosmological constant `Λ`,
-and metric perturbation `h`:
-$$\left.\frac{d}{d\varepsilon}\right|_{\varepsilon=0}
-    \mathcal{L}_{\mathrm{EH}}(g + \varepsilon h, \mathrm{Ric}, \Lambda)
-  = -\sqrt{-\det g}\,\mathrm{Tr}\!\left(g^{-1}\bigl(G(g, \mathrm{Ric}) + \Lambda g\bigr) g^{-1} h\right).$$ -/
+/-- Directional derivative in g with Ric and Λ fixed. -/
 theorem hasDerivAt_einsteinHilbertLagrangian
     (g h Ric : Matrix (Fin 4) (Fin 4) ℝ) (Λ : ℝ) (hg : g.det < 0) :
     HasDerivAt
@@ -392,9 +328,9 @@ theorem hasDerivAt_einsteinHilbertLagrangian
   rw [hmat, Matrix.trace_sub, Matrix.trace_smul, smul_eq_mul]
   ring
 
-/-! ## Part 4: Fundamental Lemma of Variational GR (Stationarity ↔ Einstein Equations) -/
+/-! ## Testing the algebraic equation on symmetric perturbations -/
 
-/-- If `g` is symmetric and invertible, then `g⁻¹` is symmetric. -/
+/-- Transpose commutes with the matrix inverse, including the singular convention. -/
 lemma inv_isSymm_of_isSymm {n : Type*} [Fintype n] [DecidableEq n]
     (g : Matrix n n ℝ) (hsym : g.IsSymm) : g⁻¹.IsSymm := by
   rw [Matrix.IsSymm, Matrix.transpose_nonsing_inv, hsym.eq]
@@ -417,17 +353,12 @@ lemma eq_zero_of_isSymm_trace_mul_self_eq_zero {n : Type*} [Fintype n] [Decidabl
     (Finset.sum_eq_zero_iff_of_nonneg fun b _ => sq_nonneg (A i b)).mp hi j (Finset.mem_univ j)
   exact sq_eq_zero_iff.mp hij
 
-/-- **Fundamental Lemma of Variational 4D General Relativity**:
-For any symmetric 4D Lorentzian metric `g` (`g.IsSymm`, `g.det < 0`), symmetric Ricci tensor
-`Ric`, symmetric matter stress-energy `Tmat`, cosmological constant `Λ`, and gravitational
-coupling `κ`:
-The total first variation of `L_EH + matter` vanishes for **every** symmetric perturbation
-`h ∈ Sym₄(ℝ)` **if and only if** the exact 4D Einstein field equations hold:
-$$G(g, \mathrm{Ric}) + \Lambda g = \kappa T_{\mathrm{mat}}.$$ -/
-theorem variational_stationarity_iff_einstein_eq
+/-- Symmetry of the combined coefficient suffices for symmetric tests to detect it.
+In the forward direction the coefficient itself is an admissible test. -/
+theorem variational_stationarity_iff_of_symmetric_coefficient
     (g Ric Tmat : Matrix (Fin 4) (Fin 4) ℝ) (Λ κ : ℝ)
-    (hg_sym : g.IsSymm) (hg_det : g.det < 0)
-    (hRic_sym : Ric.IsSymm) (hT_sym : Tmat.IsSymm) :
+    (hg_det : g.det < 0)
+    (hcoeff : (g⁻¹ * (einsteinTensor4 g Ric + Λ • g - κ • Tmat) * g⁻¹).IsSymm) :
     (∀ h : Matrix (Fin 4) (Fin 4) ℝ, h.IsSymm →
       deriv (fun ε : ℝ => einsteinHilbertLagrangian (g + ε • h) Ric Λ) 0 +
         κ * Real.sqrt (-g.det) * (g⁻¹ * Tmat * g⁻¹ * h).trace = 0) ↔
@@ -438,42 +369,20 @@ theorem variational_stationarity_iff_einstein_eq
   constructor
   · intro hstat
     let E : Matrix (Fin 4) (Fin 4) ℝ := einsteinTensor4 g Ric + Λ • g - κ • Tmat
-    have hE_sym : E.IsSymm := by
-      unfold E einsteinTensor4
-      ext i j
-      have h1 := congrFun (congrFun hRic_sym.eq i) j
-      have h2 := congrFun (congrFun hg_sym.eq i) j
-      have h3 := congrFun (congrFun hT_sym.eq i) j
-      simp only [Matrix.transpose_apply, Matrix.add_apply, Matrix.sub_apply,
-        Matrix.smul_apply, smul_eq_mul] at h1 h2 h3 ⊢
-      rw [h1, h2, h3]
     let A : Matrix (Fin 4) (Fin 4) ℝ := g⁻¹ * E * g⁻¹
-    have hA_sym : A.IsSymm := by
-      have hginv_sym : g⁻¹.IsSymm := inv_isSymm_of_isSymm g hg_sym
-      rw [Matrix.IsSymm]
-      simp only [A, Matrix.transpose_mul, hginv_sym.eq, hE_sym.eq, Matrix.mul_assoc]
+    have hA_sym : A.IsSymm := hcoeff
     have h0 := hstat A hA_sym
     rw [(hasDerivAt_einsteinHilbertLagrangian g A Ric Λ hg_det).deriv] at h0
     have hcomb :
         -Real.sqrt (-g.det) * (g⁻¹ * (einsteinTensor4 g Ric + Λ • g) * g⁻¹ * A).trace +
           κ * Real.sqrt (-g.det) * (g⁻¹ * Tmat * g⁻¹ * A).trace =
         -Real.sqrt (-g.det) * (A * A).trace := by
-      have hAeq : A = g⁻¹ * (einsteinTensor4 g Ric + Λ • g) * g⁻¹ - κ • (g⁻¹ * Tmat * g⁻¹) := by
-        simp only [A, E, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul]
-      have htr : (A * A).trace =
-          (g⁻¹ * (einsteinTensor4 g Ric + Λ • g) * g⁻¹ * A).trace -
-          κ * (g⁻¹ * Tmat * g⁻¹ * A).trace := by
-        have hmul : A * A =
-            g⁻¹ * (einsteinTensor4 g Ric + Λ • g) * g⁻¹ * A -
-            κ • (g⁻¹ * Tmat * g⁻¹ * A) := by
-          calc
-            A * A = (g⁻¹ * (einsteinTensor4 g Ric + Λ • g) * g⁻¹ - κ • (g⁻¹ * Tmat * g⁻¹)) * A := by
-              rw [← hAeq]
-            _ = g⁻¹ * (einsteinTensor4 g Ric + Λ • g) * g⁻¹ * A -
-                κ • (g⁻¹ * Tmat * g⁻¹ * A) := by
-              rw [Matrix.sub_mul, Matrix.smul_mul]
-        rw [hmul, Matrix.trace_sub, Matrix.trace_smul, smul_eq_mul]
-      rw [htr]
+      have htr (h : Matrix (Fin 4) (Fin 4) ℝ) : (A * h).trace =
+          (g⁻¹ * (einsteinTensor4 g Ric + Λ • g) * g⁻¹ * h).trace -
+          κ * (g⁻¹ * Tmat * g⁻¹ * h).trace := by
+        simp only [A, E, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_smul, Matrix.smul_mul,
+          Matrix.trace_sub, Matrix.trace_smul, smul_eq_mul]
+      rw [htr A]
       ring
     rw [hcomb] at h0
     have hAA : (A * A).trace = 0 := by
@@ -495,11 +404,28 @@ theorem variational_stationarity_iff_einstein_eq
     simp only [Matrix.mul_smul, Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul]
     ring
 
-/-! ## Part 5: Condensed Variational GR over `LightProfinite.{0}` & `EffectiveEpi` Descent -/
+/-- Separate symmetry of g, Ric and Tmat suffices for the pointwise equivalence.
+The Tmat term in the stationarity test is prescribed. -/
+theorem variational_stationarity_iff_einstein_eq
+    (g Ric Tmat : Matrix (Fin 4) (Fin 4) ℝ) (Λ κ : ℝ)
+    (hg_sym : g.IsSymm) (hg_det : g.det < 0)
+    (hRic_sym : Ric.IsSymm) (hT_sym : Tmat.IsSymm) :
+    (∀ h : Matrix (Fin 4) (Fin 4) ℝ, h.IsSymm →
+      deriv (fun ε : ℝ => einsteinHilbertLagrangian (g + ε • h) Ric Λ) 0 +
+        κ * Real.sqrt (-g.det) * (g⁻¹ * Tmat * g⁻¹ * h).trace = 0) ↔
+    einsteinTensor4 g Ric + Λ • g = κ • Tmat := by
+  apply variational_stationarity_iff_of_symmetric_coefficient g Ric Tmat Λ κ hg_det
+  have hE : (einsteinTensor4 g Ric + Λ • g - κ • Tmat).IsSymm :=
+    ((hRic_sym.sub (hg_sym.smul ((1 / 2 : ℝ) * scalarCurvature4 g Ric))).add
+      (hg_sym.smul Λ)).sub (hT_sym.smul κ)
+  have hginv := inv_isSymm_of_isSymm g hg_sym
+  rw [Matrix.IsSymm]
+  simp only [Matrix.transpose_mul, hginv.eq, hE.eq, Matrix.mul_assoc]
 
-/-- A continuous condensed Einstein–Hilbert variational family over `T : LightProfinite.{0}`,
-coupling a `CondensedLorentzianCoframe T` (`g(t) = e(t)ᵀ η e(t)`) with continuous symmetric
-Ricci tensor `Ric`, cosmological constant `Λ`, and matter stress-energy `Tmat`. -/
+/-! ## Continuous families and descent -/
+
+/-- A coframe and independent continuous data over a light profinite space.
+No compatibility between Ric and derivatives of the coframe is assumed. -/
 structure CondensedEinsteinHilbertFamily (T : LightProfinite.{0}) where
   coframe : CondensedLorentzianCoframe T
   Ric : C(T, Matrix (Fin 4) (Fin 4) ℝ)
@@ -509,10 +435,7 @@ structure CondensedEinsteinHilbertFamily (T : LightProfinite.{0}) where
   Tmat_sym : ∀ t : T, (Tmat t).IsSymm
   κ : ℝ
 
-/-- **Condensed Variational Einstein Equivalence over `LightProfinite.{0}`**:
-A `CondensedEinsteinHilbertFamily T` is variationally stationary at every profinite fiber `t : T`
-for all symmetric metric perturbations `h` **if and only if** every fiber satisfies the exact
-4D Einstein field equations `G(g(t), Ric(t)) + Λ(t) g(t) = κ Tmat(t)`. -/
+/-- The same stationarity test and algebraic equation at every point of a family. -/
 theorem condensed_variational_einstein_iff
     (T : LightProfinite.{0}) (F : CondensedEinsteinHilbertFamily T) :
     (∀ (t : T) (h : Matrix (Fin 4) (Fin 4) ℝ), h.IsSymm →
@@ -524,28 +447,15 @@ theorem condensed_variational_einstein_iff
     (∀ t : T,
       einsteinTensor4 (coframeMetric (F.coframe.e t)) (F.Ric t) +
         (F.Λ t) • coframeMetric (F.coframe.e t) = F.κ • (F.Tmat t)) := by
-  constructor
-  · intro hstat t
-    exact (variational_stationarity_iff_einstein_eq
-      (coframeMetric (F.coframe.e t)) (F.Ric t) (F.Tmat t) (F.Λ t) F.κ
-      (coframeMetric_isSymm (F.coframe.e t))
-      (coframeMetric_det_neg (F.coframe.e t) (F.coframe.nondeg t))
-      (F.Ric_sym t) (F.Tmat_sym t)).mp (hstat t)
-  · intro heq t h hh
-    exact (variational_stationarity_iff_einstein_eq
-      (coframeMetric (F.coframe.e t)) (F.Ric t) (F.Tmat t) (F.Λ t) F.κ
-      (coframeMetric_isSymm (F.coframe.e t))
-      (coframeMetric_det_neg (F.coframe.e t) (F.coframe.nondeg t))
-      (F.Ric_sym t) (F.Tmat_sym t)).mpr (heq t) h hh
+  exact forall_congr' fun t => variational_stationarity_iff_einstein_eq
+    (coframeMetric (F.coframe.e t)) (F.Ric t) (F.Tmat t) (F.Λ t) F.κ
+    (coframeMetric_isSymm (F.coframe.e t))
+    (coframeMetric_det_neg (F.coframe.e t) (F.coframe.nondeg t))
+    (F.Ric_sym t) (F.Tmat_sym t)
 
-/-- **Condensed `EffectiveEpi` Variational Descent of 4D Einstein Solutions**:
-Let `π : S ⟶ T` be an `[EffectiveEpi π]` cover in `LightProfinite.{0}` and `F` a
-`CondensedEinsteinHilbertFamily S` whose metric `g = eᵀ η e`, Ricci tensor `Ric`, cosmological
-constant `Λ`, and stress-energy `Tmat` are invariant along fibers of `π` (local `O(1,3)` gauge
-invariance). If `F` is variationally stationary on the cover `S`, then there exist **unique
-continuous** descended fields `(gT, RicT, ΛT, TmatT)` on `T` that are globally Lorentzian,
-symmetric, and satisfy the exact 4D Einstein field equations `G(gT t, RicT t) + ΛT t • gT t =
-κ • TmatT t` at every point `t : T`. -/
+/-- Descend the continuous fields and the equation from fibrewise invariant data.
+The conclusion retains the metric, its symmetry and determinant sign. A global
+coframe is not asserted. -/
 theorem condensed_variational_effectiveEpi_descent
     {S T : LightProfinite.{0}} (π : S ⟶ T) [EffectiveEpi π]
     (F : CondensedEinsteinHilbertFamily S)
@@ -568,45 +478,77 @@ theorem condensed_variational_effectiveEpi_descent
   have hsurj : Function.Surjective π :=
     (LightProfinite.effectiveEpi_iff_surjective π).mp inferInstance
   have hπ_cont : Continuous (π : S → T) := π.hom.hom.continuous
-  have hπ_quot : Topology.IsQuotientMap (π : S → T) :=
-    hπ_cont.isClosedMap.isQuotientMap hπ_cont hsurj
   obtain ⟨gT, ⟨hgEq, hgProps⟩, _⟩ :=
     condensed_lorentzian_effectiveEpi_descent π F.coframe hinv_g
-  obtain ⟨RicFun, hRicEq, _⟩ := two_verifier_equalizer_descent π hsurj F.Ric hinv_Ric
-  obtain ⟨ΛFun, hΛEq, _⟩ := two_verifier_equalizer_descent π hsurj F.Λ hinv_Λ
-  obtain ⟨TFun, hTEq, _⟩ := two_verifier_equalizer_descent π hsurj F.Tmat hinv_T
-  have hRic_cont : Continuous RicFun := by
-    rw [hπ_quot.continuous_iff]
-    simpa [Function.comp_def, hRicEq] using F.Ric.continuous
-  have hΛ_cont : Continuous ΛFun := by
-    rw [hπ_quot.continuous_iff]
-    simpa [Function.comp_def, hΛEq] using F.Λ.continuous
-  have hT_cont : Continuous TFun := by
-    rw [hπ_quot.continuous_iff]
-    simpa [Function.comp_def, hTEq] using F.Tmat.continuous
-  let RicT : C(T, Matrix (Fin 4) (Fin 4) ℝ) := ⟨RicFun, hRic_cont⟩
-  let ΛT : C(T, ℝ) := ⟨ΛFun, hΛ_cont⟩
-  let TmatT : C(T, Matrix (Fin 4) (Fin 4) ℝ) := ⟨TFun, hT_cont⟩
+  obtain ⟨RicT, hRicEq, _⟩ :=
+    (Records.continuous_readout_iff (π : S → T) hπ_cont hsurj F.Ric F.Ric.continuous).mp hinv_Ric
+  obtain ⟨ΛT, hΛEq, _⟩ :=
+    (Records.continuous_readout_iff (π : S → T) hπ_cont hsurj F.Λ F.Λ.continuous).mp hinv_Λ
+  obtain ⟨TmatT, hTEq, _⟩ :=
+    (Records.continuous_readout_iff (π : S → T) hπ_cont hsurj F.Tmat F.Tmat.continuous).mp hinv_T
   have hEinS := (condensed_variational_einstein_iff S F).mp hstat
   refine ⟨gT, RicT, TmatT, ΛT, fun s => ⟨hgEq s, hRicEq s, hΛEq s, hTEq s⟩, ?_⟩
   intro t
   obtain ⟨s, rfl⟩ := hsurj t
   refine ⟨(hgProps (π s)).1, (hgProps (π s)).2, ?_⟩
-  change einsteinTensor4 (gT (π s)) (RicFun (π s)) + (ΛFun (π s)) • gT (π s) =
-    F.κ • TFun (π s)
   rw [hgEq s, hRicEq s, hΛEq s, hTEq s]
   exact hEinS s
 
-/-- **Spectral-Action-to-Einstein Coupling**:
-In the Chamseddine–Connes spectral action expansion `S(Λ_cut) = c₀ Λ_cut⁴ ∫ √(-g) + c₂ Λ_cut² ∫ √(-g) R`,
-rescaling by `c₂ Λ_cut² > 0` matches `einsteinHilbertLagrangian g Ric Λ_eff` with
-`Λ_eff = -c₀ Λ_cut² / (2 c₂)`, so stationarity of the condensed spectral action density
-is equivalent to `G + Λ_eff g = 0` (vacuum Einstein equations with emergent cosmological
-constant `Λ_eff`). -/
-theorem condensed_spectral_action_einstein_coupling
+/- In four dimensions trace reversal is involutive for invertible g. -/
+private lemma einsteinTensor4_injective (g : Matrix (Fin 4) (Fin 4) ℝ) (hg : g.det ≠ 0) :
+    Function.Injective (einsteinTensor4 g) := by
+  have hginv := Matrix.nonsing_inv_mul g (isUnit_iff_ne_zero.mpr hg)
+  have htr1 : (1 : Matrix (Fin 4) (Fin 4) ℝ).trace = 4 := by simp [Matrix.trace, Matrix.diag]
+  have htr (R : Matrix (Fin 4) (Fin 4) ℝ) :
+      scalarCurvature4 g (einsteinTensor4 g R) = -scalarCurvature4 g R := by
+    unfold einsteinTensor4 scalarCurvature4
+    rw [Matrix.mul_sub, Matrix.mul_smul, hginv, Matrix.trace_sub, Matrix.trace_smul,
+      smul_eq_mul, htr1]
+    ring
+  have hinvol : Function.Involutive (einsteinTensor4 g) := by
+    intro R
+    change einsteinTensor4 g R - ((1 / 2 : ℝ) * scalarCurvature4 g (einsteinTensor4 g R)) • g = R
+    rw [htr]
+    unfold einsteinTensor4
+    rw [mul_neg, neg_smul, sub_neg_eq_add, sub_add_cancel]
+  exact hinvol.injective
+
+/-- At stationarity, invariance of g, Λ and Tmat forces invariance of Ric. This
+also works at κ = 0, when the equation alone puts no constraint on Tmat. -/
+theorem condensed_variational_descent_of_source
+    {S T : LightProfinite.{0}} (π : S ⟶ T) [EffectiveEpi π]
+    (F : CondensedEinsteinHilbertFamily S)
+    (hinv_g : ∀ s₁ s₂ : S, π s₁ = π s₂ →
+      coframeMetric (F.coframe.e s₁) = coframeMetric (F.coframe.e s₂))
+    (hinv_Λ : ∀ s₁ s₂ : S, π s₁ = π s₂ → F.Λ s₁ = F.Λ s₂)
+    (hinv_T : ∀ s₁ s₂ : S, π s₁ = π s₂ → F.Tmat s₁ = F.Tmat s₂)
+    (hstat : ∀ (s : S) (h : Matrix (Fin 4) (Fin 4) ℝ), h.IsSymm →
+      deriv (fun ε : ℝ =>
+        einsteinHilbertLagrangian (coframeMetric (F.coframe.e s) + ε • h) (F.Ric s) (F.Λ s)) 0 +
+      F.κ * Real.sqrt (-(coframeMetric (F.coframe.e s)).det) *
+        ((coframeMetric (F.coframe.e s))⁻¹ * (F.Tmat s) *
+          (coframeMetric (F.coframe.e s))⁻¹ * h).trace = 0) :
+    ∃ (gT RicT TmatT : C(T, Matrix (Fin 4) (Fin 4) ℝ)) (ΛT : C(T, ℝ)),
+      (∀ s : S, gT (π s) = coframeMetric (F.coframe.e s) ∧
+        RicT (π s) = F.Ric s ∧ ΛT (π s) = F.Λ s ∧ TmatT (π s) = F.Tmat s) ∧
+      (∀ t : T, (gT t).IsSymm ∧ (gT t).det < 0 ∧
+        einsteinTensor4 (gT t) (RicT t) + (ΛT t) • (gT t) = F.κ • (TmatT t)) := by
+  refine condensed_variational_effectiveEpi_descent π F hinv_g ?_ hinv_Λ hinv_T hstat
+  intro s t h
+  have hEin := (condensed_variational_einstein_iff S F).mp hstat
+  have hs := hEin s
+  rw [hinv_g s t h, hinv_Λ s t h, hinv_T s t h] at hs
+  apply einsteinTensor4_injective _ (coframeMetric_det_neg (F.coframe.e t) (F.coframe.nondeg t)).ne
+  exact add_right_cancel (hs.trans (hEin t).symm)
+
+/-! ## Rescaling a prescribed two-term density -/
+
+/-- A nonzero curvature coefficient suffices for the rescaling.
+For Λcut = 0 the whole density vanishes independently of Ric. -/
+theorem spectral_density_stationarity_iff_of_nonzero_scale
     (g Ric : Matrix (Fin 4) (Fin 4) ℝ) (c₀ c₂ Λcut : ℝ)
     (hg_sym : g.IsSymm) (hg_det : g.det < 0) (hRic_sym : Ric.IsSymm)
-    (hc₂ : 0 < c₂) (hΛcut : 0 < Λcut) :
+    (hscale_ne : c₂ * Λcut ^ 2 ≠ 0) :
     let Λeff : ℝ := -(c₀ * Λcut ^ 2) / (2 * c₂)
     (∀ h : Matrix (Fin 4) (Fin 4) ℝ, h.IsSymm →
       deriv (fun ε : ℝ =>
@@ -614,8 +556,7 @@ theorem condensed_spectral_action_einstein_coupling
           (c₀ * Λcut ^ 4 + c₂ * Λcut ^ 2 * scalarCurvature4 (g + ε • h) Ric)) 0 = 0) ↔
     einsteinTensor4 g Ric + Λeff • g = 0 := by
   intro Λeff
-  have hscale_pos : 0 < c₂ * Λcut ^ 2 := mul_pos hc₂ (sq_pos_of_pos hΛcut)
-  have hscale_ne : c₂ * Λcut ^ 2 ≠ 0 := ne_of_gt hscale_pos
+  have hc₂ : c₂ ≠ 0 := fun he => hscale_ne (by rw [he, zero_mul])
   have hfun : ∀ h : Matrix (Fin 4) (Fin 4) ℝ,
       (fun ε : ℝ =>
         Real.sqrt (-(g + ε • h).det) *
@@ -627,7 +568,7 @@ theorem condensed_spectral_action_einstein_coupling
     have hconst : c₀ * Λcut ^ 4 + c₂ * Λcut ^ 2 * scalarCurvature4 (g + ε • h) Ric =
         (c₂ * Λcut ^ 2) * (scalarCurvature4 (g + ε • h) Ric - 2 * Λeff) := by
       simp only [Λeff]
-      field_simp [ne_of_gt hc₂]
+      field_simp [hc₂]
       ring
     rw [hconst]
     ring
@@ -635,36 +576,29 @@ theorem condensed_spectral_action_einstein_coupling
     hg_sym hg_det hRic_sym Matrix.isSymm_zero
   simp only [zero_mul, add_zero, zero_smul] at hiff
   rw [← hiff]
-  constructor
-  · intro hstat h hh
-    have h0 := hstat h hh
-    rw [hfun h] at h0
-    have hmul : deriv (fun ε : ℝ => (c₂ * Λcut ^ 2) *
-        einsteinHilbertLagrangian (g + ε • h) Ric Λeff) 0 =
-        (c₂ * Λcut ^ 2) *
-          deriv (fun ε : ℝ => einsteinHilbertLagrangian (g + ε • h) Ric Λeff) 0 :=
-      ((hasDerivAt_einsteinHilbertLagrangian g h Ric Λeff hg_det).const_mul
-        (c₂ * Λcut ^ 2)).deriv.trans (by
-          rw [(hasDerivAt_einsteinHilbertLagrangian g h Ric Λeff hg_det).deriv])
-    rw [hmul] at h0
-    exact (mul_eq_zero.mp h0).resolve_left hscale_ne
-  · intro hstat h hh
-    rw [hfun h]
-    have hmul := ((hasDerivAt_einsteinHilbertLagrangian g h Ric Λeff hg_det).const_mul
-      (c₂ * Λcut ^ 2)).deriv
-    rw [hmul]
-    have h0 := hstat h hh
-    rw [(hasDerivAt_einsteinHilbertLagrangian g h Ric Λeff hg_det).deriv] at h0
-    rw [h0, mul_zero]
+  refine forall_congr' fun h => imp_congr_right fun _ => ?_
+  rw [hfun h, deriv_const_mul_field, mul_eq_zero, or_iff_right hscale_ne]
 
-/-! ## Part 6: Sharp Negative Controls -/
+/-- Positive-coefficient specialization for a prescribed two-term density.
+The effective Λ is a ratio of the supplied coefficients. -/
+theorem condensed_spectral_action_einstein_coupling
+    (g Ric : Matrix (Fin 4) (Fin 4) ℝ) (c₀ c₂ Λcut : ℝ)
+    (hg_sym : g.IsSymm) (hg_det : g.det < 0) (hRic_sym : Ric.IsSymm)
+    (hc₂ : 0 < c₂) (hΛcut : 0 < Λcut) :
+    let Λeff : ℝ := -(c₀ * Λcut ^ 2) / (2 * c₂)
+    (∀ h : Matrix (Fin 4) (Fin 4) ℝ, h.IsSymm →
+      deriv (fun ε : ℝ =>
+        Real.sqrt (-(g + ε • h).det) *
+          (c₀ * Λcut ^ 4 + c₂ * Λcut ^ 2 * scalarCurvature4 (g + ε • h) Ric)) 0 = 0) ↔
+    einsteinTensor4 g Ric + Λeff • g = 0 := by
+  exact spectral_density_stationarity_iff_of_nonzero_scale g Ric c₀ c₂ Λcut
+    hg_sym hg_det hRic_sym (by positivity)
 
-/-- **Negative Control 1 (Omitting the Volume-Element Variation `δ√(-det g)` Breaks 4D de Sitter)**:
-On 4D de Sitter spacetime with `g = minkowski4`, `Ric = Λ • g` (`Λ ≠ 0`):
-- The full Einstein–Hilbert first variation `δL_EH[h]` vanishes identically for every `h`
-  (since `R = 4 Λ` gives `G + Λ g = Λ g - 2 Λ g + Λ g = 0`),
-- Whereas omitting the volume variation `δ√(-det g)` leaves only `δ(Tr(g⁻¹ Ric)) = -Λ Tr(g⁻¹ h)`,
-  which is strictly non-zero at `h = minkowski4` (`-4 Λ ≠ 0`). -/
+/-! ## Checks on the volume factor and the source -/
+
+/-- With g the Minkowski matrix and Ric prescribed as Λ • g the vacuum algebraic
+equation holds. The scalar contraction alone has nonzero derivative along g.
+These data model a relation at one point and do not construct de Sitter spacetime. -/
 theorem omitting_volume_variation_breaks_deSitter (Λ : ℝ) (hΛ : Λ ≠ 0) :
     (einsteinTensor4 minkowski4 (Λ • minkowski4) + Λ • minkowski4 = 0) ∧
     (deriv (fun ε : ℝ => scalarCurvature4 (minkowski4 + ε • minkowski4) (Λ • minkowski4)) 0 ≠ 0) := by
@@ -694,10 +628,7 @@ theorem omitting_volume_variation_breaks_deSitter (Λ : ℝ) (hΛ : Λ ≠ 0) :
     apply hΛ
     linarith
 
-/-- **Negative Control 2 (Off-Shell Ricci Tensor Produces Strictly Non-Zero First Variation)**:
-Whenever `G(g, Ric) + Λ g ≠ κ Tmat` on a symmetric Lorentzian 4D metric `g`, there exists an
-explicit symmetric perturbation `h` for which the total Einstein–Hilbert + matter first
-variation is strictly non-zero. -/
+/-- Failure of the algebraic equation implies existence of a symmetric detecting direction. -/
 theorem offShell_ricci_gives_nonzero_variation
     (g Ric Tmat : Matrix (Fin 4) (Fin 4) ℝ) (Λ κ : ℝ)
     (hg_sym : g.IsSymm) (hg_det : g.det < 0)

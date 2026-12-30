@@ -4,78 +4,42 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
-import D0.Condensed.CondensedADMHamiltonianGR
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import D0.Condensed.RecordProfile
 import D0.Condensed.CondensedLiquidCompleteness
-import D0.Condensed.CondensedLorentzianDescent
 
 /-!
-# Track 32A: Condensed ADM Mass, Witten–Schoen–Yau Positive Energy & Riemannian Penrose Inequality
+# Track 32A. Radial flux, scalar inequalities and descent of prescribed data
 
-Formalizes the asymptotic ADM mass, Brill–Lichnerowicz conformal scalar curvature,
-Witten–Sen spinor positive-energy density & rigidity, and the exact Riemannian Penrose
-horizon-area inequality in Lean 4.30.0, and lifts them into D0's `LightProfinite.{0}` /
-`[EffectiveEpi π]` / `PLiquidSeq p` condensed mathematics framework:
+For a specific radial factor the flux defined below tends to its parameter M
+of either sign. The Schwarzschild profile gives a radius minimum and an area
+identity for M > 0. We do not identify the flux with a geometric surface
+integral, construct initial data or prove an apparent horizon exists.
 
-1. **Asymptotically Flat Conformal 3-Metric & Exact ADM Mass Extraction
-   (`conformalFactor_hasDerivAt`, `admMassFlux_eq`, `admMassFlux_tendsto_mass`,
-    `admMassFlux_schwarzschild_exact`)**:
-   For the asymptotically flat conformal factor $\psi(r) = 1 + \frac{M}{2r} + \frac{c_2}{r^2}$
-   ($r > 0$), the radial ADM mass flux $m_{\mathrm{ADM}}(r) := -2 r^2 \psi'(r) = M + \frac{4 c_2}{r}$
-   converges to $M$ as $r \to +\infty$ independently of higher multipoles $c_2$, and equals $M$
-   identically at every $r > 0$ for isotropic Schwarzschild ($c_2 = 0$).
-2. **Brill–Lichnerowicz Conformal Laplacian & Witten–Sen Positive Energy / Rigidity
-   (`schwarzschild_conformal_harmonic`, `witten_energy_density_nonneg`,
-    `witten_rigidity_zero_iff`)**:
-   - The isotropic Schwarzschild factor $\psi(r) = 1 + M/(2r)$ satisfies $\Delta_{\mathrm{rad}}\psi
-     = \psi'' + \frac{2}{r}\psi' = 0$ identically ($R_\gamma = -8\psi^{-5}\Delta\psi = 0$).
-   - Under the time-symmetric / dominant energy condition $R_\gamma \ge 0$, the Witten–Sen
-     spinor energy density $e_W = \|\nabla\Psi\|^2 + \frac{1}{4} R_\gamma \|\Psi\|^2 \ge 0$,
-     and $e_W = 0$ with $\|\Psi\| > 0$ forces both $\nabla\Psi = 0$ (flat parallel spinor)
-     and $R_\gamma = 0$.
-3. **Minimal-Surface Horizon & Exact Riemannian Penrose Inequality
-   (`isotropic_arealRadius_hasDerivAt`, `isotropic_horizon_minimal_surface`,
-    `penrose_inequality_schwarzschild_equality`)**:
-   For $M > 0$, the areal radius $R_{\mathrm{areal}}(r) = r\psi(r)^2 = r(1 + M/(2r))^2$ has
-   derivative $R_{\mathrm{areal}}'(r) = 1 - M^2/(4r^2)$, vanishing uniquely at the apparent
-   horizon $r_H = M/2$ where $R_{\mathrm{areal}}(M/2) = 2M$, $A_H = 4\pi (2M)^2 = 16\pi M^2$
-   (saturating $16\pi M^2 \ge A_H$ with exact equality), and $R_{\mathrm{areal}}(r) > 2M$ for
-   all $r > 0, r \ne M/2$.
-4. **Condensed `LightProfinite.{0}` Uniform Mass/Area Floors, `[EffectiveEpi π]` Descent &
-   `p`-Liquid Energy-Condition Completeness
-   (`condensed_positive_energy_uniform_mass_floor`,
-    `condensed_positive_energy_effectiveEpi_descent`,
-    `pLiquid_adm_energy_limit_nonneg`)**:
-   - Compactness of `T : LightProfinite.{0}` automatically yields strictly positive uniform
-     floors $M_{\min} > 0$ and $A_{\min} > 0$ across all profinite fibers.
-   - `[EffectiveEpi π]` descends positive-energy and Penrose-bound families uniquely to `T`.
-   - `p`-liquid Cauchy limits (`0 < p ≤ 1`) preserve non-negative energy density at every mode.
-5. **Sharp Negative Controls**:
-   - `negative_mass_breaks_positive_energy_and_horizon`: $M < 0$ produces a metric singularity
-     $\psi(r_0) = 0$ at $r_0 = -M/2 > 0$ and strictly negative ADM mass $m_{\mathrm{ADM}} = M < 0$.
-   - `negative_scalar_curvature_breaks_witten_positivity`: $R_\gamma < 0$ yields strictly
-     negative Witten energy density $e_W = R_\gamma / 4 < 0$ on a parallel unit spinor.
-
-Zero `sorry`, zero custom axioms, zero `native_decide`.
+The Witten expression is a polynomial in three real numbers, with no spinor
+equation or identity tying its integral to M. For families the sign of the
+mass and the area bound are inputs. The results concern compactness, descent
+and coordinatewise signs in the real sequence model of Track 28A. They do not
+prove a positive mass theorem, geometric rigidity or a general Penrose inequality.
 -/
 
 namespace D0.Condensed
 
-open CategoryTheory Filter Topology D0.GRClosure
+open CategoryTheory Filter Topology
 
 noncomputable section
 
-/-! ## Part 1: Asymptotically Flat Conformal Factor & Exact ADM Mass Extraction -/
+/-! ## The radial profile and its flux -/
 
-/-- Asymptotically flat isotropic conformal factor $\psi(r) = 1 + \frac{M}{2r} + \frac{c_2}{r^2}$. -/
+/-- Prescribed radial factor with one inverse-square correction. -/
 def isotropicConformalFactor (M c₂ r : ℝ) : ℝ :=
   1 + M / (2 * r) + c₂ / r ^ 2
 
-/-- Radial derivative of `isotropicConformalFactor`: $\psi'(r) = -\frac{M}{2r^2} - \frac{2 c_2}{r^3}$. -/
+/-- Candidate radial derivative away from zero. -/
 def isotropicConformalDeriv (M c₂ r : ℝ) : ℝ :=
   -(M / (2 * r ^ 2)) - 2 * c₂ / r ^ 3
 
-/-- Exact `HasDerivAt` for the asymptotically flat conformal factor $\psi(r)$ at any $r \ne 0$. -/
+/-- Derivative at any nonzero radius. -/
 theorem conformalFactor_hasDerivAt (M c₂ r : ℝ) (hr : r ≠ 0) :
     HasDerivAt (isotropicConformalFactor M c₂) (isotropicConformalDeriv M c₂ r) r := by
   unfold isotropicConformalFactor isotropicConformalDeriv
@@ -94,11 +58,11 @@ theorem conformalFactor_hasDerivAt (M c₂ r : ℝ) (hr : r ≠ 0) :
   have hsum := (h1.const_add 1).add h2
   exact hsum.congr_deriv (by ring)
 
-/-- Radial ADM mass flux functional $m_{\mathrm{ADM}}(r) = -2 r^2 \psi'(r)$. -/
+/-- Radial flux defined by the derivative of the supplied factor. -/
 def admMassFlux (M c₂ r : ℝ) : ℝ :=
   -2 * r ^ 2 * deriv (isotropicConformalFactor M c₂) r
 
-/-- Exact closed form of the radial ADM mass flux: $m_{\mathrm{ADM}}(r) = M + \frac{4 c_2}{r}$. -/
+/-- The correction to M is exactly 4 c₂ / r away from zero. -/
 theorem admMassFlux_eq (M c₂ r : ℝ) (hr : r ≠ 0) :
     admMassFlux M c₂ r = M + 4 * c₂ / r := by
   unfold admMassFlux
@@ -107,8 +71,7 @@ theorem admMassFlux_eq (M c₂ r : ℝ) (hr : r ≠ 0) :
   field_simp [hr]
   ring
 
-/-- **Exact ADM Mass Asymptotic Limit**:
-As $r \to +\infty$, $m_{\mathrm{ADM}}(r) \to M$ independently of the subleading multipole $c_2$. -/
+/-- The correction vanishes at infinity for every fixed c₂ and every real M. -/
 theorem admMassFlux_tendsto_mass (M c₂ : ℝ) :
     Tendsto (admMassFlux M c₂) atTop (𝓝 M) := by
   have hev : ∀ᶠ r in atTop, admMassFlux M c₂ r = M + 4 * c₂ / r := by
@@ -119,17 +82,16 @@ theorem admMassFlux_tendsto_mass (M c₂ : ℝ) :
     simpa [div_eq_mul_inv] using (tendsto_inv_atTop_zero.const_mul (4 * c₂))
   simpa using hzero.const_add M
 
-/-- For isotropic Schwarzschild ($c_2 = 0$), the ADM mass flux equals $M$ identically at every $r > 0$. -/
+/-- With c₂ = 0 the flux is M at every positive radius. -/
 theorem admMassFlux_schwarzschild_exact (M r : ℝ) (hr : 0 < r) :
     admMassFlux M 0 r = M := by
   rw [admMassFlux_eq M 0 r (ne_of_gt hr)]
   ring
 
-/-! ## Part 2: Brill–Lichnerowicz Harmonicity & Witten–Sen Positive Energy / Rigidity -/
+/-! ## Radial harmonicity and a scalar density -/
 
-/-- Second radial derivative of the isotropic Schwarzschild conformal factor $\psi(r) = 1 + M/(2r)$
-and exact vanishing of the 3D radial Laplacian $\Delta_{\mathrm{rad}}\psi = \psi'' + \frac{2}{r}\psi' = 0$
-(hence zero 3D scalar curvature $R_\gamma = -8\psi^{-5}\Delta\psi = 0$). -/
+/-- The radial Laplacian expression vanishes away from zero at c₂ = 0.
+There is no metric or curvature calculation in this identity. -/
 theorem schwarzschild_conformal_harmonic (M r : ℝ) (hr : r ≠ 0) :
     HasDerivAt (isotropicConformalDeriv M 0) (M / r ^ 3) r ∧
     (M / r ^ 3 + (2 / r) * isotropicConformalDeriv M 0 r = 0) := by
@@ -147,52 +109,51 @@ theorem schwarzschild_conformal_harmonic (M r : ℝ) (hr : r ≠ 0) :
     field_simp [hr]
     ring
 
-/-- Witten–Sen spinor energy density $e_W = \|\nabla\Psi\|^2 + \frac{1}{4} R_\gamma \|\Psi\|^2$. -/
+/-- Scalar expression with independent inputs for two squared norms and curvature. -/
 def wittenEnergyDensity (gradNormSq Rγ psiNormSq : ℝ) : ℝ :=
   gradNormSq + (1 / 4 : ℝ) * Rγ * psiNormSq
 
-/-- **Witten–Sen Positive Energy Density**:
-Whenever the 3-slice scalar curvature satisfies $R_\gamma \ge 0$ (e.g., time-symmetric slice
-obeying the dominant energy condition $\mu \ge 0$), the Witten energy density is non-negative. -/
+/-- Exact scalar sign test, allowing a negative curvature term to be
+offset by the first input. -/
+theorem witten_energy_density_nonneg_iff (g R ψ : ℝ) :
+    0 ≤ wittenEnergyDensity g R ψ ↔ -4 * g ≤ R * ψ := by
+  unfold wittenEnergyDensity
+  constructor <;> intro h <;> linarith
+
+/-- Nonnegative inputs suffice for a nonnegative scalar value. -/
 theorem witten_energy_density_nonneg
     (gradNormSq Rγ psiNormSq : ℝ)
     (hg : 0 ≤ gradNormSq) (hR : 0 ≤ Rγ) (hψ : 0 ≤ psiNormSq) :
     0 ≤ wittenEnergyDensity gradNormSq Rγ psiNormSq := by
-  unfold wittenEnergyDensity
-  have hterm : 0 ≤ (1 / 4 : ℝ) * Rγ * psiNormSq := by positivity
-  linarith
+  exact (witten_energy_density_nonneg_iff _ _ _).mpr
+    (le_trans (by linarith : -4 * gradNormSq ≤ 0) (mul_nonneg hR hψ))
 
-/-- **Witten–Sen Zero-Energy Rigidity**:
-Under $R_\gamma \ge 0$ and a non-vanishing spinor ($\|\Psi\|^2 > 0$), vanishing Witten energy
-density forces both $\nabla\Psi = 0$ (parallel spinor / flat geometry) and $R_\gamma = 0$. -/
+/-- It suffices that both summands have nonnegative sign. At ψ = 0
+the value puts no constraint on R. -/
+theorem witten_energy_density_zero_iff (g R ψ : ℝ) (hg : 0 ≤ g) (hprod : 0 ≤ R * ψ) :
+    wittenEnergyDensity g R ψ = 0 ↔ g = 0 ∧ (R = 0 ∨ ψ = 0) := by
+  unfold wittenEnergyDensity
+  rw [← mul_eq_zero]
+  constructor
+  · intro h
+    constructor <;> linarith
+  · rintro ⟨rfl, h⟩
+    linarith
+
+/-- With strictly positive psiNormSq, zero density forces both remaining inputs to vanish. -/
 theorem witten_rigidity_zero_iff
     (gradNormSq Rγ psiNormSq : ℝ)
     (hg : 0 ≤ gradNormSq) (hR : 0 ≤ Rγ) (hψ : 0 < psiNormSq) :
     wittenEnergyDensity gradNormSq Rγ psiNormSq = 0 ↔ gradNormSq = 0 ∧ Rγ = 0 := by
-  unfold wittenEnergyDensity
-  constructor
-  · intro hz
-    have hterm : 0 ≤ (1 / 4 : ℝ) * Rγ * psiNormSq := by positivity
-    have hg0 : gradNormSq = 0 := by linarith
-    have hR0 : (1 / 4 : ℝ) * Rγ * psiNormSq = 0 := by linarith
-    have hR_eq : Rγ = 0 := by
-      rcases mul_eq_zero.mp hR0 with h1 | h2
-      · rcases mul_eq_zero.mp h1 with hq | hR'
-        · norm_num at hq
-        · exact hR'
-      · linarith
-    exact ⟨hg0, hR_eq⟩
-  · rintro ⟨rfl, rfl⟩
-    ring
+  rw [witten_energy_density_zero_iff _ _ _ hg (mul_nonneg hR hψ.le), or_iff_left hψ.ne']
 
-/-! ## Part 3: Minimal-Surface Apparent Horizon & Riemannian Penrose Inequality -/
+/-! ## The Schwarzschild radius profile -/
 
-/-- Areal radius $R_{\mathrm{areal}}(r) = r\,\psi(r)^2$ of a coordinate 2-sphere in isotropic
-Schwarzschild geometry. -/
+/-- Radius function for the c₂ = 0 profile. -/
 def isotropicArealRadius (M r : ℝ) : ℝ :=
   r * (isotropicConformalFactor M 0 r) ^ 2
 
-/-- Exact derivative of the isotropic areal radius: $R_{\mathrm{areal}}'(r) = 1 - \frac{M^2}{4 r^2}$. -/
+/-- Radial derivative away from zero. -/
 theorem isotropic_arealRadius_hasDerivAt (M r : ℝ) (hr : r ≠ 0) :
     HasDerivAt (isotropicArealRadius M) (1 - M ^ 2 / (4 * r ^ 2)) r := by
   have heq : ∀ x : ℝ, x ≠ 0 → isotropicArealRadius M x = x + M + M ^ 2 / (4 * x) := by
@@ -211,13 +172,19 @@ theorem isotropic_arealRadius_hasDerivAt (M r : ℝ) (hr : r ≠ 0) :
   filter_upwards [eventually_ne_nhds hr] with x hx
   exact heq x hx
 
-/-- **Isotropic Horizon Minimal Surface & Exact Riemannian Penrose Equality**:
-For $M > 0$:
-1. $R_{\mathrm{areal}}'(r) = 0$ uniquely at $r_H = M/2$ (minimal 2-sphere / apparent horizon),
-2. $R_{\mathrm{areal}}(M/2) = 2M$, and for every $r > 0$, $R_{\mathrm{areal}}(r) \ge 2M$
-   with strict inequality $R_{\mathrm{areal}}(r) > 2M$ whenever $r \ne M/2$,
-3. The horizon area $A_H = 4\pi R_{\mathrm{areal}}(M/2)^2 = 16\pi M^2$ saturates the
-   Riemannian Penrose inequality $M \ge \sqrt{A_H / (16\pi)}$ with exact equality. -/
+/-- On the positive radial domain the only possible critical radius is
+|M| / 2. For M = 0 there is none, and for negative M the factor vanishes there. -/
+theorem isotropic_arealRadius_critical_iff (M r : ℝ) (hr : 0 < r) :
+    HasDerivAt (isotropicArealRadius M) 0 r ↔ r = |M| / 2 := by
+  have hd := isotropic_arealRadius_hasDerivAt M r hr.ne'
+  have he : (1 - M ^ 2 / (4 * r ^ 2) = 0) ↔ r = |M| / 2 := by
+    rw [sub_eq_zero, eq_div_iff (by positivity : (4 : ℝ) * r ^ 2 ≠ 0),
+      ← sq_eq_sq₀ hr.le (by positivity : 0 ≤ |M| / 2), div_pow, sq_abs]
+    constructor <;> intro h <;> linarith
+  exact ⟨fun h => he.mp (hd.unique h), fun h => hd.congr_deriv (he.mpr h)⟩
+
+/-- For positive M the unique minimum on r > 0 occurs at M / 2. Converting
+the minimum radius to 4π times its square gives the Schwarzschild equality. -/
 theorem penrose_inequality_schwarzschild_equality (M : ℝ) (hM : 0 < M) :
     (1 - M ^ 2 / (4 * (M / 2) ^ 2) = 0) ∧
     isotropicArealRadius M (M / 2) = 2 * M ∧
@@ -236,7 +203,9 @@ theorem penrose_inequality_schwarzschild_equality (M : ℝ) (hM : 0 < M) :
     field_simp [ne_of_gt hr]
     ring
   refine ⟨?_, hval, ?_, ?_, ?_, ?_⟩
-  · field_simp [hMne]; ring
+  · have hcrit := (isotropic_arealRadius_critical_iff M (M / 2) (by positivity)).mpr
+      (by rw [abs_of_pos hM])
+    exact (isotropic_arealRadius_hasDerivAt M (M / 2) (by positivity)).unique hcrit
   · intro r hr
     have hd := hdiff r hr
     have hnn : 0 ≤ (r - M / 2) ^ 2 / r := div_nonneg (sq_nonneg _) (le_of_lt hr)
@@ -253,11 +222,10 @@ theorem penrose_inequality_schwarzschild_equality (M : ℝ) (hM : 0 < M) :
       ring
     rw [hsimp, Real.sqrt_sq (le_of_lt hM)]
 
-/-! ## Part 4: Condensed `LightProfinite.{0}` Positive-Energy Floors, `[EffectiveEpi]` Descent & `p`-Liquid Stability -/
+/-! ## Bounds, descent and nonnegative sequence limits -/
 
-/-- A continuous condensed family of asymptotically flat ADM initial-data slices over
-`T : LightProfinite.{0}` obeying the positive-energy condition (`M > 0`, `Rγ ≥ 0`) and
-the Riemannian Penrose inequality (`16 π M² ≥ A_H > 0`). -/
+/-- Three continuous scalar fields with the indicated signs and area bound
+as hypotheses. No geometric realization or relation to the radial flux is imposed. -/
 structure CondensedPositiveEnergyFamily (T : LightProfinite.{0}) where
   mass : C(T, ℝ)
   horizonArea : C(T, ℝ)
@@ -267,31 +235,95 @@ structure CondensedPositiveEnergyFamily (T : LightProfinite.{0}) where
   hR_nonneg : ∀ t : T, 0 ≤ scalarCurv t
   hpenrose : ∀ t : T, horizonArea t ≤ 16 * Real.pi * (mass t) ^ 2
 
-/-- **Automatic Uniform Positive-Energy Mass & Area Floors on `LightProfinite.{0}`**:
-Compactness of `T : LightProfinite.{0}` yields strictly positive uniform floors `M_min > 0`
-and `A_min > 0` valid simultaneously across every profinite fiber `t : T`, together with
-uniform Penrose mass domination `√(A(t)/(16π)) ≤ M(t)`. -/
+/-- Squaring loses the sign of M. The area bound alone controls |M|. -/
+theorem area_bound_iff_sqrt_le_abs (M A : ℝ) :
+    A ≤ 16 * Real.pi * M ^ 2 ↔ Real.sqrt (A / (16 * Real.pi)) ≤ |M| := by
+  rw [Real.sqrt_le_iff, and_iff_right (abs_nonneg M), sq_abs,
+    div_le_iff₀ (by positivity : (0 : ℝ) < 16 * Real.pi), mul_comm (M ^ 2)]
+
+/-- A positive continuous area on a compact space and the area bound give a
+uniform mass floor if the mass is nonnegative. This needs neither continuity
+of mass, a curvature hypothesis nor an inhabited parameter space. -/
+theorem mass_area_uniform_floor_of_compact
+    {X : Type*} [TopologicalSpace X] [CompactSpace X]
+    (mass : X → ℝ) (area : C(X, ℝ))
+    (hm : ∀ x, 0 ≤ mass x) (ha : ∀ x, 0 < area x)
+    (hbound : ∀ x, area x ≤ 16 * Real.pi * (mass x) ^ 2) :
+    ∃ M_min A_min : ℝ, 0 < M_min ∧ 0 < A_min ∧
+      (∀ x, M_min ≤ mass x) ∧ (∀ x, A_min ≤ area x) ∧
+      (∀ x, Real.sqrt (area x / (16 * Real.pi)) ≤ mass x) := by
+  obtain ⟨a, ha0, hle⟩ := isCompact_univ.exists_forall_le' area.continuous.continuousOn
+    (fun x _ => ha x)
+  have hroot (x : X) : Real.sqrt (area x / (16 * Real.pi)) ≤ mass x := by
+    simpa only [abs_of_nonneg (hm x)] using (area_bound_iff_sqrt_le_abs _ _).mp (hbound x)
+  have hπ : (0 : ℝ) < 16 * Real.pi := by positivity
+  refine ⟨Real.sqrt (a / (16 * Real.pi)), a, Real.sqrt_pos.mpr (div_pos ha0 hπ),
+    ha0, fun x => ?_, fun x => hle x (Set.mem_univ x), hroot⟩
+  exact (Real.sqrt_le_sqrt (div_le_div_of_nonneg_right (hle x (Set.mem_univ x)) hπ.le)).trans
+    (hroot x)
+
+/-- The original specialization to a nonempty light profinite family. -/
 theorem condensed_positive_energy_uniform_mass_floor
     (T : LightProfinite.{0}) [Nonempty T] (F : CondensedPositiveEnergyFamily T) :
     ∃ M_min A_min : ℝ, 0 < M_min ∧ 0 < A_min ∧
       (∀ t : T, M_min ≤ F.mass t) ∧
       (∀ t : T, A_min ≤ F.horizonArea t) ∧
       (∀ t : T, Real.sqrt (F.horizonArea t / (16 * Real.pi)) ≤ F.mass t) := by
-  obtain ⟨tM, _, htM⟩ := isCompact_univ.exists_isMinOn Set.univ_nonempty F.mass.continuous.continuousOn
-  obtain ⟨tA, _, htA⟩ :=
-    isCompact_univ.exists_isMinOn Set.univ_nonempty F.horizonArea.continuous.continuousOn
-  refine ⟨F.mass tM, F.horizonArea tA, F.hmass_pos tM, F.harea_pos tA,
-    fun t => htM (Set.mem_univ t), fun t => htA (Set.mem_univ t), fun t => ?_⟩
-  have h16pi : 0 < 16 * Real.pi := by positivity
-  have hdiv : F.horizonArea t / (16 * Real.pi) ≤ (F.mass t) ^ 2 :=
-    (div_le_iff₀ h16pi).mpr (by linarith [F.hpenrose t])
-  calc Real.sqrt (F.horizonArea t / (16 * Real.pi))
-      ≤ Real.sqrt ((F.mass t) ^ 2) := Real.sqrt_le_sqrt hdiv
-    _ = F.mass t := Real.sqrt_sq (le_of_lt (F.hmass_pos t))
+  exact mass_area_uniform_floor_of_compact F.mass F.horizonArea (fun x => (F.hmass_pos x).le)
+    F.harea_pos F.hpenrose
 
-/-- **Condensed `[EffectiveEpi π]` Descent of Positive-Energy & Penrose Initial Data**:
-Any fiber-invariant `CondensedPositiveEnergyFamily S` over an `[EffectiveEpi π]` cover
-`π : S ⟶ T` descends uniquely to a `CondensedPositiveEnergyFamily T` on the base `T`. -/
+/-- The three fibre-invariant scalar fields descend uniquely, preserving
+the given pointwise inequalities. -/
+theorem condensed_positive_energy_unique_descent
+    {S T : LightProfinite.{0}} (π : S ⟶ T) [EffectiveEpi π]
+    (F : CondensedPositiveEnergyFamily S)
+    (hm_inv : ∀ s₁ s₂ : S, π s₁ = π s₂ → F.mass s₁ = F.mass s₂)
+    (ha_inv : ∀ s₁ s₂ : S, π s₁ = π s₂ → F.horizonArea s₁ = F.horizonArea s₂)
+    (hR_inv : ∀ s₁ s₂ : S, π s₁ = π s₂ → F.scalarCurv s₁ = F.scalarCurv s₂) :
+    ∃! FT : CondensedPositiveEnergyFamily T,
+      (∀ s : S, FT.mass (π s) = F.mass s) ∧
+      (∀ s : S, FT.horizonArea (π s) = F.horizonArea s) ∧
+      (∀ s : S, FT.scalarCurv (π s) = F.scalarCurv s) := by
+  have hsurj : Function.Surjective π :=
+    (LightProfinite.effectiveEpi_iff_surjective π).mp inferInstance
+  have hπ_cont : Continuous (π : S → T) := π.hom.hom.continuous
+  obtain ⟨m, hm, um⟩ :=
+    (Records.continuous_readout_iff (π : S → T) hπ_cont hsurj F.mass F.mass.continuous).mp hm_inv
+  obtain ⟨a, ha, ua⟩ :=
+    (Records.continuous_readout_iff (π : S → T) hπ_cont hsurj F.horizonArea
+      F.horizonArea.continuous).mp ha_inv
+  obtain ⟨R, hR, uR⟩ :=
+    (Records.continuous_readout_iff (π : S → T) hπ_cont hsurj F.scalarCurv
+      F.scalarCurv.continuous).mp hR_inv
+  let FT : CondensedPositiveEnergyFamily T :=
+    { mass := m
+      horizonArea := a
+      scalarCurv := R
+      hmass_pos := fun t => by
+        obtain ⟨s, rfl⟩ := hsurj t
+        rw [hm s]
+        exact F.hmass_pos s
+      harea_pos := fun t => by
+        obtain ⟨s, rfl⟩ := hsurj t
+        rw [ha s]
+        exact F.harea_pos s
+      hR_nonneg := fun t => by
+        obtain ⟨s, rfl⟩ := hsurj t
+        rw [hR s]
+        exact F.hR_nonneg s
+      hpenrose := fun t => by
+        obtain ⟨s, rfl⟩ := hsurj t
+        rw [ha s, hm s]
+        exact F.hpenrose s }
+  refine ⟨FT, ⟨hm, ha, hR⟩, ?_⟩
+  rintro ⟨m', a', R', _, _, _, _⟩ ⟨hm', ha', hR'⟩
+  have hm_eq := um m' hm'
+  have ha_eq := ua a' ha'
+  have hR_eq := uR R' hR'
+  subst m' a' R'
+  rfl
+
+/-- Existence statement for the same three prescribed fields and their bounds. -/
 theorem condensed_positive_energy_effectiveEpi_descent
     {S T : LightProfinite.{0}} (π : S ⟶ T) [EffectiveEpi π]
     (F : CondensedPositiveEnergyFamily S)
@@ -302,32 +334,30 @@ theorem condensed_positive_energy_effectiveEpi_descent
       (∀ s : S, FT.mass (π s) = F.mass s) ∧
       (∀ s : S, FT.horizonArea (π s) = F.horizonArea s) ∧
       (∀ s : S, FT.scalarCurv (π s) = F.scalarCurv s) := by
-  have hsurj : Function.Surjective π :=
-    (LightProfinite.effectiveEpi_iff_surjective π).mp inferInstance
-  have hπ_cont : Continuous (π : S → T) := π.hom.hom.continuous
-  have hπ_quot : Topology.IsQuotientMap (π : S → T) :=
-    hπ_cont.isClosedMap.isQuotientMap hπ_cont hsurj
-  obtain ⟨mFun, hmEq, _⟩ := two_verifier_equalizer_descent π hsurj F.mass hm_inv
-  obtain ⟨aFun, haEq, _⟩ := two_verifier_equalizer_descent π hsurj F.horizonArea ha_inv
-  obtain ⟨RFun, hREq, _⟩ := two_verifier_equalizer_descent π hsurj F.scalarCurv hR_inv
-  let FT : CondensedPositiveEnergyFamily T :=
-    { mass := ⟨mFun, by rw [hπ_quot.continuous_iff]; simpa [Function.comp_def, hmEq] using F.mass.continuous⟩
-      horizonArea := ⟨aFun, by rw [hπ_quot.continuous_iff]; simpa [Function.comp_def, haEq] using F.horizonArea.continuous⟩
-      scalarCurv := ⟨RFun, by rw [hπ_quot.continuous_iff]; simpa [Function.comp_def, hREq] using F.scalarCurv.continuous⟩
-      hmass_pos := fun t => by obtain ⟨s, rfl⟩ := hsurj t; change 0 < mFun (π s); rw [hmEq s]; exact F.hmass_pos s
-      harea_pos := fun t => by obtain ⟨s, rfl⟩ := hsurj t; change 0 < aFun (π s); rw [haEq s]; exact F.harea_pos s
-      hR_nonneg := fun t => by obtain ⟨s, rfl⟩ := hsurj t; change 0 ≤ RFun (π s); rw [hREq s]; exact F.hR_nonneg s
-      hpenrose := fun t => by
-        obtain ⟨s, rfl⟩ := hsurj t
-        change aFun (π s) ≤ 16 * Real.pi * (mFun (π s)) ^ 2
-        rw [haEq s, hmEq s]
-        exact F.hpenrose s }
-  exact ⟨FT, fun s => hmEq s, fun s => haEq s, fun s => hREq s⟩
+  exact (condensed_positive_energy_unique_descent π F hm_inv ha_inv hR_inv).exists
 
-/-- **`p`-Liquid Cauchy Completion Preserves ADM Energy-Density Non-Negativity**:
-If a `p`-liquid Cauchy tower `e : ℕ → PLiquidSeq p` (`0 < p ≤ 1`) of ADM energy-density modes
-obeys `0 ≤ (e k).seq n` at every stage `k` and mode `n`, its unique `p`-liquid limit `L`
-also obeys `0 ≤ L.seq n` for every `n`. -/
+/-- Each coordinate need only be nonnegative at arbitrarily late stages.
+The stages can depend on the coordinate. -/
+theorem pLiquid_limit_nonneg_of_frequent
+    {p : ℝ} (hp0 : 0 < p) (hp1 : p ≤ 1)
+    (e : ℕ → PLiquidSeq p) (hcauchy : IsPLiquidCauchy e)
+    (hnonneg : ∀ n N : ℕ, ∃ k ≥ N, 0 ≤ (e k).seq n) :
+    ∃ L : PLiquidSeq p,
+      (∀ ε > 0, ∃ N, ∀ m ≥ N, pLiquidDist (e m) L < ε) ∧
+      (∀ n : ℕ, 0 ≤ L.seq n) := by
+  obtain ⟨L, hconv⟩ := pLiquid_cauchy_converges hp0 hp1 e hcauchy
+  refine ⟨L, hconv, fun n => ?_⟩
+  by_contra! hneg
+  have hpos := neg_pos.mpr hneg
+  obtain ⟨N, hN⟩ := hconv ((-L.seq n) ^ p) (Real.rpow_pos_of_pos hpos p)
+  obtain ⟨k, hk, hsign⟩ := hnonneg n N
+  have hle : -L.seq n ≤ |(e k).seq n - L.seq n| :=
+    le_trans (by linarith : -L.seq n ≤ (e k).seq n - L.seq n) (le_abs_self _)
+  exact (not_le_of_gt (hN k hk)) ((Real.rpow_le_rpow hpos.le hle hp0.le).trans
+    (pLiquid_coord_le_dist hp0 hp1 (e k) L n))
+
+/-- In the real ℓᵖ model, nonnegative coordinates at every stage suffice.
+Only the limiting sequence is unique. The distance ignores the stored bound. -/
 theorem pLiquid_adm_energy_limit_nonneg
     {p : ℝ} (hp0 : 0 < p) (hp1 : p ≤ 1)
     (e : ℕ → PLiquidSeq p) (hcauchy : IsPLiquidCauchy e)
@@ -335,35 +365,13 @@ theorem pLiquid_adm_energy_limit_nonneg
     ∃ L : PLiquidSeq p,
       (∀ ε > 0, ∃ N, ∀ m ≥ N, pLiquidDist (e m) L < ε) ∧
       (∀ n : ℕ, 0 ≤ L.seq n) := by
-  obtain ⟨L, hconv⟩ := pLiquid_cauchy_converges hp0 hp1 e hcauchy
-  refine ⟨L, hconv, ?_⟩
-  intro n
-  have hpt : Tendsto (fun k => (e k).seq n) atTop (𝓝 (L.seq n)) := by
-    rw [Metric.tendsto_atTop]
-    intro ε hε
-    have hεp : 0 < ε ^ p := Real.rpow_pos_of_pos hε p
-    obtain ⟨N, hN⟩ := hconv (ε ^ p) hεp
-    refine ⟨N, fun k hk => ?_⟩
-    have hdist : pLiquidDist (e k) L < ε ^ p := hN k hk
-    have hterm : |(e k).seq n - L.seq n| ^ p ≤ pLiquidDist (e k) L :=
-      Summable.le_tsum (pLiquidDist_summable hp0 hp1 (e k) L) n
-        (fun m _ => Real.rpow_nonneg (abs_nonneg _) p)
-    have hltp : |(e k).seq n - L.seq n| ^ p < ε ^ p := lt_of_le_of_lt hterm hdist
-    have habs : |(e k).seq n - L.seq n| < ε := by
-      by_contra hge
-      push Not at hge
-      have hgep : ε ^ p ≤ |(e k).seq n - L.seq n| ^ p :=
-        Real.rpow_le_rpow (le_of_lt hε) hge (le_of_lt hp0)
-      linarith
-    simpa [Real.dist_eq] using habs
-  exact ge_of_tendsto hpt (Eventually.of_forall fun k => hnonneg k n)
+  exact pLiquid_limit_nonneg_of_frequent hp0 hp1 e hcauchy
+    (fun n N => ⟨N, le_rfl, hnonneg N n⟩)
 
-/-! ## Part 5: Sharp Negative Controls -/
+/-! ## Checks on sign assumptions -/
 
-/-- **Negative Control 1 (Negative Mass Destroys Conformal Non-Degeneracy & Positive Energy)**:
-When $M < 0$, the isotropic conformal factor $\psi(r) = 1 + M/(2r)$ vanishes at the positive
-radius $r_0 = -M/2 > 0$ (destroying 3-metric non-degeneracy $\psi(r_0)^4 = 0$), and the ADM
-mass flux is strictly negative ($m_{\mathrm{ADM}}(r) = M < 0$). -/
+/-- For negative M, the c₂ = 0 factor has a zero at positive radius
+and its radial flux there is negative. This does not classify horizons. -/
 theorem negative_mass_breaks_positive_energy_and_horizon (M : ℝ) (hM : M < 0) :
     ∃ r₀ : ℝ, 0 < r₀ ∧
       isotropicConformalFactor M 0 r₀ = 0 ∧
@@ -376,10 +384,8 @@ theorem negative_mass_breaks_positive_energy_and_horizon (M : ℝ) (hM : M < 0) 
     simp
     linarith
 
-/-- **Negative Control 2 (Negative Scalar Curvature Violates Witten Energy Positivity)**:
-When $R_\gamma < 0$ (violating the dominant/weak energy condition), a parallel unit spinor
-($\|\nabla\Psi\|^2 = 0$, $\|\Psi\|^2 = 1$) gives strictly negative Witten energy density
-$e_W = R_\gamma / 4 < 0$. -/
+/-- At the numerical inputs 0 and 1 the sign is the sign of Rγ.
+These inputs do not exhibit a spinor on a particular space. -/
 theorem negative_scalar_curvature_breaks_witten_positivity (Rγ : ℝ) (hR : Rγ < 0) :
     wittenEnergyDensity 0 Rγ 1 < 0 := by
   unfold wittenEnergyDensity

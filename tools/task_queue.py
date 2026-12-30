@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import base64
+import hashlib
 import json
 import pathlib
 import re
@@ -56,7 +58,69 @@ def info(pr):
                 title=pr.get("title", ""), branch=pr["head"]["ref"], sha=pr["head"]["sha"])
 
 
-def queue_rows(root, manifest, prs, refs, hold=""):
+def blob_oid(raw):
+    return hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest()
+
+
+def github_text(root, blob):
+    """One EXPENSIVE brief exceeds GitHub's GraphQL text limit."""
+    oid = blob["oid"]
+    if not re.fullmatch("[0-9a-f]{40}", oid):
+        raise ValueError("invalid queue blob ID")
+    if blob["isTruncated"] is True:
+        full = json.loads(run(root, "gh", "api", "--hostname", "github.com",
+                              f"repos/{REPO}/git/blobs/{oid}"))
+        if full["sha"] != oid or full["encoding"] != "base64":
+            raise ValueError(f"invalid GitHub blob {oid}")
+        raw = base64.b64decode("".join(full["content"].split()), validate=True)
+    elif blob["isTruncated"] is False and isinstance(blob["text"], str):
+        raw = blob["text"].encode("utf-8")
+    else:
+        raise ValueError(f"missing GitHub text for {oid}")
+    if blob_oid(raw) != oid:
+        raise ValueError(f"incomplete or changed GitHub blob {oid}")
+    return raw.decode("utf-8")
+
+
+def published_texts(root, sha, paths):
+    """Use local Git objects when present. A new main may not be fetched yet."""
+    try:
+        return {p: run(root, "git", "--no-replace-objects", "cat-file", "blob", f"{sha}:{p}")
+                for p in paths}
+    except ValueError:
+        pass
+    owner, repo = REPO.split("/")
+    result = {}
+    for start in range(0, len(paths), 100):
+        batch = paths[start:start + 100]
+        fields = " ".join(
+            f"p{i}: object(expression:{json.dumps(sha + ':' + p)}) "
+            "{ ... on Blob { oid text isTruncated } }" for i, p in enumerate(batch))
+        query = (f'query {{ repository(owner:{json.dumps(owner)}, name:{json.dumps(repo)}) '
+                 f'{{ {fields} }} }}')
+        response = json.loads(run(root, "gh", "api", "--hostname", "github.com",
+                                  "graphql", "-f", f"query={query}"))
+        try:
+            if response.get("errors"):
+                raise ValueError(f"GitHub could not read the queue at {sha}")
+            objects = response["data"]["repository"]
+            for i, path in enumerate(batch):
+                result[path] = github_text(root, objects[f"p{i}"])
+        except (AttributeError, TypeError, KeyError) as exc:
+            raise ValueError(f"missing or invalid queue files at {sha}") from exc
+    return result
+
+
+def published_queue(root, sha):
+    """Read the manifest and briefs at the same revision without changing refs."""
+    manifest = json.loads(published_texts(root, sha, [MANIFEST])[MANIFEST])
+    paths = [t["brief"] for t in manifest["tasks"] if t["class"] != "CONTROL"]
+    if any(not isinstance(p, str) or not re.fullmatch(r"00_WORK/tasks/[^/]+\.md", p) for p in paths):
+        raise ValueError("expected task briefs directly under 00_WORK/tasks")
+    return manifest, published_texts(root, sha, paths)
+
+
+def queue_rows(root, manifest, prs, refs, hold="", *, briefs=None):
     """One first-in-line candidate per track. PRs stay visible through retirement."""
     rows, seen, busy, owners = [], set(), set(), {}
     for pr in prs:
@@ -67,8 +131,12 @@ def queue_rows(root, manifest, prs, refs, hold=""):
         tid, track = t["id"], t.get("track")
         if t["class"] == "CONTROL":
             continue
-        text = (root / t["brief"]).read_text(encoding="utf-8")
+        path = t["brief"]
+        text = briefs[path] if briefs is not None else (root / path).read_text(encoding="utf-8")
         branch = field(text, "Branch")
+        # A reservation without a PR is keyed by this name. Match validate_work.
+        if briefs is not None and track and branch != "wrk/" + tid[4:].lower():
+            raise ValueError(f"{tid}: expected canonical branch")
         row = dict(task=tid, track=track, role=t["class"], state=t["state"], branch=branch,
                    brief=t["brief"], goal=t["exit_condition"], pr=None, reason="", available=False)
         rows.append(row)
@@ -118,18 +186,64 @@ def queue_rows(root, manifest, prs, refs, hold=""):
                 other_prs=[info(p) for p in prs if p["number"] not in seen])
 
 
-def snapshot(root, manifest, prs=None, offline=False):
+def matches_views(root, revision, oids):
+    files = run(root, "git", "--no-replace-objects", "ls-tree", "-r", revision, "--", *VIEWS)
+    expected = {f"100644 blob {oid}\t{name}" for name, oid in zip(VIEWS, oids)}
+    return len(oids) == len(VIEWS) and set(files.splitlines()) == expected
+
+
+def checkout_hold(root, base, branch=None):
+    """Local checks only. Repeat them after the live lookups and before start writes."""
+    if run(root, "git", "rev-parse", "HEAD") != base:
+        return "use fresh worktree at origin/main"
+    if branch and run(root, "git", "branch", "--show-current") != branch:
+        return f"use the assigned branch {branch}"
+    if run(root, "git", "--no-replace-objects", "status", "--porcelain", "--untracked-files=normal"):
+        return "use a clean worktree"
+    # These files are rewritten and staged by start. Git status can hide changes
+    # under assume-unchanged and skip-worktree, and git add can miss those paths.
+    entries = run(root, "git", "ls-files", "-v", "--", *VIEWS).splitlines()
+    if set(entries) != {"H " + path for path in VIEWS}:
+        return "check index flags on the queue views"
+    # Even a clean stat cache can hide a same-size edit with the same timestamp.
+    # Let Git account for checkout line endings, without writing any objects.
+    oids = run(root, "git", "--no-replace-objects", "hash-object", "--", *VIEWS).splitlines()
+    if not matches_views(root, base, oids):
+        return "local queue views differ from origin/main"
+    return ""
+
+
+def local_hold(root, published, briefs):
+    try:
+        local = json.loads((root / MANIFEST).read_text(encoding="utf-8"))
+        if json.dumps(local) != json.dumps(published):
+            return "local manifest differs from origin/main"
+        for path, text in briefs.items():
+            if (root / path).read_text(encoding="utf-8").strip() != text.strip():
+                return f"local brief differs from origin/main: {path}"
+    except (OSError, ValueError):
+        return "local manifest or task brief unavailable"
+    return ""
+
+
+def snapshot(root, manifest=None, prs=None, offline=False):
+    """Start and display share the published queue. Only offline uses local rows."""
     if offline:
+        if manifest is None:
+            manifest = json.loads((root / MANIFEST).read_text(encoding="utf-8"))
         return queue_rows(root, manifest, [], {}, "UNVERIFIED (--offline)")
     if prs is None:
         prs = open_prs(root)
     refs = remote(root)
-    hold = ""
-    if run(root, "git", "rev-parse", "HEAD") != refs["main"]:
-        hold = "use fresh worktree at origin/main"
-    elif run(root, "git", "status", "--porcelain", "--untracked-files=normal"):
-        hold = "use a clean worktree"
-    return queue_rows(root, manifest, prs, refs, hold)
+    hold = checkout_hold(root, refs["main"])
+    if manifest is not None and hold:
+        raise ValueError(hold)
+    published, briefs = published_queue(root, refs["main"])
+    hold = hold or local_hold(root, published, briefs)
+    # Python considers True, 1 and 1.0 equal. JSON types and key order affect the output.
+    if manifest is not None and (hold or json.dumps(manifest) != json.dumps(published)):
+        raise ValueError(hold or "start manifest differs from origin/main")
+    return queue_rows(root, published, prs, refs, hold, briefs=briefs)
 
 
 def require_start(root, manifest, tid, prs=None, *, check_branch=False):
@@ -142,20 +256,38 @@ def require_start(root, manifest, tid, prs=None, *, check_branch=False):
     return row, board["main"]
 
 
+def has_upstream_config(root, branch):
+    keys = run(root, "git", "config", "--null", "--name-only", "--list").split("\0")
+    return any(f"branch.{branch}.{key}" in keys for key in ("remote", "merge", "pushremote"))
+
+
+def checked_start(root, base, branch, outputs):
+    """Publish only a single start commit with the three expected queue files."""
+    git = ("git", "--no-replace-objects")
+    head = run(root, *git, "rev-parse", "HEAD")
+    if (run(root, *git, "branch", "--show-current") != branch or
+            run(root, *git, "show", "-s", "--format=%P", head) != base):
+        raise ValueError("branch or commit changed during pickup; inspect before retrying")
+    names = run(root, *git, "diff", "--no-renames", "--name-only", base, head).splitlines()
+    oids = [blob_oid(outputs[root / name]) for name in VIEWS]
+    if set(names) - set(VIEWS) or not matches_views(root, head, oids):
+        raise ValueError("start commit differs from generated views; inspect the local commit")
+    return head
+
+
 def claim(root, manifest, tid, agent):
     import task_lifecycle
     if not agent or agent == "SESSION" or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{1,63}", agent):
         raise ValueError("supply --agent with a distinct session name (2-64 ASCII characters)")
     row, base = require_start(root, manifest, tid)
     branch = row["branch"]
-    brief = (root / row["brief"]).read_text(encoding="utf-8")
+    brief = run(root, "git", "--no-replace-objects", "cat-file", "blob", f"{base}:{row['brief']}")
     primary = field(brief, "Primary artifact")
     if run(root, "git", "branch", "--show-current") == branch:
         # A moved main can interrupt pickup after switch, before start. Only
         # retry in place on the clean live base checked above. Even a gone
-        # upstream can leave tracking configuration that push -u would replace.
-        keys = run(root, "git", "config", "--null", "--name-only", "--list").split("\0")
-        if any(f"branch.{branch}.{key}" in keys for key in ("remote", "merge", "pushremote")):
+        # upstream can leave tracking configuration that must be preserved.
+        if has_upstream_config(root, branch):
             raise ValueError(f"{branch} already has upstream configuration")
         gitdir = root / run(root, "git", "rev-parse", "--git-dir")
         pending = ("MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "rebase-merge",
@@ -166,20 +298,30 @@ def claim(root, manifest, tid, agent):
         run(root, "git", "switch", "-c", branch)
     # Lifecycle rechecks the live gate, including the exact branch, before writing.
     try:
-        task_lifecycle.transition(tid, "start")
+        outputs = task_lifecycle.transition(tid, "start", pickup_base=base)
     except task_lifecycle.LifecycleError as exc:
         raise ValueError(str(exc)) from exc
-    run(root, "git", "add", "--", *VIEWS)
+    if (not outputs or any(p.read_bytes() != data for p, data in outputs.items()) or
+            run(root, "git", "--no-replace-objects", "diff", "--cached", "--name-only")):
+        raise ValueError("files changed during pickup; inspect the worktree and index")
+    # The three paths are already tracked. Commit only them, without a separate add.
     run(root, "git", "commit", "-m", f"Start {tid} ({agent})", "-m", f"Claim: {uuid.uuid4()}", "--", *VIEWS)
+    head = checked_start(root, base, branch, outputs)
     ref = "refs/heads/" + branch
     # Empty expected object allows only creation. A racing winner cannot be overwritten.
     print(f"Reserving {branch} for {agent}. On interruption check remote SHA before recovery.")
-    run(root, "git", "push", "--no-follow-tags", "--set-upstream", f"--force-with-lease={ref}:", "origin", f"HEAD:{ref}")
-    head = run(root, "git", "rev-parse", "HEAD")
+    run(root, "git", "push", "--no-follow-tags", f"--force-with-lease={ref}:", "origin", f"{head}:{ref}")
     print(f"Reserved {branch} @ {head}. If PR creation fails, retain this branch for the same owner.")
     refs = remote(root)
     if refs.get(branch) != head or refs["main"] != base:
         raise ValueError("remote moved during pickup; reconcile this reservation before opening the Draft")
+    if run(root, "git", "rev-parse", "HEAD") != head or run(root, "git", "branch", "--show-current") != branch:
+        raise ValueError("local branch moved during pickup; inspect the published reservation")
+    # A push by object ID cannot set the local branch's upstream itself.
+    tracking = "refs/remotes/origin/" + branch
+    if (run(root, "git", "for-each-ref", "--format=%(objectname)", tracking) == head
+            and not has_upstream_config(root, branch)):
+        run(root, "git", "branch", f"--set-upstream-to={tracking}", branch)
     existing, _ = existing_execution(open_prs(root), tid, branch)
     if existing:
         raise ValueError(f"PR #{existing['number']} found after reservation; reconcile, do not duplicate")
@@ -258,7 +400,8 @@ def display(board, all_prs):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     action = ap.add_mutually_exclusive_group()
-    action.add_argument("--offline", action="store_true")
+    action.add_argument("--offline", action="store_true",
+                        help="show the unverified local plan instead of the published main queue")
     action.add_argument("--claim", metavar="TASK")
     action.add_argument("--enqueue", metavar="TASK")
     ap.add_argument("--track")
@@ -269,8 +412,8 @@ def main(argv=None):
     ap.add_argument("--all-prs", action="store_true")
     args = ap.parse_args(argv)
     try:
-        manifest = json.loads((ROOT / MANIFEST).read_text(encoding="utf-8"))
         if args.claim or args.enqueue:
+            manifest = json.loads((ROOT / MANIFEST).read_text(encoding="utf-8"))
             if args.json or args.all_prs or (args.claim and args.track):
                 ap.error("choose either a view or a single explicit mutation")
             if args.claim:
@@ -278,7 +421,7 @@ def main(argv=None):
             else:
                 enqueue(ROOT, manifest, args)
         else:
-            board = snapshot(ROOT, manifest, offline=args.offline)
+            board = snapshot(ROOT, offline=args.offline)
             if args.track:
                 board["rows"] = [r for r in board["rows"] if r["track"] == args.track]
                 if not board["rows"]:

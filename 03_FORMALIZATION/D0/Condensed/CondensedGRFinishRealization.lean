@@ -3,45 +3,24 @@ import D0.Condensed.SectionResidual
 import D0.Condensed.TwoVerifierReproducibilityDescent
 
 /-!
-# Track 33B: Condensed 2-Verifier Curved 4D Kottler–Einstein Realization of `sameFamily_of_row_error`
+# Track 33B. Four scalar tests and a decaying error in an abstract family
 
-Closes three concrete architectural gaps documented in `GRFinishWiring.lean` (Track 21B) and
-`SectionResidual.lean` by constructing a genuine **2-Verifier Condensed Curved 4D Kottler–Einstein
-`CoreFamily (Fin 4) (Fin 4)`** and proving **`F.Conclusion`** directly via
-`D0.Condensed.SectionOperator.sameFamily_of_row_error` (using `p`-liquid `RowReadout` at $p = 1/2$):
+This example supplies `Admission`, `Limits` and a `RowReadout` to
+`D0.Condensed.SectionOperator.sameFamily_of_row_error`. The result concerns
+`CoreFamily (Fin 4) (Fin 4)` with the following choices.
 
-1. **Coupled Curved 4D Kottler / Schwarzschild–de Sitter Geometry (`Curved4DEinsteinState`,
-   `kottler_vacuum_exact_and_curved`)**:
-   - The field state `Curved4DEinsteinState` carries mass `M`, cosmological constant `Λ`,
-     positive radius `r > 0`, and the 4D Einstein residual `defect : Fin 4 → ℝ`.
-   - `curved x` is the **actual Kretschmann curvature scalar**
-     $K(M, \Lambda, r) = \frac{48 M^2}{r^6} + \frac{8}{3}\Lambda^2 > 0$ coupled directly to
-     `(M, Λ, r)` (not a disconnected dummy label), and exact Kottler metric
-     $f(r) = 1 - \frac{2M}{r} - \frac{\Lambda}{3}r^2$ satisfies the exact 4D vacuum Einstein
-     identity $r f'(r) + f(r) - 1 + \Lambda r^2 = 0$ with $K > 0$.
-2. **Non-Degenerate Directional 2-Verifier Readings (`twoVerifierDirReading`,
-   `directional_questions_separate_components`)**:
-   - Each direction `μ : Fin 4` and sign `sign : Bool` inspects the specific directional
-     component `|t.seq n μ|` (unlike `GRFinishWiring.lean`'s collapsed single bit), and we
-     prove `directional_questions_separate_components`: an asymmetric off-shell defect
-     produces distinct `FiniteReading`s across components `μ = 0` and `μ = 1`.
-3. **Nontrivial `p`-Liquid `RowReadout` ($p = 1/2$) with Non-Zero Off-Shell Apparatus Leakage
-   (`condensedGRStage`, `condensedGR_rowReadout`, `condensedGRFinish_realization`)**:
-   - `V = (Fin 4 → ℝ) × ℝ` includes an extra independent apparatus channel `u : ℝ` dropped by
-     `project (w, u) = w`, with right-inverse `lift w = (w, 0)` (`‖lift‖ ≤ 1`).
-   - At every finite stage `n`, `paid ≠ pull`: there is a genuine non-zero apparatus leakage
-     `(1/2)^n * u`, bounded via an explicit `SectionOperator.RowReadout (condensedGRStage t n) (1/2)`
-     with geometric row `a j = (1/2)^j`, finite cut `cut = n`, and `p`-liquid budget `budget = 1`.
-   - Invokes **`D0.Condensed.SectionOperator.sameFamily_of_row_error`** directly to establish
-     **`condensedGRFinishFamily.Conclusion`**.
-4. **Sharp Negative Controls**:
-   - `offShell_kottler_defect_rejected_by_two_verifiers`: a curved Kottler metric with nonzero
-     Einstein defect (`defect 0 = 1`) violates the directional 2-verifier reading at every
-     stage `n ≥ 1`, fails `issued`, and fails `stationary`.
-   - `constant_leakage_breaks_small_work`: if apparatus leakage fails to decay (`c > 0` constant),
-     the weighted work condition `(1 + ‖lift‖) * ‖normalized - pull‖ → 0` is strictly false.
+* The field has an arbitrary four-component vector. Solving means that it vanishes.
+  A prescribed Kottler scalar controls the separate `curved` predicate. The three
+  parameters are copied across `tends` and never constrain the vector.
+* Issuance requires every coordinate to meet a stage-dependent threshold.
+  Each test selects a budget for the same fixed counts. Neither independence
+  of observers nor a descent of data along a cover is used.
+* The paid functional is the pull at unit gain plus an error on one extra
+  coordinate. The error vanishes on the image of the lift. Its full norm is
+  controlled using a one-coordinate witness at each stage and a geometric tail.
 
-Zero `sorry`, zero custom axioms, zero `native_decide`.
+No metric or Einstein tensor is constructed here. A physical identification of
+the readings, equations, work and limits with the reviewed family remains open.
 -/
 
 namespace D0.Condensed
@@ -50,39 +29,45 @@ open Filter Topology D0.GRClosure D0.Condensed.SectionOperator
 
 noncomputable section
 
-/-! ## Part 1: Coupled Curved 4D Kottler–Einstein Spacetime State -/
+/-! ## Scalar formulas and independent data -/
 
-/-- Exact 4D Kottler (Schwarzschild–de Sitter) lapse function $f(r) = 1 - \frac{2M}{r} - \frac{\Lambda}{3}r^2$. -/
+/-- The Kottler lapse formula, used on positive radii. -/
 def kottlerLapse (M Λ r : ℝ) : ℝ :=
   1 - 2 * M / r - (Λ / 3) * r ^ 2
 
-/-- Radial derivative of `kottlerLapse`: $f'(r) = \frac{2M}{r^2} - \frac{2\Lambda}{3}r$. -/
+/-- Prescribed radial derivative expression. The identity below is algebraic. -/
 def kottlerLapseDeriv (M Λ r : ℝ) : ℝ :=
   2 * M / r ^ 2 - (2 * Λ / 3) * r
 
-/-- Exact 4D Kottler Kretschmann curvature scalar $K(M, \Lambda, r) = \frac{48 M^2}{r^6} + \frac{8}{3}\Lambda^2$. -/
+/-- The Kottler Kretschmann formula supplied as a scalar function of the parameters. -/
 def kottlerKretschmann (M Λ r : ℝ) : ℝ :=
   48 * M ^ 2 / r ^ 6 + (8 / 3 : ℝ) * Λ ^ 2
 
-/-- **Exact 4D Kottler Vacuum Einstein Identity & Strictly Positive Kretschmann Curvature**:
-For any $M > 0$, $r > 0$, and $\Lambda \in \mathbb{R}$, the Kottler lapse satisfies
-$r f'(r) + f(r) - 1 + \Lambda r^2 = 0$ (exact $G_t{}^t + \Lambda = G_r{}^r + \Lambda = 0$)
-and strictly positive Kretschmann scalar $K(M, \Lambda, r) > 0$. -/
+/-- The scalar identity uses neither mass positivity nor a nonzero lapse. -/
+theorem kottler_radial_identity (M Λ r : ℝ) (hr : r ≠ 0) :
+    r * kottlerLapseDeriv M Λ r + kottlerLapse M Λ r - 1 + Λ * r ^ 2 = 0 := by
+  unfold kottlerLapseDeriv kottlerLapse
+  field_simp [hr]
+  ring
+
+/-- At a nonzero radius either parameter can supply strict positivity. -/
+theorem kottlerKretschmann_pos_iff (M Λ r : ℝ) (hr : r ≠ 0) :
+    0 < kottlerKretschmann M Λ r ↔ M ≠ 0 ∨ Λ ≠ 0 := by
+  unfold kottlerKretschmann
+  constructor
+  · intro h
+    by_contra! hzero
+    simp [hzero.1, hzero.2] at h
+  · rintro (h | h) <;> positivity
+
+/-- A sufficient specialization combining the radial identity and scalar positivity. -/
 theorem kottler_vacuum_exact_and_curved (M Λ r : ℝ) (hM : 0 < M) (hr : 0 < r) :
     r * kottlerLapseDeriv M Λ r + kottlerLapse M Λ r - 1 + Λ * r ^ 2 = 0 ∧
     0 < kottlerKretschmann M Λ r := by
-  have hrne : r ≠ 0 := ne_of_gt hr
-  constructor
-  · unfold kottlerLapseDeriv kottlerLapse
-    field_simp [hrne]
-    ring
-  · unfold kottlerKretschmann
-    have h1 : 0 < 48 * M ^ 2 / r ^ 6 := by positivity
-    have h2 : 0 ≤ (8 / 3 : ℝ) * Λ ^ 2 := by positivity
-    linarith
+  exact ⟨kottler_radial_identity M Λ r hr.ne',
+    (kottlerKretschmann_pos_iff M Λ r hr.ne').mpr (.inl hM.ne')⟩
 
-/-- A 4D spherically symmetric curved Lorentzian spacetime state with Kottler parameters
-`(M, Λ, r)` (`r > 0`) and off-shell 4D Einstein residual vector `defect : Fin 4 → ℝ`. -/
+/-- A parameter tuple and an independently specified test vector. -/
 structure Curved4DEinsteinState where
   M : ℝ
   Λ : ℝ
@@ -90,7 +75,7 @@ structure Curved4DEinsteinState where
   hr : 0 < r
   defect : Fin 4 → ℝ
 
-/-- A refining history of 4D Einstein residuals along a fixed curved Kottler background. -/
+/-- Any sequence of test vectors with a fixed tuple of parameters. -/
 structure CondensedGRTape where
   seq : ℕ → (Fin 4 → ℝ)
   M : ℝ
@@ -98,10 +83,10 @@ structure CondensedGRTape where
   r : ℝ
   hr : 0 < r
 
-/-! ## Part 2: Non-Degenerate Directional 2-Verifier Readings -/
+/-! ## Coordinate thresholds encoded as finite readings -/
 
-/-- Directional 2-verifier finite reading at stage `n` for Einstein component `μ : Fin 4`:
-two independent verifiers agree within the stage tolerance `1 / (n + 1)` on component `μ`. -/
+/-- The real inequality chooses budget 1 or 0 for counts 1 and 0. This tests
+the supplied value directly, without constructing two measurement records. -/
 noncomputable def twoVerifierDirReading (t : CondensedGRTape) (n : ℕ) (μ : Fin 4) : FiniteReading :=
   by
     classical
@@ -124,9 +109,8 @@ theorem twoVerifierDirReading_bound_iff (t : CondensedGRTape) (n : ℕ) (μ : Fi
   rw [← finiteReading_possible_iff_bound]
   exact twoVerifierDirReading_possible_iff t n μ
 
-/-- **Non-Degeneracy of Directional Probes (Fixes `stage_questions_identical`)**:
-On an asymmetric off-shell Einstein defect (`seq n 0 = 1`, `seq n 1 = 0`), the directional
-2-verifier readings for components `0` and `1` are strictly distinct at every stage `n ≥ 1`. -/
+/-- Distinct coordinates can give different outcomes. At stage zero the threshold
+is one, so both coordinates in this example pass. -/
 theorem directional_questions_separate_components (n : ℕ) (hn : 1 ≤ n) :
     let t : CondensedGRTape :=
       ⟨fun _ μ => if μ = 0 then 1 else 0, 1, 0, 4, by norm_num⟩
@@ -144,10 +128,9 @@ theorem directional_questions_separate_components (n : ℕ) (hn : 1 ≤ n) :
     have hinv : ((n : ℝ) + 1)⁻¹ = 1 / ((n : ℝ) + 1) := (one_div _).symm
     linarith
 
-/-! ## Part 3: Concrete Stage with Extra Apparatus Channel & `p = 1/2` Liquid `RowReadout` -/
+/-! ## The stage and its error on the extra coordinate -/
 
-/-- Projection from `V = (Fin 4 → ℝ) × ℝ` onto the 4D Einstein residual space `W = Fin 4 → ℝ`,
-dropping the independent apparatus channel. -/
+/-- Projection onto the first factor. -/
 def proj4D : ((Fin 4 → ℝ) × ℝ) →L[ℝ] (Fin 4 → ℝ) :=
   ContinuousLinearMap.fst ℝ (Fin 4 → ℝ) ℝ
 
@@ -159,7 +142,7 @@ def lift4D : (Fin 4 → ℝ) →L[ℝ] ((Fin 4 → ℝ) × ℝ) :=
 def leakage4D (n : ℕ) : ((Fin 4 → ℝ) × ℝ) →L[ℝ] ℝ :=
   ((1 / 2 : ℝ) ^ n) • ContinuousLinearMap.snd ℝ (Fin 4 → ℝ) ℝ
 
-/-- Linearized 4D Einstein residual source functional `w ↦ ∑ μ, e μ * w μ`. -/
+/-- Pair a given vector with a test direction. -/
 def einsteinSource4D (e : Fin 4 → ℝ) : (Fin 4 → ℝ) →L[ℝ] ℝ :=
   ∑ μ : Fin 4, (e μ) • ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 4 => ℝ) μ
 
@@ -198,8 +181,7 @@ lemma abs_le_einsteinSource4D_norm (e : Fin 4 → ℝ) (μ : Fin 4) :
         mul_le_mul_of_nonneg_left hu_norm (norm_nonneg _)
     _ = ‖einsteinSource4D e‖ := mul_one _
 
-/-- Concrete stage at depth `n`: `gain = 1`, `source = einsteinSource4D (t.seq n)`,
-and `paid = source ∘ proj4D + leakage4D n` (genuinely distinct from `pull` at every finite `n`). -/
+/-- Unit gain and an additive error are part of the definition. -/
 def condensedGRStage (t : CondensedGRTape) (n : ℕ) : Stage where
   V := (Fin 4 → ℝ) × ℝ
   W := Fin 4 → ℝ
@@ -219,16 +201,22 @@ lemma condensedGRStage_sub_eq (t : CondensedGRTape) (n : ℕ) :
       einsteinSource4D (t.seq n) v.1 = (1 / 2 : ℝ) ^ n * v.2
   ring
 
-/-- **Genuine Finite-Stage Discrepancy**:
-At every finite stage `n`, `paid ≠ pull` on the apparatus unit vector `(0, 1)`. -/
+/-- At every finite stage the error on the extra unit direction is positive. -/
 theorem condensedGRStage_nonzero_leakage (t : CondensedGRTape) (n : ℕ) :
     ((condensedGRStage t n).normalized - (condensedGRStage t n).pull) (0, 1) = (1 / 2 : ℝ) ^ n := by
   rw [condensedGRStage_sub_eq]
   change (1 / 2 : ℝ) ^ n * 1 = (1 / 2 : ℝ) ^ n
   ring
 
-/-- **Explicit `p = 1/2` Liquid `RowReadout`** for `condensedGRStage t n`:
-uses geometric row `a j = (1/2)^j`, finite cut `cut = n`, budget `B = 1`, and tail `(1/2)^n`. -/
+/-- All lifted directions are blind to the error, even at finite stages. -/
+theorem condensedGRStage_error_on_lift (t : CondensedGRTape) (n : ℕ) (w : Fin 4 → ℝ) :
+    ((condensedGRStage t n).normalized - (condensedGRStage t n).pull) (lift4D w) = 0 := by
+  rw [condensedGRStage_sub_eq]
+  change (1 / 2 : ℝ) ^ n * 0 = 0
+  exact mul_zero _
+
+/-- For each unit vector `v` the witness is supported at most at `n`, the first
+index outside `range n`. The budget is one. The exponent `1/2` is a choice. -/
 noncomputable def condensedGR_rowReadout (t : CondensedGRTape) (n : ℕ) :
     RowReadout (condensedGRStage t n) (1 / 2 : ℝ) where
   a := fun j => (1 / 2 : ℝ) ^ j
@@ -274,13 +262,10 @@ noncomputable def condensedGR_rowReadout (t : CondensedGRTape) (n : ℕ) :
       rw [hsum_zero, htsum, sub_zero, condensedGRStage_sub_eq]
       exact le_rfl
 
-/-! ## Part 4: Condensed 2-Verifier Curved 4D Kottler–Einstein `CoreFamily` & `sameFamily_of_row_error` -/
+/-! ## A family with four coordinates, a single copy and repeated sign tests -/
 
-/-- **Condensed 2-Verifier Curved 4D Kottler–Einstein `CoreFamily (Fin 4) (Fin 4)`**:
-- `curved x` = actual Kretschmann scalar $K(M, \Lambda, r) > 0$;
-- `equation x μ` = vanishing of the 4D Einstein defect component `μ`;
-- `question` = directional 2-verifier reading `twoVerifierDirReading t n μ`;
-- `stage` = `condensedGRStage t n` with non-zero `(1/2)^n` apparatus leakage. -/
+/-- All tapes are lift candidates. Parameter equality is required in `tends`,
+whereas issuance, the stage functionals and the equations ignore the parameters. -/
 noncomputable def condensedGRFinishFamily : CoreFamily (Fin 4) (Fin 4) where
   Tape := CondensedGRTape
   Field := Curved4DEinsteinState
@@ -298,6 +283,19 @@ noncomputable def condensedGRFinishFamily : CoreFamily (Fin 4) (Fin 4) where
   question := fun t n _ μ _ => twoVerifierDirReading t n μ
   stage := condensedGRStage
 
+theorem condensedGRFinish_solves_iff (x : Curved4DEinsteinState) :
+    condensedGRFinishFamily.solves x ↔ x.defect = 0 :=
+  ⟨fun h => funext fun μ => h μ, fun h μ => congrFun h μ⟩
+
+theorem condensedGRFinish_questions_ignore_sign (t : CondensedGRTape) (n : ℕ) (μ : Fin 4) :
+    condensedGRFinishFamily.question t n ⟨0, by omega⟩ μ true =
+      condensedGRFinishFamily.question t n ⟨0, by omega⟩ μ false := rfl
+
+theorem condensedGRFinish_issued_iff (t : CondensedGRTape) :
+    condensedGRFinishFamily.issued t ↔ ∀ n μ, |t.seq n μ| ≤ 1 / ((n : ℝ) + 1) :=
+  ⟨fun h n μ => (twoVerifierDirReading_possible_iff t n μ).mp (h n μ),
+   fun h n μ => (twoVerifierDirReading_possible_iff t n μ).mpr (h n μ)⟩
+
 theorem condensedGRFinish_admission : condensedGRFinishFamily.Admission := by
   refine ⟨?_, ?_⟩
   · intro t ht n _ μ _
@@ -305,21 +303,63 @@ theorem condensedGRFinish_admission : condensedGRFinishFamily.Admission := by
   · intro t _ htest n μ
     exact htest n ⟨0, by omega⟩ μ false
 
+private lemma norm_lift4D_le : ‖lift4D‖ ≤ 1 := by
+  refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun w => ?_
+  simp [lift4D, Prod.norm_def]
+
+private lemma condensedGR_small_pull (t : CondensedGRTape)
+    (hnorm0 : Tendsto (fun n => ‖t.seq n‖) atTop (𝓝 0)) :
+    condensedGRFinishFamily.small t (fun n => (condensedGRFinishFamily.stage t n).pull) := by
+  unfold CoreFamily.small
+  have hlift_le := norm_lift4D_le
+  have hproj_le : ‖proj4D‖ ≤ 1 := by
+    refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => ?_
+    simpa [proj4D] using norm_fst_le v
+  have hbound : ∀ n : ℕ,
+      (1 + ‖(condensedGRFinishFamily.stage t n).lift‖) *
+        ‖(condensedGRFinishFamily.stage t n).pull‖ ≤ 8 * ‖t.seq n‖ := fun n => by
+    have hpull : ‖(condensedGRFinishFamily.stage t n).pull‖ ≤ 4 * ‖t.seq n‖ := by
+      change ‖(einsteinSource4D (t.seq n)).comp proj4D‖ ≤ 4 * ‖t.seq n‖
+      calc ‖(einsteinSource4D (t.seq n)).comp proj4D‖
+          ≤ ‖einsteinSource4D (t.seq n)‖ * ‖proj4D‖ := ContinuousLinearMap.opNorm_comp_le _ _
+        _ ≤ (4 * ‖t.seq n‖) * 1 :=
+            mul_le_mul (einsteinSource4D_norm_le _) hproj_le (norm_nonneg _) (by positivity)
+        _ = 4 * ‖t.seq n‖ := mul_one _
+    have hl : 1 + ‖(condensedGRFinishFamily.stage t n).lift‖ ≤ 2 := by
+      change 1 + ‖lift4D‖ ≤ 2
+      linarith
+    calc (1 + ‖(condensedGRFinishFamily.stage t n).lift‖) *
+          ‖(condensedGRFinishFamily.stage t n).pull‖
+        ≤ 2 * (4 * ‖t.seq n‖) := mul_le_mul hl hpull (norm_nonneg _) (by positivity)
+      _ = 8 * ‖t.seq n‖ := by ring
+  refine squeeze_zero (fun n => by positivity) hbound ?_
+  simpa only [mul_zero] using hnorm0.const_mul (8 : ℝ)
+
+private lemma condensedGR_seq_zero (t : CondensedGRTape)
+    (hsrc : Tendsto (fun n => ‖(condensedGRFinishFamily.stage t n).source‖) atTop (𝓝 0)) :
+    Tendsto t.seq atTop (𝓝 0) := by
+  rw [tendsto_zero_iff_norm_tendsto_zero]
+  refine squeeze_zero (fun _ => norm_nonneg _) (fun n => ?_) hsrc
+  rw [pi_norm_le_iff_of_nonneg (norm_nonneg _)]
+  intro μ
+  exact abs_le_einsteinSource4D_norm (t.seq n) μ
+
 theorem condensedGRFinish_limits : condensedGRFinishFamily.Limits := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · -- Inhabited by an exact curved 4D Kottler black hole (M = 1, Λ = 3/10, r = 4)
+  · -- Only scalar positivity and a zero vector are needed. Here 9 M² Λ = 27/10
+    -- and the lapse at r = 4 is -11/10. No horizon claim follows.
     let xKottler : Curved4DEinsteinState := ⟨1, 3 / 10, 4, by norm_num, 0⟩
     refine ⟨xKottler, ?_, fun _ => rfl⟩
     exact (kottler_vacuum_exact_and_curved 1 (3 / 10) 4 (by norm_num) (by norm_num)).2
-  · -- Genuine off-shell non-Einstein curved perturbation (defect 0 = 1)
+  · -- The radial identity still holds for this tuple. The vector was chosen separately.
     let eOff : Fin 4 → ℝ := fun μ => if μ = 0 then 1 else 0
     let tOff : CondensedGRTape := ⟨fun _ => eOff, 1, 0, 4, by norm_num⟩
     let xOff : Curved4DEinsteinState := ⟨1, 0, 4, by norm_num, eOff⟩
     refine ⟨tOff, xOff, ⟨tendsto_const_nhds, rfl, rfl, rfl⟩, ?_⟩
-    intro hsol
-    have h0 := hsol 0
-    simp [condensedGRFinishFamily, xOff, eOff] at h0
-  · -- Count: 2-verifier directional readings imply weighted `pull` → 0
+    rw [condensedGRFinish_solves_iff]
+    intro hzero
+    simpa [xOff, eOff] using congrFun hzero 0
+  · -- Coordinate thresholds imply decay of the weighted pull.
     intro t htest
     have hcomp_le : ∀ n : ℕ, ∀ μ : Fin 4, |t.seq n μ| ≤ 1 / ((n : ℝ) + 1) := fun n μ =>
       (twoVerifierDirReading_bound_iff t n μ).mp (htest n ⟨0, by omega⟩ μ false)
@@ -329,42 +369,14 @@ theorem condensedGRFinish_limits : condensedGRFinishFamily.Limits := by
       simpa [Real.norm_eq_abs] using hcomp_le n μ
     have hnorm0 : Tendsto (fun n : ℕ => ‖t.seq n‖) atTop (𝓝 0) :=
       squeeze_zero (fun _ => norm_nonneg _) hnorm_le tendsto_one_div_add_atTop_nhds_zero_nat
-    unfold CoreFamily.small
-    have hlift_le : ‖lift4D‖ ≤ 1 := by
-      refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun w => ?_
-      simp [lift4D, Prod.norm_def]
-    have hproj_le : ‖proj4D‖ ≤ 1 := by
-      refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => ?_
-      simpa [proj4D] using norm_fst_le v
-    have hbound : ∀ n : ℕ,
-        (1 + ‖(condensedGRFinishFamily.stage t n).lift‖) *
-          ‖(condensedGRFinishFamily.stage t n).pull‖ ≤ 8 * ‖t.seq n‖ := fun n => by
-      have hpull : ‖(condensedGRFinishFamily.stage t n).pull‖ ≤ 4 * ‖t.seq n‖ := by
-        change ‖(einsteinSource4D (t.seq n)).comp proj4D‖ ≤ 4 * ‖t.seq n‖
-        calc ‖(einsteinSource4D (t.seq n)).comp proj4D‖
-            ≤ ‖einsteinSource4D (t.seq n)‖ * ‖proj4D‖ := ContinuousLinearMap.opNorm_comp_le _ _
-          _ ≤ (4 * ‖t.seq n‖) * 1 :=
-              mul_le_mul (einsteinSource4D_norm_le _) hproj_le (norm_nonneg _) (by positivity)
-          _ = 4 * ‖t.seq n‖ := mul_one _
-      have hl : 1 + ‖(condensedGRFinishFamily.stage t n).lift‖ ≤ 2 := by
-        change 1 + ‖lift4D‖ ≤ 2
-        linarith
-      calc (1 + ‖(condensedGRFinishFamily.stage t n).lift‖) *
-            ‖(condensedGRFinishFamily.stage t n).pull‖
-          ≤ 2 * (4 * ‖t.seq n‖) := mul_le_mul hl hpull (norm_nonneg _) (by positivity)
-        _ = 8 * ‖t.seq n‖ := by ring
-    refine squeeze_zero (fun n => by positivity) hbound ?_
-    simpa only [mul_zero] using hnorm0.const_mul (8 : ℝ)
-  · -- Forward: ‖source‖ → 0 implies exact vanishing of all 4 Einstein defect components
-    intro t x ⟨htx, _, _, _⟩ hsrc μ
-    have hlim : Tendsto (fun n => t.seq n μ) atTop (𝓝 (x.defect μ)) :=
-      (continuous_apply μ).continuousAt.tendsto.comp htx
-    have hzero : Tendsto (fun n => |t.seq n μ|) atTop (𝓝 0) :=
-      squeeze_zero (fun _ => abs_nonneg _) (fun n => abs_le_einsteinSource4D_norm (t.seq n) μ) hsrc
-    exact abs_eq_zero.mp (tendsto_nhds_unique hlim.abs hzero)
-  · -- Backward: every exact Einstein solution admits a refining 2-verifier tape
+    exact condensedGR_small_pull t hnorm0
+  · -- Source decay forces any limiting vector to vanish.
+    intro t x ⟨htx, _, _, _⟩ hsrc
+    exact (condensedGRFinish_solves_iff x).mpr
+      (tendsto_nhds_unique htx (condensedGR_seq_zero t hsrc))
+  · -- For any zero vector, copy all parameters and saturate every threshold.
     intro x hsol
-    have hx0 : x.defect = 0 := by ext μ; exact hsol μ
+    have hx0 := (condensedGRFinish_solves_iff x).mp hsol
     let t : CondensedGRTape :=
       ⟨fun n _ => 1 / ((n : ℝ) + 1), x.M, x.Λ, x.r, x.hr⟩
     have ht0 : Tendsto t.seq atTop (𝓝 0) := by
@@ -381,9 +393,7 @@ private lemma condensedGR_rowError_rate (t : CondensedGRTape) :
     Tendsto (fun n => (1 + ‖(condensedGRFinishFamily.stage t n).lift‖) *
       ((condensedGR_rowReadout t n).tail * (condensedGR_rowReadout t n).budget ^ (1 / 2 : ℝ)⁻¹))
       atTop (𝓝 0) := by
-  have hlift_le : ‖lift4D‖ ≤ 1 := by
-    refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun w => ?_
-    simp [lift4D, Prod.norm_def]
+  have hlift_le := norm_lift4D_le
   have hl : 1 + ‖lift4D‖ ≤ 2 := by linarith
   have hbound : ∀ n : ℕ,
       (1 + ‖(condensedGRFinishFamily.stage t n).lift‖) *
@@ -397,10 +407,8 @@ private lemma condensedGR_rowError_rate (t : CondensedGRTape) :
   simpa only [mul_zero] using
     (tendsto_pow_atTop_nhds_zero_of_lt_one (r := (1 / 2 : ℝ)) (by norm_num) (by norm_num)).const_mul 2
 
-/-- **Main Breakthrough Theorem (`condensedGRFinish_realization`)**:
-Invokes **`D0.Condensed.SectionOperator.sameFamily_of_row_error`** directly (with `p = 1/2`
-liquid `RowReadout` and non-zero finite-stage apparatus leakage) to prove the full
-`CoreFamily.Conclusion` for the 2-verifier condensed curved 4D Kottler–Einstein family. -/
+/-- The abstract conclusion follows for the definitions above. The row estimate
+supplies `Work`, with admission and both limit directions proved separately. -/
 theorem condensedGRFinish_realization : condensedGRFinishFamily.Conclusion :=
   sameFamily_of_row_error
     (p := (1 / 2 : ℝ)) (by norm_num) (by norm_num)
@@ -410,11 +418,38 @@ theorem condensedGRFinish_realization : condensedGRFinishFamily.Conclusion :=
     condensedGR_rowReadout
     condensedGR_rowError_rate
 
-/-! ## Part 5: Sharp Negative Controls -/
+/-! ## Controls on the predicates of this family -/
 
-/-- **Negative Control 1 (Off-Shell Curved Kottler Defect Rejected by 2 Verifiers & Stationarity)**:
-A curved Kottler spacetime with nonzero Einstein defect (`defect 0 = 1`) fails the directional
-2-verifier reading at every stage `n ≥ 1`, fails `issued`, and fails `stationary`. -/
+/-- For this family stationarity requires precisely convergence of the supplied
+vectors to zero. No condition on the three scalar parameters enters this test. -/
+theorem condensedGRFinish_stationary_iff (t : CondensedGRTape) :
+    condensedGRFinishFamily.stationary t ↔ Tendsto t.seq atTop (𝓝 0) := by
+  have hwork : condensedGRFinishFamily.Work :=
+    work_of_row_error (p := (1 / 2 : ℝ)) (by norm_num) (by norm_num)
+      (fun _ _ => zero_lt_one) (fun _ _ _ => rfl) condensedGR_rowReadout condensedGR_rowError_rate
+  constructor
+  · intro hs
+    exact condensedGR_seq_zero t (condensedGRFinishFamily.recoverSource hwork t hs)
+  · intro hzero
+    exact (condensedGRFinishFamily.transfer hwork t).mpr
+      (condensedGR_small_pull t (tendsto_zero_iff_norm_tendsto_zero.mp hzero))
+
+/-- A single early outlier prevents issuance, although all later vectors vanish.
+Thus the every-stage bound is stronger than stationarity for a given tape. -/
+theorem condensedGRFinish_stationary_not_issued :
+    ∃ t, condensedGRFinishFamily.stationary t ∧ ¬ condensedGRFinishFamily.issued t := by
+  let t : CondensedGRTape :=
+    ⟨fun n => if n = 0 then (fun _ => 2) else 0, 1, 0, 4, by norm_num⟩
+  refine ⟨t, (condensedGRFinish_stationary_iff t).mpr ?_, ?_⟩
+  · refine tendsto_const_nhds.congr' ?_
+    filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn
+    simp [t, hn.ne']
+  · intro h
+    have hbad := (condensedGRFinish_issued_iff t).mp h 0 0
+    norm_num [t] at hbad
+
+/-- A constant vector with first entry one fails that coordinate's reading
+from stage one onward. Its nonzero limit also rules out stationarity. -/
 theorem offShell_kottler_defect_rejected_by_two_verifiers (n : ℕ) (hn : 1 ≤ n) :
     let tOff : CondensedGRTape := ⟨fun _ μ => if μ = 0 then 1 else 0, 1, 0, 4, by norm_num⟩
     ¬ (twoVerifierDirReading tOff n 0).possible ∧
@@ -426,21 +461,14 @@ theorem offShell_kottler_defect_rejected_by_two_verifiers (n : ℕ) (hn : 1 ≤ 
   have hniss : ¬ condensedGRFinishFamily.issued tOff := fun hiss => hfail (hiss n 0)
   have hnstat : ¬ condensedGRFinishFamily.stationary tOff := by
     intro hstat
-    let xOff : Curved4DEinsteinState := ⟨1, 0, 4, by norm_num, fun μ => if μ = 0 then 1 else 0⟩
-    have hwork : condensedGRFinishFamily.Work :=
-      work_of_row_error (p := (1 / 2 : ℝ)) (by norm_num) (by norm_num)
-        (fun _ _ => zero_lt_one) (fun _ _ _ => rfl) condensedGR_rowReadout condensedGR_rowError_rate
-    have hsrc : Tendsto (fun k => ‖(condensedGRFinishFamily.stage tOff k).source‖) atTop (𝓝 0) :=
-      condensedGRFinishFamily.recoverSource hwork tOff hstat
-    have hsol : condensedGRFinishFamily.solves xOff :=
-      condensedGRFinish_limits.forward tOff xOff ⟨tendsto_const_nhds, rfl, rfl, rfl⟩ hsrc
-    have h0 := hsol 0
-    simp [condensedGRFinishFamily, xOff] at h0
+    have hzero := (condensedGRFinish_stationary_iff tOff).mp hstat
+    have hconst : Tendsto tOff.seq atTop (𝓝 (tOff.seq 0)) := tendsto_const_nhds
+    have hbad := congrFun (tendsto_nhds_unique hconst hzero) 0
+    simp [tOff] at hbad
   exact ⟨hfail, hniss, hnstat⟩
 
-/-- **Negative Control 2 (Non-Decaying Apparatus Leakage Breaks `Work`)**:
-If the apparatus leakage remains at a constant `c > 0` instead of decaying geometrically,
-the weighted error `(1 + ‖lift‖) * c` cannot converge to `0`. -/
+/-- A constant positive scalar error cannot meet the weighted limit for this
+fixed lift. This is a scalar test, without a second family of stages. -/
 theorem constant_leakage_breaks_small_work (c : ℝ) (hc : 0 < c) :
     ¬ Tendsto (fun _ : ℕ => (1 + ‖lift4D‖) * c) atTop (𝓝 0) := by
   intro ht

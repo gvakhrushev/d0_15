@@ -7,53 +7,23 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import D0.Condensed.CondensedLorentzianDescent
 
 /-!
-# Track 32B: 4D Kerr–Newman Black Hole Mechanics, Christodoulou–Ruffini Mass, First Law & Condensed Uniformity
+# Track 32B. Roots and mass identities for Kerr–Newman parameters
 
-Formalizes the exact horizon geometry, thermodynamics, and mechanics of the 4D rotating,
-electrically charged **Kerr–Newman** electrovacuum black hole (completing the 4D black-hole
-hierarchy Schwarzschild → Reissner–Nordström → Kottler → RNdS → Kerr–Newman) in Lean 4.30.0,
-and lifts it into D0's `LightProfinite.{0}` / `[EffectiveEpi π]` condensed framework:
+Research draft. The polynomial, radius formulas, area, entropy, temperature
+and potentials below are inputs. We classify the real roots of the polynomial
+and compare the two supplied outer radii. The formulas are total functions
+in Lean, including at negative radicands and zero denominators. Root and
+derivative claims carry their own domain assumptions.
 
-1. **Exact Kerr–Newman Horizon Geometry & Ergosphere
-   (`kn_delta_at_horizons`, `kn_horizon_ordering`, `kn_area_identity`,
-    `kn_ergosphere_strictly_outside_horizon`)**:
-   For $M > 0$ and sub-extremal spin/charge $a^2 + Q^2 < M^2$:
-   - Outer/inner horizons $r_\pm = M \pm \sqrt{M^2 - a^2 - Q^2}$ are exact roots of
-     $\Delta(r) = r^2 - 2Mr + a^2 + Q^2$, with $0 \le r_- < M < r_+$.
-   - Horizon area $A = 4\pi(r_+^2 + a^2) = 4\pi(2Mr_+ - Q^2)$ and Bekenstein–Hawking entropy
-     $S = \pi(r_+^2 + a^2)$.
-   - For any rotating black hole ($a \ne 0$), the equatorial ergosphere radius
-     $r_{\mathrm{ergo}} = M + \sqrt{M^2 - Q^2}$ lies strictly outside the event horizon $r_+$.
-2. **Exact Smarr Formula, Christodoulou–Ruffini Mass Formula & First Law of Black Hole Mechanics
-   (`kn_smarr_formula`, `kn_christodoulou_ruffini_mass`, `kn_irreducible_mass_le_mass`,
-    `kn_first_law_partials`)**:
-   With angular momentum $J = M a$, Hawking temperature $T_H = \frac{\sqrt{M^2 - a^2 - Q^2}}{2\pi(r_+^2 + a^2)}$,
-   horizon angular velocity $\Omega_H = \frac{a}{r_+^2 + a^2}$, electric potential
-   $\Phi_H = \frac{Q r_+}{r_+^2 + a^2}$, and irreducible mass $M_{\mathrm{irr}} = \sqrt{S / (4\pi)}$:
-   - **Smarr Formula**: $2 T_H S + 2 \Omega_H J + \Phi_H Q = M$.
-   - **Christodoulou–Ruffini Formula**:
-     $M^2 = \left(M_{\mathrm{irr}} + \frac{Q^2}{4 M_{\mathrm{irr}}}\right)^2 + \frac{J^2}{4 M_{\mathrm{irr}}^2}$.
-   - **First Law (`HasDerivAt`)**: Differentiating the Christodoulou–Ruffini mass function
-     $M_{\mathrm{CR}}(S, J, Q)$ yields exact partial derivatives
-     $\frac{\partial M_{\mathrm{CR}}}{\partial S} = T_H$,
-     $\frac{\partial M_{\mathrm{CR}}}{\partial J} = \Omega_H$,
-     $\frac{\partial M_{\mathrm{CR}}}{\partial Q} = \Phi_H$.
-3. **Extremal Limit & Condensed `LightProfinite.{0}` Uniformity + `[EffectiveEpi π]` Descent
-   (`kn_extremal_zero_temperature_and_smarr`, `condensed_kn_uniform_subextremal_and_temp_floor`,
-    `condensed_kn_smarr_effectiveEpi_descent`)**:
-   - At extremality ($a^2 + Q^2 = M^2$), $r_+ = r_- = M$, $T_H = 0$, $S = \pi(M^2 + a^2) > 0$,
-     and $2\Omega_H J + \Phi_H Q = M$.
-   - Compactness of `T : LightProfinite.{0}` automatically produces a strictly positive uniform
-     cosmic-censorship margin $\delta > 0$ ($M(t)^2 - a(t)^2 - Q(t)^2 \ge \delta$) AND a strictly
-     positive uniform Hawking temperature floor $T_{\min} > 0$ across all fibers `t : T`.
-   - `[EffectiveEpi π]` descends sub-extremal Kerr–Newman families and Smarr/CR laws to `T`.
-4. **Sharp Negative Controls**:
-   - `super_extremal_kn_naked_singularity`: $a^2 + Q^2 > M^2 \implies \forall r \in \mathbb{R},\; \Delta(r) > 0$
-     (no real horizon — naked singularity).
-   - `wrong_smarr_spin_coeff_fails`: replacing $2\Omega_H J$ by $\Omega_H J$ violates the Smarr
-     formula for every rotating Kerr–Newman black hole ($M > 0, a \ne 0$).
+For positive mass and `a² + Q² ≤ M²` we verify the Smarr and mass identities.
+We also compute three separate partial derivatives of the squared mass and
+of its positive square root at the prescribed state. At extremality these are
+derivatives in independent ambient variables `S, J, Q`. No differentiability
+of the radius as a function of `M, a, Q` at a double root is assumed.
 
-Zero `sorry`, zero custom axioms, zero `native_decide`.
+Compactness and descent concern continuous parameter triples. No spacetime
+metric, Einstein–Maxwell solution, global horizon, singularity visibility,
+cosmic censorship or physical thermodynamic law is established here.
 -/
 
 namespace D0.Condensed
@@ -62,55 +32,53 @@ open CategoryTheory Filter Topology D0.GRClosure
 
 noncomputable section
 
-/-! ## Part 1: Kerr–Newman Horizon Geometry, Area & Ergosphere -/
+/-! ## A quadratic and the associated formulas -/
 
-/-- Kerr–Newman horizon function $\Delta(r) = r^2 - 2Mr + a^2 + Q^2$. -/
+/-- Supplied radial polynomial. -/
 def knDelta (M a Q r : ℝ) : ℝ :=
   r ^ 2 - 2 * M * r + a ^ 2 + Q ^ 2
 
-/-- Sub-extremal discriminant $\sigma = \sqrt{M^2 - a^2 - Q^2}$. -/
+/-- The nonnegative square root of the radicand, zero also for negative inputs. -/
 def knDisc (M a Q : ℝ) : ℝ :=
   Real.sqrt (M ^ 2 - a ^ 2 - Q ^ 2)
 
-/-- Outer event horizon radius $r_+ = M + \sqrt{M^2 - a^2 - Q^2}$. -/
+/-- Candidate larger root. -/
 def knRPlus (M a Q : ℝ) : ℝ :=
   M + knDisc M a Q
 
-/-- Inner Cauchy horizon radius $r_- = M - \sqrt{M^2 - a^2 - Q^2}$. -/
+/-- Candidate smaller root. The zero root is allowed. -/
 def knRMinus (M a Q : ℝ) : ℝ :=
   M - knDisc M a Q
 
-/-- Equatorial ergosphere radius $r_{\mathrm{ergo}} = M + \sqrt{M^2 - Q^2}$. -/
+/-- Prescribed equatorial static-limit radius. -/
 def knRErgo (M Q : ℝ) : ℝ :=
   M + Real.sqrt (M ^ 2 - Q ^ 2)
 
-/-- Kerr–Newman horizon area $A = 4\pi (r_+^2 + a^2)$. -/
+/-- Area formula evaluated at the candidate larger root. -/
 def knArea (M a Q : ℝ) : ℝ :=
   4 * Real.pi * ((knRPlus M a Q) ^ 2 + a ^ 2)
 
-/-- Bekenstein–Hawking entropy $S = A / 4 = \pi (r_+^2 + a^2)$. -/
+/-- Entropy formula in the convention `S = A/4`. -/
 def knEntropy (M a Q : ℝ) : ℝ :=
   Real.pi * ((knRPlus M a Q) ^ 2 + a ^ 2)
 
-/-- Hawking temperature $T_H = \frac{\sqrt{M^2 - a^2 - Q^2}}{2\pi (r_+^2 + a^2)}$. -/
+/-- Prescribed temperature formula. -/
 def knTemp (M a Q : ℝ) : ℝ :=
   knDisc M a Q / (2 * Real.pi * ((knRPlus M a Q) ^ 2 + a ^ 2))
 
-/-- Horizon angular velocity $\Omega_H = \frac{a}{r_+^2 + a^2}$. -/
+/-- Angular velocity formula. -/
 def knOmegaH (M a Q : ℝ) : ℝ :=
   a / ((knRPlus M a Q) ^ 2 + a ^ 2)
 
-/-- Horizon electric potential $\Phi_H = \frac{Q r_+}{r_+^2 + a^2}$. -/
+/-- Electric potential formula. -/
 def knPhiH (M a Q : ℝ) : ℝ :=
   Q * knRPlus M a Q / ((knRPlus M a Q) ^ 2 + a ^ 2)
 
-/-- Irreducible mass $M_{\mathrm{irr}} = \sqrt{S / (4\pi)}$. -/
+/-- Irreducible mass defined from the prescribed entropy. -/
 def knMirr (M a Q : ℝ) : ℝ :=
   Real.sqrt (knEntropy M a Q / (4 * Real.pi))
 
-/-- **Exact Horizon Roots**:
-Under $a^2 + Q^2 \le M^2$, both $r_+$ and $r_-$ are exact roots of $\Delta(r) = 0$,
-and $r_+^2 + a^2 = 2 M r_+ - Q^2$. -/
+/-- Nonnegative radicand gives two polynomial roots, possibly equal. -/
 theorem kn_delta_at_horizons (M a Q : ℝ) (hsub : a ^ 2 + Q ^ 2 ≤ M ^ 2) :
     knDelta M a Q (knRPlus M a Q) = 0 ∧
     knDelta M a Q (knRMinus M a Q) = 0 ∧
@@ -122,9 +90,52 @@ theorem kn_delta_at_horizons (M a Q : ℝ) (hsub : a ^ 2 + Q ^ 2 ≤ M ^ 2) :
   · unfold knDelta knRMinus; nlinarith
   · unfold knRPlus; nlinarith
 
-/-- **Sub-Extremal Horizon Ordering**:
-When $M > 0$ and $a^2 + Q^2 < M^2$, we have $0 \le r_- < M < r_+$, $r_+^2 + a^2 > 0$,
-and $T_H > 0$. -/
+/-- A root must satisfy the radicand condition. This excludes spurious
+values obtained by applying the total real square root to a negative input. -/
+theorem kn_delta_root_iff (M a Q r : ℝ) :
+    knDelta M a Q r = 0 ↔
+      a ^ 2 + Q ^ 2 ≤ M ^ 2 ∧ (r = knRPlus M a Q ∨ r = knRMinus M a Q) := by
+  constructor
+  · intro h
+    unfold knDelta at h
+    have hsub : a ^ 2 + Q ^ 2 ≤ M ^ 2 := by linarith [sq_nonneg (r - M)]
+    have hsq : (r - M) ^ 2 = (knDisc M a Q) ^ 2 := by
+      rw [knDisc, Real.sq_sqrt (by linarith)]
+      linarith
+    refine ⟨hsub, ?_⟩
+    unfold knRPlus knRMinus
+    rcases sq_eq_sq_iff_eq_or_eq_neg.mp hsq with hp | hm
+    · left; linarith
+    · right; linarith
+  · rintro ⟨hsub, rfl | rfl⟩
+    · exact (kn_delta_at_horizons M a Q hsub).1
+    · exact (kn_delta_at_horizons M a Q hsub).2.1
+
+/-- At positive mass the smaller root can vanish. In particular the
+strict radicand condition alone does not give two positive radii. -/
+theorem kn_inner_zero_iff (M a Q : ℝ) (hM : 0 < M) :
+    knRMinus M a Q = 0 ↔ a = 0 ∧ Q = 0 := by
+  constructor
+  · intro hz
+    have hd : knDisc M a Q = M := (sub_eq_zero.mp hz).symm
+    have hrad : 0 < M ^ 2 - a ^ 2 - Q ^ 2 := Real.sqrt_pos.mp (hd.symm ▸ hM : 0 < knDisc M a Q)
+    have hsq : (knDisc M a Q) ^ 2 = M ^ 2 - a ^ 2 - Q ^ 2 := Real.sq_sqrt hrad.le
+    rw [hd] at hsq
+    constructor <;> apply sq_eq_zero_iff.mp <;> linarith [sq_nonneg a, sq_nonneg Q]
+  · rintro ⟨rfl, rfl⟩
+    simp [knRMinus, knDisc, Real.sqrt_sq hM.le]
+
+/-- The area and entropy formulas agree with the polynomial root identity. -/
+theorem kn_area_identity (M a Q : ℝ) (hsub : a ^ 2 + Q ^ 2 ≤ M ^ 2) :
+    knArea M a Q = 4 * knEntropy M a Q ∧
+      knArea M a Q = 4 * Real.pi * (2 * M * knRPlus M a Q - Q ^ 2) := by
+  unfold knArea knEntropy
+  exact ⟨by ring, by rw [(kn_delta_at_horizons M a Q hsub).2.2]⟩
+
+private theorem kn_rplus_pos {M : ℝ} (hM : 0 < M) (a Q : ℝ) : 0 < knRPlus M a Q :=
+  add_pos_of_pos_of_nonneg hM (Real.sqrt_nonneg _)
+
+/-- At positive mass a positive radicand orders the roots and gives positive temperature. -/
 theorem kn_horizon_ordering (M a Q : ℝ) (hM : 0 < M) (hsub : a ^ 2 + Q ^ 2 < M ^ 2) :
     0 ≤ knRMinus M a Q ∧
     knRMinus M a Q < M ∧
@@ -136,16 +147,15 @@ theorem kn_horizon_ordering (M a Q : ℝ) (hM : 0 < M) (hsub : a ^ 2 + Q ^ 2 < M
     have h1 : M ^ 2 - a ^ 2 - Q ^ 2 ≤ M ^ 2 := by nlinarith [sq_nonneg a, sq_nonneg Q]
     calc knDisc M a Q ≤ Real.sqrt (M ^ 2) := Real.sqrt_le_sqrt h1
       _ = M := Real.sqrt_sq (le_of_lt hM)
-  have hrp_pos : 0 < knRPlus M a Q := by unfold knRPlus; linarith
+  have hrp_pos := kn_rplus_pos hM a Q
   have hden_pos : 0 < (knRPlus M a Q) ^ 2 + a ^ 2 := by positivity
   refine ⟨by unfold knRMinus; linarith, by unfold knRMinus; linarith,
     by unfold knRPlus; linarith, hden_pos, ?_⟩
   unfold knTemp
   exact div_pos hdisc_pos (by positivity)
 
-/-- **Ergosphere Strictly Outside Horizon for Rotating Black Holes**:
-Whenever $M > 0$, $a^2 + Q^2 \le M^2$, and $a \ne 0$, the equatorial ergosphere
-$r_{\mathrm{ergo}} = M + \sqrt{M^2 - Q^2}$ lies strictly outside $r_+$. -/
+/-- For nonzero spin the equatorial formula exceeds the larger root.
+The numerical comparison does not require a positive mass. -/
 theorem kn_ergosphere_strictly_outside_horizon
     (M a Q : ℝ) (hsub : a ^ 2 + Q ^ 2 ≤ M ^ 2) (ha : a ≠ 0) :
     knRPlus M a Q < knRErgo M Q := by
@@ -157,18 +167,14 @@ theorem kn_ergosphere_strictly_outside_horizon
     Real.sqrt_lt_sqrt (by linarith) hlt
   linarith
 
-/-! ## Part 2: Exact Smarr Formula, Christodoulou–Ruffini Mass & First Law -/
+/-! ## Algebraic identities and partial derivatives -/
 
-/-- **Exact Kerr–Newman Smarr Formula**:
-For every sub-extremal or extremal Kerr–Newman black hole ($M > 0$, $a^2 + Q^2 \le M^2$)
-with angular momentum $J = M a$:
-$$2 T_H S + 2 \Omega_H J + \Phi_H Q = M.$$ -/
+/-- Smarr identity for the given scalar formulas with `J = M a`. -/
 theorem kn_smarr_formula (M a Q : ℝ) (hM : 0 < M) (hsub : a ^ 2 + Q ^ 2 ≤ M ^ 2) :
     2 * knTemp M a Q * knEntropy M a Q +
     2 * knOmegaH M a Q * (M * a) +
     knPhiH M a Q * Q = M := by
-  have hdisc_nn : 0 ≤ knDisc M a Q := Real.sqrt_nonneg _
-  have hrp_pos : 0 < knRPlus M a Q := by unfold knRPlus; linarith
+  have hrp_pos := kn_rplus_pos hM a Q
   have hden_ne : (knRPlus M a Q) ^ 2 + a ^ 2 ≠ 0 := ne_of_gt (by positivity)
   have hpi_ne : Real.pi ≠ 0 := ne_of_gt Real.pi_pos
   have harea := (kn_delta_at_horizons M a Q hsub).2.2
@@ -178,14 +184,18 @@ theorem kn_smarr_formula (M a Q : ℝ) (hM : 0 < M) (hsub : a ^ 2 + Q ^ 2 ≤ M 
   unfold knRPlus at harea ⊢
   nlinarith
 
-/-- **Exact Christodoulou–Ruffini Mass Formula**:
-With irreducible mass $M_{\mathrm{irr}} = \sqrt{S / (4\pi)}$ and angular momentum $J = M a$:
-$$M^2 = \left(M_{\mathrm{irr}} + \frac{Q^2}{4 M_{\mathrm{irr}}}\right)^2 + \frac{J^2}{4 M_{\mathrm{irr}}^2}.$$ -/
+private theorem kn_mass_numerator (M a Q : ℝ) (hsub : a ^ 2 + Q ^ 2 ≤ M ^ 2) :
+    ((knRPlus M a Q) ^ 2 + a ^ 2 + Q ^ 2) ^ 2 + 4 * (M * a) ^ 2 =
+      4 * M ^ 2 * ((knRPlus M a Q) ^ 2 + a ^ 2) := by
+  have h := (kn_delta_at_horizons M a Q hsub).2.2
+  rw [show (knRPlus M a Q) ^ 2 + a ^ 2 + Q ^ 2 = 2 * M * knRPlus M a Q by linarith]
+  ring
+
+/-- Christodoulou–Ruffini identity for the supplied irreducible mass. -/
 theorem kn_christodoulou_ruffini_mass (M a Q : ℝ) (hM : 0 < M) (hsub : a ^ 2 + Q ^ 2 ≤ M ^ 2) :
     M ^ 2 = (knMirr M a Q + Q ^ 2 / (4 * knMirr M a Q)) ^ 2 +
             (M * a) ^ 2 / (4 * (knMirr M a Q) ^ 2) := by
-  have hdisc_nn : 0 ≤ knDisc M a Q := Real.sqrt_nonneg _
-  have hrp_pos : 0 < knRPlus M a Q := by unfold knRPlus; linarith
+  have hrp_pos := kn_rplus_pos hM a Q
   have hden_pos : 0 < (knRPlus M a Q) ^ 2 + a ^ 2 := by positivity
   have hpi_ne : Real.pi ≠ 0 := ne_of_gt Real.pi_pos
   have hmirr_sq : 4 * (knMirr M a Q) ^ 2 = (knRPlus M a Q) ^ 2 + a ^ 2 := by
@@ -197,24 +207,16 @@ theorem kn_christodoulou_ruffini_mass (M a Q : ℝ) (hM : 0 < M) (hsub : a ^ 2 +
   have hmirr_pos : 0 < knMirr M a Q := by
     unfold knMirr knEntropy
     exact Real.sqrt_pos.mpr (by positivity)
-  have hmirr_ne : knMirr M a Q ≠ 0 := ne_of_gt hmirr_pos
-  have harea := (kn_delta_at_horizons M a Q hsub).2.2
-  have hsq : (knDisc M a Q) ^ 2 = M ^ 2 - a ^ 2 - Q ^ 2 := Real.sq_sqrt (by linarith)
-  have hkey : ((knRPlus M a Q) ^ 2 + a ^ 2 + Q ^ 2) ^ 2 + 4 * (M * a) ^ 2 =
-      4 * M ^ 2 * ((knRPlus M a Q) ^ 2 + a ^ 2) := by
-    unfold knRPlus at harea ⊢
-    nlinarith
-  field_simp [hmirr_ne]
-  nlinarith
+  have hkey := kn_mass_numerator M a Q hsub
+  rw [← hmirr_sq] at hkey
+  field_simp [hmirr_pos.ne']
+  linarith only [hkey]
 
-/-- **Irreducible Mass Bound**:
-$M_{\mathrm{irr}} \le M$ for every Kerr–Newman black hole, with equality iff $a = 0$ and $Q = 0$
-(the uncharged non-rotating Schwarzschild limit). -/
+/-- The irreducible mass equals the mass precisely at zero spin and charge. -/
 theorem kn_irreducible_mass_le_mass (M a Q : ℝ) (hM : 0 < M) (hsub : a ^ 2 + Q ^ 2 ≤ M ^ 2) :
     knMirr M a Q ≤ M ∧ (knMirr M a Q = M ↔ a = 0 ∧ Q = 0) := by
   have hcr := kn_christodoulou_ruffini_mass M a Q hM hsub
-  have hdisc_nn : 0 ≤ knDisc M a Q := Real.sqrt_nonneg _
-  have hrp_pos : 0 < knRPlus M a Q := by unfold knRPlus; linarith
+  have hrp_pos := kn_rplus_pos hM a Q
   have hmirr_pos : 0 < knMirr M a Q := by
     unfold knMirr knEntropy; exact Real.sqrt_pos.mpr (by positivity)
   have h1 : 0 ≤ Q ^ 2 / (4 * knMirr M a Q) := by positivity
@@ -248,18 +250,22 @@ theorem kn_irreducible_mass_le_mass (M a Q : ℝ) (hM : 0 < M) (hsub : a ^ 2 + Q
       field_simp [hpi_ne]; ring
     rw [hsimp, Real.sqrt_sq (le_of_lt hM)]
 
-/-- Christodoulou–Ruffini squared mass function $M_{\mathrm{CR}}^2(S, J, Q)
-= \frac{S}{4\pi} + \frac{Q^2}{2} + \frac{\pi Q^4}{4 S} + \frac{\pi J^2}{S}$. -/
+/-- Squared mass as a function of three independent real coordinates. -/
 def crMassSq (S J Q : ℝ) : ℝ :=
   S / (4 * Real.pi) + Q ^ 2 / 2 + Real.pi * Q ^ 4 / (4 * S) + Real.pi * J ^ 2 / S
 
-/-- **Exact First Law of Kerr–Newman Black Hole Mechanics (`HasDerivAt`)**:
-Differentiating $M_{\mathrm{CR}}^2(S, J, Q)$ with respect to $(S, J, Q)$ at the physical
-Kerr–Newman state $(S, J, Q) = (S(M,a,Q), Ma, Q)$ gives the exact thermodynamic identities
-$$\frac{\partial (M_{\mathrm{CR}}^2)}{\partial S} = 2 M T_H, \qquad
-  \frac{\partial (M_{\mathrm{CR}}^2)}{\partial J} = 2 M \Omega_H, \qquad
-  \frac{\partial (M_{\mathrm{CR}}^2)}{\partial Q} = 2 M \Phi_H,$$
-equivalently $dM = T_H\,dS + \Omega_H\,dJ + \Phi_H\,dQ$. -/
+/-- The independent-coordinate mass formula returns `M²` at the input state.
+This value is needed before taking the derivative of its square root. -/
+theorem kn_crMassSq_eq (M a Q : ℝ) (hM : 0 < M) (hsub : a ^ 2 + Q ^ 2 ≤ M ^ 2) :
+    crMassSq (knEntropy M a Q) (M * a) Q = M ^ 2 := by
+  have hrp_pos := kn_rplus_pos hM a Q
+  have hden : (knRPlus M a Q) ^ 2 + a ^ 2 ≠ 0 := by positivity
+  unfold crMassSq knEntropy
+  field_simp [Real.pi_ne_zero, hden]
+  linarith only [kn_mass_numerator M a Q hsub]
+
+/-- The partial derivatives of `crMassSq` at the chosen triple are `2 M` times
+the supplied temperature, angular velocity and electric potential. -/
 theorem kn_first_law_partials (M a Q : ℝ) (hM : 0 < M) (hsub : a ^ 2 + Q ^ 2 ≤ M ^ 2) :
     let S := knEntropy M a Q
     let J := M * a
@@ -267,8 +273,7 @@ theorem kn_first_law_partials (M a Q : ℝ) (hM : 0 < M) (hsub : a ^ 2 + Q ^ 2 �
     HasDerivAt (fun j => crMassSq S j Q) (2 * M * knOmegaH M a Q) J ∧
     HasDerivAt (fun q => crMassSq S J q) (2 * M * knPhiH M a Q) Q := by
   intro S J
-  have hdisc_nn : 0 ≤ knDisc M a Q := Real.sqrt_nonneg _
-  have hrp_pos : 0 < knRPlus M a Q := by unfold knRPlus; linarith
+  have hrp_pos := kn_rplus_pos hM a Q
   have hden_pos : 0 < (knRPlus M a Q) ^ 2 + a ^ 2 := by positivity
   have hS_pos : 0 < S := by unfold S knEntropy; positivity
   have hS_ne : S ≠ 0 := ne_of_gt hS_pos
@@ -329,12 +334,33 @@ theorem kn_first_law_partials (M a Q : ℝ) (hM : 0 < M) (hsub : a ^ 2 + Q ^ 2 �
       rw [harea]
       ring)
 
-/-! ## Part 3: Extremal Zero-Temperature Limit & Condensed `LightProfinite.{0}` Uniformity -/
+private theorem kn_sqrt_mass_deriv {M x y : ℝ} {f : ℝ → ℝ} (hM : 0 < M)
+    (hval : f x = M ^ 2) (hder : HasDerivAt f (2 * M * y) x) :
+    HasDerivAt (fun z => Real.sqrt (f z)) y x := by
+  have hne : f x ≠ 0 := by rw [hval]; positivity
+  apply (hder.sqrt hne).congr_deriv
+  rw [hval, Real.sqrt_sq hM.le]
+  field_simp [hM.ne']
 
-/-- **Extremal Kerr–Newman Limit ($a^2 + Q^2 = M^2$)**:
-At extremality, $r_+ = r_- = M$, Hawking temperature vanishes ($T_H = 0$), entropy remains
-strictly positive ($S = \pi(M^2 + a^2) > 0$), and the extremal Smarr formula
-$2 \Omega_H J + \Phi_H Q = M$ holds identically. -/
+/-- The three partial derivatives of the positive square root, evaluated
+at the chosen point. The other two ambient coordinates are held fixed in
+each derivative. This calculation prescribes no physical process. -/
+theorem kn_mass_partials (M a Q : ℝ) (hM : 0 < M) (hsub : a ^ 2 + Q ^ 2 ≤ M ^ 2) :
+    let S := knEntropy M a Q
+    let J := M * a
+    HasDerivAt (fun s => Real.sqrt (crMassSq s J Q)) (knTemp M a Q) S ∧
+    HasDerivAt (fun j => Real.sqrt (crMassSq S j Q)) (knOmegaH M a Q) J ∧
+    HasDerivAt (fun q => Real.sqrt (crMassSq S J q)) (knPhiH M a Q) Q := by
+  intro S J
+  obtain ⟨hS, hJ, hQ⟩ := kn_first_law_partials M a Q hM hsub
+  have hv := kn_crMassSq_eq M a Q hM hsub
+  exact ⟨kn_sqrt_mass_deriv hM hv hS, kn_sqrt_mass_deriv hM hv hJ,
+    kn_sqrt_mass_deriv hM hv hQ⟩
+
+/-! ## Extremal substitution and compact families -/
+
+/-- Direct evaluation at the double root for positive mass. This is an
+identity at equality, with no limiting family required. -/
 theorem kn_extremal_zero_temperature_and_smarr (M a Q : ℝ) (hM : 0 < M) (hext : a ^ 2 + Q ^ 2 = M ^ 2) :
     knRPlus M a Q = M ∧
     knRMinus M a Q = M ∧
@@ -355,8 +381,7 @@ theorem kn_extremal_zero_temperature_and_smarr (M a Q : ℝ) (hM : 0 < M) (hext 
   refine ⟨hrp, hrm, hT0, hSpos, ?_⟩
   linarith
 
-/-- A continuous condensed family of sub-extremal 4D Kerr–Newman black holes parametrized by
-`T : LightProfinite.{0}`. -/
+/-- Three continuous parameters with positive mass and positive radicand. -/
 structure CondensedKerrNewmanFamily (T : LightProfinite.{0}) where
   mass : C(T, ℝ)
   spin : C(T, ℝ)
@@ -364,11 +389,8 @@ structure CondensedKerrNewmanFamily (T : LightProfinite.{0}) where
   hmass_pos : ∀ t : T, 0 < mass t
   hsubext : ∀ t : T, (spin t) ^ 2 + (charge t) ^ 2 < (mass t) ^ 2
 
-/-- **Automatic Uniform Cosmic-Censorship Margin & Hawking Temperature Floor on `LightProfinite.{0}`**:
-On any nonempty `T : LightProfinite.{0}`, compactness automatically gives a strictly positive
-uniform sub-extremal margin `δ > 0` (`M(t)² - a(t)² - Q(t)² ≥ δ`) AND a strictly positive
-uniform Hawking temperature floor `T_min > 0` across all fibers `t : T`, while every fiber
-satisfies the exact Smarr and Christodoulou–Ruffini formulas. -/
+/-- A fixed compact family with positive radicand and mass has positive
+minima of the radicand and temperature. The Smarr identity holds pointwise. -/
 theorem condensed_kn_uniform_subextremal_and_temp_floor
     (T : LightProfinite.{0}) [Nonempty T] (F : CondensedKerrNewmanFamily T) :
     ∃ δ T_min : ℝ, 0 < δ ∧ 0 < T_min ∧
@@ -400,9 +422,8 @@ theorem condensed_kn_uniform_subextremal_and_temp_floor
     fun t => htT (Set.mem_univ t),
     fun t => kn_smarr_formula (F.mass t) (F.spin t) (F.charge t) (F.hmass_pos t) (le_of_lt (F.hsubext t))⟩
 
-/-- **Condensed `[EffectiveEpi π]` Descent of Kerr–Newman Black Hole Families**:
-A fiber-invariant `CondensedKerrNewmanFamily S` over an `[EffectiveEpi π]` cover `π : S ⟶ T`
-descends uniquely to a `CondensedKerrNewmanFamily T` on the base `T`. -/
+/-- A fiber-invariant parameter triple descends through a surjection.
+The conclusion records existence and the three pullback identities. -/
 theorem condensed_kn_smarr_effectiveEpi_descent
     {S T : LightProfinite.{0}} (π : S ⟶ T) [EffectiveEpi π]
     (F : CondensedKerrNewmanFamily S)
@@ -415,54 +436,75 @@ theorem condensed_kn_smarr_effectiveEpi_descent
       (∀ s : S, FT.charge (π s) = F.charge s) := by
   have hsurj : Function.Surjective π :=
     (LightProfinite.effectiveEpi_iff_surjective π).mp inferInstance
-  have hπ_cont : Continuous (π : S → T) := π.hom.hom.continuous
-  have hπ_quot : Topology.IsQuotientMap (π : S → T) :=
-    hπ_cont.isClosedMap.isQuotientMap hπ_cont hsurj
-  obtain ⟨mFun, hmEq, _⟩ := two_verifier_equalizer_descent π hsurj F.mass hm_inv
-  obtain ⟨aFun, haEq, _⟩ := two_verifier_equalizer_descent π hsurj F.spin ha_inv
-  obtain ⟨qFun, hqEq, _⟩ := two_verifier_equalizer_descent π hsurj F.charge hq_inv
-  let FT : CondensedKerrNewmanFamily T :=
-    { mass := ⟨mFun, by rw [hπ_quot.continuous_iff]; simpa [Function.comp_def, hmEq] using F.mass.continuous⟩
-      spin := ⟨aFun, by rw [hπ_quot.continuous_iff]; simpa [Function.comp_def, haEq] using F.spin.continuous⟩
-      charge := ⟨qFun, by rw [hπ_quot.continuous_iff]; simpa [Function.comp_def, hqEq] using F.charge.continuous⟩
-      hmass_pos := fun t => by obtain ⟨s, rfl⟩ := hsurj t; change 0 < mFun (π s); rw [hmEq s]; exact F.hmass_pos s
-      hsubext := fun t => by
-        obtain ⟨s, rfl⟩ := hsurj t
-        change (aFun (π s)) ^ 2 + (qFun (π s)) ^ 2 < (mFun (π s)) ^ 2
-        rw [haEq s, hqEq s, hmEq s]
-        exact F.hsubext s }
-  exact ⟨FT, fun s => hmEq s, fun s => haEq s, fun s => hqEq s⟩
+  have hπ := π.hom.hom.continuous
+  obtain ⟨m, hm, _⟩ :=
+    (Records.continuous_readout_iff (π : S → T) hπ hsurj F.mass F.mass.continuous).mp hm_inv
+  obtain ⟨a, ha, _⟩ :=
+    (Records.continuous_readout_iff (π : S → T) hπ hsurj F.spin F.spin.continuous).mp ha_inv
+  obtain ⟨q, hq, _⟩ :=
+    (Records.continuous_readout_iff (π : S → T) hπ hsurj F.charge F.charge.continuous).mp hq_inv
+  have hpos (t : T) : 0 < m t := by
+    obtain ⟨s, rfl⟩ := hsurj t
+    rw [hm s]
+    exact F.hmass_pos s
+  have hsub (t : T) : (a t) ^ 2 + (q t) ^ 2 < (m t) ^ 2 := by
+    obtain ⟨s, rfl⟩ := hsurj t
+    rw [ha s, hq s, hm s]
+    exact F.hsubext s
+  exact ⟨⟨m, a, q, hpos, hsub⟩, hm, ha, hq⟩
 
-/-! ## Part 4: Sharp Negative Controls -/
+/-! ## Degenerate inputs and a coefficient test -/
 
-/-- **Negative Control 1 (Super-Extremal Naked Singularity)**:
-When $a^2 + Q^2 > M^2$ (violating weak cosmic censorship), $\Delta(r) > 0$ for every $r \in \mathbb{R}$:
-no real event horizon exists. -/
+/-- Negative radicand makes the polynomial strictly positive on the real
+line. The historical name asserts more than this algebraic conclusion. -/
 theorem super_extremal_kn_naked_singularity (M a Q r : ℝ) (hsuper : M ^ 2 < a ^ 2 + Q ^ 2) :
     0 < knDelta M a Q r := by
   unfold knDelta
   have hsq : 0 ≤ (r - M) ^ 2 := sq_nonneg (r - M)
   nlinarith
 
-/-- **Negative Control 2 (Wrong Smarr Spin Coefficient Fails for Every Rotating Black Hole)**:
-Replacing $2\Omega_H J$ by $1 \cdot \Omega_H J$ in the Smarr formula strictly violates equality
-for every rotating Kerr–Newman black hole ($M > 0$, $a \ne 0$, $a^2 + Q^2 \le M^2$). -/
+/-- At a negative radicand Lean gives coincident candidate radii and a
+zero temperature, even though neither radius solves the polynomial.
+The domain hypothesis in the extremal interpretation is essential. -/
+theorem kn_superextremal_formula_collapse (M a Q : ℝ) (hsuper : M ^ 2 < a ^ 2 + Q ^ 2) :
+    knRPlus M a Q = M ∧ knRMinus M a Q = M ∧ knTemp M a Q = 0 ∧
+      0 < knDelta M a Q M := by
+  have hz : knDisc M a Q = 0 := Real.sqrt_eq_zero_of_nonpos (by linarith)
+  refine ⟨?_, ?_, ?_, super_extremal_kn_naked_singularity M a Q M hsuper⟩
+  · simp [knRPlus, hz]
+  · simp [knRMinus, hz]
+  · simp [knTemp, hz]
+
+/-- With zero spin the angular term vanishes and its coefficient cannot
+be detected. With nonzero spin the prescribed identity fixes it to two. -/
+theorem kn_smarr_spin_coefficient_iff (M a Q b : ℝ) (hM : 0 < M) (hsub : a ^ 2 + Q ^ 2 ≤ M ^ 2) :
+    2 * knTemp M a Q * knEntropy M a Q +
+    b * knOmegaH M a Q * (M * a) +
+    knPhiH M a Q * Q = M ↔ b = 2 ∨ a = 0 := by
+  have hsmarr := kn_smarr_formula M a Q hM hsub
+  constructor
+  · intro h
+    by_cases ha : a = 0
+    · exact Or.inr ha
+    have hrp_pos := kn_rplus_pos hM a Q
+    have hden : (knRPlus M a Q) ^ 2 + a ^ 2 ≠ 0 := by positivity
+    have hrot : knOmegaH M a Q * (M * a) ≠ 0 :=
+      mul_ne_zero (div_ne_zero ha hden) (mul_ne_zero hM.ne' ha)
+    have hprod : (b - 2) * (knOmegaH M a Q * (M * a)) = 0 := by linarith
+    exact Or.inl (sub_eq_zero.mp ((mul_eq_zero.mp hprod).resolve_right hrot))
+  · rintro (rfl | rfl)
+    · exact hsmarr
+    · simpa using hsmarr
+
+/-- Replacing the coefficient two by one fails for nonzero spin. -/
 theorem wrong_smarr_spin_coeff_fails
     (M a Q : ℝ) (hM : 0 < M) (ha : a ≠ 0) (hsub : a ^ 2 + Q ^ 2 ≤ M ^ 2) :
     2 * knTemp M a Q * knEntropy M a Q +
     knOmegaH M a Q * (M * a) +
     knPhiH M a Q * Q ≠ M := by
-  have hsmarr := kn_smarr_formula M a Q hM hsub
-  have hdisc_nn : 0 ≤ knDisc M a Q := Real.sqrt_nonneg _
-  have hrp_pos : 0 < knRPlus M a Q := by unfold knRPlus; linarith
-  have hden_pos : 0 < (knRPlus M a Q) ^ 2 + a ^ 2 := by positivity
-  have hrot_pos : 0 < knOmegaH M a Q * (M * a) := by
-    unfold knOmegaH
-    have heq : a / ((knRPlus M a Q) ^ 2 + a ^ 2) * (M * a) =
-        M * a ^ 2 / ((knRPlus M a Q) ^ 2 + a ^ 2) := by ring
-    rw [heq]
-    exact div_pos (mul_pos hM (sq_pos_of_ne_zero ha)) hden_pos
-  linarith
+  intro h
+  have hb := (kn_smarr_spin_coefficient_iff M a Q 1 hM hsub).mp (by simpa using h)
+  exact (by norm_num : (1 : ℝ) ≠ 2) (hb.resolve_right ha)
 
 end
 
