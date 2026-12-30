@@ -1,0 +1,7 @@
+BAAB -> ABAB: 4 linked flips, 511 nodes, 3*change = -2*p^6; sign-only fails
+3 grafts: 27 branches disjoint within each tree, 54 two-sign periods
+620 equal-fill controls at both signs to k=4
+k=1..6: 5334 ordered pairs, 30 strict reversals, 25 beyond both controls
+AAABAA/AABBBA: + and - beyond p^16 in 3*f units; mask leaves 0 reversals
+1620 internal and composition checks, including inverse
+98304 two-pass cases, 3 traces after V, 1536 changed letters, all restored by V^2
