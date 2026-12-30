@@ -382,11 +382,18 @@ on supplied bounds and a Cauchy estimate for the index distance. The
 predicate on distances also accepts the identically zero function
 (`latremoliereBridgeMetric_zero`). With a zero Dirac field, every
 constant matrix admits a record of zero bound
-(`looseScale_constant_kernel`). To deduce
-a bound on quantum propinquity one must still specify the quantum metric
-spaces, justify the Lip-norms and bound the extent of admissible tunnels.
+(`looseScale_constant_kernel`). For the commutative 4-torus stage tower
+$A_N = C((\mathrm{Fin}\,4\to\mathrm{Fin}\,N),\mathbb R)$,
+[GenuineLatremolierePropinquity](../03_FORMALIZATION/D0/Condensed/GenuineLatremolierePropinquity.lean)
+closes this gap by constructing genuine Rieffel Leibniz Lip-norms with
+exact scalar kernel, full scalar state spaces with weak-* metricizing
+Monge–Kantorovich distance, admissible tunnels on $A_N\times A_M$ with
+exact McShane–Whitney quotient lifting, and the true infimum-over-tunnels
+propinquity bound $\Lambda(A_N,A_M)\le\max(1/(2N),1/(2M))$, inhabiting
+`LatremoliereQuantumPropinquityTarget` on $N_k=10^k$. Extending this
+construction to noncommutative curved Dirac-fiber stages remains open.
 [Book 07](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0752-which-limit-would-finish-the-argument)
-records this open step.
+records the scope of this result.
 
 ## 6. Geometry and heat coefficients with prescribed inputs
 
