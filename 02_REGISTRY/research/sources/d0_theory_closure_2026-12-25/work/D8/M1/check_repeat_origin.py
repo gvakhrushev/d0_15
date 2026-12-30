@@ -1,5 +1,6 @@
-"""Finite checks for REPEAT_ORIGIN_RU.md. Python 3.9+, --field uses the D8 dependencies."""
+"""Finite checks for REPEAT_ORIGIN_RU.md. Python 3.9+, --clock and --field use the D8 dependencies."""
 from argparse import ArgumentParser
+from decimal import Decimal, localcontext
 from fractions import Fraction as F
 from itertools import product
 from math import comb, cos, isclose, pi, sin, sqrt
@@ -233,6 +234,187 @@ def cyclic():
     print("two cyclic readers, 12 x 12, exact rank", rank)
 
 
+def cuts():
+    """An already read comparison, then every pair of Boolean continuations."""
+    bits = range(2)
+    pairs = list(product(bits, repeat=2))
+    # Both verifiers saw the same one-off event. Include their old reports.
+    before = [(a, a, a != 0, 1-a == 0) for a in bits]
+    need(before[0] != before[1] and all(u == v == i == j for u, v, i, j in before),
+         "both already checked")
+    after = [{(b, b, b != 0, 1-b == 0) for b in bits} for _ in before]
+    need(after[0] == after[1], "all accessible records renewed on both lines")
+
+    def shared(f, g, shared_noise):
+        outputs = {(f[2*a+i], g[2*a+j]) for a in bits for i, j in pairs
+                   if not shared_noise or i == j}
+        return outputs == {(0, 0), (1, 1)}
+
+    tables = list(product(bits, repeat=4))
+    copies = [(f, g) for f in tables for g in tables if shared(f, g, False)]
+    need(copies == [(t, t) for t in ((0, 0, 1, 1), (1, 1, 0, 0))],
+         "independent continuations force a relabelling")
+    other = (0, 1, 0, 1)
+    need(shared(other, other, True) and not shared(other, other, False),
+         "the same unrelated extra bit invalidates the inference")
+    print("post-action cuts, 256 pairs of decoders, shared nonconstant", len(copies))
+
+
+# Exact probability arithmetic in Z[p], p^2=1-p.  A pair (u,v) represents u+v*p.
+def times(x, y):
+    a, b = x
+    c, d = y
+    return (a*c+b*d, a*d+b*c-b*d)
+
+
+def total(terms):
+    u = v = 0
+    for a, b in terms:
+        u += a
+        v += b
+    return u, v
+
+
+def complement(x):
+    return 1-x[0], -x[1]
+
+
+def check_clock(expected):
+    """Compare every full output with the unmodified released clock (CPython)."""
+    import sys
+    import numpy as np
+    from check_m1 import original
+
+    unit = np.arange(4)
+    swap = unit[[0, 2, 1, 3]]
+    clock = original.complete_birth([unit, swap], 1, mode="released")
+    grown = original.complete_birth([unit, unit], 0, clock, (11, [unit, swap], 1), "released")
+    # previous_letter returns no permutations. Observe only its completed
+    # out arrays without replacing any function or changing the experiment.
+    observed = []
+
+    def watch(frame, event, arg):
+        if frame.f_code is not original.previous_letter.__code__:
+            return None
+        if event == "line":
+            out = frame.f_locals.get("out")
+            if out is not None and (not observed or observed[-1] is not out):
+                observed.append(out)
+        return watch
+
+    saved = sys.gettrace()
+    try:
+        sys.settrace(watch)
+        original.ordered_calls(grown, clock["ticks"])
+    finally:
+        sys.settrace(saved)
+    need(len(observed) == len(expected) == 8, "all switch variants observed")
+    for a, b in zip(observed, expected):
+        need(np.array_equal(a, b) and len(a) == 65536, "all old and fresh letters")
+    print("all 8 x 65536 full columns identical to previous_letter")
+
+
+def signed_runs():
+    """Scalar replay of the occupied switch in check_gr_execution.previous_letter."""
+    one, p0 = (1, 0), (0, 1)
+    pi0 = (p0, complement(p0))
+    scale = times((2, 0), times(*pi0))
+    powers = [one]
+    for _ in range(32):
+        powers.append(times(powers[-1], p0))
+    names = range(1 << 16)
+    law = [powers[16+bin(x).count("1")] for x in names]
+    old = [powers[8+bin(x).count("1")] for x in range(256)]
+    need(total(law) == total(old) == one, "signed product preparation")
+
+    def letter(x):
+        return (x >> 8) & 1
+
+    def run(x):
+        def pair(k):
+            return (x >> k) & 3
+
+        def exchange(y):
+            return y ^ 257 if (inside and pair(2) == 1 and ((y >> shift) & 3) == 2
+                               and (y & 1) != letter(y)) else y
+
+        if pair(2) not in (1, 2) or pair(4) not in (1, 2) or pair(6) not in (1, 2):
+            return x
+        mid = exchange(x)
+        turned = pair(2) ^ (3 * (((mid >> 8) == 11) != claim))
+        if turned == 1:
+            b = m ^ (wrong and ((mid >> 1) & 1))
+            mid ^= 3 << (4+2*b)
+        return exchange(mid)
+
+    cases = [(True, False, True), (False, True, True),
+             (True, True, True), (True, True, False)]
+    observed = []
+    for m in (0, 1):
+        shift = 6-2*m
+        for inside, wrong, claim in cases:
+            out = [run(x) for x in names]
+            observed.append(out)
+            if m == 0 and inside and not wrong:
+                need(out[0x58] == 0x68, "C_* on a reversed trigger with both W idle")
+            need(all(out[y] == x and law[x] == law[y] and (x >> 9) == (y >> 9)
+                     for x, y in enumerate(out)), "both passes, old prefix and price")
+            changed = [x for x in names if letter(out[x]) != letter(x)]
+            need(len(changed) == ((4 if claim else 1020) if inside and wrong else 0),
+                 "original previous_letter counts")
+            # A signed word is the whole preparation before V.  On inverse
+            # images of the two completions of each visible output, read a.
+            blind = []
+            for z in range(0, len(out), 2):
+                pair = (letter(out[z]), letter(out[z+1]))
+                need(pair == (0, 1) or pair == (letter(z),)*2,
+                     "no inverted or wrong constant fibre")
+                if pair == (0, 1):
+                    blind.append(z)
+            different = [x for x in names if (x & 1) == 0 and letter(out[x]) != letter(out[x+1])]
+            need(different == [x & ~1 for x in changed], "two fresh c settings, old a unchanged")
+            w = total(weight for z in blind for weight in law[z:z+2])
+            for a in (0, 1):
+                mass = total(weight for z in blind if letter(z) == a for weight in law[z:z+2])
+                need(mass == times(w, pi0[a]), "visible label on ambiguous outputs")
+            r = total(law[x] for x in changed)
+            need(r == times(scale, w), "exact erasure mass")
+            # Draw the remaining fifteen letters independently on each
+            # line after preparing just the same old a. Compare raw reports.
+            joint = {(a, b): total(law[x] for x in names
+                                    if letter(x) == a and letter(out[x]) == b)
+                     for a, b in product(range(2), repeat=2)}
+            # 1/p=1+p and 1/(1-p)=2+p.
+            mismatch = total(times((2, 0), times((1+a, 1), times(joint[a, 0], joint[a, 1])))
+                             for a in range(2))
+            need(mismatch == times(scale, complement(times(complement(w), complement(w)))),
+                 "paired first-return statistics")
+            # Equality case of (14): Y=E[1_{a=B}-q | z]. At a fixed a,
+            # E[Y|a]=(1-w)(a-q). Test from the actual visible output alone.
+            erased = set(blind)
+            score = ((-pi0[1][0], -pi0[1][1]), p0)
+            by_a = [total(times(law[x], score[letter(y)]) for x, y in enumerate(out)
+                          if letter(x) == a and (y & ~1) not in erased) for a in range(2)]
+            need(by_a == [times(times(pi0[a], complement(w)), score[a]) for a in range(2)],
+                 "conditional means for the optimal local reports")
+            # At fixed FULL previous name recover the independent archived
+            # check of power on new details after explicit path marking.
+            split = [(a, total(old[x & 255] for x in changed if x >> 8 == a)) for a in range(256)]
+            loss = times(powers[4], total(times((2, 0), times(old[a], times(t, complement(t))))
+                                          for a, t in split))
+            reference = {0: 0., 4: 1.81232411591e-5, 1020: .00272335447192}
+            # Use extra precision only for the archived decimal comparison.
+            with localcontext() as ctx:
+                ctx.prec = 45
+                def value(v):
+                    return float(v[0]+v[1]*(Decimal(5).sqrt()-1)/2)
+                need(isclose(value(loss), reference[len(changed)], rel_tol=1.e-10),
+                     "distinct comparison at fixed full name in ONE_RETURN §6")
+                print("m", m, "moved", len(changed), "w %.12g r %.12g disagreement %.12g" %
+                      (value(w), value(r), value(mismatch)))
+    return observed
+
+
 def field():
     import check_m1 as m
 
@@ -254,6 +436,7 @@ def field():
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--field", action="store_true", help="also run the original D8 pair")
+    parser.add_argument("--clock", action="store_true", help="compare all columns with previous_letter")
     args = parser.parse_args()
     cyclic()
     finite()
@@ -261,5 +444,9 @@ if __name__ == "__main__":
     conditional_measurements()
     orders()
     repeated_slots()
+    cuts()
+    expected = signed_runs()
+    if args.clock:
+        check_clock(expected)
     if args.field:
         field()
