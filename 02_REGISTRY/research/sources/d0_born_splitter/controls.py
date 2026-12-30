@@ -144,9 +144,13 @@ def total(v):
     return sum(v, O)
 
 
-def probe(q=UNIT, plus=False):
-    z = gate(gate((q, EMPTY, EMPTY), 0, 1), 1, 2)
-    return gate(flip(z, 1), 0, 1) if plus else flip(gate(z, 0, 1), 1)
+def prepare(q):
+    return gate(gate((q, EMPTY, EMPTY), 0, 1), 1, 2)
+
+
+def probe(q=UNIT):
+    """Precisely three splitters, even in every row of the joint test."""
+    return gate(prepare(q), 0, 1)
 
 
 def dark(n):
@@ -201,6 +205,11 @@ def check_gates():
         doubled = gate(gate((x, EMPTY, EMPTY), 0, 1), 0, 2)
         require(doubled[0] == doubled[1] == S*x, "equal daughters")
         require(total(weights(doubled)) == x.weight(), "parked branch")
+    tie = gate(gate((UNIT, EMPTY, EMPTY), 0, 1), 0, 2)
+    require(tie == (S, S, C*S), "equal first two components")
+    middle = gate(tie, 2, 1)
+    require(middle == (S, C, EMPTY), "second basis preparation")
+    require(gate(middle, 0, 1) == (EMPTY, UNIT, EMPTY), "four positive splitters")
     print("two ports:", len(pairs), "distinct signal pairs, exact inverse and scaled sum")
 
     z = gate((UNIT, EMPTY, EMPTY), 0, 1)
@@ -220,15 +229,30 @@ def check_gates():
 
 
 def check_probe():
-    w, v = probe(), probe(plus=True)
+    w = probe()
+    v = gate(flip(prepare(UNIT), 1), 0, 1)
+    after = flip(w, 1)
+    require(after[0] == w[0] and after[1] == -w[1], "phase after")
     b, d = weights(w)[0], weights(v)[0]
     g = d - b
     require(w[0] == Port(P - P.sq()*T) and v[0] == Port(P + P.sq()*T), "phase")
-    require(w[1] == -Port(T*P + P.sq()) and w[2] == Port(P.sq()), "other outcomes")
+    require(w[1] == Port(T*P + P.sq()) and w[2] == Port(P.sq()), "other outcomes")
     require(d == b.sigma() and d.sigma() == b, "opposite order")
     require(b + d == 4*P.sq()*P and g == 4*P.sq()*P*T, "contrast")
     require((I-2*b).sign() == (2*d-I).sign() == (I-b-d).sign() == 1, "one bit")
     require(any((b.b, b.d)) and any((d.b, d.d)), "finite-state field obstruction")
+    # One single history-dependent rule need not preserve the contrast.
+    before_input, after_input = flip(prepare(UNIT), 1), prepare(UNIT)
+    require(weights(before_input) == weights(conjugate(before_input)) and
+            weights(after_input) == weights(conjugate(after_input)), "no earlier separation")
+    choose = lambda x: int(x[1].re.sign() < 0)
+    require(mix(v, choose(before_input), 1)[0] == mix(after, choose(after_input), 1)[0],
+            "contextual contrast")
+    require((2*w[1].re - I).sign() == 1 and (I-w[1].re).sign() == 1, "coarse answer")
+    require((64*weights(w)[1] - I).sign() == (I - 64*weights(conjugate(w))[1]).sign() == 1,
+            "early second answer")
+    require(all(y.b == y.d == 0 and y.a % 2 == y.c % 2 == 0 for y in mix(w, 1, 2)),
+            "mixture in Z[p]")
 
     # The actual word in each row. No postselection or product-response input.
     grid = tuple(y for x in w for y in probe(x))
