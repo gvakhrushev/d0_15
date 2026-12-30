@@ -632,6 +632,57 @@ class QueueTests(unittest.TestCase):
              patch.object(q, "run", side_effect=local), contextlib.redirect_stdout(io.StringIO()):
             yield life, bodies
 
+    def test_pickup_does_not_accept_python_equal_manifest_edits(self):
+        q = self.q
+        with self.local_publication() as (life, bodies):
+            for key, replacement in (("WORKER", 3.0), ("EXPENSIVE", True)):
+                changed = life.load_manifest()
+                changed["limits"][key] = replacement
+                self.assertEqual(changed, self.manifest)
+                with self.assertRaisesRegex(ValueError, "manifest"):
+                    q.require_start(self.root, changed, self.tid)
+            self.assertFalse(bodies)
+
+    def test_transient_manifest_cannot_change_limits_in_the_reservation(self):
+        q = self.q
+        with self.local_publication() as (life, bodies):
+            changed = life.load_manifest()
+            changed["limits"]["WORKER"] = 3.0
+            expected = life.load_manifest()
+            life.find_task(expected, self.tid)["state"] = "IN_PROGRESS"
+            with patch.object(life, "load_manifest", return_value=changed):
+                q.claim(self.root, self.manifest, self.tid, "session-1")
+            head = q.remote(self.root)[self.branch]
+            self.assertEqual(self.git("show", head + ":" + q.MANIFEST), json.dumps(expected, indent=2))
+            self.assertEqual(len(bodies), 1)
+
+    def test_clean_stat_cache_cannot_hide_edits_to_start_outputs(self):
+        q = self.q
+        with self.local_publication() as (life, bodies):
+            invoke = q.run
+
+            def cached(root, *args, **kwargs):
+                if "status" in args and "--porcelain" in args:
+                    return ""  # size and timestamp can match a cached index entry
+                return invoke(root, *args, **kwargs)
+
+            with patch.object(q, "run", side_effect=cached):
+                for view in q.VIEWS:
+                    path = self.root / view
+                    original = path.read_bytes()
+                    edit = (original.replace(b'    "WORKER": 3,', b'  "WORKER": 3.0,')
+                            if view == q.MANIFEST else b"?" + original[1:])
+                    self.assertNotEqual(edit, original)
+                    self.assertEqual(len(edit), len(original))
+                    path.write_bytes(edit)
+                    self.assertTrue(q.snapshot(self.root)["hold"])
+                    with self.assertRaises(ValueError):
+                        q.claim(self.root, life.load_manifest(), self.tid, "session-1")
+                    self.assertEqual(path.read_bytes(), edit)
+                    self.assertNotIn(self.branch, q.remote(self.root))
+                    path.write_bytes(original)
+            self.assertFalse(bodies)
+
     def test_edits_during_start_are_neither_overwritten_nor_published(self):
         q = self.q
         with self.local_publication() as (life, bodies):
@@ -749,10 +800,10 @@ class QueueTests(unittest.TestCase):
             start = life.transition
             new = self.git("commit-tree", "HEAD^{tree}", "-p", "HEAD", "-m", "advance main")
 
-            def advance(*args):
+            def advance(*args, **kwargs):
                 self.assertEqual(self.git("branch", "--show-current"), self.branch)
                 self.git("push", "-q", "origin", new + ":refs/heads/main")
-                start(*args)
+                start(*args, **kwargs)
 
             with patch.object(life, "transition", side_effect=advance), self.assertRaisesRegex(
                     ValueError, "fresh worktree"):

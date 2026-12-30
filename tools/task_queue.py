@@ -186,6 +186,12 @@ def queue_rows(root, manifest, prs, refs, hold="", *, briefs=None):
                 other_prs=[info(p) for p in prs if p["number"] not in seen])
 
 
+def matches_views(root, revision, oids):
+    files = run(root, "git", "--no-replace-objects", "ls-tree", "-r", revision, "--", *VIEWS)
+    expected = {f"100644 blob {oid}\t{name}" for name, oid in zip(VIEWS, oids)}
+    return len(oids) == len(VIEWS) and set(files.splitlines()) == expected
+
+
 def checkout_hold(root, base, branch=None):
     """Local checks only. Repeat them after the live lookups and before start writes."""
     if run(root, "git", "rev-parse", "HEAD") != base:
@@ -199,12 +205,18 @@ def checkout_hold(root, base, branch=None):
     entries = run(root, "git", "ls-files", "-v", "--", *VIEWS).splitlines()
     if set(entries) != {"H " + path for path in VIEWS}:
         return "check index flags on the queue views"
+    # Even a clean stat cache can hide a same-size edit with the same timestamp.
+    # Let Git account for checkout line endings, without writing any objects.
+    oids = run(root, "git", "--no-replace-objects", "hash-object", "--", *VIEWS).splitlines()
+    if not matches_views(root, base, oids):
+        return "local queue views differ from origin/main"
     return ""
 
 
 def local_hold(root, published, briefs):
     try:
-        if json.loads((root / MANIFEST).read_text(encoding="utf-8")) != published:
+        local = json.loads((root / MANIFEST).read_text(encoding="utf-8"))
+        if json.dumps(local) != json.dumps(published):
             return "local manifest differs from origin/main"
         for path, text in briefs.items():
             if (root / path).read_text(encoding="utf-8").strip() != text.strip():
@@ -228,7 +240,8 @@ def snapshot(root, manifest=None, prs=None, offline=False):
         raise ValueError(hold)
     published, briefs = published_queue(root, refs["main"])
     hold = hold or local_hold(root, published, briefs)
-    if manifest is not None and (hold or manifest != published):
+    # Python considers True, 1 and 1.0 equal. JSON types and key order affect the output.
+    if manifest is not None and (hold or json.dumps(manifest) != json.dumps(published)):
         raise ValueError(hold or "start manifest differs from origin/main")
     return queue_rows(root, published, prs, refs, hold, briefs=briefs)
 
@@ -256,9 +269,8 @@ def checked_start(root, base, branch, outputs):
             run(root, *git, "show", "-s", "--format=%P", head) != base):
         raise ValueError("branch or commit changed during pickup; inspect before retrying")
     names = run(root, *git, "diff", "--no-renames", "--name-only", base, head).splitlines()
-    tree = run(root, *git, "ls-tree", "-r", head, "--", *VIEWS).splitlines()
-    expected = {f"100644 blob {blob_oid(outputs[root / name])}\t{name}" for name in VIEWS}
-    if set(names) - set(VIEWS) or set(tree) != expected:
+    oids = [blob_oid(outputs[root / name]) for name in VIEWS]
+    if set(names) - set(VIEWS) or not matches_views(root, head, oids):
         raise ValueError("start commit differs from generated views; inspect the local commit")
     return head
 
@@ -286,7 +298,7 @@ def claim(root, manifest, tid, agent):
         run(root, "git", "switch", "-c", branch)
     # Lifecycle rechecks the live gate, including the exact branch, before writing.
     try:
-        outputs = task_lifecycle.transition(tid, "start")
+        outputs = task_lifecycle.transition(tid, "start", pickup_base=base)
     except task_lifecycle.LifecycleError as exc:
         raise ValueError(str(exc)) from exc
     if (not outputs or any(p.read_bytes() != data for p, data in outputs.items()) or
