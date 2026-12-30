@@ -2562,6 +2562,35 @@ refining sequence. See [§07.52](#0752-which-limit-would-finish-the-argument)
 and [the worked energy test](#0757-a-worked-test-of-the-gravity-claim)
 for two examples of evidence a limit can lose.
 
+### What do 74 addresses determine?
+
+The [42-coordinate test](../03_FORMALIZATION/D0/Condensed/CondensedGRFinish42Realization.lean)
+extends the [four-coordinate test](../03_FORMALIZATION/D0/Condensed/CondensedGRFinishRealization.lean).
+The first 42 addresses cover the coordinates. The remaining 32 repeat
+earlier tests. Each sign compares the same absolute value to $1/(n+1)$.
+All issued histories give the same readings. Setting every entry to
+$1/(n+1)$ in one history and its negative in another changes the signed
+source and the full paid functional. Their difference on the lifted
+all-ones vector is $84/(n+1)$. The common leakage $2^{-n}u$ cancels.
+The same bound holds in operator norm, so the discrepancy vanishes
+even with the lift weight. The row estimate uses $p=1/2$ and unit gain.
+
+For a fixed set of thresholds $R_n$ applied to every current coordinate,
+the full record determines stationarity on all histories exactly when
+for each $\varepsilon>0$ there is a $\delta>0$ such that every sufficiently
+late $R_n$ meets $[\delta,\varepsilon)$. A missed interval allows
+a fixed amplitude to replace a vanishing one at arbitrarily late stages.
+The [delayed measurement](../00_CORE_PAPER/D0_CORE_PAPER.md#can-a-bit-stream-determine-stationarity)
+uses growing internal memory and different tests. Neither construction
+supplies a physical right to make these measurements.
+
+The separate [variation, wave, slice, focusing, energy and horizon calculations](../00_CORE_PAPER/D0_CORE_PAPER.md#what-varies-in-the-density)
+do not identify the free vector with the metric and matter residuals.
+In particular the same Kottler scalar accompanies different vectors.
+The [message count](../03_FORMALIZATION/D0/Condensed/ResourceClosedChannelBound.lean)
+depends on the old data available at each address. The count and an
+equality of boundary slopes alone determine no value of Newton's constant.
+
 ## Sources for the historical notation
 
 The [crosswalk](../02_REGISTRY/LEGACY_CROSSWALK.md#book-07) lists

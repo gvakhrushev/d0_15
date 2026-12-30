@@ -127,6 +127,12 @@ TRACK_BATCHES = {
         35: ("vp_track35_resource_closure_and_42_realization.py",
              ("D0.Condensed.ResourceClosedChannelBound", "D0.Condensed.CondensedGRFinish42Realization")),
     }),
+    "core-frame-response": ((35, "vp_track35_resource_closure_and_42_realization.py"), {
+        36: ("vp_track36_missing_energy_and_master_bridge.py",
+             ("D0.Condensed.MissingEnergyBianchiClosure", "D0.Condensed.CondensedTwoVerifierGRMasterBridge")),
+        37: ("vp_track37_causal_interval_and_geodesic_closure.py",
+             ("D0.Condensed.CausalIntervalAndGeodesicCurvatureClosure",)),
+    }),
 }
 
 
@@ -331,6 +337,9 @@ def check_paths(batch, paths):
     if batch == "comparison-carry":
         # Reuse the path check only. The carry receipt binds its own before and after blobs.
         return check_paths("comparison-reserve", paths)
+    if batch == "comparison-observers":
+        # Same four files as comparison-carry, with a distinct pair of versions.
+        return check_paths("comparison-reserve", paths)
     if batch == "december-links":
         expected = {PACKAGE + "work/" + name + "_RU.md": ("100644", "100644", "M")
                     for name in LINK_REPAIRS}
@@ -368,6 +377,12 @@ def check_paths(batch, paths):
         if paths != {folder + name: ("000000", "100644", "A") for name in names}:
             raise ValueError("Only the additions for the selected D8 study may be delivered")
         return GUIDE
+    if batch == "december-m1-two-signs":
+        folder = PACKAGE + "work/D8/M1/"
+        names = ("TWO_SIGNS_RU.md", "check_two_signs.py", "two_signs.txt")
+        if paths != {folder + name: ("000000", "100644", "A") for name in names}:
+            raise ValueError("Only the three additions for the D8 two-sign test may be delivered")
+        return GUIDE
     if batch == "december-m1-substitution":
         folder = PACKAGE + "work/D8/M1/"
         names = ("SUBSTITUTION_RU.md", "check_substitution.py", "substitution.txt")
@@ -391,12 +406,14 @@ def check_paths(batch, paths):
         if paths != expected:
             raise ValueError("Only the B10c replay, input reader, tests and draft note may change")
         return work + "B10c/RESULT_RU.md"
-    if batch in {"december-m1-one-reading", "december-m1-fixed-comparison"}:
+    if batch in {"december-m1-one-reading", "december-m1-fixed-comparison", "december-m1-handover"}:
         folder = PACKAGE + "work/D8/M1/"
         if batch == "december-m1-one-reading":
             names = ("ONE_READING_RU.md", "check_one_reading.py", "one_reading.txt")
-        else:
+        elif batch == "december-m1-fixed-comparison":
             names = ("FIXED_COMPARISON_RU.md", "check_fixed_comparison.py")
+        else:
+            names = ("HANDOVER_RU.md", "check_handover.py")
         if paths != {folder + name: ("000000", "100644", "A") for name in names}:
             raise ValueError("Expected only the reviewed additions for this D8 comparison")
         return GUIDE
@@ -434,6 +451,11 @@ def check_paths(batch, paths):
         journal = guard.RESEARCH + "sources/d0_books_maintenance/REVIEW_RU.md"
         if paths != {journal: ("000000", "100644", "A")}:
             raise ValueError("Only the new book review journal from PR 532 may be delivered")
+        return GUIDE
+    if batch == "book-review-sources":
+        journal = guard.RESEARCH + "sources/d0_books_maintenance/REVIEW_RU.md"
+        if paths != {journal: ("100644", "100644", "M")}:
+            raise ValueError("Expected only the seven pinned citations in the existing review journal")
         return GUIDE
     if batch == "december-width":
         if paths != {WIDTH_NOTICE: ("000000", "100644", "A")}:
