@@ -122,7 +122,7 @@
       "id": "WRK-D0-RECORDS-REPLAY",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "PLANNED",
+      "state": "IN_PROGRESS",
       "affected_claims": [
         "D0-CONDENSED-GOLDEN-WEIGHT-ANCHOR-001",
         "D0-LEAN-CORE-001"
