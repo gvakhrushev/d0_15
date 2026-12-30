@@ -1,4 +1,6 @@
 """Additional checks on published flux ratios and protocols, run from the pinned root."""
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 from fractions import Fraction as Q
 import csv,json,math,sys
 from pathlib import Path

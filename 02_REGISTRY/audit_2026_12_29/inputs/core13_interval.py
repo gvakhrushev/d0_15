@@ -3,10 +3,11 @@ Independent interval calculation in real arithmetic using python-flint (Arb).
 It includes all exact ties for the nearest lattice coordinate and all
 representations of tied lattice values, even if the legacy rule breaks them.
 """
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 import json, itertools as it, hashlib, sys
 from pathlib import Path
 from flint import arb,ctx
-assert __debug__
 ctx.prec=172
 folder=Path('05_EXPERIMENTS/PDG')
 raw=(folder/'data/mass_width_2025.mcd').read_bytes()

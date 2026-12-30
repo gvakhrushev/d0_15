@@ -272,6 +272,23 @@ def check_paths(batch, paths):
         if paths != {p: ("000000", "100644", "A") for p in D18_D19}:
             raise ValueError("Only the reviewed D18 and D19 additions may be delivered")
         return D18_D19_NOTICE
+    if batch == "experiment-references":
+        files = (
+            "04_CERTIFICATES/vp_critical_collapse_dss_echo_lattice.py",
+            "05_EXPERIMENTS/BlackHoleCapacity/bh_capacity_manifest.json",
+            "05_EXPERIMENTS/BlackHoleCapacity/bh_capacity_summary.json",
+            "05_EXPERIMENTS/CriticalCollapseDSS/dss_echo_lattice_summary.json",
+            "05_EXPERIMENTS/CriticalCollapseDSS/dss_prl2026_manifest.json",
+            "05_EXPERIMENTS/FiniteHodgeComplex/finite_hodge_manifest.json",
+            "05_EXPERIMENTS/FiniteHodgeComplex/finite_hodge_summary.json",
+            "05_EXPERIMENTS/FiniteHodgeComplex/no_axion_finite_cochain_summary.json",
+            "05_EXPERIMENTS/GravityEH/eh_response_manifest.json",
+            "05_EXPERIMENTS/GravityEH/eh_response_summary.json",
+            "tools/test_cert_artifact_freshness.py",
+        )
+        if paths != {p: ("100644", "100644", "M") for p in files}:
+            raise ValueError("Expected nine experiment records, the DSS reader and its regression tests")
+        return GUIDE
     if batch == "affine-replay":
         if paths != {p: ("100644", "100644", "M") for p in AFFINE_REPLAYS}:
             raise ValueError("Only the three pinned research replay repairs may change")
@@ -291,6 +308,12 @@ def check_paths(batch, paths):
         if paths != expected:
             raise ValueError("Only the sixteen reviewed documents may receive link fixes")
         return B_NOTICE
+    if batch == "core-prefix-arithmetic":
+        files = ("04_CERTIFICATES/vp_track28_condensed_liquid_propinquity.py",
+                 "04_CERTIFICATES/vp_track29_condensed_to_gr.py")
+        if paths != {p: ("100644", "100644", "M") for p in files}:
+            raise ValueError("Only the two reviewed Track 28 and 29 programs may change")
+        return CORE_NOTICE
     if batch == "core-regressions":
         files = (CORE_NOTICE, CORE_REPORT, CORE_DIR + "R5CliffordFockDichotomy.lean",
                  "04_CERTIFICATES/vp_track10_r5_selection_boundary.py",
@@ -303,6 +326,15 @@ def check_paths(batch, paths):
     if batch == "comparison-archive":
         if paths != {p: ("000000", "100644", "A") for p in OBSERVATIONS_535}:
             raise ValueError("Only the forty reviewed additions from PR 535 may be delivered")
+        return GUIDE
+    if batch == "december-m1-jump":
+        folder = PACKAGE + "work/D8/M1/"
+        edits = ("M1_LEDGER_RU.md", "check_m1.py", "replay.txt")
+        expected = {folder + p: ("100644", "100644", "M") for p in edits}
+        for script in ("check_jump_profile.py", "check_paid_lift.py"):
+            expected[folder + script] = ("000000", "100644", "A")
+        if paths != expected:
+            raise ValueError("Expected only the M1 jump argument, checks and replay in D8")
         return GUIDE
     if batch == "december-b10c":
         work = PACKAGE + "work/"
@@ -319,6 +351,15 @@ def check_paths(batch, paths):
         if paths != expected:
             raise ValueError("Only the B42 margin command and its replay instructions may change")
         return folder + "RESULT_RU.md"
+    if batch == "december-checks":
+        scripts = PACKAGE + "scripts/"
+        names = ("README.md", "run.py", "test_replay.py", "lattice_modes.py",
+                 "length_test.py", "order_names.py", "order_question.py", "repaired_star.py",
+                 "repo_crosscheck.py", "retained_letters.py", "skew.py", "staggered.py",
+                 "weak_limit.py")
+        if paths != {scripts + f: ("100644", "100644", "M") for f in names}:
+            raise ValueError("Only the December runner, guide, tests and ten checks may change")
+        return scripts + "README.md"
     if batch == "december-replay":
         scripts = PACKAGE + "scripts/"
         expected = {scripts + f: ("100644", "100644", "M")

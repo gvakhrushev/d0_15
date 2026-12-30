@@ -1,12 +1,13 @@
 """Compare two readout rules. Exact arithmetic in Z[r] from the audit package.
 The finite computation here checks the witness, possible shifts and clique,
 not the cost of exact real access. See refactor.md for all horizons."""
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 import json,contextlib,io,runpy
 from pathlib import Path
 from itertools import combinations
 with contextlib.redirect_stdout(io.StringIO()):algebra=runpy.run_path(str(Path(__file__).with_name('torus_area.py')))
 Z,z,one,r,phi,root=(algebra[k] for k in ('Z','z','one','r','phi','root'))
-assert __debug__
 # |m| <= 2 phi / sqrt(5) < 2, |n| <= phi+r < 3.
 assert Z(2)*phi<Z(2)*root and phi+r<Z(3)
 lattice={(Z(m)*r+Z(n),Z(m)*phi-Z(n)) for m in (-1,0,1) for n in range(-2,3)}

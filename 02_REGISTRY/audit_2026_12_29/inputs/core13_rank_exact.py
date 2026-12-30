@@ -2,6 +2,8 @@
 No Gaussian/random-sample assumption. Rounds avoided by certifying inequalities.
 Requires core13.py and core13_interval.py to have been run.
 """
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 from pathlib import Path
 import json,itertools as it,contextlib,io
 from functools import lru_cache

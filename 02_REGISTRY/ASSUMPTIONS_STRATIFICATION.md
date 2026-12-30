@@ -62,6 +62,11 @@ check the remaining input.
   on the unweighted partial sums of positive powers forces the entries
   to tend to zero. A uniform positive determinant floor cannot hold
   there. The needed convergence and nondegeneracy must be checked together.
+  [Descent](../03_FORMALIZATION/D0/Condensed/CondensedLorentzianDescent.lean)
+  assumes that the metric readings agree on each fibre. The
+  [determinant estimate](../03_FORMALIZATION/D0/Condensed/CondensedEinsteinBianchi.lean)
+  passes a supplied gap to a limit of perturbations at a fixed coordinate.
+  The background and the choice of coordinate matter for this statement.
 * [Matrix gluing](../03_FORMALIZATION/D0/GRClosure/NonlinearCurved4DGR.lean)
   assumes overlap agreement. It does not furnish a smooth metric or
   heat-trace asymptotics. Check the geometric hypotheses of reconstruction

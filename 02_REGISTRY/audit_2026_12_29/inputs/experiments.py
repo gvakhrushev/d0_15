@@ -1,6 +1,8 @@
 """Inventory the tracked experimental tree and test explicit paths on the pinned revision.
 Use a fresh copy of the evidence folder. Run from the root of the checkout.
 """
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 from pathlib import Path
 from collections import Counter
 import csv, hashlib, subprocess, json, re, tarfile
@@ -9,7 +11,7 @@ base = '1cc7a6992de75eafaacb1e1072604421b3f9aca2'
 url = 'https://github.com/gvakhrushev/d0_15/blob/'+base+'/'
 def git(*cmd):
     return subprocess.check_output(['git',*cmd])
-assert __debug__ and git('rev-parse','HEAD').decode().strip()==base
+assert git('rev-parse','HEAD').decode().strip()==base
 assert not git('status','--porcelain','--','05_EXPERIMENTS','02_REGISTRY/aliases.csv','02_REGISTRY/claims.csv')
 paths = set(git('ls-tree','-r','--name-only','-z',base).decode().strip('\0').split('\0'))
 def registry(name,key):

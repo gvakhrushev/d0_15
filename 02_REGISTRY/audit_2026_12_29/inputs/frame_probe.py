@@ -1,10 +1,11 @@
 """Reconstruct the four starts of frame_rows.py for its second metric.
 Run with --extract inside B518/scripts, then without flags anywhere (only python-flint).
 """
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 from pathlib import Path
 import sys,hashlib,itertools,json,math
 from flint import arb,arb_mat,ctx
-assert __debug__
 d=Path(__file__).resolve().parent
 p=d/'frame-inputs.json'
 if '--extract' in sys.argv:
