@@ -105,6 +105,7 @@ import D0.Condensed.GoldenMarkovPartition
 import D0.Condensed.GoldenRGFlow
 import D0.Condensed.GoldenTorusCoding
 import D0.Condensed.GoldenTorusSurjectivity
+import D0.Condensed.IncrementMetric
 import D0.Condensed.LatremoliereBridgePropinquity
 import D0.Condensed.LightLiquidFunctor
 import D0.Condensed.LightSolidLiquidBridge
