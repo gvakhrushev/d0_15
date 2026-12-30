@@ -63,6 +63,14 @@ under evolution requires control of solutions from admissible initial
 data. Likewise, a [vanishing component of a rate](../00_CORE_PAPER/D0_CORE_PAPER.md#does-a-zero-rate-give-a-fixed-point)
 leaves the evolution of the other variables to check.
 
+Similarly, the condensed two-verifier descent, seam contradiction,
+resource-closed channel bound, and `(Fin 42, Fin 74)` realization
+modules summarized in
+[the Core Paper](../00_CORE_PAPER/D0_CORE_PAPER.md#two-verifier-descent-seam-contradictions-and-the-42-component-condensed-realization)
+supply formal witnesses and negative controls within their stated
+hypotheses while leaving physical apparatus identification, the ledger
+statuses below, and `GR_closed=false` unchanged.
+
 ## Single-book entries from the original review
 
 | Claim | Book | Section | Lean status | Release status | What still needs checking |

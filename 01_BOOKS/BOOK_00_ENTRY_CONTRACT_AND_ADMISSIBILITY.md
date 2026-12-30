@@ -827,3 +827,32 @@ leaves the absolute price, the choice of exhaustive cut and the two-use
 rule open. Extending the weight to arbitrary real costs needs a further
 condition such as monotonicity. Compare the [finite checks](../04_CERTIFICATES/vp_track3_endogenous_action_unification.py)
 and [the price of a history](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0330a-work-and-information-along-a-history).
+
+**Independent prediction versus archival checking.** A second reader
+merely auditing a completed transcript with an externally supplied
+future bound $M$ cannot separate a physical law from a fixed story.
+Requiring at least two finite verifiers to reproduce a prediction from
+independent finite preparation tightens the operational test along
+three seams formalized in Lean:
+
+* [TwoVerifierReproducibilityDescent](../03_FORMALIZATION/D0/Condensed/TwoVerifierReproducibilityDescent.lean)
+  packages two-verifier agreement as descent along an effective
+  epimorphism of light profinite test spaces, with a negative control
+  for a single-verifier story.
+* [TwoVerifierContradictionSeams](../03_FORMALIZATION/D0/Condensed/TwoVerifierContradictionSeams.lean)
+  shows by contradiction that (i) multi-time ultrahyperbolic blow-up
+  without an a priori future bound $M$ defeats finite-precision
+  prediction, leaving $s=2$ (one time, four dimensions) in the D0
+  seam algebra; (ii) sensitivity to reversible observer step-recoding
+  prevents two independent verifiers from agreeing on the same region;
+  and (iii) a finite-resource overflow threshold excludes an unbounded
+  modular parity bit.
+* [ResourceClosedChannelBound](../03_FORMALIZATION/D0/Condensed/ResourceClosedChannelBound.lean)
+  separates flat special relativity from curved gravity at the channel
+  capacity boundary: a single resource-closed binary overflow channel
+  ($2^N < 3^N$, or $C \cdot 2^N < 3^N$ for $N \ge 2C$) forces
+  pigeonhole collisions on ternary states and, together with boundary
+  slope equality, rules out the zero-curvature hidden-source branch,
+  whereas one free side bit per site ($4^N \ge 3^N$) restores the flat
+  branch. These results constrain admissible models within the stated
+  hypotheses; physical apparatus identification remains separate.

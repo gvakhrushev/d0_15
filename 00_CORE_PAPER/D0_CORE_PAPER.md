@@ -605,6 +605,46 @@ bound $1/(n+1)$ at that stage (`finite_spike_separates_issuance`).
 Replacing convergence by all the finite bounds therefore changes
 which histories the example admits.
 
+### Two-verifier descent, seam contradictions, and the 42-component condensed realization
+
+Six condensed geometry modules
+([CondensedSpectralActionGravity](../03_FORMALIZATION/D0/Condensed/CondensedSpectralActionGravity.lean),
+[CondensedLorentzianCausalWave](../03_FORMALIZATION/D0/Condensed/CondensedLorentzianCausalWave.lean),
+[CondensedADMHamiltonianGR](../03_FORMALIZATION/D0/Condensed/CondensedADMHamiltonianGR.lean),
+[CondensedGeodesicRaychaudhuri](../03_FORMALIZATION/D0/Condensed/CondensedGeodesicRaychaudhuri.lean),
+[CondensedPositiveEnergyADM](../03_FORMALIZATION/D0/Condensed/CondensedPositiveEnergyADM.lean),
+and [CondensedKerrNewmanBH](../03_FORMALIZATION/D0/Condensed/CondensedKerrNewmanBH.lean))
+formalize variational, causal, ADM, focusing, positive-energy, and
+Kerr-Newman relations over light profinite test spaces.
+
+On the verification side,
+[TwoVerifierReproducibilityDescent](../03_FORMALIZATION/D0/Condensed/TwoVerifierReproducibilityDescent.lean)
+connects independent two-verifier agreement with `[EffectiveEpi]`
+descent, and
+[TwoVerifierContradictionSeams](../03_FORMALIZATION/D0/Condensed/TwoVerifierContradictionSeams.lean)
+formalizes proof-by-contradiction exclusions for ultrahyperbolic
+multi-time blow-up without an a priori bound $M$, observer step-recoding
+dependence, and unbounded modular parity readouts under finite resource
+overflow.
+[ResourceClosedChannelBound](../03_FORMALIZATION/D0/Condensed/ResourceClosedChannelBound.lean)
+sharpens the flat-versus-curved boundary: a resource-closed single
+binary overflow channel ($2^N < 3^N$, or $C \cdot 2^N < 3^N$ for
+$N \ge 2C$) forces pigeonhole collisions on ternary states and, with
+boundary slope equality, excludes the zero-curvature hidden-source
+branch, while adding one free side bit per site ($4^N \ge 3^N$)
+restores the flat branch.
+
+Finally, extending
+[CondensedGRFinishRealization](../03_FORMALIZATION/D0/Condensed/CondensedGRFinishRealization.lean),
+[CondensedGRFinish42Realization](../03_FORMALIZATION/D0/Condensed/CondensedGRFinish42Realization.lean)
+instantiates `CoreFamily (Fin 42) (Fin 74)` directly through
+`D0.Condensed.SectionOperator.sameFamily_of_row_error` at $p = 1/2$ with
+coupled 4D Kottler curvature $K > 0$, 74 directional probes separating
+all 42 components, nonzero finite-stage leakage $(1/2)^n u$, and
+negative controls. These modules test the mathematical wiring inside
+`D0.Condensed`; physical apparatus identification and external review
+remain open (`GR_closed=false`).
+
 ## 7. How to review this draft
 
 From the repository root, run the finite examples and the Lean checks

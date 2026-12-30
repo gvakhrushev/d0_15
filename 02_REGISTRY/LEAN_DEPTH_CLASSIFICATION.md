@@ -7,7 +7,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | Group | Files | Code lines | Theorem or lemma headers |
 |---|---:|---:|---:|
 | Files explicitly listed for checking hypotheses | 8 | 499 | 25 |
-| GRClosure, Condensed and the extra named sources | 92 | 19087 | 1267 |
+| GRClosure, Condensed and the extra named sources | 94 | 19503 | 1290 |
 | Remaining Matter and Cosmology paths | 118 | 6979 | 710 |
 | Other sources under 45 nonblank code lines | 341 | 8334 | 1307 |
 | All remaining files | 567 | 109324 | 8636 |
@@ -20,6 +20,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [ColumnFiniteSolidTower.lean](../03_FORMALIZATION/D0/Condensed/ColumnFiniteSolidTower.lean) | 429 | 24 |
 | [CondensedADMHamiltonianGR.lean](../03_FORMALIZATION/D0/Condensed/CondensedADMHamiltonianGR.lean) | 436 | 19 |
 | [CondensedEinsteinBianchi.lean](../03_FORMALIZATION/D0/Condensed/CondensedEinsteinBianchi.lean) | 270 | 23 |
+| [CondensedGRFinish42Realization.lean](../03_FORMALIZATION/D0/Condensed/CondensedGRFinish42Realization.lean) | 325 | 15 |
 | [CondensedGRFinishRealization.lean](../03_FORMALIZATION/D0/Condensed/CondensedGRFinishRealization.lean) | 326 | 16 |
 | [CondensedGeodesicRaychaudhuri.lean](../03_FORMALIZATION/D0/Condensed/CondensedGeodesicRaychaudhuri.lean) | 282 | 13 |
 | [CondensedKerrNewmanBH.lean](../03_FORMALIZATION/D0/Condensed/CondensedKerrNewmanBH.lean) | 322 | 12 |
@@ -56,6 +57,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [RecordStage.lean](../03_FORMALIZATION/D0/Condensed/RecordStage.lean) | 74 | 6 |
 | [RecordTower.lean](../03_FORMALIZATION/D0/Condensed/RecordTower.lean) | 192 | 26 |
 | [RecordTransfer.lean](../03_FORMALIZATION/D0/Condensed/RecordTransfer.lean) | 166 | 14 |
+| [ResourceClosedChannelBound.lean](../03_FORMALIZATION/D0/Condensed/ResourceClosedChannelBound.lean) | 91 | 8 |
 | [SectionChannels.lean](../03_FORMALIZATION/D0/Condensed/SectionChannels.lean) | 74 | 4 |
 | [SectionCriterion.lean](../03_FORMALIZATION/D0/Condensed/SectionCriterion.lean) | 218 | 18 |
 | [SectionGolden.lean](../03_FORMALIZATION/D0/Condensed/SectionGolden.lean) | 196 | 21 |

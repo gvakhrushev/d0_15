@@ -2368,6 +2368,40 @@ refining sequence. See [§07.52](#0752-which-limit-would-finish-the-argument)
 and [the worked energy test](#0757-a-worked-test-of-the-gravity-claim)
 for two examples of evidence a limit can lose.
 
+### Condensed two-verifier families and the 42-component realization
+
+Several condensed modules test how two-verifier descent and liquid
+row-error bounds interact with the `CoreFamily` interface while keeping
+`GR_closed=false` and external scientific review open:
+
+* **Variational and geometric families.**
+  [CondensedSpectralActionGravity](../03_FORMALIZATION/D0/Condensed/CondensedSpectralActionGravity.lean),
+  [CondensedLorentzianCausalWave](../03_FORMALIZATION/D0/Condensed/CondensedLorentzianCausalWave.lean),
+  [CondensedADMHamiltonianGR](../03_FORMALIZATION/D0/Condensed/CondensedADMHamiltonianGR.lean),
+  [CondensedGeodesicRaychaudhuri](../03_FORMALIZATION/D0/Condensed/CondensedGeodesicRaychaudhuri.lean),
+  [CondensedPositiveEnergyADM](../03_FORMALIZATION/D0/Condensed/CondensedPositiveEnergyADM.lean),
+  and [CondensedKerrNewmanBH](../03_FORMALIZATION/D0/Condensed/CondensedKerrNewmanBH.lean)
+  record Hilbert-Palatini, causal wave, ADM constraint, Raychaudhuri,
+  positive-energy, and Kerr-Newman identities over light profinite
+  families.
+* **Exact `(Fin 42, Fin 74)` realization via `sameFamily_of_row_error`.**
+  Extending [CondensedGRFinishRealization](../03_FORMALIZATION/D0/Condensed/CondensedGRFinishRealization.lean),
+  [CondensedGRFinish42Realization](../03_FORMALIZATION/D0/Condensed/CondensedGRFinish42Realization.lean)
+  instantiates `CoreFamily (Fin 42) (Fin 74)` with coupled 4D Kottler
+  curvature $K > 0$, directional 74-probe readings separating all 42
+  components, nonzero finite-stage leakage $(1/2)^n u$, and an explicit
+  $p = 1/2$ liquid `RowReadout` discharging `CoreFamily.Conclusion`
+  through `D0.Condensed.SectionOperator.sameFamily_of_row_error`,
+  together with off-shell and constant-leakage negative controls.
+* **SR versus GR channel boundary.**
+  [ResourceClosedChannelBound](../03_FORMALIZATION/D0/Condensed/ResourceClosedChannelBound.lean)
+  formalizes the capacity boundary separating flat SR ($G_N = 0$,
+  attainable with one free side bit per site, $4^N \ge 3^N$) from
+  curved GR ($G_N > 0$, forced on ternary states when the single
+  resource-closed channel has capacity $K_N < 3^N$ and boundary slopes
+  match). Identifying these finite channels and probes with a physical
+  apparatus remains an open obligation.
+
 ## Sources for the historical notation
 
 The [crosswalk](../02_REGISTRY/LEGACY_CROSSWALK.md#book-07) lists

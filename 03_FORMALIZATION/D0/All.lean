@@ -97,6 +97,7 @@ import D0.Condensed.CoframeCovarianceTower
 import D0.Condensed.ColumnFiniteSolidTower
 import D0.Condensed.CondensedADMHamiltonianGR
 import D0.Condensed.CondensedEinsteinBianchi
+import D0.Condensed.CondensedGRFinish42Realization
 import D0.Condensed.CondensedGRFinishRealization
 import D0.Condensed.CondensedGeodesicRaychaudhuri
 import D0.Condensed.CondensedKerrNewmanBH
@@ -121,6 +122,7 @@ import D0.Condensed.OperatorNaturality
 import D0.Condensed.ProfiniteSupport
 import D0.Condensed.ProjectiveSystem
 import D0.Condensed.RecordTransfer
+import D0.Condensed.ResourceClosedChannelBound
 import D0.Condensed.SectionOperator
 import D0.Condensed.SectionResidual
 import D0.Condensed.SolidPhi

@@ -3006,7 +3006,16 @@ uses a separate real bound on finite sums of absolute powers.
 [Compatible truncations](../03_FORMALIZATION/D0/Condensed/MittagLefflerCovariance.lean)
 give a sequence when that bound holds uniformly. In a continuous family,
 [descent](../03_FORMALIZATION/D0/Condensed/LightLiquidFunctor.lean)
-also uses agreement on the fibers. The physical measurement must supply
+also uses agreement on the fibers. In the two-verifier setting,
+[TwoVerifierReproducibilityDescent](../03_FORMALIZATION/D0/Condensed/TwoVerifierReproducibilityDescent.lean)
+matches fiberwise agreement along an effective epimorphism of light
+profinite spaces with reproducible two-verifier prediction,
+[TwoVerifierContradictionSeams](../03_FORMALIZATION/D0/Condensed/TwoVerifierContradictionSeams.lean)
+gives the corresponding step-recoding invariance and finite-overflow
+exclusions, and
+[ResourceClosedChannelBound](../03_FORMALIZATION/D0/Condensed/ResourceClosedChannelBound.lean)
+establishes the $K_N < 3^N$ single-channel capacity bound against the
+$4^N$ free-side-bit control. The physical measurement must supply
 the bound and the compatible readouts.
 
 ### Which map is available?
