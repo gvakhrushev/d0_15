@@ -252,6 +252,9 @@ AFFINE_REPLAYS = {
 
 
 def check_paths(batch, paths):
+    if batch == "comparison-receipts":
+        # The bill revisions have their own digest but the same four paths as the reserve.
+        return check_paths("comparison-reserve", paths)
     if batch == "comparison-clocks":
         folder = guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/"
         additions = (

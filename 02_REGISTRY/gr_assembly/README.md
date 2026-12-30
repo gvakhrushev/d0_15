@@ -201,6 +201,7 @@ label nor a digest supplied in a PR description grants permission. The command
 | `core-condensed-metrics` | `da552a30b753cf4b8ae588dd15a4996012b05737aebf4a063f415db649d6ffd0` | Sequence completeness and finite grid state comparisons (8 paths) |
 | `core-descent-and-metrics` | `6166008e434d2ef0f7a4e6d984521c66458a4243305fefb8d66ff18cf2c59606` | Metric descent, symmetric perturbations and pointwise model identities (8 paths) |
 | `december-additions` | `161119d6c92b622d349a3898bef1f9851bbc89f7bb8759b01fa82f9a2f36b377` | C3, D8 and D10 working files with a draft notice and separate replay (12 paths) |
+| `comparison-receipts` | `4796612ea95dbb5988fa22ec9d32110cc83e92dc5c54531512f2432e3d435cee` | Two prior bills and delayed credit in [PR 535](https://github.com/gvakhrushev/d0_15/pull/535) after [PR 632](https://github.com/gvakhrushev/d0_15/pull/632) |
 | `comparison-clocks` | `2f025a24fabc371b94795c292046f004c76a0becbf65382bcd76f9a3c34e968e` | Clock and order checks in [PR 535](https://github.com/gvakhrushev/d0_15/pull/535) after [PR 598](https://github.com/gvakhrushev/d0_15/pull/598), six additions and eight revisions |
 | `december-d18-d19` | `5e2b766435acde52ca4e87b3df583933754ea16979dc7216e3e5f288f45a7b5c` | D18 and D19 [original history](https://github.com/gvakhrushev/d0_15/commit/7621042d20d584ad1a559f29506fade9b1ca5848) and [verified delivery](https://github.com/gvakhrushev/d0_15/pull/571) (11 notes, 9 checks, 9 records, runner and notice) |
 | `experiment-references` | `0e12d9ae27193be0e37a076ff557ab6ac35794dbf96ba8dff3e8204c5b544980` | Historical sources and the scope of finite experiments in [PR 630](https://github.com/gvakhrushev/d0_15/pull/630) |
@@ -217,6 +218,18 @@ label nor a digest supplied in a PR description grants permission. The command
 | `book-review` | `f263970f347e82748c67afcad54b73d4917cd0f47536333da2b6f0f7454e8f66` | Reading journal for books 00–09 from [PR 532](https://github.com/gvakhrushev/d0_15/pull/532) (one addition) |
 | `december-width` | `b9870f69e5c7683f3cb18d22d0c74bed660a1df4ee150aacb29c27699cbd21c4` | One archive guide and the exact merge retaining three historical inputs, including seven width files |
 | `december-b409` | `b1967157b5e4003f6c6337c0dc1561ff61f90ebeabcc45f21324bf70420b8206` | B4-09 imports, finite Ricci checks and replay instructions (4 paths) |
+
+**Two prior bills in [#535](https://github.com/gvakhrushev/d0_15/pull/535).**
+
+> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+
+The [fifth snapshot](https://github.com/gvakhrushev/d0_15/tree/330f78b6f2df4d31f07c4684e6d78d3237650803/02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29)
+updates the four files of [#632](https://github.com/gvakhrushev/d0_15/pull/632).
+Equations (133)–(145) assume access to earlier receipts, calibration on
+the left word and a real opportunity to postpone credit until after a
+reply. Automatic settlement still gives a counterexample. The initial
+price difference in (144) is charged only once. Neither the physical
+premise nor the parent task receives scientific acceptance here.
 
 **Preparation and comparison in [#535](https://github.com/gvakhrushev/d0_15/pull/535).**
 
