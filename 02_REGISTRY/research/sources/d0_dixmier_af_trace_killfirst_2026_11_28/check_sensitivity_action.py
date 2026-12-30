@@ -1,7 +1,7 @@
 """Small independent checks for SENSITIVITY_ACTION_RU.md (stdlib only)."""
 from cmath import exp as cexp
-from itertools import product
-from math import asin, ceil, exp, isclose, log, log1p, pi, sin, sqrt
+from itertools import permutations, product
+from math import asin, ceil, cos, exp, fsum, isclose, log, log1p, pi, sin, sqrt
 
 if not __debug__:
     raise SystemExit("Run without -O or -OO: checks use assert.")
@@ -214,6 +214,7 @@ def clock(q, m, early):
     if not early:
         assert worst > beta*p
         assert time-H-m*kl(q, ref)/h <= log(2)/h+2+1e-10
+    return time
 
 
 def fluctuation():
@@ -265,8 +266,191 @@ def transfer():
               [step*(k+sign*p*p) for k in range(4) if k+sign*p*p > 0])
 
 
+# Source work. Test the physical code on complete records, independently
+# of the formula for its gain. All words have their actual prefix price.
+r = p**3
+heads = ("AA", "AB", "BA", "BB")
+costlier = ("AA", "AB", "BB", "BA")
+reversed_order = ("AA", "BB", "AB", "BA")
+
+
+def marked(rules, angle):
+    L = len(rules)
+    out = {}
+    for name, prob in labels(L, angle).items():
+        suffix = name[2:]
+        if suffix.count("B") == 1 and suffix.index("B") < L:
+            perm = rules[suffix.index("B")]
+            assert sorted(perm) == list(heads)
+            name = perm[heads.index(name[:2])] + suffix
+        assert name not in out
+        out[name] = prob
+    close(sum(out.values()), 1)
+    return out
+
+
+def gain(rules):
+    return (1-r)*fsum(r**(j+1)*(price(x[2])-price(x[1]))
+                      for j, x in enumerate(rules))
+
+
+def bill(q):
+    return kl(q, {k: p**price(k) for k in q}) / h
+
+
+def change(rules, angle):
+    return bill(marked(rules, angle))-bill(marked(rules, 0))
+
+
+def source():
+    differences = set()
+    for perm in permutations(heads):
+        differences.add(price(perm[2])-price(perm[1]))
+        rules = (perm, reversed_order, heads)
+        for angle in (-0.6, 0.14, 0.62):
+            inc = change(rules, angle)-change((heads,)*3, angle)
+            close(inc, -gain(rules)*sin(angle))
+    assert differences == set(range(-2, 3))
+    for L in range(1, 10):
+        gains = [gain(s) for s in product((costlier, reversed_order), repeat=L)
+                 if s[0] == costlier]
+        close(min(gains), r*(1-2*r+r**L))
+        close(max(gains), r*(1-r**L))
+        assert min(gains) > 0
+        assert marked((costlier,)*L, 0) == marked(
+            (costlier,)+(reversed_order,)*(L-1), 0)
+    # Symmetric code has zero source. Marking can change the actual price.
+    assert gain((heads,)) == 0 < gain((costlier,))
+    assert marked((costlier,), 0) != marked((heads,), 0)
+    for m in (1, 2, 3, 4, 5):
+        def elapsed(rule):
+            return (clock(marked((rule,), 0.8), m, False)
+                    -clock(marked((rule,), 0), m, False))/m
+        observed = elapsed(costlier)-elapsed(heads)
+        expected = -gain((costlier,))*sin(0.8)
+        assert abs(observed-expected) <= 2*(log(2)/h+2)/m + 1e-11
+    print("All prefix permutations, finite paid series and sign schedules checked")
+    print("Single-tick gap, limiting inverse bounds", 8*pi/h, 8*pi/(h*(1-2*r)))
+
+
+# Exact line integrals along axis edges of A=(0,x(1+y^2+z),xy).
+def edge(a, b):
+    x, y, z = a
+    u, v, t0 = b
+    assert sum(s != t for s, t in zip(a, b)) == 1
+    return x*((v-y)*(1+z)+(v**3-y**3)/3 + y*(t0-z))
+
+
+def surface(n, walls):
+    # The top face plus four outward walls has the same boundary as the
+    # bottom with positive z normal. Ordered axes encode face orientation.
+    planes = [(2, int(walls), 0, 1)]
+    if walls:
+        planes += [(0, 0, 2, 1), (0, 1, 1, 2),
+                   (1, 0, 0, 2), (1, 1, 2, 0)]
+    for fixed, value, first, second in planes:
+        for j, k in product(range(n), repeat=2):
+            vertices = []
+            for dj, dk in ((0, 0), (1, 0), (1, 1), (0, 1)):
+                vertex = [0.]*3
+                vertex[fixed] = value
+                vertex[first], vertex[second] = (j+dj)/n, (k+dk)/n
+                vertices.append(vertex)
+            yield fsum(edge(a, b) for a, b in zip(vertices, vertices[1:]+vertices[:1]))
+
+
+def boundary():
+    # A nonlinear angle law, the sum of the true edge fluxes, and its variation.
+    for walls in (False, True):
+        for n in (2, 4, 8, 16, 32):
+            flux = list(surface(n, walls))
+            close(fsum(flux), 4/3)
+            a = -0.85
+            angle = fsum(sin(a*x) for x in flux)
+            slope = fsum(x*cos(a*x) for x in flux)
+            third = fsum(abs(x)**3 for x in flux)
+            assert abs(angle-4*a/3) <= abs(a)**3 * third/6 + 1e-12
+            assert abs(slope-4/3) <= a*a * third/2 + 1e-12
+            assert third*n**4 <= 5*3**3 + 1e-10
+            if n == 4:
+                # Sum the actual entropy differences on the two surfaces.
+                selected = (costlier, reversed_order)
+                paid = fsum(change(selected, a*x)-change((heads, heads), a*x)
+                            for x in flux)
+                close(paid, -gain(selected)*angle)
+    print("Two spanning surfaces, nonlinear remainder and variation checked")
+
+
+def registered(n, lam, angle):
+    """Fresh golden register, retained alongside the full two-attempt record."""
+    q, fraction = {}, 0.
+    take = True
+    for bits in product("AB", repeat=n):
+        tag = "".join(bits)
+        mass = p**price(tag)
+        take = take and fraction+mass <= lam+1e-14
+        if take:
+            fraction += mass
+        rules = ((costlier if take else reversed_order),)*2
+        for name, prob in marked(rules, angle).items():
+            q[tag+name] = mass*prob
+    close(sum(q.values()), 1)
+    assert -1e-12 < lam-fraction <= p**n + 1e-12
+    return q, fraction
+
+
+def compile_gain(g, L):
+    # For test inputs in the interior. Nearest centers cover since 5r>1.
+    x = g/r
+    rules = []
+    for _ in range(L):
+        d = min(range(-2, 3), key=lambda a: abs(x-(1-r)*a))
+        x = (x-(1-r)*d)/r
+        assert abs(x) <= 2+1e-10
+        perm = next(v for v in permutations(heads) if price(v[2])-price(v[1]) == d)
+        rules.append(perm)
+        assert abs(g-gain(rules)) <= 2*r**(len(rules)+1)+1e-14
+    return rules
+
+
+def lifts():
+    lam = (1+1/(1+2*pi*r))/2
+    for n in (2, 5, 8):
+        a, f = registered(n, lam, 0.4)
+        b, _ = registered(n, lam, 0)
+        c, _ = registered(n, 1, 0)
+        assert b == c
+        source_term = bill(a)-bill(b)-change((heads, heads), 0.4)
+        close(source_term, -r*(1-r**2)*(2*f-1)*sin(0.4))
+    g1, g2 = r, r*(2*lam-1)
+    close(1/g2-1/g1, 2*pi)
+    for j in range(-10, 11):
+        close(cexp(1j*j/g1), cexp(1j*j/g2))
+    # A fixed real work separates the pair, each own matching work does not.
+    for theta in (0.12, -0.32, 0.8):
+        phase = cexp(-1j*theta)
+        assert abs(cexp(-1j*g1*theta/g2)-phase) > 0.05
+        for g in (g1, g2):
+            close(cexp(-1j*g*theta/g), phase)
+    assert 5*r > 1 and 12*p**5 > 1
+    for g in (-1.4*r, 0, g1, g2):
+        close(gain(compile_gain(g, 21)), g)
+    for k in (0, 1, 2, 5, 13):
+        coeff = 1/(2*pi*(k+p*p))
+        rules = compile_gain(coeff, 22)
+        value = gain(rules)
+        assert 0 < value < 2*r
+        close(cexp(1j/value), cexp(2j*pi*p*p), 2e-9)
+        close(change(rules, -0.2)-change((heads,)*len(rules), -0.2),
+              -value*sin(-0.2))
+    print("Retained register, real work and bounded digit expansions checked")
+
+
 if __name__ == "__main__":
     gates()
     comparisons()
     fluctuation()
     transfer()
+    source()
+    boundary()
+    lifts()
