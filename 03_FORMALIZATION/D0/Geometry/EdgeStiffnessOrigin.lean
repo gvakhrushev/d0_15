@@ -136,8 +136,8 @@ theorem edge_output_square (P H : Matrix n n ℝ) :
   simp only [smul_eq_mul]
   ring
 
-/-- The two-test version of the audit's energy identity. In particular
-every load in the image pairs to zero with every K killing B. -/
+/-- Bilinear form of the audit's energy identity. Every attainable load
+is orthogonal to every permitted K with K B = 0. -/
 theorem edge_pairing (B K H : Matrix n n ℝ) (hK : isSymmOffDiag K)
     (hH : isSymmOffDiag H) :
     trace (K.transpose * edgeStiffness (capacityCore B) H) =
@@ -223,6 +223,28 @@ theorem edge_failed_test (P H T : Matrix n n ℝ) (hT : isSymmOffDiag T)
   exact lt_of_le_of_ne (trace_transpose_mul_self_nonnegative K)
     (Ne.symm (mt (trace_transpose_mul_self_eq_zero_iff K).mp (sub_ne_zero.mpr hne)))
 
+/-- What survives if the prescribed load is allowed to have an arbitrary
+diagonal or skew part? Exactly its projection. Here even H is unrestricted.
+The energy and kernel statements still concern admissible H. -/
+theorem edge_weak_projected_load_iff (P H T : Matrix n n ℝ) :
+    edgeWeak P H T ↔ edgeStiffness P H = symmOffDiagPart T := by
+  have ht : edgeWeak P H T ↔ edgeWeak P H (symmOffDiagPart T) := by
+    unfold edgeWeak
+    apply forall_congr'
+    intro K
+    apply forall_congr'
+    intro hK
+    rw [hK.1, Matrix.mul_sub, Matrix.mul_sub, trace_sub, trace_sub,
+      symmOffDiag_projection_trace_transparent K T hK]
+  rw [ht]
+  constructor
+  · intro hw
+    by_contra hne
+    obtain ⟨hk, hp⟩ := edge_failed_test P H _ (symmOffDiagPart_is_symmOffDiag T) hne
+    exact hp.ne' (hw _ hk)
+  · intro he K hK
+    rw [edge_raw_test P H _ K hK, he, sub_self, Matrix.mul_zero, trace_zero]
+
 theorem edge_kernel_iff (B K : Matrix n n ℝ) (hK : isSymmOffDiag K) :
     edgeStiffness (capacityCore B) K = 0 ↔ K * B = 0 := by
   constructor
@@ -268,7 +290,7 @@ noncomputable def edgeLinear (P : Matrix n n ℝ) :
     simp only [symmOffDiagPart, add_apply, smul_apply, smul_eq_mul]
     split <;> ring
 
-/-- Exactly the same loads are read exactly when H B agrees. -/
+/-- Two variations give the same load exactly when their products with B agree. -/
 theorem edge_load_iff (B H G : Matrix n n ℝ)
     (hH : isSymmOffDiag H) (hG : isSymmOffDiag G) :
     edgeStiffness (capacityCore B) H = edgeStiffness (capacityCore B) G ↔ H * B = G * B := by
@@ -327,8 +349,8 @@ private theorem edge_range_sup_ker (B : Matrix n n ℝ) :
   rw [hz, add_zero] at hd
   exact hd
 
-/-- Split T into a realizable load and its invisible direction K.
-The latter itself tests T with reading exactly ‖K‖². -/
+/-- Split T into an attainable load and a kernel element K.
+Testing T with K gives exactly the squared Frobenius norm of K. -/
 theorem edge_load_decomposition (B T : Matrix n n ℝ) (hT : isSymmOffDiag T) :
     ∃ H K : Matrix n n ℝ, isSymmOffDiag H ∧ isSymmOffDiag K ∧ K * B = 0 ∧
       edgeStiffness (capacityCore B) H + K = T ∧
@@ -604,6 +626,88 @@ theorem edge_diagonal_failure :
     rw [show I * edgeStiffness (capacityCore I) I = edgeStiffness (capacityCore I) I
       from Matrix.one_mul _, trace_fin_two, he.2, he.2, add_zero]
   · norm_num [I, trace_fin_two]
+
+/-- Three sites, numbered 0, 1, 2. The same nonzero load fixes entries
+01 and 02 exactly, leaves 12 wholly free, and the missing direction is
+itself an impossible load. B, H and K are fixed before the tests. -/
+theorem edge_three_site :
+    let B : Matrix (Fin 3) (Fin 3) ℝ := Matrix.single 0 0 1
+    let H : Matrix (Fin 3) (Fin 3) ℝ := Matrix.single 0 1 1 + Matrix.single 1 0 1
+    let K : Matrix (Fin 3) (Fin 3) ℝ := Matrix.single 1 2 1 + Matrix.single 2 1 1
+    let T := (1/2 : ℝ) • H
+    (∀ G, isSymmOffDiag G → (edgeWeak (capacityCore B) G T ↔ G 0 1 = 1 ∧ G 0 2 = 0)) ∧
+      (∀ r : ℝ, let G := H + r • K
+        isSymmOffDiag G ∧ G 1 2 = r ∧ G * B = H * B ∧ edgeStiffness (capacityCore B) G = T) ∧
+      (¬ ∃ G, isSymmOffDiag G ∧ edgeWeak (capacityCore B) G K) := by
+  intro B H K T
+  have hH : isSymmOffDiag H := by
+    constructor
+    · unfold H
+      rw [transpose_add, transpose_single, transpose_single, add_comm]
+    · intro i
+      fin_cases i <;> simp (config := { decide := true }) [H]
+  have hK : isSymmOffDiag K := by
+    constructor
+    · unfold K
+      rw [transpose_add, transpose_single, transpose_single, add_comm]
+    · intro i
+      fin_cases i <;> simp (config := { decide := true }) [K]
+  have hu : (1 : Fin 3) ≠ 0 := by decide
+  have hv : (2 : Fin 3) ≠ 0 := by decide
+  have hd : H 1 0 = 1 := by simp (config := { decide := true }) [H]
+  have he0 : H 2 0 = 0 := by simp (config := { decide := true }) [H]
+  have he1 : K 1 2 = 1 := by simp (config := { decide := true }) [K]
+  have hb : capacityCore B = B := by
+    simp [capacityCore, B]
+  have hk : K * B = 0 := by
+    simp [B, K, Matrix.add_mul, hu, hv]
+  have hs : H * B + B * H = H := by
+    simp [B, H, Matrix.add_mul, Matrix.mul_add, hu, hu.symm, add_comm]
+  have hfix : symmOffDiagPart H = H := by
+    apply Matrix.ext_iff_trace_mul_right.mpr
+    intro M
+    exact (symmOffDiag_projection_adjoint H M).symm.trans
+      (symmOffDiag_projection_trace_transparent H M hH)
+  have ht : edgeStiffness (capacityCore B) H = T := by
+    unfold T
+    rw [hb, edgeStiffness, hs, hfix]
+  refine ⟨?_, ?_, ?_⟩
+  · intro G hg
+    rw [edge_same_load_iff B G H T hg hH ht]
+    have h1 : G 1 0 = G 0 1 := congr_fun (congr_fun hg.1 0) 1
+    have h2 : G 2 0 = G 0 2 := congr_fun (congr_fun hg.1 0) 2
+    constructor
+    · intro he
+      have hx := congr_fun (congr_fun he 1) 0
+      have hy := congr_fun (congr_fun he 2) 0
+      simp only [B, mul_single_apply_same, mul_one, h1, h2] at hx hy
+      exact ⟨hx.trans hd, hy.trans he0⟩
+    · rintro ⟨hx, hy⟩
+      ext i j
+      by_cases hj : j = 0
+      · subst j
+        simp only [B, mul_single_apply_same, mul_one]
+        fin_cases i
+        · exact (hg.2 0).trans (hH.2 0).symm
+        · exact h1.trans (hx.trans hd.symm)
+        · exact h2.trans (hy.trans he0.symm)
+      · simp [B, hj]
+  · intro r G
+    have hg : isSymmOffDiag G :=
+      (edgeVariations (Fin 3)).add_mem hH ((edgeVariations (Fin 3)).smul_mem r hK)
+    have he : G * B = H * B := by
+      unfold G
+      rw [Matrix.add_mul, Matrix.smul_mul, hk, smul_zero, add_zero]
+    refine ⟨hg, ?_, he, ((edge_load_iff B G H hg hH).mpr he).trans ht⟩
+    simp (config := { decide := true }) [G, H, he1]
+  · intro hex
+    have hz := (edge_solvable_iff B K hK).mp hex K hK hk
+    have hn : K ≠ 0 := by
+      intro he
+      have hi := congr_fun (congr_fun he 1) 2
+      rw [he1, Matrix.zero_apply] at hi
+      exact one_ne_zero hi
+    exact hn ((trace_transpose_mul_self_eq_zero_iff K).mp hz)
 
 /-- The edge-stiffness construction closes: the capacity core `B Bᵀ` is symmetric for every base
 matrix (instantiates the proved `capacityCore_symmetric`). -/
