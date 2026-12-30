@@ -5,3 +5,7 @@ k=1..6: 5334 ordered pairs, 30 strict reversals, 25 beyond both controls
 AAABAA/AABBBA: + and - beyond p^16 in 3*f units; mask leaves 0 reversals
 1620 internal and composition checks, including inverse
 98304 two-pass cases, 3 traces after V, 1536 changed letters, all restored by V^2
+B/AA cut groups n=1..4: 1 2 12 720
+AABBA: one E, 12*delta = -118+191p > 0 or -322+521p < 0
+16956 pairs at exact costs 3..9, 50 zero defects, 0 reversals in (12)
+1785 finite gap walks with no repeated charge

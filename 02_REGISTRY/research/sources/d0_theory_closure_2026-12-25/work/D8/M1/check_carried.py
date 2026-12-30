@@ -310,6 +310,131 @@ def returns():
           (count, moved))
 
 
+def cost(u):
+    return len(u)+u.count("B")
+
+
+@lru_cache(None)
+def exact(n):
+    if n < 0:
+        return ()
+    if not n:
+        return ("",)
+    return tuple("A"+s for s in exact(n-1))+tuple("B"+s for s in exact(n-2))
+
+
+def exchange(w, u):
+    if u.startswith(w+"B"):
+        return w+"AA"+u[len(w)+1:]
+    if u.startswith(w+"AA"):
+        return w+"B"+u[len(w)+2:]
+    return u
+
+
+def routes():
+    # Relative to a common prefix containing B. No growth estimate from enumeration.
+    sizes = []
+    for n in range(1, 5):
+        cut = exact(n)+tuple(s+"B" for s in exact(n-1))
+        gen = [tuple(cut.index(exchange(w, u)) for u in cut)
+               for k in range(n-1) for w in exact(k)]
+        queue = [tuple(range(len(cut)))]
+        seen = set(queue)
+        for pi in queue:
+            for g in gen:
+                other = tuple(g[i] for i in pi)
+                if other not in seen:
+                    queue.append(other)
+                    seen.add(other)
+        k = len(exact(n))
+        for left in permutations(range(k)):
+            for right in permutations(range(k, len(cut))):
+                check(left+right in seen, "missing simultaneous permutation")
+        sizes.append(len(seen))
+    check(sizes == [1, 2, 12, 720], "cut groups")
+    print("B/AA cut groups n=1..4:", *sizes)
+
+
+def witness():
+    def ref(u):
+        return ONE if cost(u) % 2 == 0 else -ONE
+
+    w = "AABBA"
+    for tail in tree(6):
+        for right in (False, True):
+            offset = end(ref, w+"B"+tail, right)-end(ref, w+"AA"+tail, right)
+            check(offset == end(ref, w+"B")-end(ref, w+"AA"), "inner reference")
+    answers = []
+    for x in (plus, minus):
+        def observed(u, right):
+            v = exchange(w, u)
+            return end(x, v, right)+end(ref, u, right)-end(ref, v, right)
+        delta = observed(w+"BA", False)-observed(w+"AB", True)
+        check(delta == mass(w)*diff(ref, w)+mass(w+"A")*(ref(w+"A")-x(w+"A")),
+              "old connector")
+        answers.append(Golden(4)*delta)
+    check(answers == [Golden(-118, 191), Golden(-322, 521)] and
+          answers[0] > ZERO > answers[1], "one exchange")
+    print("AABBA: one E, 12*delta = -118+191p > 0 or -322+521p < 0")
+
+
+def digits(u):
+    return "".join("0" if c == "A" else "10" for c in u)
+
+
+@lru_cache(None)
+def price_tag(u):
+    return sum(4**i for i, bit in enumerate(digits(u)) if bit == "1")
+
+
+def obstruction():
+    # Both cut points land at exact cost n. Check even arbitrary source pairs.
+    total = neutral = 0
+    for n in range(3, 10):
+        names = exact(n)
+        for j in range(1, (n-1)//2+1):
+            w = "A"*(n-1-2*j)
+            s, t = w+"B"+"A"*(2*j-1), w+"A"+"B"*j
+            check(cost(s) == cost(t) == n, "source level")
+            old = price_tag(s)-price_tag(t)
+            for a, b in permutations(names, 2):
+                total += 1
+                tag = old-price_tag(a)+price_tag(b)
+                if not tag:
+                    neutral += 1
+                    eq = digits(a)[:cost(w)]
+                    check(eq == digits(b)[:cost(w)] and not eq.endswith("1"), "prefix")
+                    check(digits(a)[cost(w):] == digits(s)[cost(w):] and
+                          digits(b)[cost(w):] == digits(t)[cost(w):], "suffix")
+                # Attach a fixed B on the left. Tags scale by 4^2.
+                err = Golden(3*16*16*tag)
+                d = [end(x, "B"+a)-end(x, "B"+b, True)+err for x in (plus, minus)]
+                check(d[0]*d[1] > ZERO, "visible inversion in digital mask")
+    check(0 < neutral < total, "missing digit case")
+    for i in range(24):
+        w = "B"+"A"*i+"B"
+        check(price_tag(w+"B")-price_tag(w+"AA") == 4**cost(w), "unbounded shift")
+    print("%d pairs at exact costs 3..9, %d zero defects, 0 reversals in (12)" %
+          (total, neutral))
+
+
+def gap_walk():
+    # Verify the finite covering inequality on disconnected finite sets.
+    count = 0
+    for bits in range(1, 1 << 8):
+        e = [i for i in range(8) if (bits >> i) & 1]
+        for step in range(1, 8):
+            r, spent = e[0], 0
+            while e[-1]-r >= step:
+                nxt = min(t for t in e if t >= r+step)
+                check(not any(r+step <= t < nxt for t in e), "charged a point")
+                spent += nxt-r-step
+                r = nxt
+            check(spent <= e[-1]-e[0]+1-len(e) and e[-1]-r < step, "gap charge")
+            count += 1
+    print("%d finite gap walks with no repeated charge" % count)
+
+
 if __name__ == "__main__":
     finite()
     grafts()
@@ -317,3 +442,7 @@ if __name__ == "__main__":
     masking()
     composition()
     returns()
+    routes()
+    witness()
+    obstruction()
+    gap_walk()
