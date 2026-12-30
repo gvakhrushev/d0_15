@@ -2,12 +2,13 @@
 The sensitivity calculation freezes the original drift observable and
 exclusion threshold. The delete-one and ellipsoid controls are retrospective.
 """
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 import json,csv,hashlib,tarfile,math,re
 from pathlib import Path
 from fractions import Fraction as F
 from decimal import Decimal as D
 from statistics import NormalDist
-assert __debug__
 source=Path('05_EXPERIMENTS/REDSHIFT_DRIFT')
 m=json.loads((source/'d0_rd_01_manifest.json').read_text())
 def verify(path,expected):

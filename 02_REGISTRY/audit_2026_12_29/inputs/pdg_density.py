@@ -2,11 +2,13 @@
 Brackets for the even-sample median integrate independent logarithmic controls.
 Also change a single shared unit to preserve every mass ratio.
 """
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 import numpy as np, math, runpy,json,io,contextlib
 from pathlib import Path
 with contextlib.redirect_stdout(io.StringIO()):p=runpy.run_path(str(Path(__file__).with_name('pdg_control.py')))
 m=np.array([p['masses'][i] for i in p['fixed']]);z=np.log(m)
-assert __debug__ and len(m)==12
+assert len(m)==12
 octave=math.log(2)
 def basis(q,ks):
  return np.unique(np.sort(np.array([n*octave+k*math.log(q)+math.log(c) for n in range(-16,17)

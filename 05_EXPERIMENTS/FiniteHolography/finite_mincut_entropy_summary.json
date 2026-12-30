@@ -1,5 +1,12 @@
 {
-  "summary": "Finite entanglement capacity equals terminal-normalized min-cut capacity (S_EE = min_C / 4). A/4 from ABCD terminal boundary cell. Volume entropy distinct from boundary cut (negative control). Finite min-cut is the D0 core object.",
-  "status": "CLOSED (finite min-cut / A/4 boundary capacity)",
-  "tokens": ["PASS_FINITE_MINCUT_ENTANGLEMENT_A4", "PASS_MAXFLOW_MINCUT_WITNESS", "PASS_A4_NEGATIVE_CONTROLS"]
+  "claim_id": "D0-MINCUT-001",
+  "summary": "The cut with source side {0,2} separates 0 from 3 at zero cost. The fixed cut with side {0,1} crosses both capacity-two arcs. Dividing its capacity by four defines one unit. No quantum entropy is computed.",
+  "status": "PASS_FINITE_FIXED_BOUNDARY_A4",
+  "max_flow": 0,
+  "min_cut": 0,
+  "min_cut_source_side": [0, 2],
+  "fixed_partition_cut": 4,
+  "S_EE": 1,
+  "S_EE_scope": "fixed partition capacity / 4 by definition, not computed quantum entropy",
+  "tokens": ["PASS_FINITE_FIXED_BOUNDARY_A4", "PASS_MAXFLOW_MINCUT_WITNESS", "PASS_A4_NEGATIVE_CONTROLS"]
 }

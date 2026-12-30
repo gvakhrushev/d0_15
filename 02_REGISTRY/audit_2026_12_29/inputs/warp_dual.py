@@ -3,13 +3,14 @@ the chosen sparse representative may depend on the LP solver. Verification
 is independent (warp_verify.py), without LP, algebra packages or floats.
 Pass a destination path as argument. Does not modify the frozen witness.
 """
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 from pathlib import Path
 import json,sys,math
 import numpy as np
 from scipy.optimize import linprog
 from scipy.sparse import csr_matrix,hstack
 from flint import fmpz_mat as M,fmpz_poly as P
-assert __debug__
 E=Path(__file__).resolve().parent
 v=json.loads((E/'warp-system.json').read_text())['nonzero']
 D=P([4,0,3]);deg=5

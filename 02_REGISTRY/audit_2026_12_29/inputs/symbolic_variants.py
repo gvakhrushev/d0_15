@@ -2,9 +2,10 @@
 Not an update to the official certificates, their expected outputs, or ledger.
 Run from pinned checkout with Python 3.11+ and SymPy 1.14.
 """
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 import io,sys,hashlib,tempfile,difflib,subprocess
 from pathlib import Path
-assert __debug__
 sources=[
 ('affine_translation_curvature_action_completion','93801883650f3e90ee5d99cce28fa6e32c163f662a374e8626c9bd205f5ce1f7',
 's = sp.Matrix([-2, 0, 4, 1])',

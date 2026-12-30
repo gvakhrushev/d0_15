@@ -45,6 +45,16 @@ CORE_TRACK_CERTIFICATES: list[tuple[str, str]] = [
     ("Track 22", "vp_track22_inhomogeneous_gr_spectral_action.py"),
     ("Track 23", "vp_track23_einstein_maxwell_spectral_a4.py"),
     ("Track 24", "vp_track24_friedmann_gilkey_ym.py"),
+    ("Track 25", "vp_track25_kottler_sm_rg.py"),
+    ("Track 26", "vp_track26_rnds_higgs_rg.py"),
+    ("Track 27", "vp_track27_rn_thermo_qcd_rg.py"),
+    ("Track 28", "vp_track28_condensed_liquid_propinquity.py"),
+    ("Track 29", "vp_track29_condensed_to_gr.py"),
+    ("Track 30", "vp_track30_condensed_variational_gr_wave.py"),
+    ("Track 31", "vp_track31_condensed_adm_raychaudhuri.py"),
+    ("Track 32", "vp_track32_condensed_positive_energy_kerr_newman.py"),
+    ("Track 33", "vp_track33_two_verifier_condensed_gr_finish.py"),
+    ("Track 34", "vp_track34_two_verifier_contradiction_seams.py"),
 ]
 
 

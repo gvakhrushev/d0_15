@@ -1,12 +1,14 @@
 """Build research.csv without replacing original verdicts. Read-only w.r.t. checkout.
 Usage from pinned root: python3 -B /.../research_table.py /.../logs /.../out
 """
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 from pathlib import Path
 import os,csv,hashlib,subprocess,sys,json,collections,re
 sha='1cc7a6992de75eafaacb1e1072604421b3f9aca2'
 logs=Path(sys.argv[1]).resolve()
 out=Path(sys.argv[2]).resolve()
-assert __debug__ and out.is_dir()
+assert out.is_dir()
 sha256=lambda b: hashlib.sha256(b).hexdigest()
 def git(*a):
     return subprocess.check_output(['git','-c','core.commitGraph=false',*a],env={**os.environ,'GIT_NO_LAZY_FETCH':'1'})

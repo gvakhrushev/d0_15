@@ -13,6 +13,7 @@ if not __debug__:
 import math
 import re
 import sys
+from itertools import product
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -74,8 +75,7 @@ def radial_test(x: float, c: float, constant_scalar: bool) -> tuple[float, float
 
 def check_trace_coefficient() -> None:
     # Differentiate the modified radial component, independently of the predicted residual.
-    h = 1e-5
-    for constant_scalar in (False, True):
+    for constant_scalar, h in product((False, True), (1e-6, 1e-5)):
         for c in (-1.0, -0.5, -0.25, 0.0, 0.5):
             gr, ga, scalar = radial_test(1.0, c, constant_scalar)
             plus = radial_test(1.0 + h, c, constant_scalar)

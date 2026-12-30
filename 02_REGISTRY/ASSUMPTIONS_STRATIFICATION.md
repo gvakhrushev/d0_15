@@ -46,14 +46,46 @@ check the remaining input.
 | A | [`ASSUMP-SMOOTH-COVARIANCE`](../03_FORMALIZATION/D0/Bridge/SmoothMetricBridge.lean) | `SMOOTH_LIMIT` | `D0-SMOOTH-001` |
 | A | [`ASSUMP-SMOOTH-HEATTRACE`](../03_FORMALIZATION/D0/Bridge/Assumptions/HeatTraceWeyl.lean) | `SMOOTH_LIMIT` | `D0-SMOOTH-001` |
 
+* The [two reports](../00_CORE_PAPER/D0_CORE_PAPER.md#what-can-two-reports-establish)
+  characterize descent when they compare one continuous readout on all
+  pairs above the same record. Access to those pairs is an assumption.
+  The four-coordinate example supplies a separate threshold at each stage.
 * [Grid coverage](../03_FORMALIZATION/D0/Condensed/TorusSpectralPropinquity.lean)
   bounds Hausdorff distance in a common metric space. Quantum convergence
   requires the appropriate algebras, state spaces and seminorms.
+  In the [comparison of grid weights](../03_FORMALIZATION/D0/Condensed/CondensedQuantumPropinquity.lean)
+  a single transfer works for all observables with the specified unit
+  bound. The estimate concerns matrix averages. Identifying the states
+  of the intended algebras and controlling the quantum distance remain open.
+* [Sequence completeness](../03_FORMALIZATION/D0/Condensed/CondensedLiquidCompleteness.lean)
+  uses a uniform bound on partial sums within each record. Uniqueness
+  concerns its coordinates. Extension to measures on profinite spaces
+  is a separate question.
 * [Coframe estimates](../03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean)
   distinguish a single stage from a tower. At a fixed point a uniform bound
   on the unweighted partial sums of positive powers forces the entries
   to tend to zero. A uniform positive determinant floor cannot hold
   there. The needed convergence and nondegeneracy must be checked together.
+  [Descent](../03_FORMALIZATION/D0/Condensed/CondensedLorentzianDescent.lean)
+  assumes that the metric readings agree on each fibre. The
+  [determinant estimate](../03_FORMALIZATION/D0/Condensed/CondensedEinsteinBianchi.lean)
+  passes a supplied gap to a limit of perturbations at a fixed coordinate.
+  The background and the choice of coordinate matter for this statement.
+* The [density variation](../00_CORE_PAPER/D0_CORE_PAPER.md#what-varies-in-the-density)
+  fixes the symmetric matrix called `Ric` and supplies the source variation.
+  For stationary data, fibre agreement of the metric, cosmological term
+  and stress matrix implies agreement of the curvature matrix. The
+  [wave profiles](../00_CORE_PAPER/D0_CORE_PAPER.md#which-waves-have-a-domain-of-dependence)
+  assume their own propagation speed and initial data.
+* The [ADM split](../00_CORE_PAPER/D0_CORE_PAPER.md#what-does-the-constraint-on-a-slice-determine)
+  assumes scalar curvature and extrinsic data on the slice. Positive
+  determinant alone permits two negative spatial directions. The
+  [expansion bound](../00_CORE_PAPER/D0_CORE_PAPER.md#how-long-can-a-negative-expansion-stay-finite)
+  assumes the scalar evolution law and a sign condition on its source.
+* The [radial flux](../00_CORE_PAPER/D0_CORE_PAPER.md#what-does-the-radial-flux-determine)
+  recovers the mass parameter for either sign. The family supplies positive
+  mass and the area bound. The [radius formulas](../00_CORE_PAPER/D0_CORE_PAPER.md#when-do-the-radius-formulas-give-real-roots)
+  require $M^2\ge a^2+Q^2$ to give real roots.
 * [Matrix gluing](../03_FORMALIZATION/D0/GRClosure/NonlinearCurved4DGR.lean)
   assumes overlap agreement. It does not furnish a smooth metric or
   heat-trace asymptotics. Check the geometric hypotheses of reconstruction
@@ -69,6 +101,18 @@ check the remaining input.
   use specified source components. The [fluid calculation](../03_FORMALIZATION/D0/GRClosure/EinsteinFriedmannCosmology.lean)
   assumes a spatially flat FLRW background and its clock. Neither selects
   that geometry, clock or source from the retained observations.
+* [Zeros of charged profiles](../03_FORMALIZATION/D0/GRClosure/ReissnerNordstromDeSitterHorizons.lean)
+  can be compared using the profile and its derivative. Evaluating its
+  reciprocal there would leave the domain of the component calculation.
+* The [scale polynomial](../03_FORMALIZATION/D0/GRClosure/SpectralActionRenormFlow.lean)
+  uses assigned moments and normalizations. The [quartic rate](../03_FORMALIZATION/D0/GRClosure/HiggsQuarticStabilityRG.lean)
+  takes a prescribed polynomial as input. Neither selects physical
+  parameters or a running law on the reviewed family.
+* The [charged entropy identities](../03_FORMALIZATION/D0/GRClosure/RNdSThermodynamicsExtremal.lean)
+  use specified entropy, temperature and potential. The two partial
+  derivatives require a strictly positive discriminant. The
+  [rate calculation](../03_FORMALIZATION/D0/GRClosure/TwoLoopSMBetaInvariants.lean)
+  assumes the coefficients and the sign convention for the scale variable.
 * [Clifford relations](../03_FORMALIZATION/D0/GRClosure/CliffordSpinLorentz.lean)
   specify a signature and a matrix action. Establish the group image and
   the physical macroscopic comparison before identifying a spin cover.

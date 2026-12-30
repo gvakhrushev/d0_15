@@ -81,6 +81,7 @@ def check_typed_bridge_mathematics() -> None:
     c_max = 1.75
     for size, other in ((10, 20), (50, 100), (200, 400)):
         length = max(0, c_max * math.pi / size + c_max * math.pi / other)
+        assert length > 0
         assert math.isclose(length, c_max * math.pi * (1 / size + 1 / other))
         # Varying the allowed upper bound can prevent decay of this estimate.
         assert math.isclose(size * math.pi / size, math.pi)
@@ -94,35 +95,39 @@ def check_typed_bridge_mathematics() -> None:
         assert (determinant(metric) < 0) == (final != 0)
 
     # Cancel the common factor pi^2 before comparing prescribed coefficients.
-    for r in (Fraction(1, 2), 1, 2, 10, 100):
+    for r in (Fraction(1, 2), 1, 2, 10, 100, 1000):
         volume = Fraction(8, 3) * r ** 4
         curvature = Fraction(12, 1) / r ** 2
         a2 = -curvature * volume / 3
         assert a2 == -Fraction(32, 3) * r ** 2 < 0
         assert a2 / volume == Fraction(-4, 1) / r ** 2
+        if r == 1000:
+            assert abs(a2 / volume) < Fraction(1, 100000)
 
     # One diagonal determinant-one action, then a scaling outside that class.
     t, x, y, z = 3.5, 1.2, -0.8, 2.1
     q = t * t - x * x - y * y - z * z
-    for a, b in ((math.exp(0.35), math.exp(-0.35)), (2.0, 1.0)):
+    for a, b, preserves in ((math.exp(0.35), math.exp(-0.35), True), (2.0, 1.0, False)):
+        assert (abs(a * b - 1) < 1e-15) == preserves
         transformed = ((a * a * (t + z), a * b * complex(x, -y)),
                        (a * b * complex(x, y), b * b * (t - z)))
         det = determinant(transformed)
         assert abs(det - (a * b) ** 2 * q) < 1e-12
-        assert (abs(det - q) < 1e-12) == math.isclose(a * b, 1.0)
-        if math.isclose(a * b, 1.0):
+        assert (abs(det - q) < 1e-12) == preserves
+        if preserves:
             assert a * a + b * b >= 2
 
     phi = (1 + math.sqrt(5)) / 2
     g0, slope = 2.3, -0.45
     for s, t_step in ((0.0, 1.0), (1.5, -0.5), (2.25, 3.75)):
         gs, gt = g0 * phi ** (-s), g0 * phi ** (-t_step)
-        assert math.isclose(g0 * phi ** (-(s + t_step)), gs * gt / g0)
+        assert abs(g0 * phi ** (-(s + t_step)) - gs * gt / g0) < 1e-12
     for k in range(-3, 5):
-        assert math.isclose(g0 * phi ** (-(k + 1)), g0 * phi ** (-k) / phi)
+        assert abs(g0 * phi ** (-(k + 1)) - g0 * phi ** (-k) / phi) < 1e-12
         change = (g0 + slope * (k + 1)) - (g0 + slope * k)
+        assert abs(change - slope) < 1e-14
         beta = change / (-math.log(phi))
-        assert math.isclose(beta, -slope / math.log(phi))
+        assert abs(beta + slope / math.log(phi)) < 1e-14
         # Adding sin(2 pi s) preserves the integer readings but changes the derivative.
         assert not math.isclose(beta, -(slope + 2 * math.pi) / math.log(phi))
 
