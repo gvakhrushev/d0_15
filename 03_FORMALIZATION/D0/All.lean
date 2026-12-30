@@ -111,6 +111,9 @@ import D0.Condensed.LightSolidLiquidBridge
 import D0.Condensed.LightVerificationSheaf
 import D0.Condensed.MeasureKernel
 import D0.Condensed.MittagLefflerCovariance
+import D0.Condensed.OperatorNaturality
+import D0.Condensed.ProfiniteSupport
+import D0.Condensed.ProjectiveSystem
 import D0.Condensed.RecordTransfer
 import D0.Condensed.SectionOperator
 import D0.Condensed.SectionResidual
