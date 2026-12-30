@@ -10,6 +10,7 @@ import argparse
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from html import unescape
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -476,7 +477,96 @@ def historical_routes(root, index, pages, origin):
     return routes
 
 
-def audit(root, sha, base=None, strict=False, corpus=True, origin=None):
+def first_on_line(root, sha, subset):
+    """First appearance of these exact path/blob pairs on the first-parent line."""
+    if not subset:
+        return {}
+    rows = git(root, "--literal-pathspecs", "log", "--first-parent", "-m", "--no-renames",
+               "--no-abbrev", "--format=%H", "--raw", "-z", sha, "--", *sorted(subset))
+    found, commit = {}, ""
+    stream = iter(rows.decode().split("\0"))
+    for meta in stream:
+        row = meta.strip()
+        if row.startswith(":"):
+            path = next(stream)
+            if path in subset and row.split()[3] == subset[path]:
+                found[path] = commit
+        elif row:
+            require(OID.fullmatch(row), "unexpected Git history record")
+            commit = row
+    return found
+
+
+def copies(root, sha, index, pages):
+    """Evidence for manual review, not an unused-file detector.
+
+    Exact Markdown edges, names local to an owning packet, literal full paths
+    and content pins are separate. Textual matches need not be semantic uses.
+    """
+    groups = defaultdict(list)
+    for path, (mode, oid) in index.items():
+        if mode.startswith("100"):
+            groups[oid].append(path)
+    targets = {p: oid for oid, paths in groups.items()
+               if len(paths) > 1 and any(map(primary, paths)) for p in paths}
+    if not targets:
+        return []
+    require(git(root, "rev-parse", "--is-shallow-repository").strip() == b"false",
+            "full history required for --copies")
+    origins = first_on_line(root, sha, targets)
+    digests = {oid: hashlib.sha256(data).hexdigest() for oid, data in objects(root, targets.values())}
+    literal, pins, siblings, inbound = (defaultdict(set) for _ in range(4))
+    package = {p: "/".join(p.split("/")[:4])+"/" if "/sources/" in p
+               else posixpath.dirname(p)+"/" for p in targets}
+    for doc in pages.values():
+        for link in doc.links:
+            try:
+                t = resolve(link)
+            except ValueError:
+                continue
+            if t.path in targets and t.kind == "local" and link.src != t.path:
+                inbound[t.path].add(f"{link.src}:{link.line}")
+    by_pin = {v: k for k, v in digests.items()}
+    by_pin.update({k: k for k in digests})
+    # Scan each blob once. A few archive indices have long individual lines.
+    # Searching for a fixed suffix first avoids a huge regexp on those lines.
+    dig = re.compile(rb"[0-9a-f]{40,}")
+    endings = defaultdict(list)
+    for p in targets:
+        endings[Path(p).suffix.encode()].append((p, p.encode(), posixpath.basename(p).encode()))
+    for oid, raw in objects(root, groups):
+        if b"\0" in raw[:8192]:
+            continue
+        for m in dig.finditer(raw):
+            text = m[0].decode()
+            if text in by_pin:
+                pins[by_pin[text]].update(groups[oid])
+            elif len(text) > 40:
+                # Adjacent labels such as "blob" or "SHA256" end in hex digits.
+                for key, owner in by_pin.items():
+                    if key in text:
+                        pins[owner].update(groups[oid])
+        for suffix, candidates in endings.items():
+            if not suffix or suffix not in raw:
+                continue
+            for p, pbin, filename in candidates:
+                if pbin in raw:
+                    literal[p].update(q for q in groups[oid] if q != p)
+                for q in groups[oid]:
+                    if q != p and q.startswith(package[p]) and filename in raw:
+                        siblings[p].add(q)
+    return [
+        {"blob": oid, "sha256": digests[oid], "pin_mentions": sorted(pins[oid]),
+         "paths": [{"path": p, "first_parent_version": origins.get(p),
+                    "from_examined_pages": sorted(inbound[p]),
+                    "literal_mentions": sorted(literal[p]),
+                    "name_in_packet": sorted(siblings[p])}
+                   for p in sorted(groups[oid])]}
+        for oid in sorted(digests)]
+
+
+
+def audit(root, sha, base=None, strict=False, corpus=True, origin=None, with_copies=False):
     index = tree(root, sha)
     dirs = directories(index)
     paths = sorted(p for p in index if selected(p))
@@ -555,8 +645,11 @@ def audit(root, sha, base=None, strict=False, corpus=True, origin=None):
     broken.extend(describe(x, "unsupported Markdown") for x in unsupported)
     for items in (broken, history):
         items.sort(key=lambda x: (x["source"], x["line"], x["url"], x["reason"]))
-    return dict(commit=sha, preserve_from=base, counts=dict(sorted(counts.items())),
-                history=history, failures=broken)
+    result = dict(commit=sha, preserve_from=base, counts=dict(sorted(counts.items())),
+                  history=history, failures=broken)
+    if with_copies:
+        result["copies"] = copies(root, sha, index, pages)
+    return result
 
 
 def self_test():
@@ -579,6 +672,11 @@ def self_test():
         guide = "02_REGISTRY/research/Guide.md"
         material = "data/Tree (A).md"
         save("old.md", "# Old\n")
+        twin = "02_REGISTRY/Copy.md"
+        save(twin, "# Copy\n")
+        save("other/Copy.md", "# Copy\n")
+        digest = hashlib.sha256(b"# Copy\n").hexdigest()
+        save("use.txt", "SHA256"+digest+" "+twin)
         save(material, "# Тест\n## Тест\n<a id=\"ok\"></a>\nlast")
         save(guide, "# Start\n## Unlinked\n[old](wrong.md)\n")
         old = commit()
@@ -586,6 +684,11 @@ def self_test():
         pin = GITHUB+"blob/"+old+"/old.md"
         save(REPORT, f"| [Origin]({GITHUB}blob/{old}/{guide}#L3) | 1 | [route](../../../../new.md) | |\n")
         receipt = commit()
+        matches = copies(root, receipt, tree(root, receipt), {})
+        require(len(matches) == 1 and matches[0]["pin_mentions"] == ["use.txt"] and
+                matches[0]["paths"][0]["literal_mentions"] == ["use.txt"] and
+                [x["first_parent_version"] for x in matches[0]["paths"]] == [old, old],
+                "version and literal witnesses for copies")
         reviewed = audit(root, receipt, old, corpus=False, origin=old)
         require(not reviewed["failures"] and len(reviewed["history"]) == 1, "source receipt")
         require(len(audit(root, receipt, old, True, False, old)["failures"]) == 1,
@@ -669,13 +772,14 @@ def main():
     parser.add_argument("--preserve-from", default=BASE, help="baseline for old material headings")
     parser.add_argument("--strict-history", action="store_true", help="fail on original links too")
     parser.add_argument("--json", action="store_true", help="full findings as JSON")
+    parser.add_argument("--copies", action="store_true", help="include copy provenance in JSON")
     args = parser.parse_args()
     if args.self_test:
         self_test()
         return 0
     results = audit(ROOT, revision(ROOT, args.ref), revision(ROOT, args.preserve_from),
-                    args.strict_history, origin=BASE)
-    if args.json:
+                    args.strict_history, origin=BASE, with_copies=args.copies)
+    if args.json or args.copies:
         print(json.dumps(results, indent=2, ensure_ascii=False, sort_keys=True))
     else:
         print("commit", results["commit"], "preserve from", results["preserve_from"])
