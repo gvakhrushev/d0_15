@@ -8,8 +8,8 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 |---|---|---|---|---|---|---|
 | CONTROL | 1 | 0 | 0 | 1 | 2 | 1 / 2 |
 | EXPENSIVE | 3 | 0 | 0 | 0 | 3 | 0 / 3 |
-| WORKER | 7 | 0 | 0 | 0 | 7 | 0 / 10 |
-| **Total** | **11** | **0** | **0** | **1** | **12** | **1 / 15** |
+| WORKER | 6 | 1 | 0 | 0 | 7 | 1 / 10 |
+| **Total** | **10** | **1** | **0** | **1** | **12** | **2 / 15** |
 
 ## Очередь для агентов
 
@@ -24,7 +24,7 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 | born | [WRK-D0-BORN-SPLITTER](tasks/WRK-D0-BORN-SPLITTER.md) | PLANNED |
 | scale | [WRK-D0-SCALE-INTERPOLATION](tasks/WRK-D0-SCALE-INTERPOLATION.md) | PLANNED |
 | operators | [WRK-D0-EDGE-STIFFNESS](tasks/WRK-D0-EDGE-STIFFNESS.md) | PLANNED |
-| constants | [WRK-D0-SI-READOUT](tasks/WRK-D0-SI-READOUT.md) | PLANNED |
+| constants | [WRK-D0-SI-READOUT](tasks/WRK-D0-SI-READOUT.md) | IN_PROGRESS |
 
 ## Repository Queue / Control Tasks
 
@@ -41,7 +41,7 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 | WRK-D0-BORN-SPLITTER | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-BORN-QUADRATIC-ORIGIN-001, D0-SYMPLECTIC-GLEASON-001, D0-QM-BORN-001, D0-QM-BORN-002 |
 | WRK-D0-SCALE-INTERPOLATION | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-RG-001 |
 | WRK-D0-EDGE-STIFFNESS | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-OPERATOR-EDGE-STIFFNESS-ORIGIN-001, D0-NO-GO-EDGE-STIFFNESS-SCALAR-LEAKAGE-001 |
-| WRK-D0-SI-READOUT | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-BRIDGE-SI-CALIBRATION-CLOSURE-001, D0-INTERPRETATION-SPINE-001 |
+| WRK-D0-SI-READOUT | WORKER | IN_PROGRESS | CTRL-D0-PARALLEL-PROGRAM | D0-BRIDGE-SI-CALIBRATION-CLOSURE-001, D0-INTERPRETATION-SPINE-001 |
 
 ## Registry Health & Metrics
 

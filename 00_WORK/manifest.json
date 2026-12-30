@@ -149,7 +149,7 @@
       "id": "WRK-D0-SI-READOUT",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "PLANNED",
+      "state": "IN_PROGRESS",
       "affected_claims": [
         "D0-BRIDGE-SI-CALIBRATION-CLOSURE-001",
         "D0-INTERPRETATION-SPINE-001"
