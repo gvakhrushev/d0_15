@@ -68,9 +68,33 @@ theorem closed_wire (D : Device I H) (a : I) :
 
 variable [DecidableEq I]
 
+/-- Only the complement of a single fixed address needs to be
+controllable. The preserved probability is part of the record. -/
+def Hold (D : Device I H) : Prop :=
+  ∀ ⦃u t⦄, D.Frame u t → ∀ (k : I) (v : I → ℂ), v k = u k →
+    energy univ v = 1 → ∃ q, D.Frame v q ∧ q k = t k
+
+theorem hold_of_erase (loc : ∀ i : I, D.OnSet (univ.erase i)) : D.Hold := by
+  intro u t f k v fixed mass
+  let A := univ.erase k
+  have out : ∀ j ∉ A, u j = v j := by simpa [A] using fixed.symm
+  have eq : energy A u = energy A v :=
+    sum_outside A (f.norm.trans mass.symm) (fun j hj => congrArg sq (out j hj))
+  obtain ⟨q, g, keep⟩ := (loc k).move f _ eq out
+  exact ⟨q,g,keep k (by simp)⟩
+
+theorem Local.hold (loc : D.Local) (room : 3 ≤ Fintype.card I) : D.Hold :=
+  hold_of_erase fun k => loc (univ.erase k) (by simp [card_erase_of_mem]; omega)
+
+omit [DecidableEq I] in
+theorem Hold.restore (loc : D.Hold) (f : D.Frame z q) {h : H}
+    (read : D.Reads h) (i : I) (old : z i = D.amp h i) : q i = D.out h i := by
+  obtain ⟨m,g,same⟩ := loc f i _ old.symm (D.unit h)
+  exact same.symm.trans (congrFun (read.unique g) i)
+
 /-- At total power one on a, old empty coordinates suffice to recover
 the entire probability, irrespective of the phase on a. -/
-theorem Wire.endpoint (loc : D.Local) (room : 3 ≤ Fintype.card I)
+theorem Wire.endpoint (loc : D.Hold)
     {h : H} (read : D.Reads h) (basis : ∀ j, D.amp h j = if j = a then 1 else 0)
     (w : D.Wire a 1 y) : y = D.out h a := by
   obtain ⟨z,p,f,one,rfl⟩ := w
@@ -79,41 +103,56 @@ theorem Wire.endpoint (loc : D.Local) (room : 3 ≤ Fintype.card I)
       (f := fun k => sq (z k)) (fun k _ _ => sq_nonnegative _)
     have issue := small.trans_eq f.norm
     rw [sum_pair ja, one] at issue
-    apply loc.restore f room read j
+    apply loc.restore f read j
     rw [basis, if_neg ja]
     exact eq_zero_of_sq (by linarith [sq_nonnegative (z j)])
   simpa using sum_outside {a} (f.sum.trans (D.one h).symm)
     (fun j hj => off j (by simpa using hj))
 
-/-- Keep wire a. Use the complement to set b and to hold the remainder
-on a third wire, at the level of joint limits of finite words. -/
-theorem Wire.prepare (loc : D.Local) (room : 3 ≤ Fintype.card I) (ne : a ≠ b)
-    (w : D.Wire a r y) (v : ℂ) (fit : r + sq v ≤ 1) :
-    ∃ z p, D.Frame z p ∧ sq (z a) = r ∧ p a = y ∧ z b = v := by
-  obtain ⟨z,p,f,rfl,rfl⟩ := w
+/-- A three-entry target. A fourth or later address, if present, is dark. -/
+def place (a b c : I) (x v u : ℂ) (i : I) :=
+  if i = a then x else if i = b then v else if i = c then u else 0
+
+theorem placed {c : I} (ab : a ≠ b) (ca : c ≠ a) (cb : c ≠ b)
+    (x v u : ℂ) : energy univ (place a b c x v u) = sq x + sq v + sq u := by
+  have e (i : I) : sq (place a b c x v u i) = (if i = a then sq x else 0) +
+      (if i = b then sq v else 0) + (if i = c then sq u else 0) := by
+    by_cases ia : i = a
+    · simp [place,ia,ab,ca.symm]
+    by_cases ib : i = b
+    · simp [place,ib,ab.symm,cb.symm]
+    by_cases ic : i = c <;> simp [place,ia,ib,ic,ca,cb]
+  simp [energy, e, sum_add_distrib]
+
+/-- First keep a and set b. Then keep the reserve c. All remaining
+entries recover their old reports by restoring a dark signal. -/
+theorem Wire.exchange (loc : D.Hold) (room : 3 ≤ Fintype.card I) (ab : a ≠ b)
+    {s : H} (atStart : D.Reads s) (basis : ∀ j, D.amp s j = if j = a then 1 else 0)
+    (w : D.Wire a r y) (v t : ℂ) (fit : r + sq v ≤ 1) {l : ℝ} (pos : 0 ≤ l)
+    (same : r + sq v = l + sq t) :
+    ∃ z q u m, D.Frame z q ∧ D.Frame u m ∧ z b = v ∧ u b = t ∧
+      sq (u a) = l ∧ m a + m b = y + q b := by
+  obtain ⟨z,q,f,rfl,rfl⟩ := w
   obtain ⟨c,ca,cb⟩ := spare room a b
-  let A := univ.erase a
-  have size : 2 ≤ A.card := by
-    simp [A, card_erase_of_mem]
-    omega
-  let u (i : I) := if i = a then z a else if i = b then v
-    else if i = c then posAmp (1 - sq (z a) - sq v) else 0
-  have out (j : I) (hj : j ∉ A) : z j = u j := by
-    have ja : j = a := by simpa [A] using hj
-    simp [u, ja]
-  have mass : energy univ u = 1 := by
-    have small : 0 ≤ 1 - sq (z a) - sq v := by linarith
-    have e (i : I) : sq (u i) = (if i = a then sq (z a) else 0) +
-        (if i = b then sq v else 0) + (if i = c then 1 - sq (z a) - sq v else 0) := by
-      by_cases ia : i = a
-      · simp [u,ia,ne,ca.symm]
-      by_cases ib : i = b
-      · simp [u,ib,ne.symm,cb.symm]
-      by_cases ic : i = c <;> simp [u,ia,ib,ic,ca,cb,sq_posAmp small]
-    simp [energy, e, sum_add_distrib]
-  have eq : energy A z = energy A u :=
-    sum_outside A (f.norm.trans mass.symm) (fun j hj => congrArg sq (out j hj))
-  obtain ⟨m, fm, keep⟩ := loc.move f A size _ eq out
-  exact ⟨u, m, fm, by simp [u], keep a (by simp [A]), by simp [u,ne.symm]⟩
+  let r := posAmp (1 - (sq (z a) + sq v))
+  have hr : sq r = 1 - (sq (z a) + sq v) := sq_posAmp (by linarith)
+  let u := place a b c (z a) v r
+  let d := place a b c (posAmp l) t r
+  have first : energy univ u = 1 := by unfold u; rw [placed ab ca cb,hr]; ring
+  have next : energy univ d = 1 := by
+    unfold d
+    rw [placed ab ca cb,hr,sq_posAmp pos,same]
+    ring
+  obtain ⟨k,g,ak⟩ := loc f a u (by simp [u,place]) first
+  obtain ⟨m,h,cm⟩ := loc g c d (by simp [d,u,place,ca,cb]) next
+  refine ⟨u,k,d,m,g,h,by simp [u,place,ab.symm],by simp [d,place,ab.symm],
+    by simp [d,place,sq_posAmp pos],?_⟩
+  have keep (i : I) (hi : i ∉ ({a,b} : Finset I)) : m i = k i := by
+    by_cases ic : i = c
+    · exact ic ▸ cm
+    simp only [mem_insert,mem_singleton,not_or] at hi
+    rw [loc.restore h atStart i (by simp [d,place,hi.1,hi.2,ic,basis]),
+      loc.restore g atStart i (by simp [u,place,hi.1,hi.2,ic,basis])]
+  simpa [ab,ak] using sum_outside {a,b} (h.sum.trans g.sum.symm) keep
 
 end D0Audit.Splitter.Device

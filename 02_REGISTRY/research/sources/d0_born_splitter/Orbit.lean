@@ -56,6 +56,10 @@ variable [Fintype I] (D : Device I H)
 
 /-- An actual command has a successor on every history. The comparison
 demanded of it only fixes the outputs away from the pair. -/
+def AtPair (a b : I) (g : ℂ × ℂ → ℂ × ℂ) : Prop :=
+  ∀ (h : H), ∃ w : H,
+    D.amp w = act a b g (D.amp h) ∧ ∀ j, j ≠ a → j ≠ b → D.out w j = D.out h j
+
 def Command (g : ℂ × ℂ → ℂ × ℂ) : Prop :=
   ∀ (h : H) (a b : I), a ≠ b → ∃ w : H,
     D.amp w = act a b g (D.amp h) ∧ ∀ j, j ≠ a → j ≠ b → D.out w j = D.out h j
@@ -78,13 +82,13 @@ theorem initial (h : H) (A : Finset I) : D.amp h ∈ D.delivered h A :=
 
 variable {D} {t p : ℝ} {a b : I} {h : H} {A : Finset I}
 
-theorem Command.acts {g : ℂ × ℂ → ℂ × ℂ} (cmd : D.Command g) (c : Continuous g)
+theorem AtPair.acts {g : ℂ × ℂ → ℂ × ℂ} (cmd : D.AtPair a b g) (c : Continuous g)
     (ha : a ∈ A) (hb : b ∈ A) (ne : a ≠ b) (z : I → ℂ) :
     MapsTo g (put a b z ⁻¹' closure (D.delivered h A))
       (put a b z ⁻¹' closure (D.delivered h A)) := by
   have step : MapsTo (act a b g) (D.delivered h A) (D.delivered h A) := by
     rintro _ ⟨w, rfl, past⟩
-    obtain ⟨u, sig, old⟩ := cmd w a b ne
+    obtain ⟨u, sig, old⟩ := cmd w
     refine ⟨u, sig, ?_⟩
     intro j hj
     have ia : j ≠ a := fun eq => hj (eq ▸ ha)
@@ -95,6 +99,12 @@ theorem Command.acts {g : ℂ × ℂ → ℂ × ℂ} (cmd : D.Command g) (c : Co
   change put a b z (g v) ∈ closure (D.delivered h A)
   rw [← act_put ne]
   exact step.closure (continuous_act a b c) hv
+
+theorem Command.acts {g : ℂ × ℂ → ℂ × ℂ} (cmd : D.Command g) (c : Continuous g)
+    (ha : a ∈ A) (hb : b ∈ A) (ne : a ≠ b) (z : I → ℂ) :
+    MapsTo g (put a b z ⁻¹' closure (D.delivered h A))
+      (put a b z ⁻¹' closure (D.delivered h A)) :=
+  AtPair.acts (fun w => cmd w a b ne) c ha hb ne z
 
 theorem Golden.fibre (G : D.Golden t p) (ha : a ∈ A) (hb : b ∈ A)
     (ne : a ≠ b) (z : I → ℂ) :

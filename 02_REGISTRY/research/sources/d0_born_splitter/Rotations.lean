@@ -44,15 +44,10 @@ structure Stable (K : Set (ℂ × ℂ)) (t p : ℝ) : Prop where
   step : MapsTo (mix t p) K K
   phase : MapsTo J₂ K K
 
-theorem Stable.rotate (h : Stable K t p) (ht : 0 < t) (hp : 0 < p)
-    (root : p+p^2 = 1) (sqT : t^2=p) (r : ℝ) (v : ℂ × ℂ) :
-    rot r v ∈ K ↔ v ∈ K := by
-  obtain ⟨θ, co, si, dense⟩ := golden_dense ht hp root sqT
-  have turn : MapsTo (rot θ) K K := by simpa only [rot, co, si] using h.step
-  have reverse : MapsTo (rot (-θ)) K K := by
-    intro x hx
-    rw [← undo]
-    exact h.phase (h.phase (turn (h.phase (h.phase hx))))
+theorem dense_turns {θ : ℝ} (closed : IsClosed K)
+    (dense : Dense (AddSubgroup.closure {θ, 2*π} : Set ℝ))
+    (turn : MapsTo (rot θ) K K) (reverse : MapsTo (rot (-θ)) K K)
+    (r : ℝ) (v : ℂ × ℂ) : rot r v ∈ K ↔ v ∈ K := by
   have gen : AddSubgroup.closure {θ, 2*π} ≤ angles K := by
     apply (AddSubgroup.closure_le _).mpr
     refine pair_subset_iff.mpr ⟨?_, ?_⟩
@@ -67,11 +62,22 @@ theorem Stable.rotate (h : Stable K t p) (ht : 0 < t) (hp : 0 < p)
     have cont : Continuous (fun y => rot y u) := by unfold rot mix; fun_prop
     have contains : (AddSubgroup.closure {θ, 2*π} : Set ℝ) ⊆
         (fun y => rot y u) ⁻¹' K := fun _ hy => (gen hy u).mpr hu
-    exact (h.closed.preimage cont).closure_subset_iff.mpr contains (dense a)
+    exact (closed.preimage cont).closure_subset_iff.mpr contains (dense a)
   refine ⟨fun hv => ?_, go r v⟩
   have back := go (-r) _ hv
   rw [← rot_add, neg_add_cancel, rot_zero] at back
   exact back
+
+theorem Stable.rotate (h : Stable K t p) (ht : 0 < t) (hp : 0 < p)
+    (root : p+p^2 = 1) (sqT : t^2=p) (r : ℝ) (v : ℂ × ℂ) :
+    rot r v ∈ K ↔ v ∈ K := by
+  obtain ⟨θ, co, si, dense⟩ := golden_dense ht hp root sqT
+  have turn : MapsTo (rot θ) K K := by simpa only [rot, co, si] using h.step
+  have reverse : MapsTo (rot (-θ)) K K := by
+    intro x hx
+    rw [← undo]
+    exact h.phase (h.phase (turn (h.phase (h.phase hx))))
+  exact dense_turns h.closed dense turn reverse r v
 
 def e (x : ℝ) : ℂ := Complex.exp (x * Complex.I)
 def diag (x : ℝ) (v : ℂ × ℂ) : ℂ × ℂ := (e x * v.1, e (-x) * v.2)
@@ -144,15 +150,21 @@ theorem collect (x y : ℂ) (c : ℝ) :
   · linear_combination e c * (‖z‖ : ℂ) * trig
   · ring
 
-theorem Stable.reduce (h : Stable K t p) (ht : 0 < t) (hp : 0 < p)
-    (root : p+p^2=1) (sqT : t^2=p) (x y : ℂ) :
+theorem reduce_of_turns
+    (phasePair : ∀ r v, diag r v ∈ K ↔ v ∈ K)
+    (rotate : ∀ r v, rot r v ∈ K ↔ v ∈ K) (x y : ℂ) :
     (x,y) ∈ K ↔ (posAmp (sq x + sq y), 0) ∈ K := by
   obtain ⟨a,c,ha⟩ := align x y
   obtain ⟨r,hr⟩ := collect x y c
-  rw [← h.phasePair ht hp root sqT a (x,y), ha, ← h.rotate ht hp root sqT r, hr,
-    ← h.phasePair ht hp root sqT (-c) (_, (0:ℂ))]
+  rw [← phasePair a (x,y), ha, ← rotate r, hr,
+    ← phasePair (-c) (_, (0:ℂ))]
   simp [diag, ← mul_assoc, ← e_add]
   simp [e]
+
+theorem Stable.reduce (h : Stable K t p) (ht : 0 < t) (hp : 0 < p)
+    (root : p+p^2=1) (sqT : t^2=p) (x y : ℂ) :
+    (x,y) ∈ K ↔ (posAmp (sq x + sq y), 0) ∈ K := by
+  exact reduce_of_turns (h.phasePair ht hp root sqT) (h.rotate ht hp root sqT) x y
 
 theorem Stable.sphere (h : Stable K t p) (ht : 0 < t) (hp : 0 < p)
     (root : p+p^2=1) (sqT : t^2=p) (x y u v : ℂ)

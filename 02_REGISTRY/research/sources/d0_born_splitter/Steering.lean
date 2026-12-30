@@ -8,7 +8,14 @@ open Finset
 variable {I H : Type} [Fintype I] [DecidableEq I] {D : Device I H}
     {t p : ℝ} {a b : I} {h : H} {A : Finset I}
 
-theorem Golden.gather (G : D.Golden t p) (ha : a ∈ A) (z : I → ℂ)
+/-- The chosen centre needs a connection to each other member of A.
+The leaves need no direct control between them. -/
+structure Star (D : Device I H) (A : Finset I) (a : I) : Prop where
+  replace : ∀ {b : I} {h : H}, b ∈ A → a ≠ b →
+    ∀ (z : I → ℂ) (x y : ℂ), sq (z a) + sq (z b) = sq x + sq y →
+      (z ∈ closure (D.delivered h A) ↔ put a b z (x,y) ∈ closure (D.delivered h A))
+
+theorem Star.gather (G : D.Star A a) (z : I → ℂ)
     (s : Finset I) (sub : s ⊆ A) (notin : a ∉ s) :
     ∃ u : I → ℂ,
       (z ∈ closure (D.delivered h A) ↔ u ∈ closure (D.delivered h A)) ∧
@@ -23,7 +30,7 @@ theorem Golden.gather (G : D.Golden t p) (ha : a ∈ A) (z : I → ℂ)
     have ju := away j hj ne.symm
     let r := sq (u a) + sq (u j)
     have rad : sq (posAmp r) = r := sq_posAmp (add_nonneg (sq_nonnegative _) (sq_nonnegative _))
-    have hmove := G.replace (h := h) ha (sub (mem_insert_self j s)) ne u (posAmp r) 0
+    have hmove := G.replace (h := h) (sub (mem_insert_self j s)) ne u (posAmp r) 0
       (by rw [rad, sq_zero, add_zero])
     refine ⟨_, hu.trans hmove, ?_, ?_, ?_⟩
     · simp [put, rad]
@@ -40,21 +47,26 @@ theorem Golden.gather (G : D.Golden t p) (ha : a ∈ A) (z : I → ℂ)
       simp only [mem_insert, not_or] at hi
       simp [put, ia, hi.1, away i hi.2 ia]
 
-theorem Golden.transfer (G : D.Golden t p) (size : 2 ≤ A.card) (z v : I → ℂ)
+theorem Star.transfer {i : I} (G : D.Star A i) (hi : i ∈ A) (size : 2 ≤ A.card) (z v : I → ℂ)
     (equal : energy A z = energy A v) (away : ∀ i ∉ A, z i = v i) :
     z ∈ closure (D.delivered h A) ↔ v ∈ closure (D.delivered h A) := by
-  obtain ⟨i, hi, j, hj, ne⟩ := one_lt_card.mp size
+  have extra : ∃ j ∈ A, i ≠ j := by
+    obtain ⟨u, hu, v, hv, ne⟩ := one_lt_card.mp size
+    by_cases h : i = u
+    · exact ⟨v,hv,h.symm ▸ ne⟩
+    exact ⟨u,hu,h⟩
+  obtain ⟨j,hj,ne⟩ := extra
   let s := A.erase i
   have sub : s ⊆ A := erase_subset _ _
   have out : i ∉ s := notMem_erase _ _
-  obtain ⟨u, hu, su, du, au⟩ := G.gather (h := h) hi z s sub out
-  obtain ⟨w, hw, sw, dw, aw⟩ := G.gather (h := h) hi v s sub out
+  obtain ⟨u, hu, su, du, au⟩ := G.gather (h := h) z s sub out
+  obtain ⟨w, hw, sw, dw, aw⟩ := G.gather (h := h) v s sub out
   have e (l : I → ℂ) : sq (l i) + energy s l = energy A l := by
     exact add_sum_erase _ (fun k => sq (l k)) hi
   rw [e, equal] at su
   rw [e] at sw
   have nj : j ∈ s := mem_erase.mpr ⟨ne.symm, hj⟩
-  have move := G.replace (h := h) hi hj ne u (w i) (w j) (by rw [su, sw, du _ nj, dw _ nj])
+  have move := G.replace (h := h) hj ne u (w i) (w j) (by rw [su, sw, du _ nj, dw _ nj])
   have same : put i j u (w i,w j) = w := by
     funext k
     by_cases ki : k = i
@@ -121,10 +133,10 @@ theorem scale_target (A : Finset I) (z v : I → ℂ) :
 
 /-- Recover the hypothesis of the fixed-apparatus proof solely from the
 two exact commands, their availability and the spectator comparisons. -/
-theorem Golden.localControl (G : D.Golden t p) : D.Local := by
-  intro input A v ε size pos
+theorem Star.onSet (G : D.Star A a) (ha : a ∈ A) (size : 2 ≤ A.card) : D.OnSet A := by
+  intro input v ε pos
   obtain ⟨y, matchEnergy, away, rad⟩ := scale_target A (D.amp input) v
-  have reach := (G.transfer (h := input) size _ _ matchEnergy away).mp
+  have reach := (G.transfer (h := input) ha size _ _ matchEnergy away).mp
     (subset_closure (D.initial input A))
   obtain ⟨_, ⟨w, rfl, outside⟩, near⟩ := Metric.mem_closure_iff.mp reach ε pos
   refine ⟨w, outside, ?_⟩
@@ -132,5 +144,11 @@ theorem Golden.localControl (G : D.Golden t p) : D.Local := by
   exact (dist_triangle _ (y j) _).trans (add_le_add
     ((dist_le_pi_dist (D.amp w) y j).trans (by rw [dist_comm]; exact near.le))
     (rad j hj))
+
+theorem Golden.localControl (G : D.Golden t p) : D.Local :=
+  by
+    intro A size
+    obtain ⟨i,hi,_⟩ := one_lt_card.mp size
+    exact Star.onSet (D := D) ⟨fun hb ne => G.replace hi hb ne⟩ hi size
 
 end D0Audit.Splitter.Device

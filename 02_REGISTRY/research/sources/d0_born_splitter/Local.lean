@@ -36,11 +36,13 @@ variable (D : Device I H)
 
 /-- Only ask for approximations. The explicit allowance for a mismatch
 of radii permits inputs close to, but different from, an ideal step. -/
-def Local : Prop :=
-  ∀ (h : H) (A : Finset I) (v : I → ℂ) (ε : ℝ), 2 ≤ A.card → 0 < ε →
+def OnSet (A : Finset I) : Prop :=
+  ∀ (h : H) (v : I → ℂ) (ε : ℝ), 0 < ε →
     ∃ w : H, (∀ j ∉ A, D.amp w j = D.amp h j ∧ D.out w j = D.out h j) ∧
       ∀ j ∈ A, dist (D.amp w j) (v j) ≤ ε +
         |Real.sqrt (energy A (D.amp h)) - Real.sqrt (energy A v)|
+
+def Local : Prop := ∀ A : Finset I, 2 ≤ A.card → D.OnSet A
 
 /-- At each depth a finite part of the trials has already answered the
 given yes/no question. Its answers survive transmission of the same
@@ -101,12 +103,12 @@ theorem Reads.unique (read : D.Reads h) (f : D.Frame (D.amp h) p) :
   linarith
 
 /-- Take a common subsequence of the *whole* probability vector. -/
-theorem Local.move (loc : D.Local) (f : D.Frame z p) (A : Finset I) (hA : 2 ≤ A.card)
+theorem OnSet.move {A : Finset I} (loc : D.OnSet A) (f : D.Frame z p)
     (v : I → ℂ) (mass : energy A z = energy A v) (outside : ∀ j ∉ A, z j = v j) :
     ∃ q, D.Frame v q ∧ ∀ j ∉ A, q j = p j := by
   obtain ⟨s, hz, hp⟩ := f
   choose w keep close using fun n : ℕ =>
-    loc (s n) A v (1 / ((n : ℝ) + 1)) hA (by positivity)
+    loc (s n) v (1 / ((n : ℝ) + 1)) (by positivity)
   have hc : Tendsto (fun n => energy A (D.amp (s n))) atTop (𝓝 (energy A v)) := by
     rw [← mass]
     exact tendsto_finsetSum A (fun j _ => (hz j).norm.pow 2)
@@ -130,6 +132,11 @@ theorem Local.move (loc : D.Local) (f : D.Frame z p) (A : Finset I) (hA : 2 ≤ 
   apply tendsto_nhds_unique (all j)
   simpa only [Function.comp_apply, fun n => (keep n j hj).2] using
     (hp j).comp rise.tendsto_atTop
+
+theorem Local.move (loc : D.Local) (f : D.Frame z p) (A : Finset I) (hA : 2 ≤ A.card)
+    (v : I → ℂ) (mass : energy A z = energy A v) (outside : ∀ j ∉ A, z j = v j) :
+    ∃ q, D.Frame v q ∧ ∀ j ∉ A, q j = p j :=
+  (loc A hA).move f v mass outside
 
 variable [DecidableEq I]
 
