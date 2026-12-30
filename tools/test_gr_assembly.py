@@ -2271,6 +2271,9 @@ class AssemblyTests(unittest.TestCase):
     def test_descent_and_metrics_draft_preserves_sources_and_existing_checks(self):
         self.check_example_batch("core-descent-and-metrics", 8, 28, "vp_track28_condensed_liquid_propinquity.py")
 
+    def test_variation_focusing_and_mass_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-variation-focusing-and-mass", 14, 29, "vp_track29_condensed_to_gr.py")
+
     def check_example_batch(self, batch, count, previous, script_before):
         import gr_drafts as d
 
