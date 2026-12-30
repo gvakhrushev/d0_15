@@ -289,6 +289,183 @@ theorem edge_same_load_iff (B H H₀ T : Matrix n n ℝ)
 
 end
 
+/-! ## A test deciding existence
+
+The observation K ↦ K B may have a kernel. We work inside the space of
+permitted tests throughout. An impossible load has one witness independent
+of the proposed H. No invertibility or initial solution is needed.
+-/
+
+section
+variable {n : Type} [Fintype n] [DecidableEq n]
+
+theorem edge_null_pairing (B K H : Matrix n n ℝ) (hK : isSymmOffDiag K)
+    (hH : isSymmOffDiag H) (hz : K * B = 0) :
+    trace (K.transpose * edgeStiffness (capacityCore B) H) = 0 := by
+  rw [edge_pairing B K H hK hH, hz, transpose_zero, Matrix.zero_mul, trace_zero]
+
+private theorem edge_range_sup_ker (B : Matrix n n ℝ) :
+    let L := edgeLinear (capacityCore B)
+    LinearMap.range L ⊔ LinearMap.ker L = ⊤ := by
+  intro L
+  have hi : LinearMap.range L ⊓ LinearMap.ker L = ⊥ := by
+    rw [← disjoint_iff, Submodule.disjoint_def]
+    rintro X ⟨Y, hy⟩ hx
+    have hz : edgeStiffness (capacityCore B) X.val = 0 :=
+      congrArg Subtype.val (LinearMap.mem_ker.mp hx)
+    have he : edgeStiffness (capacityCore B) Y.val = X.val := congrArg Subtype.val hy
+    have ht := edge_null_pairing B X.val Y.val X.property Y.property
+      ((edge_kernel_iff B X.val X.property).mp hz)
+    rw [he] at ht
+    exact Subtype.ext ((trace_transpose_mul_self_eq_zero_iff X.val).mp ht)
+  apply Submodule.eq_top_of_finrank_eq
+  have hd := (Submodule.finrank_sup_add_finrank_inf_eq (LinearMap.range L)
+    (LinearMap.ker L)).trans L.finrank_range_add_finrank_ker
+  have hz : Module.finrank ℝ ↥(LinearMap.range L ⊓ LinearMap.ker L) = 0 :=
+    (congrArg (fun U : Submodule ℝ (edgeVariations n) => Module.finrank ℝ U) hi).trans
+      (finrank_bot ℝ _)
+  rw [hz, add_zero] at hd
+  exact hd
+
+/-- Split T into a realizable load and its invisible direction K.
+The latter itself tests T with reading exactly ‖K‖². -/
+theorem edge_load_decomposition (B T : Matrix n n ℝ) (hT : isSymmOffDiag T) :
+    ∃ H K : Matrix n n ℝ, isSymmOffDiag H ∧ isSymmOffDiag K ∧ K * B = 0 ∧
+      edgeStiffness (capacityCore B) H + K = T ∧
+      trace (K.transpose * T) = trace (K.transpose * K) := by
+  let L := edgeLinear (capacityCore B)
+  have hm : (⟨T, hT⟩ : edgeVariations n) ∈ LinearMap.range L ⊔ LinearMap.ker L := by
+    rw [show LinearMap.range L ⊔ LinearMap.ker L = ⊤ from edge_range_sup_ker B]
+    exact Submodule.mem_top
+  obtain ⟨Y, ⟨H, rfl⟩, K, hk, he⟩ := Submodule.mem_sup.mp hm
+  have hz : edgeStiffness (capacityCore B) K.val = 0 :=
+    congrArg Subtype.val (LinearMap.mem_ker.mp hk)
+  have hb := (edge_kernel_iff B K.val K.property).mp hz
+  have ht : edgeStiffness (capacityCore B) H.val + K.val = T := congrArg Subtype.val he
+  refine ⟨H.val, K.val, H.property, K.property, hb, ht, ?_⟩
+  rw [← ht, Matrix.mul_add, trace_add, edge_null_pairing B K.val H.val K.property H.property hb,
+    zero_add]
+
+/-- The load supplies every compatibility check even without a prior solution. -/
+theorem edge_solvable_iff (B T : Matrix n n ℝ) (hT : isSymmOffDiag T) :
+    (∃ H : Matrix n n ℝ, isSymmOffDiag H ∧ edgeWeak (capacityCore B) H T) ↔
+      ∀ K : Matrix n n ℝ, isSymmOffDiag K → K * B = 0 → trace (K.transpose * T) = 0 := by
+  constructor
+  · rintro ⟨H, hH, hw⟩ K hK hz
+    rw [← (edge_weak_iff _ _ _ hH hT).mp hw]
+    exact edge_null_pairing B K H hK hH hz
+  · intro hc
+    obtain ⟨H, K, hH, hK, hz, he, ht⟩ := edge_load_decomposition B T hT
+    have hk := (trace_transpose_mul_self_eq_zero_iff K).mp (ht.symm.trans (hc K hK hz))
+    refine ⟨H, hH, (edge_weak_iff _ _ _ hH hT).mpr ?_⟩
+    simpa only [hk, add_zero] using he
+
+/-- Failure is witnessed by a single permitted test against *all* proposals.
+The witness is chosen from B and T before H is submitted. -/
+theorem edge_impossible_iff (B T : Matrix n n ℝ) (hT : isSymmOffDiag T) :
+    (¬ ∃ H : Matrix n n ℝ, isSymmOffDiag H ∧ edgeWeak (capacityCore B) H T) ↔
+      ∃ K : Matrix n n ℝ, isSymmOffDiag K ∧ K * B = 0 ∧ 0 < trace (K.transpose * T) ∧
+        ∀ H : Matrix n n ℝ, isSymmOffDiag H →
+          trace (K.transpose * ((1/2 : ℝ) • (H * capacityCore B + capacityCore B * H) - T)) =
+            -trace (K.transpose * T) := by
+  constructor
+  · intro h
+    obtain ⟨G, K, hG, hK, hz, he, ht⟩ := edge_load_decomposition B T hT
+    have hn : K ≠ 0 := by
+      intro hk
+      apply h
+      refine ⟨G, hG, (edge_weak_iff _ _ _ hG hT).mpr ?_⟩
+      simpa only [hk, add_zero] using he
+    refine ⟨K, hK, hz, ?_, ?_⟩
+    · rw [ht]
+      exact lt_of_le_of_ne (trace_transpose_mul_self_nonnegative K)
+        (Ne.symm (mt (trace_transpose_mul_self_eq_zero_iff K).mp hn))
+    · intro H hH
+      rw [edge_raw_test _ H T K hK, Matrix.mul_sub, trace_sub,
+        edge_null_pairing B K H hK hH hz, zero_sub]
+  · rintro ⟨K, hK, hz, hp, _⟩ hs
+    exact hp.ne' ((edge_solvable_iff B T hT).mp hs K hK hz)
+
+end
+
+/-! ## Which readings can be recovered from T?
+
+Suppose one solution H₀ is known. Test a requested linear reading R
+by using it as a *load* in the very same equation. A solution Y then
+reads the answer directly from T. If the test fails, the old observations
+allow all real values of the requested reading, on a single affine line.
+-/
+
+section
+variable {n : Type} [Fintype n] [DecidableEq n]
+
+theorem edge_unique_iff (B H₀ T : Matrix n n ℝ) (h₀ : isSymmOffDiag H₀)
+    (hs : edgeStiffness (capacityCore B) H₀ = T) :
+    (∀ H, isSymmOffDiag H → edgeWeak (capacityCore B) H T → H = H₀) ↔
+    ∀ K, isSymmOffDiag K → K * B = 0 → K = 0 := by
+  constructor
+  · intro hu K hK hk
+    have hd : isSymmOffDiag (H₀ + K) := (edgeVariations n).add_mem h₀ hK
+    have he := hu _ hd ((edge_same_load_iff B _ H₀ T hd h₀ hs).mpr
+      (by rw [Matrix.add_mul, hk, add_zero]))
+    exact add_left_cancel (he.trans (add_zero H₀).symm)
+  · intro hinj H hH hw
+    apply sub_eq_zero.mp
+    apply hinj (H - H₀) ((edgeVariations n).sub_mem hH h₀)
+    rw [Matrix.sub_mul, (edge_same_load_iff B _ H₀ T hH h₀ hs).mp hw, sub_self]
+
+theorem edge_readout (B H T Y R : Matrix n n ℝ) (hH : isSymmOffDiag H)
+    (hY : isSymmOffDiag Y) (ht : edgeStiffness (capacityCore B) H = T)
+    (hr : edgeStiffness (capacityCore B) Y = R) :
+    trace (R.transpose * H) = trace (Y.transpose * T) := by
+  subst T R
+  rw [← trace_transpose ((edgeStiffness _ Y).transpose * H), transpose_mul,
+    transpose_transpose, edge_pairing B H Y hH hY, edge_pairing B Y H hY hH,
+    ← trace_transpose ((H * B).transpose * (Y * B)), transpose_mul, transpose_transpose]
+
+theorem edge_readout_free (B H₀ T R : Matrix n n ℝ) (h₀ : isSymmOffDiag H₀)
+    (hs : edgeStiffness (capacityCore B) H₀ = T) (hR : isSymmOffDiag R)
+    (hno : ¬ ∃ Y, isSymmOffDiag Y ∧ edgeWeak (capacityCore B) Y R) :
+    ∃ K : Matrix n n ℝ, isSymmOffDiag K ∧ K * B = 0 ∧
+      ∀ r : ℝ, ∃ a : ℝ, isSymmOffDiag (H₀ + a • K) ∧
+        edgeWeak (capacityCore B) (H₀ + a • K) T ∧ trace (R.transpose * (H₀ + a • K)) = r := by
+  obtain ⟨K, hK, hz, hp, _⟩ := (edge_impossible_iff B R hR).mp hno
+  have ht : 0 < trace (R.transpose * K) := by
+    rw [← trace_transpose (R.transpose * K), transpose_mul, transpose_transpose]
+    exact hp
+  refine ⟨K, hK, hz, fun r => ?_⟩
+  let a := (r - trace (R.transpose * H₀)) / trace (R.transpose * K)
+  have hd : isSymmOffDiag (H₀ + a • K) :=
+    (edgeVariations n).add_mem h₀ ((edgeVariations n).smul_mem a hK)
+  refine ⟨a, hd, (edge_same_load_iff B _ H₀ T hd h₀ hs).mpr ?_, ?_⟩
+  · rw [Matrix.add_mul, Matrix.smul_mul, hz, smul_zero, add_zero]
+  · rw [Matrix.mul_add, Matrix.mul_smul, trace_add, trace_smul, smul_eq_mul]
+    unfold a
+    rw [div_mul_cancel₀ _ ht.ne']
+    ring
+
+/-- Exact criterion for an independently reproducible linear reading.
+The converse uses a second solution with reading larger by one. -/
+theorem edge_readout_iff (B H₀ T R : Matrix n n ℝ) (h₀ : isSymmOffDiag H₀)
+    (hs : edgeStiffness (capacityCore B) H₀ = T) (hR : isSymmOffDiag R) :
+    (∀ H, isSymmOffDiag H → edgeWeak (capacityCore B) H T →
+      trace (R.transpose * H) = trace (R.transpose * H₀)) ↔
+    ∃ Y, isSymmOffDiag Y ∧ edgeWeak (capacityCore B) Y R := by
+  constructor
+  · intro hf
+    by_contra hno
+    obtain ⟨K, _, _, hall⟩ := edge_readout_free B H₀ T R h₀ hs hR hno
+    obtain ⟨a, hd, hw, hr⟩ := hall (trace (R.transpose * H₀) + 1)
+    rw [hf _ hd hw] at hr
+    linarith
+  · rintro ⟨Y, hY, hy⟩ H hH hw
+    have hT := hs ▸ edge_stiffness_output (capacityCore B) H₀
+    have he := (edge_weak_iff _ _ _ hY hR).mp hy
+    rw [edge_readout B H T Y R hH hY ((edge_weak_iff _ _ _ hH hT).mp hw) he,
+      edge_readout B H₀ T Y R h₀ hY hs he]
+
+end
+
 def edgeLeakP : Matrix (Fin 2) (Fin 2) ℝ :=
   ![![0, 1], ![1, 0]]
 
@@ -298,6 +475,135 @@ def edgeLeakH : Matrix (Fin 2) (Fin 2) ℝ :=
 theorem edge_projection_prevents_scalar_leakage :
     (edgeLeakH * edgeLeakP + edgeLeakP * edgeLeakH) 0 0 ≠ 0 := by
   norm_num [edgeLeakH, edgeLeakP, Matrix.add_apply, Matrix.mul_apply]
+
+/-! ## Two sites
+
+Use the same exchange as in the original leakage example. Every permitted
+variation has only one independent entry. Testing that entry classifies
+the sign for *every* P, including the two indefinite controls below.
+-/
+
+theorem edge_exchange_admissible : isSymmOffDiag edgeLeakH := by
+  constructor
+  · ext i j
+    fin_cases i <;> fin_cases j <;> rfl
+  · intro i
+    fin_cases i <;> rfl
+
+theorem edge_two_site (P H : Matrix (Fin 2) (Fin 2) ℝ) (hH : isSymmOffDiag H) :
+    edgeStiffness P H = (trace P / 2) • H := by
+  have hs : H 1 0 = H 0 1 := congr_fun (congr_fun hH.1 0) 1
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [edgeStiffness, symmOffDiagPart, Matrix.mul_apply, Fin.sum_univ_two,
+      trace_fin_two, hH.2, hs] <;> ring
+
+theorem edge_two_site_energy (P H : Matrix (Fin 2) (Fin 2) ℝ) (hH : isSymmOffDiag H) :
+    trace (H * edgeStiffness P H) = trace P * (H 0 1) ^ 2 := by
+  have hs : H 1 0 = H 0 1 := congr_fun (congr_fun hH.1 0) 1
+  rw [edge_two_site P H hH, Matrix.mul_smul, trace_smul, trace_fin_two (H * H)]
+  simp only [smul_eq_mul, Matrix.mul_apply, Fin.sum_univ_two, hH.2, hs]
+  ring
+
+theorem edge_two_site_nonneg_iff (P : Matrix (Fin 2) (Fin 2) ℝ) :
+    (∀ H, isSymmOffDiag H → 0 ≤ trace (H * edgeStiffness P H)) ↔ 0 ≤ trace P := by
+  constructor
+  · intro h
+    have he := h edgeLeakH edge_exchange_admissible
+    rw [edge_two_site_energy P _ edge_exchange_admissible] at he
+    simpa [edgeLeakH] using he
+  · intro hp H hH
+    rw [edge_two_site_energy P H hH]
+    exact mul_nonneg hp (sq_nonneg _)
+
+/-- A negative scalar P flips the sign. A negative diagonal entry alone
+does not force a negative edge energy, even though it excludes BBᵀ. -/
+theorem edge_two_site_signs :
+    let N : Matrix (Fin 2) (Fin 2) ℝ := -1
+    let D : Matrix (Fin 2) (Fin 2) ℝ := !![-1, 0; 0, 2]
+    (¬ ∃ B, D = capacityCore B) ∧
+    (∀ H, isSymmOffDiag H →
+      trace (H * edgeStiffness N H) = -2 * (H 0 1)^2 ∧
+      trace (H * edgeStiffness D H) = (H 0 1)^2) ∧
+    trace (edgeLeakH * edgeStiffness N edgeLeakH) < 0 ∧
+    (∀ H, isSymmOffDiag H → 0 ≤ trace (H * edgeStiffness D H)) := by
+  intro N D
+  refine ⟨?_, ?_, ?_, (edge_two_site_nonneg_iff D).mpr ?_⟩
+  · rintro ⟨B, he⟩
+    have hi := congr_fun (congr_fun he 0) 0
+    norm_num [D, capacityCore, Matrix.mul_apply, Fin.sum_univ_two] at hi
+    nlinarith [sq_nonneg (B 0 0), sq_nonneg (B 0 1)]
+  · intro H hH
+    rw [edge_two_site_energy N H hH, edge_two_site_energy D H hH]
+    norm_num [N, D, trace_fin_two]
+  · rw [edge_two_site_energy N _ edge_exchange_admissible]
+    norm_num [N, trace_fin_two, edgeLeakH]
+  · norm_num [D, trace_fin_two]
+
+def edgeLeakB : Matrix (Fin 2) (Fin 2) ℝ := !![1, 0; 1, 0]
+
+/-- Positive semidefinite capacity still leaks. The same singular B
+nevertheless gives a bijective operator on the permitted variations. -/
+theorem edge_capacity_leakage :
+    let H := edgeLeakH
+    let P := capacityCore edgeLeakB
+    let M := H * P + P * H
+    P = !![1, 1; 1, 1] ∧ M = (2 : ℝ) • P ∧ (∀ i, M i i = 2) ∧
+      symmOffDiagPart M = (2 : ℝ) • H ∧
+      trace ((symmOffDiagPart M).transpose * symmOffDiagPart M) = 8 ∧
+      trace (H * edgeStiffness P H) = 2 ∧
+      ∀ X, isSymmOffDiag X → edgeStiffness P X = X := by
+  intro H P M
+  have hp : P = !![1, 1; 1, 1] := by
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp only [P, capacityCore, Matrix.mul_apply, Fin.sum_univ_two, transpose_apply] <;>
+      norm_num [edgeLeakB]
+  have hm : M = (2 : ℝ) • P := by
+    unfold M
+    rw [hp]
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp only [Matrix.add_apply, Matrix.mul_apply, Fin.sum_univ_two, smul_apply, smul_eq_mul] <;>
+      norm_num [H, edgeLeakH]
+  have hs : symmOffDiagPart M = (2 : ℝ) • H := by
+    rw [hm, hp]
+    ext i j
+    fin_cases i <;> fin_cases j <;> norm_num [symmOffDiagPart, H, edgeLeakH]
+  have hall (X) (hx : isSymmOffDiag X) : edgeStiffness P X = X := by
+    rw [edge_two_site P X hx, hp]
+    norm_num [trace_fin_two]
+  have hn : trace (H * H) = 2 := by
+    norm_num [H, edgeLeakH, trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
+  refine ⟨hp, hm, ?_, hs, ?_, ?_, hall⟩
+  · intro i
+    rw [hm, hp]
+    fin_cases i <;> norm_num
+  · rw [hs, transpose_smul, show H.transpose = H from edge_exchange_admissible.1,
+      Matrix.smul_mul, Matrix.mul_smul, trace_smul, trace_smul, hn]
+    norm_num
+  · rw [hall _ edge_exchange_admissible, hn]
+
+/-- The zero probe hides an inadmissible input. At B = I its diagonal
+is lost by the projection, so its putative energy identity fails. -/
+theorem edge_diagonal_failure :
+    let I : Matrix (Fin 2) (Fin 2) ℝ := 1
+    trace (I * symmOffDiagPart 0) = trace (I * 0) ∧
+      (¬ ∀ M, trace (I * symmOffDiagPart M) = trace (I * M)) ∧
+      trace (I * edgeStiffness (capacityCore I) I) = 0 ∧
+      trace ((I * I).transpose * (I * I)) = 2 := by
+  intro I
+  have hz : symmOffDiagPart (0 : Matrix (Fin 2) (Fin 2) ℝ) = 0 := by
+    ext i j
+    simp [symmOffDiagPart]
+  refine ⟨by rw [hz], ?_, ?_, ?_⟩
+  · rw [symmOffDiag_projection_trace_iff]
+    intro hi
+    simpa [I] using hi.2 0
+  · have he := edge_stiffness_output (capacityCore I) I
+    rw [show I * edgeStiffness (capacityCore I) I = edgeStiffness (capacityCore I) I
+      from Matrix.one_mul _, trace_fin_two, he.2, he.2, add_zero]
+  · norm_num [I, trace_fin_two]
 
 /-- The edge-stiffness construction closes: the capacity core `B Bᵀ` is symmetric for every base
 matrix (instantiates the proved `capacityCore_symmetric`). -/
