@@ -731,10 +731,95 @@ def tape_locality():
     return checked
 
 
+def three_rights():
+    """Same visible L/HL/HH reader, changing a single physical obligation."""
+    letters = tuple(product(range(2),repeat=2))
+    tested = 0
+    for n in range(1,8):
+        extra = {}
+        restricted = set()
+        leaf_only = Counter()
+        for word in product(letters,repeat=n):
+            # Read the second coordinate at the visible port only after H.
+            tape = tuple((1+y) if x else 0 for x,y in word)
+            hidden = tuple(y for x,y in word if not x)
+            bits = iter(hidden)
+            recovered = tuple((1,t-1) if t else (0,next(bits)) for t in tape)
+            assert recovered == word
+            extra.setdefault(tape,set()).add(hidden)
+            if (0,1) not in word:
+                assert tape not in restricted
+                restricted.add(tape)
+                assert tuple((1,t-1) if t else (0,0) for t in tape) == word
+            leaf_only[tape] += 1
+            tested += 1
+        assert max(map(len,extra.values())) == 2**n
+        assert len(restricted) == len(leaf_only) == 3**n
+        assert leaf_only[(0,)*n] == 2**n
+    return tested
+
+
+def variable_memory():
+    """Independent specification of old answers before choosing any tile code."""
+    def questions(m,s,x):
+        if x == 2 and s == m-1:
+            return None
+        # Ask which input occurred and the required old counter class.
+        return (x,0 if x == 3 and s < 2 else s)
+
+    def position(m,s,x):
+        return (s,m+s,2*m+s,3*m-1+max(0,s-1))[x]
+
+    rows = 0
+    for m in range(2,65):
+        classes = {}
+        by_rank = {}
+        for s,x in product(range(m),range(4)):
+            answer = questions(m,s,x)
+            if answer is None:
+                continue
+            index = position(m,s,x)
+            assert classes.setdefault(answer,index) == index
+            assert by_rank.setdefault(index,answer) == answer
+            rows += 1
+        assert sorted(classes) == [by_rank[i] for i in range(len(classes))]
+        assert set(by_rank) == set(range(4*m-2))
+        codes = {divmod(j,m+1) for j in by_rank}
+        assert len(codes) == len(classes)
+        assert (max(z for z,t in codes) >= 3) == (m >= 6)
+        if m >= 5:
+            assert {t for z,t in codes if z == 0} == set(range(m+1))
+
+    # A predeclared logical state update, independent of the write protocol.
+    # The logical record keeps the first quotient and the second answer.
+    old = sorted({q for s,x in product(range(5),range(4))
+                  if (q := questions(5,s,x)) is not None})
+    histories = Counter()
+    encodings = {}
+    for s,x,y in product(range(5),range(4),range(4)):
+        first = questions(5,s,x)
+        if first is None:
+            continue
+        label,current = divmod(old.index(first),6)
+        second = questions(6,current,y)
+        if second is None:
+            continue
+        profile = label,second
+        histories[profile] += 1
+        code = label,divmod(position(6,current,y),7)
+        assert encodings.setdefault(code,profile) == profile
+    assert len(old) == 3*6 == 18
+    assert 3**2 * 7 < len(histories) == len(encodings) == 66
+    assert max(z for (_, (z,_)) in encodings) == 3
+    return rows,sum(histories.values()),len(histories)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so the assertions are enabled.")
     controls()
+    print("three separate obligations: inputs =", three_rights())
+    print("variable memory: rows, histories, profiles =", variable_memory())
     print("tape, independent reverse reading: inputs =", tape_locality())
     print("quarter boundary and zero return: inputs =", quarter_examples())
     print("balanced transition tables with initial state =", return_by_incoming())

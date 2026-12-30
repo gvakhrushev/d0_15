@@ -887,6 +887,111 @@ theorem tape_bound [Nonempty U] (move : U × X → Y × C)
 
 end TapeCount
 
+/-- Four logical calls of the comparator, two possible verdicts. -/
+theorem four_calls {P : VerificationProtocol} (V : VerificationContract P) :
+    ∃ r : Bool → P.Record, Function.Injective r ∧
+      ∀ l c i j, P.compare l c (r i) (r j) = xor i j := by
+  obtain ⟨a,b,hab⟩ := V.state_nontrivial.exists_pair_ne
+  let u : Bool → P.State := fun i => if i then b else a
+  have hu : Function.Injective u := by
+    intro i j
+    cases i <;> cases j <;> simp [u, hab, Ne.symm hab]
+  refine ⟨P.record ∘ u,(record_injective V).comp hu,?_⟩
+  intro l c i j
+  simp only [Function.comp_apply, V.correct, Ne, hu.eq_iff]
+  cases i <;> cases j <;> decide
+
+namespace Cut
+
+/-- The visible leaf is L on 00 and 01, HL on 10, HH on 11. -/
+def leaf (p : PairBits) : Fin 3 := if p.1 then (if p.2 then 2 else 1) else 0
+def extra (p : PairBits) : Bool := !p.1 && p.2
+def recover (t : Fin 3) (e : Bool) : PairBits :=
+  if t = 0 then (false,e) else (true,decide (t = 2))
+
+theorem three_readings :
+    (∀ p, recover (leaf p) (extra p) = p) ∧
+    (∀ p, p ≠ (false,true) → recover (leaf p) false = p) ∧
+    leaf (false,false) = leaf (false,true) ∧
+    (∀ t, leaf (recover t false) = t) := by
+  refine ⟨?_,?_,rfl,by decide⟩
+  · rintro ⟨i,j⟩
+    cases i <;> cases j <;> rfl
+  · rintro ⟨i,j⟩
+    cases i <;> cases j <;> decide
+
+/-- On the all-L visible tape every n-bit second coordinate is still possible.
+If later comparisons distinguish it, a fixed finite side register cannot suffice. -/
+theorem no_uniform_memory (Z : Type) [Fintype Z] :
+    ¬ ∀ n : ℕ, ∃ enc : (Fin n → Bool) → Z, Function.Injective enc := by
+  intro h
+  obtain ⟨enc,he⟩ := h (Fintype.card Z)
+  have low := Fintype.card_le_of_injective enc he
+  simp at low
+  exact (Nat.not_le_of_gt (Nat.lt_two_pow_self (n := Fintype.card Z))) low
+
+/-- A fixed cut, all observable classes realised, arbitrary recoding allowed.
+The type of classes is determined by the required future answers. -/
+theorem exact_capacity {W R : Type} [Fintype R] [Nonempty R] (profile : W → R)
+    (onto : Function.Surjective profile) (b k : ℕ) :
+    (∃ (write : W → Fin b × Fin k) (read : Fin b × Fin k → R),
+      ∀ w, read (write w) = profile w) ↔ Fintype.card R ≤ b * k := by
+  classical
+  constructor
+  · rintro ⟨write,read,ok⟩
+    have h : Function.LeftInverse read (write ∘ Function.surjInv onto) := by
+      intro r
+      exact (ok _).trans (Function.surjInv_eq onto r)
+    simpa [Fintype.card_prod] using Fintype.card_le_of_injective _ h.injective
+  · intro h
+    obtain ⟨f⟩ : Nonempty (R ↪ Fin b × Fin k) :=
+      Function.Embedding.nonempty_of_card_le (by simpa [Fintype.card_prod] using h)
+    exact ⟨f ∘ profile, Function.invFun f, fun w => Function.leftInverse_invFun f.injective _⟩
+
+/-- u counts unavailable rows and j counts the reduction in the number of
+required profiles. The cut is frozen before looking for a code. -/
+theorem force_four {m u j r b k : ℕ} (count : r + j + u = 4*m)
+    (budget : r ≤ b*k) (marks : b ≤ 4) (gap : u+j+3*k < 4*m) : b = 4 := by
+  by_contra h
+  have low := Nat.mul_le_mul_right k (show b ≤ 3 by omega)
+  omega
+
+def admitted (m s x : ℕ) : Prop := s < m ∧ x < 4 ∧ ¬(x = 2 ∧ s+1 = m)
+
+def index (m s x : ℕ) : ℕ :=
+  if x = 0 then s else if x = 1 then m+s else if x = 2 then 2*m+s
+  else 3*m-1+(s-1)
+
+/-- Only old 0 versus old 1 under input 3 ceases to be a required distinction. -/
+theorem index_eq {m s t x y : ℕ} (hm : 2 ≤ m) (hs : admitted m s x) (ht : admitted m t y) :
+    index m s x = index m t y ↔ x = y ∧ (s = t ∨ (x = 3 ∧ s < 2 ∧ t < 2)) := by
+  unfold admitted at hs ht
+  unfold index
+  split_ifs <;> omega
+
+theorem index_range {m : ℕ} (hm : 2 ≤ m) (i : ℕ) :
+    (∃ s x, admitted m s x ∧ index m s x = i) ↔ i < 4*m-2 := by
+  constructor
+  · rintro ⟨s,x,h,rfl⟩
+    unfold admitted at h
+    unfold index
+    split_ifs <;> omega
+  · intro hi
+    by_cases h : i < m
+    · exact ⟨i,0,by unfold admitted; omega,by simp [index]⟩
+    by_cases h' : i < 2*m
+    · refine ⟨i-m,1,by unfold admitted; omega,?_⟩
+      simp [index]; omega
+    by_cases h'' : i < 3*m-1
+    · refine ⟨i-2*m,2,by unfold admitted; omega,?_⟩
+      simp [index]; omega
+    · refine ⟨i-(3*m-1)+1,3,by unfold admitted; omega,?_⟩
+      simp [index]; omega
+
+theorem five_six (m : ℕ) : 3*(m+1) < 4*m-2 ↔ 6 ≤ m := by omega
+
+end Cut
+
 end D0.EventMemory.Scope
 #print axioms D0.EventMemory.Scope.verification_does_not_force_four
 #print axioms D0.EventMemory.Scope.pair_data_insufficient
@@ -924,3 +1029,11 @@ end D0.EventMemory.Scope
 #print axioms D0.EventMemory.Scope.Tape.variant
 #print axioms D0.EventMemory.Scope.tape_count
 #print axioms D0.EventMemory.Scope.tape_bound
+#print axioms D0.EventMemory.Scope.four_calls
+#print axioms D0.EventMemory.Scope.Cut.three_readings
+#print axioms D0.EventMemory.Scope.Cut.no_uniform_memory
+#print axioms D0.EventMemory.Scope.Cut.exact_capacity
+#print axioms D0.EventMemory.Scope.Cut.force_four
+#print axioms D0.EventMemory.Scope.Cut.index_eq
+#print axioms D0.EventMemory.Scope.Cut.index_range
+#print axioms D0.EventMemory.Scope.Cut.five_six
