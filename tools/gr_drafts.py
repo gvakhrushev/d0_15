@@ -379,6 +379,15 @@ def check_paths(batch, paths):
         if paths != expected:
             raise ValueError("Only the B10c replay, input reader, tests and draft note may change")
         return work + "B10c/RESULT_RU.md"
+    if batch in {"december-m1-one-reading", "december-m1-fixed-comparison"}:
+        folder = PACKAGE + "work/D8/M1/"
+        if batch == "december-m1-one-reading":
+            names = ("ONE_READING_RU.md", "check_one_reading.py", "one_reading.txt")
+        else:
+            names = ("FIXED_COMPARISON_RU.md", "check_fixed_comparison.py")
+        if paths != {folder + name: ("000000", "100644", "A") for name in names}:
+            raise ValueError("Expected only the reviewed additions for this D8 comparison")
+        return GUIDE
     if batch == "december-m1-amplitude":
         folder = PACKAGE + "work/D8/M1/"
         names = ("AMPLITUDE_RU.md", "check_amplitude.py", "amplitude.txt")

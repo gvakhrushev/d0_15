@@ -204,6 +204,8 @@ label nor a digest supplied in a PR description grants permission. The command
 | `core-charge-rates` | `68830db807acc9ddc7b5a5424be7d9e9a5d44aab2b26c9b89c1e52206be6a92d` | Charged entropy derivatives and prescribed running rates (8 paths) |
 | `core-condensed-metrics` | `da552a30b753cf4b8ae588dd15a4996012b05737aebf4a063f415db649d6ffd0` | Sequence completeness and finite grid state comparisons (8 paths) |
 | `core-descent-and-metrics` | `6166008e434d2ef0f7a4e6d984521c66458a4243305fefb8d66ff18cf2c59606` | Metric descent, symmetric perturbations and pointwise model identities (8 paths) |
+| `december-m1-one-reading` | `275bedeaa3b0ed9df3a12e217bf97044f6cc64b006b31150bbcecb2be0661574` | A single bounded reading and the letter clock in [PR 674](https://github.com/gvakhrushev/d0_15/pull/674) (3 paths) |
+| `december-m1-fixed-comparison` | `50920ff53a6105620a989e95d915b7d258e79c296f54d0e68992757446d7545f` | A fixed reference and the signed comparison in [PR 676](https://github.com/gvakhrushev/d0_15/pull/676) (2 paths) |
 | `december-m1-amplitude` | `6992a53cc8b2cb4be7ead1a2bca931cc6361874dc816c6cee7705b6dd945ab26` | Occupied addresses, amplitude and finite counterexamples in [PR 633](https://github.com/gvakhrushev/d0_15/pull/633) (3 paths) |
 | `december-additions` | `161119d6c92b622d349a3898bef1f9851bbc89f7bb8759b01fa82f9a2f36b377` | C3, D8 and D10 working files with a draft notice and separate replay (12 paths) |
 | `comparison-receipts` | `4796612ea95dbb5988fa22ec9d32110cc83e92dc5c54531512f2432e3d435cee` | Two prior bills and delayed credit in [PR 535](https://github.com/gvakhrushev/d0_15/pull/535) after [PR 632](https://github.com/gvakhrushev/d0_15/pull/632) |
@@ -274,6 +276,20 @@ are checked separately in each of the three planes. This calculation leaves
 cross-coupled completions and disconnected finite-amplitude branches open.
 The programs retain their research status. No application or decision of
 the accepted family changes.
+
+**D8 readings and reference selection.**
+
+> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+
+[PR 674](https://github.com/gvakhrushev/d0_15/blob/4a80b97147af1687198388ca2b7c317625faefcd/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/ONE_READING_RU.md)
+tests whether one reading can separate the two cases when the proposed
+routes are available. A clock that requires a decision on the first
+letter can forbid an exchange allowed after a delay.
+[PR 676](https://github.com/gvakhrushev/d0_15/blob/7d729ea11131de404f41e9ca1290bed3323cd27d/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/FIXED_COMPARISON_RU.md)
+fixes the reference for a local comparison. An observer with access to
+the whole record can have more information than the local holder.
+The receipts cover separate additions. Neither changes the ledger,
+the calibration of the accepted family or the status of its proof.
 
 **Address assignments and the response in [#633](https://github.com/gvakhrushev/d0_15/pull/633).**
 
