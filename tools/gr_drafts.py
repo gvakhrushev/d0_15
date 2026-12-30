@@ -298,6 +298,9 @@ def check_paths(batch, paths):
         # The three programs retain their Research-only docstrings. The detailed
         # notice in the guide is pinned before delivery and cannot be edited here.
         return GUIDE
+    if batch == "comparison-funding":
+        # The paths match the previous revision. verify() checks each receipt under its own name.
+        return check_paths("comparison-reserve", paths)
     if batch == "comparison-reserve":
         folder = guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/"
         files = ("PRECISION_COST_RU.md", "PRICE_OF_ORDER_RU.md",

@@ -184,6 +184,7 @@ label nor a digest supplied in a PR description grants permission. The command
 
 | Batch | Reviewed change (SHA-256) | Contents |
 | --- | --- | --- |
+| `comparison-funding` | `b42027b491c65f67107526d861f6627b4fcc9a57a70eefbb6c73090c91a38607` | Late reading and funding windows in [PR 535](https://github.com/gvakhrushev/d0_15/pull/535) after [PR 611](https://github.com/gvakhrushev/d0_15/pull/611) |
 | `comparison-reserve` | `3ab1cb62b72e15ade31cb14d7d8bbeeb6c64ee512c3bbc436a9893c375ad10b4` | Four revisions on late comparisons in [PR 535](https://github.com/gvakhrushev/d0_15/pull/535) following [PR 609](https://github.com/gvakhrushev/d0_15/pull/609) |
 | `december-b` | `0b43411e51333bae73899e5faa390d2191b16b4becf41430c966b76bf7460fd6` | B1, B2, B4, B44-front and the original study (993 paths) |
 | `december-c` | `f4d15c57a9dd42ddd7553604692ee8dbd79a0a116e7087270e36ab5668990561` | C1 through C12 (1370 paths) |
@@ -322,6 +323,18 @@ updates two notes, one Lean file and one finite check from [#609](https://github
 In §6т, equations (102)–(109) assume the right to request a late comparison
 and a common reserve that can be carried forward. Whether M1 supplies these
 conditions remains open.
+
+**Late reading and funding windows in [#535](https://github.com/gvakhrushev/d0_15/pull/535).**
+
+> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+
+The [fourth snapshot](https://github.com/gvakhrushev/d0_15/tree/2902b82619799ee92bb96473c245cfd2f501ff25/02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29)
+updates the four files of [#611](https://github.com/gvakhrushev/d0_15/pull/611).
+Equations (110)–(132) concern late readings, the cost of a new start and
+the transfer of unused work. The criterion in (129) uses both bounds on
+funding over time. The paired test in (132) assumes that the old comparison
+can still be requested. The right to make these requests and the full
+physical account remain open.
 
 The B4-09 follow-up preserves [the original B snapshot](https://github.com/gvakhrushev/d0_15/pull/518)
 and its expected outputs in Git. It restores three definitions from

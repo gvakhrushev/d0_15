@@ -2164,6 +2164,30 @@ class AssemblyTests(unittest.TestCase):
             with self.subTest(extra=extra), self.assertRaises(ValueError):
                 d.check_paths(key, {**paths, extra: add})
 
+    def test_funding_and_reserve_receipts_are_not_interchangeable(self):
+        import gr_drafts as d
+
+        folder = d.guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/"
+        paths = {folder + name: ("100644", "100644", "M") for name in (
+            "PRECISION_COST_RU.md", "PRICE_OF_ORDER_RU.md", "Preparation.lean",
+            "check_scene_clock.py")}
+        receipts = {"comparison-reserve": "1" * 64, "comparison-funding": "2" * 64}
+        guide = d.NOTICE + "\n" + "".join(
+            f"| `{name}` | `{value}` | reviewed |\n" for name, value in receipts.items())
+        done = {"assembly_complete": True}
+        change = dict(base="base", ref="head", before=done, after=done, gained=[], lost=[],
+                      reviewed_exclusions=[], scope="GR dependency")
+        for name, digest in receipts.items():
+            with self.subTest(batch=name), patch.object(d.guard, "GitTree", return_value=lambda _: guide), \
+                    patch.object(d, "receipt", return_value=(digest, paths)):
+                result = d.verify(self.root, change, name, "CONTROL-PLANE")
+                self.assertEqual((result["batch"], result["receipt"]), (name, digest))
+                other, = set(receipts) - {name}
+                with self.assertRaisesRegex(ValueError, "receipt"):
+                    d.verify(self.root, change, other, "CONTROL-PLANE")
+                with self.assertRaises(ValueError):
+                    d.check_paths(name, {**paths, "README.md": ("100644", "100644", "M")})
+
     def test_retained_reserve_requires_four_existing_regular_files(self):
         import gr_drafts as d
 
