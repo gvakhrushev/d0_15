@@ -29,7 +29,8 @@ PINS = {
         "8f32214f018417c6e8f3e701a381256093dd612f770277cfcb7babe1a2ac95c0",
 }
 MODULES = ("Fixed Local Transfer Instrument Angle Rotations Orbit Steering Application BookRead "
-           "Digits Tickets Irrational Wire TwoStops Sampler Model Protocol Precision").split()
+           "Digits Tickets Irrational Wire TwoStops Sampler Model Protocol Precision "
+           "Cells Optimum Sharp StartCost Continuation").split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 TARGETS = {
     "D0Audit.Splitter.Rig.forced",
@@ -47,6 +48,12 @@ TARGETS = {
     "D0Audit.Splitter.realized",
     "D0Audit.Splitter.Device.Protocol.square",
     "D0Audit.Splitter.Device.Protocol.tail",
+    "D0Audit.Splitter.optimal_nested",
+    "D0Audit.Splitter.optimal_capacity",
+    "D0Audit.Splitter.optimal_full",
+    "D0Audit.Splitter.Device.Protocol.optimal_bound",
+    "D0Audit.Splitter.Device.Protocol.start_lower_bound",
+    "D0Audit.Splitter.Device.Protocol.finite_test",
 }
 NEGATIVE = """
 open D0Audit.Splitter

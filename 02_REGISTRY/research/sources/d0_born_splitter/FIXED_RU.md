@@ -115,6 +115,7 @@ $$
 
 ```sh
 python3 -I -B -OO 02_REGISTRY/research/sources/d0_born_splitter/controls.py
+python3 -I -B -OO 02_REGISTRY/research/sources/d0_born_splitter/reader.py
 python3 -I -B -OO 02_REGISTRY/research/sources/d0_born_splitter/replay.py
 ```
 
