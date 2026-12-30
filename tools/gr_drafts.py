@@ -123,6 +123,10 @@ TRACK_BATCHES = {
         34: ("vp_track34_two_verifier_contradiction_seams.py",
              ("D0.Condensed.TwoVerifierContradictionSeams",)),
     }),
+    "core-local-evidence": ((34, "vp_track34_two_verifier_contradiction_seams.py"), {
+        35: ("vp_track35_resource_closure_and_42_realization.py",
+             ("D0.Condensed.ResourceClosedChannelBound", "D0.Condensed.CondensedGRFinish42Realization")),
+    }),
 }
 
 

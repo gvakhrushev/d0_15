@@ -2219,6 +2219,9 @@ class AssemblyTests(unittest.TestCase):
     def test_comparison_boundaries_draft_preserves_sources_and_existing_checks(self):
         self.check_example_batch("core-comparison-boundaries", 7, 33, "vp_track33_two_verifier_condensed_gr_finish.py")
 
+    def test_local_evidence_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-local-evidence", 8, 34, "vp_track34_two_verifier_contradiction_seams.py")
+
     def check_example_batch(self, batch, count, previous, script_before):
         import gr_drafts as d
 
