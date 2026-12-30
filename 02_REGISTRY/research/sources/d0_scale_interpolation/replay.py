@@ -16,8 +16,6 @@ PINS = {
         "4e8b18dc5aef1fe66e9b498b0fb597f932e603225e94bb81f469c995a37a38cd",
     PROJECT / "D0/Bridge/Assumptions/SmoothInterpolation.lean":
         "80dc7db1915da754c331ea59c17127142b3c44f82a64358787e196c91e70e957",
-    PROJECT / "D0/Bridge/InterpretationSpine.lean":
-        "4cd7d89568be754e6fbc968487da5cc8a1fbea230d7f14ae11aeb4dda818abbb",
     PROJECT / "D0/GRClosure/TypedBridgeInterfaces.lean":
         "7d83e6b5775bb7289fd25d3ef16dc0da1f86991101f420f34b78f41f9cefafb1",
     PROJECT / "D0/Condensed/GoldenRGFlow.lean":
@@ -31,6 +29,18 @@ PINS = {
     PROJECT / "lean-toolchain":
         "54727eec5cba149c18842e6deb5c41b369d66455c93ce135d7d5347c782b2325",
 }
+
+# The SI readout uses two files from one revision. Never allow cross-pairs.
+BRIDGE_FILES = (PROJECT / "D0/Bridge/SICalibrationClosure.lean",
+                PROJECT / "D0/Bridge/InterpretationSpine.lean")
+ORIGINAL = (
+    "5d85ec19221a8bca281702e0a320384a98b8943a30b3225e329d031cae943147",
+    "4cd7d89568be754e6fbc968487da5cc8a1fbea230d7f14ae11aeb4dda818abbb",
+)
+SI_READOUT = (
+    "5578e604f904a157013ac9f731115e2018dc827e8d5bfcbaa940bb29f8fbf0f9",
+    "eedf2d9c9296c6493d02084c787483bb73425379a22f91efab2f869a6338542a",
+)
 
 APPLICATION = """
     anchor Fits Step Composes phi_eq scale_zero scale_smooth reject_substitution
@@ -63,11 +73,19 @@ def check_axioms(output):
             raise ValueError(f"Unverified axiom list for {name}\n{output}")
 
 
-def main():
+def check_inputs():
     for src, digest in PINS.items():
         if sha256(src.read_bytes()).hexdigest() != digest:
             raise ValueError(f"SHA-256 mismatch for {src.relative_to(ROOT)}")
 
+    pair = tuple(sha256(src.read_bytes()).hexdigest() for src in BRIDGE_FILES)
+    if pair not in (ORIGINAL, SI_READOUT):
+        raise ValueError("Unverified pair of SICalibrationClosure and InterpretationSpine")
+    return pair
+
+
+def main():
+    pair = check_inputs()
     env = os.environ.copy()
     env.pop("LEAN_PATH", None)
     libs = subprocess.check_output(["lake", "env", "printenv", "LEAN_PATH"],
@@ -76,7 +94,17 @@ def main():
         tmp = Path(folder).resolve()
         env["LEAN_PATH"] = os.pathsep.join([str(tmp), libs])
         inspect = tmp / "Inspect.lean"
-        inspect.write_text("import Readback\n" +
+        # The .olean files are separate build products. Reject a leftover
+        # build from the other revision even if the source hashes match.
+        expected = "true" if pair == SI_READOUT else "false"
+        controls = f"""import Readback
+run_cmd do
+  let env ← Lean.getEnv
+  unless (env.contains `D0.Bridge.no_SI_predictor) == {expected} &&
+      (env.contains `D0.Bridge.anchored_SI_collision) == {expected} do
+    throwError "Stale SI bridge modules. Rebuild D0.Bridge.InterpretationSpine."
+"""
+        inspect.write_text(controls +
                            "".join(f"#print axioms {name}\n" for name in NAMES),
                            encoding="utf-8")
         for src in (WITNESS, HERE / "Application.lean", HERE / "Readback.lean", inspect):

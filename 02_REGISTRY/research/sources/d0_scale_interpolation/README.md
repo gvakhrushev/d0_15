@@ -4,11 +4,13 @@
 
 ## Что изменилось во входе
 
-База приложения `87917175fbd61dd132f8c3897316be63ed5391a0`. [Проверка](replay.py) фиксирует SHA-256 шести модулей D0, файла примера аудита, версии Lean и манифеста Lake на этой базе.
+База приложения [`87917175f`](https://github.com/gvakhrushev/d0_15/commit/87917175fbd61dd132f8c3897316be63ed5391a0). [Проверка](replay.py) сохраняет отпечатки исходной версии шкалы и учитывает совместное изменение двух модулей калибровки. Версия Lean, манифест Lake, пример аудита и пять остальных закреплённых модулей D0 совпадают в обеих редакциях.
+
+Для `SICalibrationClosure.lean` и `InterpretationSpine.lean` допускаются только две проверенные пары исходников из [исходной версии шкалы](https://github.com/gvakhrushev/d0_15/commit/5202426d22cda96a8882ab086eb65539042ae2c6) и [редакции с двумя калибровками](https://github.com/gvakhrushev/d0_15/commit/2819a8bf7a25a041824e70d61b8855458182a49c). Во второй редакции на одном и том же входе чтения шкалы по-прежнему нужно указать внешнюю калибровку СИ. Вывод о заданной функции шкалы не меняется. Если сборка осталась от другой редакции, проверка наличия `no_SI_predictor` и `anchored_SI_collision` останавливает повтор. Соберите обе узкие цели из раздела о повторе ниже.
 
 - На [срезе аудита](https://github.com/gvakhrushev/d0_15/blob/1cc7a6992de75eafaacb1e1072604421b3f9aca2/03_FORMALIZATION/D0/Bridge/Assumptions/SmoothInterpolation.lean) символы ℤ и ℝ стали неявными параметрами типов. Поле шкалы потребовало бы в том числе функцию из `Unit` в `Empty`. [Диагностика](../../../audit_2026_12_29/verification.md) относится к той версии.
 - [Исправление типа](https://github.com/gvakhrushev/d0_15/commit/f0d82e8d20ae482222431ee29d4611da088430e4) сохранилось. Теперь `scale : ℤ → ℝ`, а `interpolation_exists` по-прежнему допускает произвольное высказывание. Из [примера аудита](../../../audit_2026_12_29/inputs/SmoothWitness.lean) переносится только геометрическая кривая. `Readback.archived_curve` сверяет её на всех вещественных аргументах. У того примера другая β.
-- В [аффинном примере №540](https://github.com/gvakhrushev/d0_15/blob/07b1c2c96407bf8a826e9abf9913e10f6ae59421/03_FORMALIZATION/D0/GRClosure/TypedBridgeInterfaces.lean#L249-L271) условием стало равенство дискретной β величине $-c/\log φ$ для связи $g_0+cs$. Все шесть модулей совпали с этой версией побайтно.
+- В [аффинном примере №540](https://github.com/gvakhrushev/d0_15/blob/07b1c2c96407bf8a826e9abf9913e10f6ae59421/03_FORMALIZATION/D0/GRClosure/TypedBridgeInterfaces.lean#L249-L271) условием стало равенство дискретной β величине $-c/\log φ$ для связи $g_0+cs$. В исходной проверке шкалы шесть модулей совпали с этой версией побайтно.
 
 ## Сначала подмена, затем применение
 
@@ -16,7 +18,7 @@
 
 `Fits h G` требует гладкость каждого конечного порядка и точное совпадение с `h.scale` при каждом целом $k$. `attach` присоединяет это условие и доказательство к прежним, сохраняя `Coupling`, `scale` и `beta`. `phi_eq` и `scale_sample` переводят $G_0(k)$ в `phiScale Λ k` через определительное равенство двух φ и `Real.rpow_intCast`. Логарифм Λ здесь не нужен, допустимы также Λ = 0 и Λ < 0.
 
-`geometricInput` подставляет результат в [rgReadoutFromAnchors](../../../../03_FORMALIZATION/D0/Bridge/InterpretationSpine.lean#L65-L74) через `interpretationPackageFromAnchors`. Из `bundle.rg.smooth_bridge_conditional_ok` теорема `extract` получает гладкость, отсчёт шкалы и прежнее равенство β. `Readback.visible` сверяет точную форму поля, `negative_stage` извлекает $G_0(-2)=φ^2$ при Λ = 1 вместе с β на той же стадии. В `coherent` остаются исходные `core`, `siCalibration`, `noContinuumPromotion` и его доказательство.
+`geometricInput` подставляет результат в [rgReadoutFromAnchors](https://github.com/gvakhrushev/d0_15/blob/5202426d22cda96a8882ab086eb65539042ae2c6/03_FORMALIZATION/D0/Bridge/InterpretationSpine.lean#L65-L74) ([после изменения калибровки](https://github.com/gvakhrushev/d0_15/blob/2819a8bf7a25a041824e70d61b8855458182a49c/03_FORMALIZATION/D0/Bridge/InterpretationSpine.lean#L66-L75)) через `interpretationPackageFromAnchors`. Из `bundle.rg.smooth_bridge_conditional_ok` теорема `extract` получает гладкость, отсчёт шкалы и прежнее равенство β. `Readback.visible` сверяет точную форму поля, `negative_stage` извлекает $G_0(-2)=φ^2$ при Λ = 1 вместе с β на той же стадии. В `coherent` остаются исходные `core`, `siCalibration`, `noContinuumPromotion` и его доказательство.
 
 ## Можно ли восстановить нецелый отсчёт
 
