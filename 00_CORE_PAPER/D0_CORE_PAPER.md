@@ -165,6 +165,48 @@ a scalar tail bound alone, bounded tail coefficients suffice by absolute
 summability of the input. For example the constant row $a_j=1$ admits
 that bound although its coefficients never decay.
 
+### What can two reports establish?
+
+For [reports on the same probes](../03_FORMALIZATION/D0/Condensed/TwoVerifierReproducibilityDescent.lean),
+agreement means $v_i(a)=v_j(a)$ for every $i,j,a$. Disagreement is
+possible exactly when there are at least two indices, at least one
+probe and at least two available answers. Whenever an index exists,
+comparing every report with that one suffices. If all reports repeat
+the same incorrect answer, every equality still holds.
+
+A specific choice of probes gives a stronger interpretation. Take an
+effective epimorphism $\pi:S\to T$ of light profinite spaces and a
+continuous $f:S\to Z$. On each pair $(s,s')$ with $\pi(s)=\pi(s')$,
+return $f(s)$ and $f(s')$. Agreement on **all** pairs is equivalent
+to a unique continuous factorization $f=g\circ\pi$. The two reports
+here evaluate one function. The premise that the observer can compare
+all such pairs requires its own justification.
+
+The [four-coordinate example](../03_FORMALIZATION/D0/Condensed/CondensedGRFinishRealization.lean)
+uses a different test. At stage $n$ it takes a supplied vector $z_n$
+and sets a budget of one if $|z_{n,\mu}|\le 1/(n+1)$, zero otherwise.
+For counts $1$ and $0$ the reading is possible precisely at budget one.
+Thus the encoder has already decided the comparison. For $z_n=(1,0,0,0)$
+the first two directions give different verdicts at $n\ge1$.
+Both signs return the same verdict within each direction.
+
+Use the maximum norm, project $(w,u)$ onto $w$ and lift $w$ to $(w,0)$.
+At gain one the normalized functional is $z_n\cdot w+2^{-n}u$.
+Its difference from the pullback vanishes on every lifted vector.
+On $(0,1)$ it attains its norm $2^{-n}$. For the row estimate take
+$\alpha=1/2$, $a_{nj}=2^{-j}$ and $x_{nj}(w,u)=u$ at $j=n$, zero
+elsewhere. On unit vectors the budget is one and the tail from $n$
+is $2^{-n}u$. The lift has norm one, so the weighted error is $2^{1-n}$.
+
+Stationarity is equivalent to $z_n\to0$. Issuance requires every
+stage to pass. Taking $z_0=(2,2,2,2)$ and $z_n=0$ for $n>0$ separates
+the two. The [finite checks](../04_CERTIFICATES/vp_track33_two_verifier_condensed_gr_finish.py)
+also test the radial identity $rf'+f-1+\Lambda r^2=0$ for the Kottler
+profile. The same parameters allow both a zero and a nonzero vector.
+To identify this example with the reviewed family one would need to
+derive the vector from the physical equations and justify the allowed
+comparisons before and after the cut on the same history.
+
 ## 3. Algebraic identities and their limits
 
 * [Q8EYMBianchi](../03_FORMALIZATION/D0/GRClosure/Q8EYMBianchi.lean)

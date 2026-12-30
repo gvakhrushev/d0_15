@@ -46,6 +46,10 @@ check the remaining input.
 | A | [`ASSUMP-SMOOTH-COVARIANCE`](../03_FORMALIZATION/D0/Bridge/SmoothMetricBridge.lean) | `SMOOTH_LIMIT` | `D0-SMOOTH-001` |
 | A | [`ASSUMP-SMOOTH-HEATTRACE`](../03_FORMALIZATION/D0/Bridge/Assumptions/HeatTraceWeyl.lean) | `SMOOTH_LIMIT` | `D0-SMOOTH-001` |
 
+* The [two reports](../00_CORE_PAPER/D0_CORE_PAPER.md#what-can-two-reports-establish)
+  characterize descent when they compare one continuous readout on all
+  pairs above the same record. Access to those pairs is an assumption.
+  The four-coordinate example supplies a separate threshold at each stage.
 * [Grid coverage](../03_FORMALIZATION/D0/Condensed/TorusSpectralPropinquity.lean)
   bounds Hausdorff distance in a common metric space. Quantum convergence
   requires the appropriate algebras, state spaces and seminorms.
