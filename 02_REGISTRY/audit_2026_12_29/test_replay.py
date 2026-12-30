@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import os
+import runpy
 from pathlib import Path
 import shutil
 import subprocess
@@ -33,6 +34,34 @@ class AuditInventory(unittest.TestCase):
             digest = hashlib.sha256(path.read_bytes()).hexdigest()
             expected.append(f"{digest}  {name}")
         self.assertCountEqual((root / "SHA256SUMS").read_text().splitlines(), expected)
+
+
+    def test_declarations(self):
+        script = INPUTS.parent / "replay_declarations.py"
+        join = runpy.run_path(str(script))["declarations"]
+        ref = "CLAIM\tA\tD0.Example\tD0.x\ttheorem\tpropext\t\n"
+        other = ref.replace("\tA\t", "\tB\t")
+        typ = 'TYPE\tD0.x\ttrue\t∀ x, x = x\n'
+        log = ref + typ + other
+        source = ("https://github.com/gvakhrushev/d0_15/blob/"
+                  "1cc7a6992de75eafaacb1e1072604421b3f9aca2/03_FORMALIZATION/D0/Example.lean")
+        data = ('claim_id,module,name,kind,axioms,syntactic_bridges,is_prop,statement,source\r\n'
+                + ''.join(f'{key},D0.Example,D0.x,theorem,propext,,true,"∀ x, x = x",{source}\r\n'
+                          for key in "AB"))
+        self.assertEqual(join(log), data.encode("utf-8-sig"))
+        for bad in (ref, typ, log + typ, log + "error: stopped\n", log + "CLAIM\tA\n"):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                join(bad)
+
+        # A well-formed miniature log is still not the pinned audit.
+        with tempfile.TemporaryDirectory() as tmp:
+            src, dst = Path(tmp) / "log", Path(tmp) / "declarations.csv"
+            src.write_text(log, encoding="utf-8")
+            result = subprocess.run([sys.executable, "-I", "-B", "-O", script, src, dst],
+                                    capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("unexpected declarations.csv SHA-256", result.stderr)
+            self.assertFalse(dst.exists())
 
 
 class ReplayTests(unittest.TestCase):
