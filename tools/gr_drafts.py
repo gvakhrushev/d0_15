@@ -330,6 +330,12 @@ def check_paths(batch, paths):
         if paths != {p: ("000000", "100644", "A") for p in OBSERVATIONS_535}:
             raise ValueError("Only the forty reviewed additions from PR 535 may be delivered")
         return GUIDE
+    if batch == "december-m1-substitution":
+        folder = PACKAGE + "work/D8/M1/"
+        names = ("SUBSTITUTION_RU.md", "check_substitution.py", "substitution.txt")
+        if paths != {folder + name: ("000000", "100644", "A") for name in names}:
+            raise ValueError("Only the D8 substitution note, its check and its transcript may be added")
+        return GUIDE
     if batch == "december-m1-jump":
         folder = PACKAGE + "work/D8/M1/"
         edits = ("M1_LEDGER_RU.md", "check_m1.py", "replay.txt")
