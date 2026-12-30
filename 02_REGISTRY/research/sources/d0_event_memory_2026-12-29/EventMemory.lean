@@ -249,6 +249,397 @@ theorem reuse (s : S) {i : ℕ} (hi : D.live s i) :
 
 end Record
 end
+
+noncomputable section
+namespace Birth
+open Filter Topology
+
+/-- A compares equal twice, B first differs at the second read,
+C differs already at the first read. True codes agreement. -/
+inductive Test | A | B | C
+  deriving DecidableEq, Fintype
+
+open Test
+def one : Test → Bool | C => false | _ => true
+def both : Test → Bool | A => true | _ => false
+def keep (u v : Test) : Bool := xor (one u) (decide (u ≠ B ∧ v = B))
+
+/-- Keep a granted first read at the delayed difference. The competitor
+'both' sends the actual extended answers. The same comparisons pass. -/
+theorem same_comparison : ∀ u v : Test,
+    (xor (keep u v) (keep v u) = xor (both u) (both v)) ∧
+    (xor (one u) (one v) = xor (both u) (both v) →
+       keep u v = one u ∧ keep v u = one v) ∧
+    (keep u v ≠ one u → v = B) := by decide
+
+/-- Alter no bit when the old comparison works. Otherwise exactly
+one edit is possible on each side of the choice. Only BC affects the mean. -/
+def cost (x y : Bool) := (xor x y).toNat
+theorem choices : ∀ (u v : Test) (i j : Bool),
+    xor i j = xor (both u) (both v) →
+    cost i (one u) + cost j (one v) ≤ 1 →
+    (i.toNat + j.toNat = (keep u v).toNat + (keep v u).toNat ∨
+     ((u = B ∧ v = C ∨ u = C ∧ v = B) ∧ i = false ∧ j = false)) := by
+  intro u v i j
+  cases u <;> cases v <;> cases i <;> cases j <;> decide
+
+def step (x y r : ℝ) := x + x*(1-y)*((1-2*r)*(1-x)-x*y)
+
+/-- The six unordered pairs, weighted by their product frequencies.
+r counts the fraction of BC pairs sent to two L codes. -/
+theorem count (x y r : ℝ) :
+    let a := x*y
+    let b := x*(1-y)
+    let c := 1-x
+    a^2 + a*b + a*c + b^2 + 2*(1-r)*b*c = step x y r := by
+  dsimp [step]
+  ring
+
+theorem interior {x y r : ℝ} (hx : 0 < x ∧ x < 1) (hy : 0 < y ∧ y < 1)
+    (hr : 0 ≤ r ∧ r ≤ 1) : 0 < step x y r ∧ step x y r < 1 := by
+  have hb := mul_pos hx.1 (sub_pos.mpr hy.2)
+  have hc := sub_pos.mpr hx.2
+  have hxy := mul_pos hx.1 hy.1
+  have h1 : 0 < 1-x*(1-y) := by linarith
+  constructor
+  · rw [← count]
+    have := sub_nonneg.mpr hr.2
+    positivity
+  · have := mul_pos h1 hc
+    unfold step
+    linarith [mul_pos hb hxy, mul_nonneg hr.1 (mul_pos hb hc).le]
+
+/-- A scalar estimate used separately at each prefix. No uniform mixing
+rate over prefixes is required. -/
+theorem eventual_bound (e l : ℕ → ℝ) (N : ℕ) {d a b : ℝ}
+    (hd : 0 < d) (gap : a < b)
+    (h : ∀ n ≥ N, 0 ≤ e n ∧ d ≤ l n ∧ l n ≤ 1 ∧
+      e (n+1) ≤ (1-l n)*e n + l n*a) :
+    ∃ M, ∀ n ≥ M, e n ≤ b := by
+  have hit : ∃ n ≥ N, e n ≤ b := by
+    by_contra! hn
+    have drop : ∀ k : ℕ, e (N+k) ≤ e N - k*(d*(b-a)) := by
+      intro k
+      induction k with
+      | zero => simp
+      | succ k ih =>
+        obtain ⟨_,hl,_,ht⟩ := h (N+k) (by omega)
+        have he := hn (N+k) (by omega)
+        rw [← Nat.add_assoc, Nat.cast_succ]
+        linarith [mul_le_mul hl (show b-a ≤ e (N+k)-a by linarith)
+          (sub_nonneg.mpr gap.le) (hd.le.trans hl)]
+    obtain ⟨k,hk⟩ := exists_nat_gt (e N / (d*(b-a)))
+    have := (div_lt_iff₀ (mul_pos hd (sub_pos.mpr gap))).mp hk
+    linarith [drop k, (h (N+k) (by omega)).1]
+  obtain ⟨M,hm,he⟩ := hit
+  refine ⟨M,fun n hn => ?_⟩
+  induction n, hn using Nat.le_induction with
+  | base => exact he
+  | succ n hn ih =>
+    obtain ⟨_,hl,hu,ht⟩ := h n (hm.trans hn)
+    linarith [mul_le_mul_of_nonneg_left ih (sub_nonneg.mpr hu),
+      mul_le_mul_of_nonneg_left gap.le (hd.le.trans hl)]
+
+variable {S : Type*}
+
+/-- At an arbitrary history s, next s appends an agreement. Conditional
+frequencies need not agree across histories or across times. -/
+structure Run (next : S → S) (x r : S → ℕ → ℝ) : Prop where
+  initial : ∀ s, 0 < x s 0 ∧ x s 0 < 1
+  fraction : ∀ s n, 0 ≤ r s n ∧ r s n ≤ 1
+  update : ∀ s n, x s (n+1) = step (x s n) (x (next s) n) (r s n)
+
+namespace Run
+variable {next : S → S} {x r : S → ℕ → ℝ}
+variable (D : Run next x r)
+include D
+
+theorem inside (s : S) (n : ℕ) : 0 < x s n ∧ x s n < 1 := by
+  induction n generalizing s with
+  | zero => exact D.initial s
+  | succ n ih =>
+    rw [D.update]
+    exact interior (ih _) (ih _) (D.fraction _ _)
+
+theorem floor (hr : ∀ s, Tendsto (r s) atTop (𝓝 0)) (s : S) :
+    ∃ a > 0, ∃ N, ∀ n ≥ N, a ≤ x s n := by
+  obtain ⟨N,hN⟩ := eventually_atTop.mp ((hr s).eventually
+    (gt_mem_nhds (show (0:ℝ) < 1/4 by norm_num)))
+  let a := min (x s N) (1/3)
+  have ha : 0 < a := lt_min (D.inside s N).1 (by norm_num)
+  refine ⟨a,ha,N,fun n hn => ?_⟩
+  induction n, hn using Nat.le_induction with
+  | base => exact min_le_left _ _
+  | succ n hn ih =>
+    have hx := D.inside s n
+    have hy := D.inside (next s) n
+    have hb := mul_pos hx.1 (sub_pos.mpr hy.2)
+    have ht : 0 ≤ 1-x s n*(1-x (next s) n)*(1/2+x (next s) n) := by
+      linarith [mul_nonneg hx.1.le (sq_nonneg (x (next s) n - 1/4)), hx.2]
+    have h1 : r s n < 1/4 := hN n hn
+    have hl : 0 ≤ 1/2 - (1/2 + x (next s) n)*a := by
+      linarith [show a ≤ 1/3 from min_le_right _ _, mul_le_mul_of_nonneg_right hy.2.le ha.le]
+    rw [D.update,step]
+    linarith [mul_nonneg (sub_nonneg.mpr ih) ht, mul_nonneg hb.le hl,
+      mul_nonneg (sub_nonneg.mpr h1.le) (mul_pos hb (sub_pos.mpr hx.2)).le]
+
+theorem ceiling (hr : ∀ s, Tendsto (r s) atTop (𝓝 0)) (s : S) :
+    ∃ a > 0, ∃ N, ∀ n ≥ N, a ≤ 1 - x s n := by
+  obtain ⟨m,hm,N,hN⟩ := D.floor hr (next s)
+  let a := min (1 - x s N) (m/2)
+  have ha : 0 < a := lt_min (sub_pos.mpr (D.inside s N).2) (by linarith)
+  refine ⟨a,ha,N,fun n hn => ?_⟩
+  induction n, hn using Nat.le_induction with
+  | base => exact min_le_left _ _
+  | succ n hn ih =>
+    have hx := D.inside s n
+    have hy := D.inside (next s) n
+    have hb := mul_pos hx.1 (sub_pos.mpr hy.2)
+    have ht : 0 ≤ 1-x s n*(1-x (next s) n)*(1+x (next s) n) := by
+      linarith [mul_nonneg hx.1.le (sq_nonneg (x (next s) n)), hx.2]
+    have hl : 0 ≤ x (next s) n - (1+x (next s) n)*a := by
+      linarith [show a ≤ m/2 from min_le_right _ _, hN n hn,
+        mul_le_mul_of_nonneg_right hy.2.le ha.le]
+    rw [D.update,step]
+    linarith [mul_nonneg (sub_nonneg.mpr ih) ht, mul_nonneg hb.le hl,
+      mul_nonneg (D.fraction s n).1 (mul_pos hb (sub_pos.mpr hx.2)).le]
+
+
+omit D in
+theorem contraction {z y t u : ℝ}
+    (hz : 0 < z ∧ z < 1) (hy : 0 < y ∧ y < 1)
+    (ht : 0 ≤ t) (hu : |y-p| ≤ u) :
+    let l := z*(1-y)*(1+y)
+    |step z y t - p| ≤ (1-l)*|z-p| + l*(p*u + 2*t) := by
+  let b := z*(1-y)
+  let l := b*(1+y)
+  have hb : 0 < b := mul_pos hz.1 (sub_pos.mpr hy.2)
+  have hbl : b ≤ l := by unfold l; linarith [mul_pos hb hy.1]
+  have hl : l ≤ 1 := by
+    unfold l b
+    linarith [mul_nonneg hz.1.le (sq_nonneg y), hz.2]
+  have ident : step z y t - p =
+      (1-l)*(z-p) - b*p*(y-p) - 2*b*t*(1-z) := by
+    unfold step l b
+    linarith [congrArg (fun v : ℝ => z*(1-y)*v) p_unit_closure]
+  change |step z y t - p| ≤ (1-l)*|z-p| + l*(p*u + 2*t)
+  rw [ident]
+  have h1 := mul_le_mul_of_nonneg_left (le_abs_self (z-p)) (sub_nonneg.mpr hl)
+  have h2 := mul_le_mul_of_nonneg_left (neg_le_abs (z-p)) (sub_nonneg.mpr hl)
+  have h3 := mul_le_mul_of_nonneg_left ((le_abs_self (y-p)).trans hu)
+    (mul_pos hb p_positive).le
+  have h4 := mul_le_mul_of_nonneg_left ((neg_le_abs (y-p)).trans hu)
+    (mul_pos hb p_positive).le
+  have h5 := mul_le_mul_of_nonneg_right hbl
+    (show 0 ≤ p*u + 2*t by have := (abs_nonneg _).trans hu; have := p_positive; positivity)
+  have h6 := mul_nonneg (mul_nonneg hb.le ht) hz.1.le
+  have h7 := mul_nonneg (mul_nonneg hb.le ht) (sub_nonneg.mpr hz.2.le)
+  exact abs_le.mpr ⟨by linarith,by linarith⟩
+
+theorem bound (hr : ∀ s, Tendsto (r s) atTop (𝓝 0))
+    (k : ℕ) (s : S) :
+    ∃ N, ∀ n ≥ N, |x s n - p| ≤ ((3:ℝ)/4)^k := by
+  have hp : 0 < p := p_positive
+  have hp' : p < 3/4 := by
+    by_contra! h
+    nlinarith [p_unit_closure]
+  induction k generalizing s with
+  | zero =>
+    refine ⟨0, fun n _ => ?_⟩
+    rw [pow_zero]
+    have := D.inside s n
+    exact abs_le.mpr ⟨by linarith,by linarith⟩
+  | succ k ih =>
+    let u := ((3:ℝ)/4)^k
+    let c := (3/4-p)*u/4
+    have hu : 0 < u := by unfold u; positivity
+    have hc : 0 < c := by unfold c; have := sub_pos.mpr hp'; positivity
+    obtain ⟨N,hN⟩ := ih (next s)
+    obtain ⟨A,hA,NA,hNA⟩ := D.floor hr s
+    obtain ⟨B,hB,NB,hNB⟩ := D.ceiling hr (next s)
+    obtain ⟨M,hM⟩ := eventually_atTop.mp ((hr s).eventually (gt_mem_nhds hc))
+    refine eventual_bound (fun n => |x s n - p|)
+      (fun n => x s n*(1-x (next s) n)*(1+x (next s) n)) (N+NA+NB+M)
+      (a := p*u + 2*c) (mul_pos hA hB) ?_ ?_
+    · rw [pow_succ]
+      change p*u + 2*c < u*(3/4)
+      unfold c
+      linarith [mul_pos (sub_pos.mpr hp') hu]
+    intro n hn
+    have hx := D.inside s n
+    have hy := D.inside (next s) n
+    have hb := mul_pos hx.1 (sub_pos.mpr hy.2)
+    have hc' : r s n < c := hM n (by omega)
+    refine ⟨abs_nonneg _, ?_, ?_, ?_⟩
+    · linarith [mul_le_mul (hNA n (by omega)) (hNB n (by omega)) hB.le hx.1.le,
+        mul_pos hb hy.1]
+    · linarith [mul_nonneg hx.1.le (sq_nonneg (x (next s) n)), hx.2]
+    · dsimp only
+      rw [D.update]
+      exact (contraction hx hy (D.fraction s n).1 (hN n (by omega))).trans
+        (add_le_add le_rfl (mul_le_mul_of_nonneg_left
+          (add_le_add le_rfl (mul_le_mul_of_nonneg_left hc'.le (by norm_num)))
+          (mul_pos hb (by linarith)).le))
+
+theorem converges (hr : ∀ s, Tendsto (r s) atTop (𝓝 0)) (s : S) :
+    Tendsto (x s) atTop (𝓝 p) := by
+  apply Metric.tendsto_atTop.mpr
+  intro ε hε
+  obtain ⟨k,hk⟩ := exists_pow_lt_of_lt_one hε (show (3:ℝ)/4 < 1 by norm_num)
+  obtain ⟨N,hN⟩ := D.bound hr k s
+  exact ⟨N,fun n hn => by rw [Real.dist_eq]; exact lt_of_le_of_lt (hN n hn) hk⟩
+
+
+theorem necessary (hx : ∀ s, Tendsto (x s) atTop (𝓝 p)) (s : S) :
+    Tendsto (r s) atTop (𝓝 0) := by
+  have hp := p_positive
+  have ht : p < 1 := by nlinarith [p_unit_closure, sq_pos_of_pos hp]
+  have hnext : Tendsto (fun n => x s (n+1)) atTop (𝓝 p) :=
+    (hx s).comp (tendsto_add_atTop_nat 1)
+  have h := hx s
+  have k := hx (next s)
+  have i : Tendsto (fun _ : ℕ => (1:ℝ)) atTop (𝓝 1) := tendsto_const_nhds
+  have j : Tendsto (fun _ : ℕ => (2:ℝ)) atTop (𝓝 2) := tendsto_const_nhds
+  have lim := ((h.sub hnext).add ((h.mul (i.sub k)).mul ((i.sub h).sub (h.mul k)))).div
+    (((j.mul h).mul (i.sub k)).mul (i.sub h))
+    (by have := sub_pos.mpr ht; positivity)
+  have he : (p-p+p*(1-p)*(1-p-p*p))/(2*p*(1-p)*(1-p)) = 0 := by
+    rw [show 1-p-p*p=0 by linarith [p_unit_closure]]
+    ring
+  rw [he] at lim
+  refine lim.congr' (Eventually.of_forall fun n => ?_)
+  dsimp
+  have h0 := (D.inside s n).1
+  have h1 := sub_pos.mpr (D.inside s n).2
+  have h2 := sub_pos.mpr (D.inside (next s) n).2
+  rw [D.update,step]
+  apply (div_eq_iff (by positivity)).mpr
+  ring
+
+theorem iff_limit :
+    (∀ s, Tendsto (x s) atTop (𝓝 p)) ↔ ∀ s, Tendsto (r s) atTop (𝓝 0) :=
+  ⟨D.necessary,D.converges⟩
+
+theorem reuse (hr : ∀ s, Tendsto (r s) atTop (𝓝 0)) (s : S) {z : ℝ}
+    (hz : Tendsto (x s) atTop (𝓝 z)) :
+    (fun v => z*v) '' splitMasses z = splitMasses z := by
+  have he := tendsto_nhds_unique hz (D.converges hr s)
+  subst z
+  apply (heavy_branch_iff_golden _ _).mpr rfl
+  · by_contra! hn
+    nlinarith [p_unit_closure,p_positive]
+  · nlinarith [p_unit_closure,sq_pos_of_pos p_positive]
+
+
+theorem collapse (hr : ∀ s n, r s n = 1) (s : S) :
+    Tendsto (x s) atTop (𝓝 0) := by
+  have recu : ∀ w n, x w (n+1) =
+      x w n - x w n*(1-x (next w) n)*(1-x w n*(1-x (next w) n)) := by
+    intro w n
+    rw [D.update,hr,step]
+    ring
+  have anti : ∀ w, Antitone (x w) := by
+    intro w
+    apply antitone_nat_of_succ_le
+    intro n
+    have hw := D.inside w n
+    have hy := D.inside (next w) n
+    rw [recu]
+    exact sub_le_self _ (mul_nonneg (mul_pos hw.1 (sub_pos.mpr hy.2)).le
+      (by linarith [mul_pos hw.1 hy.1]))
+  let l := fun n => (1-x (next s) n)*(1-x s n*(1-x (next s) n))
+  let d := (1-x (next s) 0)*(1-x s 0)
+  have hd : 0 < d := mul_pos (sub_pos.mpr (D.inside _ _).2) (sub_pos.mpr (D.inside _ _).2)
+  have hlo : ∀ n, d ≤ l n := by
+    intro n
+    have hx := D.inside s n
+    have hy := D.inside (next s) n
+    apply mul_le_mul _ _ (sub_pos.mpr (D.inside s 0).2).le (sub_pos.mpr hy.2).le
+    · exact sub_le_sub_left (anti _ (Nat.zero_le n)) _
+    · linarith [anti s (Nat.zero_le n), mul_pos hx.1 hy.1]
+  apply Metric.tendsto_atTop.mpr
+  intro ε hε
+  have est : ∀ n ≥ 0, 0 ≤ x s n ∧ d ≤ l n ∧ l n ≤ 1 ∧
+      x s (n+1) ≤ (1-l n)*x s n + l n*0 := by
+    intro n _
+    have hx := D.inside s n
+    have hy := D.inside (next s) n
+    refine ⟨hx.1.le,hlo n,?_,?_⟩
+    · unfold l
+      linarith [mul_pos hx.1 (sq_pos_of_pos (sub_pos.mpr hy.2)),hy.1]
+    · rw [recu]
+      unfold l
+      exact le_of_eq (by ring)
+  obtain ⟨M,hm⟩ := eventual_bound (x s) l 0 hd (half_pos hε) est
+  refine ⟨M,fun n hn => ?_⟩
+  rw [Real.dist_eq, sub_zero, abs_of_pos (D.inside s n).1]
+  exact lt_of_le_of_lt (hm n hn) (half_lt_self hε)
+
+theorem deterministic (same : (∀ s n, r s n = 0) ∨ (∀ s n, r s n = 1))
+    (live : ∃ s, ¬ Tendsto (x s) atTop (𝓝 0)) :
+    ∀ s, Tendsto (x s) atTop (𝓝 p) := by
+  rcases same with h|h
+  · exact D.converges (fun s => by simp only [funext (h s)]; exact tendsto_const_nhds)
+  · obtain ⟨s,hs⟩ := live
+    exact False.elim (hs (D.collapse h s))
+
+omit D in
+theorem fair :
+    Run (fun _ : Unit => ()) (fun _ _ => 1/2) (fun _ _ => 1/4) := by
+  constructor <;> intros <;> norm_num [step]
+
+
+end Run
+
+/-- Store the previous history newest first. Future letters are consumed
+in reading order. -/
+def word (q : List Bool → ℕ → ℝ) (t : ℕ) (w : List Bool) : List Bool → ℝ
+  | [] => 1
+  | b :: s => (if b then q w t else 1 - q w t) * word q t (b :: w) s
+
+def lengthOf : List Bool → ℕ
+  | [] => 0
+  | b :: s => (if b then 1 else 2) + lengthOf s
+
+theorem joint {x r : List Bool → ℕ → ℝ}
+    (D : Run (fun w => true :: w) x r)
+    (hr : ∀ s, Tendsto (r s) atTop (𝓝 0)) (w v : List Bool) :
+    Tendsto (fun t => word x t w v) atTop (𝓝 (p ^ lengthOf v)) := by
+  induction v generalizing w with
+  | nil => simp only [lengthOf, pow_zero, word]; exact tendsto_const_nhds
+  | cons b s ih =>
+    rw [lengthOf,pow_add]
+    have h := D.converges hr w
+    cases b
+    · have k : Tendsto (fun t => 1 - x w t) atTop (𝓝 (p^2)) := by
+        rw [show p^2 = 1-p by linarith [p_unit_closure]]
+        exact tendsto_const_nhds.sub h
+      exact k.mul (ih _)
+    · simp only [↓reduceIte,pow_one]
+      exact h.mul (ih _)
+
+
+end Birth
+
+end
 end D0.EventMemory
 
 #print axioms D0.EventMemory.Record.reuse
+#print axioms D0.EventMemory.Birth.same_comparison
+#print axioms D0.EventMemory.Birth.choices
+#print axioms D0.EventMemory.Birth.count
+#print axioms D0.EventMemory.Birth.interior
+#print axioms D0.EventMemory.Birth.eventual_bound
+#print axioms D0.EventMemory.Birth.Run.inside
+#print axioms D0.EventMemory.Birth.Run.floor
+#print axioms D0.EventMemory.Birth.Run.ceiling
+#print axioms D0.EventMemory.Birth.Run.contraction
+#print axioms D0.EventMemory.Birth.Run.bound
+#print axioms D0.EventMemory.Birth.Run.converges
+#print axioms D0.EventMemory.Birth.Run.necessary
+#print axioms D0.EventMemory.Birth.Run.iff_limit
+#print axioms D0.EventMemory.Birth.Run.reuse
+#print axioms D0.EventMemory.Birth.Run.collapse
+#print axioms D0.EventMemory.Birth.Run.deterministic
+#print axioms D0.EventMemory.Birth.Run.fair
+#print axioms D0.EventMemory.Birth.joint

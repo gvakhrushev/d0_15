@@ -1,4 +1,5 @@
-"""Check CSV records that DictReader would otherwise silently truncate."""
+"""Check the shape of registry records and their local file references."""
+import re
 
 
 def record_width_errors(rows):
@@ -11,3 +12,11 @@ def record_width_errors(rows):
         if missing:
             errors.append((index, "missing field(s): " + ", ".join(missing)))
     return errors
+
+
+def missing_support_files(root, references):
+    """Check paths in numbered project directories alongside IDs and free text."""
+    for item in references.split(";"):
+        path = item.strip().partition("#")[0]
+        if re.match(r"^[0-9]{2}_[A-Z0-9_]+/", path) and not (root / path).is_file():
+            yield path

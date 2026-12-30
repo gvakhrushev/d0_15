@@ -1,4 +1,9 @@
 {
-  "summary": "Finite boundary saturation + ABCD cell count gives S = A/4. Archive quotient makes information inaccessible, not deleted. Negative controls reject singularity-deletion models.",
-  "status": "CLOSED (finite A/4 capacity witness)"
+  "claim_id": "D0-BH-CAPACITY-A4-001",
+  "status": "PASS_BLACK_HOLE_FINITE_CAPACITY_A4_WITNESS",
+  "summary": "The definition C(N) = N/4 gives C(4) = 1 and C(5) = 5/4. Five cells contain one complete group. The divisor is supplied. These arithmetic checks establish no horizon dynamics, entropy law or destruction of information.",
+  "tokens": [
+    "PASS_BLACK_HOLE_FINITE_CAPACITY_A4_WITNESS",
+    "PASS_BLACK_HOLE_ENTROPY_NEGATIVE_CONTROLS"
+  ]
 }

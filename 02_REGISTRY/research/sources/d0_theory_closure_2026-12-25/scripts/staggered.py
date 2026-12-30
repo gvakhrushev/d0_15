@@ -6,6 +6,9 @@ B) e^1 = dx^1 + (-1)^{|x|} A(x) dt, y=K=0, l=1: на обеих подрешёт
    Невязка строк связи пропорциональна смешанной второй разности A. Для A = сумма f_i(x_i) она равна нулю;
 C) то же с A = 0.3 - 0.4 (x1^2+x2^2+x3^2) (центр x=(0.1,-0.2,0)): "потенциал" -A^2/2 без источника.
 Запуск: python3 staggered.py ПУТЬ_К_d0_closure_checks.py A|B|C n..."""
+if not __debug__:
+    raise SystemExit("Для проверки нужны assert. Запустите без -O и PYTHONOPTIMIZE.")
+
 import sys, random, importlib.util
 import numpy as np
 from mpmath import mp, mpf

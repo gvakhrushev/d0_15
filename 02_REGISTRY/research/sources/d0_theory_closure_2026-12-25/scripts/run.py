@@ -29,7 +29,7 @@ SLOW = {"lattice_modes": [], "retained_letters": [], "flat_spectrum": [], "frame
     "two_stars_int": [CHK, "16"], "skew": [CHK, "16", "sqrt"], "fast_waves": [CHK, "32"],
 }
 SCRIPT = {"staggered_A": "staggered", "staggered_C": "staggered"}
-NUM = re.compile(r"[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
+NUM = re.compile(r"[-+]?(?:\d+\.(?=[eE][-+]?\d)|\d+(?:\.\d+)?|(?<![\d.])\.\d+)(?:[eE][-+]?\d+)?")
 NONFINITE = re.compile(r"(?<!\w)(?:nan|inf(?:inity)?)(?!\w)", re.IGNORECASE)
 
 
@@ -53,14 +53,23 @@ def same(got, want):
 
 
 def main(argv):
+    if not __debug__:
+        sys.exit("Для проверки нужны assert. Запустите без -O и PYTHONOPTIMIZE.")
+    unknown = [a for a in argv if a.startswith("--") and a not in ("--write", "--all")]
+    if unknown:
+        sys.exit("неизвестный параметр: " + ", ".join(unknown))
     write = "--write" in argv
     names = [a for a in argv if not a.startswith("--")]
+    if "--all" in argv and names:
+        sys.exit("Укажите либо --all, либо имена отдельных расчётов.")
     jobs = {**FAST, **SLOW}
     names = names or list(jobs if "--all" in argv else FAST)
     bad = [n for n in names if n not in jobs]
     if bad:
         sys.exit("нет такого расчёта: " + ", ".join(bad))
     env = {**os.environ, "OPENBLAS_NUM_THREADS": "1", "PYTHONIOENCODING": "utf-8"}
+    # A parent started with -E can still pass PYTHONOPTIMIZE to its children.
+    env.pop("PYTHONOPTIMIZE", None)
     failed = 0
     for name in names:
         start = time.time()
