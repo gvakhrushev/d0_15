@@ -7,7 +7,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | Group | Files | Code lines | Theorem or lemma headers |
 |---|---:|---:|---:|
 | Files explicitly listed for checking hypotheses | 8 | 499 | 25 |
-| GRClosure, Condensed and the extra named sources | 117 | 19868 | 1494 |
+| GRClosure, Condensed and the extra named sources | 121 | 20298 | 1532 |
 | Remaining Matter and Cosmology paths | 118 | 6979 | 710 |
 | Other sources under 45 nonblank code lines | 341 | 8334 | 1307 |
 | All remaining files | 567 | 109324 | 8636 |
@@ -28,12 +28,16 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [GoldenRGFlow.lean](../03_FORMALIZATION/D0/Condensed/GoldenRGFlow.lean) | 133 | 9 |
 | [GoldenTorusCoding.lean](../03_FORMALIZATION/D0/Condensed/GoldenTorusCoding.lean) | 190 | 21 |
 | [GoldenTorusSurjectivity.lean](../03_FORMALIZATION/D0/Condensed/GoldenTorusSurjectivity.lean) | 536 | 21 |
-| [IncrementMetric.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetric.lean) | 11 | 1 |
+| [IncrementMetric.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetric.lean) | 12 | 1 |
+| [IncrementMetricArchive.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricArchive.lean) | 117 | 11 |
 | [IncrementMetricCompletion.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricCompletion.lean) | 151 | 10 |
+| [IncrementMetricDescent.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricDescent.lean) | 77 | 5 |
 | [IncrementMetricFrame.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricFrame.lean) | 116 | 10 |
 | [IncrementMetricGeometry.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricGeometry.lean) | 65 | 8 |
 | [IncrementMetricLimit.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricLimit.lean) | 121 | 20 |
+| [IncrementMetricMinimal.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricMinimal.lean) | 133 | 13 |
 | [IncrementMetricPivot.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricPivot.lean) | 121 | 14 |
+| [IncrementMetricProbes.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricProbes.lean) | 102 | 9 |
 | [IncrementMetricSharp.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricSharp.lean) | 80 | 10 |
 | [IncrementMetricSplit.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricSplit.lean) | 125 | 13 |
 | [IncrementMetricTower.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricTower.lean) | 110 | 16 |

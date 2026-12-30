@@ -1,4 +1,5 @@
-import D0.Condensed.IncrementMetricSharp
+import D0.Condensed.IncrementMetricDescent
+import D0.Condensed.IncrementMetricMinimal
 
 /-!
 # Metric readings from differences on a common carrier
