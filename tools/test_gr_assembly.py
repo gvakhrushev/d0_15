@@ -1763,6 +1763,27 @@ class AssemblyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 delivery.check_paths(key, {notice: addition, name: mode})
 
+    def test_past_bills_require_a_unique_digest_for_the_four_edits(self):
+        import gr_drafts as d
+
+        key = "comparison-receipts"
+        folder = d.guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/"
+        files = {folder + path: ("100644", "100644", "M") for path in (
+            "PRECISION_COST_RU.md", "PRICE_OF_ORDER_RU.md", "Preparation.lean",
+            "check_scene_clock.py")}
+        self.assertEqual(d.check_paths(key, files), d.GUIDE)
+        done = {"assembly_complete": True}
+        change = dict(base="base", ref="head", before=done, after=done, gained=[], lost=[],
+                      reviewed_exclusions=[], scope="GR dependency")
+        line = f"| `{key}` | `{'a' * 64}` | reviewed |\n"
+        for lines in ("", line * 2, line.replace(key, "comparison-reserve"),
+                      line.replace(key, "comparison-funding")):
+            guide = d.NOTICE + "\n" + lines
+            with self.subTest(approvals=lines), patch.object(d.guard, "GitTree", return_value=lambda _: guide), \
+                    patch.object(d, "receipt", return_value=("a" * 64, files)):
+                with self.assertRaisesRegex(ValueError, "receipt"):
+                    d.verify(self.root, change, key, "CONTROL-PLANE")
+
     def test_clock_receipt_cannot_add_revisions_or_overwrite_other_inputs(self):
         import gr_drafts as d
 
@@ -1823,6 +1844,36 @@ class AssemblyTests(unittest.TestCase):
             query.assert_called_once_with(self.root, "rev-list", "--max-count=1",
                                           d.D18_D19_ORIGINALS, "--not", "copy")
 
+    def test_experiment_references_exclude_scientific_owners_and_archives(self):
+        import gr_drafts as d
+
+        key = "experiment-references"
+        edit = ("100644", "100644", "M")
+        paths = {"04_CERTIFICATES/vp_critical_collapse_dss_echo_lattice.py": edit,
+                 "tools/test_cert_artifact_freshness.py": edit}
+        for folder, stem in (("BlackHoleCapacity", "bh_capacity"),
+                             ("FiniteHodgeComplex", "finite_hodge"),
+                             ("GravityEH", "eh_response")):
+            for suffix in ("manifest", "summary"):
+                paths[f"05_EXPERIMENTS/{folder}/{stem}_{suffix}.json"] = edit
+        for p in ("CriticalCollapseDSS/dss_echo_lattice_summary", "CriticalCollapseDSS/dss_prl2026_manifest",
+                  "FiniteHodgeComplex/no_axion_finite_cochain_summary"):
+            paths["05_EXPERIMENTS/" + p + ".json"] = edit
+        self.assertEqual(d.check_paths(key, paths), d.GUIDE)
+        for path in paths:
+            subset = paths.copy()
+            del subset[path]
+            with self.subTest(missing=path), self.assertRaises(ValueError):
+                d.check_paths(key, subset)
+            for mode in (("000000", "100644", "A"), ("100644", "000000", "D"),
+                         ("100644", "100755", "M"), ("100644", "120000", "M")):
+                with self.subTest(path=path, mode=mode), self.assertRaises(ValueError):
+                    d.check_paths(key, {**paths, path: mode})
+        for path in (d.GUIDE, "02_REGISTRY/claims.csv", "03_FORMALIZATION/D0/Gravity/CriticalCollapseDSS.lean",
+                     "90_ARCHIVE/d0_branch_recovery_2026_12_04/branch_manifest.json.gz"):
+            with self.subTest(extra=path), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, path: edit})
+
     def test_affine_replay_is_limited_to_three_existing_programs(self):
         import gr_drafts as d
 
@@ -1864,6 +1915,20 @@ class AssemblyTests(unittest.TestCase):
         for p in (d.B_NOTICE, d.PACKAGE + "work/B4-09/lemma3.py"):
             with self.subTest(extra=p), self.assertRaises(ValueError):
                 d.check_paths(key, {**paths, p: edit})
+
+    def test_published_example_links_only_change_the_existing_guide(self):
+        import gr_drafts as d
+
+        batch = "core-published-examples"
+        edit = ("100644", "100644", "M")
+        paths = {d.CORE_NOTICE: edit}
+        self.assertEqual(d.check_paths(batch, paths), d.CORE_NOTICE)
+        for invalid in ({}, {d.GUIDE: edit}, {**paths, d.TRACK_RUNNER: edit},
+                        {d.CORE_NOTICE: ("000000", "100644", "A")},
+                        {d.CORE_NOTICE: ("100644", "100755", "M")},
+                        {d.CORE_NOTICE: ("100644", "120000", "T")}):
+            with self.subTest(paths=invalid), self.assertRaises(ValueError):
+                d.check_paths(batch, invalid)
 
     def test_prefix_arithmetic_only_updates_the_two_existing_programs(self):
         import gr_drafts as d
@@ -1940,6 +2005,64 @@ class AssemblyTests(unittest.TestCase):
             with self.subTest(extra=other), self.assertRaises(ValueError):
                 d.check_paths(key, {**paths, other: ("100644", "100644", "M")})
 
+    def test_repetition_and_carried_readings_have_separate_receipts(self):
+        import gr_drafts as d
+
+        root = d.PACKAGE + "work/D8/M1/"
+        addition = ("000000", "100644", "A")
+        edit = ("100644", "100644", "M")
+        studies = {
+            "december-m1-repetition": ("REPEAT_ORIGIN_RU.md", "check_repeat_origin.py"),
+            "december-m1-carried": ("CARRIED_RU.md", "check_carried.py", "carried.txt"),
+        }
+        for key, names in studies.items():
+            paths = {root + name: addition for name in names}
+            self.assertEqual(d.check_paths(key, paths), d.GUIDE)
+            for other in studies.keys() - {key}:
+                cross = {root + name: addition for name in studies[other]}
+                for wrong in (cross, {**paths, **cross}):
+                    with self.subTest(batch=key, cross=wrong), self.assertRaises(ValueError):
+                        d.check_paths(key, wrong)
+            for path in paths:
+                rest = paths.copy()
+                del rest[path]
+                with self.subTest(removed=path), self.assertRaises(ValueError):
+                    d.check_paths(key, rest)
+                for mode in (edit, ("000000", "100755", "A"), ("000000", "120000", "A")):
+                    with self.subTest(path=path, mode=mode), self.assertRaises(ValueError):
+                        d.check_paths(key, {**paths, path: mode})
+            for extra in (root + "check_m1.py", root + "SUBSTITUTION_RU.md", d.GUIDE,
+                          "02_REGISTRY/gr_assembly/GRFinish.lean", "00_WORK/manifest.json"):
+                with self.subTest(batch=key, extra=extra), self.assertRaises(ValueError):
+                    d.check_paths(key, {**paths, extra: edit})
+
+    def test_substitution_appendix_does_not_authorize_changes_to_the_m1_ledger(self):
+        import gr_drafts as d
+
+        key = "december-m1-substitution"
+        base = d.PACKAGE + "work/D8/M1/"
+        addition = ("000000", "100644", "A")
+        edit = ("100644", "100644", "M")
+        files = {base + filename: addition
+                 for filename in ("SUBSTITUTION_RU.md", "check_substitution.py", "substitution.txt")}
+        self.assertEqual(d.check_paths(key, files), d.GUIDE)
+        for path in files:
+            rest = files.copy()
+            del rest[path]
+            with self.subTest(removed=path), self.assertRaises(ValueError):
+                d.check_paths(key, rest)
+            for bad in (edit, ("000000", "100755", "A"), ("000000", "120000", "A")):
+                with self.subTest(name=path, mode=bad), self.assertRaises(ValueError):
+                    d.check_paths(key, {**rest, path: bad})
+            for other in ("M1_LEDGER_RU.md", "check_m1.py", "check_paid_lift.py", "replay.txt",
+                          "AMPLITUDE_RU.md", "check_amplitude.py", "amplitude.txt"):
+                with self.subTest(name=path, replacement=other), self.assertRaises(ValueError):
+                    d.check_paths(key, {**rest, base + other: addition})
+        for path in (d.GUIDE, d.PACKAGE + "README.md", "00_WORK/manifest.json",
+                     "02_REGISTRY/gr_assembly/GRFinish.lean"):
+            with self.subTest(extra=path), self.assertRaises(ValueError):
+                d.check_paths(key, {**files, path: edit})
+
     def test_m1_jump_keeps_the_previous_ledger_and_limits_new_inputs(self):
         import gr_drafts as d
 
@@ -1983,6 +2106,61 @@ class AssemblyTests(unittest.TestCase):
                 d.check_paths(key, {**paths, folder + p: edit})
         with self.assertRaises(ValueError):
             d.check_paths(key, {**paths, folder + "B10c/test_tree.py": edit})
+
+    def test_d8_reading_and_reference_are_separate_additions(self):
+        import gr_drafts as d
+
+        folder = d.PACKAGE + "work/D8/M1/"
+        add = ("000000", "100644", "A")
+        edit = ("100644", "100644", "M")
+        reading = ("ONE_READING_RU.md", "check_one_reading.py", "one_reading.txt")
+        reference = ("FIXED_COMPARISON_RU.md", "check_fixed_comparison.py")
+        both = {folder + name: add for name in reading + reference}
+        for key, names in (("december-m1-one-reading", reading),
+                           ("december-m1-fixed-comparison", reference)):
+            paths = {folder + name: add for name in names}
+            self.assertEqual(d.check_paths(key, paths), d.GUIDE)
+            other = {p: add for p in both if p not in paths}
+            for wrong in (both, other):
+                with self.subTest(batch=key, files=wrong), self.assertRaises(ValueError):
+                    d.check_paths(key, wrong)
+            for path in paths:
+                missing = paths.copy()
+                del missing[path]
+                with self.subTest(removed=path), self.assertRaises(ValueError):
+                    d.check_paths(key, missing)
+                for mode in (edit, ("000000", "100755", "A"), ("000000", "120000", "A")):
+                    with self.subTest(path=path, mode=mode), self.assertRaises(ValueError):
+                        d.check_paths(key, {**paths, path: mode})
+            for extra in (folder + "check_m1.py", folder + "M1_LEDGER_RU.md", d.GUIDE,
+                          "02_REGISTRY/gr_assembly/GRFinish.lean", "00_WORK/manifest.json"):
+                with self.subTest(batch=key, extra=extra), self.assertRaises(ValueError):
+                    d.check_paths(key, {**paths, extra: edit})
+
+    def test_amplitude_appendix_does_not_authorize_changes_to_the_m1_ledger(self):
+        import gr_drafts as d
+
+        key = "december-m1-amplitude"
+        base = d.PACKAGE + "work/D8/M1/"
+        addition = ("000000", "100644", "A")
+        edit = ("100644", "100644", "M")
+        files = {base + filename: addition
+                 for filename in ("AMPLITUDE_RU.md", "check_amplitude.py", "amplitude.txt")}
+        self.assertEqual(d.check_paths(key, files), d.GUIDE)
+        for path in files:
+            rest = files.copy()
+            del rest[path]
+            with self.subTest(removed=path), self.assertRaises(ValueError):
+                d.check_paths(key, rest)
+            for bad in (edit, ("000000", "100755", "A"), ("000000", "120000", "A")):
+                with self.subTest(name=path, mode=bad), self.assertRaises(ValueError):
+                    d.check_paths(key, {**rest, path: bad})
+            for other in ("M1_LEDGER_RU.md", "check_m1.py", "check_paid_lift.py", "replay.txt"):
+                with self.subTest(name=path, replacement=other), self.assertRaises(ValueError):
+                    d.check_paths(key, {**rest, base + other: addition})
+        for path in (d.GUIDE, d.PACKAGE + "README.md", "00_WORK/manifest.json"):
+            with self.subTest(extra=path), self.assertRaises(ValueError):
+                d.check_paths(key, {**files, path: edit})
 
     def test_b42_margin_delivery_excludes_expected_results_and_operators(self):
         import gr_drafts as d
@@ -2069,6 +2247,49 @@ class AssemblyTests(unittest.TestCase):
             with self.subTest(extra=other), self.assertRaises(ValueError):
                 d.check_paths(key, {path: add, other: ("100644", "100644", "M")})
 
+    def test_observer_receipt_is_specific_to_one_transition(self):
+        import gr_drafts as d
+
+        key = "comparison-observers"
+        folder = d.guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/"
+        paths = {folder + name: ("100644", "100644", "M") for name in (
+            "PRECISION_COST_RU.md", "PRICE_OF_ORDER_RU.md", "Preparation.lean",
+            "check_scene_clock.py")}
+        self.assertEqual(d.check_paths(key, paths), d.GUIDE)
+        for name in paths:
+            with self.subTest(omitted=name), self.assertRaises(ValueError):
+                d.check_paths(key, {p: mode for p, mode in paths.items() if p != name})
+        done = {"assembly_complete": True}
+        change = dict(base="old", ref="new", before=done, after=done, gained=[], lost=[],
+                      reviewed_exclusions=[], scope="GR dependency")
+        table = d.NOTICE + f"\n| `{key}` | `{'a' * 64}` | observers |"
+        stale = d.NOTICE + f"\n| `comparison-carry` | `{'a' * 64}` | carry |"
+        for prior in (d.NOTICE, stale, table.replace("a" * 64, "b" * 64), table + "\n" + table):
+            with self.subTest(prior=prior), patch.object(d, "receipt", return_value=("a" * 64, paths)), \
+                    patch.object(d.guard, "GitTree", side_effect=[lambda _: prior, lambda _: table]):
+                with self.assertRaisesRegex(ValueError, "receipt"):
+                    d.verify(self.root, change, key, "CONTROL-PLANE")
+
+    def test_carry_receipt_rejects_swapped_approvals_for_the_same_four_paths(self):
+        import gr_drafts as d
+
+        folder = d.guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/"
+        paths = {folder + name: ("100644", "100644", "M") for name in (
+            "PRECISION_COST_RU.md", "PRICE_OF_ORDER_RU.md", "Preparation.lean",
+            "check_scene_clock.py")}
+        key = "comparison-carry"
+        self.assertEqual(d.check_paths(key, paths), d.GUIDE)
+        done = {"assembly_complete": True}
+        change = dict(base="base", ref="head", before=done, after=done, gained=[], lost=[],
+                      reviewed_exclusions=[], scope="GR dependency")
+        guide = "\n".join((d.NOTICE, f"| `{key}` | `{'a' * 64}` | carry |",
+                          f"| `comparison-reserve` | `{'b' * 64}` | reserve |"))
+        for label, wrong in ((key, "b"), ("comparison-reserve", "a")):
+            with self.subTest(label=label), patch.object(d.guard, "GitTree", return_value=lambda _: guide), \
+                    patch.object(d, "receipt", return_value=(wrong * 64, paths)):
+                with self.assertRaisesRegex(ValueError, "receipt"):
+                    d.verify(self.root, change, label, "CONTROL-PLANE")
+
     def test_width_delivery_requires_the_actual_historical_merge(self):
         import gr_drafts as d
         from unittest.mock import patch
@@ -2112,6 +2333,30 @@ class AssemblyTests(unittest.TestCase):
                       d.PACKAGE + "work/D8/transport/GRID_RU.md", "tools/gr_drafts.py"):
             with self.subTest(extra=extra), self.assertRaises(ValueError):
                 d.check_paths(key, {**paths, extra: add})
+
+    def test_funding_and_reserve_receipts_are_not_interchangeable(self):
+        import gr_drafts as d
+
+        folder = d.guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/"
+        paths = {folder + name: ("100644", "100644", "M") for name in (
+            "PRECISION_COST_RU.md", "PRICE_OF_ORDER_RU.md", "Preparation.lean",
+            "check_scene_clock.py")}
+        receipts = {"comparison-reserve": "1" * 64, "comparison-funding": "2" * 64}
+        guide = d.NOTICE + "\n" + "".join(
+            f"| `{name}` | `{value}` | reviewed |\n" for name, value in receipts.items())
+        done = {"assembly_complete": True}
+        change = dict(base="base", ref="head", before=done, after=done, gained=[], lost=[],
+                      reviewed_exclusions=[], scope="GR dependency")
+        for name, digest in receipts.items():
+            with self.subTest(batch=name), patch.object(d.guard, "GitTree", return_value=lambda _: guide), \
+                    patch.object(d, "receipt", return_value=(digest, paths)):
+                result = d.verify(self.root, change, name, "CONTROL-PLANE")
+                self.assertEqual((result["batch"], result["receipt"]), (name, digest))
+                other, = set(receipts) - {name}
+                with self.assertRaisesRegex(ValueError, "receipt"):
+                    d.verify(self.root, change, other, "CONTROL-PLANE")
+                with self.assertRaises(ValueError):
+                    d.check_paths(name, {**paths, "README.md": ("100644", "100644", "M")})
 
     def test_retained_reserve_requires_four_existing_regular_files(self):
         import gr_drafts as d
@@ -2195,6 +2440,21 @@ class AssemblyTests(unittest.TestCase):
 
     def test_descent_and_metrics_draft_preserves_sources_and_existing_checks(self):
         self.check_example_batch("core-descent-and-metrics", 8, 28, "vp_track28_condensed_liquid_propinquity.py")
+
+    def test_variation_focusing_and_mass_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-variation-focusing-and-mass", 14, 29, "vp_track29_condensed_to_gr.py")
+
+    def test_agreement_and_row_error_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-agreement-and-row-error", 8, 32, "vp_track32_condensed_positive_energy_kerr_newman.py")
+
+    def test_comparison_boundaries_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-comparison-boundaries", 7, 33, "vp_track33_two_verifier_condensed_gr_finish.py")
+
+    def test_local_evidence_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-local-evidence", 8, 34, "vp_track34_two_verifier_contradiction_seams.py")
+
+    def test_frame_response_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-frame-response", 10, 35, "vp_track35_resource_closure_and_42_realization.py")
 
     def check_example_batch(self, batch, count, previous, script_before):
         import gr_drafts as d

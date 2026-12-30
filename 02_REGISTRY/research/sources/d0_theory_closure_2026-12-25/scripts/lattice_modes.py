@@ -6,6 +6,9 @@
 1) k = 0: определитель тот же, что в inner_rows; 2) k_r = pi: молчащие волны в строки репера ничего не дают;
 3) есть и другие k с det H = 0, и там вклад в строки репера не ноль, а след его равен нулю;
 4) волны теоремы 2: на сколько шагов меняется старая буква репера при следующем измельчении."""
+if not __debug__:
+    raise SystemExit("Для проверки нужны assert. Запустите без -O и PYTHONOPTIMIZE.")
+
 import itertools
 import numpy as np
 from scipy.optimize import brentq
