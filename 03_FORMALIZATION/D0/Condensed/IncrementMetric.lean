@@ -1,4 +1,4 @@
-import D0.Condensed.IncrementMetricLimit
+import D0.Condensed.IncrementMetricCompletion
 
 /-!
 # Metric readings from differences on a common carrier
