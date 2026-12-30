@@ -1,0 +1,11 @@
+pair laws, tensor and inner product: 15 contrast squared 9/2500
+exact path sums, survival at 64 (rounded): 1.9447133e-17 8.8518197e-05
+box schedule: 148 signed rows, 1, 16, 256 and 4096 cubes per row
+rank comparisons, strict cut, swapped address and noisy reader: 44068
+three equiprobable ticket masses and refusal: 340/6561 340/6561 340/6561 1847/2187
+retained-slot hard cap, blocks on an all-null stream: 23104 9665
+25 paired minima; scales and the affine limit 1/192 on levels 3..24
+lapse n, signed rows, excesses, max node/link errors: 64 1036 0 9.31323e-10 0
+lapse n, signed rows, excesses, max node/link errors: 256 1036 18 5.68434e-14 0
+lapse n, signed rows, excesses, max node/link errors: 1024 1036 18 2.22045e-16 0
+lapse n, signed rows, excesses, max node/link errors: 4096 1036 18 8.67362e-19 0
