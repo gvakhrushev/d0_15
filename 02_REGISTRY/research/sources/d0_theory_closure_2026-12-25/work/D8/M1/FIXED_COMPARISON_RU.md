@@ -419,9 +419,9 @@ $$
 
 Из корня репозитория на CPython с зависимостями исходного расчёта
 
-`sh
+```sh
 python3 -B 02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/check_fixed_comparison.py --field
-`
+```
 
 Без `--field` нужна только стандартная библиотека. [Программа][test]
 проверяет 32 сочетания исходной буквы, двух ответов, старой и ранней
