@@ -111,4 +111,35 @@ theorem restricted_word (w : List Op) (z : Vector) :
 theorem length_bound : ∀ (i j : Addr) (imag : Bool), high i ≠ high j →
     ((program i j imag).flatMap expand).length ≤ 12 := by decide
 
+/-- The mixed pairs only need one axis: the second axis will
+be transferred through the remaining straight edge on each triple. -/
+def needed (i j : Addr) (imag : Bool) := imag = false ∨ bit i = bit j
+
+theorem short_bound : ∀ (i j : Addr) (imag : Bool), high i ≠ high j →
+    (imag = false ∨ bit i = bit j) →
+    ((program i j imag).flatMap expand).length = (if bit i = bit j then 10 else 12) := by decide
+
+def partner : Addr → Addr := ![2,3,0,1]
+
+theorem path : ∀ k : Addr,
+    partner (mate k) ≠ k ∧ mate k ≠ partner (mate k) ∧
+    bit (mate k) = bit (partner (mate k)) ∧ high (mate k) ≠ high (partner (mate k)) :=
+  by decide
+
+def J₁ (v : ℂ × ℂ) := (Complex.I*v.1,v.2)
+
+theorem recover_axis {K : Set (ℂ × ℂ)} (b : Bool)
+    (spin : Set.MapsTo J₁ K K) (go : Set.MapsTo (twice t (if b then -p else p)) K K) :
+    Set.MapsTo (crossTurn (twice t (-p))) K K := by
+  intro v hv
+  cases b
+  · have same : crossTurn (twice t (-p)) v = J₁ (twice t p (J₁ (J₁ (J₁ v)))) := by
+      apply Prod.ext <;> simp [crossTurn,J₁,J₂,twice,mix] <;> ring_nf <;> simp
+    rw [same]
+    exact spin (go (spin (spin (spin hv))))
+  have same : crossTurn (twice t (-p)) v = J₁ (J₁ (J₁ (twice t (-p) (J₁ v)))) := by
+    apply Prod.ext <;> simp [crossTurn,J₁,J₂,twice,mix] <;> ring_nf <;> simp
+  rw [same]
+  exact spin (spin (spin (go (spin hv))))
+
 end D0Audit.Splitter.Board

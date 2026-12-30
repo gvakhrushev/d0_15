@@ -20,7 +20,7 @@ structure Bench (D : Device Addr H) (t p : ℝ) where
   root : p + p^2 = 1
   square : t^2 = p
   after : H → List Letter → H
-  programs : ∀ h (i j : Addr), high i ≠ high j → ∀ imag : Bool,
+  programs : ∀ h (i j : Addr), high i ≠ high j → ∀ imag : Bool, needed i j imag →
     slice (D.amp (after h ((program i j imag).flatMap expand))) =
       play t p ((program i j imag).flatMap expand) (slice (D.amp h))
   preparation : ∀ s, D.amp s = start →
@@ -35,23 +35,25 @@ def mixed (s : H) := A.after s (prepare.flatMap expand)
 def block (h : H) (i j : Addr) (imag : Bool) :=
   A.after h ((program i j imag).flatMap expand)
 
-def Quiet := ∀ h (i j : Addr), high i ≠ high j → ∀ (imag : Bool) k, k ≠ i → k ≠ j →
+def Quiet := ∀ h (i j : Addr), high i ≠ high j → ∀ imag, needed i j imag → ∀ k, k ≠ i → k ≠ j →
     D.out (A.block h i j imag) k = D.out h k
 
-theorem operation (h : H) {i j : Addr} (edge : high i ≠ high j) (imag : Bool) :
+theorem operation (h : H) {i j : Addr} (edge : high i ≠ high j) (imag : Bool)
+    (use : needed i j imag) :
     D.amp (A.block h i j imag) = act i j (turn (high i) imag t p) (D.amp h) := by
   apply slice_inj
   unfold block
-  rw [A.programs _ _ _ edge, restricted_word, compile (by rw [A.square,A.root]) _ _ edge]
+  rw [A.programs _ _ _ edge _ use, restricted_word, compile (by rw [A.square,A.root]) _ _ edge]
 
-theorem outside (h : H) {i j : Addr} (edge : high i ≠ high j) (imag : Bool) {k : Addr}
+theorem outside (h : H) {i j : Addr} (edge : high i ≠ high j) (imag : Bool)
+    (use : needed i j imag) {k : Addr}
     (ki : k ≠ i) (kj : k ≠ j) : D.amp (A.block h i j imag) k = D.amp h k := by
-  rw [A.operation h edge]
+  rw [A.operation h edge _ use]
   simp [act,put,ki,kj]
 
 theorem square_quiet (yes : ∀ h i, D.out h i = ‖D.amp h i‖^2) : A.Quiet := by
-  intro h i j edge imag k ki kj
-  rw [yes,yes,A.outside h edge imag ki kj]
+  intro h i j edge imag use k ki kj
+  rw [yes,yes,A.outside h edge imag use ki kj]
 
 end Bench
 
@@ -62,11 +64,28 @@ namespace BoardControl
 variable (B : BoardControl D t p)
 
 include B in
-theorem command {i j : Addr} (edge : high i ≠ high j) (imag : Bool) :
+theorem command {i j : Addr} (edge : high i ≠ high j) (imag : Bool)
+    (use : needed i j imag) :
     D.AtPair i j (turn (high i) imag t p) := by
   intro h
-  refine ⟨_,?_,B.isolated h i j edge imag⟩
-  exact B.toBench.operation h edge imag
+  refine ⟨_,?_,B.isolated h i j edge imag use⟩
+  exact B.toBench.operation h edge imag use
+
+include B in
+theorem straight {i j : Addr} (edge : high i ≠ high j) (same : bit i = bit j)
+    {h : H} {A : Finset Addr} (hi : i ∈ A) (hj : j ∈ A) (z : Vector) (x y : ℂ)
+    (eq : sq (z i) + sq (z j) = sq x + sq y) :
+    z ∈ closure (D.delivered h A) ↔ put i j z (x,y) ∈ closure (D.delivered h A) := by
+  have ne : i ≠ j := fun e => edge (congrArg high e)
+  let K := put i j z ⁻¹' closure (D.delivered h A)
+  have lift {g} (cmd : D.AtPair i j g) (cont : Continuous g) :
+      Set.MapsTo g K K := cmd.acts cont hi hj ne z
+  have e := Rotor.double_sphere (isClosed_closure.preimage (continuous_put i j z))
+    B.ht B.hp B.root B.square (high i)
+    (lift (B.command edge false (.inl rfl)) (by unfold twice mix; fun_prop))
+    (lift (B.command edge true (.inr same)) (by unfold crossTurn twice J₂ mix; fun_prop))
+    _ _ _ _ eq
+  simpa only [Set.mem_preimage,put_back] using e
 
 include B in
 theorem star (k : Addr) : D.Star (univ.erase k) (mate k) := by
@@ -75,13 +94,31 @@ theorem star (k : Addr) : D.Star (univ.erase k) (mate k) := by
   have edge := (centre k).2 j (mem_erase.mp hj).1 ne
   have ha : mate k ∈ univ.erase k := mem_erase.mpr ⟨(centre k).1,mem_univ _⟩
   let K := put (mate k) j z ⁻¹' closure (D.delivered h (univ.erase k))
-  have lift {g} (cmd : D.AtPair (mate k) j g) (cont : Continuous g) :
-      Set.MapsTo g K K := cmd.acts cont ha hj ne z
+  have quarter : Set.MapsTo J₁ K K := by
+    obtain ⟨other,_,same,straightEdge⟩ := path k
+    let c := partner (mate k)
+    have hc : c ∈ univ.erase k := mem_erase.mpr ⟨other,mem_univ _⟩
+    intro v hv
+    let w := put (mate k) j z v
+    have norm : sq (w (mate k)) + sq (w c) = sq (Complex.I*v.1) + sq (w c) := by
+      simp [w,put,sq]
+    have ok := (B.straight (h := h) straightEdge same ha hc w _ _ norm).mp hv
+    have equal : put (mate k) c w (Complex.I*v.1,w c) = put (mate k) j z (J₁ v) := by
+      funext i
+      by_cases i1 : i = mate k
+      · simp [put,i1,J₁]
+      by_cases i2 : i = c
+      · subst i
+        simp [put,w,J₁,i1]
+      simp [put,w,J₁,i1,i2]
+    rw [equal] at ok
+    exact ok
+  have go : Set.MapsTo (twice t (if high (mate k) then -p else p)) K K :=
+    (B.command edge false (.inl rfl)).acts (by unfold turn; simp; unfold twice mix; fun_prop)
+      ha hj ne z
   have e := Rotor.double_sphere (isClosed_closure.preimage (continuous_put (mate k) j z))
-    B.ht B.hp B.root B.square (high (mate k))
-    (lift (B.command edge false) (by unfold twice mix; fun_prop))
-    (lift (B.command edge true) (by unfold crossTurn twice J₂ mix; fun_prop))
-    _ _ _ _ eq
+    B.ht B.hp B.root B.square (high (mate k)) go
+    (recover_axis (high (mate k)) quarter go) _ _ _ _ eq
   simpa only [Set.mem_preimage,put_back] using e
 
 include B in

@@ -163,7 +163,7 @@ variable {Ω H : Type} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeas
 /-- A private choice between stopping and continuing, tested solely by
 the repeated binary answer at k. The declared signal there is identical. -/
 def Channel : Prop := ∃ (h : H) (i j : Addr) (imag : Bool) (k : Addr),
-  high i ≠ high j ∧ k ≠ i ∧ k ≠ j ∧
+  high i ≠ high j ∧ needed i j imag ∧ k ≠ i ∧ k ≠ j ∧
   ((program i j imag).flatMap expand).length ≤ 12 ∧
   D.amp (A.block h i j imag) k = D.amp h k ∧
   Blind.Reliable (D.out h k) (D.out (A.block h i j imag) k)
@@ -171,14 +171,14 @@ def Channel : Prop := ∃ (h : H) (i j : Addr) (imag : Bool) (k : Addr),
 omit [MeasurableSpace Ω] [IsProbabilityMeasure μ] in
 theorem channel_iff : A.Channel ↔ ¬ A.Quiet := by
   constructor
-  · rintro ⟨h,i,j,m,k,edge,ki,kj,_,_,sent⟩ quiet
+  · rintro ⟨h,i,j,m,k,edge,use,ki,kj,_,_,sent⟩ quiet
     have diff := (Blind.reliable_iff (D.prob _ _) (D.prob _ _)).mp sent
-    exact diff (quiet h i j edge m k ki kj).symm
+    exact diff (quiet h i j edge m use k ki kj).symm
   intro broken
   unfold Quiet at broken
   push Not at broken
-  obtain ⟨h,i,j,edge,m,k,ki,kj,changed⟩ := broken
-  exact ⟨h,i,j,m,k,edge,ki,kj,length_bound i j m edge,A.outside h edge m ki kj,
+  obtain ⟨h,i,j,edge,m,use,k,ki,kj,changed⟩ := broken
+  exact ⟨h,i,j,m,k,edge,use,ki,kj,length_bound i j m edge,A.outside h edge m use ki kj,
     (Blind.reliable_iff (D.prob _ _) (D.prob _ _)).mpr (Ne.symm changed)⟩
 
 /-- A wrong answer on *any* input would transmit a bit using one

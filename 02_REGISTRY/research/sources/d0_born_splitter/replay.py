@@ -41,10 +41,41 @@ PINS = {
         "5f18b847f156d890aefa45f35ab385dc60c930a23781500b2e38926c05c4c782",
     "D0/Representation/GoldenCoherentMemory.lean":
         "6ea993e22c8b7d0b8a93b9537d51893cb4aff45af858d82ec7f9005ead96e2d7",
+    "D0/Matter/FiniteSelector.lean":
+        "36376218a1c49a176b7427a2584b421109ffcaacea1707f44be92bcfa0c3d1a2",
+    "D0/Foundation/M1Predicate.lean":
+        "c9def19a8eff4db17acdfa0a89465b72809759698d81ef522f7aaa6ac2cd33c2",
+    "D0/Foundation/M1ClassAdmissibility.lean":
+        "abb9ed9de2de239299b8fc64fdadff86945597b71fcc4c107af4d894648ce6a5",
+    "D0/Foundation/GeneralComparisonGrammar.lean":
+        "9ac672c6e7d431747cfbd1b80bf09904cc1510c1fa60a67cd41c47dda6656593",
+    "D0/Foundation/DetectionCapabilityBoundary.lean":
+        "ccd3dbd4a0ce079ad5cc1887942ed57ab963eb97411e06ab9e6bcd997422d329",
+    "D0/Foundation/CurrentDataFactorization.lean":
+        "347e4697788d07b218bc9dbbc8256e56fd912f9e784caa4ae6c8da81a7e8a4f5",
+    "D0/Tower/NoExtension.lean":
+        "8a5278c1d56e493e51f0c76a981ba2f11d844be62bc61d24b701fef3e29ae631",
+    "D0/Tower/DetectionQuadratic.lean":
+        "b635a47a4116d1032eeca657efe0aebce22057255d35dcf0bc476ae6aadbb9d2",
+    "D0/Tower/PortPowerExhaustion.lean":
+        "99122fc0bfce868a9031c897ee79166db21af0c0e09e919b97099b058979a59c",
+    "D0/Synthesis/DetectionSceneBoundEquivalence.lean":
+        "123c0b0b95bdd6f11b011f17cc99fe71cb076d08346e349758fb4d4a0a92894a",
+    "D0/Synthesis/DetectorCatalogueFreedom.lean":
+        "0d4655a8f2a8ef04b2c2f0cf69da4936ec3f8910d181353d073522aa59619956",
+    "D0/Synthesis/DetectorLayerEquivalence.lean":
+        "c310fd6c4ed1a9b69715aa1c88ba10d815c65471d10781f2c63bf3b86420ba57",
+    "D0/Foundation/EmpiricalTheoryFactorization.lean":
+        "2097ab79c64fa719fe066a5545ca0f8b0f8944f9a4900268d0630643bb2618fd",
+    "D0/Foundation/InformationConnectivity.lean":
+        "1203c5d50a6c085324708efd06f24ced4439466eb8fb732a4831a5a1e7fff427",
+    "D0/Foundation/VerifiabilityNecessity.lean":
+        "e851960cf5ed7c3abdb488dc70a2ed098d9a6bfb2ca0a60d2cbecda9f93da48d",
 }
 MODULES = ("Fixed Local Transfer Instrument Angle Rotations Orbit Steering Application BookRead "
            "Digits Tickets Irrational Wire TwoStops Sampler Model Protocol Precision "
-           "Cells Optimum Sharp StartCost Continuation Pulses Board Address Spin Register Blind").split()
+           "Cells Optimum Sharp StartCost Continuation Pulses Board Address Spin Register Blind "
+           "Parity Overlap RecordCheck Conjugates Depth Risk").split()
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 TARGETS = {
     "D0Audit.Splitter.Rig.forced",
@@ -81,6 +112,24 @@ TARGETS = {
     "D0Audit.Splitter.Blind.risk_bound",
     "D0Audit.Splitter.Blind.reliable_iff",
     "D0Audit.Splitter.Board.Bench.wrong_iff_channel",
+    "D0Audit.Splitter.Board.short_bound",
+    "D0Audit.Splitter.Board.recover_axis",
+    "D0Audit.Splitter.Board.four_errors",
+    "D0Audit.Splitter.Board.Cost.risk_floor",
+    "D0Audit.Splitter.Board.Bench.stability",
+    "D0Audit.Splitter.Board.Cost.intensity",
+    "D0Audit.Splitter.Board.Cost.error_floor",
+    "D0Audit.Splitter.Board.BoardControl.overlap_identity",
+    "D0Audit.Splitter.Board.BoardControl.no_better",
+    "D0Audit.Splitter.Board.Parity.trace_live",
+    "D0Audit.Splitter.Board.Parity.never_dark",
+    "D0Audit.Splitter.Board.BoardControl.single_difference",
+    "D0Audit.Splitter.Board.BoardControl.by_comparison",
+    "D0Audit.Splitter.Board.exact_iff_disjoint",
+    "D0Audit.Splitter.Board.Bench.square_iff_check",
+    "D0Audit.Splitter.Board.Bench.exact_boundary",
+    "D0Audit.Splitter.Board.Bench.no_exact_check",
+    "D0Audit.Splitter.Board.Bench.second_input",
 }
 NEGATIVE = """
 open D0Audit.Splitter
@@ -139,27 +188,40 @@ def check_axioms(output, names):
             raise ValueError(f"Unverified axioms for {name}\n{output}")
 
 
+# The immutable book and foundation owners carry these exact diagnostics.
+# Print and check every line. All other modules use warningAsError.
+NOTICES = {
+    "D0/Representation/GoldenCoherentMemory.lean": [
+        ":31:66: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice",
+        "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`",
+    ],
+    "D0/Matter/FiniteSelector.lean": [
+        ":16:0: warning: Definition `D0.Matter.finiteSelectorSupportFintype` of class type "
+        "must be marked with `@[reducible]` or `@[implicit_reducible]`",
+    ],
+    "D0/Foundation/M1Predicate.lean": [
+        ":77:16: warning: unused variable `b`",
+        "Note: This linter can be disabled with `set_option linter.unusedVariables false`",
+    ],
+}
+
+
 def compile_one(root, relative, tmp, env):
     out = tmp / Path(relative).with_suffix(".olean")
     out.parent.mkdir(exist_ok=True, parents=True)
-    # The newly imported, immutable book module carries one existing tactic
-    # style warning. Preserve the actual diagnostic and reject any drift,
-    # including new warnings. Every other file stays under warningAsError.
-    book_warning = root == PROJECT and relative == "D0/Representation/GoldenCoherentMemory.lean"
-    flags = [] if book_warning else ["-DwarningAsError=true"]
+    notices = NOTICES.get(relative) if root == PROJECT else None
+    flags = [] if notices else ["-DwarningAsError=true"]
     command = ["lean", *flags, "-R", str(root),
                "-o", str(out), str(root / relative)]
     proc = subprocess.run(command, cwd=PROJECT, env=env, text=True,
                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     if proc.returncode:
         raise SystemExit(proc.stdout or f"Lean failed on {relative}")
-    if book_warning:
+    if notices:
         print(proc.stdout, end="", flush=True)
-        expected = (f"{root / relative}:31:66: warning: Used " +
-                    "`tac1 <;> tac2` where `(tac1; tac2)` would suffice")
-        note = "Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+        expected = [str(root / relative) + notices[0], *notices[1:]]
         actual = [line for line in proc.stdout.splitlines() if line.strip()]
-        if actual != [expected, note]:
+        if actual != expected:
             raise ValueError(f"Unexpected diagnostics in pinned {relative}")
     print("Compiled", relative, flush=True)
     return proc.stdout
