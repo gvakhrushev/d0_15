@@ -1,8 +1,21 @@
 # SPARC radial response test
 
+For [Book 08 §08.47](../../01_BOOKS/BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0847-sparc-rotation-curves),
+run the [comparison](../../04_CERTIFICATES/vp_sparc_hull_boundary_response_kernel.py#L94-L116)
+from the repository root with Python and NumPy.
+
 ```sh
 python3 -B 04_CERTIFICATES/vp_sparc_hull_boundary_response_kernel.py --fetch --check
 ```
+
+With a verified cache, omit `--fetch` for an offline check. Without a
+cached table, `--check` alone prints `SKIP_SPARC_EXTERNAL_DATA_REQUIRED`
+and exits 1. The preceding `PASS_SEAM_GAP_FORM` tests only the two matrices
+below. For the rotation curves look for `SPARC_RADIAL_MODEL_ONLY` and check
+both `shape_criterion_met` and `two_percent_criterion_met`. They are both
+false even when the program exits 0. That exit code confirms reproduction
+of the published negative result. The new output goes to
+[the local build directory](../../04_CERTIFICATES/cert_runtime.py#L21-L28).
 
 The [manifest](sparc_manifest.json) pins the SPARC mass models used by [Lelli, McGaugh and Schombert (2016)](https://arxiv.org/pdf/1606.09251#page=5). The [earlier test](../../90_ARCHIVE/withdrawn_comparisons_2026_12_21/README.md#model-sources) fixes unit stellar mass-to-light ratios, a five-point minimum and the two criteria below. The [replay](sparc_radial_comparison.json) includes all 175 galaxies and 3,391 rows before the cut and 171 galaxies and 3,375 rows after it.
 
