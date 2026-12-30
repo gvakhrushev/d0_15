@@ -108,6 +108,7 @@ import D0.Condensed.CondensedPhiVacuum
 import D0.Condensed.CondensedPositiveEnergyADM
 import D0.Condensed.CondensedQuantumPropinquity
 import D0.Condensed.CondensedSpectralActionGravity
+import D0.Condensed.CondensedTwoVerifierGRMasterBridge
 import D0.Condensed.FiberSpectralPropinquity
 import D0.Condensed.GoldenMarkovPartition
 import D0.Condensed.GoldenRGFlow
@@ -117,6 +118,7 @@ import D0.Condensed.LatremoliereBridgePropinquity
 import D0.Condensed.LightLiquidFunctor
 import D0.Condensed.LightSolidLiquidBridge
 import D0.Condensed.LightVerificationSheaf
+import D0.Condensed.MissingEnergyBianchiClosure
 import D0.Condensed.MittagLefflerCovariance
 import D0.Condensed.OperatorNaturality
 import D0.Condensed.ProfiniteSupport

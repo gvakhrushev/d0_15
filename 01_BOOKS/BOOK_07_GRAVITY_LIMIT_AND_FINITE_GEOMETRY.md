@@ -2399,8 +2399,18 @@ row-error bounds interact with the `CoreFamily` interface while keeping
   attainable with one free side bit per site, $4^N \ge 3^N$) from
   curved GR ($G_N > 0$, forced on ternary states when the single
   resource-closed channel has capacity $K_N < 3^N$ and boundary slopes
-  match). Identifying these finite channels and probes with a physical
-  apparatus remains an open obligation.
+  match).
+* **Missing-energy contracted Bianchi closure and unified five-pillar bridge.**
+  [MissingEnergyBianchiClosure](../03_FORMALIZATION/D0/Condensed/MissingEnergyBianchiClosure.lean)
+  formalizes the integrating-factor collapse of §07.53
+  ($\frac{d}{dt}(e^{-2\Sigma}\lambda)=0$), its sharp $C=15/16$ expanding
+  negative control ($b_0=b_{15}=-5/8$, $B=-105/16$), pointwise stability,
+  and condensed `[EffectiveEpi]` lifting.
+  [CondensedTwoVerifierGRMasterBridge](../03_FORMALIZATION/D0/Condensed/CondensedTwoVerifierGRMasterBridge.lean)
+  composes all five condensed pillars into one master theorem with a
+  four-way negative-control matrix. Identifying these finite channels,
+  interior energy readings, and probes with a physical apparatus remains
+  an open obligation.
 
 ## Sources for the historical notation
 

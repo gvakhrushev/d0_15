@@ -641,7 +641,15 @@ instantiates `CoreFamily (Fin 42) (Fin 74)` directly through
 `D0.Condensed.SectionOperator.sameFamily_of_row_error` at $p = 1/2$ with
 coupled 4D Kottler curvature $K > 0$, 74 directional probes separating
 all 42 components, nonzero finite-stage leakage $(1/2)^n u$, and
-negative controls. These modules test the mathematical wiring inside
+negative controls.
+[MissingEnergyBianchiClosure](../03_FORMALIZATION/D0/Condensed/MissingEnergyBianchiClosure.lean)
+formalizes the contracted Bianchi integrating-factor reduction of
+Book 07 §07.53 ($\lambda = C e^{2\Sigma}$), its $C = 15/16$ negative
+control ($B = -105/16$), pointwise stability, and `[EffectiveEpi]`
+lifting, and
+[CondensedTwoVerifierGRMasterBridge](../03_FORMALIZATION/D0/Condensed/CondensedTwoVerifierGRMasterBridge.lean)
+composes all five condensed pillars with a four-way negative-control
+matrix. These modules test the mathematical wiring inside
 `D0.Condensed`; physical apparatus identification and external review
 remain open (`GR_closed=false`).
 
