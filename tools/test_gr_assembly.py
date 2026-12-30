@@ -1991,6 +1991,33 @@ class AssemblyTests(unittest.TestCase):
             with self.subTest(extra=other), self.assertRaises(ValueError):
                 d.check_paths(key, {**paths, other: ("100644", "100644", "M")})
 
+    def test_substitution_appendix_does_not_authorize_changes_to_the_m1_ledger(self):
+        import gr_drafts as d
+
+        key = "december-m1-substitution"
+        base = d.PACKAGE + "work/D8/M1/"
+        addition = ("000000", "100644", "A")
+        edit = ("100644", "100644", "M")
+        files = {base + filename: addition
+                 for filename in ("SUBSTITUTION_RU.md", "check_substitution.py", "substitution.txt")}
+        self.assertEqual(d.check_paths(key, files), d.GUIDE)
+        for path in files:
+            rest = files.copy()
+            del rest[path]
+            with self.subTest(removed=path), self.assertRaises(ValueError):
+                d.check_paths(key, rest)
+            for bad in (edit, ("000000", "100755", "A"), ("000000", "120000", "A")):
+                with self.subTest(name=path, mode=bad), self.assertRaises(ValueError):
+                    d.check_paths(key, {**rest, path: bad})
+            for other in ("M1_LEDGER_RU.md", "check_m1.py", "check_paid_lift.py", "replay.txt",
+                          "AMPLITUDE_RU.md", "check_amplitude.py", "amplitude.txt"):
+                with self.subTest(name=path, replacement=other), self.assertRaises(ValueError):
+                    d.check_paths(key, {**rest, base + other: addition})
+        for path in (d.GUIDE, d.PACKAGE + "README.md", "00_WORK/manifest.json",
+                     "02_REGISTRY/gr_assembly/GRFinish.lean"):
+            with self.subTest(extra=path), self.assertRaises(ValueError):
+                d.check_paths(key, {**files, path: edit})
+
     def test_m1_jump_keeps_the_previous_ledger_and_limits_new_inputs(self):
         import gr_drafts as d
 

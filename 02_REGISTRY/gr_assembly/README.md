@@ -213,6 +213,7 @@ label nor a digest supplied in a PR description grants permission. The command
 | `core-prefix-arithmetic` | `e1c061de3e8b1577610148188f221b4c2a87e4b7d7c2e7eedf7c27d766531dc3` | Preserve coordinate differences and matrix rank in the finite examples of Tracks 28 and 29 (2 existing programs) |
 | `core-regressions` | `a6b903819493366e8b46e2741555620e2f355251a03b235c532caa46bce45d15` | Exact R5 bounds and numerical checks for Tracks 10, 21, 22 and 23, with their guide and inventory (7 paths) |
 | `comparison-archive` | `d88fea7b0e0c85552f2217abde4c3bccace38fb44ea4f8f831d79007f879b8a8` | Preparation, observation and comparison from [PR 535](https://github.com/gvakhrushev/d0_15/pull/535), first reviewed snapshot (40 additions) |
+| `december-m1-substitution` | `783305b832d45e9d4164c08705a66b96a8e7c1b2e36d0ea1b18a01546baf67e8` | Order comparisons under controlled swaps in [PR 644](https://github.com/gvakhrushev/d0_15/pull/644) (3 paths) |
 | `december-m1-jump` | `e1d66f238bc31088b65baaf03d8d83c7439133f57700865568f52f07977fb7b8` | D8 §§32–40 and their replay in [PR 625](https://github.com/gvakhrushev/d0_15/pull/625) |
 | `december-b10c` | `62186cc1a790adac9837937ed063c7b01fa7621f2aeaa2e395a7b42b3deec900` | Check the B10c continuation after SVD failure, close the B9 input file and test the solver. Preserve all original logs (4 paths) |
 | `december-b42` | `ce174c48bc358f41a9e07c3635dbe9e93abb2c3f647ed55f14f11b2fef7baf66` | Distinguish the five separate margin runs from the failing joint sample. Preserve the operators and expected output (2 paths) |
@@ -328,6 +329,18 @@ entries. The FLRW metric and the coefficients of the heat series are inputs.
 The time component detects the trace coefficient where the scalar derivative
 is nonzero. A positive constant scalar alone leaves the coefficient free.
 The large-radius density limit is distinct from the small-time expansion.
+
+**Controlled swaps in [#644](https://github.com/gvakhrushev/d0_15/pull/644).**
+
+> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+
+The [D8 appendix](https://github.com/gvakhrushev/d0_15/blob/92573aa368c9d85cddeaeee322aa3c11b1614cdd/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/SUBSTITUTION_RU.md)
+tests the question in [§7 of the amplitude study](https://github.com/gvakhrushev/d0_15/blob/78b3e14bdc3eec4fa75c9df727642807fcc944b9/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/AMPLITUDE_RU.md#L283-L307).
+For bounded amplitudes and fixed signed jumps of magnitude 1/3, a change in
+amplitude reverses a strict comparison on some pair of disjoint cylinders.
+Using that comparison requires the ability to deliver the readings to the
+same comparator by the deadline. The old record alone does not supply that
+right. The ledger, earlier studies and assembly decisions stay unchanged.
 
 **Two paid passes and the jump profile in [#625](https://github.com/gvakhrushev/d0_15/pull/625).**
 
