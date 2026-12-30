@@ -7,7 +7,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | Group | Files | Code lines | Theorem or lemma headers |
 |---|---:|---:|---:|
 | Files explicitly listed for checking hypotheses | 8 | 499 | 25 |
-| GRClosure, Condensed and the extra named sources | 117 | 22301 | 1589 |
+| GRClosure, Condensed and the extra named sources | 143 | 25987 | 1905 |
 | Remaining Matter and Cosmology paths | 118 | 6979 | 710 |
 | Other sources under 45 nonblank code lines | 341 | 8334 | 1307 |
 | All remaining files | 567 | 109324 | 8636 |
@@ -20,6 +20,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [ColumnFiniteSolidTower.lean](../03_FORMALIZATION/D0/Condensed/ColumnFiniteSolidTower.lean) | 429 | 24 |
 | [CondensedADMHamiltonianGR.lean](../03_FORMALIZATION/D0/Condensed/CondensedADMHamiltonianGR.lean) | 540 | 26 |
 | [CondensedEinsteinBianchi.lean](../03_FORMALIZATION/D0/Condensed/CondensedEinsteinBianchi.lean) | 270 | 23 |
+| [CondensedGRFinish42Realization.lean](../03_FORMALIZATION/D0/Condensed/CondensedGRFinish42Realization.lean) | 860 | 52 |
 | [CondensedGRFinishRealization.lean](../03_FORMALIZATION/D0/Condensed/CondensedGRFinishRealization.lean) | 371 | 27 |
 | [CondensedGeodesicRaychaudhuri.lean](../03_FORMALIZATION/D0/Condensed/CondensedGeodesicRaychaudhuri.lean) | 361 | 21 |
 | [CondensedKerrNewmanBH.lean](../03_FORMALIZATION/D0/Condensed/CondensedKerrNewmanBH.lean) | 397 | 22 |
@@ -35,6 +36,30 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [GoldenRGFlow.lean](../03_FORMALIZATION/D0/Condensed/GoldenRGFlow.lean) | 133 | 9 |
 | [GoldenTorusCoding.lean](../03_FORMALIZATION/D0/Condensed/GoldenTorusCoding.lean) | 190 | 21 |
 | [GoldenTorusSurjectivity.lean](../03_FORMALIZATION/D0/Condensed/GoldenTorusSurjectivity.lean) | 536 | 21 |
+| [IncrementMetric.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetric.lean) | 47 | 2 |
+| [IncrementMetricArchive.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricArchive.lean) | 117 | 11 |
+| [IncrementMetricCompletion.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricCompletion.lean) | 151 | 10 |
+| [IncrementMetricContinuation.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricContinuation.lean) | 102 | 9 |
+| [IncrementMetricControls.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricControls.lean) | 98 | 8 |
+| [IncrementMetricDescent.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricDescent.lean) | 77 | 5 |
+| [IncrementMetricExample.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricExample.lean) | 90 | 12 |
+| [IncrementMetricExchange.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricExchange.lean) | 151 | 18 |
+| [IncrementMetricForecast.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricForecast.lean) | 100 | 6 |
+| [IncrementMetricFrame.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricFrame.lean) | 116 | 10 |
+| [IncrementMetricGeometry.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricGeometry.lean) | 65 | 8 |
+| [IncrementMetricGolden.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricGolden.lean) | 115 | 7 |
+| [IncrementMetricInstrument.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricInstrument.lean) | 95 | 9 |
+| [IncrementMetricLimit.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricLimit.lean) | 121 | 20 |
+| [IncrementMetricMargins.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricMargins.lean) | 82 | 9 |
+| [IncrementMetricMinimal.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricMinimal.lean) | 133 | 13 |
+| [IncrementMetricMissing.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricMissing.lean) | 130 | 6 |
+| [IncrementMetricPivot.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricPivot.lean) | 121 | 14 |
+| [IncrementMetricPrecision.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricPrecision.lean) | 165 | 9 |
+| [IncrementMetricProbes.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricProbes.lean) | 102 | 9 |
+| [IncrementMetricRisk.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricRisk.lean) | 114 | 10 |
+| [IncrementMetricSharp.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricSharp.lean) | 80 | 10 |
+| [IncrementMetricSplit.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricSplit.lean) | 125 | 13 |
+| [IncrementMetricTower.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricTower.lean) | 110 | 16 |
 | [LatremoliereBridgePropinquity.lean](../03_FORMALIZATION/D0/Condensed/LatremoliereBridgePropinquity.lean) | 291 | 16 |
 | [LightLiquidFunctor.lean](../03_FORMALIZATION/D0/Condensed/LightLiquidFunctor.lean) | 189 | 11 |
 | [LightSolidLiquidBridge.lean](../03_FORMALIZATION/D0/Condensed/LightSolidLiquidBridge.lean) | 383 | 21 |
@@ -63,6 +88,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [RecordStage.lean](../03_FORMALIZATION/D0/Condensed/RecordStage.lean) | 74 | 6 |
 | [RecordTower.lean](../03_FORMALIZATION/D0/Condensed/RecordTower.lean) | 192 | 26 |
 | [RecordTransfer.lean](../03_FORMALIZATION/D0/Condensed/RecordTransfer.lean) | 166 | 14 |
+| [ResourceClosedChannelBound.lean](../03_FORMALIZATION/D0/Condensed/ResourceClosedChannelBound.lean) | 219 | 20 |
 | [SectionChannels.lean](../03_FORMALIZATION/D0/Condensed/SectionChannels.lean) | 74 | 4 |
 | [SectionCriterion.lean](../03_FORMALIZATION/D0/Condensed/SectionCriterion.lean) | 218 | 18 |
 | [SectionGolden.lean](../03_FORMALIZATION/D0/Condensed/SectionGolden.lean) | 196 | 21 |

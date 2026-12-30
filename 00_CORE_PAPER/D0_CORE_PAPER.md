@@ -207,6 +207,53 @@ To identify this example with the reviewed family one would need to
 derive the vector from the physical equations and justify the allowed
 comparisons before and after the cut on the same history.
 
+### Which distinctions reach each reader?
+
+The [comparison examples](../03_FORMALIZATION/D0/Condensed/TwoVerifierContradictionSeams.lean)
+show why the available tests matter. A mode can grow without a uniform
+bound as its frequency increases and still satisfy a bound on a fixed
+frequency band. Invariance under every permutation within a fiber forces
+constancy there by exchanging two points. Invariance under one permutation
+can miss a pair. A saturating counter loses a periodic bit that a finite
+cyclic counter can preserve.
+
+Consider the [two late questions](../01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#how-much-do-local-records-save).
+Each reader can choose the address after receiving the message.
+The price reader must get the whole price word $Y$ right. The second
+reader at site $i$ also knows the first sign and local old data.
+Fix $Y$ and set all first signs to minus. Two old histories that look
+the same locally but require opposite second signs must induce different
+messages. Form a graph with one vertex per old observation available to
+the sender and an edge for each such conflict. A loop makes the task
+impossible. Otherwise [the exact minimum](../03_FORMALIZATION/D0/Condensed/ResourceClosedChannelBound.lean)
+is $2^N\chi$, where $\chi$ is the chromatic number. The price questions
+separate the $2^N$ words. Sending the word and one color suffices for
+both choices of each first sign. At the binary budget the price decoder
+must be a bijection. The derivation takes the rights of access as inputs.
+
+### Can a bit stream determine stationarity?
+
+In the [42-coordinate model](../03_FORMALIZATION/D0/Condensed/CondensedGRFinish42Realization.lean)
+all 148 responses can agree at every stage while stationarity differs.
+Set every coordinate except the first to zero. Use $2/(n+1)$ in the
+first history and $2$ in the second. Both fail the same threshold checks
+at every stage. Only the first converges to zero. Neither history passes
+issuance. On issued histories the limit is already forced.
+
+Even an adaptive detector with the entire public transcript cannot
+classify every unrestricted history with a uniformly finite output
+alphabet and bounded private memory. The [proof by contradiction](../03_FORMALIZATION/D0/GRClosure/README.md#можно-ли-обойти-границу-выбором-следующего-вопроса)
+replaces selected small inputs with a fixed positive amplitude while
+preserving every response. Conversely, a one-bit output works with
+two counters whose ranges grow arbitrarily slowly. Accumulate nested
+threshold tests of the current maximum norm over a block and report
+the previous block one level at a time. Every fixed level eventually
+passes on every later block exactly when the sequence tends to zero.
+The criterion uses the infinite record. It gives no finite stopping time
+and assumes access to the current magnitude and a known memory schedule.
+The [finite replay](../04_CERTIFICATES/vp_track35_resource_closure_and_42_realization.py)
+compares the register updates with direct block comparisons.
+
 ## 3. Algebraic identities and their limits
 
 * [Q8EYMBianchi](../03_FORMALIZATION/D0/GRClosure/Q8EYMBianchi.lean)
