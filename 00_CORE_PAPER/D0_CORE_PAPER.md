@@ -165,6 +165,48 @@ a scalar tail bound alone, bounded tail coefficients suffice by absolute
 summability of the input. For example the constant row $a_j=1$ admits
 that bound although its coefficients never decay.
 
+### What can two reports establish?
+
+For [reports on the same probes](../03_FORMALIZATION/D0/Condensed/TwoVerifierReproducibilityDescent.lean),
+agreement means $v_i(a)=v_j(a)$ for every $i,j,a$. Disagreement is
+possible exactly when there are at least two indices, at least one
+probe and at least two available answers. Whenever an index exists,
+comparing every report with that one suffices. If all reports repeat
+the same incorrect answer, every equality still holds.
+
+A specific choice of probes gives a stronger interpretation. Take an
+effective epimorphism $\pi:S\to T$ of light profinite spaces and a
+continuous $f:S\to Z$. On each pair $(s,s')$ with $\pi(s)=\pi(s')$,
+return $f(s)$ and $f(s')$. Agreement on **all** pairs is equivalent
+to a unique continuous factorization $f=g\circ\pi$. The two reports
+here evaluate one function. The premise that the observer can compare
+all such pairs requires its own justification.
+
+The [four-coordinate example](../03_FORMALIZATION/D0/Condensed/CondensedGRFinishRealization.lean)
+uses a different test. At stage $n$ it takes a supplied vector $z_n$
+and sets a budget of one if $|z_{n,\mu}|\le 1/(n+1)$, zero otherwise.
+For counts $1$ and $0$ the reading is possible precisely at budget one.
+Thus the encoder has already decided the comparison. For $z_n=(1,0,0,0)$
+the first two directions give different verdicts at $n\ge1$.
+Both signs return the same verdict within each direction.
+
+Use the maximum norm, project $(w,u)$ onto $w$ and lift $w$ to $(w,0)$.
+At gain one the normalized functional is $z_n\cdot w+2^{-n}u$.
+Its difference from the pullback vanishes on every lifted vector.
+On $(0,1)$ it attains its norm $2^{-n}$. For the row estimate take
+$\alpha=1/2$, $a_{nj}=2^{-j}$ and $x_{nj}(w,u)=u$ at $j=n$, zero
+elsewhere. On unit vectors the budget is one and the tail from $n$
+is $2^{-n}u$. The lift has norm one, so the weighted error is $2^{1-n}$.
+
+Stationarity is equivalent to $z_n\to0$. Issuance requires every
+stage to pass. Taking $z_0=(2,2,2,2)$ and $z_n=0$ for $n>0$ separates
+the two. The [finite checks](../04_CERTIFICATES/vp_track33_two_verifier_condensed_gr_finish.py)
+also test the radial identity $rf'+f-1+\Lambda r^2=0$ for the Kottler
+profile. The same parameters allow both a zero and a nonzero vector.
+To identify this example with the reviewed family one would need to
+derive the vector from the physical equations and justify the allowed
+comparisons before and after the cut on the same history.
+
 ## 3. Algebraic identities and their limits
 
 * [Q8EYMBianchi](../03_FORMALIZATION/D0/GRClosure/Q8EYMBianchi.lean)
@@ -300,6 +342,200 @@ For the separate FLRW time-component test, one sampled nonzero derivative
 of the scalar curvature forces the trace coefficient to equal $-1/2$.
 If every sampled derivative vanishes, every coefficient passes. The
 earlier bounce at time one supplies a single decisive sample.
+
+### What varies in the density?
+
+In the [matrix calculation](../03_FORMALIZATION/D0/Condensed/CondensedSpectralActionGravity.lean)
+the variable is $g+\varepsilon h$. The symmetric matrix $Q$ called `Ric`
+and $\Lambda$ stay fixed. For a symmetric $4\times4$ matrix $g$ with $\det g<0$, define
+$V=\sqrt{-\det g}$ and $R=\operatorname{tr}(g^{-1}Q)$. Differentiating
+both factors of $V(R-2\Lambda)$ gives
+
+$$
+-V\operatorname{tr}\!\left(g^{-1}
+  [Q+(\Lambda-R/2)g]g^{-1}h\right).
+$$
+
+With a prescribed symmetric source $T$, add
+$\kappa V\operatorname{tr}(g^{-1}Tg^{-1}h)$. The result vanishes for
+every symmetric $h$ exactly when $Q+(\Lambda-R/2)g=\kappa T$.
+Indeed, take $h=g^{-1}[Q+(\Lambda-R/2)g-\kappa T]g^{-1}$. Symmetry makes
+$\operatorname{tr}(h^2)$ a sum of squares. It suffices that this
+combined coefficient be symmetric. Symmetric probes alone cannot see
+a skew-symmetric coefficient.
+
+For stationary data with common $\kappa$ in four dimensions, agreement of
+$g,\Lambda,T$ on each fibre of the effective epimorphism suffices.
+Tracing the equation against $g^{-1}$ gives
+$R=4\Lambda-\kappa\operatorname{tr}(g^{-1}T)$. This determines
+$Q=\kappa T+(R/2-\Lambda)g$ on the fibre as well
+(`condensed_variational_descent_of_source`).
+
+Two boundaries of the calculation are easy to check.
+
+* Varying $Q$ adds $V\operatorname{tr}(g^{-1}\dot Q)$. With $g=\eta$,
+  $h=0$, $\Lambda=0$ and $Q(\varepsilon)=\varepsilon\eta$ this adds four.
+  A metric action with $Q=\operatorname{Ric}(g)$ needs its own treatment
+  of curvature variation, integration and boundary terms.
+* For the supplied density $V(c_0 L^4+c_2L^2R)$, factoring out
+  $c_2L^2\ne0$ gives $\Lambda_{\rm eff}=-c_0L^2/(2c_2)$.
+  The two coefficients and the choice of terms are inputs.
+
+### Which waves have a domain of dependence?
+
+The [wave calculation](../03_FORMALIZATION/D0/Condensed/CondensedLorentzianCausalWave.lean)
+uses a transverse, trace-free matrix with two amplitudes. Its algebraic
+constraints hold for every choice of those amplitudes. The converse
+fails for these constraints alone. With $k=(1,0,0,1)^{\mathsf T}$,
+$H=kk^{\mathsf T}$ is symmetric and satisfies both
+$\operatorname{tr}(\eta H)=0$ and $H\eta k=0$ because $k^{\mathsf T}\eta k=0$.
+Its time-time entry is one, whereas
+the prescribed matrix has zero in that position. Counting physical
+polarizations requires a gauge argument.
+
+For a scalar profile $u(t,z)=f(z-ct)+g(z+ct)$ with twice differentiable $f,g$,
+differentiation gives $u_{tt}=c^2u_{zz}$. Its characteristic roots
+$\pm c\xi$ are distinct precisely when $c\xi\ne0$.
+For the domain of dependence it suffices that both profiles be
+differentiable on the initial interval. For $c>0$, zero displacement
+and zero velocity on $[z_0-cT,z_0+cT]$ force this profile to vanish
+for $0\le t\le T$ and $|z-z_0|\le c(T-t)$. A continuous positive speed
+on a nonempty compact parameter space admits common bounds for these cones.
+The common zero-data conclusion needs only $0\le c_i\le C$ for all
+profiles, differentiability and both initial data vanishing on
+$[z_0-CT,z_0+CT]$.
+
+The growing harmonic mode $\sinh(kt)\sin(kz)$ with $k>0$ starts at zero
+but has initial velocity $k$ at $z=\pi/(2k)$. It cannot test uniqueness
+with both initial data zero. Deriving the two profiles and their speed
+from a common evolution law for the metric remains a separate problem.
+
+### What does the constraint on a slice determine?
+
+In the [ADM matrix model](../03_FORMALIZATION/D0/Condensed/CondensedADMHamiltonianGR.lean),
+the shift enters through a triangular change of basis with determinant
+one when $\gamma$ is symmetric. The determinant calculation needs
+even less. Subtracting the shift-weighted spatial columns from the
+first column gives $\det g=-N^2\det\gamma$ for any spatial block.
+The determinant is negative exactly when $N\ne0$ and $\det\gamma>0$.
+On a compact base, continuity and strict positivity of $N$ and
+$\det\gamma$ give a positive uniform lower bound on $\sqrt{-\det g}$
+for arbitrary shifts.
+Positive definiteness of the spatial block needs its own check. For example,
+$\gamma=\operatorname{diag}(-1,-1,1)$ has positive determinant and
+two negative directions.
+
+The model supplies the scalar constraint
+$R_3+K_{\rm tr}^2-K_{\rm sq}-2\Lambda-2\kappa\rho=0$.
+Once it holds, agreement on the remaining scalar inputs over a fibre
+fixes $R_3$ there. For continuous fields over an effective epimorphism,
+suppose the lapse, shift and spatial block are also constant on each
+fibre. Then `condensed_adm_data_descent` gives a unique continuous family
+on the target space with all the specified values. A geometric application must
+still identify $R_3$ with the curvature of the chosen spatial metric and the two
+$K$ terms with contractions of its extrinsic curvature.
+
+For the flat vacuum ansatz $K_i=p_i/t$ at $t\ne0$, the constraint gives
+$(\sum_i p_i)^2=\sum_i p_i^2$. The triple $(2,0,0)$ satisfies it, yet
+fails the proposed evolution $\dot K_i=-(\sum_j K_j)K_i$ in its first
+component. For a nonzero triple the evolution
+also forces $\sum_i p_i=1$. This example separates the scalar test from
+evolution. The full initial value problem additionally needs the
+momentum constraints and propagation of the constraints.
+
+### How long can a negative expansion stay finite?
+
+The [scalar argument](../03_FORMALIZATION/D0/Condensed/CondensedGeodesicRaychaudhuri.lean)
+assumes $\theta'=-\theta^2/d-q$, with $d>0$ and $q$ the sum of the shear
+and Ricci terms. The proof uses only $q\ge0$. Even in the presence
+of vorticity the argument goes through when
+$\sigma^2+\mathrm{Ric}_{UU}-\omega^2\ge0$. Starting from
+$\theta(0)<0$, the expansion remains negative, so
+$(1/\theta)'=-\theta'/\theta^2\ge1/d$. A finite solution on $[0,T]$
+must therefore have $T<d/(-\theta(0))$.
+The zero-source solution $\theta(t)=\theta(0)/(1+t\theta(0)/d)$
+tends to $-\infty$ as $t\uparrow d/(-\theta(0))$.
+Thus in the zero-source case the strict interval bound is also
+sufficient. If $q=-dH^2$ with $H>0$,
+the constant solution $\theta=-dH$ persists for all time.
+
+Over a nonempty compact parameter space, a continuous strictly
+negative initial expansion gives a common upper bound on these interval
+lengths for the same $d$ and nonnegative source.
+
+The [numerical check](../04_CERTIFICATES/vp_track31_condensed_adm_raychaudhuri.py)
+uses $d=3$, $\theta(0)=-3/2$ and $q=3/4$. It compares each integration
+step with $-\tfrac32\tan(\pi/4+t/2)$. This solution has its first
+positive pole at $\pi/2$, earlier than the upper bound of two.
+
+For $d=2$ the pointwise calculation uses two functions $A,v$ with
+$A>0$, $A'=v$ at the chosen point and $\theta=2v/A$. It gives
+$v'=-qA/2$ there. If $v=A'$ throughout a neighbourhood, this yields
+$A''=-qA/2$. In the separate $\ell^p$ model for $0<p\le 1$, the
+limit of a Cauchy sequence with nonnegative coordinates has
+nonnegative coordinates. Passing differential equations to the
+limit and establishing geodesic incompleteness require further arguments
+about the geometry, evolution and global hypotheses.
+
+### What does the radial flux determine?
+
+For the [radial profile](../03_FORMALIZATION/D0/Condensed/CondensedPositiveEnergyADM.lean)
+$\psi(r)=1+M/(2r)+c_2/r^2$ at $r>0$, direct differentiation gives
+$-2r^2\psi'(r)=M+4c_2/r$. The flux tends to $M$ for either sign of
+$M$. When $c_2=0$ and $M>0$, the areal radius satisfies
+
+$$
+r\psi(r)^2-2M=\frac{(2r-M)^2}{4r}.
+$$
+
+Its unique minimum is $2M$ at $r=M/2$, giving area $16\pi M^2$.
+For $M<0$ the same profile vanishes at $-M/2$, so the negative flux
+alone supplies no regular geometric example.
+
+The family assumes $M>0$ and $0<A\le 16\pi M^2$. The area bound gives
+$\sqrt{A/(16\pi)}\le |M|$ and leaves the sign free. For a uniform
+positive lower bound on mass, it suffices to assume $M\ge 0$ and the
+area bound with continuous positive $A$ on a compact base.
+
+The Witten density calculation takes three scalars $g,R,u$.
+If $g\ge0$ and $Ru\ge0$, then $g+Ru/4\ge0$. Equality forces $g=0$
+and either $R=0$ or $u=0$. A geometric mass theorem would need a
+spinor field, an integral identity and a proof that its boundary term
+gives the mass of the same data.
+
+### When do the radius formulas give real roots?
+
+The [Kerr–Newman calculation](../03_FORMALIZATION/D0/Condensed/CondensedKerrNewmanBH.lean)
+starts with $D=M^2-a^2-Q^2$ and $\Delta(r)=(r-M)^2-D$.
+There are real roots $r_\pm=M\pm\sqrt D$ exactly when $D\ge0$.
+In Lean the real square root of a negative number is zero. For $D<0$
+the two formulas thus give the same value $M$, yet $\Delta(M)>0$.
+This root test alone settles neither the existence of a causal horizon
+nor cosmic censorship. The stationary limit radius
+$M+\sqrt{M^2-Q^2}$ used here is the equatorial value.
+
+For $M>0$ and $D\ge0$, put $J=Ma$, $B=r_+^2+a^2$, $S=\pi B$,
+$T=(r_+-r_-)/(4\pi B)$, $\Omega=a/B$ and $\Phi=Qr_+/B$.
+Then $M=2TS+2\Omega J+\Phi Q$. Replacing the second coefficient
+by $b$ preserves equality exactly when $b=2$ or $a=0$.
+Treating $S,J,Q$ as independent variables with $S>0$, define
+
+$$
+m(S,J,Q)=\sqrt{\frac{S}{4\pi}+\frac{Q^2}{2}
+                 +\frac{\pi Q^4}{4S}+\frac{\pi J^2}{S}}.
+$$
+
+At the stated parameters $m=M$ and its partial derivatives are
+$T,\Omega,\Phi$ in that order. Interpreting these variations as
+physical processes requires further input.
+
+The [numerical check](../04_CERTIFICATES/vp_track32_condensed_positive_energy_kerr_newman.py)
+decides the sign of $D$ using exact fractions of the inputs.
+For $(M,a,Q)=(1,2^{-27},1)$, rounding the intermediate difference
+can hide $D=-2^{-54}$. The code evaluates the smaller root by
+$(a^2+Q^2)/r_+$ to avoid cancellation. It rejects unresolved simple
+roots, subnormal positive discriminants or area factors and nonzero
+outputs too small for normal binary64 representation.
 
 ## 5. Coding, grids and interpolation
 
