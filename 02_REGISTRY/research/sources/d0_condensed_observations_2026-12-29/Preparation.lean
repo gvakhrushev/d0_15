@@ -1,0 +1,1767 @@
+import D0.Foundation.ProspectiveExecution
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Data.Real.Basic
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.Floor.Div
+import Mathlib.Tactic.LinearCombination
+
+/-!
+Finite part of PREPARATION_RU.md. The auxiliary state is allowed to be
+correlated with the visible evidence. No probability model of unobserved
+branches, independence of letters or preferred code is used.
+-/
+
+namespace D0.PaidPreparation
+
+variable {X Y H : Type*} [Fintype H]
+
+/-- Cauchy with a general upper bound on each summand squared. -/
+theorem rare (s : Finset Y) (a b c : Y → ℝ)
+    (hb : ∀ y, 0 ≤ b y) (hc : ∀ y, 0 ≤ c y) (h : ∀ y, a y ^ 2 ≤ b y * c y) :
+    (∑ y ∈ s, a y) ^ 2 ≤ (∑ y ∈ s, b y) * (∑ y ∈ s, c y) :=
+  Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul s
+    (fun y _ => hb y) (fun y _ => hc y) (fun y _ => h y)
+
+/-- a is the distribution of the evidence after forgetting the side label. -/
+theorem visible (a : Y → H → ℝ) (y : Y) :
+    (∑ i, a y i) ^ 2 ≤ Fintype.card H * ∑ i, (a y i) ^ 2 := by
+  simpa using rare Finset.univ (a y) (fun _ => 1) (fun i => a y i ^ 2)
+    (fun _ => zero_le_one) (fun _ => sq_nonneg _) (by simp)
+
+variable [Fintype X] [Fintype Y]
+
+/-- Every required input can be recovered from the pair of records.
+The forward operation can be random and can leave extra evidence. -/
+theorem recoverable [DecidableEq X] (r : Y → H → X) (a : Y → H → ℝ)
+    (q : X → ℝ) (ha : ∀ y i, 0 ≤ a y i)
+    (recover : ∀ x, q x = ∑ y, ∑ i, if r y i = x then a y i else 0) :
+    ∑ y, (∑ i, a y i)^2 ≤ Fintype.card H * ∑ x, (q x)^2 := by
+  have part (y : Y) (i : H) : a y i ≤ q (r y i) := by
+    rw [recover]
+    have hn (v : Y) (j : H) : 0 ≤ if r v j = r y i then a v j else 0 := by
+      split
+      · exact ha v j
+      · exact le_rfl
+    refine le_trans ?_ (Finset.single_le_sum (f := fun v =>
+      ∑ j, if r v j = r y i then a v j else 0)
+      (fun v _ => Finset.sum_nonneg (fun j _ => hn v j)) (Finset.mem_univ y))
+    simpa using Finset.single_le_sum (f := fun j => if r y j = r y i then a y j else 0)
+      (fun j _ => hn y j) (Finset.mem_univ i)
+  have fine : ∑ y, ∑ i, a y i ^ 2 ≤ ∑ x, q x ^ 2 := by
+    calc
+      _ ≤ ∑ y, ∑ i, a y i * q (r y i) := by
+        apply Finset.sum_le_sum
+        intro y _
+        apply Finset.sum_le_sum
+        intro i _
+        rw [pow_two]
+        exact mul_le_mul_of_nonneg_left (part y i) (ha y i)
+      _ = ∑ x, (∑ y, ∑ i, if r y i = x then a y i else 0) * q x := by
+        simp only [Finset.sum_mul]
+        rw [Finset.sum_comm (s := (Finset.univ : Finset X))]
+        apply Finset.sum_congr rfl
+        intro y _
+        rw [Finset.sum_comm (s := (Finset.univ : Finset X))]
+        apply Finset.sum_congr rfl
+        intro i _
+        simp [ite_mul]
+      _ = _ := by
+        apply Finset.sum_congr rfl
+        intro x _
+        rw [← recover x, pow_two]
+  calc
+    _ ≤ ∑ y, (Fintype.card H : ℝ) * ∑ i, a y i ^ 2 := Finset.sum_le_sum (fun y _ => visible a y)
+    _ ≤ _ := by
+      rw [← Finset.mul_sum]
+      exact mul_le_mul_of_nonneg_left fine (Nat.cast_nonneg _)
+
+/-- Signed input coordinates sent through a stochastic rule never
+increase their total absolute mass. Applied after conjugation only. -/
+theorem signed_rule (w : X → ℝ) (k : X → Y → ℝ)
+    (hk : ∀ x y, 0 ≤ k x y) (hs : ∀ x, ∑ y, k x y = 1) :
+    ∑ y, |∑ x, w x * k x y| ≤ ∑ x, |w x| := by
+  calc
+    _ ≤ ∑ y, ∑ x, |w x * k x y| :=
+      Finset.sum_le_sum (fun _ _ => Finset.abs_sum_le_sum_abs _ _)
+    _ = _ := by
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro x _
+      simp only [abs_mul, abs_of_nonneg (hk x _), ← Finset.mul_sum, hs, mul_one]
+
+/-- A raw equality test on a fine cut. a and b are the fine and
+projected coarse densities times the square root of the fine mass.
+Their cross term is fixed by consistency; r is the carry factor. -/
+theorem cut_error (a b r : X → ℝ) (hr : ∀ i, (r i)^2 ≤ 1)
+    (cross : ∑ i, a i * b i = ∑ i, (b i)^2) :
+    (∑ i, (b i)^2) ≤ ∑ i, (a i)^2 ∧
+    (∑ i, r i * ((b i)^2 - (a i)^2))^2 ≤
+      ((∑ i, (a i)^2) - (∑ i, (b i)^2)) * (4 * ∑ i, (a i)^2) := by
+  have sub : (∑ i, (b i - a i)^2) = (∑ i, (a i)^2) - ∑ i, (b i)^2 := by
+    simp only [show ∀ u v : ℝ, (u - v)^2 = v^2 + u^2 - 2 * (v * u) by
+      intros; ring, Finset.sum_sub_distrib, Finset.sum_add_distrib,
+      ← Finset.mul_sum, cross]
+    ring
+  have h0 : 0 ≤ ∑ i, (b i - a i)^2 := Finset.sum_nonneg (fun _ _ => sq_nonneg _)
+  have le := sub_nonneg.mp (sub ▸ h0 : 0 ≤ (∑ i, (a i)^2) - ∑ i, (b i)^2)
+  have add : (∑ i, (b i + a i)^2) ≤ 4 * ∑ i, (a i)^2 := by
+    simp only [show ∀ u v : ℝ, (u + v)^2 = v^2 + u^2 + 2 * (v * u) by
+      intros; ring, Finset.sum_add_distrib, ← Finset.mul_sum, cross]
+    linarith
+  refine ⟨le, ?_⟩
+  have bound := rare Finset.univ (fun i => r i * ((b i)^2 - (a i)^2))
+    (fun i => (b i - a i)^2) (fun i => (b i + a i)^2)
+    (fun i => sq_nonneg _) (fun i => sq_nonneg _) (fun i => by
+      have q := mul_le_mul_of_nonneg_right (hr i)
+        (show 0 ≤ ((b i)^2 - (a i)^2)^2 from sq_nonneg _)
+      dsimp only
+      rw [mul_pow]
+      refine q.trans_eq ?_
+      ring)
+  exact bound.trans (by rw [← sub]; exact mul_le_mul_of_nonneg_left add h0)
+
+/-- The limiting comparison only needs good tests arbitrarily far
+out for each fixed coarse level. No stationarity of preparations. -/
+theorem no_old_excess (M T : ℕ → ℝ) (U : ℕ → ℕ → ℝ)
+    (c B : ℝ) (hc : 0 < c) (hB : 0 < B) (mono : Monotone M)
+    (bound : ∀ n, M n ≤ B)
+    (control : ∀ h n, h < n →
+      (U h n - T n)^2 ≤ (M n - M h) * (4 * M n))
+    (test : ∀ h ε, 0 < ε → ∃ n, h < n ∧ c * (M h - 1) - ε ≤ U h n - T n) :
+    ∀ h, M h ≤ 1 := by
+  intro i
+  by_contra! hi
+  let d := c * (M i - 1) / 2
+  have hd : 0 < d := by unfold d; positivity
+  let s := sSup (Set.range M)
+  have top (n : ℕ) : M n ≤ s :=
+    le_csSup (show BddAbove (Set.range M) from
+      ⟨B, by rintro _ ⟨j, rfl⟩; exact bound j⟩) (Set.mem_range_self _)
+  have small : s - d^2/(4*B) < s := sub_lt_self _ (by positivity)
+  obtain ⟨_, ⟨j, rfl⟩, hj⟩ :=
+    exists_lt_of_lt_csSup (Set.range_nonempty M) small
+  let h := max i j
+  have hi' : M i ≤ M h := mono (le_max_left _ _)
+  have hj' : M j ≤ M h := mono (le_max_right _ _)
+  obtain ⟨n, hn, hp⟩ := test h d hd
+  have ge : d ≤ U h n - T n := by
+    apply le_trans _ hp
+    unfold d
+    nlinarith
+  have low : d^2 ≤ (M n - M h) * (4*B) := by
+    refine (pow_le_pow_left₀ hd.le ge 2).trans ((control h n hn).trans ?_)
+    exact mul_le_mul_of_nonneg_left (by linarith [bound n]) (sub_nonneg.mpr (mono hn.le))
+  have high : M n - M h < d^2/(4*B) := by linarith [top n]
+  exact (not_lt_of_ge low) ((lt_div_iff₀ (by positivity : 0 < 4*B)).mp high)
+
+/-- Two binary verdicts remove the orientation ambiguity of one. -/
+theorem first_letter (a p t : ℝ) (same : a^2 + (1-a)^2 = p^2 + (1-p)^2)
+    (carry : (1-a)^2 ≤ t) (test : t < p^2) : a = p := by
+  have h : (a - p) * (a + p - 1) = 0 := by nlinarith
+  rcases mul_eq_zero.mp h with h | h
+  · linarith
+  · have e : 1 - a = p := by linarith
+    rw [e] at carry
+    exact False.elim ((not_lt_of_ge carry) test)
+
+/-- At the next decision d*s cells split. B consumes one more tick on
+which the supply grows by e, while its output is already determined. -/
+theorem cells (a b d e s : ℕ) (hd : 0 < d) (he : 0 < e) :
+    ((a + b ⌈/⌉ e) ⌈/⌉ d ≤ s) ↔
+      ∃ j k : ℕ, j + k = d * s ∧ a ≤ j ∧ b ≤ e * k := by
+  rw [ceilDiv_le_iff_le_mul hd]
+  constructor
+  · intro h
+    exact ⟨a, d * s - a, by omega, le_rfl, (ceilDiv_le_iff_le_mul he).mp (by omega)⟩
+  · rintro ⟨j, k, h, hj, hk⟩
+    have h' := (ceilDiv_le_iff_le_mul he).mpr hk
+    omega
+
+/-- Required numbers of incoming dyadic cells, by remaining horizon
+and current paid time. -/
+def need (d : ℕ → ℕ) : ℕ → ℕ → ℕ
+  | 0, _ => 1
+  | n + 1, t =>
+    (need d n (t + 1) + need d (n - 1) (t + 2) ⌈/⌉ d (t + 1)) ⌈/⌉ d t
+termination_by n _ => n
+
+/-- An allocation reaching every possible answer with immutable earlier bits. -/
+def covers (d : ℕ → ℕ) : ℕ → ℕ → ℕ → Prop
+  | 0, _, s => 1 ≤ s
+  | n + 1, t, s => ∃ j k, j + k = d t * s ∧
+    covers d n (t + 1) j ∧ covers d (n - 1) (t + 2) (d (t + 1) * k)
+termination_by n _ _ => n
+
+theorem exact_need (d : ℕ → ℕ) (hd : ∀ t, 0 < d t) (n t s : ℕ) :
+    need d n t ≤ s ↔ covers d n t s := by
+  induction n using Nat.strong_induction_on generalizing t s with
+  | h n ih =>
+    cases n with
+    | zero => rw [need, covers]
+    | succ n =>
+      rw [need, covers, cells _ _ _ _ _ (hd t) (hd (t + 1))]
+      simp only [ih n (Nat.lt_succ_self _), ih (n - 1) (by omega)]
+
+/-- Multiplication of the rounding errors follows from p+p²=1.
+j is the A count among M cells. The integer terms on the right can
+only disappear when consecutive rounding errors are both small. -/
+theorem child_errors (p M j D K : ℝ) (hp : p + p^2 = 1) :
+    K - p * (D * j) = (K - D * (M-j)) - D * (1+p) * (j-p*M) ∧
+    K - p * (D * (M-j)) = (K - D * (2*j-M)) + D * (2+p) * (j-p*M) := by
+  constructor
+  · linear_combination -D * M * hp
+  · linear_combination D * M * hp
+
+end D0.PaidPreparation
+
+/-! Finite, time-limited comparison in ONE_COMPARISON_RU.md, (242).
+The probabilities s need not exhaust the reference partition. In particular
+the test counts runs that did not finish by the deadline. -/
+namespace D0.PaidPreparation
+
+/-- A blind table indexed by the old address fits a transcript exactly
+when two calls to the same address never require different answers. -/
+theorem blind_table_iff {Time Address : Type*} (slot : Time → Address) (response : Time → Bool) :
+    (∃ tab : Address → Bool, ∀ i, tab (slot i) = response i) ↔
+      ∀ i j, slot i = slot j → response i = response j := by
+  classical
+  constructor
+  · rintro ⟨tab, same⟩ i j e
+    rw [← same i, ← same j, e]
+  · intro consistent
+    refine ⟨fun x => decide (∃ j, slot j = x ∧ response j = true), ?_⟩
+    intro i
+    cases hi : response i with
+    | false =>
+      have h : ¬∃ j, slot j = slot i ∧ response j = true := by
+        rintro ⟨j, eq, val⟩
+        have bad := consistent j i eq
+        simp [val, hi] at bad
+      simp [h]
+    | true =>
+      have h : ∃ j, slot j = slot i ∧ response j = true := ⟨i, rfl, hi⟩
+      simp [h]
+
+variable {W : Type*} [Fintype W]
+
+theorem paired_gap (s v : W → ℝ) (late : ℝ) (pos : ∀ i, 0 < v i)
+    (all : (∑ i, s i) + late = 1) (norm : ∑ i, v i = 1) :
+    2*late + (∑ i, s i ^ 2 / v i) - 1 = ∑ i, (s i - v i)^2 / v i := by
+  have point (i : W) : (s i-v i)^2 / v i = s i^2 / v i - 2*s i + v i := by
+    have h := (pos i).ne'
+    field_simp
+    ring
+  simp only [point, Finset.sum_add_distrib, Finset.sum_sub_distrib,
+    ← Finset.mul_sum, norm]
+  linarith
+
+theorem paired_iff (s v : W → ℝ) (late : ℝ) (pos : ∀ i, 0 < v i)
+    (all : (∑ i, s i) + late = 1) (norm : ∑ i, v i = 1) :
+    2*late + (∑ i, s i ^ 2 / v i) ≤ 1 ↔ late = 0 ∧ s = v := by
+  rw [← sub_nonpos, paired_gap s v late pos all norm]
+  constructor
+  · intro bound
+    have hn (i : W) : 0 ≤ (s i - v i)^2 / v i :=
+      div_nonneg (sq_nonneg _) (pos i).le
+    have eq : s = v := by
+      funext i
+      have a := Finset.single_le_sum (s := Finset.univ)
+        (fun j _ => hn j) (Finset.mem_univ i)
+      have z := le_antisymm (a.trans bound) (hn i)
+      have t := (div_eq_zero_iff.mp z).resolve_right (pos i).ne'
+      exact sub_eq_zero.mp (sq_eq_zero_iff.mp t)
+    rw [eq, norm] at all
+    exact ⟨by linarith, eq⟩
+  · rintro ⟨_, rfl⟩
+    simp
+
+/-- One finite complete cut, no restriction on path lengths. The clock
+floor and the upper bound only on timely deliveries are separate. The
+old work discharged by each timely word is its length (188). -/
+theorem paid_cut_law (p : ℝ) (hp : 0 < p) (hp1 : p < 1) (base : ℕ)
+    (len clock : W → ℕ) (s : W → ℝ) (late : ℝ)
+    (all : (∑ i, s i) + late = 1) (norm : ∑ i, p ^ len i = 1)
+    (floor : ∀ i, base + 2 * len i ≤ clock i)
+    (timely : ∀ i, 0 < s i → clock i ≤ base + 2 * len i)
+    (test : 2*late + (∑ i, s i ^ 2 / p ^ len i) ≤ 1) :
+    late = 0 ∧ (∀ i, clock i = base + 2 * len i) ∧
+      (∀ i, s i = p ^ (clock i - len i) / p ^ base) ∧
+      (∑ i, s i * (len i : ℝ)) = -(∑ i, s i * Real.log (s i)) / (-Real.log p) := by
+  obtain ⟨zl, eq⟩ := (paired_iff s (fun i => p ^ len i) late
+    (fun _ => pow_pos hp _) all norm).mp test
+  have cost (i : W) : clock i = base + 2 * len i :=
+    le_antisymm (timely i (by rw [eq]; exact pow_pos hp _)) (floor i)
+  refine ⟨zl, cost, ?_, ?_⟩
+  · intro i
+    have a : clock i - len i = len i + base := by rw [cost]; omega
+    rw [eq, a, pow_add, mul_div_cancel_right₀ _ (pow_pos hp base).ne']
+  · have hn : 0 < -Real.log p := neg_pos.mpr (Real.log_neg hp hp1)
+    apply (eq_div_iff hn.ne').mpr
+    rw [Finset.sum_mul, ← Finset.sum_neg_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    simp only [eq, Real.log_pow]
+    ring
+
+#print axioms blind_table_iff
+#print axioms paired_gap
+#print axioms paired_iff
+#print axioms paid_cut_law
+
+end D0.PaidPreparation
+
+/-! Checking a statement with an untrusted line, ONE_COMPARISON_RU (247)–(256).
+The reduction from almost sure success to absence of a profitable old packet
+uses the repeated experiment in the text. In particular it is NOT assumed
+that admission of a formal address makes it physically readable. -/
+namespace D0.PaidPreparation
+
+/-- A positive decision on the observations must be sound for the entire
+fibre. Losing the current reading need only permit *one* false alternative. -/
+theorem requires_origin {S Z : Type*} (read : S → Z) (equal live : S → Prop) (z : Z)
+    (honest : ∀ s, read s = z → live s → equal s)
+    (replace : ∀ s, read s = z → ¬ live s → ∃ t, read t = z ∧ ¬ equal t) :
+    (∃ accept : Z → Bool, accept z = true ∧ ∀ s, accept (read s) = true → equal s) ↔
+    ∀ s, read s = z → live s := by
+  classical
+  constructor
+  · rintro ⟨accept, yes, sound⟩ s hs
+    by_contra dead
+    obtain ⟨t, ht, no⟩ := replace s hs dead
+    exact no (sound t (by rw [ht, yes]))
+  · intro all
+    refine ⟨fun y => decide (y = z), by simp, ?_⟩
+    intro s ok
+    have h : read s = z := of_decide_eq_true ok
+    exact honest s h (all s h)
+
+/-- Before each next packet the consumed signs plus its full price are
+already covered by the seed and past slots. No borrowing from later clocks. -/
+theorem prefetched (cost slots : ℕ → ℝ) (D q : ℝ)
+    (bound : ∀ i, cost i ≤ D)
+    (reserve : ∀ n, -q ≤ ∑ i ∈ Finset.range n, (slots i - cost i)) (n : ℕ) :
+    ∑ i ∈ Finset.range (n+1), cost i ≤ D + q + ∑ i ∈ Finset.range n, slots i := by
+  have h := reserve n
+  rw [Finset.sum_sub_distrib] at h
+  rw [Finset.sum_range_succ]
+  linarith [bound n]
+
+/-- Extra signs required to keep the first n packet budgets nonnegative. -/
+noncomputable def shortage : ℕ → (ℕ → ℝ) → ℝ
+  | 0, _ => 0
+  | n+1, x => max 0 (shortage n (fun i => x (i+1)) - x 0)
+
+theorem shortage_iff (n : ℕ) (x : ℕ → ℝ) (a : ℝ) :
+    shortage n x ≤ a ↔ ∀ m ≤ n, -a ≤ ∑ j ∈ Finset.range m, x j := by
+  induction n generalizing x a with
+  | zero => simp [shortage]
+  | succ n ih =>
+    rw [shortage, max_le_iff, sub_le_iff_le_add, ih]
+    constructor
+    · rintro ⟨ha, h⟩ (_|m) hm
+      · simpa using ha
+      · rw [Finset.sum_range_succ']
+        linarith [h m (by omega)]
+    · intro h
+      refine ⟨by simpa using h 0 (Nat.zero_le _), ?_⟩
+      intro m hm
+      have k := h (m+1) (by omega)
+      rw [Finset.sum_range_succ'] at k
+      linarith
+
+/-- At a fixed window the observable is whether a verdict is still
+unavailable. Stationarity is only used on the shorter, overlapping windows. -/
+theorem drift_bound {V : Type*} [Fintype V] (n : ℕ) (w : V → ℝ) (x : V → ℕ → ℝ)
+    (B : ℝ) (pending : V → ℝ) (hw : ∀ v, 0 ≤ w v) (hb : 0 ≤ B)
+    (upper : ∀ v, x v 0 ≤ B) (pos : ∀ v, 0 ≤ pending v)
+    (unresolved : ∀ v, (∀ m ≤ n+1, 0 ≤ ∑ j ∈ Finset.range m, x v j) → 1 ≤ pending v)
+    (shift : (∑ v, w v * shortage n (fun i => x v (i+1))) =
+      ∑ v, w v * shortage n (x v)) :
+    ∑ v, w v * x v 0 ≤ B * ∑ v, w v * pending v := by
+  have point (v : V) : x v 0 ≤ shortage n (fun i => x v (i+1)) - shortage n (x v) +
+      B * pending v := by
+    have mono : shortage n (x v) ≤ shortage (n+1) (x v) := by
+      apply (shortage_iff _ _ _).mpr
+      intro m hm
+      exact (shortage_iff _ _ _).mp le_rfl m (by omega)
+    have nn (y : ℕ → ℝ) : 0 ≤ shortage n y := by
+      have h := (shortage_iff n y _).mp le_rfl 0 (Nat.zero_le _)
+      simpa using h
+    by_cases h : shortage (n+1) (x v) ≤ 0
+    · have k := unresolved v (by simpa using (shortage_iff _ _ _).mp h)
+      have m := mul_le_mul_of_nonneg_left k hb
+      linarith [nn (fun i => x v (i+1)), upper v]
+    · rw [shortage] at h mono
+      rw [max_eq_right (by simp only [max_le_iff, le_refl, true_and] at h
+                           exact le_of_not_ge h)] at mono
+      linarith [mul_nonneg hb (pos v)]
+  have le := Finset.sum_le_sum (s := Finset.univ) (fun v _ =>
+    mul_le_mul_of_nonneg_left (point v) (hw v))
+  simp only [mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib, shift,
+    sub_self, zero_add, mul_left_comm (w _) B, ← Finset.mul_sum] at le
+  exact le
+
+/-- Repeated finite experiments after a funded beginning. No rate is
+specified for the decreasing mass of inconclusive observations. -/
+def eventualTest (drift : ℝ) : Prop :=
+  ∃ B : ℝ, 0 ≤ B ∧ ∀ ε : ℝ, 0 < ε →
+    ∃ (n m : ℕ) (w : Fin m → ℝ) (x : Fin m → ℕ → ℝ) (pending : Fin m → ℝ),
+      (∀ v, 0 ≤ w v) ∧ (∑ v, w v) = 1 ∧ (∀ v, x v 0 ≤ B) ∧ (∀ v, 0 ≤ pending v) ∧
+      (∀ v, (∀ l ≤ n+1, 0 ≤ ∑ j ∈ Finset.range l, x v j) → 1 ≤ pending v) ∧
+      (∑ v, w v * shortage n (fun i => x v (i+1))) = (∑ v, w v * shortage n (x v)) ∧
+      (∑ v, w v * x v 0) = drift ∧ (∑ v, w v * pending v) ≤ ε
+
+theorem no_gain_of_test {d : ℝ} (h : eventualTest d) : d ≤ 0 := by
+  obtain ⟨B, hb, test⟩ := h
+  by_contra! hd
+  have b : 0 < B + 1 := by linarith
+  obtain ⟨n, _, w, x, p, hw, _, up, pos, unresolved, shift, eq, small⟩ :=
+    test (d/(B+1)) (div_pos hd b)
+  have le := drift_bound n w x B p hw hb up pos unresolved shift
+  rw [eq] at le
+  have a := le.trans (mul_le_mul_of_nonneg_left small hb)
+  rw [← mul_div_assoc, le_div_iff₀ b] at a
+  nlinarith
+
+/-- The code need only attain the entropy rate arbitrarily closely for
+one finite size at a time. All packet costs here are expected costs. -/
+theorem port_ceiling (slots entropy : ℝ) (admit : ℕ → ℝ → Prop)
+    (codes : ∀ ε : ℝ, 0 < ε → ∃ k : ℕ, 0 < k ∧ ∃ c, admit k c ∧ c < k * (entropy + ε))
+    (noSaving : ∀ k c, admit k c → k * slots ≤ c) :
+    slots ≤ entropy := by
+  by_contra! h
+  obtain ⟨k, hk, c, a, small⟩ := codes (slots-entropy) (sub_pos.mpr h)
+  rw [show entropy + (slots - entropy) = slots by ring] at small
+  exact (not_lt_of_ge (noSaving k c a)) small
+
+/-- Strict relative entropy including zero actual masses. -/
+private theorem atom_gap {x y : ℝ} (hx : 0 ≤ x) (hy : 0 < y) :
+    0 ≤ y-x + x*Real.log x - x*Real.log y ∧
+    (y-x + x*Real.log x - x*Real.log y ≤ 0 → x = y) := by
+  by_cases h : x = y
+  · subst x
+    simp
+  suffices k : 0 < y-x + x*Real.log x - x*Real.log y from
+    ⟨k.le, fun bad => False.elim (k.not_ge bad)⟩
+  rcases hx.eq_or_lt with h0 | pos
+  · rw [← h0]
+    simpa using hy
+  have ne : y / x ≠ 1 := fun e => h ((div_eq_one_iff_eq pos.ne').mp e).symm
+  have d := mul_lt_mul_of_pos_left (Real.log_lt_sub_one_of_pos (div_pos hy pos) ne) pos
+  rw [Real.log_div hy.ne' pos.ne', mul_sub, mul_sub, mul_div_cancel₀ _ pos.ne'] at d
+  linarith
+
+variable {W : Type*} [Fintype W]
+
+/-- (256) pays for one extra sign on each late trial. Even one missing
+word or a positive probability of delay gives a strict contradiction. -/
+theorem entropy_clock (p : ℝ) (hp : 0 < p) (hp1 : p < 1)
+    (len : W → ℕ) (s : W → ℝ) (late : ℝ) (hl : 0 ≤ late) (hs : ∀ i, 0 ≤ s i)
+    (mass : ∑ i, s i = 1) (norm : ∑ i, p ^ len i = 1)
+    (limit : (∑ i, s i * (len i : ℝ)) + late ≤
+      -(∑ i, s i * Real.log (s i)) / (-Real.log p)) :
+    late = 0 ∧ s = fun i => p ^ len i := by
+  have hn : 0 < -Real.log p := neg_pos.mpr (Real.log_neg hp hp1)
+  let gap (i : W) := p ^ len i - s i + s i * Real.log (s i) - s i * Real.log (p ^ len i)
+  have each (i : W) : 0 ≤ gap i := (atom_gap (hs i) (pow_pos hp (len i))).1
+  have total : (∑ i, gap i) + late * (-Real.log p) ≤ 0 := by
+    have z := (le_div_iff₀ hn).mp limit
+    simp only [gap, Finset.sum_sub_distrib, Finset.sum_add_distrib, norm, mass,
+      Real.log_pow, ← mul_assoc, ← Finset.sum_mul]
+    linarith
+  have nonneg : 0 ≤ ∑ i, gap i := Finset.sum_nonneg (fun i _ => each i)
+  have zl : late * (-Real.log p) = 0 :=
+    le_antisymm (by linarith) (mul_nonneg hl hn.le)
+  refine ⟨(mul_eq_zero.mp zl).resolve_right hn.ne', ?_⟩
+  funext i
+  apply (atom_gap (hs i) (pow_pos hp (len i))).2
+  have h := Finset.single_le_sum (s := Finset.univ) (fun j _ => each j) (Finset.mem_univ i)
+  exact h.trans (by linarith)
+
+/-- Composition with the existing deadline test and paid history theorem.
+A clock per word is used here only after the physical timing test. -/
+theorem origin_paid_cut (p : ℝ) (hp : 0 < p) (hp1 : p < 1) (base : ℕ)
+    (len clock : W → ℕ) (s : W → ℝ) (late : ℝ) (hl : 0 ≤ late) (hs : ∀ i, 0 ≤ s i)
+    (mass : ∑ i, s i = 1) (norm : ∑ i, p ^ len i = 1)
+    (floor : ∀ i, base + 2 * len i ≤ clock i)
+    (timely : late = 0 → ∀ i, 0 < s i → clock i ≤ base + 2 * len i)
+    (admit : ℕ → ℝ → Prop)
+    (codes : ∀ ε : ℝ, 0 < ε → ∃ k : ℕ, 0 < k ∧ ∃ c, admit k c ∧
+      c < k * (-(∑ i, s i * Real.log (s i)) / (-Real.log p) + ε))
+    (test : ∀ k c, admit k c → eventualTest (k * ((∑ i, s i * (len i : ℝ)) + late) - c)) :
+    late = 0 ∧ (∀ i, clock i = base + 2 * len i) ∧
+      (∀ i, s i = p ^ (clock i - len i) / p ^ base) ∧
+      (∑ i, s i * (len i : ℝ)) = -(∑ i, s i * Real.log (s i)) / (-Real.log p) := by
+  obtain ⟨zl, law⟩ := entropy_clock p hp hp1 len s late hl hs mass norm
+    (port_ceiling _ _ admit codes (fun k c a => sub_nonpos.mp (no_gain_of_test (test k c a))))
+  have full : (∑ i, s i) + late = 1 := by rw [mass, zl, add_zero]
+  apply paid_cut_law p hp hp1 base len clock s late full norm floor (timely zl)
+  exact (paired_iff s _ late (fun i => pow_pos hp _) full norm).mpr ⟨zl, law⟩
+
+#print axioms requires_origin
+#print axioms prefetched
+#print axioms shortage_iff
+#print axioms drift_bound
+#print axioms no_gain_of_test
+#print axioms port_ceiling
+#print axioms entropy_clock
+#print axioms origin_paid_cut
+
+end D0.PaidPreparation
+
+/-! The clock-to-action application only constrains transitions actually
+reached with positive weight. Unused transitions retain their excess. -/
+namespace D0.PaidPreparation
+open D0.Foundation.VerifiabilityNecessity D0.Foundation.EndogenousActionQuantum
+
+variable {P : VerificationProtocol} {W Z : Type*} [Fintype W] [Fintype Z]
+
+/-- At least two nonidentity traversals per delivered sign. Additional
+nonnegative work need not be a multiple of the nominal action quantum. -/
+theorem action_bill (A : ActionProtocol P) (L n : ℕ) (x y : Fin n → P.State)
+    (changes : ∀ i, x i ≠ y i) (copies : 2*L ≤ n) (fixed : ℝ) (hf : 0 ≤ fixed) :
+    let R := fixed + (∑ i, A.action (x i) (y i)) - 2 * (L : ℝ)
+    0 ≤ R ∧ (min 1 R ≤ 0 → fixed = 0 ∧ n = 2*L ∧ ∀ i, A.action (x i) (y i) = S_min) := by
+  have d (i : Fin n) : 0 ≤ A.action (x i) (y i) - 1 :=
+    sub_nonneg.mpr (A.action_nontrivial _ _ (changes i))
+  have tot : 0 ≤ ∑ i, (A.action (x i) (y i) - 1) :=
+    Finset.sum_nonneg (fun i _ => d i)
+  have e : (∑ i, (A.action (x i) (y i) - 1)) = (∑ i, A.action (x i) (y i)) - n := by
+    simp [Finset.sum_sub_distrib]
+  have bound : 2 * (L : ℝ) ≤ n := by exact_mod_cast copies
+  dsimp only
+  refine ⟨by linarith, fun h => ?_⟩
+  have k := (min_le_iff.mp h).resolve_left (by norm_num)
+  refine ⟨by linarith, ?_, ?_⟩
+  · have h' : (n : ℝ) = 2 * (L : ℝ) := by linarith
+    exact_mod_cast h'
+  · intro i
+    have single := Finset.single_le_sum (s := Finset.univ) (fun j _ => d j) (Finset.mem_univ i)
+    unfold S_min
+    linarith [d i]
+
+/-- The physical input is that the cumulative usable budget covers the
+sum of nominal signs and clipped excess, up to bounded rounding. The finite
+window test is applied after preloading, as in (257). -/
+theorem origin_action [DecidableEq W] (A : ActionProtocol P)
+    (p : ℝ) (hp : 0 < p) (hp1 : p < 1)
+    (len : W → ℕ) (word : Z → W) (μ : Z → ℝ) (hm : ∀ z, 0 ≤ μ z) (total : ∑ z, μ z = 1)
+    (norm : ∑ w, p ^ len w = 1)
+    (n : Z → ℕ) (x y : ∀ z, Fin (n z) → P.State) (changes : ∀ z i, x z i ≠ y z i)
+    (copies : ∀ z, 2 * len (word z) ≤ n z) (fixed : Z → ℝ) (hf : ∀ z, 0 ≤ fixed z)
+    (admit : ℕ → ℝ → Prop) :
+    let s (w : W) := ∑ z, if word z = w then μ z else 0
+    let R (z : Z) := fixed z + (∑ i, A.action (x z i) (y z i)) - 2 * (len (word z) : ℝ)
+    let extra := ∑ z, μ z * min 1 (R z)
+    (∀ ε : ℝ, 0 < ε → ∃ k : ℕ, 0 < k ∧ ∃ c, admit k c ∧
+      c < k * (-(∑ w, s w * Real.log (s w)) / (-Real.log p) + ε)) →
+    (∀ k c, admit k c → eventualTest (k * ((∑ w, s w * (len w : ℝ)) + extra) - c)) →
+    (∀ w, s w = p ^ len w) ∧ ∀ z, 0 < μ z → fixed z = 0 ∧ n z = 2 * len (word z) ∧
+      ∀ i, A.action (x z i) (y z i) = S_min := by
+  intro s R extra codes test
+  have hs (w : W) : 0 ≤ s w := by
+    apply Finset.sum_nonneg
+    intro z _
+    split
+    · exact hm z
+    · exact le_rfl
+  have mass : ∑ w, s w = 1 := by
+    unfold s
+    rw [Finset.sum_comm]
+    simpa using total
+  have bill (z : Z) := action_bill A (len (word z)) (n z) (x z) (y z)
+    (changes z) (copies z) (fixed z) (hf z)
+  have pos (z : Z) : 0 ≤ μ z * min 1 (R z) :=
+    mul_nonneg (hm z) (le_min zero_le_one (bill z).1)
+  have nonneg : 0 ≤ extra := Finset.sum_nonneg (fun z _ => pos z)
+  obtain ⟨no, law⟩ := entropy_clock p hp hp1 len s extra nonneg hs mass norm
+    (port_ceiling _ _ admit codes (fun k c a => sub_nonpos.mp (no_gain_of_test (test k c a))))
+  refine ⟨congrFun law, fun z hz => (bill z).2 ?_⟩
+  have single : μ z * min 1 (R z) ≤ extra :=
+    Finset.single_le_sum (fun j _ => pos j) (Finset.mem_univ z)
+  rw [no] at single
+  exact nonpos_of_mul_nonpos_right single hz
+
+#print axioms action_bill
+#print axioms origin_action
+end D0.PaidPreparation
+
+/-! Finite response tests and their profinite closure. -/
+namespace D0.PaidPreparation
+open Filter Topology
+
+/-- An open opportunity for each admitted state in a compact space
+already has a common finite horizon. The successful words can differ. -/
+theorem compact_opportunity {K A : Type*} [TopologicalSpace K]
+    (states : Set K) (compact : IsCompact states) (yes : K → List A → Prop)
+    (obs : ∀ w, IsOpen {x | yes x w}) (existsWord : ∀ x ∈ states, ∃ w, yes x w) :
+    ∃ n : ℕ, ∀ x ∈ states, ∃ w, w.length ≤ n ∧ yes x w := by
+  have cover : states ⊆ ⋃ w, {x | yes x w} := by
+    intro x h
+    exact Set.mem_iUnion.mpr (existsWord x h)
+  obtain ⟨s, hs⟩ := compact.elim_finite_subcover _ obs cover
+  refine ⟨s.sup List.length, ?_⟩
+  intro x hx
+  obtain ⟨w, hw, hit⟩ := Set.mem_iUnion₂.mp (hs hx)
+  exact ⟨w, Finset.le_sup hw, hit⟩
+
+/-- All actual unresolved prefixes can eventually receive a certificate.
+Arbitrarily long windows with no possible certificate put the zero profile
+in the closure and rule out a finite set of actual profiles. -/
+theorem zero_profile {U A : Type*} (q : U → List A → Bool)
+    (escape : ∀ u, ∃ w, q u w = true)
+    (hard : ∀ n : ℕ, ∃ u, ∀ w, w.length ≤ n → q u w = false) :
+    (fun _ => false) ∈ closure (Set.range q) \ Set.range q ∧
+    (Set.range q).Infinite := by
+  choose u hu using hard
+  have limit : Tendsto (fun n => q (u n)) atTop (𝓝 (fun _ => false)) := by
+    apply tendsto_pi_nhds.mpr
+    intro w
+    apply tendsto_const_nhds.congr'
+    exact (eventually_ge_atTop w.length).mono (fun n hn => (hu n w hn).symm)
+  have h : (fun _ => false) ∈ closure (Set.range q) :=
+    mem_closure_of_tendsto limit (Eventually.of_forall (fun n => ⟨u n, rfl⟩))
+  have no : (fun _ => false) ∉ Set.range q := by
+    rintro ⟨x, eq⟩
+    obtain ⟨w, hw⟩ := escape x
+    simp [eq] at hw
+  refine ⟨⟨h, no⟩, ?_⟩
+  intro fin
+  rw [fin.isClosed.closure_eq] at h
+  exact no h
+
+#print axioms compact_opportunity
+#print axioms zero_profile
+end D0.PaidPreparation
+
+/-! Executing a finite test of earlier entries while the paid stream
+continues. No bound on the local table size or identification of this
+atomic operation with physical hardware is asserted here. -/
+namespace D0.PaidPreparation
+open D0.Foundation.VerifiabilityNecessity D0.Foundation.EndogenousActionQuantum
+open D0.Foundation.PopperianBootstrap
+
+/-- Each tape is finite after any finite prefix. The first records port
+events and the second records the state of the finite program. -/
+def tapeTest : VerificationProtocol where
+  State := List Bool × List Bool
+  Record := List Bool × List Bool
+  Line := Bool
+  Catalogue := Unit
+  record := id
+  compare _ _ a b := decide (a ≠ b)
+
+theorem tape_correct : KillingTest tapeTest where
+  prediction_violation := ⟨([], []), ([true], []), by simp [tapeTest]⟩
+  two_witnesses := ⟨true, false, by simp [tapeTest]⟩
+  runnable := ⟨()⟩
+  verdict := by intro _ _ _ _; rfl
+
+/-- Same endpoints, two different choices of an allowed primitive.
+An intermediate event cannot be erased from the serial trace. -/
+theorem joint_or_serial (sign : Bool) (wire old next : List Bool) (changed : old ≠ next) :
+    let a := (canonicalActionProtocol tapeTest).action
+    a (wire, old) (sign :: wire, next) = 1 ∧
+    a (wire, old) (sign :: wire, old) + a (sign :: wire, old) (sign :: wire, next) = 2 := by
+  have diff : wire ≠ sign :: wire := fun h => by
+    have k := congrArg List.length h
+    simp at k
+  have h {z : List Bool} : (wire, old) ≠ (sign :: wire, z) :=
+    fun e => diff (congrArg Prod.fst e)
+  have h' : (sign :: wire, old) ≠ (sign :: wire, next) :=
+    fun e => changed (congrArg Prod.snd e)
+  simp only [canonicalActionProtocol, tapeTest]
+  norm_num [h (z := next), h (z := old), h', diff, changed]
+
+/-- Work for prefix j+1, indexed by j. Start only once its entire
+input has arrived, advance one local instruction per subsequent pair. -/
+def doneAt (steps : ℕ → ℕ) (t : ℕ) : ℕ :=
+  1 + ∑ j ∈ Finset.range t, steps j
+
+theorem serial_monitor (steps : ℕ → ℕ) (pos : ∀ i, 1 ≤ steps i) (t : ℕ)
+    (bound : ℕ) (cap : ∀ i < t, steps i ≤ bound) :
+    (∀ i, i+1 ≤ doneAt steps i ∧ doneAt steps (i+1) = doneAt steps i + steps i) ∧
+    doneAt steps t ≤ 1 + t * bound := by
+  constructor
+  · intro i
+    have le := Finset.sum_le_sum (s := Finset.range i) (fun j _ => pos j)
+    simp only [Finset.sum_const, Finset.card_range, smul_eq_mul, mul_one] at le
+    unfold doneAt
+    rw [Finset.sum_range_succ]
+    omega
+  · have le := Finset.sum_le_sum (s := Finset.range t)
+      (fun j h => cap j (Finset.mem_range.mp h))
+    simp only [Finset.sum_const, Finset.card_range, smul_eq_mul] at le
+    exact Nat.add_le_add_left le _
+
+#print axioms tape_correct
+#print axioms joint_or_serial
+#print axioms serial_monitor
+end D0.PaidPreparation
+
+/-! A single clock comparison after deleting any chosen terminal subset
+of the marked pauses. The residual phase is the *entire* extra input
+available to this comparator. -/
+namespace D0.PaidPreparation
+
+/-- Check the same remaining service once from the original start and
+once from the interruption. The remaining work need not be constant. -/
+theorem two_origins {X R : Type*} (receipt : X → R)
+    (elapsed tail : X → ℕ) (fits : R → Bool → ℕ → Bool)
+    (start : ∀ x T, fits (receipt x) true T = true ↔ elapsed x + tail x ≤ T)
+    (resume : ∀ x T, fits (receipt x) false T = true ↔ tail x ≤ T) :
+    ∀ x y, receipt x = receipt y → elapsed x = elapsed y := by
+  intro x y h
+  have le (u v : X) (e : receipt u = receipt v) :
+      elapsed u + tail u ≤ elapsed v + tail v ∧ tail u ≤ tail v := by
+    constructor
+    · rw [← start, e]
+      exact (start _ _).mpr le_rfl
+    · rw [← resume, e]
+      exact (resume _ _).mpr le_rfl
+  have := le x y h
+  have := le y x h.symm
+  omega
+
+/-- A decoder for the retained count is a consequence of the two tests.
+Only injectivity on the deletion menu is needed. -/
+theorem clock_from_budget {X R : Type*} (receipt : X → R)
+    (elapsed tail : X → ℕ) (distinct : Function.Injective elapsed)
+    (fits : R → Bool → ℕ → Bool)
+    (start : ∀ x T, fits (receipt x) true T = true ↔ elapsed x + tail x ≤ T)
+    (resume : ∀ x T, fits (receipt x) false T = true ↔ tail x ≤ T) :
+    ∃ judge : R → X → Bool, ∀ x i, judge (receipt x) i = true ↔ x = i := by
+  classical
+  refine ⟨fun r i => decide (r = receipt i), ?_⟩
+  intro x i
+  simp only [decide_eq_true_eq]
+  exact ⟨fun h => distinct (two_origins receipt elapsed tail fits start resume x i h),
+    congrArg receipt⟩
+
+#print axioms clock_from_budget
+
+structure DelayTest (L J N m d : ℕ) where
+  head : Fin (J+1) → ℕ
+  phase : Fin (J+1) → Fin m
+  before : Fin (J+1) → ℕ
+  rest : Fin (J+1) → ℕ
+  low : ∀ j, L ≤ head j + d
+  speed : ∀ j, head j ≤ before j + rest j
+  retain : ∀ j, before j + rest j ≤ N + d
+  judge : ℕ → Fin m → Fin (J+1) → Bool
+  agrees : ∀ j i, judge (head j) (phase j) i = true ↔ j = i
+
+variable {L J N m d : ℕ}
+
+theorem nested_bound (t : DelayTest L J N m d) (j : Fin (J+1)) :
+    t.head j ≤ N + d := (t.speed j).trans (t.retain j)
+
+theorem count_marks (t : DelayTest L J N m d) :
+    J+1 ≤ (N+2*d+1-L)*m ∧ L + J / m ≤ N + 2*d := by
+  have hl : L ≤ N + 2*d := by have := t.low 0; have := nested_bound t 0; omega
+  let f (j : Fin (J+1)) : Fin (N+2*d+1-L) × Fin m :=
+    (⟨t.head j + d - L, by have := nested_bound t j; omega⟩, t.phase j)
+  have inj : Function.Injective f := by
+    intro j i e
+    have eh : t.head j + d - L = t.head i + d - L := congrArg (fun a => a.1.val) e
+    have ep : t.phase j = t.phase i := congrArg Prod.snd e
+    have he : t.head j = t.head i := by have := t.low j; have := t.low i; omega
+    apply (t.agrees j i).mp
+    rw [he, ep]
+    exact (t.agrees i i).mpr rfl
+  have card := Fintype.card_le_of_injective f inj
+  rw [Fintype.card_prod, Fintype.card_fin, Fintype.card_fin, Fintype.card_fin] at card
+  have hm : 0 < m := Nat.zero_lt_of_lt (t.phase 0).isLt
+  have lt := (Nat.div_lt_iff_lt_mul hm).mpr (show J < (N+2*d+1-L)*m from card)
+  exact ⟨card, by omega⟩
+
+theorem required_advance (t : DelayTest L J N m 0) (enough : m ≤ J) :
+    L < N := by
+  have hm : 0 < m := Nat.zero_lt_of_lt (t.phase 0).isLt
+  have one : 1 ≤ J / m := (Nat.le_div_iff_mul_le hm).mpr (by simpa using enough)
+  have limit := (count_marks t).2
+  omega
+
+theorem paid_marks (t : DelayTest L J N m 1) :
+    (L : ℝ) + (J : ℝ) / m < N + 3 := by
+  have hm : 0 < (m : ℝ) := by exact_mod_cast Nat.zero_lt_of_lt (t.phase 0).isLt
+  have hl : L ≤ N + 3 := by have := t.low 0; have := nested_bound t 0; omega
+  have lt : J < (N+3-L)*m := by simpa using (count_marks t).1
+  have lt' : (J : ℝ) < ((N+3-L : ℕ) : ℝ) * m := by exact_mod_cast lt
+  rw [Nat.cast_sub hl, Nat.cast_add, Nat.cast_ofNat] at lt'
+  linarith [(div_lt_iff₀ hm).mpr lt']
+
+/-- Even if only fully closed packet boundaries are used, one paid
+group more than the seed in §6у buys a full group of decoding time.
+All signs through packet n+1 are present at the start of packet n. -/
+theorem ahead (cost slots : ℕ → ℝ) (D : ℝ)
+    (bound : ∀ i, cost i ≤ D)
+    (reserve : ∀ n, 0 ≤ ∑ i ∈ Finset.range n, (slots i - cost i))
+    (n : ℕ) (cover : (∑ i ∈ Finset.range n, slots i) = (L : ℝ) + (J : ℝ) / m)
+    (t : DelayTest L J N m 1) :
+    ∑ i ∈ Finset.range (n+2), cost i ≤ 2*D + 3 + N := by
+  have a := prefetched cost slots D 0 bound (by simpa using reserve) n
+  rw [Finset.sum_range_succ _ (n+1)]
+  linarith [paid_marks t, bound (n+1)]
+
+#print axioms count_marks
+#print axioms required_advance
+#print axioms paid_marks
+#print axioms ahead
+end D0.PaidPreparation
+
+/-! The second proof of the paid aperture uses only consecutive cuts
+of one run. It never chooses a run after observing the new samples. -/
+namespace D0.PaidPreparation
+
+open D0.Foundation.VerifiabilityNecessity D0.Foundation.EndogenousActionQuantum
+
+/-- The number of paid impulses missing in both projections is exactly
+the number of unchanged pairs of prefix positions. -/
+theorem missing_impulses (f n : ℕ → ℕ) (T : ℕ)
+    (mono : ∀ i < T, f i ≤ f (i+1) ∧ n i ≤ n (i+1))
+    (serial : ∀ i < T, f (i+1)+n (i+1) ≤ f i+n i+1) :
+    f T + n T + ∑ i ∈ Finset.range T,
+      (if f (i+1) = f i ∧ n (i+1) = n i then 1 else 0) = f 0 + n 0 + T := by
+  induction T with
+  | zero => simp
+  | succ t ih =>
+    have eq := ih (fun i h => mono i (by omega)) (fun i h => serial i (by omega))
+    have := mono t (by omega)
+    have := serial t (by omega)
+    rw [Finset.sum_range_succ]
+    split <;> omega
+
+/-- The same paid prefixes have the same data for both budget tests.
+A head that stood still while the first head stood still would predict
+two different elapsed durations on this one pair. -/
+theorem budget_impulses {R : Type*} (f n : ℕ → ℕ) (T : ℕ)
+    (mono : ∀ i < T, f i ≤ f (i+1) ∧ n i ≤ n (i+1))
+    (serial : ∀ i < T, f (i+1)+n (i+1) ≤ f i+n i+1)
+    (receipt : ℕ → R) (tail : ℕ → ℕ) (fits : R → Bool → ℕ → Bool)
+    (start : ∀ i ≤ T, ∀ z, fits (receipt i) true z = true ↔ i + tail i ≤ z)
+    (resume : ∀ i ≤ T, ∀ z, fits (receipt i) false z = true ↔ tail i ≤ z)
+    (same : ∀ i < T, f (i+1) = f i → n (i+1) = n i → receipt (i+1) = receipt i) :
+    f T + n T = f 0 + n 0 + T := by
+  have inj := two_origins (fun i : Fin (T+1) => receipt i) (fun i => i.val)
+    (fun i => tail i) fits (fun i => start i (Nat.le_of_lt_succ i.isLt))
+      (fun i => resume i (Nat.le_of_lt_succ i.isLt))
+  have pos (i : ℕ) (hi : i < T) : ¬(f (i+1) = f i ∧ n (i+1) = n i) := by
+    rintro ⟨a,b⟩
+    exact Nat.succ_ne_self i
+      (inj ⟨i+1, by omega⟩ ⟨i, by omega⟩ (same i hi a b))
+  have eq := missing_impulses f n T mono serial
+  rw [Finset.sum_eq_zero (fun i hi => if_neg (pos i (Finset.mem_range.mp hi))),
+    Nat.add_zero] at eq
+  exact eq
+
+/-- Only positivity on the individual paid impulses is used here,
+not a unit price hypothesis on transitions. -/
+theorem action_impulses {P : VerificationProtocol} (A : ActionProtocol P)
+    (f n : ℕ → ℕ) (T : ℕ) (s : ℕ → P.State)
+    (mono : ∀ i < T, f i ≤ f (i+1) ∧ n i ≤ n (i+1))
+    (serial : ∀ i < T, f (i+1)+n (i+1) ≤ f i+n i+1)
+    (positive : ∀ i < T, 0 < A.action (s i) (s (i+1)))
+    (same : ∀ i < T, f (i+1) = f i → n (i+1) = n i → s (i+1) = s i) :
+    f T + n T = f 0 + n 0 + T := by
+  have pos (i : ℕ) (hi : i < T) : ¬(f (i+1) = f i ∧ n (i+1) = n i) := by
+    rintro ⟨a,b⟩
+    have pay := positive i hi
+    rw [same i hi a b, A.action_refl] at pay
+    exact lt_irrefl _ pay
+  have eq := missing_impulses f n T mono serial
+  rw [Finset.sum_eq_zero (fun i hi => if_neg (pos i (Finset.mem_range.mp hi))),
+    Nat.add_zero] at eq
+  exact eq
+
+#print axioms missing_impulses
+#print axioms budget_impulses
+#print axioms action_impulses
+end D0.PaidPreparation
+
+/-! Origin of an execution on a physical clock with internal phases.
+The observed trials carry no optimality field. The comparison is always
+against executable alternatives for the original complete initial state. -/
+noncomputable section
+namespace D0.PaidPreparation
+
+open D0.Foundation.EndogenousActionQuantum
+
+/-- A lower price for an elementary operation. A progress mark is a
+serviced sign. Phase costs may be positive or negative on open paths. -/
+structure Service (D : ProspectiveDynamics) where
+  unitCost : ℝ
+  pos : 0 < unitCost
+  phase : D.State → ℝ
+  marks : D.State → D.Action → ℕ
+  floor : ∀ s a, D.allowed s a →
+    unitCost * marks s a + phase (D.step s a) ≤ D.price s a + phase s
+
+variable {D : ProspectiveDynamics} (S : Service D)
+
+def Service.count (s : D.State) : List D.Action → ℕ
+  | [] => 0
+  | a :: w => S.marks s a + Service.count (D.step s a) w
+
+theorem Service.path (s : D.State) (w : List D.Action) (run : D.executable s w) :
+    S.unitCost * S.count s w + S.phase (D.run s w) ≤ D.totalPrice s w + S.phase s := by
+  induction w generalizing s with
+  | nil => simp [Service.count, ProspectiveDynamics.run, ProspectiveDynamics.totalPrice]
+  | cons a w ih =>
+    have next := ih (D.step s a) run.2
+    rw [Service.count, Nat.cast_add, ProspectiveDynamics.run, ProspectiveDynamics.totalPrice]
+    linarith [S.floor s a run.1]
+
+/-- Stationary preparation of a finite window. The only price statistic
+transferred through the physical clock is its actual mean in the test.
+Neither the mean nor the chosen execution is required to hit the lower bound. -/
+structure Trials {D : ProspectiveDynamics} (S : Service D) (Z W : Type)
+    [Fintype Z] [Fintype W] [DecidableEq W] where
+  prep : Z → D.State
+  planned : Z → List D.Action
+  executable : ∀ z, D.executable (prep z) (planned z)
+  weight : Z → ℝ
+  nonneg : ∀ z, 0 ≤ weight z
+  full : ∑ z, weight z = 1
+  word : Z → W
+  size : W → ℕ
+  recorded : ∀ z, S.count (prep z) (planned z) = size (word z)
+  p : ℝ
+  prob : 0 < p ∧ p < 1
+  cut : ∑ w, p ^ size w = 1
+  admit : ℕ → ℝ → Prop
+  codes : ∀ ε : ℝ, 0 < ε → ∃ k : ℕ, 0 < k ∧ ∃ c, admit k c ∧
+    let s (w : W) := ∑ z, if word z = w then weight z else 0
+    c < k * (-(∑ w, s w * Real.log (s w)) / (-Real.log p) + ε)
+  test : ∀ k c, admit k c →
+    eventualTest (k * ((∑ z, weight z * D.totalPrice (prep z) (planned z)) / S.unitCost) - c)
+
+variable {Z W : Type} [Fintype Z] [Fintype W] [DecidableEq W] {S : Service D}
+  (T : Trials S Z W)
+
+def Trials.balanced : Prop :=
+  ∑ z, T.weight z * S.phase (D.run (T.prep z) (T.planned z)) =
+    ∑ z, T.weight z * S.phase (T.prep z)
+
+/-- Any nonnegative decomposition of the excess bill with the same mean
+vanishes separately at all observations of positive weight. -/
+theorem Trials.zero_gap (gap : Z → ℝ) (le : ∀ z, 0 ≤ gap z)
+    (bill_gap : (∑ z, T.weight z * gap z) =
+      (∑ z, T.weight z * D.totalPrice (T.prep z) (T.planned z)) -
+        S.unitCost * (∑ z, T.weight z * T.size (T.word z))) :
+    (∀ w, (∑ z, if T.word z = w then T.weight z else 0) = T.p ^ T.size w) ∧
+    ∀ z, 0 < T.weight z → gap z = 0 := by
+  let s (w : W) := ∑ z, if T.word z = w then T.weight z else 0
+  let bill (z : Z) := D.totalPrice (T.prep z) (T.planned z)
+  have pos (z : Z) : 0 ≤ T.weight z * gap z := mul_nonneg (T.nonneg z) (le z)
+  have hs (w : W) : 0 ≤ s w := by
+    apply Finset.sum_nonneg
+    intro z _
+    split
+    · exact T.nonneg _
+    · exact le_rfl
+  have total : ∑ w, s w = 1 := by
+    unfold s
+    rw [Finset.sum_comm]
+    simpa using T.full
+  have mean : (∑ w, s w * T.size w) = ∑ z, T.weight z * T.size (T.word z) := by
+    unfold s
+    simp_rw [Finset.sum_mul]
+    rw [Finset.sum_comm]
+    simp [ite_mul]
+  have paid : (∑ z, T.weight z * gap z) =
+      (∑ z, T.weight z * bill z) - S.unitCost * (∑ w, s w * T.size w) := by
+    rw [mean]
+    exact bill_gap
+  have ceiling := port_ceiling _ _ T.admit T.codes
+    (fun k c a => sub_nonpos.mp (no_gain_of_test (T.test k c a)))
+  have price : (∑ w, s w * T.size w) + (∑ z, T.weight z * gap z) / S.unitCost =
+      (∑ z, T.weight z * bill z) / S.unitCost := by
+    rw [paid]
+    have := S.pos.ne'
+    field_simp
+    ring
+  have nn : 0 ≤ ∑ z, T.weight z * gap z := Finset.sum_nonneg (fun z _ => pos z)
+  obtain ⟨zero, law⟩ := entropy_clock T.p T.prob.1 T.prob.2 T.size s _
+    (div_nonneg nn S.pos.le) hs total T.cut (price.le.trans ceiling)
+  have no := (div_eq_zero_iff.mp zero).resolve_right S.pos.ne'
+  refine ⟨congrFun law, fun z hz => ?_⟩
+  have single := Finset.single_le_sum (fun i _ => pos i) (Finset.mem_univ z)
+  rw [no] at single
+  exact le_antisymm (nonpos_of_mul_nonpos_right single hz) (le z)
+
+theorem Trials.attained (balance : T.balanced) :
+    (∀ w, (∑ z, if T.word z = w then T.weight z else 0) = T.p ^ T.size w) ∧
+    ∀ z, 0 < T.weight z →
+      D.totalPrice (T.prep z) (T.planned z) + S.phase (T.prep z) =
+        S.unitCost * S.count (T.prep z) (T.planned z) +
+          S.phase (D.run (T.prep z) (T.planned z)) := by
+  let bill (z : Z) := D.totalPrice (T.prep z) (T.planned z)
+  let past (z : Z) := S.phase (T.prep z)
+  let future (z : Z) := S.phase (D.run (T.prep z) (T.planned z))
+  let gap (z : Z) := bill z + past z - (S.unitCost * T.size (T.word z) + future z)
+  have le (z : Z) : 0 ≤ gap z := by
+    have h := S.path _ _ (T.executable z)
+    rw [T.recorded] at h
+    exact sub_nonneg.mpr h
+  have paid : (∑ z, T.weight z * gap z) =
+      (∑ z, T.weight z * bill z) - S.unitCost * (∑ z, T.weight z * T.size (T.word z)) := by
+    have keep : ∑ z, T.weight z * future z = ∑ z, T.weight z * past z := balance
+    rw [Finset.mul_sum]
+    simp only [gap, mul_sub, mul_add, Finset.sum_sub_distrib, Finset.sum_add_distrib,
+      keep, mul_left_comm (T.weight _) S.unitCost]
+    ring
+  obtain ⟨law, zero⟩ := T.zero_gap gap le paid
+  refine ⟨law, fun z hz => ?_⟩
+  rw [T.recorded]
+  exact sub_eq_zero.mp (zero z hz)
+
+/-- Demand and terminal calibration are checked on the *same goal*
+for all admissible alternatives. Their intermediate states and
+finishing clocks can differ. No time or cost optimum is an input. -/
+def Trials.execution (balance : T.balanced) (z : Z) (used : 0 < T.weight z) (goal : D.State → Prop)
+    (hit : goal (D.run (T.prep z) (T.planned z)))
+    (required : ∀ w, D.executable (T.prep z) w → goal (D.run (T.prep z) w) →
+      T.size (T.word z) ≤ S.count (T.prep z) w)
+    (boundary : ∀ w, D.executable (T.prep z) w → goal (D.run (T.prep z) w) →
+      S.phase (D.run (T.prep z) (T.planned z)) ≤ S.phase (D.run (T.prep z) w)) :
+    ProspectiveExecution D where
+  initial := T.prep z
+  goal := goal
+  chosen := T.planned z
+  chosen_executable := T.executable z
+  chosen_goal := hit
+  optimal w h g := by
+    have obs := (T.attained balance).2 z used
+    rw [T.recorded] at obs
+    have need := Nat.cast_le (α := ℝ) |>.mpr (required w h g)
+    linarith [mul_le_mul_of_nonneg_left need S.pos.le, boundary w h g, S.path _ _ h]
+
+/-- A one-bit capability test, performed if selected after the handover. -/
+def Service.offers (S : Service D) (s : D.State) (n : ℕ) (B : ℝ) : Prop :=
+  ∃ w, D.executable s w ∧ n ≤ S.count s w ∧ D.totalPrice s w ≤ B
+
+/-- A future test at the actual terminal phase witnesses its potential.
+Any replacement preserving this opportunity has at least that potential.
+The alternative need not reach the same terminal state or use the same clock. -/
+theorem Service.compare_future (S : Service D) (nonneg : ∀ t, 0 ≤ S.phase t)
+    (s t : D.State) (n : ℕ) (B : ℝ)
+    (meter : S.phase s = S.unitCost * n - B) (keep : S.offers t n B) :
+    S.phase s ≤ S.phase t := by
+  obtain ⟨w, run, count, bill⟩ := keep
+  have demand : (n : ℝ) ≤ S.count t w := by exact_mod_cast count
+  linarith [S.path _ _ run, nonneg (D.run t w), mul_le_mul_of_nonneg_left demand S.pos.le]
+
+/-- A single preserved service opportunity suffices at handover.
+The time and amount are fixed by an independently checkable future test. -/
+def Trials.with_future (balance : T.balanced) (z : Z) (used : 0 < T.weight z) (goal : D.State → Prop)
+    (hit : goal (D.run (T.prep z) (T.planned z)))
+    (required : ∀ w, D.executable (T.prep z) w → goal (D.run (T.prep z) w) →
+      T.size (T.word z) ≤ S.count (T.prep z) w)
+    (nonneg : ∀ s, 0 ≤ S.phase s)
+    (n : ℕ) (B : ℝ)
+    (meter : S.phase (D.run (T.prep z) (T.planned z)) = S.unitCost * n - B)
+    (keep : ∀ s, goal s → S.offers s n B) :
+    ProspectiveExecution D :=
+  T.execution balance z used goal hit required (fun _ _ h =>
+    S.compare_future nonneg _ _ n B meter (keep _ h))
+
+/-- Price the same execution by the two measured remaining-work thresholds.
+The work of an operation is unchanged. The credit is the drop in the bill
+for the single outstanding order, with no second payment at an interior cut. -/
+def carry (D : ProspectiveDynamics) (b : D.State → ℝ) : ProspectiveDynamics :=
+  { D with price := fun s a => D.price s a + (b (D.step s a) - b s) }
+
+theorem carry_run (b : D.State → ℝ) (s : D.State) (w : List D.Action) :
+    (carry D b).run s w = D.run s w := by
+  induction w generalizing s with
+  | nil => rfl
+  | cons a w ih => exact ih (D.step s a)
+
+theorem carry_executable (b : D.State → ℝ) (s : D.State) (w : List D.Action) :
+    (carry D b).executable s w ↔ D.executable s w := by
+  induction w generalizing s with
+  | nil => exact Iff.rfl
+  | cons a w ih => exact and_congr Iff.rfl (ih (D.step s a))
+
+theorem carry_cost (b : D.State → ℝ) (s : D.State) (w : List D.Action) :
+    (carry D b).totalPrice s w = D.totalPrice s w + (b (D.run s w) - b s) := by
+  induction w generalizing s with
+  | nil => simp [ProspectiveDynamics.totalPrice, ProspectiveDynamics.run]
+  | cons a w ih =>
+    change D.price s a + (b (D.step s a) - b s) + (carry D b).totalPrice (D.step s a) w =
+      D.price s a + D.totalPrice (D.step s a) w + (b (D.run (D.step s a) w) - b s)
+    rw [ih]
+    ring
+
+/-- One fixed outstanding service order. Its measured price b may vary
+at different ends of competing paths. Only the observed end has to offer
+the order at its phase bound. There is no common resumption deadline. -/
+def Trials.settle (balance : T.balanced) (z : Z) (used : 0 < T.weight z) (goal : D.State → Prop)
+    (hit : goal (D.run (T.prep z) (T.planned z)))
+    (required : ∀ w, D.executable (T.prep z) w → goal (D.run (T.prep z) w) →
+      T.size (T.word z) ≤ S.count (T.prep z) w)
+    (nonneg : ∀ s, 0 ≤ S.phase s)
+    (n : ℕ) (b : D.State → ℝ)
+    (meter : S.phase (D.run (T.prep z) (T.planned z)) =
+         S.unitCost * n - b (D.run (T.prep z) (T.planned z)))
+    (keep : ∀ s, goal s → S.offers s n (b s)) :
+    ProspectiveExecution (carry D b) where
+  initial := T.prep z
+  goal := goal
+  chosen := T.planned z
+  chosen_executable := (carry_executable b _ _).mpr (T.executable z)
+  chosen_goal := by rw [carry_run]; exact hit
+  optimal w h g := by
+    rw [carry_executable] at h
+    rw [carry_run] at g
+    rw [carry_cost, carry_cost]
+    obtain ⟨u, run, size, cost⟩ := keep _ g
+    have tail : (n : ℝ) ≤ S.count (D.run (T.prep z) w) u := by exact_mod_cast size
+    have need := Nat.cast_le (α := ℝ) |>.mpr (required w h g)
+    have obs := (T.attained balance).2 z used
+    rw [T.recorded] at obs
+    linarith [S.path _ _ run, S.path _ _ h, nonneg (D.run (D.run (T.prep z) w) u),
+      mul_le_mul_of_nonneg_left tail S.pos.le, mul_le_mul_of_nonneg_left need S.pos.le]
+
+/-- With a common calibrated order at both ends only the sustained
+price of delivered signs remains in the full net bill. -/
+theorem Trials.settled_bill (balance : T.balanced) (z : Z) (used : 0 < T.weight z)
+    (n : ℕ) (b : D.State → ℝ)
+    (start : S.phase (T.prep z) + b (T.prep z) = S.unitCost * n)
+    (stop : S.phase (D.run (T.prep z) (T.planned z)) +
+          b (D.run (T.prep z) (T.planned z)) = S.unitCost * n) :
+    (carry D b).totalPrice (T.prep z) (T.planned z) = S.unitCost * T.size (T.word z) := by
+  have obs := (T.attained balance).2 z used
+  rw [T.recorded] at obs
+  rw [carry_cost]
+  linarith
+
+/-- At preparation, a measured next order must survive each actual trial.
+Only the starting state is used to set the amount and the deadline.
+No balance or stationarity of hidden phases is assumed. -/
+theorem Trials.retained (n : Z → ℕ) (B : Z → ℝ)
+    (nonneg : ∀ s, 0 ≤ S.phase s)
+    (initial : ∀ z, S.phase (T.prep z) = S.unitCost * n z - B z)
+    (keep : ∀ z, S.offers (D.run (T.prep z) (T.planned z)) (n z) (B z)) :
+    (∀ w, (∑ z, if T.word z = w then T.weight z else 0) = T.p ^ T.size w) ∧
+    ∀ z, 0 < T.weight z →
+      D.totalPrice (T.prep z) (T.planned z) = S.unitCost * T.size (T.word z) ∧
+      S.phase (D.run (T.prep z) (T.planned z)) = S.phase (T.prep z) := by
+  let gap (z : Z) := D.totalPrice (T.prep z) (T.planned z) - S.unitCost * T.size (T.word z)
+  have held (z : Z) : S.phase (T.prep z) ≤ S.phase (D.run (T.prep z) (T.planned z)) :=
+    S.compare_future nonneg _ _ _ _ (initial z) (keep z)
+  have lower (z : Z) := S.path _ _ (T.executable z)
+  have bill (z : Z) : 0 ≤ gap z := by
+    have h := lower z
+    rw [T.recorded] at h
+    unfold gap
+    linarith [held z]
+  have paid : (∑ z, T.weight z * gap z) =
+      (∑ z, T.weight z * D.totalPrice (T.prep z) (T.planned z)) -
+        S.unitCost * (∑ z, T.weight z * T.size (T.word z)) := by
+    rw [Finset.mul_sum]
+    simp only [gap, mul_sub, Finset.sum_sub_distrib, mul_left_comm (T.weight _) S.unitCost]
+  obtain ⟨law, zero⟩ := T.zero_gap gap bill paid
+  refine ⟨law, fun z hz => ?_⟩
+  have exactBill := sub_eq_zero.mp (zero z hz)
+  have h := lower z
+  rw [T.recorded, exactBill] at h
+  exact ⟨exactBill, le_antisymm (by linarith) (held z)⟩
+
+/-- A single pre-existing promise on every preparation suffices for optimality
+when the same original goal also preserves it on competing executions. -/
+def Trials.reserved (n : Z → ℕ) (B : Z → ℝ)
+    (nonneg : ∀ s, 0 ≤ S.phase s)
+    (initial : ∀ z, S.phase (T.prep z) = S.unitCost * n z - B z)
+    (goal : Z → D.State → Prop)
+    (hit : ∀ z, goal z (D.run (T.prep z) (T.planned z)))
+    (keep : ∀ z s, goal z s → S.offers s (n z) (B z))
+    (z : Z) (used : 0 < T.weight z)
+    (required : ∀ w, D.executable (T.prep z) w → goal z (D.run (T.prep z) w) →
+      T.size (T.word z) ≤ S.count (T.prep z) w) :
+    ProspectiveExecution D where
+  initial := T.prep z
+  goal := goal z
+  chosen := T.planned z
+  chosen_executable := T.executable z
+  chosen_goal := hit z
+  optimal w h g := by
+    have obs := (T.retained n B nonneg initial (fun i => keep i _ (hit i))).2 z used
+    have bound := S.compare_future nonneg _ _ _ _ (initial z) (keep z _ g)
+    have need := Nat.cast_le (α := ℝ) |>.mpr (required w h g)
+    rw [obs.1]
+    linarith [mul_le_mul_of_nonneg_left need S.pos.le, S.path _ _ h]
+
+#print axioms Trials.retained
+#print axioms Trials.reserved
+#print axioms Trials.settle
+#print axioms Trials.settled_bill
+#print axioms Trials.with_future
+#print axioms Service.path
+#print axioms Trials.attained
+#print axioms Trials.execution
+end D0.PaidPreparation
+end
+
+/-! A finite old port may branch on incoming data and on the interruptions
+of the other line. One operation is selected before the next disturbance. -/
+noncomputable section
+namespace D0.PaidPreparation
+
+open Classical
+
+structure Reader (Q A : Type) where
+  allowed : Q → A → Prop
+  next : Q → A → Q → Prop
+  responds : ∀ q a, allowed q a → ∃ t, next q a t
+
+variable {Q A : Type} [Fintype Q] (P : Reader Q A)
+
+def Reader.step (s : Finset Q) : Finset Q :=
+  Finset.univ.filter (fun q => ∃ a, P.allowed q a ∧ ∀ t, P.next q a t → t ∈ s)
+
+def Reader.good : ℕ → Finset Q
+  | 0 => Finset.univ
+  | n + 1 => P.step (Reader.good n)
+
+theorem Reader.next_iff (q : Q) (n : ℕ) :
+    q ∈ P.good (n+1) ↔ ∃ a, P.allowed q a ∧ ∀ t, P.next q a t → t ∈ P.good n := by
+  simp [Reader.good, Reader.step]
+
+theorem Reader.shrink (n : ℕ) : P.good (n+1) ⊆ P.good n := by
+  induction n with
+  | zero => exact Finset.subset_univ _
+  | succ n ih =>
+    intro q h
+    obtain ⟨a, ok, continuations⟩ := (P.next_iff q (n+1)).mp h
+    exact (P.next_iff q n).mpr ⟨a, ok, fun t e => ih (continuations t e)⟩
+
+theorem Reader.before {m n : ℕ} (le : m ≤ n) : P.good n ⊆ P.good m := by
+  induction le with
+  | refl => exact fun _ h => h
+  | step h ih => exact Finset.Subset.trans (P.shrink _) ih
+
+/-- After at most |Q| deletions there is one table working for all horizons.
+This counts the whole relevant control, not only the label of the address. -/
+theorem Reader.fixed :
+    P.good (Fintype.card Q + 1) = P.good (Fintype.card Q) := by
+  have propagate {n k : ℕ} (e : P.good (n+1) = P.good n) (h : n ≤ k) :
+      P.good (k+1) = P.good k := by
+    induction h with
+    | refl => exact e
+    | step h ih => exact congrArg P.step ih
+  by_contra bad
+  have bound (k : ℕ) (le : k ≤ Fintype.card Q + 1) :
+      (P.good k).card + k ≤ Fintype.card Q := by
+    induction k with
+    | zero => simp [Reader.good]
+    | succ k ih =>
+      have neq : P.good (k+1) ≠ P.good k := fun e => bad (propagate e (by omega))
+      have lt := Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr ⟨P.shrink k, neq⟩)
+      have prev := ih (by omega)
+      omega
+  have := bound (Fintype.card Q + 1) le_rfl
+  omega
+
+/-- Only the one selected move has to preserve each available deadline.
+All its possible outcomes are included, even those of zero observed frequency. -/
+theorem Reader.handover (q : Q) :
+    q ∈ P.good (Fintype.card Q) ↔
+      ∃ a, P.allowed q a ∧ ∀ t, P.next q a t →
+        ∀ n < Fintype.card Q, q ∈ P.good n → t ∈ P.good n := by
+  constructor
+  · intro h
+    obtain ⟨a, ok, closed⟩ :=
+      (P.next_iff q _).mp (show q ∈ P.good (Fintype.card Q + 1) by rwa [P.fixed])
+    exact ⟨a, ok, fun t e _ lt _ => P.before lt.le (closed t e)⟩
+  · rintro ⟨a, ok, keep⟩
+    suffices h : ∀ n ≤ Fintype.card Q, q ∈ P.good n from h _ le_rfl
+    intro n le
+    induction n with
+    | zero => simp [Reader.good]
+    | succ n ih =>
+      exact (P.next_iff q n).mpr ⟨a, ok, fun t e => keep t e n le (ih (by omega))⟩
+
+/-- A price answer claimed for an unchanged paid old record has to survive
+the handover. Hidden state is allowed, but cannot change this answer. -/
+theorem Reader.paid {R : Type} (receipt : Q → R) (q : Q) (a : A)
+    (ok : P.allowed q a)
+    (same : ∀ t, P.next q a t → receipt q = receipt t)
+    (answer : R → ℕ → Prop)
+    (check : ∀ t, t = q ∨ P.next q a t →
+      ∀ n < Fintype.card Q, t ∈ P.good n ↔ answer (receipt t) n) :
+    q ∈ P.good (Fintype.card Q) := by
+  refine (P.handover q).mpr ⟨a, ok, ?_⟩
+  intro t e n lt h
+  rw [check t (.inr e) n lt, ← same t e]
+  exact (check q (.inl rfl) n lt).mp h
+
+theorem Reader.repeatable :
+    ∀ q ∈ P.good (Fintype.card Q), ∃ a, P.allowed q a ∧
+       ∀ t, P.next q a t → t ∈ P.good (Fintype.card Q) := by
+  intro q h
+  exact (P.next_iff q _).mp (by rwa [P.fixed])
+
+#print axioms Reader.paid
+#print axioms Reader.repeatable
+end D0.PaidPreparation
+end
+
+/-! Conditional prices on the same finite histories.
+The index contains a reachable finite past and one permitted next result.
+The past mass is repeated over its allowed continuations. -/
+noncomputable section
+namespace D0.PaidPreparation
+
+variable {Z : Type} [Fintype Z]
+
+structure Observation (Z : Type) [Fintype Z] where
+  p : ℝ
+  prob : 0 < p ∧ p < 1
+  joint : Z → ℝ
+  nonneg : ∀ z, 0 ≤ joint z
+  mass : ∑ z, joint z = 1
+  past : Z → ℝ
+  active : ∀ z, 0 < past z
+
+variable (U : Observation Z)
+
+def Observation.entropy :=
+  -(∑ z, U.joint z * (Real.log (U.joint z) - Real.log (U.past z))) / (-Real.log U.p)
+
+/-- All admitted packet costs face a test. The approximation is from above
+and may use different grouping and admission parameters on the two sides. -/
+def Observation.tested (bill : ℝ) : Prop :=
+  ∃ admit : ℕ → ℝ → Prop,
+    (∀ ε : ℝ, 0 < ε → ∃ k : ℕ, 0 < k ∧ ∃ c, admit k c ∧ c < k * (U.entropy + ε)) ∧
+    (∀ k c, admit k c → eventualTest (k * bill - c))
+
+/-- A sub-normalized comparison law, including possible unobserved branches.
+Terms due to phase or pressure need only have the right mean sign. -/
+theorem Observation.forced (r : Z → ℝ) (pos : ∀ z, 0 < r z)
+    (capacity : ∑ z, U.past z * r z ≤ 1) (bill : ℝ) (test : U.tested bill)
+    (floor : -(∑ z, U.joint z * Real.log (r z)) ≤ bill * (-Real.log U.p)) :
+    (∀ z, U.joint z = U.past z * r z) ∧
+    -(∑ z, U.joint z * Real.log (r z)) = bill * (-Real.log U.p) := by
+  obtain ⟨admit, codes, tested⟩ := test
+  have stop := port_ceiling _ _ admit codes
+    (fun k c a => sub_nonpos.mp (no_gain_of_test (tested k c a)))
+  have base : 0 < -Real.log U.p := neg_pos.mpr (Real.log_neg U.prob.1 U.prob.2)
+  have cap := (le_div_iff₀ base).mp stop
+  simp only [mul_sub, Finset.sum_sub_distrib] at cap
+  let gap (z : Z) := U.past z * r z - U.joint z +
+    U.joint z * Real.log (U.joint z) - U.joint z * Real.log (U.past z * r z)
+  have step (z : Z) := atom_gap (U.nonneg z) (mul_pos (U.active z) (pos z))
+  have nn (z : Z) : 0 ≤ gap z := (step z).1
+  have total : 0 ≤ ∑ z, gap z := Finset.sum_nonneg (fun z _ => nn z)
+  have eq : (∑ z, gap z) =
+      (∑ z, U.past z * r z) - 1 + (∑ z, U.joint z * Real.log (U.joint z)) -
+        ((∑ z, U.joint z * Real.log (U.past z)) + ∑ z, U.joint z * Real.log (r z)) := by
+    simp only [gap, Real.log_mul (U.active _).ne' (pos _).ne', mul_add,
+      Finset.sum_sub_distrib, Finset.sum_add_distrib, U.mass]
+  refine ⟨fun z => ?_, by linarith⟩
+  apply (step z).2
+  have le := Finset.single_le_sum (fun i _ => nn i) (Finset.mem_univ z)
+  exact le.trans (by linarith)
+
+/-- A late independent comparison restricts the possible history prices,
+while loss of access on this side tests the mean paid opportunity. -/
+def Observation.side (L : Z → ℕ) : Prop :=
+  (∑ z, U.past z * U.p ^ L z) ≤ 1 ∧ U.tested (∑ z, U.joint z * L z)
+
+theorem Observation.paid_side (L : Z → ℕ) (a : U.side L) :
+    ∀ z, U.joint z = U.past z * U.p ^ L z := by
+  apply (U.forced (fun z => U.p ^ L z) (fun z => pow_pos U.prob.1 _) a.1 _ a.2 ?_).1
+  simp only [Real.log_pow, ← mul_assoc, ← Finset.sum_mul, mul_neg]
+  exact le_rfl
+
+/-- Both actual reading prices, the measured single credit and the net
+price agree, pointwise, for every permitted continuation of an active past. -/
+theorem Observation.two_sides (first second : Z → ℕ)
+    (a : U.side first) (b : U.side second) (credit : Z → ℕ)
+    (measured : ∀ z, credit z = first z) :
+    ∀ z, first z = second z ∧
+      U.joint z = U.past z * U.p ^ (first z + second z - credit z) ∧
+      (credit z : ℝ) * (-Real.log U.p) = Real.log (U.past z) - Real.log (U.joint z) := by
+  intro z
+  have f := U.paid_side _ a z
+  have g := U.paid_side _ b z
+  have e := mul_left_cancel₀ (U.active z).ne' (f.symm.trans g)
+  have l := congrArg Real.log e
+  rw [Real.log_pow, Real.log_pow] at l
+  have ne := (Real.log_neg U.prob.1 U.prob.2).ne
+  have same : first z = second z := by exact_mod_cast mul_right_cancel₀ ne l
+  refine ⟨same, ?_, ?_⟩
+  · rw [measured, Nat.add_sub_cancel_left]
+    exact g
+  · rw [measured, f, Real.log_mul (U.active z).ne' (pow_pos U.prob.1 _).ne', Real.log_pow]
+    ring
+
+#print axioms Observation.forced
+#print axioms Observation.two_sides
+end D0.PaidPreparation
+end
+
+/-! A single old input, with no reset or packet restriction. For a finite
+horizon z is the ratio of compatible old cylinders to current true mass,
+stopped and capped at D on its first crossing. -/
+noncomputable section
+namespace D0.PaidPreparation
+
+def room (D x : ℝ) := 2*D*x-x^2
+
+def changeEnergy (z : ℕ → ℝ) (i : ℕ) := (z (i+1)-z i)^2
+
+theorem room_step (D : ℝ) (z : ℕ → ℝ) (i : ℕ) :
+    room D (z (i+1)) + changeEnergy z i =
+      room D (z i) + 2*((D-z i)*(z (i+1)-z i)) := by
+  unfold room changeEnergy
+  ring
+
+/-- At a surviving leaf either the capped process has reached the barrier
+or the total squared variation is at least the square of the barrier.
+A nonpositive weighted drift follows from disjoint children on each fibre. -/
+theorem single_input_bound {Ω : Type*} [Fintype Ω]
+    (p : Ω → ℝ) (pos : ∀ w, 0 ≤ p w) (mass : ∑ w, p w = 1)
+    (N : ℕ) (D : ℝ) (hd : 0 < D)
+    (z : Ω → ℕ → ℝ) (start : ∀ w, z w 0 = 1)
+    (bounded : ∀ w, 0 ≤ z w N ∧ z w N ≤ D)
+    (drift : ∀ i < N, (∑ w, p w * ((D-z w i)*(z w (i+1)-z w i))) ≤ 0)
+    (pending : Ω → ℝ)
+    (survive : ∀ w, pending w = 0 ∨ (pending w = 1 ∧
+      (z w N = D ∨ D^2 ≤ ∑ i ∈ Finset.range N, changeEnergy (z w) i))) :
+    D * (∑ w, p w * pending w) ≤ 2 := by
+  let bank (w : Ω) (n : ℕ) :=
+    room D (z w n) + ∑ i ∈ Finset.range n, changeEnergy (z w) i
+  have total (n : ℕ) (hn : n ≤ N) : ∑ w, p w * bank w n ≤ 2*D := by
+    induction n with
+    | zero =>
+      simp only [bank, start, Finset.range_zero, Finset.sum_empty, add_zero,
+        ← Finset.sum_mul, mass, one_mul, room]
+      linarith
+    | succ n ih =>
+      have step (w : Ω) : p w * bank w (n+1) = p w * bank w n +
+          2 * (p w * ((D-z w n)*(z w (n+1)-z w n))) := by
+        unfold bank
+        rw [Finset.sum_range_succ]
+        linear_combination p w * room_step D (z w) n
+      simp_rw [step]
+      rw [Finset.sum_add_distrib, ← Finset.mul_sum]
+      linarith [drift n hn, ih (by omega)]
+  have each (w : Ω) : D^2 * pending w ≤ bank w N := by
+    have spent : 0 ≤ ∑ i ∈ Finset.range N, changeEnergy (z w) i :=
+      Finset.sum_nonneg (fun _ _ => sq_nonneg _)
+    have left : 0 ≤ room D (z w N) := by
+      obtain ⟨a, b⟩ := bounded w
+      unfold room
+      nlinarith [mul_nonneg a (sub_nonneg.mpr b)]
+    unfold bank
+    rcases survive w with no | ⟨yes, hit | cost⟩
+    · rw [no, mul_zero]
+      exact add_nonneg left spent
+    · rw [yes, mul_one, hit]
+      unfold room
+      linarith
+    · rw [yes, mul_one]
+      exact cost.trans (le_add_of_nonneg_left left)
+  have le := Finset.sum_le_sum (s := Finset.univ) (fun w _ =>
+    mul_le_mul_of_nonneg_left (each w) (pos w))
+  have eq (w : Ω) : p w * (D^2 * pending w) = D^2 * (p w * pending w) := by ring
+  simp_rw [eq] at le
+  rw [← Finset.mul_sum] at le
+  apply le_of_mul_le_mul_left _ hd
+  linarith [total N le_rfl]
+
+/-- On the other side of the same test, a conserving allocation can
+only lose finite prefixes by first leaving the half-unit band. -/
+theorem replay_bound {Ω : Type*} [Fintype Ω]
+    (p : Ω → ℝ) (pos : ∀ w, 0 ≤ p w) (mass : ∑ w, p w = 1)
+    (N : ℕ) (z : Ω → ℕ → ℝ) (start : ∀ w, z w 0 = 1)
+    (conserve : ∀ i < N, (∑ w, p w * ((z w i-1)*(z w (i+1)-z w i))) = 0)
+    (budget : ℕ → ℝ)
+    (inc : ∀ w i, i < N → changeEnergy (z w) i ≤ budget i)
+    (lost : Ω → ℝ) (exit : ∀ w, lost w ≤ 4*(z w N-1)^2) :
+    (∑ w, p w * lost w) ≤ 4 * ∑ i ∈ Finset.range N, budget i := by
+  have total (n : ℕ) (hn : n ≤ N) :
+      (∑ w, p w * (z w n-1)^2) ≤ ∑ i ∈ Finset.range n, budget i := by
+    induction n with
+    | zero => simp [start]
+    | succ n ih =>
+      have step (w : Ω) : p w * (z w (n+1)-1)^2 =
+          p w * (z w n-1)^2 + 2 * (p w * ((z w n-1)*(z w (n+1)-z w n))) +
+          p w * changeEnergy (z w) n := by
+        unfold changeEnergy
+        ring
+      have extra := Finset.sum_le_sum (s := Finset.univ) (fun w _ =>
+        mul_le_mul_of_nonneg_left (inc w n hn) (pos w))
+      rw [← Finset.sum_mul, mass, one_mul] at extra
+      simp_rw [step]
+      rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum,
+        conserve n hn, mul_zero, add_zero, Finset.sum_range_succ]
+      exact add_le_add (ih (by omega)) extra
+  have le := Finset.sum_le_sum (s := Finset.univ) (fun w _ =>
+    mul_le_mul_of_nonneg_left (exit w) (pos w))
+  have eq (w : Ω) : p w * (4*(z w N-1)^2) = 4 * (p w * (z w N-1)^2) := by ring
+  simp_rw [eq] at le
+  rw [← Finset.mul_sum] at le
+  exact le.trans (mul_le_mul_of_nonneg_left (total N le_rfl) (by norm_num))
+
+#print axioms single_input_bound
+#print axioms replay_bound
+end D0.PaidPreparation
+end
+
+/-! Terminal accounting for one realized history. PRICE_OF_ORDER_RU
+(65) supplies the log size of the first order and the terminal capacity
+differences. Casts to real work do not remove the paid integer observations. -/
+noncomputable section
+namespace D0.PaidPreparation
+
+/-- Two stopping bills on the same sequence of scheduled ticks.
+Only the first and last d terms contribute to their difference. -/
+theorem window_charge (C : ℕ → ℝ) (d N : ℕ) :
+    (∑ i ∈ Finset.range N, (C (i+d) - C i)) =
+    ∑ j ∈ Finset.range d, (C (N+j) - C j) := by
+  have h := Finset.sum_range_add C d N
+  rw [Nat.add_comm d N, Finset.sum_range_add C N d] at h
+  simp only [Nat.add_comm d, Finset.sum_sub_distrib] at h ⊢
+  linarith
+
+/-- The two observed endpoint differences are separate. The first old
+order loses V units beyond the leading price. The joint terminal capacity
+has its own measured price W. No relation between V and W is an input. -/
+theorem terminal_test {Ω : Type*} [Fintype Ω]
+    (β : ℝ) (positive : 0 < β) (L V W C R P : Ω → ℝ) (M : ℝ)
+    (law : ∀ x, P x = Real.exp (-β*(L x + V x)))
+    (unit : ∑ x, P x = 1)
+    (complete : ∀ x, C x + R x = 2 * L x + W x) :
+    let value := fun x => Real.exp (-β*(C x - (L x+V x+M-R x)))
+    (∀ x, value x = (∑ i, value i) * P x) ↔
+    (∀ x y, W x - 2*V x = W y - 2*V y) := by
+  intro value
+  let factor := fun x => Real.exp (β*(M-(W x-2*V x)))
+  have rule (x : Ω) : value x = factor x * P x := by
+    unfold value factor
+    rw [law, ← Real.exp_add]
+    congr 1
+    linear_combination -β * complete x
+  constructor
+  · intro h x y
+    have single (i : Ω) : factor i = ∑ j, value j := by
+      have pos : 0 < P i := by
+        rw [law]
+        exact Real.exp_pos _
+      exact mul_right_cancel₀ pos.ne' ((rule i).symm.trans (h i))
+    have e := Real.exp_injective ((single x).trans (single y).symm)
+    have eq := mul_left_cancel₀ positive.ne' e
+    linarith
+  · intro h x
+    have sum : (∑ i, value i) = factor x := by
+      have eq (i : Ω) : value i = factor x * P i := by
+        rw [rule]
+        unfold factor
+        rw [h i x]
+      simp_rw [eq]
+      rw [← Finset.mul_sum, unit, mul_one]
+    rw [sum, rule]
+
+/-- At a reached prefix the same conditional remaining bill gives
+both the mean information gain and the backward update. -/
+theorem terminal_visit {Ω : Type*} [Fintype Ω]
+    (p J C R : Ω → ℝ) (mass : ∑ i, p i = 1)
+    (current j0 c0 : ℝ) (bill : current = ∑ i, p i * R i) :
+    let I := fun i => J i + current - R i
+    let f := current - (2*j0 - c0)
+    let g := fun i => R i - (2*(j0 + J i) - (c0 + C i))
+    (∑ i, p i * I i) = (∑ i, p i * J i) ∧
+    f = 2*(∑ i, p i * J i) - (∑ i, p i * C i) + (∑ i, p i * g i) ∧
+    (∀ i, I i = C i - J i + f - g i) := by
+  intro I f g
+  have point (i : Ω) : I i = C i - J i + f - g i := by
+    unfold I f g
+    ring
+  have gain : (∑ i, p i * I i) = ∑ i, p i * J i := by
+    simp only [I, mul_sub, mul_add, Finset.sum_sub_distrib, Finset.sum_add_distrib,
+      ← Finset.sum_mul, mass, one_mul]
+    linarith
+  refine ⟨gain, ?_, point⟩
+  simp_rw [point] at gain
+  simp only [mul_sub, mul_add, Finset.sum_sub_distrib, Finset.sum_add_distrib,
+    ← Finset.sum_mul, mass, one_mul] at gain
+  linarith
+
+#print axioms window_charge
+#print axioms terminal_test
+#print axioms terminal_visit
+end D0.PaidPreparation
+end
+
+/-! Fresh preparations and a single measured nonstationary path.
+The public old word is fixed separately in each trial. -/
+noncomputable section
+namespace D0.PaidPreparation
+
+/-- Compactness is used for starting a new comparison, with its own
+initial queue. It is not asserted for all unfinished reader states. -/
+theorem uniform_tail {K : Type*} [TopologicalSpace K]
+    (states : Set K) (compact : IsCompact states) (risk : ℕ → K → ℝ)
+    (mono : ∀ q ∈ states, Antitone (fun n => risk n q))
+    (ε : ℝ) (openRisk : ∀ n, IsOpen {q | risk n q < ε})
+    (eventual : ∀ q ∈ states, ∃ n, risk n q < ε) :
+    ∃ n, ∀ q ∈ states, risk n q < ε := by
+  let ok (q : K) (w : List Unit) := risk w.length q < ε
+  have has (q : K) (h : q ∈ states) : ∃ w, ok q w := by
+    obtain ⟨n, hn⟩ := eventual q h
+    exact ⟨List.replicate n (), by simpa [ok] using hn⟩
+  obtain ⟨n, all⟩ := compact_opportunity states compact ok (fun w => openRisk w.length) has
+  refine ⟨n, fun q h => ?_⟩
+  obtain ⟨w, le, hit⟩ := all q h
+  exact lt_of_le_of_lt (mono q h le) hit
+
+/-- Count compatible restarts through the end of this very sample.
+No stationarity, infinite extension, or independence of starts is required. -/
+theorem suffix_pressure (n : ℕ) (B : ℝ) (nonneg : 0 ≤ B)
+    (x pending : ℕ → ℝ)
+    (upper : ∀ i < n, x i ≤ B) (pos : ∀ i < n, 0 ≤ pending i)
+    (admit : ∀ i < n, (∀ k ≤ n-i, 0 ≤ ∑ j ∈ Finset.range k, x (j+i)) →
+      1 ≤ pending i) :
+    (∑ i ∈ Finset.range n, x i) + shortage n x ≤ B * ∑ i ∈ Finset.range n, pending i := by
+  induction n generalizing x pending with
+  | zero => simp [shortage]
+  | succ n ih =>
+    let y (k : ℕ) := x (k+1)
+    have tail := ih y (fun k => pending (k+1))
+      (fun i h => upper (i+1) (by omega)) (fun i h => pos (i+1) (by omega))
+      (fun i h cut => admit (i+1) (by omega) (fun k hk => by
+        simpa only [y, Nat.add_assoc] using cut k (by omega)))
+    have step : x 0 + shortage (n+1) x ≤ shortage n y + B * pending 0 := by
+      by_cases h : shortage (n+1) x ≤ 0
+      · have ready := admit 0 (by omega) (by
+          simpa using (shortage_iff (n+1) x 0).mp h)
+        have nn := (shortage_iff n y _).mp le_rfl 0 (Nat.zero_le _)
+        simp only [Finset.range_zero, Finset.sum_empty] at nn
+        linarith [upper 0 (by omega), mul_le_mul_of_nonneg_left ready nonneg]
+      · rw [shortage] at h ⊢
+        rw [max_eq_right (by simp only [max_le_iff, le_refl, true_and] at h
+                             exact le_of_not_ge h)]
+        change x 0 + (shortage n y - x 0) ≤ _
+        linarith [mul_nonneg nonneg (pos 0 (by omega))]
+    rw [Finset.sum_range_succ', Finset.sum_range_succ']
+    unfold y at step tail
+    linarith
+
+/-- If marks and phase are independent, a decoder using the stored
+time word can guess only as many phase classes at each mark prefix as
+it has distinct eligible reports. Here 'hit' counts the contribution
+to the probability of a correct guess, not a conditional probability. -/
+theorem phase_capacity {U : Type*} [Fintype U]
+    (p hit m : U → ℝ) (width atoms rooms : ℝ)
+    (pos : 0 ≤ width) (nn : ∀ u, 0 ≤ m u)
+    (small : ∀ u, p u ≤ width)
+    (independent : ∀ u, atoms * hit u ≤ p u * m u)
+    (capacity : (∑ u, m u) ≤ rooms) :
+    atoms * (∑ u, hit u) ≤ width * rooms := by
+  rw [Finset.mul_sum]
+  calc
+    _ ≤ ∑ u, width * m u := Finset.sum_le_sum (fun u _ =>
+      (independent u).trans (mul_le_mul_of_nonneg_right (small u) (nn u)))
+    _ ≤ width * rooms := by
+      rw [← Finset.mul_sum]
+      exact mul_le_mul_of_nonneg_left capacity pos
+
+/-- Count all receipts with a look-back included in the same budget.
+There are at most j+1 observed pasts at depth j. Each placement costs
+a factor r per step of access, in addition to the remaining message. -/
+theorem paid_past_budget (n : ℕ) (r width : ℝ)
+    (hr : 0 ≤ r) (less : r < 1) (hw : 0 ≤ width) (count : ℕ → ℝ)
+    (cost : ∀ j < n, count j ≤ width * ((j : ℝ) + 1) * r ^ j) :
+    (∑ j ∈ Finset.range n, count j) ≤ width / (1-r)^2 := by
+  have series (k : ℕ) :
+      (∑ j ∈ Finset.range k, width * ((j : ℝ) + 1) * r ^ j) * (1-r)^2 =
+        width * (1 - r ^ k * (1 + k * (1-r))) := by
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [Finset.sum_range_succ, add_mul, ih, pow_succ, Nat.cast_succ]
+      ring
+  have one : 0 < 1-r := sub_pos.mpr less
+  refine (Finset.sum_le_sum (s := Finset.range n)
+    (fun j hj => cost j (Finset.mem_range.mp hj))).trans ?_
+  rw [le_div_iff₀ (by positivity : 0 < (1-r)^2), series]
+  have rest : 0 ≤ width * (r ^ n * (1 + n * (1-r))) := by positivity
+  linarith
+
+/-- At visits to the same recorded neighbourhood, a forecast obeying
+the stated local oscillation bound is tested by the actual responses.
+All quantities are unnormalised counts except for the forecast and errors. -/
+theorem visit_forecast (n : ℕ) (visits prediction hits : ℕ → ℝ)
+    (p q ε sampling table : ℝ)
+    (localError : ∀ i < n, |visits i * (prediction i - p)| ≤ visits i * ε)
+    (observed : |∑ i ∈ Finset.range n, (hits i - visits i * prediction i)| ≤ sampling)
+    (measured : |∑ i ∈ Finset.range n, (hits i - visits i * q)| ≤ table) :
+    |(∑ i ∈ Finset.range n, visits i) * (p-q)| ≤
+      (∑ i ∈ Finset.range n, visits i) * ε + sampling + table := by
+  have osc : |∑ i ∈ Finset.range n, visits i * (prediction i - p)| ≤
+      (∑ i ∈ Finset.range n, visits i) * ε := by
+    rw [Finset.sum_mul]
+    exact (Finset.abs_sum_le_sum_abs _ _).trans
+      (Finset.sum_le_sum (fun i hi => localError i (Finset.mem_range.mp hi)))
+  have eq : (∑ i ∈ Finset.range n, visits i * (prediction i - p)) +
+      (∑ i ∈ Finset.range n, (hits i - visits i * prediction i)) +
+      (∑ i ∈ Finset.range n, visits i) * (p-q) =
+        ∑ i ∈ Finset.range n, (hits i - visits i * q) := by
+    rw [Finset.sum_mul, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl (fun i _ => by ring)
+  rw [abs_le] at osc observed measured ⊢
+  constructor <;> linarith
+
+/-- A single phase pool would split additively. At the first
+two horizons the same left cell fixes the scale. Even the largest
+permitted refund on the right cannot cover this deficit. -/
+theorem phase_split (f parent first second : ℝ)
+    (lo : 40 / 100 ≤ f) (hi : f ≤ 41 / 100)
+    (old : (1-f)^2 * (8/13) ≤ parent)
+    (young : first ≤ f^2) (last : second ≤ (1-2*f)^2) :
+    3/500 < parent - (first + second) := by
+  have a : (59/100 : ℝ)^2 ≤ (1-f)^2 := by
+    apply pow_le_pow_left₀ <;> linarith
+  have b : f^2 ≤ (41/100 : ℝ)^2 := by
+    apply pow_le_pow_left₀ <;> linarith
+  have c : (1-2*f)^2 ≤ (1/5 : ℝ)^2 := by
+    apply pow_le_pow_left₀ <;> linarith
+  linarith
+
+/-- Two independently chosen schedules split into both diagonal
+rectangles and the two distinguishable mixed rectangles. -/
+theorem phase_pairs (m k : ℕ) :
+    (m+k)^2 = m^2 + k^2 + 2*m*k := by ring
+
+/-- The leftmost cell has no possible refund. When the service
+capacity already has the required square ratio, matching weights
+on the same leaves is equivalent to no mean refund anywhere. -/
+theorem phase_refund {U : Type*} (root : U) (v w refund : U → ℝ)
+    (square : ∀ u, w u = 2 * v u - refund u)
+    (leftmost : refund root = 0) :
+    (∀ u t, w u - 2 * v u = w t - 2 * v t) ↔ ∀ u, refund u = 0 := by
+  constructor
+  · intro h u
+    linarith [h u root, square root, square u]
+  · intro h u t
+    linarith [h u, h t, square u, square t]
+
+#print axioms phase_split
+#print axioms phase_pairs
+#print axioms phase_refund
+#print axioms paid_past_budget
+#print axioms visit_forecast
+#print axioms phase_capacity
+#print axioms uniform_tail
+#print axioms suffix_pressure
+end D0.PaidPreparation
+end

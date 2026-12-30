@@ -343,10 +343,204 @@ def or_no_half():
     return n
 
 
+def verify_switch():
+    """Read the actual intermediate registers of a reversible comparator."""
+    words = tuple(product((0,1), repeat=2))
+    leaf = [0 if not any(i) else 1 if any(j) else 2 for i,j in product(words, repeat=2)]
+    swap = (1,0,2)
+    mass = [sum((e >> k) & 1 for k in leaf) for e in range(8)]
+    moved = [sum((e >> swap[k]) & 1 for k in leaf) for e in range(8)]
+    assert [mass[m] for m in (1,2,4)] == [4,9,3]
+    assert [moved[m] for m in (1,2,4)] == [9,4,3]
+    assert max(abs(mass[m]-moved[m]) for m in range(8)) == 5
+
+    def change(mask):
+        return sum(((mask >> k) & 1) << swap[k] for k in range(3))
+
+    def gate(k,e,f,z):
+        a,b = change(e),change(f)
+        return swap[k],a,b,z ^ (mass[a] != mass[b])
+
+    for e,f in product(range(8), repeat=2):
+        assert moved[e] == mass[change(e)]
+        assert (mass[e] == mass[f]) == (moved[e] == moved[f])
+        for k,z in product(leaf,(0,1)):
+            j,a,b,t = gate(k,e,f,z)
+            assert (a >> j) & 1 == (e >> k) & 1
+            assert (b >> j) & 1 == (f >> k) & 1
+            assert t == z ^ (mass[e] != mass[f])
+            assert gate(j,a,b,t) == (k,e,f,z)
+    return mass[1], moved[1], max(abs(a-b) for a,b in zip(mass,moved))
+
+
+def tilings(size):
+    if size == 0:
+        yield ()
+    for tile in (1,2):
+        if tile <= size:
+            for rest in tilings(size-tile):
+                yield (tile,) + rest
+
+
+def tile_swap(w, order):
+    """Move the two selected tiles to the end of the first n, then undo the order.
+    Each tile carries a tuple of site marks. A board of size 2n+1 has >= n+1 tiles.
+    """
+    n = len(order)
+    t = tuple(w[i] for i in order) + w[n:]
+    k = n-2
+    if len(t[k]) == 2:
+        a,b = t[k]
+        t = t[:k] + ((a,),(b,)) + t[k+1:]
+    elif len(t[k+1]) == 1:
+        t = t[:k] + (t[k]+t[k+1],) + t[k+2:]
+    return tuple(t[order.index(i)] for i in range(n)) + t[n:]
+
+
+def verify_tiles():
+    """The same physical switch on freely marked and constrained boards."""
+    checked = 0
+    for n in range(2,6):
+        size = 2*n+1
+        boards = list(tilings(size))
+        totals = [1, 1]
+        for _ in range(2,size+1):
+            totals.append(totals[-2]+totals[-1])
+        assert len(boards) == totals[size]
+        for i,j in product(range(n), repeat=2):
+            if i == j:
+                continue
+            other = tuple(k for k in range(n) if k not in (i,j))
+            order = other + (i,j)
+            counts = Counter()
+            for w in boards:
+                k = 0 if w[i] == 2 else w[j]
+                for h in product((0,1),repeat=n-2):
+                    fixed = tuple(w[x] if keep else 0 for x,keep in zip(other,h))
+                    counts[fixed,k,0] += 1
+                    counts[fixed,k,1] += 2**len(w)
+                cells = iter(range(size))
+                v = tuple(tuple(next(cells) for _ in range(x)) for x in w)
+                u = tile_swap(v,order)
+                assert tile_swap(u,order) == v
+                assert all(u[x] == v[x] for x in other)
+                assert (0 if len(u[i]) == 2 else len(u[j])) == (1,0,2)[k]
+                assert sorted(b for t in u for b in t) == list(range(size))
+                checked += 1
+            for h in product((0,1,2),repeat=n-2):
+                a,b,c = [counts[h,k,0] for k in range(3)]
+                assert a == b == totals[size-sum(h)-2]
+                assert c == totals[size-sum(h)-3]
+                d,e,f = [counts[h,k,1] for k in range(3)]
+                assert e == 2*d and d*f > 0
+    return checked
+
+
+def audit_tags(n):
+    """Independently enumerate all binary site marks. Check the sharp deficit."""
+    size = 2*n+1
+    order = tuple(range(2,n)) + (0,1)
+
+    def live(v):
+        return all(t[0] == t[-1] for t in v)
+
+    before, after = Counter(), Counter()
+    misses = 0
+    for w in tilings(size):
+        for bits in product((0,1),repeat=size):
+            cells = iter(bits)
+            v = tuple(tuple(next(cells) for _ in range(x)) for x in w)
+            u = tile_swap(v,order)
+            assert tile_swap(u,order) == v
+            k = 0 if w[0] == 2 else w[1]
+            m = 0 if len(u[0]) == 2 else len(u[1])
+            assert m == (1,0,2)[k]
+            if live(v):
+                before[k] += 1
+                after[m] += 1
+                if not live(u):
+                    assert k == 1 and u[0][0] != u[0][1]
+                    misses += 1
+    assert before[1] == 2*before[0] == after[0]
+    assert before[1] - before[0] == misses > 0
+    return tuple(before[k] for k in range(3)), misses
+
+
+def late_pair_checks():
+    """One old pair. Find the largest accepted domain among all small encoders."""
+    pairs = tuple(product(range(2),repeat=2))
+    cases = 0
+    for b in range(1,5):
+        for k in (1,2):
+            best = 0
+            for table in product(range(b*k),repeat=4):
+                # The two possible late questions can both be answered precisely
+                # on a subset containing at most one input per output value.
+                best = max(best,len(set(table)))
+                cases += 1
+            assert best == min(4,b*k)
+    # A one-bit receipt exactly saturates the rate bound for each block.
+    for n in range(1,7):
+        outputs = set()
+        for word in product(pairs,repeat=n):
+            visible = tuple((x,x) for x,y in word)
+            receipt = tuple(x ^ y for x,y in word)
+            out = tuple((a,b ^ e) for (a,b),e in zip(visible,receipt))
+            assert out == word
+            outputs.add((visible,receipt))
+        assert len(outputs) == 4**n == 2**n * 2**n
+    # Physical grouping on the full preparation. With no auxiliary record
+    # the six states admit a partial exchange, including two fixed points.
+    omega = {(t,x,y) for t,x,y in product(range(2),repeat=3) if t or x == y}
+
+    def exchange(p):
+        t,x,y = p
+        return (t ^ (x == y),x,y)
+
+    assert len(omega) == 6 and {exchange(p) for p in omega} == omega
+    assert all(exchange(exchange(p)) == p and exchange(p)[1:] == p[1:] for p in omega)
+    assert sum(exchange(p)[0] == 0 for p in omega if p[0]) == 2
+    return cases
+
+
+def repeated_fibres():
+    """Enumerate all marked addresses independently of the overlap formula.
+    Perfect-square multiplicities make the square-root bound an integer.
+    """
+    tables = [w for w in product((0,1,4),repeat=3) if sum(w)]
+    roots = {0:0,1:1,4:2}
+    cases = 0
+    for n in range(1,5):
+        visits = {}
+        for w in tables:
+            alphabet = [i for i,k in enumerate(w) for _ in range(k)]
+            visits[w] = Counter(product(alphabet,repeat=n))
+            assert sum(visits[w].values()) == sum(w)**n
+        for d,s in product(tables,repeat=2):
+            overlap = sum(roots[x]*roots[y] for x,y in zip(d,s))
+            m = max(sum(d),sum(s))
+            assert (overlap == m) == (d == s)
+            assert overlap <= m
+            for k in (1,2,4):
+                cap = sum(min(v,k*visits[s][u]) for u,v in visits[d].items())
+                assert cap <= min(sum(d)**n,k*sum(s)**n)
+                assert cap**2 <= k * overlap**(2*n)
+                if k == 1:
+                    assert (cap == m**n) == (d == s)
+                cases += 1
+    return cases
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so the assertions are enabled.")
     controls()
+    print("late reading: encoders checked =", late_pair_checks())
+    print("repeated marked addresses: cases =", repeated_fibres())
+    print("OR switch: before, after, sharp excess =", verify_switch())
+    print("board, ordered pair checks =", verify_tiles())
+    for size in (2, 3, 4):
+        print(f"constrained marks N={size}, counts and outside =", audit_tags(size))
     print("copy or refresh: ordered choices checked =", copy_refresh())
     print("conditional balance: weight tables =", no_fair_after_any_event())
     print("OR tests without half through depth", or_no_half())

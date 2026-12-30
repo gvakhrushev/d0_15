@@ -1,6 +1,8 @@
 """Post-hoc sensitivity on the unchanged clean GWOSC selection. Python 3.11, numpy.
 Run from the pinned main tree. This is no independent new detector data set.
 """
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 import csv, json, math
 from pathlib import Path
 import numpy as np

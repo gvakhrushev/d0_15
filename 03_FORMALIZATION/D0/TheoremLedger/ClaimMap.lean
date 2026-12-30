@@ -323,7 +323,7 @@ def claimMap : List ClaimMapEntry :=
       theoremName := "Geometry.capacityCore_symmetric;Geometry.capacityCore_psd;Geometry.symmOffDiag_projection_trace_transparent;Geometry.edge_stiffness_preserves_symmOffDiag;Geometry.edge_stiffness_energy_nonnegative",
       leanStatus := "LEAN_PROVED", releaseStatus := "CORE-FORMALIZED", status := ClaimStatus.leanCoreProved },
     { claimId := "D0-NO-GO-BARE-ARCHIVE-NONABELIAN-001", moduleName := "D0.Bridge.OperatorOriginIndex",
-      theoremName := "Bridge.nonabelian_completion_boundary",
+      theoremName := "Bridge.nonabelian_completion_boundary_proof",
       leanStatus := "LEAN_PROVED", releaseStatus := "NO-GO", status := ClaimStatus.leanNoGoProved },
     { claimId := "D0-NO-GO-EDGE-STIFFNESS-SCALAR-LEAKAGE-001", moduleName := "D0.Geometry.EdgeStiffnessOrigin",
       theoremName := "Geometry.edge_projection_prevents_scalar_leakage",

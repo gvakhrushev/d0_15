@@ -3,6 +3,8 @@ Use --extract in the B518 scripts directory after running lattice_spectrum.py.
 Without arguments use the saved 45x45 binary64 matrices. No NumPy for verification.
 The optional dyadic sensitivity analysis studies a separate idealized input.
 """
+if not __debug__:
+    raise SystemExit("Run without -O or PYTHONOPTIMIZE")
 import os,sys,json,hashlib,contextlib,io
 from pathlib import Path
 from flint import ctx,acb,acb_mat,arb
