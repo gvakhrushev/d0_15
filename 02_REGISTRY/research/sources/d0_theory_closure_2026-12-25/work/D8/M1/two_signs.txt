@@ -1,0 +1,5 @@
+paid projection: 512 inputs, 128 balanced paths, 2 orientations
+cost and parity: 10328 stopped prefixes, 15 possible sign chains of length 14
+recovery under five even prefixes: 310 two-step identities
+station: 3452 source pairs, 3446 strict, 6 saturated, 44447 integer label margins
+old clock: 2870 positions; 64 scales, empty label against n
