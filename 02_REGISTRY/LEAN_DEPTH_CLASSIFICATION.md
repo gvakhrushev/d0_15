@@ -7,7 +7,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | Group | Files | Code lines | Theorem or lemma headers |
 |---|---:|---:|---:|
 | Files explicitly listed for checking hypotheses | 8 | 499 | 25 |
-| GRClosure, Condensed and the extra named sources | 91 | 18898 | 1255 |
+| GRClosure, Condensed and the extra named sources | 92 | 19087 | 1267 |
 | Remaining Matter and Cosmology paths | 118 | 6979 | 710 |
 | Other sources under 45 nonblank code lines | 341 | 8334 | 1307 |
 | All remaining files | 567 | 109324 | 8636 |
@@ -65,6 +65,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [SolidPhi.lean](../03_FORMALIZATION/D0/Condensed/SolidPhi.lean) | 58 | 8 |
 | [TorusMeasureUniqueness.lean](../03_FORMALIZATION/D0/Condensed/TorusMeasureUniqueness.lean) | 137 | 12 |
 | [TorusSpectralPropinquity.lean](../03_FORMALIZATION/D0/Condensed/TorusSpectralPropinquity.lean) | 220 | 16 |
+| [TwoVerifierContradictionSeams.lean](../03_FORMALIZATION/D0/Condensed/TwoVerifierContradictionSeams.lean) | 189 | 12 |
 | [TwoVerifierReproducibilityDescent.lean](../03_FORMALIZATION/D0/Condensed/TwoVerifierReproducibilityDescent.lean) | 145 | 10 |
 | [Cech0GlobalContinuation.lean](../03_FORMALIZATION/D0/GRClosure/Cech0GlobalContinuation.lean) | 55 | 3 |
 | [CliffordSpinLorentz.lean](../03_FORMALIZATION/D0/GRClosure/CliffordSpinLorentz.lean) | 178 | 19 |

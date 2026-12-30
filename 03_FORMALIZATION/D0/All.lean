@@ -126,6 +126,7 @@ import D0.Condensed.SectionResidual
 import D0.Condensed.SolidPhi
 import D0.Condensed.TorusMeasureUniqueness
 import D0.Condensed.TorusSpectralPropinquity
+import D0.Condensed.TwoVerifierContradictionSeams
 import D0.Condensed.TwoVerifierReproducibilityDescent
 import D0.CondensedAnchor.DetectorSupportGoldenWeight
 import D0.Continuum.HeatA2LimitInterchange
