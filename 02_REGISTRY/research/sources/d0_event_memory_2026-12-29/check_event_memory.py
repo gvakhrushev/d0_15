@@ -814,10 +814,123 @@ def variable_memory():
     return rows,sum(histories.values()),len(histories)
 
 
+def prefix_capacity(depth=8):
+    """Compute actual maximal remaining ambiguity from every printed prefix."""
+    least, block = [1], [1]
+    for n in range(1,depth+1):
+        least.append((4*least[-1]+2)//3)
+        block.append((4**n+3**n-1)//3**n)
+    assert (least[2],block[2]) == (3,2)
+    tested = 0
+    for width,alphabet in ((least,3),(block,4)):
+        for n in range(1,depth+1):
+            sizes = Counter()
+            seen = set()
+            for word in product(range(4),repeat=n):
+                s = 0
+                tape = []
+                for i,x in enumerate(word,1):
+                    z,s = divmod(4*s+x,width[i])
+                    assert z < alphabet
+                    tape.append(z)
+                sizes[tuple(tape)] += 1
+                seen.add((tuple(tape),s))
+                back = []
+                for i in range(n,0,-1):
+                    s,x = divmod(tape[i-1]*width[i]+s,4)
+                    back.append(x)
+                assert s == 0 and tuple(reversed(back)) == word
+                tested += 1
+            assert max(sizes.values()) == sizes[(0,)*n] == width[n]
+            assert len(seen) == 4**n <= 3**n * width[n]
+            if n == 2 and alphabet == 4:
+                assert {t[1] for t in sizes if t[0] == 0} == set(range(4))
+    return tested,tuple(least),tuple(block)
+
+
+def periodic_labels():
+    """Enumerate admissible marked boards by filtering all tile labels.
+    Check every ordered pair and every partial assignment of other observed tiles.
+    """
+    boards = questions = exchanges = 0
+    small = None
+    for n in range(2,5):
+        m,r = 2*n+1,n+1
+        marked = set()
+        for shape in tilings(m):
+            total = 0
+            for bits in product(range(2),repeat=len(shape)):
+                if bits[r:] != bits[:-r]:
+                    continue
+                total += 1
+                marked.add((shape,bits))
+            assert total == 2**r
+        boards += len(marked)
+        # The actual exchange on the first two cells preserves the physical suffix.
+        for w,t in marked:
+            if w[0] == 2:
+                v,u = (1,1)+w[1:],(t[r-1],)+t
+                assert (v,u) in marked and (2,)+v[2:] == w and u[1:] == t
+                exchanges += 1
+            elif w[:2] == (1,1):
+                v,u = (2,)+w[2:],t[1:]
+                assert (v,u) in marked and t == (u[r-1],)+u
+        # Records on one fixed shape with the middle r-2 labels frozen.
+        tail = (1,)+(2,)*(n-1)
+        rows = set()
+        for w,t in marked:
+            if w == (1,1)+tail and not any(t[2:-1]):
+                v,u = (2,)+tail,t[1:]
+                assert (v,u) in marked
+                pair = t[:2]
+                joint = (u[-1],u[0])
+                assert joint == pair
+                rows.add((pair,joint,u[0]))
+        assert len(rows) == len({joint for _,joint,_ in rows}) == 4
+        assert Counter(local for _,_,local in rows) == {0:2,1:2}
+        # Second reader computes leaf counts from the unmarked recursion.
+        z = [1,1]
+        for _ in range(2,m+1):
+            z.append(z[-1]+z[-2])
+        assert len(marked) == z[m]*2**r
+        for i,j in product(range(n),repeat=2):
+            if i == j:
+                continue
+            rest = tuple(k for k in range(n) if k not in (i,j))
+            counts = Counter()
+            for w,t in marked:
+                leaf = 0 if w[i] == 2 else w[j]
+                label = (t[i],) if leaf == 0 else (t[i],t[j])
+                for flags in product(range(2),repeat=n-2):
+                    h = tuple((w[k],t[k]) if f else (0,0) for k,f in zip(rest,flags))
+                    counts[h,leaf,label] += 1
+            for h in product(((0,0),(1,0),(1,1),(2,0),(2,1)),repeat=n-2):
+                remaining = m-sum(a for a,b in h)
+                k = sum(a != 0 for a,b in h)
+                masses = []
+                for leaf in range(3):
+                    length = 1 if leaf == 0 else 2
+                    freq = [counts[h,leaf,label] for label in product(range(2),repeat=length)]
+                    assert min(freq) == max(freq) > 0
+                    masses.append(sum(freq))
+                a,b,c = masses
+                assert a == b == 2**(r-k)*z[remaining-2]
+                assert c == 2**(r-k)*z[remaining-3] < a
+                assert profile(masses) == 4
+                if n == 2:
+                    small = tuple(masses)
+                questions += 1
+    assert small == (24,24,16)
+    return boards,questions,exchanges,small
+
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so the assertions are enabled.")
     controls()
+    print("prefix test: words, causal width, block width =", prefix_capacity())
+    print("periodic boards, conditions, exchanges, first counts =", periodic_labels())
     print("three separate obligations: inputs =", three_rights())
     print("variable memory: rows, histories, profiles =", variable_memory())
     print("tape, independent reverse reading: inputs =", tape_locality())
