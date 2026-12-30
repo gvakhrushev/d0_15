@@ -619,6 +619,387 @@ theorem joint {x r : List Bool → ℕ → ℝ}
       exact h.mul (ih _)
 
 
+
+namespace Previous
+
+def before (u v : Test) := xor (one u) (one v)
+def after (u v : Test) := xor (both u) (both v)
+def mark (u v : Test) := before u v && after u v
+
+theorem origin : ∀ u v : Test, mark u v = true ↔
+    (u = A ∧ v = C) ∨ (u = C ∧ v = A) := by decide
+
+/-- Correct delivery needs fresh information when the initial bits agree.
+The comparison alone cannot preserve the old equal pair within one edit. -/
+theorem channels :
+    (¬ ∃ f : Bool → Bool → Bool, ∀ u v, f (one u) (one v) = after u v) ∧
+    (¬ ∃ g : Bool → Bool × Bool, ∀ u v,
+      cost (g (after u v)).1 (one u) + cost (g (after u v)).2 (one v) ≤ 1 ∧
+      xor (g (after u v)).1 (g (after u v)).2 = after u v) := by
+  constructor
+  · rintro ⟨f,h⟩
+    exact Bool.false_ne_true ((h A A).symm.trans (h A B))
+  · rintro ⟨g,h⟩
+    have hh := h A A
+    have ll := h C C
+    have no : ∀ a b : Bool, cost a true + cost b true ≤ 1 →
+        cost a false + cost b false ≤ 1 → xor a b ≠ false := by decide
+    exact no (g false).1 (g false).2 hh.1 ll.1 hh.2
+
+/-- Only the mark of the input that stopped at the first L is queried. -/
+def output (u v : Test) (i j : Bool) : Bool :=
+  if (u == B && v == C && j) || (u == C && v == B && i) then false else keep u v
+
+theorem valid : ∀ (u v : Test) (i j : Bool),
+    xor (output u v i j) (output v u j i) = after u v ∧
+    cost (output u v i j) (one u) + cost (output v u j i) (one v) ≤ 1 ∧
+    (mark u v = true → (output u v i j).toNat + (output v u j i).toNat = 1) := by
+  intro u v i j
+  cases u <;> cases v <;> cases i <;> cases j <;> decide
+
+def send (x y m : ℝ) := x + x*(1-y)*(1-x-x*y-2*m)
+def saved (x y : ℝ) := x*(1-x)*y
+
+theorem as_step {x : ℝ} (hx : x < 1) (y m : ℝ) :
+    send x y m = step x y (m/(1-x)) := by
+  unfold send step
+  have h := div_mul_cancel₀ m (sub_pos.mpr hx).ne'
+  linear_combination 2*x*(1-y)*h
+
+theorem issue {x y m : ℝ} (hx : 0 < x ∧ x < 1) (hy : 0 < y ∧ y < 1)
+    (hm : 0 ≤ m ∧ m ≤ 1-x) :
+    (0 < send x y m ∧ send x y m < 1) ∧
+    (0 ≤ saved x y ∧ saved x y ≤ 1 - send x y m) ∧ saved x y ≤ 1/4 := by
+  have hc := sub_pos.mpr hx.2
+  have hb := mul_pos hx.1 (sub_pos.mpr hy.2)
+  have ha := mul_pos hx.1 hy.1
+  have hxc := mul_pos hx.1 hc
+  refine ⟨?_, ⟨(mul_pos hxc hy.1).le, ?_⟩, ?_⟩
+  · rw [as_step hx.2]
+    exact interior hx hy ⟨div_nonneg hm.1 hc.le,(div_le_one hc).mpr hm.2⟩
+  · unfold send saved
+    linarith [sq_nonneg (1-x), mul_pos ha hb, mul_nonneg hb.le hm.1]
+  · unfold saved
+    linarith [sq_nonneg (x-1/2),mul_le_mul_of_nonneg_left hy.2.le hxc.le]
+
+variable {W : Type*}
+
+/-- The two marginal weights are the H mass and the mass of marked L.
+The initial bits have no parent. -/
+structure Tape (next : W → W) (x m : W → ℕ → ℝ) : Prop where
+  start : ∀ w, 0 < x w 0 ∧ x w 0 < 1
+  empty : ∀ w, m w 0 = 0
+  transfer : ∀ w t, x w (t+1) = send (x w t) (x (next w) t) (m w t)
+  record : ∀ w t, m w (t+1) = saved (x w t) (x (next w) t)
+
+def build (next : W → W) (q : W → ℝ) : ℕ → W → ℝ × ℝ
+  | 0, w => (q w,0)
+  | n+1, w =>
+    let u := build next q n w
+    let y := (build next q n (next w)).1
+    (send u.1 y u.2, saved u.1 y)
+
+theorem exists_tape (next : W → W) (q : W → ℝ) (hq : ∀ w, 0 < q w ∧ q w < 1) :
+    ∃ x m, Tape next x m ∧ ∀ w, x w 0 = q w := by
+  refine ⟨fun w n => (build next q n w).1, fun w n => (build next q n w).2,
+    ⟨?_,?_,?_,?_⟩,?_⟩
+  · exact hq
+  all_goals intros; rfl
+
+def rate (x m : W → ℕ → ℝ) (w : W) (n : ℕ) := m w n/(1-x w n)
+
+namespace Tape
+variable {next : W → W} {x m : W → ℕ → ℝ}
+variable (T : Tape next x m)
+include T
+
+theorem state (w : W) (n : ℕ) :
+    (0 < x w n ∧ x w n < 1) ∧ (0 ≤ m w n ∧ m w n ≤ 1 - x w n) ∧ m w n ≤ 1/4 := by
+  induction n generalizing w with
+  | zero =>
+    rw [T.empty]
+    exact ⟨T.start w, ⟨le_rfl, (sub_pos.mpr (T.start w).2).le⟩,by norm_num⟩
+  | succ n ih =>
+    rw [T.transfer,T.record]
+    exact issue (ih w).1 (ih (next w)).1 (ih w).2.1
+
+theorem runs : Run next x (rate x m) where
+  initial := T.start
+  fraction w n := by
+    obtain ⟨hx,hm,_⟩ := T.state w n
+    have hc := sub_pos.mpr hx.2
+    exact ⟨div_nonneg hm.1 hc.le,(div_le_one hc).mpr hm.2⟩
+  update w n := (T.transfer w n).trans (as_step (T.state w n).1.2 _ _)
+
+theorem lower (w : W) : ∃ a > 0, ∀ t, a ≤ x w t := by
+  let a := min (x w 0) (1/4)
+  have ha : 0 < a := lt_min (T.start w).1 (by norm_num)
+  refine ⟨a,ha,fun n => ?_⟩
+  induction n with
+  | zero => exact min_le_left _ _
+  | succ n ih =>
+    obtain ⟨hx,_,hm⟩ := T.state w n
+    have hy := (T.state (next w) n).1
+    have hb := mul_pos hx.1 (sub_pos.mpr hy.2)
+    have ht : 0 ≤ 1-x w n*(1-x (next w) n)*(1+x (next w) n) := by
+      linarith [mul_nonneg hx.1.le (sq_nonneg (x (next w) n)), hx.2]
+    have hl : 0 ≤ 1-2*m w n-(1+x (next w) n)*a := by
+      linarith [show a ≤ 1/4 from min_le_right _ _,mul_le_mul_of_nonneg_right hy.2.le ha.le]
+    rw [T.transfer,send]
+    linarith [mul_nonneg (sub_nonneg.mpr ih) ht,mul_nonneg hb.le hl]
+
+theorem upper (w : W) : ∃ a > 0, ∀ t, a ≤ 1 - x w t := by
+  obtain ⟨b,hb,hb'⟩ := T.lower (next w)
+  let a := min (1-x w 0) (b/2)
+  have ha : 0 < a := lt_min (sub_pos.mpr (T.start w).2) (by linarith)
+  refine ⟨a,ha,fun n => ?_⟩
+  induction n with
+  | zero => exact min_le_left _ _
+  | succ n ih =>
+    obtain ⟨hx,hm,_⟩ := T.state w n
+    have hy := (T.state (next w) n).1
+    have he := mul_pos hx.1 (sub_pos.mpr hy.2)
+    have ht : 0 ≤ 1-x w n*(1-x (next w) n)*(1+x (next w) n) := by
+      linarith [mul_nonneg hx.1.le (sq_nonneg (x (next w) n)), hx.2]
+    have hl : 0 ≤ x (next w) n - (1+x (next w) n)*a := by
+      linarith [show a ≤ b/2 from min_le_right _ _,hb' n,
+        mul_le_mul_of_nonneg_right hy.2.le ha.le]
+    rw [T.transfer,send]
+    linarith [mul_nonneg (sub_nonneg.mpr ih) ht,mul_nonneg he.le hl,mul_nonneg he.le hm.1]
+
+
+def speed (q : W → ℕ → ℝ) (child : W → W) (w : W) (n : ℕ) :=
+  q w n*(1-q (child w) n)*(1+q (child w) n)
+
+theorem bounds (w : W) :
+    ∃ d > 0, ∀ n, d ≤ speed x next w n ∧ speed x next w n ≤ 1 := by
+  obtain ⟨a,ha,h1⟩ := T.lower w
+  obtain ⟨b,hb,h2⟩ := T.upper (next w)
+  refine ⟨a*b,mul_pos ha hb, fun n => ?_⟩
+  have hx := (T.state w n).1
+  have hy := (T.state (next w) n).1
+  have ht := mul_pos hx.1 (sub_pos.mpr hy.2)
+  unfold speed
+  constructor
+  · linarith [mul_le_mul (h1 n) (h2 n) hb.le hx.1.le, mul_pos ht hy.1]
+  · linarith [mul_nonneg hx.1.le (sq_nonneg (x (next w) n)), hx.2]
+
+theorem away (w : W) : ∃ N, ∀ n ≥ N, 1/5 ≤ x w n := by
+  obtain ⟨d,hd,h⟩ := T.bounds w
+  have est : ∀ n ≥ 0, 0 ≤ 1-x w n ∧ d ≤ speed x next w n ∧ speed x next w n ≤ 1 ∧
+      1-x w (n+1) ≤ (1-speed x next w n)*(1-x w n) + speed x next w n*(3/4) := by
+    intro n _
+    obtain ⟨hx,_,hm⟩ := T.state w n
+    have hy := (T.state (next w) n).1
+    refine ⟨(sub_pos.mpr hx.2).le,(h n).1,(h n).2,?_⟩
+    rw [T.transfer,send]
+    unfold speed
+    linarith [mul_nonneg (mul_pos hx.1 (sub_pos.mpr hy.2)).le
+      (show 0 ≤ 3/4 - x (next w) n / 4 - 2*m w n by linarith)]
+  obtain ⟨N,hN⟩ := eventual_bound _ _ _ hd (show (3:ℝ)/4 < 4/5 by norm_num) est
+  exact ⟨N,fun n hn => by linarith [hN n hn]⟩
+
+omit T in
+theorem lag {z v u : ℝ} (hz : 0 < z ∧ z < 1) (he : |z-1/2| ≤ u)
+    (hv : |v-1/2| ≤ u) : |2*saved z v - 1/4| ≤ 5/8*u := by
+  have h := mul_pos hz.1 (sub_pos.mpr hz.2)
+  have hu := (abs_nonneg _).trans he
+  have aux : 2*z*(1-z)+|z-1/2| ≤ 5/8 := by
+    rcases le_total (z-1/2) 0 with h0|h0
+    · rw [abs_of_nonpos h0]; nlinarith [sq_nonneg (z-1/4)]
+    · rw [abs_of_nonneg h0]; nlinarith [sq_nonneg (z-3/4)]
+  have id : 2*saved z v - 1/4 =
+      2*z*(1-z)*(v-1/2) - (z-1/2)*(z-1/2) := by unfold saved; ring
+  rw [id]
+  apply (abs_sub _ _).trans
+  rw [abs_mul,abs_of_pos (show 0 < 2*z*(1-z) by linarith),abs_mul]
+  linarith [mul_le_mul_of_nonneg_right aux hu,mul_le_mul_of_nonneg_left he (abs_nonneg (z-1/2)),
+    mul_le_mul_of_nonneg_left hv h.le]
+
+omit T in
+theorem estimate {a b c u : ℝ} (ha : 0 < a ∧ a < 1) (hb : 1/5 ≤ b ∧ b < 1)
+    (hy : |b-1/2| ≤ u) (hm : |2*c-1/4| ≤ 5/8*u) :
+    let l := a*(1-b)*(1+b)
+    |send a b c - 1/2| ≤ (1-l)*|a-1/2| + l*(15/16*u) := by
+  let l := a*(1-b)*(1+b)
+  have hu := (abs_nonneg _).trans hy
+  have ht := mul_pos ha.1 (sub_pos.mpr hb.2)
+  have hl : l ≤ 1 := by
+    unfold l
+    linarith [mul_nonneg ha.1.le (sq_nonneg b), ha.2]
+  have e : send a b c - 1/2 =
+      (1-l)*(a-1/2) - a*(1-b)*((b-1/2)/2 + (2*c-1/4)) := by
+    unfold l send
+    ring
+  have bound : |(b-1/2)/2 + (2*c-1/4)| ≤ (1+b)*(15/16*u) := by
+    obtain ⟨h₁,h₂⟩ := abs_le.mp hy
+    obtain ⟨h₃,h₄⟩ := abs_le.mp hm
+    have := mul_nonneg (sub_nonneg.mpr hb.1) hu
+    exact abs_le.mpr ⟨by linarith,by linarith⟩
+  change |send a b c - 1/2| ≤ (1-l)*|a-1/2| + l*(15/16*u)
+  rw [e]
+  apply (abs_sub _ _).trans
+  rw [abs_mul, abs_of_nonneg (sub_nonneg.mpr hl),abs_mul,abs_of_pos ht]
+  apply add_le_add le_rfl
+  unfold l
+  rw [mul_assoc (a*(1-b))]
+  exact mul_le_mul_of_nonneg_left bound ht.le
+
+
+theorem shrinking (k : ℕ) (w : W) :
+    ∃ N, ∀ n ≥ N, |x w n - 1/2| ≤ ((31:ℝ)/32)^k := by
+  induction k generalizing w with
+  | zero =>
+    refine ⟨0,fun n _ => ?_⟩
+    rw [pow_zero]
+    have := (T.state w n).1
+    exact abs_le.mpr ⟨by linarith,by linarith⟩
+  | succ k ih =>
+    let u := ((31:ℝ)/32)^k
+    have hu : 0 < u := by unfold u; positivity
+    obtain ⟨d,hd,h⟩ := T.bounds w
+    obtain ⟨A,hA⟩ := ih w
+    obtain ⟨B,hB⟩ := ih (next w)
+    obtain ⟨C,hC⟩ := T.away (next w)
+    refine eventual_bound (fun n => |x w n - 1/2|) (speed x next w) (A+B+C+1)
+      (a := 15/16*u) hd ?_ ?_
+    · rw [pow_succ]
+      change 15/16*u < u*(31/32)
+      linarith
+    rintro (_|n) hn
+    · omega
+    refine ⟨abs_nonneg _, (h _).1,(h _).2,?_⟩
+    dsimp only
+    rw [T.transfer,T.record]
+    exact estimate (T.state w _).1 ⟨hC _ (by omega),(T.state (next w) _).1.2⟩
+      (hB _ (by omega)) (lag (T.state w n).1 (hA n (by omega)) (hB n (by omega)))
+
+theorem fair_limit (w : W) : Tendsto (x w) atTop (𝓝 (1/2)) := by
+  apply Metric.tendsto_atTop.mpr
+  intro ε hε
+  obtain ⟨k,hk⟩ := exists_pow_lt_of_lt_one hε (show (31:ℝ)/32 < 1 by norm_num)
+  obtain ⟨N,hN⟩ := T.shrinking k w
+  exact ⟨N,fun n hn => by rw [Real.dist_eq]; exact lt_of_le_of_lt (hN n hn) hk⟩
+
+theorem quarter (w : W) : Tendsto (rate x m w) atTop (𝓝 (1/4)) := by
+  have a := T.fair_limit w
+  have b := T.fair_limit (next w)
+  have c : Tendsto (fun _ : ℕ => (1:ℝ)) atTop (𝓝 1) := tendsto_const_nhds
+  have savedLimit : Tendsto (m w) atTop (𝓝 (1/8)) := by
+    rw [← tendsto_add_atTop_iff_nat 1]
+    simp only [T.record,saved]
+    convert (a.mul (c.sub a)).mul b using 2
+    norm_num
+  unfold rate
+  convert savedLimit.div (c.sub a) (by norm_num) using 2
+  norm_num
+
+end Tape
+
+theorem all_words {x m : List Bool → ℕ → ℝ}
+    (T : Tape (fun w => true :: w) x m) (w v : List Bool) :
+    Tendsto (fun t => word x t w v) atTop (𝓝 ((1/2:ℝ)^v.length)) := by
+  induction v generalizing w with
+  | nil => simp only [List.length_nil,pow_zero,word]; exact tendsto_const_nhds
+  | cons b v ih =>
+    rw [List.length_cons,pow_succ']
+    have h := T.fair_limit w
+    cases b
+    · have k : Tendsto (fun t => 1 - x w t) atTop (𝓝 (1/2)) := by
+        convert (show Tendsto (fun _ : ℕ => (1:ℝ)) atTop (𝓝 1) from
+          tendsto_const_nhds).sub h using 2
+        norm_num
+      exact k.mul (ih _)
+    · exact h.mul (ih _)
+
+
+/-- u and v are the two conditional frequencies of LL, for BC and CB.
+Only the provenance varies between replays of the same ordered case. -/
+def disagreement (u v : ℝ) := u*(1-u) + v*(1-v)
+def gain (x y z : ℝ) := z - x + (x*y)*(x*(1-y))
+
+theorem gain_eq (x y r : ℝ) :
+    gain x y (step x y r) = (1-2*r)*(x*(1-y))*(1-x) := by
+  unfold gain step
+  ring
+
+theorem audit {x y u v r : ℝ} (hx : 0 < x ∧ x < 1) (hy : 0 < y ∧ y < 1)
+    (hu : 0 ≤ u ∧ u ≤ 1) (hv : 0 ≤ v ∧ v ≤ 1) (hr : r = (u+v)/2) :
+    2*r*gain x y (step x y r) ≤ disagreement u v ∧
+    0 ≤ disagreement u v ∧ disagreement u v ≤ 2*r := by
+  have hb := mul_pos hx.1 (sub_pos.mpr hy.2)
+  have hc := sub_pos.mpr hx.2
+  have hd : 0 ≤ disagreement u v :=
+    add_nonneg (mul_nonneg hu.1 (sub_nonneg.mpr hu.2)) (mul_nonneg hv.1 (sub_nonneg.mpr hv.2))
+  have ha : 2*r*(1-2*r) ≤ disagreement u v := by
+    rw [hr,disagreement]
+    linarith [mul_nonneg hu.1 hv.1]
+  have hbc : x*(1-y)*(1-x) ≤ 1 := by
+    linarith [mul_pos hb hx.1,mul_pos hx.1 hy.1,hx.2]
+  refine ⟨?_,hd,?_⟩
+  · rw [gain_eq]
+    linarith [mul_le_mul_of_nonneg_right ha (mul_pos hb hc).le,
+      mul_le_mul_of_nonneg_left hbc hd]
+  · rw [hr,disagreement]
+    linarith [sq_nonneg u,sq_nonneg v]
+
+theorem test_iff {next : W → W} {x r u v : W → ℕ → ℝ} (D : Run next x r)
+    (orders : ∀ w t, (0 ≤ u w t ∧ u w t ≤ 1) ∧ (0 ≤ v w t ∧ v w t ≤ 1) ∧
+      r w t = (u w t + v w t)/2) :
+    (∀ w, Tendsto (x w) atTop (𝓝 p)) ↔
+    ∀ w, Tendsto (fun n => disagreement (u w n) (v w n)) atTop (𝓝 0) ∧
+      ∃ d > 0, ∀ᶠ n in atTop, d ≤ gain (x w n) (x (next w) n) (x w (n+1)) := by
+  have obs (w : W) (n : ℕ) :
+      2*r w n*gain (x w n) (x (next w) n) (x w (n+1)) ≤ disagreement (u w n) (v w n) ∧
+      0 ≤ disagreement (u w n) (v w n) ∧ disagreement (u w n) (v w n) ≤ 2*r w n := by
+    rw [D.update]
+    obtain ⟨hu,hv,hr⟩ := orders w n
+    exact audit (D.inside w n) (D.inside (next w) n) hu hv hr
+  constructor
+  · intro hx w
+    have hr := D.necessary hx w
+    constructor
+    · apply Metric.tendsto_atTop.mpr
+      intro ε hε
+      obtain ⟨N,hN⟩ := Metric.tendsto_atTop.mp hr _ (half_pos hε)
+      refine ⟨N,fun n hn => ?_⟩
+      have ht := hN n hn
+      rw [Real.dist_eq,sub_zero,abs_of_nonneg (D.fraction w n).1] at ht
+      rw [Real.dist_eq,sub_zero,abs_of_nonneg (obs w n).2.1]
+      linarith [(obs w n).2.2]
+    · have h := hx w
+      have k := hx (next w)
+      have c : Tendsto (fun _ : ℕ => (1:ℝ)) atTop (𝓝 1) := tendsto_const_nhds
+      have j : Tendsto (fun n => x w (n+1)) atTop (𝓝 p) :=
+        h.comp (tendsto_add_atTop_nat 1)
+      have g := (j.sub h).add ((h.mul k).mul (h.mul (c.sub k)))
+      have h1 : p < 1 := by nlinarith [p_unit_closure,sq_pos_of_pos p_positive]
+      have hp := p_positive
+      have pg : 0 < p-p+p*p*(p*(1-p)) := by
+        rw [sub_self,zero_add]
+        have := sub_pos.mpr h1
+        positivity
+      refine ⟨_,half_pos pg,?_⟩
+      exact (g.eventually (lt_mem_nhds (half_lt_self pg))).mono fun _ hh => le_of_lt hh
+  · intro test
+    apply D.converges
+    intro w
+    obtain ⟨hd,δ,hδ,he⟩ := test w
+    apply Metric.tendsto_atTop.mpr
+    intro ε hε
+    obtain ⟨N,hN⟩ := Metric.tendsto_atTop.mp hd (2*ε*δ) (by positivity)
+    obtain ⟨M,hM⟩ := eventually_atTop.mp he
+    refine ⟨N+M,fun n hn => ?_⟩
+    have ht := hN n (by omega)
+    rw [Real.dist_eq,sub_zero,abs_of_nonneg (obs w n).2.1] at ht
+    rw [Real.dist_eq,sub_zero,abs_of_nonneg (D.fraction w n).1]
+    by_contra! hh
+    have h := mul_le_mul hh (hM n (by omega)) hδ.le (D.fraction w n).1
+    linarith [(obs w n).1]
+
+end Previous
+
+
 end Birth
 
 end
@@ -643,3 +1024,24 @@ end D0.EventMemory
 #print axioms D0.EventMemory.Birth.Run.deterministic
 #print axioms D0.EventMemory.Birth.Run.fair
 #print axioms D0.EventMemory.Birth.joint
+#print axioms D0.EventMemory.Birth.Previous.origin
+#print axioms D0.EventMemory.Birth.Previous.channels
+#print axioms D0.EventMemory.Birth.Previous.valid
+#print axioms D0.EventMemory.Birth.Previous.as_step
+#print axioms D0.EventMemory.Birth.Previous.issue
+#print axioms D0.EventMemory.Birth.Previous.exists_tape
+#print axioms D0.EventMemory.Birth.Previous.Tape.state
+#print axioms D0.EventMemory.Birth.Previous.Tape.runs
+#print axioms D0.EventMemory.Birth.Previous.Tape.lower
+#print axioms D0.EventMemory.Birth.Previous.Tape.upper
+#print axioms D0.EventMemory.Birth.Previous.Tape.bounds
+#print axioms D0.EventMemory.Birth.Previous.Tape.away
+#print axioms D0.EventMemory.Birth.Previous.Tape.lag
+#print axioms D0.EventMemory.Birth.Previous.Tape.estimate
+#print axioms D0.EventMemory.Birth.Previous.Tape.shrinking
+#print axioms D0.EventMemory.Birth.Previous.Tape.fair_limit
+#print axioms D0.EventMemory.Birth.Previous.Tape.quarter
+#print axioms D0.EventMemory.Birth.Previous.all_words
+#print axioms D0.EventMemory.Birth.Previous.gain_eq
+#print axioms D0.EventMemory.Birth.Previous.audit
+#print axioms D0.EventMemory.Birth.Previous.test_iff

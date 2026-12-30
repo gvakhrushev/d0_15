@@ -1439,10 +1439,126 @@ def birth_tree():
 
 
 
+def delivery_channels():
+    """The decoder sees one old key and the new comparison."""
+    old = dict(A=1, B=1, C=0)
+    refined = dict(A=1, B=0, C=0)
+    bits = list(product((0, 1), repeat=2))
+    situations = {}
+    for u, v in product("ABC", repeat=2):
+        pair = old[u], old[v]
+        reply = refined[u] != refined[v]
+        outs = {(a, b) for a, b in bits if (a != b) == reply
+                and (a != pair[0]) + (b != pair[1]) <= 1}
+        situations[pair, reply] = outs
+    assert situations[(1, 1), False].isdisjoint(situations[(1, 1), True])
+    assert situations[(1, 1), False].isdisjoint(situations[(0, 0), False])
+    seen = []
+    for states in range(1, 5):
+        attainable = set()
+        for labels in product(range(states), repeat=4):
+            key = dict(zip(bits, labels))
+            allowed = {(i, j): set(bits) for i in range(states) for j in (False, True)}
+            for (pair, reply), values in situations.items():
+                allowed[key[pair], reply] &= values
+            if not all(allowed.values()):
+                continue
+            for a, b in product(allowed[key[1, 0], False], allowed[key[0, 1], False]):
+                if key[1, 0] == key[0, 1] and a != b:
+                    continue
+                attainable.add(int(a == (0, 0)) + int(b == (0, 0)))
+        seen.append(sorted(attainable))
+    assert seen == [[], [1], [0, 1, 2], [0, 1, 2]]
+    return seen
+
+
+def prior_pair(x, y, m):
+    """Two ordered probes. A fourth input class distinguishes two sources of C.
+    Read old and refined answers directly instead of applying the recurrence.
+    """
+    data = [(1, 1, False, x*y), (1, 0, False, x*(1-y)),
+            (0, 0, False, 1-x-m), (0, 0, True, m)]
+    assert all(row[3] >= 0 for row in data)
+    high = tagged = new_diff = lost_diff = old_mass = F(0)
+    for (i, k, source, w), (j, l, other, z) in product(data, repeat=2):
+        pair = [i, j]
+        before = i != j
+        after = k != l
+        if before != after:
+            if before:
+                # The disagreement disappears. The history of the L input
+                # chooses which member of the old pair to preserve.
+                use_low = other if i else source
+                pair = [int(not use_low)]*2
+                lost_diff += w*z
+            else:
+                pair = [1-k, 1-l]
+                new_diff += w*z
+        assert (pair[0] != pair[1]) == after
+        assert (i != pair[0]) + (j != pair[1]) == (before != after)
+        old_mass += (i+j)*w*z/2
+        high += sum(pair)*w*z/2
+        if before and after:
+            tagged += (2-sum(pair))*w*z/2
+    assert old_mass == x
+    assert new_diff == 2*x*x*y*(1-y)
+    assert lost_diff == 2*x*(1-y)*(1-x)
+    assert tagged == x*y*(1-x)
+    assert high == x + x*(1-y)*(1-x-x*y-2*m)
+    assert 0 < high < 1 and 0 <= tagged <= min(1-high, F(1, 4))
+    return high, tagged
+
+
+def prior_replay():
+    depth = 6
+    size = 0
+    for initial in (F(1, 2), F(5, 8), None):
+        law = {}
+        for n in range(depth+1):
+            for w in product(range(2), repeat=n):
+                k = sum((i+1)*(1+b) for i, b in enumerate(w)) % 6
+                law[w] = (initial or F(1+k, 7)), F(0)
+        for t in range(depth):
+            new = {}
+            for w, (x, m) in law.items():
+                if w+(1,) not in law:
+                    continue
+                y = law[w+(1,)][0]
+                new[w] = prior_pair(x, y, m)
+                size += 1
+            law = new
+            if t == 0 and initial == F(1, 2):
+                assert law[()] == (F(9, 16), F(1, 8))
+                assert law[()][1]/(1-law[()][0]) == F(2, 7)
+    assert prior_pair(F(1, 2), F(1, 2), F(1, 8)) == (F(1, 2), F(1, 8))
+    return size
+
+
+def origin_audit():
+    count = 0
+    for x, y in product((F(1, 5), F(1, 2), F(5, 8), F(7, 8)), repeat=2):
+        a, b, c = x*y, x*(1-y), 1-x
+        for n in range(1, 13):
+            for i, j in product(range(n+1), repeat=2):
+                # Independent re-pairing of retained addresses at fixed order.
+                d = F(i*(n-i)+j*(n-j), n*n)
+                r = F(i+j, 2*n)
+                z = x-a*b+(1-2*r)*b*c
+                assert d == 2*r*(1-2*r)+F(2*i*j, n*n)
+                assert 2*r*(z-x+a*b) <= d <= 2*r
+                assert d or (i in (0, n) and j in (0, n))
+                count += 1
+    return count
+
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so the assertions are enabled.")
     controls()
+    print("old key sizes 1..4, possible doubled LL fractions =", delivery_channels())
+    print("updates using the two earlier comparisons =", prior_replay())
+    print("independent re-pairings of origins =", origin_audit())
     print("birth rules, integer tests, three outputs =", birth_rules())
     print("conditional birth updates =", birth_tree())
     print("nested comparison frequencies =", nested_comparisons())
