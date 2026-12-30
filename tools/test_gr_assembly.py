@@ -2035,6 +2035,31 @@ class AssemblyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             d.check_paths(key, {**paths, folder + "B10c/test_tree.py": edit})
 
+    def test_amplitude_appendix_does_not_authorize_changes_to_the_m1_ledger(self):
+        import gr_drafts as d
+
+        key = "december-m1-amplitude"
+        base = d.PACKAGE + "work/D8/M1/"
+        addition = ("000000", "100644", "A")
+        edit = ("100644", "100644", "M")
+        files = {base + filename: addition
+                 for filename in ("AMPLITUDE_RU.md", "check_amplitude.py", "amplitude.txt")}
+        self.assertEqual(d.check_paths(key, files), d.GUIDE)
+        for path in files:
+            rest = files.copy()
+            del rest[path]
+            with self.subTest(removed=path), self.assertRaises(ValueError):
+                d.check_paths(key, rest)
+            for bad in (edit, ("000000", "100755", "A"), ("000000", "120000", "A")):
+                with self.subTest(name=path, mode=bad), self.assertRaises(ValueError):
+                    d.check_paths(key, {**rest, path: bad})
+            for other in ("M1_LEDGER_RU.md", "check_m1.py", "check_paid_lift.py", "replay.txt"):
+                with self.subTest(name=path, replacement=other), self.assertRaises(ValueError):
+                    d.check_paths(key, {**rest, base + other: addition})
+        for path in (d.GUIDE, d.PACKAGE + "README.md", "00_WORK/manifest.json"):
+            with self.subTest(extra=path), self.assertRaises(ValueError):
+                d.check_paths(key, {**files, path: edit})
+
     def test_b42_margin_delivery_excludes_expected_results_and_operators(self):
         import gr_drafts as d
 
