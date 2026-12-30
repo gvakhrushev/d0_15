@@ -1,0 +1,97 @@
+"""Rebuild the parent and the retention proof in a fresh Lean path.
+
+Use the Lean project in the checkout. No remote reads, edits to the library,
+or previously built research objects are needed by this script.
+"""
+from hashlib import sha256
+import os
+from pathlib import Path
+import runpy
+import subprocess
+import tempfile
+
+
+HERE = Path(__file__).resolve().parent
+PARENT = HERE.with_name("d0_born_splitter")
+# Parent 4cd75a78d7a9c80436a8db3d9fd2996838a51089, accepted in 70c9e25eb.
+CHECKER = "9664baaeac5c074b8f0d2609ac5dcd40e4999ec76f87cb3e697489bada0ce374"
+MANIFEST = "b484f4adfbb7fa8dab307acf20a2e570ca9ed09b8b75adddf1dd9a2fcc81937f"
+MODULES = "Route Answers Target Descent Three".split()
+TARGETS = "steer forced smaller vanishes three_zero no_three".split()
+
+CONTROL = """
+open D0Audit.Splitter D0Audit.Splitter.Board D0Audit.Splitter.Board.Retention
+open MeasureTheory
+set_option autoImplicit false
+variable {H Ω : Type} {D : Device Addr H} {t p : ℝ} (A : Bench D t p)
+  (law : ∀ h i, D.out h i = ‖D.amp h i‖ ^ 2) {s : H}
+  [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ] (R : D.Protocol μ)
+
+example (init : D.amp s = start)
+    (a : Recover R A 1) (b : Recover R A 2) (c : Recover R A 3) :
+    μ (⋃ n, R.stopped s n) = 0 := by
+  fail_if_success exact three_zero A law R init a b b (by decide) (by decide) (by decide)
+  fail_if_success exact three_zero A law R init a b c (by decide) (by decide)
+  exact three_zero A law R init a b c (by decide) (by decide) (by decide)
+"""
+
+
+def pinned(path, expected):
+    if sha256(path.read_bytes()).hexdigest() != expected:
+        raise ValueError(f"Source mismatch: {path}")
+
+
+def inputs():
+    pinned(PARENT / "replay.py", CHECKER)
+    pinned(HERE / "splitter.sha256", MANIFEST)
+    owner = runpy.run_path(str(PARENT / "replay.py"))
+    ordered = []
+    for row in (HERE / "splitter.sha256").read_text(encoding="ascii").splitlines():
+        digest, name = row.split()
+        pinned(PARENT / name, digest)
+        ordered.append(Path(name).stem)
+    if ordered != owner["MODULES"]:
+        raise ValueError("Incomplete parent")
+    for rel, digest in owner["PINS"].items():
+        pinned(owner["PROJECT"] / rel, digest)
+    if {p.stem for p in HERE.glob("*.lean")} != set(MODULES):
+        raise ValueError("Unexpected retention modules")
+    return owner
+
+
+def inspect_source(owner):
+    names = [n for m in MODULES for n in owner["theorems"](HERE / (m + ".lean"))]
+    targets = {"D0Audit.Splitter.Board.Retention." + n for n in TARGETS}
+    if not targets <= set(names) or len(set(names)) != len(names):
+        raise ValueError("Missing target or repeated theorem")
+    src = "".join("import " + m + "\n" for m in MODULES) + CONTROL
+    return names, src + "".join(f"#print axioms {n}\n" for n in names)
+
+
+def main():
+    owner = inputs()
+    names, src = inspect_source(owner)
+    project = owner["PROJECT"]
+    env = os.environ.copy()
+    env.pop("LEAN_PATH", None)
+    env["LEAN_NUM_THREADS"] = "2"
+    libs = subprocess.check_output(["lake", "env", "printenv", "LEAN_PATH"],
+                                   cwd=project, text=True, env=env).strip()
+    with tempfile.TemporaryDirectory() as folder:
+        tmp = Path(folder).resolve()
+        env["LEAN_PATH"] = os.pathsep.join([str(tmp), libs])
+        compile_one = owner["compile_one"]
+        for name in owner["PINS"]:
+            if name.endswith(".lean"):
+                compile_one(project, name, tmp, env)
+        for root, modules in ((PARENT, owner["MODULES"]), (HERE, MODULES)):
+            for module in modules:
+                compile_one(root, module + ".lean", tmp, env)
+        (tmp / "Inspect.lean").write_text(src, encoding="utf-8")
+        owner["check_axioms"](compile_one(tmp, "Inspect.lean", tmp, env), names)
+    print("Checked", len(names), "retention theorems. Allowed axioms:",
+          ", ".join(sorted(owner["ALLOWED"])))
+
+
+if __name__ == "__main__":
+    main()
