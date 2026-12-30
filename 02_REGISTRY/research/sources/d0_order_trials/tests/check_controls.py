@@ -18,7 +18,7 @@ OUT = tuple(tuple(y for y in V if ZONE[y] != ZONE[x]) for x in V)
 def old_line():
     # Each line reads a different coordinate, independently of catalogue.
     # The comparison is internal to the joint retained record. At cut 0
-    # the empty replay fits any clock but cannot flip the comparison.
+    # one closed packet fits by step 8 but cannot flip the comparison.
     def record(bit):
         return bit, not bit
 
@@ -37,6 +37,8 @@ def old_line():
             require(all(view(a, b) != view(x, y) or (a != b) == (x != y)
                         for a in bits for b in bits), "same evidence, opposite comparison")
 
+    packet = prices(4)[4]
+    require(set(packet) == {25} and max(packet) + 6 + 2 <= 7 * 8 - 1, "first tagged packet")
     m = sum(map(len, OUT))
     require(m == 718, "scene")
     pi = [Q(len(out), m) for out in OUT]
