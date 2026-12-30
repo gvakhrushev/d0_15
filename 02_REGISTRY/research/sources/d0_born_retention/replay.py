@@ -16,8 +16,8 @@ PARENT = HERE.with_name("d0_born_splitter")
 # Parent 4cd75a78d7a9c80436a8db3d9fd2996838a51089, accepted in 70c9e25eb.
 CHECKER = "9664baaeac5c074b8f0d2609ac5dcd40e4999ec76f87cb3e697489bada0ce374"
 MANIFEST = "b484f4adfbb7fa8dab307acf20a2e570ca9ed09b8b75adddf1dd9a2fcc81937f"
-MODULES = "Route Answers Target Descent Three".split()
-TARGETS = "steer forced smaller vanishes three_zero no_three".split()
+MODULES = "Route Answers Target Descent Three Interval Lottery Reader Criterion Example Relabel Agreement".split()
+TARGETS = "steer forced smaller vanishes three_zero no_three law_pick in_pool continues finishes two square_iff_pairs square_iff_single third_excluded zero_threshold inhabited common_table alternative agreement support recovered".split()
 
 CONTROL = """
 open D0Audit.Splitter D0Audit.Splitter.Board D0Audit.Splitter.Board.Retention
@@ -33,6 +33,19 @@ example (init : D.amp s = start)
   fail_if_success exact three_zero A law R init a b b (by decide) (by decide) (by decide)
   fail_if_success exact three_zero A law R init a b c (by decide) (by decide)
   exact three_zero A law R init a b c (by decide) (by decide) (by decide)
+
+open D0.Foundation.VerifiabilityNecessity
+example {P : VerificationProtocol} {code : Bool → P.State}
+    (V : VerificationContract P) (diff : code false ≠ code true)
+    (init : D.amp s = start) (q : Pairs A s) (check : CanKeep D P code) :
+    ∀ h i, D.out h i = ‖D.amp h i‖ ^ 2 := by
+  fail_if_success exact (square_iff_pairs A V diff init).mpr q
+  fail_if_success exact (square_iff_pairs A V diff init).mpr check
+  exact (square_iff_pairs A V diff init).mpr ⟨q,check⟩
+
+example (h : Recover R A 0) : Recover R A 0 := by
+  fail_if_success exact same_recovers R h
+  exact h
 """
 
 
