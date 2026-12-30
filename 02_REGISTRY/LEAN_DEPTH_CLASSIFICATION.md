@@ -7,7 +7,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | Group | Files | Code lines | Theorem or lemma headers |
 |---|---:|---:|---:|
 | Files explicitly listed for checking hypotheses | 8 | 499 | 25 |
-| GRClosure, Condensed and the extra named sources | 96 | 19800 | 1301 |
+| GRClosure, Condensed and the extra named sources | 97 | 19971 | 1313 |
 | Remaining Matter and Cosmology paths | 118 | 6979 | 710 |
 | Other sources under 45 nonblank code lines | 341 | 8334 | 1307 |
 | All remaining files | 567 | 109324 | 8636 |
@@ -16,6 +16,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 
 | Module | Code lines | Theorem or lemma headers |
 |---|---:|---:|
+| [CausalIntervalAndGeodesicCurvatureClosure.lean](../03_FORMALIZATION/D0/Condensed/CausalIntervalAndGeodesicCurvatureClosure.lean) | 171 | 12 |
 | [CoframeCovarianceTower.lean](../03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean) | 242 | 21 |
 | [ColumnFiniteSolidTower.lean](../03_FORMALIZATION/D0/Condensed/ColumnFiniteSolidTower.lean) | 429 | 24 |
 | [CondensedADMHamiltonianGR.lean](../03_FORMALIZATION/D0/Condensed/CondensedADMHamiltonianGR.lean) | 436 | 19 |

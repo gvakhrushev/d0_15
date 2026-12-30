@@ -57,6 +57,7 @@ CORE_TRACK_CERTIFICATES: list[tuple[str, str]] = [
     ("Track 34", "vp_track34_two_verifier_contradiction_seams.py"),
     ("Track 35", "vp_track35_resource_closure_and_42_realization.py"),
     ("Track 36", "vp_track36_missing_energy_and_master_bridge.py"),
+    ("Track 37", "vp_track37_causal_interval_and_geodesic_closure.py"),
 ]
 
 

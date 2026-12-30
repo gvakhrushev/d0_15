@@ -93,6 +93,7 @@ import D0.Combinatorics.SceneChromaticThree
 import D0.Combinatorics.Tripartite
 import D0.Combinatorics.TripartiteSignatureGeneral
 import D0.Complexity.HeatTraceLyapunov
+import D0.Condensed.CausalIntervalAndGeodesicCurvatureClosure
 import D0.Condensed.CoframeCovarianceTower
 import D0.Condensed.ColumnFiniteSolidTower
 import D0.Condensed.CondensedADMHamiltonianGR

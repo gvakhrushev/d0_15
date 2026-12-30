@@ -649,7 +649,11 @@ control ($B = -105/16$), pointwise stability, and `[EffectiveEpi]`
 lifting, and
 [CondensedTwoVerifierGRMasterBridge](../03_FORMALIZATION/D0/Condensed/CondensedTwoVerifierGRMasterBridge.lean)
 composes all five condensed pillars with a four-way negative-control
-matrix. These modules test the mathematical wiring inside
+matrix, while
+[CausalIntervalAndGeodesicCurvatureClosure](../03_FORMALIZATION/D0/Condensed/CausalIntervalAndGeodesicCurvatureClosure.lean)
+formalizes the causal-interval chain/variance inversions, five-geodesic
+inverse-metric resolution, four-ray Lorentzian no-go, and boost-2 noise
+floor of Book 07 §§07.54–07.56. These modules test the mathematical wiring inside
 `D0.Condensed`; physical apparatus identification and external review
 remain open (`GR_closed=false`).
 

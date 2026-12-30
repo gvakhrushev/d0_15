@@ -2408,9 +2408,16 @@ row-error bounds interact with the `CoreFamily` interface while keeping
   and condensed `[EffectiveEpi]` lifting.
   [CondensedTwoVerifierGRMasterBridge](../03_FORMALIZATION/D0/Condensed/CondensedTwoVerifierGRMasterBridge.lean)
   composes all five condensed pillars into one master theorem with a
-  four-way negative-control matrix. Identifying these finite channels,
-  interior energy readings, and probes with a physical apparatus remains
-  an open obligation.
+  four-way negative-control matrix.
+* **Causal-interval and five-geodesic curvature closure.**
+  [CausalIntervalAndGeodesicCurvatureClosure](../03_FORMALIZATION/D0/Condensed/CausalIntervalAndGeodesicCurvatureClosure.lean)
+  formalizes the exact $(d_2, d_3, d_4)$ chain and $(v_1, v_2)$ variance
+  inversions of §§07.54–07.56, the pair-only identity $B = 3 S_{uu} - 7\lambda$,
+  the five-geodesic inverse-metric resolution $\sum w_i v_i v_i^\top = \eta^{-1}$,
+  the Lorentzian no-go excluding four timelike rays, the boost-2 trace noise
+  floor $6\varepsilon$, and condensed `[EffectiveEpi]` descent. Identifying
+  these finite channels, interior energy readings, and probes with a
+  physical apparatus remains an open obligation.
 
 ## Sources for the historical notation
 
