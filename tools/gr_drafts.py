@@ -107,6 +107,14 @@ TRACK_BATCHES = {
         29: ("vp_track29_condensed_to_gr.py",
              ("D0.Condensed.CondensedEinsteinBianchi", "D0.Condensed.CondensedLorentzianDescent")),
     }),
+    "core-variation-focusing-and-mass": ((29, "vp_track29_condensed_to_gr.py"), {
+        30: ("vp_track30_condensed_variational_gr_wave.py",
+             ("D0.Condensed.CondensedLorentzianCausalWave", "D0.Condensed.CondensedSpectralActionGravity")),
+        31: ("vp_track31_condensed_adm_raychaudhuri.py",
+             ("D0.Condensed.CondensedADMHamiltonianGR", "D0.Condensed.CondensedGeodesicRaychaudhuri")),
+        32: ("vp_track32_condensed_positive_energy_kerr_newman.py",
+             ("D0.Condensed.CondensedKerrNewmanBH", "D0.Condensed.CondensedPositiveEnergyADM")),
+    }),
 }
 
 
