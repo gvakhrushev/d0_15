@@ -209,6 +209,7 @@ label nor a digest supplied in a PR description grants permission. The command
 | `december-m1-one-reading` | `275bedeaa3b0ed9df3a12e217bf97044f6cc64b006b31150bbcecb2be0661574` | A single bounded reading and the letter clock in [PR 674](https://github.com/gvakhrushev/d0_15/pull/674) (3 paths) |
 | `december-m1-fixed-comparison` | `50920ff53a6105620a989e95d915b7d258e79c296f54d0e68992757446d7545f` | A fixed reference and the signed comparison in [PR 676](https://github.com/gvakhrushev/d0_15/pull/676) (2 paths) |
 | `december-m1-handover` | `de713768f17d1832ebb5d813ecdab3a567e1911882f5c09d0d7471e4e294cfda` | First handover and one conclusive comparison in [PR 687](https://github.com/gvakhrushev/d0_15/pull/687) (2 paths) |
+| `december-m1-first-event` | `5c6d44e384eac3f163686b8eb1f453a06eaadf8bc80cd064ca7725072bf3e8ff` | Input dependence and evidence of transmission on a particular trial in [PR 704](https://github.com/gvakhrushev/d0_15/pull/704) (2 paths) |
 | `december-m1-amplitude` | `6992a53cc8b2cb4be7ead1a2bca931cc6361874dc816c6cee7705b6dd945ab26` | Occupied addresses, amplitude and finite counterexamples in [PR 633](https://github.com/gvakhrushev/d0_15/pull/633) (3 paths) |
 | `december-additions` | `161119d6c92b622d349a3898bef1f9851bbc89f7bb8759b01fa82f9a2f36b377` | C3, D8 and D10 working files with a draft notice and separate replay (12 paths) |
 | `comparison-receipts` | `4796612ea95dbb5988fa22ec9d32110cc83e92dc5c54531512f2432e3d435cee` | Two prior bills and delayed credit in [PR 535](https://github.com/gvakhrushev/d0_15/pull/535) after [PR 632](https://github.com/gvakhrushev/d0_15/pull/632) |
@@ -307,8 +308,13 @@ the whole record can have more information than the local holder.
 allows the receiver to withhold a verdict. A single conclusive match
 of two old lists excludes value changes for the binary receiver under
 independent fillings. M1 alone does not require such a match to be
-certifiable at that contact. The three receipts cover separate
-additions. None changes the ledger,
+certifiable at that contact.
+[PR 704](https://github.com/gvakhrushev/d0_15/blob/33c03e4864cf4816eadf0c01aabc105a4285baac/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/FIRST_EVENT_RU.md)
+compares paired inputs at that receiver. Under the signed product
+preparation a single output gives no evidence of whether the old
+letter affected that trial. Repeating a shared input can provide
+statistical evidence. M1 leaves the required observation time open.
+The four receipts cover separate additions. None changes the ledger,
 the calibration of the accepted family or the status of its proof.
 
 **Address assignments and the response in [#633](https://github.com/gvakhrushev/d0_15/pull/633).**
