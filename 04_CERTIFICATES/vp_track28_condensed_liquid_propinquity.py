@@ -7,9 +7,11 @@ the assigned D0 distances and bounds, with no identification with an
 independent quantum propinquity or construction of a profinite family.
 """
 
+from decimal import Context, Decimal, DecimalException
 from fractions import Fraction as F
 import math
 from pathlib import Path
+import sys
 
 if not __debug__:
     raise SystemExit("Track 28 needs assertions enabled. Run without -O.")
@@ -53,20 +55,54 @@ def check_sources() -> None:
 
 
 def finite_real(x) -> bool:
-    return type(x) in (int, float, F) and math.isfinite(x)
+    try:
+        return type(x) in (int, float, F) and math.isfinite(x)
+    except OverflowError:
+        return False
+
+
+def absolute_gap(x, y):
+    """Do not round a rational coordinate to its floating neighbour before subtraction."""
+    if not finite_real(x) or not finite_real(y):
+        raise ValueError("expected finite real coordinates")
+    if type(x) is float and type(y) is float:
+        gap = abs(x - y)
+    else:
+        gap = abs(F(x) - F(y))
+    if not finite_real(gap):
+        raise ValueError("difference overflow")
+    return gap
+
+
+def _powered_gap(x, y, p: float) -> float:
+    gap = absolute_gap(x, y)
+    if not gap:
+        return 0.0
+    if isinstance(gap, F) and float(gap) < sys.float_info.min:
+        # The gap can round to zero even though its square root is representable.
+        ctx = Context(prec=60)
+        try:
+            base = ctx.divide(Decimal(gap.numerator), Decimal(gap.denominator))
+            term = float(ctx.power(base, Decimal.from_float(p)))
+        except DecimalException as exc:
+            raise ValueError("power outside decimal range") from exc
+    else:
+        term = float(gap) ** p
+    if not math.isfinite(term) or term <= 0:
+        raise ValueError("positive distance term outside floating range")
+    return term
 
 
 def pliquid_dist(u, v, p) -> float:
-    """Sum |u_i-v_i|^p on two prefixes of the same length."""
+    """Approximate the sum on equal prefixes. Reject lost positive terms."""
     u, v = tuple(u), tuple(v)
     if len(u) != len(v):
         raise ValueError("unequal prefix lengths")
     try:
-        if not finite_real(p) or not 0 < p <= 1:
+        if not finite_real(p) or not 0 < p <= 1 or float(p) == 0:
             raise ValueError("expected 0 < p <= 1")
-        if not all(map(finite_real, u)) or not all(map(finite_real, v)):
-            raise ValueError("expected finite real coordinates")
-        d = math.fsum(abs(u[i] - v[i]) ** p for i in range(len(u)))
+        exponent = float(p)
+        d = math.fsum(_powered_gap(x, y, exponent) for x, y in zip(u, v))
     except OverflowError as exc:
         raise ValueError("distance overflow") from exc
     if not math.isfinite(d):
@@ -75,7 +111,16 @@ def pliquid_dist(u, v, p) -> float:
 
 
 def check_bad_inputs() -> None:
+    large = 2**53
+    tiny = F(1, 10**400)
+    assert pliquid_dist([large + 1], [float(large)], 1) == 1
+    assert pliquid_dist([float(large)], [large + 1], F(1, 2)) == 1
+    assert pliquid_dist([F(1, 10)], [0.1], 1) == float(F(0.1) - F(1, 10))
+    assert pliquid_dist([tiny], [0], 0.5) == 1e-200
+    assert pliquid_dist([tiny, F(0.1)], [tiny, 0.1], 1) == 0
     for u, v, p in (
+        ([tiny], [0], 1), ([1, tiny], [0, 0], 1), ([1], [0], tiny),
+        ([10**400], [0], 1),
         ([0], [0, 1], 1), ([0, 1], [0], 1), ([0], [1], 0), ([0], [1], -1),
         ([0], [1], 1.01), ([0], [1], math.nan), ([0], [1], math.inf),
         ([0], [1], True), ([math.nan], [1], 1), ([1], [-math.inf], 1),
