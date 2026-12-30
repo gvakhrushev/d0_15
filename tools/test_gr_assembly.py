@@ -2115,15 +2115,20 @@ class AssemblyTests(unittest.TestCase):
         edit = ("100644", "100644", "M")
         reading = ("ONE_READING_RU.md", "check_one_reading.py", "one_reading.txt")
         reference = ("FIXED_COMPARISON_RU.md", "check_fixed_comparison.py")
-        both = {folder + name: add for name in reading + reference}
-        for key, names in (("december-m1-one-reading", reading),
-                           ("december-m1-fixed-comparison", reference)):
+        handover = ("HANDOVER_RU.md", "check_handover.py")
+        batches = (("december-m1-one-reading", reading),
+                   ("december-m1-fixed-comparison", reference),
+                   ("december-m1-handover", handover))
+        for key, names in batches:
             paths = {folder + name: add for name in names}
             self.assertEqual(d.check_paths(key, paths), d.GUIDE)
-            other = {p: add for p in both if p not in paths}
-            for wrong in (both, other):
-                with self.subTest(batch=key, files=wrong), self.assertRaises(ValueError):
-                    d.check_paths(key, wrong)
+            for other_key, group in batches:
+                if key == other_key:
+                    continue
+                other = {folder + name: add for name in group}
+                for wrong in (other, {**paths, **other}):
+                    with self.subTest(batch=key, files=wrong), self.assertRaises(ValueError):
+                        d.check_paths(key, wrong)
             for path in paths:
                 missing = paths.copy()
                 del missing[path]
@@ -2246,6 +2251,29 @@ class AssemblyTests(unittest.TestCase):
                 d.check_paths(key, {other: add})
             with self.subTest(extra=other), self.assertRaises(ValueError):
                 d.check_paths(key, {path: add, other: ("100644", "100644", "M")})
+
+    def test_observer_receipt_is_specific_to_one_transition(self):
+        import gr_drafts as d
+
+        key = "comparison-observers"
+        folder = d.guard.RESEARCH + "sources/d0_condensed_observations_2026-12-29/"
+        paths = {folder + name: ("100644", "100644", "M") for name in (
+            "PRECISION_COST_RU.md", "PRICE_OF_ORDER_RU.md", "Preparation.lean",
+            "check_scene_clock.py")}
+        self.assertEqual(d.check_paths(key, paths), d.GUIDE)
+        for name in paths:
+            with self.subTest(omitted=name), self.assertRaises(ValueError):
+                d.check_paths(key, {p: mode for p, mode in paths.items() if p != name})
+        done = {"assembly_complete": True}
+        change = dict(base="old", ref="new", before=done, after=done, gained=[], lost=[],
+                      reviewed_exclusions=[], scope="GR dependency")
+        table = d.NOTICE + f"\n| `{key}` | `{'a' * 64}` | observers |"
+        stale = d.NOTICE + f"\n| `comparison-carry` | `{'a' * 64}` | carry |"
+        for prior in (d.NOTICE, stale, table.replace("a" * 64, "b" * 64), table + "\n" + table):
+            with self.subTest(prior=prior), patch.object(d, "receipt", return_value=("a" * 64, paths)), \
+                    patch.object(d.guard, "GitTree", side_effect=[lambda _: prior, lambda _: table]):
+                with self.assertRaisesRegex(ValueError, "receipt"):
+                    d.verify(self.root, change, key, "CONTROL-PLANE")
 
     def test_carry_receipt_rejects_swapped_approvals_for_the_same_four_paths(self):
         import gr_drafts as d
@@ -2429,6 +2457,9 @@ class AssemblyTests(unittest.TestCase):
 
     def test_local_evidence_draft_preserves_sources_and_existing_checks(self):
         self.check_example_batch("core-local-evidence", 8, 34, "vp_track34_two_verifier_contradiction_seams.py")
+
+    def test_frame_response_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-frame-response", 10, 35, "vp_track35_resource_closure_and_42_realization.py")
 
     def check_example_batch(self, batch, count, previous, script_before):
         import gr_drafts as d
