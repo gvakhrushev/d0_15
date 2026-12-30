@@ -1580,6 +1580,175 @@ theorem unit_defect (a b e : ℤ) :
 end Reset
 
 
+namespace Sign
+
+/-- Actual input to each primitive comparison is the label of one of five
+internally enumerated addresses. Both readers use the inequality bit. -/
+def label (mode : Bool) (i : Fin 5) : ℕ :=
+  if mode then i.val % 3 else min i.val 2
+
+def hits (mode : Bool) : ℕ :=
+  (Finset.univ.filter (fun u : Fin 5 × Fin 5 => label mode u.1 ≠ label mode u.2)).card
+
+theorem primitive : hits true = 16 ∧ hits false = 14 ∧
+    good (Finset.range 3) ∧
+    (∀ l c (i j : ↥(Finset.range 3)),
+      (protocol (Finset.range 3)).compare l c i.val j.val = decide (i ≠ j)) := by
+  have h : 1 < (Finset.range 3).card := by decide
+  exact ⟨by decide, by decide,good_of_card h,(verified h).verdict⟩
+
+def eventMass (a b c : ℕ) (e : Mask) : ℕ :=
+  (if e.1 then a else 0) + (if e.2.1 then b else 0) + (if e.2.2 then c else 0)
+
+theorem same_tests :
+    (∀ e f, eventMass 225 256 144 e = eventMass 225 256 144 f ↔
+      eventMass 275 196 154 e = eventMass 275 196 154 f) ∧
+    (225 : ℕ) < 256 ∧ (196 : ℕ) < 275 ∧
+    good (values 225 256 144) ∧ good (values 275 196 154) := by
+  refine ⟨?_,by decide,by decide,good_of_card (by decide),good_of_card (by decide)⟩
+  rintro ⟨a,b,c⟩ ⟨d,e,f⟩
+  cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases f <;> decide
+
+theorem persists (m : ℤ) (hm : 0 < m) :
+    0 < (256-225 : ℤ) * m ∧ (196-275 : ℤ) * m < 0 := by omega
+
+/-- Signed perturbation at H-only conditions, then at arbitrary mixed events.
+The first marginal and total mass remain unchanged. -/
+def change (e : ℕ → ℤ) : ℕ → ℤ
+  | 0 => 0
+  | 1 => 0
+  | a+2 => 2^a * e a + change e a - change e (a+1)
+
+def mixed (e : ℕ → ℤ) (a : ℕ) : ℕ → ℤ
+  | 0 => change e a
+  | b+1 => mixed e a b - mixed e (a+1) b
+
+theorem signed_at (e : ℕ → ℤ) (a : ℕ) :
+    mixed e (a+2) 0 - mixed e a 1 = 2^a * e a := by
+  simp only [mixed,change]
+  ring
+
+theorem change_bound (e : ℕ → ℤ) (he : ∀ j, |e j| ≤ 1) (a : ℕ) :
+    |change e a| ≤ 2^a := by
+  induction a using Nat.twoStepInduction with
+  | zero => simp [change]
+  | one => simp [change]
+  | more a h g =>
+    rw [change]
+    have bound : |(2:ℤ)^a * e a| ≤ 2^a := by
+      rw [abs_mul,abs_of_nonneg (by positivity : (0:ℤ) ≤ 2^a)]
+      simpa using mul_le_mul_of_nonneg_left (he a) (by positivity : (0:ℤ) ≤ 2^a)
+    simp only [pow_succ] at g ⊢
+    rw [abs_le] at h g bound ⊢
+    constructor <;> linarith
+
+theorem mixed_bound (e : ℕ → ℤ) (he : ∀ j, |e j| ≤ 1) (a b : ℕ) :
+    |mixed e a b| ≤ 2^a * 3^b := by
+  induction b generalizing a with
+  | zero => simpa [mixed] using change_bound e he a
+  | succ b ih =>
+    rw [mixed]
+    have h := ih a
+    have g := ih (a+1)
+    rw [abs_le] at h g ⊢
+    rw [pow_succ] at g
+    rw [pow_succ]
+    constructor <;> linarith
+
+/-- A zero cannot be created by subsequently restricting any number of L's.
+At depth a the scaled perturbation is odd, the next depth is even. -/
+theorem parity (e : ℕ → ℤ) (odd : ∀ j, ∃ v : ℤ, e j = 2*v+1) (a b : ℕ) :
+    ∃ v : ℤ, mixed e (a+2) b - mixed e a (b+1) = 2^a * (2*v+1) := by
+  induction b generalizing a with
+  | zero =>
+    obtain ⟨v,h⟩ := odd a
+    exact ⟨v, by rw [signed_at,h]⟩
+  | succ b ih =>
+    obtain ⟨u,h⟩ := ih a
+    obtain ⟨v,g⟩ := ih (a+1)
+    refine ⟨u-2*v-1,?_⟩
+    calc
+      _ = (mixed e (a+2) b - mixed e a (b+1)) -
+          (mixed e (a+1+2) b - mixed e (a+1) (b+1)) := by
+            rw [mixed, mixed.eq_2 e a (b+1)]
+            ring
+      _ = _ := by rw [h,g,pow_succ]; ring
+
+/-- The following algebraic steps concern limiting moments of a single
+consistent family. No exchangeability assumption occurs in these lemmas. -/
+theorem moment_obstruction {p a b c d : ℝ} (hp : 0 < p)
+    (ab : a*b ≤ 0) (bc : b*c ≤ 0) (cd : c*d ≤ 0)
+    (f : p*a ≤ b) (g : p*b ≤ c) (h : p*c ≤ d) :
+    a ≤ 0 ∧ b = 0 ∧ c = 0 := by
+  have b0 : b ≤ 0 := by
+    by_contra! hb
+    exact (not_lt_of_ge bc) (mul_pos hb (lt_of_lt_of_le (mul_pos hp hb) g))
+  have a0 : a ≤ 0 := by
+    by_contra! ha
+    exact (not_lt_of_ge b0) (lt_of_lt_of_le (mul_pos hp ha) f)
+  have b1 : 0 ≤ b := by
+    by_contra! hb
+    have ha : a < 0 := by
+      by_contra! he
+      exact (not_lt_of_ge (le_trans (mul_nonneg hp.le he) f)) hb
+    exact (not_lt_of_ge ab) (mul_pos_of_neg_of_neg ha hb)
+  have c0 : c ≤ 0 := by
+    by_contra! hc
+    exact (not_lt_of_ge cd) (mul_pos hc (lt_of_lt_of_le (mul_pos hp hc) h))
+  exact ⟨a0,le_antisymm b0 b1,le_antisymm c0 (le_trans (mul_nonneg hp.le b1) g)⟩
+
+theorem concentration {p t : ℝ} (hp : 0 < p) (hp2 : p+p^2=1) (ht : 0 ≤ t) :
+    t*(t-p)^2 ≤ t*(t-p)*(t^2+t-1) := by
+  have f : t^2+t-1 = (t-p)*(1+t+p) := by nlinarith
+  rw [f]
+  nlinarith [show 0 ≤ t*(t-p)^2*(t+p) by positivity]
+
+theorem conditional_zero {p d : ℝ} (hp : 0 < p) (h : d * (p*d) ≤ 0) : d = 0 := by
+  by_contra he
+  exact (not_lt_of_ge h) (by nlinarith [mul_pos hp (sq_pos_of_ne_zero he)])
+
+theorem residual {a p : ℝ} (ha : 0 < a) (ha1 : a < 1)
+    (hp : 0 < p) :
+    (1-a)*p^2*(1-p) < (1-a)*p^2 ∧ (1-a)*p^2 < a+(1-a)*p^2 := by
+  have h : 0 < (1-a)*p^2 := by positivity
+  constructor <;> nlinarith [mul_pos h hp]
+
+end Sign
+
+
+namespace Repeat
+
+abbrev Address := (Bool × Bool) × (Bool × Bool)
+
+def count (f : Bool → Bool → Bool) (x : Address) : ℕ :=
+  (f x.1.1 x.1.2).toNat + (f x.2.1 x.2.2).toNat
+
+def freq (f : Bool → Bool → Bool) (k : ℕ) : ℕ :=
+  (Finset.univ.filter (fun x : Address => count f x = k)).card
+
+/-- The only primitive calls are on the two records from the original
+contract. Free enumeration is an implementation, not a consequence of M1. -/
+theorem nested {P : VerificationProtocol} (V : VerificationContract P) :
+    ∃ r : Bool → P.Record, Function.Injective r ∧
+      ∀ l c, let f := fun i j => P.compare l c (r i) (r j)
+             freq f 0 = 4 ∧ freq f 1 = 8 ∧ freq f 2 = 4 ∧
+             16^2 - (freq f 0 ^ 2 + freq f 1 ^ 2 + freq f 2 ^ 2) = 160 := by
+  obtain ⟨r,hr,h⟩ := four_calls V
+  refine ⟨r,hr,fun l c => ?_⟩
+  have f : (fun i j => P.compare l c (r i) (r j)) = xor := funext fun i => funext (h l c i)
+  rw [f]
+  decide
+
+theorem persistent :
+    good (Finset.range 3) ∧ good (branches 5 3) ∧
+    (branches 5 3).card = 6 ∧
+    (∀ n : ℕ, 0 < ((5:ℚ)/8)^n * (((5:ℚ)/8)^2 - 3/8)) := by
+  refine ⟨good_of_card (by decide),good_of_card (by decide),by decide,fun n => ?_⟩
+  exact mul_pos (by positivity) (by norm_num)
+
+end Repeat
+
+
 end D0.EventMemory.Scope
 #print axioms D0.EventMemory.Scope.verification_does_not_force_four
 #print axioms D0.EventMemory.Scope.pair_data_insufficient
@@ -1653,3 +1822,16 @@ end D0.EventMemory.Scope
 #print axioms D0.EventMemory.Scope.Reset.halving
 #print axioms D0.EventMemory.Scope.Reset.defect_bound
 #print axioms D0.EventMemory.Scope.Reset.unit_defect
+#print axioms D0.EventMemory.Scope.Sign.primitive
+#print axioms D0.EventMemory.Scope.Sign.same_tests
+#print axioms D0.EventMemory.Scope.Sign.persists
+#print axioms D0.EventMemory.Scope.Sign.signed_at
+#print axioms D0.EventMemory.Scope.Sign.change_bound
+#print axioms D0.EventMemory.Scope.Sign.mixed_bound
+#print axioms D0.EventMemory.Scope.Sign.parity
+#print axioms D0.EventMemory.Scope.Sign.moment_obstruction
+#print axioms D0.EventMemory.Scope.Sign.concentration
+#print axioms D0.EventMemory.Scope.Sign.conditional_zero
+#print axioms D0.EventMemory.Scope.Sign.residual
+#print axioms D0.EventMemory.Scope.Repeat.nested
+#print axioms D0.EventMemory.Scope.Repeat.persistent

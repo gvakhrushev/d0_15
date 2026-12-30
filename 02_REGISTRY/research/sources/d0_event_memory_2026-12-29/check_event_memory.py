@@ -1132,10 +1132,175 @@ def one_sided():
 
 
 
+def nested_comparisons():
+    """Count complete ordered comparator calls with no assigned branch weights."""
+    args = tuple(product(range(2),repeat=2))
+    hist = []
+    for calls in (1,2,3,4):
+        bundles = tuple(product(args,repeat=calls))
+        def forward(t):
+            return sum(i != j for i,j in t)
+        def back(t):
+            return calls-sum(i == j for i,j in reversed(t))
+        f = Counter(map(forward,bundles))
+        assert f == Counter(map(back,bundles))
+        assert all(f[i] == 2**calls*comb(calls,i) for i in range(calls+1))
+        votes = Counter(forward(x) != back(y) for x,y in product(bundles,repeat=2))
+        q = F(votes[True],sum(votes.values()))
+        assert q == 1-F(comb(2*calls,calls),4**calls)
+        hist.append(q)
+        if calls == 2:
+            assert f == {0:4,1:8,2:4}
+            assert votes == {False:96,True:160}
+            bits = [forward(x) != back(y) for x,y in product(bundles,repeat=2)]
+            masses = Counter(0 if not x else (1 if y else 2) for x,y in product(bits,repeat=2))
+            assert tuple(masses[j] for j in (0,1,2)) == (24576,25600,15360)
+            assert profile([masses[j] for j in (0,1,2)]) == 6
+            assert q*q-(1-q) == F(1,64) and q*(q*q-(1-q)) == F(5,512)
+    return tuple(hist)
+
+
+
+def comparison_signs():
+    """Read the primitive inequality bit both directly and by preimage sizes."""
+    labels = (tuple(min(i,2) for i in range(5)),tuple(i%3 for i in range(5)))
+    pairs = tuple(product(range(5),repeat=2))
+    counts = []
+    for table in labels:
+        n = sum(table[i] != table[j] for i,j in pairs)
+        assert n == 25-sum(m*m for m in Counter(table).values())
+        counts.append(n)
+    assert counts == [14,16]
+    tested = []
+    for x,y in product(labels,repeat=2):
+        c = Counter()
+        for (i,j),(k,l) in product(pairs,repeat=2):
+            c[x[i] != x[j],y[k] != y[l]] += 1
+        triples = []
+        for branch in (True,False):
+            w = c[not branch,False]+c[not branch,True],c[branch,True],c[branch,False]
+            assert profile(w) == 6
+            triples.append(w)
+        tested.append(triples[0])
+    return tested
+
+
+def all_orientations():
+    """A single integer preparation per size, including both selector positions
+    for every depth. Sum complete words directly, then compare to the formula.
+    """
+    fib = [0,1]
+    for _ in range(24):
+        fib.append(fib[-2]+fib[-1])
+
+    def full_counts(n, d):
+        # Invert the H-only restrictions by inclusion-exclusion.
+        u = [0,0]
+        for a,x in enumerate(d):
+            u.append(2**a*x + u[a] - u[a+1])
+        c = 8*3**n
+        v = [c*fib[j+3]+sum((-1)**k*comb(n-j,k)*u[j+k]
+                              for k in range(n-j+1)) for j in range(n+1)]
+        assert min(v) > 0
+        assert sum(comb(n,j)*v[j] for j in range(n+1)) == c*fib[2*n+3]
+        return v
+
+    select = ((0,0),(0,1),(1,0),(1,1))
+    branches = patterns = tables = 0
+    for n in range(2,7):
+        c = 8*3**n
+        observed = {}
+        for sel in product(select,repeat=n-1):
+            d = tuple(x-y for x,y in sel)
+            v = full_counts(n,d)
+            branches += 1
+            measures = 2**sum(x+y for x,y in sel)
+            choices = [tuple(z for z,b in ((1,x),(-1,y)) if b) for x,y in sel]
+            for eps in product(*choices):
+                weights = observed.setdefault(eps,[0]*(n+1))
+                for j,num in enumerate(v):
+                    weights[j] += measures*num
+
+        assert len(observed) == 2**(n-1)
+        for eps,weights in observed.items():
+            patterns += 1
+            factor = 6**(n-1)
+            assert weights == [factor*(w+2*c*fib[j+3])//3
+                               for j,w in enumerate(full_counts(n,eps))]
+            agg = Counter()
+            for w in product((1,2),repeat=n):
+                count = weights[w.count(1)]
+                for flags in product(range(2),repeat=n):
+                    agg[tuple(x*y for x,y in zip(w,flags))] += count
+            assert agg[(0,)*n] == factor*c*fib[2*n+3]
+            for i in range(n):
+                assert agg[tuple(int(k == i) for k in range(n))] == factor*c*fib[2*n+2]
+            for h in agg:
+                a,b = h.count(1),h.count(2)
+                free = [k for k,x in enumerate(h) if x == 0]
+                for i,j in combinations(free,2):
+                    def cell(x,y):
+                        r = list(h)
+                        r[i],r[j] = x,y
+                        return agg[tuple(r)]
+                    hh,hl,lh,ll = [cell(x,y) for x,y in product((1,2),repeat=2)]
+                    assert min(hh,hl,lh,ll) > 0
+                    assert hl == lh and hh+hl+lh+ll == agg[h]
+                    assert hh+hl > lh+ll
+                    # Each equality decision matrix is the 6 by 6 identity.
+                    assert options(hh,hl,lh,ll) == (6,6)
+                    d = hh-lh-ll
+                    assert d != 0
+                    assert 3*d == factor*2**a*sum(comb(b,k)*(-2)**k*eps[a+k]
+                                                  for k in range(b+1))
+                    if not b:
+                        assert (d > 0) == (eps[a] > 0)
+                    tables += 2
+    return branches,patterns,tables
+
+
+def atom_or_no_atom():
+    """Exact arithmetic in Z[p] with p^2=1-p. A word with H letters kills
+    the all-L component. Only the unconditioned comparison sees its weight.
+    """
+    powers = [(1,0)]
+    for _ in range(25):
+        a,b = powers[-1]
+        powers.append((b,a-b))
+    checked = 0
+    for n in range(2,9):
+        for atom,live in ((0,1),(1,1),(1,9),(3,2)):
+            cnt = {}
+            for w in product((1,2),repeat=n):
+                x,y = powers[sum(w)]
+                x,y = live*x+atom*int(1 not in w),live*y
+                for flags in product(range(2),repeat=n):
+                    h = tuple(a*b for a,b in zip(w,flags))
+                    a,b = cnt.get(h,(0,0))
+                    cnt[h] = a+x,b+y
+            assert cnt[(0,)*n] == (live+atom,0)
+            for h in cnt:
+                if 2 in h:
+                    continue
+                for i,j in combinations([k for k,x in enumerate(h) if x == 0],2):
+                    q,l = list(h),list(h)
+                    q[i] = q[j] = 1
+                    l[i] = 2
+                    diff = tuple(x-y for x,y in zip(cnt[tuple(q)],cnt[tuple(l)]))
+                    assert diff == (-atom*int(1 not in h),0)
+                    checked += 1
+    return checked
+
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O so the assertions are enabled.")
     controls()
+    print("nested comparison frequencies =", nested_comparisons())
+    print("primitive comparison pairs =", comparison_signs())
+    print("selector states, sign patterns, ordered readings =", all_orientations())
+    print("mixture checks =", atom_or_no_atom())
     print("reset tests, differing answers, clocks =", reset_probes())
     print("mixed checks, strict one-sided tests, two positions =", one_sided())
     print("directed moves, prefix counts, five-cell result =", turn_check())
