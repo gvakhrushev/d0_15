@@ -421,13 +421,29 @@ def stage(e, w, u, leakage):
 def weighted_norm(e, tail):
     # On the sup-norm cube the sign vector attains the sum of absolute
     # coefficients. The lift w -> (w,0) preserves the norm, so the weight is 2.
+    e = vector42(e)
+    if not finite_real(tail):
+        raise ValueError("invalid leakage coefficient")
+    tail = F(tail)
     vertex = tuple(1 if x >= 0 else -1 for x in e)
     source = sum(map(abs, e))
     assert max(map(abs, e)) <= source <= 42*max(map(abs, e))
     assert stage(e, vertex, 0, tail) == (source, source)
-    pull, paid = stage(e, vertex, 1, tail)
-    assert pull == source and paid == source + tail
+    pull, paid = stage(e, vertex, 1 if tail >= 0 else -1, tail)
+    assert pull == source and paid == source + abs(tail)
     return 2*paid
+
+
+def check_weighted_norm():
+    # The stage tapes use positive leakage. Also test the helper on signed
+    # coefficients and compare with all vertices of the active subcube.
+    assert weighted_norm(ZERO, F(-1, 3)) == F(2, 3)
+    for x, y in ((0, 0), (2**53, -1.0), (-0.1, F(1, 3))):
+        e = (x, y) + ZERO[2:]
+        for t in (0, F(-1, 2), F(1, 2), 0.1):
+            maximum = max(abs(F(x)*a + F(y)*b + F(t)*c)
+                          for a, b, c in product((-1, 1), repeat=3))
+            assert weighted_norm(e, t) == 2*maximum
 
 
 def check_tapes():
@@ -584,6 +600,8 @@ def check_invalid_inputs():
         (answers, (ZERO + (1,), 0)), (answers, ((math.nan,)+ZERO[1:], 0)),
         (stage, (ZERO, ZERO[:-1], 1, 1)), (stage, (ZERO, ZERO, math.inf, 1)),
         (stage, (ZERO, ZERO, 1, math.nan)),
+        (weighted_norm, (ZERO, False)), (weighted_norm, (ZERO, math.inf)),
+        (weighted_norm, ((math.nan,) + ZERO[1:], 1)),
     ):
         try:
             f(*args)
@@ -614,6 +632,7 @@ def check_42_component_74_probe_realization() -> None:
     assert math.isclose(K, exact_K, rel_tol=1e-14)
     assert check_radial(1, 0, 4)[1] > 0 == check_radial(0, 0, 4)[1]
 
+    check_weighted_norm()
     check_tapes()
     check_block_readout()
     check_row(0)
