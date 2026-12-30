@@ -107,6 +107,22 @@ TRACK_BATCHES = {
         29: ("vp_track29_condensed_to_gr.py",
              ("D0.Condensed.CondensedEinsteinBianchi", "D0.Condensed.CondensedLorentzianDescent")),
     }),
+    "core-variation-focusing-and-mass": ((29, "vp_track29_condensed_to_gr.py"), {
+        30: ("vp_track30_condensed_variational_gr_wave.py",
+             ("D0.Condensed.CondensedLorentzianCausalWave", "D0.Condensed.CondensedSpectralActionGravity")),
+        31: ("vp_track31_condensed_adm_raychaudhuri.py",
+             ("D0.Condensed.CondensedADMHamiltonianGR", "D0.Condensed.CondensedGeodesicRaychaudhuri")),
+        32: ("vp_track32_condensed_positive_energy_kerr_newman.py",
+             ("D0.Condensed.CondensedKerrNewmanBH", "D0.Condensed.CondensedPositiveEnergyADM")),
+    }),
+    "core-agreement-and-row-error": ((32, "vp_track32_condensed_positive_energy_kerr_newman.py"), {
+        33: ("vp_track33_two_verifier_condensed_gr_finish.py",
+             ("D0.Condensed.TwoVerifierReproducibilityDescent", "D0.Condensed.CondensedGRFinishRealization")),
+    }),
+    "core-comparison-boundaries": ((33, "vp_track33_two_verifier_condensed_gr_finish.py"), {
+        34: ("vp_track34_two_verifier_contradiction_seams.py",
+             ("D0.Condensed.TwoVerifierContradictionSeams",)),
+    }),
 }
 
 
@@ -308,12 +324,19 @@ def check_paths(batch, paths):
         if paths != {folder + p: ("100644", "100644", "M") for p in files}:
             raise ValueError("Expected only the four late comparison revisions from PR 535")
         return GUIDE
+    if batch == "comparison-carry":
+        # Reuse the path check only. The carry receipt binds its own before and after blobs.
+        return check_paths("comparison-reserve", paths)
     if batch == "december-links":
         expected = {PACKAGE + "work/" + name + "_RU.md": ("100644", "100644", "M")
                     for name in LINK_REPAIRS}
         if paths != expected:
             raise ValueError("Only the sixteen reviewed documents may receive link fixes")
         return B_NOTICE
+    if batch == "core-published-examples":
+        if paths != {CORE_NOTICE: ("100644", "100644", "M")}:
+            raise ValueError("Only the reviewed source links in the core guide may change")
+        return CORE_NOTICE
     if batch == "core-prefix-arithmetic":
         files = ("04_CERTIFICATES/vp_track28_condensed_liquid_propinquity.py",
                  "04_CERTIFICATES/vp_track29_condensed_to_gr.py")
@@ -333,6 +356,12 @@ def check_paths(batch, paths):
         if paths != {p: ("000000", "100644", "A") for p in OBSERVATIONS_535}:
             raise ValueError("Only the forty reviewed additions from PR 535 may be delivered")
         return GUIDE
+    if batch == "december-m1-substitution":
+        folder = PACKAGE + "work/D8/M1/"
+        names = ("SUBSTITUTION_RU.md", "check_substitution.py", "substitution.txt")
+        if paths != {folder + name: ("000000", "100644", "A") for name in names}:
+            raise ValueError("Only the D8 substitution note, its check and its transcript may be added")
+        return GUIDE
     if batch == "december-m1-jump":
         folder = PACKAGE + "work/D8/M1/"
         edits = ("M1_LEDGER_RU.md", "check_m1.py", "replay.txt")
@@ -350,6 +379,12 @@ def check_paths(batch, paths):
         if paths != expected:
             raise ValueError("Only the B10c replay, input reader, tests and draft note may change")
         return work + "B10c/RESULT_RU.md"
+    if batch == "december-m1-amplitude":
+        folder = PACKAGE + "work/D8/M1/"
+        names = ("AMPLITUDE_RU.md", "check_amplitude.py", "amplitude.txt")
+        if paths != {folder + name: ("000000", "100644", "A") for name in names}:
+            raise ValueError("Only the D8 amplitude note, its check and its transcript may be added")
+        return GUIDE
     if batch == "december-b42":
         folder = PACKAGE + "work/B42/"
         expected = {folder + f: ("100644", "100644", "M")
