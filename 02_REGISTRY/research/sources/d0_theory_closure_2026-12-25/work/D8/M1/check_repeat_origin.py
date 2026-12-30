@@ -3,7 +3,7 @@ from argparse import ArgumentParser
 from decimal import Decimal, localcontext
 from fractions import Fraction as F
 from itertools import product
-from math import comb, cos, isclose, pi, sin, sqrt
+from math import comb, cos, isclose, isqrt, pi, sin, sqrt
 
 
 def need(ok, name):
@@ -314,7 +314,119 @@ def check_clock(expected):
     print("all 8 x 65536 full columns identical to previous_letter")
 
 
-def signed_runs():
+def calibration_reader():
+    """Book 00 comparison, with distinct label sets and noise on both sides."""
+    from pathlib import Path
+    from runpy import run_path
+    root = next(path for path in Path(__file__).resolve().parents if (path / "04_CERTIFICATES").is_dir())
+    owner = root / "04_CERTIFICATES" / "vp_preparation_factorization_and_finite_cost.py"
+    ingredients = run_path(str(owner))["ingredients"]
+    left = ((F(1, 4), F(3, 4)), (F(2, 3), F(1, 3)))
+    right = ((F(1, 2), F(1, 5), F(3, 10)), (F(1, 5), F(1, 5), F(3, 5)))
+
+    def defect(raw, le=left, ri=right):
+        prob = sum(raw.values())
+        table = [[sum(raw.get((x, y), 0)*le[x][i]*ri[y][j]
+                      for x, y in product(range(2), repeat=2))/prob
+                  for j in range(len(ri[0]))] for i in range(len(le[0]))]
+        return ingredients(table)[-1]
+
+    # The 3:2 ratio is only a weighting of disclosed test records.
+    same = {(0, 0): 3, (1, 1): 2}
+    unit = defect(same)
+    need(unit > 0 and defect(same, le=(left[0], left[0])) == 0, "blind calibration")
+    need(defect(same, le=tuple(r[::-1] for r in left)) == unit, "unrelated names")
+    need(defect({(x, y): (3, 2)[x] for x, y in product(range(2), repeat=2)}) == 0,
+         "independent standards")
+    return lambda raw: defect(raw) / unit
+
+
+def ruler_tables(ratio):
+    """Four marks, of which the last is exempt. Try all internal early polarities."""
+    tables = list(product(range(2), repeat=4))
+    seen = {}
+    minima = {}
+    # Every operation on two occupied positions that is a choice of
+    # identity or swap. No inverse, timing or rank assumptions in this check.
+    for ab, ba in product(range(2), repeat=2):
+        contact = {(0, 0): 0, (0, 1): ab, (1, 0): ba, (1, 1): 1}
+        falsifiable = [any(contact[a, c] != c for a in range(2)) for c in range(2)]
+        retained = all(y == a for (a, c), y in contact.items())
+        need(all(falsifiable) == retained, "two possible challenges")
+        if (ab, ba) == (1, 1):
+            need(falsifiable == [True, False], "one reference is insufficient")
+    sample_count = 0
+    for s, t in product(tables, repeat=2):
+        for early in product(range(2), repeat=3):
+            # early is b XOR m, chosen before the presented version.
+            modes = [(e ^ (1-row[u])) for u, e in enumerate(early) for row in (s, t)]
+            gamma = F(sum(modes), len(modes))
+            raw = {}
+            for k, moved in enumerate(modes):
+                for c in (0, 1):
+                    key = c, (c if moved else k//2 % 2)
+                    raw[key] = raw.get(key, 0) + (3, 2)[c]
+            key = tuple(sorted(raw.items()))
+            if key not in seen:
+                seen[key] = ratio(raw)
+            need(seen[key] == gamma**2, "two noisy readings with unequal alphabets")
+            gap = abs(sum(s)-sum(t))
+            need(gap <= 1 + 6*gamma, "direct bound from two ranked submissions")
+            index = sum(s), sum(t)
+            minima[index] = min(minima.get(index, F(1)), gamma)
+            sample_count += 1
+    for (u, v), value in minima.items():
+        need(value == F(max(0, abs(u-v)-1), 6), "attainment at every pair of totals")
+    # With two orders one can hide dependence by reversing the local
+    # convention in one of them. Pooling needs a fixed apparatus.
+    need(ratio({(c, c ^ order): (3, 2)[c] for c, order in product(range(2), repeat=2)}) == 0,
+         "context-dependent label flip hides the signal")
+    need(ratio({(0, 0): 6, (1, 0): 2, (1, 1): 2}) == F(1, 4),
+         "fixed slot, only one of the two versions leaks c")
+    # An unequal mix of independent tables estimates the square of the mean.
+    need(ratio({(0, 0): 9, (1, 1): 2, (1, 0): 4}) == F(1, 9),
+         "pooled fraction is 1/3, not rms")
+    print("calibration, rank and early-polarity triples", sample_count, "one-slot boundary 1/4")
+
+
+def ruler_clock(out, law, letter, pi0, r, ratio):
+    """Test both unconditioned words and a separate table of controlled probes."""
+    def mass(test):
+        return total(law[x] for x, y in enumerate(out) if test(x, y))
+
+    for i, j in product(range(2), repeat=2):
+        base = times(pi0[i], pi0[j])
+        now = mass(lambda x, y: (y & 1) == i and letter(y) == j)
+        cross = mass(lambda x, y: (x & 1) == i and letter(y) == j)
+        need(now == base, "same-time calibration sees no loss")
+        residual = total([cross, times((-1, 0), base)])
+        need(times((2 if i == j else -2, 0), residual) == r,
+             "cross-time calibration determines every loss")
+    # Old address, h0=h1=AB, active start, version and c. No reading
+    # of the old a is supplied to the two calibration detectors.
+    raw = {}
+    switches = 0
+    local = set()
+    for alpha in range(256):
+        group = {}
+        for version in (0, 1):
+            base = (alpha << 8) | 0x54 | (version << 1)
+            response = tuple(letter(out[base | c]) for c in (0, 1))
+            need(response == (0, 1) or response == (alpha & 1,)*2, "controlled ruler")
+            switches += int(response == (0, 1))
+            for c, y in enumerate(response):
+                for table in (group, raw):
+                    table[c, y] = table.get((c, y), 0) + (3, 2)[c]
+        local.add(tuple(sorted(group.items())))
+    levels = {ratio(dict(key)) for key in local}
+    need(levels <= {F(0), F(1, 4)} and ((F(1, 4) in levels) == bool(switches)),
+         "sharp threshold on the original two orders")
+    gamma = F(switches, 512)
+    need(ratio(raw) == gamma**2, "pooled law over the original 256 addresses")
+    print("cross-time ruler, same-time null, controlled fraction", gamma)
+
+
+def signed_runs(ratio):
     """Scalar replay of the occupied switch in check_gr_execution.previous_letter."""
     one, p0 = (1, 0), (0, 1)
     pi0 = (p0, complement(p0))
@@ -378,6 +490,7 @@ def signed_runs():
                 mass = total(weight for z in blind if letter(z) == a for weight in law[z:z+2])
                 need(mass == times(w, pi0[a]), "visible label on ambiguous outputs")
             r = total(law[x] for x in changed)
+            ruler_clock(out, law, letter, pi0, r, ratio)
             need(r == times(scale, w), "exact erasure mass")
             # Draw the remaining fifteen letters independently on each
             # line after preparing just the same old a. Compare raw reports.
@@ -418,6 +531,19 @@ def signed_runs():
 def field():
     import check_m1 as m
 
+    for width in (64, 256, 1024, 4096):
+        row, slots = m.signed_row(width, width**5//4)
+        length = 16 * width**12 * isqrt(width)
+        tolerance = F(9, 8*isqrt(width))
+        for side in row:
+            load = F(abs(side), slots)
+            need(load*tolerance == F(3, 16), "actual signed affine comparison")
+            unavoidable = max(load-1, F(0)) / (2*(length-1))
+            need(unavoidable > 0 and 2*(length-1)*tolerance*unavoidable ==
+                 F(3, 16)-tolerance, "price from calibrated excess")
+            scaled = width**12 * unavoidable
+            need(0 < F(1, 192)-scaled < F(1, 32*isqrt(width)), "critical rate")
+        print("affine, both signs of row 66, n", width, "scaled excess", float(scaled))
     n = 4096
     labels = ("straight", "hidden0", "hidden1")
     records = [m.register(n, tag)(m.corner) for tag in labels]
@@ -445,7 +571,9 @@ if __name__ == "__main__":
     orders()
     repeated_slots()
     cuts()
-    expected = signed_runs()
+    ratio = calibration_reader()
+    ruler_tables(ratio)
+    expected = signed_runs(ratio)
     if args.clock:
         check_clock(expected)
     if args.field:
