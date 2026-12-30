@@ -189,6 +189,7 @@ label nor a digest supplied in a PR description grants permission. The command
 | `december-b` | `0b43411e51333bae73899e5faa390d2191b16b4becf41430c966b76bf7460fd6` | B1, B2, B4, B44-front and the original study (993 paths) |
 | `december-c` | `f4d15c57a9dd42ddd7553604692ee8dbd79a0a116e7087270e36ab5668990561` | C1 through C12 (1370 paths) |
 | `december-d` | `c6287c177b29da19b04abb97a4dfb760cea03589838b5d97739c98d3f8b2cc63` | D3, D4 and D8 through D23 (962 paths) |
+| `core-comparison-boundaries` | `cbc9ac528b1f8631d4a65f5679ba4c13cf6459eb8387f74ebacc71ef41cf4a97` | Frequency, recoding, saturation and capacity examples (7 paths) |
 | `core-agreement-and-row-error` | `22d07e79ebcbc1f0c1c33957b186610c1cf4b46add47eddf55820376309e37e4` | Report agreement, fibre descent and a four-coordinate error estimate (8 paths) |
 | `core-variation-focusing-and-mass` | `85c2109519a40c617d4a09bd33c500cc82acbbd3ab1cc975a265a067bb51c01c` | Metric variation, waves, focusing, ADM and Kerr–Newman examples (14 paths) |
 | `core-support` | `45d313b118f8eac0e8a384ea85f9a5847340fa3c934d67229c9e2b39c0684ac5` | Scoped Core Paper modules, finite tests and reading guide (37 paths) |

@@ -2363,6 +2363,9 @@ class AssemblyTests(unittest.TestCase):
     def test_agreement_and_row_error_draft_preserves_sources_and_existing_checks(self):
         self.check_example_batch("core-agreement-and-row-error", 8, 32, "vp_track32_condensed_positive_energy_kerr_newman.py")
 
+    def test_comparison_boundaries_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-comparison-boundaries", 7, 33, "vp_track33_two_verifier_condensed_gr_finish.py")
+
     def check_example_batch(self, batch, count, previous, script_before):
         import gr_drafts as d
 

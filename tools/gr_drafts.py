@@ -119,6 +119,10 @@ TRACK_BATCHES = {
         33: ("vp_track33_two_verifier_condensed_gr_finish.py",
              ("D0.Condensed.TwoVerifierReproducibilityDescent", "D0.Condensed.CondensedGRFinishRealization")),
     }),
+    "core-comparison-boundaries": ((33, "vp_track33_two_verifier_condensed_gr_finish.py"), {
+        34: ("vp_track34_two_verifier_contradiction_seams.py",
+             ("D0.Condensed.TwoVerifierContradictionSeams",)),
+    }),
 }
 
 
