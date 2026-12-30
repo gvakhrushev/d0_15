@@ -2115,15 +2115,20 @@ class AssemblyTests(unittest.TestCase):
         edit = ("100644", "100644", "M")
         reading = ("ONE_READING_RU.md", "check_one_reading.py", "one_reading.txt")
         reference = ("FIXED_COMPARISON_RU.md", "check_fixed_comparison.py")
-        both = {folder + name: add for name in reading + reference}
-        for key, names in (("december-m1-one-reading", reading),
-                           ("december-m1-fixed-comparison", reference)):
+        handover = ("HANDOVER_RU.md", "check_handover.py")
+        batches = (("december-m1-one-reading", reading),
+                   ("december-m1-fixed-comparison", reference),
+                   ("december-m1-handover", handover))
+        for key, names in batches:
             paths = {folder + name: add for name in names}
             self.assertEqual(d.check_paths(key, paths), d.GUIDE)
-            other = {p: add for p in both if p not in paths}
-            for wrong in (both, other):
-                with self.subTest(batch=key, files=wrong), self.assertRaises(ValueError):
-                    d.check_paths(key, wrong)
+            for other_key, group in batches:
+                if key == other_key:
+                    continue
+                other = {folder + name: add for name in group}
+                for wrong in (other, {**paths, **other}):
+                    with self.subTest(batch=key, files=wrong), self.assertRaises(ValueError):
+                        d.check_paths(key, wrong)
             for path in paths:
                 missing = paths.copy()
                 del missing[path]
