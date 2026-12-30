@@ -235,12 +235,13 @@ $2A(0{,}001)-A(0{,}002)$ с ожидаемым коэффициентом, гд�
 его оценку при указанном аргументе. Для сферы требуем абсолютную
 погрешность меньше $10^{-5}$, для произведения относительную меньше $10^{-6}$.
 
-Исходный снимок поверх `132538ae376c4dcf625a16e24458d67d5f0d1a4b` содержит три файла.
-До исправлений в доказательствах и проверках идентификаторы Git
-для радиального модуля, теплового модуля и программы были соответственно
-`bcf6ba7d1d34c01ea3938c935806ffe94a743782`,
-`2b04d53a3a666f899e9314db78e44f54e4aa93ac` и
-`a787565833b9405c5531356989cb017dd064fd77`.
+Для воспроизведения исходного расчёта доступны опубликованные версии
+[радиального модуля](https://github.com/gvakhrushev/d0_15/blob/25909eff7edb29b827d93462019fee8417deb04a/03_FORMALIZATION/D0/GRClosure/EinsteinMaxwellCoupling.lean),
+[теплового модуля](https://github.com/gvakhrushev/d0_15/blob/25909eff7edb29b827d93462019fee8417deb04a/03_FORMALIZATION/D0/GRClosure/CurvedSpectralActionA4.lean)
+и [программы](https://github.com/gvakhrushev/d0_15/blob/25909eff7edb29b827d93462019fee8417deb04a/04_CERTIFICATES/vp_track23_einstein_maxwell_spectral_a4.py).
+В [описании предварительного локального снимка](https://github.com/gvakhrushev/d0_15/blob/d76e1d86d1c506974e4081047f7530f7638e90a8/03_FORMALIZATION/D0/GRClosure/README.md#L238-L243)
+у всех трёх файлов другие идентификаторы Git. Для проверки именно
+опубликованной версии используйте ссылки выше.
 
 ## Что проверяет Track 24
 
@@ -268,12 +269,13 @@ $2A(0{,}001)-A(0{,}002)$ с ожидаемым коэффициентом, гд�
 выбор размерности из M1 остаются за пределами расчёта.
 
 [Конечные проверки](../../../04_CERTIFICATES/vp_track24_friedmann_gilkey_ym.py)
-относятся к снимку поверх `25909eff7edb29b827d93462019fee8417deb04a`.
-Идентификаторы исходных модулей и программы в Git —
-`6fc0a45f2c24ef20c3c259f091be43c3ad149c19`,
-`c81c229de51fecd278294c32e25a329ff8d982ec` и
-`63f70c59a51d05dd9010614c6b9112a9cbb85517`.
-Авторская версия для сверки — `31630f968a761c4a2f80c1b7ea221a88b41d5e4a`.
+можно сопоставить с опубликованными исходниками
+[модели FLRW](https://github.com/gvakhrushev/d0_15/blob/31630f968a761c4a2f80c1b7ea221a88b41d5e4a/03_FORMALIZATION/D0/GRClosure/EinsteinFriedmannCosmology.lean),
+[калибровочного слагаемого](https://github.com/gvakhrushev/d0_15/blob/31630f968a761c4a2f80c1b7ea221a88b41d5e4a/03_FORMALIZATION/D0/GRClosure/SpectralActionGaugeCurvature.lean)
+и [программы](https://github.com/gvakhrushev/d0_15/blob/31630f968a761c4a2f80c1b7ea221a88b41d5e4a/04_CERTIFICATES/vp_track24_friedmann_gilkey_ym.py).
+При сравнении с [предварительным локальным снимком](https://github.com/gvakhrushev/d0_15/blob/d76e1d86d1c506974e4081047f7530f7638e90a8/03_FORMALIZATION/D0/GRClosure/README.md#L270-L276)
+идентификаторы второго модуля и программы совпадают. У модуля FLRW
+другой идентификатор.
 
 ## Что проверяет Track 25
 
