@@ -2013,6 +2013,7 @@ class AssemblyTests(unittest.TestCase):
         edit = ("100644", "100644", "M")
         studies = {
             "december-m1-repetition": ("REPEAT_ORIGIN_RU.md", "check_repeat_origin.py"),
+            "december-m1-two-signs": ("TWO_SIGNS_RU.md", "check_two_signs.py", "two_signs.txt"),
             "december-m1-carried": ("CARRIED_RU.md", "check_carried.py", "carried.txt"),
         }
         for key, names in studies.items():
