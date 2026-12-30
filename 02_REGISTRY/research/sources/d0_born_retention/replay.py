@@ -16,8 +16,8 @@ PARENT = HERE.with_name("d0_born_splitter")
 # Parent 4cd75a78d7a9c80436a8db3d9fd2996838a51089, accepted in 70c9e25eb.
 CHECKER = "9664baaeac5c074b8f0d2609ac5dcd40e4999ec76f87cb3e697489bada0ce374"
 MANIFEST = "b484f4adfbb7fa8dab307acf20a2e570ca9ed09b8b75adddf1dd9a2fcc81937f"
-MODULES = "Route Answers Target Descent Three Interval Lottery Reader Criterion Example Relabel Agreement".split()
-TARGETS = "steer forced smaller vanishes three_zero no_three law_pick in_pool continues finishes two square_iff_pairs square_iff_single third_excluded zero_threshold inhabited common_table alternative agreement support recovered".split()
+MODULES = "Route Answers Target Descent Three Interval Lottery Reader Criterion Example Relabel Agreement Joint Coupling Bound One Shuffle Common Diagonal Upper".split()
+TARGETS = "steer forced smaller vanishes three_zero no_three law_pick in_pool continues finishes two square_iff_pairs square_iff_single third_excluded zero_threshold inhabited common_table alternative agreement support recovered change_pairing any_iff_keep any_zero pairs_and_pairing hide_marginals hidden_cost half_or_overlap robust_event robust_depth impossible_at_zero best_guess one_trial detect single_bit_iff pairs_and_bit exchange_bit flat_retains flat_pairs common_success common_failure diagonal_join diagonal_cost on_image honest_event overlap_event paired_union robust_implement twice_overlap".split()
 
 CONTROL = """
 open D0Audit.Splitter D0Audit.Splitter.Board D0Audit.Splitter.Board.Retention
@@ -46,6 +46,20 @@ example {P : VerificationProtocol} {code : Bool → P.State}
 example (h : Recover R A 0) : Recover R A 0 := by
   fail_if_success exact same_recovers R h
   exact h
+
+example {P : VerificationProtocol} {code : Bool → P.State}
+    (V : VerificationContract P) (diff : code false ≠ code true)
+    (init : D.amp s = start) (q : Singles A s) {ε : ℝ} (pass : Robust D P code ε)
+    (small : ε < 1/2) (h : H) (E : Finset Addr) :
+    |(∑ i ∈ E, D.out h i) - ∑ i ∈ E, ‖D.amp h i‖ ^ 2| ≤ ε := by
+  fail_if_success exact robust_event A V diff init q (ordinary pass) small h E
+  fail_if_success exact robust_event A V diff init q pass small.le h E
+  exact robust_event A V diff init q pass small h E
+
+example {P : VerificationProtocol} {code : Bool → P.State}
+    (V : VerificationContract P) (diff : code false ≠ code true)
+    (init : D.amp s = start) : ¬ CanKeep (flat D) P code := by
+  exact (common_failure A V diff init).2.2.1
 """
 
 
