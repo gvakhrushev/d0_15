@@ -630,12 +630,12 @@ theorem strict_three {A : Type} (S : Finset (List A))
   simp only [Finset.sum_const, nsmul_eq_mul, mul_one] at h
   linarith
 
-/-- A sufficient recurrence condition on the actual table: each destination
-has at most unit incoming mass.  w j s is the fraction of input words that
+/-- A sufficient recurrence condition on the actual table: each non-initial
+destination has at most unit incoming mass.  w j s is the fraction of input words that
 reach s at step j without a positive-time visit to the starting state. -/
 theorem balanced_return {C : Type} [Fintype C] (start : C)
     (p : C → C → ℝ) (nn : ∀ s t, 0 ≤ p s t)
-    (rows : ∀ s, ∑ t, p s t = 1) (cols : ∀ t, ∑ s, p s t ≤ 1)
+    (rows : ∀ s, ∑ t, p s t = 1) (cols : ∀ t, t ≠ start → ∑ s, p s t ≤ 1)
     (w : ℕ → C → ℝ) (pos : ∀ j t, 0 ≤ w j t)
     (initial : w 0 start = 1) (rest : ∀ t, t ≠ start → w 0 t = 0)
     (avoid : ∀ j, w (j+1) start = 0)
@@ -657,7 +657,7 @@ theorem balanced_return {C : Type} [Fintype C] (start : C)
       · rw [sum_range_succ', rest _ h, add_zero]
         simp_rw [fun i => step i t h]
         rw [Finset.sum_comm]
-        refine le_trans (sum_le_sum (fun s _ => ?_)) (cols t)
+        refine le_trans (sum_le_sum (fun s _ => ?_)) (cols t h)
         rw [← Finset.sum_mul]
         exact mul_le_of_le_one_left (nn s t) (ih s)
   have mono : Antitone (fun i => ∑ t, w i t) := by
@@ -688,6 +688,746 @@ theorem balanced_return {C : Type} [Fintype C] (start : C)
   have nz : (0:ℝ) ≤ N := Nat.cast_nonneg _
   nlinarith [mul_nonneg nz (show (0:ℝ) ≤ (∑ t, w N t) - 1/4 by linarith)]
 
+/-- The previous record may be held fixed separately for each candidate pair.
+A single common history for all states is not required. -/
+theorem common_past {W H C X Y : Type} (past : W → H) (state : W → C)
+    (move : C × X → Y × C)
+    (verifiedStep : Function.Injective (fun v : W × X =>
+      (past v.1, move (state v.1, v.2))))
+    (u v : C × X)
+    (shared : ∃ l r, state l = u.1 ∧ state r = v.1 ∧ past l = past r)
+    (same : move u = move v) : u = v := by
+  obtain ⟨l,r,hl,hr,eq⟩ := shared
+  have e : (l,u.2) = (r,v.2) := by
+    apply verifiedStep
+    change (past l, move (state l,u.2)) = (past r, move (state r,v.2))
+    rw [hl,hr,eq]
+    exact Prod.ext rfl same
+  exact Prod.ext (hl.symm.trans ((congrArg state (congrArg Prod.fst e)).trans hr))
+    (congrArg (fun z : W × X => z.2) e)
+
+theorem incoming_limit {W H C X Y : Type} [Fintype C] [Fintype X] [Fintype Y]
+    (past : W → H) (state : W → C) (move : C × X → Y × C)
+    (verifiedStep : Function.Injective (fun v : W × X =>
+      (past v.1, move (state v.1, v.2))))
+    (t : C) [DecidableEq C]
+    (share : ∀ u v : C × X, (move u).2 = t → (move v).2 = t →
+      ∃ l r, state l = u.1 ∧ state r = v.1 ∧ past l = past r) :
+    Fintype.card {u : C × X // (move u).2 = t} ≤ Fintype.card Y := by
+  apply Fintype.card_le_of_injective (fun u : {u : C × X // (move u).2 = t} =>
+    (move u.val).1)
+  intro u v h
+  exact Subtype.ext (common_past past state move verifiedStep u.val v.val
+    (share _ _ u.property v.property) (Prod.ext h (u.property.trans v.property.symm)))
+
+namespace Tape
+
+abbrev State := Fin 3
+abbrev Mark := Fin 4
+
+/-- State 0 is ready. In row 2, interchanging inputs 1 and 2 also hides the
+current input. In the main variant even the final input may be supplied. -/
+def tick (s : State) (x : Mark) : Mark × State :=
+  match s.val, x.val with
+  | 0,0 => (0,0)
+  | 0,1 => (0,1)
+  | 0,2 => (1,0)
+  | 0,_ => (2,0)
+  | 1,0 => (1,1)
+  | 1,1 => (2,1)
+  | 1,2 => (3,1)
+  | 1,_ => (3,2)
+  | _,0 => (0,2)
+  | _,1 => (0,1)
+  | _,2 => (2,2)
+  | _,_ => (1,2)
+
+/-- We store the most recent symbol at the head of each list. -/
+def trace : List Mark → List Mark × State
+  | [] => ([],0)
+  | x :: xs =>
+    let p := trace xs
+    let q := tick p.2 x
+    (q.1 :: p.1, q.2)
+
+def seen : List Mark → Bool
+  | [] => false
+  | x :: xs => decide (x = 3) || seen xs
+
+def allowed (b : Bool) (s : State) : Bool :=
+  if b then decide (s ≠ 0) else decide (s ≠ 2)
+
+theorem propagate : ∀ (b : Bool) (s : State) (x : Mark),
+    allowed b s = true →
+    allowed (decide ((tick s x).1 = 3) || b) (tick s x).2 = true := by decide
+
+theorem separated : ∀ (b : Bool) (s t : State) (x y : Mark),
+    allowed b s = true → allowed b t = true → tick s x = tick t y →
+    s = t ∧ x = y := by decide
+
+theorem reachable (xs : List Mark) : allowed (seen (trace xs).1) (trace xs).2 = true := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih => exact propagate _ _ x ih
+
+theorem trace_injective : Function.Injective trace := by
+  intro xs
+  induction xs with
+  | nil =>
+    rintro (_ | ⟨y,ys⟩) e
+    · rfl
+    · simp [trace] at e
+  | cons x xs ih =>
+    rintro (_ | ⟨y,ys⟩) e
+    · simp [trace] at e
+    · have htail : (trace xs).1 = (trace ys).1 :=
+        congrArg (fun p => p.1.tail) e
+      have hs : tick (trace xs).2 x = tick (trace ys).2 y :=
+        congrArg (fun p => (p.1.headD 0,p.2)) e
+      have ha := reachable xs
+      rw [htail] at ha
+      obtain ⟨hstate,hinput⟩ := separated _ _ _ _ _ ha (reachable ys) hs
+      exact congrArg₂ List.cons hinput (ih (Prod.ext htail hstate))
+
+def apparatus : VerificationProtocol where
+  State := List Mark
+  Record := List Mark × State
+  Line := Bool
+  Catalogue := Bool
+  stateDecidableEq := inferInstance
+  record := trace
+  compare := fun l _ x y => if l then decide (x ≠ y) else decide (y ≠ x)
+
+theorem witness : KillingTest apparatus where
+  prediction_violation := by
+    change ∃ x y : List Mark, x ≠ y
+    exact ⟨[0],[1],by decide⟩
+  two_witnesses := ⟨true,false,by simp⟩
+  runnable := ⟨false⟩
+  verdict := by
+    change ∀ (l _ : Bool) (x y : List Mark),
+      (if l then decide (trace x ≠ trace y) else decide (trace y ≠ trace x)) =
+      decide (x ≠ y)
+    intro l _ x y
+    cases l <;> simp [Ne, trace_injective.eq_iff, eq_comm]
+
+theorem zeros (k : ℕ) :
+    trace (List.replicate k 0 ++ [0,0]) = (List.replicate k 0 ++ [0,0],0) ∧
+    trace (List.replicate k 0 ++ [3,1]) = (List.replicate k 0 ++ [3,0],2) := by
+  induction k with
+  | zero => exact ⟨rfl,rfl⟩
+  | succ k ih =>
+    rw [List.replicate_succ, List.cons_append, List.cons_append]
+    simp only [trace, ih.1, ih.2]
+    exact ⟨rfl,rfl⟩
+
+theorem no_local_reader (k : ℕ) :
+    VerificationContract apparatus ∧
+    trace (1 :: (List.replicate k 0 ++ [0,0])) =
+      (List.replicate (k+1) 0 ++ [0,0],1) ∧
+    trace (1 :: (List.replicate k 0 ++ [3,1])) =
+      (List.replicate (k+1) 0 ++ [3,0],1) ∧
+    ¬ ∃ f : List Mark × State → State,
+      f (List.replicate (k+1) 0,1) = (trace (List.replicate k 0 ++ [0,0])).2 ∧
+      f (List.replicate (k+1) 0,1) = (trace (List.replicate k 0 ++ [3,1])).2 := by
+  obtain ⟨h0,h2⟩ := zeros k
+  refine ⟨witness.toContract, ?_, ?_, ?_⟩
+  · simp only [trace,h0,List.replicate_succ,List.cons_append]
+    rfl
+  · simp only [trace,h2,List.replicate_succ,List.cons_append]
+    rfl
+  · rw [h0,h2]
+    rintro ⟨f,h,g⟩
+    exact (by decide : (0:State) ≠ 2) (h.symm.trans g)
+
+theorem actual_last_input :
+    ∀ (s t : State) (x y : Mark), tick s x = tick t y → x = y := by decide
+
+/-- Permuting the labels of two inputs in just one state hides the last
+input as well. It leaves all reachable output/state pairs unchanged. -/
+def relabel (s : State) (x : Mark) : Mark :=
+  if s = 2 then (if x = 1 then 2 else if x = 2 then 1 else x) else x
+
+theorem variant :
+    (∀ s x, relabel s (relabel s x) = x) ∧
+    tick 0 (relabel 0 1) = tick 2 (relabel 2 2) ∧
+    (∀ s, relabel s 0 = 0) := by decide
+
+end Tape
+
+section TapeCount
+
+variable {U X Y C : Type} [Fintype U] [Fintype X] [Fintype Y]
+  [DecidableEq Y] [DecidableEq C]
+
+/-- U contains the possible pre-states for one fixed old tape. -/
+def nextStates (move : U × X → Y × C) (y : Y) : Finset C :=
+  (univ.filter fun v => (move v).1 = y).image fun v => (move v).2
+
+theorem tape_count (move : U × X → Y × C) (sep : Function.Injective move) :
+    (∑ y, (nextStates move y).card) = Fintype.card U * Fintype.card X := by
+  have eq (y : Y) : (nextStates move y).card =
+      (univ.filter fun v => (move v).1 = y).card := by
+    apply Finset.card_image_of_injOn
+    intro p hp q hq he
+    apply sep
+    exact Prod.ext ((Finset.mem_filter.mp hp).2.trans (Finset.mem_filter.mp hq).2.symm) he
+  simp_rw [eq]
+  rw [Finset.sum_card_fiberwise_eq_card_filter]
+  simp [Fintype.card_prod]
+
+theorem tape_bound [Nonempty U] (move : U × X → Y × C)
+    (sep : Function.Injective move)
+    (maximal : ∀ y, (nextStates move y).card ≤ Fintype.card U) :
+    Fintype.card X ≤ Fintype.card Y := by
+  have h := Finset.sum_le_sum (s := univ) (fun y _ => maximal y)
+  rw [tape_count move sep, Finset.sum_const, Finset.card_univ, smul_eq_mul,
+    Nat.mul_comm (Fintype.card Y)] at h
+  exact Nat.le_of_mul_le_mul_left h Fintype.card_pos
+
+end TapeCount
+
+/-- Four logical calls of the comparator, two possible verdicts. -/
+theorem four_calls {P : VerificationProtocol} (V : VerificationContract P) :
+    ∃ r : Bool → P.Record, Function.Injective r ∧
+      ∀ l c i j, P.compare l c (r i) (r j) = xor i j := by
+  obtain ⟨a,b,hab⟩ := V.state_nontrivial.exists_pair_ne
+  let u : Bool → P.State := fun i => if i then b else a
+  have hu : Function.Injective u := by
+    intro i j
+    cases i <;> cases j <;> simp [u, hab, Ne.symm hab]
+  refine ⟨P.record ∘ u,(record_injective V).comp hu,?_⟩
+  intro l c i j
+  simp only [Function.comp_apply, V.correct, Ne, hu.eq_iff]
+  cases i <;> cases j <;> decide
+
+namespace Cut
+
+/-- The visible leaf is L on 00 and 01, HL on 10, HH on 11. -/
+def leaf (p : PairBits) : Fin 3 := if p.1 then (if p.2 then 2 else 1) else 0
+def extra (p : PairBits) : Bool := !p.1 && p.2
+def recover (t : Fin 3) (e : Bool) : PairBits :=
+  if t = 0 then (false,e) else (true,decide (t = 2))
+
+theorem three_readings :
+    (∀ p, recover (leaf p) (extra p) = p) ∧
+    (∀ p, p ≠ (false,true) → recover (leaf p) false = p) ∧
+    leaf (false,false) = leaf (false,true) ∧
+    (∀ t, leaf (recover t false) = t) := by
+  refine ⟨?_,?_,rfl,by decide⟩
+  · rintro ⟨i,j⟩
+    cases i <;> cases j <;> rfl
+  · rintro ⟨i,j⟩
+    cases i <;> cases j <;> decide
+
+/-- On the all-L visible tape every n-bit second coordinate is still possible.
+If later comparisons distinguish it, a fixed finite side register cannot suffice. -/
+theorem no_uniform_memory (Z : Type) [Fintype Z] :
+    ¬ ∀ n : ℕ, ∃ enc : (Fin n → Bool) → Z, Function.Injective enc := by
+  intro h
+  obtain ⟨enc,he⟩ := h (Fintype.card Z)
+  have low := Fintype.card_le_of_injective enc he
+  simp at low
+  exact (Nat.not_le_of_gt (Nat.lt_two_pow_self (n := Fintype.card Z))) low
+
+/-- A fixed cut, all observable classes realised, arbitrary recoding allowed.
+The type of classes is determined by the required future answers. -/
+theorem exact_capacity {W R : Type} [Fintype R] [Nonempty R] (profile : W → R)
+    (onto : Function.Surjective profile) (b k : ℕ) :
+    (∃ (write : W → Fin b × Fin k) (read : Fin b × Fin k → R),
+      ∀ w, read (write w) = profile w) ↔ Fintype.card R ≤ b * k := by
+  classical
+  constructor
+  · rintro ⟨write,read,ok⟩
+    have h : Function.LeftInverse read (write ∘ Function.surjInv onto) := by
+      intro r
+      exact (ok _).trans (Function.surjInv_eq onto r)
+    simpa [Fintype.card_prod] using Fintype.card_le_of_injective _ h.injective
+  · intro h
+    obtain ⟨f⟩ : Nonempty (R ↪ Fin b × Fin k) :=
+      Function.Embedding.nonempty_of_card_le (by simpa [Fintype.card_prod] using h)
+    exact ⟨f ∘ profile, Function.invFun f, fun w => Function.leftInverse_invFun f.injective _⟩
+
+/-- u counts unavailable rows and j counts the reduction in the number of
+required profiles. The cut is frozen before looking for a code. -/
+theorem force_four {m u j r b k : ℕ} (count : r + j + u = 4*m)
+    (budget : r ≤ b*k) (marks : b ≤ 4) (gap : u+j+3*k < 4*m) : b = 4 := by
+  by_contra h
+  have low := Nat.mul_le_mul_right k (show b ≤ 3 by omega)
+  omega
+
+def admitted (m s x : ℕ) : Prop := s < m ∧ x < 4 ∧ ¬(x = 2 ∧ s+1 = m)
+
+def index (m s x : ℕ) : ℕ :=
+  if x = 0 then s else if x = 1 then m+s else if x = 2 then 2*m+s
+  else 3*m-1+(s-1)
+
+/-- Only old 0 versus old 1 under input 3 ceases to be a required distinction. -/
+theorem index_eq {m s t x y : ℕ} (hm : 2 ≤ m) (hs : admitted m s x) (ht : admitted m t y) :
+    index m s x = index m t y ↔ x = y ∧ (s = t ∨ (x = 3 ∧ s < 2 ∧ t < 2)) := by
+  unfold admitted at hs ht
+  unfold index
+  split_ifs <;> omega
+
+theorem index_range {m : ℕ} (hm : 2 ≤ m) (i : ℕ) :
+    (∃ s x, admitted m s x ∧ index m s x = i) ↔ i < 4*m-2 := by
+  constructor
+  · rintro ⟨s,x,h,rfl⟩
+    unfold admitted at h
+    unfold index
+    split_ifs <;> omega
+  · intro hi
+    by_cases h : i < m
+    · exact ⟨i,0,by unfold admitted; omega,by simp [index]⟩
+    by_cases h' : i < 2*m
+    · refine ⟨i-m,1,by unfold admitted; omega,?_⟩
+      simp [index]; omega
+    by_cases h'' : i < 3*m-1
+    · refine ⟨i-2*m,2,by unfold admitted; omega,?_⟩
+      simp [index]; omega
+    · refine ⟨i-(3*m-1)+1,3,by unfold admitted; omega,?_⟩
+      simp [index]; omega
+
+theorem five_six (m : ℕ) : 3*(m+1) < 4*m-2 ↔ 6 ≤ m := by omega
+
+end Cut
+
+namespace Prefix
+
+/-- Minimum possible maximal number of profiles on one printed prefix.
+There are four freely selectable profile extensions and at most three digits. -/
+def least : ℕ → ℕ
+  | 0 => 1
+  | n+1 => (4 * least n + 2) / 3
+
+/-- The common-prefix cut. No enumeration of distinct implementations is used. -/
+theorem cut {U C : Type} [Fintype U] [DecidableEq C]
+    (move : U × Fin 4 → Fin 3 × C) (sep : Function.Injective move)
+    (k : ℕ) (bound : ∀ y, (nextStates move y).card ≤ k) :
+    4 * Fintype.card U ≤ 3 * k := by
+  have h := Finset.sum_le_sum (s := univ) (fun y _ => bound y)
+  rw [tape_count move sep, Finset.sum_const, Finset.card_univ, smul_eq_mul,
+    Fintype.card_fin,Fintype.card_fin] at h
+  omega
+
+theorem necessary {m : ℕ → ℕ} (init : 1 ≤ m 0)
+    (step : ∀ n, 4 * m n ≤ 3 * m (n+1)) : ∀ n, least n ≤ m n
+  | 0 => init
+  | n+1 => by
+    have a := necessary init step n
+    have b := step n
+    rw [least]
+    omega
+
+theorem least_width (n : ℕ) :
+    least 0 = 1 ∧ 0 < least n ∧ least n ≤ least (n+1) ∧
+    least (n+1) ≤ 4 * least n ∧ 4 * least n ≤ 3 * least (n+1) := by
+  have pos : 0 < least n := by
+    induction n with
+    | zero => decide
+    | succ n ih => rw [least]; omega
+  refine ⟨rfl,pos,?_⟩
+  rw [least]
+  omega
+
+theorem no_strict_horizon (n : ℕ) : 4^n ≤ 3^n * least n := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    rw [pow_succ, pow_succ, Nat.mul_assoc]
+    calc
+      _ ≤ (3^n * least n) * 4 := Nat.mul_le_mul_right 4 ih
+      _ = 3^n * (4 * least n) := by ring
+      _ ≤ _ := Nat.mul_le_mul_left _ (least_width n).2.2.2.2
+
+/-- Tight one-time bound, without having to preserve earlier digits. -/
+def block (n : ℕ) := (4^n + 3^n - 1) / 3^n
+
+theorem block_le (n w : ℕ) : block n ≤ w ↔ 4^n ≤ 3^n * w := by
+  have hp : 0 < (3:ℕ)^n := by positivity
+  rw [block, ← Nat.lt_succ_iff, Nat.div_lt_iff_lt_mul hp, Nat.succ_mul, Nat.mul_comm w]
+  omega
+
+theorem block_width (n : ℕ) :
+    block 0 = 1 ∧ 0 < block n ∧ block n ≤ block (n+1) ∧
+    block (n+1) ≤ 4 * block n ∧ 4^n ≤ 3^n * block n := by
+  have good (j : ℕ) := (block_le j (block j)).mp le_rfl
+  have h := good n
+  have g := good (n+1)
+  rw [pow_succ, pow_succ] at g
+  have hn : 0 < 4^n := by positivity
+  refine ⟨rfl,?_,(block_le _ _).mpr ?_,(block_le _ _).mpr ?_,h⟩
+  · by_contra! e
+    rw [Nat.eq_zero_of_le_zero e, Nat.mul_zero] at h
+    omega
+  · rw [mul_right_comm (3^n)] at g
+    omega
+  · rw [pow_succ, pow_succ]
+    nlinarith [Nat.zero_le (3^n * block n)]
+
+theorem strict_prefix_gap : block 2 = 2 ∧ least 2 = 3 ∧
+    ¬ ∃ m : ℕ → ℕ, 1 ≤ m 0 ∧ (∀ n, 4*m n ≤ 3*m (n+1)) ∧ m 2 ≤ block 2 := by
+  refine ⟨by decide, by decide, ?_⟩
+  rintro ⟨m,h,s,b⟩
+  exact (by decide : ¬ least 2 ≤ block 2) ((necessary h s 2).trans b)
+
+abbrev Digit := Fin 4
+abbrev Output := List ℕ × ℕ
+
+/-- Newest digit at the head. The capacity schedule w is fixed in advance. -/
+def write (w : ℕ → ℕ) : List Digit → Output
+  | [] => ([],0)
+  | x :: xs =>
+    let prev := write w xs
+    let v := 4*prev.2 + x.val
+    let t := w (xs.length+1)
+    (v / t :: prev.1,v % t)
+
+theorem read_unique (w : ℕ → ℕ) : Function.Injective (write w) := by
+  have size (xs : List Digit) : (write w xs).1.length = xs.length := by
+    induction xs with
+    | nil => rfl
+    | cons x xs ih => simp [write,ih]
+  intro xs ys
+  induction xs generalizing ys with
+  | nil =>
+    cases ys with
+    | nil => exact fun _ => rfl
+    | cons y ys => simp [write]
+  | cons x xs ih =>
+    cases ys with
+    | nil => simp [write]
+    | cons y ys =>
+      intro hh
+      have len : xs.length = ys.length := by
+        have he := congrArg (fun p : Output => p.1.length) hh
+        simpa only [size, List.length_cons, Nat.succ.injEq] using he
+      simp only [write, len, Prod.mk.injEq, List.cons.injEq] at hh
+      obtain ⟨⟨hd,ht⟩,hr⟩ := hh
+      have h : 4*(write w xs).2 + x.val = 4*(write w ys).2 + y.val := by
+        let t := w (ys.length+1)
+        exact (Nat.div_add_mod (4*(write w xs).2 + x.val) t).symm.trans
+          ((congrArg₂ (fun a b => t*a+b) hd hr).trans
+            (Nat.div_add_mod (4*(write w ys).2 + y.val) t))
+      have hx : x = y := Fin.ext (by omega)
+      have hs : (write w xs).2 = (write w ys).2 := by omega
+      exact congrArg₂ List.cons hx (ih (Prod.ext ht hs))
+
+theorem within (w : ℕ → ℕ) (b : ℕ) (init : w 0 = 1) (positive : ∀ n, 0 < w n)
+    (capacity : ∀ n, 4*w n ≤ b*w (n+1)) (xs : List Digit) :
+    (write w xs).2 < w xs.length ∧ ∀ d ∈ (write w xs).1, d < b := by
+  induction xs with
+  | nil => simp [write,init]
+  | cons x xs ih =>
+    simp only [write, List.length_cons, List.forall_mem_cons]
+    refine ⟨Nat.mod_lt _ (positive _), (Nat.div_lt_iff_lt_mul (positive _)).mpr ?_, ih.2⟩
+    exact lt_of_lt_of_le (by have := ih.1; omega) (capacity xs.length)
+
+/-- Each auxiliary value is actually reachable with exactly the same visible tape. -/
+theorem zero_tape (w : ℕ → ℕ) (init : w 0 = 1) (growth : ∀ n, w (n+1) ≤ 4*w n)
+    (n s : ℕ) (hs : s < w n) :
+    ∃ xs : List Digit, xs.length = n ∧ write w xs = (List.replicate n 0,s) := by
+  induction n generalizing s with
+  | zero =>
+    rw [init] at hs
+    have : s = 0 := by omega
+    exact ⟨[],rfl,by simp [write,this]⟩
+  | succ n ih =>
+    obtain ⟨xs,hl,he⟩ := ih (s/4) (by have := growth n; omega)
+    refine ⟨⟨s%4,by omega⟩ :: xs,by simp [hl],?_⟩
+    have recov : 4*(s/4) + s%4 = s := by omega
+    simp only [write,he,hl,recov,Nat.div_eq_of_lt hs,Nat.mod_eq_of_lt hs,List.replicate_succ]
+
+def instrument (w : ℕ → ℕ) : VerificationProtocol where
+  State := List Digit
+  Record := Output
+  Line := Bool
+  Catalogue := Bool
+  stateDecidableEq := inferInstance
+  record := write w
+  compare := fun l _ x y => if l then decide (x ≠ y) else decide (y ≠ x)
+
+theorem verified_print (w : ℕ → ℕ) : KillingTest (instrument w) where
+  prediction_violation := by
+    change ∃ x y : List Digit, x ≠ y
+    exact ⟨[],[0],by decide⟩
+  two_witnesses := ⟨true,false,by simp⟩
+  runnable := ⟨false⟩
+  verdict := by
+    change ∀ (l _ : Bool) (x y : List Digit),
+      (if l then decide (write w x ≠ write w y) else decide (write w y ≠ write w x)) =
+      decide (x ≠ y)
+    intro l _ x y
+    cases l <;> simp [Ne,(read_unique w).eq_iff,eq_comm]
+
+theorem ternary :
+    VerificationContract (instrument least) ∧
+    (∀ xs, (write least xs).2 < least xs.length ∧ ∀ d ∈ (write least xs).1, d < 3) ∧
+    (∀ n s, s < least n → ∃ xs : List Digit, xs.length = n ∧
+      write least xs = (List.replicate n 0,s)) ∧ ∀ n, 4^n ≤ 3^n * least n :=
+  ⟨(verified_print _).toContract,
+    within least 3 rfl (fun n => (least_width n).2.1) (fun n => (least_width n).2.2.2.2),
+    zero_tape least rfl (fun n => (least_width n).2.2.2.1), no_strict_horizon⟩
+
+theorem four_required :
+    VerificationContract (instrument block) ∧
+    (∀ xs, (write block xs).2 < block xs.length ∧ ∀ d ∈ (write block xs).1, d < 4) ∧
+    (∀ n s, s < block n → ∃ xs : List Digit, xs.length = n ∧
+      write block xs = (List.replicate n 0,s)) ∧
+    (∀ n, 4^n ≤ 3^n * block n) ∧ block 2 < least 2 :=
+  ⟨(verified_print _).toContract,
+    within block 4 rfl (fun n => (block_width n).2.1)
+      (fun n => Nat.mul_le_mul_left _ (block_width n).2.2.1),
+    zero_tape block rfl (fun n => (block_width n).2.2.2.1),
+    fun n => (block_width n).2.2.2.2, by decide⟩
+
+end Prefix
+
+
+namespace Marks
+
+/-- A physical mark and a free message are different projections of the same runs.
+If the mark admits four values at most, one-way recovery of the required profile
+from the mark alone suffices for a fixed relabeling, and is also necessary. -/
+theorem same_runs {W B : Type} [Fintype B] (small : Fintype.card B ≤ 4)
+    (profile code : W → Fin 4) (mark : W → B)
+    (full : Function.Surjective profile) (decode : Fin 4 → Fin 4)
+    (good : ∀ w, decode (code w) = profile w) :
+    (∀ u v, mark u = mark v → profile u = profile v) ↔
+      ∃ e : Fin 4 ≃ B, ∀ w, e (code w) = mark w := by
+  constructor
+  · intro h
+    obtain ⟨read,ok⟩ := (read_iff mark profile).mpr h
+    have rc : Function.Surjective read := by
+      intro p
+      obtain ⟨w,rfl⟩ := full p
+      exact ⟨mark w,ok w⟩
+    have dc : Function.Surjective decode := by
+      intro p
+      obtain ⟨w,rfl⟩ := full p
+      exact ⟨code w,good w⟩
+    have rb := (Fintype.bijective_iff_surjective_and_card read).mpr
+      ⟨rc,le_antisymm (by simpa using small) (Fintype.card_le_of_surjective read rc)⟩
+    have db := (Fintype.bijective_iff_surjective_and_card decode).mpr ⟨dc,rfl⟩
+    let e := Equiv.ofBijective read rb
+    refine ⟨(Equiv.ofBijective decode db).trans e.symm,fun w => ?_⟩
+    change e.symm (decode (code w)) = mark w
+    exact e.symm_apply_eq.mpr ((good w).trans (ok w).symm)
+  · rintro ⟨e,he⟩ u v eq
+    rw [← good,← good]
+    exact congrArg decode (e.injective ((he u).trans (eq.trans (he v).symm)))
+
+/-- Every tiling with t ≥ r tiles carries exactly the same number of periodic
+bit assignments. The bound on t is essential for reading the complete seed. -/
+def periodic (r t : ℕ) :=
+  {f : Fin t → Bool // ∀ i j : Fin t, i.val % r = j.val % r → f i = f j}
+
+def periodicEquiv (r t : ℕ) (hr : 0 < r) (ht : r ≤ t) :
+    (Fin r → Bool) ≃ periodic r t where
+  toFun u := ⟨fun i => u ⟨i.val % r, Nat.mod_lt _ hr⟩,
+    fun i j h => congrArg u (Fin.ext h)⟩
+  invFun f := fun j => f.1 (Fin.castLE ht j)
+  left_inv u := by
+    funext j
+    exact congrArg u (Fin.ext (Nat.mod_eq_of_lt j.isLt))
+  right_inv f := by
+    apply Subtype.ext
+    funext j
+    apply f.2
+    exact Nat.mod_mod _ _
+
+theorem count (r t : ℕ) (hr : 0 < r) (ht : r ≤ t) :
+    Nat.card (periodic r t) = 2^r := by
+  rw [Nat.card_congr (periodicEquiv r t hr ht).symm, Nat.card_eq_fintype_card]
+  simp
+
+/-- The two equal leaves and the smaller positive leaf distinguish precisely
+four proper event masses. This does not count the labels of either tile. -/
+theorem four_profile (a b : ℕ) (hb : 0 < b) (h : b < a) :
+    good (values a a b) ∧ (values a a b).card = 4 := by
+  have h4 : (values a a b).card = 4 := by
+    have rep : values a a b = {a,b,a+a,a+b} := by
+      ext x
+      simp only [values,Finset.mem_insert,Finset.mem_singleton]
+      tauto
+    rw [rep]
+    iterate 3
+      rw [Finset.card_insert_of_notMem (by simp only [Finset.mem_insert,Finset.mem_singleton]; omega)]
+    rfl
+  exact ⟨good_of_card (by omega),h4⟩
+
+theorem fewer_marks :
+    good (values 3 3 2) ∧ (values 3 3 2).card > 3 * 1 ∧
+    ¬ ∃ f : Fin 4 → Bool, Function.Injective f := by
+  obtain ⟨ok,h⟩ := four_profile 3 2 (by decide) (by decide)
+  refine ⟨ok, by omega, ?_⟩
+  rintro ⟨f,hf⟩
+  have := Fintype.card_le_of_injective f hf
+  simp at this
+
+end Marks
+
+
+namespace Turn
+
+/-- An edge carries the signed increment for the fixed question, including its
+old condition. No probability distribution or ordering of edges is supplied. -/
+inductive Route {V : Type} (E : V → V → ℤ → Prop) : V → V → ℤ → Prop
+  | rest (x : V) : Route E x x 0
+  | edge {x y : V} {d : ℤ} : E x y d → Route E x y d
+  | join {x y z : V} {a b : ℤ} : Route E x y a → Route E y z b → Route E x z (a+b)
+
+theorem telescope {V : Type} {E : V → V → ℤ → Prop} (f : V → ℤ)
+    (edge : ∀ x y d, E x y d → d = f y - f x) {x y : V} {d : ℤ} (p : Route E x y d) :
+    d = f y - f x := by
+  induction p with
+  | rest => omega
+  | edge h => exact edge _ _ _ h
+  | join _ _ h g => omega
+
+theorem closed_iff {V : Type} (E : V → V → ℤ → Prop) (r : V)
+    (toState : ∀ x, ∃ a, Route E r x a) (fromState : ∀ x, ∃ b, Route E x r b) :
+    (∀ d, Route E r r d → d = 0) ↔
+    ∃ f : V → ℤ, ∀ x y d, E x y d → d = f y - f x := by
+  constructor
+  · intro zero
+    choose f hf using toState
+    refine ⟨f,fun x y d e => ?_⟩
+    obtain ⟨b,hb⟩ := fromState y
+    have one := zero _ ((hf y).join hb)
+    have two := zero _ (((hf x).join (.edge e)).join hb)
+    omega
+  · rintro ⟨f,h⟩ d p
+    have := telescope f h p
+    omega
+
+theorem stationary {V X : Type} [Fintype X] (src dst : X → V) (weight : X → ℝ)
+    (keep : ∀ g : V → ℝ, ∑ e, weight e * g (dst e) = ∑ e, weight e * g (src e))
+    (f : V → ℤ) (d : X → ℤ) (grad : ∀ e, d e = f (dst e) - f (src e)) :
+    ∑ e, weight e * (d e : ℝ) = 0 := by
+  simp_rw [grad, Int.cast_sub, mul_sub]
+  rw [Finset.sum_sub_distrib,keep (fun v => (f v : ℝ)),sub_self]
+
+/-- Complete legal transitions, parsed into atoms of one or two cells. -/
+inductive Atom
+  | h | l | splitL | joinHH
+  deriving DecidableEq
+
+def undo : Atom → Atom
+  | .h => .h
+  | .l => .l
+  | .splitL => .joinHH
+  | .joinHH => .splitL
+
+def source : Atom → List Bool
+  | .h => [true]
+  | .l | .splitL => [false]
+  | .joinHH => [true,true]
+
+theorem reverse_tick : Function.Involutive (List.map undo) := by
+  intro xs
+  have hu : undo ∘ undo = id := by funext a; cases a <;> rfl
+  simp [List.map_map,hu]
+
+def steps : ℕ → List (List Atom)
+  | 0 => [[]]
+  | 1 => [[.h]]
+  | n+2 =>
+    (steps (n+1)).map (Atom.h :: ·) ++
+    (steps n).map (Atom.l :: ·) ++
+    (steps n).map (Atom.splitL :: ·) ++
+    (steps n).map (Atom.joinHH :: ·)
+
+def Z : ℕ → ℕ
+  | 0 => 1
+  | 1 => 1
+  | n+2 => Z (n+1) + 3*Z n
+
+theorem number : ∀ n, (steps n).length = Z n
+  | 0 => rfl
+  | 1 => rfl
+  | n+2 => by
+    simp only [steps,List.length_append,List.length_map,number (n+1),number n]
+    rw [Z]
+    omega
+
+theorem pos : ∀ n, 0 < Z n
+  | 0 => by decide
+  | 1 => by decide
+  | n+2 => by
+    have h := pos (n+1)
+    rw [Z]
+    omega
+
+def leaves (xs : List Atom) : Fin 3 :=
+  match xs.flatMap source with
+  | false :: _ => 0
+  | true :: true :: _ => 1
+  | _ => 2
+
+def count (n : ℕ) (leaf : Fin 3) :=
+  ((steps n).filter (fun w => decide (leaves w = leaf))).length
+
+def flux (n : ℕ) (a : Atom) :=
+  ((steps n).filter (fun w => decide (w.head? = some a))).length
+
+theorem five :
+    (steps 5).length = 40 ∧
+    flux 5 .splitL = 7 ∧ flux 5 .joinHH = 7 ∧
+    count 5 0 = 14 ∧ count 5 1 = 18 ∧ count 5 2 = 8 ∧
+    good (values (count 5 0) (count 5 1) (count 5 2)) ∧
+    count 5 0 ≠ count 5 1 := by
+  exact ⟨by decide,by decide,by decide,by decide,by decide,by decide,
+    good_of_card (by decide),by decide⟩
+
+/-- Coefficients for a given source prefix. The second component allows
+the last H of the prefix to be paired with the first H of the suffix. -/
+def addH (w : ℕ × ℕ) := (w.1 + w.2,w.1)
+def addL (w : ℕ × ℕ) := (2*w.1,0)
+def mass (w : ℕ × ℕ) (n : ℕ) := w.1 * Z (n+1) + w.2 * Z n
+
+theorem difference (w : ℕ × ℕ) (n : ℕ) :
+    mass (addH (addH w)) n = mass (addL w) n +
+      w.2 * Z (n+1) + (w.1+w.2) * Z n := by
+  simp only [mass,addH,addL]
+  ring
+
+theorem strict (w : ℕ × ℕ) (hw : 0 < w.1) (n : ℕ) :
+    mass (addL w) n < mass (addH (addH w)) n := by
+  have h := Nat.mul_pos (show 0 < w.1 + w.2 by omega) (pos n)
+  rw [difference]
+  omega
+
+theorem limit_gap (t a b : ℝ) (ht : 0 < t) (ha : 0 < a) (hb : 0 ≤ b) :
+    0 < t^2 * (b + t*(a+b))/(a + t*b) := by positivity
+
+/-- The two orders after fixing all other outcomes imply symmetry and
+the Fibonacci relation. No normalization or independence is assumed. -/
+theorem two_orders (hh hl lh ll : ℝ) :
+    lh+ll = hh ∧ hl+ll = hh ↔ hl = lh ∧ hh = hl+ll := by
+  constructor <;> rintro ⟨h,g⟩ <;> constructor <;> linarith
+
+def completion (a b : ℕ) : ℕ → ℕ
+  | 0 => b
+  | 1 => a
+  | j+2 => completion a b (j+1) + completion a b j
+
+theorem fib_form (a b n : ℕ) :
+    completion a b (n+1) = Nat.fib (n+1) * a + Nat.fib n * b := by
+  induction n using Nat.twoStepInduction with
+  | zero => simp [completion]
+  | one => simp [completion]
+  | more n h g =>
+    change completion a b (n+1+2) = _
+    rw [completion,g,h]
+    change Nat.fib (n+2)*a + Nat.fib (n+1)*b + (Nat.fib (n+1)*a + Nat.fib n*b) =
+      Nat.fib (n+1+2)*a + Nat.fib (n+2)*b
+    rw [Nat.fib_add_two (n := n+1),Nat.fib_add_two (n := n)]
+    ring
+
+end Turn
+
+
 end D0.EventMemory.Scope
 #print axioms D0.EventMemory.Scope.verification_does_not_force_four
 #print axioms D0.EventMemory.Scope.pair_data_insufficient
@@ -717,3 +1457,38 @@ end D0.EventMemory.Scope
 #print axioms D0.EventMemory.Scope.verified_no_return
 #print axioms D0.EventMemory.Scope.strict_three
 #print axioms D0.EventMemory.Scope.balanced_return
+#print axioms D0.EventMemory.Scope.common_past
+#print axioms D0.EventMemory.Scope.incoming_limit
+#print axioms D0.EventMemory.Scope.Tape.trace_injective
+#print axioms D0.EventMemory.Scope.Tape.no_local_reader
+#print axioms D0.EventMemory.Scope.Tape.actual_last_input
+#print axioms D0.EventMemory.Scope.Tape.variant
+#print axioms D0.EventMemory.Scope.tape_count
+#print axioms D0.EventMemory.Scope.tape_bound
+#print axioms D0.EventMemory.Scope.four_calls
+#print axioms D0.EventMemory.Scope.Cut.three_readings
+#print axioms D0.EventMemory.Scope.Cut.no_uniform_memory
+#print axioms D0.EventMemory.Scope.Cut.exact_capacity
+#print axioms D0.EventMemory.Scope.Cut.force_four
+#print axioms D0.EventMemory.Scope.Cut.index_eq
+#print axioms D0.EventMemory.Scope.Cut.index_range
+#print axioms D0.EventMemory.Scope.Cut.five_six
+#print axioms D0.EventMemory.Scope.Prefix.cut
+#print axioms D0.EventMemory.Scope.Prefix.necessary
+#print axioms D0.EventMemory.Scope.Prefix.strict_prefix_gap
+#print axioms D0.EventMemory.Scope.Prefix.ternary
+#print axioms D0.EventMemory.Scope.Prefix.four_required
+#print axioms D0.EventMemory.Scope.Marks.same_runs
+#print axioms D0.EventMemory.Scope.Marks.count
+#print axioms D0.EventMemory.Scope.Marks.four_profile
+#print axioms D0.EventMemory.Scope.Marks.fewer_marks
+#print axioms D0.EventMemory.Scope.Turn.closed_iff
+#print axioms D0.EventMemory.Scope.Turn.stationary
+#print axioms D0.EventMemory.Scope.Turn.reverse_tick
+#print axioms D0.EventMemory.Scope.Turn.number
+#print axioms D0.EventMemory.Scope.Turn.five
+#print axioms D0.EventMemory.Scope.Turn.difference
+#print axioms D0.EventMemory.Scope.Turn.strict
+#print axioms D0.EventMemory.Scope.Turn.limit_gap
+#print axioms D0.EventMemory.Scope.Turn.two_orders
+#print axioms D0.EventMemory.Scope.Turn.fib_form
