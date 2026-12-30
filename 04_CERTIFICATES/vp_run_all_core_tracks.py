@@ -53,6 +53,7 @@ CORE_TRACK_CERTIFICATES: list[tuple[str, str]] = [
     ("Track 30", "vp_track30_condensed_variational_gr_wave.py"),
     ("Track 31", "vp_track31_condensed_adm_raychaudhuri.py"),
     ("Track 32", "vp_track32_condensed_positive_energy_kerr_newman.py"),
+    ("Track 33", "vp_track33_two_verifier_condensed_gr_finish.py"),
 ]
 
 
