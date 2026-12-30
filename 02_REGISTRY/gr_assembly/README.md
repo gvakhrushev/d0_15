@@ -211,6 +211,7 @@ label nor a digest supplied in a PR description grants permission. The command
 | `experiment-references` | `0e12d9ae27193be0e37a076ff557ab6ac35794dbf96ba8dff3e8204c5b544980` | Historical sources and the scope of finite experiments in [PR 630](https://github.com/gvakhrushev/d0_15/pull/630) |
 | `affine-replay` | `b6f0c6922484e2a1b95cc160918c9ce40c559e704514d08bba986b724eeb193d` | Repeat just the three exact computations in [#566](https://github.com/gvakhrushev/d0_15/pull/566) (3 existing programs) |
 | `december-links` | `274e9cf6b1ba6419bbc55b69eccd5c5ec010a88d2c3ec6aa5812c3e6058d6573` | Pin twelve research links and correct five line ranges in existing draft text (16 paths) |
+| `core-published-examples` | `d7dfccd6a067d258dd558f9ce07e5137084b47c728bf02804eaf23353c12a924` | Locate the six published source files of Tracks 23 and 24 in the guide (one file) |
 | `core-prefix-arithmetic` | `e1c061de3e8b1577610148188f221b4c2a87e4b7d7c2e7eedf7c27d766531dc3` | Preserve coordinate differences and matrix rank in the finite examples of Tracks 28 and 29 (2 existing programs) |
 | `core-regressions` | `a6b903819493366e8b46e2741555620e2f355251a03b235c532caa46bce45d15` | Exact R5 bounds and numerical checks for Tracks 10, 21, 22 and 23, with their guide and inventory (7 paths) |
 | `comparison-archive` | `d88fea7b0e0c85552f2217abde4c3bccace38fb44ea4f8f831d79007f879b8a8` | Preparation, observation and comparison from [PR 535](https://github.com/gvakhrushev/d0_15/pull/535), first reviewed snapshot (40 additions) |

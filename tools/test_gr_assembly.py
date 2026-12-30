@@ -1916,6 +1916,20 @@ class AssemblyTests(unittest.TestCase):
             with self.subTest(extra=p), self.assertRaises(ValueError):
                 d.check_paths(key, {**paths, p: edit})
 
+    def test_published_example_links_only_change_the_existing_guide(self):
+        import gr_drafts as d
+
+        batch = "core-published-examples"
+        edit = ("100644", "100644", "M")
+        paths = {d.CORE_NOTICE: edit}
+        self.assertEqual(d.check_paths(batch, paths), d.CORE_NOTICE)
+        for invalid in ({}, {d.GUIDE: edit}, {**paths, d.TRACK_RUNNER: edit},
+                        {d.CORE_NOTICE: ("000000", "100644", "A")},
+                        {d.CORE_NOTICE: ("100644", "100755", "M")},
+                        {d.CORE_NOTICE: ("100644", "120000", "T")}):
+            with self.subTest(paths=invalid), self.assertRaises(ValueError):
+                d.check_paths(batch, invalid)
+
     def test_prefix_arithmetic_only_updates_the_two_existing_programs(self):
         import gr_drafts as d
 

@@ -329,6 +329,10 @@ def check_paths(batch, paths):
         if paths != expected:
             raise ValueError("Only the sixteen reviewed documents may receive link fixes")
         return B_NOTICE
+    if batch == "core-published-examples":
+        if paths != {CORE_NOTICE: ("100644", "100644", "M")}:
+            raise ValueError("Only the reviewed source links in the core guide may change")
+        return CORE_NOTICE
     if batch == "core-prefix-arithmetic":
         files = ("04_CERTIFICATES/vp_track28_condensed_liquid_propinquity.py",
                  "04_CERTIFICATES/vp_track29_condensed_to_gr.py")
