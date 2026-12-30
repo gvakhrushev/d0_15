@@ -2,6 +2,7 @@ import D0.Condensed.IncrementMetricPrecision
 import D0.Condensed.IncrementMetricMissing
 import D0.Condensed.IncrementMetricRisk
 import D0.Condensed.IncrementMetricControls
+import D0.Condensed.IncrementMetricGolden
 
 /-!
 # Metric readings from differences on a common carrier
@@ -34,8 +35,10 @@ theorem experiment {R : Report} (h : Checks R) :
     let A := response (paired (decode R))
     ∃ v : Data 1 (13/40) D0Continuum,
       (∀ n x, instrument (vecOfSym4 (v.stage n x)) = values R n x) ∧
-      (∀ n x a b, restore (values R n x) a b = minkowski4 a b -
-        (pack zero_lt_one le_rfl (v.stream (sym4Index a b))).val.star n x) ∧
+      (∀ n x a b, let μ := pack zero_lt_one le_rfl (v.stream (sym4Index a b))
+        restore (values R n x) a b = minkowski4 a b - μ.val.star n x ∧
+        restore (values R n x) a b = minkowski4 a b -
+          (Golden.plus zero_lt_one le_rfl μ x n - Golden.minus zero_lt_one le_rfl μ x n)) ∧
       TendstoUniformly v.stage v.endpoint atTop ∧ Continuous v.endpoint ∧
       (∀ x, (v.endpoint x).det ≤ -(27/1600) ∧ Split (v.endpoint x)) ∧
       (∃ cf : CondensedLorentzianCoframe D0Continuum,
@@ -53,9 +56,10 @@ theorem experiment {R : Report} (h : Checks R) :
     exact (hv n x).trans (restore_values R n x)
   refine ⟨v, hi, ?_, ht, hc, hg, hf, exact_iff zero_lt_one le_rfl he,
     fun _ _ start last ε => residue_iff zero_lt_one le_rfl he start last ε⟩
-  intro n x a b
+  intro n x a b μ
   rw [← hv]
-  exact v.measure_read zero_lt_one le_rfl n x a b
+  exact ⟨v.measure_read zero_lt_one le_rfl n x a b,
+    Golden.metric_read zero_lt_one le_rfl v x n a b⟩
 
 end Archive
 

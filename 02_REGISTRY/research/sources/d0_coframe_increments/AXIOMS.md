@@ -14,6 +14,11 @@ open D0.Condensed.IncrementMetric
 #print axioms Data.pull_endpoint
 #print axioms Data.telescope
 #print axioms measure_limit
+#print axioms Golden.diff
+#print axioms Golden.visible_even
+#print axioms Golden.odd_iff
+#print axioms Golden.metric_read
+#print axioms Golden.metric_limit
 #print axioms Data.uniform_iff_total_continuous
 #print axioms Data.tail_error
 #print axioms Data.uniform_stage
@@ -62,7 +67,7 @@ LEAN
 )
 ```
 
-Все 49 запросов дали только стандартные `propext`, `Classical.choice` и
+Все 54 запроса дали только стандартные `propext`, `Classical.choice` и
 `Quot.sound`. Вывод ниже относится к импортированным доказательствам.
 Проверка не устанавливает физическую реализуемость протокола.
 
@@ -72,6 +77,11 @@ LEAN
 'D0.Condensed.IncrementMetric.Data.pull_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.Condensed.IncrementMetric.Data.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.Condensed.IncrementMetric.measure_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.IncrementMetric.Golden.diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.IncrementMetric.Golden.visible_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.IncrementMetric.Golden.odd_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.IncrementMetric.Golden.metric_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D0.Condensed.IncrementMetric.Golden.metric_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'D0.Condensed.IncrementMetric.Data.uniform_iff_total_continuous' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
