@@ -8,8 +8,8 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 |---|---|---|---|---|---|---|
 | CONTROL | 1 | 0 | 0 | 1 | 2 | 1 / 2 |
 | EXPENSIVE | 3 | 0 | 0 | 0 | 3 | 0 / 3 |
-| WORKER | 3 | 0 | 0 | 0 | 3 | 0 / 10 |
-| **Total** | **7** | **0** | **0** | **1** | **8** | **1 / 15** |
+| WORKER | 2 | 1 | 0 | 0 | 3 | 1 / 10 |
+| **Total** | **6** | **1** | **0** | **1** | **8** | **2 / 15** |
 
 ## Очередь для агентов
 
@@ -20,7 +20,7 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 | Трек | Задание | Состояние в этой версии |
 |---|---|---|
 | books | [WRK-D0-MATERIALS-CLEANUP](tasks/WRK-D0-MATERIALS-CLEANUP.md) | PLANNED |
-| operators | [WRK-D0-COFRAME-INCREMENTS](tasks/WRK-D0-COFRAME-INCREMENTS.md) | PLANNED |
+| operators | [WRK-D0-COFRAME-INCREMENTS](tasks/WRK-D0-COFRAME-INCREMENTS.md) | IN_PROGRESS |
 
 ## Repository Queue / Control Tasks
 
@@ -33,7 +33,7 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 | WRK-D0-PROOF-ARCHITECTURE-FORMALIZATION | WORKER | PLANNED | CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE | D0-LEAN-CORE-001, D0-LEAN-BRIDGE-001 |
 | CTRL-D0-PARALLEL-PROGRAM | CONTROL | PLANNED | ROOT | - |
 | WRK-D0-MATERIALS-CLEANUP | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-LEAN-CORE-001, D0-M1-UNIVERSALITY-001 |
-| WRK-D0-COFRAME-INCREMENTS | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-LEAN-CORE-001, D0-LEAN-BRIDGE-001 |
+| WRK-D0-COFRAME-INCREMENTS | WORKER | IN_PROGRESS | CTRL-D0-PARALLEL-PROGRAM | D0-LEAN-CORE-001, D0-LEAN-BRIDGE-001 |
 
 ## Registry Health & Metrics
 
