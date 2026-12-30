@@ -8,8 +8,8 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 |---|---|---|---|---|---|---|
 | CONTROL | 1 | 0 | 0 | 1 | 2 | 1 / 2 |
 | EXPENSIVE | 3 | 0 | 0 | 0 | 3 | 0 / 3 |
-| WORKER | 4 | 0 | 0 | 0 | 4 | 0 / 10 |
-| **Total** | **8** | **0** | **0** | **1** | **9** | **1 / 15** |
+| WORKER | 3 | 0 | 0 | 0 | 3 | 0 / 10 |
+| **Total** | **7** | **0** | **0** | **1** | **8** | **1 / 15** |
 
 ## Очередь для агентов
 
@@ -21,7 +21,6 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 |---|---|---|
 | operators | [WRK-D0-EDGE-STIFFNESS](tasks/WRK-D0-EDGE-STIFFNESS.md) | PLANNED |
 | constants | [WRK-D0-SI-READOUT](tasks/WRK-D0-SI-READOUT.md) | PLANNED |
-| books | [WRK-D0-ORDER-TRIALS](tasks/WRK-D0-ORDER-TRIALS.md) | PLANNED |
 
 ## Repository Queue / Control Tasks
 
@@ -35,7 +34,6 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 | CTRL-D0-PARALLEL-PROGRAM | CONTROL | PLANNED | ROOT | - |
 | WRK-D0-EDGE-STIFFNESS | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-OPERATOR-EDGE-STIFFNESS-ORIGIN-001, D0-NO-GO-EDGE-STIFFNESS-SCALAR-LEAKAGE-001 |
 | WRK-D0-SI-READOUT | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-BRIDGE-SI-CALIBRATION-CLOSURE-001, D0-INTERPRETATION-SPINE-001 |
-| WRK-D0-ORDER-TRIALS | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-SCENE-001, D0-M1-AS-VERIFIABILITY-NECESSITY-001 |
 
 ## Registry Health & Metrics
 
