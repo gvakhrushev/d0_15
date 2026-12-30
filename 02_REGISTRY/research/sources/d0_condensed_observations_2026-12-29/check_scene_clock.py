@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact tests of the scene clock and terminal receipts, PRICE_OF_ORDER_RU §§6к–6с."""
+"""Exact tests of the scene clock and terminal receipts, PRICE_OF_ORDER_RU §§6к–6т."""
 from dataclasses import dataclass
 from fractions import Fraction as F
 from itertools import product
@@ -674,6 +674,159 @@ def phase_receipts(depth=12, horizon=128):
           "| distinct phase pairs 42.833448% to 42.833449%")
 
 
+def retained_stock(depth=128, sample=512):
+    """Finite witnesses for compulsory stock and the exact expiry of a refund."""
+    # Compare affine forms at certified bounds on kappa. Equality is
+    # used at the sharp deadline, so approximate sorting is insufficient.
+    def evaluate(pair, v=K[0]):
+        return pair[0]*v+pair[1]
+
+    def sub(a, b):
+        return a[0]-b[0], a[1]-b[1]
+
+    def add(a, b):
+        return a[0]+b[0], a[1]+b[1]
+
+    def negative(pair):
+        a, b = (evaluate(pair, v) for v in K)
+        require((a < 0) == (b < 0) and (a == 0) == (b == 0), "ambiguous comparison")
+        return a < 0
+
+    last = 2*depth+sample
+    base = [down(i*K[0]) for i in range(last+1)]
+    require(all(base[i] == down(i*K[1]) for i in range(last+1)), "floor envelope")
+    point = [(i, -x) for i, x in enumerate(base)]
+    zero, one = (0, 0), (0, 1)
+    blocks = {}
+    for d in range(1, depth+1):
+        a = max(range(1, d+1), key=lambda i: evaluate(point[i]))
+        j = next(i for i in range(d+1, last+1) if negative(sub(point[a], point[i])))
+        blocks[a] = j
+    require(blocks == {1: 2, 2: 7, 7: 12, 12: 17, 17: 22, 22: 49, 49: 174},
+            "wrong record sequence")
+
+    def gaps(length):
+        order = sorted(point[:length+1], key=evaluate)+[one]
+        return [sub(y, x) for x, y in zip(order, order[1:])]
+
+    def refunded(parts, threshold):
+        value = zero
+        for gap in parts:
+            delta = sub(gap, sub(one, threshold))
+            if not negative(delta):
+                value = add(value, delta)
+        return value
+
+    windows = rows = 0
+    for q, j in blocks.items():
+        after, before = gaps(j-1), gaps(j-2)
+        require(refunded(after, point[q]) == zero and
+                negative(sub(zero, refunded(before, point[q]))), "look-ahead threshold")
+        for i in range(j):
+            # Explicit later cut no farther than 1 - {q*kappa} clockwise.
+            k = i-q if i >= q else i+j-q
+            require(0 <= k < j and i != k, "rank range")
+            diff = sub(point[k], point[i])
+            step = add(diff, one) if negative(diff) else diff
+            require(not negative(sub(sub(one, point[q]), step)), "record gap")
+        for i in range(q, q+sample):
+            # The reserve is needed for any irreversible payment which
+            # leaves the next j deadlines attainable. Compare actual sums.
+            ordinals = range(i, i+j)
+            cap = min(2*(base[m]+1-(base[m-q]+1+base[q])) for m in ordinals)
+            require(cap == 0, "permanent transfer")
+            windows += 1
+
+    # For a check begun at d-1, compare the old packet budget with
+    # the actual clock on the compatible path, without resetting phase.
+    def spent(pos, index):
+        diff = pos-index
+        if diff <= 0:
+            return base[index]-base[-diff]
+        return base[index]+base[diff]+1
+
+    protected = fresh_extra = 0
+    for start in range(33):
+        chosen = VERTICES[ZONE[start]][0]
+        via = VERTICES[ZONE[chosen]][0]
+        require(chosen in VERTICES[ZONE[via]] and len(VERTICES[ZONE[chosen]]) > 1,
+                "unavailable late test")
+
+    # Reconstruct the actual stock on both sides of every finite cut.
+    for d in range(1, depth+1):
+        q = max(t for t in blocks if t <= d)
+        j = blocks[q]
+        for index in range(d+1):
+            word_cost = 0 if index == d else base[d-index]+1
+            used = word_cost+base[index]
+            stock = base[d]+1-used
+            require(stock in (0, 1) and not negative(sub(point[q], point[index])),
+                    "initial stock")
+            future = base[j-index]+1+base[index]
+            require(future == base[j]+1 and
+                    future-used == stock+(base[j]-base[d]), "wrong tight continuation")
+            # Each BA must already be present before its first reply.
+            opening = spent(d-1, index)
+            require(spent(d, index) == used and used-opening in (6, 7), "late start")
+            for group, end in enumerate(range(d, j, 2), 1):
+                require(spent(end, index)-opening >= 3*group, "failed open return")
+                protected += 1
+            if used-opening == 7 and base[d]-base[d-1] == 6 and d > 1:
+                require(base[d-1]+1-opening == 1, "missing stock from late reset")
+                fresh_extra += 1
+            rows += 1
+
+    require(fresh_extra > 0 and protected >= rows, "no late reset witness")
+    print(f"{protected} open packets at late starts | {fresh_extra} hidden restarts")
+
+    # Independent finite integration over rotation cells through level 2.
+    intervals = []
+    for length in range(7):
+        threshold = point[2]
+        expected = refunded(gaps(length), threshold)
+        # Breakpoints are {-i*kappa} and {2*kappa-i*kappa}. Use both
+        # types, including a wrap at zero.
+        cuts = {zero, one}
+        for i in range(length+1):
+            for edge in (zero, threshold):
+                offset = sub(edge, point[i])
+                cuts.add(add(offset, one) if negative(offset) else offset)
+        edges = sorted(cuts, key=evaluate)
+        mass = zero
+        for a, b in zip(edges, edges[1:]):
+            def test(v):
+                x = (evaluate(a, v)+evaluate(b, v))/2
+                return all((x+i*v) % 1 < evaluate(threshold, v) for i in range(length+1))
+            keep = test(K[0])
+            require(keep == test(K[1]), "cut location")
+            if keep:
+                mass = add(mass, sub(b, a))
+        require(mass == expected, "wrong mean refund")
+        intervals.append(mass)
+    require(intervals[0] == point[2] and intervals[1] == point[4] and
+            intervals[5] == point[5] and intervals[6] == zero, "two-step receipt")
+    phase = F(21, 25)
+    require([clock(i, phase) for i in (1, 2, 7)] == [6, 12, 45] and
+            [clock(i) for i in (1, 2, 7)] == [7, 13, 45], "next service misses one step")
+    # A single old address through seven pairs. On the eighth pair
+    # the price of that same prefix cannot be reached by its deadline.
+    first = 9
+    pairs = [(i, j) for i in VERTICES[ZONE[first]] for j in VERTICES[ZONE[i]]]
+    require(pairs[0][0] == 0 and (0, first) in pairs and (1, first) in pairs,
+            "choice of return")
+    long_packet = "1010"+write_tape(14, 0, 0, pairs.index((1, first)))
+    address = ""
+    margins = []
+    for j in range(1, 9):
+        address += "100" if j <= 3 else long_packet
+        require("11" not in address and address.endswith("0"), "debt on next packet")
+        margins.append(clock(2*j-1, phase)-len(address))
+    require(margins == [3, 13, 23, 18, 12, 7, 2, -3] and
+            len(address) == 99 and clock(15, phase) == 96, "finite decision")
+    print(f"issued through 7 | first failed group 8 at edge 17 | margins {margins}")
+    print(f"{rows} stock witnesses | {windows} future menus | rightmost cut -> next {blocks}")
+
+
 if __name__ == "__main__":
     windows()
     settlement()
@@ -686,3 +839,4 @@ if __name__ == "__main__":
     schedule_audit()
     past_clock()
     phase_receipts()
+    retained_stock()

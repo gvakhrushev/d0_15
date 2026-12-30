@@ -1765,3 +1765,69 @@ theorem phase_refund {U : Type*} (root : U) (v w refund : U → ℝ)
 #print axioms suffix_pressure
 end D0.PaidPreparation
 end
+
+/-! Price of ongoing service. The continuation offered after a cut
+does not have to be the realised one. Its cost to the cut is fixed. -/
+namespace D0.PaidPreparation
+
+/-- The least stock which makes the remaining deliveries feasible.
+A witness that uses the whole budget at one later deadline suffices. -/
+theorem reserved_stock {Ω : Type*} (allowed : Ω → ℕ → Prop)
+    (supply : ℕ → ℕ) (charge : Ω → ℕ → ℕ) (now paid stock : ℕ)
+    (fits : ∀ u j, allowed u j → charge u j ≤ supply j)
+    (tight : ∃ u j, allowed u j ∧ charge u j = supply j) :
+    (∀ u j, allowed u j →
+      charge u j + supply now ≤ paid + supply j + stock) ↔
+      supply now ≤ paid + stock := by
+  constructor
+  · intro h
+    obtain ⟨u, j, ok, full⟩ := tight
+    have := h u j ok
+    omega
+  · intro h u j ok
+    have := fits u j ok
+    omega
+
+/-- At the next tight deadline a transfer is bounded by other genuinely
+paid resources. Borrowing stock does not constitute final savings. -/
+theorem transfer_limit {Ω : Type*} (allowed : Ω → ℕ → Prop)
+    (supply : ℕ → ℕ) (charge added : Ω → ℕ → ℕ) (transferred : ℕ)
+    (paid : ∀ u j, allowed u j → charge u j + transferred ≤ supply j + added u j)
+    (u : Ω) (j : ℕ) (ok : allowed u j) (tight : charge u j = supply j) :
+    transferred ≤ added u j := by
+  have := paid u j ok
+  omega
+
+/-- On a finite menu, a common transfer works precisely when it fits
+under the least slack. The empty menu is intentionally excluded. -/
+theorem deadline_menu {Ω : Type*} (s : Finset Ω) (active : s.Nonempty)
+    (supply charge : Ω → ℕ) (fits : ∀ u ∈ s, charge u ≤ supply u) (r : ℕ) :
+    (∀ u ∈ s, charge u + r ≤ supply u) ↔
+      r ≤ s.inf' active (fun u => supply u - charge u) := by
+  rw [Finset.le_inf'_iff]
+  constructor
+  · intro h u hu
+    have := h u hu
+    omega
+  · intro h u hu
+    have b := h u hu
+    have a := fits u hu
+    omega
+
+/-- All phases below the current threshold can temporarily save one unit.
+Comparing along one actual continuation detects whether it must be kept. -/
+theorem stock_balance (supply charge held : ℕ → ℕ)
+    (balance : ∀ i, held i + charge i = supply i)
+    (i j : ℕ) (step : i ≤ j) (grow : Monotone supply) (work : Monotone charge) :
+    held i + (supply j - supply i) = (charge j - charge i) + held j := by
+  have hi := balance i
+  have hj := balance j
+  have a := grow step
+  have b := work step
+  omega
+
+#print axioms reserved_stock
+#print axioms transfer_limit
+#print axioms deadline_menu
+#print axioms stock_balance
+end D0.PaidPreparation
