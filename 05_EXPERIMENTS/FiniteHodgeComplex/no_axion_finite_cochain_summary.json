@@ -1,14 +1,22 @@
 {
-  "summary": "Finite cochain complex (d o d = 0) rejects continuum theta-vacuum / instanton language as D0 core primitive (conditional on finite exact-density annihilation predicate). Continuum winding must be marked EFT bridge (D0-TOPO-NOAXION-001 + negative control).",
-  "status": "CLOSED (conditional on finite exact-density annihilation predicate)",
-  "tokens": [
-    "PASS_FINITE_NO_AXION_TOPOLOGICAL_BLOCK",
-    "PASS_CONTINUUM_THETA_REQUIRES_BRIDGE_NOT_CORE",
-    "PASS_EXACT_DENSITY_ANNIHILATION_CONDITIONAL",
-    "PASS_NO_AXIOMATIC_AXION_CORE_PROMOTION"
+  "claim_id": "D0-NOAXION-001",
+  "cert": "04_CERTIFICATES/vp_no_axion_finite_cochain.py",
+  "book": "Book 05 §05.9",
+  "status": "PASS_NO_AXION_FINITE_COCHAIN",
+  "summary": "A weight annihilates all exact densities precisely when its pairing with every edge coboundary vanishes. On the tetrahedron the alternating weight passes this test and changing its first entry by one fails. The calculation gives no particle exclusion.",
+  "faces": [
+    4,
+    3,
+    2,
+    0
   ],
-  "no_gos": [
-    "D0-TOPO-NOAXION-001",
-    "D0-TOPO-CONTINUUM-NOGO-001"
+  "first_betti": [
+    0,
+    0,
+    1,
+    3
+  ],
+  "tokens": [
+    "PASS_NO_AXION_FINITE_COCHAIN"
   ]
 }

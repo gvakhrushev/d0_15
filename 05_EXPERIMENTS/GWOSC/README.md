@@ -2,14 +2,39 @@
 
 [Book 07 §07.48](../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0748-merger-mass-loss-in-a-fixed-catalog) gives the formula, selection and interpretation. The only input specification is [gwosc_manifest.json](gwosc_manifest.json).
 
-Run from the repository root with Python 3. The first command downloads the 23 MB public archive if the cache is absent, checks both SHA-256 hashes, reads only the named member and compares all three outputs with the checked-in files. The second deliberately exits with status 1 when any complete event is outside the formula's domain.
+## Reproduce the selected sample
+
+Run the [catalog check](../../04_CERTIFICATES/vp_ligo_merger_mass_defect_current_catalog.py#L187-L244)
+from the repository root with Python 3. If the table is missing, `--fetch`
+downloads the 23 MB archive, checks its SHA-256 and reads only the named
+member. With a cached table the program checks the table hash directly.
+In either case `--check` compares all three published files without updating
+them. Omit `--fetch` for an offline run with the pinned table.
 
 ```sh
 python3 -B 04_CERTIFICATES/vp_ligo_merger_mass_defect_current_catalog.py --mode clean_BBH_run --fetch --check
+```
+
+Look for `PASS_LIGO_D0_MERGER_MASS_DEFECT_CURRENT_CLEAN_BBH` and 315
+selected events. Stop if this check fails. A missing table with `--check`
+returns 1. A hash mismatch raises an error. Without options the program
+only probes the cache. Only `--write` in the clean mode or its `gwosc_current`
+alias updates the tracked tables.
+
+## Check the domain on the full catalog
+
+After the preceding check, run this separately.
+
+```sh
 python3 -B 04_CERTIFICATES/vp_ligo_merger_mass_defect_current_catalog.py --mode all_catalog_run
 ```
 
-Running without options checks only whether the pinned table is present. An absent file gives `SKIP`. A mismatched file raises an error. Only `--mode clean_BBH_run --write` or its `gwosc_current` alias updates the tracked tables.
+On this snapshot expect exit 1, `FAIL_LIGO_D0_MERGER_MASS_DEFECT_CURRENT`
+and three entries in `invalid_selected` among 324 complete events. Check
+the [domain test](../../04_CERTIFICATES/vp_ligo_merger_mass_defect_current_catalog.py#L129-L153)
+and those event IDs against the summary. A missing cache in this mode prints
+`SKIP_GWOSC_EXTERNAL_DATA_REQUIRED` and returns **0** without scoring any
+events. The exit code alone cannot identify a successful replay.
 
 - [Selected rows](ligo_current_mass_defect_results.csv) use source-frame masses in solar masses and dimensionless effective spin. The residual is predicted minus catalog loss. Decimal results are rounded to 12 places after computing the statistics.
 - [Exclusions](ligo_current_mass_defect_anomalies.csv) give the first failed condition per event. An empty domain flag means prediction was never attempted. A search statistic of zero counts as present. The mass threshold is a proxy for the population, without a claim of event classification.

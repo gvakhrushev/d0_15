@@ -184,10 +184,15 @@ label nor a digest supplied in a PR description grants permission. The command
 
 | Batch | Reviewed change (SHA-256) | Contents |
 | --- | --- | --- |
+| `comparison-funding` | `b42027b491c65f67107526d861f6627b4fcc9a57a70eefbb6c73090c91a38607` | Late reading and funding windows in [PR 535](https://github.com/gvakhrushev/d0_15/pull/535) after [PR 611](https://github.com/gvakhrushev/d0_15/pull/611) |
 | `comparison-reserve` | `3ab1cb62b72e15ade31cb14d7d8bbeeb6c64ee512c3bbc436a9893c375ad10b4` | Four revisions on late comparisons in [PR 535](https://github.com/gvakhrushev/d0_15/pull/535) following [PR 609](https://github.com/gvakhrushev/d0_15/pull/609) |
 | `december-b` | `0b43411e51333bae73899e5faa390d2191b16b4becf41430c966b76bf7460fd6` | B1, B2, B4, B44-front and the original study (993 paths) |
 | `december-c` | `f4d15c57a9dd42ddd7553604692ee8dbd79a0a116e7087270e36ab5668990561` | C1 through C12 (1370 paths) |
 | `december-d` | `c6287c177b29da19b04abb97a4dfb760cea03589838b5d97739c98d3f8b2cc63` | D3, D4 and D8 through D23 (962 paths) |
+| `core-local-evidence` | `0769659891583a521e6ab704259058f9328f33711712921fec91924faeab55e1` | Local access, adaptive readings and 42 coordinate limits (8 paths) |
+| `core-comparison-boundaries` | `cbc9ac528b1f8631d4a65f5679ba4c13cf6459eb8387f74ebacc71ef41cf4a97` | Frequency, recoding, saturation and capacity examples (7 paths) |
+| `core-agreement-and-row-error` | `22d07e79ebcbc1f0c1c33957b186610c1cf4b46add47eddf55820376309e37e4` | Report agreement, fibre descent and a four-coordinate error estimate (8 paths) |
+| `core-variation-focusing-and-mass` | `85c2109519a40c617d4a09bd33c500cc82acbbd3ab1cc975a265a067bb51c01c` | Metric variation, waves, focusing, ADM and Kerr–Newman examples (14 paths) |
 | `core-support` | `45d313b118f8eac0e8a384ea85f9a5847340fa3c934d67229c9e2b39c0684ac5` | Scoped Core Paper modules, finite tests and reading guide (37 paths) |
 | `core-grid-heat` | `c534949265304a93bb158496179b03169522d081f6d00fc065c8a43c3f45206f` | Matrix observations, heat sums, commutators and grid estimates (11 paths) |
 | `core-flrw-series` | `e897981d966e05ca60246e28db7bfb095d41d4619fd51344a9ddea4153ee8b6b` | Spatially flat FLRW calculations and a prescribed infinite heat series (8 paths) |
@@ -200,22 +205,44 @@ label nor a digest supplied in a PR description grants permission. The command
 | `core-charge-rates` | `68830db807acc9ddc7b5a5424be7d9e9a5d44aab2b26c9b89c1e52206be6a92d` | Charged entropy derivatives and prescribed running rates (8 paths) |
 | `core-condensed-metrics` | `da552a30b753cf4b8ae588dd15a4996012b05737aebf4a063f415db649d6ffd0` | Sequence completeness and finite grid state comparisons (8 paths) |
 | `core-descent-and-metrics` | `6166008e434d2ef0f7a4e6d984521c66458a4243305fefb8d66ff18cf2c59606` | Metric descent, symmetric perturbations and pointwise model identities (8 paths) |
+| `december-m1-one-reading` | `275bedeaa3b0ed9df3a12e217bf97044f6cc64b006b31150bbcecb2be0661574` | A single bounded reading and the letter clock in [PR 674](https://github.com/gvakhrushev/d0_15/pull/674) (3 paths) |
+| `december-m1-fixed-comparison` | `50920ff53a6105620a989e95d915b7d258e79c296f54d0e68992757446d7545f` | A fixed reference and the signed comparison in [PR 676](https://github.com/gvakhrushev/d0_15/pull/676) (2 paths) |
+| `december-m1-amplitude` | `6992a53cc8b2cb4be7ead1a2bca931cc6361874dc816c6cee7705b6dd945ab26` | Occupied addresses, amplitude and finite counterexamples in [PR 633](https://github.com/gvakhrushev/d0_15/pull/633) (3 paths) |
 | `december-additions` | `161119d6c92b622d349a3898bef1f9851bbc89f7bb8759b01fa82f9a2f36b377` | C3, D8 and D10 working files with a draft notice and separate replay (12 paths) |
+| `comparison-receipts` | `4796612ea95dbb5988fa22ec9d32110cc83e92dc5c54531512f2432e3d435cee` | Two prior bills and delayed credit in [PR 535](https://github.com/gvakhrushev/d0_15/pull/535) after [PR 632](https://github.com/gvakhrushev/d0_15/pull/632) |
 | `comparison-clocks` | `2f025a24fabc371b94795c292046f004c76a0becbf65382bcd76f9a3c34e968e` | Clock and order checks in [PR 535](https://github.com/gvakhrushev/d0_15/pull/535) after [PR 598](https://github.com/gvakhrushev/d0_15/pull/598), six additions and eight revisions |
 | `december-d18-d19` | `5e2b766435acde52ca4e87b3df583933754ea16979dc7216e3e5f288f45a7b5c` | D18 and D19 [original history](https://github.com/gvakhrushev/d0_15/commit/7621042d20d584ad1a559f29506fade9b1ca5848) and [verified delivery](https://github.com/gvakhrushev/d0_15/pull/571) (11 notes, 9 checks, 9 records, runner and notice) |
+| `experiment-references` | `0e12d9ae27193be0e37a076ff557ab6ac35794dbf96ba8dff3e8204c5b544980` | Historical sources and the scope of finite experiments in [PR 630](https://github.com/gvakhrushev/d0_15/pull/630) |
 | `affine-replay` | `b6f0c6922484e2a1b95cc160918c9ce40c559e704514d08bba986b724eeb193d` | Repeat just the three exact computations in [#566](https://github.com/gvakhrushev/d0_15/pull/566) (3 existing programs) |
 | `december-links` | `274e9cf6b1ba6419bbc55b69eccd5c5ec010a88d2c3ec6aa5812c3e6058d6573` | Pin twelve research links and correct five line ranges in existing draft text (16 paths) |
+| `core-published-examples` | `d7dfccd6a067d258dd558f9ce07e5137084b47c728bf02804eaf23353c12a924` | Locate the six published source files of Tracks 23 and 24 in the guide (one file) |
 | `core-prefix-arithmetic` | `e1c061de3e8b1577610148188f221b4c2a87e4b7d7c2e7eedf7c27d766531dc3` | Preserve coordinate differences and matrix rank in the finite examples of Tracks 28 and 29 (2 existing programs) |
 | `core-regressions` | `a6b903819493366e8b46e2741555620e2f355251a03b235c532caa46bce45d15` | Exact R5 bounds and numerical checks for Tracks 10, 21, 22 and 23, with their guide and inventory (7 paths) |
 | `comparison-archive` | `d88fea7b0e0c85552f2217abde4c3bccace38fb44ea4f8f831d79007f879b8a8` | Preparation, observation and comparison from [PR 535](https://github.com/gvakhrushev/d0_15/pull/535), first reviewed snapshot (40 additions) |
+| `december-m1-repetition` | `776a0c3cfe71eb7beb65bf40d03deef6365eb16a16c1f6bba8161cf710578d06` | Calibration and loss on the first handover in [PR 646](https://github.com/gvakhrushev/d0_15/pull/646) (2 paths) |
+| `december-m1-carried` | `90da5b12985ef6eba729c75cf960082876e2f0d13d063a2d04221fe42728b9d5` | Comparison after a change of readings in [PR 656](https://github.com/gvakhrushev/d0_15/pull/656) (3 paths) |
+| `december-m1-substitution` | `783305b832d45e9d4164c08705a66b96a8e7c1b2e36d0ea1b18a01546baf67e8` | Order comparisons under controlled swaps in [PR 644](https://github.com/gvakhrushev/d0_15/pull/644) (3 paths) |
 | `december-m1-jump` | `e1d66f238bc31088b65baaf03d8d83c7439133f57700865568f52f07977fb7b8` | D8 §§32–40 and their replay in [PR 625](https://github.com/gvakhrushev/d0_15/pull/625) |
 | `december-b10c` | `62186cc1a790adac9837937ed063c7b01fa7621f2aeaa2e395a7b42b3deec900` | Check the B10c continuation after SVD failure, close the B9 input file and test the solver. Preserve all original logs (4 paths) |
 | `december-b42` | `ce174c48bc358f41a9e07c3635dbe9e93abb2c3f647ed55f14f11b2fef7baf66` | Distinguish the five separate margin runs from the failing joint sample. Preserve the operators and expected output (2 paths) |
 | `december-checks` | `c54f45ae4f785074df60db56f86a2c7b59cfc9481db6096f7a1d9041e35fdc66` | Protect 13 assertions in ten programs and check the December runner, its tests and guide. Keep all 48 reference reports unchanged (13 paths) |
 | `december-replay` | `cde75b05f9852f89e7e217de9834379c5c672c7365033bed23107a768f0fd494` | Clean table initialization, finite comparisons, regression tests and guide. No reference outputs (4 paths) |
+| `comparison-carry` | `d474eef52cf9729acb057d348353bf5c7353c7d92e320cb4062d4bca733c687a` | Early charges and later comparisons in [PR 535](https://github.com/gvakhrushev/d0_15/pull/535) |
 | `book-review` | `f263970f347e82748c67afcad54b73d4917cd0f47536333da2b6f0f7454e8f66` | Reading journal for books 00–09 from [PR 532](https://github.com/gvakhrushev/d0_15/pull/532) (one addition) |
 | `december-width` | `b9870f69e5c7683f3cb18d22d0c74bed660a1df4ee150aacb29c27699cbd21c4` | One archive guide and the exact merge retaining three historical inputs, including seven width files |
 | `december-b409` | `b1967157b5e4003f6c6337c0dc1561ff61f90ebeabcc45f21324bf70420b8206` | B4-09 imports, finite Ricci checks and replay instructions (4 paths) |
+
+**Two prior bills in [#535](https://github.com/gvakhrushev/d0_15/pull/535).**
+
+> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+
+The [fifth snapshot](https://github.com/gvakhrushev/d0_15/tree/330f78b6f2df4d31f07c4684e6d78d3237650803/02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29)
+updates the four files of [#632](https://github.com/gvakhrushev/d0_15/pull/632).
+Equations (133)–(145) assume access to earlier receipts, calibration on
+the left word and a real opportunity to postpone credit until after a
+reply. Automatic settlement still gives a counterexample. The initial
+price difference in (144) is charged only once. Neither the physical
+premise nor the parent task receives scientific acceptance here.
 
 **Preparation and comparison in [#535](https://github.com/gvakhrushev/d0_15/pull/535).**
 
@@ -227,6 +254,17 @@ The results depend on the available observations and the cost of retaining
 and comparing records. The finite tests do not establish a physical clock
 or a universal price. This snapshot leaves the four earlier inputs unchanged.
 The parent programme and its working PR remain open.
+
+**Experiment references in [#630](https://github.com/gvakhrushev/d0_15/pull/630).**
+
+> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+
+The [reviewed revision](https://github.com/gvakhrushev/d0_15/tree/5005984ada2e80ff82f5fed859b7d4c43038b811/05_EXPERIMENTS)
+corrects nine records and checks the source and scope of the DSS reference.
+The archived Einstein response example printed five fixed success messages.
+Its output cannot establish a variation or an identity. The cited external
+notebook remains unevaluated. The accepted applications, registry, original
+archive and formal proofs are unchanged.
 
 **Three finite checks in [#566](https://github.com/gvakhrushev/d0_15/pull/566).**
 
@@ -242,6 +280,32 @@ cross-coupled completions and disconnected finite-amplitude branches open.
 The programs retain their research status. No application or decision of
 the accepted family changes.
 
+**D8 readings and reference selection.**
+
+> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+
+[PR 674](https://github.com/gvakhrushev/d0_15/blob/4a80b97147af1687198388ca2b7c317625faefcd/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/ONE_READING_RU.md)
+tests whether one reading can separate the two cases when the proposed
+routes are available. A clock that requires a decision on the first
+letter can forbid an exchange allowed after a delay.
+[PR 676](https://github.com/gvakhrushev/d0_15/blob/7d729ea11131de404f41e9ca1290bed3323cd27d/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/FIXED_COMPARISON_RU.md)
+fixes the reference for a local comparison. An observer with access to
+the whole record can have more information than the local holder.
+The receipts cover separate additions. Neither changes the ledger,
+the calibration of the accepted family or the status of its proof.
+
+**Address assignments and the response in [#633](https://github.com/gvakhrushev/d0_15/pull/633).**
+
+> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+
+The [appendix](https://github.com/gvakhrushev/d0_15/tree/78b3e14bdc3eec4fa75c9df727642807fcc944b9/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1)
+examines condition (86) of the [D8 ledger](https://github.com/gvakhrushev/d0_15/blob/553b955cee3900f70f3114be12d154c07415ab8e/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/M1_LEDGER_RU.md#L1985-L2011).
+The same length counts and rejection powers admit different assignments
+to named cells. The lower bound in (10) assumes an integer address at
+each transfer. Deriving a physical response and its calibration remains
+open. This delivery preserves the existing ledger, the assembly and the
+review decisions.
+
 **Reading journal for books 00–09.**
 
 > **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
@@ -251,6 +315,18 @@ records the checks and cites the scripts used in the shared GR argument.
 Its reproduction steps refer to the [reviewed books](https://github.com/gvakhrushev/d0_15/tree/9d85f3e9546a9a8e4b007e080796cf6603119607/01_BOOKS).
 The receipt covers only this journal. The books, coverage tables and task
 retirement remain with the original worker in [#532](https://github.com/gvakhrushev/d0_15/pull/532).
+
+**Carrying earlier work across comparisons in [#535](https://github.com/gvakhrushev/d0_15/pull/535).**
+
+> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+
+The [sixth snapshot](https://github.com/gvakhrushev/d0_15/tree/a70560d47fb6321ac0bec30e0c8396db6688ac7e/02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29)
+updates the four files of [#640](https://github.com/gvakhrushev/d0_15/pull/640).
+In §§6я–6я.1, the bound in (161) assumes two matching charges before the
+answers diverge, the stated work on three intervals and an income bound
+on the third continuation. An early signal changes the required reserve.
+The value 953 at step 49 is a conditional threshold. The physical
+application and the parent task remain open.
 
 The Core Paper delivery adapts [the proposed supporting modules](https://github.com/gvakhrushev/d0_15/tree/3f81a30f99e5fbe094bfe963397e977c035c966d/03_FORMALIZATION/D0/GRClosure)
 on top of [the torus and coframe changes](https://github.com/gvakhrushev/d0_15/pull/523).
@@ -276,6 +352,30 @@ The time component detects the trace coefficient where the scalar derivative
 is nonzero. A positive constant scalar alone leaves the coefficient free.
 The large-radius density limit is distinct from the small-time expansion.
 
+**Two distinct D8 comparisons.**
+
+[PR 646](https://github.com/gvakhrushev/d0_15/pull/646) compares noisy readings
+against a shared standard. The [first handover](https://github.com/gvakhrushev/d0_15/blob/0cdc2b8ce515f31b5e309a505bcffe2c5ae67597/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/REPEAT_ORIGIN_RU.md)
+has its own test. A late comparison alone does not set the handover deadline.
+
+[PR 656](https://github.com/gvakhrushev/d0_15/pull/656) studies
+[transport of readings](https://github.com/gvakhrushev/d0_15/blob/fb4f507d069d71b60438e2510603813b5cc25a98/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/CARRIED_RU.md)
+under the extended comparison protocol of the D8 studies. Its counterexample
+shows why finite routes alone do not provide the required common comparison.
+Each receipt admits only its own new files. Both results remain drafts.
+
+**Controlled swaps in [#644](https://github.com/gvakhrushev/d0_15/pull/644).**
+
+> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+
+The [D8 appendix](https://github.com/gvakhrushev/d0_15/blob/92573aa368c9d85cddeaeee322aa3c11b1614cdd/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/SUBSTITUTION_RU.md)
+tests the question in [§7 of the amplitude study](https://github.com/gvakhrushev/d0_15/blob/78b3e14bdc3eec4fa75c9df727642807fcc944b9/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/AMPLITUDE_RU.md#L283-L307).
+For bounded amplitudes and fixed signed jumps of magnitude 1/3, a change in
+amplitude reverses a strict comparison on some pair of disjoint cylinders.
+Using that comparison requires the ability to deliver the readings to the
+same comparator by the deadline. The old record alone does not supply that
+right. The ledger, earlier studies and assembly decisions stay unchanged.
+
 **Two paid passes and the jump profile in [#625](https://github.com/gvakhrushev/d0_15/pull/625).**
 
 > **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
@@ -297,6 +397,18 @@ updates two notes, one Lean file and one finite check from [#609](https://github
 In §6т, equations (102)–(109) assume the right to request a late comparison
 and a common reserve that can be carried forward. Whether M1 supplies these
 conditions remains open.
+
+**Late reading and funding windows in [#535](https://github.com/gvakhrushev/d0_15/pull/535).**
+
+> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+
+The [fourth snapshot](https://github.com/gvakhrushev/d0_15/tree/2902b82619799ee92bb96473c245cfd2f501ff25/02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29)
+updates the four files of [#611](https://github.com/gvakhrushev/d0_15/pull/611).
+Equations (110)–(132) concern late readings, the cost of a new start and
+the transfer of unused work. The criterion in (129) uses both bounds on
+funding over time. The paired test in (132) assumes that the old comparison
+can still be requested. The right to make these requests and the full
+physical account remain open.
 
 The B4-09 follow-up preserves [the original B snapshot](https://github.com/gvakhrushev/d0_15/pull/518)
 and its expected outputs in Git. It restores three definitions from
