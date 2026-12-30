@@ -135,7 +135,7 @@
       "id": "WRK-D0-ORDER-TRIALS",
       "class": "WORKER",
       "parent": "CTRL-D0-PARALLEL-PROGRAM",
-      "state": "PLANNED",
+      "state": "IN_PROGRESS",
       "affected_claims": [
         "D0-SCENE-001",
         "D0-M1-AS-VERIFIABILITY-NECESSITY-001"
