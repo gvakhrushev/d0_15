@@ -8,8 +8,8 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 |---|---|---|---|---|---|---|
 | CONTROL | 1 | 0 | 0 | 1 | 2 | 1 / 2 |
 | EXPENSIVE | 3 | 0 | 0 | 0 | 3 | 0 / 3 |
-| WORKER | 6 | 1 | 0 | 0 | 7 | 1 / 10 |
-| **Total** | **10** | **1** | **0** | **1** | **12** | **2 / 15** |
+| WORKER | 6 | 0 | 0 | 0 | 6 | 0 / 10 |
+| **Total** | **10** | **0** | **0** | **1** | **11** | **1 / 15** |
 
 ## Очередь для агентов
 
@@ -19,7 +19,6 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 
 | Трек | Задание | Состояние в этой версии |
 |---|---|---|
-| operators | [WRK-D0-COFRAME-INCREMENTS](tasks/WRK-D0-COFRAME-INCREMENTS.md) | IN_PROGRESS |
 | operators | [WRK-D0-EDGE-STIFFNESS](tasks/WRK-D0-EDGE-STIFFNESS.md) | PLANNED |
 | constants | [WRK-D0-SI-READOUT](tasks/WRK-D0-SI-READOUT.md) | PLANNED |
 | records | [WRK-D0-RECORDS-REPLAY](tasks/WRK-D0-RECORDS-REPLAY.md) | PLANNED |
@@ -36,7 +35,6 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 | EXP-A4D-RESONANCE-DIVISOR-STRATIFICATION | EXPENSIVE | PLANNED | CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE | D0-A4D-SECOND-ORDER-ENERGY-COVARIANCE-001 |
 | WRK-D0-PROOF-ARCHITECTURE-FORMALIZATION | WORKER | PLANNED | CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE | D0-LEAN-CORE-001, D0-LEAN-BRIDGE-001 |
 | CTRL-D0-PARALLEL-PROGRAM | CONTROL | PLANNED | ROOT | - |
-| WRK-D0-COFRAME-INCREMENTS | WORKER | IN_PROGRESS | CTRL-D0-PARALLEL-PROGRAM | D0-LEAN-CORE-001, D0-LEAN-BRIDGE-001 |
 | WRK-D0-EDGE-STIFFNESS | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-OPERATOR-EDGE-STIFFNESS-ORIGIN-001, D0-NO-GO-EDGE-STIFFNESS-SCALAR-LEAKAGE-001 |
 | WRK-D0-SI-READOUT | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-BRIDGE-SI-CALIBRATION-CLOSURE-001, D0-INTERPRETATION-SPINE-001 |
 | WRK-D0-RECORDS-REPLAY | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-CONDENSED-GOLDEN-WEIGHT-ANCHOR-001, D0-LEAN-CORE-001 |
