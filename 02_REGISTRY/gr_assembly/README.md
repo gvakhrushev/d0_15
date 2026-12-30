@@ -203,6 +203,7 @@ label nor a digest supplied in a PR description grants permission. The command
 | `december-additions` | `161119d6c92b622d349a3898bef1f9851bbc89f7bb8759b01fa82f9a2f36b377` | C3, D8 and D10 working files with a draft notice and separate replay (12 paths) |
 | `comparison-clocks` | `2f025a24fabc371b94795c292046f004c76a0becbf65382bcd76f9a3c34e968e` | Clock and order checks in [PR 535](https://github.com/gvakhrushev/d0_15/pull/535) after [PR 598](https://github.com/gvakhrushev/d0_15/pull/598), six additions and eight revisions |
 | `december-d18-d19` | `5e2b766435acde52ca4e87b3df583933754ea16979dc7216e3e5f288f45a7b5c` | D18 and D19 [original history](https://github.com/gvakhrushev/d0_15/commit/7621042d20d584ad1a559f29506fade9b1ca5848) and [verified delivery](https://github.com/gvakhrushev/d0_15/pull/571) (11 notes, 9 checks, 9 records, runner and notice) |
+| `experiment-references` | `0e12d9ae27193be0e37a076ff557ab6ac35794dbf96ba8dff3e8204c5b544980` | Historical sources and the scope of finite experiments in [PR 630](https://github.com/gvakhrushev/d0_15/pull/630) |
 | `affine-replay` | `b6f0c6922484e2a1b95cc160918c9ce40c559e704514d08bba986b724eeb193d` | Repeat just the three exact computations in [#566](https://github.com/gvakhrushev/d0_15/pull/566) (3 existing programs) |
 | `december-links` | `274e9cf6b1ba6419bbc55b69eccd5c5ec010a88d2c3ec6aa5812c3e6058d6573` | Pin twelve research links and correct five line ranges in existing draft text (16 paths) |
 | `core-prefix-arithmetic` | `e1c061de3e8b1577610148188f221b4c2a87e4b7d7c2e7eedf7c27d766531dc3` | Preserve coordinate differences and matrix rank in the finite examples of Tracks 28 and 29 (2 existing programs) |
@@ -227,6 +228,17 @@ The results depend on the available observations and the cost of retaining
 and comparing records. The finite tests do not establish a physical clock
 or a universal price. This snapshot leaves the four earlier inputs unchanged.
 The parent programme and its working PR remain open.
+
+**Experiment references in [#630](https://github.com/gvakhrushev/d0_15/pull/630).**
+
+> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+
+The [reviewed revision](https://github.com/gvakhrushev/d0_15/tree/5005984ada2e80ff82f5fed859b7d4c43038b811/05_EXPERIMENTS)
+corrects nine records and checks the source and scope of the DSS reference.
+The archived Einstein response example printed five fixed success messages.
+Its output cannot establish a variation or an identity. The cited external
+notebook remains unevaluated. The accepted applications, registry, original
+archive and formal proofs are unchanged.
 
 **Three finite checks in [#566](https://github.com/gvakhrushev/d0_15/pull/566).**
 

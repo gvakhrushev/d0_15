@@ -1823,6 +1823,36 @@ class AssemblyTests(unittest.TestCase):
             query.assert_called_once_with(self.root, "rev-list", "--max-count=1",
                                           d.D18_D19_ORIGINALS, "--not", "copy")
 
+    def test_experiment_references_exclude_scientific_owners_and_archives(self):
+        import gr_drafts as d
+
+        key = "experiment-references"
+        edit = ("100644", "100644", "M")
+        paths = {"04_CERTIFICATES/vp_critical_collapse_dss_echo_lattice.py": edit,
+                 "tools/test_cert_artifact_freshness.py": edit}
+        for folder, stem in (("BlackHoleCapacity", "bh_capacity"),
+                             ("FiniteHodgeComplex", "finite_hodge"),
+                             ("GravityEH", "eh_response")):
+            for suffix in ("manifest", "summary"):
+                paths[f"05_EXPERIMENTS/{folder}/{stem}_{suffix}.json"] = edit
+        for p in ("CriticalCollapseDSS/dss_echo_lattice_summary", "CriticalCollapseDSS/dss_prl2026_manifest",
+                  "FiniteHodgeComplex/no_axion_finite_cochain_summary"):
+            paths["05_EXPERIMENTS/" + p + ".json"] = edit
+        self.assertEqual(d.check_paths(key, paths), d.GUIDE)
+        for path in paths:
+            subset = paths.copy()
+            del subset[path]
+            with self.subTest(missing=path), self.assertRaises(ValueError):
+                d.check_paths(key, subset)
+            for mode in (("000000", "100644", "A"), ("100644", "000000", "D"),
+                         ("100644", "100755", "M"), ("100644", "120000", "M")):
+                with self.subTest(path=path, mode=mode), self.assertRaises(ValueError):
+                    d.check_paths(key, {**paths, path: mode})
+        for path in (d.GUIDE, "02_REGISTRY/claims.csv", "03_FORMALIZATION/D0/Gravity/CriticalCollapseDSS.lean",
+                     "90_ARCHIVE/d0_branch_recovery_2026_12_04/branch_manifest.json.gz"):
+            with self.subTest(extra=path), self.assertRaises(ValueError):
+                d.check_paths(key, {**paths, path: edit})
+
     def test_affine_replay_is_limited_to_three_existing_programs(self):
         import gr_drafts as d
 
