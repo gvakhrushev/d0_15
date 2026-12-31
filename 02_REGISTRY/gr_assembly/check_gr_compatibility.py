@@ -2593,9 +2593,96 @@ def loss_envelope(rows, gain, n):
     return Q(high,gain)
 
 
+@lru_cache(None)
+def repeated_meaning():
+    """Two independently filled correction letters. Keep the whole
+    version, both old starts and both input polarities. Compare against
+    reversing just one assertion after the actual complete lap.
+    """
+    bit = range(2)
+    data = tuple(product(range(4),range(4),bit))
+    def turn(t,table,x):
+        claim,z,b = x
+        return claim,z^claim^t,b^table[claim]
+    def flip(x):
+        claim,z,b = x
+        return claim,z^1,b
+    def classes(p):
+        representative = {x:min(x,y) for x,y in p.items()}
+        require(all(p[y]==x for x,y in p.items()),"full involution")
+        roots = set(representative.values())
+        count = sum(x==y for x,y in p.items())
+        require(2*len(roots)==len(p)+count, "all reusable questions, no bit dropped")
+        return representative,len(roots)
+    delta = {}
+    checks = 0
+    for t,table in product(range(4),product(bit,repeat=4)):
+        p = {x:turn(t,table,x) for x in data}
+        q = {x:turn(t^1,table,x) for x in data}
+        rp,d = classes(p)
+        rq,g = classes(q)
+        for x in data:
+            checks += 1
+            require(q[x]==flip(p[x]) and flip(p[flip(x)])==p[x],
+                    "one and two negations give different comparisons")
+            require((rp[x]==rp[flip(x)])==(x[0]==(t^1) and table[t^1]==0),
+                    "all old statements agree exactly here")
+            require((rq[x]==rq[flip(x)])==(x[0]==t and table[t]==0),
+                    "the reverse question")
+        # Each fixed version has four old starts and two polarities.
+        key = table[t],table[t^1]
+        require(delta.setdefault(key,g-d)==g-d==4*(key[0]-key[1]),
+                "all completions of the other two rows")
+    result = {}
+    for a,b in product(bit,repeat=2):
+        for holder,miss,other in product(range(9),repeat=3):
+            if holder in (miss,other):
+                continue
+            # c ranges over the original zero and eight signed names.
+            def change(c,s,opposite):
+                return (c==(holder if s else opposite))^(c==holder)
+            z = sum(delta[change(c,a,miss),change(c,b,other)] for c in range(9))
+            require(z==8*(b-a),"all nine previous questions, before any price")
+            result[a,b] = Q(z,8)
+    print("full laps",checks,"repeated or opposed on the complete input")
+    return result
+
+
+def repeated_response(rows,gain,n):
+    count = repeated_meaning()
+    width = 0
+    for up,down in rows.values():
+        delta = up*count[0,1]+down*count[1,0]
+        require(2*delta==2*(up-down),"same normalized response from reusable questions")
+        width = max(width,abs(delta)/gain)
+    print("full difference",n,"largest class change / gain",float(width))
+    return 2*width
+
+
+def memory_phase():
+    """No assumptions on whether the two memory changes are reversible.
+    Test separate histories and an alternating mark independently.
+    """
+    n = variants = possible = 0
+    for size in (1,2,3):
+        states = tuple(range(size))
+        maps = tuple(product(states,repeat=size))
+        words = tuple(product(range(2),repeat=size))
+        for f,g in product(maps,repeat=2):
+            variants += 1
+            answers = any(all(a[i]!=b[i] and a[i]==b[f[i]] and b[i]==a[g[i]]
+                              for i in states) for a,b in product(words,repeat=2))
+            phase = any(all(a[f[i]]==a[g[i]]!=a[i] for i in states) for a in words)
+            require(answers==phase,"two readings require the same alternating mark")
+            possible += answers
+            n += size
+    print("two histories",variants,"changes of memory",n,"starts",possible,"with a phase")
+
+
 def signed_checks():
     old_implication()
     pair_capacity()
+    memory_phase()
     # Recorded probes only. Use exactly the original widths (П9).
     for n in (16384, 16, 64, 256, 1024):
         vacuum = n == 16384
@@ -2635,6 +2722,7 @@ def signed_checks():
         gross = max(Q(2*(up+down), gain) for up, down in rows.values())
         require(1 < shifted_copy(n,read,rows,gain) < 3, "independent rounding on all 148 probes")
         require(loss_envelope(rows,gain,n)==delta, "both actual sides on each comparison")
+        require(repeated_response(rows,gain,n)==delta, "class change for the same step")
         require(no_second(rows,gain,n) == delta, "partners give the same 148 variations")
         require(old_reference(rows,gain,n) == 2*delta, "the original gain, all 148 submissions")
         require(gross > 1 and (vacuum or 0 < delta < Q(1, n**2)), "separate normalized source")

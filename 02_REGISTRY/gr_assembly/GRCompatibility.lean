@@ -5831,4 +5831,438 @@ theorem family (F : Family) (limits : F.Limits) (work : F.Work)
 
 end UnnamedAnswers
 
+namespace FullOpposition
+
+variable {X W : Type}
+
+/-- Full name of a working place after a lap, including the request,
+    the reply to the request and every borrowed letter. -/
+abbrev Same (u : X → X) := {r : X → Bool // ∀ x, r (u x) = r x}
+
+theorem repeated (u : X → X) (r : Same u) (x : X) (j : ℕ) :
+    r.val (u^[j] x) = r.val x := by
+  induction j with
+  | zero => rfl
+  | succ j h => rw [Function.iterate_succ_apply', r.property,h]
+
+theorem tell (u : X → X) (back : Function.Involutive u) (x y : X) :
+    (∀ r : Same u, r.val x = r.val y) ↔ y = x ∨ y = u x := by
+  classical
+  constructor
+  · intro h
+    let r : Same u := ⟨fun z => decide (z = x ∨ z = u x),fun z => by
+      have t : u z = x ↔ z = u x :=
+        (back.injective.eq_iff (a:=u z) (b:=x)).symm.trans (by rw [back z])
+      simp only [back.injective.eq_iff,t,or_comm]⟩
+    have yes : r.val y = true := (h r).symm.trans (by simp [r])
+    exact of_decide_eq_true yes
+  · rintro (rfl | rfl) r
+    · rfl
+    · exact (r.property _).symm
+
+/- The auxiliary order on the finite names is used *only* to
+    count one representative per orbit. -/
+section Count
+
+variable [LinearOrder X] (u : X → X)
+
+abbrev Chosen := {x : X // x ≤ u x}
+
+def first (back : Function.Involutive u) (x : X) : Chosen u :=
+  ⟨min x (u x), by
+     rcases le_total x (u x) with l | r
+     · rw [min_eq_left l]
+       exact l
+     · rw [min_eq_right r,back x]
+       exact r⟩
+
+def code (back : Function.Involutive u) : (Same u) ≃ (Chosen u → Bool) where
+  toFun r a := r.val a.val
+  invFun h := ⟨fun x => h (first u back x), fun x => congrArg h (Subtype.ext (by
+    simp only [first,back _,min_comm (u x)]))⟩
+  left_inv r := by
+    apply Subtype.ext
+    ext x
+    change r.val (min x (u x)) = r.val x
+    rcases le_total x (u x) with l | l
+    · rw [min_eq_left l]
+    · rw [min_eq_right l, r.property]
+  right_inv h := by
+    ext x
+    apply congrArg h
+    exact Subtype.ext (min_eq_left x.property)
+
+variable [Fintype X]
+def returns := (Finset.univ.filter fun x => u x = x).card
+def count := Fintype.card (Chosen u)
+
+theorem classes (back : Function.Involutive u) :
+    2 * count u = Fintype.card X + returns u := by
+  have one := Finset.card_filter_add_card_filter_not
+    (s:=Finset.univ) (fun x => x ≤ u x)
+  have two := Finset.card_filter_add_card_filter_not
+    (s:=Finset.univ.filter fun x => x ≤ u x) (fun x => u x = x)
+  have eq : ((Finset.univ.filter fun x => x ≤ u x).filter fun x => u x = x) =
+            (Finset.univ.filter fun x => u x = x) := by
+    ext x
+    simp only [Finset.mem_filter, Finset.mem_univ,true_and]
+    exact and_iff_right_of_imp fun h => le_of_eq h.symm
+  have same : (Finset.univ.filter fun x => ¬ x ≤ u x).card =
+      ((Finset.univ.filter fun x => x ≤ u x).filter fun x => ¬ u x = x).card := by
+    apply Finset.card_bij (fun x _ => u x)
+    · intro x hx
+      simp only [Finset.mem_filter,Finset.mem_univ,true_and,not_le] at hx
+      simpa only [Finset.mem_filter,Finset.mem_univ,true_and,back x] using
+        And.intro hx.le (Ne.symm hx.ne)
+    · exact fun _ _ _ _ e => back.injective e
+    · intro x hx
+      simp only [Finset.mem_filter,Finset.mem_univ,true_and] at hx
+      refine ⟨u x,?_,back x⟩
+      simpa only [Finset.mem_filter,Finset.mem_univ,true_and,not_le,back x] using
+        lt_of_le_of_ne hx.1 (Ne.symm hx.2)
+  rw [eq] at two
+  rw [same, Finset.card_univ] at one
+  unfold count returns Chosen
+  rw [Fintype.card_subtype]
+  omega
+
+theorem all_answers (back : Function.Involutive u) :
+    Nat.card (Same u) = 2 ^ count u := by
+  rw [Nat.card_congr (code u back),Nat.card_fun]
+  simp [count]
+
+end Count
+
+/-- At a full name x which goes to its opposite y in one use, the
+    internal changes can depend on *which* of the two was present. -/
+def distinguish (f g : W → W) : Prop :=
+  ∃ a b : W → Bool, (∀ w, a w ≠ b w) ∧
+    (∀ w, b (f w) = a w) ∧ (∀ w, a (g w) = b w)
+
+def changes (f g : W → W) : Prop :=
+  ∃ a : W → Bool, (∀ w, a (f w) = !(a w)) ∧ (∀ w, a (g w) = !(a w))
+
+theorem phase (f g : W → W) : distinguish f g ↔ changes f g := by
+  constructor
+  · rintro ⟨a,b,d,l,r⟩
+    have opp w : b w = !(a w) := by
+      have h := d w
+      cases e : a w <;> cases v : b w <;> simp [e,v] at h ⊢
+    refine ⟨a, fun w => ?_, fun w => (r w).trans (opp w)⟩
+    have t := l w
+    rw [opp] at t
+    rw [← t, Bool.not_not]
+  · rintro ⟨a,l,r⟩
+    exact ⟨a,fun w => !(a w),by simp,fun w => by simp only [l,Bool.not_not], r⟩
+
+inductive Path (f g : W → W) : W → W → Bool → Prop
+  | stay (x : W) : Path f g x x false
+  | step (x : W) : Path f g x (f x) true
+  | other (x : W) : Path f g x (g x) true
+  | back {x y i} : Path f g x y i → Path f g y x i
+  | join {x y z i j} : Path f g x y i → Path f g y z j → Path f g x z (i ^^ j)
+
+theorem no_odd (f g : W → W) : changes f g ↔ ∀ w, ¬ Path f g w w true := by
+  classical
+  constructor
+  · rintro ⟨a,l,r⟩
+    have along (x y : W) (i : Bool) (p : Path f g x y i) : a y = (a x ^^ i) := by
+      induction p with
+      | stay => simp
+      | step => simp [l]
+      | other => simp [r]
+      | back _ ih => rw [ih]; simp
+      | join _ _ ih ik => rw [ik,ih,Bool.xor_assoc]
+    intro w t
+    simpa using along _ _ _ t
+  intro h
+  let fromX (x y : W) : Prop := ∃ i, Path f g x y i
+  have ne x : ∃ y, fromX x y := ⟨x,false,.stay x⟩
+  let origin x := Classical.choose (ne x)
+  have proof x : fromX x (origin x) := Classical.choose_spec (ne x)
+  have same {x y : W} {i} (p : Path f g x y i) : origin x = origin y := by
+    have eq : fromX x = fromX y := by
+      funext z
+      apply propext
+      constructor
+      · rintro ⟨j,t⟩
+        exact ⟨_,(.join (.back p) t)⟩
+      · rintro ⟨j,t⟩
+        exact ⟨_,(.join p t)⟩
+    unfold origin
+    congr
+  let col x := Classical.choose (proof x)
+  have lit x : Path f g x (origin x) (col x) := Classical.choose_spec (proof x)
+  have diff {x y : W} (p : Path f g x y true) : col y = !(col x) := by
+    have a := lit x
+    rw [same p] at a
+    have q := Path.join (.join p (lit y)) (.back a)
+    have z : (true ^^ col y ^^ col x) ≠ true := fun k => h x (k ▸ q)
+    cases i : col x <;> cases j : col y <;> simp [i,j] at z ⊢
+  exact ⟨col,fun w => diff (.step w),fun w => diff (.other w)⟩
+
+theorem obstruction_at (u : X → X) (move : X → W → W)
+    (r : X → W → Bool) (same : ∀ x w, r (u x) (move x w) = r x w)
+    (x y : X) (l : u x = y) (q : u y = x)
+    (d : ∀ w, r x w ≠ r y w) : ∀ w, ¬ Path (move x) (move y) w w true := by
+  apply (no_odd _ _).mp
+  apply (phase _ _).mp
+  exact ⟨r x,r y,d,by simpa only [l] using same x,by simpa only [q] using same y⟩
+
+variable {I : Type}
+
+abbrev Name (I X : Type) := (I → Bool) × (I → Bool) × X × Bool
+
+def run (t : I → Bool) (f : (I → Bool) → X → Bool) (x : Name I X) : Name I X :=
+  (x.1,fun i => x.2.1 i ^^ t i ^^ x.1 i,x.2.2.1,x.2.2.2 ^^ f x.1 x.2.2.1)
+
+def flip [DecidableEq I] (j : I) (z : I → Bool) : I → Bool :=
+  fun i => z i ^^ decide (j = i)
+
+def oppose [DecidableEq I] (j : I) (x : Name I X) : Name I X :=
+  (x.1,flip j x.2.1,x.2.2)
+
+variable [DecidableEq I] (t : I → Bool) (f : (I → Bool) → X → Bool) (j : I)
+
+omit [DecidableEq I] in
+theorem twice : Function.Involutive (run t f) := by
+  rintro ⟨s,z,x,b⟩
+  simp only [run, Prod.mk.injEq,true_and]
+  constructor
+  · funext i
+    cases z i <;> cases t i <;> cases s i <;> decide
+  · simp
+
+theorem one_dissent : run (flip j t) f = oppose j ∘ run t f := by
+  ext x
+  all_goals simp [run,flip,oppose,Bool.xor_left_comm,Bool.xor_comm]
+
+theorem both_dissent : oppose j ∘ run t f ∘ oppose j = run t f := by
+  ext x
+  all_goals simp [run,flip,oppose,Bool.xor_left_comm,Bool.xor_comm]
+
+omit [DecidableEq I] in
+theorem truthful (x : Name I X) : run t f x = x ↔ x.1 = t ∧ f x.1 x.2.2.1 = false := by
+  rcases x with ⟨s,z,x,b⟩
+  simp only [run, Prod.mk.injEq,true_and]
+  rw [funext_iff,funext_iff (f:=s)]
+  apply and_congr
+  · exact forall_congr' fun i => by cases z i <;> cases t i <;> cases s i <;> decide
+  · cases b <;> cases f s x <;> decide
+
+theorem negated (x : Name I X) : run t f x = oppose j x ↔
+    x.1 = flip j t ∧ f x.1 x.2.2.1 = false := by
+  rw [← truthful (flip j t) f x,one_dissent,Function.comp_apply]
+  have inv : Function.Involutive (oppose (X:=X) j) := by
+    rintro ⟨s,z,u,b⟩
+    simp [oppose]
+    funext i
+    simp [flip]
+  exact Iff.intro (fun h => by rw [h,inv x]) (fun h => (inv (run t f x)).symm.trans (congrArg _ h))
+
+theorem whole (x : Name I X) :
+    (∀ r : Same (run t f), r.val x = r.val (oppose j x)) ↔
+       x.1 = flip j t ∧ f x.1 x.2.2.1 = false := by
+  rw [tell _ (twice t f),← negated t f j]
+  have different : oppose j x ≠ x := by
+    intro z
+    have e := congrArg (fun y : Name I X => y.2.1 j) z
+    simp [oppose,flip] at e
+  exact ⟨fun h => (h.resolve_left different).symm,fun h => Or.inr h.symm⟩
+
+/-- Arbitrary translations of complete reusable judgements. It is
+    enough that every former *difference* can be used again. -/
+def carry (u v : X → X) (w : ℕ) :=
+  Nonempty (Same u ↪ (Same v × (Fin w → Bool)))
+
+theorem usable (u v : X → X) (w : ℕ) (r : Same u → Same v)
+    (extra : Same u → Fin w → Bool)
+    (survives : ∀ a b : Same u, r a = r b → extra a = extra b →
+      ∀ x, a.val x = b.val x) : carry u v w := by
+  refine ⟨⟨fun a => (r a,extra a),?_⟩⟩
+  intro a b h
+  exact Subtype.ext (funext (survives a b (congrArg Prod.fst h) (congrArg Prod.snd h)))
+
+theorem capacity [Fintype X] [LinearOrder X] (u v : X → X)
+    (a : Function.Involutive u) (b : Function.Involutive v) (w : ℕ) :
+    carry u v w ↔ returns u ≤ returns v + 2*w := by
+  classical
+  have e : carry u v w ↔ Nat.card (Same u) ≤ Nat.card (Same v × (Fin w → Bool)) := by
+    rw [Nat.card_eq_fintype_card,Nat.card_eq_fintype_card]
+    exact ⟨fun ⟨f⟩ => Fintype.card_le_of_embedding f,Function.Embedding.nonempty_of_card_le⟩
+  rw [e, Nat.card_prod, all_answers _ a,all_answers _ b,Nat.card_fun]
+  simp only [Nat.card_eq_fintype_card, Fintype.card_fin, Fintype.card_bool]
+  rw [← pow_add,Nat.pow_le_pow_iff_right (by decide)]
+  have h := classes u a
+  have k := classes v b
+  omega
+
+open UnnamedAnswers
+
+/-- Same two uses on all names, including the names on which the
+    trial is declined. Only the *difference* of the returns is needed.
+    Here it is the (Ск26,43х) count, before the change of units. -/
+structure Whole (q : Reading) (origin : Bool) where
+  size : ℕ
+  use : Fin size → Fin size
+  other : Fin size → Fin size
+  first : Function.Involutive use
+  opposite : Function.Involutive other
+  account : returns use + 16 * (nearby q origin).card =
+    returns other + 16 * (present q origin).card
+
+variable {q : Reading} {o : Bool}
+
+theorem Whole.single (r : Whole q o) (w : ℕ) :
+    carry r.use r.other w ↔ 8 * (present q o).card ≤ 8 * (nearby q o).card + w := by
+  rw [capacity _ _ r.first r.opposite]
+  have exactCount := r.account
+  omega
+
+theorem Whole.other_direction (r : Whole q o) (w : ℕ) :
+    carry r.other r.use w ↔ 8 * (nearby q o).card ≤ 8 * (present q o).card + w := by
+  rw [capacity _ _ r.opposite r.first]
+  have exactCount := r.account
+  omega
+
+theorem Whole.two (r : Whole q o) :
+    (carry r.use r.other (8*q.last.card) ∧ carry r.other r.use (8*q.last.card)) ↔
+      q.bound := by
+  rw [r.single,r.other_direction]
+  cases o <;> simp only [nearby,present,Bool.not_false,Bool.not_true,
+    Bool.false_eq_true,if_true,if_false,Reading.bound] <;> omega
+
+variable {Q : Bool → Reading}
+def one (d : Sides Q) (s : Bool) :=
+  ∃ p : Whole (Q s) (d.atCentre s), carry p.use p.other (8*(Q s).last.card)
+
+theorem single (d : Sides Q) (s : Bool) (h : one d s) :
+    d.a ≤ d.b s + (Q s).last.card := by
+  obtain ⟨r,t⟩ := h
+  rw [r.single,d.one] at t
+  unfold Sides.b
+  omega
+
+/-- No backward translation. The very same comparison is available
+    on the two sides at the same centre. -/
+theorem both (d : Sides Q) (h : ∀ s, one d s) (s : Bool) :
+    |change d.a (d.b s)| ≤
+       ((max (Q false).last.card (Q true).last.card : ℕ) : ℤ) +
+       |bend d.a (d.b false) (d.b true)| := by
+  have l := single d false (h false)
+  have r := single d true (h true)
+  unfold bend change
+  rw [abs_eq_max_neg,abs_eq_max_neg]
+  cases s <;> omega
+
+variable {F : Family} {t : F.Tape}
+
+/-- The two actual operations at every submitted address go into the
+    data. The physical account and the off-shell estimates are retained. -/
+structure Actual (F : Family) (t : F.Tape) where
+  v : Comparison F t
+  blocks : ∀ n c i s, Whole (F.question t n c i s) ((v.row n c i).atCentre s)
+
+def ready (a : Actual F t) (n : ℕ) :=
+  ∀ c i, ∃ j, a.v.p.site n j = a.v.p.site n c ∧
+    ∀ s, let p := a.blocks n j i s
+         carry p.use p.other (8*(F.question t n j i s).last.card)
+
+theorem upper (a : Actual F t) (n : ℕ) (edge : ready a n) :
+    a.v.one n (a.v.p.tolerance n + a.v.rem n) := by
+  intro c i
+  obtain ⟨j,e,h⟩ := edge c i
+  let d := a.v.row n j i
+  let w := a.v.p.factor n j i false
+  have pos : 0 ≤ w := a.v.p.positive n j i false
+  obtain ⟨s,k⟩ := a.v.opposite n j i
+  have sw (u : Bool) : a.v.p.factor n j i u = w := by
+    cases u
+    · rfl
+    · exact a.v.both n j i
+  rw [sw,d.magnitude s w pos] at k
+  let last (u) := (F.question t n j i u).last.card
+  have fin (u) : w * last u ≤ a.v.p.tolerance n := by
+    rw [← sw u]
+    exact a.v.p.terminal n j i u
+  have hi : w * (max (last false) (last true) : ℕ) ≤ a.v.p.tolerance n := by
+    rcases le_total (last false) (last true) with l|r
+    · rw [max_eq_right l]
+      exact fin true
+    · rw [max_eq_left r]
+      exact fin false
+  have span : |(change d.a (d.b s) : ℝ)| ≤
+      (max (last false) (last true) : ℕ) + |(bend d.a (d.b false) (d.b true) : ℝ)| := by
+    have l := both d (fun u => ⟨a.blocks n j i u,h u⟩) s
+    exact_mod_cast l
+  refine ⟨j,e,k.trans ?_⟩
+  apply le_trans (mul_le_mul_of_nonneg_left span pos)
+  rw [mul_add]
+  exact add_le_add hi (a.v.smooth n j i)
+
+/-- The forward proof consumes no selected Admission.required.
+    Neither the backward construction nor the off-shell price is dropped. -/
+theorem family (F : Family) (limits : F.Limits) (work : F.Work)
+    (data : ∀ t, F.issued t → Actual F t)
+    (issued : ∀ t h, ∀ᶠ n in atTop, ready (data t h) n)
+    (build : ∀ t, F.liftCandidate t → F.tests t Reading.possible → F.issued t) :
+    F.Conclusion := by
+  apply LastQuestion.conclusion F limits work _ build
+  intro t ht
+  let a := data t ht
+  apply UnnamedAnswers.paid a.v (fun n => a.v.p.tolerance n + a.v.rem n)
+    (by simpa using (a.v.p.shrinks.add a.v.small))
+  filter_upwards [issued t ht] with n hn
+  exact upper a n hn
+
+theorem obstruction (a : Actual F t) (limits : F.Limits) (work : F.Work)
+    (x : F.Field) (toward : F.tends t x) (fails : ¬ F.solves x) :
+    ∃ᶠ n in atTop, ∃ j i, ∀ c, a.v.p.site n c = a.v.p.site n j →
+        ∃ s, let p := a.blocks n c i s
+             ¬ carry p.use p.other (8*(F.question t n c i s).last.card) := by
+  intro h
+  apply fails
+  apply UnnamedAnswers.equations a.v limits work _ toward
+    (fun n => a.v.p.tolerance n + a.v.rem n)
+    (by simpa using (a.v.p.shrinks.add a.v.small))
+  filter_upwards [h] with n hn
+  apply upper
+  unfold ready
+  dsimp only at hn
+  push Not at hn
+  exact hn
+
+/-- Compare two old facts after any presentation, not necessarily
+    surjective, even if different pairs are distinguished in different
+    ways. The old method need only cover one occurrence of each fact. -/
+theorem separate [LinearOrder X] [Fintype X] (u v : X → X)
+    (a : Function.Involutive u) (b : Function.Involutive v)
+    (f : X → X) (except : Finset (Chosen u))
+    (h : ∀ x ∉ except, ∀ y ∉ except, x ≠ y →
+      ∃ t : Same v, t.val (f x.val) ≠ t.val (f y.val)) :
+    carry u v except.card := by
+  let k : ↥(exceptᶜ) → Chosen v := fun i => first v b (f i.val.val)
+  have uniq : Function.Injective k := by
+    intro x y e
+    apply Subtype.ext
+    by_contra z
+    obtain ⟨t,tellv⟩ := h _ (Finset.mem_compl.mp x.property) _
+       (Finset.mem_compl.mp y.property) z
+    apply tellv
+    have same x : (code v b t) (first v b x) = t.val x := by
+      change t.val (min x (v x)) = t.val x
+      rcases le_total x (v x) with l|r
+      · rw [min_eq_left l]
+      · rw [min_eq_right r,t.property]
+    exact (same _).symm.trans ((congrArg (code v b t) e).trans (same _))
+  have small := Fintype.card_le_of_injective k uniq
+  rw [Fintype.card_coe, Finset.card_compl] at small
+  have len := classes u a
+  have endLen := classes v b
+  rw [capacity _ _ a b]
+  unfold count at len endLen
+  omega
+
+end FullOpposition
+
 end D0.GRFinish
