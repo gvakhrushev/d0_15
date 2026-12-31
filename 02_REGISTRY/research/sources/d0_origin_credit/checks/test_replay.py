@@ -41,6 +41,11 @@ def mutation(which, repo):
             expected.write_text(expected.read_text().replace("10472", "10473"))
             local_digests(dest)
             why = "finite evidence differs"
+        elif which == "new digest for false continuation":
+            nxt = dest/"evidence/continuation.json"
+            nxt.write_text(nxt.read_text().replace("243961", "243960"))
+            local_digests(dest)
+            why = "continuation evidence differs"
         elif which == "inputs changed during check":
             code = dest/"checks/check_account.py"
             code.write_text(code.read_text() + '\nfrom pathlib import Path\n'
@@ -79,7 +84,8 @@ if __name__ == "__main__":
     parser.add_argument("--git", type=Path, help="also test Lean guards with local Git inputs and elan")
     args = parser.parse_args()
     cases = ["unlisted", "deleted", "modified", "modified evidence", "link",
-             "new digest for false evidence", "inputs changed during check"]
+             "new digest for false evidence", "new digest for false continuation",
+             "inputs changed during check"]
     if args.git:
         cases += ["missing theorem report", "unproved theorem"]
     for case in cases:

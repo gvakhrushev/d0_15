@@ -39,6 +39,10 @@ def finite():
     need(out == (ROOT / "evidence/expected.json").read_bytes(), "finite evidence differs")
     d = json.loads(out)
     print("Finite check:", d["masks"], d["coprime"], flush=True)
+    new = sp.check_output([sys.executable, "-B", "-W", "error", ROOT / "checks/check_continuation.py"])
+    need(new == (ROOT / "evidence/continuation.json").read_bytes(), "continuation evidence differs")
+    nxt = json.loads(new)
+    print("Continuation:", nxt["purchase"], nxt["account"], flush=True)
 
 
 def pinned(repo, dest):
@@ -69,13 +73,14 @@ def original(r, repo, cache, work, jobs):
     pins, lib = work / "pins", work / "lib"
     r.extract(repo, pins)
     order = r.modules(pins)
-    closure = {"EdgeBill", "Fibres", "D0.Foundation.VerifiabilityNecessity"}
+    closure = {"EdgeBill", "Fibres", "D0.Foundation.VerifiabilityNecessity",
+               "Feasible", "LateCuts", "WarmExample"}
     for name, src in reversed(order):
         if name in closure:
             closure.update(x for x in re.findall(r"^(?:public )?import\s+(\S+)", src.read_text(), re.M)
                            if not x.startswith("Mathlib."))
     subset = [(name, src) for name, src in order if name in closure]
-    need(closure == set(dict(subset)) and len(subset) == 89, "unexpected import closure")
+    need(closure == set(dict(subset)) and len(subset) == 105, "unexpected import closure")
     r.build(cache, pins, lib, subset, jobs)
     return pins, lib, closure
 
@@ -88,7 +93,7 @@ def proof(r, cache, pins, lib, deps, jobs):
     env.pop("LEAN_SRC_PATH", None)
     lean = r.run(["elan", "which", "lean"], pins, env).strip() if shutil.which("elan") else "lean"
     local = {p.stem: p for p in sorted((ROOT / "checks").glob("*.lean"))}
-    need(len(local) == 19 and not (set(local) & deps), "unexpected module or name collision")
+    need(len(local) == 105 and not (set(local) & deps), "unexpected module or name collision")
     graph = TopologicalSorter()
     for name, path in local.items():
         imports = set(re.findall(r"^import\s+(\S+)", path.read_text(), re.M))
@@ -112,7 +117,7 @@ def proof(r, cache, pins, lib, deps, jobs):
             need(axs <= r.ALLOWED and claim not in confirmed, "unexpected dependencies " + claim)
             confirmed[claim] = sorted(axs)
         print(name, len(reports), "checked", flush=True)
-    need(len(confirmed) == 139, "unexpected theorem count")
+    need(len(confirmed) == 603, "unexpected theorem count")
     print("New Lean results:", len(confirmed), "modules:", len(local))
     print("Dependencies:", sorted({dep for depset in confirmed.values() for dep in depset}))
 

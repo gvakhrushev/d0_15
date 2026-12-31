@@ -147,11 +147,11 @@ theorem serve_iff {Q : Type} (events : Q → Set Ω) (S : Finset Q)
     exact ⟨T,cap,ae_of_all μ fun a q occurs => all ⟨q,only a q occurs⟩⟩
 
 
-variable (h : Scale p r k) (V : VerificationContract P)
-    (first : Instrument x H Y) (tests : LocalMoves.Sparse x H P)
+variable (h : Scale p r k)
+    (first : Instrument x H Y) (tests : H.Fair)
     (active : 0 < μ.real ((H.frame d).atZone s)) (second : Instrument y H Z)
 
-include h V first tests active
+include h first tests active
 
 theorem possible (q : Whole d s K n) : μ (prior first q) ≠ 0 := by
   have keep (j : ℕ) : (H.frame j).atZone s = (H.frame 0).atZone s := by
@@ -161,7 +161,7 @@ theorem possible (q : Whole d s K n) : μ (prior first q) ≠ 0 := by
   have start : 0 < μ.real ((H.frame (3*n+K+d)).atZone s) := by
     rw [keep,← keep d]
     exact active
-  have pos := (measured h start (LocalMoves.law h V first tests (3*n+K+d)
+  have pos := (measured h start (H.from_swaps h tests (3*n+K+d)
     (orderEquiv (3*n+K) d s q))).1
   rw [prior,actual]
   intro zero
@@ -176,7 +176,7 @@ theorem before (K n : ℕ) (t : Zone) (w : ℕ) :
       Fintype.card_congr (number _ _),Fintype.card_fin]
     congr 1
     omega
-  rw [serve_iff _ Finset.univ (fun q _ => possible h V first tests active q)
+  rw [serve_iff _ Finset.univ (fun q _ => possible h first tests active q)
     (fun _ _ _ => Finset.mem_univ _),frontier,card]
   rfl
 
@@ -191,7 +191,7 @@ theorem overlap (u : Orders d s) (q : Whole d s K n) :
       ext a
       rw [same,and_iff_left eq]
     rw [e]
-    exact iff_of_true (possible h V first tests active q) eq
+    exact iff_of_true (possible h first tests active q) eq
   · have e : together first second u q = ∅ := by
       ext a
       simp only [same,eq,and_false,Set.notMem_empty]
@@ -221,7 +221,7 @@ theorem after (K n : ℕ) (u : Orders d s) (t : Zone) (w : ℕ) :
     unfold S
     rw [Finset.card_image_of_injective _ inj, Finset.card_univ,
       Fintype.card_congr (number _ _),Fintype.card_fin]
-  rw [serve_iff _ S (fun q yes => (overlap h V first tests active second u q).mpr
+  rw [serve_iff _ S (fun q yes => (overlap h first tests active second u q).mpr
       ((mem q).mp yes))
     (fun a q yes => (mem q).mpr ((same first second u q a).mp yes).2),frontier,count]
   rfl

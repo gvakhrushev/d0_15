@@ -45,7 +45,7 @@ def reducedService (I : Instrument x H Y) (B : Instrument y H Z)
   Serves μ (allowed I B R e : Whole d s K n → Set Ω) (Orders n t × Orders n t)
 
 variable (h : Scale p r k) (V : VerificationContract P)
-    (first : Instrument x H Y) (tests : LocalMoves.Sparse x H P)
+    (first : Instrument x H Y) (tests : Trials x H P)
     (active : 0 < μ.real ((H.frame d).atZone s)) (second : Instrument y H Z)
 
 include h V first tests active second
@@ -65,7 +65,7 @@ theorem union_cost (R : Orders d s → E → Prop) (e : E) (t : Zone) (K n w : �
     intro v
     let q := original A K n v
     obtain ⟨a,yes,ok⟩ := Measure.exists_mem_of_measure_ne_zero_of_ae
-      (possible h V first tests active q) (ae_restrict_of_ae good)
+      (possible h first (Trials.fair h V first tests) active q) (ae_restrict_of_ae good)
     exact ok q ((allowed_iff first second R e q a).mpr
       ⟨yes,(listed R e _).mp v.1.property⟩)
   · rintro ⟨T,cap,all⟩
@@ -103,7 +103,7 @@ theorem preserves (R : Orders d s → E → Prop) {e : E} {u : Orders d s}
       reducedService first second R e (arriving d s u) K n w) ↔ ∀ v, R v e → v = u := by
   let t := arriving d s u
   have exactBudget := forced h V first tests active second R hit t K n
-  have ordinary := after h V first tests active second K n u t
+  have ordinary := after h first (Trials.fair h V first tests) active second K n u t
   constructor
   · intro preserve
     exact exactBudget.mp (preserve _ ((ordinary _).mpr le_rfl))
@@ -127,7 +127,7 @@ theorem lost (R : Orders d s → E → Prop) {e : E} {u v : Orders d s}
     fun can => ne (((forced h V first tests active second R hit t K n).mp can) v other)
   have strict : a < c := lt_of_not_ge fun weak =>
     miss ((union_cost h V first tests active second R e t K n a).mpr weak)
-  have enough : i+c ≤ b := (release (before h V first tests active K n t)
+  have enough : i+c ≤ b := (release (before h first (Trials.fair h V first tests) active K n t)
     (union_cost h V first tests active second R e t K n) i).mp ok
   rw [saved,diff,Nat.add_sub_cancel_left,le_sub_iff_add_le]
   exact_mod_cast (show i+1+a ≤ b by omega)
@@ -164,7 +164,7 @@ theorem retention_iff (R : Orders d s → E → Prop) {e : E} {u : Orders d s}
     by_contra bad
     have cutLoss := fun n => lost h V first tests active second R hit received bad K n (safe n)
     have top := one_answer h s (arriving d s u) (show d ≤ d+K by omega)
-    rw [(measured h active (LocalMoves.law h V first tests d u)).2] at high
+    rw [(measured h active (Trials.law h V first tests d u)).2] at high
     have err := mean_loss cutLoss high top
     linarith
   · intro sep
