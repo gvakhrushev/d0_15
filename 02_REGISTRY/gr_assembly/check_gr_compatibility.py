@@ -2412,8 +2412,65 @@ def independent_turns():
     print("independent slots", "all time gaps", "all old names and signs")
 
 
+def second_application():
+    """The same second use on two unrevised complete executions.
+    The first switch can actually change the table used at the turn.
+    """
+    def opening(m,pair,h):
+        return pair[::-1] if h[m] else pair
+    def use(x,q):
+        pair,h = x
+        return pair[h[q]]
+    def step(x,m,table):
+        pair,h = x
+        work = opening(m,pair,h)
+        b = table[work[0]]
+        changed = tuple(c^(i!=b) for i,c in enumerate(h))
+        return opening(m,work,changed),changed
+    words = tuple(product(range(2),repeat=2))
+    cases = tuple(product(words,repeat=2))
+    votes = {}
+    n = different = 0
+    for m,b in product(range(2),repeat=2):
+        for t0,t1 in product(words,repeat=2):
+            for x in cases:
+                n += 1
+                pair,h = x
+                beta = opening(m,pair,h)[0]
+                a0,a1 = t0[beta],t1[beta]
+                left,right = (step(x,m,t) for t in (t0,t1))
+                require(step(left,m,t0) == step(right,m,t1) == x, "both complete words")
+                replay0,replay1 = step(step(left,m,t0),m,t0),step(step(right,m,t1),m,t1)
+                require(replay0==left and replay1==right, "from the actual terminal")
+                exchange = pair[::-1],tuple(1-j for j in h)
+                require(step(left,m,t1)==step(right,m,t0)==(x if a0==a1 else exchange),
+                        "match both old preparations")
+                require(all(use(left,q)==use(right,q) for q in (0,1)),
+                        "an application to its own moving pair")
+                require(all((replay0[1][q]==replay1[1][q])==(a0==a1) for q in (0,1)),
+                        "an independent ordered pair of conclusions")
+                if h[0]==h[1]:
+                    continue
+                different += int(a0!=a1)
+                # Apply once, on a fresh pair ordered before the trial.
+                # Each side can even use a different argument.
+                r0,r1 = replay0[1][1],replay1[1][0]
+                require((r0,r1)==(h[a0],h[a1]), "the result is now constant")
+                sign = (int(r0 == h[b]),int(r1 == h[b]))
+                target = int(a0==b),int(a1==b)
+                require(sign == target and votes.setdefault(target,sign)==sign,
+                        "recover each sign with either old convention")
+    for u,v,x,y in product(range(3),repeat=4):
+        if u!=v and x!=y and (u==x or v==y):
+            require(u!=y and v!=x, "a single anchor, arbitrary third answers")
+    print("one further application",n,"records",different,"opposite constants")
+    return votes
+
+
 def no_second(rows,gain,n):
     same = old_partners()
+    require(second_application() == same,
+            "full two-pass record and old possible partners agree on every signed row")
     peak = 0
     for up,down in rows.values():
         first,later = [2*(up*p+down*q) for p,q in zip(same[0,1],same[1,0])]
@@ -2421,7 +2478,7 @@ def no_second(rows,gain,n):
         # answers before subtraction, not simultaneous yes/no readings.
         require(later-first == 2*(up-down), "counts on the original old claims")
         peak = max(peak,Q(abs(later-first),gain))
-    print("one possible partner",n,"max difference / gain",float(peak))
+    print("one possible partner and one new application",n,"max difference / gain",float(peak))
     return peak
 
 

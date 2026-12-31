@@ -4791,4 +4791,328 @@ theorem with_time (f : X ≃ X) (x : X) (i : ℕ) :
 
 end OldPartner
 
+namespace SameArgument
+open Discharge
+
+variable {A : Type}
+
+/-- First W chooses the actual working address. It can depend on the
+    pair, even if the two old inputs have different tables there. -/
+abbrev Term (A : Type) := (A × A) × Branches
+
+def opening (m : Bool) (x : Term A) : Term A :=
+  (exchange x.2 m x.1,x.2)
+
+def applyAt (B : A × A → Bool) (x : Term A) : Term A :=
+  (x.1,mark (B x.1) x.2)
+
+def step (m : Bool) (B : A × A → Bool) (x : Term A) : Term A :=
+  opening m (applyAt B (opening m x))
+
+def rename (x : Term A) : Term A := (x.1.swap,deny x.2)
+
+theorem swap_twice (m : Bool) (x : Term A) : opening m (opening m x) = x := by
+  cases x with
+  | mk p h => cases e : h m <;> simp [opening,exchange,pass,e]
+
+theorem single_step (m : Bool) (B : A × A → Bool) (x : Term A) :
+    step m B x = (pass (m != B (opening m x).1) x.1,
+      mark (B (opening m x).1) x.2) := by
+  exact Prod.ext (pair m _ _ _) rfl
+
+theorem restored (m : Bool) (B : A × A → Bool) (x : Term A) :
+    step m B (step m B x) = x := by
+  unfold step
+  rw [swap_twice]
+  have h : ∀ t, applyAt B (applyAt B t) = t := by
+    rintro ⟨p,h⟩
+    exact Prod.ext rfl (mark_involutive (B p) h)
+  rw [h,swap_twice]
+
+theorem old_address (m : Bool) (B : A × A → Bool) (x : Term A) :
+    (opening m (step m B x)).1 = (opening m x).1 := by
+  rw [step,swap_twice]
+  rfl
+
+theorem reversed (m : Bool) (x : Term A) :
+    opening m ((opening m x).1,deny x.2) = rename x := by
+  rcases x with ⟨p,h⟩
+  cases e : h m <;> simp [opening,exchange,pass,e,deny,rename]
+
+theorem marks (b c : Bool) (h : Branches) :
+    mark c (mark b h) = if b = c then h else deny h := by
+  funext j
+  cases b <;> cases c <;> cases j <;> simp [mark,deny]
+
+/-- The comparison is between the two presentations. No third
+    trajectory with an edited intermediate register is assumed. -/
+theorem both (m : Bool) (B C : A × A → Bool) (x : Term A) :
+    step m C (step m B x) =
+      if B (opening m x).1 = C (opening m x).1 then x else rename x := by
+  unfold step
+  rw [swap_twice]
+  change opening m ((opening m x).1,mark (C (opening m x).1) (mark (B (opening m x).1) x.2)) = _
+  rw [marks]
+  by_cases e : B (opening m x).1 = C (opening m x).1
+  · rw [if_pos e,if_pos e]
+    exact swap_twice m x
+  · rw [if_neg e,if_neg e]
+    exact reversed m x
+
+theorem matching (m : Bool) (B C : A × A → Bool) (x y : Term A) :
+    step m C y = step m B x ↔
+      y = if B (opening m x).1 = C (opening m x).1 then x else rename x := by
+  rw [← both m B C x]
+  exact ⟨fun e => by rw [← e,restored], fun e => by rw [e,restored]⟩
+
+def useAt {Y : Type} (h : Branches) (q : Bool) (p : Y × Y) :=
+  (pass (h q) p).1
+
+theorem invisible (x : Term A) (q : Bool) :
+    useAt (rename x).2 q (rename x).1 = useAt x.2 q x.1 := by
+  cases e : x.2 q <;> simp [useAt,pass,rename,deny,e]
+
+theorem only_two (x y : Term A) (diff : x.1.1 ≠ x.1.2)
+    (size : y.1 = x.1 ∨ y.1 = x.1.swap)
+    (same : ∀ q, useAt y.2 q y.1 = useAt x.2 q x.1) :
+    y = x ∨ y = rename x := by
+  rcases size with e | e
+  · left
+    refine Prod.ext e ?_
+    funext q
+    have a := same q
+    rw [e] at a
+    cases i : y.2 q <;> cases j : x.2 q <;>
+      simp [useAt,pass,i,j,diff,diff.symm] at a ⊢
+  · right
+    refine Prod.ext e ?_
+    funext q
+    have a := same q
+    rw [e] at a
+    cases i : y.2 q <;> cases j : x.2 q <;>
+      simp [useAt,pass,i,j,diff,diff.symm,rename,deny] at a ⊢
+
+theorem on_other {Y : Type} {u v : Y} (diff : u ≠ v) (x : Term A) (q : Bool) :
+    useAt (rename x).2 q (u,v) ≠ useAt x.2 q (u,v) := by
+  cases e : x.2 q <;> simp [useAt,pass,rename,deny,e,diff,diff.symm]
+
+theorem one_use {Y : Type} {u v : Y} (diff : u ≠ v) (m : Bool)
+    (B C : A × A → Bool) (x : Term A) (q : Bool) :
+    useAt (step m C x).2 q (u,v) = useAt (step m B x).2 q (u,v) ↔
+      B (opening m x).1 = C (opening m x).1 := by
+  have e := (matching m B C (step m B x) (step m C x)).mp
+    (by rw [restored,restored])
+  rw [old_address] at e
+  by_cases same : B (opening m x).1 = C (opening m x).1
+  · rw [if_pos same] at e
+    rw [e]
+    exact iff_of_true rfl same
+  · rw [if_neg same] at e
+    rw [e]
+    exact iff_of_false (on_other diff _ _) same
+
+/-- The rule has to apply on the indicated ordered pair only.
+    A late use may have any further information, even the full path.
+    It is not necessary to assume respect for negation on open cases. -/
+def Constants {Y : Type} (u v : Y) (r : Branches → Y) :=
+  r (fixed false) = u ∧ r (fixed true) = v
+
+theorem constant_use {Y : Type} {u v : Y} {r : Branches → Y} (old : Constants u v r)
+    (m : Bool) (B : A × A → Bool) (x : Term A) (free : x.2 false ≠ x.2 true) :
+    r (step m B x).2 = if x.2 (B (opening m x).1) then v else u := by
+  change r (mark _ x.2) = _
+  rw [fixed_after _ _ free]
+  cases x.2 (B (opening m x).1)
+  · exact old.1
+  · exact old.2
+
+theorem forced {Y : Type} {u v : Y} (diff : u ≠ v) {r s : Branches → Y}
+    (left : Constants u v r) (right : Constants u v s)
+    (m : Bool) (B C : A × A → Bool) (x : Term A) (free : x.2 false ≠ x.2 true) :
+    r (step m B x).2 = s (step m C x).2 ↔
+      B (opening m x).1 = C (opening m x).1 := by
+  rw [constant_use left _ _ _ free,constant_use right _ _ _ free]
+  cases B (opening m x).1 <;> cases C (opening m x).1 <;>
+    cases d : x.2 false <;> cases e : x.2 true <;>
+    simp [d,e,diff,diff.symm] at free ⊢
+
+/-- The whole step has an inverse. It suffices to match the *two*
+    actual closed records, even if no intermediate reading is allowed. -/
+theorem terminal {Y : Type} {u v : Y} (diff : u ≠ v) {r s : Branches → Y}
+    (left : Constants u v r) (right : Constants u v s)
+    (m : Bool) (B C : A × A → Bool) (x : Term A) (free : x.2 false ≠ x.2 true) :
+    r (step m B (step m B (step m B x))).2 =
+      s (step m C (step m C (step m C x))).2 ↔
+      B (opening m x).1 = C (opening m x).1 := by
+  rw [restored,restored]
+  exact forced diff left right m B C x free
+
+/-- A change of which constant means which result is always visible
+    on some old constant. Changing only the argument of a constant
+    function cannot have this effect. -/
+theorem missing {Y : Type} {u v : Y} (diff : u ≠ v) (r s : Branches → Y)
+    (m : Bool) (B C : A × A → Bool) (x : Term A) (free : x.2 false ≠ x.2 true)
+    (changes : B (opening m x).1 ≠ C (opening m x).1)
+    (same : r (step m B x).2 = s (step m C x).2) :
+    ¬ Constants u v r ∨ ¬ Constants u v s := by
+  by_contra! h
+  exact changes ((forced diff h.1 h.2 _ _ _ _ free).mp same)
+
+/-- Only a *single* prior agreement, with the constants distinguished
+    on both sides. The two result alphabets can have unrelated names
+    away from the two uses in question. -/
+theorem anchor {Y : Type} (r s : Branches → Y)
+    (l : r (fixed false) ≠ r (fixed true)) (p : s (fixed false) ≠ s (fixed true))
+    (i : Bool) (a : r (fixed i) = s (fixed i))
+    (m : Bool) (B C : A × A → Bool) (x : Term A) (free : x.2 false ≠ x.2 true)
+    (same : r (step m B x).2 = s (step m C x).2) :
+    B (opening m x).1 = C (opening m x).1 := by
+  change r (mark _ x.2) = s (mark _ x.2) at same
+  rw [fixed_after _ _ free,fixed_after _ _ free] at same
+  have e : x.2 (B (opening m x).1) = x.2 (C (opening m x).1) := by
+    cases ib : x.2 (B (opening m x).1) <;>
+      cases ic : x.2 (C (opening m x).1) <;> cases i <;> rw [ib,ic] at same <;> grind
+  cases b : B (opening m x).1 <;> cases c : C (opening m x).1 <;>
+    rw [b,c] at e <;> grind
+
+/-- In a complete old record the remaining entry can be any testimony
+    at all. No level of the proof is required to share a decoder or
+    a particular affirmative claim with another level. -/
+structure Trial where
+  m : Bool
+  old : Bool
+  B : Bool × Bool → Bool
+  C : Bool × Bool → Bool
+  x : Term Bool
+  open_case : x.2 false ≠ x.2 true
+  Answer : Type
+  r : Branches → Answer
+  s : Branches → Answer
+  names : r (fixed false) ≠ r (fixed true)
+  names' : s (fixed false) ≠ s (fixed true)
+  reference : ∃ i, r (fixed i) = s (fixed i)
+  result : r (step m B x).2 = s (step m C x).2
+
+def Trial.kept (p : Trial) (B : Bool × Bool → Bool) :=
+  p.old = B (opening p.m p.x).1
+
+theorem Trial.same (p : Trial) : p.kept p.B ↔ p.kept p.C := by
+  obtain ⟨i,a⟩ := p.reference
+  unfold kept
+  rw [anchor p.r p.s p.names p.names' i a p.m p.B p.C p.x p.open_case p.result]
+
+/-- Only the working presentations are listed. The *different*
+    reindexings act on complete inputs, including borrowed labels. -/
+structure Trials (q : Reading) where
+  l : Equiv.Perm (Fin q.size)
+  r : Equiv.Perm (Fin q.size)
+  test : ∀ i, i ∉ q.last → Trial
+  first : ∀ i h, l i ∈ q.left ↔ (test i h).kept (test i h).B
+  other : ∀ i h, r i ∈ q.right ↔ (test i h).kept (test i h).C
+
+theorem Trials.bound {q : Reading} (p : Trials q) : q.bound := by
+  have same : ∀ i, i ∉ q.last →
+      (i ∈ q.left.map p.l.symm.toEmbedding ↔ i ∈ q.right.map p.r.symm.toEmbedding) := by
+    intro i hi
+    simpa using ((p.first i hi).trans ((p.test i hi).same.trans (p.other i hi).symm))
+  simpa [Reading.bound] using D0GRExecution.kept_count_bound _ _ q.last same
+
+theorem from_trials (F : Family) (limits : F.Limits)
+    (t : F.Tape) (x : F.Field) (tends : F.tends t x)
+    (right : ∀ n, Function.RightInverse (F.stage t n).lift (F.stage t n).project)
+    (uses : F.tests t (fun q => Nonempty (Trials q))) : F.solves x := by
+  apply limits.forward t x tends
+  apply F.source_of_counts limits.count t right
+  exact fun n c i sign => (uses n c i sign).some.bound
+
+/-- The changed submission can be computed from the displayed one
+    and the old address. If the two programs give different readings,
+    replay on that new pair interchanges both old names. -/
+theorem visible {Y : Type} {u v : Y} (diff : u ≠ v) (m : Bool)
+    (B C : A × A → Bool) (x y : Term A) (q : Bool)
+    (same : step m C y = step m B x) :
+    (useAt y.2 q (u,v) = useAt x.2 q (u,v)) ↔ y = x := by
+  refine ⟨fun h => ?_,fun h => by rw [h]⟩
+  have a := (matching m B C x y).mp same
+  split at a
+  · exact a
+  · rw [a] at h
+    exact (on_other diff x q h).elim
+
+theorem old_inputs (m : Bool) (B C : A × A → Bool) (y : Term A) :
+    ∃ x z, step m B x = y ∧ step m C z = y ∧
+      step m B (step m B x) = x ∧ step m C (step m C z) = z :=
+  ⟨step m B y,step m C y,restored _ _ _,restored _ _ _,restored _ _ _,restored _ _ _⟩
+
+theorem actual {h : Branches} (p : Bool × Bool) (m : Bool)
+    (B : Bool × Bool → Bool) :
+    let beta := D0GRExecution.pass_pair (true && h m) p
+    let changed := D0GRExecution.marked h (B beta) true
+    (D0GRExecution.pass_pair (true && changed m) beta,changed) =
+      step m B (p,h) := by
+  dsimp only
+  rw [ProofUse.actual_mark]
+  rfl
+
+theorem moved (m : Bool) (B C : A × A → Bool) (x : Term A)
+    (diff : x.1.1 ≠ x.1.2) :
+    (step m C x).1.1 = (step m B x).1.1 ↔
+      B (opening m x).1 = C (opening m x).1 := by
+  rw [single_step,single_step]
+  generalize B (opening m x).1 = b
+  generalize C (opening m x).1 = c
+  cases m <;> cases b <;> cases c <;> simp [pass,diff,diff.symm]
+
+/-- The origin may be used many times in either order. There are two
+    separate parities, one for each of the old unconditional results. -/
+def many (m : Bool) (R : Bool → A × A → Bool) : List Bool → Term A → Term A
+  | [], x => x
+  | i::w, x => step m (R i) (many m R w x)
+
+def traceOf (R : Bool → A × A → Bool) (p : A × A) (q : Bool) : List Bool → Bool
+  | [] => false
+  | i::w => (q != R i p) ^^ traceOf R p q w
+
+theorem many_open (m : Bool) (R : Bool → A × A → Bool)
+    (w : List Bool) (x : Term A) :
+    (opening m (many m R w x)).1 = (opening m x).1 := by
+  induction w with
+  | nil => rfl
+  | cons i w ih => rw [many,old_address,ih]
+
+theorem many_apply (m : Bool) (R : Bool → A × A → Bool)
+    (w : List Bool) (x : Term A) (q : Bool) :
+    (many m R w x).2 q = (traceOf R (opening m x).1 q w ^^ x.2 q) := by
+  induction w with
+  | nil => simp [many,traceOf]
+  | cons i w ih =>
+    rw [many,single_step,many_open,traceOf,Bool.xor_assoc,← ih]
+    by_cases e : q = R i (opening m x).1
+    · simp [mark,e]
+    · simp [mark,e,show (q != R i (opening m x).1) = true from by simpa]
+
+theorem common (m : Bool) (R : Bool → A × A → Bool) (v w : List Bool)
+    (x : Term A) (q : Bool) :
+    (many m R (v ++ false :: w) x).2 q = (many m R (v ++ true :: w) x).2 q ↔
+    R false (opening m x).1 = R true (opening m x).1 := by
+  have a : ∀ us, ∀ i,
+      traceOf R (opening m x).1 q (us ++ i :: w) =
+      (traceOf R (opening m x).1 q us ^^ traceOf R (opening m x).1 q (i::w)) := by
+    intro us i
+    induction us with
+    | nil => simp [traceOf]
+    | cons j us ih =>
+      rw [List.cons_append,traceOf,ih]
+      simp only [traceOf, Bool.xor_assoc]
+  rw [many_apply,many_apply,a v,a v]
+  simp only [traceOf]
+  generalize R false (opening m x).1 = b
+  generalize R true (opening m x).1 = c
+  generalize traceOf R (opening m x).1 q v = i
+  generalize traceOf R (opening m x).1 q w = j
+  generalize x.2 q = k
+  cases q <;> cases b <;> cases c <;> cases i <;> cases j <;> cases k <;> decide
+
+end SameArgument
+
 end D0.GRFinish
