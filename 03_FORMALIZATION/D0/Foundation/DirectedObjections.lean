@@ -1031,5 +1031,269 @@ theorem decides {H : Type} (side : Fin 8 → H) (read : H → Evidence → Evide
 
 end Third
 
+/-! ## Opening the two orders inside the old sign
+
+A genuine use of one concluded binary answer and a use of two different
+questions have different consequences under reversal. Neither the test
+of the two answers nor the form of the internal history is prescribed. -/
+namespace Occurrence
+
+variable {X Y : Type*}
+
+/-- The antisymmetric part of *any* test of a single binary answer at
+two successive positions is a difference of a function at the ends. -/
+def height (r : Bool → Bool → ℤ) (b : Bool) := if b then r true false - r false true else 0
+
+theorem at_two (r : Bool → Bool → ℤ) (a b : Bool) :
+    r a b - r b a = height r a - height r b := by
+  cases a <;> cases b <;> simp [height]
+
+theorem one_conclusion [Fintype X] (s : Equiv.Perm X) (p : X → Bool)
+    (r : Bool → Bool → ℤ) :
+    ∑ x, r (p x) (p (s x)) = ∑ x, r (p x) (p (s.symm x)) := by
+  have rev := Equiv.sum_comp s (fun x => r (p x) (p (s.symm x)))
+  simp only [Equiv.symm_apply_apply] at rev
+  rw [← rev, ← sub_eq_zero, ← Finset.sum_sub_distrib]
+  simp_rw [at_two, Finset.sum_sub_distrib, Equiv.sum_comp s (fun x => height r (p x)),
+    sub_self]
+
+/-- The two presentations of one proposed order share their starts.
+The rule is allowed to be any function at all, including a test
+performed by a different path. -/
+structure Separates (s : Equiv.Perm X) (p q : X → Y) (test : Y → Y → Prop) : Prop where
+  forward : ∀ x, test (p x) (q (s x))
+  backward : ∀ x, ¬ test (p x) (q (s.symm x))
+
+variable {s : Equiv.Perm X} {p q : X → Y} {test : Y → Y → Prop}
+
+theorem Separates.other (h : Separates s p q test) :
+    Separates s q p (fun y x => ¬ test x y) where
+  forward x := by simpa using h.backward (s x)
+  backward x := by simpa using h.forward (s.symm x)
+
+/-- If the order is distinguished independently of the start, the
+entry and exit must both remember the opposite cases. -/
+theorem Separates.two (h : Separates s p q test) (x : X) :
+    p (s (s x)) ≠ p x ∧ q (s (s x)) ≠ q x := by
+  constructor
+  · intro bad
+    have b := h.backward (s (s x))
+    rw [bad, Equiv.symm_apply_apply] at b
+    exact b (h.forward x)
+  · intro bad
+    have b := h.forward (s x)
+    rw [bad] at b
+    have n := h.backward (s x)
+    rw [Equiv.symm_apply_apply] at n
+    exact n b
+
+/-- A common representation, prior to selecting the two questions,
+needs four different cases on each orbit of length four. -/
+theorem Separates.near {a : X → Y} (h : Separates s a a test) (x : X) : a x ≠ a (s x) := by
+  intro bad
+  have f := h.forward x
+  have b := h.backward (s x)
+  rw [Equiv.symm_apply_apply, ← bad] at b
+  rw [← bad] at f
+  exact b f
+
+def starts (s : Equiv.Perm X) (p : X → Y) (x : X) : Fin 4 → Y :=
+  ![p x, p (s x), p (s (s x)), p (s (s (s x)))]
+
+theorem distinct {a b c d : Y} (ab : a ≠ b) (bc : b ≠ c) (cd : c ≠ d)
+    (da : d ≠ a) (ac : c ≠ a) (bd : d ≠ b) :
+    Function.Injective (![a,b,c,d] : Fin 4 → Y) := by
+  intro i j
+  fin_cases i <;> fin_cases j <;>
+    simp [ab,bc,cd,da,ac,bd,Ne.symm ab,Ne.symm bc,Ne.symm cd,Ne.symm da,Ne.symm ac,Ne.symm bd]
+
+theorem Separates.four {a : X → Y} (h : Separates s a a test) (x : X)
+    (turn : s (s (s (s x))) = x) :
+    Function.Injective (starts s a x) := by
+  exact distinct (h.near x) (h.near (s x)) (h.near (s (s x)))
+    (by simpa only [turn] using h.near (s (s (s x)))) (h.two x).1 (h.two (s x)).1
+
+variable {u v : X → Bool} {r : Bool → Bool → Prop}
+
+theorem Separates.neg (h : Separates s u v r) (x : X) :
+    u (s (s x)) = !u x ∧ v (s (s x)) = !v x := by
+  obtain ⟨a,b⟩ := h.two x
+  constructor
+  · simpa using Bool.eq_not_of_ne a
+  · simpa using Bool.eq_not_of_ne b
+
+theorem Separates.only (h : Separates s u v r) (x : X) (b : Bool) :
+    r (u x) b ↔ b = v (s x) := by
+  have hn := (h.neg (s.symm x)).2
+  simp only [Equiv.apply_symm_apply] at hn
+  by_cases e : b = v (s x)
+  · exact iff_of_true (e.symm ▸ h.forward x) e
+  rw [hn] at e
+  have f : b = v (s.symm x) := by simpa using e
+  rw [hn]
+  exact iff_of_false (f.symm ▸ h.backward x) e
+
+theorem Separates.absolute (h : Separates s u v r) (x : X) (a : Bool) :
+    ∃ y, u y = a ∧ v (s y) = (a ^^ (u x ^^ v (s x))) := by
+  by_cases e : a = u x
+  · refine ⟨x,e.symm,?_⟩
+    rw [e]
+    simp
+  · have t : a = !u x := Bool.eq_not_of_ne e
+    have eq := (h.neg x).1
+    have eqq := (h.neg (s x)).2
+    refine ⟨s (s x),eq.trans t.symm,?_⟩
+    rw [t,eqq]
+    cases u x <;> cases v (s x) <;> rfl
+
+/-- The second question is forced up to one renaming of its answers.
+There cannot be a separate choice at every occupied start. -/
+theorem Separates.classify (h : Separates s u v r) (x : X) :
+    ∃ e : Bool, (∀ a b, r a b ↔ b = (a ^^ e)) ∧
+      (∀ z, v (s z) = (u z ^^ e)) ∧ (∀ z, u (s z) = !(v z ^^ e)) := by
+  let e := u x ^^ v (s x)
+  have rule : ∀ a b, r a b ↔ b = (a ^^ e) := by
+    intro a b
+    obtain ⟨y,uy,vy⟩ := h.absolute x a
+    simpa only [uy,vy,e] using h.only y b
+  have next : ∀ z, v (s z) = (u z ^^ e) := fun z => (rule _ _).mp (h.forward z)
+  refine ⟨e,rule,next,?_⟩
+  intro z
+  have hyp := (next (s z)).symm.trans (h.neg z).2
+  exact (show ∀ a b e : Bool, (a ^^ e) = !b → a = !(b ^^ e) by decide) _ _ _ hyp
+
+def step (a : Bool × Bool) : Bool × Bool := (!a.2,a.1)
+
+theorem separated_iff (x : X) : Separates s u v r ↔
+    ∃ e : Bool, (∀ a b, r a b ↔ b = (a ^^ e)) ∧
+      ∀ z, (u (s z),v (s z) ^^ e) = step (u z,v z ^^ e) := by
+  constructor
+  · intro h
+    obtain ⟨e,rule,eq,rev⟩ := h.classify x
+    exact ⟨e,rule,fun z => by simp [eq,rev,step]⟩
+  · rintro ⟨e,rule,next⟩
+    have a := fun z => congrArg Prod.fst (next z)
+    have b := fun z => congrArg Prod.snd (next z)
+    simp only [step] at a b
+    constructor
+    · intro z
+      rw [rule, ← b z]
+      simp
+    · intro z
+      have hz := a (s.symm z)
+      rw [Equiv.apply_symm_apply] at hz
+      rw [rule,hz]
+      cases v (s.symm z) <;> cases e <;> decide
+
+theorem cycle (a : Bool × Bool) :
+    Function.Injective (![a,step a,step (step a),step (step (step a))] :
+      Fin 4 → Bool × Bool) := by
+  apply distinct <;> revert a <;> decide
+
+/-- Both yes/no questions are independent on a single orbit. -/
+theorem Separates.independent (h : Separates s u v r) (x : X) :
+    ∃ e : Bool, Function.Bijective (starts s (fun z => (u z,v z ^^ e)) x) := by
+  obtain ⟨e,_,next⟩ := (separated_iff x).mp h
+  refine ⟨e, (Fintype.bijective_iff_injective_and_card _).mpr ⟨?_, by simp⟩⟩
+  unfold starts
+  simp only [next]
+  exact cycle _
+
+/-- The actual internal words of §7.7б. Read a product acting from
+right to left. The central reversal belongs to the previous answer. -/
+def oldCommand (i : Fin 4) : Equiv.Perm Evidence where
+  toFun := command i
+  invFun := fun x => reverseSign (command i x)
+  left_inv := by intro x; dsimp only; rw [square, reverse_twice]
+  right_inv := by intro x; rw [central, square, reverse_twice]
+
+def middle (i j : Fin 4) : Equiv.Perm Evidence :=
+  (oldCommand j).trans (oldCommand i).symm
+
+theorem interchanged (i j : Fin 4) (x : Evidence) :
+    (middle i j).symm x = command j ((oldCommand i).symm x) := (central j (command i x)).symm
+
+theorem forward_word (i j : Fin 4) (x : Evidence) :
+    command i (middle i j x) = command j x :=
+  (oldCommand i).apply_symm_apply (command j x)
+
+theorem backward_word (i j : Fin 4) (d : i ≠ j) (x : Evidence) :
+    command i ((middle i j).symm x) = reverseSign (command j x) := by
+  change command i (reverseSign (command j (command i x))) = _
+  rw [central, switch i j d, reverse_twice, square, central]
+
+theorem middle_twice (i j : Fin 4) (d : i ≠ j) (x : Evidence) :
+    middle i j (middle i j x) = reverseSign x := by
+  apply (oldCommand i).injective
+  change command i _ = command i _
+  rw [forward_word,central]
+  change command j (reverseSign (command i (command j x))) = _
+  rw [central, switch j i d.symm, reverse_twice, square, central]
+
+theorem four_steps (i j : Fin 4) (d : i ≠ j) (x : Evidence) :
+    middle i j (middle i j (middle i j (middle i j x))) = x := by
+  rw [middle_twice i j d, middle_twice i j d, reverse_twice]
+
+/-- The two readings themselves already exist inside the old proof.
+The first checks the sign at the start of the whole word, the second
+checks the sign at the end. No second orientation is supplied. -/
+theorem available (i j : Fin 4) (d : i ≠ j) (t : Evidence → Bool)
+    (proper : ∀ x, t (reverseSign x) = !t x) :
+    Separates (middle i j) (t ∘ command j) (t ∘ command i) Eq := by
+  constructor
+  · intro x
+    simp only [Function.comp_apply, forward_word]
+  · intro x
+    simp only [Function.comp_apply, backward_word i j d, proper]
+    cases t (command j x) <;> decide
+
+/-- The conclusion on each of the 16 old starts, with both of the
+outer factors in their original positions. -/
+theorem old_start (i j : Fin 4) (d : i ≠ j) (x : Evidence) :
+    let y := (oldCommand j).symm x
+    command i (middle i j y) = x ∧
+    command i ((middle i j).symm y) = reverseSign x := by
+  dsimp only
+  have e : command j ((oldCommand j).symm x) = x := (oldCommand j).apply_symm_apply _
+  rw [forward_word, backward_word i j d, e]
+  exact ⟨rfl,rfl⟩
+
+def same_test (s : Equiv.Perm X) (a : X → Y) (f : Y → Y → ℤ)
+    (first last : ℤ) : Prop :=
+  (∀ x, f (a x) (a (s x)) = first) ∧ (∀ x, f (a x) (a (s.symm x)) = last)
+
+/-- The distinction must hold on the same starts for the same two
+orders. Any representation of *both* ends by the same evidence must
+therefore retain every one of the four cases. -/
+theorem needs_four (s : Equiv.Perm X) (a : X → Y) (f : Y → Y → ℤ)
+    {first last : ℤ} (records : same_test s a f first last) (diff : first ≠ last)
+    (x : X) (turn : s (s (s (s x))) = x) : Function.Injective (starts s a x) := by
+  have h : Separates s a a (fun u v => f u v = first) := by
+    exact ⟨records.1,fun y eq => diff (eq.symm.trans (records.2 y))⟩
+  exact h.four x turn
+
+theorem one_value [Fintype X] [Nonempty X] (s : Equiv.Perm X)
+    (a : X → Bool) (f : Bool → Bool → ℤ)
+    {first last : ℤ} (records : same_test s a f first last) : first = last := by
+  have h := one_conclusion s a f
+  simp_rw [records.1, records.2] at h
+  simpa using h
+
+/-- The one bit deciding whether the signed order matched the old
+reference, obtained without supplying an orientation. -/
+def oldBit (x : Evidence) : Bool := x.2.val % 2 == 1
+
+theorem oldBit_opposite (x : Evidence) : oldBit (reverseSign x) = !oldBit x := by
+  revert x
+  decide +kernel
+
+/-- Supplying all other data once per orbit does not affect this
+conclusion. A different way to use the *same* answer in either
+position is included in the arbitrary final table. -/
+theorem one_old (i j : Fin 4) (p : Evidence → Bool)
+    (f : Bool → Bool → ℤ) {a b : ℤ} (ok : same_test (middle i j) p f a b) : a = b :=
+  one_value _ _ _ ok
+
+end Occurrence
 
 end D0.Foundation.DirectedObjections

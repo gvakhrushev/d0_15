@@ -2878,4 +2878,247 @@ theorem after_conversion (m : Bool) (x : Evidence) (y : Fin 8) :
 
 end SignedCases
 
+/-! ## Discharging the disputed order on the issued record -/
+namespace TwoOrders
+
+open D0.Foundation.DirectedObjections Occurrence Discharge
+
+def pair (h : Branches) : Bool × Bool := (h false,h true)
+def interchange (h : Branches) : Branches := fun i => h (!i)
+
+def issue (side : Bool) (h : Branches) := interchange (Discharge.mark side h)
+
+/-- No new table. These are the two possible changes of one row
+followed by the literal exchange of the two positions. -/
+theorem first (h : Branches) : pair (issue false h) = Occurrence.step (pair h) := by
+  simp [pair,issue,interchange,Discharge.mark,Occurrence.step]
+
+theorem opposite (m : Bool) (h : Branches) : issue (!m) (issue m h) = h := by
+  funext i
+  cases m <;> cases i <;> simp [issue,interchange,Discharge.mark]
+
+theorem open_then_fixed (m : Bool) (h : Branches) (d : h false ≠ h true) :
+    issue m h = fixed (h m) := by rw [issue, fixed_after m h d]; rfl
+
+theorem old_resolution (a : Discharge.Use) (h : Branches) (d : h false ≠ h true) :
+    issue a.answer h = fixed (a.apply h) := by rw [open_then_fixed _ h d, a.evaluate]
+
+/-- The involution changing the names of both the condition and its
+conclusion fixes every unresolved, nonconstant continuation. -/
+def reflect (h : Branches) := deny (interchange h)
+
+theorem twice (h : Branches) : reflect (reflect h) = h := by
+  funext i
+  simp [reflect,deny,interchange]
+
+theorem mirrors (m : Bool) (h : Branches) :
+    reflect (issue m h) = issue (!m) (reflect h) := by
+  funext i
+  cases m <;> cases i <;> simp [issue,reflect,deny,interchange,Discharge.mark]
+
+theorem still (h : Branches) (d : h false ≠ h true) : reflect h = h := by
+  rcases Discharge.forms h with e|e|e|e <;> rw [e] at d ⊢
+  · exact (d rfl).elim
+  · exact (d rfl).elim
+  · funext i; simp [reflect,deny,interchange]
+  · funext i; simp [reflect,deny,interchange]
+
+/-- No assignment of the accepted row from this open continuation
+alone can respect both changes of names. -/
+theorem no_origin (h : Branches) (d : h false ≠ h true)
+    (establish : Branches → Bool) : establish (reflect h) ≠ !(establish h) := by
+  rw [still h d]
+  simp
+
+/-- All earlier information is included in Z. A difference cannot be
+recovered from a context unchanged by the two changes of names. -/
+theorem earlier {Z Y : Type*} (change : Z → Z) (r : Z → Branches → Bool → Y)
+    (independent : ∀ z h m, r (change z) (reflect h) (!m) = r z h m)
+    (z : Z) (h : Branches) (d : h false ≠ h true)
+    (different : r z h false ≠ r z h true) : change z ≠ z := by
+  intro eq
+  have k := independent z h false
+  rw [eq, still h d] at k
+  exact different k.symm
+
+def branch (u v : Evidence → Bool) (e : Bool) (x : Evidence) : Branches :=
+  fun m => if m then v x ^^ e else u x
+
+/-- Whatever two binary questions witness the two actual orders,
+their change on every old start equals the previously forced issue.
+The same renaming works on all starts. -/
+theorem actual_issue (i j : Fin 4) (u v : Evidence → Bool) (r : Bool → Bool → Prop)
+    (ok : Separates (middle i j) u v r) :
+    ∃ e : Bool, (∀ a b, r a b ↔ b = (a ^^ e)) ∧
+       ∀ x m, branch u v e (if m then (middle i j).symm x else middle i j x) =
+                issue m (branch u v e x) := by
+  obtain ⟨e,rule,next⟩ := (separated_iff (false,0)).mp ok
+  have direct : ∀ x, branch u v e (middle i j x) = issue false (branch u v e x) := by
+    intro x
+    have k : pair (branch u v e (middle i j x)) = pair (issue false (branch u v e x)) :=
+      by rw [first]; exact next x
+    funext m
+    cases m
+    · exact congrArg Prod.fst k
+    · exact congrArg Prod.snd k
+  refine ⟨e,rule,?_⟩
+  intro x m
+  cases m
+  · exact direct x
+  · have h := direct ((middle i j).symm x)
+    rw [Equiv.apply_symm_apply] at h
+    change _ = issue (!false) (branch u v e x)
+    rw [h, opposite, if_pos rfl]
+
+
+/-- An opening on each of the sixteen old starts already supplies
+the two questions of the classification. The command used to produce
+the old sign was present before either of the disputed letters. -/
+def openRows (i j : Fin 4) (x : Evidence) :=
+  branch (oldBit ∘ command j) (oldBit ∘ command i) false x
+
+theorem openRows_once (i j : Fin 4) (distinct : i ≠ j) (x : Evidence) (m : Bool) :
+    openRows i j (if m then (middle i j).symm x else middle i j x) =
+      issue m (openRows i j x) := by
+  obtain ⟨e,rule,how⟩ := actual_issue i j _ _ _
+    (available i j distinct oldBit oldBit_opposite)
+  have h := (rule false false).mp rfl
+  simp at h
+  subst e
+  exact how _ _
+
+/-- One can choose an open case without using the order. -/
+theorem old_open (i j : Fin 4) (distinct : i ≠ j) (x : Evidence) :
+    ∃ y, (y = x ∨ y = middle i j x) ∧ openRows i j y false ≠ openRows i j y true := by
+  by_cases h : openRows i j x false ≠ openRows i j x true
+  · exact ⟨x,.inl rfl,h⟩
+  have e : openRows i j (middle i j x) = issue false (openRows i j x) :=
+    openRows_once i j distinct x false
+  refine ⟨middle i j x,.inr rfl,?_⟩
+  rw [e]
+  simp only [issue,interchange,Discharge.mark]
+  simp_all
+
+/-- A use of an old unconditional answer is precisely what can
+distinguish which row was selected. -/
+theorem compare_old (h : Branches) (d : h false ≠ h true) (m : Bool) :
+    (issue m h true = h false) ↔ m = false := by
+  rw [open_then_fixed _ h d]
+  cases m <;> simp [fixed,d.symm]
+
+def other (b : Bool) (h : Branches) : Prop := h true = b
+
+theorem other_fixed (b c : Bool) :
+    other (!b) (reflect (fixed c)) ↔ other b (fixed c) := by
+  simp [other,reflect,interchange,deny,fixed]
+
+/- Opposing the interpretation of the grounded conclusion exchanges
+the two trials. This remains true for arbitrary further uses. -/
+variable {Z : Type} {q : Reading}
+
+/-- An actual signed ledger. The incoming data are to be supplied
+from the preparation, not by matching the resulting scores. -/
+structure Prior (a : Orders.Ledger q) (g : Equiv.Perm Z) where
+  origin : Fin a.size → Z
+  h : Z → Branches
+  unresolved : ∀ z, h z false ≠ h z true
+  same : ∀ z, h (g z) = h z
+  use : Z → Branches → ℤ
+  natural : ∀ z b, use (g z) (fixed (!b)) = use z (fixed b)
+  bounded : ∀ z b, |use z (fixed b)| ≤ 1
+  forward : ∀ x, (a.rows x).before = use (origin x) (issue false (h (origin x)))
+  backward : ∀ x, (a.rows x).after = use (origin x) (issue true (h (origin x)))
+
+variable {a : Orders.Ledger q} {g : Equiv.Perm Z}
+
+def Prior.signed (u : Prior a g) (z : Z) := u.use z (fixed (u.h z false))
+
+theorem Prior.returned (u : Prior a g) (z : Z) :
+    u.use z (issue true (u.h z)) = u.signed (g z) := by
+  rw [open_then_fixed _ _ (u.unresolved z), Prior.signed, u.same]
+  have e := Bool.eq_not_of_ne (u.unresolved z)
+  rw [e, u.natural]
+
+theorem Prior.old (u : Prior a g) (x : Fin a.size) :
+    (a.rows x).before = u.signed (u.origin x) ∧
+    (a.rows x).after = u.signed (g (u.origin x)) := by
+  rw [u.forward,u.backward,u.returned,open_then_fixed false _ (u.unresolved _)]
+  exact ⟨rfl,rfl⟩
+
+variable [Fintype Z] [DecidableEq Z]
+
+def Prior.weight (u : Prior a g) (z : Z) : ℤ :=
+  Orders.appearances u.origin z - Orders.appearances (g ∘ u.origin) z
+
+theorem Prior.collect (u : Prior a g) :
+    16 * ((q.left.card : ℤ) - q.right.card) = ∑ z, u.weight z * u.signed z := by
+  rw [a.exact_count]
+  have h (x) : (a.rows x).before = u.signed (u.origin x) := (u.old x).1
+  have k (x) : (a.rows x).after = u.signed ((g ∘ u.origin) x) := (u.old x).2
+  simp_rw [h,k,Prior.weight, sub_mul, Finset.sum_sub_distrib]
+  rw [Orders.collect_by_origin u.origin u.signed,
+      Orders.collect_by_origin (g ∘ u.origin) u.signed]
+
+theorem Prior.bound (u : Prior a g) :
+    |16 * ((q.left.card : ℤ) - q.right.card)| ≤ ∑ z, |u.weight z| := by
+  rw [u.collect]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+  refine Finset.sum_le_sum fun z _ => ?_
+  rw [abs_mul]
+  exact mul_le_of_le_one_right (abs_nonneg _) (u.bounded z _)
+
+/-- This test can use any finite alphabet of actual earlier evidence.
+Its full imbalance is counted before the disputed order. -/
+def sufficient (q : Reading) : Prop :=
+  ∃ (a : Orders.Ledger q) (n : ℕ) (g : Equiv.Perm (Fin n)) (u : Prior a g),
+    ∑ z, |u.weight z| ≤ 16 * q.last.card
+
+theorem from_prior {q : Reading} (ok : sufficient q) : q.bound := by
+  obtain ⟨a,n,g,u,h⟩ := ok
+  have p := u.bound.trans h
+  rw [abs_le] at p
+  unfold Reading.bound
+  omega
+
+theorem from_prior_counts (F : Family)
+    (count : ∀ t, F.tests t Reading.bound → F.small t (fun n => (F.stage t n).pull))
+    (forward : ∀ t x, F.tends t x →
+      Tendsto (fun n => ‖(F.stage t n).source‖) atTop (𝓝 0) → F.solves x)
+    (t : F.Tape) (x : F.Field) (tends : F.tends t x)
+    (right : ∀ n, Function.RightInverse (F.stage t n).lift (F.stage t n).project)
+    (earliest : F.tests t sufficient) : F.solves x :=
+  forward t x tends (F.source_of_counts count t right fun n c i sign =>
+    from_prior (earliest n c i sign))
+
+theorem cases_in_field (F : Family) (l : F.Limits)
+    (t : F.Tape) (x : F.Field) (tends : F.tends t x)
+    (right : ∀ n, Function.RightInverse (F.stage t n).lift (F.stage t n).project)
+    (fails : ¬F.solves x) :
+    ∃ n c i sign, let w := F.question t n c i sign
+                  ¬w.bound ∧ ∀ a : Orders.Ledger w,
+                    (∀ (d : ℕ) (g : Equiv.Perm (Fin d)) (u : Prior a g),
+                      16 * (w.last.card : ℤ) < ∑ z, |u.weight z|) ∧
+                    ∃ affected : Finset (Fin a.size), 8 * w.last.card < affected.card ∧
+                      ∀ b ∈ affected, (a.rows b).before ≠ (a.rows b).after ∧
+                      ∀ (r t : Fin 4), r ≠ t →
+                      ∀ (Y : Type) (p : Evidence → Y) (f : Y → Y → ℤ),
+                        same_test (middle r t) p f (a.rows b).before (a.rows b).after →
+                          ∀ e, Function.Injective (starts (middle r t) p e) := by
+  obtain ⟨n,c,i,sign,bad,many⟩ := Orders.measured_obstruction F l t x tends right fails
+  refine ⟨n,c,i,sign,bad,?_⟩
+  intro a
+  constructor
+  · exact fun d g u => lt_of_not_ge fun e => bad (from_prior ⟨a,d,g,u,e⟩)
+  refine ⟨Orders.misses a.rows (Equiv.refl _), many a (Equiv.refl _), ?_⟩
+  intro b hb
+  have diff : (a.rows b).before ≠ (a.rows b).after := by
+    have h := (Finset.mem_filter.mp hb).2
+    change (a.rows b).unpaired ≠ -(a.rows b).unpaired at h
+    have p := (a.rows b).residue
+    omega
+  exact ⟨diff,fun r t d _ p f ok e =>
+    needs_four (middle r t) p f ok diff e (four_steps r t d e)⟩
+
+end TwoOrders
+
 end D0.GRFinish
