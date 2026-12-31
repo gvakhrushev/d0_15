@@ -251,7 +251,6 @@ theorem injective : Function.Injective value := by
   unfold Function.Injective
   decide +kernel
 
-set_option maxHeartbeats 1800000 in
 theorem product : ∀ i j, value (Q8.mul i j) = value i * value j := by decide +kernel
 
 theorem inverse : ∀ i, value (Q8.inv i) = star (value i) := by decide +kernel
@@ -352,6 +351,254 @@ theorem determinant_frame (a : I → Omega8) (c : J → Omega8)
     ring
   unfold determinant
   simp only [opposite_frame, ← star_sum, flip]
+
+/-! ## Three old allegations, two ways to interchange adjacent ones -/
+
+section Three
+
+variable {ι : Type*} {G : Type*} [AddCommGroup G]
+
+/-- A full chronology i,j,k may be checked by opening at the first
+or at the last adjacent pair. The two accounts p and q are kept
+independent. Any additional common contribution from that pair
+drops out of their mixed difference. -/
+def interchange (p q : ι → ι → ι → G) (i j k : ι) :=
+  (p i j k - p j i k) - (q k i j - q k j i)
+
+def cycleSum (d : ι → ι → ι → G) (i j k : ι) := d i j k + d j k i + d k i j
+
+def alternating (r : ι → ι → ι → G) (i j k : ι) :=
+  r i j k - r j i k + r j k i - r k j i + r k i j - r i k j
+
+theorem interchange_cycle (p q : ι → ι → ι → G) (i j k : ι) :
+    cycleSum (interchange p q) i j k = alternating (p - q) i j k := by
+  simp only [interchange, cycleSum, alternating, Pi.sub_apply]
+  abel
+
+theorem no_mark (p : ι → ι → ι → G) (i j k : ι) :
+    cycleSum (interchange p p) i j k = 0 := by
+  rw [interchange_cycle, sub_self]
+  simp [alternating]
+
+theorem slot_contributions (p q : ι → ι → ι → G) (a b c : ι → G)
+    (h : ∀ i j k, p i j k - q i j k = a i + b j + c k) (i j k : ι) :
+    cycleSum (interchange p q) i j k = 0 := by
+  rw [interchange_cycle]
+  simp only [alternating, Pi.sub_apply, h]
+  abel
+
+theorem disputed_opening (p q : ι → ι → ι → G) (i j k : ι)
+    (nonzero : cycleSum (interchange p q) i j k ≠ 0) :
+    p i j k ≠ q i j k ∨ p j i k ≠ q j i k ∨ p j k i ≠ q j k i ∨
+    p k j i ≠ q k j i ∨ p k i j ≠ q k i j ∨ p i k j ≠ q i k j := by
+  by_contra! eq
+  obtain ⟨a, b, c, d, e, f⟩ := eq
+  rw [interchange_cycle] at nonzero
+  simp [alternating, a, b, c, d, e, f] at nonzero
+
+end Three
+
+/-- Circularity check. Assigning values to the six chronologies after
+seeing the differences adds nothing: precisely the vanishing cycle
+admits such a solution. Actual earlier reports are needed. -/
+theorem six_iff (x y z : ℤ) :
+    (∃ a b c d e f : ℤ, (a - b) - (e - d) = x ∧
+      (c - d) - (a - f) = y ∧ (e - f) - (c - b) = z) ↔ x + y + z = 0 := by
+  constructor
+  · rintro ⟨a,b,c,d,e,f,rfl,rfl,rfl⟩
+    ring
+  · intro hz
+    exact ⟨0, -x, y, 0, 0, 0, by omega, by omega, by omega⟩
+
+
+/-- Concatenation itself only needs to represent chronological
+composition. The fixed scalar reading can be applied on the same old
+evidence before any subtraction. -/
+theorem double_commutator {ι R G : Type*} [Ring R] [AddCommGroup G]
+    (read : R →+ G) (t : ι → R) (i j k : ι) :
+    let pair := t i * t j - t j * t i
+    let account := fun r s u => read (t r * t s * t u)
+    read (pair * t k - t k * pair) = interchange account account i j k := by
+  simp only [interchange, sub_mul, mul_sub, ← mul_assoc, map_sub]
+
+theorem three_questions {ι : Type*} (account d : ι → ι → ι → ℝ)
+    (i j k : ι) (h : ℝ)
+    (paired : ∀ x y z, |d x y z - interchange account account x y z| ≤ h) :
+    |cycleSum d i j k| ≤ 3 * h := by
+  have same := no_mark account i j k
+  unfold cycleSum at *
+  rw [abs_le]
+  have a := abs_le.mp (paired i j k)
+  have b := abs_le.mp (paired j k i)
+  have c := abs_le.mp (paired k i j)
+  constructor <;> linarith
+
+/-- A sharp algebraic bound; this construction depends on the proposed
+differences and so cannot be their independent physical source. -/
+theorem projected {ι : Type*} (d : ι → ι → ι → ℝ)
+    (skew : ∀ x y z, d x y z = -d y x z) (i j k : ι) :
+    let account : ι → ι → ι → ℝ := fun a b c => -d b c a / 3
+    interchange account account i j k = d i j k - cycleSum d i j k / 3 := by
+  dsimp only [interchange, cycleSum]
+  rw [skew j i k, skew i k j]
+  ring
+
+/-- Any internal state space, with arbitrary memory. The early and late
+readings count fixed old histories at the actual two cuts of one word.
+The argument does not require either segment to be invertible. -/
+theorem unmarked_cuts {ι X Y : Type} [Fintype X] [Fintype Y]
+    (u : ι → ι → ι → X → Y) (v : ι → ι → ι → Y → X) (i j k : ι) :
+    let p := fun a b c => ((Function.fixedPoints (v a b c ∘ u a b c)).ncard : ℤ)
+    let q := fun a b c => ((Function.fixedPoints (u a b c ∘ v a b c)).ncard : ℤ)
+    cycleSum (interchange p q) i j k = 0 := by
+  intro p q
+  have eq : p = q := by
+    funext a b c
+    exact congrArg Nat.cast (move_cut (u a b c) (v a b c)).ncard_eq
+  rw [eq]
+  exact no_mark q i j k
+
+
+section Continuing
+
+variable {B V : Type*} [AddCommGroup B] [Module ℝ B] [AddCommGroup V] [Module ℝ V]
+
+/-- These are operations on the whole comparison record, including
+any extra readable degrees of freedom. -/
+def diff (S T : Module.End ℝ B) : Module.End ℝ B := S * T - T * S
+
+def part (p : B →ₗ[ℝ] V) (j : V →ₗ[ℝ] B) (S : Module.End ℝ B) : Module.End ℝ V :=
+  p.comp (S.comp j)
+
+/-- Test exactly the old discrepancy that vanishes at the chosen cut. -/
+def remainder (p : B →ₗ[ℝ] V) (j : V →ₗ[ℝ] B) (x : B) := x - j (p x)
+
+def extra (p : B →ₗ[ℝ] V) (j : V →ₗ[ℝ] B) (S T : Module.End ℝ B) (v : V) :=
+  p (S (remainder p j (T (j v)))) - p (T (remainder p j (S (j v))))
+
+theorem cut_commutator (p : B →ₗ[ℝ] V) (j : V →ₗ[ℝ] B) (S T : Module.End ℝ B) (v : V) :
+    diff (part p j S) (part p j T) v + extra p j S T v = part p j (diff S T) v := by
+  simp only [diff, part, extra, remainder, LinearMap.comp_apply, LinearMap.sub_apply,
+    Module.End.mul_apply, map_sub]
+  abel
+
+theorem projection_cycle (p : B →ₗ[ℝ] V) (j : V →ₗ[ℝ] B)
+    (X Y Z : Module.End ℝ B) (v : V) :
+    diff (part p j (diff X Y)) (part p j Z) v +
+      diff (part p j (diff Y Z)) (part p j X) v +
+      diff (part p j (diff Z X)) (part p j Y) v =
+    -(extra p j (diff X Y) Z v + extra p j (diff Y Z) X v + extra p j (diff Z X) Y v) := by
+  rw [eq_neg_iff_add_eq_zero]
+  have sum : ∀ a b c d e f : V, a+b+c+(d+e+f) = (a+d)+(b+e)+(c+f) := by
+    intros; abel
+  rw [sum, cut_commutator, cut_commutator, cut_commutator]
+  simp only [diff, part, LinearMap.comp_apply, LinearMap.sub_apply, Module.End.mul_apply,
+    map_sub]
+  abel
+
+/-- A required comparison is independent of the internal presentation.
+The condition is on the two-step order difference, not on either step. -/
+def oldOnly (p : B →ₗ[ℝ] V) (S : Module.End ℝ B) :=
+  ∀ x y, p x = p y → p (S x) = p (S y)
+
+theorem remainder_zero {p : B →ₗ[ℝ] V} {j : V →ₗ[ℝ] B}
+    (sectionEq : Function.RightInverse j p) (x : B) :
+    p (remainder p j x) = 0 := by
+  rw [remainder, map_sub, sectionEq (p x), sub_self]
+
+theorem only_zero {p : B →ₗ[ℝ] V} {S : Module.End ℝ B} (h : oldOnly p S)
+    {x : B} (hx : p x = 0) : p (S x) = 0 := by
+  rw [h x 0 (by rw [hx, map_zero]), map_zero, map_zero]
+
+theorem no_extra {p : B →ₗ[ℝ] V} {j : V →ₗ[ℝ] B}
+    (sectionEq : Function.RightInverse j p) {S : Module.End ℝ B}
+    (same : oldOnly p S) (lifted : ∀ a, S (j a) = j (p (S (j a))))
+    (T : Module.End ℝ B) (v : V) :
+    extra p j S T v = 0 := by
+  have close : remainder p j (S (j v)) = 0 := sub_eq_zero.mpr (lifted v)
+  rw [extra, only_zero same (remainder_zero sectionEq _), close, map_zero, map_zero, sub_zero]
+
+end Continuing
+
+/-- It is enough to test both directions of the old order comparison.
+If neither distinguishes two preparations with the same old reading,
+an arbitrary intervening single step cannot contribute a hidden term.
+The positive pairing here is on the whole apparatus, not the Lorentz
+return form of oriented names. -/
+theorem both_orders {B V : Type*} [NormedAddCommGroup B] [InnerProductSpace ℝ B]
+    [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    {p : B →ₗ[ℝ] V} {j : V →ₗ[ℝ] B} (sectionEq : Function.RightInverse j p)
+    (read : ∀ x a, inner ℝ x (j a) = inner ℝ (p x) a)
+    {S S' : Module.End ℝ B} (other : ∀ x y, inner ℝ x (S y) = inner ℝ (S' x) y)
+    (left : oldOnly p S) (right : oldOnly p S') (T : Module.End ℝ B) (v : V) :
+    extra p j S T v = 0 := by
+  apply no_extra sectionEq left _ T v
+  intro a
+  let r := remainder p j (S (j a))
+  have hr : p r = 0 := remainder_zero sectionEq _
+  have first : inner ℝ r (S (j a)) = 0 := by
+    rw [other, read, only_zero right hr, inner_zero_left]
+  have second : inner ℝ r (j (p (S (j a)))) = 0 := by
+    rw [read, hr, inner_zero_left]
+  apply sub_eq_zero.mp
+  change r = 0
+  apply (inner_self_eq_zero (𝕜 := ℝ)).mp
+  change inner ℝ r (S (j a) - j (p (S (j a)))) = 0
+  rw [inner_sub_right, first, second, sub_zero]
+
+/-! ## Four separating questions from one nonzero old answer -/
+
+def weight (x : Quaternion ℤ) : ℤ := x.re^2 + x.imI^2 + x.imJ^2 + x.imK^2
+
+/-- First apply a word already generated in (В2), then ask for the
+ordinary signed return. No second prepared copy of the old answer. -/
+def probe (v u : Quaternion ℤ) (r : Fin 4) : ℤ := (value (mark r) * v * u).re
+
+theorem four_probes (v u : Quaternion ℤ) :
+    (∑ r, (probe v u r)^2) = weight v * weight u := by
+  have h₀ : value (mark 0) = (⟨1,0,0,0⟩ : Quaternion ℤ) := by decide +kernel
+  have h₁ : value (mark 1) = (⟨0,0,1,0⟩ : Quaternion ℤ) := by decide +kernel
+  have h₂ : value (mark 2) = (⟨0,0,0,1⟩ : Quaternion ℤ) := by decide +kernel
+  have h₃ : value (mark 3) = (⟨0,1,0,0⟩ : Quaternion ℤ) := by decide +kernel
+  simp only [Fin.sum_univ_four, probe, h₀, h₁, h₂, h₃, weight]
+  simp [Quaternion.re_mul, Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul]
+  ring
+
+theorem weight_pos {u : Quaternion ℤ} (nonzero : u ≠ 0) : 0 < weight u := by
+  have fact (x : ℤ) (hx : x ≠ 0) : 0 < x ^ 2 := sq_pos_of_ne_zero hx
+  unfold weight
+  by_contra! h
+  apply nonzero
+  apply QuaternionAlgebra.ext_iff.mpr
+  have a := sq_nonneg u.re
+  have b := sq_nonneg u.imI
+  have c := sq_nonneg u.imJ
+  have d := sq_nonneg u.imK
+  change u.re = 0 ∧ u.imI = 0 ∧ u.imJ = 0 ∧ u.imK = 0
+  refine ⟨?_, ?_, ?_, ?_⟩
+  all_goals by_contra hx; have := fact _ hx; omega
+
+theorem enough {v : Quaternion ℤ} (nonzero : v ≠ 0) (x y : Quaternion ℤ) :
+    (∀ r, probe v x r = probe v y r) ↔ x = y := by
+  refine ⟨?_, fun eq _ => by rw [eq]⟩
+  intro tests
+  by_contra ne
+  have pos := mul_pos (weight_pos nonzero) (weight_pos (sub_ne_zero.mpr ne))
+  rw [← four_probes] at pos
+  have zero (r) : probe v (x - y) r = 0 := by
+    unfold probe
+    rw [mul_sub, Quaternion.re_sub]
+    exact sub_eq_zero.mpr (tests r)
+  simp [zero] at pos
+
+theorem aggregate_probe (s : Bool) (v : I → Omega8) (u : J → Omega8) (r : Fin 4) :
+    probe (∑ i, signed s (v i)) (∑ j, signed s (u j)) r =
+    ∑ i, ∑ j, returned (Q8.mul (Q8.mul (mark r) (label s (v i))) (label s (u j))) := by
+  unfold probe
+  have expand : value (mark r) * (∑ i, signed s (v i)) = ∑ i, value (mark r) * signed s (v i) := by
+    rw [Finset.mul_sum]
+  rw [expand, Finset.sum_mul, re_of_old_sum]
+  simp only [scalar, product, signed, Finset.mul_sum, re_of_old_sum]
 
 end Orders
 

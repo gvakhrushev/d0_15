@@ -145,7 +145,6 @@ of frame needed below, in the book ordering A,B,C,D = 1,i,j,k. -/
 def label (side : Bool) (x : Omega8) : Fin 8 :=
   bookIndex (x.1, if side && (x.1 != A) then !x.2 else x.2)
 
-set_option maxHeartbeats 800000 in
 theorem labels (s : Bool) : Function.Bijective (label s) := by
   cases s <;> constructor
   all_goals first | (unfold Function.Injective; decide +kernel)
@@ -156,7 +155,6 @@ theorem label_axes (s : Bool) (u : Role) (e : Bool) :
   unfold label
   split <;> cases e <;> simp
 
-set_option maxHeartbeats 1400000 in
 theorem directed_product (s : Bool) (u : Role) (e : Bool) (x : Omega8) :
     label s (step u (fun y => e ^^ cyclic s u y) x) =
       Q8.mul (label s (u,e)) (label s x) := by
@@ -182,7 +180,6 @@ def produces (ask : Questions) (s : Bool) (a : Fin 8) : Prop :=
   ∃ w : List Role, (∀ u ∈ w, u ≠ A) ∧
     ∀ x, label s (run ask w x) = Q8.mul a (label s x)
 
-set_option maxHeartbeats 1400000 in
 private theorem associative (a b c : Fin 8) :
     Q8.mul a (Q8.mul b c) = Q8.mul (Q8.mul a b) c := by
   revert a b c
@@ -283,7 +280,6 @@ theorem extend_base (a c : Fin 8) : extend a c a = c := by
   revert a c
   decide +kernel
 
-set_option maxHeartbeats 1200000 in
 theorem extend_word (z a d : Fin 8) : extend a (Q8.mul z a) d = Q8.mul z d := by
   revert z a d
   decide +kernel
@@ -447,7 +443,6 @@ theorem opposite_answer (x : Evidence) : x ≠ reverseSign x := by
   revert x
   decide +kernel
 
-set_option maxHeartbeats 2000000 in
 theorem switch (r t : Fin 4) (h : r ≠ t) (x : Evidence) :
     command r (command t x) = reverseSign (command t (command r x)) := by
   revert r t x
