@@ -51,12 +51,52 @@ def mutation(which, repo):
             cal.write_text(cal.read_text().replace('"stop": 22', '"stop": 21'))
             local_digests(dest)
             why = "calendar evidence differs"
+        elif which == "new digest for false joint bill":
+            shared = dest/"evidence/shared.json"
+            shared.write_text(shared.read_text().replace('"P61": 781', '"P61": 780'))
+            local_digests(dest)
+            why = "shared evidence differs"
+        elif which == "new digest for false serial reading":
+            serial = dest/"evidence/serial.json"
+            serial.write_text(serial.read_text().replace('"kept_ticket": 783', '"kept_ticket": 781'))
+            local_digests(dest)
+            why = "serial evidence differs"
+        elif which == "new digest for false frozen pair":
+            output = dest/"evidence/path.json"
+            output.write_text(output.read_text().replace('"expensive": 180', '"expensive": 179'))
+            local_digests(dest)
+            why = "path evidence differs"
+        elif which == "new digest for false witness":
+            output = dest/"evidence/debit.json"
+            output.write_text(output.read_text().replace('"first_witness": 281', '"first_witness": 280'))
+            local_digests(dest)
+            why = "debit evidence differs"
+        elif which == "new digest for false late answer":
+            output = dest/"evidence/tail.json"
+            output.write_text(output.read_text().replace('"count_1024": 7', '"count_1024": 0'))
+            local_digests(dest)
+            why = "tail evidence differs"
+        elif which == "new digest for false rounding":
+            output = dest/"evidence/rounding.json"
+            output.write_text(output.read_text().replace('"small_cases": 1533', '"small_cases": 1532'))
+            local_digests(dest)
+            why = "rounding evidence differs"
+        elif which == "new digest for false refund":
+            output = dest/"evidence/prices.json"
+            output.write_text(output.read_text().replace('"middle_four": 51', '"middle_four": 50'))
+            local_digests(dest)
+            why = "price evidence differs"
         elif which == "inputs changed during check":
             code = dest/"checks/check_account.py"
             code.write_text(code.read_text() + '\nfrom pathlib import Path\n'
                             'p=Path(__file__).with_name("Reference.lean")\n'
                             'p.write_text(p.read_text()+"\\n")\n')
             local_digests(dest)
+        elif which == "duplicate theorem report":
+            who = dest/"checks/TailCommon.lean"
+            who.write_text(who.read_text().replace("common_close_at", "single_date"))
+            local_digests(dest)
+            why = "duplicate theorem report D0.Origin.Path.single_date"
         elif which == "missing theorem report":
             lean.write_text(lean.read_text().replace("#print axioms D0.Origin.saving", ""))
             local_digests(dest)
@@ -67,7 +107,7 @@ def mutation(which, repo):
             why = "unexpected proof shortcut"
         try:
             runner["manifest"]()
-            if which in ("missing theorem report", "unproved theorem"):
+            if which in ("missing theorem report", "unproved theorem", "duplicate theorem report"):
                 module = runner["pinned"](repo, work/"orders")
                 pins, lib = work/"pins", work/"lib"
                 module.extract(repo, pins)
@@ -90,9 +130,12 @@ if __name__ == "__main__":
     args = parser.parse_args()
     cases = ["unlisted", "deleted", "modified", "modified evidence", "link",
              "new digest for false evidence", "new digest for false continuation",
-             "new digest for false calendar", "inputs changed during check"]
+             "new digest for false calendar", "new digest for false joint bill",
+             "new digest for false serial reading", "new digest for false frozen pair",
+             "new digest for false witness", "new digest for false late answer", "new digest for false rounding",
+             "new digest for false refund", "inputs changed during check"]
     if args.git:
-        cases += ["missing theorem report", "unproved theorem"]
+        cases += ["missing theorem report", "unproved theorem", "duplicate theorem report"]
     for case in cases:
         mutation(case, args.git.resolve() if args.git else None)
     print(len(cases), "adverse runner checks passed")

@@ -26,6 +26,23 @@ omit [IsProbabilityMeasure μ] in
 theorem measured (live : a.Published μ) (z : Zone) (L : ℕ) : MeasurableSet (reduced a z L) :=
   live.localSet (steps L) (fun _ => alarm z L)
 
+omit [MeasurableSpace Ω] [IsProbabilityMeasure μ] in
+theorem packet_cost (h : Scale p r k) (hd : 0 < d) (hi : 0 < L) (a : Stream d Ω) (z : Zone) (y : Ω) :
+    posted a z L y + L * (reduced a z L).indicator (1 : Ω → ℝ) y ≤ k*(d*steps L:ℕ) + 79/10 := by
+  have le := (D0.Bias.length h hd hi (a.loc y)).1
+  have gap := (strict_gap h (a.loc y) _ (hi.trans_le (blocks hd hi))).1
+  unfold posted fee
+  by_cases cheap : alarm z L (a.collect (steps L) y)
+  · rw [if_pos cheap,Set.indicator_of_mem (show y ∈ reduced a z L from cheap),
+      Pi.one_apply,Nat.cast_add,Nat.cast_sub le,Nat.cast_ofNat]
+    unfold ceiling
+    push_cast at *
+    linarith
+  · rw [if_neg cheap,Set.indicator_of_notMem (show y ∉ reduced a z L from cheap)]
+    unfold ceiling
+    push_cast at *
+    linarith
+
 theorem receipt (h : Scale p r k) (hd : 0 < d) (hi : 0 < L) (z : Zone) (live : a.Published μ) :
     (∫ y, posted a z L y ∂μ) + L * μ.real (reduced a z L) ≤ k*(d*steps L:ℕ) + 79/10 := by
   let label := (reduced a z L).indicator (1 : Ω → ℝ)
@@ -33,20 +50,7 @@ theorem receipt (h : Scale p r k) (hd : 0 < d) (hi : 0 < L) (z : Zone) (live : a
   have ind : Integrable label μ := (integrable_const _).indicator set
   have total : (∫ y, label y ∂μ) = μ.real (reduced a z L) := integral_indicator_one set
   let B := k*(d*steps L:ℕ) + 79/10
-  have price (y : Ω) : posted a z L y + L * label y ≤ B := by
-    have le := (D0.Bias.length h hd hi (a.loc y)).1
-    have gap := (strict_gap h (a.loc y) _ (hi.trans_le (blocks hd hi))).1
-    unfold posted fee B label
-    by_cases cheap : alarm z L (a.collect (steps L) y)
-    · rw [if_pos cheap,Set.indicator_of_mem (show y ∈ reduced a z L from cheap),
-        Pi.one_apply,Nat.cast_add,Nat.cast_sub le,Nat.cast_ofNat]
-      unfold ceiling
-      push_cast at *
-      linarith
-    · rw [if_neg cheap,Set.indicator_of_notMem (show y ∉ reduced a z L from cheap)]
-      unfold ceiling
-      push_cast at *
-      linarith
+  have price (y : Ω) : posted a z L y + L * label y ≤ B := packet_cost h hd hi a z y
   have f := integrable h hd hi live z
   have res := integral_mono (f.add (ind.const_mul L)) (integrable_const B) price
   rw [integral_add' f (ind.const_mul L),integral_const_mul,integral_const,probReal_univ,
@@ -65,6 +69,7 @@ theorem allowance (h : Scale p r k) (V : VerificationContract P)
   linarith [receipt h hd hi z (H.visible d)]
 
 #print axioms D0.Origin.OneReader.measured
+#print axioms D0.Origin.OneReader.packet_cost
 #print axioms D0.Origin.OneReader.receipt
 #print axioms D0.Origin.OneReader.allowance
 end D0.Origin.OneReader

@@ -26,9 +26,10 @@ theorem enough (high : ∀ y n, x.priceAt y 0 n ≤ k*n+2)
   push_cast at base fee ⊢
   linarith [Nat.cast_nonneg (α:=ℝ) j,Nat.cast_nonneg (α:=ℝ) (price Zone.a N)]
 
-theorem adjusted (h : Scale p r k) {B : ℝ} (ok : upper x N w k B)
+theorem adjusted_for (h : Scale p r k) {B : ℝ} {S : Ω → ℕ → ℝ}
+    (ok : ∀ y j, S y j ≤ k*N*(j+1:ℕ)+B+((j+1:ℕ):ℝ)/2)
     (start : 0 < K) (fit : K ≤ N) (y : Ω) (i : ℕ) :
-    Batch.added (keep N K) (timed N K (room x N w)) y i ≤
+    Batch.added (keep N K) (timed N K S) y i ≤
       k*K*(i+1:ℕ) + ((B+k*N)+(i+1:ℕ)) := by
   let j := frame N K i+1
   have times := dates i start fit
@@ -37,9 +38,15 @@ theorem adjusted (h : Scale p r k) {B : ℝ} (ok : upper x N w k B)
     exact_mod_cast signs start fit i
   have b := Nat.cast_nonneg (α:=ℝ) j
   have size := mul_le_mul_of_nonneg_left a (D0.Bias.strict h).le
-  have base : room x N w y (frame N K i) ≤ k*N*j+B+(j:ℝ)/2 := ok y _
+  have base : S y (frame N K i) ≤ k*N*j+B+(j:ℝ)/2 := ok y _
   unfold Batch.added timed
   linarith
+
+theorem adjusted (h : Scale p r k) {B : ℝ} (ok : upper x N w k B)
+    (start : 0 < K) (fit : K ≤ N) (y : Ω) (i : ℕ) :
+    Batch.added (keep N K) (timed N K (room x N w)) y i ≤
+      k*K*(i+1:ℕ) + ((B+k*N)+(i+1:ℕ)) :=
+  adjusted_for h (S:=room x N w) ok start fit y i
 
 theorem pulse {B u : ℕ} (a : Pulse.Plan B Ω) (h : Scale p r k)
     (pos : 0 < N) (period : 3*(N:ℝ) ≤ B*(1/2+(w:ℝ))) (fee : u ≤ 3) :
@@ -84,6 +91,7 @@ theorem example_tests (h : Scale p r k) (V : VerificationContract P) (thin : Sup
   exact admissible h V thin (enough high N _) hd (afford (chosen N (W N) F hd) hd).1
 
 #print axioms D0.Origin.Calendar.enough
+#print axioms D0.Origin.Calendar.adjusted_for
 #print axioms D0.Origin.Calendar.adjusted
 #print axioms D0.Origin.Calendar.pulse
 #print axioms D0.Origin.Calendar.monitor

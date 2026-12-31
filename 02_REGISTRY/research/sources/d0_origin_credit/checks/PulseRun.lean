@@ -63,21 +63,27 @@ def state (k : ℝ) (u : ℕ) (x : Ω) (i : ℕ) :=
 def move (k : ℝ) (u : ℕ) (x : Ω) (i : ℕ) : Move :=
   (a.v x (i+1),total a k u x (i+1)-total a k u x i)
 
-theorem live (h : Scale p r k) (u : ℕ) (x : Ω) (i : ℕ) :
+theorem live_from {k : ℝ} (u : ℕ) (x : Ω) (i : ℕ)
+    (funded : Solvent (total a k u x) (fun j => (a.v x j).1) (i+1)) :
     permitted (state a k u x i) (move a k u x i) := by
   rw [D0.Meter.equivalence]
   constructor
   · simpa only [state,D0.Stationary.tape,Tape.zone,min_self,move] using a.edge x i
   · intro t le
     change t ≤ i at le
-    have gt := solvent a h u x (i+1) t (by omega)
+    have gt := funded t (by omega)
     dsimp only at gt
     simp only [state,D0.Stationary.tape,Tape.zone,Tape.now,move,min_eq_left le,min_self]
     omega
 
-theorem arrived (h : Scale p r k) (u : ℕ) (x : Ω) (i : ℕ) :
+theorem live (h : Scale p r k) (u : ℕ) (x : Ω) (i : ℕ) :
+    permitted (state a k u x i) (move a k u x i) :=
+  live_from a u x i (solvent a h u x (i+1))
+
+theorem arrived_from {k : ℝ} (u : ℕ) (x : Ω) (i : ℕ)
+    (funded : Solvent (total a k u x) (fun j => (a.v x j).1) (i+1)) :
     post (state a k u x i) (move a k u x i) = state a k u x (i+1) := by
-  have monotone := solvent a h u x (i+1) i (Nat.le_succ i)
+  have monotone := funded i (Nat.le_succ i)
   simp only [post,state,move,D0.Stationary.tape,Tape.now,min_self,Tape.mk.injEq,true_and]
   constructor <;> funext t <;> by_cases ht : t ≤ i
   · simp [ht,min_eq_left (Nat.le_succ_of_le ht)]
@@ -85,6 +91,10 @@ theorem arrived (h : Scale p r k) (u : ℕ) (x : Ω) (i : ℕ) :
       (show total a k u x i ≤ total a k u x (i+1) by omega)]
   · simp [ht,min_eq_left (Nat.le_succ_of_le ht)]
   · simp [ht,min_eq_right (show i+1 ≤ t by omega)]
+
+theorem arrived (h : Scale p r k) (u : ℕ) (x : Ω) (i : ℕ) :
+    post (state a k u x i) (move a k u x i) = state a k u x (i+1) :=
+  arrived_from a u x i (solvent a h u x (i+1))
 
 theorem integer (q : Tape) (w : List Move) : ∃ t : ℕ, device.totalPrice q w = t := by
   induction w generalizing q with
@@ -121,7 +131,9 @@ theorem ledger (h : Scale p r k) (u : ℕ) (x : Ω) (n : ℕ) :
 #print axioms D0.Origin.Pulse.many
 #print axioms D0.Origin.Pulse.grows
 #print axioms D0.Origin.Pulse.solvent
+#print axioms D0.Origin.Pulse.live_from
 #print axioms D0.Origin.Pulse.live
+#print axioms D0.Origin.Pulse.arrived_from
 #print axioms D0.Origin.Pulse.arrived
 #print axioms D0.Origin.Pulse.integer
 #print axioms D0.Origin.Pulse.ledger

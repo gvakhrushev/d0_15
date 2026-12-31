@@ -17,9 +17,8 @@ structure Rotates (a : Plan B Ω) (k : ℝ) (Y : Ω → Ω) : Prop where
   phase : ∀ x i, a.phase (Y^[i] x) + ⌊a.phase x + k*i⌋₊ = a.phase x + k*i
   offset : ∀ x i, a.offset (Y^[i] x) = (a.offset x+i)%B
 
-theorem add (h : Scale p r k) (sync : Rotates a k Y) (u : ℕ) (x : Ω) (i n : ℕ) :
+theorem rotate (pos : 0 < k) (sync : Rotates a k Y) (u : ℕ) (x : Ω) (i n : ℕ) :
     total a k u x (i+n) = total a k u x i + total a k u (Y^[i] x) n := by
-  have pos := D0.Bias.strict h
   have period := Nat.lt_of_le_of_lt (Nat.zero_le _) (a.early x)
   have eq : a.phase x + k*((i+n:ℕ):ℝ) =
       (a.phase (Y^[i] x) + k*n) + (⌊a.phase x + k*i⌋₊:ℝ) := by
@@ -33,7 +32,29 @@ theorem add (h : Scale p r k) (sync : Rotates a k Y) (u : ℕ) (x : Ω) (i n : �
   rw [eq,Nat.floor_add_natCast nn,cnt,Nat.mul_add]
   omega
 
+theorem add (h : Scale p r k) (sync : Rotates a k Y) (u : ℕ) (x : Ω) (i n : ℕ) :
+    total a k u x (i+n) = total a k u x i + total a k u (Y^[i] x) n :=
+  rotate (D0.Bias.strict h) sync u x i n
+
 variable [MeasurableSpace Ω] {μ : Measure Ω}
+
+theorem observed (pos : 0 < k) (phase : Measurable a.phase)
+    (off : Measurable a.offset) (u : ℕ) :
+    Measurable (fun x => (total a k u x 1:ℝ)) := by
+  have m : Measurable (fun x => ⌊a.phase x + k*(1:ℕ)⌋₊) := by
+    apply measurable_to_countable'
+    intro n
+    have m1 : Measurable (fun x => a.phase x + k*(1:ℕ)) := phase.add measurable_const
+    have eq : (fun x => ⌊a.phase x + k*(1:ℕ)⌋₊) ⁻¹' {n} =
+        (fun x => a.phase x + k*(1:ℕ)) ⁻¹' Set.Ico n ((n:ℝ)+1) := by
+      ext x
+      exact Nat.floor_eq_iff (show 0 ≤ a.phase x + k*(1:ℕ) by
+        have := a.nonneg x; positivity)
+    rw [eq]
+    exact m1 measurableSet_Ico
+  have t : Measurable (fun x => u*hits a x 1) :=
+    (measurable_of_countable (fun i : ℕ => u*((i+1)/B))).comp off
+  exact (measurable_of_countable (fun i : ℕ => (i:ℝ))).comp (m.add t)
 
 theorem signal (h : Scale p r k) (sync : Rotates a k Y) (stable : MeasurePreserving Y μ μ)
     (phase : Measurable a.phase) (off : Measurable a.offset) (u : ℕ) :
@@ -43,20 +64,7 @@ theorem signal (h : Scale p r k) (sync : Rotates a k Y) (stable : MeasurePreserv
     rw [← ledger,D0.Bias.first]; rfl
   refine ⟨checked _ h _,stable,?_,?_⟩
   · rw [firstAt]
-    have m : Measurable (fun x => ⌊a.phase x + k*(1:ℕ)⌋₊) := by
-      apply measurable_to_countable'
-      intro n
-      have m1 : Measurable (fun x => a.phase x + k*(1:ℕ)) := phase.add measurable_const
-      have eq : (fun x => ⌊a.phase x + k*(1:ℕ)⌋₊) ⁻¹' {n} =
-          (fun x => a.phase x + k*(1:ℕ)) ⁻¹' Set.Ico n ((n:ℝ)+1) := by
-        ext x
-        exact Nat.floor_eq_iff (show 0 ≤ a.phase x + k*(1:ℕ) by
-          have := a.nonneg x; have := D0.Bias.strict h; positivity)
-      rw [eq]
-      exact m1 measurableSet_Ico
-    have t : Measurable (fun x => u*hits a x 1) :=
-      (measurable_of_countable (fun i : ℕ => u*((i+1)/B))).comp off
-    exact (measurable_of_countable (fun i : ℕ => (i:ℝ))).comp (m.add t)
+    exact observed (D0.Bias.strict h) phase off u
   · intro i x
     have bill := (line a h u).chain x 0 i 1
     rw [zero_add,D0.Bias.first,ledger,ledger,add h sync,Nat.cast_add] at bill
@@ -110,7 +118,9 @@ theorem discount (h : Scale p r k) (v : Signal (line a h 3) Y μ) :
       nsmul_eq_mul,mul_one,zero_add]
     rw [eq,(repeatable a h x n).2.1,add_sub_cancel_right]
 
+#print axioms D0.Origin.Pulse.rotate
 #print axioms D0.Origin.Pulse.add
+#print axioms D0.Origin.Pulse.observed
 #print axioms D0.Origin.Pulse.signal
 #print axioms D0.Origin.Pulse.destinations
 #print axioms D0.Origin.Pulse.discount
