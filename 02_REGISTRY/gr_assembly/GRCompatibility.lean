@@ -3691,4 +3691,180 @@ theorem three (a b : ℕ → ℕ → Quaternion F)
 end Old
 end Accepted
 
+/-! ## Applying the same old operation before or after a comparison -/
+namespace Placement
+
+open Rejected hiding opposite
+open Accepted
+
+variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+variable {D : Type*} [DivisionRing D]
+
+def agrees (T : D × D → D × D) (g : D) :=
+  use (T ∘ opposite) g = use (opposite ∘ T) g
+
+theorem old_action (d g : D) : agrees (acts d 0 0 d) g := by
+  simp [agrees,use,acts,opposite,collect]
+
+theorem issued (u g : Quaternion F) :
+    use (vector u ∘ opposite) g = (Rejected.realPart u - otherPart u)*g ∧
+    use (opposite ∘ vector u) g = -((Rejected.realPart u - otherPart u)*g) := by
+  simp [use,collect,opposite,vector,acts,sub_eq_add_neg,add_mul]
+  abel
+
+theorem at_end (u g : Quaternion F) (ng : g ≠ 0)
+    (ok : agrees (vector u) g) : u = 0 := by
+  have e := issued u g
+  unfold agrees at ok
+  rw [e.1,e.2] at ok
+  have t : (2 : Quaternion F) * ((Rejected.realPart u - otherPart u)*g) = 0 := by
+    rw [two_mul,add_eq_zero_iff_eq_neg]; exact ok
+  have w := (mul_eq_zero.mp t).resolve_left no_two
+  apply at_one u g ng
+  right; left
+  rw [single_turn, ← neg_sub, neg_mul, w,neg_zero]
+
+theorem turn_before (u g : Quaternion F) :
+    use (turn u ∘ opposite) g = u*g ∧ use (opposite ∘ turn u) g = -(u*g) := by
+  have h := congrArg (fun z => z*g) (Accepted.old_sum u)
+  change (Rejected.realPart u + otherPart u)*g = u*g at h
+  simp only [← h, add_mul,use,collect,opposite,turn,acts,Function.comp_apply,
+    mul_zero,neg_mul,mul_neg,neg_neg,zero_add,add_zero]
+  exact ⟨trivial, by abel⟩
+
+/-- At one independent direction and one prior name, seeing the
+same result for the two placements is enough. -/
+theorem two_turns (u v g : Quaternion F) (ng : g ≠ 0)
+    (s : agrees (fun h => turn u h + turn v h) g) : u + v = 0 := by
+  have b := turn_before u g
+  have c := turn_before v g
+  have r : use (turn u ∘ opposite) g + use (turn v ∘ opposite) g =
+      use (opposite ∘ turn u) g + use (opposite ∘ turn v) g := by
+    simp only [agrees,use,collect,opposite,Function.comp_apply,Prod.fst_add,Prod.snd_add] at s ⊢
+    rw [add_add_add_comm,s]
+    abel
+  rw [b.1,c.1,b.2,c.2,← neg_add,← add_mul] at r
+  have k : (2:Quaternion F)*((u+v)*g) = 0 := by
+    rw [two_mul,add_eq_zero_iff_eq_neg]; exact r
+  exact (mul_eq_zero.mp ((mul_eq_zero.mp k).resolve_left no_two)).resolve_right ng
+
+theorem angles (a b : ℕ → ℕ → Quaternion F)
+    (sk : ∀ i j, i ≤ 3 → j ≤ 3 → a i j = -a j i)
+    (tk : ∀ i j, i ≤ 3 → j ≤ 3 → b i j = -b j i)
+    (g : Quaternion F) (ng : g ≠ 0)
+    (s : ∀ i j, i ≤ 3 → j < 3 →
+      agrees (fun h => turn (a i j) h + turn (b i (j+1)) h) g) :
+    ∀ i j, i ≤ 3 → j ≤ 3 → a i j = 0 ∧ b i j = 0 := by
+  refine chain 3 a b sk tk ?_ (fun i j hi hj => two_turns _ _ g ng (s i j hi hj))
+  intro x k
+  have z : 2*x = 0 := by rw [two_mul,add_eq_zero_iff_eq_neg]; exact k
+  exact (mul_eq_zero.mp z).resolve_left no_two
+
+/-- Unknown naming of the two ends of an earlier opposition is allowed
+separately in the two comparisons. -/
+def sameSignClass (x y : D) := x = y ∨ x = -y
+
+theorem two_labels (i j k u v g : D) (ng : g ≠ 0)
+    (distinct : i ≠ k) (opposed : i ≠ -k)
+    (ij : -i*j = -k) (jk : -j*k = -i)
+    (ii : -i*i = 1) (jj : -j*j = 1)
+    (s : sameSignClass (i*u*g) (j*v*g)) (t : sameSignClass (j*u*g) (k*v*g)) :
+    u = 0 ∧ v = 0 := by
+  have reduce (a b c : D) (aa : -a*a = 1) (ab : -a*b = -c)
+      (h : sameSignClass (a*u*g) (b*v*g)) : sameSignClass u (c*v) := by
+    unfold sameSignClass at h
+    rcases h with h|h
+    · have r := congrArg (fun z => -a*z) (mul_right_cancel₀ ng h)
+      simp only [← mul_assoc,aa,ab,one_mul,neg_mul] at r
+      exact Or.inr r
+    · rw [← neg_mul] at h
+      have r := congrArg (fun z => -a*z) (mul_right_cancel₀ ng h)
+      simp only [mul_neg,← mul_assoc,aa,ab,one_mul,neg_mul,neg_neg] at r
+      exact Or.inl r
+  have left := reduce i j k ii ij s
+  have right := reduce j k i jj jk t
+  by_cases nv : v = 0
+  · simpa [sameSignClass,nv] using left
+  exfalso
+  unfold sameSignClass at left right
+  rw [← neg_mul] at left right
+  rcases left with h|h <;> rcases right with r|r <;>
+    have e := mul_right_cancel₀ nv (r.symm.trans h)
+  · exact distinct e
+  · exact opposed (neg_eq_iff_eq_neg.mp e)
+  · exact opposed e
+  · exact distinct (neg_inj.mp e)
+
+theorem imaginary (q u g : Quaternion F) (r : q.re = 0) :
+    use (vector q ∘ vector u) g = q*u*g := by
+  have z : Rejected.realPart q = 0 := by unfold Rejected.realPart; rw [r]; rfl
+  have k := old_sum q
+  rw [z,zero_add] at k
+  rw [mixed,old_sum,z,k,zero_mul,zero_add]
+
+theorem same_return (d e g : Quaternion F) (ng : g ≠ 0)
+    (s : sameSignClass (use (scale d) g) (use (scale e) g)) :
+    sameSignClass d e := by
+  simp only [use,scale,acts,collect,zero_mul,mul_zero,add_zero] at s
+  rcases s with a|a
+  · left; exact mul_right_cancel₀ ng a
+  · rw [← neg_mul] at a
+    right; exact mul_right_cancel₀ ng a
+
+omit [LinearOrder F] [IsStrictOrderedRing F] in
+/-- Pointwise sector of the contracted identity, with no fixed choice
+of relative sign on different patches. -/
+theorem cancel_current {V : Type*} [AddCommGroup V] [Module F V] (d e : F) (a b : V)
+    (s : d = e ∨ d = -e) (nd : d ≠ 0)
+    (balance : d • a + e • b = 0) :
+    (d = e ∧ a + b = 0) ∨ (d = -e ∧ a - b = 0) := by
+  rcases s with h|h
+  · left
+    refine ⟨h,?_⟩
+    rw [← h,← smul_add] at balance
+    exact (smul_eq_zero.mp balance).resolve_left nd
+  · right
+    refine ⟨h,?_⟩
+    rw [show e = -d by rw [h,neg_neg],neg_smul,← sub_eq_add_neg,
+      ← smul_sub] at balance
+    exact (smul_eq_zero.mp balance).resolve_left nd
+
+/-- Locality of the two divergences on equal and opposite currents is
+enough. In particular the relative naming may vary across zeroes. -/
+theorem currents {X V : Type*} [TopologicalSpace X] [AddCommGroup V] [Module ℝ V]
+    (a b : X → V) (d e : X → ℝ) (hd : Continuous d) (he : Continuous e)
+    (localEq : ∀ x, (∀ᶠ y in 𝓝 x, a y = b y) → d x = e x)
+    (localNeg : ∀ x, (∀ᶠ y in 𝓝 x, a y = -b y) → d x = -e x)
+    (s : ∀ x, d x = e x ∨ d x = -e x)
+    (balance : ∀ x, d x • a x + e x • b x = 0) (x : X) :
+    d x = 0 ∧ e x = 0 := by
+  have sumzero : d x + e x = 0 := by
+    by_contra h
+    have t : ∀ᶠ y in 𝓝 x, d y + e y ≠ 0 :=
+      (hd.add he).continuousAt.eventually_ne h
+    apply h
+    rw [add_eq_zero_iff_eq_neg]
+    apply localNeg x
+    filter_upwards [t] with y hy
+    have pos : d y = e y := (s y).resolve_right (by simpa [add_eq_zero_iff_eq_neg] using hy)
+    have nd : d y ≠ 0 := by intro w; apply hy; rw [←pos,w,add_zero]
+    rcases cancel_current _ _ _ _ (s y) nd (balance y) with a|b
+    · exact add_eq_zero_iff_eq_neg.mp a.2
+    · exact (hy (add_eq_zero_iff_eq_neg.mpr b.1)).elim
+  have diffzero : d x - e x = 0 := by
+    by_contra h
+    have t : ∀ᶠ y in 𝓝 x, d y - e y ≠ 0 :=
+      (hd.sub he).continuousAt.eventually_ne h
+    apply h
+    rw [sub_eq_zero]
+    apply localEq x
+    filter_upwards [t] with y hy
+    have neg : d y = -e y := (s y).resolve_left (by simpa [sub_eq_zero] using hy)
+    have nd : d y ≠ 0 := by intro w; apply hy; rw [show e y = -d y by rw [neg,neg_neg],w]; simp
+    rcases cancel_current _ _ _ _ (s y) nd (balance y) with a|b
+    · exact (hy (sub_eq_zero.mpr a.1)).elim
+    · exact sub_eq_zero.mp b.2
+  constructor <;> linarith
+end Placement
+
 end D0.GRFinish

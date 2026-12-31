@@ -1054,6 +1054,68 @@ def test_lift():
     print("all four signed questions transported on an arbitrary old edge")
 
 
+def at_placement(frame, slopes, ordinary):
+    """The two uses of K0 and the restoration through the two measures.
+    Calibrate the joint changes first by the actual frame at the site.
+    """
+    j,_=signed_operators()
+    h=frame.T*eta
+
+    def name(o):
+        return o[:4,0]+o[:4,4]
+
+    def pair(xs):
+        corrections=[]
+        for t in xs[:4]:
+            left=name(t*j)
+            right=name(j*t)
+            require(left==-right, "the two placements of the older question")
+            corrections.extend((left-right)/2)
+        a,b=(name(t) for t in xs[4:])
+        return (max(map(abs, corrections)), max(map(abs, a-b)))
+
+    results=[pair(ordinary)]
+    for r in range(3):
+        outputs=[sum((h[k,r+a]*t for (p,a,k),t in slopes.items() if p==i),
+                     sp.zeros(8)) for i in range(6)]
+        results.append(pair(outputs))
+    return results
+
+
+def one_placement():
+    """An equality at the end of a delivered use vs two placements
+    inside it. Check arbitrary words of three names before contraction.
+    """
+    j,letters=signed_operators()
+    coord=sp.Matrix.hstack(*(identity[:,k] for k in (0,2,3,1)))
+    for i,k,b in product(axes,repeat=3):
+        x,y,z=(coord[:,l] for l in (i,k,b))
+        u=left_product(y)*left_product(x).T*z
+        v=left_product(z)*left_product(x).T*y
+        cross=(u-v)/2
+        first=-j*letters[k]*letters[i]*letters[b]
+        second=-j*letters[b]*letters[i]*letters[k]
+        t=(first-second)/2
+        require(t==gamma(eta*coord.T*cross), "before the last placement")
+        m=left_product(cross)
+        require((t*j)[:4,:4]+(t*j)[:4,4:]==m and
+                (j*t)[:4,:4]+(j*t)[:4,4:]==-m, "all four accepted names")
+        finished=sp.diag(m,m)
+        require(finished*j==j*finished, "the same application after delivery")
+        if u!=v:
+            require(v==-u, "opposition of the two orders")
+            change=letters[0] if u[0] else -sp.diag(identity,-identity)
+            require(change*t==finished and change*j==-j*change, "the last translation")
+    # Original rotations q1,q2,q3. Both possible relative signs
+    # independently in the two uses of an old origin.
+    q=[left_product(coord[:,k]) for k in axes]
+    for s,t in product(signs,repeat=2):
+        block=sp.Matrix.vstack(sp.Matrix.hstack(q[1],-s*q[2]),
+                               sp.Matrix.hstack(q[2],-t*q[3]))
+        require(abs(block.det())==4,
+                "independent changes on both measures")
+
+
 def four_answers(h, pieces, slopes, ordinary):
     """Start with the accepted old name 1. Each occurrence is retained
     at its actual last site, including the central use of Y. The three
@@ -1208,7 +1270,7 @@ def pending_twice(n,read):
     for i in axes:
         ordinary[i]=ordinary[i]+frame[i]
     parts=angles,units,currents,list(-direction_coefficients(frame,letters))
-    return parts,four_answers(h,pieces,slopes,ordinary)
+    return parts,four_answers(h,pieces,slopes,ordinary),at_placement(e,slopes,ordinary)
 
 
 def rejected_reading():
@@ -1761,7 +1823,11 @@ def signed_checks():
         else:
             point = (n//16+1, n//16-1, -n//16)
             read = execution.material_wave(n, [Q(1, 5), -Q(1, 7)], point)
-        parts,accepted = pending_twice(n, read)
+        parts,accepted,placed = pending_twice(n, read)
+        top=max(s for p in placed for s in p)
+        require(top==0 if vacuum else 0<n*n*top<1,
+                "three calibrated changes and the one old name")
+        print(n, "placed", [(float(x),float(y)) for x,y in placed])
         if vacuum:
             require(accepted==(0,0,sp.Rational(2,n),0), "one side at finite resolution")
         else:
@@ -1799,6 +1865,7 @@ def replay():
     freedom_of_translation()
     test_lift()
     rejected_reading()
+    one_placement()
     free_slots()
     direct_scale()
     verify_turn()
