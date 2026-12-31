@@ -1,0 +1,74 @@
+{
+  "alternatives": {
+    "bridge": [
+      12,
+      37,
+      51
+    ],
+    "depth": 92,
+    "loose_dates": [
+      125,
+      212,
+      299,
+      386,
+      473
+    ],
+    "same_old_thresholds": 52452
+  },
+  "frozen": {
+    "levels_used": [
+      36,
+      394
+    ],
+    "menu": 229414,
+    "one": {
+      "cheap": 179,
+      "coded_lengths": [
+        86,
+        1
+      ],
+      "expensive": 180,
+      "full_debit": 182,
+      "level": 85,
+      "pair_fee": 91
+    },
+    "parameters_checked": 171834,
+    "permanent": {
+      "cheap": 187,
+      "coded_lengths": [
+        94,
+        1
+      ],
+      "expensive": 188,
+      "full_debit": 190,
+      "level": 93,
+      "pair_fee": 99
+    },
+    "reserved": 91,
+    "sizes": {
+      "a": 502,
+      "b": 476,
+      "c": 458
+    }
+  },
+  "measurement": {
+    "date": 532,
+    "periods": [
+      266,
+      177
+    ],
+    "readings": 288
+  },
+  "omission": {
+    "omitted_dates": 84,
+    "tested_windows": 299880
+  },
+  "prices": {
+    "dates": {
+      "a": 264,
+      "c": 248
+    },
+    "lengths": 512,
+    "transfer_intervals": 130816
+  }
+}

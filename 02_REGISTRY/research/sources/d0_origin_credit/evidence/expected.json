@@ -1,0 +1,234 @@
+{
+  "coprime": {
+    "depth": 2048,
+    "max_gcd": 1,
+    "vectors": 6147
+  },
+  "current": {
+    "current_cases": 256,
+    "old_input_recoverable": false,
+    "safe_next_line_counts": [
+      2,
+      16
+    ]
+  },
+  "families": {
+    "coprime_overlap_on_five": 1,
+    "counter_nonprimitive": 1,
+    "covers": 64594,
+    "families": 65534,
+    "joined": 3,
+    "uniform_loss": 3
+  },
+  "horizon": 1024,
+  "increment_histograms": {
+    "01": {
+      "6": 472,
+      "7": 552
+    },
+    "02": {
+      "6": 347,
+      "7": 677
+    },
+    "10": {
+      "6": 741,
+      "7": 283
+    },
+    "12": {
+      "6": 483,
+      "7": 541
+    },
+    "20": {
+      "6": 867,
+      "7": 157
+    },
+    "21": {
+      "6": 731,
+      "7": 293
+    }
+  },
+  "limits": {
+    "cyclic_aliases": 718,
+    "depth_two_spread": "0.029064626525",
+    "directions": {
+      "01": {
+        "J": "6.538624015106",
+        "Q": "0.043003954789",
+        "different_preparation": "19.354492187500",
+        "exact_shift_in_limit": "12.816074459032",
+        "full": "6.539062500000",
+        "full_move": "0.259765625000",
+        "net_after_linear_raw": "6.537754146532",
+        "restricted_move": "0.260742187500",
+        "same_restriction": "6.539062500000"
+      },
+      "02": {
+        "J": "6.661487669561",
+        "Q": "0.040535115179",
+        "different_preparation": "19.477539062500",
+        "exact_shift_in_limit": "12.816074459032",
+        "full": "6.661132812500",
+        "full_move": "0.506835937500",
+        "net_after_linear_raw": "6.661777584032",
+        "restricted_move": "0.506835937500",
+        "same_restriction": "6.661132812500"
+      },
+      "10": {
+        "J": "6.277450443927",
+        "Q": "0.048763003198",
+        "different_preparation": "19.092773437500",
+        "exact_shift_in_limit": "12.816074459032",
+        "full": "6.276367187500",
+        "full_move": "-0.260742187500",
+        "net_after_linear_raw": "6.278965084032",
+        "restricted_move": "-0.259765625000",
+        "same_restriction": "6.277343750000"
+      },
+      "12": {
+        "J": "6.530900883971",
+        "Q": "0.043164074709",
+        "different_preparation": "19.344726562500",
+        "exact_shift_in_limit": "12.816074459032",
+        "full": "6.528320312500",
+        "full_move": "0.245117187500",
+        "net_after_linear_raw": "6.532871334032",
+        "restricted_move": "0.246093750000",
+        "same_restriction": "6.529296875000"
+      },
+      "20": {
+        "J": "6.154586789472",
+        "Q": "0.051732972156",
+        "different_preparation": "18.969726562500",
+        "exact_shift_in_limit": "12.816074459032",
+        "full": "6.153320312500",
+        "full_move": "-0.507812500000",
+        "net_after_linear_raw": "6.154941646532",
+        "restricted_move": "-0.507812500000",
+        "same_restriction": "6.153320312500"
+      },
+      "21": {
+        "J": "6.285173575061",
+        "Q": "0.048582113691",
+        "different_preparation": "19.101562500000",
+        "exact_shift_in_limit": "12.816074459032",
+        "full": "6.286132812500",
+        "full_move": "-0.246093750000",
+        "net_after_linear_raw": "6.284824459032",
+        "restricted_move": "-0.246093750000",
+        "same_restriction": "6.285156250000"
+      }
+    },
+    "entropy": {
+      "0": "6.603367816106",
+      "1": "6.419669842406",
+      "2": "6.224372792176"
+    },
+    "first_cut_spread": "0.122863654455",
+    "kappa": "6.408037229516",
+    "log_phi_two": "1.440420090413",
+    "phi": "1.618033988750",
+    "radius": "0.061431827228",
+    "rho": "21.837382401125"
+  },
+  "masks": {
+    "caught": 326996,
+    "equal_price_substitution": 157112,
+    "old_orders": 342704,
+    "transitions": 718,
+    "valid": 15708,
+    "verdict_pairs": 163802896
+  },
+  "same_run": {
+    "amounts": 6204,
+    "answers": 670234,
+    "calibrations": 102,
+    "fully_prepaid": 6,
+    "look_ahead": 204,
+    "lost_1": 140709,
+    "lost_2": 114121,
+    "pairs": 254830
+  },
+  "samples": [
+    {
+      "full": 27,
+      "n": 1,
+      "restricted_after": 8,
+      "restricted_before": 14,
+      "tail": 20
+    },
+    {
+      "full": 33,
+      "n": 2,
+      "restricted_after": 14,
+      "restricted_before": 21,
+      "tail": 27
+    },
+    {
+      "full": 6582,
+      "n": 1024,
+      "restricted_after": 6563,
+      "restricted_before": 6570,
+      "tail": 6576
+    }
+  ],
+  "swap": {
+    "display": [
+      1,
+      0
+    ],
+    "old": [
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "redirected_reference": [
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "reference": [
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "start": [
+      0,
+      0
+    ]
+  },
+  "tickets": {
+    "decoded": 1433648,
+    "first_case": {
+      "T": 1,
+      "after": 8,
+      "before": 14,
+      "capacity": 16456,
+      "d": 1,
+      "end": 1,
+      "full": 241994,
+      "n": 1,
+      "one": 10472,
+      "previous": 10164,
+      "slots": 484,
+      "start": 0,
+      "with_one_more": 8,
+      "with_two": 9
+    },
+    "leaves": 10945
+  }
+}
