@@ -1,0 +1,55 @@
+{
+  "choices": {
+    "comparisons": 118272,
+    "ends": [
+      1,
+      4,
+      5,
+      10,
+      11,
+      15,
+      16,
+      17,
+      21
+    ],
+    "mixtures": 512
+  },
+  "cuts": {
+    "end_strictly_larger": 1888,
+    "max_question": 11,
+    "plain_strictly_larger": 7272,
+    "receipts": 8245,
+    "three_different": 1804,
+    "windows": 9216
+  },
+  "two_moves": [
+    {
+      "all_last": false,
+      "all_mid": false,
+      "end_one": 13,
+      "middle_four": 52,
+      "total": 25
+    },
+    {
+      "all_last": true,
+      "all_mid": false,
+      "end_one": 12,
+      "middle_four": 51,
+      "total": 26
+    },
+    {
+      "all_last": true,
+      "all_mid": true,
+      "end_one": 12,
+      "middle_four": 50,
+      "total": 27
+    },
+    {
+      "all_last": true,
+      "all_mid": true,
+      "end_one": 12,
+      "middle_four": 50,
+      "total": 28
+    }
+  ]
+}

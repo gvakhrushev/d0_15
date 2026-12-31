@@ -1,0 +1,58 @@
+{
+  "delayed": [
+    {
+      "count_1024": 1024,
+      "first": 1,
+      "paid": 13,
+      "start": 1,
+      "winner": 0
+    },
+    {
+      "count_1024": 7,
+      "first": 281,
+      "paid": 14,
+      "start": 4,
+      "winner": 0
+    },
+    {
+      "count_1024": 0,
+      "first": null,
+      "paid": 15,
+      "start": 1,
+      "winner": 34
+    },
+    {
+      "count_1024": 0,
+      "first": null,
+      "paid": 16,
+      "start": 1,
+      "winner": 34
+    }
+  ],
+  "reveal": {
+    "by_extra_visible_kept": {
+      "0,1,1": 3516,
+      "1,0,1": 2076,
+      "1,1,1": 1440,
+      "2,0,0": 2076,
+      "2,0,1": 1440,
+      "3,0,0": 3516
+    },
+    "max_start": 6,
+    "max_witness": 103,
+    "receipts": 661,
+    "tapes": 1758,
+    "transitions": 14064
+  },
+  "terminal": {
+    "intermediate_deficit": 23640,
+    "premiums": {
+      "0": 139,
+      "1": 122,
+      "2": 9
+    },
+    "qualified": 25644,
+    "tried": 187098,
+    "two_requests": 270
+  }
+}

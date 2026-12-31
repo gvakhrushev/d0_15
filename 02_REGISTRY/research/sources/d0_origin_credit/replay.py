@@ -58,6 +58,15 @@ def finite():
     debit = sp.check_output([sys.executable, "-B", "-W", "error", ROOT / "checks/check_debit.py"])
     need(debit == (ROOT / "evidence/debit.json").read_bytes(), "debit evidence differs")
     print("Required part:", json.loads(debit)["later"], flush=True)
+    tail = sp.check_output([sys.executable, "-B", "-W", "error", ROOT / "checks/check_tail.py"])
+    need(tail == (ROOT / "evidence/tail.json").read_bytes(), "tail evidence differs")
+    print("Later comparisons:", json.loads(tail)["delayed"], flush=True)
+    rounding = sp.check_output([sys.executable, "-B", "-W", "error", ROOT / "checks/check_rounding.py"])
+    need(rounding == (ROOT / "evidence/rounding.json").read_bytes(), "rounding evidence differs")
+    print("Rational brackets:", json.loads(rounding)["small_cases"], flush=True)
+    prices = sp.check_output([sys.executable, "-B", "-W", "error", ROOT / "checks/check_prices.py"])
+    need(prices == (ROOT / "evidence/prices.json").read_bytes(), "price evidence differs")
+    print("Three prices:", json.loads(prices)["cuts"], flush=True)
 
 
 def pinned(repo, dest):
@@ -108,9 +117,13 @@ def proof(r, cache, pins, lib, deps, jobs):
     env.pop("LEAN_SRC_PATH", None)
     lean = r.run(["elan", "which", "lean"], pins, env).strip() if shutil.which("elan") else "lean"
     local = {p.stem: p for p in sorted((ROOT / "checks").glob("*.lean"))}
-    need(len(local) == 269 and not (set(local) & deps), "unexpected module or name collision")
+    need(len(local) == 320 and not (set(local) & deps), "unexpected module or name collision")
     graph = TopologicalSorter()
+    names = set()
     for name, path in local.items():
+        for label in re.findall(r"^#print axioms (\S+)$", path.read_text(), re.M):
+            need(label not in names, "duplicate theorem report " + label)
+            names.add(label)
         imports = set(re.findall(r"^import\s+(\S+)", path.read_text(), re.M))
         need(imports and imports <= (set(local) | deps), "unresolved imports " + name)
         graph.add(name, *sorted(imports & set(local)))
@@ -132,7 +145,11 @@ def proof(r, cache, pins, lib, deps, jobs):
             need(axs <= r.ALLOWED and claim not in confirmed, "unexpected dependencies " + claim)
             confirmed[claim] = sorted(axs)
         print(name, len(reports), "checked", flush=True)
-    need(len(confirmed) == 1324, "unexpected theorem count")
+    need(len(confirmed) == 1526, "unexpected theorem count")
+    joint = lib.parent / "OriginJoined.lean"
+    joint.write_text("".join(f"import {name}\n" for name in sorted(local)), encoding="utf-8")
+    r.run([lean, "-DwarningAsError=true", "-j" + str(jobs), "-R", joint.parent, joint], pins, env)
+    print("Joint import:", len(local), "modules")
     print("New Lean results:", len(confirmed), "modules:", len(local))
     print("Dependencies:", sorted({dep for depset in confirmed.values() for dep in depset}))
 

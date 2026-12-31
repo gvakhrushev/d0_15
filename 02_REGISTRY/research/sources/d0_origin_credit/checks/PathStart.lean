@@ -58,9 +58,9 @@ theorem from_limit (al : alignedAt F) (m : ℕ) (a : Orders q z)
   simp only [empirical,sub_div,sub_add_cancel]
   rfl
 
-theorem begins_with (h : Scale p r k) (a : Orders q z) :
+theorem begins_word (h : Scale p r k) (a : Orders q z) :
     ∃ F : ∀ d : ℕ, D0.Bias.Stream d ℕ, Record F ∧ alignedAt F ∧ diffuse F r ∧
-      (routeOf F 0).1 = z ∧ (routeOf F q).1 = arriving q z a := by
+      item F q 0 = ⟨z,a⟩ := by
   let G := made .a h
   obtain ⟨rec,al,scales,light⟩ := generated .a h
   have fast : verified (account (any_choice h (legal rec) (top_choice k))) G
@@ -74,18 +74,25 @@ theorem begins_with (h : Scale p r k) (a : Orders q z) :
     change item G q (0+m) = _
     rw [zero_add]
     exact hit
-  refine ⟨F,out.1,out.2,diffuse_of_law h (fun b =>
-    from_limit al m b (entire h checks ready fast.2.1 rec trials b)),?_,?_⟩
-  · rw [route_zone out.1,← same_zone out.1 0 q,ok]
+  exact ⟨F,out.1,out.2,diffuse_of_law h (fun b =>
+    from_limit al m b (entire h checks ready fast.2.1 rec trials b)),ok⟩
+
+theorem begins_with (h : Scale p r k) (a : Orders q z) :
+    ∃ F : ∀ d : ℕ, D0.Bias.Stream d ℕ, Record F ∧ alignedAt F ∧ diffuse F r ∧
+      (routeOf F 0).1 = z ∧ (routeOf F q).1 = arriving q z a := by
+  obtain ⟨F,rec,al,light,ok⟩ := begins_word h a
+  refine ⟨F,rec,al,light,?_,?_⟩
+  · rw [route_zone rec,← same_zone rec 0 q,ok]
   have eq : (item F q (0+q)).1 = arriving q z a := by
     have last : (item F q (0+q)).1 = arriving q (item F q 0).1 (item F q 0).2 :=
-      (F q).link 0
+      by rw [← al q 0]; exact (F q).link 0
     rw [ok] at last
     exact last
   rw [zero_add] at eq
-  rw [route_zone out.1,← same_zone out.1 q q,eq]
+  rw [route_zone rec,← same_zone rec q q,eq]
 
 #print axioms D0.Origin.Path.indexed
 #print axioms D0.Origin.Path.from_limit
+#print axioms D0.Origin.Path.begins_word
 #print axioms D0.Origin.Path.begins_with
 end D0.Origin.Path
