@@ -512,4 +512,346 @@ theorem balance_iff (events : J → D →ₗ[ℚ] ℚ) (result : D →ₗ[ℚ] �
 
 end Distributed
 
+section ProofByContradiction
+
+variable {H X Q : Type}
+
+/-- A presentation may last a different number of comparisons in each
+history. Earlier and later evidence have their own languages. Only
+the actual verified propositions are used. -/
+structure Presentation (H X Q : Type) where
+  origin : H → X
+  covers : Function.Surjective origin
+  length : H → ℕ
+  sign : H → Q → ℕ → Bool
+  reference : H → Q → ℕ → Bool
+  initial : X → Q → Bool
+  terminal : X → Q → Bool
+  start : ∀ h q, reference h q 0 = initial (origin h) q
+  finish : ∀ h q, reference h q (length h) = terminal (origin h) q
+  sound : ∀ h q i, i < length h →
+    (sign h q i = reference h q i ↔ sign h q (i+1) = reference h q (i+1))
+
+namespace Presentation
+
+def unchanged (p : Presentation H X Q) (h : H) : Prop :=
+  ∀ q, p.sign h q 0 = p.sign h q (p.length h)
+
+/-- Any branch of the proof, including branches of different lengths,
+has the same answer about literal retention in the identified languages. -/
+theorem unchanged_iff (p : Presentation H X Q) (h : H) :
+    p.unchanged h ↔ p.initial (p.origin h) = p.terminal (p.origin h) := by
+  have point (q : Q) : p.sign h q 0 = p.sign h q (p.length h) ↔
+      p.initial (p.origin h) q = p.terminal (p.origin h) q := by
+    have hs := along_path (p.sign h q) (p.reference h q) (p.length h) (p.sound h q)
+    rw [p.start, p.finish] at hs
+    exact same_sign_iff _ _ _ _ ((verdict_iff _ _ _ _).mpr hs)
+  exact ⟨fun hs => funext (fun q => (point q).mp (hs q)),
+    fun eq q => (point q).mpr (congrFun eq q)⟩
+
+/-- Count each old origin once. There can be arbitrarily many ways
+to reach it and a different set of ways for each origin. -/
+def retained (p : Presentation H X Q) : Set X :=
+  {x | ∃ h, p.origin h = x ∧ p.unchanged h}
+
+theorem retained_eq (p : Presentation H X Q) :
+    p.retained = {x | p.initial x = p.terminal x} := by
+  ext x
+  constructor
+  · rintro ⟨h, rfl, good⟩
+    exact (p.unchanged_iff h).mp good
+  · intro eq
+    obtain ⟨h, rfl⟩ := p.covers x
+    exact ⟨h, rfl, (p.unchanged_iff h).mpr eq⟩
+
+theorem same_returns {K : Type} (p : Presentation H X Q) (r : Presentation K X Q)
+    (start : p.initial = r.initial) (finish : p.terminal = r.terminal) :
+    p.retained = r.retained := by
+  rw [p.retained_eq, r.retained_eq, start, finish]
+
+/-- An alternative proof can have more questions, fewer questions,
+or different encodings. The translations must work at *both* ends
+without being told which endpoint they are interpreting. -/
+theorem transfer {K Y R : Type} (p : Presentation H X Q) (r : Presentation K Y R)
+    (e : X ≃ Y) (toR : X → (Q → Bool) → R → Bool)
+    (toQ : X → (R → Bool) → Q → Bool)
+    (i : ∀ x, toR x (p.initial x) = r.initial (e x))
+    (t : ∀ x, toR x (p.terminal x) = r.terminal (e x))
+    (j : ∀ x, toQ x (r.initial (e x)) = p.initial x)
+    (u : ∀ x, toQ x (r.terminal (e x)) = p.terminal x) :
+    Set.BijOn e p.retained r.retained := by
+  rw [p.retained_eq, r.retained_eq]
+  constructor
+  · intro x hx
+    exact (i x).symm.trans ((congrArg (toR x) hx).trans (t x))
+  constructor
+  · exact e.injective.injOn
+  · intro y hy
+    obtain ⟨x, rfl⟩ := e.surjective y
+    exact ⟨x, (j x).symm.trans ((congrArg (toQ x) hy).trans (u x)), rfl⟩
+
+end Presentation
+
+/-- For an arbitrary cut of a proof the two parts need not be
+invertible. Their restrictions to the consistent returns are inverse
+by the fixed-point identity in Mathlib. -/
+theorem move_cut {Y : Type} (f : X → Y) (g : Y → X) :
+    Set.BijOn f (Function.fixedPoints (g ∘ f)) (Function.fixedPoints (f ∘ g)) :=
+  Function.bijOn_fixedPoints_comp g f
+
+/-- A working context is only required to distinguish earlier claims
+that can still be challenged. The live value can be spread over all
+of it. -/
+def live (h : H → X) (a c : H → Bool) : Prop :=
+  ∀ i j, h i = h j → a i = a j ∧ c i = c j
+
+/-- A challenge and the outcome of refutation already keep the two
+original meanings distinct. Conversely the old pair suffices for these
+two functions. There is no requirement of four attainable pairs. -/
+theorem live_iff (h : H → X) (a c : H → Bool) :
+    live h a c ↔ live h c (fun i => a i ^^ c i) := by
+  constructor
+  · intro old i j he
+    obtain ⟨ha, hc⟩ := old i j he
+    exact ⟨hc, by simp only [ha, hc]⟩
+  · intro later i j he
+    obtain ⟨hc, hd⟩ := later i j he
+    dsimp only at hd
+    rw [hc] at hd
+    refine ⟨?_, hc⟩
+    revert hd
+    cases a i <;> cases a j <;> cases c j <;> decide
+
+/-- When the active question is c, another single binary place can
+keep the old claim a only by storing it up to a change of polarity
+depending on c. Several real histories may carry the same pair.
+No cancellation of the two polarities is assumed. -/
+theorem minimal_exchange {Z : Type} (a : H → Bool) (c : H → Z) (z : H → Bool)
+    (both : ∀ i, ∃ j, c i = c j ∧ a i ≠ a j)
+    (old : ∀ i j, c i = c j → z i = z j → a i = a j) :
+    ∃ flip : Z → Bool, ∀ i, z i = (a i ^^ flip (c i)) := by
+  have agrees (i j : H) (hc : c i = c j) :
+      a i = a j ↔ z i = z j := by
+    refine ⟨?_, old i j hc⟩
+    intro ha
+    obtain ⟨k, hk, hne⟩ := both i
+    have hi : z i ≠ z k := fun h => hne (old i k hk h)
+    have hj : z j ≠ z k := fun h => hne (ha.trans (old j k (hc.symm.trans hk) h))
+    revert hi hj
+    cases z i <;> cases z j <;> cases z k <;> decide
+  have constant (i j : H) (hc : c i = c j) :
+      (a i ^^ z i) = (a j ^^ z j) := by
+    have h := agrees i j hc
+    revert h
+    cases a i <;> cases a j <;> cases z i <;> cases z j <;> decide
+  classical
+  refine ⟨fun b => if h : ∃ i, c i = b then a h.choose ^^ z h.choose else false, ?_⟩
+  intro i
+  dsimp only
+  have hi : ∃ j, c j = c i := ⟨i, rfl⟩
+  rw [dif_pos hi, constant hi.choose i hi.choose_spec]
+  cases a i <;> cases z i <;> decide
+
+/-- If the second role is also independently meaningful, the
+conditional change of orientation has to be constant. -/
+theorem separate_exchange (a z : H → Bool)
+    (acts : ∃ k l, a k ≠ a l)
+    (alone : ∀ i j, z i = z j → a i = a j) :
+    ∃ flip : Bool, ∀ i, z i = (a i ^^ flip) := by
+  obtain ⟨k, l, diff⟩ := acts
+  have both : ∀ i, ∃ j, false = false ∧ a i ≠ a j := by
+    intro i
+    by_cases h : a i = a l
+    · exact ⟨k, rfl, h.symm ▸ diff.symm⟩
+    · exact ⟨l, rfl, h⟩
+  obtain ⟨f, mask⟩ := minimal_exchange a (fun _ => false) z both (fun i j _ => alone i j)
+  exact ⟨f false, mask⟩
+
+/-- Before a decisive step both old answers are still possible at
+the very same accessible context. This is tested on actual histories. -/
+def unresolved {Z : Type} (a : H → Bool) (view : H → Z) (h : H) : Prop :=
+  ∃ k, view h = view k ∧ a h ≠ a k
+
+/-- The change of orientation of a decisive binary premise is already
+fixed before that premise is used. This is pointwise on unresolved
+contexts. No such assertion is made where the answer was already known. -/
+theorem before_decision {Z : Type} (a B : H → Bool) (view : H → Z)
+    (settled : ∀ i j, view i = view j → B i = B j → a i = a j) :
+    ∃ retains : Z → Bool, ∀ i, unresolved a view i →
+      (retains (view i) = true ↔ a i = B i) := by
+  let U := {i : H // unresolved a view i}
+  have both : ∀ i : U, ∃ j : U, view i.val = view j.val ∧ a i.val ≠ a j.val := by
+    intro i
+    obtain ⟨j, hz, ha⟩ := i.property
+    exact ⟨⟨j, i.val, hz.symm, ha.symm⟩, hz, ha⟩
+  obtain ⟨f, mask⟩ := minimal_exchange (fun i : U => a i.val)
+    (fun i => view i.val) (fun i => B i.val) both (fun i j => settled i.val j.val)
+  refine ⟨fun z => !(f z), ?_⟩
+  intro i hi
+  have h : B i = (a i ^^ f (view i)) := mask ⟨i, hi⟩
+  dsimp only
+  rw [h]
+  cases a i <;> cases f (view i) <;> decide
+
+/-- Two submitted copies of an earlier name can change their
+retention only at the exceptional origins. Different time, memory,
+and archive access can all distinguish the earlier contexts. -/
+theorem prior_difference {Z : Type} [Fintype X]
+    (a B : H → Bool) (view : H → Z)
+    (settled : ∀ i j, view i = view j → B i = B j → a i = a j)
+    (f g : X → H) (except : Finset X)
+    (common : ∀ x, x ∉ except → view (f x) = view (g x) ∧ unresolved a view (f x)) :
+    |(∑ x, hit (a (f x)) (B (f x))) - (∑ x, hit (a (g x)) (B (g x)))| ≤
+      (except.card : ℤ) := by
+  classical
+  obtain ⟨r, hr⟩ := before_decision a B view settled
+  rw [← Finset.sum_sub_distrib]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+  have card : (∑ x : X, if x ∈ except then (1 : ℤ) else 0) = except.card := by
+    rw [Finset.sum_boole]
+    simp
+  rw [← card]
+  refine Finset.sum_le_sum fun x _ => ?_
+  by_cases hx : x ∈ except
+  · rw [if_pos hx]
+    unfold hit
+    split_ifs <;> decide
+  · obtain ⟨hv, h⟩ := common x hx
+    have hg : unresolved a view (g x) := by
+      obtain ⟨k, hk, ha⟩ := h
+      by_cases eq : a (g x) = a (f x)
+      · exact ⟨k, hv.symm.trans hk, eq.symm ▸ ha⟩
+      · exact ⟨f x, hv.symm, eq⟩
+    have same : a (f x) = B (f x) ↔ a (g x) = B (g x) := by
+      rw [← hr _ h, ← hr _ hg, hv]
+    simp [hit, same, hx]
+
+end ProofByContradiction
+
+section AlternativeCarriers
+
+variable {E H X Q : Type} {n : ℕ}
+
+/-- A common answer to each objection survives both checks exactly
+when the two old profiles agree. No physical receiver is specified. -/
+theorem common_answer_iff (test : Q → X → Bool)
+    (separates : ∀ x y, (∀ q, test q x = test q y) → x = y) (x y : X) :
+    (∀ q, ∃ b, (b ≠ test q x → False) ∧ (b ≠ test q y → False)) ↔ x = y := by
+  constructor
+  · intro ok
+    apply separates
+    intro q
+    obtain ⟨b, hx, hy⟩ := ok q
+    exact (not_not.mp hx).symm.trans (not_not.mp hy)
+  · rintro rfl q
+    exact ⟨test q x, (· rfl), (· rfl)⟩
+
+/-- The complete list along a compatible closed traversal. -/
+def tour (n : ℕ) (g : ℕ → E ≃ E) (x : E) : Fin (n+1) → E :=
+  fun i => before g i.val x
+
+theorem fixed_iff_tour (g : ℕ → E ≃ E) (a : Fin (n+1) → E) :
+    circulate g a = a ↔
+      before g (n+1) (a 0) = a 0 ∧ tour n g (a 0) = a := by
+  constructor
+  · intro fix
+    have ha : tour n g (a 0) = a := by
+      funext i
+      rcases i with ⟨i, hi⟩
+      change before g i (a 0) = a ⟨i, hi⟩
+      induction i with
+      | zero => rfl
+      | succ i ih =>
+        change g i (before g i (a 0)) = a ⟨i+1, hi⟩
+        rw [ih (by omega)]
+        exact congrFun fix ⟨i+1, hi⟩
+    refine ⟨?_, ha⟩
+    change g n (tour n g (a 0) (Fin.last n)) = a 0
+    rw [ha]
+    exact congrFun fix 0
+  · rintro ⟨loop, ha⟩
+    funext i
+    rw [← ha]
+    rcases i with ⟨_|i, hi⟩
+    · exact loop
+    · rfl
+
+variable [Fintype E] [DecidableEq E]
+
+/-- Fixed lists are counted once by their first name, with no
+uniformity of multiplicities and with all rejected formats retained. -/
+theorem fixed_tour_sum (g : ℕ → E ≃ E) (weight : (Fin (n+1) → E) → ℤ) :
+    (∑ a, if circulate g a = a then weight a else 0) =
+      ∑ x, if before g (n+1) x = x then weight (tour n g x) else 0 := by
+  rw [← Finset.sum_filter, ← Finset.sum_filter]
+  refine Finset.sum_bij' (fun a _ => a 0) (fun x _ => tour n g x) ?_ ?_ ?_ ?_ ?_
+  · intro a ha
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+      ((fixed_iff_tour g a).mp (Finset.mem_filter.mp ha).2).1⟩
+  · intro x hx
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+      (fixed_iff_tour g _).mpr ⟨(Finset.mem_filter.mp hx).2, rfl⟩⟩
+  · intro a ha
+    exact ((fixed_iff_tour g a).mp (Finset.mem_filter.mp ha).2).2
+  · intro x _
+    rfl
+  · intro a ha
+    exact (congrArg weight ((fixed_iff_tour g a).mp (Finset.mem_filter.mp ha).2).2).symm
+
+omit [Fintype E] [DecidableEq E] in
+/-- A reversible operation on the real supporting records proves equal
+multiplicities. It need only transport one specified class. -/
+theorem same_mass [Fintype H] [DecidableEq X] (view : H → X) (a b : X)
+    (route : ∃ e : H ≃ H, ∀ h, view h = a ↔ view (e h) = b) :
+    mass view a = mass view b := by
+  obtain ⟨e, he⟩ := route
+  unfold mass
+  rw [← e.sum_comp (fun h => if view h = b then (1 : ℤ) else 0)]
+  exact Finset.sum_congr rfl (fun h _ => if_congr (he h) rfl rfl)
+
+variable [Fintype H]
+
+/-- All auxiliary histories of a successful handover are counted.
+A delay occurs if the two old profiles no longer admit a common answer. -/
+def delays (view : H → Fin (n+1) → E) (g : ℕ → E ≃ E) : ℤ :=
+  ∑ h, if circulate g (view h) = view h then 0 else 1
+
+def returns (n : ℕ) (g : ℕ → E ≃ E) : ℤ :=
+  ∑ x, if before g (n+1) x = x then 1 else 0
+
+private theorem delays_eq (view : H → Fin (n+1) → E) (g : ℕ → E ≃ E) :
+    delays view g = (∑ _h : H, (1 : ℤ)) -
+      ∑ x, if before g (n+1) x = x then mass view (tour n g x) else 0 := by
+  rw [← fixed_tour_sum g (mass view)]
+  have hsum := regroup view (fun a => if circulate g a = a then (1 : ℤ) else 0)
+  simp only [mul_ite, mul_one, mul_zero] at hsum
+  rw [← hsum, ← Finset.sum_sub_distrib]
+  exact Finset.sum_congr rfl (fun h _ => by split <;> decide)
+
+/-- Two different programs can use arbitrary extra records. Only
+common old comparisons are billed. All valid tours can be reached
+by changing occupied labels from a reference. For rejected inputs
+only the two tours of that very input need be related. -/
+theorem delay_difference (view : H → Fin (n+1) → E) (f g : ℕ → E ≃ E)
+    (valid : E → Prop) (ref : Fin (n+1) → E)
+    (reachable : ∀ x, valid x → ∀ k ∈ ({f, g} : Set (ℕ → E ≃ E)),
+      ∃ e : H ≃ H, ∀ h, view h = ref ↔ view (e h) = tour n k x)
+    (reject : ∀ x, ¬valid x →
+      (before f (n+1) x = x ↔ before g (n+1) x = x) ∧
+      (∃ e : H ≃ H, ∀ h, view h = tour n f x ↔ view (e h) = tour n g x)) :
+    delays view f - delays view g =
+      mass view ref * (returns n g - returns n f) := by
+  rw [delays_eq, delays_eq, sub_sub_sub_cancel_left, returns, returns,
+      ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro x _
+  by_cases h : valid x
+  · rw [← same_mass view _ _ (reachable x h f (by simp)),
+        ← same_mass view _ _ (reachable x h g (by simp))]
+    split_ifs <;> ring
+  · obtain ⟨he, hroute⟩ := reject x h
+    simp [he, same_mass view _ _ hroute]
+
+end AlternativeCarriers
+
 end D0.Foundation.ComparisonExchange
