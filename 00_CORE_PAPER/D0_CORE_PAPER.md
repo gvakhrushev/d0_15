@@ -254,6 +254,56 @@ and assumes access to the current magnitude and a known memory schedule.
 The [finite replay](../04_CERTIFICATES/vp_track35_resource_closure_and_42_realization.py)
 compares the register updates with direct block comparisons.
 
+### Can the old letter test the missing energy?
+
+On the [reduced equations](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#one-number-on-each-connected-component)
+the [contracted scalar balance](../03_FORMALIZATION/D0/Condensed/MissingEnergyBianchiClosure.lean)
+leaves $\lambda=C e^{2\Sigma}$. The expanding example with $C=15/16$
+passes that balance. The five statements in the original conjunction
+have separate hypotheses. In particular, the curve argument takes
+one exact zero as input.
+
+Consider instead the [two crossed submissions](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03274-which-old-address-would-fail-first)
+at the last interior address of a paired list. If the unmatched suffix
+exceeds one block, the bit at the turn is identical on the two inputs
+and the required old letters differ. Any reader with the same remaining
+evidence must fail on one of them. At later issues the two exchanges
+give a separate way to test the returned old letter.
+
+Apply the bound to each of the two ordinary changes of one scale.
+A [weighted sum of these changes](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#testing-the-scalar-current-with-two-unit-changes)
+recovers the exact logarithmic derivative before thresholds. With the
+stated gain and rounding bounds the tested current has zero divergence
+in the limit. The identification of this current uses the independent
+internal equations on the regular lift. If either continuous scalar
+residual were nonzero somewhere, a test supported where it has fixed
+sign would contradict that limit. With the trace-free and scale
+equations this forces the full tensor residual to vanish.
+
+The [finite identities and bounds](../03_FORMALIZATION/D0/Condensed/CondensedTwoVerifierGRMasterBridge.lean)
+and the [passage to the limiting current](../03_FORMALIZATION/D0/GRClosure/README.md#какой-ток-проверен-на-самом-деле)
+are separate steps. The latter is an analytic argument. Transferring
+the result to the separate 42-coordinate example still requires its
+physical measurement map.
+
+### Can chord readings distinguish curvature from clock errors?
+
+With two uncalibrated devices, even the entire symmetric record can
+agree for a flat geometry and a geometry of positive constant curvature.
+The latter can label radial times by $S(t)=\sin(\sqrt k t)/\sqrt k$
+and direct chords by $2S(D/2)$. Both clocks have unit initial rate.
+For equal labelled radii every direct chord then has exactly the flat
+reading. A reader restricted to these data would have to report both
+zero and $12k$ for the scalar curvature.
+
+The [finite identity](../03_FORMALIZATION/D0/Condensed/CausalIntervalAndGeodesicCurvatureClosure.lean)
+also gives a separating observation for this pair of models.
+[Unequal radii](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#when-the-radial-and-chord-clocks-differ)
+distinguish them. In the more general cubic error model, one clock
+shared by both operations can instead be tested using an existing
+relation among the 21 chords. A physical interpretation requires
+independent evidence for the clock model and the available comparisons.
+
 ## 3. Algebraic identities and their limits
 
 * [Q8EYMBianchi](../03_FORMALIZATION/D0/GRClosure/Q8EYMBianchi.lean)

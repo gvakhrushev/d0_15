@@ -1,0 +1,523 @@
+{
+  "base": "c734cb5429e90e741fca84874a18b741f951868d",
+  "modules": [
+    "D0Action",
+    "D0Conserved",
+    "D0Live",
+    "D0Lab",
+    "D0Wire",
+    "D0Reversible",
+    "D0Clock",
+    "D0Four",
+    "D0Aligned",
+    "D0Device",
+    "D0Timing",
+    "D0Sensor",
+    "D0Port",
+    "D0Trial",
+    "D0Layers",
+    "D0Paid",
+    "D0Depth",
+    "D0Palette",
+    "D0Receiver",
+    "D0Gauge",
+    "D0Advice",
+    "Application"
+  ],
+  "examples": [
+    "Demo",
+    "TimedExample",
+    "ActualExample",
+    "TrialExample",
+    "PaidExample",
+    "ReceiverExample",
+    "GaugeExample",
+    "AdviceExample"
+  ],
+  "tests": [
+    "check_exchange.py",
+    "check_inventory.py",
+    "check_live.py",
+    "check_deadline.py",
+    "finite_lab.py",
+    "check_board.py",
+    "check_reversible.py",
+    "check_corner.py",
+    "check_reader.py",
+    "check_timing.py",
+    "check_port.py",
+    "check_trial.py",
+    "check_layers.py",
+    "check_paid.py",
+    "check_depth.py",
+    "check_palette.py",
+    "check_receiver.py",
+    "check_gauge.py",
+    "check_advice.py",
+    "check_application.py"
+  ],
+  "theorems": 1314,
+  "source_files": {
+    "D0Action.lean": "184501475d2e63c2689a262381017d1db47c81784566cef515caccf04df18f2a",
+    "check_exchange.py": "36c9819340465c3684e0a4e2969f6c2952c198de2f37fa1a8f8050600a7b1776",
+    "D0Conserved.lean": "78e9b04f4d78181255944a0c50b0209895166f49888d5daba2bf5afdd36e2a15",
+    "check_inventory.py": "2e43df8b274d6a984de80e4b5fcb701a58204771e8c147a131d4208084961a9b",
+    "D0Live.lean": "3dc293b117d4039ee014ee6e9eab9ba929ea760f52f4b6bf015435c32eff6f07",
+    "check_live.py": "74c051f0e5e4bf5c6d5e89c00a7496fba0150c4c28a83e39bf1e87335bba4b38",
+    "check_deadline.py": "7fed6379fdbfbac635745a79d4a6bd9f90f8df7d1d79eab4237244d1890e757a",
+    "D0Lab.lean": "a26322f70d61c1d5a4e6a1b0a5d1ce3157c5368194dd9022a82554cc251c0937",
+    "finite_lab.py": "c1f845b5f0c5ad9e8ed9931cd5c3a6a47f233a6fe4e65e79d8bd6478cbeac2b9",
+    "D0Wire.lean": "fc44f8ddbc7c10d24729ef2d94863202354a23eaf0b1372ab819a2b4cd7b6ffe",
+    "check_board.py": "fd030bd0c040d36d9f15c3a7a081b62da64ae79c5603b6f17b5c0ab8d410d1e8",
+    "D0Reversible.lean": "5f58cd045b65a82ac124ea76b6f20a01a65f51824cc0fc693fda3aa153755bec",
+    "check_reversible.py": "d28604e1af588a257a5e81c96632f4917a513192b88e7469d8120d984fb399ee",
+    "D0Clock.lean": "050cdf97329df6e159a872be6056360f89cfe6ab66109258efad01fd6209553a",
+    "D0Four.lean": "6011348763c81d83d55cd03d845eaf283d694979bf3c895bea06cfbaa83f14fd",
+    "check_corner.py": "bba3b85ee62ed6d7cceb3288758227b117b8cf78c7809449c3dec2007de0627a",
+    "D0Aligned.lean": "982226141009f40e9237df15cb46e0b62ea73ce9577f8c28113d205a05a0c0a1",
+    "D0Device.lean": "eced614002338263fb769be113e080c98bcee4f22988850d3518ed41b086aa20",
+    "Demo.lean": "d6f0e69c5a30049be0b4416b2da1988c38bc262d97e577446909d73b58cdc79e",
+    "check_reader.py": "0e4a28a1177acd1b0cbeecfc1fb2f480ac1e2476e84b0d8f5466e9dc317ef2c6",
+    "D0Timing.lean": "cf5489aa49f70dfdb6b9d9ac982ebce99513e3322cebebace5508685dd36dbb7",
+    "TimedExample.lean": "e7ef2e7f6867505a7c0deeaea4d1ef7dfb6ee3a2626cac88ca93add8fe47eb2d",
+    "check_timing.py": "355a89e0ca8b26069089fbdaffdff583ed94584deade061833d011a69e3a00af",
+    "D0Sensor.lean": "649ad0fb3dbefe7d96905b5cf04ea75eb4f0df3051c3039afb9904ef4c1d52c6",
+    "D0Port.lean": "f9e4ccd18fbb3e14aca7c27396ff1720aa20191bacd50aa955441b0e29e84ae9",
+    "ActualExample.lean": "330005cc254115939431879e886e8cfcfdf95c1a1d2ce60ad1ab14e1aac12360",
+    "check_port.py": "fe46c310b41e75b0b85d96f0504e9c70725e0affb398a8b5261de252399b8b7a",
+    "D0Trial.lean": "cbb876e751d07797786d15ca5b7a38f0dd518a08043445d3f1c3c51716e507c8",
+    "TrialExample.lean": "1029ba2badf9980fbb30c1924239f82b543be89988a0b2c39de060186060635f",
+    "check_trial.py": "1a1c2b9ec32019a84288c80cfa5de08b0627e29731ba1b53a9c4dec676d3a325",
+    "D0Layers.lean": "a2e16489c5a9a1c79e65ff2b3e1065bc47eee04fed8d17073a1f3eb74ba51de2",
+    "check_layers.py": "c4fb4f21c941fc2f129ddf6feb7f8a50bd0e8fe250b7ca349dc430660b614256",
+    "D0Paid.lean": "93abf4bb644e9a20f19904f90d3b19a8d104a4805fd000efbe52ac6640d968a1",
+    "PaidExample.lean": "f7549964d1b4324371dd7aa78d81ea915c5646cd805b89606afb14a972748c6e",
+    "check_paid.py": "19c3e54164567b5da3341a60c784fa3d05d650a377746f8b2e7c8c55fefea608",
+    "D0Depth.lean": "482e55476d3326d42ca9b232975da9051976932e6fd889849385a57dd66e3a3a",
+    "check_depth.py": "ce17f1df10341cf036903eb479d12ecab81bd3641b841b4fb61d107bbf106ccd",
+    "D0Palette.lean": "cad5bf84eb2fd5882d04113f54f5693dfb166c2153b7d30f2bc0475460562749",
+    "check_palette.py": "e518a4bc6d7ffdc1f6a23277281be7ba478eaf3891461dd6b56e986cdda47044",
+    "D0Receiver.lean": "fce939fc66d9fed5ab8623a8cde9338238db73b5eb77775ec7e7cd491697b03d",
+    "ReceiverExample.lean": "184e043f72a9d0a8c4d5f1491e49e8f43370c635a6d171db8e38d4ef81751ee1",
+    "check_receiver.py": "22bd3ecf8527d28ad601bb37edb80ea2d953a67dc9bd94022ebd8e49bf3b30a6",
+    "D0Gauge.lean": "f6cd48fc497af960ca68d69b139033bf8653ed01b86ca766c7487ed9d4542909",
+    "GaugeExample.lean": "2512088c047ec32bb65f730ab5025e5090811a1efa485f88c514017debfb773b",
+    "check_gauge.py": "ef03c2d4141a64a42528d69f48ed3cf8db7ac993c5c5a68b6001772f64729044",
+    "D0Advice.lean": "75538a813b240bd921b4802fef29a02c5c8d3df30cf575b6ec76a0971e2628ab",
+    "AdviceExample.lean": "c99427e2d1cbccfef846ad134c78d750498a57f4dee18c09ef5bc0f3596d313a",
+    "check_advice.py": "ba9c85d53c5d5511ff144b221b95f32f828c05db7cf1bb99dce35ce82abf353e"
+  },
+  "sources": [
+    {
+      "key": "ACTION",
+      "link": "https://github.com/gvakhrushev/d0_15/pull/589#issuecomment-8220276103",
+      "body_sha256": "46cece17c5986c7ba5f8981df9d774d0aa5189091b1e65303a4c5719a652c73c",
+      "narrative": "ACTION_RU.md",
+      "files": [
+        "D0Action.lean",
+        "check_exchange.py"
+      ],
+      "frames": [
+        "\n<details>\n<summary>D0Action.lean · SHA-256 <code>184501475d2e63c2689a262381017d1db47c81784566cef515caccf04df18f2a</code></summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details>\n<summary>check_exchange.py · SHA-256 <code>36c9819340465c3684e0a4e2969f6c2952c198de2f37fa1a8f8050600a7b1776</code></summary>\n\n```python\n",
+        "```\n\n</details>\n"
+      ]
+    },
+    {
+      "key": "BALANCE",
+      "link": "https://github.com/gvakhrushev/d0_15/pull/589#issuecomment-8220646439",
+      "body_sha256": "4e9d59924c5c148c8aaebd1682a5721c5845bb1672fd966e2382c184c607ae0f",
+      "narrative": "BALANCE_RU.md",
+      "files": [
+        "D0Conserved.lean",
+        "check_inventory.py"
+      ],
+      "frames": [
+        "\n<details>\n<summary>D0Conserved.lean · SHA-256 <code>78e9b04f4d78181255944a0c50b0209895166f49888d5daba2bf5afdd36e2a15</code></summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details>\n<summary>check_inventory.py · SHA-256 <code>2e43df8b274d6a984de80e4b5fcb701a58204771e8c147a131d4208084961a9b</code></summary>\n\n```python\n",
+        "```\n\n</details>\n"
+      ]
+    },
+    {
+      "key": "LIVE",
+      "link": "https://github.com/gvakhrushev/d0_15/pull/589#issuecomment-8221006733",
+      "body_sha256": "1cb8c4f3d5d69eab849688363d974a12b82812a05b7df93e2483152e783d79f8",
+      "narrative": "LIVE_RU.md",
+      "files": [
+        "D0Live.lean",
+        "check_live.py",
+        "check_deadline.py"
+      ],
+      "frames": [
+        "\n<details>\n<summary>D0Live.lean · 3dc293b117d4039ee014ee6e9eab9ba929ea760f52f4b6bf015435c32eff6f07</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details>\n<summary>check_live.py · 74c051f0e5e4bf5c6d5e89c00a7496fba0150c4c28a83e39bf1e87335bba4b38</summary>\n\n```python\n",
+        "```\n\n</details>\n\n<details>\n<summary>check_deadline.py · 7fed6379fdbfbac635745a79d4a6bd9f90f8df7d1d79eab4237244d1890e757a</summary>\n\n```python\n",
+        "```\n\n</details>\n"
+      ]
+    },
+    {
+      "key": "LAB",
+      "link": "https://github.com/gvakhrushev/d0_15/pull/589#issuecomment-8221376641",
+      "body_sha256": "57cc099c1a3858073b2461b1662630a14dbe36c432b4b504ff0bb7dfd4e908b0",
+      "narrative": "LAB_RU.md",
+      "files": [
+        "D0Lab.lean",
+        "finite_lab.py"
+      ],
+      "frames": [
+        "\n<details><summary>D0Lab.lean · SHA-256 a26322f70d61c1d5a4e6a1b0a5d1ce3157c5368194dd9022a82554cc251c0937</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details><summary>finite_lab.py · SHA-256 c1f845b5f0c5ad9e8ed9931cd5c3a6a47f233a6fe4e65e79d8bd6478cbeac2b9</summary>\n\n```python\n",
+        "```\n\n</details>\n"
+      ]
+    },
+    {
+      "key": "WIRE",
+      "link": "https://github.com/gvakhrushev/d0_15/pull/589#issuecomment-8221715091",
+      "body_sha256": "f7c4a1d7c944480909b3b440ce39f1cdcd997bf3d2050dfe42cd614cf0f9a4c5",
+      "narrative": "WIRE_RU.md",
+      "files": [
+        "D0Wire.lean",
+        "check_board.py"
+      ],
+      "frames": [
+        "\n<details><summary>D0Wire.lean · SHA-256 fc44f8ddbc7c10d24729ef2d94863202354a23eaf0b1372ab819a2b4cd7b6ffe</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details><summary>check_board.py · SHA-256 fd030bd0c040d36d9f15c3a7a081b62da64ae79c5603b6f17b5c0ab8d410d1e8</summary>\n\n```python\n",
+        "```\n\n</details>\n"
+      ]
+    },
+    {
+      "key": "BACK",
+      "link": "https://github.com/gvakhrushev/d0_15/pull/589#issuecomment-8222314185",
+      "body_sha256": "98dae7bed6eb087cef9f9d7e0556fc91d28331d4e78a8e43c6769e945dd68db4",
+      "narrative": "BACK_RU.md",
+      "files": [
+        "D0Reversible.lean",
+        "check_reversible.py"
+      ],
+      "frames": [
+        "\n<details><summary>D0Reversible.lean · SHA-256 5f58cd045b65a82ac124ea76b6f20a01a65f51824cc0fc693fda3aa153755bec</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details><summary>check_reversible.py · SHA-256 d28604e1af588a257a5e81c96632f4917a513192b88e7469d8120d984fb399ee</summary>\n\n```python\n",
+        "```\n\n</details>\n"
+      ]
+    },
+    {
+      "key": "CLOCK",
+      "link": "https://github.com/gvakhrushev/d0_15/pull/589#issuecomment-8222734633",
+      "body_sha256": "9dedb0825b9d59a9691d7c3a2709e9800db03f16122dbc9d7fa51e8f3a3971f6",
+      "narrative": "CLOCK_RU.md",
+      "files": [
+        "D0Clock.lean",
+        "D0Four.lean",
+        "check_corner.py"
+      ],
+      "frames": [
+        "\n<details><summary>D0Clock.lean · SHA-256 050cdf97329df6e159a872be6056360f89cfe6ab66109258efad01fd6209553a</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details><summary>D0Four.lean · SHA-256 6011348763c81d83d55cd03d845eaf283d694979bf3c895bea06cfbaa83f14fd</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details><summary>check_corner.py · SHA-256 bba3b85ee62ed6d7cceb3288758227b117b8cf78c7809449c3dec2007de0627a</summary>\n\n```python\n",
+        "```\n\n</details>\n"
+      ]
+    },
+    {
+      "key": "DEVICE",
+      "link": "https://github.com/gvakhrushev/d0_15/pull/589#issuecomment-8222789456",
+      "body_sha256": "f700bb666b4bc13e080e9a64cd905a9c4ed4214d35829ca27e409d875939a56b",
+      "narrative": "DEVICE_RU.md",
+      "files": [
+        "D0Aligned.lean",
+        "D0Device.lean",
+        "Demo.lean",
+        "check_reader.py"
+      ],
+      "frames": [
+        "\n<details><summary>D0Aligned.lean · SHA-256 982226141009f40e9237df15cb46e0b62ea73ce9577f8c28113d205a05a0c0a1</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details><summary>D0Device.lean · SHA-256 eced614002338263fb769be113e080c98bcee4f22988850d3518ed41b086aa20</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details><summary>Demo.lean · SHA-256 d6f0e69c5a30049be0b4416b2da1988c38bc262d97e577446909d73b58cdc79e</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details><summary>check_reader.py · SHA-256 0e4a28a1177acd1b0cbeecfc1fb2f480ac1e2476e84b0d8f5466e9dc317ef2c6</summary>\n\n```python\n",
+        "```\n\n</details>\n"
+      ]
+    },
+    {
+      "key": "TIMING",
+      "link": "https://github.com/gvakhrushev/d0_15/pull/589#issuecomment-8222805361",
+      "body_sha256": "a8eeff444c04cc4776693302f9b9adf614ddb1779dd2d3cdbebdeb94793669a8",
+      "narrative": "TIMING_RU.md",
+      "files": [
+        "D0Timing.lean",
+        "TimedExample.lean",
+        "check_timing.py"
+      ],
+      "frames": [
+        "\n<details><summary>D0Timing.lean · SHA-256 cf5489aa49f70dfdb6b9d9ac982ebce99513e3322cebebace5508685dd36dbb7</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details><summary>TimedExample.lean · SHA-256 e7ef2e7f6867505a7c0deeaea4d1ef7dfb6ee3a2626cac88ca93add8fe47eb2d</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details><summary>check_timing.py · SHA-256 355a89e0ca8b26069089fbdaffdff583ed94584deade061833d011a69e3a00af</summary>\n\n```python\n",
+        "```\n\n</details>\n"
+      ]
+    },
+    {
+      "key": "PORT",
+      "link": "https://github.com/gvakhrushev/d0_15/pull/589#issuecomment-8223208287",
+      "body_sha256": "5e4f54706d760eabf572fd3a4b129089b90272690e7ffa3c9148ad51cf0459b8",
+      "narrative": "PORT_RU.md",
+      "files": [
+        "D0Sensor.lean",
+        "D0Port.lean",
+        "ActualExample.lean",
+        "check_port.py"
+      ],
+      "frames": [
+        "\n<details><summary>D0Sensor.lean · SHA-256 649ad0fb3dbefe7d96905b5cf04ea75eb4f0df3051c3039afb9904ef4c1d52c6</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details><summary>D0Port.lean · SHA-256 f9e4ccd18fbb3e14aca7c27396ff1720aa20191bacd50aa955441b0e29e84ae9</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details><summary>ActualExample.lean · SHA-256 330005cc254115939431879e886e8cfcfdf95c1a1d2ce60ad1ab14e1aac12360</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details><summary>check_port.py · SHA-256 fe46c310b41e75b0b85d96f0504e9c70725e0affb398a8b5261de252399b8b7a</summary>\n\n```python\n",
+        "```\n\n</details>\n"
+      ]
+    },
+    {
+      "key": "TRIAL",
+      "link": "https://github.com/gvakhrushev/d0_15/pull/589#issuecomment-8223461876",
+      "body_sha256": "a9254e415361dc106f901889641cdb36a4b4d113de4988de5448a4f3e6016661",
+      "narrative": "TRIAL_RU.md",
+      "files": [
+        "D0Trial.lean",
+        "TrialExample.lean",
+        "check_trial.py"
+      ],
+      "frames": [
+        "\n<details><summary>D0Trial.lean · SHA-256 cbb876e751d07797786d15ca5b7a38f0dd518a08043445d3f1c3c51716e507c8</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details><summary>TrialExample.lean · SHA-256 1029ba2badf9980fbb30c1924239f82b543be89988a0b2c39de060186060635f</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details><summary>check_trial.py · SHA-256 1a1c2b9ec32019a84288c80cfa5de08b0627e29731ba1b53a9c4dec676d3a325</summary>\n\n```python\n",
+        "```\n\n</details>\n"
+      ]
+    },
+    {
+      "key": "LAYERS",
+      "link": "https://github.com/gvakhrushev/d0_15/pull/589#issuecomment-8223898542",
+      "body_sha256": "0bafe92a58c4b19ef7b038b5f2fc1b0f85641864d1d849cc41f4c6325796a6e2",
+      "narrative": "LAYERS_RU.md",
+      "files": [
+        "D0Layers.lean",
+        "check_layers.py"
+      ],
+      "frames": [
+        "\n<details><summary>D0Layers.lean · SHA-256 a2e16489c5a9a1c79e65ff2b3e1065bc47eee04fed8d17073a1f3eb74ba51de2</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details><summary>check_layers.py · SHA-256 c4fb4f21c941fc2f129ddf6feb7f8a50bd0e8fe250b7ca349dc430660b614256</summary>\n\n```python\n",
+        "```\n\n</details>\n"
+      ]
+    },
+    {
+      "key": "PAID",
+      "link": "https://github.com/gvakhrushev/d0_15/pull/589#issuecomment-8224344255",
+      "body_sha256": "ca91d4fd380b404c0baeb20627812ace3930f7f34c3894514779b16584d5fbaf",
+      "narrative": "PAID_RU.md",
+      "files": [
+        "D0Paid.lean",
+        "PaidExample.lean",
+        "check_paid.py"
+      ],
+      "frames": [
+        "\n<details><summary>D0Paid.lean · SHA-256 93abf4bb644e9a20f19904f90d3b19a8d104a4805fd000efbe52ac6640d968a1</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details><summary>PaidExample.lean · SHA-256 f7549964d1b4324371dd7aa78d81ea915c5646cd805b89606afb14a972748c6e</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details><summary>check_paid.py · SHA-256 19c3e54164567b5da3341a60c784fa3d05d650a377746f8b2e7c8c55fefea608</summary>\n\n```python\n",
+        "```\n\n</details>\n"
+      ]
+    },
+    {
+      "key": "DEPTH",
+      "link": "https://github.com/gvakhrushev/d0_15/pull/589#issuecomment-8224782580",
+      "body_sha256": "76d6120000578cd9db693abd81656c003d53fd95d193f18280cd102059ca8931",
+      "narrative": "DEPTH_RU.md",
+      "files": [
+        "D0Depth.lean",
+        "check_depth.py"
+      ],
+      "frames": [
+        "\n<details><summary>D0Depth.lean · SHA-256 482e55476d3326d42ca9b232975da9051976932e6fd889849385a57dd66e3a3a</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details><summary>check_depth.py · SHA-256 ce17f1df10341cf036903eb479d12ecab81bd3641b841b4fb61d107bbf106ccd</summary>\n\n```python\n",
+        "```\n\n</details>\n"
+      ]
+    },
+    {
+      "key": "PALETTE",
+      "link": "https://github.com/gvakhrushev/d0_15/pull/589#issuecomment-8225361124",
+      "body_sha256": "27c462aa73faf4ec9f84084b3025948a36be8932d11504e385ab0504c4072230",
+      "narrative": "PALETTE_RU.md",
+      "files": [
+        "D0Palette.lean",
+        "check_palette.py"
+      ],
+      "frames": [
+        "\n<details><summary>D0Palette.lean · SHA-256 cad5bf84eb2fd5882d04113f54f5693dfb166c2153b7d30f2bc0475460562749</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details><summary>check_palette.py · SHA-256 e518a4bc6d7ffdc1f6a23277281be7ba478eaf3891461dd6b56e986cdda47044</summary>\n\n```python\n",
+        "```\n\n</details>\n"
+      ]
+    },
+    {
+      "key": "RECEIVER",
+      "link": "https://github.com/gvakhrushev/d0_15/pull/589#issuecomment-8225436345",
+      "body_sha256": "a52d5154a0518e7b06ab24b60bb540b00c385719fb8ced8a52343d00249666d9",
+      "narrative": "RECEIVER_RU.md",
+      "files": [
+        "D0Receiver.lean",
+        "ReceiverExample.lean",
+        "check_receiver.py"
+      ],
+      "frames": [
+        "\n<details><summary>D0Receiver.lean · SHA-256 fce939fc66d9fed5ab8623a8cde9338238db73b5eb77775ec7e7cd491697b03d</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details><summary>ReceiverExample.lean · SHA-256 184e043f72a9d0a8c4d5f1491e49e8f43370c635a6d171db8e38d4ef81751ee1</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details><summary>check_receiver.py · SHA-256 22bd3ecf8527d28ad601bb37edb80ea2d953a67dc9bd94022ebd8e49bf3b30a6</summary>\n\n```python\n",
+        "```\n\n</details>\n"
+      ]
+    },
+    {
+      "key": "GAUGE",
+      "link": "https://github.com/gvakhrushev/d0_15/pull/589#issuecomment-8225689718",
+      "body_sha256": "f45ed9a08d5b1b00281ede38f0217fee1bac98de23f2ed19d50b8844685af7db",
+      "narrative": "GAUGE_RU.md",
+      "files": [
+        "D0Gauge.lean",
+        "GaugeExample.lean",
+        "check_gauge.py"
+      ],
+      "frames": [
+        "\n<details><summary>D0Gauge.lean · SHA-256 f6cd48fc497af960ca68d69b139033bf8653ed01b86ca766c7487ed9d4542909</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details><summary>GaugeExample.lean · SHA-256 2512088c047ec32bb65f730ab5025e5090811a1efa485f88c514017debfb773b</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details><summary>check_gauge.py · SHA-256 ef03c2d4141a64a42528d69f48ed3cf8db7ac993c5c5a68b6001772f64729044</summary>\n\n```python\n",
+        "```\n\n</details>\n"
+      ]
+    },
+    {
+      "key": "ADVICE",
+      "link": "https://github.com/gvakhrushev/d0_15/pull/589#issuecomment-8225965958",
+      "body_sha256": "2d14f3be4568022cead76ea1b97a12a43b6a231235b297c327e96c5953367c95",
+      "narrative": "ADVICE_RU.md",
+      "files": [
+        "D0Advice.lean",
+        "AdviceExample.lean",
+        "check_advice.py"
+      ],
+      "frames": [
+        "\n<details><summary>D0Advice.lean · SHA-256 75538a813b240bd921b4802fef29a02c5c8d3df30cf575b6ec76a0971e2628ab</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details><summary>AdviceExample.lean · SHA-256 c99427e2d1cbccfef846ad134c78d750498a57f4dee18c09ef5bc0f3596d313a</summary>\n\n```lean\n",
+        "```\n\n</details>\n\n<details><summary>check_advice.py · SHA-256 ba9c85d53c5d5511ff144b221b95f32f828c05db7cf1bb99dce35ce82abf353e</summary>\n\n```python\n",
+        "```\n\n</details>\n"
+      ]
+    }
+  ],
+  "base_inputs": {
+    "02_REGISTRY/research/sources/d0_condensed_records/PROOF_RU.md": "2b466eb8887dac8030c2dfc549f3c2f88410125bd95c93683c1ee203f5ecfb39",
+    "02_REGISTRY/research/sources/d0_condensed_records/axioms.txt": "e891468b14d16fed2f546ad4fbd0cbb6aaa64890eb0e231e240501e372d112bc",
+    "02_REGISTRY/research/sources/d0_condensed_records/check_axioms.py": "5299b0a850c2149b7b5462aedb7eec86bf1b3e7f9469463e1c001c86d23e7c54",
+    "02_REGISTRY/research/sources/d0_condensed_records/check_records.py": "fc1ac16aafc2ab08c015a73dc62dc96a73f68281959a95a9b2da1cafba7730b9",
+    "02_REGISTRY/research/sources/d0_condensed_records/criteria.csv": "beba760296172e69e9b821b418e265f8f7c86601d3b28043b951af404bc94f6d",
+    "02_REGISTRY/research/sources/d0_condensed_records/replay.txt": "1a16efe0792135b656226c6f49c17ab789a044570ee6bc2938230aec81a3f90d",
+    "02_REGISTRY/research/sources/d0_condensed_torus/PROOF_RU.md": "d1c59f06d80ec351d42bb8cfb7937caa4f67f78fdef514fa048f191ebc75e524",
+    "02_REGISTRY/research/sources/d0_condensed_torus/audit-replay.txt": "786cd8b0e6213acb2f5649fcf01cf45774f60027cff44da1619ce4b5f19e575d",
+    "02_REGISTRY/research/sources/d0_condensed_torus/axioms.txt": "5fd0c980b915031dfb1de6ab2b9718ce26d5991008a5d7dca32f2e284daa4325",
+    "02_REGISTRY/research/sources/d0_condensed_torus/check_audit.py": "26988092eedbf826c8ed504d914af3b959d4f4d0c35058071cad0d42cb5306e2",
+    "02_REGISTRY/research/sources/d0_condensed_torus/check_axioms.py": "efe01b065238f8274a541401bf6194462d8b976631c73a03b2790e110b616a84",
+    "02_REGISTRY/research/sources/d0_condensed_torus/check_decoder.py": "90af6c92f8a8dd391e1ba9ff3dda94aa2746ccab47fb2ecf79667b2acbcbaa39",
+    "02_REGISTRY/research/sources/d0_condensed_torus/criteria.csv": "2cb92842b1d3068cc00bf78b3d787dfc2e1d481ad5c7afd58447df1ba46ea56c",
+    "02_REGISTRY/research/sources/d0_condensed_torus/replay.txt": "d24207db45c38ccd4aa2ce77e6c2fa54763df0e99f4a07f6e06bc5468191656c",
+    "03_FORMALIZATION/D0/Combinatorics/InfinitePhaseTower.lean": "4f5b32b3b0ca7e682b8e197e10526370c553d1b5f11060a2f6e62862c0b36f05",
+    "03_FORMALIZATION/D0/Combinatorics/PhaseTower.lean": "3aceb5bc63e7d23c0a4f9a065eea4be1af7bee38e7c5dd51391598641d54acb9",
+    "03_FORMALIZATION/D0/Combinatorics/PhaseTowerControls.lean": "f59f24f9ef8a2edf9c542cf8e06d97024ecb53ee7e5b3068da198979a74d87c1",
+    "03_FORMALIZATION/D0/Combinatorics/PhaseTowerMinimality.lean": "5d56c525e9549764fee894d8a74f626ed5965123f5a013915c3c67ae18166e6a",
+    "03_FORMALIZATION/D0/Combinatorics/PhaseTowerRecursion.lean": "cbaae0e2bfdeaa197f1557a29eb53bbea780cddf78f98d9e8928c6a09b5ec46c",
+    "03_FORMALIZATION/D0/Condensed/ColumnFiniteSolidTower.lean": "6546c7090477b91283a2c15300ace0f61eca52fbfd6f9dd5e6ba02cae9c95b84",
+    "03_FORMALIZATION/D0/Condensed/GoldenMarkovPartition.lean": "a372a93a1d49853f235c53b856b6c6eb82fd6c83bf58c2790d179f3f4a50ac43",
+    "03_FORMALIZATION/D0/Condensed/GoldenTorusCoding.lean": "1b8a64e33c4e26d779bb0d112ef30b9dd9d3263cad21c17649f9026d659ecf44",
+    "03_FORMALIZATION/D0/Condensed/GoldenTorusSurjectivity.lean": "65e1ef6cc30035f4b7bb9ae0c5c9cd8da851e76b41fabb82d31f46c805ded5f6",
+    "03_FORMALIZATION/D0/Condensed/LightSolidLiquidBridge.lean": "3550c2d86f10569a87625abf04a1438f41f01aa2f893d4c04b33ddc930032b37",
+    "03_FORMALIZATION/D0/Condensed/LightVerificationSheaf.lean": "edeb509218cfdc5104065861b4ae5c5d6c5dfef5fee9703c0d1dd9442b7dfd46",
+    "03_FORMALIZATION/D0/Condensed/RecordAction.lean": "ffc91a7f255b30a32a5a83eceefbecaa640185040ec486cfc82b6a2ad0472543",
+    "03_FORMALIZATION/D0/Condensed/RecordArchive.lean": "f56bf66633b5bd5d5b44294da04b63e8eea6a59ee0c832e4d4efacd6a8ea3be9",
+    "03_FORMALIZATION/D0/Condensed/RecordCode.lean": "5b8b3711b29e6943168b67cd6aafc27f3a2da67dbeb922844707b9f2506e5c48",
+    "03_FORMALIZATION/D0/Condensed/RecordCoordinate.lean": "99288f44c60fff7cfa9a8164ee728c33a6e67685605e2ecff2696159512ffed7",
+    "03_FORMALIZATION/D0/Condensed/RecordCut.lean": "1ef5b621c0ecf04e9090fb14cad3de34f564ec8135f4598e001439b3bc74570d",
+    "03_FORMALIZATION/D0/Condensed/RecordIntervals.lean": "8dc73355c17c0a76fdd4c69235c6a541d8b028e28059cb53bb007cebf821c47f",
+    "03_FORMALIZATION/D0/Condensed/RecordLabelBudget.lean": "9a97db844a5cc913d2570f09c10d7ee5c4940fc02a18d841d7069f1d236d2708",
+    "03_FORMALIZATION/D0/Condensed/RecordNoise.lean": "c5e544fca5f245b39059b31d5d0c8ad5da83b2c61fa5db3aa2fc4371f32eebbb",
+    "03_FORMALIZATION/D0/Condensed/RecordProfile.lean": "431d4156410288bb62dab5ea564bc4287e7f748d38ed07de964f9662b6fcb508",
+    "03_FORMALIZATION/D0/Condensed/RecordPrograms.lean": "2fbd96227ac1b59454546bd939b9f86ebbd7b7f707208b9942699e7071857bc7",
+    "03_FORMALIZATION/D0/Condensed/RecordStage.lean": "55a7fc7d99c588bd38785a2ab729d33e6dfaa64e3efbfa86eda319dd46842991",
+    "03_FORMALIZATION/D0/Condensed/RecordTower.lean": "b860197c2e06d53a8506abb3006727ed8101b1cc15e5fef7a06cf9612727c329",
+    "03_FORMALIZATION/D0/Condensed/RecordTransfer.lean": "18426ae6dfa0d05f99eeab3b16a50f0a782a2bf47d664a3016814d99012d20a1",
+    "03_FORMALIZATION/D0/Condensed/TorusDecoder.lean": "fe8fb029ff07ac3cae2dee1927830b34b94697f14cd9003a046ac261d5e812e7",
+    "03_FORMALIZATION/D0/Condensed/TorusDecoderBlock.lean": "e40bb7892c211e74536d8311fdfca69f9be01fe2ebcbc75b3a431d0504d544c1",
+    "03_FORMALIZATION/D0/Condensed/TorusDecoderDescent.lean": "e5624ab0b0ec08f6920e2559dc1c5350fd9e79ad4b6e790fe6cb135eac90ef28",
+    "03_FORMALIZATION/D0/Condensed/TorusDecoderFour.lean": "c29a5a9c3005f4e381bf375b9bfa45ecf918cfe9e2efe7f4cdec27ca336dd592",
+    "03_FORMALIZATION/D0/Condensed/TorusDecoderFuture.lean": "2b051bb434f60379a1f28322a0be558f854a26f6220d2d60425af2e1a01b4503",
+    "03_FORMALIZATION/D0/Condensed/TorusDecoderGroups.lean": "befdc95aaa234ad887076453f33ee1e561301500de8810809964a5d6ecafefaa",
+    "03_FORMALIZATION/D0/Condensed/TorusDecoderJoint.lean": "506e5807b89dfe49c12d081bd9bcd640254bed81285a32728da7f56d4ea27fe1",
+    "03_FORMALIZATION/D0/Condensed/TorusDecoderLattice.lean": "3fb06745b7d0ca56030a51bef62e648eccb50d112ed62b90f04085c2433bc043",
+    "03_FORMALIZATION/D0/Condensed/TorusDecoderLoss.lean": "1fee5c8bc50a997f906dc2702adb588209f29092053c5e2bc09ba5584e8915b5",
+    "03_FORMALIZATION/D0/Condensed/TorusDecoderNear.lean": "f12a55261f70583abc018e6d0a6eb40bf382d05ea736e948b09c4961f1456d24",
+    "03_FORMALIZATION/D0/Condensed/TorusDecoderPacking.lean": "0d88fae35860e6a07f6a940c1d513057de0bfc074f3ed4ca0a0fdcfe3dcee0b8",
+    "03_FORMALIZATION/D0/Condensed/TorusDecoderRate.lean": "23dc8db12b1373a4029982c0bf848481d99be41873c6b6cd6cb33957815c9209",
+    "03_FORMALIZATION/D0/Condensed/TorusDecoderReadout.lean": "d326f523ad8c66fca30eb006d09d2ddbea8ca4821273601a4f9df1d1a0ede79e",
+    "03_FORMALIZATION/D0/Condensed/TorusDecoderRect.lean": "86d181b279e092da738c6c1829c54472fc97b8610c66e09e1cf9e48fda5979f6",
+    "03_FORMALIZATION/D0/Condensed/TorusDecoderRefinement.lean": "5b36a705e621a0b6eb172559af3024c7957f56d50db60e5cecc9489afd9085fd",
+    "03_FORMALIZATION/D0/Condensed/TorusDecoderRegister.lean": "c4e3254f1c91b8eecd71d94305a0908d2bed9462bfccf1dc10849bd61d4e9204",
+    "03_FORMALIZATION/D0/Condensed/TorusDecoderSharp.lean": "8267c57408f95aa226f200db030140b6f5f5b4b323e5f0e285f92a110f9a0c2d",
+    "03_FORMALIZATION/D0/Condensed/TorusDecoderTree.lean": "e936172211631e8bd9c1e380776893c2076ecdee9678832c2c075e73a6968875",
+    "03_FORMALIZATION/D0/CondensedAnchor/DetectorSupportGoldenWeight.lean": "643d0a1ec2c71e15bc3254211e3e24cf6b99fdf48f6ddd43a38848cd28c23307",
+    "03_FORMALIZATION/D0/Core/DyadABCD.lean": "9aa50c746c830a9c81270cecd773b7c5f00ba6b8d19451abeb4aeda4d1c9c358",
+    "03_FORMALIZATION/D0/Core/FiniteTypes.lean": "ced19b6714c8c9d1f687812c4bf9a19b572c02b689c5bf0881035b4f6bfc1108",
+    "03_FORMALIZATION/D0/Core/Phi.lean": "661871661e23ea971e5d50de5c63772db22ecbb5e461640b1f597bb3b6c5e38a",
+    "03_FORMALIZATION/D0/Foundation/ContinuumAsInverseLimit.lean": "a582f884282e7fc08fabd182852854a8b9f665028b82b53d7e600f77a09ffc54",
+    "03_FORMALIZATION/D0/Foundation/CurrentDataFactorization.lean": "347e4697788d07b218bc9dbbc8256e56fd912f9e784caa4ae6c8da81a7e8a4f5",
+    "03_FORMALIZATION/D0/Foundation/DetectionCapabilityBoundary.lean": "ccd3dbd4a0ce079ad5cc1887942ed57ab963eb97411e06ab9e6bcd997422d329",
+    "03_FORMALIZATION/D0/Foundation/EmpiricalTheoryFactorization.lean": "2097ab79c64fa719fe066a5545ca0f8b0f8944f9a4900268d0630643bb2618fd",
+    "03_FORMALIZATION/D0/Foundation/FutureExecution.lean": "15143b63f2bf1cc51493e3efb36c9da57c203d7e680e2f1370cf2311eb2e9ef1",
+    "03_FORMALIZATION/D0/Foundation/GeneralComparisonGrammar.lean": "9ac672c6e7d431747cfbd1b80bf09904cc1510c1fa60a67cd41c47dda6656593",
+    "03_FORMALIZATION/D0/Foundation/InformationConnectivity.lean": "1203c5d50a6c085324708efd06f24ced4439466eb8fb732a4831a5a1e7fff427",
+    "03_FORMALIZATION/D0/Foundation/M1ClassAdmissibility.lean": "abb9ed9de2de239299b8fc64fdadff86945597b71fcc4c107af4d894648ce6a5",
+    "03_FORMALIZATION/D0/Foundation/M1Predicate.lean": "c9def19a8eff4db17acdfa0a89465b72809759698d81ef522f7aaa6ac2cd33c2",
+    "03_FORMALIZATION/D0/Foundation/M1Universality.lean": "75995605f9ec827a72be05b08bfbdbc9952e459d83a100734d783c3c3f174663",
+    "03_FORMALIZATION/D0/Foundation/ObservableCompletionCanonicity.lean": "e0e6cfc495135d052a1d40b6b1698b94d8b7df7eb9ab4b42d47231ef481ec634",
+    "03_FORMALIZATION/D0/Foundation/TheoryTransfer.lean": "c164818dc50de94afad690946d4c209309350340b5cb1586ddc9f91f74bcb203",
+    "03_FORMALIZATION/D0/Foundation/VerifiabilityNecessity.lean": "e851960cf5ed7c3abdb488dc70a2ed098d9a6bfb2ca0a60d2cbecda9f93da48d",
+    "03_FORMALIZATION/D0/Foundation/VerificationCore.lean": "382b2b506e17c6422623b6a2581756468e157def9ea783445f0943bd124a19d7",
+    "03_FORMALIZATION/D0/Geometry/ArchiveCanonicalDirichlet.lean": "1311fb05b81e2131724f096428e177e9c61a97497b8dcec9843912faaaf7a9f6",
+    "03_FORMALIZATION/D0/Geometry/ArchiveCanonicalLaplacian.lean": "4aefdc0a4c547e22cb5ce0989d792bc8544ef471a1c08b2be91edc40c59d591e",
+    "03_FORMALIZATION/D0/Geometry/ArchiveDirichletEnergy.lean": "e69740921abb368d574743ebf938f780158bbdcf3c4d77fe5f00f4d2fc1cbf2a",
+    "03_FORMALIZATION/D0/Geometry/ArchiveFiberGraph.lean": "0a623ad64fd493dc19190230f97912b725b125b1014cbff3b35626336f2a46d3",
+    "03_FORMALIZATION/D0/Geometry/ArchiveFlatProductBondingNoGo.lean": "1f6c98ca8e7ef1a0fa503e7d026196fb6b237bba58e5c1558e10bdd6a1a39c6f",
+    "03_FORMALIZATION/D0/Geometry/ArchiveHeatTrace.lean": "f963d7d5a02ef42a1d15d160b1d6dbba201d2bc4a3e110b63c05cff702617ae2",
+    "03_FORMALIZATION/D0/Geometry/ArchiveLaplacianProperties.lean": "8373581b0645b6936a8320ab659a6adcf4f694d9bfa08ee38ec9616984aad794",
+    "03_FORMALIZATION/D0/Geometry/ArchiveLaplacianRG.lean": "591b39b7c7f618c08ada52713f8ce490d4e7973a8f54a0991523c2f04d260108",
+    "03_FORMALIZATION/D0/Geometry/ArchiveLightProfinite.lean": "50955c47df5d2f8f5e7975e01768672e9e806aab6a4f31607e673893afb3885a",
+    "03_FORMALIZATION/D0/Geometry/ArchivePhaseDistance.lean": "765ac251492ab51cca109ccf34d758fb3ebc3fbe86bdb1a790f5a827342c3707",
+    "03_FORMALIZATION/D0/Geometry/ArchiveRefinementTower.lean": "253342935b592df104629259341c2d3d6065cd0ba4ec55769f484f005e036673",
+    "03_FORMALIZATION/D0/Geometry/ArchiveRolePhaseCarrier.lean": "3958f4d4dee477d08083a1061e45c94403e28ed0c6d26ecf5c0d3d9d6043823e",
+    "03_FORMALIZATION/D0/Geometry/ArchiveTwoLimitSeparation.lean": "12e88ab3603599c05876292f7d88cdf29c404609eda99cc9b1e05f2f43a48ca9",
+    "03_FORMALIZATION/D0/Geometry/ArchiveWeightedGraph.lean": "a25daa836eacf57042dd96793da6447098fc85895d464b10f0f1804d2249081d",
+    "03_FORMALIZATION/D0/Geometry/CovarianceTower.lean": "3452400583b01f0dfddd6fa6e70078db073cd643c1cde243d861aff714080bde",
+    "03_FORMALIZATION/D0/Geometry/InfiniteSpectralTower.lean": "a9b77520d350583f778123087c7b6db17b2284b72ef0c993ae671366e3eb475f",
+    "03_FORMALIZATION/D0/Geometry/SpectralTower.lean": "3d5e8e71e6bef1eeabf48fb63562e0d422c35f22b399f612179a3827485969ef",
+    "03_FORMALIZATION/D0/Matter/FiniteSelector.lean": "36376218a1c49a176b7427a2584b421109ffcaacea1707f44be92bcfa0c3d1a2",
+    "03_FORMALIZATION/D0/Synthesis/DetectionSceneBoundEquivalence.lean": "123c0b0b95bdd6f11b011f17cc99fe71cb076d08346e349758fb4d4a0a92894a",
+    "03_FORMALIZATION/D0/Synthesis/DetectorCatalogueFreedom.lean": "0d4655a8f2a8ef04b2c2f0cf69da4936ec3f8910d181353d073522aa59619956",
+    "03_FORMALIZATION/D0/Synthesis/DetectorLayerEquivalence.lean": "c310fd6c4ed1a9b69715aa1c88ba10d815c65471d10781f2c63bf3b86420ba57",
+    "03_FORMALIZATION/D0/Tower/DetectionQuadratic.lean": "b635a47a4116d1032eeca657efe0aebce22057255d35dcf0bc476ae6aadbb9d2",
+    "03_FORMALIZATION/D0/Tower/NoExtension.lean": "8a5278c1d56e493e51f0c76a981ba2f11d844be62bc61d24b701fef3e29ae631",
+    "03_FORMALIZATION/D0/Tower/PortPowerExhaustion.lean": "99122fc0bfce868a9031c897ee79166db21af0c0e09e919b97099b058979a59c",
+    "03_FORMALIZATION/lake-manifest.json": "4ed211000f753c64c6b1fc155970f6b28c9500763f1ad520d8762ae165ac24fa",
+    "03_FORMALIZATION/lakefile.lean": "7a49cbade1c863e91b5cdc0dff0dddd8a272a3da94ef24200c6e3683276273e9",
+    "03_FORMALIZATION/lean-toolchain": "54727eec5cba149c18842e6deb5c41b369d66455c93ce135d7d5347c782b2325"
+  },
+  "proposal": {
+    "key": "PROPOSAL",
+    "link": "https://github.com/gvakhrushev/d0_15/pull/589#issuecomment-8219757523",
+    "body_sha256": "610c190a4d7766e97256936aa0bec530798a1fce1de6aacd3febed803bd2f81e",
+    "narrative": "PROPOSAL_RU.md",
+    "files": []
+  },
+  "original_extra_lf": [
+    "AdviceExample.lean",
+    "GaugeExample.lean",
+    "ReceiverExample.lean",
+    "check_reader.py",
+    "check_reversible.py"
+  ]
+}

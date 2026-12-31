@@ -7,15 +7,16 @@ The groups below use file paths and a line threshold in the listed order. The de
 | Group | Files | Code lines | Theorem or lemma headers |
 |---|---:|---:|---:|
 | Files explicitly listed for checking hypotheses | 8 | 499 | 25 |
-| GRClosure, Condensed and the extra named sources | 143 | 25987 | 1905 |
+| GRClosure, Condensed and the extra named sources | 146 | 27100 | 1973 |
 | Remaining Matter and Cosmology paths | 118 | 6979 | 710 |
 | Other sources under 45 nonblank code lines | 341 | 8334 | 1307 |
-| All remaining files | 567 | 109324 | 8636 |
+| All remaining files | 567 | 110018 | 8682 |
 
 ## Sources to read alongside the draft
 
 | Module | Code lines | Theorem or lemma headers |
 |---|---:|---:|
+| [CausalIntervalAndGeodesicCurvatureClosure.lean](../03_FORMALIZATION/D0/Condensed/CausalIntervalAndGeodesicCurvatureClosure.lean) | 314 | 24 |
 | [CoframeCovarianceTower.lean](../03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean) | 242 | 21 |
 | [ColumnFiniteSolidTower.lean](../03_FORMALIZATION/D0/Condensed/ColumnFiniteSolidTower.lean) | 429 | 24 |
 | [CondensedADMHamiltonianGR.lean](../03_FORMALIZATION/D0/Condensed/CondensedADMHamiltonianGR.lean) | 540 | 26 |
@@ -31,6 +32,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [CondensedPositiveEnergyADM.lean](../03_FORMALIZATION/D0/Condensed/CondensedPositiveEnergyADM.lean) | 299 | 21 |
 | [CondensedQuantumPropinquity.lean](../03_FORMALIZATION/D0/Condensed/CondensedQuantumPropinquity.lean) | 360 | 32 |
 | [CondensedSpectralActionGravity.lean](../03_FORMALIZATION/D0/Condensed/CondensedSpectralActionGravity.lean) | 553 | 21 |
+| [CondensedTwoVerifierGRMasterBridge.lean](../03_FORMALIZATION/D0/Condensed/CondensedTwoVerifierGRMasterBridge.lean) | 510 | 32 |
 | [FiberSpectralPropinquity.lean](../03_FORMALIZATION/D0/Condensed/FiberSpectralPropinquity.lean) | 222 | 17 |
 | [GoldenMarkovPartition.lean](../03_FORMALIZATION/D0/Condensed/GoldenMarkovPartition.lean) | 102 | 10 |
 | [GoldenRGFlow.lean](../03_FORMALIZATION/D0/Condensed/GoldenRGFlow.lean) | 133 | 9 |
@@ -71,6 +73,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [MeasureKernelGolden.lean](../03_FORMALIZATION/D0/Condensed/MeasureKernelGolden.lean) | 164 | 12 |
 | [MeasureKernelIntegral.lean](../03_FORMALIZATION/D0/Condensed/MeasureKernelIntegral.lean) | 119 | 7 |
 | [MeasureKernelTower.lean](../03_FORMALIZATION/D0/Condensed/MeasureKernelTower.lean) | 136 | 9 |
+| [MissingEnergyBianchiClosure.lean](../03_FORMALIZATION/D0/Condensed/MissingEnergyBianchiClosure.lean) | 289 | 12 |
 | [MittagLefflerCovariance.lean](../03_FORMALIZATION/D0/Condensed/MittagLefflerCovariance.lean) | 163 | 11 |
 | [OperatorNaturality.lean](../03_FORMALIZATION/D0/Condensed/OperatorNaturality.lean) | 13 | 0 |
 | [ProfiniteSupport.lean](../03_FORMALIZATION/D0/Condensed/ProfiniteSupport.lean) | 9 | 1 |

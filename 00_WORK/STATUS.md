@@ -8,8 +8,8 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 |---|---|---|---|---|---|---|
 | CONTROL | 1 | 0 | 0 | 1 | 2 | 1 / 2 |
 | EXPENSIVE | 3 | 0 | 0 | 0 | 3 | 0 / 3 |
-| WORKER | 5 | 1 | 0 | 0 | 6 | 1 / 10 |
-| **Total** | **9** | **1** | **0** | **1** | **11** | **2 / 15** |
+| WORKER | 1 | 1 | 0 | 0 | 2 | 1 / 10 |
+| **Total** | **5** | **1** | **0** | **1** | **7** | **2 / 15** |
 
 ## Очередь для агентов
 
@@ -20,10 +20,6 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 | Трек | Задание | Состояние в этой версии |
 |---|---|---|
 | operators | [WRK-D0-EDGE-STIFFNESS](tasks/WRK-D0-EDGE-STIFFNESS.md) | IN_PROGRESS |
-| constants | [WRK-D0-SI-READOUT](tasks/WRK-D0-SI-READOUT.md) | PLANNED |
-| records | [WRK-D0-RECORDS-REPLAY](tasks/WRK-D0-RECORDS-REPLAY.md) | PLANNED |
-| books | [WRK-D0-ORDER-TRIALS](tasks/WRK-D0-ORDER-TRIALS.md) | PLANNED |
-| born | [WRK-D0-BORN-RETENTION](tasks/WRK-D0-BORN-RETENTION.md) | PLANNED |
 
 ## Repository Queue / Control Tasks
 
@@ -36,10 +32,6 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 | WRK-D0-PROOF-ARCHITECTURE-FORMALIZATION | WORKER | PLANNED | CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE | D0-LEAN-CORE-001, D0-LEAN-BRIDGE-001 |
 | CTRL-D0-PARALLEL-PROGRAM | CONTROL | PLANNED | ROOT | - |
 | WRK-D0-EDGE-STIFFNESS | WORKER | IN_PROGRESS | CTRL-D0-PARALLEL-PROGRAM | D0-OPERATOR-EDGE-STIFFNESS-ORIGIN-001, D0-NO-GO-EDGE-STIFFNESS-SCALAR-LEAKAGE-001 |
-| WRK-D0-SI-READOUT | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-BRIDGE-SI-CALIBRATION-CLOSURE-001, D0-INTERPRETATION-SPINE-001 |
-| WRK-D0-RECORDS-REPLAY | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-CONDENSED-GOLDEN-WEIGHT-ANCHOR-001, D0-LEAN-CORE-001 |
-| WRK-D0-ORDER-TRIALS | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-SCENE-001, D0-M1-AS-VERIFIABILITY-NECESSITY-001 |
-| WRK-D0-BORN-RETENTION | WORKER | PLANNED | CTRL-D0-PARALLEL-PROGRAM | D0-BORN-QUADRATIC-ORIGIN-001, D0-QM-BORN-001, D0-M1-AS-VERIFIABILITY-NECESSITY-001 |
 
 ## Registry Health & Metrics
 
