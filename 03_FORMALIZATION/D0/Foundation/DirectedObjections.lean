@@ -882,5 +882,154 @@ theorem first_order (f : Evidence → ℤ) (x : Evidence) (a c d b : Fin 8) :
 
 end Point
 
+/-! ## The question with a free fourth argument and its settled answer -/
+namespace Third
+open Point
+
+def pending (a c d : Fin 8) (x : Evidence) : Evidence :=
+  reverseSign (command 0 (issue c (issue a (issue d x))))
+
+def oldAnswer (y : Fin 8) (x : Evidence) : Evidence := (x.1,Q8.mul y x.2)
+
+def row (x : Evidence) (m : Bool) : Fin 8 := withVerdict (m && x.1) x.2
+
+def realName (g : Fin 8) := role g == 0
+
+def otherRow (x : Evidence) : Evidence := (x.1,withVerdict x.1 x.2)
+
+/-- Of the two possible conversions, one is the old mark at the accepted
+row. The other is exchange of the two rows followed by opposition. -/
+def conversion (r : Bool) (x : Evidence) :=
+  if r then outside x else reverseSign (otherRow x)
+
+theorem change_is_old (x : Evidence) :
+    conversion false x = reverseSign (gamma 0 (command 0 x)) ∧
+    conversion true x = gamma 0 x := by
+  revert x
+  decide +kernel
+
+theorem old_name (a c d : Fin 8) :
+    let y := extend a c d
+    let z := extend a d c
+    if y = z then ∀ x, pending a c d x = pending a d c x
+    else (z = Q8.mul 1 y ∧ (∀ x, pending a c d x = issue (Q8.inv y) x) ∧
+          (∀ x, pending a d c x = reverseSign (pending a c d x))) := by
+  revert a c d
+  decide +kernel
+
+theorem opened (y g : Fin 8) :
+    row (issue (Q8.inv y) (true,g)) false = Q8.mul y g ∧
+    row (issue (Q8.inv y) (true,g)) true = Q8.mul (Q8.inv y) g := by
+  revert y g
+  decide +kernel
+
+theorem settled (y g : Fin 8) :
+    row (issue (Q8.inv y) (false,g)) false = Q8.mul (Q8.inv y) g ∧
+    row (issue (Q8.inv y) (false,g)) true = Q8.mul 1 (Q8.mul y g) := by
+  revert y g
+  decide +kernel
+
+theorem old_action (y : Fin 8) (x : Evidence) (m : Bool) :
+    row (oldAnswer y x) m = Q8.mul y (row x m) := by
+  revert y x m
+  decide +kernel
+
+theorem convert (y : Fin 8) (x : Evidence) :
+    conversion (realName y) (issue (Q8.inv y) x) = oldAnswer y x := by
+  revert y x
+  decide +kernel
+
+theorem bijective (y : Fin 8) : Function.Bijective (issue (Q8.inv y)) := by
+  revert y
+  simp only [Function.Bijective,Function.Injective,Function.Surjective]
+  decide +kernel
+
+theorem unique (y : Fin 8) (v : Evidence → Evidence)
+    (same : ∀ x, v (issue (Q8.inv y) x) = oldAnswer y x) :
+    v = conversion (realName y) := by
+  funext u
+  obtain ⟨x,rfl⟩ := (bijective y).2 u
+  exact (same x).trans (convert y x).symm
+
+theorem used (a c d : Fin 8) (diff : extend a c d ≠ extend a d c)
+    (x : Evidence) (m : Bool) :
+    row (conversion (realName (extend a c d)) (pending a c d x)) m =
+      Q8.mul (extend a c d) (row x m) := by
+  have h := old_name a c d
+  dsimp only at h
+  rw [if_neg diff] at h
+  rw [h.2.1 x,convert,old_action]
+
+
+/-- The sign of the judgement is not needed to choose the conversion.
+Even the absolute name of the fourth supplied question suffices in
+every term affecting the tally. -/
+theorem missing (a c d : Fin 8) (diff : extend a c d ≠ extend a d c) :
+    realName (extend a c d) = (!(realName a) && !(realName c) && !(realName d)) := by
+  revert a c d diff
+  decide +kernel
+
+def scored (g b : Fin 8) : ℤ :=
+  (if b = g then 1 else 0) - (if Q8.mul 1 b = g then 1 else 0)
+
+def after (b : Fin 8) (x y : Evidence) (m : Bool) :=
+  scored (row (conversion (realName b) y) m) (Q8.mul b (row x m))
+
+theorem receiver (g b : Fin 8) (x : Evidence) (m : Bool) :
+    after b x (issue (Q8.inv g) x) m = scored g b := by
+  revert g b x m
+  decide +kernel
+
+theorem same_count (a c d b : Fin 8) (x : Evidence) (m : Bool) :
+    (if extend a c d = extend a d c then 0 else after b x (pending a c d x) m) =
+    response a c d b := by
+  unfold response
+  by_cases eq : extend a c d = extend a d c
+  · simp only [eq, if_true]
+  have h := old_name a c d
+  dsimp only at h
+  rw [if_neg eq] at h
+  simp only [if_neg eq,h.2.1,receiver,scored]
+
+theorem first_minus_second (a c d b : Fin 8) (x : Evidence) (m : Bool) :
+    after b x (pending a c d x) m - after b x (pending a d c x) m =
+      2 * response a c d b := by
+  have h := old_name a c d
+  dsimp only at h
+  by_cases eq : extend a c d = extend a d c
+  · rw [if_pos eq] at h
+    rw [h x,sub_self]
+    simp only [response,eq,if_true,mul_zero]
+  rw [if_neg eq] at h
+  have rev : ∀ g b : Fin 8, scored (Q8.mul 1 g) b = -scored g b := by decide +kernel
+  have v := same_count a c d b x m
+  have w := same_count a d c b x m
+  rw [if_neg eq] at v
+  rw [if_neg (Ne.symm eq)] at w
+  rw [v,w]
+  change (if extend a c d = extend a d c then 0 else scored (extend a c d) b) -
+     (if extend a d c = extend a c d then 0 else scored (extend a d c) b) =
+       2 * (if extend a c d = extend a d c then 0 else scored (extend a c d) b)
+  rw [if_neg eq,if_neg (Ne.symm eq),h.1,rev]
+  ring
+
+/-- Only the occurrence of the unit among the three absolute names
+decides how to convert, even if other records are retained. -/
+theorem different (x : Evidence) : conversion true x ≠ conversion false x := by
+  revert x
+  decide +kernel
+
+theorem decides {H : Type} (side : Fin 8 → H) (read : H → Evidence → Evidence)
+    (use : ∀ y x, read (side y) (issue (Q8.inv y) x) = oldAnswer y x)
+    (y z : Fin 8) (same : side y = side z) : realName y = realName z := by
+  have eq := (unique y _ (use y)).symm.trans
+    ((congrArg read same).trans (unique z _ (use z)))
+  have atOne := congrFun eq (false,0)
+  cases hy : realName y <;> cases hz : realName z <;>
+    simp only [hy, hz] at atOne <;> first | rfl | exact (different _ atOne).elim |
+      exact (different _ atOne.symm).elim
+
+end Third
+
 
 end D0.Foundation.DirectedObjections

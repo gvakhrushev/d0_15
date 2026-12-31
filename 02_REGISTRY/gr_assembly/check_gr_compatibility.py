@@ -144,8 +144,11 @@ def compare(n, read, widths=None, *, closed=False):
                                   - length * bivector(e[:, i], e[:, j])) / 2
             curvature[i, j] -= source
             deliveries[i, j] -= 4*h*h*source
+    first, second = triple_receipts(e, deliveries, h)
+    triple = triple_sum(e, first, second)
     p_old = cut_accounts(e, deliveries, h)
     tensor = cyclic_response(e, curvature)
+    direct_names(e,triple,tensor)
     resid = oriented(e, curvature, tensor, exact_sum=closed)
     print(n, 'sum vs difference', float(max(map(abs, resid))), float(max(map(abs, tensor))))
     cyclic, mark, mismatch = compare_openings(p_old, e, curvature, tensor)
@@ -426,6 +429,77 @@ def oriented(e, curvature, tensor, exact_sum=False):
             require(left == -right, "actual cancellation of the sum")
     require((mismatch-tensor).expand()==sp.zeros(4), "all sixteen old signed readings")
     return resid
+
+
+
+def triple_receipts(e, deliveries, h):
+    """One open position in (Ск20), before presenting a fourth name.
+    Both orientations are retained. No determinant, gamma matrices or
+    knowledge of the answer for the fourth position is used here.
+    """
+    dual = eta*e.inv().T
+    left, right = {}, {}
+    for i,j in permutations(axes,2):
+        first, second = sp.zeros(4,1), sp.zeros(4,1)
+        for r in axes:
+            given = eta*(deliveries[i,j]*dual[:,r])
+            first += left_product(e[:,r])*given
+            second += left_product(given)*e[:,r]
+        left[i,j], right[i,j] = first/(32*h*h), second/(32*h*h)
+    return left, right
+
+
+def triple_sum(e, left, right):
+    out = sp.zeros(4)
+    for m in axes:
+        i,j,k = (a for a in axes if a!=m)
+        for a,b,c in ((i,j,k),(j,k,i),(k,i,j)):
+            l = left[a,b]-left[b,a]
+            r = right[a,b]-right[b,a]
+            require((l[0], r[0]) == (0,0), "no real term in the two old changes")
+            out[:,m] += left_product(l)*e[:,c]-left_product(e[:,c])*r
+    return out
+
+
+def direct_names(e, y, tensor):
+    """The missing names with their signs, before the fourth use."""
+    for m in axes:
+        expected = -(-1)**m*(e.T*y[:,m]).T/e.det()
+        require((expected-tensor[m,:]).expand() == sp.zeros(1,4),
+                "same source from the issued signs before any fourth use")
+
+
+def pending_calibration():
+    """The three-name proof before adding the independent fourth.
+    The old quaternion answer commutes with settling either premise.
+    """
+    k, g = signed_operators()
+    t, closed, _ = old_rows()
+    a,c,d = (sp.Matrix(sp.symbols(s+":4")) for s in ("a","c","d"))
+    y = (left_product(c)*left_product(eta*a)*d-left_product(d)*left_product(eta*a)*c)/2
+    third = k*(gamma(d)*gamma(a)*gamma(c)-gamma(c)*gamma(a)*gamma(d))/2
+    require((third-gamma(eta*y)).expand()==sp.zeros(8), "the three old signed lists")
+    # gamma takes 1,j,k,i, while the stored quaternion components use 1,i,j,k.
+    answer = left_product(sp.Matrix([y[0],y[3],y[1],y[2]]))
+    old = sp.diag(answer,answer)
+    require((t*third*sp.eye(8)[:,4:])[:4,:].expand() == answer.expand(),
+            "old answer after opening the other row")
+    for b in (0,4):
+        put = closed*sp.eye(8)[b:b+4,:]
+        require(put*old == old*put, "a settled answer can be used again on either row")
+    for i,z in enumerate(g):
+        # In row coordinates the two conversions are C_0 and -swap.
+        turn_row = g[0] if i == 0 else -g[0]*k
+        settled = t*turn_row*third*t/2
+        letter = left_product(identity[:,(0,2,3,1)[i]])
+        use = sp.diag(letter.T,letter.T)*settled
+        # Real overlap with the old name in BOTH rows, for both
+        # orientations of the conditional. Other names do not contribute.
+        for row,op in product((0,4),repeat=2):
+            v = use[row:row+4,op:op+4]
+            expected = 2*y[i]*identity if row==op else sp.zeros(4)
+            require((v+v.T-expected).expand()==sp.zeros(4), "same name after conversion")
+    print("the free fourth question and its settled use give the same oriented score")
 
 
 def cut_accounts(e, deliveries, h):
@@ -927,6 +1001,7 @@ def signed_checks():
 
 def replay():
     verify_turn()
+    pending_calibration()
     old_errors()
     retained_memory(identity)
     from_issues()

@@ -2839,4 +2839,43 @@ theorem from_failure (F : Family) (limits : F.Limits)
 
 end Evaluation
 
+
+namespace SignedCases
+open D0.Foundation.DirectedObjections Third
+
+/-- The terminal question alone selects the interpretation of its old
+role. The supplied versions, signed starts and the selected row may
+vary at every occurrence. -/
+theorem all_starts {I J K L : Type} [Fintype I] [Fintype J] [Fintype K] [Fintype L]
+    (s : Bool) (a : I → D0.Omega8) (c : J → D0.Omega8)
+    (d : K → D0.Omega8) (b : L → D0.Omega8)
+    (start : I → J → K → L → Evidence)
+    (accepted : I → J → K → L → Bool) :
+    (∑ i, ∑ j, ∑ k, ∑ l,
+      (after (label s (b l)) (start i j k l)
+        (pending (label s (a i)) (label s (c j)) (label s (d k)) (start i j k l))
+        (accepted i j k l) -
+       after (label s (b l)) (start i j k l)
+        (pending (label s (a i)) (label s (d k)) (label s (c j)) (start i j k l))
+        (accepted i j k l))) =
+    2 * Orders.determinant s a c d b := by
+  simp_rw [Third.first_minus_second,← Finset.mul_sum]
+  rw [Orders.response_sum]
+
+def settle (m : Bool) (x : Evidence) : Evidence := (false,row x m)
+
+/-- A genuine use of the *settled name* commutes with substitution,
+including for the old answer at the missing place. -/
+theorem previous (m : Bool) (x : Evidence) (y : Fin 8) :
+    settle m (oldAnswer y x) = oldAnswer y (settle m x) := by
+  change (false,row (oldAnswer y x) m) = (false,D0.Claims.Q8.mul y (row x m))
+  rw [old_action]
+
+theorem after_conversion (m : Bool) (x : Evidence) (y : Fin 8) :
+    settle m (conversion (realName y) (Point.issue (D0.Claims.Q8.inv y) x)) =
+      conversion (realName y) (Point.issue (D0.Claims.Q8.inv y) (settle m x)) := by
+  rw [convert,convert,previous]
+
+end SignedCases
+
 end D0.GRFinish
