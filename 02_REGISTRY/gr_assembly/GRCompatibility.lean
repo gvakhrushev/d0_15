@@ -5115,4 +5115,370 @@ theorem common (m : Bool) (R : Bool → A × A → Bool) (v w : List Bool)
 
 end SameArgument
 
+
+namespace LastQuestion
+open Discharge SameArgument
+
+variable {Y A : Type}
+
+/-- Both constants can be presented to the actual last W at the
+    *same* working pair. The initial conditional is obtained by
+    reopening the result and undoing the first W. -/
+theorem calibrate (m : Bool) (B : A × A → Bool) (p : A × A) (i : Bool) :
+    ∃ x : Term A, (opening m x).1 = p ∧ x.2 false ≠ x.2 true ∧
+      applyAt B (opening m x) = (p,fixed i) ∧
+      (step m B x).1 = pass i p := by
+  let y : Term A := (p,mark (B p) (fixed i))
+  have act : applyAt B y = (p,fixed i) := Prod.ext rfl (mark_involutive _ _)
+  refine ⟨opening m y,?_,?_,?_,?_⟩
+  · rw [swap_twice]
+  · change mark (B p) (fixed i) false ≠ mark (B p) (fixed i) true
+    cases B p <;> cases i <;> decide
+  · rw [swap_twice,act]
+  · rw [step,swap_twice,act]
+    rfl
+
+theorem contrasted {a c : A} (diff : a ≠ c) (m : Bool) :
+    (opening m ((a,c), fixed false)).1.1 ≠
+      (opening m ((a,c), fixed true)).1.1 := diff
+
+/-- Keeping all current data except the one fresh letter. More
+    generally it suffices that on a changed result its equal-letter
+    rival can supply the same grounds for the old question. -/
+abbrev Record (Y : Type) := (Bool × Y) × Bool
+
+def reused {X Z : Type} (old : X → Bool) (available : X → Z) (f : Bool → A) :=
+  ∀ x y, available x = available y → f (old x) = f (old y)
+
+def keeps (P : Equiv.Perm (Record Y)) := ∀ v, (P v).1.1 = v.1.1
+
+theorem either (P : Equiv.Perm (Record Y))
+    (diag : ∀ v, (P v).1.1 = (P v).2 → (P v).1.1 = v.1.1) (f : Bool → A) :
+    reused (fun x : Record Y => x.1.1) (fun x => (P x).1) f ↔
+      f false = f true ∨ keeps P := by
+  constructor
+  · intro h
+    by_cases e : f false = f true
+    · exact .inl e
+    right
+    have inj : Function.Injective f := by
+      intro a b h
+      cases a <;> cases b <;> grind
+    exact (D0GRExecution.omitted_letter_iff P diag).mp
+      ⟨fun z => (P.symm (z,z.1)).1.1, fun v =>
+       inj (h _ v (by simp))⟩
+  · rintro (e|same) x y eq
+    · change f x.1.1 = f y.1.1
+      cases x.1.1 <;> cases y.1.1 <;> simp [e]
+    · change f x.1.1 = f y.1.1
+      change (P x).1 = (P y).1 at eq
+      rw [← same x,← same y,eq]
+
+/-- The *minimal* account for arbitrarily many reuses of an
+    involutive substitution, before representing it by a device. -/
+def history {X : Type} (old : X → A) (v : X → X) (x : X) :=
+  (old x,old (v x))
+
+theorem future {X : Type} (old : X → A) (v : X → X) (back : Function.Involutive v)
+    (x y : X) : history old v x = history old v y ↔
+      ∀ j : ℕ, old (v^[j] x) = old (v^[j] y) := by
+  refine ⟨fun e j => ?_, fun h => Prod.ext (h 0) (h 1)⟩
+  induction j using Nat.twoStepInduction with
+  | zero => exact congrArg Prod.fst e
+  | one => exact congrArg Prod.snd e
+  | more j ih _ =>
+    rw [Function.iterate_succ_apply',Function.iterate_succ_apply',
+        Function.iterate_succ_apply' _ _ y,Function.iterate_succ_apply' _ _ y]
+    simp [back _,ih]
+
+theorem four {X : Type} (old : X → Bool) (v : X → X) (back : Function.Involutive v)
+    (diagonal : ∀ a, ∃ x, old x = a ∧ old (v x) = a)
+    (change : ∃ x, old x ≠ old (v x)) : Function.Surjective (history old v) := by
+  rintro ⟨a,b⟩
+  by_cases e : a = b
+  · subst b
+    obtain ⟨x,h,k⟩ := diagonal a
+    exact ⟨x,Prod.ext h k⟩
+  obtain ⟨x,h⟩ := change
+  by_cases z : old x = a
+  · exact ⟨x,Prod.ext z (by change old (v x) = b; cases a <;> cases b <;> grind)⟩
+  · refine ⟨v x,?_⟩
+    change (old (v x),old (v (v x))) = (a,b)
+    rw [back x]
+    cases a <;> cases b <;> grind
+
+theorem four_needed {X Z : Type} [Fintype Z] (old : X → Bool) (v : X → X)
+    (back : Function.Involutive v) (diagonal : ∀ a, ∃ x, old x = a ∧ old (v x) = a)
+    (change : ∃ x, old x ≠ old (v x)) (record : X → Z)
+    (can : ∀ x y, record x = record y → ∀ j : ℕ, old (v^[j] x) = old (v^[j] y)) :
+    4 ≤ Fintype.card Z := by
+  have all := four old v back diagonal change
+  choose rep chosen using all
+  have inj : Function.Injective (record ∘ rep) := by
+    intro a b e
+    exact (chosen a).symm.trans (((future old v back _ _).mpr (can _ _ e)).trans (chosen b))
+  simpa using Fintype.card_le_of_injective _ inj
+
+theorem just_one {X Z : Type} (old : X → Bool) (v : X → X)
+    (back : Function.Involutive v) (diagonal : ∀ a, ∃ x, old x = a ∧ old (v x) = a)
+    (read : Bool → Z) (diff : read false ≠ read true)
+    (depends : reused old (old ∘ v) read) : ∀ x, old x = old (v x) := by
+  by_contra! e
+  have all := four old v back diagonal e
+  obtain ⟨x,h⟩ := all (false,false)
+  obtain ⟨y,k⟩ := all (true,false)
+  have s : old (v x) = old (v y) := (congrArg Prod.snd h).trans (congrArg Prod.snd k).symm
+  have t := depends x y s
+  have a : old x = false := congrArg Prod.fst h
+  have b : old y = true := congrArg Prod.fst k
+  rw [a,b] at t
+  exact diff t
+
+/-- On a single earlier prefix. All pairs and workspace at that
+    prefix belong to P. A terminal place is not a trial. -/
+structure Checks (q : Reading) where
+  Y : Type
+  P : Equiv.Perm (Record Y)
+  square : Function.Involutive P
+  stay : ∀ a, ∃ v, v.1.1 = a ∧ (P v).1.1 = a
+  diag : ∀ v, (P v).1.1 = (P v).2 → (P v).1.1 = v.1.1
+  left : Equiv.Perm (Fin q.size)
+  right : Equiv.Perm (Fin q.size)
+  m : Fin q.size → Bool
+  b : Fin q.size → Bool
+  answer : Fin q.size → Bool → Bool
+  l : ∀ i, left i ∈ q.left ↔ b i = answer i false
+  r : ∀ i, right i ∈ q.right ↔ b i = answer i true
+  present : ∀ i ∉ q.last, ∀ s, ∃ v : Record Y, v.1.1 ≠ v.2 ∧
+    (P v).1.1 = (pass (m i != answer i s) (v.1.1,v.2)).1
+
+theorem Checks.bound {q : Reading} (t : Checks q) (kept : keeps t.P) : q.bound := by
+  have same : ∀ i ∉ q.last, ∀ s, t.answer i s = t.m i := by
+    intro i hi s
+    obtain ⟨v,diff,e⟩ := t.present i hi s
+    rw [kept v] at e
+    by_contra h
+    exact diff (by simpa [pass,Ne.symm h] using e)
+  have l : ∀ i, i ∉ q.last →
+      (i ∈ q.left.map t.left.symm.toEmbedding ↔ i ∈ q.right.map t.right.symm.toEmbedding) := by
+    intro i hi
+    have a : t.left i ∈ q.left ↔ t.right i ∈ q.right := by
+      rw [t.l,t.r,same i hi false,same i hi true]
+    simpa using a
+  simpa [Reading.bound] using D0GRExecution.kept_count_bound _ _ q.last l
+
+def Survives {q : Reading} (c : Option (Checks q)) :=
+  ∃ t, c = some t ∧ ∃ (A : Type) (f : Bool → A), f false ≠ f true ∧
+    reused (fun x : Record t.Y => x.1.1) (fun x => (t.P x).1) f
+
+theorem at_prefix {q : Reading} {c : Option (Checks q)} (r : Survives c) : q.bound := by
+  obtain ⟨t,_,_,f,d,h⟩ := r
+  exact t.bound (((either t.P t.diag f).mp h).resolve_left d)
+
+def presentPairs {q : Reading} (t : Checks q) :=
+  history (fun x : Record t.Y => x.1.1) t.P
+
+theorem complete {q : Reading} (t : Checks q) (no : ¬ keeps t.P) :
+    Function.Surjective (presentPairs t) := by
+  apply four _ _ t.square t.stay
+  unfold keeps at no
+  push Not at no
+  obtain ⟨v,h⟩ := no
+  exact ⟨v,Ne.symm h⟩
+
+def Link {q : Reading} (c : Option (Checks q)) :=
+  ∃ t, c = some t ∧ ¬ Function.Surjective (presentPairs t)
+
+theorem link_iff {q : Reading} (c : Option (Checks q)) : Link c ↔ Survives c := by
+  constructor
+  · rintro ⟨t,h,e⟩
+    have k : keeps t.P := by_contra fun d => e (complete t d)
+    exact ⟨t,h,Bool,id,Bool.false_ne_true, (either t.P t.diag id).mpr (.inr k)⟩
+  · rintro ⟨t,h,A,f,d,r⟩
+    have k := ((either t.P t.diag f).mp r).resolve_left d
+    refine ⟨t,h,fun all => ?_⟩
+    obtain ⟨v,e⟩ := all (false,true)
+    have l : v.1.1 = false := congrArg Prod.fst e
+    have g : (t.P v).1.1 = true := congrArg Prod.snd e
+    rw [k v,l] at g
+    contradiction
+
+/-- A single deduction suffices. The conclusion can even be a
+    different proposition and have a different orientation. -/
+theorem inference {q : Reading} (t : Checks q) (premise result : Bool → Prop)
+    (yes : ∃ a, premise a) (no : ∃ b, ¬ result b)
+    (proved : ∀ x : Record t.Y, premise x.1.1 → result (t.P x).1.1) :
+    Link (some t) := by
+  obtain ⟨a,pa⟩ := yes
+  obtain ⟨b,nb⟩ := no
+  refine ⟨t,rfl,fun all => ?_⟩
+  obtain ⟨v,e⟩ := all (a,b)
+  have f : v.1.1 = a := congrArg Prod.fst e
+  have g : (t.P v).1.1 = b := congrArg Prod.snd e
+  exact nb (g ▸ proved v (f.symm ▸ pa))
+
+theorem link_bound {q : Reading} {c : Option (Checks q)} (r : Link c) : q.bound :=
+  at_prefix ((link_iff _).mp r)
+
+/-- The signed count uses the real gain on this setting. -/
+def difference (q : Reading) (scale : ℝ) :=
+  scale * ((q.left.card : ℝ) - q.right.card)
+
+theorem estimate (q : Reading) (s : ℝ) (hs : 0 ≤ s) (h : q.bound) :
+    |difference q s| ≤ s * q.last.card := by
+  rw [difference,abs_mul,abs_of_nonneg hs]
+  apply mul_le_mul_of_nonneg_left _ hs
+  have a : (q.left.card : ℝ) ≤ q.right.card + q.last.card := by exact_mod_cast h.1
+  have b : (q.right.card : ℝ) ≤ q.left.card + q.last.card := by exact_mod_cast h.2
+  rw [abs_le]
+  constructor <;> linarith
+
+/-- §7.7ж, (Ск37–38,43): one common centre before imposing
+    the field equations. Vary the contributions independently.
+    The last bound includes the lift, the old releases and any
+    extra responses; it must be checked off shell, not inferred
+    from convergence of a chosen copy. -/
+structure Centres (F : Family) (t : F.Tape) where
+  /-- The actual checks are fixed before the old proposition is chosen.
+      A missing check cannot witness survival. -/
+  actual : ∀ n c i s, Option (Checks (F.question t n c i s))
+  factor : ∀ n, Fin (F.extraCopies t n + 1) → Fin 74 → Bool → ℝ
+  /-- Multiple nodes or link origins must not be averaged into one
+      common response. Group copies only at the very same site. -/
+  site : ∀ n, Fin (F.extraCopies t n + 1) → ℕ
+  centre : ℕ → ℕ → Fin 74 → ℝ
+  tolerance : ℕ → ℝ
+  gap : ℕ → ℝ
+  tail : ℕ → ℝ
+  C : ℝ
+  positive : ∀ n c i u, 0 ≤ factor n c i u
+  terminal : ∀ n c i u, factor n c i u * (F.question t n c i u).last.card ≤ tolerance n
+  common : ∀ n c i u, abs (|difference (F.question t n c i u) (factor n c i u)| -
+      |centre n (site n c) i|) ≤ gap n
+  shrinks : Tendsto tolerance atTop (𝓝 0)
+  close : Tendsto gap atTop (𝓝 0)
+  remainder : Tendsto tail atTop (𝓝 0)
+  norm : ∀ n b, (∀ c i u, |difference (F.question t n c i u) (factor n c i u)| ≤ b) →
+    (1 + ‖(F.stage t n).lift‖) * ‖(F.stage t n).normalized‖ ≤ C*b + tail n
+
+variable {F : Family} {t : F.Tape}
+
+def any (p : Centres F t) (n : ℕ) :=
+  ∀ c i, ∃ j u, p.site n j = p.site n c ∧ Link (p.actual n j i u)
+
+theorem one_side (p : Centres F t) (n : ℕ)
+    (h : ∀ c i, ∃ j u, p.site n j = p.site n c ∧
+       ∃ (v : Checks (F.question t n j i u)), p.actual n j i u = some v ∧
+         ∃ f g : Bool → Prop, (∃ a, f a) ∧ (∃ b, ¬ g b) ∧
+          ∀ x : Record v.Y, f x.1.1 → g (v.P x).1.1) : any p n := by
+  intro c i
+  obtain ⟨j,u,e,v,r,f,g,a,b,d⟩ := h c i
+  exact ⟨j,u,e,r.symm ▸ inference v f g a b d⟩
+
+theorem on_copies (p : Centres F t) (n : ℕ) (h : any p n) (c i u) :
+    |difference (F.question t n c i u) (p.factor n c i u)| ≤
+      p.tolerance n + 2 * p.gap n := by
+  obtain ⟨j,v,e,s⟩ := h c i
+  have one := (estimate _ _ (p.positive n j i v) (link_bound s)).trans (p.terminal n j i v)
+  have a := abs_le.mp (p.common n c i u)
+  have b := abs_le.mp (p.common n j i v)
+  rw [e] at b
+  linarith
+
+theorem paid (p : Centres F t) (h : ∀ᶠ n in atTop, any p n) : F.stationary t := by
+  have small := (tendsto_const_nhds (x := p.C) |>.mul
+    (p.shrinks.add ((tendsto_const_nhds (x := (2:ℝ))).mul p.close))).add p.remainder
+  simp only [mul_zero,add_zero] at small
+  unfold Family.stationary Family.small
+  refine squeeze_zero' (Eventually.of_forall fun _ => by positivity) ?_ small
+  filter_upwards [h] with n hn
+  exact p.norm n _ (on_copies p n hn)
+
+theorem equations (p : Centres F t) (limits : F.Limits) (work : F.Work)
+    (x : F.Field) (toward : F.tends t x) (h : ∀ᶠ n in atTop, any p n) :
+    F.solves x :=
+  limits.forward _ _ toward (F.recoverSource work _ (paid p h))
+
+theorem obstruction (p : Centres F t) (limits : F.Limits) (work : F.Work)
+    (x : F.Field) (toward : F.tends t x) (no : ¬ F.solves x) :
+    ∃ᶠ n in atTop, ∃ j i, ∀ c u, p.site n c = p.site n j → ¬ Link (p.actual n c i u) := by
+  intro h
+  apply no
+  apply equations p limits work _ toward
+  filter_upwards [h] with n hn
+  unfold any
+  push Not at hn
+  exact hn
+
+/-- One nonzero limiting row, as opposed to a lower bound on
+    just a subsequence of the full norms. The row and its site
+    can vary with the level. -/
+theorem everywhere (p : Centres F t) (b : ℝ) (hb : 0 < b)
+    (nonzero : ∀ᶠ n in atTop, ∃ j i, b ≤ |p.centre n (p.site n j) i|) :
+    ∀ᶠ n in atTop, ∃ j i, ∀ c u, p.site n c = p.site n j → ¬ (F.question t n c i u).bound := by
+  have sm := (p.shrinks.add p.close).eventually
+    (gt_mem_nhds (show (0:ℝ)+0 < b by simpa))
+  filter_upwards [sm,nonzero] with n low h
+  obtain ⟨j,i,m⟩ := h
+  refine ⟨j,i,fun c u k h => ?_⟩
+  have e := (estimate _ _ (p.positive n c i u) h).trans (p.terminal n c i u)
+  have d := abs_le.mp (p.common n c i u)
+  rw [k] at d
+  change p.tolerance n + p.gap n < b at low
+  linarith
+
+theorem all_constant {q : Reading} (t : Checks q) (no : ¬ q.bound)
+    (f : Bool → A)
+    (h : reused (fun x : Record t.Y => x.1.1) (fun x => (t.P x).1) f) :
+    f false = f true :=
+  ((either t.P t.diag f).mp h).resolve_right (fun keep => no (t.bound keep))
+
+/-- Improved forward use with the original construction on regular
+    solutions. No premise of 'required' or of exact finite readings
+    on every address of every admitted history. -/
+theorem family (F : Family) (limits : F.Limits) (work : F.Work)
+    (data : ∀ t, F.issued t → Centres F t)
+    (issued : ∀ t h, ∀ᶠ n in atTop, any (data t h) n)
+    (build : ∀ t, F.liftCandidate t → F.tests t Reading.possible → F.issued t) :
+    F.Conclusion := by
+  have forward (t : F.Tape) (ht : F.issued t) := paid (data t ht) (issued t ht)
+  have existsTape (x : F.Field) (h : F.solves x) : ∃ t, F.issued t ∧ F.tends t x := by
+    obtain ⟨t,k,l,m⟩ := limits.backward x h
+    exact ⟨t,build t k ((F.capacity t).mpr m),l⟩
+  refine ⟨work.positive,forward,?_,?_,fun x => ⟨?_,?_⟩⟩
+  · obtain ⟨t,x,h,g⟩ := limits.offShell
+    exact ⟨t,x,h,g,fun s => g (limits.forward t x h (F.recoverSource work t s))⟩
+  · obtain ⟨x,curved,sol⟩ := limits.inhabited
+    obtain ⟨t,i,h⟩ := existsTape x sol
+    exact ⟨t,x,i,h,curved,sol⟩
+  · intro sol
+    obtain ⟨t,i,h⟩ := existsTape x sol
+    exact ⟨t,i,h,forward _ i⟩
+  · rintro ⟨t,_,h,s⟩
+    exact limits.forward _ x h (F.recoverSource work t s)
+
+/-- One test on whole old words, with no restriction on the answers
+    at the remaining prefixes. -/
+theorem from_one {q : Reading} {I : Type} (t : Checks q) (p : I)
+    (f : I → Bool → A) (d : f p false ≠ f p true)
+    (same : ∀ x y, (t.P x).1 = (t.P y).1 → f p x.1.1 = f p y.1.1) :
+    Link (some t) :=
+  (link_iff _).mpr ⟨t,rfl,A,f p,d,same⟩
+
+theorem compulsory {q : Reading} (t : Checks q) (no : ¬ q.bound) :
+    Function.Surjective (presentPairs t) :=
+  complete t (fun k => no (t.bound k))
+
+theorem width {q : Reading} (t : Checks q) (no : ¬ q.bound) {Z : Type} [Fintype Z]
+    (f : Record t.Y → Z)
+    (s : ∀ x y, f x = f y → ∀ j : ℕ, (t.P^[j] x).1.1 = (t.P^[j] y).1.1) :
+    4 ≤ Fintype.card Z := by
+  obtain ⟨v,e⟩ := compulsory t no (true,false)
+  have h : v.1.1 = true := congrArg Prod.fst e
+  have g : (t.P v).1.1 = false := congrArg Prod.snd e
+  exact four_needed (fun x => x.1.1) _ t.square t.stay
+    ⟨v,by change v.1.1 ≠ (t.P v).1.1; rw [h,g]; decide⟩ _ s
+
+end LastQuestion
+
 end D0.GRFinish

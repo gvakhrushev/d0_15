@@ -2482,7 +2482,70 @@ def no_second(rows,gain,n):
     return peak
 
 
+def old_implication():
+    """One absent pair of old answers, on one earlier prefix.
+    Use both actual preparations, and vary all borrowed letters.
+    """
+    bit = range(2)
+    words = tuple(product(bit,repeat=2))
+    states = tuple(product(bit,bit,words,bit))
+    def last(m,table,x):
+        a,c,h,s = x
+        work = (c,a) if h[m] else (a,c)
+        b = table[s][work[0]]
+        k = tuple(v^(i!=b) for i,v in enumerate(h))
+        u,v = work[::-1] if k[m] else work
+        return (u,v,k,s),work
+    n = links = 0
+    for m,table in product(bit,product(words,repeat=2)):
+        graph,seen = set(),{}
+        restorable = True
+        for x in states:
+            (u,v,k,s),work = last(m,table,x)
+            a,c,h,_ = x
+            y = (u,v,k,s)
+            require(last(m,table,y)[0]==x, "fixed prefix and full restoration")
+            require(u!=v or a==u, "both equal-letter cases")
+            graph.add((a,u))
+            restorable &= seen.setdefault((u,k,s),a)==a
+            n += 1
+        require(graph in ({(0,0),(1,1)},set(words)), "the two exact truth profiles")
+        possible = any(any(f) and not all(g) and all(not f[a] or g[u] for a,u in graph)
+                       for f,g in product(words,repeat=2))
+        require(possible==restorable==(len(graph)==2)==all(b==m for t in table for b in t),
+                "one implication, even with different antecedent and consequent")
+        links += possible
+        for s,work,i in product(bit,((0,1),(1,0)),bit):
+            b = table[s][work[0]]
+            h = tuple(i^(j!=b) for j in bit)
+            a,c = work[::-1] if h[m] else work
+            y,pair = last(m,table,(a,c,h,s))
+            require(pair==work and h[0]!=h[1] and y[2]==(i,i) and y[0]==work[i],
+                    "two real constant continuations on the same ordered pair")
+    print("old implication", n,"full openings",links,"tables with one missing case")
+
+
+def shifted_copy(n, read, rows, gain):
+    """A different occupied word at the same smooth centre. Vary all
+    components again with the same thresholds, signs and physical gain.
+    """
+    def offset(x):
+        k = sum((j+1)*v for j,v in enumerate(x))
+        return tuple(q+1-2*((k+i+i//5)%2) for i,q in enumerate(read(x)))
+    widths = n**6,n**12*isqrt(n)
+    changes = execution.issued_differences(n,offset,execution.late_marker_table(),widths=widths)
+    size = 0
+    for k in range(74):
+        for sig, diff in zip(signs,changes[k]):
+            left,right = rows[k,sig]
+            size = max(size,abs(2*(left-right)-diff))
+    ratio = Q(n**4*size,gain)
+    print(n, "n^4 times discrepancy on two independent copies", float(ratio))
+    return ratio
+
+
 def signed_checks():
+    old_implication()
     # Recorded probes only. Use exactly the original widths (П9).
     for n in (16384, 16, 64, 256, 1024):
         vacuum = n == 16384
@@ -2520,6 +2583,7 @@ def signed_checks():
         gain = 32*(2*T)**4//n**8
         delta = max(Q(2*abs(up-down), gain) for up, down in rows.values())
         gross = max(Q(2*(up+down), gain) for up, down in rows.values())
+        require(1 < shifted_copy(n,read,rows,gain) < 3, "independent rounding on all 148 probes")
         require(no_second(rows,gain,n) == delta, "partners give the same 148 variations")
         require(old_reference(rows,gain,n) == 2*delta, "the original gain, all 148 submissions")
         require(gross > 1 and (vacuum or 0 < delta < Q(1, n**2)), "separate normalized source")
