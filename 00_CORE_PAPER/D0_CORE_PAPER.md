@@ -681,7 +681,12 @@ extends this construction using induced $\ell^\infty$ operator norms,
 two-generator fiber commutator Lip-norms with exact scalar kernel (and a
 single-generator negative control), full noncommutative state spaces,
 and unital completely positive 4D periodic multilinear interpolation
-tunnels yielding $\Lambda^{\mathrm{NC}}(A_N^{\mathrm{NC}}, A_M^{\mathrm{NC}}) \le \max(W/(2N), W/(2M))$.
+tunnels yielding $\Lambda^{\mathrm{NC}}(A_N^{\mathrm{NC}}, A_M^{\mathrm{NC}}) \le \max(W/(2N), W/(2M))$,
+while [ContinuumSpinDiracSpectralLimit](../03_FORMALIZATION/D0/Condensed/ContinuumSpinDiracSpectralLimit.lean)
+constructs the continuum limit $A_\infty^{\mathrm{NC}} = \mathrm{Lip}([0,1)^4, M_2(\mathbb R))$
+with direct tunnel convergence $\Lambda^{\mathrm{NC}}(A_N^{\mathrm{NC}}, A_\infty^{\mathrm{NC}}) \le W/N \to 0$,
+$O(1/N^2)$ anisotropic spin-Dirac heat-trace superconvergence (with a
+mismatched-mass negative control), and `[EffectiveEpi]` descent.
 [Book 07](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0752-which-limit-would-finish-the-argument)
 records the scope of this result.
 

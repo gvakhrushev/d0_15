@@ -60,6 +60,7 @@ CORE_TRACK_CERTIFICATES: list[tuple[str, str]] = [
     ("Track 37", "vp_track37_causal_interval_and_geodesic_closure.py"),
     ("Track 38", "vp_track38_genuine_latremoliere_propinquity.py"),
     ("Track 39", "vp_track39_noncommutative_dirac_propinquity.py"),
+    ("Track 40", "vp_track40_continuum_spin_dirac_spectral_limit.py"),
 ]
 
 
