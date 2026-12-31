@@ -61,23 +61,38 @@ theorem stops (h : Scale p r k) (V : VerificationContract P)
   filter_upwards [valid,line] with v good available
   exact stop h V old hd fit full good available
 
+variable {extra : ℕ}
+
+def firstLoss (x : Run D Ω) (H : HistoryBook μ z) (d extra : ℕ) :=
+    ∀ᵐ v ∂μ, ∃ n > 0, x.priceAt v 0 (Calendar.width d*n) + 16/55 <
+      2 * ∑ j ∈ Finset.range n, OneReader.posted (H.frame d) z d
+        (((H.frame d).send d).turn v j) + (extra:ℝ)*n
+
+def manyLosses (x : Run D Ω) (H : HistoryBook μ z) (extra : ℕ) :=
+  ∀ m : ℕ, ∃ d > m, firstLoss x H d extra
+
+theorem losses (h : Scale p r k) (V : VerificationContract P) (old : retest x)
+    (small : Calendar.scales C W) (live : series x H P C W F) : manyLosses x H 0 := by
+  intro m
+  obtain ⟨N,_,ok,big⟩ := Calendar.expands small F m
+  have hd := Nat.zero_lt_of_lt big
+  refine ⟨_,big,?_⟩
+  simpa [firstLoss] using stops h V old hd (Calendar.chosen _ _ _ hd) (live N ok hd)
+
 /-- Same finite deadline against all alternatives. Its proof is
 pathwise. The measure is used just to intersect countably many tests. -/
-theorem cofinal (h : Scale p r k) (V : VerificationContract P) (old : retest x)
-    (small : Calendar.scales C W) (live : series x H P C W F) :
+theorem cofinal_of_losses (h : Scale p r k) (old : retest x) (tests : manyLosses x H extra) :
     ∀ᵐ v ∂μ, ∀ M : ℕ, ∀ ε : ℝ, 0 < ε → ∃ n > M, ∀ b, makes x v 0 n b →
       x.priceAt v 0 n < b + ε*n := by
-  choose N _ mem large using Calendar.expands small F
-  let depth m := Calendar.level (N m) (W (N m)) F
+  choose depth large seen using tests
   have pos (m) : 0 < depth m := Nat.zero_lt_of_lt (large m)
   have each : ∀ᵐ v ∂μ, ∀ m : ℕ, ∃ n > 0, x.priceAt v 0 (Calendar.width (depth m)*n) + 16/55 <
       2 * ∑ j ∈ Finset.range n, OneReader.posted (H.frame (depth m)) z (depth m)
-        (((H.frame (depth m)).send (depth m)).turn v j) :=
-    ae_all_iff.mpr fun m => stops h V old (pos m) (Calendar.chosen _ _ _ (pos m))
-      (live _ (mem m) (pos m))
+        (((H.frame (depth m)).send (depth m)).turn v j) + (extra:ℝ)*n :=
+    ae_all_iff.mpr seen
   filter_upwards [each] with v yes
   intro M ε free
-  obtain ⟨j,big⟩ := exists_nat_gt (19/ε)
+  obtain ⟨j,big⟩ := exists_nat_gt ((19+extra:ℝ)/ε)
   let m := j+M
   let d := depth m
   have hd : 0 < d := pos m
@@ -91,17 +106,25 @@ theorem cofinal (h : Scale p r k) (V : VerificationContract P) (old : retest x)
   have ceiling := Finset.sum_le_sum (s:=Finset.range n) fun i _ =>
     Debit.ceiling_fee h hd hd (H.frame d) z (((H.frame d).send d).turn v i)
   rw [Finset.sum_const,Finset.card_range,nsmul_eq_mul] at ceiling
-  have gain : (19:ℝ) < K*ε := (div_lt_iff₀ free).mp
+  have gain : (19+extra:ℝ) < K*ε := (div_lt_iff₀ free).mp
     (big.trans (Nat.cast_lt.mpr (show j < K by unfold m at after; omega)))
   have one : (1:ℝ) ≤ n := by exact_mod_cast more
   change x.priceAt v 0 (K*n) + 16/55 < 2 * ∑ i ∈ Finset.range n,
-    OneReader.posted (H.frame d) z d (((H.frame d).send d).turn v i) at hit
+    OneReader.posted (H.frame d) z d (((H.frame d).send d).turn v i) + (extra:ℝ)*n at hit
   change (∑ i ∈ Finset.range n, OneReader.posted (H.frame d) z d
     (((H.frame d).send d).turn v i)) ≤ (n:ℝ)*(k*K+79/10) at ceiling
   rw [Nat.cast_mul] at low ⊢
   linarith [mul_lt_mul_of_pos_right gain (Nat.cast_pos.mpr more)]
 
+theorem cofinal (h : Scale p r k) (V : VerificationContract P) (old : retest x)
+    (small : Calendar.scales C W) (live : series x H P C W F) :
+    ∀ᵐ v ∂μ, ∀ M : ℕ, ∀ ε : ℝ, 0 < ε → ∃ n > M, ∀ b, makes x v 0 n b →
+      x.priceAt v 0 n < b + ε*n :=
+  cofinal_of_losses h old (losses h V old small live)
+
 #print axioms D0.Origin.SingleBill.stop
 #print axioms D0.Origin.SingleBill.stops
+#print axioms D0.Origin.SingleBill.losses
+#print axioms D0.Origin.SingleBill.cofinal_of_losses
 #print axioms D0.Origin.SingleBill.cofinal
 end D0.Origin.SingleBill

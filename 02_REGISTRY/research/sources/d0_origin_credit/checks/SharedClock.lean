@@ -71,10 +71,10 @@ theorem valid (h : Scale p r k) (old : retest x) (sig : Signal x T μ) :
   rw [Real.norm_eq_abs,abs_of_nonneg (band h old sig v).1]
   exact (band h old sig v).2
 
-theorem force (h : Scale p r k) (V : VerificationContract P) (one : Instrument x H T)
-    (old : retest x) (small : Calendar.scales C W) (live : series x H P C W F) :
+theorem force_of_losses (h : Scale p r k) (one : Instrument x H T)
+    (old : retest x) {extra : ℕ} (tests : manyLosses x H extra) :
     Calendar.conclusion x H T (2*k) := by
-  obtain ⟨int,mean,fair⟩ := exact_mean h V one old small live
+  obtain ⟨int,mean,fair⟩ := exact_of_losses h one old tests
   have ci := valid h old one.signal
   have real := Debit.clock_from_carry one.signal ci (due_le h old one.signal) int mean
   refine ⟨?_,fair,real,least_from_carry one.signal (B:=32/11)
@@ -84,11 +84,17 @@ theorem force (h : Scale p r k) (V : VerificationContract P) (one : Instrument x
   filter_upwards [real] with v clock
   exact ⟨5,fun n _ ok => by linarith [least ok,gap h old one.signal clock j n]⟩
 
+theorem force (h : Scale p r k) (V : VerificationContract P) (one : Instrument x H T)
+    (old : retest x) (small : Calendar.scales C W) (live : series x H P C W F) :
+    Calendar.conclusion x H T (2*k) :=
+  force_of_losses h one old (losses h V old small live)
+
 #print axioms D0.Origin.SingleBill.above
 #print axioms D0.Origin.SingleBill.band
 #print axioms D0.Origin.SingleBill.due_le
 #print axioms D0.Origin.SingleBill.charge
 #print axioms D0.Origin.SingleBill.gap
 #print axioms D0.Origin.SingleBill.valid
+#print axioms D0.Origin.SingleBill.force_of_losses
 #print axioms D0.Origin.SingleBill.force
 end D0.Origin.SingleBill

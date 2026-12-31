@@ -35,6 +35,15 @@ theorem realized (h : Scale p r k) (V : VerificationContract P)
   have old := checked a h 0
   exact ⟨rfl,old,live,continuation h V (instrument h given 0) old small live active⟩
 
+theorem wasted (h : Scale p r k) (given : Source a H T k) :
+    ¬ Scope.efficient (run a h 6) μ T := by
+  intro yes
+  obtain ⟨b,seen,save,works⟩ := discount h given
+  have no := yes 0 B b seen (ae_of_all _ fun v => by linarith [save v]) (ae_of_all _ works)
+  obtain ⟨v,eq⟩ := no.exists
+  change b v = rate _ _ _ v at eq
+  linarith [save v]
+
 theorem counter (h : Scale p r k) (V : VerificationContract P)
     (thin : Supports H r) (many : counters H T k) (no : ¬ Calendar.scales C W) :
     ∃ B, 0 < B ∧ ∃ a : Pulse.Plan B Ω, Nonempty (Source a H T k) ∧
@@ -51,12 +60,7 @@ theorem counter (h : Scale p r k) (V : VerificationContract P)
       _ ≤ _ := Nat.mul_le_mul (by omega) (by omega)
   refine ⟨B,by omega,a,⟨given⟩,fun _ =>
     ⟨slow a h V thin period le_rfl,slow a h V thin period (by decide)⟩,?_⟩
-  intro yes
-  obtain ⟨b,seen,save,works⟩ := discount h given
-  have no := yes 0 B b seen (ae_of_all _ fun v => by linarith [save v]) (ae_of_all _ works)
-  obtain ⟨v,eq⟩ := no.exists
-  change b v = rate _ _ _ v at eq
-  linarith [save v]
+  exact wasted h given
 
 theorem boundary (h : Scale p r k) (V : VerificationContract P) (thin : Supports H r)
     (many : counters H T k) (F : ℕ → ℕ) (active : 0 < μ.real ((H.frame 0).atZone z)) :
@@ -73,6 +77,7 @@ theorem boundary (h : Scale p r k) (V : VerificationContract P) (thin : Supports
   exact bad (every _ (instrument h given 6) rfl (live F).1).1.1
 
 #print axioms D0.Origin.SingleBill.realized
+#print axioms D0.Origin.SingleBill.wasted
 #print axioms D0.Origin.SingleBill.counter
 #print axioms D0.Origin.SingleBill.boundary
 end D0.Origin.SingleBill

@@ -17,14 +17,14 @@ variable {Ω : Type} {D E : ProspectiveDynamics} {x : Run D Ω} {y : Run E Ω}
 variable [MeasurableSpace Ω] {μ : Measure Ω} {H : HistoryBook μ z} {T U : Ω → Ω}
 variable [IsProbabilityMeasure μ]
 
-theorem rigid (h : Scale p r k) {b : ℝ} (low : 0 ≤ b)
+theorem rigid_extra {extra : ℕ} (h : Scale p r k) {b : ℝ} (low : 0 ≤ b)
     (reach : ∀ m : ℕ, ∃ d > m, (Calendar.width d:ℝ)*b +
-      2*d*μ.real (OneReader.reduced (H.frame d) z d) ≤ 79/5) :
+      2*d*μ.real (OneReader.reduced (H.frame d) z d) ≤ 79/5 + extra) :
     b = 0 ∧ H.Fair := by
   have zero : b = 0 := by
     by_contra! diff
     have pos := lt_of_le_of_ne low (Ne.symm diff)
-    obtain ⟨m,big⟩ := exists_nat_gt (79/5/b)
+    obtain ⟨m,big⟩ := exists_nat_gt (((79:ℝ)/5+extra)/b)
     obtain ⟨j,large,fee⟩ := reach m
     have late : m < Calendar.width j := large.trans_le (blocks (by omega) (by omega))
     have more := (div_lt_iff₀ pos).mp (big.trans (Nat.cast_lt.mpr late))
@@ -35,19 +35,26 @@ theorem rigid (h : Scale p r k) {b : ℝ} (low : 0 ≤ b)
   by_contra differ
   let a := |H.value (n+2) u - H.value (n+2) v|
   have pos : 0 < a := abs_pos.mpr (sub_ne_zero.mpr differ)
-  obtain ⟨m,big⟩ := exists_nat_gt ((79/10+2*((↑(n+2:ℕ):ℝ)+1))/a)
+  obtain ⟨m,big⟩ := exists_nat_gt ((79/10+(extra:ℝ)/2+2*((↑(n+2:ℕ):ℝ)+1))/a)
   obtain ⟨j,large,fee⟩ := reach (m+(n+2))
   have inside : n+2 < j := by omega
   have hd : 0 < j := by omega
   have shape : OneReader.width j (n+2) = n+2 := if_neg (by omega)
   have pair (i : ℕ) (e : OneReader.width j (n+2) = i) (s t : Orders i z)
       (last : arriving i z s = arriving i z t) :
-      (j:ℝ)*|H.value i s-H.value i t| ≤ 79/10+2*((↑(n+2:ℕ):ℝ)+1) := by
+      (j:ℝ)*|H.value i s-H.value i t| ≤ 79/10+(extra:ℝ)/2+2*((↑(n+2:ℕ):ℝ)+1) := by
     subst i
     rw [zero,mul_zero] at fee
     linarith [OneReader.cost_of_imbalance h H inside hd last]
   have above := (div_lt_iff₀ pos).mp (big.trans (Nat.cast_lt.mpr (show m < j by omega)))
   exact above.not_ge (pair _ shape u v eq)
+
+theorem rigid (h : Scale p r k) {b : ℝ} (low : 0 ≤ b)
+    (reach : ∀ m : ℕ, ∃ d > m, (Calendar.width d:ℝ)*b +
+      2*d*μ.real (OneReader.reduced (H.frame d) z d) ≤ 79/5) :
+    b = 0 ∧ H.Fair := by
+  apply rigid_extra (extra:=0) h low
+  simpa using reach
 
 theorem force (h : Scale p r k) (V : VerificationContract P)
     (one : Instrument x H T) (two : Instrument y H T)
@@ -97,6 +104,7 @@ theorem boundary (h : Scale p r k) (V : VerificationContract P) (thin : Supports
   obtain ⟨x,⟨one⟩,live,contra⟩ := Calendar.runs h V thin high pool
   exact contra (every x x one one (duplicate (live F))).1.1
 
+#print axioms D0.Origin.Pool.rigid_extra
 #print axioms D0.Origin.Pool.rigid
 #print axioms D0.Origin.Pool.force
 #print axioms D0.Origin.Pool.continuation

@@ -16,14 +16,16 @@ variable {Ω : Type} {D E : ProspectiveDynamics} {x : Run D Ω} {y : Run E Ω}
   {z : Zone}
 variable [MeasurableSpace Ω] {μ : Measure Ω} {H : HistoryBook μ z} {T U : Ω → Ω}
 
-theorem bound (one : Instrument x H T) (paid : Ω → ℕ → ℝ)
+variable [IsProbabilityMeasure μ]
+
+theorem bound_extra {extra : ℕ} (one : Instrument x H T) (paid : Ω → ℕ → ℝ)
     (hit : ∀ᵐ v ∂μ, ∃ n > 0, paid v (Calendar.width d*n) + 16/55 <
       2 * ∑ j ∈ Finset.range n, OneReader.posted (H.frame d) z d
-        (((H.frame d).send d).turn v j))
+        (((H.frame d).send d).turn v j) + (extra:ℝ)*n)
     (bill : Integrable (OneReader.posted (H.frame d) z d) μ)
     {f : Ω → ℝ} (int : Integrable f μ)
     (le : ∀ v n, chunk T f n v ≤ paid v n) :
-    (Calendar.width d:ℝ)*(∫ v, f v ∂μ) ≤ 2*(∫ v, OneReader.posted (H.frame d) z d v ∂μ) := by
+    (Calendar.width d:ℝ)*(∫ v, f v ∂μ) ≤ 2*(∫ v, OneReader.posted (H.frame d) z d v ∂μ) + extra := by
   let a := H.frame d
   let K := Calendar.width d
   let A := T^[K]
@@ -42,7 +44,7 @@ theorem bound (one : Instrument x H T) (paid : Ω → ℕ → ℝ)
     rw [t]
     exact shift (stable.iterate 2) bill
   obtain ⟨i,eq⟩ := chunk_int one.signal.stable int K
-  let loss := fun v => chunk T f K v - 2*b v
+  let loss := fun v => chunk T f K v - 2*b v - (extra:ℝ)
   have negative : ∀ᵐ v ∂μ, ∃ n : ℕ, chunk A loss n v < 0 := by
     filter_upwards [hit] with v q
     obtain ⟨n,_,small⟩ := q
@@ -52,18 +54,32 @@ theorem bound (one : Instrument x H T) (paid : Ω → ℕ → ℝ)
       rw [← t]
       exact Finset.sum_congr rfl fun j _ => strip a c d j v
     refine ⟨n,?_⟩
-    change (∑ j ∈ Finset.range n, (chunk T f K (A^[j] v) - 2*b (A^[j] v))) < 0
-    rw [Finset.sum_sub_distrib,← Finset.mul_sum,prices]
+    change (∑ j ∈ Finset.range n, (chunk T f K (A^[j] v) - 2*b (A^[j] v) - (extra:ℝ))) < 0
+    rw [Finset.sum_sub_distrib,Finset.sum_sub_distrib,← Finset.mul_sum,prices,
+      Finset.sum_const,Finset.card_range,nsmul_eq_mul]
     unfold A
     rw [D0.Bias.concatenate]
     change paid v (K*n) + 16/55 <
-      2 * ∑ j ∈ Finset.range n, c ((a.send d).turn v j) at small
+      2 * ∑ j ∈ Finset.range n, c ((a.send d).turn v j) + (extra:ℝ)*n at small
     linarith
-  have total := D0.Bias.exposed stable (i.sub (bi.const_mul 2)) negative
-  rw [integral_sub' i (bi.const_mul 2),integral_const_mul,same,eq] at total
-  exact sub_nonpos.mp total
+  have ci : Integrable (fun _ : Ω => (extra:ℝ)) μ := integrable_const _
+  have total := D0.Bias.exposed stable ((i.sub (bi.const_mul 2)).sub ci) negative
+  rw [integral_sub' (i.sub (bi.const_mul 2)) ci,integral_sub' i (bi.const_mul 2),
+    integral_const_mul,same,eq,integral_const] at total
+  simp only [probReal_univ,one_smul] at total
+  linarith
 
-variable [IsProbabilityMeasure μ]
+theorem bound (one : Instrument x H T) (paid : Ω → ℕ → ℝ)
+    (hit : ∀ᵐ v ∂μ, ∃ n > 0, paid v (Calendar.width d*n) + 16/55 <
+      2 * ∑ j ∈ Finset.range n, OneReader.posted (H.frame d) z d
+        (((H.frame d).send d).turn v j))
+    (bill : Integrable (OneReader.posted (H.frame d) z d) μ)
+    {f : Ω → ℝ} (int : Integrable f μ)
+    (le : ∀ v n, chunk T f n v ≤ paid v n) :
+    (Calendar.width d:ℝ)*(∫ v, f v ∂μ) ≤ 2*(∫ v, OneReader.posted (H.frame d) z d v ∂μ) := by
+  have many := bound_extra (extra:=0) (d:=d) one paid (by simpa using hit) bill int le
+  simpa using many
+
 
 theorem bottom (h : Scale p r k) (v : Signal x T μ) (i : Integrable (starting x) μ) :
     k ≤ ∫ u, starting x u ∂μ := by
@@ -107,6 +123,7 @@ theorem loss (h : Scale p r k) (V : VerificationContract P)
   unfold Calendar.width at total ⊢
   linarith [OneReader.receipt h hd hd z (H.visible d)]
 
+#print axioms D0.Origin.Pool.bound_extra
 #print axioms D0.Origin.Pool.bound
 #print axioms D0.Origin.Pool.bottom
 #print axioms D0.Origin.Pool.loss

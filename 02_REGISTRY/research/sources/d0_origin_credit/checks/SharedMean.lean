@@ -27,23 +27,24 @@ theorem no_saving (h : Scale p r k) (old : retest x) (stable : MeasurePreserving
   mean_floor (s:=x) (i:=i) stable (B:=32/11) (fun v n _ ok =>
     by linarith [low h old v i n,least ok]) time price live
 
-theorem loss (h : Scale p r k) (V : VerificationContract P) (one : Instrument x H T)
-    (old : retest x) (hd : 0 < d) (fit : Calendar.fitsAt N w d) (pass : audit x H P N w d) :
+variable {extra : ℕ}
+
+theorem loss_at (h : Scale p r k) (one : Instrument x H T) (old : retest x)
+    (hd : 0 < d) (hit : firstLoss x H d extra) :
     Integrable (starting x) μ ∧ 2*k ≤ (∫ v, starting x v ∂μ) ∧
     (Calendar.width d:ℝ)*((∫ v, starting x v ∂μ)-2*k) +
-      2*d*μ.real (OneReader.reduced (H.frame d) z d) ≤ 79/5 := by
-  have hit := stops h V old hd fit pass
+      2*d*μ.real (OneReader.reduced (H.frame d) z d) ≤ 79/5 + extra := by
   have bill := OneReader.integrable h hd hd (H.visible d) z
   have hi {f : Ω → ℝ} (cost : Integrable f μ) (le : f ≤ starting x) :
-      (Calendar.width d:ℝ)*(∫ v, f v ∂μ) ≤ 2*(∫ v, OneReader.posted (H.frame d) z d v ∂μ) := by
-    apply Pool.bound one (fun v n => x.priceAt v 0 n) hit bill cost
+      (Calendar.width d:ℝ)*(∫ v, f v ∂μ) ≤ 2*(∫ v, OneReader.posted (H.frame d) z d v ∂μ) + extra := by
+    apply Pool.bound_extra one (fun v n => x.priceAt v 0 n) hit bill cost
     intro v n
     rw [one.signal.prices]
     simp only [chunk,zero_add]
     exact Finset.sum_le_sum fun _ _ => le _
   have pos : 0 < (Calendar.width d:ℝ) := Nat.cast_pos.mpr (Calendar.width_pos hd)
   have int : Integrable (starting x) μ := by
-    apply from_below (B:=2*(∫ v, OneReader.posted (H.frame d) z d v ∂μ)/(Calendar.width d:ℝ))
+    apply from_below (B:=(2*(∫ v, OneReader.posted (H.frame d) z d v ∂μ)+extra)/(Calendar.width d:ℝ))
       one.signal.obs (fun _ => Nat.cast_nonneg _)
     intro f i le
     rw [le_div_iff₀ pos,mul_comm]
@@ -56,18 +57,31 @@ theorem loss (h : Scale p r k) (V : VerificationContract P) (one : Instrument x 
   unfold Calendar.width at total ⊢
   linarith [OneReader.receipt h hd hd z (H.visible d)]
 
-theorem exact_mean (h : Scale p r k) (V : VerificationContract P) (one : Instrument x H T)
-    (old : retest x) (small : Calendar.scales C W) (live : series x H P C W F) :
+theorem loss (h : Scale p r k) (V : VerificationContract P) (one : Instrument x H T)
+    (old : retest x) (hd : 0 < d) (fit : Calendar.fitsAt N w d) (pass : audit x H P N w d) :
+    Integrable (starting x) μ ∧ 2*k ≤ (∫ v, starting x v ∂μ) ∧
+    (Calendar.width d:ℝ)*((∫ v, starting x v ∂μ)-2*k) +
+      2*d*μ.real (OneReader.reduced (H.frame d) z d) ≤ 79/5 :=
+  by simpa using loss_at (extra:=0) h one old hd (by simpa [firstLoss] using stops h V old hd fit pass)
+
+theorem exact_of_losses (h : Scale p r k) (one : Instrument x H T)
+    (old : retest x) (tests : manyLosses x H extra) :
     Integrable (starting x) μ ∧ (∫ v, starting x v ∂μ) = 2*k ∧ H.Fair := by
-  obtain ⟨n,_,mem,pos⟩ := Calendar.expands small F 0
-  obtain ⟨int,lo,_⟩ := loss h V one old pos (Calendar.chosen _ _ _ pos) (live n mem pos)
-  obtain ⟨eq,fair⟩ := Pool.rigid h (H:=H) (sub_nonneg.mpr lo) (fun m => by
-    obtain ⟨N,_,ok,big⟩ := Calendar.expands small F m
-    have hd := Nat.zero_lt_of_lt big
-    exact ⟨_,big,(loss h V one old hd (Calendar.chosen _ _ _ hd) (live N ok hd)).2.2⟩)
+  obtain ⟨_,pos,first⟩ := tests 0
+  obtain ⟨int,lo,_⟩ := loss_at h one old pos first
+  obtain ⟨eq,fair⟩ := Pool.rigid_extra (extra:=extra) h (H:=H) (sub_nonneg.mpr lo) (fun m => by
+    obtain ⟨_,big,hit⟩ := tests m
+    exact ⟨_,big,(loss_at h one old (Nat.zero_lt_of_lt big) hit).2.2⟩)
   exact ⟨int,sub_eq_zero.mp eq,fair⟩
 
+theorem exact_mean (h : Scale p r k) (V : VerificationContract P) (one : Instrument x H T)
+    (old : retest x) (small : Calendar.scales C W) (live : series x H P C W F) :
+    Integrable (starting x) μ ∧ (∫ v, starting x v ∂μ) = 2*k ∧ H.Fair :=
+  exact_of_losses h one old (losses h V old small live)
+
 #print axioms D0.Origin.SingleBill.no_saving
+#print axioms D0.Origin.SingleBill.loss_at
 #print axioms D0.Origin.SingleBill.loss
+#print axioms D0.Origin.SingleBill.exact_of_losses
 #print axioms D0.Origin.SingleBill.exact_mean
 end D0.Origin.SingleBill

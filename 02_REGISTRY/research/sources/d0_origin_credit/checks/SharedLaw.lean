@@ -55,13 +55,13 @@ def history (one : Instrument x H T) (p r k : ℝ) (v : Ω) :=
     ∀ f, Sequence.rateAt H v w f (p ^ (-stepPrice p r k (arriving l s w) f))) ∧
   ∀ d u e, v ∈ (H.frame (d+1)).named z (attach d z u e) → formula one v p r k d u e
 
-theorem continuation (h : Scale p r k) (V : VerificationContract P) (one : Instrument x H T)
-    (old : retest x) (small : Calendar.scales C W) (live : series x H P C W F)
+theorem continuation_of_losses (h : Scale p r k) (one : Instrument x H T)
+    (old : retest x) {extra : ℕ} (tests : manyLosses x H extra)
     (active : 0 < μ.real ((H.frame 0).atZone z)) :
     Calendar.conclusion x H T (2*k) ∧
     (∀ᵐ v ∂μ, v ∈ (H.frame 0).atZone z → history one p r k v) ∧
     (∃ v, v ∈ (H.frame 0).atZone z ∧ history one p r k v) := by
-  have result := force h V one old small live
+  have result := force_of_losses h one old tests
   have all : ∀ᵐ v ∂μ, v ∈ (H.frame 0).atZone z → history one p r k v := by
     filter_upwards [result.2.2.1,Sequence.from_fair h result.2.1] with v clock words
     intro start
@@ -73,6 +73,15 @@ theorem continuation (h : Scale p r k) (V : VerificationContract P) (one : Instr
   obtain ⟨v,yes,valid⟩ := Measure.exists_mem_of_measure_ne_zero_of_ae positive (ae_restrict_of_ae all)
   exact ⟨result,all,v,yes,valid yes⟩
 
+theorem continuation (h : Scale p r k) (V : VerificationContract P) (one : Instrument x H T)
+    (old : retest x) (small : Calendar.scales C W) (live : series x H P C W F)
+    (active : 0 < μ.real ((H.frame 0).atZone z)) :
+    Calendar.conclusion x H T (2*k) ∧
+    (∀ᵐ v ∂μ, v ∈ (H.frame 0).atZone z → history one p r k v) ∧
+    (∃ v, v ∈ (H.frame 0).atZone z ∧ history one p r k v) :=
+  continuation_of_losses h one old (losses h V old small live) active
+
 #print axioms D0.Origin.SingleBill.unique
+#print axioms D0.Origin.SingleBill.continuation_of_losses
 #print axioms D0.Origin.SingleBill.continuation
 end D0.Origin.SingleBill
