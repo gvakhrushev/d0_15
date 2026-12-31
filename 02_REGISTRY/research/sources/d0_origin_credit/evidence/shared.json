@@ -1,0 +1,79 @@
+{
+  "counter": {
+    "cuts": 15330,
+    "deadlines": 306600,
+    "lists": 27783,
+    "lists_by_permission_and_goal": {
+      "00": 20260,
+      "01": 1653,
+      "10": 5174,
+      "11": 696
+    }
+  },
+  "example": {
+    "N": 61,
+    "P61": 781,
+    "discarded": 1167,
+    "payments": [
+      1564,
+      2346,
+      3127
+    ],
+    "reopened": 1170,
+    "replies_due": [
+      30,
+      61,
+      91
+    ],
+    "room": [
+      781,
+      1559,
+      2336
+    ],
+    "slots_and_carry": [
+      [
+        390,
+        1
+      ],
+      [
+        779,
+        1
+      ],
+      [
+        1168,
+        0
+      ]
+    ],
+    "stop": 22,
+    "used": [
+      380,
+      398
+    ]
+  },
+  "joint": {
+    "equal": 502,
+    "extra_over_separate": {
+      "0": 1289,
+      "1": 2826,
+      "2": 493
+    },
+    "fees": [
+      25,
+      12
+    ],
+    "lengths": 512,
+    "pairs": 252004
+  },
+  "service": {
+    "deadlines": 972,
+    "minimum_before_subtracting_16_over_55": 7,
+    "odd": 494,
+    "recovered": 187,
+    "replies": 13986
+  },
+  "settlement": {
+    "edges": 6,
+    "exact": 9216,
+    "lengths": 512
+  }
+}

@@ -51,6 +51,11 @@ def mutation(which, repo):
             cal.write_text(cal.read_text().replace('"stop": 22', '"stop": 21'))
             local_digests(dest)
             why = "calendar evidence differs"
+        elif which == "new digest for false joint bill":
+            shared = dest/"evidence/shared.json"
+            shared.write_text(shared.read_text().replace('"P61": 781', '"P61": 780'))
+            local_digests(dest)
+            why = "shared evidence differs"
         elif which == "inputs changed during check":
             code = dest/"checks/check_account.py"
             code.write_text(code.read_text() + '\nfrom pathlib import Path\n'
@@ -90,7 +95,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     cases = ["unlisted", "deleted", "modified", "modified evidence", "link",
              "new digest for false evidence", "new digest for false continuation",
-             "new digest for false calendar", "inputs changed during check"]
+             "new digest for false calendar", "new digest for false joint bill",
+             "inputs changed during check"]
     if args.git:
         cases += ["missing theorem report", "unproved theorem"]
     for case in cases:

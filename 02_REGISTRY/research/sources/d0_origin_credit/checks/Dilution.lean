@@ -80,14 +80,15 @@ theorem equality (h : Scale p r k) (V : VerificationContract P) (one : Instrumen
   linarith [nn d L,mul_nonneg (Nat.cast_nonneg (α:=ℝ) L)
     (measureReal_nonneg (μ:=μ) (s:=OneReader.reduced (H.frame d) z L))]
 
-theorem clock_of_mean (h : Scale p r k) (v : Signal x Y μ) (int : Integrable (starting x) μ)
+theorem clock_from_carry (v : Signal x Y μ)
+    (ci : Integrable (D0.Bias.carry x k) μ) (due_le : ∀ y, due x k Y y ≤ starting x y)
+    (int : Integrable (starting x) μ)
     (eq : (∫ y, starting x y ∂μ) = k) : ∀ᵐ y ∂μ, Work.Clock x k Y y := by
-  have ci := v.integral_carry h
   have iy : Integrable (fun y => D0.Bias.carry x k (Y y)) μ :=
     (v.stable.integrable_comp ci.1).mpr ci
   have j : Integrable (fun y => k+D0.Bias.carry x k (Y y)) μ := (integrable_const _).add iy
   have before : due x k Y =ᵐ[μ] starting x := by
-    apply (integral_eq_iff_of_ae_le (j.sub ci) int (ae_of_all _ (v.subtraction h))).mp
+    apply (integral_eq_iff_of_ae_le (j.sub ci) int (ae_of_all _ due_le)).mp
     rw [eq,integral_sub' j ci,integral_add (integrable_const k) iy,
       shift v.stable ci,integral_const,probReal_univ,one_smul,add_sub_cancel_right]
   have many : ∀ᵐ y ∂μ, ∀ i : ℕ, starting x (Y^[i] y) = due x k Y (Y^[i] y) :=
@@ -101,6 +102,10 @@ theorem clock_of_mean (h : Scale p r k) (v : Signal x Y μ) (int : Integrable (s
       ih,Nat.cast_succ,← Nat.add_assoc]
     ring
 
+theorem clock_of_mean (h : Scale p r k) (v : Signal x Y μ) (int : Integrable (starting x) μ)
+    (eq : (∫ y, starting x y ∂μ) = k) : ∀ᵐ y ∂μ, Work.Clock x k Y y :=
+  clock_from_carry v (v.integral_carry h) (v.subtraction h) int eq
+
 theorem optimal (h : Scale p r k) (V : VerificationContract P) (one : Instrument x H Y)
     (nn : ∀ d L, 0 ≤ W d L) (small : dilutes C W) (live : passes x H P ν draw C W) :
     (∀ᵐ y ∂μ, Work.Clock x k Y y) ∧ Scope.efficient x μ Y ∧
@@ -112,6 +117,7 @@ theorem optimal (h : Scale p r k) (V : VerificationContract P) (one : Instrument
 
 #print axioms D0.Origin.Debit.cofinal
 #print axioms D0.Origin.Debit.equality
+#print axioms D0.Origin.Debit.clock_from_carry
 #print axioms D0.Origin.Debit.clock_of_mean
 #print axioms D0.Origin.Debit.optimal
 end D0.Origin.Debit
