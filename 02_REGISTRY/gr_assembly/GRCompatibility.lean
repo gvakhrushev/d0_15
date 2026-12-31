@@ -4310,4 +4310,280 @@ theorem shift {Y Z : Type*} [AddCommGroup Y] (q : Y → Z) (d : Z → Y)
 
 end Occupied
 
+/-! ## One return to the same open claim. -/
+namespace RepeatCase
+
+variable {X Y : Type*}
+
+/-- It suffices for a finite list of old claims to be closed under
+    the same use, even if the histories themselves are not finite. -/
+theorem returns [Finite X] (p : X ≃ X) (f : Y → Y) (old : Y → X)
+    (same : ∀ y, old (f y) = p (old y)) (start : Y) :
+    ∃ n : ℕ, old (f^[n+1] start) = old start := by
+  have all : ∀ n, old (f^[n] start) = p^[n] (old start) := by
+    intro n
+    induction n with
+    | zero => rfl
+    | succ n ih => rw [Function.iterate_succ_apply', same, ih, Function.iterate_succ_apply']
+  have pos := orderOf_pos (p : Equiv.Perm X)
+  refine ⟨orderOf (p : Equiv.Perm X)-1,?_⟩
+  rw [Nat.sub_add_cancel pos, all, ← Equiv.Perm.coe_pow, pow_orderOf_eq_one]
+  rfl
+
+/-- The old radius need only be attained again. A larger statement
+    about all open cases or about recurrence of the full history is
+    not required. -/
+theorem at_boundary (r : ℕ → ℝ) (n : ℕ) (again : r (n+1) = r 0) :
+    ∃ k ≤ n, r k ≤ r 0 ∧ r 0 ≤ r (k+1) := by
+  by_contra! no
+  have less : ∀ j ≤ n, r (j+1) < r 0 := by
+    intro j
+    induction j with
+    | zero => exact fun h => no 0 h le_rfl
+    | succ j ih =>
+      intro h
+      exact no (j+1) h (ih (by omega)).le
+  exact (ne_of_lt (less n le_rfl)) again
+
+/-- A single obstruction to shortening the answer at all uses. -/
+theorem step_error (r err : ℕ → ℝ) (n : ℕ) (a : ℝ)
+    (again : r (n+1) = r 0) (pos : 0 ≤ 1-a)
+    (use : ∀ k ≤ n, r k ≤ r 0 → r (k+1) ≤ (1-a)*r k + err k) :
+    ∃ k ≤ n, r k ≤ r 0 ∧ a*r 0 ≤ err k := by
+  obtain ⟨k,h,t,v⟩ := at_boundary r n again
+  exact ⟨k,h,t,by nlinarith [use k h t, mul_le_mul_of_nonneg_left t pos]⟩
+
+theorem one_word [Finite X] (p : X ≃ X) (f : Y → Y) (old : Y → X)
+    (same : ∀ y, old (f y) = p (old y)) (start : Y) (s : X → ℝ) (a : ℝ)
+    (pos : 0 ≤ 1-a) :
+    ∃ k : ℕ, let y := f^[k] start
+             s (old y) ≤ s (old start) ∧
+             a*s (old start) ≤ s (old (f y)) - (1-a)*s (old y) := by
+  obtain ⟨n,ht⟩ := returns p f old same start
+  let r := fun k => s (old (f^[k] start))
+  obtain ⟨k,_,h,b⟩ := step_error r (fun k => r (k+1)-(1-a)*r k)
+    n a (congrArg s ht) pos (by intros; linarith)
+  refine ⟨k,h,?_⟩
+  unfold r at b
+  rw [Function.iterate_succ_apply'] at b
+  exact b
+
+/-- One old yes/no question suffices. The tests at a given time k use
+    the same procedure on any two earlier presentations. The history
+    state Y may change and may be infinite. -/
+theorem previous (f : Y → Y) (onto : Function.Surjective f) (old : Y → X)
+    (p : Y → Prop) (s : Y) (n : ℕ)
+    (kept : ∀ k ≤ n, ∀ u v, old u = old v → (p (f^[k] u) ↔ p (f^[k] v)))
+    (yes : p s) (no : ∀ k, 0 < k → k ≤ n → ¬p (f^[k] s)) :
+    ∃ pre : Fin (n+1) → Y, (∀ i, f^[i.val] (pre i) = s) ∧
+      Function.Injective (old ∘ pre) := by
+  choose pre back using fun i : Fin (n+1) => (onto.iterate i.val) s
+  have ne : ∀ a b : Fin (n+1), a.val < b.val → old (pre a) ≠ old (pre b) := by
+    intro a b lt eq
+    have transfer : p (f^[b.val] (pre a)) := by
+      apply (kept b.val (by omega) (pre a) (pre b) eq).mpr
+      rwa [back]
+    have zero := no (b.val - a.val) (by omega) (by omega)
+    rw [← Nat.sub_add_cancel lt.le, Function.iterate_add_apply, back] at transfer
+    exact zero transfer
+  refine ⟨pre,back,?_⟩
+  intro a b same
+  by_contra diff
+  rcases lt_or_gt_of_ne diff with lt | gt
+  · exact ne a b lt same
+  · exact ne b a gt same.symm
+
+/-- Forward version. Only the question about the old threshold has to
+    be recoverable, not the complete history. A common reading after
+    k uses is needed only on the reached later answers. -/
+theorem forward (n : ℕ) (read : ℕ → X → Prop) (z : ℕ → X) (p : ℕ → Prop)
+    (earlier : ∀ i j, i ≤ j → j ≤ n → (read i (z j) ↔ p (j-i)))
+    (yes : p 0) (no : ∀ k, 0 < k → k ≤ n → ¬p k) :
+    Function.Injective (fun i : Fin (n+1) => z i.val) := by
+  have aux : ∀ i j : Fin (n+1), i < j → z i.val ≠ z j.val := by
+    intro i j lt eq
+    have a := (earlier i.val i.val le_rfl (by omega)).mpr (by rwa [Nat.sub_self])
+    rw [eq] at a
+    exact no (j.val-i.val) (by omega) (by omega)
+      ((earlier i.val j.val (by omega) (by omega)).mp a)
+  intro i j eq
+  by_contra diff
+  exact (lt_or_gt_of_ne diff).elim (fun h => aux i j h eq) (fun h => aux j i h eq.symm)
+
+theorem old_question [Fintype X] (n : ℕ) (size : Fintype.card X ≤ n)
+    (read : ℕ → X → Prop) (z : ℕ → X) (p : ℕ → Prop)
+    (earlier : ∀ i j, i ≤ j → j ≤ n → (read i (z j) ↔ p (j-i))) (yes : p 0) :
+    ∃ k, 0 < k ∧ k ≤ n ∧ p k := by
+  by_contra! no
+  have large := Fintype.card_le_of_injective _ (forward n read z p earlier yes no)
+  rw [Fintype.card_fin] at large
+  omega
+
+/-- There is no accumulation factor equal to the duration of the
+    proof. One step inside the old radius incurs the entire gap. -/
+theorem gap [Fintype X] (n : ℕ) (size : Fintype.card X ≤ n)
+    (read : ℕ → X → Prop) (z : ℕ → X) (p : ℕ → Prop)
+    (earlier : ∀ i j, i ≤ j → j ≤ n → (read i (z j) ↔ p (j-i))) (yes : p 0)
+    (r : ℕ → ℝ) (a δ : ℝ) (pos : 0 ≤ 1-a) (nonneg : 0 ≤ δ)
+    (test : ∀ j ≤ n, p j → r 0 - δ ≤ r j) :
+    ∃ k < n, r k ≤ r 0 ∧ a*r 0 - δ ≤ r (k+1) - (1-a)*r k := by
+  obtain ⟨j,jp,jn,y⟩ := old_question n size read z p earlier yes
+  by_contra! bad
+  have below : ∀ k < n, r (k+1) < r 0-δ := by
+    intro k
+    induction k with
+    | zero =>
+      intro h
+      linarith [bad 0 h le_rfl]
+    | succ k ih =>
+      intro h
+      have small : r (k+1) ≤ r 0 := by linarith [ih (by omega)]
+      linarith [bad _ h small,mul_le_mul_of_nonneg_left small pos]
+  obtain ⟨i,rfl⟩ := Nat.exists_eq_succ_of_ne_zero jp.ne'
+  exact not_lt.mpr (test _ jn y) (below i jn)
+
+variable {A J : Type*}
+
+/-- In the actual full return the labels stay fixed, and the change
+    in all borrowed signs is a function of those labels alone. -/
+def update (g : A → J → Bool) (x : A × (J → Bool)) :=
+  (x.1,fun j => x.2 j ^^ g x.1 j)
+
+theorem combine (g h : A → J → Bool) :
+    update h ∘ update g = update (fun a j => g a j ^^ h a j) := by
+  funext x
+  simp only [update,Function.comp_apply,Bool.xor_assoc]
+
+theorem twice (g : A → J → Bool) (x : A × (J → Bool)) :
+    update g (update g x) = x := by
+  change (update g ∘ update g) x = x
+  rw [combine]
+  simp [update]
+
+theorem rename (g : A → J → Bool) (p : A ≃ A) (r : J ≃ J) (x : A × (J → Bool)) :
+    let y := update g (p x.1, x.2 ∘ r)
+    (p.symm y.1, y.2 ∘ r.symm) =
+      update (fun a j => g (p a) (r.symm j)) x := by
+  simp [update, Function.comp_def]
+
+theorem fixed_answer (g h : A → J → Bool) (x : A × (J → Bool)) (i : J) :
+    ((update h (update g x)).2 i = (update g x).2 i) ↔
+      ((update h x).2 i = x.2 i) := by
+  simp only [update]
+  cases g x.1 i <;> cases h x.1 i <;> cases x.2 i <;> decide
+
+/-- The recorded answer to the question whether a sign stayed is
+    unchanged upon reissue. An actual increment must reverse. -/
+theorem same_value (f : X → X) (r d : X → ℝ) (s : X)
+    (back : f (f s) = s) (yes : d (f s) = d s) :
+    2 * |d s| ≤ |r (f s)-r s-d s| + |r (f (f s))-r (f s)-d (f s)| := by
+  rw [yes,back]
+  have a := abs_add_le (r (f s)-r s-d s) (r s-r (f s)-d s)
+  rw [show (r (f s)-r s-d s)+(r s-r (f s)-d s) = -(2*d s) from by ring,
+    abs_neg,abs_mul,abs_of_pos (by norm_num : (0:ℝ) < 2)] at a
+  exact a
+
+/-- Even an unlimited internal history cannot pay for a steady
+    same-signed discrepancy out of a fixed earlier list. -/
+theorem limited (m a : ℕ) (d : ℤ) (r : ℕ → ℤ)
+    (lo : -(m : ℤ) ≤ r 0) (hi : r 0 ≤ m)
+    (lo' : -(m : ℤ) ≤ r (2*m+1)) (hi' : r (2*m+1) ≤ m)
+    (charge : ∀ k < 2*m+1, |r (k+1)-r k-d| ≤ a) : |d| ≤ a := by
+  rw [abs_le]
+  constructor
+  · by_contra h
+    have drop : ∀ j ≤ 2*m+1, r j ≤ r 0 - j := by
+      intro j
+      induction j with
+      | zero => simp
+      | succ j ih =>
+        intro hj
+        have t := abs_le.mp (charge j hj)
+        have s := ih (by omega)
+        omega
+    have fin := drop _ le_rfl
+    omega
+  · by_contra h
+    have rise : ∀ j ≤ 2*m+1, r 0 + j ≤ r j := by
+      intro j
+      induction j with
+      | zero => simp
+      | succ j ih =>
+        intro hj
+        have t := abs_le.mp (charge j hj)
+        have s := ih (by omega)
+        omega
+    have fin := rise _ le_rfl
+    omega
+
+/-- The two old assertions, read after each use of the proof.
+    The labels, the two tests and the hidden history can all vary. -/
+structure OnList (q : Reading) where
+  first : ℕ → Finset (Fin q.size)
+  second : ℕ → Finset (Fin q.size)
+  counted : ∀ k < 2*q.size+1,
+    |(((first (k+1)).card : ℤ) - (second (k+1)).card)
+      - ((first k).card - ((second k).card : ℤ))
+      - ((q.left.card : ℤ) - q.right.card)| ≤ q.last.card
+
+theorem on_list {q : Reading} (p : OnList q) : q.bound := by
+  let r := fun k => ((p.first k).card : ℤ) - (p.second k).card
+  have width : ∀ k, -(q.size : ℤ) ≤ r k ∧ r k ≤ q.size := by
+    intro k
+    have h := Finset.card_le_univ (p.first k)
+    have g := Finset.card_le_univ (p.second k)
+    rw [Fintype.card_fin] at h g
+    dsimp [r]
+    omega
+  have b := abs_le.mp (limited q.size q.last.card ((q.left.card : ℤ) - q.right.card)
+    r (width _).1 (width _).2 (width _).1 (width _).2 p.counted)
+  unfold Reading.bound
+  omega
+
+theorem on_family (F : Family) (limits : F.Limits)
+    (t : F.Tape) (x : F.Field) (tends : F.tends t x)
+    (right : ∀ n, Function.RightInverse (F.stage t n).lift (F.stage t n).project)
+    (uses : F.tests t (fun q => Nonempty (OnList q))) : F.solves x := by
+  apply limits.forward t x tends
+  apply F.source_of_counts limits.count t right
+  exact fun n c i sign => on_list (uses n c i sign).some
+
+/-- A bare existence quantifier over suitable lists is circular.
+    To use the result one has to produce the actual two readings
+    and the comparison in 'counted' before using the equations. -/
+theorem lists_iff (q : Reading) : Nonempty (OnList q) ↔ q.bound := by
+  refine ⟨fun h => on_list h.some, fun b => ?_⟩
+  unfold Reading.bound at b
+  refine ⟨⟨fun _ => ∅,fun _ => ∅,?_⟩⟩
+  intro k hk
+  rw [abs_le]
+  simp only [Finset.card_empty]
+  omega
+
+theorem reference (f : X → X) (b : X → Bool) (x : X) (back : f (f x) = x) :
+    let first : ℤ := if b x = b (f x) then 1 else 0
+    let fixed : ℤ := if b x = b (f (f x)) then 1 else 0
+    let new : ℤ := if b (f x) = b (f (f x)) then 1 else 0
+    (new-1) - (fixed-first) = 2*(first-1) := by
+  rw [back]
+  by_cases h : b x = b (f x)
+  · simp [h]
+  · simp [h,Ne.symm h]
+
+theorem radius_bound [Fintype X] (n : ℕ) (size : Fintype.card X ≤ n)
+    (read : ℕ → X → Prop) (z : ℕ → X) (p : ℕ → Prop)
+    (earlier : ∀ i j, i ≤ j → j ≤ n → (read i (z j) ↔ p (j-i))) (yes : p 0)
+    (r : ℕ → ℝ) (t tr δ ε : ℝ) (ht : 0 < t)
+    (pos : 0 ≤ 1-4*t*|tr|) (nonneg : 0 ≤ δ)
+    (test : ∀ j ≤ n, p j → r 0 - t*δ ≤ r j)
+    (steps : ∀ k < n, r k ≤ r 0 →
+      r (k+1) ≤ (1-4*t*|tr|)*r k + t*ε) :
+    4 * |tr| * r 0 ≤ ε+δ := by
+  obtain ⟨k,h,small,g⟩ := gap n size read z p earlier yes r _ (t*δ)
+    pos (mul_nonneg ht.le nonneg) test
+  apply le_of_mul_le_mul_left _ ht
+  linarith [steps _ h small]
+
+end RepeatCase
+
 end D0.GRFinish

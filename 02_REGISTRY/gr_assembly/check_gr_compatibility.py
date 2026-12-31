@@ -2265,6 +2265,66 @@ def joint_checks(n, read):
     return direct
 
 
+def two_uses_of_polarity():
+    """Continue the same old question, with the first reference fixed,
+    or ask about the latest change. No selection of an initial polarity.
+    """
+    def applied(start, changes):
+        return tuple(b ^ d for b,d in zip(start,changes))
+    def count(origin, end):
+        return int(origin[0] == end[0])-int(origin[1] == end[1])
+    out = {}
+    for origin, change in product(product(range(2),repeat=2), repeat=2):
+        middle = applied(origin,change)
+        back = applied(middle,change)
+        require(back == origin, "two applications to the same old labels")
+        first = count(origin,middle)-count(origin,origin)
+        fixed = count(origin,back)-count(origin,middle)
+        new = count(middle,back)-count(middle,middle)
+        require(fixed == -first and new == first, "keep the earlier account separate")
+        status = tuple(1-d for d in change)
+        use = (first,fixed,new)
+        require(out.setdefault(status,use) == use, "every possible old polarity")
+    return out
+
+
+def old_reference(rows, gain, n):
+    counts = two_uses_of_polarity()
+    peak = 0
+    for up,down in rows.values():
+        # In the code 'up' is from the old negative sign to the
+        # changed positive sign. Divide out the common multiplicities.
+        before, retained, again = [
+            2*(up*p+down*q) for p,q in zip(counts[0,1],counts[1,0])]
+        require(before == 2*(down-up) == again and 2*before == again-retained,
+                "return to the first reading on each signed list")
+        peak = max(peak, Q(abs(again-retained),gain))
+    print("two references",n,"difference",float(peak))
+    return peak
+
+
+def old_renamings():
+    """Use the same four rows, including the row for agreement.
+    Three places after one loss and four for the change of a unit.
+    """
+    base = [(0,0,0),(1,1,0),(0,1,1),(1,0,1)]
+    cycle = [(c,d,a) for a,c,d in base]
+    three = sp.eye(4)[:,[base.index(x) for x in cycle]][1:,1:]
+    changes = [sp.eye(4)[:,[k ^ r for k in axes]] for r in axes]
+    flips = [sp.eye(4)] + [sp.diag(*[(-1)**x[i] for x in base]) for i in range(3)]
+    for d in (3,4):
+        turns = [three**i for i in range(3)] if d == 3 else changes
+        words = [p*g[4-d:,4-d:] for p in turns for g in flips]
+        k = sp.Matrix(d,d,sp.symbols("slot:"+str(d*d)))
+        whole = sp.zeros(d)
+        for word in words:
+            require(word.T*word == sp.eye(d), "old permutation with signs")
+            whole += word*k*word.T
+        require(len(words) == 4*d and whole == 4*sp.trace(k)*sp.eye(d),
+                "every entry, before the field equations")
+    print("opposing roles",len(turns)*len(flips),"or",3*len(flips),"at one old case")
+
+
 def signed_checks():
     # Recorded probes only. Use exactly the original widths (П9).
     for n in (16384, 16, 64, 256, 1024):
@@ -2303,6 +2363,7 @@ def signed_checks():
         gain = 32*(2*T)**4//n**8
         delta = max(Q(2*abs(up-down), gain) for up, down in rows.values())
         gross = max(Q(2*(up+down), gain) for up, down in rows.values())
+        require(old_reference(rows,gain,n) == 2*delta, "the original gain, all 148 submissions")
         require(gross > 1 and (vacuum or 0 < delta < Q(1, n**2)), "separate normalized source")
         print(n, "signed transitions, both", sum(min(a, b)>0 for a, b in rows.values()),
               "unbalanced", sum(a!=b for a, b in rows.values()),
@@ -2312,6 +2373,7 @@ def signed_checks():
 def replay():
     passive_frames()
     pair_orders()
+    old_renamings()
     pair_density()
     old_use_equations()
     measure_pair()
