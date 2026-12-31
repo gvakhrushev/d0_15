@@ -6686,4 +6686,423 @@ end Balance
 
 end Essential
 
+namespace SharedReason
+open Discharge
+
+variable {H Y : Type}
+
+/-- H can be a set of *available* future uses of any size. Agreement
+    at even one fixed verdict rules out a mere simultaneous reversal. -/
+structure Answers (H : Type) where
+  same : Bool → H
+  deny : H → H
+  left : H → Bool
+  right : H → Bool
+  first : ∀ b, left (same b) = b
+  second : ∀ b, right (same b) = b
+  l : ∀ h, left (deny h) = !(left h)
+  r : ∀ h, right (deny h) = !(right h)
+
+def whole (u v : H → Bool) : Prop :=
+  ∀ i j, ∃ h, u h = i ∧ v h = j
+
+def follows (u : H → Bool) (f : H → Y) : Prop :=
+  ∀ h k, u h = u k → f h = f k
+
+def changes (f : H → Y) : Prop := ∃ h k, f h ≠ f k
+
+def common (u v : H → Bool) :=
+  ∃ f : H → Bool, changes f ∧ follows u f ∧ follows v f
+
+theorem cross {u v : H → Bool} (all : whole u v) {f : H → Y}
+    (l : follows u f) (r : follows v f) (h k : H) : f h = f k := by
+  obtain ⟨g,a,b⟩ := all (u h) (v k)
+  exact (l h g a.symm).trans (r g k b)
+
+theorem square (s : Answers H) (d : s.left ≠ s.right) :
+    whole s.left s.right := by
+  obtain ⟨h,a⟩ := Function.ne_iff.mp d
+  intro i j
+  by_cases e : i = j
+  · exact ⟨s.same i,s.first i,(s.second i).trans e⟩
+  by_cases c : s.left h = i
+  · refine ⟨h,c,?_⟩
+    revert a e c
+    cases s.left h <;> cases s.right h <;> cases i <;> cases j <;> decide
+  refine ⟨s.deny h,?_⟩
+  rw [s.l,s.r]
+  revert a e c
+  cases s.left h <;> cases s.right h <;> cases i <;> cases j <;> decide
+
+theorem required (s : Answers H) {f : H → Y} (d : changes f)
+    (l : follows s.left f) (r : follows s.right f) :
+    s.left = s.right := by
+  by_contra n
+  obtain ⟨h,k,a⟩ := d
+  exact a (cross (square s n) l r h k)
+
+theorem one (s : Answers H) : common s.left s.right ↔ s.left = s.right := by
+  constructor
+  · rintro ⟨f,d,l,r⟩
+    exact required s d l r
+  intro e
+  exact ⟨s.left,⟨s.same false,s.same true,by simp [s.first]⟩,
+    fun _ _ d => d,by rw [e];exact fun _ _ d => d⟩
+
+/-- If a retained fact uses extra data on the right, inspect the
+    right input at *either* fixed value. Different values on the left
+    must then be separated by the extra data alone. -/
+theorem extra {u v : H → Bool} {z : H → Y} (all : whole u v)
+    (correct : ∀ h k, z h = z k → v h = v k → u h = u k)
+    (t : Bool) :
+    ∃ h k, v h = t ∧ v k = t ∧ u h ≠ u k ∧ z h ≠ z k := by
+  obtain ⟨h,a,b⟩ := all false t
+  obtain ⟨k,c,d⟩ := all true t
+  have e : u h ≠ u k := by simp [a,c]
+  exact ⟨h,k,b,d,e,fun n => e (correct h k n (b.trans d.symm))⟩
+
+/-- Two branches inside one already named proof. -/
+def ask (m : Bool) (h : Branches) := h m
+def pair (b c : Bool) : Answers Branches :=
+  ⟨fixed,deny,ask b,ask c,fun _ => rfl,fun _ => rfl,fun _ => rfl,fun _ => rfl⟩
+
+theorem fixedUse (b c : Bool) :
+    common (ask b) (ask c) ↔ b = c := by
+  change common (pair b c).left (pair b c).right ↔ _
+  rw [one]
+  exact ⟨fun h => congrFun h id, fun e => by subst c;rfl⟩
+
+def holds (b : Bool) (f : Branches → Y) :=
+  ∀ h, f (mark b h) = f h
+
+theorem bothWays (b : Bool) (f : Branches → Y) :
+    holds b f ↔ follows (ask b) f := by
+  refine ⟨fun t h k a => ?_,fun t h => t _ _ (by simp [ask,mark])⟩
+  by_cases z : h = k
+  · rw [z]
+  have e := (mark_unique b k h).mpr ⟨a,z⟩
+  rw [e,t]
+
+def survives (b c : Bool) := ∃ f : Branches → Bool, changes f ∧ holds b f ∧ holds c f
+
+theorem two (b c : Bool) : survives b c ↔ b = c := by
+  rw [← fixedUse]
+  simp only [survives,common,bothWays]
+
+/-- Compare the *unordered* pair of two incoming proofs.
+    Forget even which one was the conditional proof. -/
+def alternatives (b : Bool) (h : Branches) : Set Branches :=
+  {k | h = k ∨ mark b h = k}
+
+theorem unlabelled (b : Bool) (h k : Branches) :
+    alternatives b h = alternatives b k ↔ h b = k b := by
+  constructor
+  · intro e
+    have m : k ∈ alternatives b h := by rw [e];exact .inl rfl
+    rcases m with rfl|e
+    · rfl
+    rw [← e]
+    simp [mark]
+  intro e
+  by_cases hk : k = h
+  · rw [hk]
+  have p := (mark_unique b h k).mpr ⟨e.symm,hk⟩
+  rw [p]
+  ext x
+  simp only [alternatives,Set.mem_setOf_eq,mark_involutive b h,or_comm]
+
+def affirmed (F : Branches → Y) := ∀ h, F h ≠ F (deny h)
+
+def test (a : Bool) := if a then deny id else (id : Branches)
+
+theorem opposites (F : Branches → Y) (diff : affirmed F)
+    (b c i j : Bool)
+    (l : F (test i) = F (fixed (test i b)))
+    (r : F (test j) = F (fixed (test j c))) : b = c := by
+  have a : F (fixed false) ≠ F (fixed true) := diff (fixed false)
+  have d : F (test false) ≠ F (test true) := diff id
+  revert l r
+  cases i <;> cases j <;> cases b <;> cases c <;>
+    simp only [test, deny, id_eq, if_true,Bool.not_false,Bool.not_true] at * <;>
+    grind
+
+/-- Keeping any varying fact on three of the four actual contractions
+    suffices. The omitted one can be on either side, in either order. -/
+theorem three (F : Branches → Y) (d : changes F) (b c : Bool)
+    (l : holds b F)
+    (i : Bool) (r : F (test i) = F (fixed (test i c))) : b = c := by
+  by_contra bc
+  have t := (bothWays b F).mp l
+  have k (h : Branches) : F h = F (fixed (h b)) := t _ _ rfl
+  have eq := (k (test i)).symm.trans r
+  have a : F (fixed false) = F (fixed true) := by
+    revert eq bc
+    cases b <;> cases c <;> cases i <;> simp [test,deny] <;> grind
+  obtain ⟨h,x,hx⟩ := d
+  apply hx
+  rw [k h,k x]
+  cases h b <;> cases x b <;> simp [a]
+
+/- Reconstruct the literal selection at either end of a single
+    actual application. Each of the four records occurs on entry. -/
+open SameArgument
+variable {A : Type}
+
+def input (m : Bool) (p : A × A) (h : Branches) := opening m (p,h)
+
+theorem coming (m : Bool) (B : A × A → Bool) (p : A × A) (h : Branches) :
+    opening m (input m p h) = (p,h) ∧
+    step m B (input m p h) = input m p (mark (B p) h) := by
+  simp [input,step,swap_twice,applyAt]
+
+theorem origin {a c : A} (diff : a ≠ c)
+    (m : Bool) (h k : Branches) :
+    (input m (a,c) h).1.1 = (input m (a,c) k).1.1 ↔ h m = k m := by
+  cases e : h m <;> cases i : k m <;>
+    simp [input,opening,exchange,pass,e,i,diff,diff.symm]
+
+theorem initial {a c : A} (diff : a ≠ c)
+    (m b : Bool) (h : Branches) :
+    (input m (a,c) h).1.1 = (input m (a,c) (mark b h)).1.1 ↔ b = m := by
+  rw [origin diff]
+  by_cases e : m = b <;> simp [mark,e,Ne.symm]
+
+/-- Losing the entire choice of names can mask this on both
+    argument values, even on the whole conditional expression. -/
+theorem expression (m : Bool) (B : A × A → Bool) (x : Term A) (q : Bool) :
+    useAt (step m B x).2 q (step m B x).1 = useAt (mark m x.2) q x.1 := by
+  rw [single_step]
+  generalize B (opening m x).1 = b
+  rcases x with ⟨⟨a,c⟩,h⟩
+  cases m <;> cases b <;> cases q <;> cases l : h false <;> cases d : h true <;> simp [useAt,mark,pass,l,d]
+
+open LastQuestion
+variable {q : Reading}
+
+/-- Each price comparison counts occasions with a nontrivial
+    common logical consequence, without an orientation on it. -/
+theorem names (t : Checks q) (i : Fin q.size) :
+    (t.left i ∈ q.left ↔ survives (t.b i) (t.answer i false)) ∧
+    (t.right i ∈ q.right ↔ survives (t.b i) (t.answer i true)) := by
+  rw [two,two,t.l,t.r]
+  exact ⟨Iff.rfl,Iff.rfl⟩
+
+def keep (t : Checks q) :=
+  ∀ i ∉ q.last, survives (t.answer i false) (t.answer i true)
+
+theorem exact_bound (t : Checks q) (h : keep t) : q.bound := by
+  have test : ∀ i ∉ q.last,
+      (i ∈ q.left.map t.left.symm.toEmbedding ↔
+       i ∈ q.right.map t.right.symm.toEmbedding) := by
+    intro i hi
+    have a : t.left i ∈ q.left ↔ t.right i ∈ q.right := by
+      rw [(names t i).1,(names t i).2,(two _ _).mp (h i hi)]
+    simpa using a
+  simpa [Reading.bound] using D0GRExecution.kept_count_bound _ _ q.last test
+
+/-- At an offending argument the two usable values determine
+    every conditional, and no nonconstant fact survives both. -/
+theorem not_shared (t : Checks q) (h : ¬ keep t) :
+    ∃ i, i ∉ q.last ∧
+       (∀ f : Branches → Y, holds (t.answer i false) f → holds (t.answer i true) f →
+         ∀ g k, f g = f k) ∧
+       Function.Bijective (fun g : Branches => (g (t.answer i false),g (t.answer i true))) := by
+  unfold keep at h
+  push Not at h
+  obtain ⟨i,u,d⟩ := h
+  have sep := mt (two _ _).mpr d
+  have all := square (pair (t.answer i false) (t.answer i true)) (fun e => sep (congrFun e id))
+  refine ⟨i,u,fun f l r => cross all ((bothWays _ _).mp l) ((bothWays _ _).mp r),?_,?_⟩
+  · intro g k e
+    funext a
+    have s := congrArg Prod.fst e
+    have j := congrArg Prod.snd e
+    have k₀ : a = t.answer i false ∨ a = t.answer i true := by
+      revert sep
+      cases a <;> cases t.answer i false <;> cases t.answer i true <;> decide
+    rcases k₀ with l|l
+    · rw [l]
+      exact s
+    rw [l]
+    exact j
+  · rintro ⟨a,b⟩
+    obtain ⟨g,e,l⟩ := all a b
+    exact ⟨g,Prod.ext e l⟩
+
+variable {F : Family} {t : F.Tape}
+
+/-- The actual inputs must be among the experiments of the family.
+    One common fact per interior argument in a single copy on
+    a single side per field coordinate suffices. -/
+def grounded (p : Centres F t) (n : ℕ) :=
+  ∀ c i, ∃ j u, p.site n j = p.site n c ∧
+    ∃ b, p.actual n j i u = some b ∧ keep b
+
+theorem all_rows (p : Centres F t) (n : ℕ) (h : grounded p n) (c i u) :
+    |difference (F.question t n c i u) (p.factor n c i u)| ≤
+      p.tolerance n + 2 * p.gap n := by
+  obtain ⟨j,v,e,b,_,a⟩ := h c i
+  have one := (estimate _ _ (p.positive n j i v) (exact_bound b a)).trans (p.terminal n j i v)
+  have first := abs_le.mp (p.common n j i v)
+  have other := abs_le.mp (p.common n c i u)
+  rw [e] at first
+  linarith
+
+theorem total (p : Centres F t) (h : ∀ᶠ n in atTop, grounded p n) : F.stationary t := by
+  have small := (tendsto_const_nhds (x := p.C) |>.mul
+    (p.shrinks.add ((tendsto_const_nhds (x := (2:ℝ))).mul p.close))).add p.remainder
+  simp only [mul_zero,add_zero] at small
+  unfold Family.stationary Family.small
+  refine squeeze_zero' (Eventually.of_forall fun _ => by positivity) ?_ small
+  filter_upwards [h] with n hn
+  exact p.norm n _ (all_rows p n hn)
+
+theorem family (F : Family) (limits : F.Limits) (work : F.Work)
+    (data : ∀ t, F.issued t → Centres F t)
+    (issued : ∀ t h, ∀ᶠ n in atTop, grounded (data t h) n)
+    (build : ∀ t, F.liftCandidate t → F.tests t Reading.possible → F.issued t) :
+    F.Conclusion :=
+  conclusion F limits work (fun t h => total (data t h) (issued t h)) build
+
+theorem obstruction (p : Centres F t) (limits : F.Limits) (work : F.Work)
+    (x : F.Field) (toward : F.tends t x) (no : ¬ F.solves x) :
+    ∃ᶠ n in atTop, ∃ j i, ∀ c u, p.site n c = p.site n j →
+        ∀ b, p.actual n c i u = some b → ¬ keep b := by
+  intro h
+  apply no
+  apply limits.forward _ _ toward (F.recoverSource work _ (total p ?_))
+  filter_upwards [h] with n hn
+  unfold grounded
+  push Not at hn
+  exact hn
+
+section AnyPresentation
+
+/-- Even a single common, nonconstant consequence forces equality of
+    the two partitions. There need not be a common name for 'true'. -/
+theorem complete {u : H → Bool} {f : H → Y} (d : changes f)
+    (e : follows u f) (x y : H) : f x = f y ↔ u x = u y := by
+  refine ⟨fun a => ?_, e x y⟩
+  by_contra ne
+  have t (w : H) : f w = f y := by
+    have q : u w = u x ∨ u w = u y := by
+      revert ne
+      cases u w <;> cases u x <;> cases u y <;> decide
+    rcases q with r|r
+    · exact (e w x r).trans a
+    exact e w y r
+  obtain ⟨b,c,r⟩ := d
+  exact r ((t b).trans (t c).symm)
+
+theorem same_test {u v : H → Bool} (a : common u v) (x y : H) :
+    u x = u y ↔ v x = v y := by
+  obtain ⟨f,d,k,t⟩ := a
+  exact (complete d k x y).symm.trans (complete d t x y)
+
+def selected (s : H → Branches) (i : Bool) := fun h => s h i
+def mixed (s : H → Branches) :=
+  (∃ h, s h false = s h true) ∧ ∃ k, s k false ≠ s k true
+
+/-- One conditional and one closed argument *on the target* suffice
+    to transport a positive item in the original count. The relation
+    consists of arbitrary pairs of actual, possibly repeated uses. -/
+theorem transfer (p q : H → Branches) (b B c C : Bool)
+    (old : common (selected p b) (selected q c))
+    (used : common (selected p B) (selected q C))
+    (both : mixed q) (eq : b = B) : c = C := by
+  subst B
+  obtain ⟨⟨h,a⟩,⟨k,d⟩⟩ := both
+  have test : q h c = q k c ↔ q h C = q k C :=
+    (same_test old h k).symm.trans (same_test used h k)
+  revert test
+  cases c <;> cases C <;> simp [a] <;>
+    revert d <;> cases q h true <;> cases q k false <;> cases q k true <;> decide
+
+theorem equivalent (p q : H → Branches) (b B c C : Bool)
+    (old : common (selected p b) (selected q c))
+    (used : common (selected p B) (selected q C))
+    (l : mixed p) (r : mixed q) : b = B ↔ c = C := by
+  have rev {u v : H → Bool} (t : common u v) : common v u := by
+    obtain ⟨f,d,x,y⟩ := t
+    exact ⟨f,d,y,x⟩
+  exact ⟨transfer p q b B c C old used r,transfer q p c C b B (rev old) (rev used) l⟩
+
+end AnyPresentation
+
+/-- No common ordering, direction of the two readings or bijection of
+    the arguments. The elements of H are jointly admitted uses. -/
+def link (b B c C : Bool) : Prop :=
+  ∃ (D : Type) (p q : D → Branches), mixed q ∧
+    common (selected p b) (selected q c) ∧ common (selected p B) (selected q C)
+
+theorem connected (t : Checks q)
+    (h : ∀ i ∉ q.last, link (t.b i) (t.answer i false) (t.b i) (t.answer i true) ∧
+      link (t.b i) (t.answer i true) (t.b i) (t.answer i false)) : keep t := by
+  intro i hi
+  have get {a A b B : Bool} (w : link a A b B) : a = A → b = B := by
+    obtain ⟨_,l,r,m,k,s⟩ := w
+    exact transfer _ _ _ _ _ _ k s m
+  have k := h i hi
+  rw [two]
+  have l := get k.1
+  have s := get k.2
+  revert l s
+  cases t.answer i false <;> cases t.answer i true <;> cases t.b i <;> decide
+
+open UnnamedAnswers FullOpposition
+
+/-- One direction only, with no requirement to match the cases *inside*
+    either admitted set. Pair the submitted whole names at the outset,
+    leaving the terminal margin untested. -/
+structure Pairing (q : Reading) (o : Bool) where
+  l : Equiv.Perm (Fin q.size)
+  r : Equiv.Perm (Fin q.size)
+  before : Fin q.size → Bool
+  after : Fin q.size → Bool
+  previous : Fin q.size → Bool
+  latest : Fin q.size → Bool
+  a : ∀ i, l i ∈ present q o ↔ before i = after i
+  b : ∀ i, r i ∈ nearby q o ↔ previous i = latest i
+  possible : ∀ i ∉ q.last, link (before i) (after i) (previous i) (latest i)
+
+variable {o : Bool}
+
+theorem forward (x : Pairing q o) :
+    (present q o).card ≤ (nearby q o).card + q.last.card := by
+  let a := (present q o).map x.l.symm.toEmbedding
+  let b := (nearby q o).map x.r.symm.toEmbedding
+  have sub : a ⊆ b ∪ q.last := by
+    intro i hi
+    by_cases t : i ∈ q.last
+    · exact Finset.mem_union.mpr (Or.inr t)
+    obtain ⟨D,p,r,m,k,s⟩ := x.possible i t
+    have eq := (x.b i).mpr (transfer _ _ _ _ _ _ k s m
+       ((x.a i).mp (by simpa [a] using hi)))
+    exact Finset.mem_union.mpr (Or.inl (by simpa [b] using eq))
+  simpa [a,b] using (Finset.card_le_card sub).trans (Finset.card_union_le b q.last)
+
+theorem whole_count (p : Whole q o) (x : Pairing q o) :
+    FullOpposition.carry p.use p.other (8*q.last.card) := by
+  rw [p.single]
+  have h := forward x
+  omega
+
+def fromPairs (p : Actual F t) (n : ℕ) :=
+  ∀ c i, ∃ j, p.v.p.site n j = p.v.p.site n c ∧
+    ∀ u, Nonempty (Pairing (F.question t n j i u) ((p.v.row n j i).atCentre u))
+
+theorem one_way (F : Family) (limits : F.Limits) (work : F.Work)
+    (data : ∀ t, F.issued t → Actual F t)
+    (issued : ∀ t h, ∀ᶠ n in atTop, fromPairs (data t h) n)
+    (build : ∀ t, F.liftCandidate t → F.tests t Reading.possible → F.issued t) :
+    F.Conclusion := by
+  apply FullOpposition.family F limits work data _ build
+  intro t h
+  filter_upwards [issued t h] with n hn
+  intro c i
+  obtain ⟨j,g,k⟩ := hn c i
+  exact ⟨j,g,fun u => whole_count _ (k u).some⟩
+
+end SharedReason
+
 end D0.GRFinish

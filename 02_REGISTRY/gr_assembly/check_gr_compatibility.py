@@ -2482,6 +2482,72 @@ def no_second(rows,gain,n):
     return peak
 
 
+@lru_cache(None)
+def common_facts():
+    """Find the facts that can be established in both representations
+    on the actual *incoming* cases, including both constant arguments.
+    Neither binary answer is prescribed as affirmative.
+    """
+    bit = range(2)
+    forms = list(product(bit,repeat=2))
+    def pairs(b):
+        return [(i,forms.index(tuple(h[q]^(q!=b) for q in bit)))
+                for i,h in enumerate(forms) if h[0]!=h[1]]
+    def nonconstant(size):
+        for w in product(bit,repeat=size):
+            if len(set(w))==2:
+                yield w
+    def same(f,e):
+        return all(f[x]==f[y] for x,y in e)
+    usable = {}
+    for b,c in product(bit,repeat=2):
+        edges = pairs(b)+pairs(c)
+        facts = [f for f in nonconstant(4) if same(f,edges)]
+        usable[b,c] = int(bool(facts))
+        require(len(facts)==2*int(b==c),"common use of the two retained answers")
+        if not facts:
+            require({(h[b],h[c]) for h in forms}==set(forms),"both answers recover every rule")
+            require(all(not same(f,t) for f in nonconstant(4)
+                        for t in combinations(edges,3)),"three contractions of one old statement")
+            require(all(not same(f,(u,v)) for f in nonconstant(4)
+                        if f[0]!=f[3] and f[1]!=f[2]
+                        for u in pairs(b) for v in pairs(c)),"one test from each proof with opposition")
+    # A relation may have several partners on both sides.
+    choices = list(product(forms,repeat=2))
+    def where(test):
+        return sum(1<<j for j,(x,y) in enumerate(choices) if test(x,y))
+    rows = [where(lambda x,y:x[i]) for i in bit]
+    equality = [[where(lambda x,y:x[i]==y[j]) for j in bit] for i in bit]
+    changing = where(lambda x,y:y[0]!=y[1])
+    def splits(r,m):
+        return r&m!=0 and r&~m!=0
+    def old(r,i,j):
+        return splits(r,rows[i]) and not splits(r,equality[i][j])
+    total = transfer = 0
+    for r in range(1<<len(choices)):
+        total += 1
+        if not splits(r,changing):
+            continue
+        facts = [(i,j) for i,j in forms if old(r,i,j)]
+        for (b,c),(B,C) in product(facts,repeat=2):
+            transfer += 1
+            require(not usable[b,B] or usable[c,C],"unoriented implication on both uses")
+    print("common facts",total,"relations",transfer,"transfers")
+    return {(s,t):tuple(sum(usable[b,b^(1-k)] for b in bit) for k in (s,t))
+            for s,t in forms}
+
+
+def old_facts(rows,gain,n):
+    counts = common_facts()
+    peak = 0
+    for up,down in rows.values():
+        origin,end = [up*p+down*q for p,q in zip(counts[0,1],counts[1,0])]
+        require(end-origin==2*(up-down),"signed price from old statements alone")
+        peak = max(peak,Q(abs(end-origin),gain))
+    print("two applications before any later coding",n,"max / gain",float(peak))
+    return peak
+
+
 def old_implication():
     """One absent pair of old answers, on one earlier prefix.
     Use both actual preparations, and vary all borrowed letters.
@@ -2506,6 +2572,12 @@ def old_implication():
             y = (u,v,k,s)
             require(last(m,table,y)[0]==x, "fixed prefix and full restoration")
             require(u!=v or a==u, "both equal-letter cases")
+            for q in bit:
+                require((u,v)[k[q]]==(a,c)[h[q]^(q!=m)],
+                        "all uses of the combined expression can mask the old choice")
+            origin = work[k[m]]
+            require((origin==a)==(a==c or table[s][work[0]]==m),
+                    "same origin for both incoming arguments")
             graph.add((a,u))
             restorable &= seen.setdefault((u,k,s),a)==a
             n += 1
@@ -2798,6 +2870,7 @@ def signed_checks():
         gross = max(Q(2*(up+down), gain) for up, down in rows.values())
         require(1 < shifted_copy(n,read,rows,gain) < 3, "independent rounding on all 148 probes")
         require(loss_envelope(rows,gain,n)==delta, "both actual sides on each comparison")
+        require(old_facts(rows,gain,n)==delta, "all 148 responses from common consequences")
         require(repeated_response(rows,gain,n)==delta, "class change for the same step")
         require(no_second(rows,gain,n) == delta, "partners give the same 148 variations")
         require(old_reference(rows,gain,n) == 2*delta, "the original gain, all 148 submissions")
