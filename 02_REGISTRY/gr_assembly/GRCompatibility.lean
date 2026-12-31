@@ -7105,4 +7105,225 @@ theorem one_way (F : Family) (limits : F.Limits) (work : F.Work)
 
 end SharedReason
 
+namespace TrueCase
+open Discharge SharedReason LastQuestion
+
+/-- In §7.7ж.5 match like with like, then fill the remaining
+    ranks in order. No information on the order of the matches is used. -/
+def finalPart {N : ℕ} (a b : Finset (Fin N)) :=
+  ∀ i j : Fin N, i ≤ j → i ∈ a → i ∉ b → j ∈ a ∧ j ∉ b
+
+variable {N : ℕ} {a b : Finset (Fin N)}
+
+theorem final_gap (h : finalPart a b) (i : Fin N) :
+    (i ∈ a ∧ i ∉ b) ↔ (a \ b).card > N-1-i.val := by
+  constructor
+  · rintro ⟨p,q⟩
+    have l : Finset.Ici i ⊆ (a \ b) :=
+      fun j hj => Finset.mem_sdiff.mpr (h i j (Finset.mem_Ici.mp hj) p q)
+    have s := Finset.card_le_card l
+    rw [Fin.card_Ici] at s
+    omega
+  · intro s
+    by_contra c
+    have l : (a \ b) ⊆ Finset.Ioi i := by
+      intro j hj
+      refine Finset.mem_Ioi.mpr (lt_of_not_ge fun n => ?_)
+      exact c (h j i n (Finset.mem_sdiff.mp hj).1 (Finset.mem_sdiff.mp hj).2)
+    have d := Finset.card_le_card l
+    rw [Fin.card_Ioi] at d
+    omega
+
+theorem gap (l : finalPart a b) (r : finalPart b a) (i : Fin N) :
+    (i ∈ a ∧ i ∉ b) ↔ a.card > b.card + (N-1-i.val) := by
+  have comp : a ⊆ b ∨ b ⊆ a := by
+    by_cases t : a ⊆ b
+    · exact .inl t
+    right
+    rw [Finset.subset_iff] at t
+    push Not at t
+    obtain ⟨x,x₁,x₂⟩ := t
+    intro j hj
+    by_contra e
+    rcases le_total x j with k|k
+    · exact (l x j k x₁ x₂).2 hj
+    · exact (r j x k hj e).2 x₁
+  rcases comp with t|t
+  · have c := Finset.card_le_card t
+    exact ⟨fun h => False.elim (h.2 (t h.1)), fun n => by omega⟩
+  rw [final_gap l,Finset.card_sdiff_of_subset t]
+  omega
+
+theorem cut (l : finalPart a b) (r : finalPart b a) (i : Fin N) :
+    (i ∈ a ↔ i ∈ b) ↔ a.card ≤ b.card + (N-1-i.val) ∧
+      b.card ≤ a.card + (N-1-i.val) := by
+  have a₀ := gap l r i
+  have a₁ := gap r l i
+  grind
+
+variable {q : Reading}
+
+/-- One preassigned schedule, indexed on the positive entry of
+    the original word. Each rank stands for both old polarities.
+    Any repetitions, e.g. of all the borrowed letters, scale all
+    three sizes together. -/
+structure Ranks (q : Reading) where
+  size : ℕ
+  a : Finset (Fin size)
+  b : Finset (Fin size)
+  l : finalPart a b
+  r : finalPart b a
+  mult : ℕ
+  copies : 0 < mult
+  atRank : Fin size
+  all : q.size = 2*mult*size
+  first : q.left.card = 2*mult*a.card
+  second : q.right.card = 2*mult*b.card
+  last : q.last.card = 2*mult*(size-1-atRank.val)
+
+def encode (m s : Bool) := m ^^ (!s)
+def issued (x : Ranks q) (m : Bool) :=
+  encode (encode m (decide (x.atRank ∈ x.a))) (decide (x.atRank ∈ x.b))
+
+theorem signed (m a b : Bool) :
+    (encode (encode m a) b = m ↔ a = b) ∧
+    (encode (encode m a) b = true ↔ encode m a = b) := by
+  cases m <;> cases a <;> cases b <;> decide
+
+theorem bound (x : Ranks q) (m : Bool) : issued x m = m ↔ q.bound := by
+  have h : 0 < 2*x.mult := Nat.mul_pos (by decide) x.copies
+  have e : (issued x m = m) ↔ (x.atRank ∈ x.a ↔ x.atRank ∈ x.b) := by
+    rw [issued,(signed _ _ _).1]
+    simp
+  rw [e,cut x.l x.r,Reading.bound,x.first,x.second,x.last,
+      ← Nat.mul_add,← Nat.mul_add]
+  exact (and_congr (mul_le_mul_iff_right₀ h).symm (mul_le_mul_iff_right₀ h).symm)
+
+theorem truth (x : Ranks q) :
+    issued x false = true ↔
+      encode false (decide (x.atRank ∈ x.a)) = decide (x.atRank ∈ x.b) :=
+  (signed _ _ _).2
+
+theorem any_fact (x : Ranks q) :
+    survives false (issued x false) ↔ q.bound := by
+  rw [two,eq_comm,bound]
+
+theorem first_name (x : Ranks q) {A : Type} {a c : A} (diff : a ≠ c) :
+    (input false (a,c) id).1.1 =
+     (input false (a,c) (mark (issued x false) id)).1.1 ↔ q.bound := by
+  rw [initial diff, bound]
+
+theorem impossible (x : Ranks q) (d : ¬q.bound) :
+    issued x false = true ∧
+    mark (issued x false) id = fixed true ∧
+    (∀ f : Branches → Bool, holds false f → holds (issued x false) f →
+      ∀ i j, f i = f j) := by
+  have k := mt (bound x false).mp d
+  have r : issued x false = true := Bool.eq_true_of_not_eq_false k
+  refine ⟨r,?_,?_⟩
+  · rw [r]
+    funext i
+    cases i <;> rfl
+  intro f l s i j
+  by_contra e
+  exact d ((any_fact x).mp ⟨f,⟨i,j,e⟩,l,s⟩)
+
+/-- The occurrence is actually among the tests on this prefix.
+    The first list fixes the polarity before the last digit. The
+    computation of the other bit is needed only on the genuine input. -/
+structure Schedule (t : Checks q) where
+  x : Ranks q
+  rank : Fin q.size → Fin x.size
+  chosen : Fin q.size
+  interior : chosen ∉ q.last
+  place : rank chosen = x.atRank
+  equalMarks : t.m chosen = false
+  reference : t.b chosen = encode (t.m chosen) (decide (rank chosen ∈ x.a))
+  later : ∀ i ∉ q.last, rank i ≤ x.atRank
+  left : ∀ i ∉ q.last, t.left i ∈ q.left ↔ rank i ∈ x.a
+  right : ∀ i ∉ q.last, t.right i ∈ q.right ↔ rank i ∈ x.b
+
+variable {u : Checks q}
+
+theorem at_entry (s : Schedule u) :
+    u.answer s.chosen true = issued s.x false := by
+  have k := (s.right s.chosen s.interior).symm.trans (u.r s.chosen)
+  rw [s.reference,s.place,s.equalMarks] at k
+  suffices a : u.answer s.chosen true = true ↔ issued s.x false = true by
+    cases h : u.answer s.chosen true <;> cases g : issued s.x false <;> simp_all
+  rw [truth]
+  revert k
+  by_cases p : s.x.atRank ∈ s.x.a <;> by_cases e : s.x.atRank ∈ s.x.b <;>
+    cases u.answer s.chosen true <;> simp [p,e,encode]
+
+def at_true (s : Schedule u) := survives false (u.answer s.chosen true)
+
+theorem decisive (s : Schedule u) : at_true s ↔ q.bound := by
+  rw [at_true,at_entry s,any_fact]
+
+theorem prior (s : Schedule u) {A : Type} {a c : A} (diff : a ≠ c) :
+    (input false (a,c) id).1.1 =
+     (input false (a,c) (mark (u.answer s.chosen true) id)).1.1 ↔ at_true s := by
+  rw [at_entry s,first_name _ diff,decisive]
+
+theorem extends_all (s : Schedule u) (h : at_true s) : keep u := by
+  have e := (bound s.x false).mpr ((decisive s).mp h)
+  have w : s.x.atRank ∈ s.x.a ↔ s.x.atRank ∈ s.x.b := by
+    rw [issued,(signed _ _ _).1] at e
+    simpa using e
+  intro i hi
+  have p : s.rank i ∈ s.x.a ↔ s.rank i ∈ s.x.b :=
+    ⟨fun a => by
+       by_contra b
+       obtain ⟨k,n⟩ := s.x.l _ _ (s.later i hi) a b
+       exact n (w.mp k),
+     fun b => by
+       by_contra a
+       obtain ⟨k,n⟩ := s.x.r _ _ (s.later i hi) b a
+       exact n (w.mpr k)⟩
+  rw [← s.left i hi,← s.right i hi,u.l,u.r] at p
+  rw [two]
+  revert p
+  cases u.b i <;> cases u.answer i false <;> cases u.answer i true <;> decide
+
+variable {F : Family} {t : F.Tape}
+
+/-- The choice of the genuine side and the actual labels is made
+    before deciding which fact of the old question is to be used. -/
+def positive (p : Centres F t) (n : ℕ) :=
+  ∀ c i, ∃ j v, p.site n j = p.site n c ∧ ∃ b, p.actual n j i v = some b ∧
+    ∃ s : Schedule b, at_true s
+
+theorem recover (p : Centres F t) (n : ℕ) (h : positive p n) : grounded p n := by
+  intro c i
+  obtain ⟨j,v,e,b,f,s,k⟩ := h c i
+  exact ⟨j,v,e,b,f,extends_all s k⟩
+
+theorem family (F : Family) (limits : F.Limits) (work : F.Work)
+    (data : ∀ t, F.issued t → Centres F t)
+    (all : ∀ t h, ∀ᶠ n in atTop, positive (data t h) n)
+    (build : ∀ t, F.liftCandidate t → F.tests t Reading.possible → F.issued t) :
+    F.Conclusion := by
+  apply SharedReason.family F limits work data _ build
+  intro t h
+  filter_upwards [all t h] with n hn
+  exact recover _ _ hn
+
+theorem violated (p : Centres F t) (limits : F.Limits) (work : F.Work)
+    (x : F.Field) (toward : F.tends t x) (no : ¬ F.solves x) :
+    ∃ᶠ n in atTop, ∃ j i, ∀ c v, p.site n c = p.site n j →
+        ∀ b, p.actual n c i v = some b → ∀ s : Schedule b,
+          b.answer s.chosen true = true ∧
+          mark (b.answer s.chosen true) id = fixed true ∧ ¬ at_true s := by
+  apply (SharedReason.obstruction p limits work x toward no).mono
+  rintro n ⟨j,i,h⟩
+  refine ⟨j,i,?_⟩
+  intro c v eq b f s
+  have d := mt (extends_all s) (h c v eq b f)
+  have m := impossible s.x (mt (decisive s).mpr d)
+  rw [at_entry s]
+  exact ⟨m.1,m.2.1,d⟩
+
+end TrueCase
+
 end D0.GRFinish

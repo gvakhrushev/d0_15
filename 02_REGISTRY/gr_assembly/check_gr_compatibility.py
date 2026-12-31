@@ -2826,7 +2826,112 @@ def memory_phase():
     print("two histories",variants,"changes of memory",n,"starts",possible,"with a phase")
 
 
+def truthful_pair(left, right, m):
+    """The live entry has order 1. 'left' is used only in the early code."""
+    b = m ^ (1-left)
+    answer = int(b==right)
+    h = (0,1)
+    close = tuple(v^(i!=answer) for i,v in enumerate(h))
+    require(close==(answer,answer), "discharge at the true order")
+    require((close[m]==h[m])==(left==right), "old origin at one genuine comparison")
+    return int(b==m)-right, int(close[m]!=h[m])
+
+
+def equal_places():
+    """Actual ordering of the unmatched ranks, including the equality boundary."""
+    for length, g in ((2,1),(3,2),(5,3),(7,4)):
+        size = length*g
+        for a,b in product(range(size+1),repeat=2):
+            # The unmatched part is prescribed, not selected by the test.
+            common = [1]*min(a,b)+[0]*(size-max(a,b))
+            left = common+[1]*(a-min(a,b))+[0]*max(0,b-a)
+            right = common+[1]*(b-min(a,b))+[0]*max(0,a-b)
+            require(len(left)==len(right)==size and sum(left)==a and sum(right)==b,
+                    "the two permutations")
+            signed = lost = 0
+            for v,(l,r) in enumerate(zip(left,right)):
+                u = v//g
+                if u+1==length:
+                    continue
+                for m in range(2):
+                    y = (u+m)%length
+                    change,missing = truthful_pair(l,r,int(y==u+1))
+                    signed += change
+                    lost += missing
+                if v==size-g-1:
+                    require(truthful_pair(l,r,0)[1]==(abs(a-b)>g),
+                            "two equal marks at the last interior place")
+            require(lost==abs(signed)==2*max(abs(a-b)-g,0) and
+                    abs(2*(a-b)-signed)<=2*g, "old signs at truthful starts")
+
+
+def authentic(n,read,actual,*,defect=False):
+    """In units of qD2. Check both changed signs in every block.
+    For the proof use only the decrease, where the preceding word
+    has real digit 1. The other side stays in the full response.
+    """
+    m,T = n**6,n**12*isqrt(n)
+    gain = 32*(2*T)**4//n**8
+    # A window including all contributing starts. Only N_D matters here.
+    size = max(n//16,3)**4
+    g = 288*(16*T)**3*size
+    length = 16*T
+    limit = Q(32*g,gain)
+    maximum = residue = Q(0)
+    failures = set()
+    for k,inc in product(range(74),signs):
+        site = zero if k not in range(16,64) else move(zero,((k-16)//6)%4,1)
+        block = int(read(site)[k])
+        pos,neg = 8*m+block,8*m-block
+        require(min(pos,neg)>0 and pos+neg==16*m, "both genuine entries present")
+        change = int(actual[k,inc])
+        require(change%32==0, "integral after the common multiplicities")
+        # k^0-k^1, using the same numbering as the early code.
+        delta = -inc*change//32
+        require(abs(delta)<=length*g,"the actual signed counts fit")
+        v = length*g-g-1
+        left,right = int(delta>0),int(delta<0)
+        if v < length*g-abs(delta):
+            # Either value of a matched pair gives the same conclusion.
+            for a in (0,1):
+                require(truthful_pair(a,a,0)==(0,0), "matched position")
+        elif inc<0:
+            require(truthful_pair(left,right,0)==(left-right,1),
+                    "truth of b changes the old first name on equal marks")
+            failures.add(k)
+        signed = 2*(left-right)*max(abs(delta)-g,0)
+        require(abs(32*delta-16*signed)<=32*g, "both signs in the price")
+        peak = Q(abs(change),gain)
+        maximum = max(maximum,peak)
+        residue = max(residue,Q(16*abs(signed),gain))
+        if inc<0:
+            require((k in failures)==(peak>limit), "single truthful application")
+    require(residue==max(maximum-limit,0), "all 148 comparisons")
+    require(failures==({1,5} if defect else set()), "genuine order on the occupied signs")
+    print("same marks",n,"deliberate change",defect,"true rows",sorted(failures),
+          "max",float(maximum),"after last place",float(residue),flush=True)
+    return maximum
+
+
+def trace_control():
+    n = 16384
+    read = execution.mixed_wave(n,21,-125,1,centres=True)
+    table = execution.issued_differences(n,read,execution.late_marker_table(),
+                                         widths=(n**6,n**12*isqrt(n)))
+    values = {(k,i):v for k,row in enumerate(table) for i,v in zip(signs,row)}
+    gain = 32*(2*n**12*isqrt(n))**4//n**8
+    for k,sign in ((1,-1),(5,1)):
+        minus,plus = values[k,-1],values[k,1]
+        require((plus-minus)*sign==4*gain and abs(minus)<2*gain<abs(plus),
+                "one-sided differences at the joint widths")
+    maximum = authentic(n,read,values,defect=True)
+    require(len(values)==148 and 0<n**4*(maximum-2)<1,
+            "the original joint-width trace check")
+
+
 def signed_checks():
+    equal_places()
+    trace_control()
     old_implication()
     pair_capacity()
     memory_phase()
@@ -2869,6 +2974,8 @@ def signed_checks():
         delta = max(Q(2*abs(up-down), gain) for up, down in rows.values())
         gross = max(Q(2*(up+down), gain) for up, down in rows.values())
         require(1 < shifted_copy(n,read,rows,gain) < 3, "independent rounding on all 148 probes")
+        responses = {key:2*(up-down) for key,(up,down) in rows.items()}
+        require(authentic(n,read,responses)==delta, "one genuine order and two equal marks")
         require(loss_envelope(rows,gain,n)==delta, "both actual sides on each comparison")
         require(old_facts(rows,gain,n)==delta, "all 148 responses from common consequences")
         require(repeated_response(rows,gain,n)==delta, "class change for the same step")
