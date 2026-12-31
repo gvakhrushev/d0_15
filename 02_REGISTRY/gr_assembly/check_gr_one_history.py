@@ -342,7 +342,7 @@ def disputed_path(N, G, D, signed, k, plan):
                  "different old equality verdicts at the same prefix")
 
 
-def field():
+def field(*, observe_pair=None, observe_rows=None):
     for n in (64, 256, 16384):
         T = n**12*isqrt(n)
         M = n**6
@@ -354,7 +354,7 @@ def field():
             return tuple(row)
         vacuum = n == 16384
         actual = gr.execution.mixed_wave(n, 21, -125, 0, centres=True) if vacuum else affine
-        rows = gr.four_addresses(n, actual, cuts=gr.old_cuts(n, actual))
+        rows = gr.four_addresses(n, actual, cuts=gr.old_cuts(n, actual), observe_pair=observe_pair)
         need(set(rows) == set(product(range(74), (-1, 1))), "all 148 comparisons")
         # Divide out the same q*D2 from both counts and gain.
         gain = 32*(2*T)**4//n**8
@@ -376,6 +376,8 @@ def field():
                 need(Q(D, G) == Q(isqrt(n), 6), "affine obstruction")
                 disputed_path(N, G, D, up-down, k, printed)
             peak = max(peak, Q(D, G))
+        if observe_rows is not None:
+            observe_rows(n, rows, gain)
         if vacuum:
             need(any(up == down > 0 for up, down in rows.values()), "cancelled changes")
         print("n", n, "148 comparisons, max D/G", peak, "group bits per q*D2 unit", k,

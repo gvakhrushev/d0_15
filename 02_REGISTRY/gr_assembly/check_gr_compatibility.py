@@ -2053,7 +2053,7 @@ def old_cuts(n, read):
     return probes,prior
 
 
-def four_addresses(n, read, *, mixed=False, step=1, cuts=None):
+def four_addresses(n, read, *, mixed=False, step=1, cuts=None, observe_pair=None):
     """Replay (Ск21–24) with the old occupied thresholds paired by
     number. Compare the net with the separate source implementation of
     (Ск26,43в). No derivative, postselected offset or thermal input.
@@ -2182,6 +2182,8 @@ def four_addresses(n, read, *, mixed=False, step=1, cuts=None):
                             double += mixed_term
                             exposed += unit
                         pos, neg = transitions(left, right, length)
+                        if observe_pair is not None:
+                            observe_pair(k, inc, left, right, length, pos, neg)
                         up, down = up + pos, down + neg
             require(2*(up-down) == difference, "same signed count for every probe")
             if cuts is not None:
