@@ -8,18 +8,8 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 |---|---|---|---|---|---|---|
 | CONTROL | 1 | 0 | 0 | 1 | 2 | 1 / 2 |
 | EXPENSIVE | 3 | 0 | 0 | 0 | 3 | 0 / 3 |
-| WORKER | 1 | 1 | 0 | 0 | 2 | 1 / 10 |
-| **Total** | **5** | **1** | **0** | **1** | **7** | **2 / 15** |
-
-## Очередь для агентов
-
-[Цели, запуск и передача работы](tasks/CTRL-D0-PARALLEL-PROGRAM.md) · [Открытые PR](https://github.com/gvakhrushev/d0_15/pulls)
-
-Живые статусы, исполнители и блокировки показывает `python3 -B tools/task_queue.py`. На main строка остаётся PLANNED до слияния PR. Порядок внутри трека задан ниже.
-
-| Трек | Задание | Состояние в этой версии |
-|---|---|---|
-| operators | [WRK-D0-EDGE-STIFFNESS](tasks/WRK-D0-EDGE-STIFFNESS.md) | IN_PROGRESS |
+| WORKER | 1 | 0 | 0 | 0 | 1 | 0 / 10 |
+| **Total** | **5** | **0** | **0** | **1** | **6** | **1 / 15** |
 
 ## Repository Queue / Control Tasks
 
@@ -31,7 +21,6 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 | EXP-A4D-RESONANCE-DIVISOR-STRATIFICATION | EXPENSIVE | PLANNED | CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE | D0-A4D-SECOND-ORDER-ENERGY-COVARIANCE-001 |
 | WRK-D0-PROOF-ARCHITECTURE-FORMALIZATION | WORKER | PLANNED | CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE | D0-LEAN-CORE-001, D0-LEAN-BRIDGE-001 |
 | CTRL-D0-PARALLEL-PROGRAM | CONTROL | PLANNED | ROOT | - |
-| WRK-D0-EDGE-STIFFNESS | WORKER | IN_PROGRESS | CTRL-D0-PARALLEL-PROGRAM | D0-OPERATOR-EDGE-STIFFNESS-ORIGIN-001, D0-NO-GO-EDGE-STIFFNESS-SCALAR-LEAKAGE-001 |
 
 ## Registry Health & Metrics
 
