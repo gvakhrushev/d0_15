@@ -656,7 +656,7 @@ For the [BAO example](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md), separate t
 
 ## 00.12 Bridge austerity
 
-A physical comparison requires a map with a specified domain. The [joint interpretation](../03_FORMALIZATION/D0/Bridge/InterpretationSpine.lean#L173-L244) packages renormalization, spectral, cosmological and gauge readouts. It uses one **supplied calibration record** for $H_0,G_N,\Lambda$, leaving the dimensionless core unchanged. [Smooth interpolation and the limit restriction](../03_FORMALIZATION/D0/Bridge/InterpretationSpine.lean#L280-L292) enter as hypotheses. Comparison with measurements is external (`D0-INTERPRETATION-SPINE-001`).
+A physical comparison requires a map with a specified domain. The [joint interpretation](../03_FORMALIZATION/D0/Bridge/InterpretationSpine.lean#L174-L245) packages renormalization, spectral, cosmological and gauge readouts. It uses one **supplied calibration record** for $H_0,G_N,\Lambda$, leaving the dimensionless core unchanged. [Smooth interpolation and the limit restriction](../03_FORMALIZATION/D0/Bridge/InterpretationSpine.lean#L281-L293) enter as hypotheses. Comparison with measurements is external (`D0-INTERPRETATION-SPINE-001`).
 
 - Standard Model and QFT: dressing and operator-comparison languages after finite support and response are fixed.
 - The [gravity application](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) carries one paid history through the joint equations and both directions of the refinement limit.
