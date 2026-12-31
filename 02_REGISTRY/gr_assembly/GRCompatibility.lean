@@ -2454,4 +2454,94 @@ theorem from_substitutions (F : Family)
 
 end ProofUse
 
+
+namespace Double
+
+open Objections
+
+def first : Word Bool := id
+def second : Word Bool := Bool.not
+
+/-- Align four physical lists at the old occurrences before consulting
+their answers. The two one-change lists have the same cardinality;
+they are not assumed to preserve the same occurrences. -/
+structure Paths (q : Reading) where
+  flip : Fin q.size → Word Bool → Bool
+  initial : (Finset.univ.filter (fun i => flip i zero = false)).card = q.left.card
+  step : (Finset.univ.filter (fun i => flip i first = false)).card = q.right.card
+  again : (Finset.univ.filter (fun i => flip i second = false)).card = q.right.card
+  atRow : ∀ i, Square (flip i) first second
+
+variable {q : Reading}
+
+def Paths.twice (p : Paths q) : ℤ :=
+  (Finset.univ.filter (fun i => p.flip i (plus first second) = false)).card
+
+def Paths.bend (p : Paths q) : ℤ := (q.left.card : ℤ) - 2 * q.right.card + p.twice
+
+/-- Count only the rows separating the two presentations of the same
+increment or retaining an additional distinction that breaks the proof.
+An unused old sign is included in the latter case. -/
+noncomputable def Paths.exposed (p : Paths q) : Finset (Fin q.size) := by
+  classical
+  exact Finset.univ.filter fun i =>
+    p.flip i first ≠ p.flip i second ∨ ¬(p.atRow i).linked
+
+theorem Paths.double_bound (p : Paths q) :
+    |(q.left.card : ℤ) - p.twice| ≤ (p.exposed.card : ℤ) := by
+  classical
+  unfold Paths.twice Paths.exposed
+  rw [← p.initial]
+  simp only [← Finset.sum_boole, ← Finset.sum_sub_distrib]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun i _ => ?_)
+  by_cases witness : p.flip i first ≠ p.flip i second ∨ ¬(p.atRow i).linked
+  · rw [if_pos witness]
+    split_ifs <;> norm_num
+  rw [if_neg witness]
+  push Not at witness
+  rw [(p.atRow i).closed witness.2 witness.1]
+  simp
+
+theorem Paths.original_bound (p : Paths q) :
+    2 * |(q.left.card : ℤ) - q.right.card| ≤ p.exposed.card + |p.bend| := by
+  have one := p.double_bound
+  unfold Paths.bend
+  have b := abs_le.mp one
+  rw [abs_eq_max_neg, abs_eq_max_neg]
+  omega
+
+/-- The same original one-unit comparison follows. In the smooth limit
+the second difference consumes a vanishing fraction of the last places. -/
+def enough (q : Reading) :=
+  ∃ p : Paths q, (p.exposed.card : ℤ) + |p.bend| ≤ 2 * q.last.card
+
+theorem bound (c : enough q) : q.bound := by
+  obtain ⟨p, small⟩ := c
+  have e := p.original_bound.trans small
+  unfold Reading.bound
+  rw [abs_eq_max_neg] at e
+  omega
+
+theorem equations (F : Family)
+    (count : ∀ t, F.tests t Reading.bound → F.small t (fun n => (F.stage t n).pull))
+    (forward : ∀ t x, F.tends t x →
+      Tendsto (fun n => ‖(F.stage t n).source‖) atTop (𝓝 0) → F.solves x)
+    (t : F.Tape) (x : F.Field) (tends : F.tends t x)
+    (right : ∀ n, Function.RightInverse (F.stage t n).lift (F.stage t n).project)
+    (data : F.tests t enough) : F.solves x :=
+  forward t x tends (F.source_of_counts count t right fun n c i sign =>
+    bound (data n c i sign))
+
+theorem obstruction (F : Family) (limits : F.Limits)
+    (t : F.Tape) (x : F.Field) (tends : F.tends t x)
+    (right : ∀ n, Function.RightInverse (F.stage t n).lift (F.stage t n).project)
+    (fails : ¬F.solves x) :
+    ∃ n c i sign, let q := F.question t n c i sign
+                  ¬q.bound ∧ ∀ p : Paths q,
+                    2 * (q.last.card : ℤ) < p.exposed.card + |p.bend| := by
+  obtain ⟨n, c, i, sign, bad, _⟩ := Orders.measured_obstruction F limits t x tends right fails
+  exact ⟨n, c, i, sign, bad, fun p => not_le.mp fun low => bad (bound ⟨p, low⟩)⟩
+
+end Double
+
 end D0.GRFinish

@@ -483,7 +483,7 @@ def mixed_directions():
     return columns, tuple(sizes)
 
 
-def four_addresses(n, read, *, mixed=False):
+def four_addresses(n, read, *, mixed=False, step=1):
     """Replay (Ск21–24) with the old occupied thresholds paired by
     number. Compare the net with the separate source implementation of
     (Ск26,43в). No derivative, postselected offset or thermal input.
@@ -492,7 +492,8 @@ def four_addresses(n, read, *, mixed=False):
     m, T = n**6, n**12*isqrt(n)
     require(isqrt(n)**2 == n, "T at the original scale")
     length = 16*T
-    directions = mixed_directions()[0] if mixed else None
+    directions = mixed_directions()[0] if mixed else tuple(
+        tuple(int(i == j) for i in range(74)) for j in range(74))
     markers = execution.late_marker_table()
     identity = np.eye(4, dtype=object)
     form = np.diag([1, -1, -1, -1]).astype(object)
@@ -572,12 +573,12 @@ def four_addresses(n, read, *, mixed=False):
                     yield from ((move(move(zero, i, 1-v), j, -2*w*c), r, s, t, u, a)
                                 for c in measures)
 
-    if mixed:
+    if mixed or step != 1:
         before = []
         for k, col in enumerate(directions):
             key = zero if k not in range(16, 64) else move(zero, ((k-16)//6)%4, 1)
             before.append([execution.issued_differences(
-                n, read, markers, {key: tuple(inc*x for x in col)}, widths=(m, T))
+                n, read, markers, {key: tuple(step*inc*x for x in col)}, widths=(m, T))
                 for inc in signs])
     else:
         before = execution.issued_differences(n, read, markers, widths=(m, T))
@@ -586,7 +587,7 @@ def four_addresses(n, read, *, mixed=False):
         for inc, difference in zip(signs, before[k]):
             up = down = 0
             for item in affected(k):
-                for left, right in zip(thres(*item, -1, 0), thres(*item, k, inc)):
+                for left, right in zip(thres(*item, -1, 0), thres(*item, k, step*inc)):
                     if left != right:
                         pos, neg = transitions(left, right, length)
                         up, down = up + pos, down + neg
@@ -597,6 +598,44 @@ def four_addresses(n, read, *, mixed=False):
 
 
 
+
+def twice_old(n, read, direct, gain):
+    """Two different old signs of a common polarity in §7.7б.
+    The chosen marks may be opposed one at a time or together.
+    The four hypotheses have counts at 0, 1, 1 and 2 quanta.
+    """
+    twice = four_addresses(n, read, step=2)
+    both = 0
+    worst = defect = gap = peak = Q(0)
+    # Lower bound for 16G/L' in every admissible window containing
+    # the stencil with N_D >= (n/16)^4. Not a construction of that window.
+    T = n**12*isqrt(n)
+    bound = Q(73728*(n//16)**4*n**8, T)
+    require(bound == Q(9, 8*isqrt(n)), "unit of the original last places")
+    for k, sign in product(range(74), signs):
+        ua, va = direct[k, sign]
+        ub, vb = twice[k, sign]
+        first, second = Q(2*(ua-va), gain), Q(2*(ub-vb), gain)
+        bend = abs(second-2*first)
+        # Aligned counts can be translated as a whole. At a fixed
+        # threshold occurrence neither of the two directions may be dropped.
+        raw = Q(2*(ub+vb), gain)
+        cancelled = Q(4*min(ub,vb), gain)
+        require(raw-cancelled == abs(second), "two orders of the same old sign")
+        require(2*abs(first) <= abs(second)+bend <= raw+bend, "four responses")
+        both += int(min(ub,vb)>0)
+        worst = max(worst, abs(second))
+        gap = max(gap, abs(second)+bend)
+        defect = max(defect, bend)
+        peak = max(peak, raw)
+    require(both == (144 if n == 16384 else 148), "both orientations of the pair")
+    require(n**4*defect < 1 and gap < 2*bound, "second difference at recorded levels")
+    require(peak > 1 and (n != 16384 or gap == 0), "separate signed responses")
+    print("double", n, "two changes", both, "max raw", float(peak), "max net", float(worst),
+          "n^4 times bend", float(n**4*defect), "budget fraction", float(gap/(2*bound)),
+          flush=True)
+
+
 def joint_checks(n, read):
     """Use the same nonlinear program for joint changes. Recover
     both signs separately. A finite step is not a derivative.
@@ -604,6 +643,7 @@ def joint_checks(n, read):
     direct = four_addresses(n, read)
     combined = four_addresses(n, read, mixed=True)
     gain = 32*(2*(n**12*isqrt(n)))**4//n**8
+    twice_old(n, read, direct, gain)
     mixed, sizes = mixed_directions()
 
     def response(values, k, sig):

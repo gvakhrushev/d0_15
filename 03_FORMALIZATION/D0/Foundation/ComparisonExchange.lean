@@ -1097,4 +1097,197 @@ theorem Context.recovers_constant (f : Context) (p : Bool → Bool)
 
 end Discharge
 
+/-! ## Several provisional choices in one proof
+
+Keep arbitrary old signs z, and allow the *whole* answer to depend
+on all these signs. The two occupied updates are the ones in (П4).
+The classification concerns what survives independently of which
+hypothesis was used. An additional record of that hypothesis may still
+be used, but in that case its contribution must also be accounted for.
+-/
+namespace Objections
+
+abbrev Word (I : Type) := I → Bool
+
+variable {I Y : Type}
+
+def zero : Word I := fun _ => false
+def plus (s t : Word I) : Word I := fun i => s i ^^ t i
+
+theorem assoc (s t u : Word I) : plus (plus s t) u = plus s (plus t u) := by
+  funext i
+  exact Bool.xor_assoc _ _ _
+
+theorem comm (s t : Word I) : plus s t = plus t s := by
+  funext i
+  exact Bool.xor_comm _ _
+
+@[simp] theorem cancel (s t : Word I) : plus (plus s t) t = s := by
+  funext i
+  simp [plus]
+
+@[simp] theorem self (s : Word I) : plus s s = zero := by
+  funext i
+  simp [plus,zero]
+
+@[simp] theorem right_zero (s : Word I) : plus s zero = s := by
+  funext i
+  simp [plus,zero]
+
+@[simp] theorem left_zero (s : Word I) : plus zero s = s := by
+  rw [comm, right_zero]
+
+def slope (f : Word I → Bool) (s : Word I) := f s ^^ f zero
+
+def additive (a : Word I → Bool) :=
+  ∀ s t, a (plus s t) = (a s ^^ a t)
+
+def shared (f : Word I → Bool) (actual : Word I) (r : Word I → Bool → Y) : Prop :=
+  ∀ s z b, r (plus (plus z actual) s) (b ^^ f s) = r (plus z actual) (b ^^ f zero)
+
+def responds (r : Word I → Bool → Y) : Prop :=
+  ∃ z, r z false ≠ r z true
+
+theorem moves {f : Word I → Bool} {actual : Word I} {r : Word I → Bool → Y}
+    (same : shared f actual r) (s z : Word I) (b : Bool) :
+    r (plus z s) (b ^^ slope f s) = r z b := by
+  have h := same s (plus z actual) (b ^^ f zero)
+  rw [cancel] at h
+  have e : ∀ a u v : Bool, ((a ^^ v) ^^ u) = (a ^^ (u ^^ v)) := by decide
+  simpa [slope, e b (f s) (f zero)] using h
+
+theorem factors {f : Word I → Bool} {actual : Word I} {r : Word I → Bool → Y}
+    (same : shared f actual r) (z : Word I) (b : Bool) :
+    r z b = r zero (b ^^ slope f z) := by
+  have h := moves same z z b
+  simpa using h.symm
+
+theorem necessary {f : Word I → Bool} {actual : Word I} {r : Word I → Bool → Y}
+    (same : shared f actual r) (use : responds r) : additive (slope f) := by
+  obtain ⟨z, ne⟩ := use
+  have nz : r zero false ≠ r zero true := by
+    intro eq
+    apply ne
+    rw [factors same z false, factors same z true]
+    cases slope f z <;> simp [eq]
+  have inj : Function.Injective (r zero) := by
+    intro a b h
+    cases a <;> cases b
+    · rfl
+    · exact (nz h).elim
+    · exact (nz h.symm).elim
+    · rfl
+  intro s t
+  have first := moves same s zero false
+  have second := moves same t s (slope f s)
+  have last := moves same (plus s t) zero false
+  simp only [left_zero, Bool.false_xor] at first last
+  have path := (second.trans first).trans last.symm
+  rw [factors same, factors same (plus s t) (slope f (plus s t))] at path
+  have e := inj path
+  cases a : slope f s <;> cases b : slope f t <;>
+    cases c : slope f (plus s t) <;> simp_all
+
+/-- No selection of a zero-valued starting word. The same change of
+sign on the old and new arguments works for every occupied word. -/
+def recoded (f : Word I → Bool) (z : Word I) (b : Bool) := b ^^ slope f z
+
+theorem conjugate {f : Word I → Bool} (lin : additive (slope f))
+    (z actual s : Word I) (b : Bool) :
+    recoded f (plus (plus z actual) s) (b ^^ f s) =
+    (recoded f z b ^^ f actual) := by
+  unfold recoded
+  rw [lin, lin]
+  have law : ∀ x y z u v : Bool,
+      ((x ^^ y) ^^ (((z ^^ v) ^^ (u ^^ v)) ^^ (y ^^ v))) =
+      ((x ^^ (z ^^ v)) ^^ u) := by decide
+  exact law _ _ _ _ _
+
+theorem iff_additive (f : Word I → Bool) (actual : Word I) :
+    (∃ r : Word I → Bool → Bool, shared f actual r ∧ responds r) ↔
+    additive (slope f) := by
+  constructor
+  · rintro ⟨r, same, use⟩
+    exact necessary same use
+  intro lin
+  refine ⟨recoded f, ?_, zero, by simp [recoded,slope]⟩
+  intro s z b
+  rw [conjugate lin]
+  simpa using (conjugate lin z actual zero b).symm
+
+theorem paired {f : Word I → Bool} {actual : Word I} {r : Word I → Bool → Y}
+    (same : shared f actual r) (use : responds r)
+    (s t : Word I) (equal : f s = f t) :
+    f zero = f (plus s t) := by
+  have e := necessary same use s t
+  simp [slope,equal] at e
+  exact e.symm
+
+theorem no_answer {f : Word I → Bool} {actual : Word I} {r : Word I → Bool → Y}
+    (same : shared f actual r) (bad : ¬additive (slope f)) (z w : Word I) (a b : Bool) :
+    r z a = r w b := by
+  have no : ¬responds r := fun h => bad (necessary same h)
+  have e : r zero false = r zero true := by_contra fun ne => no ⟨zero, ne⟩
+  rw [factors same, factors same w]
+  cases (a ^^ slope f z) <;> cases (b ^^ slope f w) <;> simp [e]
+
+/-- The common response is allowed to use a relative sign across all
+the old starts. If the start itself can be renamed, this requires a
+trivial slope only along the renamings of the *very same* question. -/
+theorem along_name {f : Word I → Bool} {actual : Word I} {r : Word I → Bool → Y}
+    (same : shared f actual r) (s z : Word I) (a : Bool)
+    (used : r z false ≠ r z true) (rename : r (plus z s) a = r z a) :
+    f zero = f s := by
+  have keep := moves same s z (a ^^ slope f s)
+  simp only [Bool.xor_assoc, Bool.xor_self, Bool.xor_false, rename] at keep
+  cases ea : f zero <;> cases es : f s <;> cases a <;> simp_all [slope]
+
+/-- The four challenges are indexed by two independently variable words
+s,t. Any other information or right to a later answer is a component
+of extra. Equality is used at only two pairs of occurrences. -/
+structure Square (f : Word I → Bool) (s t : Word I) where
+  Y : Type
+  actual : Word I
+  extra : Word I → Word I → Bool → Y
+  ground : Word I → Bool → Bool
+  reader : Y → Word I → Bool → Bool
+  correct : ∀ a, a = zero ∨ a = s ∨ a = t ∨ a = plus s t →
+    ∀ z b, reader (extra a z b) (plus (plus z actual) a) (b ^^ f a) = ground z b
+
+variable {f : Word I → Bool} {s t : Word I}
+
+/-- For a disagreement in the two outer answers, the other two uses
+of the consequence return from !b, on opposite old starts. The old
+question need not be constant in those starts. -/
+def Square.linked (p : Square f s t) : Prop :=
+  ∃ z b, p.ground z b ≠ p.ground z (!b) ∧
+    p.extra zero z b = p.extra (plus s t) (plus z (plus s t)) (!b) ∧
+    p.extra t (plus z (plus s t)) (!b) = p.extra s z (!b)
+
+private theorem combine (z a s t : Word I) :
+    plus (plus (plus z (plus s t)) a) (plus s t) = plus z a ∧
+    plus (plus (plus z (plus s t)) a) t = plus (plus z a) s := by
+  have e : plus (plus z (plus s t)) a = plus (plus z a) (plus s t) := by
+    rw [assoc, comm (plus s t), ← assoc]
+  rw [e, cancel, assoc, cancel]
+  exact ⟨rfl,rfl⟩
+
+theorem Square.closed (p : Square f s t) (h : p.linked)
+    (same : f s = f t) : f zero = f (plus s t) := by
+  by_contra diff
+  obtain ⟨z,b,bad,one,two⟩ := h
+  obtain ⟨path₁,path₂⟩ := combine z p.actual s t
+  have eq : ((!b) ^^ f (plus s t)) = (b ^^ f zero) := by
+    cases x : f zero <;> cases y : f (plus s t) <;> cases b <;> simp_all
+  have a := p.correct zero (Or.inl rfl) z b
+  have b₁ := p.correct (plus s t) (.inr (.inr (.inr rfl))) (plus z (plus s t)) (!b)
+  have b₂ := p.correct t (.inr (.inr (.inl rfl))) (plus z (plus s t)) (!b)
+  have c := p.correct s (.inr (.inl rfl)) z (!b)
+  rw [right_zero,one] at a
+  rw [path₁,eq] at b₁
+  rw [path₂,two,← same] at b₂
+  exact bad ((a.symm.trans b₁).trans (b₂.symm.trans c))
+
+end Objections
+
 end D0.Foundation.ComparisonExchange
