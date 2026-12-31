@@ -7572,4 +7572,479 @@ theorem family (F : Family) (limits : F.Limits) (work : F.Work)
 
 end FreeLetter
 
+namespace Specialize
+open Discharge SameArgument FreeLetter TrueCase LastQuestion
+
+variable {A R Z : Type}
+
+def diagonal (a : A) (h : Branches) : Term A := ((a,a),h)
+def first (x : Term A) := diagonal x.1.1 x.2
+def chosen (m : Bool) (x : Term A) := diagonal (read (x.2 m) x) x.2
+
+/-- Exact endpoints. Only the two old diagonal cases are needed.
+    In particular no outcome need be decoded on a disputed pair. -/
+theorem ends (B : A × A → Bool) (a c : A) (b : Bool)
+    (left : B (a,a) = b) (right : B (a,c) = b) :
+    step false B (first (start a c)) = diagonal a (fixed b) ∧
+    first (step false B (start a c)) = diagonal (if b then c else a) (fixed b) ∧
+    chosen false (step false B (start a c)) = diagonal a (fixed b) := by
+  change step false B (start a a) = _ ∧ _ ∧ _
+  rw [at_work B a a,at_work B a c,left,right]
+  cases b <;> exact ⟨rfl,rfl,rfl⟩
+
+theorem same (B : A × A → Bool) {a c : A} (d : a ≠ c)
+    (b : Bool) (l : B (a,a) = b) (r : B (a,c) = b) :
+    step false B (first (start a c)) = first (step false B (start a c)) ↔
+      b = false := by
+  obtain ⟨i,j,_⟩ := ends B a c b l r
+  rw [i,j]
+  cases b <;> simp [diagonal,d]
+
+/-- Change every representation at both ends, including the
+    representation of specialization. -/
+theorem renamed {P Q : Type} (u : P → P) (v : Q → Q) (f : P → Q)
+    (i : P ≃ R) (j : Q ≃ Z) (x : P) :
+    (j ∘ f ∘ i.symm) ((i ∘ u ∘ i.symm) (i x)) =
+      (j ∘ v ∘ j.symm) ((j ∘ f ∘ i.symm) (i x)) ↔ f (u x) = v (f x) := by
+  simp
+
+theorem meaning (m : Bool) (B : A × A → Bool)
+    (unread : ∀ a c, B (a,c) = B (a,a)) (x : Term A) :
+    step m B (chosen m x) = chosen m (step m B x) := by
+  have s (a : A) (h : Branches) :
+      opening m (diagonal a h) = diagonal a h := by
+    cases k : h m <;> simp [opening,diagonal,exchange,pass,k]
+  have t : (opening m x).1.1 = read (x.2 m) x := rfl
+  have k := congrArg Prod.fst (old_address m B x)
+  change read ((step m B x).2 m) (step m B x) = read (x.2 m) x at k
+  rw [chosen,chosen,k]
+  have e : B (opening m x).1 = B (read (x.2 m) x,read (x.2 m) x) := by
+    rw [← t]
+    exact unread _ _
+  change opening m (applyAt B (opening m (diagonal _ _))) = diagonal _ (mark _ _)
+  rw [s,e]
+  exact s _ _
+
+/-- A substitution that is uniform in the two values can only pick
+    a slot. This is naturality just for maps out of the two cases. -/
+theorem slot (s : Bool → Bool → Bool) (f : A → A → A)
+    (all : ∀ (g : Bool → A) i j, f (g i) (g j) = g (s i j)) (a c : A) :
+    f a c = (pass (s false true) (a,c)).1 := by
+  have p := all (fun j => if j then c else a) false true
+  cases e : s false true <;> rwa [e] at p
+
+def atSlot (s : Branches → Bool) (x : Term A) := read (s x.2) x
+
+theorem transfer (s : Branches → Bool) (m : Bool) (B : A × A → Bool)
+    {a c : A} (d : a ≠ c) (h : Branches) :
+    atSlot s (step m B (SharedReason.input m (a,c) h)) =
+       atSlot s (SharedReason.input m (a,c) h) ↔
+      s (mark (B (a,c)) h) = (s h ^^ (m != B (a,c))) := by
+  have p := SharedReason.coming m B (a,c) h
+  rw [single_step,p.1]
+  simp only [SharedReason.input,opening,exchange,atSlot,FreeLetter.read]
+  generalize B (a,c) = b
+  cases m <;> cases b <;> cases i : s h <;> cases j : s (mark _ h) <;>
+      cases k : h _ <;> simp [pass,d,d.symm]
+
+/-- In a genuine disagreement, the two choices reduce the four
+    continuations to the two functions selecting the working roles. -/
+theorem only_two (s : Branches → Bool) (m : Bool) :
+    (∀ b h, s (mark b h) = (s h ^^ (m != b))) ↔
+       ∃ k, ∀ h, s h = (h m ^^ k) := by
+  constructor
+  · intro a
+    let f : Branches → Bool := fun h => s h ^^ h m
+    have stable (b : Bool) : SharedReason.holds b f := by
+      intro h
+      simp only [f,a]
+      cases m <;> cases b <;> simp [mark]
+    have const (h k : Branches) : f h = f k := by
+      by_contra x
+      have t := (SharedReason.two false true).mp
+        ⟨f,⟨h,k,x⟩,stable false,stable true⟩
+      contradiction
+    refine ⟨f id,fun h => ?_⟩
+    rw [← const h id]
+    change s h = (h m ^^ (s h ^^ h m))
+    cases s h <;> cases h m <;> rfl
+  · rintro ⟨k,r⟩ b h
+    rw [r,r]
+    cases m <;> cases b <;> cases k <;> simp [mark]
+
+/-- Specializing an unoccupied variable at either end of an
+    inference. All auxiliary data can be retained; the question
+    of consistency has only diagonal cases as arguments. -/
+def agree (f g : R → R) (fact : R → Z) (x : R) :=
+  fact (f x) = fact (g x)
+
+theorem extension (f g : R → R) (fact : R → Z) :
+    (∃ z : R → Z, ∀ x, z x = fact (f x) ∧ z x = fact (g x)) ↔ ∀ x, agree f g fact x :=
+  ⟨fun ⟨_,h⟩ x => (h x).1.symm.trans (h x).2,fun e => ⟨fact ∘ f, fun x => ⟨rfl,e x⟩⟩⟩
+
+def possible (B : A × A → Bool) (a c : A) :=
+  ∃ t : Term A → Bool,
+    t (diagonal a (fixed true)) ≠ t (diagonal c (fixed true)) ∧
+      agree (step false B ∘ first) (first ∘ step false B) t (start a c)
+
+theorem decisive (B : A × A → Bool) {a c : A} (d : a ≠ c)
+    (b : Bool) (l : B (a,a) = b) (r : B (a,c) = b) :
+    possible B a c ↔ b = false := by
+  constructor
+  · rintro ⟨f,k,p⟩
+    obtain ⟨u,v,_⟩ := ends B a c b l r
+    change f (step false B _) = f (first _) at p
+    rw [u,v] at p
+    cases b
+    · rfl
+    exact False.elim (k p)
+  · intro h
+    classical
+    refine ⟨fun x => decide (x.1.1 = a), by simp [diagonal,d.symm], ?_⟩
+    exact congrArg (fun x : Term A => decide (x.1.1 = a)) ((same B d b l r).mpr h)
+
+variable {q : Reading} {u : Checks q}
+
+/-- Both runs use the same actual working address, regardless of
+    the free letter. Other addresses may have completely different
+    decisions, including inactive cases outside this comparison. -/
+def on_record (s : Schedule u) :=
+  ∃ (B : Bool × Bool → Bool) (a : Bool),
+    (∀ c, B (a,c) = u.answer s.chosen true) ∧ possible B a (!a)
+
+theorem on_record_iff (s : Schedule u) : on_record s ↔ at_true s := by
+  rw [at_true,SharedReason.two,eq_comm]
+  constructor
+  · rintro ⟨B,a,e,p⟩
+    exact (decisive B (show a ≠ !a by simp) _ (e a) (e (!a))).mp p
+  · intro d
+    exact ⟨fun _ => u.answer s.chosen true,false,fun _ => rfl,
+           (decisive _ Bool.false_ne_true _ rfl rfl).mpr d⟩
+
+/-- Two changes to the conclusion, never to the old claim. Only
+    one conditional and the two declarations of the constant fact
+    have to be compared, on a common representation of its origin. -/
+theorem old (s : Branches → Bool) (m b : Bool) (h : Branches)
+    (remove : s (mark m h) = s h)
+    (opposite : s (deny (mark m h)) = s (mark m h))
+    (issued : s (mark b h) = (s h ^^ (m != b))) : b = m := by
+  by_contra d
+  have e : mark b h = deny (mark m h) := by
+    funext k
+    revert d
+    cases b <;> cases m <;> cases k <;> simp [mark,deny]
+  rw [e,opposite,remove] at issued
+  generalize s h = x at issued
+  revert d issued
+  cases b <;> cases m <;> cases x <;> decide
+
+theorem forced {a c : A} (d : a ≠ c)
+    (s : Branches → Bool) (m : Bool) (B : A × A → Bool)
+    (h : Branches)
+    (r : s (mark m h) = s h)
+    (opp : s (deny (mark m h)) = s (mark m h))
+    (keep : atSlot s (step m B (SharedReason.input m (a,c) h)) =
+           atSlot s (SharedReason.input m (a,c) h)) :
+    B (a,c) = m :=
+  old s m _ h r opp ((transfer s m B d h).mp keep)
+
+variable {F : Family} {t : F.Tape}
+
+def diagonal_cases (p : Centres F t) (n : ℕ) :=
+  ∀ c i, ∃ j w, p.site n j = p.site n c ∧
+    ∃ u, p.actual n j i w = some u ∧ ∃ s : Schedule u, on_record s
+
+theorem family (F : Family) (limits : F.Limits) (work : F.Work)
+    (data : ∀ t, F.issued t → Centres F t)
+    (all : ∀ t h, ∀ᶠ n in atTop, diagonal_cases (data t h) n)
+    (build : ∀ t, F.liftCandidate t → F.tests t Reading.possible → F.issued t) :
+    F.Conclusion := by
+  apply TrueCase.family F limits work data _ build
+  intro t h
+  filter_upwards [all t h] with n hn
+  intro c i
+  obtain ⟨j,w,d,u,e,s,a⟩ := hn c i
+  exact ⟨j,w,d,u,e,s,(on_record_iff s).mp a⟩
+
+end Specialize
+
+namespace TwoProofs
+open LastQuestion
+
+variable {q : Reading} {u : Checks q}
+
+/-- Use the actual repeated substitution on all its cells.
+    Only regroup the two new inputs into a single index. -/
+def action (u : Checks q) : Equiv.Perm (Bool × (u.Y × Bool)) :=
+  let s := Equiv.prodAssoc Bool u.Y Bool
+  (s.symm.trans u.P).trans s
+
+def answer (u : Checks q) (i : Bool) (x : u.Y × Bool) := (action u (i,x)).1
+
+theorem self (u : Checks q) (i : Bool) (x : u.Y × Bool)
+    (e : x.2 = i) : answer u i x = i := by
+  let y : Record u.Y := ((i,x.1),x.2)
+  have d := u.diag (u.P y) (by rw [u.square y];exact e.symm)
+  rw [u.square y] at d
+  exact d.symm
+
+structure Measure (u : Checks q) [Fintype u.Y] where
+  w : u.Y × Bool → ℝ
+  pos : ∀ x, 0 < w x
+  total : ∑ x, w x = 1
+  μ : Bool → ℝ
+  live : ∀ i, 0 < μ i
+  unit : μ false + μ true = 1
+  same : ∀ i, (∑ x, if x.2 = i then 0 else w x) = μ (!i)
+  preserve : ∀ x, μ (action u x).1 * w (action u x).2 = μ x.1 * w x.2
+
+variable [Fintype u.Y]
+
+def risk (d : Measure u) (i : Bool) :=
+  ∑ x, if answer u i x = i then 0 else d.w x
+
+def disagreement (d : Measure u) (i : Bool) :=
+  ∑ x, ∑ y, if answer u i x = answer u i y then 0 else d.w x * d.w y
+
+theorem limits (d : Measure u) (i : Bool) :
+    0 ≤ risk d i ∧ risk d i ≤ d.μ (!i) := by
+  unfold risk
+  constructor
+  · exact Finset.sum_nonneg fun x _ => by split; exacts [le_rfl,(d.pos x).le]
+  rw [← d.same]
+  apply Finset.sum_le_sum
+  intro x _
+  by_cases e : x.2 = i
+  · simp [e,self _ _ _ e]
+  rw [if_neg e]
+  split; exacts [(d.pos x).le,le_rfl]
+
+theorem silent (d : Measure u) (i : Bool) :
+    risk d i = 0 ↔ ∀ x, answer u i x = i := by
+  refine ⟨fun h x => ?_,fun h => by simp [risk,h]⟩
+  have z := (Finset.sum_eq_zero_iff_of_nonneg (s := Finset.univ)
+    (f := fun y => if answer u i y = i then 0 else d.w y) (fun y _ => by
+      dsimp only; split; exacts [le_rfl,(d.pos y).le])).mp h x (Finset.mem_univ _)
+  by_contra e
+  exact (d.pos x).ne' (by simpa [e] using z)
+
+theorem match_weight (d : Measure u) (i : Bool) :
+    (∑ x, if answer u i x = i then d.w x else 0) = 1-risk d i := by
+  rw [eq_sub_iff_add_eq,risk,← Finset.sum_add_distrib,← d.total]
+  exact Finset.sum_congr rfl fun x _ => by split <;> simp
+
+theorem paired (d : Measure u) (i : Bool) :
+    disagreement d i = 2*risk d i*(1-risk d i) := by
+  have one (x : u.Y × Bool) :
+      (∑ y, if answer u i x = answer u i y then 0 else d.w x*d.w y) =
+        (if answer u i x = i then d.w x else 0)*risk d i +
+        (if answer u i x = i then 0 else d.w x)*(1-risk d i) := by
+    rw [← match_weight,risk,Finset.mul_sum,Finset.mul_sum,← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro y _
+    generalize answer u i x = a
+    generalize answer u i y = b
+    cases a <;> cases b <;> cases i <;> simp
+  simp_rw [disagreement,one]
+  rw [Finset.sum_add_distrib,← Finset.sum_mul,← Finset.sum_mul,match_weight]
+  unfold risk
+  ring
+
+theorem balance (d : Measure u) : d.μ false*risk d false = d.μ true*risk d true := by
+  let cost (z : Bool × (u.Y × Bool)) := if z.1 then d.μ z.1*d.w z.2 else 0
+  have a := Equiv.sum_comp (action u) cost
+  have col (i : Bool) : (∑ x, cost (action u (i,x))) =
+      d.μ i * (if i then 1-risk d i else risk d i) := by
+    rw [← match_weight,risk]
+    cases i <;> simp only [if_true,Bool.false_eq_true,if_false] <;>
+      rw [Finset.mul_sum] <;> apply Finset.sum_congr rfl <;>
+      intro x _ <;> simp only [cost,d.preserve,answer] <;> split <;> simp_all
+  rw [Fintype.sum_prod_type,Fintype.sum_prod_type,Fintype.sum_bool,Fintype.sum_bool,
+      col,col] at a
+  simp [cost,← Finset.mul_sum,d.total] at a
+  linarith
+
+def mix (d : Measure u) := risk d false + risk d true
+
+theorem probability (d : Measure u) :
+    0 ≤ mix d ∧ mix d ≤ 1 :=
+  ⟨add_nonneg (limits d false).1 (limits d true).1,
+    (add_le_add (limits d false).2 (limits d true).2).trans_eq
+      (by simpa [add_comm] using d.unit)⟩
+
+theorem share (d : Measure u) (i : Bool) :
+    risk d i = d.μ (!i)*mix d := by
+  unfold mix
+  cases i
+  · simp only [Bool.not_false]
+    linear_combination -risk d false * d.unit + balance d
+  · simp only [Bool.not_true]
+    linear_combination -risk d true * d.unit - balance d
+
+def both (d : Measure u) :=
+  d.μ false*disagreement d false + d.μ true*disagreement d true
+
+theorem all (d : Measure u) :
+    both d = 2*d.μ false*d.μ true*mix d*(2-mix d) := by
+  rw [both,paired,paired,share d false,share d true]
+  simp only [Bool.not_false,Bool.not_true]
+  linear_combination -2*d.μ false*d.μ true*(mix d)^2 * d.unit
+
+theorem returned (d : Measure u) (i : Bool) :
+    (∑ x, ∑ y, if answer u (answer u i x) y = i then 0 else d.w x*d.w y) =
+      d.μ (!i)*mix d*(2-mix d) := by
+  have one (x : u.Y × Bool) :
+      (∑ y, if answer u (answer u i x) y = i then 0 else d.w x*d.w y) =
+       (if answer u i x = i then d.w x else 0)*risk d i +
+       (if answer u i x = i then 0 else d.w x)*(1-risk d (!i)) := by
+    rw [← match_weight,risk,Finset.mul_sum,Finset.mul_sum,← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro y _
+    generalize answer u i x = a
+    cases a <;> cases i <;> simp <;> split <;> simp_all
+  simp_rw [one]
+  rw [Finset.sum_add_distrib,← Finset.sum_mul,← Finset.sum_mul,match_weight]
+  change (1 - risk d i)*risk d i + risk d i * (1 - risk d (!i)) = _
+  have b : risk d i + risk d (!i) = mix d := by cases i <;> simp [mix,add_comm]
+  calc
+    _ = risk d i * (2-(risk d i + risk d (!i))) := by ring
+    _ = _ := by rw [b,← share]
+
+noncomputable def lost (d : Measure u) (l : Bool → ℝ) :=
+  ∑ i : Bool, ((l i)^2 - (l i*(1-risk d i/d.μ (!i)))^2)
+
+theorem old_power (d : Measure u) (p : ℝ) (h : 0 < p)
+    (l : Bool → ℝ) (pre : ∀ i, (l i)^2 = p*d.μ (!i)) :
+    lost d l = p*mix d*(2-mix d) := by
+  have one (i : Bool) := (D0GRExecution.previous_delay p (d.μ (!i)) (l i) (risk d i)
+    h (d.live _) (limits d i).1 (limits d i).2 (pre i)).1
+  rw [lost,Fintype.sum_bool,one,one,share d false,share d true]
+  simp only [Bool.not_false,Bool.not_true,
+    mul_div_cancel_left₀ _ (d.live false).ne',mul_div_cancel_left₀ _ (d.live true).ne']
+  linear_combination p*mix d*(2-mix d)*d.unit
+
+theorem calibrated (d : Measure u) (p : ℝ) (h : 0 < p)
+    (l : Bool → ℝ) (pre : ∀ i, (l i)^2 = p*d.μ (!i))
+    (birth : d.μ false*d.μ true = p^3) :
+    both d = 2*p^2*lost d l := by
+  rw [old_power d p h l pre,all]
+  linear_combination 2*mix d*(2-mix d)*birth
+
+theorem reliable (d : Measure u) : mix d = 0 ↔ keeps u.P := by
+  constructor
+  · intro h x
+    obtain ⟨⟨i,y⟩,c⟩ := x
+    exact (silent d i).mp (by rw [share,h,mul_zero]) (y,c)
+  · intro k
+    have z (i : Bool) := (silent d i).mpr (fun x => k ((i,x.1),x.2))
+    rw [mix,z,z,add_zero]
+
+theorem absent (d : Measure u) (i : Bool) : disagreement d i = 0 ↔ keeps u.P := by
+  rw [paired,← reliable d]
+  have less : risk d i < 1 := by
+    apply lt_of_le_of_lt (limits d i).2
+    cases i <;> simp <;> linarith [d.unit,d.live true,d.live false]
+  have b : 0 < 1 - risk d i := by linarith
+  rw [mul_eq_zero,or_iff_left b.ne',mul_eq_zero,or_iff_right (by norm_num : (2:ℝ) ≠ 0)]
+  rw [share,mul_eq_zero,or_iff_right (d.live _).ne']
+
+theorem same_word (d : Measure u) : both d = 0 ↔ keeps u.P := by
+  rw [all,← reliable d]
+  have e : 0 < 2 - mix d := by linarith [(probability d).2]
+  have h : 0 < 2*d.μ false*d.μ true := by have := d.live false; have := d.live true; positivity
+  rw [mul_eq_zero,or_iff_left e.ne',mul_eq_zero,or_iff_right h.ne']
+
+/-- Even one consequence in one direction between independent
+    proofs on a single old value. No comparison with the old
+    value or an apparatus at the output is needed for this step. -/
+theorem inference (d : Measure u) (i : Bool) (L R : Bool → Prop)
+    (yes : ∃ a, L a) (no : ∃ b, ¬ R b)
+    (h : ∀ x y, L (answer u i x) → R (answer u i y)) : both d = 0 := by
+  by_contra ne
+  have bad : risk d i ≠ 0 := by
+    intro e
+    exact ne ((same_word d).mpr ((absent d i).mp (by rw [paired,e];ring)))
+  have f := mt (silent d i).mpr bad
+  push Not at f
+  obtain ⟨x,e⟩ := f
+  have all (b : Bool) : ∃ y, answer u i y = b := by
+    by_cases eq : b = i
+    · exact ⟨(x.1,i),(self u i _ rfl).trans eq.symm⟩
+    refine ⟨x,?_⟩
+    revert e eq
+    generalize answer u i x = j
+    cases i <;> cases b <;> cases j <;> decide
+  obtain ⟨a,ha⟩ := yes
+  obtain ⟨b,hb⟩ := no
+  obtain ⟨x,g⟩ := all a
+  obtain ⟨y,k⟩ := all b
+  exact hb (k ▸ h x y (g.symm ▸ ha))
+
+theorem lower (d : Measure u) (i : Bool) :
+    2*d.μ i*risk d i ≤ both d := by
+  rw [share,all]
+  have h : 0 ≤ 2*d.μ false*d.μ true*mix d :=
+    mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (d.live false).le)
+      (d.live true).le) (probability d).1
+  apply le_trans _ (le_mul_of_one_le_right h (by linarith [(probability d).2] : 1 ≤ 2-mix d))
+  cases i <;> simp only [Bool.not_true,Bool.not_false] <;> apply le_of_eq <;> ring
+
+theorem individual (d : Measure u) (i : Bool) (x : u.Y × Bool)
+    (h : answer u i x ≠ i) : 2*d.μ i*d.w x ≤ both d := by
+  apply le_trans _ (lower d i)
+  apply mul_le_mul_of_nonneg_left _ (mul_nonneg (by norm_num) (d.live i).le)
+  have s : (if answer u i x = i then 0 else d.w x) ≤ risk d i :=
+    Finset.single_le_sum (f := fun y => if answer u i y = i then 0 else d.w y)
+      (fun y _ => by dsimp only; split; exacts [le_rfl,(d.pos y).le]) (Finset.mem_univ x)
+  rwa [if_neg h] at s
+
+open TrueCase
+
+def less (s : Schedule u) (d : Measure u) :=
+  ∃ (i : Bool) (x : u.Y × Bool), answer u i x = (i ^^ u.answer s.chosen true) ∧
+       both d < 2*d.μ i*d.w x
+
+theorem enough (s : Schedule u) (d : Measure u) (a : less s d) : at_true s := by
+  obtain ⟨i,x,e,h⟩ := a
+  have f : answer u i x = i := by_contra fun n => (not_lt.mpr (individual d i x n)) h
+  rw [at_true,SharedReason.two]
+  rw [f] at e
+  revert e
+  cases i <;> cases u.answer s.chosen true <;> decide
+
+theorem exact_agreement (s : Schedule u) (d : Measure u) (h : both d = 0) : less s d := by
+  obtain ⟨⟨⟨i,y⟩,c⟩,e,g⟩ := u.present s.chosen s.interior true
+  refine ⟨i,(y,c),?_,?_⟩
+  · change (u.P ((i,y),c)).1.1 = _
+    rw [g,s.equalMarks]
+    change i ≠ c at e
+    change (Discharge.pass (false != u.answer s.chosen true) (i,c)).1 = _
+    revert e
+    cases i <;> cases c <;> cases u.answer s.chosen true <;> decide
+  rw [h]
+  exact mul_pos (mul_pos (by norm_num) (d.live _)) (d.pos _)
+
+variable {F : Family} {t : F.Tape}
+
+def witnessed (b : Checks q) :=
+  ∃ (inst : Fintype b.Y) (d : @Measure _ b inst) (s : Schedule b), @less _ b inst s d
+
+def repeatable (p : Centres F t) (n : ℕ) :=
+  ∀ c i, ∃ j w, p.site n j = p.site n c ∧
+    ∃ b, p.actual n j i w = some b ∧ witnessed b
+
+theorem family (F : Family) (limits : F.Limits) (work : F.Work)
+    (data : ∀ t, F.issued t → Centres F t)
+    (all : ∀ t h, ∀ᶠ n in atTop, repeatable (data t h) n)
+    (build : ∀ t, F.liftCandidate t → F.tests t Reading.possible → F.issued t) :
+    F.Conclusion := by
+  apply TrueCase.family F limits work data _ build
+  intro t h
+  filter_upwards [all t h] with n hn
+  intro c i
+  obtain ⟨j,w,e,b,k,inst,d,s,a⟩ := hn c i
+  exact ⟨j,w,e,b,k,s,@enough _ b inst s d a⟩
+
+end TwoProofs
+
 end D0.GRFinish

@@ -2826,6 +2826,103 @@ def memory_phase():
     print("two histories",variants,"changes of memory",n,"starts",possible,"with a phase")
 
 
+def diagonal_repeats():
+    """Two implications on one old ground and the separate delayed test.
+    Reconstruct previous_letter on its own two real 256-word releases.
+    Use pairs of integers for a + b p, p^2 = 1 - p, 0 < p < 1.
+    """
+    import numpy as np
+
+    def plus(x, y):
+        return x[0]+y[0], x[1]+y[1]
+
+    def minus(x, y):
+        return x[0]-y[0], x[1]-y[1]
+
+    def times(x, y):
+        a, b = x
+        c, d = y
+        return a*c+b*d, a*d+b*c-b*d
+
+    def twice(x):
+        return plus(x, x)
+
+    def dot(row, v):
+        return plus(times(row[0], v[0]), times(row[1], v[1]))
+
+    nil, unit, p = (0, 0), (1, 0), (0, 1)
+    mu = (p, times(p, p))
+    require(plus(*mu) == unit, "old stationary weights")
+    powers = [unit]
+    for _ in range(16):
+        powers.append(times(powers[-1], p))
+    law = [powers[8+bin(i).count("1")] for i in range(256)]
+    words = np.arange(65536)
+    start = (words >> 2) & 3
+    active = np.logical_and.reduce([np.isin((words >> d) & 3, (1, 2)) for d in (2, 4, 6)])
+    choice = (words >> 1) & 1
+    old = (words >> 8) & 1
+    diagonal = (words & ~1) | old
+    totals = []
+    bits = np.array([bin(i).count("1") for i in range(512)])
+    for m in (0, 1):
+        for inside, incorrect, claim in ((1, 0, 1), (0, 1, 1), (1, 1, 1), (1, 1, 0)):
+            def change(v):
+                mark = ((v >> (6-2*m)) & 3) == 2
+                real = active & (start == 1) & mark & inside
+                return v ^ (257 * real * ((v ^ (v >> 8)) & 1))
+
+            entered = change(words)
+            correct = ((entered >> 8) == 11) == claim
+            turned = start ^ (3*(active & ~correct))
+            b = m ^ (choice*incorrect)
+            returned = change(entered ^ ((active & (turned == 1))*(3 << (4+2*b))))
+            require(np.array_equal(returned[returned], words), "reversing on the entire output")
+            new = (returned >> 8) & 1
+            post = (returned & ~1) | new
+            prior = returned[diagonal]
+            diff = new != old
+            require(np.array_equal(diff, ((prior >> 8) & 1) != new), "first old entry on both diagonals")
+            fixed = active & (start == 1) & (((words >> (6-2*m)) & 3) == 1)
+            require(np.array_equal(diff[fixed], prior[fixed] != post[fixed]), "both diagonal endpoints")
+            require(np.all((prior[fixed] ^ post[fixed]) == diff[fixed] * 257), "only the old names")
+            require(np.array_equal(returned >> 9, words >> 9), "same original prefix")
+            require(np.array_equal(bits[returned & 511], bits[words & 511]),
+                    "equal full preparation weights")
+            # Fixed working address (one or all other 255), two independent
+            # orientations at both h slots, the companion is then forced.
+            expected = inside*incorrect*4*(1 if claim else 255)
+            require(int(diff.sum()) == expected, "count on working addresses, including both orientations")
+            total_old, total_disagreement = nil, nil
+            for pair in new.reshape(128, 2, 256):
+                table = []
+                for row in pair:
+                    weights = [nil, nil]
+                    for j, x in enumerate(row):
+                        weights[x] = plus(weights[x], law[j])
+                    require(plus(*weights) == unit, "all auxiliary inputs included")
+                    table.append(weights)
+                r = table[0][1], table[1][0]
+                t = plus(*r)
+                require([times(mu[1-i], t) for i in (0, 1)] == list(r), "stationary transition")
+                parallel = dot(mu, [twice(times(*row)) for row in table])
+                serial = dot(mu, [dot(table[i], [row[1-i] for row in table]) for i in (0, 1)])
+                require(parallel == serial, "on the same premise and on reusing the conclusion")
+                loss = nil
+                for i in (0, 1):
+                    # 1/p = 1+p, 1/p^2 = 2+p
+                    atten = minus(unit, times(r[i], (2-i, 1)))
+                    old2 = times(p, mu[1-i])
+                    loss = plus(loss, minus(old2, times(old2, times(atten, atten))))
+                require(parallel == twice(times(mu[1], loss)), "the original two delay powers")
+                require((loss == nil) == (r == (nil, nil)), "logical and diagnostic tests agree")
+                total_old = plus(total_old, loss)
+                total_disagreement = plus(total_disagreement, parallel)
+            totals.append((int(diff.sum()), total_old, total_disagreement))
+    require(totals[:4] == totals[4:], "both directions before and after substitution")
+    print("old inputs, delay loss, fresh disagreement over Z[p]", totals[:4])
+
+
 def square_signs():
     """For the same true old input and marks, change the unused
     letter independently. Locate the original by that substitution.
@@ -3019,6 +3116,7 @@ def trace_control():
 
 
 def signed_checks():
+    diagonal_repeats()
     square_signs()
     equal_places()
     trace_control()
