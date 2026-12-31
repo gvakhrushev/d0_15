@@ -3447,4 +3447,248 @@ theorem full_output (two : (2:R) ≠ 0) (read : R × R → Y) (x : R)
 
 end Rejected
 
+/-! ## Following only the accepted occurrence through a word -/
+namespace Accepted
+
+section Word
+variable {A : Type*} [AddCommGroup A]
+
+def read (m : Bool) (x : A × A) := if m then x.2 else x.1
+def atRow (m : Bool) (a : A) : A × A := if m then (0,a) else (a,0)
+def collect (x : A × A) := x.1 + x.2
+
+/-- Each letter carries a single occurrence to a unique row. No
+bijectivity, linearity or common storage across letters is assumed. -/
+structure Step (A : Type*) [AddCommGroup A] where
+  act : A × A → A × A
+  shift : Bool → Bool
+  keep : ∀ m x, act (atRow m (read m x)) = atRow (shift m) (read (shift m) (act x))
+
+def plain (f g : A → A) (hf : f 0 = 0) (hg : g 0 = 0) : Step A where
+  act x := (f x.1,g x.2)
+  shift m := m
+  keep := by intro m x; cases m <;> simp [read,atRow,hf,hg]
+
+def swap (f g : A → A) (hf : f 0 = 0) (hg : g 0 = 0) : Step A where
+  act x := (f x.2,g x.1)
+  shift m := !m
+  keep := by intro m x; cases m <;> simp [read,atRow,hf,hg]
+
+def Step.thenDo (f g : Step A) : Step A where
+  act x := g.act (f.act x)
+  shift m := g.shift (f.shift m)
+  keep := by intro m x; rw [f.keep, g.keep]
+
+/-- A second proposed row cannot account for a nonzero old occurrence. -/
+theorem forced (w : Step A) (x : A × A) (m b : Bool)
+    (occurs : read (w.shift m) (w.act x) ≠ 0)
+    (other : w.act (atRow m (read m x)) = atRow b (read b (w.act x))) :
+    b = w.shift m := by
+  rw [w.keep] at other
+  cases h : w.shift m <;> cases b <;> simp_all [read,atRow]
+
+theorem one_word (w : Step A) (x : A × A) (m : Bool) :
+    collect (w.act (atRow m (read m x))) = read (w.shift m) (w.act x) := by
+  rw [w.keep]
+  cases w.shift m <;> simp [atRow,collect]
+
+theorem all_words {ι : Type*} (s : Finset ι) (w : ι → Step A)
+    (x : A × A) (m : Bool) :
+    collect (∑ i ∈ s, (w i).act (atRow m (read m x))) =
+      ∑ i ∈ s, read ((w i).shift m) ((w i).act x) := by
+  simp_rw [← one_word]
+  simp only [collect,Prod.fst_sum,Prod.snd_sum,Finset.sum_add_distrib]
+
+theorem hidden {ι : Type*} (s : Finset ι) (w : ι → Step A)
+    (x y : A × A) (m : Bool) (h : read m x = read m y) :
+    (∑ i ∈ s, read ((w i).shift m) ((w i).act x)) =
+      ∑ i ∈ s, read ((w i).shift m) ((w i).act y) := by
+  rw [← all_words,← all_words,h]
+
+end Word
+
+section Oppositions
+variable {A : Type*} [AddCommGroup A]
+
+def opposite (x : A × A) : A × A := (x.2,-x.1)
+def use (T : A × A → A × A) (g : A) := collect (T (g,0))
+
+/-- A word with an odd number of gamma letters. -/
+theorem odd (T : A × A → A × A) (h : ∀ x, T (opposite x) = -opposite (T x))
+    (minus : ∀ x, T (-x) = -T x) (g : A) :
+    (T (0,g)).2 - (T (0,g)).1 = -use T g := by
+  have e := h (g,0)
+  rw [show opposite (g,0) = -(0,g) by simp [opposite],minus,neg_inj] at e
+  rw [e]
+  simp [opposite,use,collect]
+  abel
+
+/-- An even word includes the case of no movement at all. -/
+theorem even (T : A × A → A × A) (h : ∀ x, T (opposite x) = opposite (T x))
+    (minus : ∀ x, T (-x) = -T x) (g : A) :
+    (T (0,g)).2 - (T (0,g)).1 = use T g := by
+  have e := h (g,0)
+  rw [show opposite (g,0) = -(0,g) by simp [opposite],minus,neg_eq_iff_eq_neg] at e
+  rw [e]
+  simp [opposite,use,collect]
+
+end Oppositions
+
+/-! The two measures can share all three changes of sign. -/
+section Chain
+variable {A : Type*} [AddCommGroup A]
+
+/-- In dimension n+1 the n comparisons suffice. The j-th comparison uses place
+j of the first record and j+1 of the second. No measurement ever employs
+just one of the two records. Only the entries through n are relevant. -/
+theorem chain (n : ℕ) (a b : ℕ → ℕ → A)
+    (sk : ∀ i j, i ≤ n → j ≤ n → a i j = -a j i)
+    (tk : ∀ i j, i ≤ n → j ≤ n → b i j = -b j i)
+    (noDouble : ∀ x : A, x = -x → x = 0)
+    (joint : ∀ i j, i ≤ n → j < n → a i j + b i (j+1) = 0) :
+    ∀ i j, i ≤ n → j ≤ n → a i j = 0 ∧ b i j = 0 := by
+  have slide : ∀ i j, i < n → j < n → b i (j+1) = b (i+1) j := by
+    intro i j hi hj
+    have s := eq_neg_of_add_eq_zero_left (joint i j hi.le hj)
+    have t := eq_neg_of_add_eq_zero_left (joint j i hj.le hi)
+    rw [sk i j hi.le hj.le,t,tk j (i+1) hj.le hi,neg_neg] at s
+    exact (neg_inj.mp s).symm
+  have through : ∀ d i j, i+d ≤ n → j+d ≤ n → b i (j+d) = b (i+d) j := by
+    intro d
+    induction d with
+    | zero => simp
+    | succ d ih =>
+      intro i j hi hj
+      rw [← Nat.add_assoc j,slide i (j+d) (by omega) (by omega),
+        ih (i+1) j (by omega) (by omega),show i+1+d=i+(d+1) by omega]
+  have half : ∀ i j, i ≤ j → j ≤ n → b i j = 0 := by
+    intro i j hij hj
+    apply noDouble
+    have t := through (j-i) i i (by omega) (by omega)
+    rw [show i+(j-i) = j by omega] at t
+    exact t.trans (tk j i hj (by omega))
+  have vanish : ∀ i j, i ≤ n → j ≤ n → b i j = 0 := by
+    intro i j hi hj
+    rcases le_total i j with l|l
+    · exact half i j l hj
+    · rw [tk i j hi hj,half j i l hi,neg_zero]
+  have inner : ∀ i j, i ≤ n → j < n → a i j = 0 := by
+    intro i j hi hj
+    have t := joint i j hi hj
+    rwa [vanish i (j+1) hi hj,add_zero] at t
+  intro i j hi hj
+  refine ⟨?_,vanish i j hi hj⟩
+  rcases hi.eq_or_lt with e|lt
+  · rcases hj.eq_or_lt with f|l
+    · subst i j
+      exact noDouble _ (sk _ _ le_rfl le_rfl)
+    · exact inner i j hi l
+  · rw [sk i j hi hj,inner j i hj lt,neg_zero]
+
+end Chain
+
+section Old
+open Rejected
+variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+
+theorem at_one (u g : Quaternion F) (ng : g ≠ 0)
+    (zero : use (vector u) g = 0 ∨ use (turn u) g = 0 ∨ use (origin u) g = 0) :
+    u = 0 := by
+  apply one_name u g ng
+  rcases zero with z|z|z
+  · left
+    have h : signed (vector u) g = -(use (vector u) g + use (vector u) g) := by
+      simp only [signed,gap,use,collect,vector,acts,neg_mul,mul_neg,mul_zero]
+      abel
+    rw [h,z,add_zero,neg_zero]
+  · right; left
+    have h : signed (turn u) g = -(use (turn u) g + use (turn u) g) := by
+      simp only [signed,gap,use,collect,turn,acts,neg_mul,mul_neg,mul_zero]
+      abel
+    rw [h,z,add_zero,neg_zero]
+  · right; right
+    have h : signed (origin u) g = use (origin u) g + use (origin u) g := by
+      simp only [signed,gap,use,collect,origin,acts,neg_mul,mul_neg,mul_zero]
+      abel
+    rw [h,z,add_zero]
+
+theorem at_scale (u g : Quaternion F) (ng : g ≠ 0)
+    (zero : use (scale u) g = 0) : u = 0 := by
+  simpa [use,collect,scale,acts,ng] using zero
+
+/-- A product of two letters on the accepted name. -/
+theorem mixed (v u g : Quaternion F) :
+    use (vector v ∘ vector u) g = (realPart v * (realPart u - otherPart u)
+        + otherPart v * (realPart u + otherPart u))*g := by
+  simp only [use,collect,Function.comp_apply,vector,acts,neg_mul,mul_zero,
+    add_zero, mul_sub,mul_add,add_mul,sub_mul,mul_assoc]
+  abel
+
+theorem single_turn (u g : Quaternion F) :
+    use (turn u) g = (otherPart u - realPart u)*g := by
+  simp [use,collect,turn,acts,add_mul,sub_eq_add_neg]
+
+theorem old_sum (u : Quaternion F) : realPart u + otherPart u = u := by
+  simp [Rejected.realPart,otherPart,Quaternion.ext_iff]
+
+theorem same_line (v u g : Quaternion F) (ng : g ≠ 0) (nu : u ≠ 0)
+    (z : use (vector v ∘ vector u) g = 0) :
+    v = v.re • (1 - (realPart u - otherPart u)*u⁻¹) := by
+  rw [mixed,old_sum u,mul_eq_zero] at z
+  have r := eq_neg_of_add_eq_zero_right (z.resolve_right ng)
+  have e : (v.re : Quaternion F) = realPart v := by
+    simp [Rejected.realPart,Quaternion.ext_iff]
+  have h : otherPart v = -(realPart v * (realPart u - otherPart u))*u⁻¹ := by
+    rw [← r,mul_inv_cancel_right₀ nu]
+  conv_lhs => rw [← old_sum v, h]
+  rw [← e,← Quaternion.coe_mul_eq_smul,neg_mul,mul_assoc]
+  conv_rhs => rw [mul_sub,mul_one,sub_eq_add_neg]
+
+theorem from_two (v w u g : Quaternion F) (ng : g ≠ 0) (nv : v ≠ 0)
+    (sep : ∀ c : F, w ≠ c • v)
+    (z : use (vector v ∘ vector u) g = 0)
+    (t : use (vector w ∘ vector u) g = 0) : u = 0 := by
+  by_contra nu
+  have h := same_line v u g ng nu z
+  have k := same_line w u g ng nu t
+  have r : v.re ≠ 0 := by
+    intro q
+    rw [q,zero_smul] at h
+    exact nv h
+  apply sep (w.re / v.re)
+  conv_lhs => rw [k]
+  conv_rhs => arg 2; rw [h]
+  rw [smul_smul,div_mul_cancel₀ _ r]
+
+
+theorem turn_opposed (u g : Quaternion F) :
+    use (turn (-u)) g = -use (turn u) g := by
+  rw [single_turn,single_turn,← neg_mul]
+  apply congrArg (fun x => x*g)
+  simp [Quaternion.ext_iff,otherPart,Rejected.realPart,sub_eq_add_neg]
+
+theorem three (a b : ℕ → ℕ → Quaternion F)
+    (sk : ∀ i j, i ≤ 3 → j ≤ 3 → a i j = -a j i)
+    (tk : ∀ i j, i ≤ 3 → j ≤ 3 → b i j = -b j i)
+    (g : Quaternion F) (ng : g ≠ 0)
+    (s : ∀ i j, i ≤ 3 → j < 3 →
+      use (turn (a i j)) g + use (turn (b i (j+1))) g = 0) :
+    ∀ i j, i ≤ 3 → j ≤ 3 → a i j = 0 ∧ b i j = 0 := by
+  have skew (c : ℕ → ℕ → Quaternion F)
+      (h : ∀ i j, i ≤ 3 → j ≤ 3 → c i j = -c j i)
+      (i j : ℕ) (hi : i ≤ 3) (hj : j ≤ 3) :
+      use (turn (c i j)) g = -use (turn (c j i)) g := by
+    rw [h i j hi hj, turn_opposed]
+  have nd (x : Quaternion F) (k : x = -x) : x = 0 := by
+    have z : 2*x = 0 := by rw [two_mul,add_eq_zero_iff_eq_neg]; exact k
+    exact (mul_eq_zero.mp z).resolve_left no_two
+  have both := chain 3 (fun i j => use (turn (a i j)) g)
+    (fun i j => use (turn (b i j)) g) (skew a sk) (skew b tk) nd s
+  intro i j hi hj
+  obtain ⟨x,y⟩ := both i j hi hj
+  exact ⟨at_one _ g ng (.inr (.inl x)),at_one _ g ng (.inr (.inl y))⟩
+
+end Old
+end Accepted
+
 end D0.GRFinish

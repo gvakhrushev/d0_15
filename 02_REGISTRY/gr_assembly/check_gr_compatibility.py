@@ -1054,6 +1054,44 @@ def test_lift():
     print("all four signed questions transported on an arbitrary old edge")
 
 
+def four_answers(h, pieces, slopes, ordinary):
+    """Start with the accepted old name 1. Each occurrence is retained
+    at its actual last site, including the central use of Y. The three
+    reversals use axes j and j+1 on the two original scales, respectively.
+    The position of acceptance is transported through each word.
+    """
+    def used(w):
+        # In the original (constant, dependent) basis, the accepted
+        # occurrence alone is (g,g)/2, then summing its two possible
+        # destinations gives twice the constant component.
+        return (w[:4,0]+w[:4,4])
+
+    totals = [sp.zeros(4,1) for _ in range(6)]
+    side = [[sp.zeros(4,1) for _ in range(6)] for _ in range(3)]
+    slopes_seen = {}
+    for (i,a,site), w in pieces.items():
+        u = used(w)
+        # Check the derived relation to the old test by the other
+        # column of w. This column is not used to form the sums.
+        other = w[4:,4]-w[4:,0]
+        require(other == (-u if i<4 else u), "transport of the admitted case")
+        totals[i] += u
+        for k,c in enumerate(site):
+            if not c:
+                continue
+            require(abs(c)==2, "no change beyond one occurrence of a direction")
+            t=(i,a,k)
+            slopes_seen[t]=slopes_seen.get(t,sp.zeros(4,1))+h*(c//2)*u
+            if c>0 and 0<=k-a<3:
+                side[k-a][i]+=2*h*u
+    for t,w in slopes.items():
+        require(used(w)==slopes_seen.get(t,sp.zeros(4,1)), "single slopes on the same occurrences")
+    for i,w in enumerate(ordinary):
+        require(used(w)==totals[i], "one constant name through both old uses")
+    return ((max(abs(c) for v in totals for c in v),)
+            +tuple(max(abs(c) for v in row for c in v) for row in side))
+
+
 def pending_twice(n,read):
     """Apply (В94) and (В95) at the old addresses using two-sided
     differences of the rational action (В101). No smooth derivative is
@@ -1089,6 +1127,14 @@ def pending_twice(n,read):
         u,d=tied(angle(x,i,s,a))
         return u*2/(1+d) if s==1 else u*(1+d)/(2*d)
 
+    pieces={}
+    slopes={}
+    ordinary=[zero8 for _ in range(6)]
+
+    def put(i,a,x,b):
+        key=(i,a,x)
+        pieces[key]=pieces.get(key,zero8)+b
+
     # An independent coefficient on each of the four gradients, and
     # one common value at the centre. All columns act on the old names.
     e,ell,v,det,high=site(zero)
@@ -1119,6 +1165,7 @@ def pending_twice(n,read):
                 grad+=t/2
                 f,_,u,volume,other=site(x)
                 d=s*t*volume*other[j]*gamma(u[a])/(2*h*det)
+                put(4+a,a,x,d-s*high[j]*Y*t/(2*h))
                 flow+=d*test(x)
                 under[j]=under[j]+s*h*d
                 for k in axes:
@@ -1127,25 +1174,41 @@ def pending_twice(n,read):
                     value=sp.zeros(8)
                     slope=sp.zeros(8)
                     average=sp.zeros(8)
+                    edge=[]
                     for r in signs:
                         deliver=link(x,k,r,a)
+                        edge.append((move(x,k,2*r),r*deliver/(2*h)))
                         value+=r*deliver*test(move(x,k,2*r))/(2*h)
                         slope+=r*deliver/(2*h)
                         average+=deliver/2
                     for i,l in permutations([i for i in axes if i not in (j,k)]):
                         d=s*sp.LeviCivita(i,j,k,l)*t*J*gamma(f[:,l])/(2*h*det)
+                        for z,b in edge:
+                            put(i,a,z,d*b)
                         frame[i]=frame[i]+d*value
                         hinge[i][j]=hinge[i][j]+s*h*d*slope
                         hinge[i][k]=hinge[i][k]+d*average
             flow-=high[j]*Y*first
             under[j]=under[j]-high[j]*Y*grad
-            frame[j]=frame[j]-sp.Rational(3,2)*Y*high[j]*U
+            centre=sp.Rational(3,2)*Y*high[j]*U
+            put(j,a,zero,-centre)
+            frame[j]=frame[j]-centre
+        for i,k in product(axes,repeat=2):
+            slopes[i,a,k]=hinge[i][k]
+            ordinary[i]=ordinary[i]+hinge[i][k]*c[k]
+        ordinary[4+a]=flow
+        for k in axes:
+            slopes[4+a,a,k]=under[k]
+            ordinary[4+a]=ordinary[4+a]+under[k]*c[k]
         currents.append(3*flow.trace()/8)
         for i in axes:
             units.append(sp.Rational(3,2)*under[i].trace()/8)
             slot=sum((hinge[i][k]*letters[k]+letters[k]*hinge[i][k] for k in axes),sp.zeros(8))
             angles.extend(-(slot*turn(b)).trace()/16 for b in basis)
-    return angles,units,currents,list(-direction_coefficients(frame,letters))
+    for i in axes:
+        ordinary[i]=ordinary[i]+frame[i]
+    parts=angles,units,currents,list(-direction_coefficients(frame,letters))
+    return parts,four_answers(h,pieces,slopes,ordinary)
 
 
 def rejected_reading():
@@ -1698,7 +1761,13 @@ def signed_checks():
         else:
             point = (n//16+1, n//16-1, -n//16)
             read = execution.material_wave(n, [Q(1, 5), -Q(1, 7)], point)
-        parts = pending_twice(n, read)
+        parts,accepted = pending_twice(n, read)
+        if vacuum:
+            require(accepted==(0,0,sp.Rational(2,n),0), "one side at finite resolution")
+        else:
+            require(0 < n*n*accepted[0] < 1 and 1 < n*max(accepted[1:]) < 2,
+                    "one common sign and three shared reversals")
+        print(n, "accepted", *(float(t) for t in accepted))
         require([len(block) for block in parts] == [48, 8, 2, 16], "all old directions")
         maxima = [max(map(abs, block)) for block in parts]
         require((not any(maxima)) if vacuum else 0 < n*n*max(maxima) < 1,
