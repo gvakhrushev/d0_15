@@ -61,6 +61,11 @@ def mutation(which, repo):
             serial.write_text(serial.read_text().replace('"kept_ticket": 783', '"kept_ticket": 781'))
             local_digests(dest)
             why = "serial evidence differs"
+        elif which == "new digest for false frozen pair":
+            output = dest/"evidence/path.json"
+            output.write_text(output.read_text().replace('"expensive": 180', '"expensive": 179'))
+            local_digests(dest)
+            why = "path evidence differs"
         elif which == "inputs changed during check":
             code = dest/"checks/check_account.py"
             code.write_text(code.read_text() + '\nfrom pathlib import Path\n'
@@ -101,7 +106,8 @@ if __name__ == "__main__":
     cases = ["unlisted", "deleted", "modified", "modified evidence", "link",
              "new digest for false evidence", "new digest for false continuation",
              "new digest for false calendar", "new digest for false joint bill",
-             "new digest for false serial reading", "inputs changed during check"]
+             "new digest for false serial reading", "new digest for false frozen pair",
+             "inputs changed during check"]
     if args.git:
         cases += ["missing theorem report", "unproved theorem"]
     for case in cases:

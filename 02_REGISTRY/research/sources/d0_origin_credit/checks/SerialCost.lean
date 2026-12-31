@@ -50,14 +50,16 @@ theorem spelling {A : Type} {l r : Ticket A} (first : Knows l) (second : Knows r
     rw [List.append_assoc]
     simp [parsePair,read,more]
 
-theorem imitates (pos : 0 < N) (left : ∀ s, Knows (t s)) (right : ∀ s, Knows (u s))
-    (q : Observer a) (v : Ω) (n : ℕ) (onTime : ¬ missed work a x N w t u v) :
-    ∃ h, Blind.Written h ∧ ∀ rest, run work q x N w t u v (h ++ rest) n = some (fresh q v n,rest) := by
+theorem universal_copy (pos : 0 < N) (left : ∀ s, Knows (t s)) (right : ∀ s, Knows (u s))
+    (v : Ω) (n : ℕ)
+    (onTime : ∀ i < n, (sumAt a t u v (i+1):ℝ) ≤ available work x N w d v i) :
+    ∃ h, Blind.Written h ∧ ∀ (q : Observer a) rest,
+      run work q x N w t u v (h ++ rest) n = some (fresh q v n,rest) := by
   let f := Calendar.keep N (Calendar.width d)
   choose b good len parse using fun i => spelling (left _) (right _) (f i)
     (a.issue (a.turn v i)) (a.issue (a.turn v i))
-  refine ⟨_,Blind.list b n (fun i _ => good i),feeds q v b n ?_ (fun i _ => parse i)⟩
-  intro i _
+  refine ⟨_,Blind.list b n (fun i _ => good i),fun q => feeds q v b n ?_ (fun i _ => parse i)⟩
+  intro i before
   have count : (tape b (i+1)).length + Batch.saved f (i+1) + 2*(i+1) =
       sumAt a t u v (i+1) := by
     unfold sumAt notice Batch.saved
@@ -68,13 +70,25 @@ theorem imitates (pos : 0 < N) (left : ∀ s, Knows (t s)) (right : ∀ s, Knows
     exact eq
   rw [affordable pos]
   have paid : (sumAt a t u v (i+1):ℝ) ≤ available work x N w d v i :=
-    le_of_not_gt (fun late => onTime ⟨i,late⟩)
+    onTime i before
   rw [← count] at paid
   unfold available at paid
   unfold f at paid
   rw [Nat.cast_add,Nat.cast_add] at paid
   rw [Nat.cast_add,Nat.cast_add]
   linarith
+
+theorem imitates_until (pos : 0 < N) (left : ∀ s, Knows (t s)) (right : ∀ s, Knows (u s))
+    (q : Observer a) (v : Ω) (n : ℕ)
+    (onTime : ∀ i < n, (sumAt a t u v (i+1):ℝ) ≤ available work x N w d v i) :
+    ∃ h, Blind.Written h ∧ ∀ rest, run work q x N w t u v (h ++ rest) n = some (fresh q v n,rest) := by
+  obtain ⟨h,ok,copy⟩ := universal_copy pos left right v n onTime
+  exact ⟨h,ok,copy q⟩
+
+theorem imitates (pos : 0 < N) (left : ∀ s, Knows (t s)) (right : ∀ s, Knows (u s))
+    (q : Observer a) (v : Ω) (n : ℕ) (onTime : ¬ missed work a x N w t u v) :
+    ∃ h, Blind.Written h ∧ ∀ rest, run work q x N w t u v (h ++ rest) n = some (fresh q v n,rest) :=
+  imitates_until pos left right q v n (fun i _ => le_of_not_gt (fun late => onTime ⟨i,late⟩))
 
 theorem necessary {q : Observer a} {v : Ω} (V : VerificationContract P)
     (pos : 0 < N) (left : ∀ s, Knows (t s)) (right : ∀ s, Knows (u s))
@@ -91,6 +105,8 @@ theorem necessary {q : Observer a} {v : Ω} (V : VerificationContract P)
   cases bad
 
 #print axioms D0.Origin.Serial.spelling
+#print axioms D0.Origin.Serial.universal_copy
+#print axioms D0.Origin.Serial.imitates_until
 #print axioms D0.Origin.Serial.imitates
 #print axioms D0.Origin.Serial.necessary
 end D0.Origin.Serial

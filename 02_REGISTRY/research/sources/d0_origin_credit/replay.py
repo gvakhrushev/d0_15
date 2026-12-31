@@ -52,6 +52,9 @@ def finite():
     serial = sp.check_output([sys.executable, "-B", "-W", "error", ROOT / "checks/check_serial.py"])
     need(serial == (ROOT / "evidence/serial.json").read_bytes(), "serial evidence differs")
     print("Serial inputs:", json.loads(serial)["independent"], flush=True)
+    path = sp.check_output([sys.executable, "-B", "-W", "error", ROOT / "checks/check_path.py"])
+    need(path == (ROOT / "evidence/path.json").read_bytes(), "path evidence differs")
+    print("Frozen pair:", json.loads(path)["frozen"]["one"], flush=True)
 
 
 def pinned(repo, dest):
@@ -102,7 +105,7 @@ def proof(r, cache, pins, lib, deps, jobs):
     env.pop("LEAN_SRC_PATH", None)
     lean = r.run(["elan", "which", "lean"], pins, env).strip() if shutil.which("elan") else "lean"
     local = {p.stem: p for p in sorted((ROOT / "checks").glob("*.lean"))}
-    need(len(local) == 139 and not (set(local) & deps), "unexpected module or name collision")
+    need(len(local) == 221 and not (set(local) & deps), "unexpected module or name collision")
     graph = TopologicalSorter()
     for name, path in local.items():
         imports = set(re.findall(r"^import\s+(\S+)", path.read_text(), re.M))
@@ -126,7 +129,7 @@ def proof(r, cache, pins, lib, deps, jobs):
             need(axs <= r.ALLOWED and claim not in confirmed, "unexpected dependencies " + claim)
             confirmed[claim] = sorted(axs)
         print(name, len(reports), "checked", flush=True)
-    need(len(confirmed) == 772, "unexpected theorem count")
+    need(len(confirmed) == 1111, "unexpected theorem count")
     print("New Lean results:", len(confirmed), "modules:", len(local))
     print("Dependencies:", sorted({dep for depset in confirmed.values() for dep in depset}))
 
