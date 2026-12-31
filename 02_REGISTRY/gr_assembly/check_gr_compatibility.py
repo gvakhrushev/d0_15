@@ -191,13 +191,10 @@ def cyclic_response(e, curvature):
     return result
 
 
-
-
 def left_product(a):
     r, i, j, k = a
     return sp.Matrix([[r, -i, -j, -k], [i, r, -k, j],
                       [j, k, r, -i], [k, -j, i, r]])
-
 
 
 @lru_cache(None)
@@ -231,8 +228,6 @@ def turn(f):
     """Recover the part fixed by the six angular responses alone."""
     g = signed_operators()[1]
     return sum((eta[i, i]*gamma(f[:, i])*g[i] for i in axes), sp.zeros(8))/4
-
-
 
 
 def short_words():
@@ -308,7 +303,6 @@ def verify_turn():
         names = sp.Matrix.hstack(*(m[:,ix] for m in g))
         require(names.T*names == identity, "four distinct absolute names")
     print("one old case suffices for the angular comparison")
-
 
 
 @lru_cache(None)
@@ -429,7 +423,6 @@ def oriented(e, curvature, tensor, exact_sum=False):
             require(left == -right, "actual cancellation of the sum")
     require((mismatch-tensor).expand()==sp.zeros(4), "all sixteen old signed readings")
     return resid
-
 
 
 def triple_receipts(e, deliveries, h):
@@ -582,6 +575,7 @@ def all_components():
     No torsion symmetry, field equation or on-shell sample is used.
     """
     e = identity
+    require(all(b.rank()==2 for b in basis), "rank two of each old plane")
     require(len(basis) == 6 and sp.Matrix.hstack(
         *(b.reshape(16, 1) for b in basis)).rank() == 6, "six independent angle tests")
     require(all(b.T*eta + eta*b == sp.zeros(4) for b in basis), "all six skew")
@@ -605,7 +599,6 @@ def all_components():
     require((cyclic_response(e, matter)-expected).expand() == sp.zeros(4), "all unit terms")
     oriented(e, matter, expected, exact_sum=True)
     print("cyclic identity checked in all 16 entries")
-
 
 
 def four_readings(e, curvature):
@@ -719,7 +712,6 @@ def realize(e, curvature, cyclic):
           "and all components from the opposite old assertion")
 
 
-
 # Signs at a *fixed* four-tuple of old addresses. Each axis has L
 # thresholds. Only the 24 permutations of distinct axes can contribute.
 arrangements = tuple((a, (-1)**sum(a[i] > a[j] for i, j in combinations(axes, 2)))
@@ -754,7 +746,6 @@ def transitions(left, right, length):
         require(pp+pn+np+nn == length**4, "each four-tuple counted once")
         up, down = up+np, down+pn
     return up, down
-
 
 
 @lru_cache(None)
@@ -793,7 +784,292 @@ def mixed_directions():
     return columns, tuple(sizes)
 
 
-def four_addresses(n, read, *, mixed=False, step=1):
+def place(link, displacement):
+    result = sp.zeros(5)
+    result[:4,:4] = link
+    result[:4,4] = displacement
+    return result
+
+
+def two_slots(e, y, i, j):
+    """The two old receipts read against one orientation (Ск56).
+    The 5 by 5 outer product includes the old displacement column.
+    """
+    b = e.inv()
+    test = sp.Matrix.vstack(eta,y.T)*b.T
+    previous = b.row_join(sp.zeros(4,1))
+    return e.det()*(test[:,j]*previous[i,:]-test[:,i]*previous[j,:])/4
+
+
+def at_edge(support, step, deriv):
+    """All uses of a changed edge, from their two sides.
+    support[i,j] is the area of the two remaining old questions.
+    deriv[i,j] differentiates that same area in direction i.
+    """
+    out = []
+    for j in axes:
+        current = sp.zeros(5)
+        for i in axes:
+            if i!=j:
+                shape = support[i,j]
+                current -= deriv[i,j]+step[i]*shape-shape*step[i]
+        out.append(current.expand())
+    return out
+
+
+def old_jet(w, y, dy, omega):
+    """One local frame, not necessarily on shell. At the point e=I
+    and the derivative of e is zero for the torsion-free reference.
+    omega is the difference from that reference, not fixed in advance.
+    """
+    step = [place(omega[i]+w[i]*identity,identity[:,i]) for i in axes]
+    shape, deriv = {}, {}
+    for i,j in permutations(axes,2):
+        shape[i,j] = two_slots(identity,y,i,j)
+        # derivative of the bottom row. At the chosen point de=0.
+        deriv[i,j] = two_slots(identity,dy[:,i],i,j)-two_slots(identity,sp.zeros(4,1),i,j)
+    currents = at_edge(shape,step,deriv)
+    torsion = {(i,j):step[i][:4,:4]*identity[:,j]-step[j][:4,:4]*identity[:,i]
+               for i,j in permutations(axes,2)}
+    return currents, torsion
+
+
+def free_slots():
+    """Prior to eliminating any internal variables. The six old planes
+    on each of four edges and all four old origin components are free.
+    """
+    a = sp.symbols("a:24")
+    x = [sum((v*b for v,b in zip(a[6*i:6*i+6],basis)),sp.zeros(4)) for i in axes]
+    y, w = [sp.Matrix(sp.symbols(s+":4")) for s in ("y","w")]
+    dy = sp.Matrix(4,4,sp.symbols("dy:16"))
+    current,torsion = old_jet(w,y,dy,x)
+    angle = sp.Matrix([sp.trace(c[:4,:4]*b) for c in current for b in basis])
+    origin = sp.Matrix([sum(torsion[i,j][i] for i in axes if i!=j)/4 for j in axes])
+    both = sp.Matrix.vstack(angle,origin)
+    # Exact linear response as a function of 24 independent angles
+    # and four origins. Verify the unique solution for arbitrary w.
+    coefficients = both.jacobian([*a,*y])
+    require(not coefficients.free_symbols and coefficients.det()!=0, "all 28 independent")
+    change = [relative(identity[:,i],eta*w) for i in axes]
+    solved = coefficients.inv()*(coefficients*sp.Matrix([*a,*y])-both)
+    require((solved[24:,:]-4*eta*w).expand()==sp.zeros(4,1), "old origin")
+    for i in axes:
+        ans = sum((v*b for v,b in zip(solved[6*i:6*i+6],basis)),sp.zeros(4))
+        require((ans-change[i]).expand()==sp.zeros(4), "old connection")
+        require((sp.trace(current[i][:4,:4])+3*y[i]/4).expand()==0, "scale current")
+    print("two copies of 28 old comparisons, all independent, and the two scale equations")
+
+
+def direct_scale():
+    """Read the contribution of the two positions of one old name,
+    before using any scalar field equation. All ten independent entries
+    of the Hessian are free. The relative factor is determined here.
+    """
+    w = sp.Matrix(sp.symbols("w:4"))
+    v = eta*w
+    h = sp.zeros(4)
+    for i,j in product(axes,repeat=2):
+        h[i,j] = sp.Symbol(f"h{min(i,j)}{max(i,j)}")
+    c = [relative(identity[:,i],v) for i in axes]
+    current, torsion = old_jet(w,4*v,4*eta*h,c)
+    require(all(t.expand()==sp.zeros(4,1) for t in torsion.values()), "actual displaced point")
+    require(all(sp.trace(j[:4,:4]*b).expand()==0 for j in current for b in basis),
+            "actual held edge questions")
+    # Read the old angle before taking its response. The gradient part
+    # of the change in the connection is kept, including its derivative.
+    f = {(i,j):relative(identity[:,j],eta*h[:,i])-relative(identity[:,i],eta*h[:,j])
+               +c[i]*c[j]-c[j]*c[i] for i,j in permutations(axes,2)}
+    first = cyclic_response(identity,f)/2
+    second = sp.Matrix.vstack(*(t[4,:4] for t in current))
+    derivative = eta*h-sp.trace(eta*h)*identity
+    scale = w.dot(v)*identity
+    outer = v*w.T
+    require((first-derivative+outer+scale/2).expand()==sp.zeros(4), "first position")
+    require((second+derivative-4*outer+scale).expand()==sp.zeros(4), "second position")
+    require((first+second-3*outer+3*scale/2).expand()==sp.zeros(4),
+            "relative factor from old displacements and turns")
+    print("all ten second derivatives cancel before using either scale equation")
+
+
+def old_cuts(n, read):
+    """Cut each earlier occurrence once. Values are in units of W_h/h^2.
+    No re-execution of a neighbouring field in this calculation.
+    """
+    m = n**6
+    h = sp.Rational(1,n)
+    @lru_cache(None)
+    def node(site,a):
+        row = read(site)
+        e = sp.Matrix(4,4,row[:16])/m
+        unit = sp.Rational(row[64+a],m)
+        y = sp.Matrix(row[66+4*a:70+4*a])/m
+        return e,unit,y
+
+    @lru_cache(None)
+    def angle(site,i,a):
+        j = 16+24*a+6*i
+        k = sum((v*b for v,b in zip(read(site)[j:j+6],basis)),sp.zeros(4))/m
+        return k,cayley(k)
+
+    @lru_cache(None)
+    def connection(site,i,s,a):
+        finish = move(site,i,2*s)
+        e,l,_ = node(site,a)
+        f,p,_ = node(finish,a)
+        _,r = angle(move(site,i,s),i,a)
+        if s==-1:
+            r = eta*r.T*eta
+        u, v = sp.eye(5), sp.eye(5)
+        u[:4,4], v[:4,4] = s*h*e[:,i]/2, s*h*f[:,i]/2
+        mat = u*sp.diag(p*r/l,1)*v
+        return finish,mat,u,v
+
+    frame = sp.zeros(4)
+    local = [sp.zeros(4) for _ in measures]
+    remote = [sp.zeros(4) for _ in measures]
+    origin = [sp.zeros(4,1) for _ in measures]
+    direct, inverse = [0,0], [0,0]
+    hinge = {(a,i):sp.zeros(4) for a,i in product(measures,axes)}
+    # A square is visited from its four old corners in each direction.
+    for a in measures:
+        for i,j in combinations(axes,2):
+            k,l = (r for r in axes if r not in (i,j))
+            orientation = sp.LeviCivita(i,j,k,l)
+            for sa,sb in product((0,1), repeat=2):
+                first = move(move(zero,i,-2*sa),j,-2*sb)
+                turns = ((i,1),(j,1),(i,-1),(j,-1))
+                for sense in (1,-1):
+                    letters = turns if sense == 1 else tuple((r,-s) for r,s in reversed(turns))
+                    sites,edges = [],[]
+                    x = first
+                    for r,s in letters:
+                        sites.append(x)
+                        parts = connection(x,r,s,a)
+                        edges.append(parts)
+                        x = parts[0]
+                    require(x==first and sites.count(zero)==1, "old square")
+                    for start in axes:
+                        x = sites[start]
+                        e,scale,y = node(x,a)
+                        initial = two_slots(e,y,i,j)
+                        order = [(start+d)%4 for d in axes]
+                        pre = [sp.eye(5)]
+                        rest = [sp.eye(5)]*5
+                        for d in axes:
+                            pre.append(pre[d]*edges[order[d]][1])
+                        for d in reversed(axes):
+                            rest[d] = edges[order[d]][1]*rest[d+1]
+                        loop = pre[-1]
+                        # The two slots not travelling in this square and
+                        # the origin questions of this very same holder.
+                        if x==zero:
+                            data = loop[:4,:4]*eta+loop[:4,4]*y.T
+                            minor = 0
+                            for (r,t,u,v),sig in arrangements:
+                                factor = sense*orientation*sig/32
+                                value = factor*data[r,t]
+                                minor += value*e[u,k]*e[v,l]
+                                local[a][u,k] += value*e[v,l]
+                                local[a][v,l] += value*e[u,k]
+                                origin[a][t] += factor*loop[r,4]*e[u,k]*e[v,l]
+                            require(minor==sense*sp.trace(initial*loop)/8, "old two-column identity")
+
+                        # Each actual scaling ratio: the start or one
+                        # other vertex of the loop, never a free baseline.
+                        for d in range(1,4):
+                            t = order[d]
+                            z = sites[t]
+                            f,p,_ = node(z,a)
+                            r,s = letters[order[d-1]]
+                            u,b = letters[t]
+                            piece = (s*f[:,r]+b*f[:,u])*h/2
+                            at_start = pre[d][:4,:4]*piece
+                            amount = sense*(initial[4,:4]*at_start)[0]/8
+                            if x==zero:
+                                inverse[a] += scale*amount
+                            elif z==zero:
+                                direct[a] += amount/p
+                        # The four edges cut once each. Take a changed
+                        # edge in its original direction on both passes.
+                        for d,t in enumerate(order):
+                            x = sites[t]
+                            z,wire,u,v = edges[t]
+                            if x!=zero and z!=zero:
+                                continue
+                            r,s = letters[t]
+                            outside = sense*rest[d+1]*initial*pre[d]/8
+                            require(sp.trace(outside*wire)==sense*sp.trace(initial*loop)/8,
+                                    "same receipt on both cuts")
+                            row = outside[4,:4]
+                            if z==zero:
+                                row = row*wire[:4,:4]
+                            remote[a][:,r] += s*h*row.T/2
+                            if move(x,r,s)==move(zero,r,1):
+                                coeff = node(z,a)[1]/node(x,a)[1]*(v*outside*u)[:4,:4]
+                                hinge[a,r] += coeff if s==1 else eta*coeff.T*eta
+        frame += local[a]+remote[a]
+    weights = {(k,s):1 for k,s in product(range(74),signs)}
+    first_order, probes = {}, {}
+    for r,t in product(axes,repeat=2):
+        first_order[4*r+t] = frame[r,t]
+        for s in signs:
+            probes[4*r+t,s] = s*frame[r,t]/m
+    for a in measures:
+        x = node(zero,a)[1]
+        first_order[64+a] = direct[a]-inverse[a]/x**2
+        for u in axes:
+            first_order[66+4*a+u] = origin[a][u]
+        for s in signs:
+            for u in axes:
+                probes[66+4*a+u,s] = s*origin[a][u]/m
+            z = x+sp.Rational(s,m)
+            weights[64+a,s] = z/x
+            value = direct[a]*(z-x)+inverse[a]*(1/z-1/x)
+            require(value==(direct[a]*(z+x)-inverse[a]*(1/z+1/x))*(z-x)/(z+x),
+                    "opposite readings of the unit")
+            probes[64+a,s] = value
+            for i in axes:
+                k,r = angle(move(zero,i,1),i,a)
+                back = (identity-k/2).inv()
+                old = hinge[a,i]*r
+                for l,b in enumerate(basis):
+                    name = 16+24*a+6*i+l
+                    x0 = eta*back.T*eta*b*back
+                    if s == 1:
+                        for direction in (x0, b):
+                            require(direction.T*eta+eta*direction == sp.zeros(4), "old plane")
+                        # An inversion of order on the same plane tests
+                        # the same skew part, without any infinite limit.
+                        o = cayley(b)
+                        require(o-eta*o.T*eta == 2*b/(1-sp.trace(b*b)/8), "reverse one plane")
+                        first_order[name] = sp.trace(old*x0)
+                        require(2*first_order[name] == sp.trace((old-eta*old.T*eta)*x0),
+                                "swapping the two old ends")
+                    weights[name,s] = (identity-s*back*b/(2*m)).det()
+                    require(weights[name,s]>0, "positive old denominator")
+                    z = cayley(k+s*b/m)
+                    middle = (r+z)/2
+                    turn = middle.inv()*(z-r)
+                    require(turn.T*eta+eta*turn==sp.zeros(4), "orientation of the old turn")
+                    value = sp.trace(hinge[a,i]*middle*turn)
+                    require(value==sp.trace(hinge[a,i]*(z-r)), "edge midpoint")
+                    probes[name,s] = value
+    require(len(probes)==148, "both sides of every old comparison")
+    # In (В64) the odd numerator uses only the two issued sides.
+    # The denominator is from the same old ratio or Cayley entry.
+    step = sp.Rational(1,m)
+    for k in range(74):
+        odd = sum(s*weights[k,s]*probes[k,s] for s in signs)
+        require(odd == 2*step*first_order[k], "odd part of the numerator")
+    peak = n**8*max(abs(val) for val in probes.values())
+    bend = n**8*max(abs(v-s*step*first_order[k]) for (k,s),v in probes.items())
+    require(n**4*bend < 1, "both one-sided remainders at recorded levels")
+    print(n, "before rounding, 148 cuts", float(peak), "n^4 times remainder", float(n**4*bend),
+          flush=True)
+    return probes
+
+
+def four_addresses(n, read, *, mixed=False, step=1, cuts=None):
     """Replay (Ск21–24) with the old occupied thresholds paired by
     number. Compare the net with the separate source implementation of
     (Ск26,43в). No derivative, postselected offset or thermal input.
@@ -802,6 +1078,8 @@ def four_addresses(n, read, *, mixed=False, step=1):
     m, T = n**6, n**12*isqrt(n)
     require(isqrt(n)**2 == n, "T at the original scale")
     length = 16*T
+    if cuts is not None:
+        require(not mixed and step == 1, "ordinary earlier receipts")
     directions = mixed_directions()[0] if mixed else tuple(
         tuple(int(i == j) for i in range(74)) for j in range(74))
     markers = execution.late_marker_table()
@@ -830,7 +1108,7 @@ def four_addresses(n, read, *, mixed=False, step=1):
         vals = np.array(row[66+4*a:70+4*a], dtype=object)
         z = np.vstack([m*form@adj.T, vals@adj.T])
         cols = tuple(tuple(2*(T//m)*row[4*j+i] for j in axes) for i in axes)
-        return cols, z, den
+        return cols, z, den, adj
 
     @lru_cache(4096)
     def thres(x, r, s, t, u, a, k, inc):
@@ -854,17 +1132,23 @@ def four_addresses(n, read, *, mixed=False, step=1):
             g = g @ edge(issued(y), issued(z), coeffs, i, step, a)
             y = z
         require(y == x, "same old base point")
-        cols, z, den = initial(issued(x), a)
+        cols, z, den, adj = initial(issued(x), a)
         den *= g[4, 4]
-        v = (2*T*(g[:4]@z)+den)//(2*den)
+        before = g[:4]@z
+        v = (2*T*before+den)//(2*den)
+        residue = 0
         both = []
         for i in (r, t):
             j, sig = markers[(r, s), (t, u), i]
+            if cuts is not None:
+                miss = den*v[:,j]-T*before[:,j]
+                require(2*max(map(abs,miss))<=den,"retained threshold difference")
+                residue += sig*int(adj[i,:]@miss)
             received = tuple(2*sig*val for val in v[:, j])
             data = cols[:i] + (received,) + cols[i+1:]
             require(all(abs(val) < length for col in data for val in col), "old threshold range")
             both.append(data)
-        return both
+        return both, Q(residue,32*m**3*T*int(den)) if cuts is not None else 0
 
     def affected(k):
         link = 16 <= k < 64
@@ -896,17 +1180,21 @@ def four_addresses(n, read, *, mixed=False, step=1):
     for k in range(74):
         for inc, difference in zip(signs, before[k]):
             up = down = 0
+            rounding = 0
             for item in affected(k):
-                for left, right in zip(thres(*item, -1, 0), thres(*item, k, step*inc)):
+                a0, r0 = thres(*item, -1, 0)
+                a1, r1 = thres(*item, k, step*inc)
+                rounding += r1-r0
+                for left, right in zip(a0, a1):
                     if left != right:
                         pos, neg = transitions(left, right, length)
                         up, down = up + pos, down + neg
             require(2*(up-down) == difference, "same signed count for every probe")
+            if cuts is not None:
+                require(cuts[k,inc]+rounding==Q(int(difference),32*(2*T)**4),
+                        f"same old receipt after all cuts, coordinate {k} side {inc}")
             rows[k, inc] = up, down
     return rows
-
-
-
 
 
 def twice_old(n, read, direct, gain):
@@ -950,7 +1238,7 @@ def joint_checks(n, read):
     """Use the same nonlinear program for joint changes. Recover
     both signs separately. A finite step is not a derivative.
     """
-    direct = four_addresses(n, read)
+    direct = four_addresses(n, read, cuts=old_cuts(n,read))
     combined = four_addresses(n, read, mixed=True)
     gain = 32*(2*(n**12*isqrt(n)))**4//n**8
     twice_old(n, read, direct, gain)
@@ -1000,6 +1288,8 @@ def signed_checks():
 
 
 def replay():
+    free_slots()
+    direct_scale()
     verify_turn()
     pending_calibration()
     old_errors()
