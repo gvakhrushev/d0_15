@@ -124,6 +124,7 @@ import D0.Condensed.LightVerificationSheaf
 import D0.Condensed.MeasureKernel
 import D0.Condensed.MissingEnergyBianchiClosure
 import D0.Condensed.MittagLefflerCovariance
+import D0.Condensed.NoncommutativeDiracPropinquity
 import D0.Condensed.OperatorNaturality
 import D0.Condensed.ProfiniteSupport
 import D0.Condensed.ProjectiveSystem

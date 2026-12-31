@@ -673,8 +673,15 @@ exact scalar kernel, full scalar state spaces with weak-* metricizing
 Monge–Kantorovich distance, admissible tunnels on $A_N\times A_M$ with
 exact McShane–Whitney quotient lifting, and the true infimum-over-tunnels
 propinquity bound $\Lambda(A_N,A_M)\le\max(1/(2N),1/(2M))$, inhabiting
-`LatremoliereQuantumPropinquityTarget` on $N_k=10^k$. Extending this
-construction to noncommutative curved Dirac-fiber stages remains open.
+`LatremoliereQuantumPropinquityTarget` on $N_k=10^k$. For curved
+anisotropic 4-torus stages with noncommutative $M_2(\mathbb R)$ Dirac
+fibers $A_N^{\mathrm{NC}} = C((\mathrm{Fin}\,4\to\mathrm{Fin}\,N), M_2(\mathbb R))$,
+[NoncommutativeDiracPropinquity](../03_FORMALIZATION/D0/Condensed/NoncommutativeDiracPropinquity.lean)
+extends this construction using induced $\ell^\infty$ operator norms,
+two-generator fiber commutator Lip-norms with exact scalar kernel (and a
+single-generator negative control), full noncommutative state spaces,
+and unital completely positive 4D periodic multilinear interpolation
+tunnels yielding $\Lambda^{\mathrm{NC}}(A_N^{\mathrm{NC}}, A_M^{\mathrm{NC}}) \le \max(W/(2N), W/(2M))$.
 [Book 07](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0752-which-limit-would-finish-the-argument)
 records the scope of this result.
 
