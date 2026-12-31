@@ -639,7 +639,7 @@ theorem minimal_exchange {Z : Type} (a : H → Bool) (c : H → Z) (z : H → Bo
     have hj : z j ≠ z k := fun h => hne (ha.trans (old j k (hc.symm.trans hk) h))
     revert hi hj
     cases z i <;> cases z j <;> cases z k <;> decide
-  have constant (i j : H) (hc : c i = c j) :
+  have sameMask (i j : H) (hc : c i = c j) :
       (a i ^^ z i) = (a j ^^ z j) := by
     have h := agrees i j hc
     revert h
@@ -649,7 +649,7 @@ theorem minimal_exchange {Z : Type} (a : H → Bool) (c : H → Z) (z : H → Bo
   intro i
   dsimp only
   have hi : ∃ j, c j = c i := ⟨i, rfl⟩
-  rw [dif_pos hi, constant hi.choose i hi.choose_spec]
+  rw [dif_pos hi, sameMask hi.choose i hi.choose_spec]
   cases a i <;> cases z i <;> decide
 
 /-- If the second role is also independently meaningful, the

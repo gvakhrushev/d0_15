@@ -1,5 +1,6 @@
 import GRFinish
 import D0.Foundation.ComparisonExchange
+import D0.Foundation.DirectedObjections
 
 /-!
 A consequence on the same family, with a different conclusion from
@@ -230,4 +231,128 @@ theorem obstruction (limits : F.Limits)
     exact all n c i sign ⟨h, hs⟩
 
 end Family
+
+/-! ## From signed objections to the four-list term of the same execution -/
+
+namespace Orders
+
+open D0 D0.Claims D0.Foundation.DirectedObjections D0GRExecution
+
+/-- The two owners list exactly the same eight names in different orders. -/
+def index : Fin 8 → Fin 8 := ![0,4,3,7,1,5,2,6]
+
+def value (a : Fin 8) : Quaternion ℤ := issuedSign (index a)
+
+local instance : DecidableEq (Quaternion ℤ) := fun x y =>
+  decidable_of_iff (x.re = y.re ∧ x.imI = y.imI ∧ x.imJ = y.imJ ∧ x.imK = y.imK)
+    QuaternionAlgebra.ext_iff.symm
+
+theorem injective : Function.Injective value := by
+  unfold Function.Injective
+  decide +kernel
+
+set_option maxHeartbeats 1800000 in
+theorem product : ∀ i j, value (Q8.mul i j) = value i * value j := by decide +kernel
+
+theorem inverse : ∀ i, value (Q8.inv i) = star (value i) := by decide +kernel
+
+theorem opposite : ∀ i, value (Q8.mul 1 i) = -value i := by decide +kernel
+
+theorem old_match (a c d b : Fin 8) :
+    response a c d b = oldMatch (value a) (value c) (value d) (value b) := by
+  have transfer (i j k) :
+      value (extend i j k) = value j * star (value i) * value k := by
+    rw [extend, product, product, inverse]
+  unfold response oldMatch
+  simp only [← transfer, ← opposite, injective.eq_iff]
+
+variable {I J K L : Type*} [Fintype I] [Fintype J] [Fintype K] [Fintype L]
+
+def signed (s : Bool) (x : Omega8) := value (label s x)
+
+def determinant (s : Bool) (a : I → Omega8) (c : J → Omega8)
+    (d : K → Omega8) (b : L → Omega8) : ℤ :=
+  (oldRows (∑ i, signed s (a i)) (∑ j, signed s (c j))
+    (∑ k, signed s (d k)) (∑ l, signed s (b l))).det
+
+theorem response_sum (s : Bool) (a : I → Omega8) (c : J → Omega8)
+    (d : K → Omega8) (b : L → Omega8) :
+    (∑ i, ∑ j, ∑ k, ∑ l,
+      response (label s (a i)) (label s (c j)) (label s (d k)) (label s (b l))) =
+      determinant s a c d b := by
+  simp_rw [old_match]
+  exact price_determinant (fun i => index (label s (a i))) (fun j => index (label s (c j)))
+    (fun k => index (label s (d k))) (fun l => index (label s (b l)))
+
+/-- A competing derivation uses only the three supplied questions.
+It agrees with the old issue at a and objects to the proposed result at d. -/
+def objection (ask : Questions) (a c d result : Omega8) : Prop :=
+  ∃ w, allowed w ∧ run ask w a = c ∧ run ask w d ≠ result
+
+/-- No putative physical readout, cost, linearity or group operation
+is assumed of the two reported answers p and q. A difference from
+the determinant exhibits a specific disputed answer. -/
+theorem determinant_or_objection (ask : Questions) (h : ∀ u, u ≠ A → distinguishes u (ask u)) :
+    ∃ s, Function.Bijective (label s) ∧ (∀ g, produces ask s g) ∧
+    ∀ (a : I → Omega8) (c : J → Omega8) (d : K → Omega8) (b : L → Omega8)
+      (p q : I → J → K → L → Omega8),
+      (∑ i, ∑ j, ∑ k, ∑ l, contrast (p i j k l) (q i j k l) (b l)) =
+        determinant s a c d b ∨
+      ∃ i j k l, objection ask (a i) (c j) (d k) (p i j k l) ∨
+        objection ask (a i) (d k) (c j) (q i j k l) := by
+  obtain ⟨s, bij, gen⟩ := all_eight ask h
+  refine ⟨s, bij, gen, ?_⟩
+  intro a c d b p q
+  by_cases bad : ∃ i j k l, objection ask (a i) (c j) (d k) (p i j k l) ∨
+      objection ask (a i) (d k) (c j) (q i j k l)
+  · exact Or.inr bad
+  left
+  rw [← response_sum]
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
+    Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
+  apply read_contrast
+  · obtain ⟨v, hv, vc, act⟩ := other_start gen (a i) (c j)
+    have same : run ask v (d k) = p i j k l := by
+      by_contra diff
+      exact bad ⟨i, j, k, l, Or.inl ⟨v, hv, vc, diff⟩⟩
+    rw [← same, act]
+  · obtain ⟨v, hv, vd, act⟩ := other_start gen (a i) (d k)
+    have same : run ask v (c j) = q i j k l := by
+      by_contra diff
+      exact bad ⟨i, j, k, l, Or.inr ⟨v, hv, vd, diff⟩⟩
+    rw [← same, act]
+
+
+theorem scalar : ∀ g, returned g = (value g).re := by decide +kernel
+
+/-- For the actual count of returns the two-list pairing is forced by
+the Cartesian range of the two quantifiers. Linearity is a conclusion. -/
+theorem paired_return (s : Bool) (a : I → Omega8) (b : J → Omega8) :
+    (∑ i, ∑ j, returned (Q8.mul (label s (a i)) (label s (b j)))) =
+      ((∑ i, signed s (a i)) * (∑ j, signed s (b j))).re := by
+  simp only [scalar, product, signed, Finset.sum_mul, Finset.mul_sum, re_of_old_sum]
+  exact Finset.sum_comm
+
+theorem opposite_frame (x : Omega8) :
+    signed true x = star (signed false x) := by
+  revert x
+  decide +kernel
+
+/-- Reversing the global direction reverses the oriented determinant.
+One must reverse the convention of positive order at the same time. -/
+theorem determinant_frame (a : I → Omega8) (c : J → Omega8)
+    (d : K → Omega8) (b : L → Omega8) :
+    determinant true a c d b = -determinant false a c d b := by
+  have flip (x y z t : Quaternion ℤ) :
+      (oldRows (star x) (star y) (star z) (star t)).det = -(oldRows x y z t).det := by
+    apply mul_left_cancel₀ (by decide : (2 : ℤ) ≠ 0)
+    rw [mul_neg, ← two_old_orders, ← two_old_orders]
+    simp [orderDifference, Quaternion.re_mul, Quaternion.imI_mul,
+      Quaternion.imJ_mul, Quaternion.imK_mul]
+    ring
+  unfold determinant
+  simp only [opposite_frame, ← star_sum, flip]
+
+end Orders
+
 end D0.GRFinish

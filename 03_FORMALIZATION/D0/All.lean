@@ -272,6 +272,7 @@ import D0.Foundation.ContinuumAsInverseLimit
 import D0.Foundation.CurrentDataComparisonCanonicity
 import D0.Foundation.CurrentDataFactorization
 import D0.Foundation.DetectionCapabilityBoundary
+import D0.Foundation.DirectedObjections
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.EquivariantM1
 import D0.Foundation.FrobeniusDivision3D
