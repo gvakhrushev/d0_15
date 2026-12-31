@@ -16,8 +16,8 @@ same finite records remains open.
 
 The [gravity argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) uses one family of paid histories.
 The conditional theorem in [GRFinish.lean](../02_REGISTRY/gr_assembly/GRFinish.lean#L134-L206)
-combines the limit, admission and work hypotheses. M1 alone does
-not supply these hypotheses. The proposed application awaits
+combines the limit, admission and work hypotheses. Deriving these
+from the verification process remains open. The proposed application awaits
 [external scientific review](../02_REGISTRY/STATUS_BOARD.md).
 The [supporting modules](../03_FORMALIZATION/D0/GRClosure/README.md)
 use their own types and hypotheses. The table identifies what each

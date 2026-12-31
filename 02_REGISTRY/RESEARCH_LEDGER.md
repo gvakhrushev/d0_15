@@ -7,10 +7,11 @@ tracks assignments.
 
 ## Current gravity closure map
 
-**[M1 alone does not force the vacuum equation](research/D0_RESEARCH_MAP_RU.md#следует-ли-вакуумное-уравнение-из-одного-m1).**
-Independent observers can verify a violation on the same terms as a solution.
-The [formal example](../03_FORMALIZATION/D0/Foundation/M1QuadraticReadout.lean)
-checks arbitrary rational transverse traces and a faithful readout.
+**[Can the physical process of verification force the vacuum equation?](research/D0_RESEARCH_MAP_RU.md#следует-ли-вакуумное-уравнение-из-одного-m1).**
+The quadratic example fails a required handover on the declared clock.
+The [formal argument](../03_FORMALIZATION/D0/Foundation/M1QuadraticReadout.lean)
+locates a first distinguishing step. Its identification with the required
+contacts of the gravity argument remains open.
 
 ### Stop at the agreed goal
 

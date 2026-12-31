@@ -8,7 +8,7 @@
 
 The [full proof](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) specifies a task with its holders, connections, widths and deadlines. The [joint construction](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#одна-история-для-всех-применений) uses that same family throughout. To test a step, use the [evidence index](../02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) and [assembly](../02_REGISTRY/gr_assembly/VIEW.md#obligations).
 
-The [A–D contract](../02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md) asks for both directions on one local family. The [price calculation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#как-прежний-приёмник-проверяет-оплату) uses specific access rights and the work law of Book 03. M1 alone does not prescribe them. [External review](../02_REGISTRY/STATUS_BOARD.md) remains outstanding (`GR_closed=false`). [The supporting examples](#0758-what-the-supporting-examples-test) show which parts of this comparison require additional data.
+The [A–D contract](../02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md) asks for both directions on one local family. The [price calculation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#как-прежний-приёмник-проверяет-оплату) uses specific access rights and the work law of Book 03. Deriving these from the process of verification remains open. [External review](../02_REGISTRY/STATUS_BOARD.md) remains outstanding (`GR_closed=false`). [The supporting examples](#0758-what-the-supporting-examples-test) show which parts of this comparison require additional data.
 
 ### Two earlier results with specified sources
 

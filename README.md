@@ -2,8 +2,8 @@
 
 **[Scientific status · GR_closed=false](02_REGISTRY/STATUS_BOARD.md)**
 
-[M1 alone does not imply the vacuum equation](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#следует-ли-вакуумное-уравнение-из-одного-m1).
-The [Lean example](03_FORMALIZATION/D0/Foundation/M1QuadraticReadout.lean) exhibits a catalogue-independent protocol with arbitrary rational transverse trace.
+[Can the process of verification force the vacuum equation?](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#следует-ли-вакуумное-уравнение-из-одного-m1).
+The [Lean proof](03_FORMALIZATION/D0/Foundation/M1QuadraticReadout.lean) locates the first step that distinguishes two possible histories. The quadratic example fails the required handover on the specified clock.
 The local A–D derivation uses additional physical assumptions. External scientific review is outstanding. Read [Book 05](01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md) for the evidence rules. The books rely on the [full argument in Russian](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md), the registry and executable proofs.
 
 Keep one live source per book in `01_BOOKS/`. Index historical versions by immutable commit and tag in [the archive](90_ARCHIVE/d0_branch_recovery_2026_12_04/README.md). Use release assets for future large bundles. CI limits net tracked growth to 20 MiB per PR.
@@ -143,7 +143,7 @@ starts earlier. An old answer must remain verifiable when the address first
 returns. The receiver can also repeat the old test of its preparation.
 The holders, deadlines, permitted gates, history weights and
 [Book 03 action](01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0325-cvft-master-bootstrap-action)
-specify this family. M1 alone leaves those choices open.
+specify this family. Deriving those choices from the process of verification remains open.
 
 <a id="from-one-early-answer-to-the-full-cost"></a>
 

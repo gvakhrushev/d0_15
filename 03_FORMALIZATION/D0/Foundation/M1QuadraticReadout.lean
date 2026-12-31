@@ -1,8 +1,8 @@
 import D0.Foundation.VerifiabilityNecessity
 
 /-!
-A restriction on record contents cannot follow from correct comparison
-alone. The example uses rational readings at every nonzero spacing.
+These first lemmas concern values of a supplied readout. They do not
+construct a process capable of producing or delivering those values. The example uses rational readings at every nonzero spacing.
 The identification of the trace with the vacuum equation is a separate
 geometric calculation in the research map. No law of issuance is assumed.
 -/
@@ -95,5 +95,106 @@ theorem trace_not_forced :
     (fun w => ∀ x y h, h ≠ 0 → traceAt w x y h = 0)).mp force
   have bad := hall (1,4,0) 0 0 1 one_ne_zero
   norm_num [traceAt, profile] at bad
+
+/-!
+When a record is produced by the same process, its use has to survive the
+physical delivery. The following implication concerns that extra step.
+It does not assume that all possible words can be prepared. For each
+tested position it uses only two actual old inputs and one common value
+of the supplementary evidence. The value may depend on the position and
+the last submission. No decoder or clock is selected by the comparison.
+-/
+
+section Delivery
+
+/-- Histories are executions of one preparation, including their actual
+choices and private evidence. No closure under splicing them is assumed. -/
+def determinedAt {H S : Type} (a : H → Bool) (localState : ℕ → H → S)
+    (x : H) (t : ℕ) : Prop :=
+  ∀ y, localState t y = localState t x → a y = a x
+
+/-- Localize a real distinction on one history. Even if different histories
+finish at different times or the reader later forgets the answer, at the
+first decisive step some other admissible history had the same prior state
+but had to supply a different incoming observation. -/
+theorem first_distinguishing_step {H S U : Type}
+    (a : H → Bool) (localState : ℕ → H → S) (incoming : ℕ → H → U)
+    (step : ∀ t x y, localState t y = localState t x → incoming t y = incoming t x →
+      localState (t+1) y = localState (t+1) x)
+    (x : H) (initial : ¬ determinedAt a localState x 0)
+    (done : ∃ n, determinedAt a localState x n) :
+    ∃ t, determinedAt a localState x (t+1) ∧
+      (∀ k ≤ t, ¬ determinedAt a localState x k) ∧
+      ∃ y, localState t y = localState t x ∧ a y ≠ a x ∧ incoming t y ≠ incoming t x := by
+  classical
+  have atFirst := Nat.find_spec done
+  obtain ⟨t, ht⟩ := Nat.exists_eq_succ_of_ne_zero (show Nat.find done ≠ 0 from
+    fun e => initial (e ▸ atFirst))
+  rw [ht] at atFirst
+  have prior : ∀ k ≤ t, ¬ determinedAt a localState x k := by
+    intro k hk
+    exact Nat.find_min done (by omega)
+  have no := prior t le_rfl
+  unfold determinedAt at no
+  push Not at no
+  obtain ⟨y, same, diff⟩ := no
+  exact ⟨t, atFirst, prior, y, same, diff, fun h => diff (atFirst y (step t x y same h))⟩
+
+variable {Z : Type}
+
+/-- At the first exchange the marked place is active. At the second one
+it is active exactly when the mark was not flipped on the turn. -/
+def socket (a c m issued : Bool) : Bool × Bool :=
+  let afterFirst := (c, a)
+  if issued = m then afterFirst.swap else afterFirst
+
+/-- Two alternative old values must remain distinguishable. All additional
+evidence available for that decision, including any returning letter,
+is represented by Z. This test makes no surjectivity assumption. -/
+theorem old_input_survives {c m issued : Bool} (evidence : Bool → Set Z)
+    (common : ∃ z, z ∈ evidence false ∧ z ∈ evidence true)
+    (answer : Bool → Z → Bool)
+    (faithful : ∀ a z, z ∈ evidence a → answer (socket a c m issued).1 z = a) :
+    issued = m := by
+  by_contra wrong
+  obtain ⟨z, ha, hb⟩ := common
+  have eq₀ := faithful false z ha
+  have eq₁ := faithful true z hb
+  simp only [socket, if_neg wrong] at eq₀ eq₁
+  exact Bool.false_ne_true (eq₀.symm.trans eq₁)
+
+/-- If the second letter is available, actual inverse routing can matter.
+For the same fixed control the two letters recover the old one. -/
+theorem two_sockets (a c m issued : Bool) :
+    (if issued = m then (socket a c m issued).1 else (socket a c m issued).2) = a := by
+  by_cases h : issued = m <;> simp [socket, h]
+
+/-- A position includes its old polarity. The exception set need cover only
+positions not tested by both pairs, including all terminal marks. -/
+theorem discrepancy_budget {I : Type} [Fintype I] (excluded : Finset I)
+    (written mark c : I → Bool) (turn : I → Bool → Bool)
+    (extra : I → Bool → Bool → Set Z) (read : I → Bool → Bool → Z → Bool)
+    (common : ∀ i ∉ excluded, ∀ s, ∃ z, z ∈ extra i s false ∧ z ∈ extra i s true)
+    (faithful : ∀ i ∉ excluded, ∀ s a z, z ∈ extra i s a →
+      read i s (socket a (c i) (mark i) (turn i s)).1 z = a) :
+    let kept := fun s => (Finset.univ : Finset I).filter (fun i => turn i s = written i)
+    (kept false).card ≤ (kept true).card + excluded.card ∧
+    (kept true).card ≤ (kept false).card + excluded.card := by
+  intro kept
+  classical
+  have bound (s t : Bool) : (kept s).card ≤ (kept t).card + excluded.card := by
+    have sub : kept s ⊆ kept t ∪ excluded := by
+      intro i hi
+      by_cases h : i ∈ excluded
+      · exact Finset.mem_union_right _ h
+      have fixed (u : Bool) : turn i u = mark i :=
+        old_input_survives (extra i u) (common i h u) (read i u) (faithful i h u)
+      apply Finset.mem_union_left
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ i,
+        (fixed t).trans ((fixed s).symm.trans (Finset.mem_filter.mp hi).2)⟩
+    exact (Finset.card_le_card sub).trans (Finset.card_union_le _ _)
+  exact ⟨bound false true, bound true false⟩
+
+end Delivery
 
 end D0.Foundation.M1QuadraticReadout

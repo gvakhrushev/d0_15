@@ -12,7 +12,7 @@ follows it to the local equations and back. [The two studies and their checks](.
 give independent tests of the energy equation.
 
 The [December study of the premises](sources/d0_theory_closure_2026-12-25/DRAFT_B_RU.md)
-tests each condition of the GR derivation against M1. It holds AI-checked proofs,
+tests each condition of the GR derivation against M1. It contains draft arguments,
 counterexamples, withdrawn proposals and open tasks for two agents, in Russian.
 It changes no registered status.
 
