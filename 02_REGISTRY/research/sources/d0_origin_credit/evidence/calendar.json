@@ -1,0 +1,58 @@
+{
+  "calendar": {
+    "aligned": 4122,
+    "depths": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "extra_after_carry": 1575,
+    "funded": 322,
+    "periods": 110,
+    "policies": 440,
+    "replies": 163674,
+    "smallest_surplus": 1,
+    "unaligned": 159552
+  },
+  "clock_bounds": [
+    64080372294,
+    64080372297,
+    10000000000
+  ],
+  "finite": {
+    "K": 2,
+    "N": 61,
+    "deadlines": [
+      1,
+      2,
+      2,
+      2,
+      3
+    ],
+    "first_late": 398,
+    "first_word": [
+      [
+        "b",
+        0
+      ],
+      [
+        "a",
+        0
+      ]
+    ],
+    "four_per_tag": [
+      390,
+      408
+    ],
+    "last_affordable": 380,
+    "leaves": 4181,
+    "level": 1,
+    "old_spelling": "00000000000000000",
+    "orders": 502,
+    "room": 392,
+    "stop": 22,
+    "ticks": 782
+  }
+}

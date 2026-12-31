@@ -314,7 +314,7 @@ live assignments. The block below is generated from the branch manifest.
 
 - **Tracked Queue/Control Tasks**: CONTROL: 2, EXPENSIVE: 3, WORKER: 1 (Total: 6)
 - **Runtime Execution**: see open GitHub pull requests; PR number = execution ID
-- **WIP Utilization**: CONTROL: 1/2, EXPENSIVE: 0/3, WORKER: 0/10
+- **WIP Utilization**: CONTROL: 2/2, EXPENSIVE: 0/3, WORKER: 0/10
 - **Legacy Scaffolds Remaining**: 0
 - **Detailed Status Report**: [00_WORK/STATUS.md](00_WORK/STATUS.md)
 <!-- D0-WORK-STATUS:END -->

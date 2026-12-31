@@ -1,0 +1,351 @@
+{
+  "account": {
+    "missed": {
+      "0": 3456,
+      "1": 2031,
+      "2": 273
+    },
+    "panels": 5760,
+    "seven_in_first_128": [
+      53,
+      53
+    ]
+  },
+  "arrows": 718,
+  "batch": {
+    "flat_series": 756,
+    "groups": 2646,
+    "saved_per_group": {
+      "1": 0,
+      "2": 2,
+      "3": 4,
+      "4": 6,
+      "5": 8,
+      "6": 10
+    }
+  },
+  "depth_counts": 407,
+  "integer": {
+    "addresses": 17280,
+    "max_envelope": "4239/1294",
+    "same_stop": 71680
+  },
+  "kappa": [
+    "4146/647",
+    "5261/821"
+  ],
+  "periodic": {
+    "deadlines": 25344,
+    "first_misses_at_debit_L": 123,
+    "matched_offers": 941094,
+    "pairs": 198,
+    "periods": [
+      6,
+      9,
+      12,
+      24,
+      48
+    ],
+    "regained": 1920
+  },
+  "purchase": {
+    "greedy_completions": 7104,
+    "individual_moves": 2616,
+    "recoverable": 1684
+  },
+  "reader": {
+    "discounted_by_reader_and_start": {
+      "aa": 216,
+      "ab": 0,
+      "ac": 0,
+      "ba": 0,
+      "bb": 242,
+      "bc": 0,
+      "ca": 0,
+      "cb": 0,
+      "cc": 260
+    },
+    "groups": 16,
+    "prefix_only": [
+      [
+        1,
+        "b"
+      ]
+    ],
+    "short_packet_fee": {
+      "a": 210,
+      "b": 210,
+      "c": 210
+    }
+  },
+  "rights": {
+    "by_start": {
+      "a": {
+        "capped": 984,
+        "uncapped_below_total": 5110
+      },
+      "b": {
+        "capped": 1064,
+        "uncapped_below_total": 5546
+      },
+      "c": {
+        "capped": 1252,
+        "uncapped_below_total": 8248
+      }
+    },
+    "depth": 5,
+    "missed_if_removed": [
+      1677,
+      1645,
+      188
+    ]
+  },
+  "six_packets": {
+    "fib40": 102334155,
+    "fib41": 165580141,
+    "fifth_available": {
+      "39": 198,
+      "40": 204,
+      "42": 216,
+      "48": 252
+    },
+    "fifth_required": 205,
+    "leaf_lengths": {
+      "39": 102334155,
+      "40": 63245986
+    },
+    "matched_per_pair": 4753,
+    "words": {
+      "a": 115678906,
+      "b": 108631736,
+      "c": 102615614
+    }
+  },
+  "three": {
+    "history": "caba",
+    "horizons_zero_to_five": [
+      [
+        0,
+        0
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        19,
+        19
+      ],
+      [
+        25,
+        25
+      ],
+      [
+        32,
+        31
+      ]
+    ],
+    "rows": [
+      {
+        "bills": [
+          0,
+          5,
+          12,
+          18
+        ],
+        "offers": [
+          33,
+          32,
+          32
+        ],
+        "one_more": 7,
+        "rights": [
+          0,
+          4,
+          4
+        ]
+      },
+      {
+        "bills": [
+          0,
+          6,
+          12,
+          19
+        ],
+        "offers": [
+          32,
+          32,
+          31
+        ],
+        "one_more": 6,
+        "rights": [
+          4,
+          4,
+          7
+        ]
+      },
+      {
+        "bills": [
+          0,
+          7,
+          13,
+          20
+        ],
+        "offers": [
+          31,
+          32,
+          31
+        ],
+        "one_more": 6,
+        "rights": [
+          7,
+          4,
+          7
+        ]
+      }
+    ]
+  },
+  "two_bits": {
+    "delayed": {
+      "first": "abababcbabababa",
+      "new": [
+        0,
+        7,
+        13,
+        19,
+        26,
+        32,
+        39,
+        45,
+        51,
+        58,
+        64,
+        71,
+        77,
+        83,
+        89
+      ],
+      "old": [
+        0,
+        7,
+        13,
+        19,
+        26,
+        32,
+        39,
+        45,
+        51,
+        58,
+        64,
+        71,
+        77,
+        83,
+        90
+      ],
+      "same_offers": [
+        31,
+        32,
+        32,
+        31,
+        32,
+        31,
+        32,
+        32,
+        31,
+        32,
+        31,
+        32,
+        32,
+        32
+      ],
+      "second": "acababcbabababa"
+    },
+    "pairs": [
+      [
+        [
+          "a",
+          32
+        ],
+        [
+          "a",
+          33
+        ]
+      ],
+      [
+        [
+          "a",
+          31
+        ],
+        [
+          "a",
+          32
+        ]
+      ],
+      [
+        [
+          "b",
+          31
+        ],
+        [
+          "a",
+          32
+        ]
+      ],
+      [
+        [
+          "c",
+          31
+        ],
+        [
+          "a",
+          32
+        ]
+      ],
+      [
+        [
+          "a",
+          31
+        ],
+        [
+          "b",
+          31
+        ]
+      ],
+      [
+        [
+          "a",
+          31
+        ],
+        [
+          "c",
+          31
+        ]
+      ],
+      [
+        [
+          "b",
+          31
+        ],
+        [
+          "c",
+          31
+        ]
+      ]
+    ],
+    "survivors": 0,
+    "two_bit_maps": 1024
+  },
+  "uniform_rule": {
+    "first_L_excluded_by_bound": {
+      "D_eq_2": 173757,
+      "D_gt_2": 243961
+    },
+    "joint_contrast": "9/157960",
+    "through_b": "1/528",
+    "through_c": "1/480"
+  }
+}
