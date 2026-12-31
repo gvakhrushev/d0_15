@@ -973,8 +973,9 @@ result on its own interface when it does not yet transport to
 
 ## Current scientific gate
 
-The [M1 analysis](../research/D0_RESEARCH_MAP_RU.md#следует-ли-вакуумное-уравнение-из-одного-m1) locates the first distinguishing step.
-The proposed quadratic counterexample fails the required early handover. For [one execution](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) the two timed questions
+The [M1 analysis](../research/D0_RESEARCH_MAP_RU.md#следует-ли-вакуумное-уравнение-из-одного-m1) derives the sign change that preserves an earlier verdict through any sequence of comparisons.
+The [full lap](../../03_FORMALIZATION/D0/Foundation/ComparisonExchange.lean) bounds the distinctions another internal route must carry on the occupied clock.
+For [one execution](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) the two timed questions
 and the price law supply extra conditions. The exact curved vacuum gives
 a nonempty family. Recovery for each computable regular solution with two
 scalar fields uses the κ limit. The Lean consumer remains conditional on

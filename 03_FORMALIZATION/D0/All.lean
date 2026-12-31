@@ -265,6 +265,7 @@ import D0.Foundation.CascadeFullForcingSynthesis
 import D0.Foundation.CascadeInterlockScale
 import D0.Foundation.CascadeTerminalCount
 import D0.Foundation.CascadeTopologicalShellAttachment
+import D0.Foundation.ComparisonExchange
 import D0.Foundation.ConcreteIndependentDetectionRepairSemantics
 import D0.Foundation.ConcreteRepairForcingCanonicity
 import D0.Foundation.ContinuumAsInverseLimit

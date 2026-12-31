@@ -3,7 +3,7 @@
 **[Scientific status · GR_closed=false](02_REGISTRY/STATUS_BOARD.md)**
 
 [Can the process of verification force the vacuum equation?](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#следует-ли-вакуумное-уравнение-из-одного-m1).
-The [Lean proof](03_FORMALIZATION/D0/Foundation/M1QuadraticReadout.lean) locates the first step that distinguishes two possible histories. The quadratic example fails the required handover on the specified clock.
+The [Lean proof](03_FORMALIZATION/D0/Foundation/ComparisonExchange.lean) shows which verdict every faithful transfer preserves. On the occupied clock it bounds how many old alternatives any other route must distinguish. The submitted signs themselves can carry this information.
 The local A–D derivation uses additional physical assumptions. External scientific review is outstanding. Read [Book 05](01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md) for the evidence rules. The books rely on the [full argument in Russian](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md), the registry and executable proofs.
 
 Keep one live source per book in `01_BOOKS/`. Index historical versions by immutable commit and tag in [the archive](90_ARCHIVE/d0_branch_recovery_2026_12_04/README.md). Use release assets for future large bundles. CI limits net tracked growth to 20 MiB per PR.
@@ -33,7 +33,7 @@ from the repository root. Keep Python assertions enabled.
 ```sh
 python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py
 python3 -B tools/gr_assembly.py finish
-python3 -B tools/lean_task_build.py narrow D0.Foundation.M1QuadraticReadout
+python3 -B tools/lean_task_build.py narrow D0.Foundation.ComparisonExchange
 ```
 
 For the [readout estimate](03_FORMALIZATION/D0/Condensed/SectionResidual.lean),
@@ -209,7 +209,7 @@ From the repository root, use one of these independent lookups.
 
 ```sh
 python3 -B tools/gr_assembly.py finish
-python3 -B tools/lean_task_build.py narrow D0.Foundation.M1QuadraticReadout
+python3 -B tools/lean_task_build.py narrow D0.Foundation.ComparisonExchange
 python3 -B tools/gr_assembly.py firewall
 python3 -B tools/research_find.py --claim D0-ARCHIVE-NAIVE-WEIGHTED-CAR-DEGREE-LEAKAGE-NOGO-001
 python3 -B tools/research_find.py --claim 'M1 predicate'

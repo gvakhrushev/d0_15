@@ -49,11 +49,13 @@ Only `finish --require-closed` tests discharge of the declared GR assembly.
 Public status still requires scientific review.
 
 **Trace the actual verification.** The [operational argument](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#следует-ли-вакуумное-уравнение-из-одного-m1)
-locates the first distinguishing step. For a counterexample, show how the
-same process prepares the histories, carries both observers and makes the
-required comparison possible. A freely assigned readout or successful
-calculation on a given record is insufficient. Check all internal routes,
-including alternative memories and late returns, before invoking M1.
+starts with the assertion and its negation. Assume the proposed relation
+fails. Which contradiction can no longer be reached? Show why that step
+is required by the process itself. A device can test the implication.
+Its clock, memory and permissible questions need their own derivation.
+Trace all internal routes, including alternative memories and late returns,
+and show which yield the same response. Any proposed alternative must
+produce its history, its observers and the required comparison.
 Apply the same test to the proposed proof. For the conditional family read
 [§7.7с.6](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале)
 and the [two limits](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода).

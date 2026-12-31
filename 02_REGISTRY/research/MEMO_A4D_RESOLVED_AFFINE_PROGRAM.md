@@ -897,8 +897,10 @@ GR, the open parent or raw216.
 ## Current route to general relativity
 
 The [operational question from M1](D0_RESEARCH_MAP_RU.md#следует-ли-вакуумное-уравнение-из-одного-m1) remains open.
-A quadratic profile can be computed but may prevent the holder from recovering
-the very distinction needed for the next step. Trace its actual delivery.
+Two comparisons of the same verdict fix its transport. On an occupied lap
+a change in the count of retained signs forces a full word of distinctions
+on other paths if every earlier claim is still open to challenge. Follow
+their origin and the first use of each claim in the proof itself.
 The [local scope A–D](A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md)
 adds the physical task in [§7.7с.6](D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале).
 [Book 03](../../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price)

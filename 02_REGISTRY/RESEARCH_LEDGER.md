@@ -8,10 +8,11 @@ tracks assignments.
 ## Current gravity closure map
 
 **[Can the physical process of verification force the vacuum equation?](research/D0_RESEARCH_MAP_RU.md#следует-ли-вакуумное-уравнение-из-одного-m1).**
-The quadratic example fails a required handover on the declared clock.
-The [formal argument](../03_FORMALIZATION/D0/Foundation/M1QuadraticReadout.lean)
-locates a first distinguishing step. Its identification with the required
-contacts of the gravity argument remains open.
+The [formal argument](../03_FORMALIZATION/D0/Foundation/ComparisonExchange.lean)
+fixes the transport of the same verdict and bounds the extra evidence needed
+to recover earlier claims on a full lap. The submissions can carry it.
+Which step of the proof must already have distinguished the old claims
+before that evidence became available?
 
 ### Stop at the agreed goal
 
