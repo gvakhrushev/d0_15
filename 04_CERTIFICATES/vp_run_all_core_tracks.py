@@ -63,6 +63,8 @@ CORE_TRACK_CERTIFICATES: list[tuple[str, str]] = [
     ("Track 40", "vp_track40_continuum_spin_dirac_spectral_limit.py"),
     ("Track 41", "vp_track41_m1_to_lovelock_einstein.py"),
     ("Track 42", "vp_track42_m1_operational_inevitability_gr.py"),
+    ("Track 43", "vp_track43_m1_emergent_quadratic_metric.py"),
+    ("Track 44", "vp_track44_m1_equivalence_geodesic.py"),
 ]
 
 

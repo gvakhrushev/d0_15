@@ -931,7 +931,22 @@ formalizes the universal M1 reductio (`M1Forced` /
 invariance, Ostrogradsky unboundedness of higher-derivative dynamics,
 Hadamard Cauchy blow-up excluding non-Lorentzian signatures, Weyl
 propagation and $D \ge 5$ rank-5 Kronecker non-vanishing selecting
-$D = 4$, and uniqueness of the 4D Lorentzian Einstein class. These
+$D = 4$, and uniqueness of the 4D Lorentzian Einstein class; and
+[M1EmergentQuadraticMetricAndManifold](../03_FORMALIZATION/D0/Condensed/M1EmergentQuadraticMetricAndManifold.lean)
+formalizes the upstream pre-geometric M1 reductio covering
+Jordan–von Neumann bilinear metricity (with $\ell^1$ and $\ell^\infty$
+exclusions), 4D null-cone conformal rigidity and volume normalization,
+Hausdorff separation of the operational quotient, bi-Lipschitz
+continuity and tangent uniqueness from finite exchange rates, and
+composition with the 4D Einstein uniqueness class; and
+[M1EquivalencePrincipleAndGeodesicMotion](../03_FORMALIZATION/D0/Condensed/M1EquivalencePrincipleAndGeodesicMotion.lean)
+formalizes the matter-coupling and free-fall M1 reductio covering
+single-metric universality and the weak equivalence ratio ($\gamma \equiv 1$),
+Levi-Civita connection uniqueness (Koszul formula for arbitrary symmetric
+invertible 4D metrics), equivalence of Euler–Lagrange proper-time
+stationarity with the geodesic equation, covariant stress-energy
+conservation ($\nabla^\mu T_{\mu\nu} = 0$) from diffeomorphism invariance,
+and unified composition across Tracks 41–44. These
 modules check the algebraic, variational, and condensed wiring inside
 `D0.Condensed`; physical apparatus identification and external review
 remain open (`GR_closed=false`).

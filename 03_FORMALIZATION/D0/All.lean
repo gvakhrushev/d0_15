@@ -122,6 +122,8 @@ import D0.Condensed.LatremoliereBridgePropinquity
 import D0.Condensed.LightLiquidFunctor
 import D0.Condensed.LightSolidLiquidBridge
 import D0.Condensed.LightVerificationSheaf
+import D0.Condensed.M1EmergentQuadraticMetricAndManifold
+import D0.Condensed.M1EquivalencePrincipleAndGeodesicMotion
 import D0.Condensed.M1OperationalInevitabilityGR
 import D0.Condensed.M1ToLovelockEinsteinDerivation
 import D0.Condensed.MeasureKernel
