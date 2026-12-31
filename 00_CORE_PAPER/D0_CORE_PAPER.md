@@ -924,9 +924,17 @@ formalizes the 4D Palatini variation with boundary divergence, 4D
 Lovelock uniqueness and Gauss–Bonnet vanishing (with a 5D non-vanishing
 control and an explicit position-dependent curved 4D metric witness),
 positive coupling under the resource-closed bound, and `[EffectiveEpi]`
-descent. These modules check the algebraic, variational, and condensed
-wiring inside `D0.Condensed`; physical apparatus identification and
-external review remain open (`GR_closed=false`).
+descent; and
+[M1OperationalInevitabilityGR](../03_FORMALIZATION/D0/Condensed/M1OperationalInevitabilityGR.lean)
+formalizes the universal M1 reductio (`M1Forced` /
+`RequiresExternalCatalogue`) for mutual back-reaction, relabelling
+invariance, Ostrogradsky unboundedness of higher-derivative dynamics,
+Hadamard Cauchy blow-up excluding non-Lorentzian signatures, Weyl
+propagation and $D \ge 5$ rank-5 Kronecker non-vanishing selecting
+$D = 4$, and uniqueness of the 4D Lorentzian Einstein class. These
+modules check the algebraic, variational, and condensed wiring inside
+`D0.Condensed`; physical apparatus identification and external review
+remain open (`GR_closed=false`).
 
 ## 7. How to review this draft
 

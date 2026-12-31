@@ -62,6 +62,7 @@ CORE_TRACK_CERTIFICATES: list[tuple[str, str]] = [
     ("Track 39", "vp_track39_noncommutative_dirac_propinquity.py"),
     ("Track 40", "vp_track40_continuum_spin_dirac_spectral_limit.py"),
     ("Track 41", "vp_track41_m1_to_lovelock_einstein.py"),
+    ("Track 42", "vp_track42_m1_operational_inevitability_gr.py"),
 ]
 
 
