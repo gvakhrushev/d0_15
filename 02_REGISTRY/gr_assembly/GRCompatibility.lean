@@ -2736,4 +2736,107 @@ end Rows
 
 end SignedCases
 
+
+/-! ## One resolved use on every actual occurrence
+
+The two presentations do not have to be aligned or to use the same
+earlier predictions or even the same intermediate propositions.
+-/
+namespace Evaluation
+
+open Substitute
+
+def verdict (b : Bool) : ℤ := if b then -1 else 1
+
+def issued (b m B : Bool) :=
+  verdict b * (Substitute.error m (doneAt B) ((1 : ℤ),-1)).1
+
+theorem signed (b m B : Bool) :
+    issued b m B = 2 * (hit b B - hit b m) := by
+  revert b m B
+  decide +kernel
+
+theorem accepted (b m B : Bool) :
+    issued b m B = 0 ↔ D0GRExecution.returnsLetter m B := by
+  rw [D0GRExecution.returnsLetter_iff]
+  revert b m B
+  decide +kernel
+
+/-- Why a genuine use can never depend on the rejected row, even if
+the proof leading to the output is entirely different. -/
+theorem one_use (b m : Bool) (u : Discharge.Use) :
+    issued b m u.answer = 0 ↔ u.apply (fun i => i != m) = false := by
+  rw [accepted,ProofUse.actual_discharge]
+
+structure Side {N : ℕ} (s : Finset (Fin N)) where
+  stated : Fin N → Bool
+  old : Fin N → Bool
+  given : Fin N → Bool
+  index : Equiv.Perm (Fin N)
+  retained : ∀ i, index i ∈ s ↔ stated i = given i
+
+namespace Side
+variable {N : ℕ} {s : Finset (Fin N)} (p : Side s)
+
+def before := ∑ i, hit (p.stated i) (p.old i)
+def contribution := ∑ i, issued (p.stated i) (p.old i) (p.given i)
+
+theorem count : p.contribution = 2 * ((s.card : ℤ) - p.before) := by
+  unfold contribution before
+  simp_rw [signed]
+  rw [← Finset.mul_sum,Finset.sum_sub_distrib,
+      Reading.count_hits s p.index p.stated p.given p.retained]
+
+theorem from_path (n : Fin N → ℕ)
+    (path : ∀ i, History ℤ (n i))
+    (first : ∀ i, (path i).answer 0 = verdict (p.stated i) * verdict (p.old i))
+    (last : ∀ i, (path i).answer (Fin.last (n i)) =
+                  verdict (p.stated i) * verdict (p.given i)) :
+    p.contribution = ∑ i, ∑ j, (path i).difference j := by
+  unfold contribution
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [History.total, first,last]
+  exact (show ∀ b m B, issued b m B = verdict b * verdict B - verdict b * verdict m
+    from by decide +kernel) _ _ _
+
+end Side
+
+structure Accounts (q : Reading) where
+  first : Side q.left
+  second : Side q.right
+
+namespace Accounts
+variable {q : Reading} (a : Accounts q)
+
+def change := a.first.before - a.second.before
+def useChange := a.first.contribution - a.second.contribution
+
+theorem full :
+    16 * ((q.left.card : ℤ) - q.right.card) =
+    16 * a.change + 8 * a.useChange := by
+  unfold change useChange
+  rw [Side.count,Side.count]
+  ring
+
+theorem bound (h : |2 * a.change + a.useChange| ≤ 2 * (q.last.card : ℤ)) :
+    q.bound := by
+  have eq := a.full
+  rw [abs_le] at h
+  unfold Reading.bound
+  omega
+
+end Accounts
+
+theorem from_failure (F : Family) (limits : F.Limits)
+    (t : F.Tape) (x : F.Field) (tends : F.tends t x)
+    (right : ∀ n, Function.RightInverse (F.stage t n).lift (F.stage t n).project)
+    (fails : ¬F.solves x) :
+    ∃ n c i sign, let q := F.question t n c i sign
+                  ∀ a : Accounts q, 2 * (q.last.card : ℤ) < |2 * a.change + a.useChange| := by
+  obtain ⟨n,c,i,sign,bad,_⟩ := Orders.measured_obstruction F limits t x tends right fails
+  exact ⟨n,c,i,sign,fun a => lt_of_not_ge fun h => bad (a.bound h)⟩
+
+end Evaluation
+
 end D0.GRFinish

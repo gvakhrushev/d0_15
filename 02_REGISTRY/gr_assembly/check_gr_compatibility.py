@@ -307,6 +307,96 @@ def verify_turn():
     print("one old case suffices for the angular comparison")
 
 
+
+@lru_cache(None)
+def old_rows():
+    """Change from the two polarities to the two conditional rows.
+    The same matrix, divided by two, returns to the polarity basis.
+    """
+    t = sp.Matrix.vstack(sp.Matrix.hstack(identity, identity),
+                         sp.Matrix.hstack(identity, -identity))
+    fixed = sp.Matrix.vstack(identity, identity)
+    depends = sp.Matrix.vstack(identity, -identity)
+    return t, fixed, depends
+
+
+def discharged(matrix):
+    """Use only the nonconstant old continuation g,-g.
+    A receipt after settling the claim is independent of the other row.
+    """
+    t, closed, opened = old_rows()
+    op = t*matrix*t/2
+    after = op*opened
+    before = op*closed
+    d0 = closed*after[:4,:]-before
+    d1 = closed*after[4:,:]+before
+    return d0, d1
+
+
+def old_test(left, v, w):
+    """L=(gamma(v)+J gamma(w))/2, one placement and one old use.
+    Reconstruct all EIGHT independent numbers from the single test.
+    """
+    d0, _ = discharged(left)
+    a, b = d0[4:,:]-d0[:4,:], -d0[:4,:]
+    for g in axes:
+        columns = sp.Matrix.hstack(identity[:,g],
+            *(left_product(identity[:,r])[:,g] for r in (2,3,1)))
+        u = columns.T*a[:,g]
+        r = columns.T*b[:,g]
+        recovered = sp.Matrix([u[0],*r[1:],-r[0],*u[1:]])
+        require((recovered-sp.Matrix.vstack(v,w)).expand()==sp.zeros(8,1),
+                "one old substitution recovers both tensors")
+
+
+def old_trace(left, z):
+    """Trace against a letter using ONLY two actual discharge errors.
+    The other entries may have changed arbitrarily.
+    """
+    a, b = discharged(left)
+    diag = a[4:,:]+b[:4,:]
+    off = b[4:,:]-a[:4,:]
+    q = left_product(sp.Matrix([0,z[3],z[1],z[2]]))
+    return sp.trace(z[0]*diag+q*off)/16
+
+
+def old_errors():
+    k, g = signed_operators()
+    v, w = (sp.Matrix(sp.symbols(name+":4")) for name in ("v","w"))
+    old_test((gamma(v)+k*gamma(w))/2, v, w)
+    t = sp.Matrix(8, 8, sp.symbols("p:64"))
+    for l in axes:
+        require((old_trace(t,identity[:,l])-sp.trace(g[l]*t)/8).expand()==0,
+                "two substituted readings recover the angular trace")
+    print("one placement of the last question recovers the old field comparison")
+
+
+def retained_memory(e):
+    """No hypotheses on the intermediate response, even on its ability
+    to carry settled claims. Compare two linear maps on the full space
+    of 384 unknown coefficients on six pairs.
+    """
+    k, _ = signed_operators()
+    letters = [gamma(e[:,i]) for i in axes]
+    theta = {}
+    for i,j in combinations(axes,2):
+        theta[i,j] = sp.Matrix(8, 8, sp.symbols(f"t{i}{j}_:64"))
+        theta[j,i] = -theta[i,j]
+    by_substitution, by_angle = sp.zeros(4), sp.zeros(4)
+    for m in axes:
+        i,j,r = (l for l in axes if l!=m)
+        tri = ((i,j,r), (j,r,i), (r,i,j))
+        left = sum((k*theta[a,b]*letters[c] for a,b,c in tri), sp.zeros(8))
+        right = sum((letters[c]*k*theta[a,b] for a,b,c in tri), sp.zeros(8))
+        for l in axes:
+            by_substitution[m,l] = (-1)**m*2*old_trace(left,e[:,l])/e.det()
+            by_angle[m,l] = (-1)**m*sp.trace(letters[l]*(left-right))/(8*e.det())
+    metric = e.T*eta*e
+    diff = metric*(by_substitution-by_angle)
+    require((diff+diff.T).expand()==sp.zeros(4), "no unmeasured symmetric source")
+    print("arbitrary extension on six pairs, same lowered symmetric source")
+
+
 def oriented(e, curvature, tensor, exact_sum=False):
     """Keep the two possible placements of the final old question.
     Compare both combinations on every vector, not only under a trace.
@@ -327,6 +417,7 @@ def oriented(e, curvature, tensor, exact_sum=False):
                 "sum and the unmarked identity")
         diff = left-right
         vec = -(-1)**m*e.det()*eta*e.inv().T*tensor[m,:].T
+        old_test(left,vec,residual)
         require((diff-gamma(vec)).expand() == sp.zeros(8), "difference on the whole old space")
         for l in axes:
             # Only one signed origin and the same tested letter each time.
@@ -836,6 +927,8 @@ def signed_checks():
 
 def replay():
     verify_turn()
+    old_errors()
+    retained_memory(identity)
     from_issues()
     all_components()
     signed_checks()

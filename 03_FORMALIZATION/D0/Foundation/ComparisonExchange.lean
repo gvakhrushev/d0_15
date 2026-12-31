@@ -1290,4 +1290,187 @@ theorem Square.closed (p : Square f s t) (h : p.linked)
 
 end Objections
 
+
+/-! ## Substitution of a settled conclusion
+
+An intermediate argument can change the name of its accepted row, include
+arbitrary records or even use a different set of conclusions. For a realised
+input we only need its actual two outcomes and those on its settled form.
+-/
+namespace Substitute
+
+variable {X Y Z : Type}
+
+def takeRow (m : Bool) (v : X × X) : X := if m then v.2 else v.1
+def doneAt (m : Bool) (v : X × X) := (takeRow m v,takeRow m v)
+
+theorem settled (m : Bool) (v : X × X) : takeRow m (doneAt m v) = takeRow m v := by
+  cases m <;> rfl
+
+theorem identifies (m : Bool) (x y : X × X) :
+    doneAt m x = doneAt m y ↔ takeRow m x = takeRow m y := by
+  simp [doneAt]
+
+/-- The only information needed about a single use is that no new
+dependency appears on a settled input and that the accepted row is
+unchanged by the rejected alternative. No choice of the output is fixed. -/
+theorem local_iff (m b : Bool) (T : X × X → Y × Y) (x : X × X) :
+    doneAt b (T x) = T (doneAt m x) ↔
+    ((T (doneAt m x)).1 = (T (doneAt m x)).2 ∧
+     takeRow b (T x) = takeRow b (T (doneAt m x))) := by
+  constructor
+  · intro same
+    refine ⟨?_,?_⟩
+    · rw [← same]
+      rfl
+    · rw [← same,settled]
+  · rintro ⟨ha,hb⟩
+    exact Prod.ext (by cases b <;> simp only [doneAt,takeRow] at * <;> grind)
+                   (by cases b <;> simp only [doneAt,takeRow] at * <;> grind)
+
+/-- A consequence can be any function of the established statement and
+fixed other grounds. Its implementation may retain or inspect a history. -/
+theorem through_iff (m b : Bool) (T : X × X → Y × Y) :
+    (∀ x, doneAt b (T x) = T (doneAt m x)) ↔
+      ∃ out : X → Y, (∀ x, takeRow b (T x) = out (takeRow m x)) ∧
+                      (∀ a, T (a,a) = (out a,out a)) := by
+  constructor
+  · intro each
+    refine ⟨fun a => (T (a,a)).1, fun x => congrArg Prod.fst (each x), ?_⟩
+    intro a
+    have pair : doneAt m (a,a) = (a,a) := by cases m <;> rfl
+    have h := ((local_iff _ _ _ _).mp (each (a,a))).1
+    rw [pair] at h
+    exact Prod.ext rfl h.symm
+  · rintro ⟨out,k,c⟩ x
+    unfold doneAt
+    rw [k,c]
+
+theorem via (m b c : Bool) (T : X × X → Y × Y) (U : Y × Y → Z × Z) (x : X × X)
+    (one : doneAt b (T x) = T (doneAt m x))
+    (two : doneAt c (U (T x)) = U (doneAt b (T x))) :
+    doneAt c ((U ∘ T) x) = (U ∘ T) (doneAt m x) := by
+  simp only [Function.comp_apply,two,one]
+
+/-- A record handed on with a settled input is allowed to come from
+any source. A change of the accepted consequence, with the same previous
+answer, distinguishes the supplied records. -/
+theorem needs_record {M : Type} (m b : Bool) (T : X × X → Y × Y) (x : X × X)
+    (data : X × X → M) (read : X → M → Y)
+    (now : takeRow b (T x) = read (takeRow m x) (data x))
+    (then_ : takeRow b (T (doneAt m x)) = read (takeRow m (doneAt m x)) (data (doneAt m x)))
+    (stable : (T (doneAt m x)).1 = (T (doneAt m x)).2)
+    (bad : doneAt b (T x) ≠ T (doneAt m x)) : data x ≠ data (doneAt m x) := by
+  intro eq
+  apply bad
+  rw [local_iff]
+  exact ⟨stable, by rw [now, then_, settled, eq]⟩
+
+/-- What the submitted 'mark' implements just on unresolved continuations. -/
+theorem actually (m : Bool) (h : Discharge.Branches) (open_ : h false ≠ h true) :
+    doneAt m (h false,h true) =
+    (Discharge.mark m h false,Discharge.mark m h true) := by
+  rw [Discharge.fixed_after m h open_]
+  cases m <;> rfl
+
+variable {V : Type} [AddCommGroup V]
+
+/-- Signed difference of discharging before and after one continuation. -/
+def error (m : Bool) (T : X × X → V × V) (x : X × X) : V × V :=
+  doneAt m (T x) - T (doneAt m x)
+
+theorem error_eq (m : Bool) (T : X × X → V × V) (x : X × X) :
+    error m T x = 0 ↔ doneAt m (T x) = T (doneAt m x) := sub_eq_zero
+
+/-- The angular response on two rows has the shape (A,B;B,-A).
+Only its two values on g,-g and g,g enter the argument. -/
+theorem recover (T : X × X → V × V) (x y : X) (a b : V)
+    (open_ : T (x,y) = (a-b,-a-b)) (fixed : T (x,x) = (a+b,b-a)) :
+    let d := error false T (x,y)
+    d.2 - d.1 = a+a ∧ -d.1 = b+b := by
+  change ((T (x,y)).1 - (T (x,x)).2) - ((T (x,y)).1 - (T (x,x)).1) = a+a ∧
+          -((T (x,y)).1 - (T (x,x)).1) = b+b
+  rw [open_,fixed]
+  simp only
+  constructor <;> abel
+
+theorem from_one [IsAddTorsionFree V] (T : X × X → V × V) (x y : X) (a b : V)
+    (open_ : T (x,y) = (a-b,-a-b)) (fixed : T (x,x) = (a+b,b-a))
+    (use : doneAt false (T (x,y)) = T (x,x)) : a = 0 ∧ b = 0 := by
+  have e : error false T (x,y) = 0 := (error_eq _ _ _).mpr use
+  have ⟨ha,hb⟩ := recover T x y a b open_ fixed
+  rw [e] at ha hb
+  simp only [Prod.fst_zero, Prod.snd_zero, sub_self, neg_zero, ← two_nsmul] at ha hb
+  have cancel : ∀ v : V, (0:V) = (2:ℕ) • v → v = 0 := by
+    intro v hv
+    apply IsAddTorsionFree.nsmul_right_injective (by decide : 2 ≠ (0:ℕ))
+    exact hv.symm.trans (nsmul_zero _).symm
+  exact ⟨cancel a ha,cancel b hb⟩
+
+/-- Unconstrained responses A,B,C,D, including changes of extra records.
+The two vector components are independent of the other two combinations. -/
+theorem projected_errors (T : X × X → V × V) (x y : X) (a b c d : V)
+    (open_ : T (x,y) = (a-b,c-d))
+    (fixed : T (x,x) = (a+b,c+d)) (opposite : T (y,y) = (-(a+b),-(c+d))) :
+    let d₀ := error false T (x,y)
+    let d₁ := error true T (x,y)
+    d₀.2 + d₁.1 = (a-d)+(a-d) ∧ d₁.2 - d₀.1 = (b+c)+(b+c) := by
+  simp only [error, doneAt, takeRow, Bool.false_eq_true, if_false, if_true,
+    open_,fixed,opposite,Prod.fst_sub,Prod.snd_sub]
+  constructor <;> abel
+
+/-- Follow the original proof, moving substitution from the very first
+position to the very last. Each place may have a different type, and the
+suffix may be nonlinear. Only the two uses at each cut are read. -/
+structure History (V : Type) (n : ℕ) where
+  Ground : Fin (n+1) → Type
+  current : ∀ i, Ground i
+  put : ∀ i, Ground i → Ground i
+  step : ∀ i : Fin n, Ground i.castSucc → Ground i.succ
+  rest : ∀ i, Ground i → V
+  next : ∀ i, current i.succ = step i (current i.castSucc)
+  followed : ∀ i, rest i.castSucc (put i.castSucc (current i.castSucc)) =
+                 rest i.succ (step i (put i.castSucc (current i.castSucc)))
+
+namespace History
+variable {n : ℕ} (h : History V n)
+
+def answer (i : Fin (n+1)) := h.rest i (h.put i (h.current i))
+
+def difference (i : Fin n) : V :=
+  h.rest i.succ (h.put i.succ (h.step i (h.current i.castSucc))) -
+  h.rest i.succ (h.step i (h.put i.castSucc (h.current i.castSucc)))
+
+theorem one (i : Fin n) : h.difference i = h.answer i.succ - h.answer i.castSucc := by
+  unfold answer difference
+  rw [h.next i,h.followed i]
+
+theorem total :
+    (∑ i, h.difference i) = h.answer (Fin.last n) - h.answer 0 := by
+  simp_rw [h.one]
+  have a : h.answer 0 + (∑ i : Fin n, h.answer i.succ) =
+           (∑ i : Fin n, h.answer i.castSucc) + h.answer (Fin.last n) :=
+    (Fin.sum_univ_succ h.answer).symm.trans (Fin.sum_univ_castSucc h.answer)
+  rw [Finset.sum_sub_distrib]
+  rw [sub_eq_sub_iff_add_eq_add, add_comm (∑ i : Fin n, h.answer i.succ),
+      add_comm (h.answer (Fin.last n))]
+  exact a
+
+theorem obstruction (ne : h.answer (Fin.last n) ≠ h.answer 0) :
+    ∃ i, h.difference i ≠ 0 ∧
+      h.put i.succ (h.step i (h.current i.castSucc)) ≠
+      h.step i (h.put i.castSucc (h.current i.castSucc)) := by
+  have ex : ∃ i, h.difference i ≠ 0 := by
+    by_contra! bad
+    apply ne
+    have eq := h.total
+    simp only [bad,Finset.sum_const_zero] at eq
+    exact sub_eq_zero.mp eq.symm
+  obtain ⟨i,d⟩ := ex
+  exact ⟨i,d,fun e => d (sub_eq_zero.mpr (congrArg (h.rest i.succ) e))⟩
+
+end History
+
+end Substitute
+
 end D0.Foundation.ComparisonExchange
