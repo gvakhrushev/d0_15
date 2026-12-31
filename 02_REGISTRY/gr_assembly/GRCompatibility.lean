@@ -919,6 +919,827 @@ theorem different_test (h : Tests a b p q) {i j k l : ι}
 
 end Challenges
 
+
+section OpenEnds
+
+/-- Two readings of the same comparison can have independently named
+signs at its two ends. The change in the reported relative sign is forced. -/
+def changed (i j : Bool) := i ^^ j
+
+def boundary (a c d b : Bool) := a ^^ c ^^ d ^^ b
+
+def internalSigns (a c d b : Bool) : Prop :=
+  ∃ i j k l : Bool, a = changed i j ∧ c = changed j k ∧ d = changed k l ∧ b = changed l i
+
+theorem closes_iff (a c d b : Bool) : internalSigns a c d b ↔ boundary a c d b = false := by
+  constructor
+  · rintro ⟨i, j, k, l, rfl, rfl, rfl, rfl⟩
+    revert i j k l
+    decide +kernel
+  · intro h
+    refine ⟨false, a, a ^^ c, a ^^ c ^^ d, ?_⟩
+    revert h
+    revert a c d b
+    decide +kernel
+
+theorem twice_response (a c d b : Fin 8) :
+    2 * response a c d b = orderDifference (value a) (value c) (value d) (value b) := by
+  rw [old_match]
+  exact (match_is_order (index a) (index c) (index d) (index b)).symm
+
+theorem change_one (a c d b : Fin 8) :
+    response (Q8.mul 1 a) c d b = -response a c d b ∧
+    response a (Q8.mul 1 c) d b = -response a c d b ∧
+    response a c (Q8.mul 1 d) b = -response a c d b ∧
+    response a c d (Q8.mul 1 b) = -response a c d b := by
+  have doubled (x y : ℤ) (h : 2*x = -(2*y)) : x = -y := by omega
+  refine ⟨doubled _ _ ?_, doubled _ _ ?_, doubled _ _ ?_, doubled _ _ ?_⟩ <;>
+    simp only [twice_response, opposite, orderDifference, star_neg, neg_mul, mul_neg,
+      show ∀ x y : Quaternion ℤ, -x - -y = -(x-y) from fun x y => by abel, Quaternion.re_neg]
+
+/-- Actual signed price comparison at each quadruple. An odd number
+of changes reverses the answer. An even number leaves it unchanged. -/
+theorem change_four (a c d b : Fin 8) (i j k l : Bool) :
+    response (withVerdict i a) (withVerdict j c) (withVerdict k d) (withVerdict l b) =
+      if boundary i j k l then -response a c d b else response a c d b := by
+  have ha (x y z t) := (change_one x y z t).1
+  have hc (x y z t) := (change_one x y z t).2.1
+  have hd (x y z t) := (change_one x y z t).2.2.1
+  have hb (x y z t) := (change_one x y z t).2.2.2
+  cases i <;> cases j <;> cases k <;> cases l <;> simp [boundary, withVerdict, ha, hc, hd, hb]
+
+theorem same_ground (a c d b : Fin 8) (i j k l : Bool) (live : response a c d b ≠ 0) :
+    response (withVerdict i a) (withVerdict j c) (withVerdict k d) (withVerdict l b) =
+      response a c d b ↔ internalSigns i j k l := by
+  rw [change_four, closes_iff]
+  cases boundary i j k l <;> simp
+  omega
+
+
+/-- The two submissions at one address have the same four axes.
+Only their issued polarities can change. -/
+structure Row where
+  a : Fin 8
+  c : Fin 8
+  d : Fin 8
+  b : Fin 8
+  i : Bool
+  j : Bool
+  k : Bool
+  l : Bool
+
+def Row.before (r : Row) := response r.a r.c r.d r.b
+def Row.after (r : Row) := response (withVerdict r.i r.a) (withVerdict r.j r.c)
+    (withVerdict r.k r.d) (withVerdict r.l r.b)
+def Row.unpaired (r : Row) : ℤ :=
+  if boundary r.i r.j r.k r.l then r.before else 0
+
+theorem Row.residue (r : Row) : r.before - r.after = 2 * r.unpaired := by
+  unfold Row.after Row.unpaired Row.before
+  rw [change_four]
+  split <;> omega
+
+theorem Row.unit (r : Row) : |r.unpaired| ≤ 1 := by
+  unfold Row.unpaired Row.before response
+  dsimp only
+  split_ifs <;> norm_num
+
+variable {X : Type} [Fintype X]
+
+def misses (r : X → Row) (f : Equiv.Perm X) :=
+  Finset.univ.filter (fun x => (r x).unpaired ≠ -(r (f x)).unpaired)
+
+theorem residue_sum (r : X → Row) (f : Equiv.Perm X) :
+    ∑ x, ((r x).before - (r x).after) =
+      ∑ x ∈ misses r f, ((r x).unpaired + (r (f x)).unpaired) := by
+  rw [show ∑ x ∈ misses r f, ((r x).unpaired + (r (f x)).unpaired) =
+        ∑ x, ((r x).unpaired + (r (f x)).unpaired) by
+          unfold misses
+          rw [Finset.sum_filter]
+          apply Finset.sum_congr rfl
+          intro x _
+          split
+          · rfl
+          · omega]
+  rw [Finset.sum_add_distrib, Equiv.sum_comp f (fun x => (r x).unpaired)]
+  simp_rw [Row.residue, two_mul, Finset.sum_add_distrib]
+
+/-- A physical relabelling has to work on the occupied old names.
+Every relabelling, including the identity, pays for an unbalanced
+signed change at the same normalization. -/
+theorem every_pairing (r : X → Row) (f : Equiv.Perm X) :
+    |∑ x, ((r x).before - (r x).after)| ≤ 2 * ((misses r f).card : ℤ) := by
+  rw [residue_sum r f]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+  calc
+    _ ≤ ∑ _x ∈ misses r f, (2 : ℤ) := by
+      apply Finset.sum_le_sum
+      intro x _
+      exact (abs_add_le _ _).trans (add_le_add (r x).unit (r (f x)).unit)
+    _ = _ := by simp [mul_comm]
+
+/-- The factor 16 is the one on the same signed price lists in (Ск43ч).
+This object names the whole list of occurrences at the scale of the
+actual count, including the fixed multiplicities. -/
+structure Ledger (q : Reading) where
+  size : ℕ
+  rows : Fin size → Row
+  exact_count : 16 * ((q.left.card : ℤ) - q.right.card) =
+    ∑ x, ((rows x).before - (rows x).after)
+
+def matched (q : Reading) : Prop :=
+  ∃ (s : Ledger q) (f : Equiv.Perm (Fin s.size)),
+    (misses s.rows f).card ≤ 8 * q.last.card
+
+theorem matched_bound {q : Reading} (p : matched q) : q.bound := by
+  obtain ⟨s, f, h⟩ := p
+  have count := every_pairing s.rows f
+  rw [← s.exact_count, abs_le] at count
+  unfold Reading.bound
+  omega
+
+theorem measured (F : Family)
+    (count : ∀ t, F.tests t Reading.bound → F.small t (fun n => (F.stage t n).pull))
+    (forward : ∀ t x, F.tends t x →
+      Tendsto (fun n => ‖(F.stage t n).source‖) atTop (𝓝 0) → F.solves x)
+    (t : F.Tape) (x : F.Field) (tends : F.tends t x)
+    (right : ∀ n, Function.RightInverse (F.stage t n).lift (F.stage t n).project)
+    (pairs : F.tests t matched) : F.solves x :=
+  forward t x tends (F.source_of_counts count t right fun n c i sign =>
+    matched_bound (pairs n c i sign))
+
+theorem measured_obstruction (F : Family) (limits : F.Limits)
+    (t : F.Tape) (x : F.Field) (tends : F.tends t x)
+    (right : ∀ n, Function.RightInverse (F.stage t n).lift (F.stage t n).project)
+    (fails : ¬F.solves x) :
+    ∃ n c i sign, let q := F.question t n c i sign
+                  ¬q.bound ∧ ∀ (s : Ledger q) (f : Equiv.Perm (Fin s.size)),
+                    8 * q.last.card < (misses s.rows f).card := by
+  obtain ⟨n, c, i, sign, h⟩ := F.obstruction limits t x tends right fails
+  let q := F.question t n c i sign
+  have bad : ¬q.bound := fun ok =>
+    h.1 ((D0GRExecution.first_reading_iff q.left q.right q.last).mpr ok)
+  refine ⟨n, c, i, sign, bad, ?_⟩
+  intro s f
+  exact lt_of_not_ge fun z => bad (matched_bound ⟨s, f, z⟩)
+
+
+/-- A grounded four-place comparison, specified before asking which
+of the two orders agrees. -/
+structure FourInputs where
+  a : Fin 8
+  c : Fin 8
+  d : Fin 8
+  b : Fin 8
+
+def FourInputs.answer (p : FourInputs) := response p.a p.c p.d p.b
+
+/-- At each join one can rename its two poles independently of the
+other joins, but each occurrence must use both endpoint translations.
+The actual word follows d, the inverse of a, c, the inverse of b. -/
+def FourInputs.presents (p x : FourInputs) : Prop :=
+  ∃ i j k l : Bool,
+    x.a = withVerdict (changed j k) p.a ∧ x.c = withVerdict (changed k l) p.c ∧
+    x.d = withVerdict (changed i j) p.d ∧ x.b = withVerdict (changed l i) p.b
+
+theorem FourInputs.same {p x : FourInputs} (hp : p.presents x) :
+    x.answer = p.answer := by
+  obtain ⟨i, j, k, l, a, c, d, b⟩ := hp
+  have zero : boundary (changed j k) (changed k l) (changed i j) (changed l i) = false := by
+    exact (show ∀ i j k l, boundary (changed j k) (changed k l) (changed i j) (changed l i) =
+      false from by decide +kernel) i j k l
+  unfold FourInputs.answer
+  rw [a, c, d, b, change_four, zero]
+  rfl
+
+theorem FourInputs.unit (p : FourInputs) : |p.answer| ≤ 1 := by
+  unfold FourInputs.answer response
+  dsimp only
+  split_ifs <;> norm_num
+
+def Row.leftInput (r : Row) : FourInputs := ⟨r.a,r.c,r.d,r.b⟩
+
+def Row.rightInput (r : Row) : FourInputs :=
+  ⟨withVerdict r.i r.a, withVerdict r.j r.c, withVerdict r.k r.d, withVerdict r.l r.b⟩
+
+/-- Origins of statements include all its required prior evidence,
+never a matching computed from the two resulting totals. A statement
+can be reused, have several incoming proofs or no continuation. -/
+structure Use {U : Type} (r : X → Row) (p : U → FourInputs) where
+  first : X → U
+  last : X → U
+  start : ∀ x, (p (first x)).presents (r x).leftInput
+  finish : ∀ x, (p (last x)).presents (r x).rightInput
+
+variable {U : Type} [Fintype U] [DecidableEq U] {r : X → Row} {p : U → FourInputs}
+
+def appearances (s : X → U) (u : U) : ℤ := (Finset.univ.filter (fun x => s x = u)).card
+
+def Use.excess (h : Use r p) (u : U) : ℤ := appearances h.first u - appearances h.last u
+
+theorem collect_by_origin (s : X → U) (v : U → ℤ) :
+    ∑ x, v (s x) = ∑ u, appearances s u * v u := by
+  calc
+    _ = ∑ x, ∑ u, if s x = u then v u else 0 := by simp
+    _ = _ := by
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro u _
+      rw [← Finset.sum_filter]
+      simp [appearances]
+
+/-- Full signed imbalance. On each internal statement the incoming
+and outgoing occurrences cancel. No matching of positive and negative
+outcomes and no injectivity of the history maps is used. -/
+theorem Use.incidence (h : Use r p) :
+    ∑ x, ((r x).before - (r x).after) = ∑ u, h.excess u * (p u).answer := by
+  have prior (x) : (r x).before = (p (h.first x)).answer := FourInputs.same (h.start x)
+  have next (x) : (r x).after = (p (h.last x)).answer := FourInputs.same (h.finish x)
+  simp_rw [prior, next, Use.excess, sub_mul, Finset.sum_sub_distrib]
+  rw [collect_by_origin h.first (fun u => (p u).answer),
+      collect_by_origin h.last (fun u => (p u).answer)]
+
+theorem Use.bound (h : Use r p) :
+    |∑ x, ((r x).before - (r x).after)| ≤ ∑ u, |h.excess u| := by
+  rw [h.incidence]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun u _ => ?_)
+  rw [abs_mul]
+  exact mul_le_of_le_one_right (abs_nonneg _) (p u).unit
+
+/-- Every ground can be identified before evaluating its two orders.
+The permitted imbalance is measured on these grounds, not their answers. -/
+def closedUses (q : Reading) : Prop :=
+  ∃ (s : Ledger q) (n : ℕ) (p : Fin n → FourInputs) (h : Use s.rows p),
+    ∑ u, |h.excess u| ≤ 16 * (q.last.card : ℤ)
+
+theorem from_uses {q : Reading} (ok : closedUses q) : q.bound := by
+  obtain ⟨s, n, p, h, cap⟩ := ok
+  have diff := h.bound
+  rw [← s.exact_count, abs_le] at diff
+  unfold Reading.bound
+  omega
+
+theorem from_internal_statements (F : Family)
+    (count : ∀ t, F.tests t Reading.bound → F.small t (fun n => (F.stage t n).pull))
+    (forward : ∀ t x, F.tends t x →
+      Tendsto (fun n => ‖(F.stage t n).source‖) atTop (𝓝 0) → F.solves x)
+    (t : F.Tape) (x : F.Field) (tends : F.tends t x)
+    (right : ∀ n, Function.RightInverse (F.stage t n).lift (F.stage t n).project)
+    (grounded : F.tests t closedUses) : F.solves x :=
+  forward t x tends (F.source_of_counts count t right fun n c i sign =>
+    from_uses (grounded n c i sign))
+
+theorem outstanding (F : Family) (limits : F.Limits)
+    (t : F.Tape) (x : F.Field) (tends : F.tends t x)
+    (right : ∀ n, Function.RightInverse (F.stage t n).lift (F.stage t n).project)
+    (fails : ¬F.solves x) :
+    ∃ n c i sign, let q := F.question t n c i sign
+                  ¬q.bound ∧ ∀ (s : Ledger q) (m : ℕ) (p : Fin m → FourInputs)
+                      (h : Use s.rows p), 16 * (q.last.card : ℤ) < ∑ u, |h.excess u| := by
+  obtain ⟨n, c, i, sign, bad, _⟩ := measured_obstruction F limits t x tends right fails
+  refine ⟨n, c, i, sign, bad, ?_⟩
+  intro s m p h
+  exact lt_of_not_ge fun z => bad (from_uses ⟨s, m, p, h, z⟩)
+
+
+section ComparingNames
+
+/-- A translation of the comparison language must transport denials
+and the results of continuing any two challenges at a common starting
+point. No additive or multiplicative coordinates are assumed. -/
+structure Translation (f : Equiv.Perm (Fin 8)) : Prop where
+  opposite : ∀ x, f (Q8.mul 1 x) = Q8.mul 1 (f x)
+  next : ∀ a c d, f (extend a c d) = extend (f a) (f c) (f d)
+
+theorem Translation.inverse {f : Equiv.Perm (Fin 8)} (h : Translation f) :
+    Translation f.symm := by
+  constructor
+  · intro i
+    apply f.injective
+    rw [h.opposite, f.apply_symm_apply, f.apply_symm_apply]
+  · intro i j k
+    apply f.injective
+    rw [h.next, f.apply_symm_apply, f.apply_symm_apply, f.apply_symm_apply,
+        f.apply_symm_apply]
+
+theorem Translation.thenDo {f g : Equiv.Perm (Fin 8)} (h : Translation f) (k : Translation g) :
+    Translation (f.trans g) := by
+  constructor
+  · intro i
+    simp only [Equiv.trans_apply, h.opposite, k.opposite]
+  · intro i j t
+    simp only [Equiv.trans_apply, h.next, k.next]
+
+theorem Translation.preserves {f : Equiv.Perm (Fin 8)} (t : Translation f) (a c d b : Fin 8) :
+    response (f a) (f c) (f d) (f b) = response a c d b := by
+  unfold response
+  simp only [← t.next, ← t.opposite, f.injective.eq_iff]
+
+def axesFrom (g h : Fin 8) : Fin 8 → Fin 8 :=
+  ![0,1,g,Q8.mul 1 g,h,Q8.mul 1 h,Q8.mul g h,Q8.mul h g]
+
+theorem axes_inject (g h : Fin 8) (diff : Q8.mul g h ≠ Q8.mul h g) :
+    Function.Injective (axesFrom g h) := by
+  revert g h
+  unfold Function.Injective
+  decide +kernel
+
+theorem axes_mul (g h : Fin 8) (diff : Q8.mul g h ≠ Q8.mul h g) (x y : Fin 8) :
+    axesFrom g h (Q8.mul x y) = Q8.mul (axesFrom g h x) (axesFrom g h y) := by
+  revert g h x y
+  decide +kernel
+
+theorem axes_inv (g h : Fin 8) (diff : Q8.mul g h ≠ Q8.mul h g) (x : Fin 8) :
+    axesFrom g h (Q8.inv x) = Q8.inv (axesFrom g h x) := by
+  revert g h x
+  decide +kernel
+
+theorem right_move (y : Fin 8) : Function.Injective (fun x => Q8.mul x y) := by
+  revert y
+  unfold Function.Injective
+  decide +kernel
+
+theorem right_issue (a c d y : Fin 8) :
+    Q8.mul (extend a c d) y = extend (Q8.mul a y) (Q8.mul c y) (Q8.mul d y) := by
+  revert a c d y
+  decide +kernel
+
+/-- Three surviving names fix the reading of *every* old name before
+the disputed fourth has been received. -/
+theorem make_frame (a c d : Fin 8) (live : extend a c d ≠ extend a d c) :
+    ∃ f : Equiv.Perm (Fin 8), Translation f ∧ f 0 = a ∧ f 2 = c ∧ f 4 = d := by
+  let g := Q8.mul c (Q8.inv a)
+  let h := Q8.mul d (Q8.inv a)
+  have diff : Q8.mul g h ≠ Q8.mul h g := by
+    have e : ∀ a c d, extend a c d ≠ extend a d c →
+        Q8.mul (Q8.mul c (Q8.inv a)) (Q8.mul d (Q8.inv a)) ≠
+          Q8.mul (Q8.mul d (Q8.inv a)) (Q8.mul c (Q8.inv a)) := by decide +kernel
+    exact e a c d live
+  let f := fun x => Q8.mul (axesFrom g h x) a
+  have bij : Function.Bijective f := Finite.injective_iff_bijective.mp
+    ((right_move a).comp (axes_inject g h diff))
+  refine ⟨Equiv.ofBijective f bij, ⟨?_, ?_⟩, ?_, ?_, ?_⟩
+  · intro x
+    change Q8.mul (axesFrom g h (Q8.mul 1 x)) a = Q8.mul 1 (Q8.mul (axesFrom g h x) a)
+    rw [axes_mul g h diff, show axesFrom g h 1 = 1 from rfl]
+    exact (show ∀ z t, Q8.mul (Q8.mul 1 z) t = Q8.mul 1 (Q8.mul z t)
+      from by decide +kernel) _ _
+  · intro x y z
+    change Q8.mul (axesFrom g h (extend x y z)) a =
+      extend (Q8.mul (axesFrom g h x) a) (Q8.mul (axesFrom g h y) a) (Q8.mul (axesFrom g h z) a)
+    rw [← right_issue]
+    simp only [extend, axes_mul g h diff, axes_inv g h diff]
+  · change Q8.mul 0 a = a
+    exact (show ∀ a, Q8.mul 0 a = a from by decide +kernel) _
+  · exact extend_base a c
+  · exact extend_base a d
+
+
+theorem same_frame {f g : Equiv.Perm (Fin 8)} (p : Translation f) (q : Translation g)
+    (a : f 0 = g 0) (c : f 2 = g 2) (d : f 4 = g 4) : f = g := by
+  have opp (x) (h : f x = g x) : f (Q8.mul 1 x) = g (Q8.mul 1 x) := by
+    rw [p.opposite, q.opposite, h]
+  have u : f (extend 0 2 4) = g (extend 0 2 4) := by rw [p.next, q.next, a, c, d]
+  have v : f (extend 0 4 2) = g (extend 0 4 2) := by rw [p.next, q.next, a, c, d]
+  apply Equiv.ext
+  intro x
+  fin_cases x
+  · exact a
+  · exact opp 0 a
+  · exact c
+  · exact opp 2 c
+  · exact d
+  · exact opp 4 d
+  · exact u
+  · exact v
+
+/-- The translation depends only on the three surviving issues.
+It works simultaneously for every way to choose a fourth. -/
+theorem determined_before_fourth (a c d a' c' d' : Fin 8)
+    (live : extend a c d ≠ extend a d c)
+    (live' : extend a' c' d' ≠ extend a' d' c') :
+    ∃! t : Equiv.Perm (Fin 8), Translation t ∧ t a = a' ∧ t c = c' ∧ t d = d' := by
+  obtain ⟨f, p, A, C, D⟩ := make_frame a c d live
+  obtain ⟨g, q, A', C', D'⟩ := make_frame a' c' d' live'
+  refine ⟨f.symm.trans g, ⟨p.inverse.thenDo q, ?_, ?_, ?_⟩, ?_⟩
+  · simp only [← A, Equiv.trans_apply, f.symm_apply_apply, A']
+  · simp only [← C, Equiv.trans_apply, f.symm_apply_apply, C']
+  · simp only [← D, Equiv.trans_apply, f.symm_apply_apply, D']
+  rintro t ⟨r, x, y, z⟩
+  have eq : f.trans t = g := same_frame (p.thenDo r) q
+    (by simp only [Equiv.trans_apply, A, x, A'])
+    (by simp only [Equiv.trans_apply, C, y, C'])
+    (by simp only [Equiv.trans_apply, D, z, D'])
+  rw [← eq]
+  ext w
+  simp
+
+/-- On a nonzero comparison the fourth is determined by the sign of
+the order contrast. This fails for zero and is never used there. -/
+theorem sign_separates {a c d b b' : Fin 8} (nz : response a c d b ≠ 0)
+    (same : response a c d b = response a c d b') : b = b' := by
+  let z := Q8.mul 1
+  have inj : Function.Injective z := by
+    unfold z Function.Injective
+    decide +kernel
+  have test (u v x y : Fin 8) :
+      (if u = v then (0 : ℤ) else (if x = u then 1 else 0) - (if z x = u then 1 else 0)) ≠ 0 →
+      (if u = v then (0 : ℤ) else (if x = u then 1 else 0) - (if z x = u then 1 else 0)) =
+      (if u = v then (0 : ℤ) else (if y = u then 1 else 0) - (if z y = u then 1 else 0)) →
+      x = y := by
+    by_cases t : u = v
+    · simp [t]
+    simp only [if_neg t]
+    by_cases l : x = u <;> by_cases r : y = u
+    · exact fun _ _ => l.trans r.symm
+    · simp [l, r]
+      split_ifs <;> omega
+    · simp [l, r]
+      split_ifs <;> omega
+    · by_cases e : z x = u
+      · by_cases e' : z y = u
+        · exact fun _ _ => inj (e.trans e'.symm)
+        · simp [l, r, e, e']
+      · simp [l, r, e]
+  exact test (extend a c d) (extend a d c) b b' nz same
+
+theorem fourth_iff {a c d a' c' d' b b' : Fin 8} {t : Equiv.Perm (Fin 8)}
+    (p : Translation t) (A : t a = a') (C : t c = c') (D : t d = d')
+    (nz : response a c d b ≠ 0) :
+    t b = b' ↔ response a c d b = response a' c' d' b' := by
+  have r := p.preserves a c d b
+  rw [A, C, D] at r
+  rw [← r]
+  exact ⟨fun h => congrArg (response a' c' d') h,
+    fun h => sign_separates (r.trans_ne nz) h⟩
+
+
+/-- Two of the names coincide in all four controls. Thus the two
+orders agree on each control. They do not involve measuring a loss,
+nor do they anticipate its sign on any nondegenerate frame. -/
+structure Neutral (a c d b : Fin 8 → Fin 8) : Prop where
+  cover : Function.Surjective b
+  keepD : ∀ x, extend (a 0) (c 0) (d x) = b x ∧ extend (a 0) (d x) (c 0) = b x
+  keepC : ∀ x, extend (a 0) (d 0) (c x) = b x ∧ extend (a 0) (c x) (d 0) = b x
+  keepZero : ∀ x, extend (a x) (c x) (d 0) = b 0
+  repeatZero : ∀ x, extend (a x) (c 0) (d 0) = b (Q8.inv x)
+
+theorem central_at (a c : Fin 8)
+    (onto : ∀ z : Fin 8, ∃ d, extend a c d = z ∧ extend a d c = z) :
+    ∃ s, c = withVerdict s a := by
+  revert a c
+  decide +kernel
+
+theorem prefix_signed (a d : Fin 8) (s : Bool) :
+    extend a (withVerdict s a) d = withVerdict s d := by
+  revert a d s
+  decide +kernel
+
+theorem signed_cancel (a c d : Fin 8) (s : Bool)
+    (h : extend a c d = withVerdict s d) : c = withVerdict s a := by
+  revert a c d s
+  decide +kernel
+
+theorem marked_twice (s t : Bool) (x : Fin 8) :
+    withVerdict s (withVerdict t x) = withVerdict (s ^^ t) x := by
+  revert s t x
+  decide +kernel
+
+theorem sign_injective (s : Bool) : Function.Injective (withVerdict s) := by
+  revert s
+  unfold Function.Injective
+  decide +kernel
+
+theorem two_marks (a c d : Fin 8) (s t : Bool) :
+    extend a (withVerdict s c) (withVerdict t d) = withVerdict (s ^^ t) (extend a c d) := by
+  revert a c d s t
+  decide +kernel
+
+variable {a c d b : Fin 8 → Fin 8}
+
+theorem Neutral.roles (h : Neutral a c d b) :
+    ∃ s t, (∀ x, c x = withVerdict s (a x)) ∧ (∀ x, d x = withVerdict t (a x)) ∧
+      (∀ x, b x = withVerdict (s ^^ t) (a x)) := by
+  obtain ⟨s, cs⟩ := central_at (a 0) (c 0) (by
+    intro z
+    obtain ⟨x, rfl⟩ := h.cover z
+    exact ⟨d x, h.keepD x⟩)
+  obtain ⟨t, dt⟩ := central_at (a 0) (d 0) (by
+    intro z
+    obtain ⟨x, rfl⟩ := h.cover z
+    exact ⟨c x, h.keepC x⟩)
+  have bd (x) : b x = withVerdict s (d x) := by rw [← (h.keepD x).1, cs, prefix_signed]
+  have bc (x) : b x = withVerdict t (c x) := by rw [← (h.keepC x).1, dt, prefix_signed]
+  have ca (x) : c x = withVerdict s (a x) :=
+    signed_cancel _ _ (d 0) _ ((h.keepZero x).trans (bd 0))
+  have ba (x) : b x = withVerdict (s ^^ t) (a x) := by
+    rw [bc, ca, marked_twice, Bool.xor_comm]
+  refine ⟨s, t, ca, ?_, ba⟩
+  intro x
+  apply sign_injective s
+  rw [← bd, ba, marked_twice]
+
+theorem Neutral.common (h : Neutral a c d b) :
+    Function.Injective a ∧ (∀ x, a (Q8.inv x) = extend (a x) (a 0) (a 0)) := by
+  obtain ⟨s, t, u, v, w⟩ := h.roles
+  constructor
+  · have inj : Function.Injective b := Finite.injective_iff_surjective.mpr h.cover
+    intro x y eq
+    apply inj
+    rw [w x, w y, eq]
+  · intro x
+    have r := h.repeatZero x
+    rw [u, v, w, two_marks] at r
+    exact ((sign_injective _) r).symm
+
+theorem reflected_axis (a x : Fin 8) (ne : x ≠ a) (diff : x ≠ Q8.mul 1 a) :
+    extend x a a = Q8.mul 1 x := by
+  revert a x
+  decide +kernel
+
+theorem Neutral.negations (h : Neutral a c d b) :
+    ∀ x, a (Q8.mul 1 x) = Q8.mul 1 (a x) := by
+  obtain ⟨inj, inv⟩ := h.common
+  have atOne : a 1 = Q8.mul 1 (a 0) := by
+    by_contra bad
+    have t := reflected_axis (a 0) (a 1) (inj.ne (by decide)) bad
+    have r : a 1 = Q8.mul 1 (a 1) := (inv 1).trans t
+    exact (show ∀ z, z ≠ Q8.mul 1 z from by decide +kernel) _ r
+  intro x
+  by_cases h0 : x = 0
+  · subst x
+    exact atOne
+  by_cases h1 : x = 1
+  · subst x
+    change a 0 = Q8.mul 1 (a 1)
+    rw [atOne]
+    exact (show ∀ z, z = Q8.mul 1 (Q8.mul 1 z) from by decide +kernel) _
+  have invNeg : Q8.mul 1 x = Q8.inv x := by
+    revert x
+    decide +kernel
+  rw [invNeg, inv x]
+  apply reflected_axis _ _ (inj.ne h0)
+  exact (inj.ne h1).trans_eq atOne
+
+def reflectK : Fin 8 → Fin 8 := ![0,1,2,3,4,5,7,6]
+
+theorem reflect_order (x y z : Fin 8) :
+    reflectK (extend x y z) = extend (reflectK x) (reflectK z) (reflectK y) := by
+  revert x y z
+  decide +kernel
+
+theorem live_distinct (x y z : Fin 8) (xy : x ≠ y) (xy' : x ≠ Q8.mul 1 y)
+    (xz : x ≠ z) (xz' : x ≠ Q8.mul 1 z) (yz : y ≠ z) (yz' : y ≠ Q8.mul 1 z) :
+    extend x y z ≠ extend x z y := by
+  revert x y z
+  decide +kernel
+
+/-- The first three axes leave exactly two mutually reversed conventions.
+One cannot choose a convention separately for different triples. -/
+theorem Neutral.two_orders (h : Neutral a c d b) :
+    (∀ x y z, a (extend x y z) = extend (a x) (a y) (a z)) ∨
+    (∀ x y z, a (extend x y z) = extend (a x) (a z) (a y)) := by
+  have inj := h.common.1
+  have live : extend (a 0) (a 2) (a 4) ≠ extend (a 0) (a 4) (a 2) := by
+    apply live_distinct <;> simp only [← h.negations, inj.ne_iff] <;> decide +kernel
+  obtain ⟨f, t, A, C, D⟩ := make_frame _ _ _ live
+  let g : Fin 8 → Fin 8 := fun i => f.symm (a i)
+  have ig : Function.Injective g := f.symm.injective.comp inj
+  have ga : g 0 = 0 := by simp [g, ← A]
+  have gc : g 2 = 2 := by simp [g, ← C]
+  have gd : g 4 = 4 := by simp [g, ← D]
+  have flip (x) : g (Q8.mul 1 x) = Q8.mul 1 (g x) := by
+    unfold g
+    rw [h.negations, t.inverse.opposite]
+  have ng (x) (eq : g x = x) : g (Q8.mul 1 x) = Q8.mul 1 x := by rw [flip, eq]
+  have ga' : g 1 = 1 := ng 0 ga
+  have gc' : g 3 = 3 := ng 2 gc
+  have gd' : g 5 = 5 := ng 4 gd
+  have rest : g 6 = 6 ∨ g 6 = 7 := by
+    have skip (x : Fin 8) (e : g x = x) (ne : 6 ≠ x) : g 6 ≠ x := (ig.ne ne).trans_eq e
+    have u := skip 0 ga (by decide)
+    have v := skip 1 ga' (by decide)
+    have w := skip 2 gc (by decide)
+    have x := skip 3 gc' (by decide)
+    have y := skip 4 gd (by decide)
+    have z := skip 5 gd' (by decide)
+    omega
+  have identify (x) : a x = f (g x) := (f.apply_symm_apply _).symm
+  rcases rest with r | r
+  · left
+    have r' : g 7 = 7 := ng 6 r
+    have self (x) : g x = x := by
+      fin_cases x
+      · exact ga
+      · exact ga'
+      · exact gc
+      · exact gc'
+      · exact gd
+      · exact gd'
+      · exact r
+      · exact r'
+    intro x y z
+    simp only [identify, self, t.next]
+  · right
+    have r' : g 7 = 6 := by
+      change g (Q8.mul 1 6) = 6
+      rw [flip, r]
+      rfl
+    have ref (x) : g x = reflectK x := by
+      fin_cases x
+      · exact ga
+      · exact ga'
+      · exact gc
+      · exact gc'
+      · exact gd
+      · exact gd'
+      · exact r
+      · exact r'
+    intro x y z
+    simp only [identify, ref, reflect_order, t.next]
+
+def agrees (a c d b : Fin 8 → Fin 8) := extend (a 0) (c 2) (d 4) = b 6
+
+theorem Neutral.direct (h : Neutral a c d b) (pos : agrees a c d b) :
+    ∀ x y z, a (extend x y z) = extend (a x) (a y) (a z) := by
+  rcases h.two_orders with right | mirror
+  · exact right
+  obtain ⟨s,t,cs,dt,w⟩ := h.roles
+  unfold agrees at pos
+  rw [cs,dt,w,two_marks] at pos
+  have wrong : a 7 = a 6 := (mirror 0 4 2).trans (sign_injective _ pos)
+  exact (h.common.1.ne (by decide : (7 : Fin 8) ≠ 6) wrong).elim
+
+theorem Neutral.both (h : Neutral a c d b) (pos : agrees a c d b)
+    (x y z : Fin 8) :
+    extend (a x) (c y) (d z) = b (extend x y z) ∧
+    extend (a x) (d z) (c y) = b (extend x z y) := by
+  obtain ⟨s,t,cs,dt,w⟩ := h.roles
+  rw [cs, dt, w, w, two_marks, two_marks, h.direct pos, h.direct pos, Bool.xor_comm t s]
+  exact ⟨rfl, rfl⟩
+
+theorem Neutral.all_contrasts (h : Neutral a c d b) (pos : agrees a c d b)
+    (x y z w : Fin 8) :
+    response (a x) (c y) (d z) (b w) = response x y z w := by
+  obtain ⟨s,t,cs,dt,br⟩ := h.roles
+  have neg (u) : b (Q8.mul 1 u) = Q8.mul 1 (b u) := by
+    rw [br, br, h.negations]
+    exact (show ∀ r x, withVerdict r (Q8.mul 1 x) = Q8.mul 1 (withVerdict r x)
+      from by decide +kernel) _ _
+  have inj := Finite.injective_iff_surjective.mpr h.cover
+  unfold response
+  simp only [(h.both pos x y z).1, (h.both pos x y z).2, ← neg, inj.eq_iff]
+
+
+section EveryOccurrence
+
+variable {I₁ I₂ I₃ I₄ : Type*}
+
+/-- Only actual occurrences. Each of the four first readings has
+representatives of the old eight names. Only the new fourth reading
+is required to cover them. The representatives can be arbitrarily
+nonuniform. No rule identifying equal labels of different rows is given. -/
+structure OpenTests (a a' : I₁ → Fin 8) (c c' : I₂ → Fin 8) (d d' : I₃ → Fin 8)
+    (b b' : I₄ → Fin 8) : Prop where
+  hasA : Function.Surjective a
+  hasC : Function.Surjective c
+  hasD : Function.Surjective d
+  hasB : Function.Surjective b
+  hasB' : Function.Surjective b'
+  D : ∀ i j k l, a i = 0 → c j = 0 → d k = b l →
+      extend (a' i) (c' j) (d' k) = b' l ∧ extend (a' i) (d' k) (c' j) = b' l
+  C : ∀ i j k l, a i = 0 → d k = 0 → c j = b l →
+      extend (a' i) (d' k) (c' j) = b' l ∧ extend (a' i) (c' j) (d' k) = b' l
+  A : ∀ i j k l, a i = c j → d k = 0 → b l = 0 → extend (a' i) (c' j) (d' k) = b' l
+  repeats : ∀ i j k l, c j = 0 → d k = 0 → b l = Q8.inv (a i) →
+      extend (a' i) (c' j) (d' k) = b' l
+
+variable {a a' : I₁ → Fin 8} {c c' : I₂ → Fin 8}
+    {d d' : I₃ → Fin 8} {b b' : I₄ → Fin 8}
+
+/-- Agreement on the repeated-name comparisons already forces each
+old name to have one translation in its role, even across disjoint
+occurrences. -/
+theorem OpenTests.descend (h : OpenTests a a' c c' d d' b b') :
+    ∃ f g r s, Neutral f g r s ∧
+      (∀ i, a' i = f (a i)) ∧ (∀ j, c' j = g (c j)) ∧
+      (∀ k, d' k = r (d k)) ∧ (∀ l, b' l = s (b l)) := by
+  choose ia ha using h.hasA
+  choose ic hc using h.hasC
+  choose id hd using h.hasD
+  choose ib hb using h.hasB
+  let f := a' ∘ ia
+  let g := c' ∘ ic
+  let r := d' ∘ id
+  let s := b' ∘ ib
+  have da (x) := h.D (ia 0) (ic 0) (id x) (ib x) (ha 0) (hc 0)
+    ((hd x).trans (hb x).symm)
+  have ca (x) := h.C (ia 0) (ic x) (id 0) (ib x) (ha 0) (hd 0)
+    ((hc x).trans (hb x).symm)
+  have out (l) : b' l = s (b l) :=
+    (h.D (ia 0) (ic 0) (id (b l)) l (ha 0) (hc 0) (hd (b l))).1.symm.trans (da _).1
+  have keep (x) := h.A (ia x) (ic x) (id 0) (ib 0)
+    ((ha x).trans (hc x).symm) (hd 0) (hb 0)
+  have rep (x) := h.repeats (ia x) (ic 0) (id 0) (ib (Q8.inv x)) (hc 0) (hd 0)
+    (by rw [ha, hb])
+  have surj : Function.Surjective s := by
+    intro z
+    obtain ⟨l, rfl⟩ := h.hasB' z
+    exact ⟨b l, (out l).symm⟩
+  refine ⟨f, g, r, s, ⟨surj, da, ca, keep, rep⟩, ?_, ?_, ?_, out⟩
+  · intro i
+    have inj : ∀ y z, Function.Injective (fun x => extend x y z) := by
+      unfold Function.Injective
+      decide +kernel
+    exact inj (c' (ic (a i))) (d' (id 0))
+      ((h.A i (ic (a i)) (id 0) (ib 0) (hc _).symm (hd 0) (hb 0)).trans (keep _).symm)
+  · intro j
+    have inj : ∀ x y, Function.Injective (extend x y) := by
+      unfold Function.Injective
+      decide +kernel
+    exact inj (a' (ia 0)) (d' (id 0))
+      ((h.C (ia 0) j (id 0) (ib (c j)) (ha 0) (hd 0) (hb _).symm).1.trans (ca _).1.symm)
+  · intro k
+    have inj : ∀ x y, Function.Injective (extend x y) := by
+      unfold Function.Injective
+      decide +kernel
+    exact inj (a' (ia 0)) (c' (ic 0))
+      ((h.D (ia 0) (ic 0) k (ib (d k)) (ha 0) (hc 0) (hb _).symm).1.trans (da _).1.symm)
+
+/-- A single comparison of the order convention (1,i,j,k), prior to
+the loss, suffices on top of the controls in which no order is lost. -/
+def firstOrder (a a' : I₁ → Fin 8) (c c' : I₂ → Fin 8) (d d' : I₃ → Fin 8)
+    (b b' : I₄ → Fin 8) : Prop :=
+  ∃ i j k l, a i = 0 ∧ c j = 2 ∧ d k = 4 ∧ b l = 6 ∧ extend (a' i) (c' j) (d' k) = b' l
+
+theorem OpenTests.unseen (h : OpenTests a a' c c' d d' b b')
+    (order : firstOrder a a' c c' d d' b b') (i j k l) :
+    response (a' i) (c' j) (d' k) (b' l) = response (a i) (c j) (d k) (b l) := by
+  obtain ⟨f,g,r,s,t,u,v,w,z⟩ := h.descend
+  have e : agrees f g r s := by
+    obtain ⟨i,j,k,l,hi,hj,hk,hl,p⟩ := order
+    rw [u, v, w, z, hi, hj, hk, hl] at p
+    exact p
+  rw [u, v, w, z]
+  exact t.all_contrasts e _ _ _ _
+
+
+
+/-- One concrete alternative protocol, with arbitrary words, histories
+and role-by-role encodings. Only the no-loss controls and one orientation
+are fixed. Any difference in the *whole* four-fold count gives a
+specific word using the same surviving issues which refutes an output. -/
+theorem protocol_or_objection (ask : Questions) (h : ∀ u, u ≠ A → distinguishes u (ask u)) :
+    ∃ s, Function.Bijective (label s) ∧ (∀ g, produces ask s g) ∧
+    ∀ (t : Bool) (a a' : I → Omega8) (c c' : J → Omega8)
+      (d d' : K → Omega8) (b b' : L → Omega8)
+      (p q : I → J → K → L → Omega8),
+      OpenTests (label t ∘ a) (label s ∘ a') (label t ∘ c) (label s ∘ c')
+        (label t ∘ d) (label s ∘ d') (label t ∘ b) (label s ∘ b') →
+      firstOrder (label t ∘ a) (label s ∘ a') (label t ∘ c) (label s ∘ c')
+        (label t ∘ d) (label s ∘ d') (label t ∘ b) (label s ∘ b') →
+      (∑ i, ∑ j, ∑ k, ∑ l, contrast (p i j k l) (q i j k l) (b' l)) =
+        determinant t a c d b ∨
+      ∃ i j k l, objection ask (a' i) (c' j) (d' k) (p i j k l) ∨
+        objection ask (a' i) (d' k) (c' j) (q i j k l) := by
+  obtain ⟨s, bij, gen, check⟩ :=
+    determinant_or_objection (I := I) (J := J) (K := K) (L := L) ask h
+  refine ⟨s, bij, gen, ?_⟩
+  intro t a a' c c' d d' b b' p q ctrl order
+  rcases check a' c' d' b' p q with same | bad
+  · left
+    rw [same, ← response_sum, ← response_sum]
+    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
+      Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ =>
+        ctrl.unseen order i j k l
+  · exact Or.inr bad
+
+theorem fixedAt {M : Type*} {p q : M → Fin 8} {j : Fin 8 → Fin 8}
+    (first : ∀ x, ∃ m, p m = x ∧ q m = x) (second : ∀ m, q m = j (p m)) : q = p := by
+  funext m
+  obtain ⟨n, e, e'⟩ := first (p m)
+  rw [second n, e] at e'
+  exact (second m).trans e'
+
+/-- A difference picked at one fixed address is visible already in
+a repetition of a surviving name, whenever the eight old anchors are
+held. The four tests only call expressions with two equal entries. -/
+theorem OpenTests.pinned (h : OpenTests a a' c c' d d' b b')
+    (aa : ∀ x, ∃ i, a i = x ∧ a' i = x)
+    (cc : ∀ x, ∃ j, c j = x ∧ c' j = x) (dd : ∀ x, ∃ k, d k = x ∧ d' k = x)
+    (bb : ∀ x, ∃ l, b l = x ∧ b' l = x) :
+    a' = a ∧ c' = c ∧ d' = d ∧ b' = b := by
+  obtain ⟨f,g,r,s,_,u,v,w,z⟩ := h.descend
+  exact ⟨fixedAt aa u, fixedAt cc v, fixedAt dd w, fixedAt bb z⟩
+
+end EveryOccurrence
+
+end ComparingNames
+
+end OpenEnds
+
+
+
 /-! ## Four separating questions from one nonzero old answer -/
 
 def weight (x : Quaternion ℤ) : ℤ := x.re^2 + x.imI^2 + x.imJ^2 + x.imK^2

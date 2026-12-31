@@ -1,13 +1,15 @@
 """Read all 74 consistency conditions on one stored §7 record, over rationals.
 
-No variation of the record, price, numerical derivative of the field action
-or field equation is used to form the comparisons. The inputs to replay()
-come from the existing examples. They are not an argument for their necessity.
+The geometric tests use one record, without any field variation or price.
+The additional polarity account uses the two original proposals (П9) at
+all 74 coordinates. Its counts are formed before comparing with the old
+source. The recorded examples are not an argument for necessity.
 Run from the repository root with python3 -B.
 """
 from fractions import Fraction as Q
 from functools import lru_cache
-from itertools import combinations, product
+from itertools import combinations, permutations, product
+from math import gcd, isqrt
 from pathlib import Path
 import sys
 
@@ -407,9 +409,177 @@ def realize(e, curvature, cyclic):
           "and all components from the opposite old assertion")
 
 
+
+# Signs at a *fixed* four-tuple of old addresses. Each axis has L
+# thresholds. Only the 24 permutations of distinct axes can contribute.
+arrangements = tuple((a, (-1)**sum(a[i] > a[j] for i, j in combinations(axes, 2)))
+                     for a in permutations(axes))
+
+
+@lru_cache(8192)
+def transitions(left, right, length):
+    """How many old, nonzero responses switch from + to - or from - to +?
+    For a column with the opposite issue sign both threshold lists are
+    reversed together. This does not affect the joint count at the same index.
+    No determinants or differences of final totals enter this calculation.
+    """
+    def pairs(x, y):
+        # Each input is the signed count, not a number of positive signs.
+        # On one old threshold line the two positive segments are nested.
+        a, b = (length+x)//2, (length+y)//2
+        common = min(a, b)
+        return common, a-common, b-common, length-max(a, b)
+
+    line = tuple(tuple(pairs(x, y) for x, y in zip(col, other))
+                 for col, other in zip(left, right))
+    up = down = 0
+    for order, orientation in arrangements:
+        # Exact joint counts of (old sign, new sign), in the order
+        # (++), (+-), (-+), (--). Multiply the old and new signs separately.
+        pp, pn, np, nn = (1, 0, 0, 0) if orientation == 1 else (0, 0, 0, 1)
+        for i, j in enumerate(order):
+            a, b, c, d = line[i][j]
+            pp, pn, np, nn = (pp*a+pn*b+np*c+nn*d, pp*b+pn*a+np*d+nn*c,
+                              pp*c+pn*d+np*a+nn*b, pp*d+pn*c+np*b+nn*a)
+        require(pp+pn+np+nn == length**4, "each four-tuple counted once")
+        up, down = up+np, down+pn
+    return up, down
+
+
+def four_addresses(n, read):
+    """Replay (Ск21–24) with the old occupied thresholds paired by
+    number. Compare the net with the separate source implementation of
+    (Ск26,43в). No derivative, postselected offset or thermal input.
+    """
+    import numpy as np
+    m, T = n**6, n**12*isqrt(n)
+    require(isqrt(n)**2 == n, "T at the original scale")
+    length = 16*T
+    markers = execution.late_marker_table()
+    identity = np.eye(4, dtype=object)
+    form = np.diag([1, -1, -1, -1]).astype(object)
+    generators = np.array(execution.scene.old.bases, dtype=int).astype(object)
+
+    @lru_cache(None)
+    def edge(start, finish, coeffs, i, s, a):
+        k = sum((s*v*g for v, g in zip(coeffs, generators)), 0*identity)
+        adj, den = execution.adjugate4(tuple((2*m*identity-k).flat))
+        num = finish[64+a]*(adj @ (2*m*identity+k))
+        den *= start[64+a]
+        e = np.array(start[:16], dtype=object).reshape(4, 4)
+        f = np.array(finish[:16], dtype=object).reshape(4, 4)
+        g = np.zeros((5, 5), dtype=object)
+        g[:4, :4] = 2*n*m*num
+        g[:4, 4] = s*(den*e[:, i]+num@f[:, i])
+        g[4, 4] = 2*n*m*den
+        return g//gcd(*g.flat)
+
+    @lru_cache(None)
+    def initial(row, a):
+        adj, den = execution.adjugate4(row[:16])
+        require(den > 0, "volume")
+        vals = np.array(row[66+4*a:70+4*a], dtype=object)
+        z = np.vstack([m*form@adj.T, vals@adj.T])
+        cols = tuple(tuple(2*(T//m)*row[4*j+i] for j in axes) for i in axes)
+        return cols, z, den
+
+    @lru_cache(4096)
+    def thres(x, r, s, t, u, a, k, inc):
+        site = zero if k not in range(16, 64) else move(zero, ((k-16)//6) % 4, 1)
+
+        def issued(y):
+            row = tuple(read(y))
+            if not inc or y != site:
+                return row
+            return row[:k] + (row[k]+inc,) + row[k+1:]
+
+        # Use the literal outgoing edges and the actual second path backwards.
+        y = x
+        g = np.eye(5, dtype=object)
+        for i, step in ((r, s), (t, u), (r, -s), (t, -u)):
+            j = 16+24*a+6*i
+            coeffs = issued(move(y, i, step))[j:j+6]
+            z = move(y, i, 2*step)
+            g = g @ edge(issued(y), issued(z), coeffs, i, step, a)
+            y = z
+        require(y == x, "same old base point")
+        cols, z, den = initial(issued(x), a)
+        den *= g[4, 4]
+        v = (2*T*(g[:4]@z)+den)//(2*den)
+        both = []
+        for i in (r, t):
+            j, sig = markers[(r, s), (t, u), i]
+            received = tuple(2*sig*val for val in v[:, j])
+            data = cols[:i] + (received,) + cols[i+1:]
+            require(all(abs(val) < length for col in data for val in col), "old threshold range")
+            both.append(data)
+        return both
+
+    def affected(k):
+        link = 16 <= k < 64
+        i = ((k-16)//6) % 4 if link else None
+        support = measures if k < 16 else ((k-16)//24,) if link else (
+            k-64,) if k < 66 else ((k-66)//4,)
+        for r, t in permutations(axes, 2):
+            if link and i not in (r, t):
+                continue
+            for s, u, a in product(signs, signs, support):
+                if not link:
+                    yield from ((move(move(zero, r, -2*s*b), t, -2*u*c), r, s, t, u, a)
+                                for b, c in product(measures, repeat=2))
+                else:
+                    j, v, w = (t, s, u) if i == r else (r, u, s)
+                    yield from ((move(move(zero, i, 1-v), j, -2*w*c), r, s, t, u, a)
+                                for c in measures)
+
+    before = execution.issued_differences(n, read, markers, widths=(m, T))
+    rows = {}
+    for k in range(74):
+        for inc, difference in zip(signs, before[k]):
+            up = down = 0
+            for item in affected(k):
+                for left, right in zip(thres(*item, -1, 0), thres(*item, k, inc)):
+                    if left != right:
+                        pos, neg = transitions(left, right, length)
+                        up, down = up + pos, down + neg
+            require(2*(up-down) == difference, "same signed count for every probe")
+            rows[k, inc] = up, down
+    return rows
+
+
+
+def signed_checks():
+    # Recorded probes only. Use exactly the original widths (П9).
+    for n in (16384, 16, 64, 256, 1024):
+        vacuum = n == 16384
+        if vacuum:
+            read = execution.mixed_wave(n, 21, -125, 0, centres=True)
+        else:
+            point = (n//16+1, n//16-1, -n//16)
+            read = execution.material_wave(n, [Q(1, 5), -Q(1, 7)], point)
+        rows = four_addresses(n, read)
+        require(set(rows) == set(product(range(74), signs)), "the original 148 probes")
+        for (k, inc), (up, down) in rows.items():
+            if vacuum and k in (64, 65):
+                require(up == down == 0, "the two constant units")
+            else:
+                require(min(up, down) > 0, "both directions of change")
+            if vacuum:
+                require(up == down, "the exact curved vacuum")
+        T = n**12*isqrt(n)
+        gain = 32*(2*T)**4//n**8
+        delta = max(Q(2*abs(up-down), gain) for up, down in rows.values())
+        gross = max(Q(2*(up+down), gain) for up, down in rows.values())
+        require(gross > 1 and (vacuum or 0 < delta < Q(1, n**2)), "separate normalized source")
+        print(n, "signed transitions, both", sum(min(a, b)>0 for a, b in rows.values()),
+              "unbalanced", sum(a!=b for a, b in rows.values()),
+              "max net / gain", float(delta), "max total / gain", float(gross))
+
+
 def replay():
     from_issues()
     all_components()
+    signed_checks()
     for n in (16, 32, 64, 128):
         point = (n//16+1, n//16-1, -n//16)
         read = execution.material_wave(n, [Q(1, 5), -Q(1, 7)], point, False)
