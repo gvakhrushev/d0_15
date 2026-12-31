@@ -2544,8 +2544,58 @@ def shifted_copy(n, read, rows, gain):
     return ratio
 
 
+def pair_capacity():
+    """The sign attached to a pair can reverse independently of all
+    other signs. Restore as many *different* pairs as possible.
+    """
+    trials = total = 0
+    for n in range(1,8):
+        for a in range(n+1):
+            k = min(a,n-a)
+            for b in range(n+1):
+                keep = 0
+                for pick in combinations(range(n),b):
+                    total += 1
+                    h = sum((i in pick)!=(i+k in pick) for i in range(k))
+                    keep = max(keep,h)
+                require(k-keep==max(0,k-min(b,n-b)), "one-way loss on different pairs")
+                trials += 1
+    print("unoriented pairs",trials,"size classes",total,"assignments")
+
+
+def loss_envelope(rows, gain, n):
+    """Use the two original sides around the same setting.
+    The unused part of the window need not be computed or set to zero.
+    Work in the original signed-count units, with the common multiplicity
+    removed as for the other checks. An integer offset x gives the initial
+    signed excess over half the places. It can have either orientation.
+    """
+    low = high = error = 0
+    mixed = 0
+    for i in range(74):
+        b,c = [2*(rows[i,s][0]-rows[i,s][1]) for s in signs]
+        peak = max(abs(b),abs(c))
+        def deficit(x):
+            return max(0, abs(x+b)-abs(x), abs(x+c)-abs(x))
+        # On x>=0 the envelope is nonincreasing, on x<=0
+        # nondecreasing. Both rays stabilize by |x|=peak.
+        floor = min(deficit(peak),deficit(-peak))
+        require(2*floor==abs(b)+abs(c)-abs(b+c), "all possible centre counts")
+        for x in (-peak,peak,0,-b,-c):
+            require(floor<=deficit(x)<=peak==deficit(0), "loss without naming either answer")
+        require(0<=peak-floor<=abs(b+c), "signed responses from unoriented pairs")
+        low,high = max(low,floor),max(high,peak)
+        error = max(error,peak-floor)
+        mixed += int(b*c<0)
+    require(error*n**4 < gain, "two-sided error on the stored records")
+    print("unoriented",n,"rows with distinct signs",mixed,"lower",float(Q(low,gain)),
+          "upper",float(Q(high,gain)),"n^4 times worst uncertainty",float(Q(n**4*error,gain)))
+    return Q(high,gain)
+
+
 def signed_checks():
     old_implication()
+    pair_capacity()
     # Recorded probes only. Use exactly the original widths (П9).
     for n in (16384, 16, 64, 256, 1024):
         vacuum = n == 16384
@@ -2584,6 +2634,7 @@ def signed_checks():
         delta = max(Q(2*abs(up-down), gain) for up, down in rows.values())
         gross = max(Q(2*(up+down), gain) for up, down in rows.values())
         require(1 < shifted_copy(n,read,rows,gain) < 3, "independent rounding on all 148 probes")
+        require(loss_envelope(rows,gain,n)==delta, "both actual sides on each comparison")
         require(no_second(rows,gain,n) == delta, "partners give the same 148 variations")
         require(old_reference(rows,gain,n) == 2*delta, "the original gain, all 148 submissions")
         require(gross > 1 and (vacuum or 0 < delta < Q(1, n**2)), "separate normalized source")

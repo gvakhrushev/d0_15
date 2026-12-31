@@ -5433,15 +5433,12 @@ theorem all_constant {q : Reading} (t : Checks q) (no : ¬ q.bound)
     f false = f true :=
   ((either t.P t.diag f).mp h).resolve_right (fun keep => no (t.bound keep))
 
-/-- Improved forward use with the original construction on regular
-    solutions. No premise of 'required' or of exact finite readings
-    on every address of every admitted history. -/
-theorem family (F : Family) (limits : F.Limits) (work : F.Work)
-    (data : ∀ t, F.issued t → Centres F t)
-    (issued : ∀ t h, ∀ᶠ n in atTop, any (data t h) n)
+/-- Once stationarity has been derived on the issued records, keep
+    exactly the old inverse construction, full source and work. -/
+theorem conclusion (F : Family) (limits : F.Limits) (work : F.Work)
+    (forward : ∀ t, F.issued t → F.stationary t)
     (build : ∀ t, F.liftCandidate t → F.tests t Reading.possible → F.issued t) :
     F.Conclusion := by
-  have forward (t : F.Tape) (ht : F.issued t) := paid (data t ht) (issued t ht)
   have existsTape (x : F.Field) (h : F.solves x) : ∃ t, F.issued t ∧ F.tends t x := by
     obtain ⟨t,k,l,m⟩ := limits.backward x h
     exact ⟨t,build t k ((F.capacity t).mpr m),l⟩
@@ -5456,6 +5453,16 @@ theorem family (F : Family) (limits : F.Limits) (work : F.Work)
     exact ⟨t,i,h,forward _ i⟩
   · rintro ⟨t,_,h,s⟩
     exact limits.forward _ x h (F.recoverSource work t s)
+
+/-- Improved forward use with the original construction on regular
+    solutions. No premise of 'required' or of exact finite readings
+    on every address of every admitted history. -/
+theorem family (F : Family) (limits : F.Limits) (work : F.Work)
+    (data : ∀ t, F.issued t → Centres F t)
+    (issued : ∀ t h, ∀ᶠ n in atTop, any (data t h) n)
+    (build : ∀ t, F.liftCandidate t → F.tests t Reading.possible → F.issued t) :
+    F.Conclusion := by
+  exact conclusion F limits work (fun t ht => paid (data t ht) (issued t ht)) build
 
 /-- One test on whole old words, with no restriction on the answers
     at the remaining prefixes. -/
@@ -5480,5 +5487,348 @@ theorem width {q : Reading} (t : Checks q) (no : ¬ q.bound) {Z : Type} [Fintype
     ⟨v,by change v.1.1 ≠ (t.P v).1.1; rw [h,g]; decide⟩ _ s
 
 end LastQuestion
+
+namespace UnnamedAnswers
+
+variable {n k : ℕ}
+
+/-- Orient each pair *after* it has been presented. No naming of the
+    two possible outcomes needs to survive from one use to another. -/
+def Different (a : Finset (Fin n)) (k : ℕ) :=
+  Nonempty (Fin k ↪ ↥a) ∧ Nonempty (Fin k ↪ ↥(aᶜ))
+
+def number (n a : ℕ) := min a (n-a)
+
+theorem pairs (a : Finset (Fin n)) (k : ℕ) :
+    Different a k ↔ k ≤ number n a.card := by
+  unfold Different number
+  rw [le_min_iff]
+  constructor
+  · rintro ⟨⟨e⟩,⟨f⟩⟩
+    have l := Fintype.card_le_of_embedding e
+    have r := Fintype.card_le_of_embedding f
+    simp only [Fintype.card_fin,Fintype.card_coe,Finset.card_compl] at l r
+    exact ⟨l,r⟩
+  · rintro ⟨l,r⟩
+    constructor
+    · apply Function.Embedding.nonempty_of_card_le
+      simpa using l
+    · apply Function.Embedding.nonempty_of_card_le
+      simpa using r
+
+theorem unoriented (a : Finset (Fin n)) (k : ℕ) :
+    Different aᶜ k ↔ Different a k := by
+  unfold Different
+  rw [compl_compl,and_comm]
+
+/-- The least number of distinguishable pairs which must be lost in
+    *this direction*. The capacity test does not exhibit an actual
+    identification of the individual old arguments. -/
+def lost (n a b : ℕ) := number n a - number n b
+
+def carry (a b : Finset (Fin n)) (h : ℕ) :=
+  ∀ k, Different a k → Different b (k-h)
+
+theorem carry_iff (a b : Finset (Fin n)) (h : ℕ) :
+    carry a b h ↔ lost n a.card b.card ≤ h := by
+  simp only [carry,pairs,lost]
+  constructor
+  · intro t
+    have := t _ le_rfl
+    omega
+  · intro t k hk
+    omega
+
+/-- A genuine continuation, with possibly different histories and
+    different ways of submitting the old names for each pair. -/
+theorem continued {a b : Finset (Fin n)} {h : ℕ}
+    (f : ∀ k, Different a k → Fin (k-h) → Bool → Fin n)
+    (distinct : ∀ k (e : Different a k) (i j : Fin (k-h)), i ≠ j →
+      ∀ s t, f k e i s ≠ f k e j t)
+    (apart : ∀ k (e : Different a k) i, f k e i false ∈ b ↔ f k e i true ∉ b) :
+    carry a b h := by
+  classical
+  intro k e
+  let z i : Bool := decide (f k e i false ∉ b)
+  have right i : f k e i (z i) ∈ b := by
+    simp only [z]
+    by_cases m : f k e i false ∈ b
+    · simp [m]
+    · simpa only [m,not_false_eq_true,decide_true] using
+        (not_not.mp (mt (apart k e i).mpr m))
+  have left i : f k e i (!(z i)) ∈ bᶜ := by
+    rw [Finset.mem_compl]
+    simp only [z]
+    by_cases m : f k e i false ∈ b
+    · simpa only [m,not_true_eq_false,decide_false,Bool.not_false] using (apart k e i).mp m
+    · simp [m]
+  constructor
+  · refine ⟨⟨fun i => ⟨_,right i⟩,?_⟩⟩
+    intro i j same
+    exact by_contra fun d => distinct k e i j d _ _ (congrArg Subtype.val same)
+  · refine ⟨⟨fun i => ⟨_,left i⟩,?_⟩⟩
+    intro i j same
+    exact by_contra fun d => distinct k e i j d _ _ (congrArg Subtype.val same)
+
+/-- The larger of the two one-way losses controls a signed difference.
+    The second difference is bounded on the *unconstrained* data. -/
+def loss (n a b c : ℕ) := max (lost n a b) (lost n a c)
+
+def bend (a b c : ℕ) : ℤ := (b : ℤ) - a + (c - (a : ℤ))
+def change (a b : ℕ) : ℤ := (b : ℤ) - a
+
+theorem lower (a b : ℕ) : (lost n a b : ℤ) ≤ |change a b| := by
+  unfold lost number change
+  rw [abs_eq_max_neg]
+  omega
+
+theorem upper {a b c : ℕ} (a₁ : a ≤ n) (b₁ : b ≤ n) (c₁ : c ≤ n) :
+    |change a b| ≤ (loss n a b c : ℤ) + |bend a b c| := by
+  unfold change loss lost number bend
+  rw [abs_eq_max_neg,abs_eq_max_neg]
+  omega
+
+theorem between {a b c : ℕ} (a₁ : a ≤ n) (b₁ : b ≤ n) (c₁ : c ≤ n) :
+    (loss n a b c : ℤ) ≤ max |change a b| |change a c| ∧
+    max |change a b| |change a c| ≤ (loss n a b c : ℤ) + |bend a b c| := by
+  constructor
+  · unfold loss
+    exact_mod_cast max_le_max (lower (n := n) a b) (lower (n := n) a c)
+  · refine max_le (upper a₁ b₁ c₁) ?_
+    have other := upper (b := c) (c := b) a₁ c₁ b₁
+    simpa only [loss,bend,max_comm (lost n a c),add_comm ((c : ℤ)-a)] using other
+
+theorem force {a b c : ℕ} (a₁ : a ≤ n) (b₁ : b ≤ n) (c₁ : c ≤ n) {h : ℕ} (big : (h:ℤ)+|bend a b c| < |change a b|) :
+    h < lost n a b ∨ h < lost n a c := by
+  have u := upper (b:=b) (c:=c) a₁ b₁ c₁
+  unfold loss at u
+  omega
+
+/-- If at most H pairs are carried to equal *literal* answers,
+    all others still consume both outcomes. -/
+theorem collisions {a b : Finset (Fin n)} (x : Fin k → Bool → Fin n)
+    (full : k = number n a.card)
+    (diff : ∀ i j, i ≠ j → ∀ s t, x i s ≠ x j t)
+    (bad : Finset (Fin k))
+    (good : ∀ i ∉ bad, x i false ∈ b ↔ x i true ∉ b) :
+    lost n a.card b.card ≤ bad.card := by
+  apply (carry_iff _ _ _).mp
+  have select : ∀ j, Different a j → Nonempty (Fin (j-bad.card) ↪ ↥(badᶜ)) := by
+    intro j hj
+    obtain size := (pairs _ _).mp hj
+    apply Function.Embedding.nonempty_of_card_le
+    simp only [Fintype.card_fin,Fintype.card_coe,Finset.card_compl]
+    omega
+  let pick (j) (e : Different a j) := Classical.choice (select j e)
+  exact continued (fun j e i => x (pick j e i).val)
+    (fun j e i k d => diff _ _ (fun h => d ((pick j e).injective (Subtype.ext h))))
+    (fun j e i => good _ (Finset.mem_compl.mp (pick j e i).property))
+
+/-- The actual centre can be either member of a signed comparison. -/
+def present (q : Reading) (s : Bool) := if s then q.right else q.left
+def nearby (q : Reading) (s : Bool) := present q (!s)
+
+theorem size (q : Reading) (s : Bool) : (present q s).card ≤ q.size := by
+  simpa using (present q s).card_le_univ
+
+theorem signed (q : Reading) (s : Bool) (w : ℝ) (h : 0 ≤ w) :
+    |LastQuestion.difference q w| =
+       w * |(change (present q s).card (nearby q s).card : ℝ)| := by
+  rw [LastQuestion.difference,abs_mul,abs_of_nonneg h]
+  cases s <;> simp only [change,present,nearby,Bool.not_true,Bool.not_false,
+    if_true, Bool.false_eq_true, if_false,Int.cast_sub, Int.cast_natCast]
+  exact congrArg (w * ·) (abs_sub_comm _ _)
+
+structure Sides (Q : Bool → Reading) where
+  atCentre : Bool → Bool
+  share : (present (Q true) (atCentre true)).card = (present (Q false) (atCentre false)).card
+  same : (Q true).size = (Q false).size
+
+variable {Q : Bool → Reading}
+
+def Sides.a (d : Sides Q) := (present (Q false) (d.atCentre false)).card
+def Sides.b (d : Sides Q) (s : Bool) := (nearby (Q s) (d.atCentre s)).card
+
+def Sides.h (d : Sides Q) (s : Bool) :=
+  lost (Q s).size d.a (d.b s)
+
+theorem Sides.one (d : Sides Q) (s : Bool) :
+    (present (Q s) (d.atCentre s)).card = d.a := by
+  cases s
+  · rfl
+  · exact d.share
+
+theorem Sides.ask (d : Sides Q) (s : Bool) (j : ℕ) :
+    carry (present (Q s) (d.atCentre s)) (nearby (Q s) (d.atCentre s)) j ↔ d.h s ≤ j := by
+  rw [carry_iff,d.one]
+  rfl
+
+theorem Sides.magnitude (d : Sides Q) (s : Bool) (w : ℝ) (h : 0 ≤ w) :
+    |LastQuestion.difference (Q s) w| = w * |(change d.a (d.b s) : ℝ)| := by
+  rw [signed _ (d.atCentre s) _ h, d.one]
+  rfl
+
+theorem Sides.cap (d : Sides Q) :
+    max |change d.a (d.b false)| |change d.a (d.b true)| ≤
+      (max (d.h false) (d.h true) : ℕ) + |bend d.a (d.b false) (d.b true)| := by
+  have f : d.b true ≤ (Q false).size := by
+    rw [← d.same]
+    exact size _ _
+  have t := between (a:=d.a) (b:=d.b false) (c:=d.b true) (size _ _) (size _ _) f
+  unfold Sides.h
+  rw [d.same]
+  exact t.2
+
+theorem Sides.weighted (d : Sides Q) (w : ℝ) (pos : 0 ≤ w) (s : Bool) :
+    |LastQuestion.difference (Q s) w| ≤
+    w * (max (d.h false) (d.h true) : ℕ) +
+    w * |(bend d.a (d.b false) (d.b true) : ℝ)| := by
+  rw [d.magnitude s w pos, ← mul_add]
+  apply mul_le_mul_of_nonneg_left _ pos
+  have sm : |change d.a (d.b s)| ≤ (max (d.h false) (d.h true) : ℕ) +
+      |bend d.a (d.b false) (d.b true)| := by
+    cases s
+    · exact (le_max_left _ _).trans d.cap
+    · exact (le_max_right _ _).trans d.cap
+  exact_mod_cast sm
+
+/-- Off-shell accounting on the same physical grid. A change to
+    the origin of a link or to one bit of the ordinary measurements
+    uses the two rankings in the *original* question. -/
+structure Comparison (F : Family) (t : F.Tape) where
+  p : LastQuestion.Centres F t
+  row : ∀ n c i, Sides (F.question t n c i)
+  both : ∀ n c i, p.factor n c i true = p.factor n c i false
+  rem : ℕ → ℝ
+  small : Tendsto rem atTop (𝓝 0)
+  smooth : ∀ n c i, let d := row n c i
+                    p.factor n c i false * |(bend d.a (d.b false) (d.b true) : ℝ)| ≤ rem n
+
+variable {F : Family} {t : F.Tape}
+
+def Comparison.deficit (v : Comparison F t) (n : ℕ) (c : Fin (F.extraCopies t n + 1))
+    (i : Fin 74) :=
+  v.p.factor n c i false * (max ((v.row n c i).h false) ((v.row n c i).h true) : ℕ)
+
+/-- Recover the magnitude of *each* response even though we do
+    not identify a positive answer across uses. -/
+theorem Comparison.actual (v : Comparison F t) (n c i s) :
+    |LastQuestion.difference (F.question t n c i s) (v.p.factor n c i s)| ≤
+      v.deficit n c i + v.rem n := by
+  have eq : v.p.factor n c i s = v.p.factor n c i false := by
+    cases s
+    · rfl
+    · exact v.both n c i
+  rw [eq]
+  exact ((v.row n c i).weighted _ (v.p.positive n c i false) s).trans
+    (add_le_add_right (v.smooth n c i) _)
+
+theorem Comparison.opposite (v : Comparison F t) (n c i) :
+    ∃ s, v.deficit n c i ≤
+      |LastQuestion.difference (F.question t n c i s) (v.p.factor n c i s)| := by
+  let d := v.row n c i
+  let w := v.p.factor n c i false
+  have hw : 0 ≤ w := v.p.positive n c i false
+  obtain ⟨s,g⟩ : ∃ s, max (d.h false) (d.h true) = d.h s := by
+    rcases le_total (d.h false) (d.h true) with l | r
+    · exact ⟨true,max_eq_right l⟩
+    · exact ⟨false,max_eq_left r⟩
+  have same : v.p.factor n c i s = w := by
+    cases s
+    · rfl
+    · exact v.both n c i
+  refine ⟨s,?_⟩
+  rw [same, d.magnitude s w hw]
+  change w * (max (d.h false) (d.h true) : ℕ) ≤ _
+  rw [g]
+  apply mul_le_mul_of_nonneg_left _ hw
+  have l : (d.h s : ℤ) ≤ |change d.a (d.b s)| := lower _ _
+  exact_mod_cast l
+
+def Comparison.one (v : Comparison F t) (n : ℕ) (b : ℝ) :=
+  ∀ c i, ∃ j, v.p.site n j = v.p.site n c ∧ v.deficit n j i ≤ b
+
+theorem Comparison.all (v : Comparison F t) (n : ℕ) (b : ℝ) (h : v.one n b) (c i s) :
+    |LastQuestion.difference (F.question t n c i s) (v.p.factor n c i s)| ≤
+      b + v.rem n + 2 * v.p.gap n := by
+  obtain ⟨j,e,r⟩ := h c i
+  have test := v.actual n j i false
+  have p := abs_le.mp (v.p.common n j i false)
+  have q := abs_le.mp (v.p.common n c i s)
+  rw [e] at p
+  linarith
+
+theorem paid (v : Comparison F t) (b : ℕ → ℝ) (zero : Tendsto b atTop (𝓝 0))
+    (h : ∀ᶠ n in atTop, v.one n (b n)) : F.stationary t := by
+  have small := (tendsto_const_nhds (x := v.p.C) |>.mul
+    ((zero.add v.small).add ((tendsto_const_nhds (x := (2:ℝ))).mul v.p.close))).add
+       v.p.remainder
+  simp only [mul_zero,add_zero] at small
+  unfold Family.stationary Family.small
+  refine squeeze_zero' (Eventually.of_forall fun _ => by positivity) ?_ small
+  filter_upwards [h] with n hn
+  exact v.p.norm n _ (v.all n _ hn)
+
+theorem equations (v : Comparison F t) (limits : F.Limits) (work : F.Work)
+    (x : F.Field) (toward : F.tends t x) (b : ℕ → ℝ) (zero : Tendsto b atTop (𝓝 0))
+    (h : ∀ᶠ n in atTop, v.one n (b n)) : F.solves x :=
+  limits.forward _ _ toward (F.recoverSource work _ (paid v b zero h))
+
+/-- Failure requires loss in *every* copy at an affected site.
+    The two signs never need to be given consistent names. -/
+theorem objection (v : Comparison F t) (limits : F.Limits) (work : F.Work)
+    (x : F.Field) (toward : F.tends t x) (b : ℕ → ℝ) (zero : Tendsto b atTop (𝓝 0))
+    (no : ¬ F.solves x) :
+    ∃ᶠ n in atTop, ∃ j i, ∀ c, v.p.site n c = v.p.site n j → b n < v.deficit n c i := by
+  intro h
+  apply no
+  apply equations v limits work _ toward b zero
+  filter_upwards [h] with n hn
+  unfold Comparison.one
+  push Not at hn
+  exact hn
+
+def copies (v : Comparison F t) (n : ℕ) :=
+  ∀ c i, ∃ j, v.p.site n j = v.p.site n c ∧
+    ∀ s, let q := F.question t n j i s
+         let w := (v.row n j i).atCentre s
+         carry (present q w) (nearby q w) q.last.card
+
+theorem from_copies (v : Comparison F t) (n : ℕ) (pass : copies v n) :
+    v.one n (v.p.tolerance n) := by
+  intro c i
+  obtain ⟨j,e,h⟩ := pass c i
+  refine ⟨j,e,?_⟩
+  let d := v.row n j i
+  let w := v.p.factor n j i false
+  have each (s : Bool) : w * d.h s ≤ v.p.tolerance n := by
+    have same : w = v.p.factor n j i s := by
+      cases s
+      · rfl
+      · exact (v.both n j i).symm
+    rw [same]
+    apply le_trans _ (v.p.terminal n j i s)
+    exact mul_le_mul_of_nonneg_left (by exact_mod_cast (d.ask s _).mp (h s))
+      (v.p.positive n j i s)
+  change w * (max (d.h false) (d.h true) : ℕ) ≤ _
+  rcases le_total (d.h false) (d.h true) with l | r
+  · rw [max_eq_right l]
+    exact each true
+  · rw [max_eq_left r]
+    exact each false
+
+theorem family (F : Family) (limits : F.Limits) (work : F.Work)
+    (data : ∀ t, F.issued t → Comparison F t)
+    (issued : ∀ t h, ∀ᶠ n in atTop, copies (data t h) n)
+    (build : ∀ t, F.liftCandidate t → F.tests t Reading.possible → F.issued t) :
+    F.Conclusion := by
+  apply LastQuestion.conclusion F limits work _ build
+  intro t h
+  let v := data t h
+  apply paid v v.p.tolerance v.p.shrinks
+  filter_upwards [issued t h] with n hn
+  exact from_copies v n hn
+
+end UnnamedAnswers
 
 end D0.GRFinish
