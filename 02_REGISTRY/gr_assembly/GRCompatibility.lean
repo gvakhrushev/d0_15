@@ -2201,4 +2201,257 @@ end Pivot
 
 end Earlier
 
+
+namespace ProofUse
+
+open Discharge D0GRExecution
+
+/-- The semantic mark is exactly the old operation on an issued case,
+and the two uses of a pair are the two physical switches of that case. -/
+theorem actual_mark (h : Branches) (b : Bool) :
+    marked h b true = mark b h := by
+  funext i
+  by_cases e : i = b <;> simp [e, marked, mark]
+
+theorem actual_pair (v : Bool × Bool) (h : Branches) (m b : Bool) :
+    pass_pair (true && marked h b true m) (pass_pair (true && h m) v) =
+    exchange (mark b h) m (exchange h m v) := by
+  rw [actual_mark]
+  rfl
+
+theorem actual_discharge (u : Discharge.Use) (m : Bool) :
+    returnsLetter m u.answer ↔ u.apply (fun x => x != m) = false :=
+  (returnsLetter_iff _ _).trans (u.sound m).symm
+
+variable {X : Type} [DecidableEq X] (A : Finset X)
+
+/-- The very same question on both presentations. It can be posed
+on a single polarity at each occurrence. -/
+def stable (h : X → Branches) (old : X → Bool) : Prop :=
+  ∀ i, h i (old i) = h i (delivered A i (old i))
+
+theorem any_sign (h : X → Branches) (old : X → Bool) :
+    stable A h old ↔ ∀ i, i ∉ A → h i false = h i true := by
+  constructor
+  · intro test i hi
+    have heq := test i
+    cases e : old i
+    · simpa [delivered, hi, e] using heq
+    · simpa [delivered, hi, e] using heq.symm
+  · intro common i
+    by_cases e : i ∈ A
+    · simp [delivered,e]
+    · cases k : old i <;> simp [delivered,e,common i e]
+
+/-- Only the quotient by the displayed questions. Individual
+presentations recorded elsewhere need not have been erased. -/
+abbrev Origin := X ⊕ ↥A
+
+def origin (i : X) (b : Bool) : Origin A :=
+  if m : i ∈ A then if b then .inr ⟨i,m⟩ else .inl i else .inl i
+
+theorem origin_onto : Function.Surjective (fun p : X × Bool => origin A p.1 p.2) := by
+  rintro (i|⟨i,t⟩)
+  · exact ⟨(i,false), by simp [origin]⟩
+  · exact ⟨(i,true), by simp [origin,t]⟩
+
+theorem continued (r : Origin A → Bool) (old : X → Bool) :
+    stable A (fun i b => r (origin A i b)) old := by
+  apply (any_sign A _ _).mpr
+  intro i hi
+  simp [origin, hi]
+
+def onOrigin (h : X → Branches) : Origin A → Bool :=
+  Sum.elim (fun i => h i false) (fun i => h i.val true)
+
+theorem factor (h : X → Branches) (old : X → Bool) (same : stable A h old)
+    (i : X) (b : Bool) : onOrigin A h (origin A i b) = h i b := by
+  have common := (any_sign A h old).mp same i
+  by_cases e : i ∈ A
+  · cases b <;> simp [origin, e, onOrigin]
+  · cases b <;> simp [origin, e, onOrigin, common e]
+
+/-- At most one yes/no question has to be used. A difference of these
+classes, however two histories are encoded, has an old separating test. -/
+theorem all_old (old : X → Bool) (x y : X × Bool) :
+    origin A x.1 x.2 = origin A y.1 y.2 ↔
+    ∀ h : X → Branches, stable A h old → h x.1 x.2 = h y.1 y.2 := by
+  constructor
+  · intro eq h same
+    rw [← factor _ _ _ same x.1 x.2, ← factor _ _ _ same y.1 y.2, eq]
+  · intro test
+    let r : Origin A → Bool := fun o => decide (origin A x.1 x.2 = o)
+    have e := test _ (continued A r old)
+    simpa [r] using e
+
+omit [DecidableEq X] in
+/-- The number of classes before any use of a variation, action or limit. -/
+theorem classes [Fintype X] : Fintype.card (Origin A) = Fintype.card X + A.card := by
+  simp [Origin]
+
+theorem questions [Fintype X] (old : X → Bool) :
+    Nat.card {h : X → Branches // stable A h old} = 2 ^ (Fintype.card X + A.card) := by
+  let equiv : {h : X → Branches // stable A h old} ≃ (Origin A → Bool) :=
+    { toFun := fun h => onOrigin A h.val
+      invFun := fun u => ⟨_, continued A u old⟩
+      left_inv := fun h => by
+        apply Subtype.ext
+        exact funext fun i => funext fun b => factor _ _ _ h.property i b
+      right_inv := fun r => by
+        funext i
+        rcases i with i|⟨i,e⟩
+        · simp [onOrigin,origin]
+        · simp [onOrigin,origin] }
+  rw [Nat.card_congr equiv, Nat.card_eq_fintype_card, Fintype.card_fun, classes]
+  simp
+
+
+/-- Allow a different way to name each of the two signed cases, and any
+available evidence at the last positions. This does not presume that
+each use is a permutation, or even acts separately on the two signs. -/
+def passes (B Z : Finset X) (old now : X → Bool) (place : X × Bool → X × Bool) :=
+  ∀ x y : X × Bool, ∀ h, stable A h old → h x.1 x.2 ≠ h y.1 y.2 →
+    ∃ g, stable (B ∪ Z) g now ∧
+      g (place x).1 (place x).2 ≠ g (place y).1 (place y).2
+
+variable {A} {B Z : Finset X} {old now : X → Bool} {place : X × Bool → X × Bool}
+
+/-- The second question may depend on the two cases being compared,
+as well as on the first question. No common decoder is needed. -/
+theorem passes.bound [Fintype X] (p : passes A B Z old now place) :
+    A.card ≤ B.card + Z.card := by
+  classical
+  obtain ⟨represent, right⟩ := (origin_onto A).hasRightInverse
+  let code := fun i : Origin A =>
+    origin (B ∪ Z) (place (represent i)).1 (place (represent i)).2
+  have inj : Function.Injective code := by
+    intro i j e
+    have agree := (all_old (B ∪ Z) now (place (represent i)) (place (represent j))).mp e
+    refine (right i).symm.trans (Eq.trans ?_ (right j))
+    apply (all_old A old (represent i) (represent j)).mpr
+    intro h good
+    by_contra diff
+    obtain ⟨g, same, no⟩ := p _ _ _ good diff
+    exact no (agree g same)
+  have card := Fintype.card_le_of_injective _ inj
+  rw [classes, classes] at card
+  exact le_trans (Nat.le_of_add_le_add_left card) (Finset.card_union_le _ _)
+
+theorem lost_ground [Fintype X] (large : B.card + Z.card < A.card)
+    (first second : X → Bool) (name : X × Bool → X × Bool) :
+    ∃ x y : X × Bool, ∃ h, stable A h first ∧ h x.1 x.2 ≠ h y.1 y.2 ∧
+      ∀ g, stable (B ∪ Z) g second →
+        g (name x).1 (name x).2 = g (name y).1 (name y).2 := by
+  have bad : ¬passes A B Z first second name :=
+    fun p => large.not_ge p.bound
+  unfold passes at bad
+  push Not at bad
+  exact bad
+
+/-- Only the direction from the larger family of distinctions is
+consumed. No transfer is needed for a smaller family to a bigger one. -/
+def carries (q : Reading) : Prop :=
+  ∃ s : Bool, let A := Earlier.table q s
+               let B := Earlier.table q (!s)
+               B.card ≤ A.card ∧ ∃ Z : Finset (Fin q.size), Z.card ≤ q.last.card ∧
+                 ∃ first second name, passes A B Z first second name
+
+theorem bound {q : Reading} (c : carries q) : q.bound := by
+  obtain ⟨s, above, Z, size, a, b, place, p⟩ := c
+  have cap := p.bound
+  unfold Reading.bound
+  cases s <;> simp [Earlier.table] at above cap <;> omega
+
+theorem equations (F : Family)
+    (count : ∀ t, F.tests t Reading.bound → F.small t (fun n => (F.stage t n).pull))
+    (forward : ∀ t x, F.tends t x →
+      Tendsto (fun n => ‖(F.stage t n).source‖) atTop (𝓝 0) → F.solves x)
+    (t : F.Tape) (x : F.Field) (tends : F.tends t x)
+    (right : ∀ n, Function.RightInverse (F.stage t n).lift (F.stage t n).project)
+    (enough : F.tests t carries) : F.solves x :=
+  forward t x tends (F.source_of_counts count t right fun n c i sign =>
+    bound (enough n c i sign))
+
+theorem from_failure (F : Family) (limits : F.Limits)
+    (t : F.Tape) (x : F.Field) (tends : F.tends t x)
+    (right : ∀ n, Function.RightInverse (F.stage t n).lift (F.stage t n).project)
+    (fails : ¬F.solves x) :
+    ∃ n c i sign, let q := F.question t n c i sign
+                  ∃ s : Bool, let A := Earlier.table q s
+                              let B := Earlier.table q (!s)
+                              ∀ Z : Finset (Fin q.size), Z.card ≤ q.last.card →
+                              ∀ first second name, ¬passes A B Z first second name := by
+  obtain ⟨n, c, i, sign, bad, _⟩ := Orders.measured_obstruction F limits t x tends right fails
+  refine ⟨n,c,i,sign,?_⟩
+  let q := F.question t n c i sign
+  by_cases le : q.left.card ≤ q.right.card
+  · exact ⟨true, fun Z h f r p ok => bad (bound ⟨true, le, Z, h, f, r, p, ok⟩)⟩
+  exact ⟨false, fun Z h f r p ok =>
+    bad (bound ⟨false, le_of_not_ge le, Z, h, f, r, p, ok⟩)⟩
+
+/-- A full argument can use a table for one question and a completely
+different one for another. Recovery is allowed to depend arbitrarily
+on the entire new table and on the auxiliary answers. -/
+abbrev Tables (A : Finset X) (f : X → Bool) :=
+  {h : X → Branches // stable A h f}
+
+theorem capacity [Fintype X] {k : ℕ}
+    (translate : Tables A old → Tables B now)
+    (aux : Tables A old → (Fin k → Bool))
+    (separates : ∀ h g, translate h = translate g → aux h = aux g →
+      ∀ i b, h.val i b = g.val i b) : A.card ≤ B.card + k := by
+  classical
+  letI : Fintype Branches := inferInstanceAs (Fintype (Bool → Bool))
+  let all : Tables A old → Tables B now × (Fin k → Bool) :=
+    fun h => (translate h, aux h)
+  have inj : Function.Injective all := by
+    intro h g same
+    exact Subtype.ext (funext fun i => funext fun b =>
+       separates h g (congrArg Prod.fst same) (congrArg Prod.snd same) i b)
+  have bound := Nat.card_le_card_of_injective _ inj
+  rw [Nat.card_prod, questions A, questions B,
+    Nat.card_eq_fintype_card (α := Fin k → Bool), Fintype.card_fun,
+    Fintype.card_bool, Fintype.card_fin, ← pow_add] at bound
+  have exp := (pow_le_pow_iff_right₀ (by decide : (1 : ℕ) < 2)).mp bound
+  omega
+
+/-- Any two tables are chosen only after all common evidence is fixed.
+If the coding loses too much, one old application will tell them apart.
+No family of physically simultaneous queries is needed. -/
+theorem lost_application [Fintype X] {k : ℕ}
+    (large : B.card + k < A.card)
+    (translate : Tables A old → Tables B now) (aux : Tables A old → (Fin k → Bool)) :
+    ∃ h g, translate h = translate g ∧ aux h = aux g ∧
+      ∃ i b, h.val i b ≠ g.val i b := by
+  by_contra! none
+  apply large.not_ge
+  apply capacity translate aux
+  exact none
+
+def substitutes (q : Reading) : Prop :=
+  ∃ s : Bool, let A := Earlier.table q s
+               let B := Earlier.table q (!s)
+               B.card ≤ A.card ∧ ∃ f g : Fin q.size → Bool,
+               ∃ (tr : Tables A f → Tables B g)
+                 (aux : Tables A f → (Fin q.last.card → Bool)),
+               ∀ h k, tr h = tr k → aux h = aux k → ∀ i b, h.val i b = k.val i b
+
+theorem substitutes_bound {q : Reading} (c : substitutes q) : q.bound := by
+  obtain ⟨s, above, first, second, tr, aux, proof⟩ := c
+  have cap := capacity tr aux proof
+  unfold Reading.bound
+  cases s <;> simp [Earlier.table] at above cap <;> omega
+
+theorem from_substitutions (F : Family)
+    (count : ∀ t, F.tests t Reading.bound → F.small t (fun n => (F.stage t n).pull))
+    (forward : ∀ t x, F.tends t x →
+      Tendsto (fun n => ‖(F.stage t n).source‖) atTop (𝓝 0) → F.solves x)
+    (t : F.Tape) (x : F.Field) (tends : F.tends t x)
+    (right : ∀ n, Function.RightInverse (F.stage t n).lift (F.stage t n).project)
+    (enough : F.tests t substitutes) : F.solves x :=
+  forward t x tends (F.source_of_counts count t right fun n c i sign =>
+    substitutes_bound (enough n c i sign))
+
+end ProofUse
+
 end D0.GRFinish

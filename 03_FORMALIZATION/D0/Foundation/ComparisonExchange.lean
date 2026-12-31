@@ -854,4 +854,247 @@ theorem delay_difference (view : H → Fin (n+1) → E) (f g : ℕ → E ≃ E)
 
 end AlternativeCarriers
 
+/-! ## Substitution in a proof by contradiction
+
+A continuation says which of two opposed assertions to use after
+each possible answer. Its four truth tables are meanings. No assumption
+that four separately resettable pieces of hardware are accessible.
+-/
+namespace Discharge
+
+abbrev Branches := Bool → Bool
+
+def fixed (b : Bool) : Branches := fun _ => b
+def deny (h : Branches) : Branches := fun i => !(h i)
+def mark (b : Bool) (h : Branches) : Branches :=
+  fun i => if i = b then h i else !(h i)
+
+theorem forms (h : Branches) :
+    h = fixed false ∨ h = fixed true ∨ h = id ∨ h = deny id := by
+  cases a : h false <;> cases b : h true
+  · exact .inl (by funext i; cases i <;> assumption)
+  · exact .inr (.inr (.inl (by funext i; cases i <;> assumption)))
+  · exact .inr (.inr (.inr (by funext i; cases i <;> assumption)))
+  · exact .inr (.inl (by funext i; cases i <;> assumption))
+
+/-- No prior choice of an "answer slot" in an implementation. A completed
+use which respects the two constants and opposition is already evaluation
+at one determined branch. -/
+structure Use where
+  apply : Branches → Bool
+  on_fixed : ∀ b, apply (fixed b) = b
+  opposite : ∀ h, apply (deny h) = !(apply h)
+
+def Use.answer (u : Use) := u.apply id
+
+theorem Use.evaluate (u : Use) (h : Branches) : u.apply h = h u.answer := by
+  rcases forms h with e|e|e|e <;> rw [e]
+  · exact u.on_fixed _
+  · exact u.on_fixed _
+  · rfl
+  · exact u.opposite _
+
+/-- Refutation at one old proposition suffices. If the downstream use
+selects a different sign, it proves the negation of that very proposition. -/
+theorem Use.sound (u : Use) (m : Bool) :
+    u.apply (fun x => x != m) = false ↔ u.answer = m := by
+  rw [u.evaluate]
+  simp
+
+theorem mark_involutive (b : Bool) : Function.Involutive (mark b) := by
+  intro h
+  funext i
+  by_cases eq : i = b <;> simp [mark,eq]
+
+theorem mark_unique (b : Bool) (h g : Branches) :
+    g = mark b h ↔ g b = h b ∧ g ≠ h := by
+  constructor
+  · rintro rfl
+    exact ⟨by simp [mark], fun eq => by simpa [mark] using congrFun eq (!b)⟩
+  · rintro ⟨same,diff⟩
+    funext i
+    by_cases e : i = b
+    · simp [e, mark, same]
+    simp only [mark, if_neg e]
+    have hne : g i ≠ h i := by
+      intro eq
+      apply diff
+      funext j
+      have : j = i ∨ j = b := by
+        cases j <;> cases i <;> cases b <;> simp_all
+      rcases this with rfl|rfl <;> assumption
+    cases gi : g i <;> cases hi : h i <;> simp_all
+
+theorem fixed_after (m : Bool) (h : Branches) (open_case : h false ≠ h true) :
+    mark m h = fixed (h m) := by
+  symm
+  apply (mark_unique m h _).mpr
+  exact ⟨rfl, fun eq => open_case ((congrFun eq false).symm.trans (congrFun eq true))⟩
+
+/-- The nonidentity change preserving the submitted use has no free
+entry. This applies to every representation of the two consequences. -/
+theorem Use.discharge (u : Use) (h g : Branches) :
+    g = mark u.answer h ↔ u.apply g = u.apply h ∧ g ≠ h := by
+  rw [mark_unique, u.evaluate, u.evaluate]
+
+def pass {α : Type} (choice : Bool) (pair : α × α) :=
+  if choice then pair.swap else pair
+
+/-- Named roles, not coordinates of a storage device. -/
+def exchange {α : Type} (h : Branches) (m : Bool) := @pass α (h m)
+
+theorem pair {α : Type} (m b : Bool) (h : Branches) (v : α × α) :
+    exchange (mark b h) m (exchange h m v) = pass (m != b) v := by
+  cases v
+  by_cases e : m = b
+  · subst m
+    cases t : h b <;> simp [exchange, pass, mark, t]
+  cases t : h m <;> simp [exchange, pass, mark, e, t]
+
+/-- One pair of opposite claims is sufficient. No second physical
+detector, timing or limit in this statement. -/
+theorem first_iff {α : Type} {a c : α} (different : a ≠ c)
+    (m b : Bool) (h : Branches) :
+    (exchange (mark b h) m (exchange h m (a,c))).1 = a ↔ b = m := by
+  rw [pair]
+  cases m <;> cases b <;> simp [pass, different.symm]
+
+/-- Without assuming the control bit, the three operations of a proof
+determine it. On either ordering of the two names, their composition
+selects the premise that must be returned. -/
+theorem Use.exchanges {α : Type} {a c : α} (different : a ≠ c)
+    (u : Use) (m : Bool) (h : Branches) :
+    (exchange (mark u.answer h) m (exchange h m (a,c))).1 = a ↔
+    u.apply (fun x => x != m) = false :=
+  (first_iff different m u.answer h).trans (u.sound m).symm
+
+
+/-- All the auxiliary proof data may have fixed a different reading of
+the issued sign. How an old question is to be used at that later binary
+argument is itself determined by constants and opposition. -/
+structure Context where
+  send : Branches → Branches
+  on_fixed : ∀ b, send (fixed b) = fixed b
+  opposite : ∀ h, send (deny h) = deny (send h)
+
+def Context.read (f : Context) := f.send id
+
+theorem Context.translate (f : Context) (h : Branches) (b : Bool) :
+    f.send h b = h (f.read b) := by
+  let use : Use := ⟨fun p => f.send p b, fun c => congrFun (f.on_fixed c) b,
+      fun p => congrFun (f.opposite p) b⟩
+  exact use.evaluate h
+
+/-- Even at one starting question: does changing the rejected branch
+translate to the same change, including on the *other* possible answer?
+This forces the entire reading. -/
+theorem Context.same_step (f : Context) (m b : Bool) (h : Branches) :
+    f.send (mark m h) = mark b (f.send h) ↔ ∀ x, f.read x = carry b m x := by
+  rw [funext_iff]
+  apply forall_congr'
+  intro x
+  simp only [mark, f.translate]
+  cases u : f.read x <;> cases x <;> cases m <;> cases b <;>
+    simp [carry]
+
+/-- Complete dichotomy. When the answer has been carried faithfully,
+either it was available without the issued sign or the actual discharge
+commutes with every continuation. -/
+theorem Context.alternatives (f : Context) (m b : Bool) (correct : f.read b = m) :
+    (∀ x, f.read x = m) ∨ ∀ h, f.send (mark m h) = mark b (f.send h) := by
+  by_cases e : f.read (!b) = m
+  · left
+    intro x
+    have : x = b ∨ x = !b := by cases b <;> cases x <;> decide
+    rcases this with rfl|rfl <;> assumption
+  right
+  intro h
+  apply (f.same_step m b h).mpr
+  intro x
+  have : x = b ∨ x = !b := by cases b <;> cases x <;> decide
+  rcases this with rfl|rfl
+  · rw [correct]; cases x <;> cases m <;> rfl
+  cases v : f.read (!b) <;> cases b <;> cases m <;> simp_all [carry]
+
+theorem Context.shift (f : Context) (m b : Bool) (h : Branches)
+    (step : f.send (mark m h) = mark b (f.send h)) :
+    f.read false = (b ^^ m) :=
+  (f.same_step m b h).mp step false |>.trans (by simp [carry])
+
+/-- Repeated translation remains in the same class, even if the new
+codings depend on all the earlier data. -/
+def Context.thenSend (f g : Context) : Context where
+  send h := g.send (f.send h)
+  on_fixed b := by rw [f.on_fixed, g.on_fixed]
+  opposite h := by rw [f.opposite, g.opposite]
+
+theorem Context.compose (f g : Context) (x : Bool) :
+    (f.thenSend g).read x = f.read (g.read x) :=
+  g.translate (f.send id) x
+
+theorem Context.compose_step (f g : Context) (m b c : Bool) (h : Branches)
+    (one : f.send (mark m h) = mark b (f.send h))
+    (two : g.send (mark b (f.send h)) = mark c (g.send (f.send h))) :
+    (f.thenSend g).send (mark m h) = mark c ((f.thenSend g).send h) := by
+  change g.send (f.send (mark m h)) = _
+  rw [one, two]
+  rfl
+
+
+/-- The old answer has two possible continuations using a granted bit.
+The proof need not call both. A single shared evaluation of any
+distinguishing consequence fixes the orientation. -/
+theorem separates (h : Branches) (diff : h false ≠ h true) : Function.Injective h := by
+  intro x y
+  cases x <;> cases y <;> simp [diff, diff.symm]
+
+theorem Context.same_sign (f g : Context) (m n b c : Bool) (p q h : Branches)
+    (one : f.send (mark m p) = mark b (f.send p))
+    (two : g.send (mark n q) = mark c (g.send q))
+    (diff : h false ≠ h true) (x : Bool)
+    (control : f.send h x = g.send h x) : m = b ↔ n = c := by
+  rw [f.translate, g.translate] at control
+  have same := separates h diff control
+  rw [(f.same_step m b p).mp one, (g.same_step n c q).mp two] at same
+  cases x <;> cases m <;> cases n <;> cases b <;> cases c <;> simp_all [carry]
+
+/-- A change in a retention cannot affect just one carefully chosen test.
+Every nonconstant continuation disagrees under each of the two
+interpretations of the delivered sign. -/
+theorem Context.disagrees (f g : Context) (m n b c : Bool) (p q : Branches)
+    (one : f.send (mark m p) = mark b (f.send p))
+    (two : g.send (mark n q) = mark c (g.send q))
+    (diff : ¬(m = b ↔ n = c)) :
+    ∀ h : Branches, h false ≠ h true → ∀ x, f.send h x ≠ g.send h x :=
+  fun h ne x agree => diff (f.same_sign g m n b c p q h one two ne x agree)
+
+/-- The reference to the old order has to enter through any faithful
+translation, whenever its two possible values affect the proposition.
+The formula holds even when we did not specify either literal recoding. -/
+theorem Context.recovers (f : Context) (p : Bool → Bool) (diff : p false ≠ p true)
+    (a q actual proposed : Bool) (h : Branches)
+    (step : f.send (mark (carry (p actual) q a) h) =
+      mark (carry (p proposed) q a) (f.send h)) :
+    (f.read false ^^ proposed) = actual := by
+  rw [f.shift _ _ _ step]
+  have aux : ∀ t u w z : Bool, ((carry t w z ^^ carry u w z) : Bool) = (t ^^ u) :=
+    by decide +kernel
+  rw [aux]
+  cases actual <;> cases proposed <;> cases x : p false <;> cases y : p true <;> simp_all
+
+/-- In the other case, the auxiliary data already decide the original
+assertion. With the old sign and its questions they also decide the
+actual order, without needing the provisional output. -/
+theorem Context.recovers_constant (f : Context) (p : Bool → Bool)
+    (diff : p false ≠ p true) (a q actual : Bool)
+    (known : ∀ b, f.read b = carry (p actual) q a) :
+    (f.read false ^^ a ^^ q ^^ p false) = actual := by
+  rw [known]
+  have aux : ∀ x y z : Bool, (carry z y x ^^ x ^^ y) = z := by decide +kernel
+  rw [aux]
+  cases actual <;> cases x : p false <;> cases y : p true <;> simp_all
+
+
+end Discharge
+
 end D0.Foundation.ComparisonExchange
