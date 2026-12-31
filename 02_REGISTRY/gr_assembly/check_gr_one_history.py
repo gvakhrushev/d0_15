@@ -84,7 +84,14 @@ def translations():
             step = (u+m) % L - u == 1 and not other
             need(step == (m1 == 1 and u+1 < L and not other), "wrap or other letters")
             need(((zp == z) and not other) == (s1 == theta and not other), "whole version")
-            need((b == int(wire[0])) == bool(signs[s]), "physical sign")
+            B = int(wire[0])
+            need((b == B) == bool(signs[s]), "physical sign")
+            for gamma in BITS:
+                # (В88–89): the new use of the literal condition can
+                # differ. The previous use is recovered via actual t.
+                t = int(wire[2])
+                need(gamma ^ B ^ (1-sign0) ^ t == gamma ^ b, "old conditional")
+                need((gamma ^ b == gamma ^ B) == bool(signs[s]), "uncorrected reuse")
     for a, c, m, B, h0, h1, valid, inside, zero, clear in product(BITS, repeat=10):
         # Contracted W ... C* ... W on the occupied bits. The effective
         # controls are evaluated after W; the second pass reaches that
@@ -109,6 +116,12 @@ def translations():
 def paths():
     # Source labels and edge increments are recorded separately.
     nodes = {point: j for j, point in enumerate(acct.SITES)}
+    # Arbitrary late references after every reachable leaf. The actual
+    # continuation and the reference need not start in the same zone.
+    for z, qz in product(acct.ZONES, repeat=2):
+        choices = len(acct.OUT[qz])
+        need({i % choices for i, _ in enumerate(acct.words(z, 2))} ==
+             set(range(choices)), "reference reachability")
     home = (1, 0)
     u = ((0, 0), (2, 0), home)
     orders = list(acct.words(1, 3))
@@ -258,6 +271,77 @@ def products():
     print("All words through 8 simultaneous arms and both prices through k=50 checked")
 
 
+def affine_window():
+    # Same unit as (П9), independent of absolute q, D2, copy or gain.
+    # x_0 changes by 2 in the integer grid per physical edge h.
+    for n in (64, 256, 1024, 4096):
+        T, M = n**12*isqrt(n), n**6
+        h = Q(1, n)
+        need((T*h*h/(4*M)).denominator == 1, "central rounding")
+        for side in (-1, 1):
+            point = -Q(24, 32)*h*h*(side*h*h/(4*M))
+            need(point*M/h**4 == -side*Q(3, 16), "all-scale central formula")
+        boxes = n//16
+        for j in range(-boxes//2, boxes//2):
+            ruler = 1 + j*h/4
+            target = Q(3, 16)/ruler
+            scale = T*h*h/(4*M*ruler)
+            for side in (-1, 1):
+                r = (side*scale + Q(1, 2)) // 1
+                got = Q(24*M*n*n, 32*T)*side*r
+                need(abs(got-target) <= Q(3*M*n*n, 8*T) and got > Q(1, 7),
+                     "both signs on the interior box")
+    need(not any((x**3-359*x-2574) % 5 == 0 for x in range(5)), "cubic")
+    print("Central formula, both signed rounding bounds throughout the box and cubic checked")
+
+
+def disputed_path(N, G, D, signed, k, plan):
+    """An interior and a last mark from the actual unmatched suffix.
+    Work per common q*D2 unit. A separate copy index just extends k.
+    """
+    length, a, before = plan
+    home = (1, 0)
+    loops = (((0, 0), (2, 0), home), ((2, 0), (0, 0), home))
+    u = loops[0]
+    extra = u[:length-3*k]
+    # Submission 0 here names the changed setting. Relabelling both
+    # arms changes no old equality test.
+    signs = (int(signed > 0), int(signed < 0))
+    need(D > G and D % 2 == 0, "actual unmatched interior")
+    for i in ((N-D)//2, N//2-1):
+        last = 2*i >= N-G
+        need(last == (i == N//2-1), "unmatched rank")
+        address = tuple(map(int, format(i, "0%db" % (k-1))))
+        need(len(address) == k-1, "width")
+        common = u + tuple(v for bit in address for v in loops[bit])
+        ref = common + loops[0] + extra
+        for deadline in (a, before):
+            # Allocate one real depth-(deadline-8) prefix per address.
+            pad = deadline-8-2*len(address)
+            need(pad >= 0, "explicit address")
+            early = defaultdict(set)
+            for m in BITS:
+                w = common + loops[m] + extra
+                b = polarity(m, signs, last)
+                for arm in BITS:
+                    choices = [z for z in acct.ZONES if z != w[-1][0]]
+                    proposal = (choices[arm], 0)
+                    history = w + (proposal,)
+                    need(all(x[0] != y[0] for x, y in zip((home,)+history, history)), "legal history")
+                    setting = choices.index(history[-1][0])
+                    prefix = "0"*pad + "".join(P[d] for d in address)
+                    code = prefix + send(b, signs, setting)
+                    need(len(code) == deadline, "actual budget")
+                    early[code[:-6]].add(w == ref)
+                    data = code[pad:-8]
+                    rank = tuple(P.index(data[j:j+2]) for j in range(0, len(data), 2))
+                    old, submitted = read(code[-8:], signs, last)
+                    rec = u + tuple(v for bit in rank for v in loops[bit]) + loops[old] + extra
+                    need(rec == w and submitted == arm, "late original order")
+            need(len(early) == 2 and all(vals == {True, False} for vals in early.values()),
+                 "different old equality verdicts at the same prefix")
+
+
 def field():
     for n in (64, 256, 16384):
         T = n**12*isqrt(n)
@@ -270,13 +354,15 @@ def field():
             return tuple(row)
         vacuum = n == 16384
         actual = gr.execution.mixed_wave(n, 21, -125, 0, centres=True) if vacuum else affine
-        rows = gr.four_addresses(n, actual)
+        rows = gr.four_addresses(n, actual, cuts=gr.old_cuts(n, actual))
         need(set(rows) == set(product(range(74), (-1, 1))), "all 148 comparisons")
         # Divide out the same q*D2 from both counts and gain.
         gain = 32*(2*T)**4//n**8
         G = 576*(16*T)**3*(n//16)**4
         N = 16*T*G
         peak = Q(0)
+        k = (N-1).bit_length()
+        printed = reserve(k, 1, 1)
         for (i, side), (up, down) in rows.items():
             diff = 2*abs(up-down)
             D, rem = divmod(diff, 16)
@@ -288,11 +374,10 @@ def field():
             else:
                 need(Q(2*side*(up-down), gain) == Q(-3, 16), "sign convention")
                 need(Q(D, G) == Q(isqrt(n), 6), "affine obstruction")
+                disputed_path(N, G, D, up-down, k, printed)
             peak = max(peak, Q(D, G))
         if vacuum:
             need(any(up == down > 0 for up, down in rows.values()), "cancelled changes")
-        k = (N-1).bit_length()
-        printed = reserve(k, 1, 1)
         print("n", n, "148 comparisons, max D/G", peak, "group bits per q*D2 unit", k,
               "ticket (tail,a,b)", printed)
 
@@ -302,4 +387,5 @@ if __name__ == "__main__":
     paths()
     prefix_trial()
     products()
+    affine_window()
     field()
