@@ -158,6 +158,7 @@ def compare(n, read, widths=None, *, closed=False):
     r, pieces = pair_split(e, curvature, tensor)
     return_of_pair(e, v, affine, price, currents, r, pieces, n, closed)
     reuse_on_record(e, v, w, dv, unadjusted, currents, tensor, h, closed)
+    active_places(e, w, dv, unadjusted, currents, tensor, h, closed)
     direct_names(e,triple,tensor)
     resid = oriented(e, curvature, tensor, exact_sum=closed)
     print(n, 'sum vs difference', float(max(map(abs, resid))), float(max(map(abs, tensor))))
@@ -725,6 +726,117 @@ def pair_density():
         affine[i,l] = (slot-eta*slot.T*eta)/4
     require((total-e.det()*sp.trace(pair_table(e, affine))).expand() == 0,
             "all old changes of the fifth coordinate")
+
+
+def order_moves(k):
+    """The part on the original places obtained from exchanging
+    two moves. The unmatched part is returned separately, even if small.
+    """
+    d = k.rows
+    matched = sp.zeros(d)
+    moves = []
+    for i,j in product(range(d), repeat=2):
+        c = k[i,j]
+        if c == 0 or i == j == d-1:
+            continue
+        r = d-1 if i == j else next(s for s in range(d) if s not in (i,j))
+        a, b = sp.zeros(d), sp.zeros(d)
+        a[r,j], b[i,r] = 1, c
+        matched += b*a-a*b
+        v = Q(int(c.p), int(c.q))
+        moves.extend(((r,j,Q(1)),(i,r,v),(r,j,-Q(1)),(i,r,-v)))
+    rest = k-matched
+    require(rest == sp.diag(*([0]*(d-1)+[k.trace()])), "the exact remainder on all old places")
+    return moves, matched, rest
+
+
+def perform(word, row, n, period):
+    x = list(row)
+    for i,j,c in word:
+        require(i != j, "a distinct old source of the increment")
+        x[i] = (x[i] + round(c*x[j]/n) + period//2) % period - period//2
+    return tuple(x)
+
+
+def check_moves(k, n):
+    steps, matched, rest = order_moves(k)
+    grid = n**6
+    def once(row):
+        end = perform(steps,row,n,16*grid)
+        undo = [(i,j,-c) for i,j,c in reversed(steps)]
+        require(perform(undo,end,n,16*grid) == row, "inverse on the whole word, including ties")
+        return end
+    for sign in (-1,1):
+        once(tuple(sign*(8*grid-1-i) for i in range(k.rows)))
+        once(tuple(sign*n//2 for _ in range(k.rows)))
+    error = 0
+    for i in range(k.rows):
+        row = tuple(int(i==j)*grid//2 for j in range(k.rows))
+        delta = 2*(sp.Matrix(once(row))-sp.Matrix(row))*n*n/grid
+        error = max(error, max(map(abs,delta+rest[:,i]-k[:,i])))
+    return error
+
+
+def finite_occupation(k):
+    """Check the actual counts in the finite bound. Use a small alphabet
+    for an exhaustive check of arithmetic only. The old curved record is
+    separately checked on its original grid.
+    """
+    steps, _, rest = order_moves(k)
+    require(rest == sp.zeros(3) and any(k), "a curved, trace-free three-place return")
+    period, n = 16, 4
+    names = list(product(range(-period//2, period//2),repeat=3))
+    answers = [perform(steps,x,n,period) for x in names]
+    require(set(answers) == set(names) and answers != names, "lossless non-identity on all names")
+    m = sp.zeros(3)
+    before = after = spill = err = Q(0)
+    def level(x):
+        return 1-Q(sum(t*t for t in x),16)
+    for x,y in zip(names,answers):
+        a,b = level(x),level(y)
+        w,v = max(a,0),max(b,0)
+        crossing = v*v-w*w+2*w*(a-b)
+        require(0 <= crossing <= (a-b)**2, "both sides of the cutoff")
+        before += w*w
+        after += v*v
+        spill += crossing
+        if w:
+            u = sp.Matrix(x)/4
+            m += w*u*u.T
+            err += w*(a-b-2*(k*u).dot(u)/(n*n))
+    require(m == m[0,0]*sp.eye(3) and m[0,0] > 0, "isotropy of the old questions")
+    require(before == after and spill > 0 and
+            before-after+spill-2*err == 4*m[0,0]*k.trace()/(n*n), "exact accounting of the return")
+    print("finite old answers",len(answers),"moved",sum(x!=y for x,y in zip(names,answers)),
+          "correction",spill)
+
+
+def old_columns(e, w, angles, i, j):
+    """Vary the old beginning modulo the direction of the first step."""
+    indices = [r for r in axes if r != i]
+    change = e.inv()*sp.Matrix.hstack(*(angles[i,r]*e[:,j] for r in indices))
+    return change[indices,:] + w.row(i).dot(w.row(j))*sp.eye(3)
+
+
+def active_places(e, w, dv, angles, currents, tensor, h, closed):
+    form = e.T*eta*e
+    source = form*(tensor-sp.trace(tensor)*identity/2)
+    probes = {(i,j): old_columns(e,w,angles,i,j) for i,j in product(axes, repeat=2)}
+    require(all(k.trace() == source[j,i] for (i,j),k in probes.items()),
+            "the three old names and both calibrations")
+    drift = [-e.inv()*sp.Matrix.hstack(*(dv[i][:,a] for i in axes)) for a in measures]
+    error = max(abs(k.trace()+currents[a]) for a,k in enumerate(drift))
+    peak = max(abs(k.trace()) for k in probes.values())
+    require(error == 0 and peak < h*h, "same wave and angular readings on the record")
+    matrices = list(probes.values())+drift
+    n = int(1/h)
+    rounding = max(check_moves(k,n) for k in matrices)
+    require(rounding < h/3, "the two orders on the original grid")
+    if closed:
+        require(peak == 0 and all(k.trace()==0 for k in drift), "all old returns")
+        finite_occupation(probes[0,0])
+    print("occupied",n,"geometry",float(peak),"waves",float(error),
+          "order error",float(rounding))
 
 
 def four_uses():

@@ -4090,4 +4090,224 @@ theorem signed_zero (x y : ℝ) (one : signs x y 0 = 0) (other : signs x y 1 = 0
 
 end Reissue
 
+/-! ## Repeating all mutually exclusive old answers on occupied places. -/
+namespace Occupied
+
+variable {X I : Type*}
+
+/-- A correct later reading of the old questions forces injectivity
+    on every pair separated by a required question. -/
+theorem old_answers {Q : Type*} (f : X → X) (ask read : Q → X → Prop)
+    (sep : ∀ x y, (∀ q, ask q x ↔ ask q y) → x = y)
+    (keep : ∀ q x, read q (f x) ↔ ask q x) : Function.Injective f := by
+  intro x y he
+  apply sep
+  intro q
+  rw [←keep, ←keep, he]
+
+variable [Fintype X] [DecidableEq X]
+
+noncomputable def missing (f : X → X) : ℕ :=
+  (Finset.univ \ Finset.univ.image f).card
+
+theorem one_side (f : X → X) (w : X → ℝ)
+    (hn : ∀ x, 0 ≤ w x) (hu : ∀ x, w x ≤ 1) :
+    (∑ x, w x) - (∑ x, w (f x)) ≤ missing f := by
+  let t := Finset.univ.image f
+  have ht : t ⊆ Finset.univ := Finset.subset_univ _
+  have exactSum := Finset.sum_sdiff (f := w) ht
+  have once : ∑ x ∈ t, w x ≤ ∑ x, w (f x) :=
+    Finset.sum_image_le_of_nonneg (fun x _ => hn x)
+  have bound : ∑ x ∈ Finset.univ \ t, w x ≤ (missing f : ℝ) := by
+    simpa only [nsmul_eq_mul,mul_one] using
+      (Finset.univ \ t).sum_le_card_nsmul w 1 (fun x _ => hu x)
+  linarith
+
+theorem two_sides (f : X → X) (w : X → ℝ)
+    (hn : ∀ x, 0 ≤ w x) (hu : ∀ x, w x ≤ 1) :
+    |(∑ x, w x) - ∑ x, w (f x)| ≤ missing f := by
+  have rev := one_side f (fun x => 1-w x) (fun x => sub_nonneg.mpr (hu x))
+    (fun x => sub_le_self _ (hn x))
+  rw [Finset.sum_sub_distrib,Finset.sum_sub_distrib] at rev
+  exact abs_le.mpr ⟨by linarith,one_side f w hn hu⟩
+
+theorem none_missing (f : X → X) (h : Function.Injective f) : missing f = 0 := by
+  unfold missing
+  rw [Finset.card_sdiff_of_subset (Finset.subset_univ _),
+      Finset.card_image_of_injective _ h, Nat.sub_self]
+
+/-- The residual of the squared positive part lies between zero and the
+    square of the increment, including crossings in either direction. -/
+noncomputable def crossing (a b : ℝ) :=
+  (max b 0)^2 - (max a 0)^2 + 2 * max a 0 * (a-b)
+
+theorem crossing_bound (a b : ℝ) :
+    0 ≤ crossing a b ∧ crossing a b ≤ (a-b)^2 := by
+  unfold crossing
+  rcases le_total a 0 with ha|ha <;> rcases le_total b 0 with hb|hb
+  · rw [max_eq_right ha,max_eq_right hb]
+    constructor <;> nlinarith [sq_nonneg (a-b)]
+  · rw [max_eq_right ha,max_eq_left hb]
+    constructor <;> nlinarith [mul_nonpos_of_nonpos_of_nonneg ha hb, sq_nonneg a]
+  · rw [max_eq_left ha,max_eq_right hb]
+    constructor <;> nlinarith [mul_nonpos_of_nonneg_of_nonpos ha hb, sq_nonneg b]
+  · rw [max_eq_left ha,max_eq_left hb]
+    constructor <;> nlinarith [sq_nonneg (a-b)]
+
+variable [Fintype I]
+
+noncomputable def level (x : I → ℝ) := 1 - ∑ i, (x i)^2
+
+noncomputable def weight (x : I → ℝ) := max (level x) 0
+
+theorem bounded (x : I → ℝ) : (weight x)^2 ≤ 1 := by
+  have t : weight x ≤ 1 :=
+    max_le (sub_le_self _ (Finset.sum_nonneg (fun _ _ => sq_nonneg _))) zero_le_one
+  have a : 0 ≤ weight x := le_max_right _ _
+  nlinarith
+
+noncomputable def moment (x : X → I → ℝ) : Matrix I I ℝ :=
+  ∑ z, weight (x z) • Matrix.vecMulVec (x z) (x z)
+
+omit [DecidableEq X] in
+theorem isotropic [DecidableEq I] (x : X → I → ℝ) (k : Matrix I I ℝ)
+    (m : ℝ) (old : moment x = m • (1 : Matrix I I ℝ)) :
+    (∑ z, weight (x z) * (k.mulVec (x z) ⬝ᵥ x z)) = m * k.trace := by
+  have t := congrArg (fun p => (k * p).trace) old
+  simp only [moment,Finset.mul_sum, Matrix.trace_sum, Matrix.mul_smul,
+    Matrix.trace_smul,Matrix.mul_vecMulVec,Matrix.trace_vecMulVec,Matrix.mul_one,
+    smul_eq_mul] at t
+  exact t
+
+noncomputable def spill (x : X → I → ℝ) (f : X → X) :=
+  ∑ z, crossing (level (x z)) (level (x (f z)))
+
+noncomputable def remainder (x : X → I → ℝ) (f : X → X) (t : ℝ) (k : Matrix I I ℝ) :=
+  ∑ z, weight (x z) *
+    (level (x z) - level (x (f z)) - 2*t*(k.mulVec (x z) ⬝ᵥ x z))
+
+variable [DecidableEq I]
+
+omit [DecidableEq X] in
+theorem through_return (x : X → I → ℝ) (f : X → X)
+    (k : Matrix I I ℝ) (t m : ℝ) (old : moment x = m • (1 : Matrix I I ℝ)) :
+    4*t*m*k.trace = ((∑ z, weight (x z)^2) - ∑ z, weight (x (f z))^2)
+      + spill x f - 2*remainder x f t k := by
+  rw [show 4*t*m*k.trace = 4*t*(m*k.trace) from by ring, ← isotropic x k m old]
+  unfold spill remainder
+  simp only [Finset.mul_sum,← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl ?_
+  intro z _
+  unfold crossing weight
+  ring
+
+/-- A nonzero trace incurred inside the old chart must be paid for by
+    lost distinctions, an extra input or a change to the tested move. -/
+theorem loss (x : X → I → ℝ) (f : X → X)
+    (k : Matrix I I ℝ) (t m : ℝ) (old : moment x = m • (1 : Matrix I I ℝ)) :
+    |4*t*m*k.trace| ≤ (missing f : ℝ) + spill x f + 2*|remainder x f t k| := by
+  rw [through_return x f k t m old]
+  have a := two_sides f (fun z => weight (x z)^2) (fun _ => sq_nonneg _)
+    (fun z => bounded (x z))
+  have b : 0 ≤ spill x f := Finset.sum_nonneg (fun z _ => (crossing_bound _ _).1)
+  have c := abs_le.mp a
+  have d := abs_le.mp (le_refl |remainder x f t k|)
+  apply abs_le.mpr
+  constructor <;> linarith
+
+theorem kept (x : X → I → ℝ) (f : X → X)
+    (k : Matrix I I ℝ) (t m : ℝ) (old : moment x = m • (1 : Matrix I I ℝ))
+    (same : Function.Injective f) :
+    |4*t*m*k.trace| ≤ spill x f + 2*|remainder x f t k| := by
+  have h := loss x f k t m old
+  rwa [none_missing f same, Nat.cast_zero,zero_add] at h
+
+/-- No choice of extra names can evade the count on all their
+    fillings. At a violating scale some required question is lost. -/
+theorem incompatible {Q : Type*} (x : X → I → ℝ) (f : X → X)
+    (k : Matrix I I ℝ) (t m : ℝ) (old : moment x = m • (1 : Matrix I I ℝ))
+    (ask read : Q → X → Prop) (sep : ∀ z u, (∀ q, ask q z ↔ ask q u) → z = u)
+    (gap : spill x f + 2*|remainder x f t k| < |4*t*m*k.trace|) :
+    ∃ q z, ¬(read q (f z) ↔ ask q z) := by
+  by_contra! h
+  exact (not_le.mpr gap) (kept x f k t m old (old_answers f ask read sep h))
+
+theorem limiting (T cost gain : ℕ → ℝ) (r : ℝ)
+    (pos : ∀ᶠ n in atTop, 0 < gain n)
+    (bound : ∀ᶠ n in atTop, |gain n * T n| ≤ cost n)
+    (vanish : Tendsto (fun n => cost n / gain n) atTop (𝓝 0))
+    (answer : Tendsto T atTop (𝓝 r)) : r = 0 := by
+  have a : ∀ᶠ n in atTop, |T n| ≤ cost n / gain n := by
+    filter_upwards [pos,bound] with n hp hb
+    rw [abs_mul,abs_of_pos hp,mul_comm] at hb
+    exact (le_div_iff₀ hp).mpr hb
+  exact abs_nonpos_iff.mp (le_of_tendsto_of_tendsto answer.abs vanish a)
+
+omit [Fintype X] [DecidableEq X] in
+/-- In a mere change in the presentation of an open case, its
+    translation cannot become impossible. Distinct cases are
+    contradictory. No choice of a particular encoding is assumed. -/
+theorem select_case (p : X → X → Prop)
+    (possible : ∀ a, ∃ z, p a z)
+    (apart : ∀ a b z, p a z → p b z → a = b) :
+    ∃ f : X → X, Function.Injective f ∧ ∀ a, p a (f a) := by
+  choose f ok using possible
+  exact ⟨f, fun a b eq => apart a b (f b) (eq ▸ ok a) (ok b), ok⟩
+
+omit [DecidableEq X] in
+theorem translate_cases (p : X → X → Prop)
+    (possible : ∀ a, ∃ z, p a z)
+    (apart : ∀ a b z, p a z → p b z → a = b) :
+    ∃ f : X ≃ X, ∀ a z, p a z ↔ f a = z := by
+  obtain ⟨f,h,ht⟩ := select_case p possible apart
+  have hs := Finite.injective_iff_surjective.mp h
+  refine ⟨Equiv.ofBijective f ⟨h,hs⟩, ?_⟩
+  intro a z
+  change p a z ↔ f a = z
+  constructor
+  · intro t
+    obtain ⟨b,rfl⟩ := hs z
+    exact congrArg f (apart a b _ t (ht b))
+  · rintro rfl
+    exact ht a
+
+omit [Fintype X] [DecidableEq X] in
+/-- It suffices to compare the implication of each complete case
+    for a later binary question. -/
+theorem use_case (f : X ≃ X) (a b : X → Prop)
+    (same : ∀ i, a i → b (f i))
+    (opposite : ∀ i, ¬a i → ¬ b (f i)) (z : X) :
+    b z ↔ a (f.symm z) := by
+  obtain ⟨i,rfl⟩ := f.surjective z
+  rw [Equiv.symm_apply_apply]
+  exact ⟨fun t => by_contra (fun n => opposite i n t), same i⟩
+
+omit [DecidableEq X] in
+/-- Run the contradiction without a preassigned implementation. -/
+theorem no_translation (x : X → I → ℝ) (k : Matrix I I ℝ)
+    (t m : ℝ) (old : moment x = m • (1 : Matrix I I ℝ)) (p : X → X → Prop)
+    (gap : ∀ f : X → X, (∀ a, p a (f a)) →
+      spill x f + 2*|remainder x f t k| < |4*t*m*k.trace|) :
+    (∃ a, ∀ z, ¬p a z) ∨ (∃ a b z, p a z ∧ p b z ∧ a ≠ b) := by
+  classical
+  by_contra! h
+  have apart : ∀ a b z, p a z → p b z → a = b := h.2
+  obtain ⟨f,hf,ok⟩ := select_case p h.1 apart
+  exact not_le.mpr (gap f ok) (kept x f k t m old hf)
+
+/-- On a supplied cyclic alphabet a shift depending only on a
+    preserved query has a literal inverse, including at the boundary. -/
+theorem shift {Y Z : Type*} [AddCommGroup Y] (q : Y → Z) (d : Z → Y)
+    (add : ∀ y, q (y+d (q y)) = q y)
+    (sub : ∀ y, q (y-d (q y)) = q y) :
+    ∃ e : Y ≃ Y, (∀ y, e y = y+d (q y)) ∧ ∀ y, e.symm y = y-d (q y) := by
+  let e : Y ≃ Y := {
+    toFun := fun y => y+d (q y)
+    invFun := fun y => y-d (q y)
+    left_inv := fun y => by simp only [add, add_sub_cancel_right]
+    right_inv := fun y => by simp only [sub, sub_add_cancel] }
+  exact ⟨e, fun _ => rfl, fun _ => rfl⟩
+
+end Occupied
+
 end D0.GRFinish
