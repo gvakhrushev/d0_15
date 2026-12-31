@@ -339,7 +339,7 @@ python3 -B check.py | diff -u expected.txt -
 [smooth]: https://github.com/gvakhrushev/d0_15/blob/81d2672cfeaaf8c404915e61254d6194090862a3/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D4/ONE_ORDER_RU.md#L35-L54
 [front]: https://github.com/gvakhrushev/d0_15/blob/74eb1374ff6db3f1612a27f52dc1c6bc20c036c9/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/B44-front/MASS_RU.md#L15-L32
 [gain]: https://github.com/gvakhrushev/d0_15/blob/74eb1374ff6db3f1612a27f52dc1c6bc20c036c9/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/B44-front/GAIN_RU.md#L3-L15
-[rights]: https://github.com/gvakhrushev/d0_15/blob/5b602a669262f468fa12f60de64f8d3cf63651cf/02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md#L12-L27
+[rights]: https://github.com/gvakhrushev/d0_15/blob/331544d8a8f5e6605c0e57560f1f23395698a9fa/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#L3218-L3370
 [price]: https://github.com/gvakhrushev/d0_15/blob/5b602a669262f468fa12f60de64f8d3cf63651cf/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#L3366-L3396
 [sec]: https://github.com/gvakhrushev/d0_15/blob/5b602a669262f468fa12f60de64f8d3cf63651cf/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#L1048-L1084
 [scope]: https://github.com/gvakhrushev/d0_15/blob/5b602a669262f468fa12f60de64f8d3cf63651cf/02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md#L9-L71

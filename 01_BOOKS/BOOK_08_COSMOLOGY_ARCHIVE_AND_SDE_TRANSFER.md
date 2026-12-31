@@ -10,7 +10,7 @@
 
 * For the finite result, start with the [two-mode sector](#08122-the-two-roots), its [exact change of basis](#08125-exact-normalized-conjugacy) and its [Hodge origin](#08126-reconstruction-from-top-hodge-data).
 * For observations, follow the [detector diagnostic](#0845-icecube), [open microwave-background transfer](#0846-cosmic-microwave-background), [galaxy test](#0847-sparc-rotation-curves) and [distance comparison](#0848-desi-baryon-acoustic-oscillations). The [redshift tests](#08511-two-tests-of-the-redshift-proposal) use different statistics. Check the [protocol](#0840-the-observing-protocol) before interpreting the numbers.
-* [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#070-from-verification-to-the-field-equations) derives a local Einstein system under specified conditions. Neither a successful survey comparison nor the [one-family decision](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) identifies a cosmological history for our universe.
+* [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#070-from-verification-to-the-field-equations) derives a local Einstein system under specified conditions. Identifying a cosmological history for our universe requires further evidence beyond a survey comparison and the [local equations](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление).
 
 ## 08.1 What an archive denotes
 

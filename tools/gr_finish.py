@@ -295,6 +295,11 @@ def checkpoint(root, paths, old, new, *, strict=False):
                     for a in m["applications"].values() if a["obligation"] == app["obligation"]}
         if relevant(before) == relevant(after):
             return outside
+    if not strict and guard.INTAKE in paths and prior["closed"] - current["closed"]:
+        from gr_withdrawal import is_withdrawal
+        if isinstance(old, guard.GitTree) and is_withdrawal(root, old.rev, new.rev):
+            return {"decision": "withdrawal", "lost": sorted(prior["closed"] - current["closed"]),
+                    "scientific_promotion": False}
     previous, old_proof = guard.parts(old(guard.ARGUMENT))
     remaining, proof = guard.parts(new(guard.ARGUMENT))
     if len(remaining) > len(previous):

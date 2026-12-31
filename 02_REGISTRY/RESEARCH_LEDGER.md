@@ -7,30 +7,24 @@ tracks assignments.
 
 ## Current gravity closure map
 
-**The assembly accepts one family.** For the two old answers on a common
-clock, all 16 obligations of [the local contract A–D](research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md)
-are discharged. The direct limit gives the Einstein equations with two scalar
-fields. Every computable regular solution in scope has a recovery sequence.
-The [proof in Book 07](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#two-old-answers-on-one-clock)
-connects the field equations to the paid record. The table below identifies
-the two physical tests and the decisions that use them.
+**[M1 alone does not force the vacuum equation](research/D0_RESEARCH_MAP_RU.md#следует-ли-вакуумное-уравнение-из-одного-m1).**
+Independent observers can verify a violation on the same terms as a solution.
+The [formal example](../03_FORMALIZATION/D0/Foundation/M1QuadraticReadout.lean)
+checks arbitrary rational transverse traces and a faithful readout.
 
 ### Stop at the agreed goal
 
-Run `python3 -B tools/gr_assembly.py finish --require-closed`. Under the
-[decision rule](research/D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен),
-`stop=true` ends this derivation for **one admitted family**. Run
-`python3 -B tools/gr_assembly.py progress` to inspect the [applications](gr_assembly/VIEW.md),
-evidence hashes and review decisions. The [PR comparison](gr_assembly/README.md#gr-progress)
-counts each obligation once.
+The [one-family construction](research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) adds two timed questions
+and a work law. Given its admission, price and analytic estimates, the
+direct limit yields the local Einstein equations with two scalar fields.
+Each computable regular solution in scope has a recovery sequence.
+The [Lean theorem](gr_assembly/GRFinish.lean#L189) takes these inputs as hypotheses.
 
-The [price review](gr_assembly/reviews/old-signal-and-paid-returns.md) and
-[composition review](gr_assembly/reviews/one-history-gr-composition.md)
-are separate Codex assessments under the same Git account. The
-[Lean theorem](gr_assembly/GRFinish.lean) composes conditional inputs.
-This result leaves the general `GR_closed=false` flag and public claims
-unchanged. M1 alone does not select this apparatus. Other matter,
-global continuation and the original RAW-216 question remain separate.
+Run `python3 -B tools/gr_assembly.py finish` to see open applications.
+The stricter `finish --require-closed` requires external acceptance of
+all 16 obligations for this family. The [comparison](gr_assembly/README.md#gr-progress)
+counts each obligation once. Universal necessity, other matter, global
+continuation and RAW-216 are outside this test. `GR_closed=false`.
 
 ### Which assumptions can be weakened?
 
@@ -38,7 +32,7 @@ global continuation and the original RAW-216 question remain separate.
 * [A complete delivery](../01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0643-which-payments-does-one-complete-delivery-determine) can determine the paid transfer at every step if the raw path weights dominate the absolute resolved probabilities and the work and credit bounds hold. A conditional distribution alone loses the common scale.
 * [Recovery on a prescribed record](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#can-the-same-record-be-used-on-every-finer-grid) is stronger than recovery of the limiting solution. A sequence approaching flat fields can miss the original tolerance infinitely often.
 
-These are conditional extensions. The two accepted tests below and their pinned decisions stay in force.
+These are conditional extensions. The two tests below define the proposed application.
 
 ### Decide before calculating
 
@@ -51,7 +45,7 @@ works through the distinction between detecting a residual and correcting it.
 
 | Physical question | Test on the same record | Consequence |
 |---|---|---|
-| Who can read the old answer? | At the [first return](research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) one new letter is still out of reach. At the second return even an incorrect input has been restored. | The first deadline confines mismatches to the ends of the scales. The [pairing of the ranks](gr_assembly/reviews/old-signal-and-paid-returns.md#почему-действует-ограничение-на-поле) also gives the converse. |
+| Who can read the old answer? | At the [first return](research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) one new letter is still out of reach. At the second return even an incorrect input has been restored. | The first deadline confines mismatches to the ends of the scales. The [pairing of the ranks](research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) also gives the converse. |
 | Which price is paid? | Keep [early delivery and coherent comparison](../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price) on distinct repetitions at the same settings. A common loss escapes the late test alone. | The work and information bounds fix the charge. Both the price change and the gain double when the second pass is included. |
 
 Check [both signs of all 74 responses](research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода)
@@ -69,7 +63,7 @@ Changing rights or schedules requires a new argument. A replay can verify an
 existing calculation. An unchanged example cannot enlarge the conclusion.
 
 The counterexamples below explain why the weaker tests failed. Each keeps
-its original hypotheses. In particular, matching a [central price](gr_assembly/reviews/central-bill-does-not-fix-matter-response.md)
+its original hypotheses. In particular, matching a [central price](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#matter-bill)
 or [completed transfers](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#no-factor)
 can miss a change in a matter response.
 
@@ -85,11 +79,11 @@ Use the same preparation, receipt times and clock as the cited proof.
 
 * **Which inputs are visible?** [#461 §13](../90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#cones) traces every input to the two readers, including information supplied in advance.
   [#458 §27](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#birth-return) follows the actual answer back to the birth of the old pair.
-  Even with both readings, the [independent calculation for #469 §18б](gr_assembly/reviews/same-gain-returns-do-not-fix-source.md) finds a persistent difference in four frame equations at equal gain.
+  Even with both readings, the [calculation in #469 §18б](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#no-factor) finds a persistent difference in four frame equations at equal gain.
 * **What reaches the receiver?** [#461 §11](../90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#direct) relates one unnormalized response to the price. Conditional answers can agree at different prices.
   [#458 §§17–20](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#wait) test the delay within B. Verify [who can set the rate](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#common) and [the weight of old issues](../90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#exact-gain).
   [#458 §21](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#nested) uses the output before the last change of basis. Two tests of A and a complete origin check then fix every payment after first disclosure if the reader receives the paid transfer.
-  [#469 §18a](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#matter-bill) gives equal prices on a matter wave with different variations if the two rates can depend on the same settings. The [independent calculation](gr_assembly/reviews/central-bill-does-not-fix-matter-response.md) tests all 148 endpoints.
+  [#469 §18a](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#matter-bill) gives equal prices on a matter wave with different variations if the two rates can depend on the same settings. Check all 148 endpoints.
 * **Read both answers from one trial.** [#458 §14](../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#paired-record)
   relates the two-bit joint distribution to the signed change in price.
   Pairing different trials can erase the signal.
@@ -121,8 +115,7 @@ Use the same preparation, receipt times and clock as the cited proof.
 * [#461, signed comparisons](../90_ARCHIVE/d0_paid_existence_2026_12_21/NECESSITY_RU.md).
   Both normalized differences can equal 3/16 on a verifiable record.
   When invoking stationarity, identify the physical variations that would
-  detect this residual. [#464](gr_assembly/reviews/sharp-receipts-do-not-select-fields.md)
-  reviews only the failed implication from continuous changes of exact names.
+  detect this residual. Continuous changes of exact names can miss it.
   [Replay the integer checks](../90_ARCHIVE/d0_paid_existence_2026_12_21/necessity_results.txt).
 * [#461, six spatial equations](https://github.com/gvakhrushev/d0_15/blob/f7fad2cabe9cff19e6a5ad987562629bab90fed8/90_ARCHIVE/d0_paid_existence_2026_12_21/CLOSURE_RU.md#L151-L207).
   Preserving the old relations, constraints and integrated action leaves

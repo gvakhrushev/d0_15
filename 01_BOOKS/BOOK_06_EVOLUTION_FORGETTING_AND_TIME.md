@@ -188,8 +188,8 @@ $\mathrm{Hol}_2\mathrm{Hol}_1$. Thus the two maps on the full retained state can
 
 A bit flipped on each run already detects a single return if it is readable and its initial value is known. Two runs restore it. Selecting a torus, its shells or a puncture needs further structure.
 
-For gravity check the [actual deadline](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03274-which-old-address-would-fail-first) and the [review of the old signal](../02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md#почему-действует-ограничение-на-поле).
-That decision concerns one family. Another process would have to supply its own comparison or an equivalent full source with a proved transfer ([Book 05 §05.13](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0513-current-inherited-priority-gates)).
+For gravity check the [actual deadline](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03274-which-old-address-would-fail-first) and the [old input at the first return](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#действительная-проверка-прежней-буквы).
+These checks concern one family. Another process would have to supply its own comparison or an equivalent full source with a proved transfer ([Book 05 §05.13](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0513-current-inherited-priority-gates)).
 
 ## 06.3 Evolution cannot precede registration
 
@@ -1783,12 +1783,12 @@ takes the holders' rights and available connections as given. It distinguishes t
 
 1. The old holder first sees the address again after one pass $V$. It can check its letter then, without access to the final new letter. After $V^2=I$ even a wrong first answer can leave no trace on the returned input.
 2. In the [stopped experiment](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price), one branch ends at handover. All outcomes, including refusals, enter a single normalization. Charging work performed after the handover to that earlier reading would erase the calibration.
-3. In the coherent repetition the holder checks the original input at the final recombination. Recording a branch in transit would change this experiment. [Both repetitions](../02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md) use the same connections and prices.
+3. In the coherent repetition the holder checks the original input at the final recombination. Recording a branch in transit would change this experiment. [Both repetitions](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#как-прежний-приёмник-проверяет-оплату) use the same connections and prices.
 
 A [transfer of a quarter unit](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#один-общий-счёт-работы) from the price of $BB$ to that of $BA$ can decrease a column norm while overloading a row. The row power becomes $p+p^2/\sqrt p>p+p^2=1$.
 [Changing when receipts are collected](../90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#switches) can also change the result. Both examples explain why the time of a test belongs to its specification.
 
-Refinement must preserve earlier handovers. [The joint argument](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) retains the internal equations and the boundary terms.
+Refinement must preserve earlier handovers. [The joint argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) retains the internal equations and the boundary terms.
 Equality on one cyclic projection could hide a different full response.
 
 For physical time [the displacement before the return](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) matters.

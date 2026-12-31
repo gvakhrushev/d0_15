@@ -112,10 +112,10 @@ class AssemblyTests(unittest.TestCase):
         value = gr.application_digest(model, model["applications"][app["id"]])
         return self.sign_record(app, value)
 
-    def sign_record(self, app, value):
+    def sign_record(self, app, value, *, reviewer="independent reviewer"):
         decision = self.root / "decisions.md"
         previous = decision.read_text(encoding="utf-8") if decision.exists() else ""
-        decision.write_text(previous + f"Assembly-Acceptance: {app['id']} {value}\n",
+        decision.write_text(previous + f"External-Reviewer: {reviewer}\nAssembly-Acceptance: {app['id']} {value}\n",
                             encoding="utf-8", newline="\n")
         if not (self.root / ".git").exists():
             self.git("init", "-q")
@@ -123,7 +123,7 @@ class AssemblyTests(unittest.TestCase):
         self.git("-c", "user.name=Fixture reviewer", "-c", "user.email=fixture@example.invalid",
                  "commit", "-q", "-m", "Fixture independent decision")
         ref = self.git("rev-parse", "HEAD").strip()
-        app["review"] = {"state": "accepted", "by": "independent reviewer", "digest": value,
+        app["review"] = {"state": "accepted", "external": True, "by": reviewer, "digest": value,
                          "decision": {"ref": ref, "path": "decisions.md",
                                       "sha256": hashlib.sha256(decision.read_bytes()).hexdigest()}}
         return app
@@ -425,6 +425,64 @@ class AssemblyTests(unittest.TestCase):
         app["review"]["by"] = "author"
         with self.assertRaisesRegex(gr.AssemblyError, "differ"):
             self.model()
+
+    def test_acceptance_requires_named_external_reviewer_and_matching_pin(self):
+        self.add_result()
+        review = self.sign(self.add_app())["review"]
+        del review["external"]
+        with self.assertRaisesRegex(gr.AssemblyError, "external human"):
+            self.model()
+        for flag in (False, 1, "true"):
+            review["external"] = flag
+            with self.subTest(flag=flag), self.assertRaisesRegex(gr.AssemblyError, "external human"):
+                self.model()
+        review["external"] = True
+        for label in ("Codex CONTROL", "ИИ-рецензент", "AI reviewer", "ChatGPT", "codex_control"):
+            review["by"] = label
+            with self.subTest(label=label), self.assertRaisesRegex(gr.AssemblyError, "external human"):
+                self.model()
+        review["by"] = "someone else"
+        with self.assertRaisesRegex(gr.AssemblyError, "pinned External-Reviewer"):
+            self.model()
+
+    def test_second_acceptance_cannot_borrow_first_reviewer_in_shared_file(self):
+        self.add_result()
+        first = self.sign(self.add_app("first"))
+        second = self.add_app("second")
+        digest = gr.application_digest(self.model(), second)
+        self.sign_record(second, digest, reviewer="second reviewer")
+        self.assertEqual(gr.evaluate(self.model())["closed"], {"A"})
+        second["review"]["by"] = first["review"]["by"]
+        with self.assertRaisesRegex(gr.AssemblyError, "pinned External-Reviewer"):
+            self.model()
+
+    def test_old_review_counts_only_in_its_historical_tree(self):
+        self.finish_fixture()
+        self.add_result("proved")
+        app = self.sign(self.add_app("a-proof", "proved"))
+        app["review"].pop("external")
+        app["review"]["by"] = "Codex CONTROL"
+        self.save()
+        self.git("add", gr.gr_firewall.INTAKE)
+        self.git("commit", "-qm", "legacy acceptance")
+        base = self.git("rev-parse", "HEAD").strip()
+        with patch.object(gr, "LEGACY_REVIEW_HEAD", base):
+            with self.assertRaisesRegex(gr.AssemblyError, "external human"):
+                gr.load(self.root)
+            with self.assertRaisesRegex(gr.AssemblyError, "external human"):
+                gr.gr_progress.compare(self.root, base, cached=True)
+            self.git("commit", "--allow-empty", "-qm", "reused legacy acceptance")
+            with self.assertRaisesRegex(gr.AssemblyError, "external human"):
+                gr.gr_progress.compare(self.root, base)
+            app["review"] = {"state": "proposed"}
+            self.save()
+            self.git("add", gr.gr_firewall.INTAKE)
+            self.git("commit", "-qm", "withdraw old review")
+            change = gr.gr_progress.compare(self.root, base)
+            self.assertEqual(change["before"]["review_policy"], "historical")
+            self.assertEqual(change["after"]["review_policy"], "external")
+            self.assertEqual((change["lost"], change["delta_pp"]), (["A"], -25))
+            self.assertEqual(self.cli("progress", "--base", base, "--require-increase")[0], 2)
 
     def test_multiple_independent_proofs_of_one_obligation_are_allowed(self):
         self.add_result("r1")
@@ -2590,11 +2648,13 @@ class AssemblyTests(unittest.TestCase):
                      "03_FORMALIZATION/D0/Geometry/NonvacuumBrinkmannStencil.lean",
                      "03_FORMALIZATION/D0/Research/D0GRProof.lean",
                      p.PILOT + "direct/round88/proof.md", p.PILOT + "open/check_open.py",
+                     "02_REGISTRY/gr_assembly/decisions/evidence.md",
                      p.SOURCES + "d0_full42_interval_banach_2026-10-22/RESULT.json",
                      p.SOURCES + "one_clock/extra.py"):
             with self.subTest(path=path):
                 self.assertNotEqual(p.scope(model, model, {path}, "CONTROL-PLANE", {}), "outside")
         others = {"01_BOOKS/BOOK_03.md", "03_FORMALIZATION/D0/Foundation/VerificationCore.lean",
+                  "02_REGISTRY/gr_assembly/examples/source_replay.json",
                   "03_FORMALIZATION/D0/Algebra/Group.lean", ".github/workflows/guards.yml",
                   p.PILOT + "pilot_status.py", p.SOURCES + "one_clock_other/extra.py",
                   p.SOURCES + "d0_cmb_heat_window_2026_11_26/check.py"}
@@ -2714,6 +2774,66 @@ class AssemblyTests(unittest.TestCase):
         self.git("commit", "-qm", "new helper for the existing proof")
         code, data = self.progress_event(base)
         self.assertEqual((code, data["dependency"]["source"]), (2, "90_ARCHIVE/neutral/README.md"))
+
+    def test_withdrawal_is_loss_only_in_exact_draft_and_cannot_modify_a_proof(self):
+        import gr_withdrawal as withdrawal
+
+        g = gr.gr_firewall
+        self.finish_fixture()
+        self.add_result("proof")
+        app = self.add_app("verified", "proof", "A")
+        value = gr.application_digest(self.model(), app)
+        decision = self.directory / "reviews/old.md"
+        decision.parent.mkdir()
+        decision.write_text(f"Assembly-Acceptance: verified {value}\n")
+        note = self.root / g.RESEARCH / "sources/fixture.md"
+        note.write_text("Original theorem and internal decision")
+        self.git("add", ".")
+        self.git("commit", "-qm", "internal signature")
+        app["review"] = {"state": "accepted", "by": "Codex", "digest": value,
+                         "decision": {"ref": self.git("rev-parse", "HEAD").strip(),
+                                      "path": decision.relative_to(self.root).as_posix(),
+                                      "sha256": hashlib.sha256(decision.read_bytes()).hexdigest()}}
+        self.save()
+        self.git("add", ".")
+        self.git("commit", "-qm", "record internal signature")
+        base = self.git("rev-parse", "HEAD").strip()
+
+        app["review"] = {"state": "proposed"}
+        self.save()
+        note.write_text("Original theorem")
+        self.git("add", ".")
+        pin = withdrawal.documents_digest([note.relative_to(self.root).as_posix()], g.GitTree(self.root, ""))
+        with patch.object(gr, "LEGACY_REVIEW_HEAD", base), patch.object(withdrawal, "DOCUMENTS", pin):
+            def allowed():
+                self.git("add", "-A")
+                return withdrawal.is_withdrawal(self.root, base, "")
+            self.assertFalse(allowed())  # incomplete removal
+            decision.unlink()
+            self.assertTrue(allowed())
+            for name in [g.ARGUMENT, g.RUN, g.LEAN, g.INTAKE, note]:
+                path = self.root / name
+                saved = path.read_text()
+                if name == g.INTAKE:
+                    path.write_text(saved.replace("Synthetic result proof", "Replacement result"))
+                else:
+                    path.write_text(saved + " changed")
+                self.assertFalse(allowed(), name)
+                path.write_text(saved)
+            self.assertTrue(allowed())
+            self.git("commit", "-qm", "withdraw internal signature")
+            code, data = self.progress_event(base, draft=True)
+            self.assertEqual((code, data["gate"], data["lost"]), (0, "withdrawal", ["A"]))
+            self.assertFalse(data["increased"])
+            self.assertEqual(self.progress_event(base)[0], 2)
+            self.assertEqual(self.cli("progress", "--base", base, "--require-increase")[0], 2)
+
+    def test_external_decisions_cannot_be_withdrawn_as_internal(self):
+        from gr_withdrawal import withdrawn
+        for by, external in [("Codex", True), ("Outsider", False)]:
+            row = {"review": {"state": "accepted", "by": by, "external": external}}
+            with self.assertRaisesRegex(ValueError, "external decision"):
+                withdrawn({"applications": [], "attempts": [row]})
 
     def test_progress_ready_gate_uses_task_and_paths_without_blocking_other_projects(self):
         self.finish_fixture()

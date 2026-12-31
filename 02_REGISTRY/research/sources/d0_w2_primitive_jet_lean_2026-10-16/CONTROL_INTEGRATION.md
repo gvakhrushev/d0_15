@@ -80,14 +80,8 @@ the actual typed native maps, their physical admission and their instrument
 agreement must still be supplied and applied. No v8 primitive, native action,
 physical source or GR closure is obtained by this intake.
 
-The application is now `accepted` for `primitive_jet_composition` only. The
-independent [decision](../../../gr_assembly/reviews/lean-primitive-jet-composition-to-word-slot.md)
-is pinned at `8a49edff2a32810d6fc16379f1efba2ea85b3998` and binds the exact
-application digest
-`2fd27f22e6d5da240a116a56a372d01d9605bc03fcd070654fbeacceebe74e2d`.
-Activation followed the separate successful actual Lean integration build
-recorded below. Queue retirement and this accepted substitution complete the
-original bounded worker; the physical consumer and its native maps remain open.
+The proof is proposed for `primitive_jet_composition`. The [assembly](../../../gr_assembly/VIEW.md)
+tracks the application separately from the module build below.
 
 ## CONTROL changes and validation boundary
 
@@ -132,9 +126,3 @@ Local checks passed on the initial prepared integration tree:
   `python3 tools/generate_lean_views.py --check`.
 - `git diff --check` against the prepared dependency, and exact byte comparison
   of the module, original RESULT and candidate note with the worker head.
-
-After the actual-main refresh and scoped acceptance, the affected repository,
-work, agent, assembly and generated-view checks passed again. The assembly
-contains 52/52 active results and three discharged scoped obligations; this
-activation adds only `primitive_jet_composition`. The exact application digest
-is unchanged. `native_sector` and all physical GR obligations remain open.

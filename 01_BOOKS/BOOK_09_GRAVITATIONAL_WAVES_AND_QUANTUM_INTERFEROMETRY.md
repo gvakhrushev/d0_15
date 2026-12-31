@@ -166,7 +166,7 @@ An observable train needs nonzero reflectivity, a scattering response and separa
 
 The [echo target](../05_EXPERIMENTS/GWOSC_LIGO/protocols/ECHO_PRE_REGISTRATION.json) and [control matrix](../05_EXPERIMENTS/GWOSC_LIGO/protocols/ECHO_NEGATIVE_CONTROL_MATRIX.csv) record what was proposed (`D0-HORIZONLESS-ECHO-PASSPORT-001`, `D0-ECHO-NEGATIVE-CONTROL-PROTOCOL-001`). Read the stated connection between the compactness ceiling and the surface as an extra assumption. The status string is historical. The [negative tests](../04_CERTIFICATES/vp_echo_passport_negative_controls.py#L17-L31) change declared flags, change the target value or remove a control. They test rejection of an altered proposal. A search still needs a numerical window around the centre, a recovery threshold and a statistical decision rule.
 
-**Back to gravity.** The [local family accepted in A–D](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md#6-точные-совместные-решения) offers a different comparison. At fixed physical inputs one can test a local tidal measurement and a source response on the same history. The following examples distinguish this question from a detector strain measurement.
+**Back to gravity.** The [local family under A–D](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#L3430-L3445) offers a different comparison. At fixed physical inputs one can test a local tidal measurement and a source response on the same history. The following examples distinguish this question from a detector strain measurement.
 
 ## 09.10 A scalar wave and a change in the metric source
 
@@ -179,7 +179,7 @@ $$
  \quad\text{for}\quad(\alpha_0,\alpha_{15})=(1/5,-1/7).
 $$
 
-The source trace stays zero. A pure metric term $Lg$ has zero trace-free part. [Book 04 §04.25](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0425-distinguishing-a-matter-weight-from-a-volume-term) separates these two errors with a timelike measurement and explains why the [reviewed clock](../02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md#что-устанавливает-цену) does not leave the weights free. Equal absolute slopes would hide a weight error. A harmonic transverse addition to $f$ leaves $\Delta_{x,y}f$ fixed while its Hessian can change. Thus even a known local source leaves wave data to specify.
+The source trace stays zero. A pure metric term $Lg$ has zero trace-free part. [Book 04 §04.25](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0425-distinguishing-a-matter-weight-from-a-volume-term) separates these two errors with a timelike measurement and explains why the [two-pass clock](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#как-прежний-приёмник-проверяет-оплату) does not leave the weights free. Equal absolute slopes would hide a weight error. A harmonic transverse addition to $f$ leaves $\Delta_{x,y}f$ fixed while its Hessian can change. Thus even a known local source leaves wave data to specify.
 
 ### Identical fields along a clock
 
@@ -209,7 +209,7 @@ How can a measurement see a wave when all the field equations hold? Keep the cha
 
 The factor two multiplying $f$ matters. The nonzero connection terms can only be $\Gamma^i_{uu}=\partial_i f$ and $\Gamma^v_{ui}=\Gamma^v_{iu}=\partial_i f$ for transverse $i$. Thus $R_{uiuj}=-H_{ij}$, $`\operatorname{Ric}_{uu}=\operatorname{tr}H`$ and $`R=0`$. Use the [coframe of (Ск44)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77з-точный-конечный-нуль-на-искривлённой-записи). Its first two forms are $`e^0=dv+(f+1/2)du`$ and $`e^1=dv+(f-1/2)du`$. Since $`du=e^0-e^1`$, the frame component $`R_{0203}=-H_{xy}`$.
 
-For the [shifted vacuum grid](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) the profile is $f=4xy$. The trace vanishes and $R_{0203}=-4$. At $h=1/n$ with $n=4^j\ge1024$, storage denominator $M=n^6$ and price denominator $T=M^2\sqrt n$, the [reviewed result](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md#6-точные-совместные-решения) gives 148 zero comparisons at each interior site of each copy. These are separate signed tests of all 74 coordinates on the specified grid and collar. Nonzero tidal curvature is compatible with every one of them.
+For the [shifted vacuum grid](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) the profile is $f=4xy$. The trace vanishes and $R_{0203}=-4$. At $h=1/n$ with $n=4^j\ge1024$, storage denominator $M=n^6$ and price denominator $T=M^2\sqrt n$, the [rounding argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#L3430-L3445) gives 148 zero comparisons at each interior site of each copy. These are separate signed tests of all 74 coordinates on the specified grid and collar. Nonzero tidal curvature is compatible with every one of them.
 
 ### Remove the finite error with eighteen signed readings
 

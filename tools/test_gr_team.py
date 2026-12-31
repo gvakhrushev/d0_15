@@ -21,14 +21,16 @@ class Routes(TestCase):
         self.plan = json.loads(self.open_plan)
 
     def test_accepted_owner_cannot_be_dispatched_again(self):
-        current = t.gr.load(t.ROOT)
-        self.assertIn("constitutive", t.gr.evaluate(current)["closed"])
+        # Replay the stop rule where this owner had recorded acceptance.
+        source = t.gr.gr_firewall.GitTree(t.ROOT, t.gr.LEGACY_REVIEW_HEAD)
+        closed = t.gr.load(t.ROOT, read=source)
+        self.assertIn("constitutive", t.gr.evaluate(closed)["closed"])
         for name in ("source_replay", "joint_argument_replay", "clock_cut_replay"):
-            plan = json.loads(t.DEFAULT.with_name(name + ".json").read_text())
+            plan = json.loads(source(t.DEFAULT.with_name(name + ".json").relative_to(t.ROOT).as_posix()))
             with self.subTest(plan=name):
                 self.assertEqual(plan["owner"], "constitutive")
                 with self.assertRaisesRegex(t.gr.AssemblyError, "open frontier"):
-                    t.prepare(current, plan)
+                    t.prepare(closed, plan)
 
     def prepare(self, *rows):
         return t.prepare(self.model, dict(self.plan, helpers=list(rows)))

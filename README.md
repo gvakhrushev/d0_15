@@ -2,7 +2,9 @@
 
 **[Scientific status · GR_closed=false](02_REGISTRY/STATUS_BOARD.md)**
 
-The 16 accepted obligations cover one family. Codex reviewers shared the author's Git account. External scientific review is outstanding. Read [Book 05](01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md) for the evidence rules. The books rely on the [full argument in Russian](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md), the registry and executable proofs.
+[M1 alone does not imply the vacuum equation](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#следует-ли-вакуумное-уравнение-из-одного-m1).
+The [Lean example](03_FORMALIZATION/D0/Foundation/M1QuadraticReadout.lean) exhibits a catalogue-independent protocol with arbitrary rational transverse trace.
+The local A–D derivation uses additional physical assumptions. External scientific review is outstanding. Read [Book 05](01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md) for the evidence rules. The books rely on the [full argument in Russian](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md), the registry and executable proofs.
 
 Keep one live source per book in `01_BOOKS/`. Index historical versions by immutable commit and tag in [the archive](90_ARCHIVE/d0_branch_recovery_2026_12_04/README.md). Use release assets for future large bundles. CI limits net tracked growth to 20 MiB per PR.
 
@@ -25,12 +27,13 @@ and [open targets](02_REGISTRY/OPEN_PROOF_TARGETS_AUDIT.md) give the scope of
 each claim. The [Lean inventory](02_REGISTRY/LEAN_DEPTH_CLASSIFICATION.md)
 counts source declarations. For proof strength, inspect the hypotheses.
 
-Run the finite examples and check the decisions for the one reviewed family
+Run the finite examples and inspect the one-family applications
 from the repository root. Keep Python assertions enabled.
 
 ```sh
 python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py
-python3 -B tools/gr_assembly.py finish --require-closed
+python3 -B tools/gr_assembly.py finish
+python3 -B tools/lean_task_build.py narrow D0.Foundation.M1QuadraticReadout
 ```
 
 For the [readout estimate](03_FORMALIZATION/D0/Condensed/SectionResidual.lean),
@@ -50,24 +53,22 @@ separate evidence requirements.
 
 ## When the GR derivation is finished
 
-**Для одной семьи получены локальные уравнения Эйнштейна с двумя скалярными полями.**
+**При условиях A–D для одной семьи предложен вывод локальных уравнений Эйнштейна с двумя скалярными полями.**
 [Краткий вывод на русском](02_REGISTRY/frontier/D0_RESEARCH_MONOGRAPH.md#4-как-получить-уравнения-эйнштейна-на-одной-семье-записей)
 ведёт от прежнего ответа к полной цене и обоим пределам.
 [Две исходные работы](90_ARCHIVE/d0_closure_2026_12_22/README.md)
 и [проверки по данным](05_EXPERIMENTS/CausalIntervals/README.md) показывают,
 как обнаружить лишнее решение, которое пропускает сокращённая система.
 
-The [assembly](02_REGISTRY/gr_assembly/VIEW.md) accepts **one admitted family**
+The [assembly](02_REGISTRY/gr_assembly/VIEW.md) tracks 16 obligations
 under [A–D](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md).
-All 16 obligations have pinned decisions. Run
-`python3 -B tools/gr_assembly.py finish --require-closed` to check the scope
-and the stop rule. The [reviews](02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md)
-apply to the same preparation, records and clock. They are internal AI reviews
-under a shared Git account. The [Lean theorem](02_REGISTRY/gr_assembly/GRFinish.lean)
-checks the implication from the physical and analytic assumptions.
+The [Lean theorem](02_REGISTRY/gr_assembly/GRFinish.lean) composes
+`Limits`, `Admission` and `Work` for a single family. Each input needs
+a physical or analytic justification. Until external acceptance is recorded,
+`python3 -B tools/gr_assembly.py finish --require-closed` should fail.
 
 The [current percentage](02_REGISTRY/gr_assembly/VIEW.md) counts mandatory GR
-obligations with independently accepted applications. Each PR shows its change.
+obligations with externally accepted applications. Each PR shows its change.
 A GR research PR needs a strict increase with no losses at Ready. Use
 `python3 -B tools/gr_assembly.py progress --base origin/main --require-increase`
 to [check the same rule](02_REGISTRY/gr_assembly/README.md#gr-progress).
@@ -207,7 +208,8 @@ from observational tests.
 From the repository root, use one of these independent lookups.
 
 ```sh
-python3 -B tools/gr_assembly.py finish --require-closed
+python3 -B tools/gr_assembly.py finish
+python3 -B tools/lean_task_build.py narrow D0.Foundation.M1QuadraticReadout
 python3 -B tools/gr_assembly.py firewall
 python3 -B tools/research_find.py --claim D0-ARCHIVE-NAIVE-WEIGHTED-CAR-DEGREE-LEAKAGE-NOGO-001
 python3 -B tools/research_find.py --claim 'M1 predicate'
@@ -270,7 +272,7 @@ python3 -B -W error 05_EXPERIMENTS/CausalIntervals/check_price.py
 
 The [supplementary calculations](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md)
 extend these checks to first receipts, delivered fields and clock readings.
-They are a research draft. The accepted A–D proof does not depend on them.
+They are a research draft. The conditional A–D proof does not depend on them.
 Run them in a separate worktree to keep the version of the price calculation fixed.
 
 ```sh

@@ -73,7 +73,7 @@ before drawing conclusions about visibility.
 
 The [fluid and charged examples](../00_CORE_PAPER/D0_CORE_PAPER.md#what-changes-when-a-source-is-specified)
 start with their own clocks, metric profiles and source formulas. To
-use either example on the reviewed family, identify the actual data,
+use either example on the specified family, identify the actual data,
 gain and equations on that family and check both limits. The examples
 leave the entries and release decisions below unchanged.
 

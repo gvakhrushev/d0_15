@@ -213,7 +213,7 @@ python3 -B check.py | diff -u expected.txt -
 
 [b44]: https://github.com/gvakhrushev/d0_15/blob/1b5b5dfc0032d43ff7114f2a28aa66ac1c7fe65d/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/B44/RESULT_RU.md#L24-L37
 [scope]: https://github.com/gvakhrushev/d0_15/blob/5b602a669262f468fa12f60de64f8d3cf63651cf/02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md#L9-L71
-[rights]: https://github.com/gvakhrushev/d0_15/blob/5b602a669262f468fa12f60de64f8d3cf63651cf/02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md#L12-L27
+[rights]: https://github.com/gvakhrushev/d0_15/blob/331544d8a8f5e6605c0e57560f1f23395698a9fa/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#L3218-L3370
 [m1]: https://github.com/gvakhrushev/d0_15/blob/5b602a669262f468fa12f60de64f8d3cf63651cf/01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#L516-L531
 [test]: https://github.com/gvakhrushev/d0_15/blob/5b602a669262f468fa12f60de64f8d3cf63651cf/01_BOOKS/BOOK_00_ENTRY_CONTRACT_AND_ADMISSIBILITY.md#L287-L300
 [steps]: https://github.com/gvakhrushev/d0_15/blob/5b602a669262f468fa12f60de64f8d3cf63651cf/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#L605-L642

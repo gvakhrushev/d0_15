@@ -14,11 +14,11 @@ an unweighted error can be misleading. The torus coding, the FLRW metric
 and the sphere spectrum enter separate models. Their selection from the
 same finite records remains open.
 
-The [status board](../02_REGISTRY/STATUS_BOARD.md) records the decision
-for one family of paid histories. All 16 accepted obligations belong to
-that family. The internal AI reviews, the conditional theorem in
-[GRFinish.lean](../02_REGISTRY/gr_assembly/GRFinish.lean) and external
-scientific review have different roles. External review is still open.
+The [gravity argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) uses one family of paid histories.
+The conditional theorem in [GRFinish.lean](../02_REGISTRY/gr_assembly/GRFinish.lean#L134-L206)
+combines the limit, admission and work hypotheses. M1 alone does
+not supply these hypotheses. The proposed application awaits
+[external scientific review](../02_REGISTRY/STATUS_BOARD.md).
 The [supporting modules](../03_FORMALIZATION/D0/GRClosure/README.md)
 use their own types and hypotheses. The table identifies what each
 part of this revision of the [proposed paper](https://github.com/gvakhrushev/d0_15/blob/3b162c2f9b1b9a0f0543385dbc21a6a36104d020/00_CORE_PAPER/D0_CORE_PAPER.md) establishes.
@@ -111,7 +111,7 @@ A physical application still has to identify the actual gain, norm, full
 source, clock and work on the same history. Compare all 74 coordinates
 in both signs, the 32 internal equations, the remaining 42 equations
 and both limits with the
-[reviewed composition](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md).
+[two-pass construction](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода).
 The [42-component example](../03_FORMALIZATION/D0/GRClosure/Curved4DRealization.lean)
 repeats a convergence predicate across probe indices. Matching the index
 counts alone cannot supply the physical comparisons.
@@ -203,7 +203,7 @@ stage to pass. Taking $z_0=(2,2,2,2)$ and $z_n=0$ for $n>0$ separates
 the two. The [finite checks](../04_CERTIFICATES/vp_track33_two_verifier_condensed_gr_finish.py)
 also test the radial identity $rf'+f-1+\Lambda r^2=0$ for the Kottler
 profile. The same parameters allow both a zero and a nonzero vector.
-To identify this example with the reviewed family one would need to
+To identify this example with the two-pass family one would need to
 derive the vector from the physical equations and justify the allowed
 comparisons before and after the cut on the same history.
 
@@ -969,7 +969,7 @@ separately. Keep assertions enabled.
 python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py
 python3 -B tools/lean_task_build.py final
 python3 -B tools/gr_assembly.py finish --lean --base origin/main
-python3 -B tools/gr_assembly.py finish --require-closed
+python3 -B tools/gr_assembly.py finish
 ~~~
 
 The [source inventory](../02_REGISTRY/LEAN_DEPTH_CLASSIFICATION.md) locates
