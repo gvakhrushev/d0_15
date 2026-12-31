@@ -6,10 +6,10 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 
 | Class | PLANNED | IN_PROGRESS | BLOCKED | REVIEW | Total Tracked | WIP (Active / Limit) |
 |---|---|---|---|---|---|---|
-| CONTROL | 1 | 0 | 0 | 1 | 2 | 1 / 2 |
+| CONTROL | 0 | 1 | 0 | 1 | 2 | 2 / 2 |
 | EXPENSIVE | 3 | 0 | 0 | 0 | 3 | 0 / 3 |
 | WORKER | 1 | 0 | 0 | 0 | 1 | 0 / 10 |
-| **Total** | **5** | **0** | **0** | **1** | **6** | **1 / 15** |
+| **Total** | **4** | **1** | **0** | **1** | **6** | **2 / 15** |
 
 ## Repository Queue / Control Tasks
 
@@ -20,7 +20,7 @@ Runtime execution status lives in GitHub pull requests; the PR number is the exe
 | EXP-A4D-RESOLVED-CURVED-STATIONARY-CLOSURE | EXPENSIVE | PLANNED | CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE | D0-A4D-SECOND-ORDER-ENERGY-COVARIANCE-001, D0-AFFINE-CARTAN-PATH-CLOSURE-001 |
 | EXP-A4D-RESONANCE-DIVISOR-STRATIFICATION | EXPENSIVE | PLANNED | CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE | D0-A4D-SECOND-ORDER-ENERGY-COVARIANCE-001 |
 | WRK-D0-PROOF-ARCHITECTURE-FORMALIZATION | WORKER | PLANNED | CTRL-A4D-RESOLVED-AFFINE-PROGRAM-WAVE | D0-LEAN-CORE-001, D0-LEAN-BRIDGE-001 |
-| CTRL-D0-PARALLEL-PROGRAM | CONTROL | PLANNED | ROOT | - |
+| CTRL-D0-PARALLEL-PROGRAM | CONTROL | IN_PROGRESS | ROOT | - |
 
 ## Registry Health & Metrics
 
