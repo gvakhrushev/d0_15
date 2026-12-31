@@ -43,6 +43,9 @@ def finite():
     need(new == (ROOT / "evidence/continuation.json").read_bytes(), "continuation evidence differs")
     nxt = json.loads(new)
     print("Continuation:", nxt["purchase"], nxt["account"], flush=True)
+    dates = sp.check_output([sys.executable, "-B", "-W", "error", ROOT / "checks/check_calendar.py"])
+    need(dates == (ROOT / "evidence/calendar.json").read_bytes(), "calendar evidence differs")
+    print("Calendar:", json.loads(dates)["calendar"], flush=True)
 
 
 def pinned(repo, dest):
@@ -93,7 +96,7 @@ def proof(r, cache, pins, lib, deps, jobs):
     env.pop("LEAN_SRC_PATH", None)
     lean = r.run(["elan", "which", "lean"], pins, env).strip() if shutil.which("elan") else "lean"
     local = {p.stem: p for p in sorted((ROOT / "checks").glob("*.lean"))}
-    need(len(local) == 105 and not (set(local) & deps), "unexpected module or name collision")
+    need(len(local) == 112 and not (set(local) & deps), "unexpected module or name collision")
     graph = TopologicalSorter()
     for name, path in local.items():
         imports = set(re.findall(r"^import\s+(\S+)", path.read_text(), re.M))
@@ -117,7 +120,7 @@ def proof(r, cache, pins, lib, deps, jobs):
             need(axs <= r.ALLOWED and claim not in confirmed, "unexpected dependencies " + claim)
             confirmed[claim] = sorted(axs)
         print(name, len(reports), "checked", flush=True)
-    need(len(confirmed) == 603, "unexpected theorem count")
+    need(len(confirmed) == 637, "unexpected theorem count")
     print("New Lean results:", len(confirmed), "modules:", len(local))
     print("Dependencies:", sorted({dep for depset in confirmed.values() for dep in depset}))
 

@@ -46,6 +46,11 @@ def mutation(which, repo):
             nxt.write_text(nxt.read_text().replace("243961", "243960"))
             local_digests(dest)
             why = "continuation evidence differs"
+        elif which == "new digest for false calendar":
+            cal = dest/"evidence/calendar.json"
+            cal.write_text(cal.read_text().replace('"stop": 22', '"stop": 21'))
+            local_digests(dest)
+            why = "calendar evidence differs"
         elif which == "inputs changed during check":
             code = dest/"checks/check_account.py"
             code.write_text(code.read_text() + '\nfrom pathlib import Path\n'
@@ -85,7 +90,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     cases = ["unlisted", "deleted", "modified", "modified evidence", "link",
              "new digest for false evidence", "new digest for false continuation",
-             "inputs changed during check"]
+             "new digest for false calendar", "inputs changed during check"]
     if args.git:
         cases += ["missing theorem report", "unproved theorem"]
     for case in cases:
