@@ -446,7 +446,44 @@ def transitions(left, right, length):
     return up, down
 
 
-def four_addresses(n, read):
+
+@lru_cache(None)
+def mixed_directions():
+    """A signed combination of the old names (1,i,j,k). Two or four
+    one-quantum edits are controlled by one assertion, at a single site.
+    No rotation or real scalar multiplication of a physical register.
+    """
+    vector = left_product([1, 1, 1, 1])
+    pairs = tuple(combinations(axes, 2))
+    angular = sp.Matrix(6, 6, lambda r, c:
+                        vector.extract(pairs[r], pairs[c]).det()/2)
+    units = sp.Matrix([[1, 1], [1, -1]])
+    t = sp.diag(*([vector]*4 + [angular]*8 + [units, vector, vector]))
+    sizes = [4]*64 + [2]*2 + [4]*8
+    require(t.T*t == sp.diag(*sizes) and set(t) <= {0, 1, -1}, "old directions and norms")
+    require(t*sp.diag(*(sp.Rational(1, k) for k in sizes))*t.T == sp.eye(74),
+            "no equation suppressed")
+    columns = tuple(tuple(map(int, t[:, j])) for j in range(74))
+    for j, col in enumerate(columns):
+        loc = lambda i: () if i not in range(16, 64) else ((i-16)//6,)
+        require(all(loc(i) == loc(j) for i, v in enumerate(col) if v), "local edit")
+        # Binary change of coordinates: retain one pivot, add its value
+        # to all other changed positions. Each fixed complement admits
+        # the two versions; no new initial memory is used.
+        s = sum(v != 0 for v in col)
+        require(s == sizes[j], "extent")
+        mask = (1 << s) - 1
+        def recode(x):
+            return (x ^ (mask-1)) if x & 1 else x
+        for x in range(mask+1):
+            require(recode(recode(x)) == x and recode(x ^ mask) == recode(x) ^ 1,
+                    "one distinguished letter")
+            for y in range(mask+1):
+                require(recode(x ^ y) == recode(x) ^ recode(y), "old register law")
+    return columns, tuple(sizes)
+
+
+def four_addresses(n, read, *, mixed=False):
     """Replay (Ск21–24) with the old occupied thresholds paired by
     number. Compare the net with the separate source implementation of
     (Ск26,43в). No derivative, postselected offset or thermal input.
@@ -455,6 +492,7 @@ def four_addresses(n, read):
     m, T = n**6, n**12*isqrt(n)
     require(isqrt(n)**2 == n, "T at the original scale")
     length = 16*T
+    directions = mixed_directions()[0] if mixed else None
     markers = execution.late_marker_table()
     identity = np.eye(4, dtype=object)
     form = np.diag([1, -1, -1, -1]).astype(object)
@@ -491,6 +529,8 @@ def four_addresses(n, read):
             row = tuple(read(y))
             if not inc or y != site:
                 return row
+            if mixed:
+                return tuple(val+inc*w for val, w in zip(row, directions[k]))
             return row[:k] + (row[k]+inc,) + row[k+1:]
 
         # Use the literal outgoing edges and the actual second path backwards.
@@ -518,7 +558,7 @@ def four_addresses(n, read):
     def affected(k):
         link = 16 <= k < 64
         i = ((k-16)//6) % 4 if link else None
-        support = measures if k < 16 else ((k-16)//24,) if link else (
+        support = measures if k < 16 or (mixed and k in (64, 65)) else ((k-16)//24,) if link else (
             k-64,) if k < 66 else ((k-66)//4,)
         for r, t in permutations(axes, 2):
             if link and i not in (r, t):
@@ -532,7 +572,15 @@ def four_addresses(n, read):
                     yield from ((move(move(zero, i, 1-v), j, -2*w*c), r, s, t, u, a)
                                 for c in measures)
 
-    before = execution.issued_differences(n, read, markers, widths=(m, T))
+    if mixed:
+        before = []
+        for k, col in enumerate(directions):
+            key = zero if k not in range(16, 64) else move(zero, ((k-16)//6)%4, 1)
+            before.append([execution.issued_differences(
+                n, read, markers, {key: tuple(inc*x for x in col)}, widths=(m, T))
+                for inc in signs])
+    else:
+        before = execution.issued_differences(n, read, markers, widths=(m, T))
     rows = {}
     for k in range(74):
         for inc, difference in zip(signs, before[k]):
@@ -548,6 +596,31 @@ def four_addresses(n, read):
 
 
 
+
+def joint_checks(n, read):
+    """Use the same nonlinear program for joint changes. Recover
+    both signs separately. A finite step is not a derivative.
+    """
+    direct = four_addresses(n, read)
+    combined = four_addresses(n, read, mixed=True)
+    gain = 32*(2*(n**12*isqrt(n)))**4//n**8
+    mixed, sizes = mixed_directions()
+
+    def response(values, k, sig):
+        up, down = values[k, sig]
+        return Q(2*sig*(up-down), gain)
+
+    for sig in signs:
+        joint = [response(combined, j, sig)/size for j, size in enumerate(sizes)]
+        delta = [sum(col[i]*v for col, v in zip(mixed, joint)) - response(direct, i, sig)
+                 for i in range(74)]
+        peak = max(map(abs, delta))
+        require(peak*n**4 < 1, "joint increments on the old preparations")
+        print("joint", n, sig, "max discrepancy", float(peak), "n^4 times", float(n**4*peak),
+              flush=True)
+    return direct
+
+
 def signed_checks():
     # Recorded probes only. Use exactly the original widths (П9).
     for n in (16384, 16, 64, 256, 1024):
@@ -557,7 +630,7 @@ def signed_checks():
         else:
             point = (n//16+1, n//16-1, -n//16)
             read = execution.material_wave(n, [Q(1, 5), -Q(1, 7)], point)
-        rows = four_addresses(n, read)
+        rows = joint_checks(n, read)
         require(set(rows) == set(product(range(74), signs)), "the original 148 probes")
         for (k, inc), (up, down) in rows.items():
             if vacuum and k in (64, 65):

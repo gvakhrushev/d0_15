@@ -1796,4 +1796,409 @@ theorem aggregate_probe (s : Bool) (v : I → Omega8) (u : J → Omega8) (r : Fi
 
 end Orders
 
+
+namespace Earlier
+
+/-- The answers for two proposed orders can be worked out as conditional
+statements. Only one of the two needs to have been the actual order. -/
+def amount (q : Reading) (arm : Bool) : ℤ :=
+  if arm then q.right.card else q.left.card
+
+def table (q : Reading) (arm : Bool) := if arm then q.right else q.left
+
+/-- Use the same *old* reference at the actual return. The program can
+choose its own indexing, use arbitrarily long histories and give any
+answers at all on a wrong proposal. -/
+structure Actual (q : Reading) where
+  arm : Bool
+  old : Fin q.size → Bool
+  mark : Fin q.size → Bool
+  order : Equiv.Perm (Fin q.size)
+  authentic : ∀ i, i ∉ q.last → (order i ∈ table q arm ↔ old i = mark i)
+
+variable {q : Reading}
+
+/-- This number concerns only the two *earlier* propositions. -/
+def prior (q : Reading) (old mark : Fin q.size → Bool) : ℤ :=
+  (Finset.univ.filter fun i => i ∉ q.last ∧ old i = mark i).card
+
+theorem limits (v : Actual q) :
+    prior q v.old v.mark ≤ amount q v.arm ∧
+    amount q v.arm ≤ prior q v.old v.mark + q.last.card := by
+  let s := (table q v.arm).map v.order.symm.toEmbedding
+  let init := Finset.univ.filter fun i => i ∉ q.last ∧ v.old i = v.mark i
+  have card : amount q v.arm = (s.card : ℤ) := by
+    unfold s table amount
+    rw [Finset.card_map]
+    split <;> rfl
+  have mem (i) (hi : i ∉ q.last) : i ∈ s ↔ v.old i = v.mark i := by
+    simpa [s] using v.authentic i hi
+  have h₁ : init ⊆ s := by
+    intro i hi
+    obtain ⟨e, eq⟩ := (Finset.mem_filter.mp hi).2
+    exact (mem i e).mpr eq
+  have h₂ : s ⊆ init ∪ q.last := by
+    intro i hi
+    by_cases e : i ∈ q.last
+    · exact Finset.mem_union_right init e
+    · exact Finset.mem_union_left _ (Finset.mem_filter.mpr
+        ⟨Finset.mem_univ _, e, (mem i e).mp hi⟩)
+  rw [card]
+  change (init.card : ℤ) ≤ _ ∧ _ ≤ (init.card : ℤ) + _
+  have one := Finset.card_le_card h₁
+  have two := (Finset.card_le_card h₂).trans (Finset.card_union_le _ _)
+  omega
+
+/-- The threshold and its direction use only the two submitted
+conditional counts. No selector depending on the true order. -/
+def decideFrom (left right estimate : ℤ) : Bool :=
+  decide ((left < right) ↔ (min left right < estimate))
+
+theorem from_interval (left right estimate width : ℤ) (arm : Bool)
+    (lower : estimate ≤ if arm then right else left)
+    (upper : (if arm then right else left) ≤ estimate + width)
+    (apart : width < |left-right|) :
+    decideFrom left right estimate = arm := by
+  unfold decideFrom
+  simp only [min_lt_iff]
+  rw [lt_abs] at apart
+  cases arm <;> simp only [Bool.false_eq_true, if_false, if_true] at lower upper
+  · apply decide_eq_false
+    omega
+  · apply decide_eq_true
+    omega
+
+/-- A gap leaves an earlier proof even with a coarse lower estimate.
+Only the genuine handover is used. The numerical input need not be
+observable in a separate detector. Its availability in the premises
+is a distinct requirement of an application. -/
+theorem recovered (v : Actual q) (low error : ℤ)
+    (estimate : low ≤ prior q v.old v.mark ∧ prior q v.old v.mark ≤ low + error)
+    (apart : (q.last.card : ℤ) + error < |amount q false - amount q true|) :
+    decideFrom (amount q false) (amount q true) low = v.arm := by
+  apply from_interval _ _ _ (q.last.card + error) _ _ _ apart
+  · have h := estimate.1.trans (limits v).1
+    simpa [amount] using h
+  · have aux : amount q v.arm ≤ low + (q.last.card + error) := by
+      have := (limits v).2
+      omega
+    simpa [amount] using aux
+
+theorem exact_prior (v : Actual q) (bad : ¬q.bound) :
+    decideFrom (amount q false) (amount q true) (prior q v.old v.mark) = v.arm := by
+  apply recovered v _ 0 ⟨le_rfl, by simp⟩
+  simp only [amount, Bool.false_eq_true, if_false, if_true]
+  unfold Reading.bound at bad
+  rw [lt_abs]
+  omega
+
+/-- Even an arbitrary implementation with both the actual polarity
+and its old reference present has an earlier answer at this probe. -/
+theorem preceding (F : Family) (L : F.Limits)
+    (t : F.Tape) (x : F.Field) (tends : F.tends t x)
+    (right : ∀ n, Function.RightInverse (F.stage t n).lift (F.stage t n).project)
+    (fails : ¬F.solves x) :
+    ∃ n c i sign, let q := F.question t n c i sign
+    ¬q.bound ∧ ∀ v : Actual q,
+      decideFrom (amount q false) (amount q true) (prior q v.old v.mark) = v.arm := by
+  obtain ⟨n, c, i, s, bad, _⟩ := Orders.measured_obstruction F L t x tends right fails
+  exact ⟨n, c, i, s, bad, fun v => exact_prior v bad⟩
+
+
+/-- Pose the denial of exactly the prediction furnished by the
+earlier data. This is a choice of challenge, never a prescription
+to change the past event that the challenge concerns. -/
+def challenge (q : Reading) (y : ℤ) : Bool :=
+  !(decideFrom (amount q false) (amount q true) y)
+
+theorem single_contradiction (v : Actual q) (low error : ℤ)
+    (estimate : low ≤ prior q v.old v.mark ∧ prior q v.old v.mark ≤ low + error)
+    (asked : v.arm = challenge q low) :
+    |amount q false - amount q true| ≤ (q.last.card : ℤ) + error := by
+  by_contra! apart
+  have e := (recovered v low error estimate apart).trans asked
+  unfold challenge at e
+  exact Bool.not_ne_self _ e.symm
+
+def opposed (q : Reading) : Prop :=
+  ∃ v : Actual q, v.arm = challenge q (prior q v.old v.mark)
+
+theorem by_contradiction (h : opposed q) : q.bound := by
+  obtain ⟨v, asked⟩ := h
+  have e := single_contradiction v _ 0 ⟨le_rfl, by simp⟩ asked
+  simp only [amount, Bool.false_eq_true, if_false, if_true, abs_le] at e
+  unfold Reading.bound
+  omega
+
+theorem from_one_challenge (F : Family)
+    (count : ∀ t, F.tests t Reading.bound → F.small t (fun n => (F.stage t n).pull))
+    (forward : ∀ t x, F.tends t x →
+      Tendsto (fun n => ‖(F.stage t n).source‖) atTop (𝓝 0) → F.solves x)
+    (t : F.Tape) (x : F.Field) (tends : F.tends t x)
+    (right : ∀ n, Function.RightInverse (F.stage t n).lift (F.stage t n).project)
+    (deployed : F.tests t opposed) : F.solves x :=
+  forward t x tends (F.source_of_counts count t right fun n c i sign =>
+    by_contradiction (deployed n c i sign))
+
+
+/-- Fix a single old proposition (possibly different on each row).
+The decoder, fixed at its original two meanings, names it without
+seeing the branch. Only one actual response sign is used on each
+interior row of the requested arm. -/
+def meaning (read : Fin q.size → Bool → Bool) (m : Fin q.size → Bool) :
+    Fin q.size → Bool :=
+  fun i => decide (read i false ≠ m i)
+
+theorem meaning_iff {p : Bool → Bool} (inj : Function.Injective p) (m b : Bool) :
+    p b = m ↔ b = decide (p false ≠ m) := by
+  by_cases e : p false = m
+  · subst m
+    simp [inj.eq_iff]
+  · obtain ⟨w, rfl⟩ := Finite.injective_iff_surjective.mp inj m
+    have : w = true := by
+      cases w
+      · exact (e rfl).elim
+      · rfl
+    simp [this, inj.eq_iff]
+
+theorem one_old_answer (saved m : Fin q.size → Bool) (read : Fin q.size → Bool → Bool)
+    (names : ∀ i ∉ q.last, Function.Injective (read i))
+    (call : Bool) (p : Equiv.Perm (Fin q.size))
+    (chosen : call = challenge q (prior q saved (meaning (q := q) read m)))
+    (returns : ∀ i ∉ q.last,
+      read i (D0GRExecution.delivered ((table q call).image p) i (saved i)) = m i) :
+    opposed q := by
+  have ok (i) (hi : i ∉ q.last) : p.symm i ∈ table q call ↔
+      saved i = meaning (q := q) read m i := by
+    have hit := (meaning_iff (names i hi) _ _).mp (returns i hi)
+    have entry : i ∈ (table q call).image p ↔ p.symm i ∈ table q call := by
+      simp [Finset.mem_image, ← Equiv.eq_symm_apply]
+    change D0GRExecution.delivered ((table q call).image p) i (saved i) =
+      meaning (q := q) read m i at hit
+    rw [← entry, ← hit]
+    unfold D0GRExecution.delivered
+    by_cases h : i ∈ (table q call).image p <;> cases saved i <;> simp [h]
+  exact ⟨⟨call, saved, meaning (q := q) read m, p.symm, ok⟩, chosen⟩
+
+theorem from_earlier_registers (both : q.possible) : opposed q := by
+  obtain ⟨p,r,write,read,returns⟩ := both
+  let saved (i) := write i false
+  let m : Fin q.size → Bool := fun _ => false
+  let ask := challenge q (prior q saved (meaning (q := q) read m))
+  have names (i) (hi : i ∉ q.last) : Function.Injective (read i) := by
+    refine Finite.injective_iff_surjective.mpr fun b => ?_
+    exact ⟨_, (returns i hi b).1⟩
+  apply one_old_answer saved m read names ask (if ask then r else p) rfl
+  intro i hi
+  have h := returns i hi false
+  unfold table
+  cases ask
+  · exact h.1
+  · exact h.2
+
+/-- The existence of a successful challenge by arbitrary data fitted
+afterwards is exactly the old bound. It is not the missing derivation. -/
+theorem opposed_iff (q : Reading) : opposed q ↔ q.bound :=
+  ⟨by_contradiction, fun h => from_earlier_registers
+      ((D0GRExecution.first_reading_iff q.left q.right q.last).mpr h)⟩
+
+
+/-- The literal polarity over a whole proof and over the interval
+which the old count actually reads are different observables. The
+rest consists of the two genuine translations to and from that interval. -/
+structure Part where
+  start : Bool
+  incoming : Bool
+  outgoing : Bool
+  finish : Bool
+
+def Part.outside (t : Part) := (t.start ^^ t.incoming) ^^ (t.outgoing ^^ t.finish)
+def Part.whole (t : Part) := t.start ^^ t.finish
+def Part.middle (t : Part) := hit t.incoming t.outgoing
+
+theorem Part.split (t : Part) :
+    t.whole = (t.outside ^^ (t.incoming ^^ t.outgoing)) := by
+  rcases t with ⟨a,b,c,d⟩
+  revert a b c d
+  decide +kernel
+
+/-- The full answer is unchanged even when the length, the internal
+references and the two literal changes outside the interval vary. -/
+theorem Part.sewn (p r : Part) (same : p.whole = r.whole) :
+    p.middle - r.middle =
+      (if p.whole then (-1 : ℤ) else 1) * (hit p.outside false - hit r.outside false) := by
+  have f (v : Part) :
+      v.middle = if v.whole then 1 - hit v.outside false else hit v.outside false := by
+    rcases v with ⟨a,b,c,d⟩
+    revert a b c d
+    decide +kernel
+  rw [f, f, ← same]
+  split <;> ring
+
+theorem whole_from_old (p r : Part) (s t : Bool)
+    (first : p.start = s ↔ p.finish = t) (second : r.start = s ↔ r.finish = t) :
+    p.whole = r.whole := by
+  have a := (verdict_iff _ _ _ _).mp first
+  have b := (verdict_iff _ _ _ _).mp second
+  unfold Part.whole
+  rw [a,b]
+  exact (show ∀ x y s t, (x ^^ carry s t x) = (y ^^ carry s t y) from by decide +kernel)
+    _ _ _ _
+
+/-- Moving the reference by the new proposal, then discharging it.
+The two order-dependent terms can be read directly on the old book
+labels. No assertion is made that the extra reference is available. -/
+def translated (b s p t : Bool) : Part :=
+  ⟨b, carry s p b, carry p t (carry s p b), carry s t b⟩
+
+theorem outside_change (b s p t : Bool) :
+    (translated b s p t).middle = hit p t ∧
+    (translated b s p t).outside = (s ^^ p) ∧
+    (translated b s p t).whole = (s ^^ t) := by
+  revert b s p t
+  decide +kernel
+
+theorem outside_recovers (b t : Bool) (p : Bool → Bool) (diff : p false ≠ p true)
+    (actual call : Bool) :
+    ((translated b (p actual) (p call) t).outside ^^ call) = actual := by
+  rw [(outside_change _ _ _ _).2.1]
+  cases actual <;> cases call <;> cases eq0 : p false <;> cases eq1 : p true <;>
+    simp_all
+
+variable {X : Type} [Fintype X]
+
+theorem outside_account (p r : X → Part) (same : ∀ x, (p x).whole = (r x).whole) :
+    ∑ x, ((p x).middle - (r x).middle) =
+      ∑ x, (if (p x).whole then (-1 : ℤ) else 1) *
+        (hit (p x).outside false - hit (r x).outside false) := by
+  exact Finset.sum_congr rfl fun x _ => (p x).sewn (r x) (same x)
+
+theorem needs_exterior (p r : X → Part) (same : ∀ x, (p x).whole = (r x).whole) :
+    |∑ x, ((p x).middle - (r x).middle)| ≤
+    ((Finset.univ.filter (fun x => (p x).outside ≠ (r x).outside)).card : ℤ) := by
+  rw [outside_account p r same, ← Finset.sum_boole]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun x _ => ?_)
+  cases w : (p x).whole <;> cases u : (p x).outside <;> cases v : (r x).outside <;>
+    norm_num [hit]
+
+/-- Serially earlier questions may change several fields together.
+The directions include every induced term, with their actual gains.
+All bounds here apply to a *single* physical covector. -/
+structure Directions (s : Stage) (radius : ℝ) where
+  size : ℕ
+  call : Fin size → Reading
+  v : Fin size → s.W
+  gain : Fin size → ℝ
+  width : Fin size → ℤ
+  error : Fin size → ℝ
+  nonneg : 0 ≤ radius
+  calibration : ∀ i, |s.source (v i) - gain i *
+    (((amount (call i) false - amount (call i) true : ℤ) : ℝ))| ≤ error i
+  span : ∀ w : s.W, ∃ c : Fin size → ℝ,
+    (∑ i, c i • v i) = w ∧
+    ∑ i, |c i| * (|gain i| * (((((call i).last.card : ℤ) + width i : ℤ) : ℝ)) + error i)
+      ≤ radius * ‖w‖
+
+variable {s : Stage} {radius : ℝ}
+
+def near (q : Reading) (width : ℤ) : Prop :=
+  |amount q false - amount q true| ≤ (q.last.card : ℤ) + width
+
+theorem Directions.small (z : Directions s radius)
+    (control : ∀ i, near (z.call i) (z.width i)) :
+    ‖s.source‖ ≤ radius := by
+  apply ContinuousLinearMap.opNorm_le_bound _ z.nonneg
+  intro w
+  obtain ⟨c, eq, good⟩ := z.span w
+  conv_lhs => rw [← eq, map_sum]
+  refine (norm_sum_le _ _).trans ((Finset.sum_le_sum ?_).trans good)
+  intro i _
+  rw [map_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs]
+  apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
+  let n := amount (z.call i) false - amount (z.call i) true
+  have lim : |(n : ℝ)| ≤ ((((z.call i).last.card : ℤ) + z.width i : ℤ) : ℝ) := by
+    have yes : |n| ≤ ((z.call i).last.card : ℤ) + z.width i := control i
+    exact_mod_cast yes
+  calc
+    _ ≤ |z.gain i * n| + |s.source (z.v i) - z.gain i * n| := by
+      simpa only [add_comm (z.gain i * (n : ℝ)) (s.source (z.v i) - z.gain i * n), sub_add_cancel] using
+        (abs_add_le (z.gain i * n) (s.source (z.v i) - z.gain i * n))
+    _ ≤ _ := by
+      rw [abs_mul]
+      exact add_le_add (mul_le_mul_of_nonneg_left lim (abs_nonneg _)) (z.calibration i)
+
+/-- An arbitrary later path and even a different set of mixed probes at
+each stage suffice. A violation forces predictions arbitrarily far
+along the original sequence, without one uniform choice of coordinate. -/
+def earlierChoice (z : Directions s radius) (i : Fin z.size) : Prop :=
+  let q := z.call i
+  ¬near q (z.width i) ∧ ∀ (v : Actual q) (low : ℤ),
+    low ≤ prior q v.old v.mark → prior q v.old v.mark ≤ low + z.width i →
+    decideFrom (amount q false) (amount q true) low = v.arm
+
+theorem Directions.dilemma (z : Directions s radius) :
+    ‖s.source‖ ≤ radius ∨ ∃ i, earlierChoice z i := by
+  by_cases all : ∀ i, near (z.call i) (z.width i)
+  · exact Or.inl (z.small all)
+  push Not at all
+  obtain ⟨i, far⟩ := all
+  exact Or.inr ⟨i, far, fun v low h k => recovered v low _ ⟨h, k⟩ (lt_of_not_ge far)⟩
+
+theorem arbitrarily_late (F : Family)
+    (forward : ∀ t x, F.tends t x →
+      Tendsto (fun n => ‖(F.stage t n).source‖) atTop (𝓝 0) → F.solves x)
+    (t : F.Tape) (x : F.Field) (tends : F.tends t x)
+    (ε : ℕ → ℝ) (shrinks : Tendsto ε atTop (𝓝 0))
+    (z : ∀ n, Directions (F.stage t n) (ε n)) (fails : ¬F.solves x) :
+    ∀ N, ∃ n ≥ N, ∃ i, earlierChoice (z n) i := by
+  intro N
+  by_contra! notLater
+  refine fails (forward t x tends ?_)
+  apply squeeze_zero' (Eventually.of_forall fun n => norm_nonneg _) _ shrinks
+  filter_upwards [eventually_ge_atTop N] with n hn
+  exact (z n).dilemma.resolve_right (not_exists.mpr (notLater n hn))
+
+/- Re-express two joint alternatives by a single letter. Keep the pivot
+on every word and add it only at the other places of the difference mask.
+No assumption on how many bits change, or on a measure of words. -/
+namespace Pivot
+
+variable {I : Type} [DecidableEq I] (j : I) (d : I → Bool)
+
+def change (x : I → Bool) (i : I) :=
+  if i = j then x i else x i ^^ (d i && x j)
+
+theorem inverse (x : I → Bool) : change j d (change j d x) = x := by
+  funext i
+  by_cases e : i = j
+  · simp [change, e]
+  simp [change, e]
+
+theorem add (x y : I → Bool) :
+    change j d (fun i => x i ^^ y i) = fun i => change j d x i ^^ change j d y i := by
+  funext i
+  by_cases e : i = j
+  · simp [change, e]
+  simp only [change, e, if_false]
+  cases x i <;> cases y i <;> cases d i <;> cases x j <;> cases y j <;> rfl
+
+theorem one (h : d j = true) (x : I → Bool) (i : I) :
+    change j d (fun k => x k ^^ d k) i =
+      (change j d x i ^^ decide (i = j)) := by
+  rw [add]
+  by_cases e : i = j
+  · simp [e, change, h]
+  simp [e, change, h]
+
+/-- The identical recoding of the reported order, actual order and
+saved word intertwines the original update on every history. -/
+theorem update (z t a : I → Bool) :
+    change j d (fun i => z i ^^ t i ^^ a i) =
+      fun i => change j d z i ^^ change j d t i ^^ change j d a i := by
+  rw [add, add]
+
+end Pivot
+
+end Earlier
+
 end D0.GRFinish
