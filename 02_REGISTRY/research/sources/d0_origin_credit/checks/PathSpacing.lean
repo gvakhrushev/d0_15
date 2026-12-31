@@ -68,21 +68,30 @@ theorem margin (h : Scale p r k) (hn : 0 < n) (t : D0.Shared.Cell) :
   have room := mul_lt_mul_of_pos_left (fib_room h) (pow_pos pos (D0.Shared.fee t n))
   linarith
 
-theorem spacing (h : Scale p r k) (L : ℕ) :
-    ∃ n : ℕ, L < n ∧ ∀ t : D0.Shared.Cell, 2*k*n+1/20 < (D0.Shared.fee t n:ℝ)+1 := by
+theorem spaced_loops (h : Scale p r k) (d L : ℕ) (pos : 0 < d) :
+    ∃ j : ℕ, L < j ∧ ∀ t : D0.Shared.Cell, 2*k*(d*j:ℕ)+1/20 < (D0.Shared.fee t (d*j):ℝ)+1 := by
   have irr : Irrational (2*k) := by
     simpa using (irrational h).natCast_mul (m:=2) (by decide)
-  obtain ⟨n,big,m,lo,hi⟩ := period irr L
-  refine ⟨n,big,fun t => ?_⟩
-  have near := margin h (Nat.zero_lt_of_lt big) t
+  obtain ⟨j,big,m,lo,hi⟩ := period (irr.mul_natCast pos.ne') L
+  refine ⟨j,big,fun t => ?_⟩
+  let n := d*j
+  have near := margin h (n:=n) (Nat.mul_pos pos (Nat.zero_lt_of_lt big)) t
+  have eq : 2*k*n=2*k*d*j := by rw [show n=d*j by rfl,Nat.cast_mul,mul_assoc (2*k)]
+  rw [← eq] at lo hi
+  change 2*k*n+1/20 < (D0.Shared.fee t n:ℝ)+1
   have no : (-1:ℝ) < (D0.Shared.fee t n:ℝ)+m := by linarith
   have nat : (-1:ℤ) < (D0.Shared.fee t n:ℤ)+m := by exact_mod_cast no
   have ok : (0:ℝ) ≤ (D0.Shared.fee t n:ℝ)+m := by
     exact_mod_cast (show (0:ℤ) ≤ (D0.Shared.fee t n:ℤ)+m by omega)
   linarith
 
+theorem spacing (h : Scale p r k) (L : ℕ) :
+    ∃ n : ℕ, L < n ∧ ∀ t : D0.Shared.Cell, 2*k*n+1/20 < (D0.Shared.fee t n:ℝ)+1 := by
+  simpa only [one_mul] using spaced_loops h 1 L (by decide)
+
 #print axioms D0.Origin.Path.period
 #print axioms D0.Origin.Path.fib_room
 #print axioms D0.Origin.Path.margin
+#print axioms D0.Origin.Path.spaced_loops
 #print axioms D0.Origin.Path.spacing
 end D0.Origin.Path
