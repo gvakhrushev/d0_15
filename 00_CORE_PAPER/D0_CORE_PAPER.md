@@ -315,7 +315,7 @@ independent evidence for the clock model and the available comparisons.
   $V\to V$. Constructing the curvature, the stress tensor and a conserved
   Yang–Mills source on the physical fields remains a separate task.
 * [CliffordSpinLorentz](../03_FORMALIZATION/D0/GRClosure/CliffordSpinLorentz.lean)
-  checks a determinant, the kernel $\{\pm I\}$ and Clifford relations.
+  checks a determinant, the kernel $\lbrace\pm I\rbrace$ and Clifford relations.
   Surjectivity onto the intended Lorentz group needs a separate argument.
   Match the signature $(+---)$ to the opposite convention in the
   [coframe construction](../03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean).
@@ -449,7 +449,7 @@ $V=\sqrt{-\det g}$ and $R=\operatorname{tr}(g^{-1}Q)$. Differentiating
 both factors of $V(R-2\Lambda)$ gives
 
 $$
--V\operatorname{tr}\!\left(g^{-1}
+-V\operatorname{tr}\negthinspace\left(g^{-1}
   [Q+(\Lambda-R/2)g]g^{-1}h\right).
 $$
 
@@ -702,7 +702,7 @@ d(m,n)=\pi c_{\max}(10^{-m}+10^{-n}).
 $$
 
 If $c_{\max}\le C$ throughout a family, the tail with $m,n\ge N$ is
-bounded by $2\pi C\,10^{-N}$ uniformly. This uses the common bound
+bounded by $2\pi C\thinspace 10^{-N}$ uniformly. This uses the common bound
 alone. Conversely the uniform Cauchy property for this formula bounds
 $c_{\max}$ throughout the family. Apply it with tolerance one at two
 consecutive indices beyond the common threshold. No continuity in the
@@ -883,7 +883,7 @@ $4HM<1$. Two positive roots have the same $|A'|/2$,
 namely $H\sqrt{1-4HM}$. This equality uses the specified time coordinate.
 A global equilibrium interpretation needs more input. In the separate
 Schwarzschild case $Q=\Lambda=0$, setting $S$ to one quarter of the
-area at $2M$ and $T=|A'(2M)|/(4\pi)$ gives $T\,dS/dM=1$ and $2TS=M$.
+area at $2M$ and $T=|A'(2M)|/(4\pi)$ gives $T\thinspace dS/dM=1$ and $2TS=M$.
 
 ### Which conclusions depend on a common starting value?
 
@@ -914,7 +914,7 @@ couplings and their evolution on D0 records open.
 
 ### Where do the charge derivatives apply?
 
-In [the charged profile with $\Lambda=0$](../03_FORMALIZATION/D0/GRClosure/RNdSThermodynamicsExtremal.lean),
+In [the charged profile](../03_FORMALIZATION/D0/GRClosure/RNdSThermodynamicsExtremal.lean) with $\Lambda=0$,
 set $r_+=M+\sqrt{M^2-Q^2}$. The assigned quantities
 $S=\pi r_+^2$, $T=|A'(r_+)|/(4\pi)$ and $\Phi=Q/r_+$ satisfy
 
