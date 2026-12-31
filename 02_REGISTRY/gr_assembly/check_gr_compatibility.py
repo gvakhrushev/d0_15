@@ -108,7 +108,8 @@ def compare(n, read, widths=None, *, closed=False):
 
     origin = []
     angular = sp.zeros(4)
-    curvature, deliveries = {}, {}
+    curvature, deliveries, affine = {}, {}, {}
+    price = 0
     for i, j in combinations(axes, 2):
         deliveries[i, j], deliveries[j, i] = sp.zeros(4), sp.zeros(4)
         flux = [sp.zeros(5), sp.zeros(5), sp.zeros(4)]
@@ -125,6 +126,8 @@ def compare(n, read, widths=None, *, closed=False):
                 flux[c] += (s*t) * (r - r.inv()) / (8*h*h)
         for a in measures:
             origin.extend(flux[a][:4, 4])
+            affine[a,i,j], affine[a,j,i] = flux[a], -flux[a]
+            price += sp.trace(two_slots(e, v[a], i, j)*flux[a])
         require(flux[2].T * eta + eta * flux[2] == sp.zeros(4), "skew flux")
         curvature[i, j], curvature[j, i] = flux[2], -flux[2]
         angular[:, j] += flux[2] * dual[:, i]
@@ -149,6 +152,8 @@ def compare(n, read, widths=None, *, closed=False):
     triple = triple_sum(e, first, second)
     p_old = cut_accounts(e, deliveries, h)
     tensor = cyclic_response(e, curvature)
+    r, pieces = pair_split(e, curvature, tensor)
+    return_of_pair(e, v, affine, price, currents, r, pieces, n, closed)
     direct_names(e,triple,tensor)
     resid = oriented(e, curvature, tensor, exact_sum=closed)
     print(n, 'sum vs difference', float(max(map(abs, resid))), float(max(map(abs, tensor))))
@@ -571,6 +576,153 @@ def from_issues():
     require((total - direct).expand() == 0, "eight actual starts and both signs")
     print("old question identity checked on the full pair and single-step coefficients")
 
+# The same six questions used as arguments of the next comparison.
+planes = ((2, 3), (3, 1), (1, 2), (0, 1), (0, 2), (0, 3))
+dual_pair = sp.Matrix.vstack(sp.zeros(3).row_join(-sp.eye(3)),
+                             sp.eye(3).row_join(sp.zeros(3)))
+pair_sign = sp.diag(1, 1, 1, -1, -1, -1)
+
+
+def pair_table(e, angles):
+    """Read the coefficient of each old name. Inputs are frame pairs,
+    while the recorded addresses are in coordinate pairs.
+    """
+    b = e.inv()
+
+    def entry(i, j):
+        u, v = planes[i]
+        k, l = planes[j]
+        return b[u, k]*b[v, l] - b[u, l]*b[v, k]
+
+    coefficient = sp.Matrix(6, 6, lambda i, j: (angles[planes[j]]*eta)[planes[i]])
+    return coefficient*sp.Matrix(6, 6, entry)
+
+
+def squared(matrix):
+    return sp.Add(*(a*a for a in matrix))
+
+
+def pair_split(e, angles, tensor):
+    """Keep the undropped skew part even at finite resolution."""
+    r = pair_table(e, angles)
+    t = e*tensor*e.inv()
+    plus = (r + pair_sign*r.T*pair_sign)/2
+    sym = (t + eta*t.T*eta)/2
+    alt = t - sym
+    a, b, d = plus[:3,:3], plus[:3,3:], plus[3:,3:]
+    h = (a-d)/2
+    s = (b-b.T)/2
+    v = sp.Matrix([s[1,2]-s[2,1], s[2,0]-s[0,2], s[0,1]-s[1,0]])
+    check = sp.Matrix.vstack(sp.Matrix([sp.trace(a)]).row_join(-v.T),
+                             v.row_join(2*h + sp.trace(d)*sp.eye(3)))
+    require((sym-check).expand() == sp.zeros(4), "the symmetric part on all pairs")
+    j = dual_pair
+    fault = plus*j - j*plus
+    pieces = sp.trace(r)**2, squared(fault)/2, squared(alt)
+    require((squared(t)-sum(pieces)).expand() == 0, "price, placement and extra skew")
+    return r, pieces
+
+
+def return_of_pair(e, v, affine, price, currents, r, pieces, n, closed):
+    """Old cost BEFORE dropping the end term. Record forward and back
+    through the same two paths and the original fifth coordinate.
+    """
+    count = {}
+    for i, j in planes:
+        old = sum((affine[a,i,j][:4,:4] + affine[a,i,j][:4,4]*v[a].T*eta
+                   for a in measures), sp.zeros(4))/2
+        count[i,j] = (old-eta*old.T*eta)/2
+    raw = pair_table(e, count)
+    require(e.det()*sp.trace(raw) == price, "price on the two actual affine orders")
+    boundary = 3*sum(currents)/2
+    displacement = sp.trace(raw) - sp.trace(r) + boundary
+    require(abs(displacement)*n*n < 1, "keep the two original boundary currents")
+    require(all(0 <= x < sp.Rational(1, n**4) for x in pieces), "three squared errors")
+    if closed:
+        require(raw == r and any(r) and not any(pieces) and displacement == 0,
+                "same curved vacuum and nonzero old pairs")
+    print(n, "pairs", *(float(x) for x in pieces), "price over volume", float(price/e.det()),
+          "boundary", float(boundary), "remainder", float(displacement))
+
+
+def pair_orders():
+    """Prove the two possible placements and the two order tests using
+    old words only. The matrix below is unrestricted on all six pairs.
+    """
+    j = dual_pair
+    k, g = signed_operators()
+    tau = sp.diag(identity, -identity)
+    q = [g[i]*g[l] for i,l in planes[:3]]
+    require([g[i]*g[l] for i,l in planes[3:]] == [k*x for x in q],
+            "pair and complement from the old closing operation")
+    for i in range(3):
+        require(k*g[i+1] == g[0]*q[i] and tau*k*g[i+1] == -k*q[i],
+                "track the row when replacing an issued zero by the old objection")
+    require(j*j == -sp.eye(6), "opposite twice")
+    r = sp.Matrix(6, 6, sp.symbols("pair:36"))
+    projected = (r-j*r*j)/2
+    disputed = (r+j*r*j)/2
+    require((projected*j-j*projected).expand() == sp.zeros(6), "the same use of J")
+    require((disputed*j+j*disputed).expand() == sp.zeros(6), "the two different uses")
+    fixed = sp.diag(1,-1,-1)
+    cycle = sp.eye(3)[:,[1,2,0]]
+    a, b = sp.diag(fixed, fixed), sp.diag(cycle, cycle)
+    word = (sp.eye(8) + sum(q, sp.zeros(8)))/2
+    require(all(word*x*word.T == q[(i+1)%3] and q[0]*x*q[0].T == fixed[i,i]*x
+                for i,x in enumerate(q)), "old changes of names without changing a sign by hand")
+    mean = sp.zeros(6)
+    first, second = sp.zeros(6), sp.zeros(6)
+    for p in range(3):
+        # Include identity and 3 conjugates, then any of the 3 cycles.
+        for labels in [[], [a], [b, a, b, b], [b, b, a, b]]:
+            use = labels + [b]*p
+            term = projected
+            for letter in use:
+                if letter == a:
+                    first += term*a.T
+                else:
+                    second += term*b.T
+                term = letter*term*letter.T
+            mean += term/12
+    centre = (sp.trace(r)*sp.eye(6)-sp.trace(j*r)*j)/6
+    require((mean-centre).expand() == sp.zeros(6), "the two signed return coefficients")
+    split = disputed + centre + (first*a-a*first + second*b-b*second)/12
+    require((r-split).expand() == sp.zeros(6), "two fixed order comparisons and the exact remainder")
+    print("two earlier orders and the two possible places for J on every pair")
+
+
+def pair_density():
+    """The scalar channel and the measured endpoint term with two
+    arbitrary initial values and independent first changes, including
+    every value of the angular response. One addend per measure.
+    """
+    w = sp.Matrix(sp.symbols("v:4"))
+    y = eta*w
+    u = sp.Matrix(4, 4, sp.symbols("d:16"))
+    c = [relative(identity[:,i], y) for i in axes]
+    delta = {}
+    for i, l in planes:
+        gradient = relative(identity[:,l], u[:,i])-relative(identity[:,i], u[:,l])
+        before = c[i]*c[l]-c[l]*c[i]+gradient
+        source = (3*(w[l]*c[i]-w[i]*c[l])-w.dot(y)*relative(identity[:,i],identity[:,l]))/2
+        delta[i,l] = before/2 + source
+    r = pair_table(identity, delta)
+    require((sp.trace(r)+3*sp.trace(u)/2).expand() == 0, "end term in the original price")
+    # Prior dual test: old delivery in a nonorthonormal basis,
+    # completely free affine column, no angular symmetry required.
+    e = sp.Matrix(4,4,[3,2,1,-2, -1,2,0,1, 2,-2,3,-4, 0,-1,0,1])
+    require(e.det()>0, "oriented frame")
+    total, affine = 0, {}
+    old = sp.Matrix(sp.symbols("y:4"))
+    for i, l in planes:
+        h = sp.Matrix(5,5,sp.symbols(f"b{i}{l}_:25"))
+        total += sp.trace(two_slots(e,old,i,l)*h)
+        slot = h[:4,:4]+h[:4,4]*old.T*eta
+        affine[i,l] = (slot-eta*slot.T*eta)/4
+    require((total-e.det()*sp.trace(pair_table(e, affine))).expand() == 0,
+            "all old changes of the fifth coordinate")
+
+
 def all_components():
     """Check the cyclic sign identity on all 36 independent skew coefficients.
     No torsion symmetry, field equation or on-shell sample is used.
@@ -590,6 +742,7 @@ def all_components():
     expected = -r + sp.trace(r)*e/2
     require((cyclic_response(e, f)-expected).expand() == sp.zeros(4), "all curvature terms")
     oriented(e, f, expected)
+    pair_split(e, f, expected)
     w = sp.Matrix(sp.symbols("w:4"))
     v = eta*w
     q = w.dot(v)
@@ -599,6 +752,9 @@ def all_components():
     expected = -3*v*w.T + 3*q*e/2
     require((cyclic_response(e, matter)-expected).expand() == sp.zeros(4), "all unit terms")
     oriented(e, matter, expected, exact_sum=True)
+    r, _ = pair_split(e, matter, expected)
+    require((r - pair_sign*r.T*pair_sign).expand() == sp.zeros(6) and
+            sp.trace(dual_pair*r).expand() == 0, "pair symmetry and first identity for both units")
     print("cyclic identity checked in all 16 entries")
 
 
@@ -1860,6 +2016,8 @@ def signed_checks():
 
 def replay():
     passive_frames()
+    pair_orders()
+    pair_density()
     measure_pair()
     before_removal()
     freedom_of_translation()

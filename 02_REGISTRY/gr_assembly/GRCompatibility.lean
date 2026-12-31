@@ -3867,4 +3867,118 @@ theorem currents {X V : Type*} [TopologicalSpace X] [AddCommGroup V] [Module ℝ
   constructor <;> linarith
 end Placement
 
+/-! ## Which old distinction is used in a comparison of two orders? -/
+namespace PairReturn
+
+variable {X Y I : Type*} [Fintype X] [Fintype Y]
+variable {K : Type*} [CommRing K]
+
+/-- A list of the visible answers to one old pair, first issued by b,
+    with arbitrary other records in Y and later read by p. -/
+def seen (p : Matrix X Y K) (b : Matrix Y X K) (u : Matrix Y Y K) : Matrix X X K :=
+  p * u * b
+
+/-- Additional answers needed when the earlier issue is replaced by
+    the one chosen for that same visible answer. -/
+def retained (p : Matrix X Y K) (b : Matrix Y X K) (u : Matrix Y Y K) : Matrix X Y K :=
+  p * u - seen p b u * p
+
+def old (p : Matrix X Y K) (b : Matrix Y X K) (u v : Matrix Y Y K) :=
+  seen p b u * seen p b v - seen p b v * seen p b u
+
+def more (p : Matrix X Y K) (b : Matrix Y X K) (u v : Matrix Y Y K) :=
+  (retained p b u * v - retained p b v * u) * b
+
+theorem two (p : Matrix X Y K) (b : Matrix Y X K) (u v : Matrix Y Y K) :
+    seen p b (u*v - v*u) = old p b u v + more p b u v := by
+  simp only [old, more, retained, seen, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_assoc]
+  abel
+
+theorem issued_again (p : Matrix X Y K) (b : Matrix Y X K) (u : Matrix Y Y K) :
+    retained p b u = 0 ↔ p * u = p * u * (b * p) := by
+  rw [retained, sub_eq_zero, seen, ← Matrix.mul_assoc]
+
+theorem same_answer [DecidableEq X] (p : Matrix X Y K) (b : Matrix Y X K)
+    (back : p*b = 1) (u : Matrix Y Y K) (needs : retained p b u ≠ 0) :
+    ∃ y : Y, (∀ x, p x y = (p * (b * p)) x y) ∧
+      ∃ x, (p*u) x y ≠ (p*u*(b*p)) x y := by
+  have neq := mt (issued_again p b u).mpr needs
+  have eq : p * (b*p) = p := by rw [← Matrix.mul_assoc,back,Matrix.one_mul]
+  by_contra h
+  apply neq
+  ext x y
+  by_contra n
+  exact h ⟨y,by simp [eq],x,n⟩
+
+theorem earlier_zero (p : Matrix X Y K) (b : Matrix Y X K) (u v : Matrix Y Y K) :
+    (old p b u v).trace = 0 := by
+  simp only [old, Matrix.trace_sub, Matrix.trace_mul_comm (seen p b u), sub_self]
+
+def series (p : Matrix X Y K) (b : Matrix Y X K) (s : Finset I)
+    (u v : I → Matrix Y Y K) :=
+  ∑ i ∈ s, seen p b (u i * v i - v i * u i)
+
+theorem trace_kept (p : Matrix X Y K) (b : Matrix Y X K) (s : Finset I)
+    (u v : I → Matrix Y Y K) :
+    (series p b s u v).trace = (∑ i ∈ s, more p b (u i) (v i)).trace := by
+  simp only [series, two, Matrix.trace_sum, Matrix.trace_add, earlier_zero, zero_add]
+
+theorem only_old (p : Matrix X Y K) (b : Matrix Y X K) (s : Finset I)
+    (u v : I → Matrix Y Y K) (j : Matrix X X K)
+    (answers : ∀ i ∈ s, retained p b (u i) = 0 ∧ retained p b (v i) = 0)
+    (pass : ∀ i ∈ s, Commute (seen p b (u i)) j ∧ Commute (seen p b (v i)) j) :
+    (series p b s u v).trace = 0 ∧ Commute (series p b s u v) j := by
+  have h : series p b s u v = ∑ i ∈ s, old p b (u i) (v i) := by
+    unfold series
+    refine Finset.sum_congr rfl fun i hi => ?_
+    obtain ⟨a,b'⟩ := answers i hi
+    simp [two,more,a,b']
+  rw [h]
+  constructor
+  · simp [Matrix.trace_sum,earlier_zero]
+  · apply Commute.sum_left
+    intro i hi
+    obtain ⟨c,d⟩ := pass i hi
+    exact (c.mul_left d).sub_left (d.mul_left c)
+
+/-- If old answers suffice, one of two failures is witnessed in the old
+    actions themselves or in information they did not return. -/
+theorem objection (p : Matrix X Y K) (b : Matrix Y X K) (s : Finset I)
+    (u v : I → Matrix Y Y K) (j : Matrix X X K)
+    (fails : (series p b s u v).trace ≠ 0 ∨ ¬Commute (series p b s u v) j) :
+    ∃ i ∈ s, ∃ w, (w = u i ∨ w = v i) ∧
+      (retained p b w ≠ 0 ∨ ¬Commute (seen p b w) j) := by
+  by_contra h
+  have each (i : I) (hi : i ∈ s) (w) (hw : w = u i ∨ w = v i) :
+      retained p b w = 0 ∧ Commute (seen p b w) j := by
+    constructor
+    · by_contra e; exact h ⟨i,hi,w,hw,.inl e⟩
+    · by_contra e; exact h ⟨i,hi,w,hw,.inr e⟩
+  obtain ⟨a,c⟩ := only_old p b s u v j
+    (fun i hi => ⟨(each i hi _ (.inl rfl)).1,(each i hi _ (.inr rfl)).1⟩)
+    (fun i hi => ⟨(each i hi _ (.inl rfl)).2,(each i hi _ (.inr rfl)).2⟩)
+  exact fails.elim (fun n => n a) (fun n => n c)
+
+/-- A calculation on all the internal labels has zero trace even if the
+    compression to visible names has a nonzero trace. -/
+theorem other_labels [DecidableEq Y] (p : Matrix X Y K) (b : Matrix Y X K)
+    (u v : Matrix Y Y K) :
+    (seen p b (u*v-v*u)).trace +
+      (((1 : Matrix Y Y K) - b*p)*(u*v-v*u)).trace = 0 := by
+  rw [seen,Matrix.trace_mul_comm,← Matrix.mul_assoc,Matrix.sub_mul,
+      Matrix.one_mul, Matrix.trace_sub, add_sub_cancel, Matrix.trace_sub, Matrix.trace_mul_comm u v]
+  simp
+
+/-- Two old orders sharing a rectangular intermediate label. The
+    reverse passage need not be a second application on visible pairs. -/
+theorem distinct_slots (p : Matrix X Y K) (b : Matrix Y X K)
+    (u v : Matrix Y Y K) :
+    (seen p b (u*v-v*u)).trace = (((v*(b*p)-(b*p)*v)*u)).trace := by
+  rw [seen, Matrix.mul_sub, Matrix.sub_mul, Matrix.trace_sub, Matrix.sub_mul,
+      Matrix.trace_sub, Matrix.trace_mul_comm (p * (u*v)),
+      Matrix.trace_mul_comm (p * (v*u)), ← Matrix.mul_assoc, ← Matrix.mul_assoc,
+      ← Matrix.mul_assoc, ← Matrix.mul_assoc, Matrix.trace_mul_cycle (b*p) u v]
+
+end PairReturn
+
 end D0.GRFinish
