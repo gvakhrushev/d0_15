@@ -1473,4 +1473,147 @@ end History
 
 end Substitute
 
+/-! ## Comparing presentations before choosing a method of transfer -/
+namespace Delivery
+
+variable {V Y : Type*} [AddCommGroup V]
+
+/-- Only two questions on an actual old name. The subtracted copy of x
+is the one already issued, before the new translation was proposed. -/
+theorem end_value (A B : V ≃ Y) (transfer : Y → Y) (x : V)
+    (no_two : ∀ v : V, v = -v → v = 0)
+    (opposite : A.symm (transfer (B (-0))) = -A.symm (transfer (B 0)))
+    (earlier : A.symm (transfer (B (x - x))) = A.symm (transfer (B x)) - x) :
+    transfer (B x) = A x := by
+  rw [neg_zero] at opposite
+  rw [sub_self,no_two _ opposite] at earlier
+  exact A.symm_apply_eq.mp (sub_eq_zero.mp earlier.symm)
+
+/- A translation between presentations may also be determined by
+composition. Here the group records actions on meanings. No topology,
+linearity of the proposed rule or formula for its comparison is given. -/
+variable {G : Type*} [Group G]
+
+structure Compare (G : Type*) [Group G] where
+  way : G → G → G
+  via : ∀ a b c, way a b * way b c = way a c
+  before : ∀ a b t, way (a*t) (b*t) = way a b
+  after : ∀ a b t, way (t*a) (t*b) = t * way a b * t⁻¹
+
+def Compare.read (c : Compare G) (x : G) := c.way x 1
+
+theorem Compare.relative (c : Compare G) (a b : G) : c.way a b = c.read (a*b⁻¹) := by
+  rw [← c.before a b b⁻¹, mul_inv_cancel]; rfl
+
+theorem Compare.product (c : Compare G) (a b : G) :
+    c.read (a*b) = c.read a * c.read b := by
+  have e := c.before a 1 b
+  rw [one_mul] at e
+  unfold read
+  rw [← c.via (a*b) b 1,e]
+
+theorem Compare.inverse (c : Compare G) (a : G) : c.read a⁻¹ = (c.read a)⁻¹ := by
+  have e : c.read 1 = 1 := by
+    apply mul_left_cancel (a := c.read 1)
+    rw [← c.product,one_mul,mul_one]
+  exact inv_eq_of_mul_eq_one_right (by rw [← c.product,mul_inv_cancel,e] :
+    c.read a * c.read a⁻¹ = 1) |>.symm
+
+theorem Compare.natural (c : Compare G) (x t : G) :
+    c.read (t*x*t⁻¹) = t * c.read x * t⁻¹ := by
+  simpa only [Compare.read, mul_one, c.relative (t*x) t] using c.after x 1 t
+
+theorem Compare.fixes (c : Compare G) (t x : G) :
+    (t⁻¹*c.read t) * c.read x = c.read x * (t⁻¹*c.read t) := by
+  have k := c.natural x t
+  rw [c.product,c.product,c.inverse] at k
+  calc
+    _ = t⁻¹ * (c.read t * c.read x * (c.read t)⁻¹) * c.read t := by
+      simp only [mul_assoc,inv_mul_cancel,mul_one]
+    _ = _ := by rw [k]; simp only [mul_assoc,inv_mul_cancel_left]
+
+/-- Only the conjugates of one observed response need to have
+trivial common centralizer. -/
+theorem Compare.forced (c : Compare G) (x : G)
+    (separates : ∀ d : G,
+      (∀ t, d * (t * c.read x * t⁻¹) = t * c.read x * t⁻¹ * d) → d = 1)
+    (a b : G) : c.way a b = a*b⁻¹ := by
+  have apply_one (v : G) : c.read v = v := by
+    have k := separates (v⁻¹*c.read v)
+      (fun t => by rw [← c.natural]; exact c.fixes _ _)
+    exact (inv_mul_eq_one.mp k).symm
+  rw [c.relative,apply_one]
+
+
+/-- Use a comparison inside a longer proof, on the same old starts.
+Composing the old uses or moving their names must give the same
+conjugation. The set of such uses can be small. -/
+theorem from_tests {J : Type*} (target issued : G) (act : J → G)
+    (interior : ∀ j, issued * act j * issued⁻¹ = target * act j * target⁻¹)
+    (separates : ∀ d, (∀ j, d * act j = act j * d) → d = 1) :
+    issued = target := by
+  have k := separates (target⁻¹ * issued) (fun j => by
+    calc
+      _ = target⁻¹ * (issued * act j * issued⁻¹) * issued := by
+        simp only [mul_assoc,inv_mul_cancel,mul_one]
+      _ = _ := by rw [interior]; simp only [mul_assoc,inv_mul_cancel_left])
+  exact (inv_mul_eq_one.mp k).symm
+
+/-- It even suffices to preserve a test which was ineffective on the
+old name. This form includes transfers which need not be bijections. -/
+theorem silent {J X : Type*} (act : J → X → X)
+    (separates : ∀ x y, x ≠ y → ∃ j, act j x = x ∧ act j y ≠ y)
+    (x y : X) (same : ∀ j, act j x = x → act j y = y) : x = y := by
+  by_contra diff
+  obtain ⟨j,h,n⟩ := separates x y diff
+  exact n (same j h)
+
+/-- A controlled opposition of two different old answers. -/
+def ask {I : Type*} [DecidableEq I] (i j : I) (b : Bool) (x : I → Bool) :=
+  fun k => if k = j ∧ x i = b then !(x k) else x k
+
+theorem twice {I : Type*} [DecidableEq I] (i j : I) (d : i ≠ j) (b : Bool) :
+    Function.Involutive (ask i j b) := by
+  intro x
+  funext k
+  by_cases e : k = j <;> by_cases h : x i = b <;> simp [ask,d,e,h]
+
+/-- Each required contrast can be exhibited by a *single* old
+controlled opposition. No general symmetry group is postulated. -/
+theorem detects {I : Type*} [DecidableEq I] [Nontrivial I]
+    (x y : I → Bool) (d : x ≠ y) :
+    ∃ i j b, i ≠ j ∧ ask i j b x = x ∧ ask i j b y ≠ y := by
+  obtain ⟨i,h⟩ : ∃ i, x i ≠ y i := by
+    by_contra! bad
+    exact d (funext bad)
+  obtain ⟨j,hj⟩ := exists_ne i
+  refine ⟨i,j,y i,hj.symm,?_,?_⟩
+  · funext k; simp [ask,h]
+  · intro e
+    have bad := congrFun e j
+    simp [ask] at bad
+
+def request {I : Type*} [DecidableEq I] (i j : I) (d : i ≠ j) (b : Bool) :
+    Equiv.Perm (I → Bool) :=
+  ⟨ask i j b,ask i j b,twice i j d b,twice i j d b⟩
+
+theorem unique {I : Type*} [DecidableEq I] [Nontrivial I]
+    (target issued : Equiv.Perm (I → Bool))
+    (interior : ∀ i j (d : i ≠ j) b,
+      issued * request i j d b * issued⁻¹ = target * request i j d b * target⁻¹) :
+    issued = target := by
+  apply Equiv.ext
+  intro x
+  by_contra ne
+  have diff : x ≠ target.symm (issued x) := fun e =>
+    ne (target.eq_symm_apply.mp e).symm
+  obtain ⟨i,j,b,d,eq,une⟩ := detects x _ diff
+  have k := DFunLike.congr_fun (interior i j d b) (issued x)
+  change issued (ask i j b (issued.symm (issued x))) =
+    target (ask i j b (target.symm (issued x))) at k
+  rw [Equiv.symm_apply_apply,eq] at k
+  exact une (target.eq_symm_apply.mpr k.symm)
+
+end Delivery
+
 end D0.Foundation.ComparisonExchange
