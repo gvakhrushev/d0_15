@@ -914,13 +914,19 @@ formalizes the contracted Bianchi integrating-factor reduction
 ($B = -105/16$), pointwise stability, and `[EffectiveEpi]` lifting;
 [CondensedTwoVerifierGRMasterBridge](../03_FORMALIZATION/D0/Condensed/CondensedTwoVerifierGRMasterBridge.lean)
 composes the five condensed model modules with a four-way
-negative-control matrix; and
+negative-control matrix;
 [CausalIntervalAndGeodesicCurvatureClosure](../03_FORMALIZATION/D0/Condensed/CausalIntervalAndGeodesicCurvatureClosure.lean)
 formalizes the causal-interval chain and variance inversions,
 five-geodesic inverse-metric resolution, four-ray Lorentzian no-go, and
-boost-2 trace noise floor. These modules check the algebraic and
-condensed wiring inside `D0.Condensed`; physical apparatus identification
-and external review remain open (`GR_closed=false`).
+boost-2 trace noise floor; and
+[M1ToLovelockEinsteinDerivation](../03_FORMALIZATION/D0/Condensed/M1ToLovelockEinsteinDerivation.lean)
+formalizes the 4D Palatini variation with boundary divergence, 4D
+Lovelock uniqueness and Gauss–Bonnet vanishing (with a 5D non-vanishing
+control and an explicit position-dependent curved 4D metric witness),
+positive coupling under the resource-closed bound, and `[EffectiveEpi]`
+descent. These modules check the algebraic, variational, and condensed
+wiring inside `D0.Condensed`; physical apparatus identification and
+external review remain open (`GR_closed=false`).
 
 ## 7. How to review this draft
 
