@@ -337,7 +337,7 @@ These equations use the external electron mass and the stipulated count 38. The 
 \Lambda_{\rm act}=\frac{h}{\tau_0}=38m_ec^2.
 ```
 
-For the conversion to SI units, [`SICalibrationClosure.lean`](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean#L5-L35) separates `DimensionlessCoreTraces` from `ExternalSICalibration`. Its function `derive_physical_observables` copies $H_0,G_N,\Lambda$ from the supplied calibration
+For the conversion to SI units, [`SICalibrationClosure.lean`](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean#L6-L36) separates `DimensionlessCoreTraces` from `ExternalSICalibration`. Its function `derive_physical_observables` copies $H_0,G_N,\Lambda$ from the supplied calibration
 and forms $c_0 a_0+c_2 a_2$. The two coefficients also come from the calibration. In the [original interface](https://github.com/gvakhrushev/d0_15/blob/bd83e142ca3928c913b78b53a0de05d2f6215c72/03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean#L48-L79), `CoreProducesSIConstants` is defined as false. Its negation follows from that definition.
 
 The numerical proposal in [§07.7](#077-a-depth-proposal-and-its-newton-comparison) does compute a value for $G_N$ from the electron calibration and a proposed depth. It must be tested independently of the general interface.
@@ -1377,7 +1377,7 @@ The numerical coefficient of a heat expansion also depends on the heat variable 
 $\Theta(u)$ by $\Theta(au)$. The coefficient of $u^k$ is then multiplied by $a^k$. A ratio measured on the spectrum in one
 normalization has to be converted before comparison with another spectrum.
 
-[`DimensionlessCoreTraces` and `ExternalSICalibration`](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean#L5-L35) store separate inputs. The calibrated action is $c_0 a_0+c_2 a_2$.
+[`DimensionlessCoreTraces` and `ExternalSICalibration`](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean#L6-L36) store separate inputs. The calibrated action is $c_0 a_0+c_2 a_2$.
 One may form $a_0/a_2$ for $a_2\ne0$ and $c_0/c_2$ for $c_2\ne0$.
 The function `derive_physical_observables` copies $H_0$, $G_N$ and $\Lambda$ from the calibration record. Neither ratio fixes those fields. [Book 08 §08.39](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0839-si-calibration) holds both coefficients and the core fixed while varying the three outputs.
 

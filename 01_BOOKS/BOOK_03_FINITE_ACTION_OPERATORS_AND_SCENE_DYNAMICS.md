@@ -611,7 +611,7 @@ The last combination equals $D_L^{-2}$ by substituting the two length formulas.
 =\frac{c^2h^2}{D_L^2\Lambda_{\rm act}^2}.
 ```
 
-The **External Unit Convention Map** ([`SICalibrationClosure.lean`](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean#L5-L35))
+The **External Unit Convention Map** ([`SICalibrationClosure.lean`](../03_FORMALIZATION/D0/Bridge/SICalibrationClosure.lean#L6-L36))
 records the external unit inputs. `derive_physical_observables` accepts
 `DimensionlessCoreTraces` and `ExternalSICalibration`,
 copies $H_0,G_N,\Lambda$ verbatim from the latter into
