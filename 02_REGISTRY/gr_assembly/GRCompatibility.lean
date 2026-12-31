@@ -2544,4 +2544,196 @@ theorem obstruction (F : Family) (limits : F.Limits)
 
 end Double
 
+
+namespace SignedCases
+
+open D0.Foundation.DirectedObjections
+
+/-- All ways to read an occurrence on the two old orders. No value on
+the other arguments is specified. The two presentations can place the
+old occurrence at entirely different ranks. -/
+structure Uses (q : Reading) where
+  start : Fin q.size → Evidence
+  question : Fin q.size → Evidence → Bool
+  initial : Equiv.Perm (Fin q.size)
+  terminal : Equiv.Perm (Fin q.size)
+  current : ∀ i, initial i ∈ q.left ↔ question i (start i) = true
+  opposite : ∀ i, terminal i ∈ q.right ↔ question i (reverseSign (start i)) = true
+
+variable {q : Reading}
+
+/-- The number already essential for the single supplied question and
+its old continuations, before considering any additional observations. -/
+def separates (f : Evidence → Bool) :=
+  ∀ x y, Test.same f x y → x = y
+
+theorem alternatives (f : Evidence → Bool) :
+    separates f ↔ ∃ u, f u ≠ f (reverseSign u) := by
+  constructor
+  · intro all
+    by_contra! agrees
+    have h : Test.same f (false,0) (reverseSign (false,0)) := by
+      intro w
+      have step : ∀ v t, Test.act v (reverseSign t) = reverseSign (Test.act v t) :=
+        by decide +kernel
+      rw [step, ← agrees]
+    exact opposite_answer _ (all _ _ h)
+  · rintro ⟨u, yes⟩ x y same
+    by_contra diff
+    exact yes (Test.collapses x y diff same u)
+
+noncomputable def Uses.allCases (u : Uses q) : Finset (Fin q.size) := by
+  classical
+  exact Finset.univ.filter fun i => separates (u.question i)
+
+/-- Every changed term requires the full list of distinctions, not
+merely a different spelling of the two old answers. -/
+theorem Uses.bound (u : Uses q) :
+    |(q.left.card : ℤ) - q.right.card| ≤ (u.allCases.card : ℤ) := by
+  classical
+  let l := q.left.map u.initial.symm.toEmbedding
+  let r := q.right.map u.terminal.symm.toEmbedding
+  have ok : ∀ i ∉ u.allCases, i ∈ l ↔ i ∈ r := by
+    intro i hie
+    have yes : ¬separates (u.question i) := by simpa [Uses.allCases] using hie
+    rw [alternatives] at yes
+    push Not at yes
+    simpa [l,r] using (u.current i).trans
+      ((iff_of_eq (congrArg (· = true) (yes (u.start i)))).trans (u.opposite i).symm)
+  have limits := D0GRExecution.kept_count_bound l r u.allCases ok
+  simp only [l,r,Finset.card_map] at limits
+  rw [abs_le]
+  omega
+
+theorem Uses.information {ι H : Type} [Fintype ι] [Fintype H] (u : Uses q)
+    (i : Fin q.size) (hi : i ∈ u.allCases)
+    (store : (ι → Evidence) → H)
+    (use : ∀ x y, store x = store y → ∀ k, Test.same (u.question i) (x k) (y k)) :
+    16 ^ Fintype.card ι ≤ Fintype.card H := by
+  classical
+  have h : separates (u.question i) := by simpa [Uses.allCases] using hi
+  obtain ⟨z, diff⟩ := (alternatives _).mp h
+  exact Test.many (fun _ => z) (fun _ => u.question i) (fun _ => diff) store use
+
+/-- A violation forces these applications under *every* continuation
+of the two old values, even though the initial word may be chosen anew
+at every old occurrence. -/
+theorem from_failure (F : Family) (limits : F.Limits)
+    (t : F.Tape) (x : F.Field) (tends : F.tends t x)
+    (right : ∀ n, Function.RightInverse (F.stage t n).lift (F.stage t n).project)
+    (fails : ¬F.solves x) :
+    ∃ n c i sign, let q := F.question t n c i sign
+                  ¬q.bound ∧ ∀ u : Uses q, q.last.card < u.allCases.card := by
+  obtain ⟨n, c, i, sign, bad, _⟩ := Orders.measured_obstruction F limits t x tends right fails
+  refine ⟨n,c,i,sign,bad,?_⟩
+  intro u
+  have eq := abs_le.mp u.bound
+  apply lt_of_not_ge
+  intro e
+  apply bad
+  unfold Reading.bound
+  omega
+
+/-- Use exactly the lists and signs of the original GR proof.
+One answered distinction is enough. Multiplication by its nonzero
+difference is the same on every quadruple. -/
+theorem one_origin {I J K L : Type} [Fintype I] [Fintype J] [Fintype K] [Fintype L]
+    (s : Bool) (a : I → D0.Omega8) (c : J → D0.Omega8)
+    (d : K → D0.Omega8) (b : L → D0.Omega8) (f : Evidence → ℤ) (x : Evidence) :
+    (∑ i, ∑ j, ∑ k, ∑ l, Point.read f x (label s (a i)) (label s (c j))
+        (label s (d k)) (label s (b l))) =
+      Orders.determinant s a c d b * Point.polarity f x := by
+  rw [← Orders.response_sum]
+  simp only [Finset.sum_mul, Point.first_order]
+
+/-- The full input contrast uses the same single origin as the
+symmetric form. A proposed discrepancy can be checked by a single
+old order on a single quadruple. -/
+theorem origin_or_objection {I J K L : Type} [Fintype I] [Fintype J] [Fintype K] [Fintype L]
+    (s : Bool) (a : I → D0.Omega8) (c : J → D0.Omega8)
+    (d : K → D0.Omega8) (b : L → D0.Omega8) (f : Evidence → ℤ) (x : Evidence)
+    (offered : I → J → K → L → ℤ)
+    (different : (∑ i, ∑ j, ∑ k, ∑ l, offered i j k l) ≠
+      Orders.determinant s a c d b * Point.polarity f x) :
+    ∃ i j k l, offered i j k l ≠ Point.read f x (label s (a i)) (label s (c j))
+      (label s (d k)) (label s (b l)) := by
+  by_contra! no
+  apply different
+  simpa only [no] using one_origin s a c d b f x
+
+/-! Reading the outer polarity as the dependency of one conditional
+continuation. The two rows use the same old unsigned name. -/
+namespace Rows
+
+open D0GRExecution D0.Claims
+
+def atRow (x : Evidence) (b : Bool) := withVerdict (b && x.1) x.2
+def sign (x : Evidence) (b : Bool) := (atRow x b).val % 2 == 1
+def unsigned (x : Evidence) := x.2.val / 2
+def cross (x : Evidence) : Evidence := (x.1,withVerdict x.1 x.2)
+def discharge (b : Bool) (x : Evidence) :=
+  if b then reverseSign (Point.outside x) else Point.outside x
+
+theorem dependency (x : Evidence) : (sign x false ^^ sign x true) = x.1 := by
+  revert x
+  decide +kernel
+
+theorem identified (x y : Evidence) (name : unsigned x = unsigned y)
+    (rows : ∀ i, sign x i = sign y i) : x = y := by
+  revert x y
+  decide +kernel
+
+theorem swap (x : Evidence) (b : Bool) :
+    atRow (cross x) b = atRow x (!b) := by
+  revert x b
+  decide +kernel
+
+theorem old (x : Evidence) (b : Bool) :
+    unsigned (discharge b x) = unsigned x ∧
+    sign (discharge b x) = marked (sign x) b true := by
+  refine ⟨?_, ?_⟩
+  · revert x b
+    decide +kernel
+  · funext i
+    revert x b i
+    decide +kernel
+
+theorem unique (x y : Evidence) (b : Bool) (same : unsigned y = unsigned x)
+    (effect : sign y = marked (sign x) b true) : y = discharge b x :=
+  identified _ _ (same.trans (old x b).1.symm)
+    (congrFun (effect.trans (old x b).2.symm))
+
+theorem two_uses (v : Bool × Bool) (x : Evidence) (m b : Bool) :
+    pass_pair (sign (discharge b x) m) (pass_pair (sign x m) v) =
+    pass_pair (m != b) v := by
+  rw [(old x b).2]
+  rcases v with ⟨a,c⟩
+  simpa using paired_switch a c m b true true (sign x)
+
+theorem last (x : Evidence) :
+    command 0 x = discharge false (cross x) := by
+  revert x
+  decide +kernel
+
+theorem other (r : Fin 4) (hr : r ≠ 0) (x : Evidence) (b : Bool) :
+    atRow (Point.gamma r x) b = Q8.mul (D0.Foundation.DirectedObjections.mark r) (atRow x (!b)) := by
+  revert r hr x b
+  decide +kernel
+
+theorem change_at_zero (x : Evidence) :
+    Point.gamma 0 x = discharge false x := rfl
+
+theorem only_close (u : Evidence → Evidence)
+    (h : ∀ x, u (Point.gamma 0 (Point.gamma 1 (Point.gamma 2 (Point.gamma 3 x)))) = x)
+    (x : Evidence) :
+    sign (u x) = marked (fun i => sign x (!i)) false true := by
+  have swapSign : sign (cross x) = fun i => sign x (!i) := by
+    funext i
+    simp only [sign, swap]
+  rw [Point.unique_close u h,last,(old (cross x) false).2,swapSign]
+
+end Rows
+
+end SignedCases
+
 end D0.GRFinish

@@ -570,4 +570,317 @@ theorem truth_questions (s : Bool) :
     _ = extend (label s a) (label s (run (cyclic s) w a)) (label s d) := by rw [vc, wc]
     _ = _ := by rw [hy, hy, extend_word]
 
+/-! ## A single change detected in a subsequent proof forces all sixteen cases -/
+namespace Test
+
+/-- A word of length at most two in the four old commands. -/
+abbrev Trial := Option (Fin 4) × Option (Fin 4)
+
+def fire : Option (Fin 4) → Evidence → Evidence
+  | none => id
+  | some i => command i
+
+def act (w : Trial) (x : Evidence) := fire w.1 (fire w.2 x)
+
+def right (d : Fin 8) (x : Evidence) : Evidence := (x.1, Q8.mul x.2 d)
+
+theorem right_act (w : Trial) (d : Fin 8) (x : Evidence) :
+    act w (right d x) = right d (act w x) := by
+  have one : ∀ i : Option (Fin 4), ∀ g y, fire i (right g y) = right g (fire i y) :=
+    by decide +kernel
+  unfold act
+  rw [one,one]
+
+/-- Every name except one can be reached within two steps. -/
+theorem reaches (x z : Evidence) (ok : z ≠ reverseSign (command 0 x)) :
+    ∃ w : Trial, act w x = z := by
+  revert x z
+  decide +kernel
+
+/-- An even word can multiply both versions by any one old name. -/
+theorem diagonal (g : Fin 8) :
+    ∃ w : Trial, ∀ x, act w x = (x.1, Q8.mul g x.2) := by
+  revert g
+  decide +kernel
+
+def edge (x y u v : Evidence) : Prop := (x = u ∧ y = v) ∨ (y = u ∧ x = v)
+
+instance (x y u v : Evidence) : Decidable (edge x y u v) := by
+  unfold edge
+  infer_instance
+
+/-- When the versions differ, a short extra word links each requested
+pair of opposite names to one common answer on the other version. -/
+theorem cross (p : Bool) (d u : Fin 8) :
+    ∃ w : Trial,
+    let a := act w (p,0)
+    let b := act w (!p,d)
+    edge a b (p,u) (reverseSign (!p,Q8.mul u d)) ∨
+    edge a b (reverseSign (p,u)) (!p,Q8.mul u d) := by
+  revert p d u
+  decide +kernel
+
+variable {Y : Type} {f : Evidence → Y}
+
+def same (f : Evidence → Y) (x y : Evidence) := ∀ w : Trial, f (act w x) = f (act w y)
+
+theorem edge_agrees {x y u v : Evidence} (e : edge x y u v) (yes : f x = f y) :
+    f u = f v := by
+  rcases e with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
+  · exact yes
+  · exact yes.symm
+
+/-- On the same version, the two terminal names differ by a fixed
+right multiplication. Its first or second power reverses the sign.
+Of the two possible arcs between opposite signs one avoids the
+single start unavailable within two steps. -/
+theorem on_side (p : Bool) (d : Fin 8) (diff : d ≠ 0)
+    (test : same f (p,0) (p,d)) (z : Evidence) :
+    f z = f (reverseSign z) := by
+  let stop := reverseSign (command 0 (p,0))
+  have first (u : Evidence) (ok : u ≠ stop) : f u = f (right d u) := by
+    obtain ⟨w,rfl⟩ := reaches (p,0) u ok
+    rw [← right_act]
+    have a : right d (p,0) = (p,d) := (show ∀ a b, right b (a,0) = (a,b) from by decide +kernel) p d
+    rw [a]
+    exact test w
+  have covers (x m : Evidence) (a : Fin 8) (ne : a ≠ 0) :
+      (x ≠ m ∧ (right a x = reverseSign x ∨
+        (right a x ≠ m ∧ right a (right a x) = reverseSign x))) ∨
+      (reverseSign x ≠ m ∧ (right a (reverseSign x) = x ∨
+        (right a (reverseSign x) ≠ m ∧ right a (right a (reverseSign x)) = x))) := by
+    have dx := opposite_answer x
+    by_cases cen : a = 1
+    · have e : ∀ u, right 1 u = reverseSign u := by decide +kernel
+      by_cases xm : x = m
+      · exact .inr ⟨xm ▸ dx.symm, .inl (by rw [cen,e,reverse_twice])⟩
+      · exact .inl ⟨xm,.inl (by rw [cen,e])⟩
+    have period : ∀ b u, b ≠ 0 → b ≠ 1 → right b (right b u) = reverseSign u := by decide +kernel
+    have four : ∀ b u, b ≠ 0 → b ≠ 1 →
+        right b (reverseSign u) ≠ u ∧ right b u ≠ reverseSign u ∧
+        right b u ≠ right b (reverseSign u) := by decide +kernel
+    obtain ⟨e₁,e₂,e₃⟩ := four a x ne cen
+    by_cases xm : x = m
+    · subst m
+      exact .inr ⟨dx.symm,.inr ⟨e₁,(period _ _ ne cen).trans (reverse_twice x)⟩⟩
+    by_cases ym : right a x = m
+    · subst m
+      exact .inr ⟨e₂.symm,.inr ⟨e₃.symm,(period _ _ ne cen).trans (reverse_twice x)⟩⟩
+    exact .inl ⟨xm,.inr ⟨ym,period _ _ ne cen⟩⟩
+  rcases covers z stop d diff with ⟨ok,dir|⟨more,dir⟩⟩|⟨ok,dir|⟨more,dir⟩⟩
+  · exact (first z ok).trans (congrArg f dir)
+  · exact (first z ok).trans ((first _ more).trans (congrArg f dir))
+  · exact ((first _ ok).trans (congrArg f dir)).symm
+  · exact ((first _ ok).trans ((first _ more).trans (congrArg f dir))).symm
+
+theorem across (p : Bool) (d : Fin 8) (test : same f (p,0) (!p,d)) (z : Evidence) :
+    f z = f (reverseSign z) := by
+  have both (u : Fin 8) : f (p,u) = f (!p,Q8.mul u d) := by
+    obtain ⟨w,eq⟩ := diagonal u
+    have e := test w
+    rw [eq,eq] at e
+    have unit : ∀ v, Q8.mul v 0 = v := by decide +kernel
+    simpa only [unit] using e
+  have flip : ∀ a b, Q8.mul (Q8.mul 1 a) b = Q8.mul 1 (Q8.mul a b) := by decide +kernel
+  have one (u : Fin 8) : f (p,u) = f (reverseSign (p,u)) := by
+    have other : f (reverseSign (p,u)) = f (reverseSign (!p,Q8.mul u d)) := by
+      simpa only [reverseSign,flip] using both (Q8.mul 1 u)
+    obtain ⟨w,h|h⟩ := cross p d u
+    · exact (edge_agrees h (test w)).trans other.symm
+    · exact (both u).trans (edge_agrees h (test w)).symm
+  rcases z with ⟨side,g⟩
+  have h : side = p ∨ side = !p := by cases side <;> cases p <;> decide
+  rcases h with rfl|rfl
+  · exact one _
+  have onto : ∀ a b, ∃ c, Q8.mul c a = b := by decide +kernel
+  obtain ⟨u,rfl⟩ := onto d g
+  apply (both u).symm.trans
+  apply (one u).trans
+  simpa only [reverseSign,flip] using both (Q8.mul 1 u)
+
+/-- No distribution on the starts is used. The continuation can be
+chosen after any two names have been supplied. -/
+theorem separate (z : Evidence) (changes : f z ≠ f (reverseSign z))
+    (x y : Evidence) (different : x ≠ y) :
+    ∃ w : Trial, f (act w x) ≠ f (act w y) := by
+  by_contra! fails
+  obtain ⟨p,g⟩ := x
+  let read := f ∘ right g
+  have onto : ∀ a b : Evidence, ∃ d, right a.2 (b.1,d) = b := by decide +kernel
+  obtain ⟨d,ey⟩ := onto (p,g) y
+  have ex : right g (p,0) = (p,g) := (show ∀ q a, right a (q,0) = (q,a) from by decide +kernel) p g
+  have eq : same read (p,0) (y.1,d) := by
+    intro w
+    simp only [read, Function.comp_apply, ← right_act, ex]
+    change right g (y.1,d) = y at ey
+    rw [ey]
+    exact fails w
+  have all (a : Evidence) : read a = read (reverseSign a) := by
+    by_cases h : y.1 = p
+    · rw [h] at eq ey
+      apply on_side p d _ eq
+      intro e
+      subst d
+      exact different (ex.symm.trans ey)
+    have k : y.1 = !p := by cases e : y.1 <;> cases p <;> simp_all
+    rw [k] at eq
+    exact across p d eq a
+  obtain ⟨b,ez⟩ := onto (p,g) z
+  change right g (z.1,b) = z at ez
+  have flip : ∀ a u, right a (reverseSign u) = reverseSign (right a u) := by decide +kernel
+  apply changes
+  simpa only [read,Function.comp_apply, flip,ez] using all (z.1,b)
+
+/-- Even a distributed record with arbitrary codes must retain all
+the distinctions when it can serve the nominated continuations. -/
+theorem faithful {H : Type} (z : Evidence) (changes : f z ≠ f (reverseSign z))
+    (store : Evidence → H)
+    (use : ∀ x y, store x = store y → same f x y) :
+    Function.Injective store := by
+  intro x y e
+  by_contra diff
+  obtain ⟨w,bad⟩ := separate z changes x y diff
+  exact bad (use x y e w)
+
+/-- The continuation may select a single location. No additive
+assumption about the storage or independence of the readers. -/
+theorem many {ι H : Type} [Fintype ι] [Fintype H]
+    (z : ι → Evidence) (test : ι → Evidence → Y)
+    (changes : ∀ i, test i (z i) ≠ test i (reverseSign (z i)))
+    (store : (ι → Evidence) → H)
+    (use : ∀ x y, store x = store y → ∀ i, same (test i) (x i) (y i)) :
+    16 ^ Fintype.card ι ≤ Fintype.card H := by
+  classical
+  have inj : Function.Injective store := by
+    intro x y e
+    funext i
+    by_contra diff
+    obtain ⟨w,bad⟩ := separate (z i) (changes i) (x i) (y i) diff
+    exact bad (use x y e i w)
+  have size := Fintype.card_le_of_injective _ inj
+  rw [Fintype.card_fun, show Fintype.card Evidence = 16 from by decide] at size
+  exact size
+
+/-- If a use differs at any point from its opposite, identifying
+even one pair destroys at least one application. No soundness claim
+about a particular device is needed. -/
+theorem collapses (x y : Evidence) (different : x ≠ y) (indist : same f x y) :
+    ∀ z, f z = f (reverseSign z) := by
+  intro z
+  by_contra e
+  obtain ⟨w,h⟩ := separate z e x y different
+  exact h (indist w)
+
+/-- A single extra command is not a sufficient uniform length.
+The question here is equality to one given old name. -/
+theorem one_may_not_suffice :
+    ∃ z x y : Evidence, x ≠ y ∧ reverseSign z ≠ z ∧
+      ∀ i : Option (Fin 4), (fire i x = z ↔ fire i y = z) := by
+  decide +kernel
+
+end Test
+
+/-! ## One opposite verdict fixes the form and the oriented volume
+
+Deny the outer thesis without also changing the proof used against
+it. This pure reversal has square one, unlike an evaluation of the
+nested question. The latter has square equal to central opposition.
+-/
+namespace Point
+
+def outside (x : Evidence) : Evidence := (!x.1,x.2)
+def gamma (r : Fin 4) (x : Evidence) := if r = 0 then outside x else command r x
+
+theorem old_word (x : Evidence) :
+    outside x = command 1 (command 2 (command 3 (command 0 x))) := by
+  revert x
+  decide +kernel
+
+theorem times (r : Fin 4) (x : Evidence) :
+    gamma r (gamma r x) = if r = 0 then x else reverseSign x := by
+  revert r x
+  decide +kernel
+
+theorem crosses (r t : Fin 4) (ne : r ≠ t) (x : Evidence) :
+    gamma r (gamma t x) = reverseSign (gamma t (gamma r x)) := by
+  revert r t ne x
+  decide +kernel
+
+theorem outside_all (r : Fin 4) (x : Evidence) :
+    command 0 (gamma r x) = reverseSign (gamma r (command 0 x)) := by
+  revert r x
+  decide +kernel
+
+def polarity (f : Evidence → ℤ) (x : Evidence) := f x - f (reverseSign x)
+
+theorem opposite (f : Evidence → ℤ) (x : Evidence) :
+    polarity f (reverseSign x) = -polarity f x := by
+  simp [polarity,reverse_twice]
+
+def form (r t : Fin 4) : ℤ := if r = t then (if r = 0 then 1 else -1) else 0
+
+/-- The cross terms cancel before using a sum or trace over the starts. -/
+theorem metric (f : Evidence → ℤ) (x : Evidence) (r t : Fin 4) :
+    polarity f (gamma r (gamma t x)) + polarity f (gamma t (gamma r x))
+    = 2 * form r t * polarity f x := by
+  by_cases e : r = t
+  · subst t
+    rw [times]
+    by_cases e : r = 0
+    · simp [form,e,two_mul]
+    · simp [form,e,opposite]; ring
+  rw [crosses _ _ e, opposite]
+  simp [form,e]
+
+/-- The final operation is determined on *all* names by closing
+the four distinct positive roles in their old order. -/
+theorem close (x : Evidence) :
+    command 0 (gamma 0 (gamma 1 (gamma 2 (gamma 3 x)))) = x := by
+  revert x
+  decide +kernel
+
+theorem unique_close (u : Evidence → Evidence)
+    (h : ∀ x, u (gamma 0 (gamma 1 (gamma 2 (gamma 3 x)))) = x) :
+    u = command 0 := by
+  funext x
+  have inv : ∀ y, gamma 0 (gamma 1 (gamma 2 (gamma 3 (command 0 y)))) = y :=
+    by decide +kernel
+  simpa only [inv] using h (command 0 x)
+
+def role : Fin 8 → Fin 4 := ![0,0,3,3,1,1,2,2]
+
+def issue (a : Fin 8) (x : Evidence) : Evidence :=
+  if a.val % 2 = 0 then gamma (role a) x else reverseSign (gamma (role a) x)
+
+def allRoles (a c d b : Fin 8) : Bool :=
+  (role a != role c) && (role a != role d) && (role a != role b) &&
+  (role c != role d) && (role c != role b) && (role d != role b)
+
+def word (a c d b : Fin 8) (x : Evidence) : Evidence :=
+  command 0 (issue a (issue c (issue d (issue b x))))
+
+theorem old_contrast (a c d b : Fin 8) :
+    if allRoles a c d b then
+      (response a c d b = 1 ∧ ∀ x, word a c d b x = x) ∨
+      (response a c d b = -1 ∧ ∀ x, word a c d b x = reverseSign x)
+    else response a c d b = 0 := by
+  revert a c d b
+  decide +kernel
+
+def read (f : Evidence → ℤ) (x : Evidence) (a c d b : Fin 8) :=
+  if allRoles a c d b then polarity f (word a c d b x) else 0
+
+theorem first_order (f : Evidence → ℤ) (x : Evidence) (a c d b : Fin 8) :
+    read f x a c d b = response a c d b * polarity f x := by
+  have h := old_contrast a c d b
+  unfold read
+  split
+  · rw [if_pos ‹_›] at h
+    rcases h with ⟨e,k⟩|⟨e,k⟩ <;> simp [e,k,opposite]
+  · rw [if_neg ‹_›] at h
+    simp [h]
+
+end Point
+
+
 end D0.Foundation.DirectedObjections

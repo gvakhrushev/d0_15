@@ -146,6 +146,8 @@ def compare(n, read, widths=None, *, closed=False):
             deliveries[i, j] -= 4*h*h*source
     p_old = cut_accounts(e, deliveries, h)
     tensor = cyclic_response(e, curvature)
+    resid = oriented(e, curvature, tensor, exact_sum=closed)
+    print(n, 'sum vs difference', float(max(map(abs, resid))), float(max(map(abs, tensor))))
     cyclic, mark, mismatch = compare_openings(p_old, e, curvature, tensor)
     print(n, "raw cut", float(mark), "difference in paired answers", float(mismatch))
     if closed:
@@ -192,6 +194,147 @@ def left_product(a):
     r, i, j, k = a
     return sp.Matrix([[r, -i, -j, -k], [i, r, -k, j],
                       [j, k, r, -i], [k, -j, i, r]])
+
+
+
+@lru_cache(None)
+def signed_operators():
+    """(В4) on the eight pairs of opposite answers. Rows and columns
+    are the two outer polarities and the four quaternion names.
+    A minus is the opposed name. No spin or metric data are inputs.
+    """
+    q = sp.zeros(4)
+    k = sp.Matrix.vstack(sp.Matrix.hstack(q, -identity),
+                         sp.Matrix.hstack(identity, q))
+    out = sp.Matrix.vstack(sp.Matrix.hstack(q, identity),
+                           sp.Matrix.hstack(identity, q))
+    g = [out]
+    for i in (2, 3, 1):
+        a = left_product(identity[:, i])
+        g.append(sp.diag(a, -a))
+    require(g[1]*g[2]*g[3]*k == out and k*out*g[1]*g[2]*g[3] == sp.eye(8),
+            "pure denial and unique final question")
+    for i, j in product(axes, repeat=2):
+        require(g[i]*g[j]+g[j]*g[i] == 2*eta[i,j]*sp.eye(8), "pairs at every origin")
+        require(k*g[i] == -g[i]*k, "pass the final question")
+    return k, g
+
+
+def gamma(v):
+    return sum((a*g for a, g in zip(v, signed_operators()[1])), sp.zeros(8))
+
+
+def turn(f):
+    """Recover the part fixed by the six angular responses alone."""
+    g = signed_operators()[1]
+    return sum((eta[i, i]*gamma(f[:, i])*g[i] for i in axes), sp.zeros(8))/4
+
+
+
+
+def short_words():
+    """Quantitative form of (В5а) on signed lists. Either a common
+    old question or a signed start generates all readings in two uses.
+    """
+    k, g = signed_operators()
+    letters = [k] + g[1:]
+    words = [sp.eye(8)] + letters + [s*t for s,t in combinations(letters, 2)]
+    x = sp.Matrix(sp.symbols("x:8"))
+    z = sp.diag(1,-1,-1,-1)
+    right = [z * left_product(-identity[:,i]) * z for i in (1,2,3)]
+    q = sp.Matrix.hstack(*(sp.diag(s,s)*x for s in right))
+    d = sp.Matrix.hstack(*(w*x for w in words))
+    require((d*d.T-x.dot(x)*sp.eye(8)-q*q.T).expand()==sp.zeros(8), "two-use lower bound")
+    require((q.T*q-x.dot(x)*sp.eye(3)).expand()==sp.zeros(3), "two-use upper bound")
+    print("all signed sums recoverable with two further uses")
+
+
+def from_rows():
+    """All words act on BOTH conditional answers. Verify recovery from
+    either signed row with no choice of test vector or total trace.
+    """
+    k, g = signed_operators()
+    to_rows = sp.Matrix.vstack(
+        sp.Matrix.hstack(identity, identity),
+        sp.Matrix.hstack(identity, -identity))
+    for i in range(8):
+        for b in (0, 4):
+            projected = sp.Matrix.hstack(*((to_rows*m)[b:b+4, i] for m in g))
+            require(projected.T*projected == identity, "one actual row recovers all four letters")
+    cross = sp.Matrix.vstack(sp.Matrix.hstack(sp.zeros(4),identity),
+                             sp.Matrix.hstack(identity,sp.zeros(4)))
+    change = sp.diag(identity,-identity)
+    require(to_rows*g[0] == change*to_rows and
+            to_rows*k == change*cross*to_rows, "the two switches and the last question")
+    for i in (1,2,3):
+        a = left_product(identity[:,(2,3,1)[i-1]])
+        require(to_rows*g[i] == sp.diag(a,a)*cross*to_rows, "the opposite row")
+
+
+def arbitrary_action():
+    """An unconstrained operation on old names. Angular and final
+    answers extract the same six coefficients, including the signs.
+    Entry by entry this also applies to blocks acting on other records.
+    """
+    k, g = signed_operators()
+    t = sp.Matrix(8, 8, sp.symbols("t:64"))
+    f = sp.Matrix(4, 4, lambda j,i: eta[j,j]*sp.trace(g[j]*(t*g[i]-g[i]*t))/8)
+    require((f.T*eta+eta*f).expand() == sp.zeros(4), "the measured angle is skew")
+    for i, j in product(axes, repeat=2):
+        before = sp.trace(g[j]*(k*t*g[i]-g[i]*k*t))/8
+        formula = -sum(eta[r,r]*volume(identity[:,j],f[:,r],identity[:,r],identity[:,i])
+                       for r in axes)/2
+        require((before-formula).expand()==0, "no angular corrections invisible on old rows")
+    print("all 64 entries of the continued comparison checked")
+
+
+def verify_turn():
+    short_words()
+    from_rows()
+    arbitrary_action()
+    k, g = signed_operators()
+    f = sum((x*m for x,m in zip(sp.symbols("f:6"),basis)), sp.zeros(4))
+    u, z = (sp.Matrix(sp.symbols(name+":4")) for name in ("u","z"))
+    b, v, w = turn(f), gamma(u), gamma(z)
+    require((b*v-v*b-gamma(f*u)).expand() == sp.zeros(8), "issue acting on a vector")
+    expected = sum(eta[i,i]*volume(z,f[:,i],identity[:,i],u) for i in axes)/2
+    exchange = k*b*v-v*k*b
+    require((w*exchange+exchange*w+2*expected*sp.eye(8)).expand() == sp.zeros(8),
+            "the oriented four questions before taking a cyclic sum")
+    for ix in range(8):
+        names = sp.Matrix.hstack(*(m[:,ix] for m in g))
+        require(names.T*names == identity, "four distinct absolute names")
+    print("one old case suffices for the angular comparison")
+
+
+def oriented(e, curvature, tensor, exact_sum=False):
+    """Keep the two possible placements of the final old question.
+    Compare both combinations on every vector, not only under a trace.
+    """
+    k, _ = signed_operators()
+    v = [gamma(e[:,i]) for i in axes]
+    receipt = {p:k*turn(f) for p, f in curvature.items()}
+    mismatch = sp.zeros(4)
+    resid = []
+    for m in axes:
+        i,j,r = (l for l in axes if l!=m)
+        tri = ((i,j,r), (j,r,i), (r,i,j))
+        left = sum((receipt[a,b]*v[c] for a,b,c in tri), sp.zeros(8))
+        right = sum((v[c]*receipt[a,b] for a,b,c in tri), sp.zeros(8))
+        residual = sum((curvature[a,b]*e[:,c] for a,b,c in tri), sp.zeros(4,1))
+        resid.extend(list(residual))
+        require((left+right-k*gamma(residual)).expand() == sp.zeros(8),
+                "sum and the unmarked identity")
+        diff = left-right
+        vec = -(-1)**m*e.det()*eta*e.inv().T*tensor[m,:].T
+        require((diff-gamma(vec)).expand() == sp.zeros(8), "difference on the whole old space")
+        for l in axes:
+            # Only one signed origin and the same tested letter each time.
+            mismatch[m,l] = -(-1)**m*(v[l]*diff+diff*v[l])[0,0]/(2*e.det())
+        if exact_sum:
+            require(left == -right, "actual cancellation of the sum")
+    require((mismatch-tensor).expand()==sp.zeros(4), "all sixteen old signed readings")
+    return resid
 
 
 def cut_accounts(e, deliveries, h):
@@ -286,6 +429,7 @@ def all_components():
     r = eta * ric
     expected = -r + sp.trace(r)*e/2
     require((cyclic_response(e, f)-expected).expand() == sp.zeros(4), "all curvature terms")
+    oriented(e, f, expected)
     w = sp.Matrix(sp.symbols("w:4"))
     v = eta*w
     q = w.dot(v)
@@ -294,6 +438,7 @@ def all_components():
               for i in axes for j in axes if i != j}
     expected = -3*v*w.T + 3*q*e/2
     require((cyclic_response(e, matter)-expected).expand() == sp.zeros(4), "all unit terms")
+    oriented(e, matter, expected, exact_sum=True)
     print("cyclic identity checked in all 16 entries")
 
 
@@ -690,6 +835,7 @@ def signed_checks():
 
 
 def replay():
+    verify_turn()
     from_issues()
     all_components()
     signed_checks()
