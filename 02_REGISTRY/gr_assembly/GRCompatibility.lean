@@ -6265,4 +6265,425 @@ theorem separate [LinearOrder X] [Fintype X] (u v : X → X)
 
 end FullOpposition
 
+namespace Essential
+open FullOpposition
+
+variable {X : Type}
+
+structure Turn (X : Type) where
+  u : X → X
+  t : X → X
+  back : Function.Involutive u
+  opp : Function.Involutive t
+  free : ∀ x, t x ≠ x
+  same : ∀ x, u (t x) = t (u x)
+
+variable (p : Turn X)
+
+def revised : Turn X where
+  u := p.t ∘ p.u
+  t := p.t
+  back x := by simp [p.same,p.opp _,p.back _]
+  opp := p.opp
+  free := p.free
+  same x := by simp [p.same,p.opp _]
+
+/-- A question used on the record, did challenging this one
+    argument affect the answer? -/
+def matters (r : Same p.u) (x : X) := r.val x ^^ r.val (p.t x)
+
+theorem independent (r : Same p.u) (x : X) :
+    matters p r (p.u x) = matters p r x ∧ matters p r (p.t x) = matters p r x ∧
+    matters p r ((revised p).u x) = matters p r x := by
+  simp only [matters, revised,Function.comp_apply, ← p.same, p.opp _,r.property]
+  simp [Bool.xor_comm]
+
+theorem changed (r : Same p.u) (x : X) :
+    r.val ((revised p).u x) = (r.val x ^^ matters p r x) := by
+  simp [revised,matters,← p.same,r.property]
+
+theorem possible (x : X) :
+    (∃ r : Same p.u, matters p r x = true) ↔ (revised p).u x ≠ x := by
+  have t : (revised p).u x = x ↔ p.t x = p.u x := by
+    change p.t (p.u x) = x ↔ _
+    rw [← p.opp.injective.eq_iff (a:=p.t (p.u x)) (b:=x),p.opp _,eq_comm]
+  have eq := tell p.u p.back x (p.t x)
+  rw [or_iff_right (p.free _)] at eq
+  rw [ne_eq,t,← eq]
+  push Not
+  simp [matters]
+
+section Single
+variable [LinearOrder X]
+
+def lower (x : X) := min x (p.u x)
+theorem lower_back (x : X) : lower p (p.u x) = lower p x := by
+  simp only [lower, p.back _, min_comm (p.u x)]
+
+def use : Same p.u :=
+  ⟨fun x => decide (lower p x < lower p (p.t x)),
+    fun x => by simp only [← p.same,lower_back]⟩
+
+theorem witness (x : X) : matters p (use p) x = true ↔ (revised p).u x ≠ x := by
+  constructor
+  · intro h
+    exact (possible p x).mp ⟨use p,h⟩
+  intro h
+  obtain ⟨r,d⟩ := (possible p x).mpr h
+  have apart : lower p x ≠ lower p (p.t x) := by
+    have val (y) : r.val (lower p y) = r.val y := by
+      unfold lower
+      rcases le_total y (p.u y) with l | l
+      · rw [min_eq_left l]
+      · rw [min_eq_right l,r.property]
+    intro z
+    have e := (val x).symm.trans ((congrArg r.val z).trans (val _))
+    simp [matters,e] at d
+  simp only [matters,use,p.opp x]
+  rcases lt_or_gt_of_ne apart with l | l
+  · simp [l,not_lt_of_ge l.le]
+  · simp [l,not_lt_of_ge l.le]
+
+theorem once (r : Same p.u) (x : X) (h : r.val x ≠ r.val (p.t x)) :
+    (use p).val x ≠ (use p).val (p.t x) := by
+  have s := (witness p x).mpr ((possible p x).mp ⟨r,by simp [matters,h]⟩)
+  simpa [matters] using s
+
+/-- Retain the *place* where a supposition matters, with no
+    orientation, outcomes or algorithm for its proof. -/
+abbrev Ground (p : Turn X) := {h : X → Bool //
+    (∀ x, h (p.u x) = h x) ∧ ∀ x, h (p.t x) = h x}
+
+abbrev Support (p : Turn X) := {d : Ground p //
+    ∀ x, (revised p).u x = x → d.val x = false}
+
+def mark (r : Same p.u) : Support p :=
+  ⟨⟨matters p r, fun x => (independent p r x).1,fun x => (independent p r x).2.1⟩,
+    fun x e => Bool.eq_false_iff.mpr (fun d => (possible p x).mp ⟨r,d⟩ e)⟩
+
+def neutral (r : Same p.u) : Ground p := by
+  let l := fun x => r.val x ^^ (matters p r x && (use p).val x)
+  refine ⟨l,fun x => ?_,fun x => ?_⟩
+  · simp only [l,r.property,(independent p r x).1,(use p).property]
+  · simp only [l,(independent p r x).2.1]
+    by_cases h : r.val x = r.val (p.t x)
+    · simp [matters,h]
+    have z := once p r x h
+    simp only [matters]
+    revert h z
+    cases r.val x <;> cases r.val (p.t x) <;>
+      cases (use p).val x <;> cases (use p).val (p.t x) <;> decide
+
+def restore (g : Ground p) (d : Support p) : Same p.u :=
+  ⟨fun x => g.val x ^^ (d.val.val x && (use p).val x),
+    fun x => by simp only [g.property.1,d.val.property.1,(use p).property]⟩
+
+theorem reconstruct (r : Same p.u) : restore p (neutral p r) (mark p r) = r := by
+  apply Subtype.ext
+  funext x
+  simp [restore,neutral,mark]
+
+theorem every (g : Ground p) (d : Support p) : mark p (restore p g d) = d := by
+  apply Subtype.ext
+  apply Subtype.ext
+  funext x
+  change matters p (restore p g d) x = d.val.val x
+  by_cases l : d.val.val x = false
+  · simp [matters,restore,g.property.2,d.val.property.2,l]
+  have h : matters p (use p) x = true :=
+    (witness p x).mpr (fun k => l (d.property x k))
+  rw [matters] at h
+  have t := Bool.eq_true_of_not_eq_false l
+  simp only [matters, restore, g.property.2,d.val.property.2,t, Bool.true_and]
+  revert h
+  cases g.val x <;> cases (use p).val x <;> cases (use p).val (p.t x) <;> decide
+
+def splitAll : Same p.u ≃ Ground p × Support p where
+  toFun r := (neutral p r,mark p r)
+  invFun r := restore p r.1 r.2
+  left_inv r := reconstruct p r
+  right_inv k := by
+    rcases k with ⟨g,d⟩
+    refine Prod.ext ?_ (every p g d)
+    apply Subtype.ext
+    funext x
+    change ((restore p g d).val x ^^ (matters p (restore p g d) x && (use p).val x))
+      = g.val x
+    have eq : matters p (restore p g d) x = d.val.val x :=
+      congrArg (fun t : Support p => t.val.val x) (every p g d)
+    rw [eq]
+    simp [restore]
+
+end Single
+
+/-- A common fact remains common with just one sign changed. -/
+def groundEquiv : Ground p ≃ Ground (revised p) where
+  toFun g := ⟨g.val, fun x => (g.property.2 _).trans (g.property.1 x), g.property.2⟩
+  invFun g := ⟨g.val, fun x => (g.property.2 _).symm.trans (g.property.1 x), g.property.2⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+def useOnly (w : ℕ) :=
+  Nonempty (Support p ↪ (Support (revised p) × (Fin w → Bool)))
+
+theorem translation [LinearOrder X] (w : ℕ) (h : useOnly p w) :
+    FullOpposition.carry p.u (revised p).u w := by
+  obtain ⟨m⟩ := h
+  let f (r : Same p.u) := ((splitAll (revised p)).symm (groundEquiv p (neutral p r), (m (mark p r)).1),
+    (m (mark p r)).2)
+  refine ⟨⟨f,?_⟩⟩
+  intro r s eq
+  have first := congrArg (fun t => splitAll (revised p) t.1) eq
+  simp only [f,Equiv.apply_symm_apply] at first
+  have endEq := congrArg Prod.snd eq
+  apply (splitAll p).injective
+  exact Prod.ext ((groundEquiv p).injective (congrArg Prod.fst first))
+    (m.injective (Prod.ext (congrArg Prod.snd first) endEq))
+section Renewal
+variable {Y : Type}
+
+/-- Two actions on the new records. Any internal history yielding
+    different cases is included in Y. No reversibility or commutation
+    of the actions is used for this implication. -/
+def reusable (v w : Y → Y) (y : Y) :=
+  ∃ a : Same v, a.val y ≠ a.val (w y)
+
+theorem apart {v w : Y → Y} {y : Y} (h : reusable v w y) : v y ≠ w y := by
+  rintro e
+  obtain ⟨a,k⟩ := h
+  exact k (by rw [← e,a.property])
+
+theorem again (v w : Y → Y) (b : Function.Involutive v)
+    (free : ∀ y, w y ≠ y) (y : Y) :
+    reusable v w y ↔ v y ≠ w y := by
+  refine ⟨apart,fun h => ?_⟩
+  by_contra no
+  apply h
+  apply Eq.symm
+  apply Or.resolve_left ((tell v b y (w y)).mp _) (free _)
+  exact fun r => by_contra (fun n => no ⟨r,n⟩)
+
+variable [Fintype X] [LinearOrder X] [Fintype Y] [DecidableEq Y]
+
+def meet (v w : Y → Y) := (Finset.univ.filter (fun y => v y = w y)).card
+
+theorem twiceAt (v : Y → Y) (w : Y ≃ Y) :
+    meet v w = (Finset.univ.filter (fun y => w.symm (v y) = y)).card := by
+  simp only [meet, Equiv.symm_apply_eq]
+
+/-- It suffices to retain each previous use of the *one* proof, with
+    any renewed proof, even one chosen separately at each argument. -/
+def renew (v w : Y → Y) (l : ℕ) : Prop :=
+  ∃ (f : X → Y) (miss : Finset X), miss.card ≤ l ∧
+    Set.InjOn f {x | matters p (use p) x = true ∧ x ∉ miss} ∧
+    ∀ x, matters p (use p) x = true → x ∉ miss → reusable v w (f x)
+
+theorem loss (v w : Y → Y) (l : ℕ) (h : renew p v w l) :
+    Fintype.card X + meet v w ≤ Fintype.card Y + returns (revised p).u + l := by
+  obtain ⟨f,m,d,i,j⟩ := h
+  let s := Finset.univ.filter (fun x => ¬(revised p).u x = x)
+  let t := Finset.univ.filter (fun y => ¬v y = w y)
+  have live (x : X) (h : x ∈ s \ m) : matters p (use p) x = true ∧ x ∉ m := by
+    simpa only [s,Finset.mem_sdiff,Finset.mem_filter,Finset.mem_univ,true_and,
+      witness,ne_eq] using h
+  have ok : (s \ m).card ≤ t.card := by
+    apply Finset.card_le_card_of_injOn f
+    · intro x hx
+      have ⟨a,b⟩ := live x hx
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,apart (j x a b)⟩
+    · exact fun x hx y hy => i (live x hx) (live y hy)
+  have drop := Finset.le_card_sdiff m s
+  have a : returns (revised p).u + s.card = Fintype.card X := by
+    rw [← Finset.card_univ]
+    exact Finset.card_filter_add_card_filter_not _
+  have b : meet v w + t.card = Fintype.card Y := by
+    rw [← Finset.card_univ]
+    exact Finset.card_filter_add_card_filter_not _
+  omega
+
+end Renewal
+
+/- Count the restoration on the actual assigned arguments, without
+    bounding the total memory, or requiring an injection into it. -/
+section Original
+variable {Y : Type} [Fintype X] [LinearOrder X] [DecidableEq Y]
+
+def coincide (v w : Y → Y) (f : X → Y) :=
+  (Finset.univ.filter (fun x => v (f x) = w (f x))).card
+
+def missed (v w : Y → Y) (f : X → Y) (l : ℕ) :=
+  ∃ miss : Finset X, miss.card ≤ l ∧ ∀ x, matters p (use p) x = true →
+    x ∉ miss → reusable v w (f x)
+
+theorem direct (v w : Y → Y) (f : X → Y) (l : ℕ) (h : missed p v w f l) :
+    coincide v w f ≤ returns (revised p).u + l := by
+  obtain ⟨m,d,j⟩ := h
+  let s := Finset.univ.filter (fun x => v (f x) = w (f x))
+  let u := Finset.univ.filter (fun x => (revised p).u x = x)
+  have sub : s ⊆ u ∪ m := by
+    intro x hx
+    have e := (Finset.mem_filter.mp hx).2
+    rw [Finset.mem_union]
+    by_cases hm : x ∈ m
+    · exact Or.inr hm
+    refine Or.inl (Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩)
+    exact by_contra fun a => apart (j x ((witness p x).mpr a) hm) e
+  exact (Finset.card_le_card sub).trans
+    ((Finset.card_union_le u m).trans (Nat.add_le_add_left d _))
+
+omit [Fintype X] in
+/-- Matching the active arguments by the identity usually does not
+    work even at zero response. A return of the first action is a
+    forced disagreement of the two readings. -/
+theorem identity_loss (x : X) (h : p.u x = x) :
+    matters p (use p) x = true ∧ ¬reusable (revised p).u p.t x := by
+  have eq : (revised p).u x = p.t x := by simp [revised,h]
+  exact ⟨(witness p x).mpr (eq.symm ▸ p.free x),fun l => apart l eq⟩
+
+end Original
+
+variable {q : Reading} {o : Bool}
+
+structure Trial (r : Whole q o) where
+  t : Fin r.size → Fin r.size
+  opp : Function.Involutive t
+  free : ∀ x, t x ≠ x
+  same : ∀ x, r.use (t x) = t (r.use x)
+  other : r.other = t ∘ r.use
+
+def Trial.base {r : Whole q o} (b : Trial r) : Turn (Fin r.size) :=
+  ⟨r.use,b.t,r.first,b.opp,b.free,b.same⟩
+
+theorem Trial.back {r : Whole q o} (b : Trial r) : meet r.other b.t = returns r.use := by
+  simp only [meet,FullOpposition.returns,b.other,Function.comp_apply,b.opp.injective.eq_iff]
+
+/-- The count is on the complete records including auxiliaries.
+    No map on raw names, and no preservation of a designated reading,
+    enters the test of the return v y = w y. -/
+def finite (r : Whole q o) : Prop :=
+  ∃ (b : Trial r) (m l : ℕ) (v w : Fin m → Fin m),
+    renew b.base v w l ∧
+    m + returns r.use + l ≤ r.size + meet v w + 16*q.last.card
+
+theorem bounded (r : Whole q o) (h : finite r) :
+    carry r.use r.other (8*q.last.card) := by
+  rw [capacity _ _ r.first r.opposite]
+  obtain ⟨b,m,l,v,w,t,z⟩ := h
+  have c := loss b.base v w l t
+  rw [Fintype.card_fin,Fintype.card_fin,
+      show (revised b.base).u = r.other from b.other.symm] at c
+  omega
+
+theorem sameNames (r : Whole q o) (b : Trial r)
+    (h : renew b.base r.other b.t (16*q.last.card)) :
+    finite r := by
+  refine ⟨b,r.size,_,r.other,b.t,h,?_⟩
+  rw [b.back]
+
+theorem restoring {Y : Type} [DecidableEq Y] (r : Whole q o) (b : Trial r)
+    (v w : Y → Y) (f : Fin r.size → Y) (l : ℕ) (h : missed b.base v w f l)
+    (back : returns r.use + l ≤ coincide v w f + 16*q.last.card) :
+    carry r.use r.other (8*q.last.card) := by
+  rw [capacity _ _ r.first r.opposite]
+  have eq := direct b.base v w f l h
+  rw [show (revised b.base).u = r.other from b.other.symm] at eq
+  omega
+
+/-- Allow even an infinite set of histories. Count the second
+    comparison only on the same initial assignments as the first. -/
+def maintained (r : Whole q o) : Prop :=
+  finite r ∨ ∃ (b : Trial r) (Y : Type) (d : DecidableEq Y) (v w : Y → Y)
+    (f : Fin r.size → Y) (l : ℕ),
+    missed b.base v w f l ∧
+    returns r.use + l ≤ @coincide _ _ _ d v w f + 16*q.last.card
+
+theorem retained (r : Whole q o) (h : maintained r) :
+    carry r.use r.other (8*q.last.card) := by
+  rcases h with h|⟨b,Y,d,v,w,f,l,h,k⟩
+  · exact bounded r h
+  letI := d
+  exact restoring r b v w f l h k
+
+variable {F : Family} {t : F.Tape}
+
+def onBoth (a : Actual F t) (n : ℕ) :=
+  ∀ c i, ∃ j, a.v.p.site n j = a.v.p.site n c ∧
+    ∀ s, maintained (a.blocks n j i s)
+
+theorem enough (a : Actual F t) (n : ℕ) (h : onBoth a n) : ready a n := by
+  intro c i
+  obtain ⟨j,e,s⟩ := h c i
+  exact ⟨j,e,fun u => retained _ (s u)⟩
+
+theorem family (F : Family) (limits : F.Limits) (work : F.Work)
+    (data : ∀ t, F.issued t → Actual F t)
+    (issued : ∀ t h, ∀ᶠ n in atTop, onBoth (data t h) n)
+    (build : ∀ t, F.liftCandidate t → F.tests t Reading.possible → F.issued t) :
+    F.Conclusion := by
+  apply FullOpposition.family F limits work data _ build
+  intro t h
+  filter_upwards [issued t h] with n hy
+  exact enough (data t h) n hy
+
+theorem obstruction (a : Actual F t) (limits : F.Limits) (work : F.Work)
+    (x : F.Field) (toward : F.tends t x) (fails : ¬ F.solves x) :
+    ∃ᶠ n in atTop, ∃ j i, ∀ c, a.v.p.site n c = a.v.p.site n j →
+        ∃ s, ¬ maintained (a.blocks n c i s) := by
+  apply (FullOpposition.obstruction a limits work x toward fails).mono
+  rintro n ⟨j,i,l⟩
+  refine ⟨j,i,fun c d => ?_⟩
+  obtain ⟨s,p⟩ := l c d
+  exact ⟨s,fun h => p (retained _ h)⟩
+
+/- Under a change of presentation that distributes the secondary
+    comparison over all the old names, there are only two possible
+    sources for the *signed* difference. -/
+section Balance
+variable [Fintype X] [LinearOrder X]
+
+def gone (f : X ≃ X) :=
+  (Finset.univ.filter fun x => matters p (use p) x = true ∧ p.u (f x) = f x).card
+
+def newUse (f : X ≃ X) :=
+  (Finset.univ.filter fun x => (revised p).u x = x ∧ p.u (f x) ≠ f x).card
+
+theorem balance (f : X ≃ X) :
+    returns p.u + newUse p f = returns (revised p).u + gone p f := by
+  let left (x) := (revised p).u x = x
+  let right (x) := p.u (f x) = f x
+  have l := Finset.card_filter_add_card_filter_not (s:=Finset.univ.filter left) right
+  have r := Finset.card_filter_add_card_filter_not (s:=Finset.univ.filter right) left
+  have order : ((Finset.univ.filter right).filter left) =
+      ((Finset.univ.filter left).filter right) := by
+    ext x
+    simp [and_comm]
+  have e : (Finset.univ.filter right).card = returns p.u := by
+    apply Finset.card_bij (fun x _ => f x)
+    · intro x h
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp h).2⟩
+    · exact fun _ _ _ _ h => f.injective h
+    · intro x h
+      exact ⟨f.symm x, by simpa [right] using h,f.apply_symm_apply x⟩
+  rw [order, e] at r
+  have a : newUse p f = ((Finset.univ.filter left).filter fun x => ¬right x).card := by
+    simp [newUse,Finset.filter_filter, left, right]
+  have b : gone p f = ((Finset.univ.filter right).filter fun x => ¬left x).card := by
+    simp [gone,Finset.filter_filter,left,right,witness,and_comm]
+  rw [a,b,show returns (revised p).u = (Finset.univ.filter left).card from rfl]
+  omega
+
+/-- A mere identification of raw places produces a loss at *every*
+    old fixed point, whatever the equations. -/
+theorem fixed (f : X ≃ X) (e : ∀ x, p.u (f x) = f x ↔ p.u x = x) :
+    gone p f = returns p.u := by
+  unfold gone FullOpposition.returns
+  congr 1
+  ext x
+  simp only [Finset.mem_filter,Finset.mem_univ,true_and,e]
+  exact and_iff_right_of_imp fun h => (identity_loss p x h).1
+
+end Balance
+
+end Essential
+
 end D0.GRFinish

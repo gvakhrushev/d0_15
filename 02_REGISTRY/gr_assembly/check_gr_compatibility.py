@@ -2593,6 +2593,69 @@ def loss_envelope(rows, gain, n):
     return Q(high,gain)
 
 
+def one_old_proof(p,t):
+    """A single reusable assertion and the intrinsic domain where
+    it actually changes. Take the order only to name one endpoint.
+    """
+    r = {x:min(x,y) for x,y in p.items()}
+    proof = {x:int(r[x]<r[t[x]]) for x in p}
+    domain = {x for x in p if proof[x]!=proof[t[x]]}
+    require(all(proof[x]==proof[y] for x,y in p.items()),"repeated assertion")
+    require(domain=={x for x in p if p[x]!=t[x]},"all contested arguments")
+    require(all(proof[t[p[x]]]==proof[x]^(x in domain) for x in p),
+            "the complete correction is an internal answer")
+    return proof,domain
+
+
+def check_renewal():
+    """Check all commuting first uses up to six arguments with
+    a fixed free opposition, and every relabelling of the second use.
+    """
+    cases = moved = reads = 0
+    for n in (2,4,6):
+        space = tuple(range(n))
+        t = tuple(x^1 for x in space)
+        relabel = list(permutations(space))
+        for u in relabel:
+            if any(u[u[x]]!=x or u[t[x]]!=t[u[x]] for x in space):
+                continue
+            cases += 1
+            p = dict(enumerate(u))
+            v,d = one_old_proof(p,t)
+            q = {x:t[p[x]] for x in space}
+            _,active = one_old_proof(q,t)
+            old = set(space)-active
+            alt = set(space)-d
+            require(not old & alt,"disjoint old returns")
+            grounds = {min(x,t[x],u[x],q[x]) for x in space}
+            parts = set()
+            for r in product(range(2),repeat=n):
+                if any(r[x]!=r[u[x]] for x in space):
+                    continue
+                reads += 1
+                mark = tuple(r[x]^r[t[x]] for x in space)
+                base = tuple(r[x]^(mark[x]&v[x]) for x in space)
+                require(all(b[x]==b[t[x]]==b[u[x]]==b[q[x]] for b in (mark,base)
+                            for x in space),"facts common to the two uses")
+                require(not any(mark[x] for x in alt),"no opposed use here")
+                require((mark,base) not in parts,"all answers reconstructed from the two parts")
+                parts.add((mark,base))
+            require(len(parts)==2**(len(grounds)+len(grounds & d)),
+                    "every ground and support has an old proof")
+            best,dual = n,n
+            for f in relabel:
+                moved += 1
+                loss = sum(f[x] not in active for x in d)
+                gain = sum(f[x] in active for x in alt)
+                require(loss-gain==len(old)-len(alt),"all new proof assignments")
+                if all(f[t[x]]==t[f[x]] and f[f[x]]==x for x in space):
+                    best = min(best,loss)
+                    dual = min(dual,sum(f[u[x]]!=q[f[x]] for x in space))
+            require(best==max(0,len(old)-len(alt)) and dual==abs(len(old)-len(alt)),
+                    "an involution commuting with the dispute attains both bounds")
+    print("one assertion",cases,"actions",reads,"old readings",moved,"correspondences")
+
+
 @lru_cache(None)
 def repeated_meaning():
     """Two independently filled correction letters. Keep the whole
@@ -2621,8 +2684,20 @@ def repeated_meaning():
         q = {x:turn(t^1,table,x) for x in data}
         rp,d = classes(p)
         rq,g = classes(q)
+        tmap = {x:flip(x) for x in data}
+        _,first = one_old_proof(p,tmap)
+        _,second = one_old_proof(q,tmap)
+        require(len(first)-len(second)==2*(d-g),"one old proof gives the class difference")
+        def change_version(x):
+            return x[0]^1,x[1],x[2]
+        lost = sum(change_version(x) not in second for x in first)
+        acquired = sum(change_version(x) not in first for x in second)
+        require(lost-acquired==2*(d-g),"reversing the supposition at a fixed start")
         for x in data:
             checks += 1
+            require((x in first and change_version(x) not in second)==
+                    (x[0]==(t^1) and table[t^1]==1 and table[t]==0),
+                    "loss under a change of version on the old start")
             require(q[x]==flip(p[x]) and flip(p[flip(x)])==p[x],
                     "one and two negations give different comparisons")
             require((rp[x]==rp[flip(x)])==(x[0]==(t^1) and table[t^1]==0),
@@ -2683,6 +2758,7 @@ def signed_checks():
     old_implication()
     pair_capacity()
     memory_phase()
+    check_renewal()
     # Recorded probes only. Use exactly the original widths (П9).
     for n in (16384, 16, 64, 256, 1024):
         vacuum = n == 16384
