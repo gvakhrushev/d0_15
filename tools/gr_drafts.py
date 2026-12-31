@@ -133,6 +133,10 @@ TRACK_BATCHES = {
         37: ("vp_track37_causal_interval_and_geodesic_closure.py",
              ("D0.Condensed.CausalIntervalAndGeodesicCurvatureClosure",)),
     }),
+    "core-fixed-grid-readout": ((37, "vp_track37_causal_interval_and_geodesic_closure.py"), {
+        38: ("vp_track38_genuine_latremoliere_propinquity.py",
+             ("D0.Condensed.GenuineLatremolierePropinquity",)),
+    }),
 }
 
 
@@ -383,6 +387,12 @@ def check_paths(batch, paths):
         if paths != {folder + name: ("000000", "100644", "A") for name in names}:
             raise ValueError("Only the three additions for the D8 two-sign test may be delivered")
         return GUIDE
+    if batch == "december-m1-finite-trials":
+        folder = PACKAGE + "work/D8/M1/"
+        names = ("FINITE_TRIALS_RU.md", "check_finite_trials.py", "finite_trials.txt")
+        if paths != {folder + name: ("000000", "100644", "A") for name in names}:
+            raise ValueError("Expected only the finite sampling note, its check and its transcript")
+        return GUIDE
     if batch == "december-m1-substitution":
         folder = PACKAGE + "work/D8/M1/"
         names = ("SUBSTITUTION_RU.md", "check_substitution.py", "substitution.txt")
@@ -406,14 +416,15 @@ def check_paths(batch, paths):
         if paths != expected:
             raise ValueError("Only the B10c replay, input reader, tests and draft note may change")
         return work + "B10c/RESULT_RU.md"
-    if batch in {"december-m1-one-reading", "december-m1-fixed-comparison", "december-m1-handover"}:
+    comparisons = {
+        "december-m1-one-reading": ("ONE_READING_RU.md", "check_one_reading.py", "one_reading.txt"),
+        "december-m1-fixed-comparison": ("FIXED_COMPARISON_RU.md", "check_fixed_comparison.py"),
+        "december-m1-handover": ("HANDOVER_RU.md", "check_handover.py"),
+        "december-m1-first-event": ("FIRST_EVENT_RU.md", "check_first_event.py"),
+    }
+    if batch in comparisons:
         folder = PACKAGE + "work/D8/M1/"
-        if batch == "december-m1-one-reading":
-            names = ("ONE_READING_RU.md", "check_one_reading.py", "one_reading.txt")
-        elif batch == "december-m1-fixed-comparison":
-            names = ("FIXED_COMPARISON_RU.md", "check_fixed_comparison.py")
-        else:
-            names = ("HANDOVER_RU.md", "check_handover.py")
+        names = comparisons[batch]
         if paths != {folder + name: ("000000", "100644", "A") for name in names}:
             raise ValueError("Expected only the reviewed additions for this D8 comparison")
         return GUIDE

@@ -2591,6 +2591,132 @@ The [message count](../03_FORMALIZATION/D0/Condensed/ResourceClosedChannelBound.
 depends on the old data available at each address. The count and an
 equality of boundary slopes alone determine no value of Newton's constant.
 
+### Testing the scalar current with two unit changes
+
+At one issued interior site fix the other data, including the links
+and vectors. By the [square decomposition](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03272-the-relative-scalar-current)
+the unrounded work divided by $h^4$ varies with a single scale
+as $W(s)=L+As+B/s$. Include every start touching this site. For
+$0<u=1/M<s$ orient the two differences towards increasing $s$.
+The exact identity
+
+$$
+ sW'(s)=\frac{s-u}2\frac{W(s)-W(s-u)}u+
+         \frac{s+u}2\frac{W(s+u)-W(s)}u
+$$
+
+needs no simultaneous changes of counters. It follows by cancellation
+of the pole terms. The [old-letter bound](../00_CORE_PAPER/D0_CORE_PAPER.md#can-the-old-letter-test-the-missing-energy)
+therefore gives $|sW'(s)|\le s(9/(8\sqrt n)+O(M/(Th^2)))$ on
+that centre. The last error comes from threshold rounding. For the
+extra branch at $t=1$ both scalar densities approach $-15/8$.
+At $n=16$ their unrounded values are already below $-1.87$, while
+the count allowance is $9/32$ and the measured threshold error is
+below $8\cdot10^{-7}$.
+
+For a compact interior test $\chi$, each ratio $\ell_z/\ell_x$ in
+the translation gains a factor $\chi_z-\chi_x$ in the variation.
+With the stated local bounds, the [signed loop sum](../03_FORMALIZATION/D0/GRClosure/README.md#какой-ток-проверен-на-самом-деле)
+tends to $-3\int\det(e)g^{-1}(d\Phi_a,d\chi)$ on the regular lift.
+The factor comes from six ordered pairs per axis, four signs,
+the loop weight $1/32$ and $e^{-1}y_a=4g^{-1}d\Phi_a$ after the
+independent internal equations. The count estimate forces the same
+limit to vanish. This proves both weak scalar equations separately.
+For continuous residuals they hold pointwise. With $S=R_*=0$ the
+conclusion is $\lambda=0$ and $E=0$, without an input value of
+$\lambda$, a balance along a curve or a separate relative equation.
+
+For a rougher sequence, identify the limiting flux on the same data.
+Separate weak limits of its factors do not in general identify it.
+For example, alternating two neighbouring scale values can change
+the flux even with the same average vector. This scalar argument
+changes neither the remaining equations nor the admissible trials.
+
+### How much of the coframe response can an error hide?
+
+The [scalar calculation](../03_FORMALIZATION/D0/Condensed/MissingEnergyBianchiClosure.lean)
+uses the contracted balance of [§07.53](#one-number-on-each-connected-component).
+For $C=15/16$ at $t=1$, $b_0=b_{15}=-5/8$ and the pair reading
+is $-105/16$. The pointwise stability estimate needs a separate
+bound on $|\lambda|$. Descent along an effective epimorphism passes
+a zero known on every preimage to the base.
+
+For a separate test at one point hold the scalars fixed. Changing one entry of the
+coframe changes the determinant linearly in that entry. In the work
+convention the reduced density has response matrix
+$F=-\lambda\operatorname{adj}(e)^T$, so
+$\det F=\lambda^4\det(e)^3$. The price has the opposite sign.
+The [old-letter argument](../00_CORE_PAPER/D0_CORE_PAPER.md#can-the-old-letter-test-the-missing-energy)
+uses this identity on the supplied measurement map. Both directions
+are oriented toward an increasing component before comparison.
+
+At $e=I$ let $U$ be any singular real error matrix. Choose a nonzero
+vector in its kernel. Reading a coordinate where this vector has
+largest absolute value gives
+$|\lambda|\le4\max_{ij}|(-\lambda I+U)_{ij}|$.
+For $U=\lambda(I-\mathbf1\mathbf1^T/4)$ equality holds.
+At $\Sigma=0$ the extra branch has $\lambda=15/16$.
+At $n=64$ the accepted count tolerance is $9/64$, so an additional
+entrywise error of at least $3/32$ is needed to conceal the signal.
+The [Lean bound and equality example](../03_FORMALIZATION/D0/Condensed/CondensedTwoVerifierGRMasterBridge.lean)
+use real matrices.
+
+The [integer replay](../04_CERTIFICATES/vp_track36_missing_energy_and_master_bridge.py)
+with `--paired-window` tests all 74 coordinates and both signs at
+$n=16,64,256$. For the actual sixteen coframe entries at $n=64$ the
+[minimum remaining maximum entry](../03_FORMALIZATION/D0/GRClosure/README.md#конечная-граница-и-проверка-исходных-чисел)
+after any singular correction is about $0.23437813$ on each side,
+above the tolerance $0.140625$. At $n=16$ that protection fails.
+This does not assert physical access to the cancelling correction.
+
+For two unknown responses one must control the difference of their
+errors. A sum of ranks below four suffices. Two rank-two terms can
+already hide a coefficient difference by splitting the four columns
+into complementary pairs. These tests require separate calibration
+of the errors. They leave all other field and connection equations
+and both limits of the admitted family in place.
+
+### When the radial and chord clocks differ
+
+The [interval and geodesic module](../03_FORMALIZATION/D0/Condensed/CausalIntervalAndGeodesicCurvatureClosure.lean)
+checks the limiting coefficient identities and the obstruction to
+representing the metric trace by four timelike directions. For the
+225-event example the value $-191180/8251$ belongs to the numerator
+before division by $\tau^2$. Neither descent of an agreed sum nor a
+finite chain count supplies the sampling law.
+
+There is a distinct question about the clocks. Let the devices setting
+the endpoints and measuring direct chords respectively report
+$t+a t^3+o(t^3)$ and $t+b t^3+o(t^3)$. These two coefficients must be
+common to all rays and scales. Write $g=\eta(v_i,v_j)$, $L=2+2g$.
+Inverting the first device and squaring the second device's reading
+gives a limiting sectional estimate
+$Y=K+6(a-4b)L+24b(1-g^2)$. For the [21-chord relation](../02_REGISTRY/audit_2026_12_29/inputs/rays.py)
+take prediction minus observation on chord 56. Its row $c$ satisfies
+$cK=0$, $cL=124$ and $c(1-g^2)=0$. Hence $\alpha=a-4b=cY/744$.
+For one shared clock $a=b=-\alpha/3$, and correcting the sections
+restores the original curvature reconstruction. The last chord has
+now been used for calibration.
+
+For two clocks the remaining ambiguity is exactly
+$(a,b,K)\mapsto(a+4z,b+z,K-24z(1-g^2))$ in this limiting system.
+Choose the same pair of rays with labelled radii $r,r/2$, then
+$r/2,r/4$. The [unequal-radius estimate](../03_FORMALIZATION/D0/GRClosure/README.md#что-удаётся-проверить-на-тех-же-семи-лучах)
+minus the equal-radius estimate is $(27/2+3g)\alpha+81b/2$.
+This resolves both coefficients if the additional trials are allowed.
+An unrestricted fourth-order error in squared duration can still
+imitate curvature on every shape.
+
+The [space-form example](../03_FORMALIZATION/D0/GRClosure/README.md#одинаковая-запись-при-разных-кривизнах)
+realizes the ambiguity exactly on a small neighbourhood. In the
+quadric of constant curvature $k>0$ use radial labels $x=S(t)$,
+$y=S(s)$ and chord reading $2S(D/2)$ with $S(t)=\sin(\sqrt k t)/\sqrt k$.
+The excess of the reported squared chord over $x^2+y^2+2gxy$ is
+$(\sqrt{1-kx^2}-\sqrt{1-ky^2})^2/k$. It vanishes at all equal radii
+and is strictly positive for distinct positive radii. These two
+models can have identical constant fields. This is a limitation of
+the chosen record. The curved example fails the full vacuum test.
+
 ## Sources for the historical notation
 
 The [crosswalk](../02_REGISTRY/LEGACY_CROSSWALK.md#book-07) lists

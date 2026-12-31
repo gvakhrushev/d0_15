@@ -189,6 +189,7 @@ label nor a digest supplied in a PR description grants permission. The command
 | `december-b` | `0b43411e51333bae73899e5faa390d2191b16b4becf41430c966b76bf7460fd6` | B1, B2, B4, B44-front and the original study (993 paths) |
 | `december-c` | `f4d15c57a9dd42ddd7553604692ee8dbd79a0a116e7087270e36ab5668990561` | C1 through C12 (1370 paths) |
 | `december-d` | `c6287c177b29da19b04abb97a4dfb760cea03589838b5d97739c98d3f8b2cc63` | D3, D4 and D8 through D23 (962 paths) |
+| `core-fixed-grid-readout` | `335f07c430479d8af11520f9c218ee494c996a8ef52180bb5cc4e4aa64b7bb3f` | Fixed scalar readings and transfer errors between finite torus grids (7 paths) |
 | `core-frame-response` | `1d704249e65481977a2d16e902c4a897988c994468559f79f3be9518f9100f04` | Paired counts, scalar currents, frame response and chord calibration (10 paths) |
 | `core-local-evidence` | `0769659891583a521e6ab704259058f9328f33711712921fec91924faeab55e1` | Local access, adaptive readings and 42 coordinate limits (8 paths) |
 | `core-comparison-boundaries` | `cbc9ac528b1f8631d4a65f5679ba4c13cf6459eb8387f74ebacc71ef41cf4a97` | Frequency, recoding, saturation and capacity examples (7 paths) |
@@ -209,6 +210,7 @@ label nor a digest supplied in a PR description grants permission. The command
 | `december-m1-one-reading` | `275bedeaa3b0ed9df3a12e217bf97044f6cc64b006b31150bbcecb2be0661574` | A single bounded reading and the letter clock in [PR 674](https://github.com/gvakhrushev/d0_15/pull/674) (3 paths) |
 | `december-m1-fixed-comparison` | `50920ff53a6105620a989e95d915b7d258e79c296f54d0e68992757446d7545f` | A fixed reference and the signed comparison in [PR 676](https://github.com/gvakhrushev/d0_15/pull/676) (2 paths) |
 | `december-m1-handover` | `de713768f17d1832ebb5d813ecdab3a567e1911882f5c09d0d7471e4e294cfda` | First handover and one conclusive comparison in [PR 687](https://github.com/gvakhrushev/d0_15/pull/687) (2 paths) |
+| `december-m1-first-event` | `5c6d44e384eac3f163686b8eb1f453a06eaadf8bc80cd064ca7725072bf3e8ff` | Input dependence and evidence of transmission on a particular trial in [PR 704](https://github.com/gvakhrushev/d0_15/pull/704) (2 paths) |
 | `december-m1-amplitude` | `6992a53cc8b2cb4be7ead1a2bca931cc6361874dc816c6cee7705b6dd945ab26` | Occupied addresses, amplitude and finite counterexamples in [PR 633](https://github.com/gvakhrushev/d0_15/pull/633) (3 paths) |
 | `december-additions` | `161119d6c92b622d349a3898bef1f9851bbc89f7bb8759b01fa82f9a2f36b377` | C3, D8 and D10 working files with a draft notice and separate replay (12 paths) |
 | `comparison-receipts` | `4796612ea95dbb5988fa22ec9d32110cc83e92dc5c54531512f2432e3d435cee` | Two prior bills and delayed credit in [PR 535](https://github.com/gvakhrushev/d0_15/pull/535) after [PR 632](https://github.com/gvakhrushev/d0_15/pull/632) |
@@ -223,6 +225,7 @@ label nor a digest supplied in a PR description grants permission. The command
 | `comparison-archive` | `d88fea7b0e0c85552f2217abde4c3bccace38fb44ea4f8f831d79007f879b8a8` | Preparation, observation and comparison from [PR 535](https://github.com/gvakhrushev/d0_15/pull/535), first reviewed snapshot (40 additions) |
 | `december-m1-repetition` | `776a0c3cfe71eb7beb65bf40d03deef6365eb16a16c1f6bba8161cf710578d06` | Calibration and loss on the first handover in [PR 646](https://github.com/gvakhrushev/d0_15/pull/646) (2 paths) |
 | `december-m1-two-signs` | `ff0bb5b09e64650bb37b9ac58f530902772a92e1a079696fcb451a04f12d978a` | Two signs on a fixed path and the obstruction for all routes in [PR 686](https://github.com/gvakhrushev/d0_15/commit/5e86afc9945a2bd7f8fe1d5d357109fa5f9195be) |
+| `december-m1-finite-trials` | `e6b16b5964c7ba9cbfe5fc3ba84e597f5b5da4738288c04cfa6ba0c615d47db1` | Sampling limits with a chosen address, a retained slot or fresh pairs in [PR 707](https://github.com/gvakhrushev/d0_15/commit/29bda0f205a6cdcc5abf6c9fa5e2171d9049eb0f) |
 | `december-m1-carried` | `90da5b12985ef6eba729c75cf960082876e2f0d13d063a2d04221fe42728b9d5` | Comparison after a change of readings in [PR 656](https://github.com/gvakhrushev/d0_15/pull/656) (3 paths) |
 | `december-m1-substitution` | `783305b832d45e9d4164c08705a66b96a8e7c1b2e36d0ea1b18a01546baf67e8` | Order comparisons under controlled swaps in [PR 644](https://github.com/gvakhrushev/d0_15/pull/644) (3 paths) |
 | `december-m1-jump` | `e1d66f238bc31088b65baaf03d8d83c7439133f57700865568f52f07977fb7b8` | D8 §§32–40 and their replay in [PR 625](https://github.com/gvakhrushev/d0_15/pull/625) |
@@ -307,8 +310,13 @@ the whole record can have more information than the local holder.
 allows the receiver to withhold a verdict. A single conclusive match
 of two old lists excludes value changes for the binary receiver under
 independent fillings. M1 alone does not require such a match to be
-certifiable at that contact. The three receipts cover separate
-additions. None changes the ledger,
+certifiable at that contact.
+[PR 704](https://github.com/gvakhrushev/d0_15/blob/33c03e4864cf4816eadf0c01aabc105a4285baac/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/FIRST_EVENT_RU.md)
+compares paired inputs at that receiver. Under the signed product
+preparation a single output gives no evidence of whether the old
+letter affected that trial. Repeating a shared input can provide
+statistical evidence. M1 leaves the required observation time open.
+The four receipts cover separate additions. None changes the ledger,
 the calibration of the accepted family or the status of its proof.
 
 **Address assignments and the response in [#633](https://github.com/gvakhrushev/d0_15/pull/633).**

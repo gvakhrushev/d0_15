@@ -2014,6 +2014,8 @@ class AssemblyTests(unittest.TestCase):
         studies = {
             "december-m1-repetition": ("REPEAT_ORIGIN_RU.md", "check_repeat_origin.py"),
             "december-m1-two-signs": ("TWO_SIGNS_RU.md", "check_two_signs.py", "two_signs.txt"),
+            "december-m1-finite-trials": (
+                "FINITE_TRIALS_RU.md", "check_finite_trials.py", "finite_trials.txt"),
             "december-m1-carried": ("CARRIED_RU.md", "check_carried.py", "carried.txt"),
         }
         for key, names in studies.items():
@@ -2117,9 +2119,11 @@ class AssemblyTests(unittest.TestCase):
         reading = ("ONE_READING_RU.md", "check_one_reading.py", "one_reading.txt")
         reference = ("FIXED_COMPARISON_RU.md", "check_fixed_comparison.py")
         handover = ("HANDOVER_RU.md", "check_handover.py")
+        event = ("FIRST_EVENT_RU.md", "check_first_event.py")
         batches = (("december-m1-one-reading", reading),
                    ("december-m1-fixed-comparison", reference),
-                   ("december-m1-handover", handover))
+                   ("december-m1-handover", handover),
+                   ("december-m1-first-event", event))
         for key, names in batches:
             paths = {folder + name: add for name in names}
             self.assertEqual(d.check_paths(key, paths), d.GUIDE)
@@ -2478,6 +2482,9 @@ class AssemblyTests(unittest.TestCase):
 
     def test_frame_response_draft_preserves_sources_and_existing_checks(self):
         self.check_example_batch("core-frame-response", 10, 35, "vp_track35_resource_closure_and_42_realization.py")
+
+    def test_fixed_grid_readout_draft_preserves_sources_and_existing_checks(self):
+        self.check_example_batch("core-fixed-grid-readout", 7, 37, "vp_track37_causal_interval_and_geodesic_closure.py")
 
     def check_example_batch(self, batch, count, previous, script_before):
         import gr_drafts as d
