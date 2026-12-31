@@ -2826,6 +2826,91 @@ def memory_phase():
     print("two histories",variants,"changes of memory",n,"starts",possible,"with a phase")
 
 
+def square_signs():
+    """For the same true old input and marks, change the unused
+    letter independently. Locate the original by that substitution.
+    """
+    bits = (0,1)
+    words = tuple(product(bits,repeat=2))
+    masks = tuple(product(bits,repeat=4))
+
+    def square(table):
+        a,b,c,d = table
+        return a^b^c^d
+
+    def label(rows,cols):
+        return tuple(i^j for i in rows for j in cols)
+
+    def add(x,y):
+        return tuple(a^b for a,b in zip(x,y))
+
+    possible = {label(x,y) for x,y in product(words,repeat=2)}
+    for table in masks:
+        # A genuine implication is directed, with no inverse assumed.
+        # Subsets of length two are the four possible predicates.
+        linked = False
+        for p,q,r,s in product(words,repeat=4):
+            if p[0]==p[1]:
+                continue
+            path = (p,q,r,s,p)
+            if all(not path[k][x] or path[k+1][x^table[i]]
+                   for k,i in enumerate((0,2,3,1)) for x in bits):
+                linked = True
+                break
+        require(linked==(table in possible)==(square(table)==0),
+                "all one-way consequences around the four actual uses")
+        for change in masks:
+            require((add(table,change) in possible)==(square(change)==square(table)),
+                    "exact dependence on the two choices together")
+    for hit,old in product(bits,bits):
+        table = []
+        for later,sign in product(bits,bits):
+            b = hit*later*sign
+            out = []
+            for new in bits:
+                # h=(0,1). The first W takes nothing from the arbitrary letter.
+                names = (old,new)
+                h = tuple(i^(i!=b) for i in bits)
+                issued = names[::-1] if h[0] else names
+                require(h==(b,b) and issued[h[0]]==old, "internal use of the second name")
+                out.append(issued)
+            stable = [i for i in bits if out[0][i]==out[1][i]]
+            require(stable==[b], "position found from the free substitution alone")
+            table.extend(stable)
+        require(square(table)==hit, "all four inputs are truthful")
+    # Whole tables, arbitrary independent choices on every row and column.
+    # For each row choice choose the better sign in each column separately.
+    for used,sign in product(product(bits,repeat=5),product(bits,repeat=4)):
+        cost = min(sum(min(count,len(used)-count)
+                       for bit in sign
+                       for count in [sum((a&bit)^f for a,f in zip(used,row))])
+                   for row in product(bits,repeat=len(used)))
+        least = min(map(used.count,bits))*min(map(sign.count,bits))
+        require(cost==least, "disjoint rectangles count the exact number of exceptions")
+
+
+def issued_positions(n,read,actual,g,gain,length):
+    """Number of mixed substitutions that cannot be covered by
+    any two independent renamings. Use each true positive position
+    and each true negative position once as a marker. No extra price.
+    """
+    worst = Q(0)
+    total = (length-1)*g
+    for k in range(74):
+        site = zero if k not in range(16,64) else move(zero,((k-16)//6)%4,1)
+        ones = 8*n**6+int(read(site)[k])
+        zeros = 16*n**6-ones
+        delta = abs(int(actual[k,-1]))//32
+        tail = max(delta-g,0)
+        require(2*tail < total and min(ones,zeros)>0, "two actual full blocks")
+        exceptions = min(tail,total-tail)*min(ones,zeros)
+        estimate = Q(32*exceptions,min(ones,zeros)*gain)
+        require(estimate==max(0,Q(abs(int(actual[k,-1]))-32*g,gain)),
+                "gain from genuine cases in a single order")
+        worst = max(worst,estimate)
+    return worst
+
+
 def truthful_pair(left, right, m):
     """The live entry has order 1. 'left' is used only in the early code."""
     b = m ^ (1-left)
@@ -2907,6 +2992,10 @@ def authentic(n,read,actual,*,defect=False):
         if inc<0:
             require((k in failures)==(peak>limit), "single truthful application")
     require(residue==max(maximum-limit,0), "all 148 comparisons")
+    square_cost = issued_positions(n,read,actual,g,gain,length)
+    reference = max(Q(abs(int(actual[k,-1])),gain) for k in range(74))
+    require(square_cost==max(reference-limit,0),
+            "the two genuine marked occurrences on all negative sides")
     require(failures==({1,5} if defect else set()), "genuine order on the occupied signs")
     print("same marks",n,"deliberate change",defect,"true rows",sorted(failures),
           "max",float(maximum),"after last place",float(residue),flush=True)
@@ -2925,11 +3014,12 @@ def trace_control():
         require((plus-minus)*sign==4*gain and abs(minus)<2*gain<abs(plus),
                 "one-sided differences at the joint widths")
     maximum = authentic(n,read,values,defect=True)
-    require(len(values)==148 and 0<n**4*(maximum-2)<1,
+    require(len(values)==148 and 0<maximum-2<Q(3,10**26),
             "the original joint-width trace check")
 
 
 def signed_checks():
+    square_signs()
     equal_places()
     trace_control()
     old_implication()

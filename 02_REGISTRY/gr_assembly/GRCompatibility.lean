@@ -7326,4 +7326,250 @@ theorem violated (p : Centres F t) (limits : F.Limits) (work : F.Work)
 
 end TrueCase
 
+namespace FreeLetter
+open Discharge SameArgument LastQuestion TrueCase
+
+variable {A Y : Type}
+
+/-- Hold fixed the first working address, every original sign and
+    all decisions of the genuine calculation. The assignment of
+    ranks ignores the borrowed second letter at this address. -/
+def start (a c : A) : Term A := ((a,c),id)
+
+theorem taken (a c : A) : opening false (start a c) = start a c := rfl
+
+theorem at_work (B : A × A → Bool) (a c : A) :
+    step false B (start a c) = (pass (B (a,c)) (a,c),fixed (B (a,c))) := by
+  rw [single_step,taken]
+  simp only [start]
+  cases B (a,c) <;> refine Prod.ext rfl ?_ <;> funext i <;> cases i <;> rfl
+
+def read (i : Bool) (x : Term A) := (pass i x.1).1
+
+theorem position (B : A × A → Bool) (a : A) (b : Bool)
+    (unused : ∀ c, B (a,c) = b) (c : A) (i : Bool) :
+    read i (step false B (start a c)) = if i = b then a else c := by
+  rw [at_work,unused]
+  cases i <;> cases b <;> rfl
+
+/-- If a change of the free letter has no effect on a varying
+    conclusion about one place then the old letter is there. No
+    choice of a unit or a name for its negative is made. -/
+def stable (B : A × A → Bool) (a : A) (i : Bool) :=
+   ∀ c d, read i (step false B (start a c)) = read i (step false B (start a d))
+
+theorem where_old [Nontrivial A] (B : A × A → Bool) (a : A) (b : Bool)
+    (unused : ∀ c, B (a,c) = b) (i : Bool) :
+    stable B a i ↔ i = b := by
+  refine ⟨fun h => ?_, fun e c d => by simp [position B a b unused,e]⟩
+  by_contra k
+  obtain ⟨c,d,neq⟩ := exists_pair_ne A
+  exact neq (by simpa [position B a b unused,k] using h c d)
+
+/-- Even if inference uses an arbitrary extra record at the old
+    end, the moved-to-first letter is eliminable in that inference,
+    unless the record itself notices the free substitution. -/
+theorem remove (B : A × A → Bool) (a : A) (unused : ∀ c, B (a,c) = true)
+    {Z : Type} (info : A → Z) (fact : A → Z → Y)
+    (unchanged : ∀ c d, info c = info d)
+    (old : ∀ c d, fact (read false (step false B (start a c))) (info c) =
+        fact (read false (step false B (start a d))) (info d))
+    (c d : A) : fact c (info a) = fact d (info a) := by
+  simpa [position B a true unused,unchanged c a,unchanged d a] using old c d
+
+theorem decoded (B : A × A → Bool) (a c : A) :
+    read ((step false B (start a c)).2 false) (step false B (start a c)) = a := by
+  rw [at_work]
+  cases B (a,c) <;> rfl
+
+/-- A row may change its own notation, and so may a column.
+    Returning around four genuine presentations cancels *both*
+    changes. -/
+abbrev Board := Bool → Bool → Bool
+
+def turn (d : Board) := d false false ^^ d true false ^^ d true true ^^ d false true
+def shift (d : Board) (p q : Bool → Bool) : Board := fun r j => p r ^^ d r j ^^ q j
+
+theorem independent (d : Board) (p q : Bool → Bool) : turn (shift d p q) = turn d := by
+  simp only [turn,shift]
+  generalize d false false = a
+  generalize d false true = b
+  generalize d true false = c
+  generalize d true true = e
+  generalize p false = x
+  generalize p true = y
+  generalize q false = v
+  generalize q true = w
+  revert a b c e x y v w
+  decide
+
+theorem split (d : Board) : turn d = false ↔
+    ∃ p q : Bool → Bool, ∀ r j, d r j = (p r ^^ q j) := by
+  constructor
+  · intro e
+    refine ⟨fun r => d r false,fun j => d false j ^^ d false false,?_⟩
+    intro r j
+    change d r j = (d r false ^^ (d false j ^^ d false false))
+    unfold turn at e
+    cases r <;> cases j <;> revert e <;>
+      cases d false false <;> cases d false true <;>
+      cases d true false <;> cases d true true <;> decide
+  · rintro ⟨p,q,h⟩
+    simp only [turn,h]
+    generalize p false = a
+    generalize p true = b
+    generalize q false = c
+    generalize q true = e
+    revert a b c e
+    decide
+
+/-- Four separate one-way implications. No common label, converse,
+    or comparison of the two fresh letters is assumed along an edge. -/
+def follows (d : Board) :=
+  ∃ L R : Bool → Bool → Prop,
+    (∃ x, L false x ∧ ¬ L false (!x)) ∧
+    (∀ x, L false x → R false (x ^^ d false false)) ∧
+    (∀ x, R false x → L true (x ^^ d true false)) ∧
+    (∀ x, L true x → R true (x ^^ d true true)) ∧
+    (∀ x, R true x → L false (x ^^ d false true))
+
+theorem consistent (d : Board) : follows d ↔ turn d = false := by
+  constructor
+  · rintro ⟨L,R,⟨x,h,k⟩,a,b,c,e⟩
+    have q := e _ (c _ (b _ (a _ h)))
+    simp only [Bool.xor_assoc] at q
+    have t : L false (x ^^ turn d) := by simpa only [turn,Bool.xor_assoc] using q
+    cases h' : turn d
+    · rfl
+    · exact False.elim (k (by simpa [h'] using t))
+  · intro h
+    obtain ⟨p,q,k⟩ := (split d).mp h
+    refine ⟨fun r x => x = p r, fun j x => x = q j,⟨p false,rfl,by simp⟩,
+      ?_,?_,?_,?_⟩
+    all_goals
+      intro x e
+      rw [e,k]
+      simp [Bool.xor_left_comm,Bool.xor_comm]
+
+variable {q r : Reading} {u : Checks q} {v : Checks r}
+
+/-- Positive last digit uses the right table. Negative last digit
+    uses the left table. Both are genuine. The other row can be
+    any old common match; it need not be the first. -/
+structure Joint (u : Checks q) (v : Checks r) where
+  chosen : Schedule u
+  earlier : Fin q.size
+  inside : earlier ∉ q.last
+  zero : u.m earlier = false
+  early : u.b earlier = encode (u.m earlier) (decide (u.left earlier ∈ q.left))
+  matchAt : (u.left earlier ∈ q.left ↔ u.right earlier ∈ q.right)
+  other : Bool → Fin r.size
+  interior : ∀ i, other i ∉ r.last
+  equal : ∀ i, v.m (other i) = false
+  ref : ∀ i, v.b (other i) =
+    encode (v.m (other i)) (decide (v.left (other i) ∈ r.left))
+
+def signs (p : Joint u v) : Board :=
+  fun i j => if j then u.answer (if i then p.chosen.chosen else p.earlier) true
+                  else v.answer (p.other i) false
+
+theorem early_ref (u : Checks q) (k : Fin q.size) (e : u.m k = false)
+    (f : u.b k = encode (u.m k) (decide (u.left k ∈ q.left))) :
+    u.answer k false = false := by
+  have d := u.l k
+  rw [f,e] at d
+  revert d
+  by_cases z : u.left k ∈ q.left <;> cases u.answer k false <;> simp [z,encode]
+
+theorem matrix (p : Joint u v) (i j : Bool) :
+    signs p i j = (i && j && u.answer p.chosen.chosen true) := by
+  have a := early_ref u p.earlier p.zero p.early
+  have h := p.matchAt
+  rw [u.l,u.r,a] at h
+  have s : u.answer p.earlier true = false := by
+    revert h
+    cases u.b p.earlier <;> cases u.answer p.earlier true <;> decide
+  have b (i : Bool) := early_ref v _ (p.equal i) (p.ref i)
+  cases i <;> cases j <;> simp [signs,b,s]
+
+theorem literal (p : Joint u v) (B : Bool → Bool → Bool × Bool → Bool)
+    (a : Bool) (unused : ∀ i j c, B i j (a,c) = signs p i j)
+    (i j k : Bool) : stable (B i j) a k ↔ k = signs p i j :=
+  where_old _ a _ (unused i j) k
+
+theorem square (p : Joint u v) :
+    turn (signs p) = u.answer p.chosen.chosen true := by
+  simp [turn,matrix p]
+
+theorem inference (p : Joint u v) (l r' : Bool → Bool) :
+    follows (shift (signs p) l r') ↔ at_true p.chosen := by
+  rw [consistent,independent,square,at_true,SharedReason.two,eq_comm]
+
+theorem separate (p : Joint u v) :
+    (∃ a b : Bool → Bool, ∀ i j, signs p i j = (a i ^^ b j)) ↔ q.bound := by
+  rw [← split,square,at_entry,TrueCase.bound]
+
+def adjust (d c : Board) : Board := fun i j => d i j ^^ c i j
+
+theorem mixed (d c : Board) : follows (adjust d c) ↔ turn d = turn c := by
+  rw [consistent]
+  simp only [adjust,turn]
+  generalize d false false = a
+  generalize d false true = b
+  generalize d true false = e
+  generalize d true true = f
+  generalize c false false = k
+  generalize c false true = h
+  generalize c true false = i
+  generalize c true true = j
+  revert a b e f k h i j
+  decide
+
+theorem internal (p : Joint u v) (B : Bool → Bool → Bool × Bool → Bool)
+    (a c : Bool) (unused : ∀ i j d, B i j (a,d) = signs p i j) :
+    follows (adjust (signs p) (fun i j => (step false (B i j) (start a c)).2 false)) := by
+  rw [mixed]
+  simp [at_work,unused,fixed]
+
+/-- The result holds with arbitrary histories behind the effective
+    relabeling of a binary conclusion. An actual failure makes every
+    sign of the old word recoverable from its mixed part. -/
+theorem necessary (p : Joint u v) (d : ¬ q.bound) (c : Board)
+    (h : follows (adjust (signs p) c)) :
+    turn c = true := by
+  have e := (mixed _ _).mp h
+  rw [← e,square,at_entry]
+  exact (impossible _ d).1
+
+theorem last_sign {I J : Type} (used : I → Bool) (old : J → Bool)
+    (v : I) (j : J) (e : used v = false) (t : old j = false)
+    (c : I → J → Bool)
+    (h : ∀ u k, follows (adjust (fun r s =>
+           used (if r then u else v) && old (if s then k else j))
+           (fun r s => c (if r then u else v) (if s then k else j))))
+    (u : I) (hv : used u = true) (k : J) :
+    (c v j ^^ c u j ^^ c u k ^^ c v k) = old k := by
+  simpa [turn,e,t,hv] using ((mixed _ _).mp (h u k)).symm
+
+variable {F : Family} {t : F.Tape}
+
+def one_cycle (p : Centres F t) (n : ℕ) :=
+  ∀ c i, ∃ j w, p.site n j = p.site n c ∧
+    ∃ u v, p.actual n j i w = some u ∧ p.actual n j i (!w) = some v ∧
+      ∃ (t : Joint u v) (l r : Bool → Bool), follows (shift (signs t) l r)
+
+theorem family (F : Family) (limits : F.Limits) (work : F.Work)
+    (data : ∀ t, F.issued t → Centres F t)
+    (all : ∀ t h, ∀ᶠ n in atTop, one_cycle (data t h) n)
+    (build : ∀ t, F.liftCandidate t → F.tests t Reading.possible → F.issued t) :
+    F.Conclusion := by
+  apply TrueCase.family F limits work data _ build
+  intro t h
+  filter_upwards [all t h] with n hn
+  intro c i
+  obtain ⟨j,w,d,u,v,e,_,p,l,r,a⟩ := hn c i
+  exact ⟨j,w,d,u,e,p.chosen,(inference p l r).mp a⟩
+
+end FreeLetter
+
 end D0.GRFinish
