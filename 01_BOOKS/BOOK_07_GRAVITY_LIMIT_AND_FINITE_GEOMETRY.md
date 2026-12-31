@@ -2717,6 +2717,39 @@ and is strictly positive for distinct positive radii. These two
 models can have identical constant fields. This is a limitation of
 the chosen record. The curved example fails the full vacuum test.
 
+### Which estimates use all the permitted readings?
+
+For §§07.54–07.56 the [pair formula](https://github.com/gvakhrushev/d0_15/blob/f39f86c8bf8ecc91dcb90a4dff55eb72314440ae/03_FORMALIZATION/D0/Condensed/CausalIntervalAndGeodesicCurvatureClosure.lean#L72-L83) determines $3S_{uu}-7λ$.
+When $S_{uu}=0$ the reading determines $λ$.
+The [five weights](https://github.com/gvakhrushev/d0_15/blob/f39f86c8bf8ecc91dcb90a4dff55eb72314440ae/03_FORMALIZATION/D0/Condensed/CausalIntervalAndGeodesicCurvatureClosure.lean#L131-L168) recover the trace and their absolute values
+sum to six. The [four-direction obstruction](https://github.com/gvakhrushev/d0_15/blob/f39f86c8bf8ecc91dcb90a4dff55eb72314440ae/03_FORMALIZATION/D0/Condensed/CausalIntervalAndGeodesicCurvatureClosure.lean#L260-L288) covers every choice
+of four timelike directions. Suppose each directional Hessian reading
+has separately variable absolute error at most $ε$ and $|v^0|≤2$ for unit rays.
+The two signs of $ε$ times the [diagonal matrix](https://github.com/gvakhrushev/d0_15/blob/f39f86c8bf8ecc91dcb90a4dff55eb72314440ae/03_FORMALIZATION/D0/Condensed/CausalIntervalAndGeodesicCurvatureClosure.lean#L200-L231) permit the same
+all-zero report with traces $6ε$ and $-6ε$. Any reader must therefore
+make an error of at least $6ε$ on one of the two inputs. This matches
+the five-weight upper bound for this error model.
+
+**Can the scalar comparison vanish on different grids?** The
+[finite scalar construction](../03_FORMALIZATION/D0/Condensed/GenuineLatremolierePropinquity.lean)
+uses a product algebra, exact lifts and a state transfer fixed before
+the choice of test. Suppose $N>M$ and the error is below $r=1/(2N)$.
+There are $N^4$ transferred probability vectors in $M^4$ coordinates.
+Take a nontrivial dependence with coefficients $c_x$. The test taking
+values $r$ and $-r$ according to the signs of $c_x$ is 1-Lipschitz.
+Any common lift must pair with each transferred vector with the required
+strict sign whenever $c_x$ is nonzero. The weighted sum of these pairings
+is then positive, contradicting the dependence. The argument works in
+either direction. On identical grids the covering radius vanishes, so
+the error can be arbitrarily small. These conclusions concern the
+[declared class](../03_FORMALIZATION/D0/GRClosure/README.md#что-проверяет-track-38).
+The explicit comparison satisfies all three additional
+seminorm conditions in `ProductLaws`. The lower bound holds over
+the larger class. The explicit witness gives the same upper bound
+within the smaller class. The triangle inequality
+across grids, identification with the intended
+quantum distance and the limit in that distance still require proof.
+
 ## Sources for the historical notation
 
 The [crosswalk](../02_REGISTRY/LEGACY_CROSSWALK.md#book-07) lists

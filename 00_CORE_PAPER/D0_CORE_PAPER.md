@@ -721,6 +721,28 @@ spaces, justify the Lip-norms and bound the extent of admissible tunnels.
 [Book 07](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0752-which-limit-would-finish-the-argument)
 records this open step.
 
+**Which answers survive a change of grid?** On a separate
+[scalar grid](../03_FORMALIZATION/D0/Condensed/GenuineLatremolierePropinquity.lean)
+with $N^4$ sites, the Monge–Kantorovich metric on probability weights
+controls each coordinate difference divided by $N$. It is bounded above
+by half the sum of the absolute differences. For the declared product
+comparisons, both projections admit exact Lipschitz lifts. Each state
+transfer must work for all lifted tests. The infimum $D$ of the certified
+errors is zero for equal grids. For unequal grids it satisfies
+
+$$
+\frac{1}{2\max(N,M)}≤D(N,M)≤\frac{1}{2\min(N,M)}.
+$$
+
+The upper bound follows by nearest-site transfer. The lower bound uses
+one allowed test chosen after the transfer has been fixed. The
+[argument](../03_FORMALIZATION/D0/GRClosure/README.md#что-проверяет-track-38)
+uses the full set of scalar tests. The original comparison record
+permits violations of subadditivity. Restricting it to seminorms with
+one common scalar kernel preserves both bounds. With three and two
+divisions per axis the exact error in either class is $1/6$. Identifying this comparison with
+quantum propinquity and treating matrix fibres remain open.
+
 ## 6. Geometry and heat coefficients with prescribed inputs
 
 **Differential identity.** [CurvedLorentzianBianchi](../03_FORMALIZATION/D0/GRClosure/CurvedLorentzianBianchi.lean)
@@ -958,3 +980,11 @@ the hypotheses to the current registers. The
 describes a different source tree. For a release decision use the
 [claims ledger](../02_REGISTRY/claims.csv) and the
 [review tests](../02_REGISTRY/REVIEW_TESTS.md).
+
+For the interval and geodesic tests in §2, check the scope of each reading.
+The [pair identity](https://github.com/gvakhrushev/d0_15/blob/f39f86c8bf8ecc91dcb90a4dff55eb72314440ae/03_FORMALIZATION/D0/Condensed/CausalIntervalAndGeodesicCurvatureClosure.lean#L72-L83) gives $B=3S_{uu}-7λ$.
+The [five directions](https://github.com/gvakhrushev/d0_15/blob/f39f86c8bf8ecc91dcb90a4dff55eb72314440ae/03_FORMALIZATION/D0/Condensed/CausalIntervalAndGeodesicCurvatureClosure.lean#L131-L168) recover the Lorentzian trace.
+No choice of [four timelike directions](https://github.com/gvakhrushev/d0_15/blob/f39f86c8bf8ecc91dcb90a4dff55eb72314440ae/03_FORMALIZATION/D0/Condensed/CausalIntervalAndGeodesicCurvatureClosure.lean#L260-L288) works for every Hessian.
+The [noise witness](https://github.com/gvakhrushev/d0_15/blob/f39f86c8bf8ecc91dcb90a4dff55eb72314440ae/03_FORMALIZATION/D0/Condensed/CausalIntervalAndGeodesicCurvatureClosure.lean#L200-L231) has trace six and absolute reading at most one
+on every unit timelike direction with $|v^0|≤2$. These statements concern
+the indicated measurements. Physical clock calibration remains a separate input.
