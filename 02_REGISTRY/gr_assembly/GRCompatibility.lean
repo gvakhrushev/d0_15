@@ -546,6 +546,379 @@ theorem both_orders {B V : Type*} [NormedAddCommGroup B] [InnerProductSpace ℝ 
   change inner ℝ r (S (j a) - j (p (S (j a)))) = 0
   rw [inner_sub_right, first, second, sub_zero]
 
+
+section Four
+
+variable {ι A : Type*} [AddCommGroup A]
+
+/-- A four-word receipt, with no choice of where to start reading. -/
+def noStart (p : ι → ι → ι → ι → A) := ∀ i j k l, p i j k l = p j k l i
+
+def twoPairs (p : ι → ι → ι → ι → A) (i j k l : ι) : A :=
+  (p i j k l - p j i k l) - (p i j l k - p j i l k)
+
+theorem pairs_skew (p : ι → ι → ι → ι → A) (i j k l : ι) :
+    twoPairs p i j k l = -twoPairs p j i k l ∧
+    twoPairs p i j k l = -twoPairs p i j l k := by
+  unfold twoPairs
+  constructor <;> abel
+
+theorem pairs_exchange {p : ι → ι → ι → ι → A} (h : noStart p) (i j k l : ι) :
+    twoPairs p i j k l = twoPairs p k l i j := by
+  unfold twoPairs
+  have turn (r s t u) : p r s t u = p t u r s := (h r s t u).trans (h s t u r)
+  rw [turn i j k l, turn j i k l, turn i j l k, turn j i l k]
+  abel
+
+/-- The last pair does not have to be marked as a separate test. The
+old four-word count itself gives the signed mixed decision in (В7). -/
+theorem pairs_as_interchange {p : ι → ι → ι → ι → A} (h : noStart p) (i j k l : ι) :
+    let a := fun r s t => p r s t l
+    twoPairs p i j k l = interchange a a i j k := by
+  unfold twoPairs
+  dsimp only [interchange]
+  rw [h k i j l, h k j i l]
+
+theorem pairs_cycle {p : ι → ι → ι → ι → A} (h : noStart p) (i j k l : ι) :
+    twoPairs p i j k l + twoPairs p j k i l + twoPairs p k i j l = 0 := by
+  rw [pairs_as_interchange h, pairs_as_interchange h, pairs_as_interchange h]
+  exact no_mark (fun r s t => p r s t l) i j k
+
+/-- This includes partial information which never has to be observed
+and irreversible substeps. Count one history for each fixed old start. -/
+noncomputable def oldFour {X : Type} [Fintype X] (t : ι → X → X) (i j k l : ι) : ℤ :=
+  (Function.fixedPoints (t i ∘ t j ∘ t k ∘ t l)).ncard
+
+theorem four_no_start {X : Type} [Fintype X] (t : ι → X → X) : noStart (oldFour t) := by
+  intro i j k l
+  exact congrArg Nat.cast (move_cut (t j ∘ t k ∘ t l) (t i)).ncard_eq
+
+theorem every_word {X : Type} [Fintype X] (t : ι → X → X) (i j k l : ι) :
+    twoPairs (oldFour t) i j k l + twoPairs (oldFour t) j k i l +
+      twoPairs (oldFour t) k i j l = 0 :=
+  pairs_cycle (four_no_start t) i j k l
+
+end Four
+
+/-- Converse at the level of signed comparisons. It must not be used as
+an identification of the physical carrier. -/
+def fourAccount {ι : Type*} (c : ι → ι → ι → ι → ℚ) (i j k l : ι) : ℚ :=
+  (c i j k l + c j k l i) / 6
+
+theorem four_converse {ι : Type*} (c : ι → ι → ι → ι → ℚ)
+    (left : ∀ i j k l, c i j k l = -c j i k l)
+    (right : ∀ i j k l, c i j k l = -c i j l k)
+    (pairs : ∀ i j k l, c i j k l = c k l i j)
+    (cycle : ∀ i j k l, c i j k l + c j k i l + c k i j l = 0) :
+    noStart (fourAccount c) ∧ twoPairs (fourAccount c) = c := by
+  constructor
+  · intro i j k l
+    unfold fourAccount
+    rw [pairs i j k l, add_comm]
+  · funext i j k l
+    unfold twoPairs fourAccount
+    rw [left j i k l, left j i l k, right i j l k,
+        right j k l i, right i k l j, left i k j l, pairs j l k i, pairs i l k j,
+        left k j i l]
+    linarith [cycle i j k l]
+
+
+section Marked
+
+variable {ι : Type*}
+
+/-- Rotating the opening *with* the old origin and assigning different
+roles to the same four letters need not coincide. This measures exactly
+which part of that distinction survives the two comparisons. -/
+theorem marked_difference {A : Type*} [AddCommGroup A] (p : ι → ι → ι → ι → A)
+    (i j k l : ι) :
+    let start := fun a b c => p a b c l
+    let later := fun a b c => p b c l a
+    twoPairs p i j k l + twoPairs p j k i l + twoPairs p k i j l =
+      alternating (start - later) i j k := by
+  intro start later
+  rw [← interchange_cycle]
+  rfl
+
+/-- For a tensor skew in both pairs, the cyclic sum by itself already
+forces symmetry under interchange of whole pairs. -/
+theorem exchange_of_cycle (c : ι → ι → ι → ι → ℚ)
+    (left : ∀ i j k l, c i j k l = -c j i k l)
+    (right : ∀ i j k l, c i j k l = -c i j l k)
+    (cycle : ∀ i j k l, c i j k l + c j k i l + c k i j l = 0) :
+    ∀ i j k l, c i j k l = c k l i j := by
+  intro i j k l
+  have a := cycle i j k l
+  have b := cycle i j l k
+  have d := cycle k l i j
+  have f := cycle k l j i
+  rw [right i j l k, right j l i k, left l i j k] at b
+  rw [left l i k j, right i l k j, left i k l j, right k i l j] at d
+  rw [right k l j i, left l j k i, right j k l i] at f
+  linarith
+
+def average (c : ι → ι → ι → ι → ℚ) (i j k l : ι) : ℚ :=
+  (c i j k l + c j k l i + c k l i j + c l i j k) / 12
+
+theorem average_has_no_start (c : ι → ι → ι → ι → ℚ) : noStart (average c) := by
+  intro i j k l
+  unfold average
+  ring
+
+theorem preserves_iff (c : ι → ι → ι → ι → ℚ)
+    (left : ∀ i j k l, c i j k l = -c j i k l)
+    (right : ∀ i j k l, c i j k l = -c i j l k) :
+    twoPairs (average c) = c ↔
+      ∀ i j k l, c i j k l + c j k i l + c k i j l = 0 := by
+  constructor
+  · intro h i j k l
+    rw [← h]
+    exact pairs_cycle (average_has_no_start c) i j k l
+  · intro cycle
+    have ex := exchange_of_cycle c left right cycle
+    have same : average c = fourAccount c := by
+      funext i j k l
+      unfold average fourAccount
+      rw [ex k l i j, ex l i j k]
+      ring
+    rw [same]
+    exact (four_converse c left right ex cycle).2
+
+theorem project_once (c : ι → ι → ι → ι → ℚ) :
+    let d := twoPairs (average c)
+    twoPairs (average d) = d := by
+  intro d
+  exact (preserves_iff d (fun i j k l => (pairs_skew _ i j k l).1)
+    (fun i j k l => (pairs_skew _ i j k l).2)).mpr (pairs_cycle (average_has_no_start c))
+
+/-- Any old inversion commuting with the calls can be compared to the
+actual return instead of comparing to the positive sign. -/
+noncomputable def reversedFour {X : Type} [Fintype X] (z : X → X) (t : ι → X → X)
+    (i j k l : ι) : ℤ :=
+  (Function.fixedPoints (z ∘ t i ∘ t j ∘ t k ∘ t l)).ncard
+
+theorem reversal_no_start {X : Type} [Fintype X] (z : X → X) (t : ι → X → X)
+    (commutes : ∀ i, z ∘ t i = t i ∘ z) : noStart (reversedFour z t) := by
+  intro i j k l
+  change ((Function.fixedPoints ((z ∘ t i) ∘ t j ∘ t k ∘ t l)).ncard : ℤ) = _
+  rw [commutes i]
+  exact congrArg Nat.cast (move_cut (z ∘ t j ∘ t k ∘ t l) (t i)).ncard_eq
+
+end Marked
+
+
+section Handover
+
+variable {ι : Type*}
+
+/-- A and B need not implement the calls in the same manner or have
+the same number of states. The word on X applies b first. -/
+noncomputable def fromX {X Y : Type} [Fintype X]
+    (a : ι → Y → X) (b : ι → X → Y) (i j k l : ι) : ℤ :=
+  (Function.fixedPoints (a i ∘ b j ∘ a k ∘ b l)).ncard
+
+theorem rotate_one {X Y : Type} [Fintype X] [Fintype Y]
+    (a : ι → Y → X) (b : ι → X → Y) (i j k l : ι) :
+    fromX a b i j k l = fromX b a j k l i :=
+  congrArg Nat.cast (move_cut (b j ∘ a k ∘ b l) (a i)).ncard_eq
+
+variable {G : Type*} [AddCommGroup G]
+
+def sum3 (p : ι → ι → ι → ι → G) (i j k l : ι) :=
+  twoPairs p i j k l + twoPairs p j k i l + twoPairs p k i j l
+
+def alternatingSides (p q : ι → ι → ι → ι → G) : Prop :=
+  (∀ i j k l, p i j k l = q j k l i) ∧ (∀ i j k l, q i j k l = p j k l i)
+
+theorem rotating_twice {p q : ι → ι → ι → ι → G} (h : alternatingSides p q)
+    (i j k l : ι) : twoPairs p i j k l = twoPairs p k l i j := by
+  have r (x y z w) := (h.1 x y z w).trans (h.2 y z w x)
+  unfold twoPairs
+  rw [r i j k l, r j i k l, r i j l k, r j i l k]
+  abel
+
+theorem opposite_sums {p q : ι → ι → ι → ι → G} (h : alternatingSides p q)
+    (i j k l : ι) : sum3 p i j k l + sum3 q i j k l = 0 := by
+  have c : noStart (p+q) := by
+    intro x y z w
+    simp only [Pi.add_apply]
+    rw [h.1 x y z w, h.2 x y z w, add_comm]
+  have z := pairs_cycle c i j k l
+  rw [← z]
+  simp only [sum3, twoPairs, Pi.add_apply]
+  abel
+
+theorem sum3_anti {p q : ι → ι → ι → ι → G} (h : alternatingSides p q)
+    (i j k l : ι) :
+    sum3 p i j k l = -sum3 p j i k l ∧
+    sum3 p i j k l = -sum3 p i k j l ∧
+    sum3 p i j k l = -sum3 p i j l k := by
+  unfold sum3
+  refine ⟨?_, ?_, ?_⟩
+  · rw [(pairs_skew p j i k l).1, (pairs_skew p i k j l).1, (pairs_skew p k j i l).1]
+    abel
+  · rw [(pairs_skew p j i k l).1, (pairs_skew p i k j l).1, (pairs_skew p k j i l).1]
+    abel
+  · rw [(pairs_skew p i j l k).2, rotating_twice h j l i k,
+        rotating_twice h l i j k, (pairs_skew p i k j l).1, (pairs_skew p j k l i).2]
+    abel
+
+/-- In dimension four only one old binary comparison remains after
+alternating the holders. The signs are calibrated on the same old order. -/
+theorem one_question {p q : Fin 4 → Fin 4 → Fin 4 → Fin 4 → ℤ}
+    (h : alternatingSides p q)
+    (answer : 0 < sum3 p 0 1 2 3 ↔ 0 < sum3 q 0 1 2 3) :
+    (∀ i j k l, sum3 p i j k l = 0) ∧ (∀ i j k l, sum3 q i j k l = 0) := by
+  have base : sum3 p 0 1 2 3 = 0 := by
+    have := opposite_sums h 0 1 2 3
+    omega
+  let r := sum3 p
+  have ab (i j k l) : r i j k l = -r j i k l := (sum3_anti h i j k l).1
+  have bc (i j k l) : r i j k l = -r i k j l := (sum3_anti h i j k l).2.1
+  have cd (i j k l) : r i j k l = -r i j l k := (sum3_anti h i j k l).2.2
+  have repeat_index (i j k l) (eq : i = j ∨ i = k ∨ i = l ∨ j = k ∨ j = l ∨ k = l) :
+      r i j k l = 0 := by
+    rcases eq with eq|eq|eq|eq|eq|eq
+    · subst j; have := ab i i k l; omega
+    · subst k; have := bc i j i l; have := ab i i j l; omega
+    · subst l; have := cd i j k i; have := bc i j i k; have := ab i i j k; omega
+    · subst k; have := bc i j j l; omega
+    · subst l; have := cd i j k j; have := bc i j j k; omega
+    · subst l; have := cd i j k k; omega
+  have last (k l) : r 0 1 k l = 0 := by
+    by_cases kl : k = 2 ∧ l = 3
+    · rw [kl.1, kl.2]; exact base
+    by_cases lk : k = 3 ∧ l = 2
+    · rw [cd, lk.1, lk.2, show r 0 1 2 3 = 0 from base, neg_zero]
+    apply repeat_index
+    omega
+  have start (j k l) : r 0 j k l = 0 := by
+    by_cases a : j = 1
+    · subst j; exact last k l
+    by_cases b : k = 1
+    · subst k; rw [bc, last, neg_zero]
+    by_cases c : l = 1
+    · subst l; rw [cd, bc, last, neg_zero, neg_zero]
+    apply repeat_index
+    omega
+  have all (i j k l) : r i j k l = 0 := by
+    by_cases a : i = 0
+    · subst i; exact start j k l
+    by_cases b : j = 0
+    · subst j; rw [ab, start, neg_zero]
+    by_cases c : k = 0
+    · subst k; rw [bc, ab, start, neg_zero, neg_zero]
+    by_cases d : l = 0
+    · subst l; rw [cd, bc, ab, start, neg_zero, neg_zero, neg_zero]
+    apply repeat_index
+    omega
+  refine ⟨all, ?_⟩
+  intro i j k l
+  have hz := opposite_sums h i j k l
+  have hp : sum3 p i j k l = 0 := all _ _ _ _
+  simpa only [hp, zero_add] using hz
+
+theorem from_handover {X Y : Type} [Fintype X] [Fintype Y]
+    (a : Fin 4 → Y → X) (b : Fin 4 → X → Y)
+    (answer : 0 < sum3 (fromX a b) 0 1 2 3 ↔ 0 < sum3 (fromX b a) 0 1 2 3) :
+    (∀ i j k l, sum3 (fromX a b) i j k l = 0) ∧
+    (∀ i j k l, sum3 (fromX b a) i j k l = 0) :=
+  one_question ⟨rotate_one a b, rotate_one b a⟩ answer
+
+end Handover
+
+
+section Challenges
+
+variable {ι Q X Y : Type}
+
+/-- A test about the old assertion can end either way or have no
+conclusion. This includes the answer for every allowed continuation.
+Unavailable words are left without a verdict. -/
+abbrev Answers (ι Q : Type) := List ι → Q → Option Bool
+
+def contradict (s : Answers ι Q) : Answers ι Q :=
+  fun w u => (s w u).map Bool.not
+
+theorem double_negation : Function.Involutive (contradict (ι := ι) (Q := Q)) := by
+  intro s
+  funext w u
+  unfold contradict
+  cases s w u <;> simp
+
+/-- The classes are separated by their actual tests, not by their
+internal hardware. After doing i, the remaining tests are the old
+tests with prefix i. No commutation or negation rule on a, b is given. -/
+structure Tests (a : ι → Y → X) (b : ι → X → Y)
+    (p : X → Answers ι Q) (q : Y → Answers ι Q) : Prop where
+  left : Function.Injective p
+  right : Function.Injective q
+  afterB : ∀ i x w u, q (b i x) w u = p x (i :: w) u
+  afterA : ∀ i y w u, p (a i y) w u = q y (i :: w) u
+
+variable {a : ι → Y → X} {b : ι → X → Y} {p : X → Answers ι Q} {q : Y → Answers ι Q}
+
+theorem follow (h : Tests a b p q) {x y} (neg : q y = contradict (p x))
+    (i : ι) : p (a i y) = contradict (q (b i x)) := by
+  funext w u
+  rw [h.afterA, neg]
+  simp only [contradict, h.afterB]
+
+theorem Tests.other (h : Tests a b p q) : Tests b a q p :=
+  ⟨h.right, h.left, h.afterA, h.afterB⟩
+
+theorem follows_return (h : Tests a b p q) (i j k l : ι) {x y}
+    (same : x ∈ Function.fixedPoints (a i ∘ b j ∘ a k ∘ b l))
+    (neg : q y = contradict (p x)) :
+    y ∈ Function.fixedPoints (b i ∘ a j ∘ b k ∘ a l) := by
+  change a i (b j (a k (b l x))) = x at same
+  apply h.right
+  exact (follow h.other (follow h (follow h.other (follow h neg l) k) j) i).trans
+    (by rw [same, neg])
+
+variable [Fintype X] [Fintype Y]
+
+/-- One side suffices, only on its own successful returns. No match
+is required for a nonreturning origin or for a hidden copy. -/
+def answered (a : ι → Y → X) (b : ι → X → Y)
+    (p : X → Answers ι Q) (q : Y → Answers ι Q) : Prop :=
+  ∀ i j k l, ∀ x ∈ Function.fixedPoints (a i ∘ b j ∘ a k ∘ b l),
+    ∃ y, q y = contradict (p x)
+
+theorem one_side (h : Tests a b p q) (cover : answered a b p q) :
+    noStart (fromX a b) := by
+  have le (i j k l) : fromX a b i j k l ≤ fromX b a i j k l := by
+    unfold fromX
+    apply Nat.cast_le.mpr
+    rw [← Set.ncard_image_of_injective _ (double_negation.injective.comp h.left),
+        ← Set.ncard_image_of_injective (Function.fixedPoints (b i ∘ a j ∘ b k ∘ a l)) h.right]
+    apply Set.ncard_le_ncard _ ((Set.toFinite _).image _)
+    rintro _ ⟨x, hx, rfl⟩
+    obtain ⟨y, hy⟩ := cover i j k l x hx
+    exact ⟨y, follows_return h i j k l hx hy, hy⟩
+  intro i j k l
+  apply le_antisymm
+  · exact (le i j k l).trans_eq (rotate_one b a i j k l)
+  · exact (le j k l i).trans_eq (rotate_one a b i j k l).symm
+
+theorem from_negation (h : Tests a b p q) (cover : answered a b p q)
+    (i j k l : ι) : sum3 (fromX a b) i j k l = 0 :=
+  pairs_cycle (one_side h cover) i j k l
+
+/-- A surviving defect requires a returning origin on the first side
+for which every proposed opposite differs on a finite test. -/
+theorem different_test (h : Tests a b p q) {i j k l : ι}
+    (gap : sum3 (fromX a b) i j k l ≠ 0) :
+    ∃ r s t v, ∃ x ∈ Function.fixedPoints (a r ∘ b s ∘ a t ∘ b v),
+      ∀ y, ∃ w u, q y w u ≠ (p x w u).map Bool.not := by
+  by_contra! no
+  refine gap (from_negation h ?_ i j k l)
+  intro r s t v x hx
+  obtain ⟨y, hy⟩ := no r s t v x hx
+  exact ⟨y, funext fun w => funext (hy w)⟩
+
+end Challenges
+
 /-! ## Four separating questions from one nonzero old answer -/
 
 def weight (x : Quaternion ℤ) : ℤ := x.re^2 + x.imI^2 + x.imJ^2 + x.imK^2
