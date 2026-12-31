@@ -95,6 +95,7 @@ def compare(n, read, widths=None, *, closed=False):
     e, ell, v = node(z)
     volume, dual = e.det(), eta * e.inv().T
     w = sp.zeros(4, 2)
+    dv = [sp.zeros(4, 2) for _ in axes]
     currents, unit = [], []
     for a in measures:
         total = 0
@@ -102,6 +103,7 @@ def compare(n, read, widths=None, *, closed=False):
             for s in signs:
                 f, p, u = node(move(z, i, 2*s))
                 w[i, a] += s * (p[a] - ell[a]) / ((p[a] + ell[a]) * h)
+                dv[i][:,a] += s * link(z, i, s)[1][2]*u[a]/(8*h)
                 total += s * f.det() * (f.inv() * u[a])[i] / (8*h*volume)
         currents.append(total)
         unit.extend(e.T * eta * v[a] / 4 - w[:, a])
@@ -134,6 +136,7 @@ def compare(n, read, widths=None, *, closed=False):
         angular[:, i] -= flux[2] * dual[:, j]
 
     require(any(any(b) for b in curvature.values()), "nonzero curvature in replay")
+    unadjusted = dict(curvature)
     correction, by_origin = sp.zeros(4), sp.zeros(4)
     for a in measures:
         field = dual * w[:, a]
@@ -154,6 +157,7 @@ def compare(n, read, widths=None, *, closed=False):
     tensor = cyclic_response(e, curvature)
     r, pieces = pair_split(e, curvature, tensor)
     return_of_pair(e, v, affine, price, currents, r, pieces, n, closed)
+    reuse_on_record(e, v, w, dv, unadjusted, currents, tensor, h, closed)
     direct_names(e,triple,tensor)
     resid = oriented(e, curvature, tensor, exact_sum=closed)
     print(n, 'sum vs difference', float(max(map(abs, resid))), float(max(map(abs, tensor))))
@@ -721,6 +725,185 @@ def pair_density():
         affine[i,l] = (slot-eta*slot.T*eta)/4
     require((total-e.det()*sp.trace(pair_table(e, affine))).expand() == 0,
             "all old changes of the fifth coordinate")
+
+
+def four_uses():
+    """Conditional signs of the two simultaneous ratios at three old
+    places. Their exponents are obtained from the four ratios of the
+    square, with the common multiplier removed.
+    """
+    rows = tuple(product(signs, signs))*3
+    lifts = sp.Matrix(rows)/2
+    require(lifts.T*lifts == 3*sp.eye(2) and lifts.T*sp.ones(12, 1) == sp.zeros(2, 1),
+            "the four old readings on three remaining names")
+    for pos in measures:
+        for other in signs:
+            minus, plus = [i for i, word in enumerate(rows[:4]) if word[1-pos] == other]
+            require(lifts[plus,:]-lifts[minus,:] == sp.eye(2)[pos,:],
+                    "same ratio on both presentations of the other sign")
+    return lifts
+
+
+def formula_on_uses(angles, old, origin, derivative, q):
+    """Full computation of the bracket, including the change of units
+    of a normalized slot. No field equations supplied to this function.
+    The two measurements and both old angle lists stay separate.
+    """
+    lifts = four_uses()
+    w, v = old*lifts.T, origin*lifts.T
+    roles = range(4, 16)
+    extra = sp.diag(eta, -sp.eye(12))
+    links = [sp.SparseMatrix(sp.diag(c, sp.zeros(12))) for c in q]
+    rates = {}
+    for r in roles:
+        c = sp.MutableSparseMatrix(16, 16, {})
+        c[:4,r], c[r,:4] = v[:,r-4], v[:,r-4].T*eta
+        links.append(c)
+        for i in axes:
+            p = derivative[i]*lifts[r-4,:].T
+            d = sp.MutableSparseMatrix(16, 16, {})
+            d[:4,r], d[r,:4] = p, p.T*eta
+            rates[i,r] = d
+    require(all(c.T*extra + extra*c == sp.zeros(16) for c in links),
+            "only the old metric and the normalized labels")
+    ric = sp.zeros(16)
+    torsion = {}
+    for i,j in combinations(range(16),2):
+        if j < 4:
+            curve = sp.diag(angles[i,j], sp.zeros(12))
+            bracket = sp.zeros(16, 1)
+        else:
+            curve = links[i]*links[j]-links[j]*links[i]
+            bracket = sp.zeros(16, 1)
+            if i < 4:
+                bracket[j] = -w[i,j-4]
+                curve += rates[i,j]+w[i,j-4]*links[j]
+        torsion[i,j] = links[i][:,j] - links[j][:,i] - bracket
+        ric[:,j] += curve[i,:].T
+        ric[:,i] -= curve[j,:].T
+    return ric.expand(), torsion
+
+
+def old_use_equations():
+    """Calculate the action before internal substitution on the old
+    48 angular data, 8 independent origins and both measured ratios.
+    """
+    def values(name, n, m):
+        return sp.Matrix(n, m, sp.symbols(name+":"+str(n*m)))
+    w, v = values("w", 4, 2), values("v", 4, 2)
+    dv = [values("d%d_"%i, 4, 2) for i in axes]
+    lifts = four_uses()
+    source = sp.trace(v.T*(2*w-eta*v))
+    full = sp.Integer(0)
+    raw = sp.Integer(0)
+    for a in measures:
+        angles = {}
+        blocks = values("r%d_"%a, 6, 6)
+        q = values("q%d_"%a, 4, 6)
+        def angle(row):
+            return sum((x*k for x,k in zip(row,basis)),sp.zeros(4))
+        current = [angle(q[i,:]) for i in axes]
+        for j,(u,t) in enumerate(planes):
+            angles[u,t] = angle(blocks[j,:])
+            angles[t,u] = -angles[u,t]
+        ric = sp.Matrix(4, 4, lambda s,t: sum(angles[i,t][i,s] for i in axes if i!=t))
+        rho, torsion = formula_on_uses(angles,w,v,dv,current)
+        require((rho[:4,:4]-ric+3*eta*v*w.T).expand() == sp.zeros(4),
+                "all prior angles with the same use of the two independent ratios")
+        require(rho[:4,4:] == sp.zeros(4,12) and rho[4:,:4] == sp.zeros(12,4),
+                "mixed readings")
+        for i,j in combinations(axes,2):
+            require(torsion[i,j][:4,:] == current[i][:,j]-current[j][:,i],
+                    "all old directions")
+        for r in range(12):
+            col = lifts[r,:].T
+            own = v*col
+            flux = sum(((dv[i]+current[i]*v)*col)[i] for i in axes)
+            expected = flux+((w*col-eta*own).T*own)[0]
+            require((rho[4+r,4+r]-expected).expand() == 0,
+                    "each of the two earlier current readings")
+            require(all(rho[4+r,t] == 0 for t in range(4,16) if t!=4+r),
+                    "no independent equations between different copies")
+            for i in axes:
+                u = torsion[i,4+r]
+                require((u[4+r]-((w-eta*v)*col)[i]).expand()==0,
+                        "independent first changes of both origins")
+        full += sp.trace(sp.diag(eta,-sp.eye(12))*rho)
+        raw += sp.trace(eta*ric)
+    require((full-raw+6*source).expand()==0, "the same full density before elimination")
+    print("same two independent connections, both origins and prior density in four readings")
+
+
+def reuse_on_record(e, old_v, w, dv, angles, currents, tensor, h, closed):
+    """One return of an already used answer. The other column changes
+    when the old order is crossed. A whole return and a return on the
+    first column alone are computed independently at the same addresses.
+    """
+    lifts = four_uses()
+    v = sp.Matrix.hstack(*old_v)/4
+    dual = e.inv()
+    tags = range(12)
+    z = v*lifts.T
+    changes = [p*lifts.T for p in dv]
+    raw = e.T*eta*v
+    ratios = w*lifts.T
+    form = e.T*eta*e
+    # Keep all 16 ordered pairs, including the six antisymmetric tests.
+    crosses = sp.zeros(4)
+    exposed, carried, errors = [], [], []
+
+    def read(k, extra):
+        full = sp.trace(k) + sum(extra)
+        # The two shears in reverse undo each other on the full input.
+        # After the intermediate use of the old answer alone:
+        det = (identity+h*h*k).det(method="domain-ge")
+        for x in extra:
+            det *= 1 + h*h*x
+        value = (det-1)/(h*h)
+        exposed.append(abs(value))
+        carried.append(abs(full))
+        # Vary only one place each time, as on the old four-list test.
+        terms = sum((1+h*h*x)-1 for x in extra)
+        for j in axes:
+            one = sp.eye(4)
+            one[:,j] += h*h*k[:,j]
+            terms += one.det(method="domain-ge")-1
+        require(terms == h*h*full, "exact one-place count")
+        bound = 16*max(map(abs, [*k,*extra]))
+        require(bound*h*h < 1, "finite step in the determinant bound")
+        require(abs(value-full)*(1-bound*h*h) <= h*h*bound**2,
+                "account for every higher power of the returned comparison")
+        errors.append(abs(value-full))
+        return full
+
+    for i,j in product(axes, repeat=2):
+        k = sp.zeros(4)
+        for l in axes:
+            if l != i:
+                k[:,l] = dual*angles[i,l]*e[:,j]
+        extra = [((changes[i][:,r]+ratios[i,r]*z[:,r]).T*eta*e[:,j])[0] for r in tags]
+        crosses[j,i] = read(k, extra)
+    via_old = form*(tensor-sp.trace(tensor)*identity/2)
+    require(crosses == via_old+3*(raw-w)*w.T, "old tensor before eliminating the origins")
+    turns = []
+    for r in tags:
+        k = -dual*sp.Matrix.hstack(*(changes[i][:,r]+ratios[i,r]*z[:,r] for i in axes))
+        extra = [-z[:,r].dot(eta*z[:,s]) if r != s else 0 for s in tags]
+        turns.append(read(k, extra))
+    require(turns == 3*turns[:4], "all old positions")
+    if raw == w:
+        require(turns[0] == -turns[3] and turns[1] == -turns[2], "two opposite readings")
+    original = -lifts.T*sp.Matrix(turns)/3
+    delta = max(map(abs, original-sp.Matrix(currents)))
+    require(delta < 5*h*h, "both currents at the same step")
+    peak, net = max(exposed), max(carried)
+    if closed:
+        require(net == delta == 0 and peak == 16*h*h, "the exact mixed vacuum, including degree four")
+    else:
+        require(0 < net < h*h and 4*h*h < peak < 5*h*h and max(errors) < 5*h*h,
+                "separate old insertions before simultaneous use")
+    print("same answer", int(1/h), "returned", float(peak), "linear", float(net),
+          "currents", float(delta))
 
 
 def all_components():
@@ -2018,6 +2201,7 @@ def replay():
     passive_frames()
     pair_orders()
     pair_density()
+    old_use_equations()
     measure_pair()
     before_removal()
     freedom_of_translation()

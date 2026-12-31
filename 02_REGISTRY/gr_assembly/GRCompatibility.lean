@@ -3981,4 +3981,113 @@ theorem distinct_slots (p : Matrix X Y K) (b : Matrix Y X K)
 
 end PairReturn
 
+/-! ## Reissue only a previous conclusion at the turn of a proof. -/
+namespace Reissue
+
+variable {X Y : Type*} [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y]
+variable {K : Type*} [CommRing K]
+
+/-- The old record is read by p. The same old answer can be supplied
+    by b. The two passes u,v otherwise retain all of Y. -/
+def readAgain (p : Matrix X Y K) (b : Matrix Y X K) (u v : Matrix Y Y K) :=
+  p * v * b * p * u * b
+
+theorem other (p : Matrix X Y K) (b : Matrix Y X K) (back : p * b = 1) :
+    (1-b*p)*(1-b*p) = 1-b*p := by
+  rw [Matrix.sub_mul,Matrix.one_mul, Matrix.mul_sub,Matrix.mul_one,
+    Matrix.mul_assoc b p,← Matrix.mul_assoc p b,back,Matrix.one_mul,sub_self,sub_zero]
+
+theorem lost (p : Matrix X Y K) (b : Matrix Y X K) (u v : Matrix Y Y K)
+    (back : p*b = 1) (whole : v*u = 1) :
+    readAgain p b u v - 1 = -(p*v*(1-b*p))*((1-b*p)*u*b) := by
+  rw [Matrix.neg_mul,← Matrix.mul_assoc,← Matrix.mul_assoc,Matrix.mul_assoc (p*v),
+    other p b back,Matrix.mul_sub,Matrix.mul_one,Matrix.sub_mul, Matrix.sub_mul,
+    Matrix.mul_assoc p v u,whole,Matrix.mul_one,back,neg_sub,← Matrix.mul_assoc]
+  rfl
+
+theorem first_changes (p : Matrix X Y K) (b : Matrix Y X K) (u v : Matrix Y Y K)
+    (back : p*b = 1) (whole : v*u = 1)
+    (c : Matrix Y X K) (d : Matrix X Y K) (h : K)
+    (outward : (1-b*p)*u*b = h • c) (inward : -(p*v*(1-b*p)) = h • d) :
+    readAgain p b u v - 1 = (h^2) • (d*c) := by
+  rw [lost p b u v back whole,outward,inward,Matrix.smul_mul,Matrix.mul_smul,
+     smul_smul,sq]
+
+theorem by_name (p : Matrix X Y K) (b : Matrix Y X K) (u v : Matrix Y Y K)
+    (back : p*b = 1) (whole : v*u = 1)
+    (c : Matrix Y X K) (d : Matrix X Y K) (h : K)
+    (outward : (1-b*p)*u*b = h • c) (inward : -(p*v*(1-b*p)) = h • d) :
+    (readAgain p b u v).trace - (1 : Matrix X X K).trace = h^2 * (d*c).trace := by
+  rw [← Matrix.trace_sub, first_changes p b u v back whole c d h outward inward,
+      Matrix.trace_smul, smul_eq_mul]
+
+theorem earlier_only (p : Matrix X Y K) (b : Matrix Y X K) (u v : Matrix Y Y K)
+    (back : p*b = 1) (whole : v*u = 1)
+    (only : ∀ i j, (p*v) i j = (p*v*(b*p)) i j) : readAgain p b u v = 1 := by
+  apply sub_eq_zero.mp
+  have t : p*v = p*v*(b*p) := Matrix.ext only
+  rw [lost p b u v back whole, Matrix.mul_sub, Matrix.mul_one,← t,sub_self,
+      neg_zero, Matrix.zero_mul]
+
+theorem must_read (p : Matrix X Y K) (b : Matrix Y X K) (u v : Matrix Y Y K)
+    (back : p*b = 1) (whole : v*u = 1)
+    (different : (readAgain p b u v).trace ≠ (1 : Matrix X X K).trace) :
+    ∃ j : Y, (∀ i, p i j = (p * (b * p)) i j) ∧
+      ∃ i, (p*v) i j ≠ (p*v*(b*p)) i j := by
+  apply PairReturn.same_answer p b back v
+  intro t
+  have a := (PairReturn.issued_again p b v).mp t
+  exact different (congrArg Matrix.trace (earlier_only p b u v back whole
+    (fun i j => congrArg (fun m => m i j) a)))
+
+/-- Only a comparison at an earlier tolerance is needed. If an order
+    difference survives, the old bounds eventually fail on that record. -/
+theorem bound_forces (h t d eps : ℕ → ℝ) (a : ℝ)
+    (pos : ∀ᶠ n in atTop, h n ≠ 0)
+    (steps : ∀ᶠ n in atTop, t n = (h n)^2 * d n)
+    (small : Tendsto eps atTop (𝓝 0))
+    (kept : ∀ᶠ n in atTop, |t n| ≤ (h n)^2 * eps n)
+    (old : Tendsto d atTop (𝓝 a)) : a = 0 := by
+  have force : ∀ᶠ n in atTop, |d n| ≤ eps n := by
+    filter_upwards [pos,steps,kept] with n hp hs hk
+    rw [hs,abs_mul, abs_of_nonneg (sq_nonneg _)] at hk
+    exact le_of_mul_le_mul_left hk (sq_pos_of_ne_zero hp)
+  have hh := le_of_tendsto_of_tendsto old.abs small force
+  exact abs_nonpos_iff.mp hh
+
+theorem no_return (h t d eps : ℕ → ℝ) (a : ℝ)
+    (pos : ∀ᶠ n in atTop, h n ≠ 0)
+    (steps : ∀ᶠ n in atTop, t n = (h n)^2 * d n)
+    (small : Tendsto eps atTop (𝓝 0))
+    (old : Tendsto d atTop (𝓝 a)) (ne : a ≠ 0) :
+    ∀ᶠ n in atTop, (h n)^2 * eps n < |t n| := by
+  have greater := small.eventually_lt old.abs (abs_pos.mpr ne)
+  filter_upwards [pos,steps,greater] with n hp hs hg
+  rw [hs,abs_mul,abs_of_nonneg (sq_nonneg _)]
+  exact (mul_lt_mul_of_pos_left hg (sq_pos_of_ne_zero hp))
+
+/-- Four readings of the same two ratios. -/
+noncomputable def signs (x y : ℝ) : Fin 4 → ℝ :=
+  ![(x+y)/2,(x-y)/2,(-x+y)/2,(-x-y)/2]
+
+theorem fixed (r : Fin 4 → ℝ) (x y : ℝ)
+    (a : r 0 - r 2 = x) (b : r 1 - r 3 = x)
+    (c : r 0 - r 1 = y) (norm : ∑ i, r i = 0) :
+    r = signs x y := by
+  rw [Fin.sum_univ_four] at norm
+  funext i
+  fin_cases i <;> simp [signs] <;> linarith
+
+theorem both (x y z w : ℝ) :
+    3 * (∑ i, signs x y i * signs z w i) = 3 * (x*z+y*w) := by
+  simp [Fin.sum_univ_four,signs]
+  ring
+
+theorem signed_zero (x y : ℝ) (one : signs x y 0 = 0) (other : signs x y 1 = 0) :
+    x = 0 ∧ y = 0 := by
+  simp [signs] at one other
+  constructor <;> linarith
+
+end Reissue
+
 end D0.GRFinish
