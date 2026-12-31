@@ -3298,4 +3298,153 @@ theorem lost_cases (F : Family) (l : F.Limits)
 
 end Reuse
 
+/-! ## A change on only the unaccepted branch of one old assertion -/
+namespace Rejected
+
+variable {R Y : Type*} [DivisionRing R]
+
+def gap (v : R × R) := v.2 - v.1
+
+/-- Compare a proof using g with the proof using g iff the accepted premise. -/
+def signed (T : R × R → R × R) (g : R) :=
+  gap (T (g,g)) - gap (T (g,-g))
+
+def acts (a b c d : R) (v : R × R) : R × R :=
+  (a*v.1 + b*v.2, c*v.1 + d*v.2)
+
+theorem second_only (a b c d g : R) :
+    signed (acts a b c d) g = (d-b)*(g+g) := by
+  simp only [signed,gap,acts,mul_neg,mul_add,sub_mul]
+  abel
+
+/-- An arbitrary later rule need distinguish only one old opposition.
+Each comparison uses a pair of opposite occurrences of the same name.
+There is no additive background supplied by the observer. -/
+theorem one_opposition (read : R → Y) (x : R) (old : read x ≠ read (-x))
+    (d : R) (agree : ∀ g, read (d*g) = read (-(d*g))) : d = 0 := by
+  by_contra h
+  have k := agree (d⁻¹ * x)
+  rw [mul_inv_cancel_left₀ h] at k
+  exact old k
+
+theorem one_reading (two : (2:R) ≠ 0) (read : R → Y) (x : R) (old : read x ≠ read (-x))
+    (a b c d : R)
+    (agree : ∀ g, read (signed (acts a b c d) g) = read (-(signed (acts a b c d) g))) :
+    b = d := by
+  have h : (d-b)*2 = 0 := by
+    apply one_opposition read x old
+    intro g
+    rw [mul_assoc,two_mul,← second_only a b c d]
+    exact agree g
+  have k : d - b = 0 := (mul_eq_zero.mp h).resolve_right two
+  exact (sub_eq_zero.mp k).symm
+
+variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+
+def realPart (u : Quaternion F) : Quaternion F := ⟨u.re,0,0,0⟩
+def otherPart (u : Quaternion F) : Quaternion F := ⟨0,u.imI,u.imJ,u.imK⟩
+
+theorem no_two : (2:Quaternion F) ≠ 0 := by
+  intro h
+  rw [← one_add_one_eq_two] at h
+  have k := congrArg QuaternionAlgebra.re h
+  rw [Quaternion.re_add,Quaternion.re_one,Quaternion.re_zero] at k
+  norm_num at k
+
+def vector (u : Quaternion F) := acts (realPart u) (otherPart u) (otherPart u) (-realPart u)
+
+def turn (u : Quaternion F) := acts (otherPart u) (-realPart u) (-realPart u) (-otherPart u)
+
+def origin (u : Quaternion F) := acts (realPart u) (otherPart u) (-otherPart u) (realPart u)
+
+def scale (z : R) := acts z 0 0 z
+
+def silent (read : R → Y) (op : R × R → R × R) : Prop :=
+  ∀ g, read (signed op g) = read (-(signed op g))
+
+theorem full (u : Quaternion F) (rd : Quaternion F → Y) (x : Quaternion F)
+    (old : rd x ≠ rd (-x))
+    (ok : silent rd (vector u) ∨ silent rd (turn u) ∨ silent rd (origin u)) : u = 0 := by
+  rcases ok with h|h|h
+  · have r := one_reading no_two rd x old _ _ _ _ h
+    simp only [otherPart,realPart,Quaternion.ext_iff, Quaternion.re_neg,Quaternion.imI_neg,
+      Quaternion.imJ_neg,Quaternion.imK_neg, neg_zero,zero_eq_neg] at r
+    exact Quaternion.ext_iff.mpr r
+  · have r := one_reading no_two rd x old _ _ _ _ h
+    have s := neg_inj.mp r
+    simp only [otherPart,realPart,Quaternion.ext_iff] at s
+    exact Quaternion.ext_iff.mpr ⟨s.1,s.2.1.symm,s.2.2.1.symm,s.2.2.2.symm⟩
+  · have r := one_reading no_two rd x old _ _ _ _ h
+    simp only [otherPart,realPart,Quaternion.ext_iff] at r
+    exact Quaternion.ext_iff.mpr ⟨r.1.symm,r.2⟩
+
+theorem flow (s : Quaternion F) (rd : Quaternion F → Y) (x : Quaternion F)
+    (old : rd x ≠ rd (-x)) (ok : silent rd (scale s)) : s = 0 :=
+  (one_reading no_two rd x old s 0 0 s ok).symm
+
+theorem silent_of_one (two : (2:R) ≠ 0) (a b c d g : R) (ng : g ≠ 0)
+    (one : signed (acts a b c d) g = 0) (read : R → Y) :
+    silent read (acts a b c d) := by
+  rw [second_only, ← two_mul] at one
+  have e := (mul_eq_zero.mp one).resolve_right (mul_ne_zero two ng)
+  intro y
+  rw [second_only, e, zero_mul, neg_zero]
+
+theorem opposite :
+    (1 : Quaternion F) ≠ -1 := by
+  intro h
+  exact no_two (show (2 : Quaternion F) = 0 by
+    rw [← one_add_one_eq_two,add_eq_zero_iff_eq_neg]
+    exact h)
+
+theorem one_name (u g : Quaternion F) (ng : g ≠ 0)
+    (test : signed (vector u) g = 0 ∨ signed (turn u) g = 0 ∨ signed (origin u) g = 0) :
+    u = 0 := by
+  apply full u id 1 opposite
+  rcases test with w|w|w
+  · exact .inl (silent_of_one no_two _ _ _ _ g ng w id)
+  · exact .inr (.inl (silent_of_one no_two _ _ _ _ g ng w id))
+  · exact .inr (.inr (silent_of_one no_two _ _ _ _ g ng w id))
+
+theorem one_scale (s g : Quaternion F) (ng : g ≠ 0) (eq : signed (scale s) g = 0) : s = 0 :=
+  flow s id 1 opposite (silent_of_one no_two s 0 0 s g ng eq id)
+
+/-- Put the two placements in opposition before using the old
+operation of closing the rejected branch. The answer is then a
+constant pair, whether or not the input was a constant pair. -/
+def oppositeOrder (y : R × R) := (y.2,y.1)
+def closeZero (y : R × R) := (y.1,-y.2)
+def returned (y : R × R) := closeZero (oppositeOrder y - y)
+
+theorem closed_pair (y : R × R) : returned y = (gap y,gap y) := by
+  simp [returned,closeZero,oppositeOrder,gap]
+
+theorem written (T : R × R → R × R) (g : R) :
+    returned (T (g,g) - T (g,-g)) = (signed T g,signed T g) := by
+  rw [closed_pair]
+  have q : gap (T (g,g) - T (g,-g)) = signed T g := by
+    simp only [signed,gap,Prod.fst_sub,Prod.snd_sub]
+    abel
+  rw [q]
+
+theorem full_output (two : (2:R) ≠ 0) (read : R × R → Y) (x : R)
+    (old : read (x,x) ≠ read (-x,-x)) (a b c d : R)
+    (agree : ∀ g, let T := acts a b c d
+      read (returned (T (g,g) - T (g,-g))) = read (returned (T (g,-g) - T (g,g)))) :
+    b = d := by
+  apply one_reading two (fun x => read (x,x)) x old a b c d
+  intro g
+  let T := acts a b c d
+  have h := agree g
+  change read (returned (T (g,g) - T (g,-g))) =
+    read (returned (T (g,-g) - T (g,g))) at h
+  rw [written, ← neg_sub (T (g,g)) (T (g,-g)),closed_pair] at h
+  have k : gap (-(T (g,g)-T (g,-g))) = -signed T g := by
+    simp only [gap,signed,Prod.fst_neg,Prod.snd_neg,Prod.fst_sub,Prod.snd_sub]
+    abel
+  rw [k] at h
+  exact h
+
+end Rejected
+
 end D0.GRFinish

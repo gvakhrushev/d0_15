@@ -892,6 +892,307 @@ def direct_scale():
     print("all ten second derivatives cancel before using either scale equation")
 
 @lru_cache(None)
+def measure_pair():
+    """Read both old places directly, before variation or elimination.
+    At the point e=I and its first derivative vanishes. The independent
+    angle Q and all four derivatives of v are arbitrary.
+    """
+    coeffs=sp.symbols("q:24")
+    q=[sum((t*b for t,b in zip(coeffs[6*i:6*i+6],basis)),sp.zeros(4)) for i in axes]
+    w=sp.Matrix(sp.symbols("w:4"))
+    v=sp.Matrix(sp.symbols("r:4"))
+    dv=sp.Matrix(4,4,sp.symbols("s:16"))
+    c=[relative(identity[:,i],v) for i in axes]
+    omega=[q[i]+c[i] for i in axes]
+    _,torsion=old_jet(w,4*v,4*dv,omega)
+    total=0
+    for i,j in combinations(axes,2):
+        def angle(k):
+            return k[i]*k[j]-k[j]*k[i]
+        change=(angle(omega)-angle(q)+relative(identity[:,j],dv[:,i])
+                -relative(identity[:,i],dv[:,j]))
+        p=two_slots(identity,4*v,i,j)
+        total+=sp.trace(p[:4,:4]*change)+(p[4,:4]*torsion[i,j])[0]
+    trace=sp.trace((2*gamma(eta*w)-gamma(v))*gamma(v))/8
+    require((total+sp.Rational(3,2)*(trace+sp.trace(dv))).expand()==0,
+            "both uses of the measure and the old boundary term")
+
+
+def three_letters(g,i,j,k):
+    if len({i,j,k})<3:
+        return sp.zeros(8)
+    return g[i]*g[j]*g[k]
+
+
+def direction_coefficients(q,g):
+    return sp.Matrix([[(b*z).trace()/8 for b in g] for z in q])
+
+
+def polar_turn():
+    """Recover the full, possibly nonsymmetric Ricci contraction."""
+    _,g=signed_operators()
+    dual=[eta[i,i]*g[i] for i in axes]
+    a=sp.symbols("c:36")
+    f={}
+    for l,(i,j) in enumerate(combinations(axes,2)):
+        f[i,j]=sum((x*b for x,b in zip(a[6*l:6*l+6],basis)),sp.zeros(4))
+        f[j,i]=-f[i,j]
+    pre={k:turn(v) for k,v in f.items()}
+    hit=[sum((three_letters(dual,m,i,j)*pre[i,j] for i,j in combinations(axes,2)),
+             sp.zeros(8)) for m in axes]
+    seen=direction_coefficients(hit,g)
+    ric=sp.Matrix(4,4,lambda z,j:sum(f[i,j][i,z] for i in axes if i!=j))
+    G=eta*ric-sp.trace(eta*ric)*identity/2
+    require((2*seen-G).expand()==sp.zeros(4), "open angular response before imposing torsion")
+    for i,j,k in product(axes,repeat=3):
+        place=sum((sp.LeviCivita(i,j,k,l)*signed_operators()[0]*g[l] for l in axes),sp.zeros(8))
+        require(three_letters(dual,i,j,k)==place, "three old questions and the closing sign")
+    return hit,g,dual,f
+
+
+def before_removal():
+    """Match the four projections against the independent variations."""
+    hit,g,dual,f=polar_turn()
+    v=sp.Matrix(sp.symbols("v:4"))
+    w=sp.Matrix(sp.symbols("w:4"))
+    u=gamma(v)
+    y=2*gamma(eta*w)-u
+    coeff=sp.Rational(3,2)
+    before=[hit[m]-coeff*y*dual[m]*u for m in axes]
+    frame=-direction_coefficients(before,g)
+    # Differentiate with respect to the frame at fixed Q and covector nu.
+    # Here b is the inverse through first order, not a formula for a finite step.
+    s=sp.symbols("s")
+    nu=eta*v
+    for m,l in product(axes,repeat=2):
+        e=identity+s*identity[:,l]*identity[:,m].T
+        b=identity-s*identity[:,l]*identity[:,m].T  # inverse to first order
+        ric=sum((b[i,:]*f[i,j]*eta*b[j,:].T)[0] for i,j in permutations(axes,2))
+        lag=e.det()*(ric/4+coeff*(nu.T*b*eta*b.T*(nu-2*w))[0])
+        require((sp.diff(lag,s).subs(s,0)-frame[m,l]).expand()==0,
+                "the 16 original frame positions")
+    a=sp.symbols("z:24")
+    q=[sum((v*b for v,b in zip(a[6*i:6*i+6],basis)),sp.zeros(4)) for i in axes]
+    conn=[turn(k) for k in q]
+    def comm(i,c):
+        return conn[i]*c-c*conn[i]
+
+    omega=[q[i]+relative(identity[:,i],v) for i in axes]
+    dv=sp.Matrix(4,4,sp.symbols("vchange:16"))
+    current,_=old_jet(w,4*v,4*dv,omega)
+    flow=sum((dual[i]*gamma(dv[:,i])+comm(i,dual[i]*u) for i in axes),sp.zeros(8))
+    require((sp.trace(flow)/8-sp.trace(dv)).expand()==0, "old scalar source")
+    for i in axes:
+        missing=dual[i]*(u-y)
+        require((sp.trace(missing)/8-2*(v[i]-eta[i,i]*w[i])).expand()==0,
+                "four independent displacements")
+    operators=[turn(b) for b in basis]
+    for m in axes:
+        acc=sp.zeros(8)
+        for k in axes:
+            excess=sum((comm(j,three_letters(dual,m,j,k)) for j in axes),sp.zeros(8))
+            acc += excess*g[k]+g[k]*excess
+        for b,z in zip(basis,operators):
+            original=sp.trace(current[m][:4,:4]*b)
+            shown=-sp.trace(acc*z)/16
+            require((original-shown).expand()==0, "24 angular responses before elimination")
+    print("an arbitrary prior insertion, all 74 independent readings before elimination")
+
+
+def freedom_of_translation():
+    """Only the two old quaternion actions need to be intertwined.
+    This test is on an arbitrary induced old block. No action on an
+    unobserved state or on an intermediate cut has to be chosen.
+    """
+    J,g=signed_operators()
+    z=sp.Matrix(8,8,sp.symbols("t:64"))
+    i=g[2]*g[3]
+    j=g[3]*g[1]
+    old=(i,j,i*j)
+    d=(z-sum((r*z*r for r in old),sp.zeros(8)))/4
+    require(i*i==j*j==-sp.eye(8) and i*j==-j*i,"two old actions")
+    require(all((d*r-r*d).expand()==sp.zeros(8) for r in old),"commutes with old names")
+    require(d.trace().expand()==z.trace(),"not every action disappears")
+    top=(J*d).trace().expand()
+    require(top!=0,"a possible fourth-order term is retained")
+    for a,b in combinations(axes,2):
+        require((g[a]*g[b]*d).trace().expand()==0,"all six previous angular responses")
+    for a,b,c in permutations(axes,3):
+        t=g[a]*g[b]*g[c]
+        for l in axes:
+            p=(g[l]*t*d).trace()
+            require((p+(t*g[l]*d).trace()).expand()==0,
+                    "the two placements remove the last alternating term")
+            if l in (a,b,c):
+                require(p.expand()==0,"no change in trace-symmetric frame part")
+            for k in axes:
+                b01=g[l]*g[k]-g[k]*g[l]
+                extra=d*t-t*d
+                require(((extra*g[c]+g[c]*extra)*b01).trace().expand()==0,
+                        "no change in the 24 angular rows")
+    print("two previous actions fix all measured responses in arbitrary memory blocks")
+
+
+def tied(k):
+    """Unnormalized rational action on signed tables and its denominator."""
+    s=turn(k)
+    z=s*s
+    p=sp.eye(8)+s+(z-sp.eye(8)*z.trace()/8)/2
+    d=sp.simplify((identity-k/2).det())
+    return p,d
+
+
+def test_lift():
+    a=sp.symbols("a:6")
+    q=sum((y*x for y,x in zip(a,basis)),sp.zeros(4))
+    spin,d=tied(q)
+    adj,t=tied(-q)
+    require(d==t and (spin*adj-sp.eye(8)*d).expand()==sp.zeros(8),"two senses of a delivery")
+    for i in axes:
+        require((spin*gamma((identity-q/2)[:,i])-gamma((identity+q/2)[:,i])*spin).expand()==sp.zeros(8),
+                "four previous questions before choosing a direction")
+    print("all four signed questions transported on an arbitrary old edge")
+
+
+def pending_twice(n,read):
+    """Apply (В94) and (В95) at the old addresses using two-sided
+    differences of the rational action (В101). No smooth derivative is
+    supplied by the caller, including the slopes of the two measures.
+    """
+    h=sp.Rational(1,n)
+    m=n**6
+    J,_=signed_operators()
+    full=sp.eye(8)
+    zero8=sp.zeros(8)
+    @lru_cache(None)
+    def site(x):
+        w=read(x)
+        e=sp.Matrix(4,4,w[:16])/m
+        units=[sp.Rational(w[64+a],m) for a in measures]
+        v=[sp.Matrix(w[66+4*a:70+4*a])/(4*m) for a in measures]
+        dual=eta*e.inv().T
+        return e,units,v,e.det(),[gamma(dual[:,i]) for i in axes]
+
+    @lru_cache(None)
+    def angle(x,i,s,a):
+        y=move(x,i,2*s)
+        e,_,v,_,_=site(x)
+        f,_,u,_,_=site(y)
+        row=read(move(x,i,s))
+        pos=16+24*a+6*i
+        k=sum((c*b for c,b in zip(row[pos:pos+6],basis)),sp.zeros(4))/m
+        r=relative((e[:,i]+f[:,i])/2,(v[a]+u[a])/2)
+        return s*(k-h*r)
+
+    @lru_cache(None)
+    def link(x,i,s,a):
+        u,d=tied(angle(x,i,s,a))
+        return u*2/(1+d) if s==1 else u*(1+d)/(2*d)
+
+    # An independent coefficient on each of the four gradients, and
+    # one common value at the centre. All columns act on the old names.
+    e,ell,v,det,high=site(zero)
+    letters=[gamma(e[:,i]) for i in axes]
+    frame=[zero8 for _ in axes]
+    currents=[]
+    units=[]
+    angles=[]
+    for a in measures:
+        w=sp.Matrix([sum(s*(site(move(zero,i,2*s))[1][a]-ell[a])/
+                    ((site(move(zero,i,2*s))[1][a]+ell[a])*h) for s in signs) for i in axes])
+        U=gamma(v[a])
+        Y=2*gamma(eta*e.inv().T*w)-U
+        c=[turn((angle(zero,i,1,a)-angle(zero,i,-1,a))/(2*h)) for i in axes]
+        def test(x):
+            return full-sum((sp.Rational(t,2)*h*b for t,b in zip(x,c)),sp.zeros(8))
+
+        flow=sp.zeros(8)
+        under=[zero8 for _ in axes]
+        hinge=[[zero8 for _ in axes] for _ in axes]
+        for j in axes:
+            first=sp.zeros(8)
+            grad=sp.zeros(8)
+            for s in signs:
+                t=link(zero,j,s,a)
+                x=move(zero,j,2*s)
+                first+=s*t*test(x)/(2*h)
+                grad+=t/2
+                f,_,u,volume,other=site(x)
+                d=s*t*volume*other[j]*gamma(u[a])/(2*h*det)
+                flow+=d*test(x)
+                under[j]=under[j]+s*h*d
+                for k in axes:
+                    if k==j:
+                        continue
+                    value=sp.zeros(8)
+                    slope=sp.zeros(8)
+                    average=sp.zeros(8)
+                    for r in signs:
+                        deliver=link(x,k,r,a)
+                        value+=r*deliver*test(move(x,k,2*r))/(2*h)
+                        slope+=r*deliver/(2*h)
+                        average+=deliver/2
+                    for i,l in permutations([i for i in axes if i not in (j,k)]):
+                        d=s*sp.LeviCivita(i,j,k,l)*t*J*gamma(f[:,l])/(2*h*det)
+                        frame[i]=frame[i]+d*value
+                        hinge[i][j]=hinge[i][j]+s*h*d*slope
+                        hinge[i][k]=hinge[i][k]+d*average
+            flow-=high[j]*Y*first
+            under[j]=under[j]-high[j]*Y*grad
+            frame[j]=frame[j]-sp.Rational(3,2)*Y*high[j]*U
+        currents.append(3*flow.trace()/8)
+        for i in axes:
+            units.append(sp.Rational(3,2)*under[i].trace()/8)
+            slot=sum((hinge[i][k]*letters[k]+letters[k]*hinge[i][k] for k in axes),sp.zeros(8))
+            angles.extend(-(slot*turn(b)).trace()/16 for b in basis)
+    return angles,units,currents,list(-direction_coefficients(frame,letters))
+
+
+def rejected_reading():
+    """A single rejected branch, tested solely for whether the final
+    conditional dependence changes. No prescribed accepted output.
+    """
+    J,g=signed_operators()
+    t=sp.Matrix.vstack(sp.Matrix.hstack(identity,identity),
+                       sp.Matrix.hstack(identity,-identity))
+    u=sp.Matrix(sp.symbols("u:4"))
+    c=gamma(u)
+    d=sp.symbols("d")
+    for r in axes:
+        # H0 stays fixed. H1 changes by one old signed name.
+        h=t.T*sp.Matrix.vstack(sp.zeros(4,1),identity[:,r])/2
+        for operator in (c,J*c,g[0]*c):
+            a=t*operator*h
+            err=a[4:,:]-a[:4,:]
+            require((err.dot(err)-u.dot(u)).expand()==0,"old branch detects all four components")
+        a=t*(d*h)
+        err=a[4:,:]-a[:4,:]
+        require((err.dot(err)-d*d).expand()==0,"scalar needs no free final branch")
+    # A settled-use test is weaker than erasing the dependence.
+    for operator in (c,J*c):
+        bad=discharged(operator)[0]
+        for r in axes:
+            x,y=bad[:4,r]/2,(bad[4:,r]-bad[:4,r])/2
+            require((x.dot(x)+y.dot(y)-u.dot(u)).expand()==0,
+                    "substitution already tests the two odd responses")
+    for i in axes:
+        bad=discharged(g[i]*c)[0]
+        for r in axes:
+            x=bad[:4,r]/2
+            # The zeroth old direction determines the three other
+            # components. One transverse direction then fixes the last.
+            if not i:
+                require((x.dot(x)-u[1:,:].dot(u[1:,:])).expand()==0,
+                        "three components of the onset")
+            else:
+                x=x.subs({a:0 for a in u[1:]})
+                require((x.dot(x)-u[0]**2).expand()==0,
+                        "the remaining component of the onset")
+    require(discharged(d*sp.eye(8))[0]==sp.zeros(8,4),
+            "the trace by itself is not tested by substitution")
+    print("one rejected old name and one difference of the final rows")
+
+
 def passive_frames():
     """A finite set of passive changes of frame. Its linear span contains
     every matrix unit. The admissible executions are never enumerated.
@@ -1397,6 +1698,12 @@ def signed_checks():
         else:
             point = (n//16+1, n//16-1, -n//16)
             read = execution.material_wave(n, [Q(1, 5), -Q(1, 7)], point)
+        parts = pending_twice(n, read)
+        require([len(block) for block in parts] == [48, 8, 2, 16], "all old directions")
+        maxima = [max(map(abs, block)) for block in parts]
+        require((not any(maxima)) if vacuum else 0 < n*n*max(maxima) < 1,
+                "two tests of the same temporary name")
+        print(n, "two uses", *(float(t) for t in maxima))
         rows = joint_checks(n, read)
         require(set(rows) == set(product(range(74), signs)), "the original 148 probes")
         for (k, inc), (up, down) in rows.items():
@@ -1418,6 +1725,11 @@ def signed_checks():
 
 def replay():
     passive_frames()
+    measure_pair()
+    before_removal()
+    freedom_of_translation()
+    test_lift()
+    rejected_reading()
     free_slots()
     direct_scale()
     verify_turn()
