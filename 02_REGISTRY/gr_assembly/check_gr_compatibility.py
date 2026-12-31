@@ -3,7 +3,8 @@
 The geometric tests use one record, without any field variation or price.
 The additional polarity account uses the two original proposals (П9) at
 all 74 coordinates. Its counts are formed before comparing with the old
-source. The recorded examples are not an argument for necessity.
+source. Both order responses are also recovered with one vote omitted.
+The recorded examples are not an argument for necessity.
 Run from the repository root with python3 -B.
 """
 from fractions import Fraction as Q
@@ -890,6 +891,95 @@ def direct_scale():
             "relative factor from old displacements and turns")
     print("all ten second derivatives cancel before using either scale equation")
 
+@lru_cache(None)
+def passive_frames():
+    """A finite set of passive changes of frame. Its linear span contains
+    every matrix unit. The admissible executions are never enumerated.
+    """
+    cyclic = identity[:, [0, 2, 3, 1]]
+    rotations = [cyclic**k*sp.diag(1, s, t, s*t)
+                 for s, t in product(signs, repeat=2) for k in range(3)]
+    boost = sp.diag(sp.Matrix([[5, 4], [4, 5]])/3, 1, 1)
+    frames = set()
+    for a in rotations:
+        for b in rotations:
+            frames.add(sp.ImmutableMatrix(a*boost*b))
+        frames.add(sp.ImmutableMatrix(a))
+    for m in frames:
+        require(m.T*eta*m == eta and m.det() == 1 and m[0, 0] > 0, "passive frame")
+    full = sp.Matrix([list(m) for m in frames])
+    require(full.rank() == 16, "every nonzero vector generates the entire rational space")
+    require(sp.Matrix([list(eta*m.T*eta) for m in frames]).rank() == 16,
+            "the same property for inverse changes")
+    print(len(frames), "passive frames, both spans have dimension 16")
+
+
+def signs_by_earlier_names():
+    """Three old axes predict the missing sign at every one of the
+    four positions. Use the two Q8 words, not a determinant or the
+    table of orientation signs in the independent threshold check.
+    """
+    unit = [identity[:,i] for i in axes]
+    words = []
+    for order in permutations(axes):
+        a,c,d,b = (unit[i] for i in order)
+        p = left_product(c)*left_product(eta*a)*d
+        q = left_product(d)*left_product(eta*a)*c
+        require(p==-q and (p==b or p==-b), "missing signed role")
+        words.append((order, int(p.dot(b))))
+    return words
+
+
+@lru_cache(8192)
+def three_old(old, i):
+    """Original signed counts of the replies of the three other
+    names, issued before observing the change of the disputed place.
+    The missing place is never read here.
+    """
+    previous = [0]*4
+    j,k,l = [t for t in axes if t!=i]
+    for p,s in signs_by_earlier_names():
+        previous[p[i]] += s*old[j][p[j]]*old[k][p[k]]*old[l][p[l]]
+    return tuple(previous)
+
+
+@lru_cache(8192)
+def count_earlier(old, new, length):
+    """All ordinary probes change at most one of the original columns
+    and the delivered column. Reuse the same three old names in each
+    first difference. Include all double changes separately.
+    """
+    delta = {i:tuple(y-x for x,y in zip(old[i],new[i]))
+             for i in axes if old[i]!=new[i]}
+    require(len(delta)<=2, "no third changed column in a single proposal")
+    first = sum(x*b for i,d in delta.items() for x,b in zip(d,three_old(old,i)))
+    double = exposed = 0
+    if len(delta)==2:
+        i,j = delta
+        k,l = [r for r in axes if r not in delta]
+        for p,s in signs_by_earlier_names():
+            together = delta[i][p[i]]*delta[j][p[j]]
+            double += s*together*old[k][p[k]]*old[l][p[l]]
+            exposed += abs(together)*length**2
+    require(abs(double)<=exposed, "all double changes charged independently")
+    return first,double,exposed
+
+
+def before_angle(coefficient, k, b, t):
+    """The old K without one vote suffices for the oriented difference
+    in W/h^2. The function receives neither of the two complete orders.
+    """
+    d = (identity-k/2).inv()
+    adj = (identity-t**2*(d*b)**2/4).inv()
+    tangent = d*b*d
+    return sp.trace(coefficient*adj*tangent), sp.trace(coefficient*tangent)
+
+
+def before_unit(direct, inverse, unit, t):
+    """The original positive unit with one old sign still omitted."""
+    return direct-inverse/(unit**2-t**2), direct-inverse/unit**2
+
+
 
 def old_cuts(n, read):
     """Cut each earlier occurrence once. Values are in units of W_h/h^2.
@@ -1009,7 +1099,8 @@ def old_cuts(n, read):
                                 hinge[a,r] += coeff if s==1 else eta*coeff.T*eta
         frame += local[a]+remote[a]
     weights = {(k,s):1 for k,s in product(range(74),signs)}
-    first_order, probes = {}, {}
+    first_order, probes, omitted = {}, {}, {}
+    t0 = sp.Rational(1,2*m)
     for r,t in product(axes,repeat=2):
         first_order[4*r+t] = frame[r,t]
         for s in signs:
@@ -1028,6 +1119,7 @@ def old_cuts(n, read):
             require(value==(direct[a]*(z+x)-inverse[a]*(1/z+1/x))*(z-x)/(z+x),
                     "opposite readings of the unit")
             probes[64+a,s] = value
+            omitted[64+a,s] = before_unit(direct[a],inverse[a],x+s*t0,t0)
             for i in axes:
                 k,r = angle(move(zero,i,1),i,a)
                 back = (identity-k/2).inv()
@@ -1045,6 +1137,9 @@ def old_cuts(n, read):
                         first_order[name] = sp.trace(old*x0)
                         require(2*first_order[name] == sp.trace((old-eta*old.T*eta)*x0),
                                 "swapping the two old ends")
+                    # A sign of value -s is the one in the centre.
+                    # Remove it before either proposed value is used.
+                    omitted[name,s] = before_angle(hinge[a,i],k+s*t0*b,b,t0)
                     weights[name,s] = (identity-s*back*b/(2*m)).det()
                     require(weights[name,s]>0, "positive old denominator")
                     z = cayley(k+s*b/m)
@@ -1066,7 +1161,19 @@ def old_cuts(n, read):
     require(n**4*bend < 1, "both one-sided remainders at recorded levels")
     print(n, "before rounding, 148 cuts", float(peak), "n^4 times remainder", float(n**4*bend),
           flush=True)
-    return probes
+    error = 0
+    prior = {}
+    for (k,s),v in probes.items():
+        if k < 16 or k >= 66:
+            exact = one = first_order[k]
+        else:
+            exact,one = omitted[k,s]
+        require(v == 2*s*t0*exact, "withheld order, both outcomes")
+        prior[k,s] = one
+        error = max(error,n**12*abs(exact-one))
+    require(error < 1, "symmetric remainder at the retained centres")
+    print(n, "omitted sign, n^10 times normalized nonlinearity", float(error), flush=True)
+    return probes,prior
 
 
 def four_addresses(n, read, *, mixed=False, step=1, cuts=None):
@@ -1177,9 +1284,14 @@ def four_addresses(n, read, *, mixed=False, step=1, cuts=None):
     else:
         before = execution.issued_differences(n, read, markers, widths=(m, T))
     rows = {}
+    other = pair = early = 0
+    if cuts is not None:
+        cuts,prior = cuts
+        gain = 32*(2*T)**4//n**8
     for k in range(74):
         for inc, difference in zip(signs, before[k]):
             up = down = 0
+            earlier = double = exposed = 0
             rounding = 0
             for item in affected(k):
                 a0, r0 = thres(*item, -1, 0)
@@ -1187,13 +1299,30 @@ def four_addresses(n, read, *, mixed=False, step=1, cuts=None):
                 rounding += r1-r0
                 for left, right in zip(a0, a1):
                     if left != right:
+                        if cuts is not None:
+                            single,mixed_term,unit = count_earlier(left,right,length)
+                            earlier += single
+                            double += mixed_term
+                            exposed += unit
                         pos, neg = transitions(left, right, length)
                         up, down = up + pos, down + neg
             require(2*(up-down) == difference, "same signed count for every probe")
             if cuts is not None:
+                require(difference==earlier+double, "three previous names, all signs")
+                require(k<16 or exposed==0, "only the frame has a possible cross term")
+                other = max(other, Q(int(exposed),gain))
+                pair = max(pair, Q(int(abs(double)),gain))
+                early = max(early, abs(sp.Rational(int(difference),gain)-inc*n**2*prior[k,inc]))
                 require(cuts[k,inc]+rounding==Q(int(difference),32*(2*T)**4),
                         f"same old receipt after all cuts, coordinate {k} side {inc}")
             rows[k, inc] = up, down
+    if cuts is not None:
+        require(n**4*other < 512 and n**4*pair < 1, "two positions on the observed records")
+        require(n**4*isqrt(n)*early < 32, "old prediction at the recorded levels")
+        require(n!=16384 or (early == 0 and pair == 0), "the old curved record")
+        print(n, "n^4 times all double changes", float(n**4*other),
+              "n^4 times signed double",float(n**4*pair),
+              "n^4.5 times old prediction error",float(n**4*isqrt(n)*early),flush=True)
     return rows
 
 
@@ -1288,6 +1417,7 @@ def signed_checks():
 
 
 def replay():
+    passive_frames()
     free_slots()
     direct_scale()
     verify_turn()

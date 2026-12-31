@@ -3121,4 +3121,181 @@ theorem cases_in_field (F : Family) (l : F.Limits)
 
 end TwoOrders
 
+/-! ## One old conditional opposition, used before and after delivery -/
+namespace Reuse
+
+open D0GRExecution D0.Foundation.DirectedObjections
+
+variable {n : ℕ}
+
+abbrev Given (n : ℕ) := Fin n × Bool × Bool
+
+/-- b is the original sign. The last bit denotes an arbitrary conclusion
+or its opposite, not an additional unoccupied physical register. -/
+def test (x : Given n) : Given n := (x.1,x.2.1,x.2.2 ^^ x.2.1)
+
+def act (A : Finset (Fin n)) (x : Given n) : Given n :=
+  (x.1,delivered A x.1 x.2.1,x.2.2)
+
+theorem untest (x : Given n) : test (test x) = x := by
+  rcases x with ⟨i,b,c⟩
+  cases b <;> cases c <;> rfl
+
+theorem undo (A : Finset (Fin n)) (x : Given n) : act A (act A x) = x := by
+  rcases x with ⟨i,b,c⟩
+  by_cases h : i ∈ A <;> simp [act,delivered,h]
+
+def later (A : Finset (Fin n)) (x : Given n) := act A (test (act A x))
+
+def line (x : Given n) : Bool × Bool := (x.2.2,x.2.2 ^^ x.2.1)
+
+theorem two_steps (A : Finset (Fin n)) (x : Given n) :
+    later A (test x) = (x.1, x.2.1, if x.1 ∈ A then x.2.2 else !x.2.2) := by
+  rcases x with ⟨i,b,c⟩
+  by_cases h : i ∈ A <;> cases b <;> cases c <;> simp [later,act,test,delivered,h]
+
+theorem one_step (A : Finset (Fin n)) (x : Given n) (miss : x.1 ∉ A) :
+    line (test (act A x)) = Occurrence.step (line x) := by
+  rcases x with ⟨i,b,c⟩
+  change i ∉ A at miss
+  cases b <;> cases c <;> simp [line,test,act,delivered,miss,Occurrence.step]
+
+theorem same (A : Finset (Fin n)) (x : Given n) :
+    test x = later A x ↔ x.1 ∈ A := by
+  rcases x with ⟨i,b,c⟩
+  by_cases h : i ∈ A <;> cases b <;> cases c <;> simp [later,act,test,delivered,h]
+
+theorem inactive (A : Finset (Fin n)) (x : Given n) :
+    test x = x ∧ later A x = x ↔ x.1 ∈ A ∧ x.2.1 = false := by
+  rcases x with ⟨i,b,c⟩
+  by_cases h : i ∈ A <;> cases b <;> cases c <;> simp [later,act,test,delivered,h]
+
+def neutral (A : Finset (Fin n)) : Finset (Given n) :=
+  Finset.univ.filter (fun x => test x = x ∧ later A x = x)
+
+theorem counted (A : Finset (Fin n)) : (neutral A).card = 2 * A.card := by
+  have e : neutral A = A ×ˢ (({false} : Finset Bool) ×ˢ (Finset.univ : Finset Bool)) := by
+    ext x
+    simp only [neutral,Finset.mem_filter,Finset.mem_univ,true_and,inactive,
+      Finset.mem_product,Finset.mem_singleton,and_true]
+  rw [e]
+  simp [Nat.mul_comm]
+
+def combined (A : Finset (Fin n)) : Finset (Given n) :=
+  Finset.univ.filter (fun x => test x = later A x)
+
+theorem both (A : Finset (Fin n)) : (combined A).card = 4 * A.card := by
+  have e : combined A = A ×ˢ ((Finset.univ : Finset Bool) ×ˢ (Finset.univ : Finset Bool)) := by
+    ext x
+    simp [combined,same]
+  rw [e]
+  simp [Nat.mul_comm]
+
+/-- The meaning of further uses can be tested without separating the
+two ends. Any proof formed by composing their effects preserves a case
+where neither has an effect. -/
+inductive Uses (A : Finset (Fin n)) : (Given n → Given n) → Prop
+  | nothing : Uses A id
+  | before : Uses A test
+  | after : Uses A (later A)
+  | compose {f g : Given n → Given n} : Uses A f → Uses A g → Uses A (f ∘ g)
+
+theorem Uses.unchanged {A : Finset (Fin n)} {f : Given n → Given n} (h : Uses A f)
+    {x : Given n} (p : x ∈ neutral A) : f x = x := by
+  have old := (Finset.mem_filter.mp p).2
+  induction h with
+  | nothing => rfl
+  | before => exact old.1
+  | after => exact old.2
+  | compose _ _ i j => rw [Function.comp_apply,j,i]
+
+/-- When both ends are changed, their separate names need not survive.
+At each old case a different word in the old uses can be selected. -/
+def expresses (A B : Finset (Fin n)) (p : Given n → Given n) (x : Given n) : Prop :=
+  (∃ f, Uses A f ∧ p (f x) = test (p x)) ∧
+  ∃ f, Uses A f ∧ p (f x) = later B (p x)
+
+theorem old_use {A B : Finset (Fin n)} {p : Given n → Given n} {x : Given n}
+    (old : x ∈ neutral A) (h : expresses A B p x) : p x ∈ neutral B := by
+  obtain ⟨⟨f,hf,u⟩,g,hg,v⟩ := h
+  rw [hf.unchanged old] at u
+  rw [hg.unchanged old] at v
+  exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,u.symm,v.symm⟩
+
+/-- Only independent cases where neither condition acts have to be
+recoverable. The map is arbitrary elsewhere. -/
+structure Across (A B : Finset (Fin n)) where
+  map : Given n → Given n
+  enough : Finset (Given n)
+  old : enough ⊆ neutral A
+  distinct : Set.InjOn map (enough : Set (Given n))
+  used : ∀ x ∈ enough, expresses A B map x
+
+def Across.cost {A B : Finset (Fin n)} (v : Across A B) :=
+  (neutral A \ v.enough).card
+
+theorem Across.loss {A B : Finset (Fin n)} (v : Across A B) :
+    2 * A.card ≤ 2 * B.card + v.cost := by
+  have use : v.enough.image v.map ⊆ neutral B := by
+    intro e h
+    obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp h
+    exact old_use (v.old hx) (v.used x hx)
+  have c := Finset.card_le_card use
+  rw [Finset.card_image_of_injOn v.distinct,counted] at c
+  have d := Finset.card_le_card v.old
+  rw [counted] at d
+  unfold cost
+  rw [Finset.card_sdiff_of_subset v.old,counted]
+  omega
+
+def reusable (q : Reading) : Prop :=
+  (∃ v : Across q.left q.right, v.cost ≤ 2 * q.last.card) ∧
+   ∃ v : Across q.right q.left, v.cost ≤ 2 * q.last.card
+
+theorem reuse_bound {q : Reading} (ok : reusable q) : q.bound := by
+  obtain ⟨⟨v,h⟩,w,g⟩ := ok
+  have d := v.loss
+  have e := w.loss
+  unfold Reading.bound
+  omega
+
+/-- Alternative implementations can change all other aspects
+of the transfer. Only the reuse of this old condition is needed. -/
+theorem readout (A : Finset (Fin n)) (u : Equiv.Perm (Given n))
+    (use : ∀ x, u.symm (test (u x)) = later A x) :
+    (Finset.univ.filter (fun x => u (test x) = test (u x))).card = 4 * A.card := by
+  have e : Finset.univ.filter (fun x => u (test x) = test (u x)) = combined A := by
+    ext x
+    simp only [combined,Finset.mem_filter,Finset.mem_univ,true_and,u.apply_eq_iff_eq_symm_apply,
+      use]
+  rw [e,both]
+
+theorem from_reuse (F : Family)
+    (count : ∀ t, F.tests t Reading.bound → F.small t (fun n => (F.stage t n).pull))
+    (forward : ∀ t x, F.tends t x →
+      Tendsto (fun n => ‖(F.stage t n).source‖) atTop (𝓝 0) → F.solves x)
+    (t : F.Tape) (x : F.Field) (tends : F.tends t x)
+    (right : ∀ n, Function.RightInverse (F.stage t n).lift (F.stage t n).project)
+    (old : F.tests t reusable) : F.solves x :=
+  forward t x tends (F.source_of_counts count t right fun n c i sign =>
+    reuse_bound (old n c i sign))
+
+/-- A failed equation singles out a direction of comparison. In this
+direction *every* proposed transport of conditional uses must lose
+or change too many independent old cases. -/
+theorem lost_cases (F : Family) (l : F.Limits)
+    (t : F.Tape) (x : F.Field) (tends : F.tends t x)
+    (right : ∀ n, Function.RightInverse (F.stage t n).lift (F.stage t n).project)
+    (fails : ¬F.solves x) :
+    ∃ n c i sign, let q := F.question t n c i sign
+                  (∀ u : Across q.left q.right, 2*q.last.card < u.cost) ∨
+                  (∀ u : Across q.right q.left, 2*q.last.card < u.cost) := by
+  obtain ⟨n,c,i,sign,h,_⟩ := Orders.measured_obstruction F l t x tends right fails
+  refine ⟨n,c,i,sign,?_⟩
+  dsimp only
+  by_contra! bad
+  exact h (reuse_bound bad)
+
+end Reuse
+
 end D0.GRFinish
