@@ -1,5 +1,6 @@
 import D0.Bridge.SICalibrationClosure
 import D0.Bridge.PhiDiscreteRG
+import D0.GRClosure.TypedBridgeInterfaces
 import D0.Geometry.ArchiveLaplacianRG
 import D0.Geometry.SpectralActionLadder
 import D0.Cosmology.CoreShapePassportBoundary
@@ -290,5 +291,79 @@ theorem interpretation_package_from_existing_anchors_coherent
             hSmooth noContinuumPromotion hNoContinuumPromotion,
         siCalibration := siCalibration } := by
   exact interpretation_spine_coherence_contract _
+
+/-! ## Two coherent readings on one complete interpretation package
+
+The unchanged package includes all five components and their proofs.
+Coherence is checked on each constructed spine. Neither coherence nor a
+status label is an assumption of the impossibility proof. -/
+
+structure RealizesSI (c : DimensionlessCoreTraces) (p : InterpretationPackage)
+    (a b : ℝ) (units : Prop) (z : SITriple) (s : D0InterpretationSpine) : Prop where
+  same_core : s.core = c
+  same_package : s.package = p
+  calibration : declaredPositiveSI a b units s.siCalibration
+  record_eq : siActionRecord s.core s.siCalibration = fixedSIRecord c a b
+  action_eq : (spineSIReadout s).action_value = a * c.a0 + b * c.a2
+  coherent : interpretationSpineCoherenceContract s
+  readout : (spineSIReadout s).constants = z
+
+/-- This reader receives the whole package as well as the first interface's
+two scaled values, their sum, both coefficients and the entire core. -/
+theorem no_spine_SI_predictor (c : DimensionlessCoreTraces) (p : InterpretationPackage)
+    (a b : ℝ) {units : Prop} (hu : units)
+    (f : InterpretationPackage → SIActionRecord → SITriple) :
+    ¬ ∀ s : D0InterpretationSpine, s.core = c → s.package = p →
+      declaredPositiveSI a b units s.siCalibration →
+      f s.package (siActionRecord s.core s.siCalibration) = (spineSIReadout s).constants := by
+  intro correct
+  apply no_SI_predictor c a b hu (f p)
+  exact fun v hv => correct ⟨c, p, v⟩ rfl rfl hv
+
+theorem two_spine_SI_readouts (c : DimensionlessCoreTraces) (p : InterpretationPackage)
+    (a b : ℝ) {units : Prop} (hu : units)
+    {x y : SITriple} (hx : SIPositive x) (hy : SIPositive y) (hne : x ≠ y) :
+    ∃ s t, RealizesSI c p a b units x s ∧ RealizesSI c p a b units y t ∧
+      (spineSIReadout s).constants ≠ (spineSIReadout t).constants := by
+  have realize (z : SITriple) (hz : SIPositive z) : ∃ s, RealizesSI c p a b units z s := by
+    obtain ⟨v, hv, hr, ht⟩ := free_positive_SI c a b hu z hz
+    exact ⟨⟨c, p, v⟩, rfl, rfl, hv, hr, congrArg SIActionRecord.action hr,
+      interpretation_spine_coherence_contract _, ht⟩
+  obtain ⟨s, hs⟩ := realize x hx
+  obtain ⟨t, ht⟩ := realize y hy
+  exact ⟨s, t, hs, ht, fun h => hne (hs.readout.symm.trans (h.trans ht.readout))⟩
+
+/-- Withhold any one number. Even the other two actual outputs agree. -/
+theorem spine_SI_single_coordinate (c : DimensionlessCoreTraces) (p : InterpretationPackage)
+    (a b : ℝ) {units : Prop} (hu : units) (i : SIField) (z : SITriple) (hz : SIPositive z) :
+    ∃ s t, RealizesSI c p a b units z s ∧ RealizesSI c p a b units (i.vary z) t ∧
+      i.otherTwo (spineSIReadout s).constants = i.otherTwo (spineSIReadout t).constants ∧
+      (spineSIReadout s).constants ≠ (spineSIReadout t).constants := by
+  obtain ⟨hp, same, hne⟩ := i.vary_spec z hz
+  obtain ⟨s, t, hs, ht, h⟩ := two_spine_SI_readouts c p a b hu hz hp hne.symm
+  exact ⟨s, t, hs, ht, by rw [hs.readout, ht.readout, same], h⟩
+
+/-- A concrete instance of the exact anchor inputs. Use the existing affine
+interpolation. The supplied non-promotion statement is specific: the same
+integer samples admit every derivative, via the periodic perturbation.
+This witnesses an inhabited package without assuming a unique smooth law. -/
+noncomputable def affineSIAnchorPackage (scale g slope : ℝ) : InterpretationPackage :=
+  interpretationPackageFromAnchors
+    (D0.GRClosure.golden_typedRGFlow.affineExample scale g slope)
+    (∀ d : ℝ, ∃ A : ℝ, ∀ k : ℤ,
+      D0.Condensed.aliasedCoupling g slope A k = D0.Condensed.affineCoupling g slope k ∧
+      HasDerivAt (D0.Condensed.aliasedCoupling g slope A) d (k : ℝ))
+    (D0.Condensed.goldenRG_prescribed_derivative g slope)
+
+/-- The two positive answers from §08.39 coexist even at these actual anchors.
+The interface permits these substitutions. Physical units, realizability and
+the availability of an instrument distinguishing them remain external. -/
+theorem anchored_SI_collision (c : DimensionlessCoreTraces) (a b scale g slope : ℝ) :
+    let p := affineSIAnchorPackage scale g slope
+    ∃ s t, RealizesSI c p a b True (1, 1, 1) s ∧ RealizesSI c p a b True (2, 2, 2) t ∧
+      (spineSIReadout s).constants ≠ (spineSIReadout t).constants := by
+  exact two_spine_SI_readouts c (affineSIAnchorPackage scale g slope) a b True.intro
+    (x := (1, 1, 1)) (y := (2, 2, 2))
+    (by norm_num [SIPositive]) (by norm_num [SIPositive]) (by norm_num)
 
 end D0.Bridge
