@@ -2325,6 +2325,106 @@ def old_renamings():
     print("opposing roles",len(turns)*len(flips),"or",3*len(flips),"at one old case")
 
 
+def old_partners():
+    """Count old questions with two incompatible affirmations.
+    Re-use the distinguishable sign of (П4), retaining the shift of z.
+    Check all pairs of late submissions and both actual orders.
+    """
+    out = {}
+    for theta,b,z,f0,f1 in product(range(2), repeat=5):
+        single = []
+        for s,toggle in enumerate((f0,f1)):
+            def turn(x):
+                q,c = x
+                return (q^s^theta, c^toggle)
+            timeline = [(z,b)]
+            for _ in range(6):
+                timeline.append(turn(timeline[-1]))
+            require(timeline[2] == timeline[0], "two rounds of the old name")
+            for reads in ((0,1),(1,4),(0,2,5),range(7)):
+                # At each possible issue compare with either prior name.
+                old = {other for other in range(2) if any(timeline[i][1] == other
+                                                           for i in reads)}
+                both = {other for other in product(range(2),repeat=2)
+                        if any(timeline[i] == other for i in reads)}
+                require((len(old) == 1) == (not toggle), "old partner independent of z")
+                require((len(both) == 1) == (not toggle and s == theta),
+                        "full answer also reads the version sign")
+            require(len({timeline[i] for i in (0,2,4,6)}) == 1, "even laps erase the difference")
+            single.append(int(len(old)==1))
+        key = 1-f0,1-f1
+        require(out.setdefault(key,tuple(single)) == tuple(single),
+                "all histories, one old question")
+    require(all(k==v for k,v in out.items()), "one or two partners")
+    return out
+
+
+def independent_turns():
+    """Check the count with simultaneous occupied slots.
+    The four local commands are different on the old alphabets.
+    """
+    names = tuple(product(range(2),repeat=2))
+    def flip(x):
+        a,b = x
+        return a,1-b
+    def swap(x):
+        a,b = x
+        return b,a
+    def partial(x):
+        a,b = x
+        return a,b^a
+    def neutral(x):
+        return x
+    def compose(f,x):
+        for g in f:
+            x = g(x)
+        return x
+    for size in (3,4,5):
+        start = (flip,swap,partial,swap)[:size-1]
+        for u in (neutral,partial,flip):
+            gates = start + (lambda x: u(compose(start[::-1],x)),)
+            fixed = sum(u(x)==x for x in names)
+            require(all(compose(gates,x) == u(x) for x in names), "same slot return")
+            counts = [0]*(2*size)
+            one = full = occupied = 0
+            for xs in product(names,repeat=size):
+                def positions(word):
+                    return tuple(compose(gates[:j],x) for j,x in enumerate(word))
+                initial = positions(xs)
+                steps = [initial]
+                for _ in range(2*size):
+                    final = tuple(g(x) for g,x in zip(gates,steps[-1]))
+                    steps.append(final[-1:]+final[:-1])
+                require(steps[size] == positions(tuple(u(x) for x in xs)),
+                        "all old inputs together at the same slots")
+                require(steps[-1] == initial,"order of the whole declaration")
+                one += int(len(set(steps)) == 1)
+                full += int(len(set(steps[::size])) == 1)
+                for step in range(1,len(steps)):
+                    counts[step-1] += int(len({steps[i] for i in range(0,len(steps),step)}) == 1)
+                occupied += 1
+            require(one == fixed and full == fixed**size and occupied == len(names)**size,
+                    "unknown receipt time, then unknown lap")
+            for s,actual in enumerate(counts,1):
+                d = gcd(s,size)
+                expected = fixed if (s//d)%2 else len(names)
+                require(actual == expected**d, "all times along the same old proof")
+    print("independent slots", "all time gaps", "all old names and signs")
+
+
+def no_second(rows,gain,n):
+    same = old_partners()
+    peak = 0
+    for up,down in rows.values():
+        first,later = [2*(up*p+down*q) for p,q in zip(same[0,1],same[1,0])]
+        # The unchanged rows cancel. These are separate possible
+        # answers before subtraction, not simultaneous yes/no readings.
+        require(later-first == 2*(up-down), "counts on the original old claims")
+        peak = max(peak,Q(abs(later-first),gain))
+    print("one possible partner",n,"max difference / gain",float(peak))
+    return peak
+
+
 def signed_checks():
     # Recorded probes only. Use exactly the original widths (П9).
     for n in (16384, 16, 64, 256, 1024):
@@ -2363,6 +2463,7 @@ def signed_checks():
         gain = 32*(2*T)**4//n**8
         delta = max(Q(2*abs(up-down), gain) for up, down in rows.values())
         gross = max(Q(2*(up+down), gain) for up, down in rows.values())
+        require(no_second(rows,gain,n) == delta, "partners give the same 148 variations")
         require(old_reference(rows,gain,n) == 2*delta, "the original gain, all 148 submissions")
         require(gross > 1 and (vacuum or 0 < delta < Q(1, n**2)), "separate normalized source")
         print(n, "signed transitions, both", sum(min(a, b)>0 for a, b in rows.values()),
@@ -2390,6 +2491,7 @@ def replay():
     retained_memory(identity)
     from_issues()
     all_components()
+    independent_turns()
     signed_checks()
     for n in (16, 32, 64, 128):
         point = (n//16+1, n//16-1, -n//16)

@@ -4586,4 +4586,209 @@ theorem radius_bound [Fintype X] (n : ℕ) (size : Fintype.card X ≤ n)
 
 end RepeatCase
 
+namespace OldPartner
+
+open Function
+
+variable {X Y : Type*}
+
+/-- Independent of *when* the other statement could be affirmed.
+    Distinct possible partners can be tested on different preparations. -/
+def Single (f : X → X) (attend : ℕ → Prop) (read : X → Y) (x : X) : Prop :=
+  ∀ i j, attend i → attend j → read (f^[i] x) = read (f^[j] x)
+
+theorem gap {f : X → X} (hf : Injective f) {a : ℕ → Prop}
+    {r : X → Y} (hr : Injective r) {x : X} (h : Single f a r x)
+    {i d : ℕ} (hi : a i) (hd : a (i+d)) : IsPeriodicPt f d x := by
+  have e := hr (h _ _ hd hi)
+  rw [iterate_add_apply] at e
+  exact hf.iterate i e
+
+theorem coprime {f : X → X} (hf : Injective f) {a : ℕ → Prop}
+    {r : X → Y} (hr : Injective r) (x : X)
+    {i j d e : ℕ} (hi : a i) (hd : a (i+d)) (hj : a j) (he : a (j+e))
+    (one : Nat.Coprime d e) : Single f a r x ↔ f x = x := by
+  constructor
+  · intro h
+    have g := (gap hf hr h hi hd).gcd (gap hf hr h hj he)
+    rw [one.gcd_eq_one] at g
+    exact g
+  · intro fix i j _ _
+    rw [iterate_fixed fix,iterate_fixed fix]
+
+/-- All further receipts are immaterial if the earlier proposition has
+    one value at entry and one after a lap. New labels may be present. -/
+theorem old {H : Type*} (u : H → H) (x : H) (v : H → X)
+    (a : ℕ → Prop) (zero : a 0) (one : a 1)
+    (f : X → X) (along : ∀ h, v (u h) = f (v h)) :
+    Single u a v x ↔ f (v x) = v x := by
+  have c : Semiconj v u f := along
+  refine ⟨fun h => ?_,fun e i j _ _ => ?_⟩
+  · rw [← along]
+    exact h 1 0 one zero
+  · rw [c.iterate_right i x,c.iterate_right j x,iterate_fixed e,iterate_fixed e]
+
+theorem before_after {f : X → X} (a : ℕ → Prop) (zero : a 0) (one : a 1)
+    {r : X → Y} (x : X) (same : ∀ z, r (f (f z)) = r z) :
+    Single f a r x ↔ r (f x) = r x := by
+  refine ⟨fun h => h 1 0 one zero, fun e => ?_⟩
+  have all : ∀ i, r (f^[i] x) = r x := by
+    intro i
+    induction i using Nat.twoStepInduction with
+    | zero => rfl
+    | one => exact e
+    | more i h _ =>
+      rw [iterate_succ_apply',iterate_succ_apply',same,h]
+  exact fun i j _ _ => (all i).trans (all j).symm
+
+variable {E : Type} {n : ℕ}
+
+theorem lap (g : ℕ → E ≃ E) (x : Fin (n+1) → E)
+    (a : ℕ → Prop) (zero : a 0) (one : a 1) :
+    Single ((circulate g)^[n+1]) a id (atSlots g x) ↔
+    ∀ i, before g (n+1) (x i) = x i := by
+  rw [old ((circulate g)^[n+1]) _ id _ zero one ((circulate g)^[n+1]) (fun _ => rfl), id_eq, full_lap, Equiv.apply_eq_iff_eq]
+  exact funext_iff
+
+/-- The omitted shift of a version sign is irrelevant to an old
+    question about the polarity. The full name includes both signs. -/
+theorem version {A Z : Type*} (g : A → Bool) (t : A → Z → Z)
+    (a : ℕ → Prop) (zero : a 0) (one : a 1) (x : A × Z × Bool) :
+    Single (fun s : A × Z × Bool => (s.1,t s.1 s.2.1,s.2.2 ^^ g s.1))
+      a (fun s => s.2.2) x ↔ g x.1 = false := by
+  rw [before_after a zero one x (by intro s; simp)]
+  change (x.2.2 ^^ g x.1) = x.2.2 ↔ g x.1 = false
+  cases x.2.2 <;> cases g x.1 <;> decide
+
+/-- Elementary amplification. A joint encoding of the receipt can
+    vary with every old name. Its entire additional range is counted. -/
+private theorem linear (b g k : ℕ) :
+    (b+k*g) * b^k ≤ b*(b+g)^k := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [pow_succ, pow_succ, ← mul_assoc b]
+    calc
+      _ ≤ ((b+k*g)*b^k) * (b+g) := by
+        rw [Nat.succ_mul]
+        nlinarith only [Nat.zero_le (k*g*b^k*g)]
+      _ ≤ _ := Nat.mul_le_mul_right _ ih
+
+theorem one_bit (a b g l : ℕ) (hl : 0 < l) (old : b ≤ l*g)
+    (lose : b+g < a) : 2*b^l < a^l := by
+  by_cases hb : b = 0
+  · rw [hb, zero_pow hl.ne', mul_zero]
+    exact pow_pos (by omega) _
+  apply lt_of_mul_lt_mul_left _ (Nat.zero_le b)
+  calc
+    _ = (b+b)*b^l := by ring
+    _ ≤ (b+l*g)*b^l := Nat.mul_le_mul_right _ (by omega)
+    _ ≤ b*(b+g)^l := linear _ _ _
+    _ < _ := Nat.mul_lt_mul_of_pos_left (Nat.pow_lt_pow_left lose hl.ne') (by omega)
+
+theorem many (a b g l m bits : ℕ) (hl : 0 < l) (hm : 0 < m)
+    (old : b ≤ l*g) (room : bits*l ≤ m) (lose : b+g < a) :
+    b^m * 2^bits < a^m := by
+  by_cases zero : bits = 0
+  · rw [zero,pow_zero,mul_one]
+    exact Nat.pow_lt_pow_left (by omega) hm.ne'
+  obtain ⟨r,hr⟩ := Nat.exists_eq_add_of_le room
+  have h := Nat.pow_lt_pow_left (one_bit a b g l hl old lose) zero
+  rw [mul_pow,← pow_mul, ← pow_mul, mul_comm l] at h
+  rw [hr,pow_add,pow_add]
+  calc
+    _ = (2^bits*b^(bits*l))*b^r := by ring
+    _ ≤ (2^bits*b^(bits*l))*a^r := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by omega) r)
+    _ < _ := Nat.mul_lt_mul_of_pos_right h (pow_pos (by omega) _)
+
+/-- Old comparisons can be compiled jointly, and auxiliary data
+    can be used throughout. The fixed cases are properties of the
+    two *old* enquiries, represented by S and T. The records f and t
+    are the returned old names and the remaining usable information.
+    E.g. an old label whose contents must still be independently
+    recoverable is included with all its inputs, on both sides. -/
+structure Transfer {N : ℕ} (S T : Finset (Fin N)) (g : ℕ) where
+  m : ℕ
+  l : ℕ
+  bits : ℕ
+  copies : ℕ
+  nonempty : 0 < copies
+  slots : 0 < m
+  length : 0 < l
+  full : N ≤ l*g
+  budget : bits*l ≤ m
+  f : ((Fin m → S) × Fin copies) → (Fin m → Fin N)
+  t : ((Fin m → S) × Fin copies) → Fin copies × (Fin bits → Bool)
+  still : ∀ x i, f x i ∈ T
+  separated : ∀ x y, f x = f y → t x = t y → x = y
+
+theorem Transfer.count {N g : ℕ} {S T : Finset (Fin N)}
+    (p : Transfer S T g) : S.card^p.m ≤ T.card^p.m * 2^p.bits := by
+  let image := fun x => ((fun i => (⟨p.f x i,p.still x i⟩ : T)),p.t x)
+  have inj : Injective image := by
+    intro x y h
+    exact p.separated x y
+      (funext fun i => congrArg Subtype.val (congrFun (congrArg Prod.fst h) i))
+      (congrArg Prod.snd h)
+  have c := Fintype.card_le_of_injective _ inj
+  simp only [Fintype.card_prod, Fintype.card_fun, Fintype.card_bool,
+    Fintype.card_fin, Fintype.card_coe] at c
+  rw [mul_comm p.copies (2^p.bits), ← mul_assoc] at c
+  exact Nat.le_of_mul_le_mul_right c p.nonempty
+
+theorem Transfer.bound {N g : ℕ} {S T : Finset (Fin N)}
+    (p : Transfer S T g) : S.card ≤ T.card + g := by
+  have b := Finset.card_le_univ T
+  rw [Fintype.card_fin] at b
+  by_contra! h
+  exact (many _ _ g p.l p.m p.bits p.length p.slots (b.trans p.full)
+    p.budget h).not_ge p.count
+
+def Witness (q : Reading) :=
+  Nonempty (Transfer q.left q.right q.last.card) ∧
+  Nonempty (Transfer q.right q.left q.last.card)
+
+theorem on_family (F : Family) (limits : F.Limits)
+    (t : F.Tape) (x : F.Field) (tends : F.tends t x)
+    (right : ∀ n, Function.RightInverse (F.stage t n).lift (F.stage t n).project)
+    (uses : F.tests t Witness) : F.solves x := by
+  apply limits.forward t x tends
+  apply F.source_of_counts limits.count t right
+  intro n c i sign
+  obtain ⟨⟨a⟩,⟨b⟩⟩ := uses n c i sign
+  exact ⟨a.bound,b.bound⟩
+
+theorem either (F : Family) (limits : F.Limits)
+    (t : F.Tape) (x : F.Field) (tends : F.tends t x)
+    (right : ∀ n, Function.RightInverse (F.stage t n).lift (F.stage t n).project)
+    (fails : ¬ F.solves x) : ¬ F.tests t Witness :=
+  fun evidence => fails (on_family F limits t x tends right evidence)
+
+/-- If every extra reply is obtained from these old data, then
+    arbitrary numbers of such replies add no extra range. -/
+theorem no_more {A B C I : Type*} [Fintype A] [Fintype B] [Fintype C]
+    (c : 0 < Fintype.card C) (f : A × C → B × C) (r : B × C → I)
+    (kept : ∀ x y, f x = f y → r (f x) = r (f y) → x = y) :
+    Fintype.card A ≤ Fintype.card B := by
+  have h := Fintype.card_le_of_injective f (fun x y e => kept x y e (congrArg r e))
+  rw [Fintype.card_prod,Fintype.card_prod] at h
+  exact Nat.le_of_mul_le_mul_right h c
+
+theorem second {a : ℕ → Prop} {r : X → Y} {x : X} {f : X → X} :
+    ¬ Single f a r x ↔ ∃ i j, a i ∧ a j ∧ r (f^[i] x) ≠ r (f^[j] x) := by
+  unfold Single
+  push Not
+  rfl
+
+/-- An individual time of issue can carry a valid explanation of the
+    difference. This does not restore the unqualified old response. -/
+theorem with_time (f : X ≃ X) (x : X) (i : ℕ) :
+    (f.symm : X → X)^[i] ((f : X → X)^[i] x) = x := by
+  induction i with
+  | zero => rfl
+  | succ i ih =>
+    rw [iterate_succ_apply, iterate_succ_apply' (f : X → X), Equiv.symm_apply_apply, ih]
+
+end OldPartner
+
 end D0.GRFinish
