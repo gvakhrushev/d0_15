@@ -330,7 +330,7 @@ theorem two_verifier_and_delivery_irredundant (r : ℚ) :
     (VerificationContract (direct Word Unit) ∧
       (∀ l, M1ClassAdmissible (verificationCatalogueSystem (direct Word Unit)) l) ∧
       ∀ x y h : ℚ, h ≠ 0 → traceAt (0, 4, 0) x y h = 0 ∧ traceAt (r / 2, 4, 0) x y h = r) :=
-  ⟨fun α β f => D0.Condensed.one_verifier_agreement_trivial (fun _ => f),
+  ⟨fun _α _β f => D0.Condensed.one_verifier_agreement_trivial (fun _ => f),
    every_residual Unit r⟩
 
 end D0.Condensed.TwoVerifierDeliveryBudgetReductio

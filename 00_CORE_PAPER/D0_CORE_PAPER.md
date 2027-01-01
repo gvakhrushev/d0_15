@@ -1003,9 +1003,27 @@ verified classical GR identities without wrapper assumptions:
   metric, simultaneous light-profinite `[EffectiveEpi]` descent of the
   retained-record discrepancy budget with $\Lambda^{\mathrm{NC}}(A_N^{\mathrm{NC}}, A_\infty^{\mathrm{NC}}) \le W/N \to 0$,
   and a sharp negative control showing that dropping the delivery budget admits
-  every rational residual $r \in \mathbb{Q}$. Explicitly isolates the two
-  remaining open bridges for `GR_closed=true`: position-dependent curved
-  propinquity and physical derivation of the clock/delivery budget.
+  every rational residual $r \in \mathbb{Q}$.
+- [CurvedCoframePropinquity](../03_FORMALIZATION/D0/Condensed/CurvedCoframePropinquity.lean) (Node 1):
+  lifts propinquity to genuinely position-dependent curved 4D coframes over
+  `DirectedObjections.Point.form` ($\det g_e = -(\det e)^2$, non-translation-invariant
+  witness $\Psi_1(u) = u + \frac{\sin(2\pi u)}{4\pi}$, $\Lambda^{\mathrm{NC}} \le c_{\max}/N \to 0$)
+  and proves two constructive crumpled-phase reductios (coframe/determinant collapse
+  and sawtooth/parity wrinkling breaking two-experiment Cauchy convergence and
+  two-verifier `[EffectiveEpi]` descent).
+- [TwoVerifierDeliveryBudgetReductio](../03_FORMALIZATION/D0/Condensed/TwoVerifierDeliveryBudgetReductio.lean) (Node 2):
+  proves the exact constructive disagreement diameter $2\,\mathrm{excluded}/\mathrm{gain}$
+  on identical verified records and derives $\mathrm{excluded}_N/\mathrm{gain}_N \to 0$
+  by contradiction from asymptotic two-verifier / two-experiment reproducibility,
+  directly discharging `hdecay` in `M1CondensedGRBridge` without `Admission`.
+- [EinsteinSpectralClosureAndScalars](../03_FORMALIZATION/D0/Condensed/EinsteinSpectralClosureAndScalars.lean) (Node 3):
+  classifies the two role-permutation-invariant masks $\{0, 15\}$ of $\Lambda^\bullet\mathbb{R}^4$,
+  verifies the 4D trace $R = 3(|d\Phi_0|_g^2 + |d\Phi_{15}|_g^2)$ and stiff-fluid ($w=+1$)
+  witness $a(t) = t^{1/3}$, proves by contradiction via `mismatched_fiber_mass_heat_trace_gap`
+  that single-scale spin-Dirac heat-trace invariance forces $d\Phi_0 = d\Phi_{15} = 0$
+  (collapsing $T^{(\Phi)}_{\mu\nu} = 0$ to pure 4D Einstein gravity), and composes
+  Nodes 1–2, $O(1/N^2)$ heat-trace superconvergence, `paired_frame_forces_zero`,
+  and Palatini–Levi-Civita–Bianchi–Lovelock rigidity in `einstein_spectral_palatini_bianchi_closure`.
 
 ## 7. How to review this draft
 
