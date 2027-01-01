@@ -115,8 +115,8 @@ class AssemblyTests(unittest.TestCase):
     def sign_record(self, app, value, *, reviewer="independent reviewer"):
         decision = self.root / "decisions.md"
         previous = decision.read_text(encoding="utf-8") if decision.exists() else ""
-        decision.write_text(previous + f"External-Reviewer: {reviewer}\nAssembly-Acceptance: {app['id']} {value}\n",
-                            encoding="utf-8", newline="\n")
+        with open(decision, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(previous + f"External-Reviewer: {reviewer}\nAssembly-Acceptance: {app['id']} {value}\n")
         if not (self.root / ".git").exists():
             self.git("init", "-q")
         self.git("add", "decisions.md")
@@ -220,7 +220,7 @@ class AssemblyTests(unittest.TestCase):
         def cp1251_text_encoding(encoding, stacklevel=2):
             return "cp1251" if encoding in {None, "locale"} else encoding
 
-        with patch.object(io, "text_encoding", cp1251_text_encoding), \
+        with patch.object(io, "text_encoding", cp1251_text_encoding, create=True), \
              patch.object(Path, "open", cp1251_open):
             # Exercise the hostile default even when Python UTF-8 mode is on.
             self.assertIn("owner\u0432\u0402\u2122s",
@@ -721,7 +721,8 @@ class AssemblyTests(unittest.TestCase):
         self.add_result()
         app = self.sign(self.add_app())
         decision = self.root / "decisions.md"
-        decision.write_text("PASS every fixture\n", encoding="utf-8", newline="\n")
+        with open(decision, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write("PASS every fixture\n")
         self.git("add", "decisions.md")
         self.git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-q", "-m", "Unrelated receipt")
         app["review"]["decision"]["ref"] = self.git("rev-parse", "HEAD").strip()
