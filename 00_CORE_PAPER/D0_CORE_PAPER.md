@@ -25,10 +25,10 @@ part of this revision of the [proposed paper](https://github.com/gvakhrushev/d0_
 
 | Result | Examples | Scope |
 | --- | --- | --- |
-| Verification and representation | §§1, 5. Future profiles and golden coding | A specified protocol or a chosen symbolic system |
-| Conditional transport | §§2, 4. Price, lift, mesh and chart estimates | The hypotheses include the comparison maps or the bounds needed to use them |
-| Algebraic identities | §§3, 6. Quaternion brackets, matrix traces, commutators and curvature polynomials | Relations in specified rings, modules and differential algebras |
-| Analysis and geometry | §§5–6. Covering the torus, contracted Bianchi identity and heat asymptotics | Proofs for the stated coding, metric family and spectral series |
+| Verification and representation | §§1, 5–6. Future profiles, golden coding, KL prefix-code rigidity, prospective `Cost - Info` arrow | A specified protocol or a chosen symbolic system |
+| Conditional transport | §§2, 4, 6. Price determinant, lift, $74 \to 32 + 42$ Schur bridge, mesh and chart estimates | The hypotheses include the comparison maps or the bounds needed to use them |
+| Algebraic identities | §§3, 6. Quaternion brackets, 256-term Lichnerowicz Clifford contraction, commuting 12D SM gauge on $\mathcal{H}_{16}$, Albert $E_6$ $\mathbb{Z}_6$ kernel | Relations in specified rings, modules and differential algebras |
+| Analysis and geometry | §§5–6. Non-flat curved Spin-Dirac $D_e$, local Seeley–DeWitt $a_2(x) = -\tfrac{1}{3}R(x)$, contracted Bianchi, Spin-Dirac matter Ward, Cassini PPN check | Proofs for the stated coding, metric family and spectral series |
 
 ## 1. Which information survives a step?
 
@@ -1024,6 +1024,19 @@ verified classical GR identities without wrapper assumptions:
   (collapsing $T^{(\Phi)}_{\mu\nu} = 0$ to pure 4D Einstein gravity), and composes
   Nodes 1–2, $O(1/N^2)$ heat-trace superconvergence, `paired_frame_forces_zero`,
   and Palatini–Levi-Civita–Bianchi–Lovelock rigidity in `einstein_spectral_palatini_bianchi_closure`.
+
+### Unified Waves 1–3 Closure Chain (Foundation, Curved Spin-Dirac, and Gauge-Ward)
+
+Three end-to-end formalization waves connect the promoted operational execution core directly to non-flat 4D Spin-Dirac geometry and Standard Model gauge-matter conservation (all verified with zero `sorry`, zero custom axioms, zero `native_decide`, and exact stdlib certificates in [vp_run_all_core_tracks.py](../04_CERTIFICATES/vp_run_all_core_tracks.py)):
+
+1. **Wave 1 — Execution Core, $74 \to 32 + 42$ Schur Bridge, and PPN Falsifier** ([vp_wave1_foundation_execution_and_74_bridge.py](../04_CERTIFICATES/vp_wave1_foundation_execution_and_74_bridge.py)):
+   - [QuaternionPriceDeterminant](../03_FORMALIZATION/D0/Foundation/QuaternionPriceDeterminant.lean), [GoldenClockHarmonics](../03_FORMALIZATION/D0/Foundation/GoldenClockHarmonics.lean), and [KLEarlyReceiptRigidity](../03_FORMALIZATION/D0/Foundation/KLEarlyReceiptRigidity.lean) promote the core analytical machinery (`price_determinant`, `nonzero_clock_harmonic`, KL prefix-code rigidity `code_gap`/`paid_interval`) into the main `D0.Foundation` build.
+   - [Lattice74ToEinsteinCoreFamily](../03_FORMALIZATION/D0/GRClosure/Lattice74ToEinsteinCoreFamily.lean) formalizes the exact $74 \to 32 + 42$ interior-elimination bridge into `CoreFamily` and certifies the weak-field Cassini PPN falsifier ($|\gamma_{\mathrm{PPN}} - 1| = 0 < 2.3 \times 10^{-5}$).
+2. **Wave 2 — Non-Flat Curved 4D Spin-Dirac, 256-Term Lichnerowicz, and Local Seeley–DeWitt $a_2$** ([vp_wave2_curved_spin_dirac_lichnerowicz.py](../04_CERTIFICATES/vp_wave2_curved_spin_dirac_lichnerowicz.py)):
+   - [CurvedSpinDiracLichnerowiczSeeleyDeWitt](../03_FORMALIZATION/D0/Condensed/CurvedSpinDiracLichnerowiczSeeleyDeWitt.lean) constructs an irreducibly curved 4D coframe ($R \neq 0$), proves the exact 256-term Clifford contraction $D_e^2 = \nabla^*\nabla + \tfrac{1}{4}R$ (Lichnerowicz–Weitzenböck identity), extracts the local Seeley–DeWitt coefficient $a_2(x) = -\tfrac{1}{3}R(x)$ feeding the Einstein–Hilbert variational action, and establishes golden-ratio propinquity convergence.
+3. **Wave 3 — Prospective `Cost - Info` Arrow, Commuting 12D SM Gauge, and Spin-Dirac Matter Ward** ([vp_wave3_prospective_dynamics_and_sm_ward.py](../04_CERTIFICATES/vp_wave3_prospective_dynamics_and_sm_ward.py)):
+   - [ProspectiveCostInfoAndTwoTickArrow](../03_FORMALIZATION/D0/Foundation/ProspectiveCostInfoAndTwoTickArrow.lean) derives the prospective `Cost - Info` variational functional from KL prefix-code rigidity and proves non-commutative two-tick continuation irreversibility on $O(4, \mathbb{Q})$.
+   - [CommutingSMGaugeAndSpinDiracWard](../03_FORMALIZATION/D0/Gauge/CommutingSMGaugeAndSpinDiracWard.lean) constructs the commuting 12D Standard Model gauge representation $\mathfrak{su}(3) \oplus \mathfrak{su}(2) \oplus \mathfrak{u}(1)$ on $\mathcal{H}_{16} = \mathbb{C}^4 \otimes \mathbb{C}^4$ discharging `CompactLieKillingNegative`, proves 3-generation intertwining and the 27D Albert $E_6$ $\mathbb{Z}_6$ central kernel, and proves condensed Spin-Dirac covariant matter Ward conservation ($\nabla_\mu T^{\mu\nu} = 0$) with $O(1/(N+1)^2)$ resolution of the fixed-$h=1$ degree-5 plaquette obstruction.
 
 ## 7. How to review this draft
 
