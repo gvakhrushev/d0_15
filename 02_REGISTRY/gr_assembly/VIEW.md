@@ -39,6 +39,8 @@ For the short working composition and next scientific questions, use [SYNTHESIS.
 - `positive_gr` · [same-clock-to-positive-gr](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) · `python3 tools/gr_assembly.py why positive_gr`
 - `gr_operational_realization` · [one-history-to-gr-operational-realization](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#одна-история-для-всех-применений) · `python3 tools/gr_assembly.py why gr_operational_realization`
 - `gr_architectural_closure` · [one-history-to-gr-architectural-closure](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) · `python3 tools/gr_assembly.py why gr_architectural_closure`
+- `raw_response_terminal` · [raw216-r4-bridge-to-raw-terminal](../../03_FORMALIZATION/D0/GRClosure/RAW216ConcreteClosureBridge.lean) · `python3 tools/gr_assembly.py why raw_response_terminal`
+  - Open physical/analytic assumption: extending the formalized r=4 polynomial O(h^8)/h^6 = O(h^2) superconvergent lift to general 4D nonlinear curved PDE backgrounds requires external referee acceptance.
 
 ## Obligations
 

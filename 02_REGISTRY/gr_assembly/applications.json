@@ -2163,6 +2163,26 @@
           "ref": "d55d7243cd820e5790cc4cbe482e645586f25ccc",
           "path": "02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md",
           "sha256": "57b56fdcf04498c9fa4940e3e5a846576b47bad4309badc0537ea780a79db469"
+        },
+        {
+          "ref": "78abed622a3fee9b56e9fc5185804a94270b573d",
+          "path": "03_FORMALIZATION/D0/Foundation/ForcedExchangeAndUnifiedPrice.lean",
+          "sha256": "235470a60e773460c387393d03904c0a798620983be1e3ccd2fa60cb03101725"
+        },
+        {
+          "ref": "78abed622a3fee9b56e9fc5185804a94270b573d",
+          "path": "03_FORMALIZATION/D0/Foundation/PhysicalExchangeNecessity.lean",
+          "sha256": "d93c745f76ddbc100142a95058270199351db5909a315b3989d6b8106e887123"
+        },
+        {
+          "ref": "78abed622a3fee9b56e9fc5185804a94270b573d",
+          "path": "03_FORMALIZATION/D0/Condensed/OperationalWorkFromTwoTickPrice.lean",
+          "sha256": "66b73f73731525fe2c27d855a823559f476f8fdaa978b72c1fca99c8524aaf50"
+        },
+        {
+          "ref": "78abed622a3fee9b56e9fc5185804a94270b573d",
+          "path": "00_CORE_PAPER/REFEREE_PACKAGE.md",
+          "sha256": "8bee47014e14f0af6cb7c04719fc59b1292de3b1eeea4dda4d87b9814dfbf867"
         }
       ],
       "reported_state": "При подаче предложена подстановка двух физических условий для одной семьи A–D. Калибровка и ранний доступ относятся к указанным старым проверкам. Решения по применениям учитываются отдельно. Все приборы D0 и RAW-216 не охвачены. GR_closed=false."
@@ -2327,9 +2347,55 @@
           "ref": "5654dd7dfb01f25d1466db865e861dcae6946f32",
           "path": "02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md",
           "sha256": "57b56fdcf04498c9fa4940e3e5a846576b47bad4309badc0537ea780a79db469"
+        },
+        {
+          "ref": "78abed622a3fee9b56e9fc5185804a94270b573d",
+          "path": "03_FORMALIZATION/D0/GRClosure/Lattice74ToEinsteinCoreFamily.lean",
+          "sha256": "e16361a2beff14bbf38d1368061206397b18aa29d112f27faf0e50de195ae787"
+        },
+        {
+          "ref": "78abed622a3fee9b56e9fc5185804a94270b573d",
+          "path": "03_FORMALIZATION/D0/Foundation/PhysicalExchangeNecessity.lean",
+          "sha256": "d93c745f76ddbc100142a95058270199351db5909a315b3989d6b8106e887123"
+        },
+        {
+          "ref": "78abed622a3fee9b56e9fc5185804a94270b573d",
+          "path": "03_FORMALIZATION/D0/Condensed/OperationalWorkFromTwoTickPrice.lean",
+          "sha256": "66b73f73731525fe2c27d855a823559f476f8fdaa978b72c1fca99c8524aaf50"
+        },
+        {
+          "ref": "78abed622a3fee9b56e9fc5185804a94270b573d",
+          "path": "00_CORE_PAPER/REFEREE_PACKAGE.md",
+          "sha256": "8bee47014e14f0af6cb7c04719fc59b1292de3b1eeea4dda4d87b9814dfbf867"
         }
       ],
       "reported_state": "Одна семья с двумя прежними проверками. Утверждение относится к общим опытам и конечным продолжениям. Не утверждается разрешимость равенства бесконечных историй. Решение по каждому применению учитывается отдельно."
+    },
+    {
+      "id": "raw216-r4-polynomial-and-work-bridge",
+      "owner": "D0 RAW-216 Lean bridge (RAW216ConcreteClosureBridge.lean, Lattice74ToEinsteinCoreFamily.lean), 78abed622a3fee9b56e9fc5185804a94270b573d",
+      "statement": "Formalizes the RAW-216 r=3 failure vs r=4 sixth-order superconvergent lift dichotomy (O(h^6)/h^6 = O(1) vs O(h^8)/h^6 = O(h^2)) together with the same-record 74->42 CoreFamily discharge (||lift42To74|| = 4, 1+||L|| = 5) from AsymptoticTwoVerifierReproducibility. Scoped strictly to the polynomial/Taylor defect algebra and finite-stage RowReadout witness; full 4D nonlinear curved PDE error control on general curved backgrounds remains an explicit open assumption.",
+      "interface": "raw-216-v1",
+      "outcome": "classification",
+      "kind": "lean",
+      "scope_level": "family",
+      "hypotheses": {
+        "two_verifier_repro": "AsymptoticTwoVerifierReproducibility on the finite two-pass delivery stage tower.",
+        "curved_4d_pde_residual": "Full 4D nonlinear curved-background PDE discretization residual remains O(h^8)/h^6 = O(h^2) beyond the formalized polynomial Taylor-remainder algebra."
+      },
+      "evidence": [
+        {
+          "ref": "78abed622a3fee9b56e9fc5185804a94270b573d",
+          "path": "03_FORMALIZATION/D0/GRClosure/RAW216ConcreteClosureBridge.lean",
+          "sha256": "9682e1038425f6e82a2fa36115872a04c211e5d0d6d6d53780c20e9fceefaffc"
+        },
+        {
+          "ref": "78abed622a3fee9b56e9fc5185804a94270b573d",
+          "path": "03_FORMALIZATION/D0/GRClosure/Lattice74ToEinsteinCoreFamily.lean",
+          "sha256": "e16361a2beff14bbf38d1368061206397b18aa29d112f27faf0e50de195ae787"
+        }
+      ],
+      "reported_state": "Pinned Lean certificate (0 sorry, 0 custom axiom) at 78abed622a3fee9b56e9fc5185804a94270b573d: proves r=3 failure vs r=4 O(h^8)/h^6 = O(h^2) superconvergent lift on polynomial/Taylor algebra and discharges coupled74CoreFamily (||lift42To74|| = 4, 1+||L|| = 5) from two-verifier reproducibility. Full 4D nonlinear curved PDE residual remains an explicit open assumption awaiting external review; GR_closed=false."
     }
   ],
   "applications": [
@@ -2980,6 +3046,29 @@
             "sha256": "d67d41b99bc7a986739f3bcbd6b6f091e93e0a082df469b99add1e553ccc6aec",
             "excerpt": "По (Ск41б) и переплетению обоих прежних чтений при уточнении сохраняются все вопросы до последнего выпуска, используемого данным конечным опытом. Поэтому у двух разных предельных профилей есть конечный различающий опыт. Разрешимость равенства бесконечных историй не нужна. Цена и независимые пробы вычисляются на U до отождествления равных показаний. Носитель для (Ск86я.5–6), обе скалярные мерки, порядок отмеченных событий и подъём в (Ск41) заданы на одной записи. Решение метрического уравнения не участвует в построении записи или сравнении профилей."
           }
+        }
+      },
+      "review": {
+        "state": "proposed"
+      }
+    },
+    {
+      "id": "raw216-r4-bridge-to-raw-terminal",
+      "result": "raw216-r4-polynomial-and-work-bridge",
+      "obligation": "raw_response_terminal",
+      "method": "direct",
+      "consumer_location": "03_FORMALIZATION/D0/GRClosure/RAW216ConcreteClosureBridge.lean",
+      "hypothesis_map": {
+        "two_verifier_repro": {
+          "evidence": {
+            "ref": "78abed622a3fee9b56e9fc5185804a94270b573d",
+            "path": "03_FORMALIZATION/D0/GRClosure/RAW216ConcreteClosureBridge.lean",
+            "sha256": "9682e1038425f6e82a2fa36115872a04c211e5d0d6d6d53780c20e9fceefaffc",
+            "excerpt": "theorem raw216_r4_discharges_coreFamily_work"
+          }
+        },
+        "curved_4d_pde_residual": {
+          "assumption": "Open physical/analytic assumption: extending the formalized r=4 polynomial O(h^8)/h^6 = O(h^2) superconvergent lift to general 4D nonlinear curved PDE backgrounds requires external referee acceptance."
         }
       },
       "review": {
