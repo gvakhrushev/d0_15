@@ -34,4 +34,4 @@ The deviation equals the computed value minus the reference benchmark. The last 
 | [sin² θ₂₃, same dataset](../05_EXPERIMENTS/passport_pmns.md) | 0.559017 | 0.470 | +0.089017 | outside 1σ, inside 3σ |
 | [sin θ_C, fixed test](../04_CERTIFICATES/vp_class5_aliasing_cabibbo.py) | 0.223607 | 0.22501 | −0.001403 | uncertainty not specified |
 
-$G$ uses the electron calibration and selected depth; the Planck length repeats the same information. For $\theta_{23}$, local error cannot be extrapolated across the octant boundary.
+$G$ uses the electron calibration and selected depth; the Planck length repeats the same information. For $\theta_{23}$, local error cannot be extrapolated across the octant boundary. See [the quantitative Newton $G$ anomaly audit](../05_EXPERIMENTS/newton_g_anomaly_audit.md) for the $-28.46\sigma$ diagnostic.

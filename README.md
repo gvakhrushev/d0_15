@@ -1,5 +1,7 @@
 # D0 — Finite Verification Theory
 
+> **External Referee Entry**: Start with [00_CORE_PAPER/REFEREE_PACKAGE.md](00_CORE_PAPER/REFEREE_PACKAGE.md) for the 14-module Lean 4.30 verification spine and 51/51 finite certificates (`GR_closed=false`).
+
 **[Scientific status · GR_closed=false](02_REGISTRY/STATUS_BOARD.md)**
 
 The [Lean proof](03_FORMALIZATION/D0/Foundation/ComparisonExchange.lean) shows which verdict every faithful transfer preserves. On the occupied clock it bounds how many old alternatives any other route must distinguish. The submitted signs themselves can carry this information.

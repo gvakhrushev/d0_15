@@ -7,7 +7,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | Group | Files | Code lines | Theorem or lemma headers |
 |---|---:|---:|---:|
 | Files explicitly listed for checking hypotheses | 8 | 499 | 25 |
-| GRClosure, Condensed and the extra named sources | 159 | 35370 | 2364 |
+| GRClosure, Condensed and the extra named sources | 160 | 35462 | 2368 |
 | Remaining Matter and Cosmology paths | 118 | 6979 | 710 |
 | Other sources under 45 nonblank code lines | 341 | 8334 | 1307 |
 | All remaining files | 575 | 114236 | 8991 |
@@ -84,6 +84,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [MittagLefflerCovariance.lean](../03_FORMALIZATION/D0/Condensed/MittagLefflerCovariance.lean) | 163 | 11 |
 | [NoncommutativeDiracPropinquity.lean](../03_FORMALIZATION/D0/Condensed/NoncommutativeDiracPropinquity.lean) | 1692 | 92 |
 | [NonlinearGRSolutionsODE.lean](../03_FORMALIZATION/D0/Condensed/NonlinearGRSolutionsODE.lean) | 335 | 17 |
+| [OperationalWorkFromTwoTickPrice.lean](../03_FORMALIZATION/D0/Condensed/OperationalWorkFromTwoTickPrice.lean) | 92 | 4 |
 | [OperatorNaturality.lean](../03_FORMALIZATION/D0/Condensed/OperatorNaturality.lean) | 13 | 0 |
 | [PalatiniLovelock4D.lean](../03_FORMALIZATION/D0/Condensed/PalatiniLovelock4D.lean) | 762 | 33 |
 | [ProfiniteSupport.lean](../03_FORMALIZATION/D0/Condensed/ProfiniteSupport.lean) | 9 | 1 |

@@ -132,6 +132,7 @@ import D0.Condensed.MissingEnergyBianchiClosure
 import D0.Condensed.MittagLefflerCovariance
 import D0.Condensed.NoncommutativeDiracPropinquity
 import D0.Condensed.NonlinearGRSolutionsODE
+import D0.Condensed.OperationalWorkFromTwoTickPrice
 import D0.Condensed.OperatorNaturality
 import D0.Condensed.PalatiniLovelock4D
 import D0.Condensed.ProfiniteSupport
