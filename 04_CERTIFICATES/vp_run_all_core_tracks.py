@@ -67,6 +67,7 @@ CORE_TRACK_CERTIFICATES: list[tuple[str, str]] = [
     ("Node 2", "vp_two_verifier_delivery_reductio.py"),
     ("Node 3", "vp_einstein_spectral_closure_and_scalars.py"),
     ("Wave 1", "vp_wave1_foundation_execution_and_74_bridge.py"),
+    ("Wave 2", "vp_wave2_curved_spin_dirac_lichnerowicz.py"),
 ]
 
 

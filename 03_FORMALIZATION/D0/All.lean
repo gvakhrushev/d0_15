@@ -112,6 +112,7 @@ import D0.Condensed.CondensedSpectralActionGravity
 import D0.Condensed.CondensedTwoVerifierGRMasterBridge
 import D0.Condensed.ContinuumSpinDiracSpectralLimit
 import D0.Condensed.CurvedCoframePropinquity
+import D0.Condensed.CurvedSpinDiracLichnerowiczSeeleyDeWitt
 import D0.Condensed.EinsteinSpectralClosureAndScalars
 import D0.Condensed.FiberSpectralPropinquity
 import D0.Condensed.GenuineLatremolierePropinquity
