@@ -96,6 +96,8 @@ def check_lean_hygiene() -> None:
             "two_socket_blind_impossible",
             "extra_sidechannel_kl_cost",
             "m1_nonredundant_exchange_forces_vacuum_trace_zero",
+            "complete_escape_classification_no_fourth_escape",
+            "m1_two_verifier_two_measure_necessity_quad",
         ),
         LEAN_FILES[1]: (
             "raw216_r3_actual_residual_fails_on_x7",

@@ -162,4 +162,66 @@ theorem m1_nonredundant_exchange_forces_vacuum_trace_zero
       (hnonred N hN) (hfaithful N hN)
   exact forced_trace_zero_from_physical_exchange_reductio stages hrepro w x y h hh R hencode
 
+
+/-! ## Part 4: Complete Escape Classification (No Fourth Escape) & Four-Pillar Necessity -/
+
+/-- Single-port faithfulness predicate for a finite two-pass exchange at stage `S`. -/
+def FaithfulSinglePort {S : TwoPassDeliveryStage} {Z : Type}
+    (c : S.I → Bool) (turn : S.I → Bool → Bool)
+    (extra : S.I → Bool → Bool → Set Z) (read : S.I → Bool → Bool → Z → Bool) : Prop :=
+  ∀ i ∉ S.excluded, ∀ s a z, z ∈ extra i s a →
+    read i s (socket a (c i) (S.mark i) (turn i s)).1 z = a
+
+/-- **Exhaustive Escape Classification (No Fourth Escape Theorem)**:
+    For **any** stage tower `stages` and finite two-pass apparatus encoding a **nonzero**
+    quadratic Laplacian trace `traceAt w x y h ≠ 0` (in particular `w = (1, 4, 0)`, i.e. `4xy + x²`),
+    **at least one** of the following three exhaustive escapes MUST hold:
+    - **Escape A**: single-port faithfulness fails at some stage (`¬ FaithfulSinglePort`, which by
+      `two_socket_blind_impossible` requires a hidden side-channel costing `+log 2` KL bits/cell), OR
+    - **Escape B**: the physical exchange is redundant at some verified cell (`¬ ExchangeNonRedundant`), OR
+    - **Escape C**: two-verifier reproducibility fails (`¬ AsymptoticTwoVerifierReproducibility stages`).
+    There is **no fourth escape**. -/
+theorem complete_escape_classification_no_fourth_escape
+    {Z : Type} (stages : ℕ → TwoPassDeliveryStage)
+    (w : Word) (x y h : ℚ) (hh : h ≠ 0) (htrace_ne : traceAt w x y h ≠ 0)
+    (c : ∀ N, 0 < N → (stages N).I → Bool)
+    (turn : ∀ N, 0 < N → (stages N).I → Bool → Bool)
+    (extra : ∀ N, 0 < N → (stages N).I → Bool → Bool → Set Z)
+    (read : ∀ N, 0 < N → (stages N).I → Bool → Bool → Z → Bool)
+    (hencode : ∀ N (hN : 0 < N),
+      |(traceAt w x y h : ℝ)| ≤ |(stages N).normResidual (turn N hN)|) :
+    (∃ N, ∃ hN : 0 < N, ¬ FaithfulSinglePort (c N hN) (turn N hN) (extra N hN) (read N hN)) ∨
+    (∃ N, ∃ hN : 0 < N, ∃ i ∉ (stages N).excluded, ∃ s : Bool,
+      ¬ ExchangeNonRedundant (extra N hN i s)) ∨
+    (¬ AsymptoticTwoVerifierReproducibility stages) := by
+  by_contra hnone
+  push Not at hnone
+  rcases hnone with ⟨hA, hB, hC⟩
+  have hzero := m1_nonredundant_exchange_forces_vacuum_trace_zero stages hC w x y h hh
+    c turn extra read hB hA hencode
+  exact htrace_ne hzero.1
+
+/-- **Complete Four-Pillar Necessity Summary (M1 + Exchange + Two Verifiers + Two-Tick Clock)**:
+    1. Dropping physical exchange (static M1 alone) fails to force `traceAt = 0` (`trace_not_forced`).
+    2. Dropping the second verifier makes agreement vacuous (`one_verifier_agreement_trivial`).
+    3. Dropping the second tick/measurement forces zero parity supertrace (`readout_one_tick_vanishes`).
+    4. Blind two-socket bypass without a hidden side-channel is impossible (`two_socket_blind_impossible`). -/
+theorem m1_two_verifier_two_measure_necessity_quad (m : Bool) :
+    (¬ (∀ (P : D0.Foundation.VerifiabilityNecessity.VerificationProtocol) (read : P.State → Word),
+      D0.Foundation.VerifiabilityNecessity.VerificationContract P →
+      (∀ l, D0.Foundation.M1ClassAdmissibility.M1ClassAdmissible
+        (D0.Foundation.VerifiabilityNecessity.verificationCatalogueSystem P) l) →
+      ∀ s x y h, h ≠ 0 → traceAt (read s) x y h = 0)) ∧
+    (∀ (α β : Type) (f : α → β), D0.Condensed.VerifierAgreement 1 (fun _ => f)) ∧
+    (∀ a : D0.Foundation.ProspectiveCostInfoAndTwoTickArrow.TwoChannelAction,
+      D0.Foundation.ProspectiveCostInfoAndTwoTickArrow.parityReadout
+        (D0.Foundation.ProspectiveCostInfoAndTwoTickArrow.twoTickParityDynamics.run
+          D0.Foundation.ProspectiveCostInfoAndTwoTickArrow.initialParityState [a]) = 0) ∧
+    (¬ ∃ decode : Bool × Bool → Unit → Bool,
+      ∀ a c issued : Bool, decode (socket a c m issued) () = a) :=
+  ⟨trace_not_forced,
+   fun _α _β f => D0.Condensed.one_verifier_agreement_trivial (fun _ => f),
+   D0.Foundation.ProspectiveCostInfoAndTwoTickArrow.readout_one_tick_vanishes,
+   two_socket_blind_impossible m ()⟩
+
 end D0.Foundation.PhysicalExchangeNecessity
