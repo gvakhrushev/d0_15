@@ -10,7 +10,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | GRClosure, Condensed and the extra named sources | 159 | 35370 | 2364 |
 | Remaining Matter and Cosmology paths | 118 | 6979 | 710 |
 | Other sources under 45 nonblank code lines | 341 | 8334 | 1307 |
-| All remaining files | 573 | 112994 | 8942 |
+| All remaining files | 575 | 114236 | 8991 |
 
 ## Sources to read alongside the draft
 

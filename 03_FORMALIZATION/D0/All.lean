@@ -313,6 +313,7 @@ import D0.Foundation.Omega8Center
 import D0.Foundation.PartitionAlgebra
 import D0.Foundation.PhysicalComparisonRepresentation
 import D0.Foundation.PopperianBootstrap
+import D0.Foundation.ProspectiveCostInfoAndTwoTickArrow
 import D0.Foundation.ProspectiveExecution
 import D0.Foundation.ProspectiveReversalSymmetry
 import D0.Foundation.Q8Anisotropy
@@ -364,6 +365,7 @@ import D0.Gauge.AlbertSMProjection
 import D0.Gauge.AnomalySums
 import D0.Gauge.BianchiResidual
 import D0.Gauge.BraidValence
+import D0.Gauge.CommutingSMGaugeAndSpinDiracWard
 import D0.Gauge.FlatTensorNoGo
 import D0.Gauge.GradedBianchiIdentity
 import D0.Gauge.MassGapCostQuantum

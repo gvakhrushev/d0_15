@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Wave 1 Verification Certificate:
+Wave 1 Verification Certificate (pure stdlib exact rational arithmetic):
   1. Golden-clock Chebyshev harmonics over Q(sqrt(5)) (`GoldenClockHarmonics.lean`)
   2. KL / Gibbs prefix-code and early-receipt rigidity (`KLEarlyReceiptRigidity.lean`)
   3. Quaternion 4x4 price-determinant folding (`QuaternionPriceDeterminant.lean`)
@@ -16,7 +16,6 @@ import math
 import re
 from fractions import Fraction
 from pathlib import Path
-import sympy as sp
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -74,9 +73,20 @@ def check_lean_sources() -> None:
             assert d in code, f"Missing declaration `{d}` in {rel}"
 
 
+def det4(M: list[list[int]]) -> int:
+    """Exact 4x4 integer determinant via Leibniz expansion."""
+    total = 0
+    for perm in itertools.permutations(range(4)):
+        inv = sum(1 for i in range(4) for j in range(i + 1, 4) if perm[i] > perm[j])
+        sign = -1 if (inv % 2) else 1
+        prod = 1
+        for r in range(4):
+            prod *= M[r][perm[r]]
+        total += sign * prod
+    return total
+
+
 def check_golden_clock_harmonics() -> None:
-    # Exact arithmetic in Q(sqrt(5)): x = a + b * psi, y = a + b * phi
-    # with psi^2 = psi + 1, phi^2 = phi + 1
     def q5_mul(p1: tuple[Fraction, Fraction], p2: tuple[Fraction, Fraction]) -> tuple[Fraction, Fraction]:
         a, b = p1
         c, d = p2
@@ -88,23 +98,19 @@ def check_golden_clock_harmonics() -> None:
     def q5_scale(k: int, p: tuple[Fraction, Fraction]) -> tuple[Fraction, Fraction]:
         return (Fraction(k) * p[0], Fraction(k) * p[1])
 
-    # sin(theta) = phi^-1 = -psi => cos(2 theta) = 1 - 2 psi^2 in first embedding, 1 - 2 phi^2 in second
-    u_sq = q5_mul((Fraction(0), Fraction(1)), (Fraction(0), Fraction(1)))  # u^2 = 1 + u
-    cos2 = q5_add((Fraction(1), Fraction(0)), q5_scale(-2, u_sq))  # 1 - 2(1 + u) = -1 - 2u
+    u_sq = q5_mul((Fraction(0), Fraction(1)), (Fraction(0), Fraction(1)))
+    cos2 = q5_add((Fraction(1), Fraction(0)), q5_scale(-2, u_sq))
     assert cos2 == (Fraction(-1), Fraction(-2))
-    # cos(4 theta) = 2 cos^2(2 theta) - 1
     cos4 = q5_add(q5_scale(2, q5_mul(cos2, cos2)), (Fraction(-1), Fraction(0)))
 
     phi = (1.0 + math.sqrt(5.0)) / 2.0
     theta = math.asin(1.0 / phi)
 
-    # Chebyshev recursion T_n(cos4) over Q(sqrt(5))
     T_prev: tuple[Fraction, Fraction] = (Fraction(1), Fraction(0))
     T_curr: tuple[Fraction, Fraction] = cos4
     for d in range(1, 16):
         val = math.cos(d * theta)
         assert abs(val) >= 0.5 * (3.0 ** (-d)), f"Exponential lower bound failed at d={d}: {val}"
-        # If cos(d * theta) == 0 then T_d(cos(4 theta)) == 1 = (1, 0) in Q(sqrt(5)), impossible since b != 0 or a > 1
         assert T_curr != (Fraction(1), Fraction(0)), f"Unexpected harmonic resonance at d={d}"
         two_x_curr = q5_scale(2, q5_mul(T_curr, cos4))
         T_next = q5_add(two_x_curr, q5_scale(-1, T_prev))
@@ -114,7 +120,6 @@ def check_golden_clock_harmonics() -> None:
 def check_kl_rigidity() -> None:
     mu = [0.2, 0.3, 0.5]
     assert abs(sum(mu) - 1.0) < 1e-15
-    # Perturbed prefix code r (sum <= 1) and s >= mu
     r = [0.18, 0.31, 0.49]
     s = [0.21, 0.30, 0.52]
     gaps = [ri - mi - mi * math.log(ri / si) for mi, ri, si in zip(mu, r, s)]
@@ -124,7 +129,6 @@ def check_kl_rigidity() -> None:
 
 
 def check_quaternion_price_determinant() -> None:
-    # 8 integer quaternion units: (re, i, j, k)
     signs = [
         (1, 0, 0, 0),
         (0, 0, 1, 0),
@@ -185,8 +189,8 @@ def check_quaternion_price_determinant() -> None:
     for b in B:
         sum_b = qadd(sum_b, b)
 
-    M = sp.Matrix([list(sum_a), list(sum_c), list(sum_d), list(sum_b)])
-    assert int(M.det()) == total_match, f"Determinant mismatch: {M.det()} vs {total_match}"
+    M = [list(sum_a), list(sum_c), list(sum_d), list(sum_b)]
+    assert det4(M) == total_match, f"Determinant mismatch: {det4(M)} vs {total_match}"
     assert total_match != 0, "Choose a non-degenerate quadruple witness"
 
 
@@ -194,27 +198,39 @@ def check_74_reduction_and_ppn() -> None:
     assert 16 + 48 + 2 + 8 == 74
     assert 74 - (24 + 8) == 42 == 16 + 24 + 2
 
-    eta = sp.diag(1, -1, -1, -1)
-    w = sp.Matrix(sp.symbols("w0:4"))
-    H = sp.Matrix(4, 4, lambda i, j: sp.Symbol(f"h{min(i,j)}{max(i,j)}"))
-    v = eta * w
-    etaH = eta * H
-    dot_wv = (w.T * v)[0, 0]
+    # Exact rational verification of 10-derivative Hessian cancellation across basis of symmetric 4x4 H
+    eta = [Fraction(1), Fraction(-1), Fraction(-1), Fraction(-1)]
+    test_w = [
+        [Fraction(3), Fraction(-2), Fraction(5), Fraction(-7)],
+        [Fraction(1, 2), Fraction(1, 3), Fraction(-1, 5), Fraction(1, 7)],
+    ]
+    sym_basis = []
+    for i in range(4):
+        for j in range(i, 4):
+            H = [[Fraction(0) for _ in range(4)] for _ in range(4)]
+            H[i][j] = Fraction(1)
+            H[j][i] = Fraction(1)
+            sym_basis.append(H)
+    assert len(sym_basis) == 10
 
-    first = etaH - sp.trace(etaH) * sp.eye(4) - v * w.T - sp.Rational(1, 2) * dot_wv * sp.eye(4)
-    second = -(etaH - sp.trace(etaH) * sp.eye(4)) + 4 * v * w.T - dot_wv * sp.eye(4)
-    combined = sp.simplify(first + second)
+    for w in test_w:
+        v = [eta[i] * w[i] for i in range(4)]
+        dot_wv = sum(w[i] * v[i] for i in range(4))
+        for H in sym_basis:
+            etaH = [[eta[i] * H[i][j] for j in range(4)] for i in range(4)]
+            tr_etaH = sum(etaH[i][i] for i in range(4))
+            combined = [[Fraction(0) for _ in range(4)] for _ in range(4)]
+            for i in range(4):
+                for j in range(4):
+                    delta = Fraction(1) if i == j else Fraction(0)
+                    first_ij = etaH[i][j] - tr_etaH * delta - v[i] * w[j] - Fraction(1, 2) * dot_wv * delta
+                    second_ij = -(etaH[i][j] - tr_etaH * delta) + 4 * v[i] * w[j] - dot_wv * delta
+                    combined[i][j] = first_ij + second_ij
+                    # Lower index with eta and compare with (3/2)(2 w_i w_j - eta_ij grad_sq)
+                    lowered_ij = eta[i] * combined[i][j]
+                    expected_ij = Fraction(3, 2) * (2 * w[i] * w[j] - (eta[i] if i == j else Fraction(0)) * dot_wv)
+                    assert lowered_ij == expected_ij
 
-    # Verify zero dependence on all 10 Hessian entries h_ij
-    for sym in H.free_symbols:
-        assert sp.simplify(sp.diff(combined, sym)) == sp.zeros(4, 4), f"Hessian entry {sym} survived!"
-
-    lowered = sp.simplify(eta * combined)
-    grad_sq = (w.T * eta * w)[0, 0]
-    expected_stress = sp.Rational(3, 2) * (2 * w * w.T - eta * grad_sq)
-    assert sp.simplify(lowered - expected_stress) == sp.zeros(4, 4)
-
-    # Cross-depth gauge check and Cassini PPN bound
     cassini = Fraction(23, 1_000_000)
 
     def gamma_ppn(alpha_sq: Fraction) -> Fraction:

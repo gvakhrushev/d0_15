@@ -2624,7 +2624,7 @@ below $8\cdot10^{-7}$.
 
 For a compact interior test $\chi$, each ratio $\ell_z/\ell_x$ in
 the translation gains a factor $\chi_z-\chi_x$ in the variation.
-With the stated local bounds, the [signed loop sum](../03_FORMALIZATION/D0/GRClosure/README.md#какой-ток-проверен-на-самом-деле)
+With the stated local bounds, the [signed loop sum](../03_FORMALIZATION/D0/GRClosure/README.md#which-current-is-actually-checked)
 tends to $-3\int\det(e)g^{-1}(d\Phi_a,d\chi)$ on the regular lift.
 The factor comes from six ordered pairs per axis, four signs,
 the loop weight $1/32$ and $e^{-1}y_a=4g^{-1}d\Phi_a$ after the
@@ -2672,7 +2672,7 @@ use real matrices.
 The [integer replay](../04_CERTIFICATES/vp_track36_missing_energy_and_master_bridge.py)
 with `--paired-window` tests all 74 coordinates and both signs at
 $n=16,64,256$. For the actual sixteen coframe entries at $n=64$ the
-[minimum remaining maximum entry](../03_FORMALIZATION/D0/GRClosure/README.md#конечная-граница-и-проверка-исходных-чисел)
+[minimum remaining maximum entry](../03_FORMALIZATION/D0/GRClosure/README.md#1-verification-realization-boundaries-and-conditional-transport)
 after any singular correction is about $0.23437813$ on each side,
 above the tolerance $0.140625$. At $n=16$ that protection fails.
 This does not assert physical access to the cancelling correction.
@@ -2709,13 +2709,13 @@ now been used for calibration.
 For two clocks the remaining ambiguity is exactly
 $(a,b,K)\mapsto(a+4z,b+z,K-24z(1-g^2))$ in this limiting system.
 Choose the same pair of rays with labelled radii $r,r/2$, then
-$r/2,r/4$. The [unequal-radius estimate](../03_FORMALIZATION/D0/GRClosure/README.md#что-удаётся-проверить-на-тех-же-семи-лучах)
+$r/2,r/4$. The [unequal-radius estimate](../03_FORMALIZATION/D0/GRClosure/README.md#key-counterexamples-and-scope-notes)
 minus the equal-radius estimate is $(27/2+3g)\alpha+81b/2$.
 This resolves both coefficients if the additional trials are allowed.
 An unrestricted fourth-order error in squared duration can still
 imitate curvature on every shape.
 
-The [space-form example](../03_FORMALIZATION/D0/GRClosure/README.md#одинаковая-запись-при-разных-кривизнах)
+The [space-form example](../03_FORMALIZATION/D0/GRClosure/README.md#key-counterexamples-and-scope-notes)
 realizes the ambiguity exactly on a small neighbourhood. In the
 quadric of constant curvature $k>0$ use radial labels $x=S(t)$,
 $y=S(s)$ and chord reading $2S(D/2)$ with $S(t)=\sin(\sqrt k t)/\sqrt k$.
@@ -2750,7 +2750,7 @@ strict sign whenever $c_x$ is nonzero. The weighted sum of these pairings
 is then positive, contradicting the dependence. The argument works in
 either direction. On identical grids the covering radius vanishes, so
 the error can be arbitrarily small. These conclusions concern the
-[declared class](../03_FORMALIZATION/D0/GRClosure/README.md#что-проверяет-track-38).
+[declared class](../03_FORMALIZATION/D0/GRClosure/README.md#what-track-38-checks).
 The explicit comparison satisfies all three additional
 seminorm conditions in `ProductLaws`. The lower bound holds over
 the larger class. The explicit witness gives the same upper bound
