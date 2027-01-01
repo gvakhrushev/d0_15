@@ -994,6 +994,18 @@ verified classical GR identities without wrapper assumptions:
   MVT Schwarzschild–Kottler radial ODE uniqueness, photon sphere $r = 3M$,
   Friedmann $\implies$ covariant continuity, and 4D Raychaudhuri focusing bound
   $T < 3 / (-\theta(0))$.
+- [M1CondensedGRBridge](../03_FORMALIZATION/D0/Condensed/M1CondensedGRBridge.lean):
+  direct formal bridge connecting `D0.Foundation` (`DirectedObjections.Point.form`,
+  `M1QuadraticReadout.discrepancy_budget`, `M1QuadraticReadout.every_residual`)
+  with `D0.Condensed` (`QuadraticMetricNullCone`, `LeviCivitaGeodesicBianchi`,
+  `PalatiniLovelock4D`, `ContinuumSpinDiracSpectralLimit`). Proves exact
+  sign-duality between the $Q_8$ objection-polarity metric and the 4D null-cone
+  metric, simultaneous light-profinite `[EffectiveEpi]` descent of the
+  retained-record discrepancy budget with $\Lambda^{\mathrm{NC}}(A_N^{\mathrm{NC}}, A_\infty^{\mathrm{NC}}) \le W/N \to 0$,
+  and a sharp negative control showing that dropping the delivery budget admits
+  every rational residual $r \in \mathbb{Q}$. Explicitly isolates the two
+  remaining open bridges for `GR_closed=true`: position-dependent curved
+  propinquity and physical derivation of the clock/delivery budget.
 
 ## 7. How to review this draft
 
