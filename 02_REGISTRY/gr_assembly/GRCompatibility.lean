@@ -3,6 +3,15 @@ import D0.Foundation.ComparisonExchange
 import D0.Foundation.DirectedObjections
 
 /-!
+STATUS: FROZEN HORIZONTAL LAYER.
+This file collects equivalent reformulations (`↔`) of `Reading.bound` / `keeps u.P`
+on bare M1 over the abstract `Family` interface. Do not add further horizontal
+biconditional namespaces here. The operational derivation discharging
+`excluded_N / gain_N → 0` from two-verifier / two-experiment reproducibility
+lives in `03_FORMALIZATION/D0/Condensed/TwoVerifierDeliveryBudgetReductio.lean`,
+and the unified condensed GR closure lives in `M1CondensedGRBridge.lean`,
+`CurvedCoframePropinquity.lean`, and `EinsteinSpectralClosureAndScalars.lean`.
+
 A consequence on the same family, with a different conclusion from
 D0.GRFinish.Family.sameFamily. We ask whether the old comparisons can
 be made consistently. No identification of an actual paid action or

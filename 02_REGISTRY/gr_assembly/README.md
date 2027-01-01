@@ -360,7 +360,7 @@ retirement remain with the original worker in [#532](https://github.com/gvakhrus
 
 The [sixth snapshot](https://github.com/gvakhrushev/d0_15/tree/a70560d47fb6321ac0bec30e0c8396db6688ac7e/02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29)
 updates the four files of [#640](https://github.com/gvakhrushev/d0_15/pull/640).
-In §§6я–6я.1, the bound in (161) assumes two matching charges before the
+In §§6ya–6ya.1, the bound in (161) assumes two matching charges before the
 answers diverge, the stated work on three intervals and an income bound
 on the third continuation. An early signal changes the required reserve.
 The value 953 at step 49 is a conditional threshold. The physical
@@ -372,7 +372,7 @@ application and the parent task remain open.
 
 The [seventh snapshot](https://github.com/gvakhrushev/d0_15/tree/1865f927f10e8a38718fc982930bb8fd6b65a4b7/02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29)
 updates the four files of [#642](https://github.com/gvakhrushev/d0_15/pull/642).
-Section 6ц of `PRECISION_COST_RU.md` asks whether reading a change
+Section 6ts of `PRECISION_COST_RU.md` asks whether reading a change
 affects the other observer's answer about the initial state. Bounds
 (233)–(236) require one procedure for all four inputs. Physical access
 to both checks on the same preparation remains open. The finite tests
@@ -445,7 +445,7 @@ Applying (87) still requires a link to the actual transfer.
 
 The [third snapshot](https://github.com/gvakhrushev/d0_15/tree/92f93506ec6b2d574a1e2c94c0306b16a84ca183/02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29)
 updates two notes, one Lean file and one finite check from [#609](https://github.com/gvakhrushev/d0_15/pull/609).
-In §6т, equations (102)–(109) assume the right to request a late comparison
+In §6t, equations (102)–(109) assume the right to request a late comparison
 and a common reserve that can be carried forward. Whether M1 supplies these
 conditions remains open.
 

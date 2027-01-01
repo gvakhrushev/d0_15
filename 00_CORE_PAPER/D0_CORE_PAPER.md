@@ -242,7 +242,7 @@ issuance. On issued histories the limit is already forced.
 
 Even an adaptive detector with the entire public transcript cannot
 classify every unrestricted history with a uniformly finite output
-alphabet and bounded private memory. The [proof by contradiction](../03_FORMALIZATION/D0/GRClosure/README.md#можно-ли-обойти-границу-выбором-следующего-вопроса)
+alphabet and bounded private memory. The [proof by contradiction](../03_FORMALIZATION/D0/GRClosure/README.md#can-a-future-choice-bypass-the-bound)
 replaces selected small inputs with a fixed positive amplitude while
 preserving every response. Conversely, a one-bit output works with
 two counters whose ranges grow arbitrarily slowly. Accumulate nested
@@ -281,7 +281,7 @@ sign would contradict that limit. With the trace-free and scale
 equations this forces the full tensor residual to vanish.
 
 The [finite identities and bounds](../03_FORMALIZATION/D0/Condensed/CondensedTwoVerifierGRMasterBridge.lean)
-and the [passage to the limiting current](../03_FORMALIZATION/D0/GRClosure/README.md#какой-ток-проверен-на-самом-деле)
+and the [passage to the limiting current](../03_FORMALIZATION/D0/GRClosure/README.md#which-current-is-actually-checked)
 are separate steps. The latter is an analytic argument. Transferring
 the result to the separate 42-coordinate example still requires its
 physical measurement map.
@@ -736,7 +736,7 @@ $$
 
 The upper bound follows by nearest-site transfer. The lower bound uses
 one allowed test chosen after the transfer has been fixed. The
-[argument](../03_FORMALIZATION/D0/GRClosure/README.md#что-проверяет-track-38)
+[argument](../03_FORMALIZATION/D0/GRClosure/README.md#what-track-38-checks)
 uses the full set of scalar tests. The original comparison record
 permits violations of subadditivity. Restricting it to seminorms with
 one common scalar kernel preserves both bounds. With three and two

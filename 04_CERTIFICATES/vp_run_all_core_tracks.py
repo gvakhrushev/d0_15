@@ -59,6 +59,13 @@ CORE_TRACK_CERTIFICATES: list[tuple[str, str]] = [
     ("Track 36", "vp_track36_missing_energy_and_master_bridge.py"),
     ("Track 37", "vp_track37_causal_interval_and_geodesic_closure.py"),
     ("Track 38", "vp_track38_genuine_latremoliere_propinquity.py"),
+    ("Track 39", "vp_track39_noncommutative_dirac_propinquity.py"),
+    ("Track 40", "vp_track40_continuum_spin_dirac_spectral_limit.py"),
+    ("GR Lib", "vp_refactored_gr_geometry_ode.py"),
+    ("Bridge", "vp_m1_condensed_gr_bridge.py"),
+    ("Node 1", "vp_curved_coframe_propinquity.py"),
+    ("Node 2", "vp_two_verifier_delivery_reductio.py"),
+    ("Node 3", "vp_einstein_spectral_closure_and_scalars.py"),
 ]
 
 

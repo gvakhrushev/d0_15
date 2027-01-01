@@ -205,7 +205,7 @@ theorem sameFamily (limits : F.Limits) (admission : F.Admission) (work : F.Work)
   · rintro ⟨t, _, tends, stat⟩
     exact limits.forward t x tends (F.recoverSource work t stat)
 
-/-- The specific §7.7c.2 route to the same conclusion. Supplying a direct
+/-- The specific §7.7с.2 route to the same conclusion. Supplying a direct
 `Work` proof to `sameFamily` remains sufficient on a different route. -/
 theorem fromPaidCalls (limits : F.Limits) (admission : F.Admission)
     (positive : ∀ t n, 0 < (F.stage t n).gain)
