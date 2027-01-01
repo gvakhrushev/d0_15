@@ -179,7 +179,7 @@ python3 -B tools/gr_drafts.py december-b --base origin/main --ref HEAD
 
 **Clocks, order and retained comparisons in [#535](https://github.com/gvakhrushev/d0_15/pull/535).**
 
-> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+> **Research draft.** No external scientific acceptance. `GR_closed=false`.
 
 The [second snapshot](https://github.com/gvakhrushev/d0_15/tree/b02037bd58afb75ab28657960ee69df6a6aa4667/02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29)
 uses the exact earlier files from [#598](https://github.com/gvakhrushev/d0_15/pull/598).
@@ -255,7 +255,7 @@ label nor a digest supplied in a PR description grants permission. The command
 
 **Two prior bills in [#535](https://github.com/gvakhrushev/d0_15/pull/535).**
 
-> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+> **Research draft.** No external scientific acceptance. `GR_closed=false`.
 
 The [fifth snapshot](https://github.com/gvakhrushev/d0_15/tree/330f78b6f2df4d31f07c4684e6d78d3237650803/02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29)
 updates the four files of [#632](https://github.com/gvakhrushev/d0_15/pull/632).
@@ -267,7 +267,7 @@ premise nor the parent task receives scientific acceptance here.
 
 **Preparation and comparison in [#535](https://github.com/gvakhrushev/d0_15/pull/535).**
 
-> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+> **Research draft.** No external scientific acceptance. `GR_closed=false`.
 
 The [source revision](https://github.com/gvakhrushev/d0_15/tree/1bcf95aa1681d1b32099f7d4fb59305328b68a82/02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29)
 preserves the two trial tables, the checks and the Lean arguments together.
@@ -278,7 +278,7 @@ The parent programme and its working PR remain open.
 
 **Experiment references in [#630](https://github.com/gvakhrushev/d0_15/pull/630).**
 
-> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+> **Research draft.** No external scientific acceptance. `GR_closed=false`.
 
 The [reviewed revision](https://github.com/gvakhrushev/d0_15/tree/5005984ada2e80ff82f5fed859b7d4c43038b811/05_EXPERIMENTS)
 corrects nine records and checks the source and scope of the DSS reference.
@@ -289,7 +289,7 @@ archive and formal proofs are unchanged.
 
 **Three finite checks in [#566](https://github.com/gvakhrushev/d0_15/pull/566).**
 
-> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+> **Research draft.** No external scientific acceptance. `GR_closed=false`.
 
 The [original programs](https://github.com/gvakhrushev/d0_15/tree/6b29629407edc18f62cb533cd6c3d237c77cd5c9/02_REGISTRY/research/certificates)
 failed at the selector comparison, the Lorentz square and the second spatial
@@ -310,7 +310,7 @@ recorded output. Earlier readings and their evidence stay unchanged.
 
 **D8 readings and reference selection.**
 
-> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+> **Research draft.** No external scientific acceptance. `GR_closed=false`.
 
 [PR 674](https://github.com/gvakhrushev/d0_15/blob/4a80b97147af1687198388ca2b7c317625faefcd/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/ONE_READING_RU.md)
 tests whether one reading can separate the two cases when the proposed
@@ -334,7 +334,7 @@ the calibration of the proposed family or the status of its proof.
 
 **Address assignments and the response in [#633](https://github.com/gvakhrushev/d0_15/pull/633).**
 
-> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+> **Research draft.** No external scientific acceptance. `GR_closed=false`.
 
 The [appendix](https://github.com/gvakhrushev/d0_15/tree/78b3e14bdc3eec4fa75c9df727642807fcc944b9/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1)
 examines condition (86) of the [D8 ledger](https://github.com/gvakhrushev/d0_15/blob/553b955cee3900f70f3114be12d154c07415ab8e/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/M1_LEDGER_RU.md#L1985-L2011).
@@ -346,7 +346,7 @@ review decisions.
 
 **Reading journal for books 00–09.**
 
-> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+> **Research draft.** No external scientific acceptance. `GR_closed=false`.
 
 The [journal](https://github.com/gvakhrushev/d0_15/blob/d5f3d2f65a37bf00bce3bcc3b16206042046df13/02_REGISTRY/research/sources/d0_books_maintenance/REVIEW_RU.md)
 records the checks and cites the scripts used in the shared GR argument.
@@ -356,7 +356,7 @@ retirement remain with the original worker in [#532](https://github.com/gvakhrus
 
 **Carrying earlier work across comparisons in [#535](https://github.com/gvakhrushev/d0_15/pull/535).**
 
-> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+> **Research draft.** No external scientific acceptance. `GR_closed=false`.
 
 The [sixth snapshot](https://github.com/gvakhrushev/d0_15/tree/a70560d47fb6321ac0bec30e0c8396db6688ac7e/02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29)
 updates the four files of [#640](https://github.com/gvakhrushev/d0_15/pull/640).
@@ -368,7 +368,7 @@ application and the parent task remain open.
 
 **Two observers in [#535](https://github.com/gvakhrushev/d0_15/pull/535).**
 
-> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+> **Research draft.** No external scientific acceptance. `GR_closed=false`.
 
 The [seventh snapshot](https://github.com/gvakhrushev/d0_15/tree/1865f927f10e8a38718fc982930bb8fd6b65a4b7/02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29)
 updates the four files of [#642](https://github.com/gvakhrushev/d0_15/pull/642).
@@ -417,7 +417,7 @@ Each receipt admits only its own new files. Both results remain drafts.
 
 **Controlled swaps in [#644](https://github.com/gvakhrushev/d0_15/pull/644).**
 
-> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+> **Research draft.** No external scientific acceptance. `GR_closed=false`.
 
 The [D8 appendix](https://github.com/gvakhrushev/d0_15/blob/92573aa368c9d85cddeaeee322aa3c11b1614cdd/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/SUBSTITUTION_RU.md)
 tests the question in [§7 of the amplitude study](https://github.com/gvakhrushev/d0_15/blob/78b3e14bdc3eec4fa75c9df727642807fcc944b9/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1/AMPLITUDE_RU.md#L283-L307).
@@ -429,7 +429,7 @@ right. The ledger, earlier studies and assembly decisions stay unchanged.
 
 **Two paid passes and the jump profile in [#625](https://github.com/gvakhrushev/d0_15/pull/625).**
 
-> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+> **Research draft.** No external scientific acceptance. `GR_closed=false`.
 
 The [D8 snapshot](https://github.com/gvakhrushev/d0_15/tree/553b955cee3900f70f3114be12d154c07415ab8e/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D8/M1)
 adds two finite checks and extends the ledger, its runner and its transcript.
@@ -441,7 +441,7 @@ Applying (87) still requires a link to the actual transfer.
 
 **Reserve for a late comparison in [#535](https://github.com/gvakhrushev/d0_15/pull/535).**
 
-> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+> **Research draft.** No external scientific acceptance. `GR_closed=false`.
 
 The [third snapshot](https://github.com/gvakhrushev/d0_15/tree/92f93506ec6b2d574a1e2c94c0306b16a84ca183/02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29)
 updates two notes, one Lean file and one finite check from [#609](https://github.com/gvakhrushev/d0_15/pull/609).
@@ -451,7 +451,7 @@ conditions remains open.
 
 **Late reading and funding windows in [#535](https://github.com/gvakhrushev/d0_15/pull/535).**
 
-> **Исследовательский черновик.** Научной приёмки нет. `GR_closed=false`.
+> **Research draft.** No external scientific acceptance. `GR_closed=false`.
 
 The [fourth snapshot](https://github.com/gvakhrushev/d0_15/tree/2902b82619799ee92bb96473c245cfd2f501ff25/02_REGISTRY/research/sources/d0_condensed_observations_2026-12-29)
 updates the four files of [#611](https://github.com/gvakhrushev/d0_15/pull/611).

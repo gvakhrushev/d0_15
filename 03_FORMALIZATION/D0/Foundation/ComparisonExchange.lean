@@ -1100,7 +1100,7 @@ end Discharge
 /-! ## Several provisional choices in one proof
 
 Keep arbitrary old signs z, and allow the *whole* answer to depend
-on all these signs. The two occupied updates are the ones in (П4).
+on all these signs. The two occupied updates are the ones in (P4).
 The classification concerns what survives independently of which
 hypothesis was used. An additional record of that hypothesis may still
 be used, but in that case its contribution must also be accounted for.

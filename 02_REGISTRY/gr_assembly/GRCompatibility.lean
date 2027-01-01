@@ -571,7 +571,7 @@ theorem pairs_exchange {p : ι → ι → ι → ι → A} (h : noStart p) (i j 
   abel
 
 /-- The last pair does not have to be marked as a separate test. The
-old four-word count itself gives the signed mixed decision in (В7). -/
+old four-word count itself gives the signed mixed decision in (V7). -/
 theorem pairs_as_interchange {p : ι → ι → ι → ι → A} (h : noStart p) (i j k l : ι) :
     let a := fun r s t => p r s t l
     twoPairs p i j k l = interchange a a i j k := by
@@ -1038,7 +1038,7 @@ theorem every_pairing (r : X → Row) (f : Equiv.Perm X) :
       exact (abs_add_le _ _).trans (add_le_add (r x).unit (r (f x)).unit)
     _ = _ := by simp [mul_comm]
 
-/-- The factor 16 is the one on the same signed price lists in (Ск43ч).
+/-- The factor 16 is the one on the same signed price lists in (Sk43ch).
 This object names the whole list of occurrences at the scale of the
 actual count, including the fixed multiplicities. -/
 structure Ledger (q : Reading) where
@@ -1744,7 +1744,7 @@ end OpenEnds
 
 def weight (x : Quaternion ℤ) : ℤ := x.re^2 + x.imI^2 + x.imJ^2 + x.imK^2
 
-/-- First apply a word already generated in (В2), then ask for the
+/-- First apply a word already generated in (V2), then ask for the
 ordinary signed return. No second prepared copy of the old answer. -/
 def probe (v u : Quaternion ℤ) (r : Fin 4) : ℤ := (value (mark r) * v * u).re
 
@@ -5333,7 +5333,7 @@ theorem estimate (q : Reading) (s : ℝ) (hs : 0 ≤ s) (h : q.bound) :
   rw [abs_le]
   constructor <;> linarith
 
-/-- §7.7ж, (Ск37–38,43): one common centre before imposing
+/-- §7.7zh, (Sk37–38,43): one common centre before imposing
     the field equations. Vary the contributions independently.
     The last bound includes the lift, the old releases and any
     extra responses; it must be checked off shell, not inferred
@@ -6101,7 +6101,7 @@ open UnnamedAnswers
 
 /-- Same two uses on all names, including the names on which the
     trial is declined. Only the *difference* of the returns is needed.
-    Here it is the (Ск26,43х) count, before the change of units. -/
+    Here it is the (Sk26,43kh) count, before the change of units. -/
 structure Whole (q : Reading) (origin : Bool) where
   size : ℕ
   use : Fin size → Fin size
@@ -7108,7 +7108,7 @@ end SharedReason
 namespace TrueCase
 open Discharge SharedReason LastQuestion
 
-/-- In §7.7ж.5 match like with like, then fill the remaining
+/-- In §7.7zh.5 match like with like, then fill the remaining
     ranks in order. No information on the order of the matches is used. -/
 def finalPart {N : ℕ} (a b : Finset (Fin N)) :=
   ∀ i j : Fin N, i ≤ j → i ∈ a → i ∉ b → j ∈ a ∧ j ∉ b

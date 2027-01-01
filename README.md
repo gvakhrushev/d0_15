@@ -2,19 +2,16 @@
 
 **[Scientific status · GR_closed=false](02_REGISTRY/STATUS_BOARD.md)**
 
-[Can the process of verification force the vacuum equation?](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#следует-ли-вакуумное-уравнение-из-одного-m1).
 The [Lean proof](03_FORMALIZATION/D0/Foundation/ComparisonExchange.lean) shows which verdict every faithful transfer preserves. On the occupied clock it bounds how many old alternatives any other route must distinguish. The submitted signs themselves can carry this information.
-The local A–D derivation uses additional physical assumptions. External scientific review is outstanding. Read [Book 05](01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md) for the evidence rules. The books rely on the [full argument in Russian](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md), the registry and executable proofs.
-
-Keep one live source per book in `01_BOOKS/`. Index historical versions by immutable commit and tag in [the archive](90_ARCHIVE/d0_branch_recovery_2026_12_04/README.md). Use release assets for future large bundles. CI limits net tracked growth to 20 MiB per PR.
+The local A–D derivation uses additional physical assumptions, and external scientific review is outstanding. Read [Book 05](01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md) for the evidence rules.
 
 Two observers inside one system want to check the same fact. Which distinctions
 must the system retain so that either observer can check it again? D0 starts
 with this question and studies how far the resulting constraints determine a
 physical theory.
 
-**[Карта доказательства на русском](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md)**
- · [Десять книг в одном аргументе](02_REGISTRY/frontier/D0_RESEARCH_MONOGRAPH.md)
+**[Core Paper](00_CORE_PAPER/D0_CORE_PAPER.md)**
+ · [Monograph](02_REGISTRY/frontier/D0_RESEARCH_MONOGRAPH.md)
  · [Books](#books) · [Results](#find-a-result) · [Checks](#reproduce-a-result)
  · [Working in the repository](AGENTS.md)
 
@@ -53,12 +50,8 @@ separate evidence requirements.
 
 ## When the GR derivation is finished
 
-**При условиях A–D для одной семьи предложен вывод локальных уравнений Эйнштейна с двумя скалярными полями.**
-[Краткий вывод на русском](02_REGISTRY/frontier/D0_RESEARCH_MONOGRAPH.md#4-как-получить-уравнения-эйнштейна-на-одной-семье-записей)
-ведёт от прежнего ответа к полной цене и обоим пределам.
-[Две исходные работы](90_ARCHIVE/d0_closure_2026_12_22/README.md)
-и [проверки по данным](05_EXPERIMENTS/CausalIntervals/README.md) показывают,
-как обнаружить лишнее решение, которое пропускает сокращённая система.
+**Under conditions A–D for a single family, a local derivation of the Einstein equations with two massless scalar fields is proposed.**
+The [overview](02_REGISTRY/frontier/D0_RESEARCH_MONOGRAPH.md) traces the path from the prior answer to the full price and both limits, while the [archived closures](90_ARCHIVE/d0_closure_2026_12_22/README.md) and [causal-interval tests](05_EXPERIMENTS/CausalIntervals/README.md) show how to detect the extra solution missed by the reduced system.
 
 The [assembly](02_REGISTRY/gr_assembly/VIEW.md) tracks 16 obligations
 under [A–D](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md).
@@ -123,14 +116,11 @@ The [checker](tools/check_criteria.py) reports wrong decisions, then tests
 for dispensable conditions on the supplied rows. To assert an exact,
 irredundant test there, put the CSV in a `d0-criteria` fenced block in the
 existing brief or PR body. Dispatch and CI check that claim. Use ordinary
-`csv` for open experiments. See the [proof and limits](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#checking-for-extra-conditions)
-and [пример на русском](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#как-убрать-лишние-условия).
+`csv` for open experiments. See the [proof and limits](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#checking-for-extra-conditions).
 
 ## Where the argument stands
 
-The [Russian decision guide](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен)
-separates the scope of each result. The
-[verification kernel](03_FORMALIZATION/D0/Foundation/VerificationCore.lean)
+The [verification kernel](03_FORMALIZATION/D0/Foundation/VerificationCore.lean)
 identifies distinctions that an admissible future test can recover. A
 [transfer theorem](03_FORMALIZATION/D0/Foundation/TheoryTransfer.lean#L32-L47)
 transports finite procedures when a concrete interpretation preserves steps
@@ -214,17 +204,12 @@ python3 -B tools/gr_assembly.py firewall
 python3 -B tools/research_find.py --claim D0-ARCHIVE-NAIVE-WEIGHTED-CAR-DEGREE-LEAKAGE-NOGO-001
 python3 -B tools/research_find.py --claim 'M1 predicate'
 python3 -B tools/research_find.py '§07.53' --limit 1
-python3 -B tools/research_find.py 'Откуда получить последнее число' --limit 1
 python3 -B tools/research_find.py --claim '§07.31a' --limit 20
 python3 -B tools/research_find.py Cost-Info --limit 3
-python3 -B tools/research_find.py --citations Ск16 --limit 3
 python3 -B tools/gr_assembly.py why positive_gr
 ```
 
-Use `§07.53` for the energy test and `§7.7с.6` for the two exchanges.
-Search by a heading from either [original study](90_ARCHIVE/d0_closure_2026_12_22/README.md)
-to follow `←` back to the paragraph in a book that cites it. For instance,
-the question about the last number leads to the Gauss constraint in Book 07.
+Use `§07.53` for the missing-equation energy test and `§07.0` for the two-pass clock.
 `--claim` checks the registry first and displays unregistered sections separately.
 
 The [registry guide](02_REGISTRY/CLOSURE_CONTRACT.md) explains how to read

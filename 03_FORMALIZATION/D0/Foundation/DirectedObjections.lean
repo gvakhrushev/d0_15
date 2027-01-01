@@ -455,7 +455,7 @@ theorem recover (r t : Fin 4) (x : Evidence) (h : r ≠ t) :
 
 /-- The two chronologies give the same signed issue off the chosen
 pair, and exactly opposite issues on it. This is the full action of
-the elementary skew map in (Ск19), before any linear extension. -/
+the elementary skew map in (Sk19), before any linear extension. -/
 theorem chronology (r t i : Fin 4) (x : Evidence) :
     let first := command r (command t (command i x))
     let last := command i (command r (command t x))
@@ -1199,7 +1199,7 @@ theorem Separates.independent (h : Separates s u v r) (x : X) :
   simp only [next]
   exact cycle _
 
-/-- The actual internal words of §7.7б. Read a product acting from
+/-- The actual internal words of §7.7b. Read a product acting from
 right to left. The central reversal belongs to the previous answer. -/
 def oldCommand (i : Fin 4) : Equiv.Perm Evidence where
   toFun := command i

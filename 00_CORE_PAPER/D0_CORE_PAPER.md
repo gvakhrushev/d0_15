@@ -960,6 +960,41 @@ bound $1/(n+1)$ at that stage (`finite_spike_separates_issuance`).
 Replacing convergence by all the finite bounds therefore changes
 which histories the example admits.
 
+### Noncommutative Dirac-fiber propinquity and refactored GR library
+
+Beyond the scalar torus grids in §5,
+[NoncommutativeDiracPropinquity](../03_FORMALIZATION/D0/Condensed/NoncommutativeDiracPropinquity.lean)
+and [ContinuumSpinDiracSpectralLimit](../03_FORMALIZATION/D0/Condensed/ContinuumSpinDiracSpectralLimit.lean)
+extend the Latrémolière tunnel construction to $M_2(\mathbb{R})$-valued fields on
+4D grids and their continuum Lipschitz algebra $A_\infty^{\mathrm{NC}}$:
+`ucpLift_lip_eq` proves exact Lip-norm isometry of 4D periodic multilinear
+interpolation, `stage_to_continuum_propinquity_le` proves
+$\Lambda^{\mathrm{NC}}(A_N^{\mathrm{NC}}, A_\infty^{\mathrm{NC}}) \le W / N \to 0$,
+and `heatTrace_superconvergence_O_inv_sq` proves $O(1/N^2)$ shell heat-trace
+superconvergence (with a mismatched-mass negative control and condensed
+`[EffectiveEpi]` descent). The metric weights in `curvedDist` are constant
+anisotropic torus weights; position-dependent Riemannian propinquity remains open.
+
+Four refactored differential-geometry and ODE library modules collect the
+verified classical GR identities without wrapper assumptions:
+- [PalatiniLovelock4D](../03_FORMALIZATION/D0/Condensed/PalatiniLovelock4D.lean):
+  4D Palatini identity, boundary-divergence contraction, Einstein–Hilbert first
+  variation, 4D vanishing and $D \ge 5$ non-vanishing of the 5-index generalized
+  Kronecker delta, curved conformal metric witness ($\partial_1 R \neq 0$), and
+  Hadamard elliptic Cauchy blow-up.
+- [QuadraticMetricNullCone](../03_FORMALIZATION/D0/Condensed/QuadraticMetricNullCone.lean):
+  signature-independent Jordan–von Neumann bi-additivity (with $\ell^1, \ell^\infty$
+  counterexamples), pointwise $4 \times 4$ Minkowski null-cone conformal rigidity,
+  and Hausdorff separation from separating continuous observables.
+- [LeviCivitaGeodesicBianchi](../03_FORMALIZATION/D0/Condensed/LeviCivitaGeodesicBianchi.lean):
+  4D Koszul Levi-Civita uniqueness, algebraic Euler–Lagrange $\iff$ geodesic
+  equation, First/Second/Contracted Bianchi in normal coordinates forcing
+  $c = -1/2$, static weak-field geodesic free-fall, and 4D TT wave basis.
+- [NonlinearGRSolutionsODE](../03_FORMALIZATION/D0/Condensed/NonlinearGRSolutionsODE.lean):
+  MVT Schwarzschild–Kottler radial ODE uniqueness, photon sphere $r = 3M$,
+  Friedmann $\implies$ covariant continuity, and 4D Raychaudhuri focusing bound
+  $T < 3 / (-\theta(0))$.
+
 ## 7. How to review this draft
 
 From the repository root, run the finite examples and the Lean checks
