@@ -2170,9 +2170,9 @@
           "sha256": "235470a60e773460c387393d03904c0a798620983be1e3ccd2fa60cb03101725"
         },
         {
-          "ref": "c3bccf2df7c32bc178fef579bde8b979c699822c",
+          "ref": "ccb90d2e94ffe6a9ec6550c45ac140463b85de83",
           "path": "03_FORMALIZATION/D0/Foundation/PhysicalExchangeNecessity.lean",
-          "sha256": "073ddb396fda17c46119d36e1ab65ccfdabeef275da80d60fd909993b9ca6654"
+          "sha256": "b98f8f9d2a5c39f0e6ce4d807d8d3917f393528878505c10d1988ce13c0c4da1"
         },
         {
           "ref": "c3bccf2df7c32bc178fef579bde8b979c699822c",
@@ -2180,9 +2180,9 @@
           "sha256": "66b73f73731525fe2c27d855a823559f476f8fdaa978b72c1fca99c8524aaf50"
         },
         {
-          "ref": "2218e35284fe7887e6cba9510d6a507ac9e30135",
+          "ref": "ccb90d2e94ffe6a9ec6550c45ac140463b85de83",
           "path": "00_CORE_PAPER/REFEREE_PACKAGE.md",
-          "sha256": "e6c0d9fd387f008a64c1661c247c96fc197e9d553e732c1bf7b662d5a5ce5333"
+          "sha256": "5be1dd582110f3c02eb88e0907d0fb21e2d2cac660f76c72421e61e750d0e9e0"
         }
       ],
       "reported_state": "При подаче предложена подстановка двух физических условий для одной семьи A–D. Калибровка и ранний доступ относятся к указанным старым проверкам. Решения по применениям учитываются отдельно. Все приборы D0 и RAW-216 не охвачены. GR_closed=false."
@@ -2349,14 +2349,14 @@
           "sha256": "57b56fdcf04498c9fa4940e3e5a846576b47bad4309badc0537ea780a79db469"
         },
         {
-          "ref": "c3bccf2df7c32bc178fef579bde8b979c699822c",
+          "ref": "ccb90d2e94ffe6a9ec6550c45ac140463b85de83",
           "path": "03_FORMALIZATION/D0/GRClosure/Lattice74ToEinsteinCoreFamily.lean",
-          "sha256": "ceeefc85212008c94ca3b856841a1e881ba9042be1a97a2931024bd9c6e56ddb"
+          "sha256": "0b0e5c5d7404d546f61859a4b13bfd39061bf7818ac5e42790bf7ccae9d4bc41"
         },
         {
-          "ref": "c3bccf2df7c32bc178fef579bde8b979c699822c",
+          "ref": "ccb90d2e94ffe6a9ec6550c45ac140463b85de83",
           "path": "03_FORMALIZATION/D0/Foundation/PhysicalExchangeNecessity.lean",
-          "sha256": "073ddb396fda17c46119d36e1ab65ccfdabeef275da80d60fd909993b9ca6654"
+          "sha256": "b98f8f9d2a5c39f0e6ce4d807d8d3917f393528878505c10d1988ce13c0c4da1"
         },
         {
           "ref": "c3bccf2df7c32bc178fef579bde8b979c699822c",
@@ -2364,9 +2364,9 @@
           "sha256": "66b73f73731525fe2c27d855a823559f476f8fdaa978b72c1fca99c8524aaf50"
         },
         {
-          "ref": "2218e35284fe7887e6cba9510d6a507ac9e30135",
+          "ref": "ccb90d2e94ffe6a9ec6550c45ac140463b85de83",
           "path": "00_CORE_PAPER/REFEREE_PACKAGE.md",
-          "sha256": "e6c0d9fd387f008a64c1661c247c96fc197e9d553e732c1bf7b662d5a5ce5333"
+          "sha256": "5be1dd582110f3c02eb88e0907d0fb21e2d2cac660f76c72421e61e750d0e9e0"
         }
       ],
       "reported_state": "Одна семья с двумя прежними проверками. Утверждение относится к общим опытам и конечным продолжениям. Не утверждается разрешимость равенства бесконечных историй. Решение по каждому применению учитывается отдельно."
@@ -2390,9 +2390,9 @@
           "sha256": "9682e1038425f6e82a2fa36115872a04c211e5d0d6d6d53780c20e9fceefaffc"
         },
         {
-          "ref": "c3bccf2df7c32bc178fef579bde8b979c699822c",
+          "ref": "ccb90d2e94ffe6a9ec6550c45ac140463b85de83",
           "path": "03_FORMALIZATION/D0/GRClosure/Lattice74ToEinsteinCoreFamily.lean",
-          "sha256": "ceeefc85212008c94ca3b856841a1e881ba9042be1a97a2931024bd9c6e56ddb"
+          "sha256": "0b0e5c5d7404d546f61859a4b13bfd39061bf7818ac5e42790bf7ccae9d4bc41"
         }
       ],
       "reported_state": "Pinned Lean certificate (0 sorry, 0 custom axiom) at c3bccf2df7c32bc178fef579bde8b979c699822c: proves r=3 failure vs r=4 O(h^8)/h^6 = O(h^2) superconvergent lift on polynomial/Taylor algebra and discharges coupled74CoreFamily (||lift42To74|| = 4, 1+||L|| = 5) from two-verifier reproducibility. Full 4D nonlinear curved PDE residual remains an explicit open assumption awaiting external review; GR_closed=false."
