@@ -1,65 +1,63 @@
-# DESI DR2 BAO. Какая часть выигрыша сохраняется на отложенных данных
+# DESI DR2 BAO: How Much of the Gain Survives on Held-Out Data
 
-[WRK-D0-BAO-VALIDATION](https://github.com/gvakhrushev/d0_15/blob/a770ce058d77efc60a909856719687d672998095/00_WORK/tasks/WRK-D0-BAO-VALIDATION.md) · [книга 08, §08.48](../../../01_BOOKS/BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0848-desi-baryon-acoustic-oscillations) · ретроспективная проверка для независимой приёмки
+[WRK-D0-BAO-VALIDATION](https://github.com/gvakhrushev/d0_15/blob/a770ce058d77efc60a909856719687d672998095/00_WORK/tasks/WRK-D0-BAO-VALIDATION.md) · [Book 08, §08.48](../../../01_BOOKS/BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#0848-desi-baryon-acoustic-oscillations) · retrospective validation for independent acceptance
 
-**Вывод.** На семи поочерёдно исключаемых блоках красного смещения форма с двумя окнами даёт меньшую суммарную ошибку, чем плоская ΛCDM. При переоценке $\Omega_m$ в каждом обучении 71,09% чистого выигрыша приходится на $z=0{,}706$. При полном удалении этого блока и новом цикле проверки преимущество падает с 7,111 до 0,468, обе формы выигрывают по три блока. При фиксированном фоне итог устойчивее.
+**Conclusion.** Across seven redshift blocks held out one at a time, the two-window profile yields a smaller total prediction error than flat $\Lambda\mathrm{CDM}$. When $\Omega_m$ is re-estimated in every training fold, $71.09\%$ of the net gain comes from $z = 0.706$. When that block is completely removed and cross-validation is re-run from scratch, the advantage drops from $7.111$ to $0.468$, with each profile winning three of the six remaining blocks. Under a fixed background, the advantage is substantially more stable.
 
-| Фон и блоки | Подгонка плоской | Подгонка окон | Отложенная ошибка плоской | Отложенная ошибка окон | Разность ошибок | Побед окон |
+| Background and blocks | Flat full fit | Two-window full fit | Flat held-out error | Two-window held-out error | Error difference | Two-window block wins |
 |---|---:|---:|---:|---:|---:|---:|
-| Фиксированный, 7 | 14,413197 | 4,254112 | 17,290616 | 5,043899 | −12,246717 | 6/7 |
-| Свободный, 7 | 10,271041 | 3,792437 | 12,967019 | 5,855823 | −7,111196 | 6/7 |
-| Фиксированный, 6 | 8,836739 | 4,080334 | 10,084993 | 5,065362 | −5,019630 | 5/6 |
-| Свободный, 6 | 5,859592 | 3,712943 | 7,050699 | 6,582933 | −0,467767 | 3/6 |
+| Fixed, 7 | 14.413197 | 4.254112 | 17.290616 | 5.043899 | −12.246717 | 6/7 |
+| Free, 7 | 10.271041 | 3.792437 | 12.967019 | 5.855823 | −7.111196 | 6/7 |
+| Fixed, 6 | 8.836739 | 4.080334 | 10.084993 | 5.065362 | −5.019630 | 5/6 |
+| Free, 6 | 5.859592 | 3.712943 | 7.050699 | 6.582933 | −0.467767 | 3/6 |
 
-Всюду разность считается как «окна минус плоская». Подгонка использует все данные соответствующей строки. Для проверки на отложенных данных каждый раз удаляется ещё один блок. Ни одна компонента отложенной пары не участвует в оценивании. Число измерений в полных наборах равно 13 или 11.
+Throughout, differences are reported as "two-window minus flat". Each full fit uses all measurements in the corresponding row. Held-out evaluation removes one block per fold; neither component of a held-out pair enters parameter estimation. The full sets contain 13 or 11 measurements.
 
-## Почему недостаточно вычесть одну ошибку
+## Why Subtracting One Block Error Is Insufficient
 
-| $z$ | Фиксированный фон | Свободный фон | Фиксированный без 0,706 | Свободный без 0,706 |
+| $z$ | Fixed background | Free background | Fixed without $0.706$ | Free without $0.706$ |
 |---:|---:|---:|---:|---:|
-| 0,295 | +1,598416 | +1,119570 | +1,339212 | +1,958604 |
-| 0,510 | −1,124753 | −1,903955 | −1,166278 | −0,690292 |
-| 0,706 | −6,374117 | −5,055291 | — | — |
-| 0,934 | −2,033009 | −0,838946 | −2,776792 | −1,539124 |
-| 1,321 | −1,177463 | −0,205529 | −0,876958 | −0,281030 |
-| 1,484 | −0,328711 | −0,115743 | −0,034890 | +0,069430 |
-| 2,330 | −2,807081 | −0,111301 | −1,503925 | +0,014645 |
+| 0.295 | +1.598416 | +1.119570 | +1.339212 | +1.958604 |
+| 0.510 | −1.124753 | −1.903955 | −1.166278 | −0.690292 |
+| 0.706 | −6.374117 | −5.055291 | — | — |
+| 0.934 | −2.033009 | −0.838946 | −2.776792 | −1.539124 |
+| 1.321 | −1.177463 | −0.205529 | −0.876958 | −0.281030 |
+| 1.484 | −0.328711 | −0.115743 | −0.034890 | +0.069430 |
+| 2.330 | −2.807081 | −0.111301 | −1.503925 | +0.014645 |
 
-После простого вычитания вклада 0,706 данные этого блока всё ещё входят в остальные обучения. При свободном фоне такая сумма равна −2,055905. При подгонке на всех прочих 11 измерениях разность равна −2,146649, как в [исходном аудите](../../../02_REGISTRY/audit_2026_12_29/data.md#дополнительная-проверка-desi-dr2). При полной повторной проверке получаем −0,467767. При фиксированном фоне три числа соответственно −5,872601, −4,756405 и −5,019630. Доля вклада 0,706 здесь равна 52,05%.
+Simply subtracting the $0.706$ fold contribution leaves the $0.706$ data inside the remaining training folds. Under a free background, that naive remainder is $-2.055905$; fitting once to the other 11 measurements gives $-2.146649$, matching the [initial audit](../../../02_REGISTRY/audit_2026_12_29/data.md); running full held-out cross-validation without $0.706$ gives $-0.467767$. Under a fixed background, the three corresponding numbers are $-5.872601$, $-4.756405$, and $-5.019630$ ($0.706$ share: $52.05\%$).
 
-**Чувствительность к выбору блока.** Блок 0,706 выделен после просмотра данных. Поэтому [дополнительная проверка](deletions.py) перебирает все удаления целых блоков до первого размера, при котором меняется знак суммарной разности. На каждом оставшемся наборе заново проводится полная перекрёстная проверка. Повторно используются только оценки по точно тем же обучающим данным.
+**Block-selection sensitivity.** Because $z = 0.706$ was identified post hoc, the [deletion scan](deletions.py) enumerates all whole-block deletions up to the smallest deletion cardinality that flips the sign of the total held-out error difference. Full cross-validation is re-executed on every retained subset, reusing cached fits only when the training data match identically:
 
-- При свободном фоне любое одно удаление сохраняет знак. Три из 21 пары его меняют. Удаление 0,706 вместе с 0,934 даёт +3,819769, вместе с 1,321 даёт +0,109412, вместе с 2,330 даёт +0,133574.
-- При фиксированном фоне все одиночные и парные удаления сохраняют знак. Среди 35 троек только удаление 0,706, 0,934 и 2,330 даёт положительную разность +0,503159.
-- Это граница для данной таблицы, этих двух форм, правил обучения и исключения целых блоков. Перебор подмножеств не даёт нового уровня значимости.
+- Under a free background, every single-block deletion preserves the negative sign. Three of the 21 two-block deletions flip the sign: deleting $0.706$ together with $0.934$ gives $+3.819769$, with $1.321$ gives $+0.109412$, and with $2.330$ gives $+0.133574$.
+- Under a fixed background, all single-block and two-block deletions preserve the sign. Among the 35 three-block deletions, only deleting $\{0.706, 0.934, 2.330\}$ produces a positive difference ($+0.503159$).
+- This defines the exact sensitivity boundary for this dataset, these two profiles, and whole-block cross-validation; subset enumeration does not establish a new statistical significance level.
 
-## Данные и потребитель
+## Data and Consumers
 
-[Манифест](../phi_step_h_desi_dr2_manifest.json) связывает [средние](https://github.com/CobayaSampler/bao_data/blob/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt) и [ковариацию](https://github.com/CobayaSampler/bao_data/blob/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt) DESI DR2 GCcomb с SHA-256. Обе копии совпали байт в байт с этой ревизией. Контрольные суммы файлов равны соответственно `9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585` и `252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509`.
+The [manifest](../phi_step_h_desi_dr2_manifest.json) pins the DESI DR2 GCcomb [mean vector](https://github.com/CobayaSampler/bao_data/blob/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt) and [covariance matrix](https://github.com/CobayaSampler/bao_data/blob/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt) by SHA-256 (`9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585` and `252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509`, matching byte-for-byte).
 
-[Чтение](bao_inputs.py) проверяет упорядоченные пары из $z$ и названия величины. Первая строка содержит $D_V$, затем идут пять пар $D_M,D_H$, последняя пара идёт в порядке $D_H,D_M$. Матрица симметрична и положительно определена. Все элементы между разными $z$ нулевые. В гауссовской модели это допускает разбиение исходной ошибки по блокам. Внутри пары учтена полная ковариация. Отложенные ошибки разных циклов зависят друг от друга через общие обучающие данные. Их сумма используется как мера ошибки прогноза. Приписывать ей распределение χ² с числом степеней свободы полного набора нельзя.
+[Input parsing](bao_inputs.py) verifies the ordered $(z, \text{observable})$ pairs: row 0 is $D_V$, followed by five $(D_M, D_H)$ pairs, and the final pair ordered as $(D_H, D_M)$. The covariance matrix is symmetric positive-definite and strictly block-diagonal across distinct redshifts $z$ (retaining full $2 \times 2$ covariance within each pair). Held-out errors across different folds share training rows, so their sum is a cross-validated prediction loss and must not be assigned a full-sample $\chi^2$ distribution.
 
-[Книга 08, §08.51.1](../../../01_BOOKS/BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#08511-two-tests-of-the-redshift-proposal) использует те же таблицы для другого вопроса. Для `D0-PHI-STEP-H-DESI-DR2-001` взяты только радиальные строки 2, 4, 6, 8, 10, 11 при нумерации с нуля. Инвертируется их подматрица ковариации. Из `floor(logφ(1+z))` получаются ступени 0, 1, 1, 1, 1, 2. Зафиксированный [вердикт](../phi_step_h_desi_dr2_verdict.json) воспроизводится, χ² = 7631,137391 при пяти степенях свободы, `REJECT_DIRECT_PHYSICAL_STEP_H`. Квазары не входят в расчёт. Совместное использование исходных строк исключает сложение двух статистик как независимых свидетельств.
+[Book 08, §08.51.1](../../../01_BOOKS/BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#08511-two-tests-of-the-redshift-proposal) consumes the same tables for a distinct question (`D0-PHI-STEP-H-DESI-DR2-001`): using zero-indexed radial rows `2, 4, 6, 8, 10, 11` and their inverted covariance submatrix, `floor(log_phi(1 + z))` yields steps `0, 1, 1, 1, 1, 2` and reproduces the pinned [verdict](../phi_step_h_desi_dr2_verdict.json) ($\chi^2 = 7631.137391$ on 5 d.o.f., `REJECT_DIRECT_PHYSICAL_STEP_H`). Because both checks share underlying rows, the two statistics cannot be summed as independent evidence.
 
-[§08.48](../desi_bao_sde_real_data_summary.json) относится к `D0-PASSPORT-DESI-BAO-001`, статус `OPEN` сохраняется. Форма окон, перенос в расстояния и фиксированная точка фона известны до локального разбиения, их выбор с помощью прежних данных здесь не контролируется. Перекрёстная проверка после просмотра выборки не устанавливает независимую предсказательную силу, уникальность механизма или выполнение критерия регистрации. Для этого потребовались бы заранее зафиксированное сравнение и новые наблюдения.
+[§08.48](../desi_bao_sde_real_data_summary.json) corresponds to `D0-PASSPORT-DESI-BAO-001`, whose status remains `OPEN`. Post-hoc cross-validation does not establish independent out-of-sample predictive power, mechanism uniqueness, or preregistered confirmation, which require frozen forecasts tested against future observations.
 
+## Calculation and Numerical Control
 
-## Расчёт и численный контроль
-
-1. В [двух формах](bao_fit.py) $h(z)=\exp[-\theta(z)]/\sqrt{1+\Omega_m((1+z)^3-1)}$. Берём $\theta=0$ или исходную пару логарифмических гауссовых окон с поправкой, дающей $\theta(0)=0$. Параметры окон, начало отсчёта и амплитуда поправки фиксированы. Для $D_H,D_M,D_V$ используются $h$, интеграл $m$ от $h$ на $[0,z]$ и $(zm^2h)^{1/3}$. Единственный общий множитель расстояний оценивается отдельно для каждой формы в каждом обучении.
-2. Для обучающих строк $T$ решается $LL^\top=C_{TT}$. При $u=L^{-1}y_T$ и $g=L^{-1}v_T$ масштаб $s=u^\top g/(g^\top g)>0$. Остаток $u-sg$ ортогонален $g$. При фиксированном фоне $\Omega_m=0{,}31559480312316$. При свободном фоне на $[0{,}05,0{,}65]$ сравниваются оба конца и кандидаты в минимумы по нулям производной $-2s(u-sg)^\top g'$. Модель получает только обучающие ответы. Отложенный блок $J$ оценивается как $(y_J-sv_J)^\top C_{JJ}^{-1}(y_J-sv_J)$ без дополнительной подгонки.
-3. [Проверка всего интервала](range_check.py) оценивает возможность пропущенного минимума. При положительных весах квадратуры каждый компонент расстояния убывает и логарифмически выпуклый по $\Omega_m$. У $h$ это следует из $-\tfrac12\log(1+\Omega_m q)$ при $q>0$. Свойство сохраняют положительная сумма для $m$ и взвешенное геометрическое среднее для $D_V$. Проверяется, что $L^{-1}$ поэлементно неотрицательна, поэтому компоненты $g$ убывают и выпуклы.
-4. На $[a,b]$ отклонение $g$ от хорды по норме ограничено величиной $\epsilon=(b-a)\|g'(b)-g'(a)\|/4$. Для каждого компонента разность правого и левого секущих наклонов ограничена размахом производной, а доли двух отрезков дают множитель $t(1-t)\le1/4$. Из $s\le\|u\|/\|g(b)\|$ для любого единичного $e$ следует нижняя оценка нормы остатка
+1. In [both profiles](bao_fit.py), $h(z) = \exp[-\theta(z)] / \sqrt{1 + \Omega_m((1+z)^3 - 1)}$, with either $\theta = 0$ or the fixed two-window log-Gaussian profile normalized to $\theta(0) = 0$. Observables $(D_H, D_M, D_V)$ use $h$, $m(z) = \int_0^z h(u)\,du$, and $(z m^2 h)^{1/3}$, with one overall distance scale $s$ estimated separately per profile and per training fold.
+2. On training rows $T$ with Cholesky factor $L L^\top = C_{TT}$, setting $u = L^{-1} y_T$ and $g = L^{-1} v_T$ gives the exact linear-scale optimum $s = u^\top g / (g^\top g) > 0$ with residual $u - s g \perp g$. The fixed background uses $\Omega_m = 0.31559480312316$; the free background searches $\Omega_m \in [0.05, 0.65]$ across endpoints and roots of $-2 s (u - s g)^\top g'$, then evaluates the held-out block $J$ as $(y_J - s v_J)^\top C_{JJ}^{-1} (y_J - s v_J)$ with zero refitting.
+3. The [full-interval check](range_check.py) rules out missed interior minima on $[0.05, 0.65]$: under positive quadrature weights, each distance component is decreasing and log-convex in $\Omega_m$, and entrywise non-negativity of $L^{-1}$ preserves decrease and convexity for every component of $g$.
+4. On any subinterval $[a, b]$, chord deviation is bounded by $\epsilon = (b - a)\|g'(b) - g'(a)\| / 4$. Using $s \le \|u\| / \|g(b)\|$, any unit vector $e$ yields the residual-norm lower bound
    $$
-   e^\top u - \frac{\|u\|}{\|g(b)\|}
-   \left[\max(0,e^\top g(a),e^\top g(b))+\epsilon\right].
+   e^\top u - \frac{\|u\|}{\|g(b)\|}\bigl[\max(0, e^\top g(a), e^\top g(b)) + \epsilon\bigr].
    $$
-   Выбираем направление остатка при найденной точке или ближайшем конце интервала. Делим пополам все интервалы, где оценка допускает улучшение больше $10^{-7}$ в тренировочной сумме квадратов. Незакрытый интервал вызывает ошибку. Это численный контроль при заданной квадратуре в арифметике с плавающей точкой. Округление в доказательную интервальную оценку не включено.
-5. [Эталон](reference.csv) закреплён [до реализации основной проверки](https://github.com/gvakhrushev/d0_15/commit/4dcd6ad99dc965ea6adffc18693b68d12391311c). Он содержит восемь полных подгонок и 52 обучения с исключением блока. В строках `all` столбец `held_or_sum` даёт сумму отложенных ошибок. В остальных строках он содержит ошибку указанного блока. Остатки равны наблюдению минус прогноз в порядке исходной таблицы. [Альтернативный расчёт](independent.py) использует те же проверенные входы, адаптивное интегрирование в координате $\log(1+z)$ между соседними красными смещениями и явную обратную ковариацию обучающих данных. Он повторяет 60 подгонок и все 91 сравнение при удалении блоков. Основной метод интегрирует в $z$ по Гауссу и Лежандру с 96 узлами и проверяется при 128 узлах.
+   Subintervals allowing an improvement exceeding $10^{-7}$ in the training sum of squares are bisected recursively; any unclosed subinterval raises an error (in floating-point quadrature arithmetic).
+5. The [reference table](reference.csv), pinned [prior to the primary validator](https://github.com/gvakhrushev/d0_15/commit/4dcd6ad99dc965ea6adffc18693b68d12391311c), stores 8 full fits and 52 block-deletion training folds. An [independent solver](independent.py) using adaptive $\log(1+z)$ integration and explicit training covariance inversion reproduces all 60 fits and all 91 block-deletion comparisons (primary quadrature: 96-node Gauss–Legendre in $z$, cross-checked at 128 nodes).
 
-## Повтор из корня репозитория
+## Replay from Repository Root
 
-Требуются Python с NumPy и SciPy из `requirements.txt` и две исходные таблицы на путях из манифеста. Проверка ничего не скачивает и пишет результат в стандартный вывод. Для копий в отдельном каталоге передайте `--data /путь/к/таблицам` команде `check.py`. Для подготовки штатного кэша при наличии сети можно воспользоваться уже существующей командой `python3 -B 04_CERTIFICATES/vp_desi_bao_sde_real_data.py --fetch --check`.
+Requires Python with NumPy and SciPy (`requirements.txt`) and the two pinned DESI DR2 tables at the manifest paths (pass `--data /path/to/tables` for an alternate directory, or populate the local cache via `python3 -B 04_CERTIFICATES/vp_desi_bao_sde_real_data.py --fetch --check` when network access is enabled):
 
 ```bash
 P=05_EXPERIMENTS/DESI/bao_validation
@@ -71,6 +69,4 @@ python3 -B 04_CERTIFICATES/vp_desi_bao_sde_real_data.py --check
 python3 -B 04_CERTIFICATES/vp_phi_step_h_desi_dr2.py --check
 ```
 
-[Программа](check.py) соединяет исходные вердикты, [архивные числа](../../../02_REGISTRY/audit_2026_12_29/inputs/bao.json), эталон и новые проверки. JSON содержит прогнозы, остатки, обе оценки фона и масштаба для всех основных циклов, результаты всех исключений и границы проверки. [Тесты](test_validation.py) изменяют только отложенные ответы, меняют порядок квадратуры, переставляют строки совместно и раздельно с ковариацией, проверяют отдельную формулу удаления для фиксированной формы, повреждённые файлы, недопустимые матрицы и неверный минимум.
-
-На [срезе аудита](https://github.com/gvakhrushev/d0_15/commit/1cc7a6992de75eafaacb1e1072604421b3f9aca2) и [базе запуска](https://github.com/gvakhrushev/d0_15/commit/a770ce058d77efc60a909856719687d672998095) совпадают обе строки реестра, исходные программы расчёта, манифест, вердикты и содержание двух разделов книги. В [архивной программе](../../../02_REGISTRY/audit_2026_12_29/inputs/bao_control.py) ошибка обучения получается вычитанием отложенной ошибки из общей. Здесь она вычисляется непосредственно по обучающим строкам, что устраняет численную зависимость от величины отложенного ответа. Расхождения с архивной одномерной оптимизацией при свободном фоне находятся внутри указанного в коде допуска $2\cdot10^{-6}$ для отложенных ошибок.
+The [validator](check.py) cross-checks the baseline verdicts, [archived audit figures](../../../02_REGISTRY/audit_2026_12_29/inputs/bao.json), `reference.csv`, and deletion bounds; [unit tests](test_validation.py) test held-out isolation, quadrature order, row/covariance permutations, exact fixed-background deletion formulas, malformed inputs, non-SPD matrices, and suboptimal minima. Across the [audit snapshot](https://github.com/gvakhrushev/d0_15/commit/1cc7a6992de75eafaacb1e1072604421b3f9aca2) and [execution base](https://github.com/gvakhrushev/d0_15/commit/a770ce058d77efc60a909856719687d672998095), direct training-row evaluation agrees with the [archived control script](../../../02_REGISTRY/audit_2026_12_29/inputs/bao_control.py) within the $2 \cdot 10^{-6}$ held-out optimization tolerance.

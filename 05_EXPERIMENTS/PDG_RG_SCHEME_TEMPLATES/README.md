@@ -29,6 +29,6 @@ The first check splits 317 distinct absolute IDs into 262 and 55. It then
 searches for a close formula separately for each of twelve measured masses.
 It reports no independent score on the 55 held-out IDs. The second check
 explains [why the five-percent threshold alone cannot distinguish a prediction
-from a fit](../PDG/coverage/README.md#точная-граница). A successful run
+from a fit](../PDG/coverage/README.md#exact-boundary). A successful run
 establishes neither a choice of renormalization scheme nor a prediction
 of the twelve masses.

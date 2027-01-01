@@ -191,7 +191,7 @@ def main():
                 need(pair == published[j], (kind, n, j))
                 agreement += 2
             if kind == "extra" and n in (64, 128):
-                # Separate regime (Ск43г). One pending receipt, fixed 256 starts.
+                # Separate regime (Sk43g). One pending receipt, fixed 256 starts.
                 bound = Q(147456*256, n**4)
                 need(all((abs(x) <= bound) == (n == 64) for j in (0, 16) for x in rows[j]),
                      "one pending receipt")
@@ -214,7 +214,7 @@ def main():
                 if n == 256:
                     print(kind, "crossed calibration error:", f"{float(err):.6g}")
 
-            # Use the later resolution and the (Ск43ч) window, without taking
+            # Use the later resolution and the (Sk43ch) window, without taking
             # the older one-pending-receipt tolerance from the source study.
             if kind == "extra":
                 t *= isqrt(n)

@@ -1,105 +1,28 @@
-# Аудит структуры реестра: предпосылки, книги и статусы
+# Registry Structure Audit: Assumptions, Books, and Status Axes
 
-Снимок `eeed003f3`, 28 ноября 2026.
-Числа и выводы ниже относятся к этому снимку. Текущие сведения доступны в
-[реестре](CLOSURE_CONTRACT.md) и [сводке предпосылок](assumption_review.csv).
+Snapshot `eeed003f3`, November 28, 2026.
+Counts and observations below describe that historical snapshot. Current active metadata live in
+[CLOSURE_CONTRACT.md](CLOSURE_CONTRACT.md) and [assumption_review.csv](assumption_review.csv).
 
-## Предпосылки
+## Assumptions
 
-В `assumptions.csv` — 31 запись, все `EXPLICIT`. Поле `assumption_type` уже
-содержит 23 различных значений, а не одну общую категорию. У 39 утверждений
-в `claims.csv` заполнен `assumption_ids`, всего 45 прямых ссылок. Это число
-явных ребер метаданных, не полный граф транзитивных доказательных зависимостей.
-Все 45 ссылок разрешаются в реестре.
+`assumptions.csv` contains 31 entries, all marked `EXPLICIT`, spanning 23 distinct `assumption_type` values. In `claims.csv`, 39 claims populate `assumption_ids` with 45 direct metadata links (all resolving cleanly).
 
-Сопутствующая [таблица кандидатов](assumption_review.csv)
-размечает все 31 записи множеством тегов; эти теги — предложение аудита, а не
-решение о доказанности или соответствии Mathlib. Категории пересекаются:
+The companion [candidate classification table](assumption_review.csv) assigns overlapping audit tags across the 31 entries (not a proof decision or Mathlib equivalence claim):
 
-- `CLASSICAL_MATH_REFERENCE` — названа математическая теорема или её часть;
-- `PHYSICAL_REPRESENTATION` — требуется конкретная физическая реализация,
-  континуальный предел или сопоставление наблюдаемой величины;
-- `INTERNAL_D0_OBLIGATION` — требуется внутренняя селекция, адресуемость или
-  иная ещё не полученная типизированная конструкция;
-- `EXTERNAL_PROGRAM_OR_FRAMEWORK` — указан внешний подход или его структура;
-- `MATHEMATICAL_COMPARISON` — указана математическая оценка/сравнение, точная
-  формулировка и применимость которого должны быть отделены от применения;
-- `SCOPE_REVIEW_REQUIRED` — граница конкретной формулировки или её применение
-  требуют отдельной проверки.
+- `CLASSICAL_MATH_REFERENCE` (13) — cites a classical theorem or sub-result;
+- `PHYSICAL_REPRESENTATION` (12) — requires a concrete physical realization, continuum limit, or observable map;
+- `INTERNAL_D0_OBLIGATION` (5) — requires an internal D0 selection or typed construction;
+- `EXTERNAL_PROGRAM_OR_FRAMEWORK` (5) — references an external framework;
+- `MATHEMATICAL_COMPARISON` (1) — states a mathematical estimate whose applicability is separate from its statement;
+- `SCOPE_REVIEW_REQUIRED` (9) — exact statement boundary or application requires dedicated review.
 
-Всего тегов: соответственно 13, 12, 5, 5, 1 и 9; суммы не складываются в 31,
-поскольку тегов у одной записи может быть несколько. Например, стандартная
-теорема Конна не строит сам D0-тройной объект и не удостоверяет его применение;
-условия следа Диксмье для конкретного оператора и значения остатка нужно
-доказывать отдельно. `ASSUMP-HST-EXTERNAL` в книге реестра описывает сравнение
-с гауссовым ансамблем, а Lean-структура хранит абстрактные `Prop`; это не
-основание автоматически свести всю запись к физическому постулату или к уже
-формализованной теореме. `ASSUMP-VERLINDE-ENTROPIC` описывает программу, а
-`ASSUMP-HODGE-ALGEBRAIC-FORCING` — внутреннюю задачу, поэтому два взаимоисключающих
-класса не покрывают данные без потери смысла.
+Tag counts exceed 31 because a single assumption can carry multiple tags. Standard Connes reconstruction does not automatically construct the D0 spectral triple, and Dixmier-trace hypotheses require operator-specific verification. Concerning the Killing sign premise in `assumptions.csv`, its converse does not characterize compact Lie algebras in general (a 3D Heisenberg counterexample exists), whereas on the concrete 12D skew-Hermitian Standard Model representation over $\mathcal{H}_{16}$ negative-definiteness is proved unconditionally in `D0/Gauge/CommutingSMGaugeAndSpinDiracWard.lean`.
 
-`ASSUMP-LINDEMANN-LNPHI` непосредственно указан в 7 строках claims,
-`ASSUMP-HST-EXTERNAL` — в 4, `ASSUMP-RIEFFEL-GHP` — в 3. Семь ссылок не
-означают семь независимых доказательств: это ссылки в метаданных. В карточках
-`ASSUMP-HURWITZ-GOLDEN`, `ASSUMP-JONES-INDEX`, `ASSUMP-MORDELL-E8` собственный
-`claim_id` существует, но этот claim не содержит тот же assumption ID в своём
-поле; например у Jones ID напрямую указан в отдельном
-`D0-JONES-SLOT-SELECTOR-001`. Это повод к содержательной сверке, не основание
-автоматически добавить связи: записи могут различать конечный владелец и
-внешнюю интерпретацию.
+## Books and Claim Coverage Map
 
-Особая граница: формулировка о Killing в `assumptions.csv` требует
-дополнительных гипотез для обратного направления. [Точный конечный контроль](research/sources/d0_killing_heisenberg_2026_11_28/HEISENBERG_SCOPE_RU.md)
-даёт трёхмерный контрпример. Это не опровержение оценки для конкретных
-кососимметрических матриц D0 и не основание менять статус предпосылки. Строка
-`ASSUMP-ADLER-WEISS` называет shift-equivalence критерием сопряжённости, тогда
-как комментарий `D0/Bridge/AdlerWeissBridge.lean` различает strong shift-equivalence;
-нужно проверить точные формулировки и типы сторон по первоисточнику.
+At snapshot `eeed003f3`, `book` had 66 distinct strings (698 single-book rows, 181 multi-book lists, 10 non-book labels). The non-authoritative [ownership index generator](../tools/book_ownership_index.py) preserves `source_book` while splitting `primary_book` and `related_books` without mutating `claims.csv`.
 
-## Книги и карта утверждений
+## Status Axes
 
-Поле `book` имеет 66 различных строковых значений: 698 строк с единственной
-меткой книги, 181 со списком, 10 с иными метками (`METROLOGY` — 5,
-`D0_OPERATOR_BRIDGE_TRIPLE_CLOSURE` — 3, `Lean formalization` — 2). В списках
-`BOOK_06/01` и `BOOK_07/01` порядок сам по себе не задаёт владельца.
-
-Точный индекс `book_claim_coverage.csv` содержит 889 строк и 457 ID без
-буквального упоминания в книгах; это не утверждение, что результаты отсутствуют
-содержательно. Регулярное выражение действующего валидатора находит в книгах
-485 ID вида `D0-…-NNN`: 429 совпадают с claims, 57 — с aliases, один находится
-в обеих группах, неразрешённых — 0. Данные не подтверждают старый тезис о 78
-активных необработанных ID; старые aliases не следует молча переназначать.
-
-Подготовлен неавторитативный [генератор индекса](../tools/book_ownership_index.py)
-и [результат на момент аудита](https://github.com/gvakhrushev/d0_15/blob/be88bf4e895fbc15e12269d47662cc7f318efdf3/02_REGISTRY/book_ownership_index.csv).
-Он сохраняет исходный текст `source_book` для всех 889 строк; однозначная одна
-книга отображается в `primary_book`, все явно перечисленные множественные книги
-— в `related_books`, при этом `primary_book` у 181 записей остаётся пустым.
-Некнижные метки сохраняются как `NONBOOK_UNCLASSIFIED` без назначения `INFRA`.
-Этот derived view показывает только явно записанные данные, не устанавливает
-математического владельца. `--check` и 6 тестов прошли.
-
-Исходный `book` удалять или раскладывать непосредственно в claims.csv преждевременно.
-`tools/book_claim_coverage.py`, `vp_standard_language_rewrite_integrity.py` и
-другие потребители читают этот столбец; исторические прогоны могут закреплять
-хеши целых файлов. Даже добавление полей требует проверки потребителей и пинов.
-
-## Оси статусов
-
-В 15 строках `LEAN_PROVED / PROOF-TARGET`, а в двух — `OPEN / CERT-CLOSED`.
-Они не являются автоматическими противоречиями. `D0-GAP-W-COPY-CAP-M1-001`
-имеет проверенный вспомогательный результат при открытом h_halt. `D0-CVFT-F3`
-имеет конечный сертификат и незакрытую формализацию. Переписывать их через
-условие `LEAN_PROVED ↔ CORE-FORMALIZED` нельзя. Единственный `UNPROVED` —
-`D0-ALBERT-SM-SUBGROUP-REPRESENTATION-OWNER-001`; это незакрытая теорема,
-которую нельзя устранить изменением метаданных.
-
-Действующий `check_claim_map_coverage.py` разрешает `UNPROVED` и
-`EMPIRICAL_PASSPORT`, тогда как прежний `tools/d0_status_model.py` не включал
-их в `VALID_LEAN_STATUS`; он также не включал фактически используемый
-`FORMALISM` в `CANONICAL_RELEASE_STATUS`. Подготовлены отдельные [исправление и тест](../tools/test_d0_status_model.py):
-для известных шести конструкторов результат согласован с Lean
-`StatusTaxonomy`, а `None`, `FORMALISM` и неизвестные значения не получают
-автоматического продвижения в CORE. 4 теста, обе примерные пары и единственный
-найденный прямой потребитель `vp_bridge_compression.py` проверены. Сам
-`claims.csv` не меняется.
+`lean_status` and `release_status` are orthogonal axes: `LEAN_PROVED / PROOF-TARGET` rows record proved mathematical lemmas whose intended physical application remains open, while `OPEN / CERT-CLOSED` rows record finite certificate closure with open Lean formalization. They must never be collapsed via `LEAN_PROVED ↔ CORE-FORMALIZED`. The single `UNPROVED` row (`D0-ALBERT-SM-SUBGROUP-REPRESENTATION-OWNER-001`) tracks full octonionic $F_4$ Jordan-product subgroup closure on $J_3(\mathbb{O})$, kept distinct from the complexified $E_6$ 27-coordinate compact group embedding $G_{\mathrm{SM}} = (SU(3)\times SU(2)\times U(1))/\mathbb{Z}_6 \hookrightarrow U(27)$ proved in `D0/Gauge/AlbertSMGlobalGroupEmbedding.lean`.

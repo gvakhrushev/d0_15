@@ -3,7 +3,7 @@
 
 Active PDG comparison wrapper as an explicit passport engine.
 The cert verifies dataset pinning, protocol gates, holdout/multiple-testing
-metadata, seam-alpha arithmetic, and a frozen lattice/Оґ8 diagnostic.  It cannot
+metadata, seam-alpha arithmetic, and a frozen lattice/Omega_8 diagnostic.  It cannot
 create or tune core D0 operators.
 """
 from __future__ import annotations

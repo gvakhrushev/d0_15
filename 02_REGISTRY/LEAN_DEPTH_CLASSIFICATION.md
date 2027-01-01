@@ -7,15 +7,16 @@ The groups below use file paths and a line threshold in the listed order. The de
 | Group | Files | Code lines | Theorem or lemma headers |
 |---|---:|---:|---:|
 | Files explicitly listed for checking hypotheses | 8 | 499 | 25 |
-| GRClosure, Condensed and the extra named sources | 161 | 36487 | 2394 |
+| GRClosure, Condensed and the extra named sources | 166 | 37474 | 2433 |
 | Remaining Matter and Cosmology paths | 118 | 6979 | 710 |
 | Other sources under 45 nonblank code lines | 341 | 8334 | 1307 |
-| All remaining files | 577 | 114819 | 9014 |
+| All remaining files | 578 | 115206 | 9029 |
 
 ## Sources to read alongside the draft
 
 | Module | Code lines | Theorem or lemma headers |
 |---|---:|---:|
+| [CausalDiamondNetBridge.lean](../03_FORMALIZATION/D0/Condensed/CausalDiamondNetBridge.lean) | 85 | 5 |
 | [CausalIntervalAndGeodesicCurvatureClosure.lean](../03_FORMALIZATION/D0/Condensed/CausalIntervalAndGeodesicCurvatureClosure.lean) | 314 | 24 |
 | [CoframeCovarianceTower.lean](../03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean) | 242 | 21 |
 | [ColumnFiniteSolidTower.lean](../03_FORMALIZATION/D0/Condensed/ColumnFiniteSolidTower.lean) | 429 | 24 |
@@ -36,6 +37,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [ContinuumSpinDiracSpectralLimit.lean](../03_FORMALIZATION/D0/Condensed/ContinuumSpinDiracSpectralLimit.lean) | 1005 | 37 |
 | [CurvedCoframePropinquity.lean](../03_FORMALIZATION/D0/Condensed/CurvedCoframePropinquity.lean) | 495 | 31 |
 | [CurvedSpinDiracLichnerowiczSeeleyDeWitt.lean](../03_FORMALIZATION/D0/Condensed/CurvedSpinDiracLichnerowiczSeeleyDeWitt.lean) | 975 | 37 |
+| [CurvedSpinDiracSelfAdjointAndS3Spectrum.lean](../03_FORMALIZATION/D0/Condensed/CurvedSpinDiracSelfAdjointAndS3Spectrum.lean) | 303 | 11 |
 | [EinsteinSpectralClosureAndScalars.lean](../03_FORMALIZATION/D0/Condensed/EinsteinSpectralClosureAndScalars.lean) | 439 | 14 |
 | [FiberSpectralPropinquity.lean](../03_FORMALIZATION/D0/Condensed/FiberSpectralPropinquity.lean) | 222 | 17 |
 | [GenuineLatremolierePropinquity.lean](../03_FORMALIZATION/D0/Condensed/GenuineLatremolierePropinquity.lean) | 1152 | 58 |
@@ -72,6 +74,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [LightLiquidFunctor.lean](../03_FORMALIZATION/D0/Condensed/LightLiquidFunctor.lean) | 189 | 11 |
 | [LightSolidLiquidBridge.lean](../03_FORMALIZATION/D0/Condensed/LightSolidLiquidBridge.lean) | 383 | 21 |
 | [LightVerificationSheaf.lean](../03_FORMALIZATION/D0/Condensed/LightVerificationSheaf.lean) | 96 | 11 |
+| [LiquidMeasureContraction.lean](../03_FORMALIZATION/D0/Condensed/LiquidMeasureContraction.lean) | 77 | 4 |
 | [M1CondensedGRBridge.lean](../03_FORMALIZATION/D0/Condensed/M1CondensedGRBridge.lean) | 243 | 11 |
 | [MeasureKernel.lean](../03_FORMALIZATION/D0/Condensed/MeasureKernel.lean) | 116 | 7 |
 | [MeasureKernelControls.lean](../03_FORMALIZATION/D0/Condensed/MeasureKernelControls.lean) | 63 | 4 |
@@ -147,6 +150,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [DeSitterBlackHoleHorizons.lean](../03_FORMALIZATION/D0/GRClosure/DeSitterBlackHoleHorizons.lean) | 228 | 19 |
 | [EinsteinFriedmannCosmology.lean](../03_FORMALIZATION/D0/GRClosure/EinsteinFriedmannCosmology.lean) | 189 | 13 |
 | [EinsteinMaxwellCoupling.lean](../03_FORMALIZATION/D0/GRClosure/EinsteinMaxwellCoupling.lean) | 195 | 15 |
+| [Full74RowSignAndKantorovichClosure.lean](../03_FORMALIZATION/D0/GRClosure/Full74RowSignAndKantorovichClosure.lean) | 420 | 13 |
 | [GRFinishWiring.lean](../03_FORMALIZATION/D0/GRClosure/GRFinishWiring.lean) | 185 | 11 |
 | [GlobalSynthesis.lean](../03_FORMALIZATION/D0/GRClosure/GlobalSynthesis.lean) | 27 | 1 |
 | [HeatTraceWeylAsymptotics.lean](../03_FORMALIZATION/D0/GRClosure/HeatTraceWeylAsymptotics.lean) | 165 | 19 |
@@ -163,6 +167,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [RAW216StencilThreshold.lean](../03_FORMALIZATION/D0/GRClosure/RAW216StencilThreshold.lean) | 73 | 8 |
 | [RNdSThermodynamicsExtremal.lean](../03_FORMALIZATION/D0/GRClosure/RNdSThermodynamicsExtremal.lean) | 182 | 18 |
 | [RealizationPrototype.lean](../03_FORMALIZATION/D0/GRClosure/RealizationPrototype.lean) | 120 | 6 |
+| [ReggeHomotopyBridge.lean](../03_FORMALIZATION/D0/GRClosure/ReggeHomotopyBridge.lean) | 102 | 6 |
 | [ReissnerNordstromDeSitterHorizons.lean](../03_FORMALIZATION/D0/GRClosure/ReissnerNordstromDeSitterHorizons.lean) | 273 | 17 |
 | [SeeleyDeWittCurvature.lean](../03_FORMALIZATION/D0/GRClosure/SeeleyDeWittCurvature.lean) | 742 | 22 |
 | [SpectralActionGaugeCurvature.lean](../03_FORMALIZATION/D0/GRClosure/SpectralActionGaugeCurvature.lean) | 123 | 11 |

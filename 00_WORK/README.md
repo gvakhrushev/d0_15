@@ -44,13 +44,13 @@ argument still require scrutiny.
 ## Which GR result does the task use?
 
 Run `python3 -B tools/gr_assembly.py finish` on the checkout in use.
-The [decision for one family](../02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен)
+The [decision for one family](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#completion-criteria-for-gr-derivation)
 and the Git status of [#334](https://github.com/gvakhrushev/d0_15/pull/334)
 answer different questions.
 
 * **`stop: true`** ends work on that target. To review it, follow the
-  [same record](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале)
-  through the [two limits](../02_REGISTRY/frontier/D0_RESEARCH_MONOGRAPH.md#4-как-получить-уравнения-эйнштейна-на-одной-семье-записей).
+  [same record](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#two-exchanges-and-prior-start-verdict)
+  through the [two limits](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#complete-price-and-both-derivation-directions).
   Keep both signs of the price at the actual gain. Of 74 variations, 32 fix
   internal variables and 24 fix the common connection. The 18 others test
   the coframe and fields. [Book 07, §07.53](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#0753-which-equation-is-missing)

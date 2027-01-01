@@ -1,54 +1,48 @@
-# Совместная проверка порядка событий и цены
+# Joint Verification of Event Order and Operational Price
 
-Задача состоит в том, чтобы независимо измерить ошибку уравнений в одной точке. Первая сторона использует порядок событий и два поля. Вторая использует отклик уже выданных чисел на часах. [Точный вывод](../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#compare-a-pair-count-directly-to-the-price) связывает эти измерения. [Две исходные работы](../../90_ARCHIVE/d0_closure_2026_12_22/README.md) и их программы сохранены отдельно.
+This package independently tests the field-equation residual at a single spacetime point from two sides: (1) causal event order coupled to the two scalar fields, and (2) the clock response of issued numbers across all 74 rows in both signs. The [exact derivation](../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#compare-a-pair-count-directly-to-the-price) links the two measurements; the [two archived studies](../../90_ARCHIVE/d0_closure_2026_12_22/README.md) preserve the original scripts.
 
-## Повторить
+## Reproduce
 
-Из корня проекта выполните
+From the repository root:
 
 ```sh
 python3 -B -W error 05_EXPERIMENTS/CausalIntervals/check_interval.py
 python3 -B -W error 05_EXPERIMENTS/CausalIntervals/check_price.py
 ```
 
-Для первой команды нужен SymPy, для второй также NumPy, SciPy и mpmath. Проверено с Python 3.11.15, SymPy 1.14.0, NumPy 2.4.6, SciPy 1.17.1 и mpmath 1.3.0. Программы читают локальные файлы.
+The first command uses SymPy; the second additionally uses NumPy, SciPy, and `mpmath`. Both read local repository files only.
 
-| В центре при $t=1$ | $E_{00}$ | $\lambda$ | $B=3E_{00}-10\lambda$ | Максимальное расхождение при $1/256$ |
+| At the center ($t=1$) | $E_{00}$ | $\lambda$ | $B=3E_{00}-10\lambda$ | Max discrepancy at $1/256$ |
 |---|---:|---:|---:|---:|
-| Прямая | 0 | 0 | 0 | 0,00000314 |
-| Окружность | 0 | 0 | 0 | 0,00000837 |
-| Расширение с $a=\sqrt t$ без полей | $3/4$ | 0 | $9/4$ | 0,0000166 |
-| Лишняя ветвь | $15/16$ | $15/16$ | $-105/16$ | 0,000130 |
+| Flat line | 0 | 0 | 0 | 0.00000314 |
+| Circle | 0 | 0 | 0 | 0.00000837 |
+| Expansion $a=\sqrt{t}$ without scalar fields | $3/4$ | 0 | $9/4$ | 0.0000166 |
+| Spurious expanding branch ($C=15/16$) | $15/16$ | $15/16$ | $-105/16$ | 0.000130 |
 
-Последний столбец округлён вверх. В [check_interval.py](check_interval.py) точно интегрируются квадратичные профили в конформном времени. В центре их значения и первые две производные совпадают с заданными фоновыми данными для плотности объёма и полей. Постоянные поля в разностях сокращаются. Длительность в этой координате отличается от собственного времени на величину третьего порядка. Отдельно проверяются 26 интегралов для коэффициентов троек на неоднородных данных и все десять базисных симметричных тензоров.
+In [check_interval.py](check_interval.py), quadratic profiles in conformal time are integrated analytically, verifying 26 triple-order integrals on inhomogeneous backgrounds and all ten symmetric basis tensors. In [check_price.py](check_price.py), $\lambda, S_{00}, b_0, b_{15}$ and $E_{00}$ are reconstructed from pairs, the temporal column, scale change, and relative current, decreasing by at least a factor of $10$ at each refinement step $16 \to 64 \to 256$.
 
-В [check_price.py](check_price.py) по парам, временному столбцу, изменению масштаба и относительному току предсказываются $\lambda,S_{00},b_0,b_{15}$. Сравниваются эти величины и $E_{00}$ с оценками по тройкам, а также обе волновые ошибки с отдельными знаковыми пробами мерок. В таблице взят наибольший модуль разности. При переходах $16\to64\to256$ он уменьшается как минимум в десять раз за шаг. Прямая и окружность различаются по волновым ошибкам при одинаковом $E_{00}$.
+## Relationship Between the Two Price Tables
 
-## Как связаны две таблицы цен
+- The [archived calculation](../../90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py) orders the 74 components as 16 coframe entries, 2 scales, 8 internal origin coordinates, and 48 connection components, whereas the [clock check](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py) places connections second at edge midpoints and flips sign/side on the three spatial rotations.
+- At $M = n^6, T = n^{12}$, all 4,440 normalized exact fractions across 5 profiles, 6 resolutions ($8..256$), 74 rows, and 2 signs match identically.
+- Under one pending receipt ($N_D = 256, T = n^{12}$), the Sk43g bound $147456 N_D / n^4$ passes the spurious branch at $n = 64$ and rejects it at $n = 128$.
+- Under the [unit-step order check](../../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03274-which-old-address-would-fail-first) with $N_D = (n/16)^4, T = n^{12}\sqrt{n}$, the threshold $9 / (8\sqrt{n})$ fails in both signs on the spurious branch at exactly the four diagonal coframe rows and two scale rows (`{0, 5, 10, 15, 16, 17}`).
 
-* [Исходный расчёт](../../90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py) хранит 16 компонент репера, две мерки, восемь внутренних координат и 48 компонент связей. [Часы](../../02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py) ставят связи вторыми и используют середины рёбер. Для трёх пространственных вращений обращаются знак и сторона пробы. Проверка без этой замены расходится на поперечном профиле.
-* При $M=n^6,T=n^{12}$ сравниваются 5 профилей, 6 разрешений от 8 до 256, 74 строки, два знака. Временный обработчик `sys.setprofile` считывает целые числа из `stencil` при возврате. Все 4 440 нормированных дробей совпадают точно. Сравнение напечатанных десятичных значений слабее. Масштаб и относительный ток проверяются дополнительно с сохранением старого центра.
-* При одной ожидаемой квитанции с $N_D=256$ и $T=n^{12}$ применим [допуск (Ск43г)](../../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж1-сравнение-после-потери-одного-разряда). Он пропускает временную пробу лишней ветви при $n=64$ и отклоняет её при $128$.
-* В [порядке проверки единичного шага](../../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03274-which-old-address-would-fail-first) при $N_D=(n/16)^4,T=n^{12}\sqrt n$ допуск равен $9/(8\sqrt n)$. При $n=16,64,256$ на лишней ветви обе стороны выходят за него ровно в четырёх диагональных строках репера и двух строках мерок. Свободная перестановка может обойти отдельно взятое место. Физическая доступность всех требуемых сравнений остаётся гипотезой.
+## Evaluate a Custom Causal Interval
 
-## Измерить свой интервал
-
-[interval.py](interval.py) использует стандартную библиотеку Python 3.10+ и точные дроби. Пример для проверки формата содержит пять внутренних событий. В нём девять строгих пар и семь троек, поэтому $f_2=9/20$, $f_3=7/60$. Этот граф не моделирует малую плоскую окрестность.
+[interval.py](interval.py) uses only the Python 3.9+ standard library and exact rational `Fraction` arithmetic:
 
 ```json
 {"samples":[{"duration":"1/2","events":[[2,0],[2,1],[2,2],[2,3],[2,4]],
              "edges":[[0,1],[0,2],[1,3],[2,3],[3,4]]}]}
 ```
 
-Сохраните данные как `interval.json`. Каждая строка `events` содержит два значения $\Phi_0,\Phi_{15}$. Нумерация с нуля. В `edges` задайте направленные связи от раннего события к позднему. Программа замыкает порядок по транзитивности, отвергает циклы и требует хотя бы одну тройку. Вершины интервала не входят в выборку.
+Save as `interval.json` (each row of `events` gives $(\Phi_0, \Phi_{15})$; `edges` lists directed causal pairs early $\to$ late) and run:
 
 ```sh
 python3 -B 05_EXPERIMENTS/CausalIntervals/interval.py --input interval.json
 python3 -B 05_EXPERIMENTS/CausalIntervals/interval.py --directions
 ```
 
-Один интервал даёт ошибки энергии, следа и двух волновых уравнений, а также два варианта $B$. Поля `J_per_field`, `U_uu` и `tr_DJ` предназначены для [проверки относительного веса](../../01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0425-distinguishing-a-matter-weight-from-a-volume-term). При нулевом или плохо измеренном `U_uu` деление ненадёжно.
-
-Для одного тензора берите 9 интервалов в порядке `fit` либо 10 или 13 в порядке `original_order`. При 10 первый служит контролем, при 13 добавляются ещё три. Необязательные `direction` и `centre` содержат четыре компоненты направления и два центральных значения полей. Если указаны, они проверяются на согласованность в группе. Поле `centre` требуется исходной программе, которая использует 10 или 13 интервалов.
-
-Для физического вывода нужны геодезические концы, собственная длительность, общая точка и репер, проверенная мера выборки и ошибки счёта порядка $o(\tau^2)$. Сам файл этих условий не удостоверяет. [Проверки книги 06](../../01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points) предшествуют интерпретации результатов.
+Physical application still requires geodesic endpoints, proper duration, a shared frame, a verified sampling measure, and $o(\tau^2)$ counting errors; see [Book 06 §06.41](../../01_BOOKS/BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0641-which-clock-events-can-count-as-points).

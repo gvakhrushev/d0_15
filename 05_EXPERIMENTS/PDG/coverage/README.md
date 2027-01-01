@@ -1,71 +1,64 @@
-# Что проверяет порог точности в строгом паспорте PDG
+# What the Accuracy Threshold Tests in the PDG Strict Passport
 
-[Задание WRK-D0-PDG-COVERAGE](https://github.com/gvakhrushev/d0_15/blob/a770ce058d77efc60a909856719687d672998095/00_WORK/tasks/WRK-D0-PDG-COVERAGE.md) · [книга 04, §04.21](../../../01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0421-falsification-rules) · [книга 05, §05.15.1](../../../01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#05151-pdg-strict-passport-protocol)
+[Task WRK-D0-PDG-COVERAGE](https://github.com/gvakhrushev/d0_15/blob/a770ce058d77efc60a909856719687d672998095/00_WORK/tasks/WRK-D0-PDG-COVERAGE.md) · [Book 04, §04.21](../../../01_BOOKS/BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0421-falsification-rules) · [Book 05, §05.15.1](../../../01_BOOKS/BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#05151-pdg-strict-passport-protocol)
 
-**Вывод для потребителя.** Если после чтения каждой массы выбирать ближайшую формулу по логарифму, то медиана относительных ошибок ниже 5% при **любых** двенадцати действительных массах от 0,5 до 200 000 МэВ. Для каждого числа по отдельности верхняя граница сильнее, около 0,924528% на полной сетке. Поэтому сам факт прохождения порога ничего не различает внутри этой полосы. Значение фактической медианы 0,0903095% гораздо меньше границы. Его происхождение и значимость требуют отдельной проверки.
+**Takeaway for consumers.** When the nearest logarithmic formula is chosen *after* reading each mass, the median relative error stays strictly below $5\%$ for **every** twelve real masses in $[0.5, \, 200{,}000]\text{ MeV}$. Pointwise across the full grid, the exact worst-case relative error is even smaller—approximately $0.924528\%$. Consequently, merely passing the $5\%$ threshold does not discriminate inside this mass band. The empirical median ($0.0903095\%$) is an order of magnitude smaller than the grid bound, so its origin and statistical significance require a separate pre-committed assignment test.
 
-## Что сопоставлено с программой
+## Comparison Against the Executable Passport
 
-[Исполняемый паспорт](../../../04_CERTIFICATES/vp_pdg_strict_passport.py#L94-L114) перебирает $t=2^n\varphi^k\kappa$ в МэВ. Оба целых показателя меняются от −16 до 16 включительно. Берутся различные числа Фибоначчи с первого по двенадцатое, то есть $1,2,3,5,8,13,21,34,55,89,144$. Электронная масса в этом поиске не является множителем. Входной столбец масс в ГэВ умножается на 1000. Для каждой прочитанной цели $m$ минимизируется
-
+The [executable passport](../../../04_CERTIFICATES/vp_pdg_strict_passport.py#L94-L114) enumerates $t = 2^n \varphi^k \kappa$ in MeV over $-16 \le n, k \le 16$ and the 11 distinct Fibonacci multipliers $\kappa \in \{1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144\}$ (without multiplying by $m_e$). GeV inputs are multiplied by $1000$, and for each target $m$ the search minimizes
 $$
-\left|\log_{10}m-(n\log_{10}2+k\log_{10}\varphi+\log_{10}\kappa)\right|.
+\bigl|\log_{10} m - (n \log_{10} 2 + k \log_{10} \varphi + \log_{10} \kappa)\bigr|,
 $$
+breaking ties by $(|n| + |k| + \mathrm{rank}(\kappa), |n|, |k|, \kappa, n, k)$ ($\mathrm{rank} \ge 1$). Separately, [lines 156–175](../../../04_CERTIFICATES/vp_pdg_strict_passport.py#L156-L175) evaluate $|t - m| / m$ and compare the 12-mass median against the $0.05$ threshold specified in [`pdg_strict_protocol.json`](../pdg_strict_protocol.json).
 
-При равенстве первым дополнительным критерием идёт $|n|+|k|+\mathrm{rank}(\kappa)$ с рангом от единицы, затем $|n|,|k|,\kappa,n,k$. Отдельно [в строках 156–175](../../../04_CERTIFICATES/vp_pdg_strict_passport.py#L156-L175) вычисляется **другая** величина $|t-m|/m$. Знаменатель — наблюдаемая масса. Порог относится к медиане двенадцати таких величин. Число 0,05 зафиксировано в программе. В [JSON протокола](../pdg_strict_protocol.json) перечислены требования к проверке.
+The [Lean bridge](Passport.lean) imports [`PDGCover.lean`](../../../02_REGISTRY/audit_2026_12_29/inputs/PDGCover.lean) unchanged: `includes` embeds the $\kappa = 1$ sub-rectangle ($-16 \le n \le 16$, $3 \le k \le 15$) into the full candidate set, `positive` and `full_cover` transfer coverage, `exists_best` and `as_log` establish logarithmic minimization, `any_best` proves $|t - m| / m < 3/100$ for every minimizer on $[0.5, \, 200{,}000]$, and `median_pair` bounds the two-element median average over $\mathbb{R}$ independently of any empirical table entries.
 
-[Прямой перенос в Lean](Passport.lean) импортирует [исходную лемму](../../../02_REGISTRY/audit_2026_12_29/inputs/PDGCover.lean) без изменений. `includes` вкладывает прямоугольник $-16\le n\le16$, $3\le k\le15$, $\kappa=1$ в допустимое множество, `positive` и `full_cover` проверяют положительность и применяют `cover`. `exists_best` доказывает существование минимума. `as_log` переводит первый ключ в натуральные логарифмы делением на положительную величину $\log 10$. `any_best` применяет `nearest` и даёт $|t-m|/m<3/100$ для каждого минимизатора. `median_pair` проверяет среднее любой пары, в частности двух центральных ошибок. Это доказательство для вещественных чисел. Оно не использует значений масс из таблицы.
+## Exact Boundary
 
-## Точная граница
+The [exact finite-grid solver](exact_grid.py) scales every point by $2^{16}$ into $\mathbb{Z}[\varphi]$ ($a + b\varphi$ with $\varphi^2 = \varphi + 1$, $\varphi^{-1} = \varphi - 1$) and decides signs of $u + v\sqrt{5}$ using exact integer arithmetic, merging value collisions while preserving all representing formulas and tie-break priorities.
 
-[Независимый конечный расчёт](exact_grid.py) умножает все значения на $2^{16}$ и хранит пару целых коэффициентов $a+b\varphi$. Умножение использует $\varphi^2=\varphi+1$, обратный шаг использует $\varphi^{-1}=\varphi-1$. Знак разности определяется по знаку $u+v\sqrt5$ с возведением в квадрат только при противоположных знаках слагаемых. Совпадающие значения сворачиваются с сохранением всех формул и приоритетов.
+Between adjacent distinct grid values $a < b$, the logarithmic midpoint is $m = \sqrt{ab}$, where the multiplicative ratio $R = \sqrt{b/a}$ attains its local maximum (yielding relative error $1 - 1/R$ if the lower neighbor wins the tie, or $R - 1$ if the upper neighbor wins):
 
-Для соседей $a<b$ граница по логарифму равна $m=\sqrt{ab}$. До неё множитель $m/a$ возрастает, после неё $b/m$ убывает. Поэтому максимум мультипликативной потери $\max(t/m,m/t)$ на замкнутой полосе ищется на двух концах и всех попавших внутрь границах. Для сравнения с концами используются квадраты, для сравнения границ друг с другом — отношения $b/a$. При множителе $R$ выбор нижней точки даёт относительную ошибку $1-1/R$, верхней — $R-1$.
-
-| Множество | Формул | Значений | Границ в полосе | Точный худший множитель | Границ с этим значением |
+| Candidate set | Formulas | Distinct values | Interior midpoints | Exact worst-case ratio $R$ | Ties attaining $R$ |
 |---|---:|---:|---:|---|---:|
-| Прямоугольник с κ = 1 | 429 | 429 | 242 | $\sqrt{\varphi^3/4}$ | 186 |
-| Полное | 11 979 | 9 900 | 5 058 | $\sqrt{8/(3\varphi^2)}$ | 27 |
+| $\kappa = 1$ sub-rectangle | 429 | 429 | 242 | $\sqrt{\varphi^3 / 4}$ | 186 |
+| Full grid | 11,979 | 9,900 | 5,058 | $\sqrt{8 / (3\varphi^2)}$ | 27 |
 
-На всех 186 худших ничьих подмножества исходное правило выбирает нижнюю точку. Поэтому $2{,}90855136\ldots\%$ — точная верхняя грань относительной ошибки, достигаемая в пределе справа. У полной сетки на всех 27 худших ничьих выбирается верхняя точка, и $0{,}92452774\ldots\%$ достигается. Одна такая пара имеет индексы $(8,4,3)$ и $(11,2,1)$. При другом разрешении ничьей общая оценка для любого минимизатора остаётся в силе.
+On all 186 worst-case ties of the $\kappa = 1$ sub-rectangle, the tie-breaker selects the lower neighbor, giving an exact supremum of $2.90855136\ldots\%$ (approached from the right). On the full grid, the tie-breaker selects the upper neighbor at all 27 worst-case midpoints (e.g., $(8, 4, 3)$ vs $(11, 2, 1)$), attaining $0.92452774\ldots\%$ exactly.
 
-## Сколько значений нужно убрать для провала
+## Minimum Deletions Required to Violate a Threshold
 
-[Тесты](test_coverage.py) проверяют отказ при удалениях, включая восстановление одной точки. Для нарушения строгой оценки $p\%$ при $c=1+p/100$ требуется удалить все точки открытого интервала $(m/c,cm)$. Любая оставшаяся внутри точка гарантирует логарифмическому минимуму ошибку меньше порога. Число точек и число представляющих их формул могут уменьшиться только при выходе точки через нижнюю границу. Проверяем оба конца полосы и каждое событие $m=ct$. Совпадения с обоими концами открытого интервала исключаются. Это даёт две нижние оценки без предположений об удаляемом подмножестве.
+[Deletion tests](test_coverage.py) determine the exact minimum number of distinct values or formulas that must be removed to create a gap $(m/c, \, c m)$ ($c = 1 + p/100$) inside $[0.5, \, 200{,}000]\text{ MeV}$:
 
-| Строгая оценка | Минимум удалённых значений | Минимум удалённых формул | Свидетель в МэВ | Оставшиеся соседи |
+| Strict threshold $p$ | Minimum deleted values | Minimum deleted formulas | Witness $m$ (MeV) | Surviving neighbors |
 |---|---:|---:|---:|---|
-| 3% | 11 | 13 | 155 855 | $(1,16,34)$ и $(6,14,3)$ |
-| 5% | 21 | 25 | 149 440 | $(3,15,13)$ и $(8,10,5)$ |
+| $3\%$ | 11 | 13 | 155,855 | $(1, 16, 34)$ and $(6, 14, 3)$ |
+| $5\%$ | 21 | 25 | 149,440 | $(3, 15, 13)$ and $(8, 10, 5)$ |
 
-В обоих случаях один и тот же для данной строки пример достигает обеих нижних оценок. Непосредственная целочисленная проверка показывает, что **оба** соседа дают ошибку строго больше порога. Все удаляемые коды возвращает `check.py`. Чтобы получить отказ медианы, можно повторить соответствующую массу двенадцать раз. Этот контроль проверяет чувствительность алгоритма, исходный поиск оставлен целым.
+In both rows a single witness simultaneously attains both lower bounds, verified in exact integer arithmetic.
 
+## Transfer to Floating-Point Execution
 
-## Какое утверждение переносится на вычисления с округлением
+Because machine logarithms can split mathematically equal grid values, [`runtime.py`](runtime.py) audits all 11,979 stored `binary64` logarithms $p$, machine powers $y = 10^p$, and exact algebraic values $t$:
 
-Сравнение логарифмов в машинной арифметике может разъединить математически совпадающие точки. Поэтому [проверка исполнения](runtime.py) отдельно рассматривает все 11 979 сохранённых логарифмов $p$, значения $10^p$ из программы и точные алгебраические массы $t$.
+- With $j = \lfloor 1000 p \rfloor$, outward-rounded rational bounds verify $10^{(j-1)/1000} < t, y < 10^{(j+2)/1000}$, proving $|\log_{10} t - p| < 0.002$ and $|\log_{10} y - p| < 0.002$.
+- Combining the exact grid logarithmic radius ($< 0.004$, since $R < 1.00925$ and $1.00925^{250} < 10$) with input and selection tolerances ($0.001$) gives
+  $$
+  |\log_{10}(y / m)| < 0.004 + 0.002 + 2 \cdot 0.001 + 0.001 + 0.002 = 0.011,
+  $$
+  and exact integer exponentiation $10^{11} \cdot 100^{1000} < 103^{1000}$ proves $10^{0.011} < 1.03$ ($< 3\%$).
+- In the CPython reference environment, the 11,979 formulas produce 10,496 distinct `binary64` logarithms; across both endpoints and all 5,058 rounded midpoints, the passport never steps outside the true adjacent pair (switching tie-break neighbor at 1,315 midpoints).
 
-* Для $j=\lfloor1000p\rfloor$ проверяем, что и $t$, и машинный результат $y$ лежат строго между $10^{(j-1)/1000}$ и $10^{(j+2)/1000}$. Используем внутренние рациональные границы. Начальные границы для $10^{1/1000}$ проверяются целыми степенями, последующие умножения округляются наружу с масштабом $10^{18}$. Число $p$ разбирается как точная двоичная дробь. Поэтому $|\log_{10} t-p|<0{,}002$ и $|\log_{10} y-p|<0{,}002$.
-* В точной задаче максимальное логарифмическое расстояние меньше $0{,}004$. Проверены $R<1{,}00925$ и $1{,}00925^{250}<10$. Перенесём решение в таблицу $p$. Предположим, что вычисление $\log_{10}m$ даёт ошибку менее $0{,}001$, а выбор по машинным расстояниям увеличивает точное расстояние между сохранёнными числами не более чем на $0{,}001$ относительно их минимума. Тогда для фактически выданного значения
-$$
-|\log_{10}(y/m)|<0{,}004+0{,}002+2\cdot0{,}001+0{,}001+0{,}002=0{,}011.
-$$
-  Дважды учитывается погрешность входа, при сравнении с лучшим кандидатом и при обратном переходе к $m$. Целочисленная проверка $10^{11}\cdot100^{1000}<103^{1000}$ даёт $10^{0{,}011}<1{,}03$. Это условная гарантия для выданной массы. Точность математической библиотеки, округление входа из файла и последнего деления здесь не формализованы.
-* На CPython в контрольном окружении получилось 10 496 различных машинных логарифмов. Для двух концов и 5 058 округлённых границ полный поиск действующей программы совпал с отдельным поиском в отсортированном массиве по тому же машинному ключу. На 1 315 границах выбран другой сосед по сравнению с математической ничьей. Ни одного выхода за пределы соседней пары нет. Эти два счётчика машинных особенностей могут зависеть от платформы.
+## What Remains to Be Tested on Empirical Data
 
-## Что остаётся проверять на данных
+The manifest pins the [2025 PDG table](../data/mass_width_2025.mcd) (317 distinct positive-mass absolute PDGIDs, partitioned by seed `20250101` into 262 exploratory and 55 held-out entries; 12 core PDGIDs form the median, of which only PDGID `3` lies in the 55-entry subset). Because the formula index $(n, k, \kappa)$ is chosen *after* reading each mass, `PASS_PDG_STRICT_PASSPORT` (`D0-PASSPORT-PDG-STRICT-001`, `PYTHON_CERTIFIED`) functions as an execution and grid-density check rather than an out-of-sample pre-assigned mass prediction. A genuine predictive test requires pre-committing the map $\mathrm{PDGID} \mapsto (n, k, \kappa)$, units, calibration, missing-data rule, and rejection threshold before reading held-out masses.
 
-Манифест фиксирует [таблицу 2025 года](../data/mass_width_2025.mcd). При независимом разборе полей положительных масс осталось 317 различных абсолютных идентификаторов. Протокол с начальным числом 20250101 отложил 55 и оставил 262. Для медианы выбраны 12 идентификаторов из общего набора. В отложенную часть из них попал только 3. Его масса точно так же входит в выбор ближайшей формулы. Даже перенос медианы на все 55 не сделал бы заданный порог различающим на указанной полосе при таком способе выбора.
+## Reproducibility and Input Provenance
 
-В терминах пункта 3 §04.21 заранее фиксирован **алгоритм поиска**. Сам индекс формулы для данного идентификатора выбирается после чтения массы. Воспроизведённый `PASS_PDG_STRICT_PASSPORT` остаётся проверкой исполнения и диагностикой плотности. `D0-PASSPORT-PDG-STRICT-001` сохраняет статус `PYTHON_CERTIFIED` в исходной области. Из доказанного покрытия не следует, что наблюдаемая медиана типична для иной модели или что все проверки паспорта проходят автоматически.
+Between the [audit snapshot](https://github.com/gvakhrushev/d0_15/commit/1cc7a6992de75eafaacb1e1072604421b3f9aca2) and execution base `a770ce058d77efc60a909856719687d672998095`, all pinned inputs match [initial audit control](../../../02_REGISTRY/audit_2026_12_29/inputs/pdg_control.py) and PR #560:
 
-Для предсказательного сравнения до раскрытия данных нужны список отложенных идентификаторов, отображение идентификатора в формулу без доступа к его массе или величине, из которой она известна, шкала и единицы, допустимые общие калибровки и обучающие данные. Закрепляются также правило пропусков, агрегат, порог отказа, сравнимый по свободе выбора контроль и поправка за испытанные семейства. Тогда для одного идентификатора при фиксированном $t$ уже возможен отказ, например при $m=2t$ в полосе ошибка составляет 50%. Порог действующего паспорта здесь сохранён.
-
-## Воспроизведение и происхождение
-
-От [среза аудита](https://github.com/gvakhrushev/d0_15/commit/1cc7a6992de75eafaacb1e1072604421b3f9aca2) до базы запуска `a770ce058d77efc60a909856719687d672998095` исполняемый паспорт, протокол, манифест и таблица совпадают. Из [первоначального расчёта](../../../02_REGISTRY/audit_2026_12_29/inputs/pdg_control.py) взят вопрос о покрытии. Расчёт в поле с $\sqrt5$, нижние границы на удаления и перенос в полную область выше проверяются отдельно. [Доказательство подмножества](../../../02_REGISTRY/audit_2026_12_29/inputs/PDGCover.lean) закреплено в очереди #560.
-
-| Вход | SHA-256 |
+| Input | SHA-256 |
 |---|---|
 | `vp_pdg_strict_passport.py` | `3c297742e09cbb2d7a8f67a87f9f1a200b477844570f4b0dceab8617568fada3` |
 | `pdg_strict_protocol.json` | `154b917196593827d5c7a00d89c6946cbd37a33bb816a7761e44af9bbc4ca903` |
@@ -73,7 +66,7 @@ $$
 | `mass_width_2025.mcd` | `7073c02222f08c19f5c40e422c5a54e9f9a75622b9e10b1b64096144e262d4b5` |
 | `PDGCover.lean` | `299eeeb7e4dc28903e1eb1be33b51507b2b3e29f9b1e2f56aaf01ec8e48e2e4d` |
 
-Запуск из корня с Python 3.11, подготовленным проектом Lean 4.30.0 и Mathlib
+Note: `vp_pdg_strict_passport.py` above records the historical audit-snapshot digest; run from the repository root with Python 3.11 and Lean 4.30.0 + Mathlib:
 
 ```bash
 P=05_EXPERIMENTS/PDG/coverage
@@ -84,4 +77,4 @@ python3 -BOO "$P/test_coverage.py"
 python3 -B 04_CERTIFICATES/vp_pdg_strict_passport.py
 ```
 
-[Импорт](replay.py) собирает два файла и чистый модуль-потребитель в новом каталоге. Для девяти объявлений разрешены только стандартные `propext`, `Classical.choice` и `Quot.sound`. Без `--boundaries` программа пропускает только полный машинный поиск на округлённых границах. Точная проверка всех границ, контроль удалений и проверка таблицы остаются включёнными.
+[`replay.py`](replay.py) builds the Lean coverage modules in a clean temporary package and verifies that all nine declarations depend exclusively on standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).

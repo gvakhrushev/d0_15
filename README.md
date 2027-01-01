@@ -1,6 +1,6 @@
 # D0 — Finite Verification Theory
 
-> **External Referee Entry**: Start with [00_CORE_PAPER/REFEREE_PACKAGE.md](00_CORE_PAPER/REFEREE_PACKAGE.md) for the 17-file Lean 4.30 verification spine and 54/54 finite certificates (`GR_closed=false`).
+> **External Referee Entry**: Start with [00_CORE_PAPER/REFEREE_PACKAGE.md](00_CORE_PAPER/REFEREE_PACKAGE.md) for the 17-file Lean 4.30 verification spine and 55/55 finite certificates (`GR_closed=false`).
 
 **[Scientific status · GR_closed=false](02_REGISTRY/STATUS_BOARD.md)**
 
