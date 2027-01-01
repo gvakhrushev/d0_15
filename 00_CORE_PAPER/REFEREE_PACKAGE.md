@@ -1,18 +1,19 @@
 # D0 Referee Entry Package (`GR_closed=false`)
 
-This self-contained entry guide lets an external mathematical referee verify the entire end-to-end **M1 → Condensed Curved Spin-Dirac → 4D GR + Λ + Matter Ward + 12D SM Gauge + PPN** formalization chain in under 15 minutes using **14 core Lean 4.30 files** and a single replay command, without navigating the 1,200+ historical modules in the repository.
+This self-contained entry guide lets an external mathematical referee verify the entire end-to-end **M1 → Condensed Curved Spin-Dirac → 4D GR + Λ + Matter Ward + 12D SM Gauge + PPN** formalization chain in under 15 minutes using **15 core Lean 4.30 files** and a single replay command, without navigating the 1,200+ historical modules in the repository.
 
 > **Epistemic boundary**: `GR_closed=false` (0/16 externally accepted obligations in `02_REGISTRY/gr_assembly/VIEW.md`). Every Lean theorem below is machine-checked with **0 `sorry`, 0 custom `axiom`, 0 `native_decide`**, and every finite certificate uses exact Python standard-library arithmetic. External scientific acceptance of physical premises remains strictly separate from machine verification.
 
 ## 1. Quick Verification Commands (from repository root)
 
 ```bash
-# 1. Build the 14-module core referee spine in Lean 4.30
+# 1. Build the 15-module core referee spine in Lean 4.30
 lake --dir=03_FORMALIZATION build \
   D0.Foundation.QuaternionPriceDeterminant \
   D0.Foundation.GoldenClockHarmonics \
   D0.Foundation.KLEarlyReceiptRigidity \
   D0.Foundation.ProspectiveCostInfoAndTwoTickArrow \
+  D0.Foundation.ForcedExchangeAndUnifiedPrice \
   D0.Condensed.M1CondensedGRBridge \
   D0.Condensed.CurvedCoframePropinquity \
   D0.Condensed.TwoVerifierDeliveryBudgetReductio \
@@ -22,14 +23,14 @@ lake --dir=03_FORMALIZATION build \
   D0.GRClosure.Lattice74ToEinsteinCoreFamily \
   D0.Gauge.CommutingSMGaugeAndSpinDiracWard
 
-# 2. Run all 51 exact finite certificates (pure Python stdlib, ~10s)
+# 2. Run all 52 exact finite certificates (pure Python stdlib, ~10s)
 python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py
 
 # 3. Run full repository integrity, claim-strength, and link checks
 python3 tools/validate_repo.py && python3 tools/check_status_board.py && python3 tools/gr_assembly.py check
 ```
 
-## 2. The 14-Module Logical Spine (Linear Reading Order)
+## 2. The 15-Module Logical Spine (Linear Reading Order)
 
 | # | Stage | Lean 4.30 Module | Key Proved Result | Remaining Open / Conditional Scope |
 |---|---|---|---|---|
@@ -38,6 +39,7 @@ python3 tools/validate_repo.py && python3 tools/check_status_board.py && python3
 | 3 | Golden clock harmonics | [GoldenClockHarmonics.lean](../03_FORMALIZATION/D0/Foundation/GoldenClockHarmonics.lean) | Nonzero golden clock harmonic (`nonzero_clock_harmonic`) | Physical clock calibration remains an external bridge |
 | 4 | KL prefix-code rigidity | [KLEarlyReceiptRigidity.lean](../03_FORMALIZATION/D0/Foundation/KLEarlyReceiptRigidity.lean) | Exact `code_gap` and `paid_interval` bounds from prefix codes | Requires physical access to early receipts |
 | 5 | Prospective `Cost - Info` & arrow | [ProspectiveCostInfoAndTwoTickArrow.lean](../03_FORMALIZATION/D0/Foundation/ProspectiveCostInfoAndTwoTickArrow.lean) | Prospective `Cost - Info` from KL rigidity + two-tick $O(4,\mathbb{Q})$ irreversibility | Physical embedding of $O(4,\mathbb{Q})$ tick operators |
+| 5b | Forced exchange & unified price | [ForcedExchangeAndUnifiedPrice.lean](../03_FORMALIZATION/D0/Foundation/ForcedExchangeAndUnifiedPrice.lean) | Refutes $4xy+x^2$ on faithful physical exchanges, proves sharp necessity of A–D (`escape_A/B/C`), unifies `#716` `Cost - Info` + `74 → 42` + same-record `SectionOperator.RowReadout` | Physical realization of single-port routing and shared evidence remains under external review |
 | 6 | M1 → Condensed bridge | [M1CondensedGRBridge.lean](../03_FORMALIZATION/D0/Condensed/M1CondensedGRBridge.lean) | Sign-duality of $Q_8$ polarity and 4D null cone + `[EffectiveEpi]` descent + sharp negative control | Requires delivery-budget decay (`hdecay`) |
 | 7 | Node 1: Curved coframe propinquity | [CurvedCoframePropinquity.lean](../03_FORMALIZATION/D0/Condensed/CurvedCoframePropinquity.lean) | Position-dependent 4D coframes ($\det g_e = -(\det e)^2$), $\Lambda^{\mathrm{NC}} \le c_{\max}/N \to 0$, crumpled-phase reductios | Diagonal arc-length pullbacks have $R=0$ (lifted in #10) |
 | 8 | Node 2: Two-verifier reductio | [TwoVerifierDeliveryBudgetReductio.lean](../03_FORMALIZATION/D0/Condensed/TwoVerifierDeliveryBudgetReductio.lean) | Discharges `hdecay` by contradiction (`2Δ < Δ`) from asymptotic two-verifier reproducibility | Assumes asymptotic two-verifier access on shared records |
