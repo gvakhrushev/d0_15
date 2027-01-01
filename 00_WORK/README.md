@@ -19,9 +19,9 @@ Use `manifest.json` for the queue and GitHub for live work and evidence.
 A passing check alone cannot establish scientific acceptance or applicability.
 
 [GR coverage](../02_REGISTRY/gr_assembly/README.md#gr-progress) comes from
-the accepted obligations of the existing graph. Each PR gets a comparison
+external acceptance of obligations in the existing graph. Each PR gets a comparison
 with the checked base. At Ready a GR research PR must gain at least one
-mandatory obligation and lose none. Keep its proof, independent decision
+mandatory obligation and lose none. Keep its proof, external decision
 and final application in the same PR. Other PRs have no growth requirement.
 
 [Verified draft material](../02_REGISTRY/gr_assembly/README.md#verified-draft-material)
@@ -36,7 +36,7 @@ driver importing `check_gr_execution` also brings the GR check into scope,
 even if its directory has a neutral name. The comparison reads both Git
 trees and reports the matching source or package README. Use the registered
 task and paths for new research without an explicit reference to §7.
-The summary identifies each recorded reviewer and decision. The digest
+Only external scientific decisions count. Cite primary proofs directly. The digest
 verifies the reviewed material. Reviewer independence and the physical
 argument still require scrutiny.
 

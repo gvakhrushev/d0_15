@@ -7,7 +7,7 @@ owns the argument. [VIEW.md](VIEW.md) is a generated composition overview.
 Claims, proof owners, the work queue and live GitHub execution keep their
 existing authorities. No graph label by itself promotes a scientific claim.
 
-For the [current scientific gate](#current-scientific-gate) use the decisions on the same family.
+For the [current scientific gate](#current-scientific-gate) use the evidence for the same family.
 The [evidence register](../research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) traces the earlier
 questions and calculations. The [22 October notes](#research-notes-from-22-october) retain their dated scope.
 
@@ -76,8 +76,15 @@ Syntactic reachability does not establish the validity of the interpretation.
 
 ## GR progress
 
+The transition from `331544d8a` removes internal decisions and reports
+the full loss of credit. [The withdrawal check](../../tools/gr_withdrawal.py)
+requires the same applications, hypotheses and evidence, deletion of all
+internal decisions and only the stated citation changes in §7 and its index.
+This change can be presented in Draft. It gives no new credit and cannot
+pass the Ready or `--require-increase` checks.
+
 [VIEW.md](VIEW.md) shows the current share of mandatory GR obligations
-discharged by independently accepted applications. For a fixed goal take
+discharged by externally accepted applications. For a fixed goal take
 the union of required steps within a method and the intersection across
 alternative methods. Include the final composition itself. Each distinct
 obligation counts once, including shared prerequisites. The denominator is
@@ -91,6 +98,12 @@ python3 -B tools/gr_assembly.py progress
 python3 -B tools/gr_assembly.py progress --base origin/main --ref HEAD --require-increase
 python3 -B tools/gr_assembly.py progress --cached
 ```
+
+With the shift to external review all 18 applications and two exclusions
+previously credited by internal decisions return to proposed status.
+The score counts external decisions on 16 mandatory obligations. The change
+in score measures withdrawn credit. It changes no physical hypothesis.
+`finish --require-closed` fails while any obligation is outstanding.
 
 The first command lists the open steps and the decision, reviewer and digest
 for each accepted witness. The second compares two Git trees. The third
@@ -286,7 +299,7 @@ squares and choose the axis from the input signs. All sixteen entries
 are checked separately in each of the three planes. This calculation leaves
 cross-coupled completions and disconnected finite-amplitude branches open.
 The programs retain their research status. No application or decision of
-the accepted family changes.
+the proposed family changes.
 
 **Two signs on the same route in [PR 686](https://github.com/gvakhrushev/d0_15/pull/686).**
 The note tests whether a fixed receiver can preserve both signs on
@@ -317,7 +330,7 @@ preparation a single output gives no evidence of whether the old
 letter affected that trial. Repeating a shared input can provide
 statistical evidence. M1 leaves the required observation time open.
 The four receipts cover separate additions. None changes the ledger,
-the calibration of the accepted family or the status of its proof.
+the calibration of the proposed family or the status of its proof.
 
 **Address assignments and the response in [#633](https://github.com/gvakhrushev/d0_15/pull/633).**
 
@@ -371,7 +384,7 @@ on top of [the torus and coframe changes](https://github.com/gvakhrushev/d0_15/p
 It adds 15 Lean files with a draft notice, 18 Python files and an inventory
 of source declarations. The two existing files may only gain the matching
 `EXPLICIT_SUPPORT` rows and generated imports. A change to the underlying
-claims, Lean proof of the reviewed family or historical evidence is outside
+claims, Lean proof of the declared family or historical evidence is outside
 this receipt. The draft has its own hypotheses for the family, the probes
 and the dynamics. Check them before using any of its lemmas.
 
@@ -462,11 +475,10 @@ series B notice. Historical outputs and earlier caveats stay available.
 ## Check the physical application
 
 Follow [one execution](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале)
-from the first receipt to the full price. The [decision for the two questions](reviews/old-signal-and-paid-returns.md)
-identifies the old input and the gain. The [composition decision](reviews/one-history-gr-composition.md)
-uses the same records and physical lift through the forward and reverse limits.
+from the first receipt to the full price. Check the old input and gain
+on the same records and physical lift through the forward and reverse limits.
 [Book 07](../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#the-two-directions-of-the-limit)
-summarizes the estimates. Compare the proposal with the [accepted applications](VIEW.md#obligations).
+summarizes the estimates. Compare the proposal with the [proposed applications](VIEW.md#obligations).
 Run the following commands from the repository root.
 
 ```sh
@@ -507,8 +519,7 @@ It changes no proof input, review, launch permission or closure decision.
 
 The plans below are historical examples for `constitutive` at
 [the pre-review revision](https://github.com/gvakhrushev/d0_15/commit/b301c37378e324cb1cb22a3755c82dfe35cd6f3a).
-After [acceptance](reviews/old-signal-and-paid-returns.md) the dispatcher
-rejects them. Use the [joint calculation above](#which-physical-step-is-still-missing)
+Use the [joint calculation above](#which-physical-step-is-still-missing)
 to check this family without opening a new assignment.
 
 On that earlier revision the first command plans. The second replays the
@@ -962,20 +973,17 @@ result on its own interface when it does not yet transport to
 
 ## Current scientific gate
 
-The [composition decision](reviews/one-history-gr-composition.md) applies
-the [same execution](../research/D0_GR_CLOSURE_CONTRACT_RU.md#одна-история-для-всех-применений)
-to the local regular class in A–D. The exact curved vacuum gives a nonempty
-family. Recovery for each computable regular solution with two scalar fields
-uses the κ limit. The [assembly](VIEW.md#obligations) records the decisions.
-A separate Codex reviewer checked the physical interpretation and analytic limits.
-The Lean consumer remains conditional on `Limits`, `Admission` and `Work`.
+The [M1 analysis](../research/D0_RESEARCH_MAP_RU.md#следует-ли-вакуумное-уравнение-из-одного-m1) derives the sign change that preserves an earlier verdict through any sequence of comparisons.
+The [full lap](../../03_FORMALIZATION/D0/Foundation/ComparisonExchange.lean) bounds the distinctions another internal route must carry on the occupied clock.
+For [one execution](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) the two timed questions
+and the price law supply extra conditions. The exact curved vacuum gives
+a nonempty family. Recovery for each computable regular solution with two
+scalar fields uses the κ limit. The Lean consumer remains conditional on
+`Limits`, `Admission` and `Work`. The [assembly](VIEW.md#obligations)
+tracks external acceptance separately.
 
-The [independent decision](reviews/old-signal-and-paid-returns.md) on
-`two-verdicts-to-constitutive` accepts the two physical inputs from
-[#334](https://github.com/gvakhrushev/d0_15/commit/d55d7243cd820e5790cc4cbe482e645586f25ccc)
-for the [family in §7.7с.6](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале).
 The first receipt tests a common clock charge that the late answer can miss.
-A differentiable test of exact names can [miss a response of 3/16](reviews/sharp-receipts-do-not-select-fields.md).
+A differentiable test of exact names can [miss a response of 3/16](../../90_ARCHIVE/d0_paid_existence_2026_12_21/NECESSITY_RU.md).
 Use both signed changes on the same record.
 
 | What must be established | Decisive comparison |
@@ -987,15 +995,14 @@ With both inputs, check the actual gain and the error in the full dual norm.
 Keep 74 rows until the 32 internal equations have been solved. Check recovery
 on the declared regular class with both scalar readings.
 
-[Equal price on a wave](reviews/central-bill-does-not-fix-matter-response.md) and
-[equal gain on all returns](reviews/same-gain-returns-do-not-fix-source.md)
+[Equal price on a wave](../../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#matter-bill) and
+[equal gain on all returns](../../90_ARCHIVE/d0_strategy_2026_12_21/M1_STATIONARITY_RU.md#no-factor)
 test different premises of `constitutive`. The latter permits a local fee
 with no field input. The change from 54 to 55 active results reserves one
-entry for this second exclusion. It preserves the first decision and its
-evidence. Neither review accepts the proposed application.
+entry for this second exclusion. Both counterexamples retain their original scope.
 
 Run `python3 -B tools/gr_assembly.py firewall` for the ordered inputs and
-`python3 -B tools/gr_assembly.py why constitutive` for the accepted application.
+`python3 -B tools/gr_assembly.py why constitutive` for the proposed application.
 The full digest is available with `python3 -B tools/gr_assembly.py application-digest two-verdicts-to-constitutive`.
 See [all obligations](VIEW.md#obligations) for the scope of further decisions.
 The separate Brinkmann instrument, unrestricted exterior matter and RAW-216
@@ -1095,14 +1102,19 @@ certificate cannot fill a refinement-uniform family premise. A passport cannot
 fill an internal premise. A classification target may consume a scoped no-go;
 that does not discharge the positive GR goal.
 
-The digest command prints the exact acceptance marker. An independent reviewer
-records it in the existing parent/intake artifact, on a published fixed commit:
+The digest command prints the exact acceptance marker. An external reviewer
+records it in the existing parent/intake artifact, on a published fixed commit.
 
 ```text
+External-Reviewer: NAME
 Assembly-Acceptance: APPLICATION-ID DIGEST
 ```
 
-Then set the application review to `accepted`, with that reviewer, digest and
+Place `External-Reviewer: NAME` immediately before each acceptance marker
+on its own line. The name must match `review.by`. Verify independently that
+the reviewer is external and human. The program checks the declaration and
+rejects known automated signatures. It cannot establish identity.
+Then set `review.external` to true and `review.state` to `accepted`, with that reviewer, digest and
 the decision's full ref/path/SHA-256. The reviewer differs from the result owner.
 The marker binds the statement, method, interfaces, maps, source evidence,
 quantifiers, hypothesis map and exact consumed prerequisite contracts. Changing

@@ -49,6 +49,10 @@ def counts(model, state):
     return {"accepted": n, "required": total, "percent": round(100 * n / total, 2)}
 
 
+def review_policy(model):
+    return "historical" if model.get("_legacy_reviews") else "external"
+
+
 def report(model):
     # Only actual, independently validated applications. Never submission or simulations.
     from gr_assembly import evaluate
@@ -61,7 +65,8 @@ def report(model):
         witnesses[name] = {"application": app["id"], "result": app["result"],
                            "reviewer": review["by"], "digest": review["digest"],
                            "decision": review["decision"]}
-    return {"goal": finish.GOAL, **counts(model, state), "witnesses": witnesses,
+    return {"goal": finish.GOAL, **counts(model, state), "review_policy": review_policy(model),
+            "witnesses": witnesses,
             "open": sorted(needed - witnesses.keys()), "assembly_complete": state["goals"][finish.GOAL],
             "scientific_promotion": False}
 
@@ -174,10 +179,13 @@ def research_dependency(paths, new, old):
 
 
 def research_path(path):
+    # Assembly research and decision files remain in scope even if reorganized.
+    assembly = "02_REGISTRY/gr_assembly/"
+    if path.startswith(assembly) and "/" in path[len(assembly):] and not path.startswith(assembly + "examples/"):
+        return True
     if finish.protects(path) or path.startswith((
             guard.SOURCES, *finish.SATELLITES, "03_FORMALIZATION/D0/Gravity/",
-            PILOT + "direct/", PILOT + "open/", SOURCES + "d0_native_execution_domain_2026-10-24/",
-            "02_REGISTRY/gr_assembly/reviews/", "02_REGISTRY/gr_assembly/sources/")):
+            PILOT + "direct/", PILOT + "open/", SOURCES + "d0_native_execution_domain_2026-10-24/")):
         return True
     # Include new GR research notes, archives, proof sources and certificates,
     # even under another branch or an administrative PR title.
@@ -224,8 +232,8 @@ def scope(before, after, paths, task, old):
 def summary(change):
     before, after = change["before"], change["after"]
     def fmt(s):
-        return f'{s["accepted"]}/{s["required"]} ({s["percent"]:.2f}%)'
-    lines = ["## D0 → GR · independently accepted obligations", "",
+        return f'{s["accepted"]}/{s["required"]} ({s["percent"]:.2f}%) · {s["review_policy"]}'
+    lines = ["## D0 → GR · recorded acceptance", "",
              f'**{fmt(before)} → {fmt(after)} · {change["delta_pp"]:+.2f} pp**', "",
              f'Base `{change["base"]}` · checked `{change["ref"]}`',
              f'PR #{change["pr"]} · head `{change["head"]}`',
@@ -236,6 +244,9 @@ def summary(change):
     for kind, side in (("gained", after), ("lost", before)):
         for name in change[kind]:
             witness = side["witnesses"][name]
+            if change["gate"] == "withdrawal":
+                lines.append(f'- Withdrew historical acceptance for `{name}` via `{witness["application"]}`.')
+                continue
             decision = witness["decision"]
             link = f'https://github.com/gvakhrushev/d0_15/blob/{decision["ref"]}/{decision["path"]}'
             lines.append(f'- {kind} `{name}` via [`{witness["application"]}`]({link}) '
@@ -274,7 +285,8 @@ def ci(root):
     elif change["scope"] == "outside":
         gate = "informational"
     elif change["lost"]:
-        gate = "STOP"
+        from gr_withdrawal import is_withdrawal
+        gate = "withdrawal" if pr.get("draft") is True and is_withdrawal(root, base, ref) else "STOP"
     elif change["increased"]:
         gate = "increase"
     else:
@@ -297,5 +309,5 @@ def run(args):
     print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
     if result.get("gate") == "STOP" or (args.require_increase and not result["increased"]):
         finish.stop("accepted GR obligations must strictly increase without losses. "
-                    "Keep the proposal in Draft until its application is independently accepted.")
+                    "Keep the proposal in Draft until its application has external acceptance.")
     return 0

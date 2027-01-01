@@ -124,5 +124,5 @@ for code in (("A","BAA","BB"), ("A",)):
 [single]: https://github.com/gvakhrushev/d0_15/blob/e6c66c28cc952f43f2a4eaca6dfe013968e54259/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D10-D23/one_start/RESULT_RU.md#L170-L198
 [wave]: https://github.com/gvakhrushev/d0_15/blob/e6c66c28cc952f43f2a4eaca6dfe013968e54259/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D10-D23/one_start/RESULT_RU.md#L21-L48
 [prep]: https://github.com/gvakhrushev/d0_15/blob/e6c66c28cc952f43f2a4eaca6dfe013968e54259/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D10-D23/one_start/RESULT_RU.md#L135-L159
-[review]: https://github.com/gvakhrushev/d0_15/blob/e6c66c28cc952f43f2a4eaca6dfe013968e54259/02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md#L13-L56
+[review]: https://github.com/gvakhrushev/d0_15/blob/331544d8a8f5e6605c0e57560f1f23395698a9fa/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#L3218-L3370
 [book]: https://github.com/gvakhrushev/d0_15/blob/e6c66c28cc952f43f2a4eaca6dfe013968e54259/01_BOOKS/BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md#L1693-L1722

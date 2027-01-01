@@ -48,15 +48,21 @@ Trace the proof into [sameFamily](02_REGISTRY/gr_assembly/GRFinish.lean).
 Only `finish --require-closed` tests discharge of the declared GR assembly.
 Public status still requires scientific review.
 
-**Use the reviewed family on revisions where `finish` reports `stop: true`.**
-[§7.7с.6](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) fixes the first handover and the old input comparison.
-Read the [price decision](02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md)
-and [composition decision](02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md).
-The [contact delay](https://github.com/gvakhrushev/d0_15/blob/48cd60ffbfd11c680928a394749c80b2fd14a6d3/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5в-один-старый-ответ-на-действующем-стыке)
-gives a finite equivalence. Its extra detector is outside the reviewed clock.
-Preserve both signs, all 74 coordinates,
-the same gain and both limits when checking the argument. Distinguish the
-independent AI reviews from the conditional Lean theorem and external review.
+**Trace the actual verification.** The [operational argument](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#следует-ли-вакуумное-уравнение-из-одного-m1)
+starts with the assertion and its negation. Assume the proposed relation
+fails. Which contradiction can no longer be reached? Show why that step
+is required by the process itself. A device can test the implication.
+Its clock, memory and permissible questions need their own derivation.
+Trace all internal routes, including alternative memories and late returns,
+and show which yield the same response. Any proposed alternative must
+produce its history, its observers and the required comparison.
+Apply the same test to the proposed proof. For the conditional family read
+[§7.7с.6](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале)
+and the [two limits](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода).
+Preserve both signs, all 74 coordinates, the actual gain and the two limits.
+Lean checks a conditional implication. Do not use agent opinions as evidence
+or record internal decisions as scientific acceptance. Refer directly to
+the argument, controls and proofs. Each acceptance needs an external reviewer.
 
 **Measure the actual change.** Before a GR proof PR goes to Ready, run
 `python3 -B tools/gr_assembly.py progress --base origin/main --require-increase`.
@@ -120,7 +126,7 @@ It connects M1, the verification kernel, theory transfer, Book 03, the
 [physical application](02_REGISTRY/research/D0_GR_PHYSICAL_DYNAMICS_RU.md)
 and the [assembly](02_REGISTRY/gr_assembly/VIEW.md). Check
 [condition C](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md#c-что-именно-склеиваем)
-on the specific family in the assembly. Its scoped acceptance leaves
+on the specific family in the assembly. Its scope leaves
 the public status `GR_closed=false` unchanged.
 
 Use the relevant lookup from the repository root. Replace the example ID or
@@ -136,7 +142,7 @@ python3 -B tools/gr_assembly.py attempts source
 ```
 
 The text search includes the books, selected source studies, GR notes and
-reviews. Use `§07.53` to find a numbered section, `--claim` to check its
+primary evidence. Use `§07.53` to find a numbered section, `--claim` to check its
 registered results, `--graph` for conceptual presuppositions and `--imports`
 for Lean files and their importers.
 Module imports alone do not establish use of a theorem.
@@ -204,7 +210,7 @@ D0's primary object is the verification kernel: distinction, retained record
 and independent comparison without an obligatory external catalogue. The
 programme constructs theory interpretations over that kernel and proves their
 compatible transfer and composition within declared assumptions. General
-relativity is the first specialization. The accepted family has its own native
+relativity is the first specialization. The proposed family has its own native
 source, joint dynamics and refinement. Applying it to another carrier requires
 a proof of transport on the same physical data.
 

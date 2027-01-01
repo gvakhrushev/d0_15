@@ -402,10 +402,11 @@ class ResearchFindTests(unittest.TestCase):
         self.write(finder.STUDIES / "old.md", "# Original\nOld calibration.\n")
         self.write("90_ARCHIVE/other/unrelated.md", "Old calibration.\n")
         self.write("02_REGISTRY/frontier/D0_RESEARCH_MONOGRAPH.md", "# Guide\nOld calibration.\n")
+        # A leftover local review must not appear among the proof sources.
         self.write("02_REGISTRY/gr_assembly/reviews/application.md", "# Review\nOld calibration.\n")
         self.write("05_EXPERIMENTS/CausalIntervals/README.md", "# Data\nOld calibration.\n")
         self.assertEqual([r["heading"] for r in self.rows("old calibration")],
-                         ["Guide", "Review", "Data", "Original"])
+                         ["Guide", "Data", "Original"])
 
     def test_nested_followup_fences_and_literal_query(self):
         self.write(self.check.parent / "notes/RU.md",

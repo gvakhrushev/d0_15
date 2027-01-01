@@ -125,7 +125,7 @@ $$
 [second]: https://github.com/gvakhrushev/d0_15/blob/e6c66c28cc952f43f2a4eaca6dfe013968e54259/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#L3253-L3257
 [origin]: https://github.com/gvakhrushev/d0_15/blob/e6c66c28cc952f43f2a4eaca6dfe013968e54259/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#L3263-L3284
 [late]: https://github.com/gvakhrushev/d0_15/blob/e6c66c28cc952f43f2a4eaca6dfe013968e54259/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#L3286-L3312
-[accept]: https://github.com/gvakhrushev/d0_15/blob/e6c66c28cc952f43f2a4eaca6dfe013968e54259/02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md#L136-L144
+[accept]: https://github.com/gvakhrushev/d0_15/blob/331544d8a8f5e6605c0e57560f1f23395698a9fa/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#L3446-L3464
 [orders]: https://github.com/gvakhrushev/d0_15/blob/e6c66c28cc952f43f2a4eaca6dfe013968e54259/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#L570-L590
 [steps]: https://github.com/gvakhrushev/d0_15/blob/e6c66c28cc952f43f2a4eaca6dfe013968e54259/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#L609-L640
 [empty]: https://github.com/gvakhrushev/d0_15/blob/e6c66c28cc952f43f2a4eaca6dfe013968e54259/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#L270-L286
@@ -142,5 +142,5 @@ $$
 [duration]: https://github.com/gvakhrushev/d0_15/blob/e6c66c28cc952f43f2a4eaca6dfe013968e54259/02_REGISTRY/research/sources/d0_theory_closure_2026-12-25/work/D10-D23/one_start/RESULT_RU.md#L149-L159
 [width]: https://github.com/gvakhrushev/d0_15/blob/e6c66c28cc952f43f2a4eaca6dfe013968e54259/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#L3361-L3368
 [book3]: https://github.com/gvakhrushev/d0_15/blob/e6c66c28cc952f43f2a4eaca6dfe013968e54259/01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#L1137-L1164
-[rulings]: https://github.com/gvakhrushev/d0_15/blob/e6c66c28cc952f43f2a4eaca6dfe013968e54259/02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md#L23-L40
+[rulings]: https://github.com/gvakhrushev/d0_15/blob/331544d8a8f5e6605c0e57560f1f23395698a9fa/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#L3218-L3370
 [linktime]: https://github.com/gvakhrushev/d0_15/blob/e6c66c28cc952f43f2a4eaca6dfe013968e54259/02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#L3382-L3384

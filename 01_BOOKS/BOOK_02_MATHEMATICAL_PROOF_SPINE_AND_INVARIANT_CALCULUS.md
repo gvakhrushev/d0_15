@@ -15,7 +15,7 @@ implements the cut. See [the vocabulary](../02_REGISTRY/VOCABULARY.md).
 - For the finite calculation start at [§02.0](#020-active-mathematical-spine) and use [§02.CVFT.v5](#02cvftv5-refined-feedback-bounds-and-compressed-pole-discipline) to bound the truncation error.
 - For the graph spectrum start at [§02.18.4](#02184-the-zone-matrix-m-and-its-active-spectrum). Check the basis and normalization before transferring a mode.
 - For action and gravity follow the measured operation into [Book 03 §03.27](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0327-applying-the-action-to-gravity) and [Book 07 §07.0](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#070-from-verification-to-the-field-equations).
-  The [price](../02_REGISTRY/gr_assembly/reviews/old-signal-and-paid-returns.md) and [composition](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) reviews cover one family in [§7 of the GR contract](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений). Another carrier needs its own physical transport. The public status remains `GR_closed=false`.
+  The [price calculation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#как-прежний-приёмник-проверяет-оплату) and [both limits](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) use the same [physical preparation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале). Another carrier needs its own physical transport. The public status remains `GR_closed=false`.
 
 
 ## 02.0 Active mathematical spine
@@ -2580,7 +2580,7 @@ A [`D0.Matter.StrictSelectorCertificate`](../03_FORMALIZATION/D0/Matter/FiniteSe
   model, spin-2 projector, curvature truncation,
   spectral-action coefficient and Einstein equation. Follow
   [the two exchanges](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) on the same record into
-  [the two signs and actual gain](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md#L11-L29) before using the limits of
+  [the two signs and actual gain](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) before using the limits of
   [§7](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений). A different carrier requires an application of [§02.3](#023-proof-ownership-rule).
 
 
@@ -2690,7 +2690,7 @@ An interior patch with a collar needs a boundary estimate or controlled smooth i
 
 The [two-leg calculation](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) uses centred differences for a different purpose. It estimates derivatives of smooth interpolants with a controlled error. No inverse inequality over arbitrary grid data is used. In particular the pure second difference has symbol $-4\sin^2(\pi k_\mu/n)/h^2$. Squaring the centred first difference instead would lose the alternating mode even on a single axis.
 
-The [review for one family](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md#L63-L74) starts with the original signed comparisons. Its volume-weighted estimate contains $74 N_D h^4 O(\sqrt h)$, which vanishes for $N_D=O(h^{-4})$. The earlier contribution requires a separate bound. This argument on smooth probes does not invert the centred gradient.
+The [calculation for one family](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#L3384-L3396) starts with the original signed comparisons. Its volume-weighted estimate contains $74 N_D h^4 O(\sqrt h)$, which vanishes for $N_D=O(h^{-4})$. The earlier contribution requires a separate bound. This argument on smooth probes does not invert the centred gradient.
 
 ## 02.43 A word refinement with a fixed graph fiber
 

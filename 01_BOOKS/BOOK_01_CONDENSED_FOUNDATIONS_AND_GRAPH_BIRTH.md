@@ -2660,7 +2660,7 @@ At the [source revision](https://github.com/gvakhrushev/d0_15/blob/66386793c6d1a
 
 **A return that conceals its own error.** In the [old-letter comparison](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#действительная-проверка-прежней-буквы), the old socket is reconnected at the output of the second exchange $W$ in the first pass $V$. Its holder has no copy of the old letter and cannot see the other socket. With the other visible data fixed, let $AB$ become $BA$ and $BB$ stay $BB$. The holder sees B in both cases but owes different answers. The two error probabilities of any randomized binary decision sum to one, giving worst-case error at least $1/2$.
 
-A second pass restores the input even after a wrong first answer. In the [reviewed family](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) the first return is already testable. [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0327-applying-the-action-to-gravity) also uses the times of delivery to charge work. The old letter and the absolute scale of the price are tested in separate repetitions on the same protocol.
+A second pass restores the input even after a wrong first answer. In the [two-pass experiment](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) the first return is already testable. [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0327-applying-the-action-to-gravity) also uses the times of delivery to charge work. The old letter and the absolute scale of the price are tested in separate repetitions on the same protocol.
 
 ### The cost of replacing an experiment
 

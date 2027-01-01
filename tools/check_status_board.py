@@ -35,7 +35,7 @@ def main():
         if phrase not in board:
             raise SystemExit(f'Stale status board, expected {phrase!r}')
     apps = json.loads((REG / 'gr_assembly/applications.json').read_text())['applications']
-    expected = {a['obligation'] for a in apps if a['review']['state'] == 'accepted'
+    expected = {a['obligation'] for a in apps if a['review']['state'] in {'proposed', 'accepted'}
                 and a['result'] in {'two-verdicts-same-clock-price', 'one-history-operational-realization'}}
     expected.update(r['claim_id'] for r in claims
                     if r['book'] == 'BOOK_04' and r['release_status'] == 'PROOF-TARGET')

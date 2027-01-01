@@ -2,10 +2,10 @@
 
 For current work, start with the [research map](D0_RESEARCH_MAP_RU.md).
 Use the [ledger](../RESEARCH_LEDGER.md#current-gravity-closure-map) for
-the scope of the accepted family, the [claim registry](../claims.csv)
+the scope of the proposed family, the [claim registry](../claims.csv)
 for release status and the [work manifest](../../00_WORK/manifest.json)
 for assignments. The [current assembly](../gr_assembly/VIEW.md) and
-[review decision](../gr_assembly/reviews/one-history-gr-composition.md)
+[full derivation](D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале)
 describe the application on one family. External review remains open.
 
 **Reading the November index.** The [original index](https://github.com/gvakhrushev/d0_15/blob/1be4675a064a68eea457f65b67e2f2c65b80f38b/02_REGISTRY/research/RESEARCH_INDEX.md)

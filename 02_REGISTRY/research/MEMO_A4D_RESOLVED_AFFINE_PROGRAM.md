@@ -8,7 +8,7 @@
 exact source pins in the [assembly](../gr_assembly/README.md#current-scientific-gate).
 
 Start with the [architecture](#architectural-objective) and the [M1 test for necessity](#necessity-from-m1-and-independent-verification).
-For the integrated GR result see [the accepted family](#current-route-to-general-relativity).
+For the integrated GR result see [the declared family](#current-route-to-general-relativity).
 Read the dated sections and their open questions at the revisions they describe.
 
 ## 25 October — ACTUAL original CAR2 source and global-time Book Born memory, not a fitted Einstein action
@@ -218,7 +218,7 @@ suffice without unique microscopic dynamics.
 | Pass from the entire recorded history to its Euler source | [Original full128 C1 rate theorem](A4D_ORIGINAL_FULL128_UNIQUE_STATIONARY_CQ_RATE_AND_FINITE_ENTROPY_BRACKETS_2026_10_22.md#8-strong-whole-history-first-source-limit-including-the-actual-paid-initial-prefix) proves source error O(n^(-1/2)) on a compact primitive chart, including the paid nonstationary prefix and fixed finite retained RIGHT. [Whole-process consumer section 13](A4D_ORIGINAL_BOOK_BOOLEAN_TRACE_CLOCK_AND_GLOBAL_EINSTEIN_2026_10_22.md#13-the-original-full128-whole-history-first-source-limit-is-now-supplied) retains the true lift/gain and complete Book-source binding. |
 | Use invariant classification after establishing its native hypotheses | Golden-scale and Lovelock routes below can determine an equation class. They are alternative sufficient routes, not permission to impose a desired symmetry or add a new universal prerequisite. |
 
-For an application outside the [accepted family](#current-route-to-general-relativity),
+For an application outside the [declared family](#current-route-to-general-relativity),
 identify the missing operation, source term, variation or transport. Show
 how it changes the parent proof and which earlier results still apply.
 Independent conditional work keeps its declared scope. A general physical
@@ -684,14 +684,14 @@ argument and chooses a missing substitution from its boundary.
 
 | Goal / existing owner | Reuse now | Missing output and method | Closure / next use |
 |---|---|---|---|
-| Verification foundation: `verification_core` | Accepted composed record/future kernel in `VerificationCore.lean`, with explicit Sigma witnesses | Apply the proved carrier and coding interface to the chosen native realization; no new generic kernel proof | The generic premise is supplied and consumed by `TheoryTransfer.lean`; physical representation hypotheses remain explicit |
-| Generic theorem reuse: `theory_transfer` | Accepted finite-program and semantic-assertion transfer in `TheoryTransfer.lean`, with actual run/readout bridges | Supply GR's concrete interpretation maps, every imported regime premise and any required native-test coverage | The generic premise is supplied; `gr_operational_realization` still owns the physical application |
+| Verification foundation: `verification_core` | Composed record/future kernel in `VerificationCore.lean`, with explicit Sigma witnesses | Apply the proved carrier and coding interface to the chosen native realization; no new generic kernel proof | The generic premise is supplied and consumed by `TheoryTransfer.lean`; physical representation hypotheses remain explicit |
+| Generic theorem reuse: `theory_transfer` | Conditional finite-program and semantic-assertion transfer in `TheoryTransfer.lean`, with actual run/readout bridges | Supply GR's concrete interpretation maps, every imported regime premise and any required native-test coverage | The generic premise is supplied; `gr_operational_realization` still owns the physical application |
 | Native continuation: `constitutive`, `native_sector` | Prospective no-detour/Bellman, all327 conditional-current law, minimal-memory and typed Golden results | Derive actual full Cost/Info and native requirements, including why continuation is required or idle is not optimal; use structural bounds/variational identities or physical equivalence | Supply the previously assumed selection/admission premise, with complete price, clocks, history and real variations; no fitted selector |
 | Physical source: existing `contrast_refinement_transfer`, `matter_source_ward`, `on_shell_stationarity`, `physical_constraints` | Owned six-face tester, source-weld, P25 obstruction, regularity and stationary-shell results | Apply those tests to the derived complete law; retain hidden/even/preparation/work/clock terms and genuine internal stationary elimination | The same action's source and physical equations meet the declared GR interface |
 | Joint dynamics and limit: `gauge_range`, `joint_nonlinear_solve`, `soundness`, `recovery` | Existing curved solutions, connection sheets, Ward and response/refinement estimates | Prove only missing joint rows, bounds or transports on one fixed smooth-metric refining family | Controlled soundness and recovery on the stated nonempty curved class |
 | Common realization: `gr_operational_realization`, `gr_architectural_closure` | The preceding exact applications and unchanged `positive_gr` | Identify concrete witnesses or prove structure-preserving transport | One complete native GR theorem; then reuse the same architecture for other theories |
 
-The accepted `mv_tangent_span` and `primitive_jet_composition` applications
+The proposed `mv_tangent_span` and `primitive_jet_composition` applications
 now supply two reusable generic inputs to this route. The first identifies
 the Hermitian annihilator/span equivalence; the second supplies ordered
 residual composition and the exact first-jet identity for moving intertwiners.
@@ -699,7 +699,7 @@ Its numerical derivative bound keeps the shared-intertwiner hypothesis.
 Use their pinned applications in the [assembly](../gr_assembly/VIEW.md) and
 instantiate them on the actual native operators, admitted tangents and
 preparation/test maps. That physical identification belongs to the existing
-source/realization obligations; the two accepted generic statements are not
+source/realization obligations; the two generic statements are not
 new work for the next wave.
 
 ### Initial focus for the next agent wave
@@ -771,7 +771,7 @@ The current #334 input is [the exact whole-HJR interior root](A4D_EXACT_CURVED_W
 and the [relational compact-execution/source composition](A4D_RELATIONAL_COMPACT_EXECUTION_AND_EXACT_SOURCE_SYNTHESIS_2026_10_20.md).
 Their preparation, complete-price selection and uniform-refinement assumptions
 remain explicit. Use the [primary native synthesis](MEMO_A4D_JOINT_RESPONSE_DECOUPLING_MICROSTRUCTURE.md)
-for these results; they do not reopen the accepted generic foundation or transfer.
+for these results; they do not reopen the generic foundation or transfer.
 
 The complete preceding 2,591-line native route is preserved byte-for-byte at
 [07f2f2b15b7050a612d0075aa73db8dc46087a95](https://github.com/gvakhrushev/d0_15/blob/07f2f2b15b7050a612d0075aa73db8dc46087a95/02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md).
@@ -896,16 +896,21 @@ GR, the open parent or raw216.
 
 ## Current route to general relativity
 
-The [assembly](../gr_assembly/VIEW.md) accepts one family on the [local scope A–D](A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md).
+The [operational question from M1](D0_RESEARCH_MAP_RU.md#следует-ли-вакуумное-уравнение-из-одного-m1) remains open.
+Two comparisons of the same verdict fix its transport. On an occupied lap
+a change in the count of retained signs forces a full word of distinctions
+on other paths if every earlier claim is still open to challenge. Follow
+their origin and the first use of each claim in the proof itself.
+The [local scope A–D](A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md)
+adds the physical task in [§7.7с.6](D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале).
 [Book 03](../../01_BOOKS/BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price)
-derives the price for the two specified questions. [Book 07](../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#the-two-directions-of-the-limit)
+derives the price for two specified questions. [Book 07](../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#the-two-directions-of-the-limit)
 uses both signs of 74 independent changes and recovers every computable
-regular solution in scope. The [review of the composition](../gr_assembly/reviews/one-history-gr-composition.md)
-binds these steps to one history. Run `python3 -B tools/gr_assembly.py finish --require-closed`
-to verify the stopping condition.
+regular solution in scope under these assumptions. Check the proposed
+applications and external decisions with `python3 -B tools/gr_assembly.py finish`.
 
 The CAR construction and earlier strategies below retain their own questions.
-They do not add prerequisites to the accepted family. RAW-216 is separate.
+They do not add prerequisites to the declared family. RAW-216 is separate.
 
 <a id="current-composition-exact-car-source-and-the-remaining-full-book-valuation"></a>
 

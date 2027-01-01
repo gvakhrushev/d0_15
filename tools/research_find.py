@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Find claims, book sections, GR results, citations, prerequisites and Lean imports locally.
 
-Use gr_assembly.py for reviewed applications and pilot_status.py for pilot work.
+Use gr_assembly.py for applications and pilot_status.py for pilot work.
 This reader neither executes the sources nor interprets a citation as acceptance.
 """
 from __future__ import annotations
@@ -51,7 +51,6 @@ def documents(root: Path):
              *sorted((root / BOOKS).glob("BOOK_*.md")),
              root / REGISTRY / "frontier/D0_RESEARCH_MONOGRAPH.md",
              root / REGISTRY / "RESEARCH_LEDGER.md", root / RESEARCH / "D0_RESEARCH_MAP_RU.md",
-             *sorted((root / REGISTRY / "gr_assembly/reviews").glob("*.md")),
              root / "05_EXPERIMENTS/CausalIntervals/README.md", *sorted((root / STUDIES).glob("*.md"))]
     for path in paths:
         if path.is_file() and path.resolve().is_relative_to(root):

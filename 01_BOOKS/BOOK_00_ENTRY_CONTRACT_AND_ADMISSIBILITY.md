@@ -16,7 +16,7 @@ excludes a compulsory outside list of answers. [Vocabulary](../02_REGISTRY/VOCAB
 | What does the verification contract imply? | [The protocol and its counterexamples](#003e-popperian-bootstrap-falsifiability-forces-the-functional-tuple) |
 | What makes a solution unique? | [Proof by contradiction](#method-forcing-by-contradiction-not-enumeration) and [the proof protocol](#the-admissible-proof-protocol) |
 | Where does a physical model enter? | [Book 01](BOOK_01_CONDENSED_FOUNDATIONS_AND_GRAPH_BIRTH.md) builds one support. [Book 03](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md) assigns dynamics. |
-| What does the GR result cover? | [One admitted family](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#070-from-verification-to-the-field-equations) gives a local Einstein system with two scalar fields. [Test the missing energy equation](#0018-a-worked-test-of-the-gravity-claim) and [check the scope of acceptance](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0513-current-inherited-priority-gates). |
+| What does the GR result cover? | [One admitted family](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#070-from-verification-to-the-field-equations) gives a local Einstein system with two scalar fields. [Test the missing energy equation](#0018-a-worked-test-of-the-gravity-claim) and [check the hypotheses](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0513-current-inherited-priority-gates). |
 
 ## 00.16 Active entry contract
 
@@ -70,7 +70,7 @@ Use the statement that matches the question. [Independent verification](#0019-in
 3. To apply a transferred theorem to the physical process, establish
   its hypotheses on the same preparation, retained record and clock.
 
-The [review of one GR family](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) checks step 3 under A–D. A new task needs its own application.
+The [GR construction](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#одна-история-для-всех-применений) illustrates step 3 for one family under A–D. A new task needs its own application.
 For instance, a code reproducing today's bit may discard the order of yesterday's operations.
 If a future test asks about that order, the code already fails step 1.
 
@@ -407,7 +407,7 @@ Even a unique shortest description within a coding convention leaves the dynamic
 
 ## 00.7 Relation to established physics
 
-These arrows indicate proposed interpretations. They require maps and hypotheses. The [one-family GR argument](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) has its own direct construction.
+These arrows indicate proposed interpretations. They require maps and hypotheses. The [one-family GR argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) has its own direct construction.
 
 ```math
 \mathrm{D0}\overset{\mathcal D_Q}{\longrightarrow}\mathrm{QM/QFT}\overset{\mathcal D_C}{\longrightarrow}\text{classical physics, GR or cosmology}.
@@ -659,7 +659,7 @@ For the [BAO example](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md), separate t
 A physical comparison requires a map with a specified domain. The [joint interpretation](../03_FORMALIZATION/D0/Bridge/InterpretationSpine.lean#L174-L245) packages renormalization, spectral, cosmological and gauge readouts. It uses one **supplied calibration record** for $H_0,G_N,\Lambda$, leaving the dimensionless core unchanged. [Smooth interpolation and the limit restriction](../03_FORMALIZATION/D0/Bridge/InterpretationSpine.lean#L281-L293) enter as hypotheses. Comparison with measurements is external (`D0-INTERPRETATION-SPINE-001`).
 
 - Standard Model and QFT: dressing and operator-comparison languages after finite support and response are fixed.
-- The [gravity application](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md) carries one paid history through the joint equations and both directions of the refinement limit.
+- The [gravity application](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) carries one paid history through the joint equations and both directions of the refinement limit.
 - [F-theory and carrier geometry](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0418-external-carrier-and-stringf-theory-comparison) require an explicit match of orientation, chirality and observations.
 - Cosmology: survey readout of archive pressure and finite-window transfer.
 - Collider physics: transition probability, area section, luminosity/PDF/cuts/detector pipeline.
@@ -740,7 +740,7 @@ For comparison with another theory, specify the carrier, observable and units on
 
 ## 00.14a Theory-improvement rule: no decorative layer
 
-An improvement resolves a concrete ambiguity. For a finite selector, identify its candidate set and explain how a tie is excluded. In [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0410-ckm-basis-selection-and-mixing), uniqueness at a fixed origin leaves the origin to be selected. A spin-2 quotient alone leaves the nonlinear dynamics open. See the [independent argument for one GR family](../02_REGISTRY/gr_assembly/reviews/one-history-gr-composition.md).
+An improvement resolves a concrete ambiguity. For a finite selector, identify its candidate set and explain how a tie is excluded. In [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0410-ckm-basis-selection-and-mixing), uniqueness at a fixed origin leaves the origin to be selected. A spin-2 quotient alone leaves the nonlinear dynamics open. See the [conditional derivation for one GR family](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление).
 
 **Which part of a payment can be checked?** Compare two represented states in the same experiment with the same tests. Three questions require different evidence.
 

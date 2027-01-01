@@ -265,12 +265,14 @@ import D0.Foundation.CascadeFullForcingSynthesis
 import D0.Foundation.CascadeInterlockScale
 import D0.Foundation.CascadeTerminalCount
 import D0.Foundation.CascadeTopologicalShellAttachment
+import D0.Foundation.ComparisonExchange
 import D0.Foundation.ConcreteIndependentDetectionRepairSemantics
 import D0.Foundation.ConcreteRepairForcingCanonicity
 import D0.Foundation.ContinuumAsInverseLimit
 import D0.Foundation.CurrentDataComparisonCanonicity
 import D0.Foundation.CurrentDataFactorization
 import D0.Foundation.DetectionCapabilityBoundary
+import D0.Foundation.DirectedObjections
 import D0.Foundation.EndogenousActionQuantum
 import D0.Foundation.EquivariantM1
 import D0.Foundation.FrobeniusDivision3D
@@ -289,6 +291,7 @@ import D0.Foundation.M1CascadeSceneNoGo
 import D0.Foundation.M1ClassAdmissibility
 import D0.Foundation.M1CoreSaturation
 import D0.Foundation.M1Predicate
+import D0.Foundation.M1QuadraticReadout
 import D0.Foundation.M1RepairObservationalQuotient
 import D0.Foundation.M1RieszRepresentationGap
 import D0.Foundation.M1Universality

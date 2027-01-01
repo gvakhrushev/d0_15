@@ -62,12 +62,8 @@ establishing the physical tangent class and proving the source/Ward map remain
 separate work. This application does not discharge `matter_source_ward`,
 `native_sector`, the original raw terminal or GR.
 
-The application is now `accepted` for `mv_tangent_span` only. The independent
-[decision](../../../gr_assembly/reviews/lean-memory-tangent-span-to-mv-slot.md)
-is pinned at `16b07f9fb6abae4369e2457e28f9a0e20254b992` and binds the exact
-application digest. The separate actual Lean integration build also passed,
-as recorded below. Queue retirement and this accepted substitution complete
-the original bounded worker; physical instantiation remains open.
+The proof is proposed for `mv_tangent_span`. The [assembly](../../../gr_assembly/VIEW.md)
+tracks the application separately from the module build below.
 
 ## CONTROL changes
 
@@ -117,9 +113,3 @@ compiled the release closure on published head
 successfully on 2026-10-20 at 10:51:50 UTC; its log records `D0.All`
 and `Build completed successfully (4551 jobs)`. This was an executed build,
 not a skipped workflow step. Ready guards on that head also passed.
-
-The later acceptance commit changes only the pinned review, application review
-block and generated/documentation views; all formalization inputs remain
-byte-identical to that compiled head. The accepted application discharges
-`mv_tangent_span`; the previously accepted C2 obligation stays accepted.
-`matter_source_ward`, native dynamics and GR retain their existing open scope.
