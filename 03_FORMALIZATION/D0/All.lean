@@ -314,6 +314,7 @@ import D0.Foundation.ObservableCompletionCanonicity
 import D0.Foundation.Omega8Center
 import D0.Foundation.PartitionAlgebra
 import D0.Foundation.PhysicalComparisonRepresentation
+import D0.Foundation.PhysicalExchangeNecessity
 import D0.Foundation.PopperianBootstrap
 import D0.Foundation.ProspectiveCostInfoAndTwoTickArrow
 import D0.Foundation.ProspectiveExecution
@@ -354,6 +355,7 @@ import D0.GRClosure.NonlinearCurved4DGR
 import D0.GRClosure.NonlinearMeshLift
 import D0.GRClosure.Q8EYMBianchi
 import D0.GRClosure.R5CliffordFockDichotomy
+import D0.GRClosure.RAW216ConcreteClosureBridge
 import D0.GRClosure.RAW216StencilThreshold
 import D0.GRClosure.RNdSThermodynamicsExtremal
 import D0.GRClosure.RealizationPrototype

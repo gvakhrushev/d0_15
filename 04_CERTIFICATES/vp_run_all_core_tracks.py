@@ -72,6 +72,7 @@ CORE_TRACK_CERTIFICATES: list[tuple[str, str]] = [
     ("Step 2", "vp_step2_operational_work_from_m1.py"),
     ("Step 3", "vp_step3_newton_g_anomaly_audit.py"),
     ("Forced", "vp_forced_exchange_and_unified_price.py"),
+    ("RAW216", "vp_physical_exchange_and_raw216_bridge.py"),
 ]
 
 
