@@ -3,6 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Tactic
 import D0.GRClosure.CoreFamily
+import D0.Condensed.SectionResidual
 import D0.Condensed.TwoVerifierDeliveryBudgetReductio
 import D0.Condensed.EinsteinSpectralClosureAndScalars
 
@@ -347,6 +348,326 @@ theorem twoVerifier_discharges_coreFamily
       linarith [show ‖(F.stage t n).lift‖ ≤ 1 from this ▸ hlift_norm]
     exact le_trans (mul_le_mul h1 hnorm (norm_nonneg _) (by norm_num)) le_rfl
   exact ⟨hLimits, hAdmission, hWork, F.sameFamily hLimits hAdmission hWork⟩
+
+/-! ## Part 2B: Genuine 74 → 42 Multi-Component Carrier & Same-Record `SectionResidual` Lift Bound -/
+
+/-- The 74-component per-cell carrier `V₇₄ = ℝ⁴² × ℝ³²` splitting the 42 surviving exterior
+    degrees of freedom (`16 coframe + 24 average connection + 2 mask scales`) from the 32
+    eliminated internal degrees of freedom (`8 origin displacements + 24 relative connections`). -/
+abbrev Carrier74 := (Fin 42 → ℝ) × (Fin 32 → ℝ)
+
+/-- The 42-component surviving Einstein-sector quotient space `W₄₂ = ℝ⁴²`. -/
+abbrev Quotient42 := Fin 42 → ℝ
+
+/-- Continuous linear projection `π : ℝ⁴² × ℝ³² → ℝ⁴²` dropping the 32 internal variables. -/
+noncomputable def project74To42 : Carrier74 →L[ℝ] Quotient42 :=
+  ContinuousLinearMap.fst ℝ Quotient42 (Fin 32 → ℝ)
+
+/-- Interior algebraic elimination map `ι : ℝ⁴² → ℝ³²` implementing the `4×` origin-shift
+    amplification `y_A = 4 η w_A` from `internal_32_unique_solution` across the 32 internal slots. -/
+noncomputable def internal32LiftMap : Quotient42 →L[ℝ] (Fin 32 → ℝ) :=
+  ContinuousLinearMap.pi fun j : Fin 32 =>
+    (4 : ℝ) • ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 42 => ℝ) ⟨j.1, by omega⟩
+
+/-- Nontrivial continuous linear right-inverse lift `L : ℝ⁴² → ℝ⁴² × ℝ³²`,
+    `L(w) = (w, internal32LiftMap w)`, coupling exterior gradients to the 32 internal modes. -/
+noncomputable def lift42To74 : Quotient42 →L[ℝ] Carrier74 :=
+  (ContinuousLinearMap.id ℝ Quotient42).prod internal32LiftMap
+
+/-- `project74To42 ∘ lift42To74 = id` on `ℝ⁴²` (`lift42To74` is an exact right inverse). -/
+theorem lift42To74_rightInverse : Function.RightInverse lift42To74 project74To42 := by
+  intro w
+  rfl
+
+/-- **Exact Operator Norm of the 42 → 74 Interior Lift (`‖L‖ = 4 > 1`)**:
+    Unlike the trivial `V = W = ℝ` identity lift (`‖id‖ = 1`), the coupled `74 → 42` lift
+    has exact operator norm `4`, strictly amplifying residuals by `1 + ‖L‖ = 5` on the same record. -/
+theorem lift42To74_norm_eq_four : ‖lift42To74‖ = 4 := by
+  apply le_antisymm
+  · refine ContinuousLinearMap.opNorm_le_bound _ (by norm_num) (fun w => ?_)
+    rw [Prod.norm_def]
+    refine max_le ?_ ?_
+    · have hw : 0 ≤ ‖w‖ := norm_nonneg w
+      change ‖w‖ ≤ 4 * ‖w‖
+      linarith
+    · rw [pi_norm_le_iff_of_nonneg (by positivity)]
+      intro j
+      change ‖(4 : ℝ) * w ⟨j.1, by omega⟩‖ ≤ 4 * ‖w‖
+      rw [norm_mul, Real.norm_of_nonneg (by norm_num)]
+      exact mul_le_mul_of_nonneg_left (norm_le_pi_norm w ⟨j.1, by omega⟩) (by norm_num)
+  · let w₁ : Quotient42 := fun _ => 1
+    have hw₁ : ‖w₁‖ = 1 := by
+      apply le_antisymm
+      · rw [pi_norm_le_iff_of_nonneg zero_le_one]
+        intro _; simp [w₁]
+      · have h0 := norm_le_pi_norm w₁ ⟨0, by omega⟩
+        simp [w₁] at h0 ⊢
+    have hle := lift42To74.le_opNorm w₁
+    rw [hw₁, mul_one] at hle
+    have hge : (4 : ℝ) ≤ ‖lift42To74 w₁‖ := by
+      rw [Prod.norm_def]
+      refine le_trans ?_ (le_max_right _ _)
+      change (4 : ℝ) ≤ ‖internal32LiftMap w₁‖
+      have h0 := norm_le_pi_norm (internal32LiftMap w₁) ⟨0, by omega⟩
+      have hval : ‖internal32LiftMap w₁ ⟨0, by omega⟩‖ = 4 := by
+        change ‖(4 : ℝ) * w₁ ⟨0, by omega⟩‖ = 4
+        simp [w₁]
+      linarith
+    exact le_trans hge hle
+
+/-- First-coordinate readout functional on `W₄₂ = ℝ⁴²`. -/
+noncomputable def eval0W42 : Quotient42 →L[ℝ] ℝ :=
+  ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 42 => ℝ) ⟨0, by omega⟩
+
+/-- Full 42-component Einstein-sector source functional on `W₄₂ = ℝ⁴²`:
+    `source42 src w = ∑ i : Fin 42, src i * w i`, faithfully sensitive to every component `i : Fin 42`. -/
+noncomputable def source42 (src : Quotient42) : Quotient42 →L[ℝ] ℝ :=
+  ∑ i : Fin 42, (src i) • ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 42 => ℝ) i
+
+lemma source42_apply (src w : Quotient42) :
+    source42 src w = ∑ i : Fin 42, src i * w i := by
+  simp [source42, ContinuousLinearMap.sum_apply, smul_eq_mul]
+
+lemma abs_le_source42_norm (src : Quotient42) (i : Fin 42) :
+    |src i| ≤ ‖source42 src‖ := by
+  let ei : Quotient42 := fun j => if j = i then 1 else 0
+  have hei : ‖ei‖ ≤ 1 := by
+    rw [pi_norm_le_iff_of_nonneg zero_le_one]
+    intro j
+    by_cases h : j = i <;> simp [ei, h]
+  have heval : source42 src ei = src i := by
+    rw [source42_apply, Finset.sum_eq_single i]
+    · simp [ei]
+    · intro j _ hj; simp [ei, hj]
+    · intro hi; exact absurd (Finset.mem_univ i) hi
+  calc |src i| = ‖source42 src ei‖ := by rw [heval, Real.norm_eq_abs]
+    _ ≤ ‖source42 src‖ * ‖ei‖ := (source42 src).le_opNorm ei
+    _ ≤ ‖source42 src‖ * 1 := mul_le_mul_of_nonneg_left hei (norm_nonneg _)
+    _ = ‖source42 src‖ := mul_one _
+
+lemma source42_norm_le_sum (src : Quotient42) :
+    ‖source42 src‖ ≤ ∑ i : Fin 42, |src i| := by
+  refine ContinuousLinearMap.opNorm_le_bound _ (Finset.sum_nonneg fun _ _ => abs_nonneg _) (fun w => ?_)
+  rw [Real.norm_eq_abs, source42_apply]
+  calc |∑ i : Fin 42, src i * w i|
+      ≤ ∑ i : Fin 42, |src i * w i| := Finset.abs_sum_le_sum_abs _ _
+    _ = ∑ i : Fin 42, |src i| * |w i| := by simp [abs_mul]
+    _ ≤ ∑ i : Fin 42, |src i| * ‖w‖ := by
+        refine Finset.sum_le_sum fun i _ => ?_
+        exact mul_le_mul_of_nonneg_left (by simpa [Real.norm_eq_abs] using norm_le_pi_norm w i) (abs_nonneg _)
+    _ = (∑ i : Fin 42, |src i|) * ‖w‖ := (Finset.sum_mul _ _ _).symm
+
+/-- Concrete multi-component `74 → 42` `Stage` on `V = ℝ⁴² × ℝ³²`, `W = ℝ⁴²` with
+    nontrivial lift `lift42To74` (`‖lift‖ = 4`), full 42-component `source42 src`, and
+    delivery discrepancy `S.normResidual turn` driven by a `TwoPassDeliveryStage` `S`. -/
+noncomputable def coupled74Stage (S : TwoPassDeliveryStage) (src : Fin 42 → ℝ)
+    (turn : S.I → Bool → Bool) : Stage where
+  V := Carrier74
+  W := Quotient42
+  paid := (S.gain • (source42 src).comp project74To42) +
+    ((S.gain * S.normResidual turn) • (eval0W42.comp project74To42))
+  source := source42 src
+  gain := S.gain
+  project := project74To42
+  lift := lift42To74
+
+/-- **Same-Record `SectionResidual.RowReadout` Witness for `coupled74Stage`**:
+    Constructs an explicit `SectionOperator.RowReadout (coupled74Stage S src turn) 1` on the
+    exact same `TwoPassDeliveryStage` record with `budget = 1` and `tail = excluded.card / gain`,
+    coupling the delivery-budget bound directly into `SectionResidual` without external assumptions. -/
+noncomputable def coupled74RowReadout (S : TwoPassDeliveryStage) (src : Fin 42 → ℝ)
+    (turn : S.I → Bool → Bool) (hadm : S.AdmissibleTurn turn) :
+    D0.Condensed.SectionOperator.RowReadout (coupled74Stage S src turn) 1 where
+  a := fun j => if j = 0 then S.normResidual turn else 0
+  cut := 0
+  budget := 1
+  nonnegative := zero_le_one
+  tail := (S.excluded.card : ℝ) / S.gain
+  decay := by
+    refine tendsto_atTop_of_eventually_const (i₀ := 1) ?_
+    intro j hj
+    have hne : j ≠ 0 := by omega
+    simp [hne]
+  bound := by
+    intro j _
+    by_cases hj : j = 0
+    · subst hj
+      simpa using S.admissible_normResidual_le_budget turn hadm
+    · simp only [hj, ↓reduceIte, abs_zero]
+      exact div_nonneg (Nat.cast_nonneg _) (le_of_lt S.hgain_pos)
+  read := by
+    intro v hv
+    refine ⟨fun j => if j = 0 then v.1 ⟨0, by omega⟩ else 0, ?_, ?_⟩
+    · intro n
+      by_cases hn : n = 0
+      · subst hn; simp
+      · have h0mem : 0 ∈ Finset.range n := Finset.mem_range.mpr (Nat.pos_of_ne_zero hn)
+        rw [Finset.sum_eq_single 0]
+        · simp only [↓reduceIte, Real.rpow_one]
+          have h1 : |v.1 ⟨0, by omega⟩| ≤ ‖v.1‖ := by
+            simpa [Real.norm_eq_abs] using norm_le_pi_norm v.1 ⟨0, by omega⟩
+          have h2 : ‖v.1‖ ≤ ‖v‖ := norm_fst_le v
+          linarith
+        · intro j _ hj; simp [hj]
+        · intro hnot; exact absurd h0mem hnot
+    · have htsum : (∑' j : ℕ, (if j = 0 then S.normResidual turn else 0) *
+          (if j = 0 then v.1 ⟨0, by omega⟩ else 0)) =
+          S.normResidual turn * v.1 ⟨0, by omega⟩ := by
+        rw [tsum_eq_single 0]
+        · simp
+        · intro j hj; simp [hj]
+      rw [htsum, Finset.range_zero, Finset.sum_empty, sub_zero]
+      have hg : S.gain ≠ 0 := ne_of_gt S.hgain_pos
+      have hdiff : ((coupled74Stage S src turn).normalized - (coupled74Stage S src turn).pull) v =
+          S.normResidual turn * v.1 ⟨0, by omega⟩ := by
+        unfold Stage.normalized Stage.pull coupled74Stage
+        generalize source42 src = f
+        simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.add_apply,
+          ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply,
+          project74To42, ContinuousLinearMap.coe_fst', eval0W42,
+          ContinuousLinearMap.proj_apply, smul_eq_mul]
+        field_simp [hg]
+        ring
+      rw [hdiff]
+
+/-- Multi-component 74-probe / 42-equation `CoreFamily (Fin 42) (Fin 74)` whose stages live
+    on `V = ℝ⁴² × ℝ³²` and `W = ℝ⁴²` with nontrivial right-inverse lift `‖lift42To74‖ = 4`. -/
+noncomputable def coupled74CoreFamily (stages : ℕ → TwoPassDeliveryStage) :
+    CoreFamily (Fin 42) (Fin 74) where
+  Tape := ℝ × (ℕ → (Fin 42 → ℝ)) ×
+    (∀ n, { tr : (stages n).I → Bool → Bool // (stages n).AdmissibleTurn tr })
+  Field := ℝ × (Fin 42 → ℝ)
+  Reading := ℝ × ℝ
+  readingPossible := fun q => |q.1| ≤ q.2
+  readingBound := fun q => |q.1| ≤ q.2
+  readingEquiv := fun _ => Iff.rfl
+  issued := fun t => ∀ n, ∀ i : Fin 42, |t.2.1 n i| ≤ 1 / ((n : ℝ) + 1)
+  liftCandidate := fun _ => True
+  tends := fun t x => t.1 = x.1 ∧ Tendsto t.2.1 atTop (𝓝 x.2)
+  curved := fun x => 0 < 48 * x.1 ^ 2
+  equation := fun x i => x.2 i = 0
+  extraCopies := fun _ _ => 0
+  question := fun t n _ i _ => (t.2.1 n ⟨i.1 % 42, Nat.mod_lt _ (by omega)⟩, 1 / ((n : ℝ) + 1))
+  stage := fun t n => coupled74Stage (stages n) (t.2.1 n) (t.2.2 n).1
+
+/-- **Same-Record 74 → 42 Multi-Component Discharge Theorem (`‖lift‖ = 4`, `1 + ‖lift‖ = 5`)**:
+    Discharges `CoreFamily.Limits`, `CoreFamily.Admission`, `CoreFamily.Work`, and
+    `CoreFamily.Conclusion` on `coupled74CoreFamily stages : CoreFamily (Fin 42) (Fin 74)`
+    using `SectionOperator.work_of_row_error` and `SectionOperator.sameFamily_of_row_error`
+    with exact nontrivial lift norm `‖lift42To74‖ = 4` on the same execution record. -/
+theorem coupled74_discharges_coreFamily
+    (stages : ℕ → TwoPassDeliveryStage)
+    (hrepro : AsymptoticTwoVerifierReproducibility stages) :
+    (coupled74CoreFamily stages).Limits ∧
+    (coupled74CoreFamily stages).Admission ∧
+    (coupled74CoreFamily stages).Work ∧
+    (coupled74CoreFamily stages).Conclusion := by
+  let F := coupled74CoreFamily stages
+  have hdecay := delivery_budget_decay_from_two_verifier_reproducibility stages hrepro
+  have hbudget_tendsto : Tendsto (fun n => ((stages n).excluded.card : ℝ) / (stages n).gain)
+      atTop (𝓝 0) := by
+    rw [Metric.tendsto_atTop]
+    intro ε hε
+    rcases hdecay ε hε with ⟨N₁, hN₁⟩
+    refine ⟨max N₁ 1, fun n hn => ?_⟩
+    have hge1 : 1 ≤ n := le_trans (le_max_right N₁ 1) hn
+    have hpos : 0 < n := Nat.lt_of_lt_of_le Nat.zero_lt_one hge1
+    have hlt := hN₁ n (le_trans (le_max_left N₁ 1) hn) hpos
+    have hnn : 0 ≤ ((stages n).excluded.card : ℝ) / (stages n).gain :=
+      div_nonneg (Nat.cast_nonneg _) (le_of_lt (stages n).hgain_pos)
+    rw [Real.dist_eq, sub_zero, abs_of_nonneg hnn]
+    exact hlt
+  have hinv_tendsto : Tendsto (fun n : ℕ => (1 : ℝ) / ((n : ℝ) + 1)) atTop (𝓝 0) :=
+    tendsto_one_div_add_atTop_nhds_zero_nat
+  have hproj_norm : ‖project74To42‖ ≤ 1 := by
+    refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun v => ?_)
+    rw [one_mul, Prod.norm_def]
+    exact le_max_left _ _
+  have defaultTurns : ∀ n, { tr : (stages n).I → Bool → Bool // (stages n).AdmissibleTurn tr } :=
+    fun n => ⟨(stages n).turnPos, (stages n).turnPos_admissible⟩
+  have hLimits : F.Limits := by
+    refine ⟨⟨(1, fun _ => 0), show (0 : ℝ) < 48 * (1 : ℝ) ^ 2 by norm_num, fun _ => rfl⟩,
+      ?_, ?_, ?_, ?_⟩
+    · refine ⟨(1, fun _ _ => 1, defaultTurns), (1, fun _ => 1), ⟨rfl, tendsto_const_nhds⟩, ?_⟩
+      intro hsol
+      exact one_ne_zero (hsol ⟨0, by omega⟩)
+    · intro t htests
+      unfold CoreFamily.small
+      refine squeeze_zero (fun n => by positivity) (fun n => ?_)
+        (by simpa only [mul_zero] using hinv_tendsto.const_mul (210 : ℝ))
+      have hpull_norm : ‖(F.stage t n).pull‖ ≤ 42 * ((1 : ℝ) / ((n : ℝ) + 1)) := by
+        change ‖(source42 (t.2.1 n)).comp project74To42‖ ≤ 42 * ((1 : ℝ) / ((n : ℝ) + 1))
+        calc ‖(source42 (t.2.1 n)).comp project74To42‖
+            ≤ ‖source42 (t.2.1 n)‖ * ‖project74To42‖ :=
+              ContinuousLinearMap.opNorm_comp_le _ _
+          _ ≤ ‖source42 (t.2.1 n)‖ * 1 :=
+              mul_le_mul_of_nonneg_left hproj_norm (norm_nonneg _)
+          _ = ‖source42 (t.2.1 n)‖ := mul_one _
+          _ ≤ ∑ i : Fin 42, |t.2.1 n i| := source42_norm_le_sum (t.2.1 n)
+          _ ≤ ∑ _i : Fin 42, ((1 : ℝ) / ((n : ℝ) + 1)) := by
+              refine Finset.sum_le_sum fun i _ => ?_
+              have hq := htests n 0 ⟨i.1, by omega⟩ false
+              have hmod : i.1 % 42 = i.1 := Nat.mod_eq_of_lt i.2
+              simpa [F, coupled74CoreFamily, hmod] using hq
+          _ = 42 * ((1 : ℝ) / ((n : ℝ) + 1)) := by simp
+      have hlift : 1 + ‖(F.stage t n).lift‖ = 5 := by
+        change 1 + ‖lift42To74‖ = 5
+        rw [lift42To74_norm_eq_four]; norm_num
+      rw [hlift]
+      calc (5 : ℝ) * ‖(F.stage t n).pull‖
+          ≤ 5 * (42 * ((1 : ℝ) / ((n : ℝ) + 1))) := mul_le_mul_of_nonneg_left hpull_norm (by norm_num)
+        _ = 210 * ((1 : ℝ) / ((n : ℝ) + 1)) := by ring
+    · intro t x htends hsrc i
+      have hi_le : ∀ n, |t.2.1 n i| ≤ ‖(F.stage t n).source‖ :=
+        fun n => abs_le_source42_norm (t.2.1 n) i
+      have hnorm0 : Tendsto (fun n => |t.2.1 n i|) atTop (𝓝 0) :=
+        squeeze_zero (fun _ => abs_nonneg _) hi_le hsrc
+      have ht0 : Tendsto (fun n => t.2.1 n i) atTop (𝓝 0) :=
+        tendsto_zero_iff_norm_tendsto_zero.mpr hnorm0
+      have htx : Tendsto (fun n => t.2.1 n i) atTop (𝓝 (x.2 i)) :=
+        (tendsto_pi_nhds.mp htends.2) i
+      exact tendsto_nhds_unique htx ht0
+    · intro x hsol
+      have hx0 : x.2 = fun _ => 0 := funext hsol
+      refine ⟨(x.1, fun _ _ => 0, defaultTurns), trivial, ⟨rfl, ?_⟩, ?_⟩
+      · rw [hx0]; exact tendsto_const_nhds
+      · intro n _ _ _
+        simp only [F, coupled74CoreFamily, abs_zero]
+        positivity
+  have hAdmission : F.Admission := by
+    refine ⟨?_, ?_⟩
+    · intro t hiss n _ i _
+      exact hiss n ⟨i.1 % 42, Nat.mod_lt _ (by omega)⟩
+    · intro t _ htests n i
+      have hq := htests n 0 ⟨i.1, by omega⟩ false
+      have hmod : i.1 % 42 = i.1 := Nat.mod_eq_of_lt i.2
+      simpa [F, coupled74CoreFamily, hmod] using hq
+  let hrow : ∀ t : F.Tape, ∀ n : ℕ,
+      D0.Condensed.SectionOperator.RowReadout (F.stage t n) 1 :=
+    fun t n => coupled74RowReadout (stages n) (t.2.1 n) (t.2.2 n).1 (t.2.2 n).2
+  have hrow_tendsto : ∀ t : F.Tape,
+      Tendsto (fun n => (1 + ‖(F.stage t n).lift‖) *
+        ((hrow t n).tail * (hrow t n).budget ^ (1 : ℝ)⁻¹)) atTop (𝓝 0) := by
+    intro t
+    have hsimp : (fun n => (1 + ‖(F.stage t n).lift‖) *
+        ((hrow t n).tail * (hrow t n).budget ^ (1 : ℝ)⁻¹)) =
+        (fun n => (5 : ℝ) * (((stages n).excluded.card : ℝ) / (stages n).gain)) := by
+      funext n
+      have hlift : ‖(F.stage t n).lift‖ = 4 := lift42To74_norm_eq_four
+      have htail : (hrow t n).tail = ((stages n).excluded.card : ℝ) / (stages n).gain := rfl
+      have hbud : (hrow t n).budget = 1 := rfl
+      rw [hlift, htail, hbud, inv_one, Real.rpow_one, mul_one]
+      norm_num
+    rw [hsimp]
+    simpa only [mul_zero] using hbudget_tendsto.const_mul (5 : ℝ)
+  have hWork : F.Work :=
+    D0.Condensed.SectionOperator.work_of_row_error (p := 1) (F := F) zero_lt_one le_rfl
+      (fun _ n => (stages n).hgain_pos) (fun _ _ => lift42To74_rightInverse) hrow hrow_tendsto
+  have hConc : F.Conclusion :=
+    D0.Condensed.SectionOperator.sameFamily_of_row_error (p := 1) (F := F) zero_lt_one le_rfl
+      hLimits hAdmission (fun _ n => (stages n).hgain_pos) (fun _ _ => lift42To74_rightInverse)
+      hrow hrow_tendsto
+  exact ⟨hLimits, hAdmission, hWork, hConc⟩
 
 /-! ## Part 3: Cross-Depth `κ_n` Calibration & Cassini PPN Falsifier for `Φ₀, Φ₁₅` -/
 
