@@ -65,6 +65,8 @@ CORE_TRACK_CERTIFICATES: list[tuple[str, str]] = [
     ("Track 42", "vp_track42_m1_operational_inevitability_gr.py"),
     ("Track 43", "vp_track43_m1_emergent_quadratic_metric.py"),
     ("Track 44", "vp_track44_m1_equivalence_geodesic.py"),
+    ("Track 45", "vp_track45_m1_riemann_bianchi_newtonian_gw.py"),
+    ("Track 46", "vp_track46_m1_nonlinear_birkhoff_friedmann_raychaudhuri.py"),
 ]
 
 

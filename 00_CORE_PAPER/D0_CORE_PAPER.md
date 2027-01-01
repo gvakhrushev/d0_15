@@ -946,7 +946,29 @@ Levi-Civita connection uniqueness (Koszul formula for arbitrary symmetric
 invertible 4D metrics), equivalence of Euler–Lagrange proper-time
 stationarity with the geodesic equation, covariant stress-energy
 conservation ($\nabla^\mu T_{\mu\nu} = 0$) from diffeomorphism invariance,
-and unified composition across Tracks 41–44. These
+and unified composition across Tracks 41–44; and
+[M1RiemannBianchiNewtonianAndGW](../03_FORMALIZATION/D0/Condensed/M1RiemannBianchiNewtonianAndGW.lean)
+formalizes the curvature, Bianchi, weak-field Newtonian, and
+gravitational-wave M1 reductio covering the 4D Riemann tensor and First
+Bianchi identity, Differential Second Bianchi and contracted Bianchi
+identities forcing the Einstein trace coefficient $c = -1/2$ via an
+explicit metric-compatible witness with $\nabla_0 R \neq 0$, the static
+weak-field limit forcing Eddington PPN $\gamma = 1$, Poisson's equation
+and Einstein coupling $\kappa = 8\pi G_N$, Newtonian free-fall
+$a^i = -\partial_i \Phi$ from the geodesic equation, exact 2-polarization
+($e_+$, $e_\times$) TT gravitational-wave decomposition with
+$D(D-3)/2 = 2 \iff D = 4$, and unified composition across Tracks 41–45; and
+[M1NonlinearSolutionsBirkhoffFriedmannAndRaychaudhuri](../03_FORMALIZATION/D0/Condensed/M1NonlinearSolutionsBirkhoffFriedmannAndRaychaudhuri.lean)
+formalizes the exact nonlinear regime M1 reductio covering spherical
+vacuum Birkhoff/Schwarzschild–Kottler uniqueness ($f(r) = 1 - 2M/r - \Lambda r^2/3$
+and $A(r) B(r) = 1$ via the Mean Value Theorem) and the unique null photon
+sphere ($r = 3M$), exact 4D FLRW Friedmann equations implying covariant
+continuity ($\dot\rho + 3H(\rho + p) = 0$), acceleration ($a'' > 0 \iff \rho + 3p < 0$),
+and ideal-fluid scaling exponents ($n = 3$ dust, $n = 4$ radiation), the
+nonlinear 4D Raychaudhuri focusing bound ($T < 3/(-\theta_0)$) with sharp
+vacuum blow-up, Schwarzschild horizon regularity ($A(2M) = 0$,
+$K(2M) = 3/(4M^4) > 0$), first law ($T\,dS/dM = 1$), Smarr coefficient
+uniqueness ($\alpha = 2$), and unified composition across Tracks 41–46. These
 modules check the algebraic, variational, and condensed wiring inside
 `D0.Condensed`; physical apparatus identification and external review
 remain open (`GR_closed=false`).
