@@ -123,4 +123,85 @@ theorem entanglement_equilibrium_iff_einstein_00
     right
     linarith
 
+/-! ## Part 2: General Finite Causal Poset `ε`-Nets & Chronological Doubling Precompactness -/
+
+/-- General Lorentzian reverse triangle inequality on an arbitrary causal poset `(X, le)`. -/
+structure GeneralCausalPoset {X : Type*} (le : X → X → Prop) (τ : X → X → ℝ) : Prop where
+  nonneg : ∀ x y, le x y → 0 ≤ τ x y
+  rev_triangle : ∀ x y z, le x y → le y z → τ x y + τ y z ≤ τ x z
+
+/-- General `ε`-net approximation of a target Lorentzian time-separation `τ_true` by a discrete
+    causal poset separation `τ_disc` on an arbitrary index set `X` (Mondino–Sämann `2504.10380`). -/
+structure GeneralCausalNet {X : Type*} (le : X → X → Prop) (ε : ℝ)
+    (τ_true τ_disc : X → X → ℝ) : Prop where
+  hε_nonneg : 0 ≤ ε
+  disc_causal : GeneralCausalPoset le τ_disc
+  distortion : ∀ x y : X, |τ_disc x y - τ_true x y| ≤ ε
+
+/-- Quantitative `3ε` reverse-triangle defect on every causal 3-chain `x ≤ y ≤ z` in `X`. -/
+theorem general_causal_net_rev_triangle_defect
+    {X : Type*} {le : X → X → Prop} {ε : ℝ} {τ_true τ_disc : X → X → ℝ}
+    (hnet : GeneralCausalNet le ε τ_true τ_disc)
+    {x y z : X} (hxy : le x y) (hyz : le y z) :
+    τ_true x y + τ_true y z ≤ τ_true x z + 3 * ε := by
+  have h1 := (abs_le.mp (hnet.distortion x y)).1
+  have h2 := (abs_le.mp (hnet.distortion y z)).1
+  have h3 := (abs_le.mp (hnet.distortion x z)).2
+  linarith [hnet.disc_causal.rev_triangle x y z hxy hyz]
+
+/-- **General Poset Limit Theorem**: Any sequence of finite `ε_n`-nets on `(X, le)` with `ε_n → 0`
+    transfers both nonnegativity and the Lorentzian reverse triangle inequality to `τ_true` on
+    every causal pair and 3-chain simultaneously. -/
+theorem general_causal_net_limit_preserves_poset
+    {X : Type*} {le : X → X → Prop} {τ_true : X → X → ℝ}
+    {ε : ℕ → ℝ} {τ_disc : ℕ → X → X → ℝ}
+    (hnets : ∀ n, GeneralCausalNet le (ε n) τ_true (τ_disc n))
+    (hε_zero : Tendsto ε atTop (nhds 0)) :
+    GeneralCausalPoset le τ_true := by
+  refine ⟨?_, ?_⟩
+  · intro x y hxy
+    have hlim : Tendsto (fun n => -ε n) atTop (nhds 0) := by
+      simpa using hε_zero.neg
+    refine le_of_tendsto_of_tendsto hlim tendsto_const_nhds (Eventually.of_forall fun n => ?_)
+    have hb := (abs_le.mp ((hnets n).distortion x y)).2
+    linarith [(hnets n).disc_causal.nonneg x y hxy]
+  · intro x y z hxy hyz
+    have hlim : Tendsto (fun n => τ_true x z + 3 * ε n) atTop (nhds (τ_true x z)) := by
+      simpa using (hε_zero.const_mul 3).const_add (τ_true x z)
+    refine le_of_tendsto_of_tendsto tendsto_const_nhds hlim (Eventually.of_forall fun n => ?_)
+    exact general_causal_net_rev_triangle_defect (hnets n) hxy hyz
+
+/-- **Chronological Doubling Covering Bound (Precompactness Criterion)**:
+    If a refinement tower of causal-diamond covering numbers `cov : ℕ → ℕ` satisfies a uniform
+    chronological doubling constant `D` (`cov (k + 1) ≤ D * cov k`), then `cov k ≤ cov 0 * D ^ k`
+    for all scales `k`. -/
+theorem chronological_doubling_covering_bound
+    (cov : ℕ → ℕ) (D : ℕ) (hdoub : ∀ k, cov (k + 1) ≤ D * cov k) :
+    ∀ k : ℕ, cov k ≤ cov 0 * D ^ k := by
+  intro k
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    calc cov (k + 1) ≤ D * cov k := hdoub k
+      _ ≤ D * (cov 0 * D ^ k) := Nat.mul_le_mul_left D ih
+      _ = cov 0 * D ^ (k + 1) := by ring
+
+/-- Any finite causal poset `X` covered by `m` causal diamonds each of cardinality `≤ M`
+    has total cardinality `≤ m * M`. -/
+theorem finite_poset_diamond_cover_card_le
+    {X : Type*} [Fintype X] [DecidableEq X]
+    {m M : ℕ} (B : Fin m → Finset X)
+    (hcover : ∀ x : X, ∃ i : Fin m, x ∈ B i)
+    (hsize : ∀ i : Fin m, (B i).card ≤ M) :
+    Fintype.card X ≤ m * M := by
+  have huniv : (Finset.univ : Finset X) ⊆ Finset.univ.biUnion B := by
+    intro x _
+    rcases hcover x with ⟨i, hi⟩
+    exact Finset.mem_biUnion.mpr ⟨i, Finset.mem_univ i, hi⟩
+  calc Fintype.card X = (Finset.univ : Finset X).card := rfl
+    _ ≤ (Finset.univ.biUnion B).card := Finset.card_le_card huniv
+    _ ≤ ∑ i : Fin m, (B i).card := Finset.card_biUnion_le
+    _ ≤ ∑ _i : Fin m, M := Finset.sum_le_sum fun i _ => hsize i
+    _ = m * M := by simp
+
 end D0.Condensed.CausalDiamondNetBridge

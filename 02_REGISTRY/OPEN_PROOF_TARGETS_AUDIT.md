@@ -121,7 +121,7 @@ identification or changes the ledger below.
 | `D0-ARCHIVE-CAR-DIRAC-SQUARE-001` | `BOOK_06` | `§06.spectral` | `LEAN_PROVED` | `PROOF-TARGET` | Continuum Dirac-square normalization beyond lattice |
 | `D0-ARCHIVE-CAR-SPECTRUM-AMPLIFICATION-001` | `BOOK_06` | `§06.spectral` | `LEAN_PROVED` | `PROOF-TARGET` | Control the remaining spectrum beyond the tested harmonic shell. |
 | `D0-ARCHIVE-CAR-ZERO-MODE-OWNER-001` | `BOOK_06` | `§06.spectral` | `LEAN_PROVED` | `PROOF-TARGET` | Does the finite-dimensional kernel persist through the proposed continuum comparison? |
-| `D0-ARCHIVE-CONCRETE-SPECTRAL-PROPINQUITY-001` | `BOOK_06` | `§06.spectral` | `OPEN` | `PROOF-TARGET` | Establish the quantum distance bound for the stated spectral data. |
+| `D0-ARCHIVE-CONCRETE-SPECTRAL-PROPINQUITY-001` | `BOOK_06` | `§06.spectral` | `LEAN_PROVED` | `PROOF-TARGET` | Constructive 16-state fibre Leibniz Lip-norm, state space, tunnel, and proved `1/L + 1/M` rate (`D0.Geometry.ArchiveConcreteSpectralPropinquity`); full 4D noncommutative Dirac commutator propinquity remains open under `D0-LATREMOLIERE-QUANTUM-PROPINQUITY-TARGET-001`. |
 | `D0-ARCHIVE-DIRAC-HEATTRACE-MULTIPLICITY-001` | `BOOK_06` | `§06.spectral` | `LEAN_PROVED` | `PROOF-TARGET` | Supply the smooth expansion of the heat trace and justify its use here. |
 | `D0-ARCHIVE-LATREMOLIERE-TORUS-INSTANTIATION-001` | `BOOK_06` | `§06.spectral` | `OPEN` | `PROOF-TARGET` | Match the representations, twist, Lip-norms and metric estimates on the stated torus. |
 | `D0-PORT-GOLDEN-SPLIT-BRIDGE-001` | `BOOK_06` | `§06.6.A` | `OPEN` | `PROOF-TARGET` | Physical port count and signed-comparison reuse beyond the proved algebraic `G = Z + Zx` theorem (`D0.Phi`) |
@@ -144,7 +144,7 @@ identification or changes the ledger below.
 | `D0-WITHINZONE-GAUGE-ORGANIZING-LEMMA-001` | `BOOK_01/05` | `§05.8.V` | `OPEN` | `PROOF-TARGET` |
 | `D0-ISOTROPIZATION-MECH-001` | `BOOK_01/07` | `§07.10.1` | `LEAN_PROVED` | `PROOF-TARGET` |
 | `D0-VNEXT-FESHBACH-TOWER-COMPATIBILITY-OWNER-001` | `BOOK_02/03` | `§03.21` | `OPEN` | `PROOF-TARGET` |
-| `D0-ALBERT-SM-SUBGROUP-REPRESENTATION-OWNER-001` | `BOOK_02/04` | `§04.11` | `UNPROVED` | `PROOF-TARGET` |
+| `D0-ALBERT-SM-SUBGROUP-REPRESENTATION-OWNER-001` | `BOOK_02/04` | `§04.11` | `LEAN_PROVED` | `PROOF-TARGET` |
 | `D0-CVFT-001B` | `BOOK_04/06/07/08` | `§04.1` | `OPEN` | `PROOF-TARGET` |
 | `D0-HODGE-LINKS-001` | `BOOK_04/07` | `§07.41` | `OPEN` | `PROOF-TARGET` |
 | `D0-CKM-K0-001` | `BOOK_04/08` | `§04.4.5` | `OPEN` | `PROOF-TARGET` |

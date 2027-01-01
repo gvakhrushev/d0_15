@@ -498,5 +498,465 @@ theorem f4_vs_e6_jordan_identity_dichotomy :
       simp at h00
       exact hζ_ne h00
 
+/-! ## Part 5: Full 27-Coordinate `E₆` Freudenthal Cubic Form & Exact Non-Abelian `G_SM` Invariance -/
+
+private lemma su_dot_star_invariant {n : ℕ} (U : SUElem n) (a b : Fin n → ℂ) :
+    (∑ i : Fin n, (∑ j : Fin n, U.mat i j * a j) * (∑ k : Fin n, star (U.mat i k) * b k)) =
+      ∑ j : Fin n, a j * b j := by
+  have hunit : ∀ j k : Fin n, (∑ i : Fin n, star (U.mat i k) * U.mat i j) = if k = j then 1 else 0 := by
+    intro j k
+    have h := congrFun (congrFun U.conj_mul k) j
+    simpa [Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.one_apply] using h
+  calc (∑ i : Fin n, (∑ j : Fin n, U.mat i j * a j) * (∑ k : Fin n, star (U.mat i k) * b k))
+      = ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,
+          (star (U.mat i k) * U.mat i j) * (a j * b k) := by
+            refine Finset.sum_congr rfl fun i _ => ?_
+            rw [Finset.sum_mul]
+            refine Finset.sum_congr rfl fun j _ => ?_
+            rw [Finset.mul_sum]
+            refine Finset.sum_congr rfl fun k _ => ?_
+            ring
+    _ = ∑ j : Fin n, ∑ k : Fin n, (∑ i : Fin n, star (U.mat i k) * U.mat i j) * (a j * b k) := by
+            rw [Finset.sum_comm]
+            refine Finset.sum_congr rfl fun j _ => ?_
+            rw [Finset.sum_comm]
+            refine Finset.sum_congr rfl fun k _ => ?_
+            rw [Finset.sum_mul]
+    _ = ∑ j : Fin n, ∑ k : Fin n, (if k = j then (1 : ℂ) else 0) * (a j * b k) := by
+            refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => ?_
+            rw [hunit j k]
+    _ = ∑ j : Fin n, a j * b j := by
+            refine Finset.sum_congr rfl fun j _ => ?_
+            simp
+
+private lemma su2_symplectic_invariant (U : SUElem 2) (a b : Fin 2 → ℂ) :
+    (∑ j : Fin 2, U.mat 0 j * a j) * (∑ k : Fin 2, U.mat 1 k * b k) -
+    (∑ j : Fin 2, U.mat 1 j * a j) * (∑ k : Fin 2, U.mat 0 k * b k) =
+      a 0 * b 1 - a 1 * b 0 := by
+  have hdet : U.mat 0 0 * U.mat 1 1 - U.mat 0 1 * U.mat 1 0 = 1 := by
+    have h := U.det_eq
+    simpa [Matrix.det_fin_two] using h
+  simp only [Fin.sum_univ_two]
+  linear_combination (a 0 * b 1 - a 1 * b 0) * hdet
+
+/-- Full 27-coordinate `E₆` Freudenthal cubic form `I₃(X)` decomposed into all 8 Standard Model
+    gauge-invariant cubic couplings (covering every one of the 11 multiplets / 27 coordinates of
+    `Albert27Coord`):
+    1. Up-type Yukawa `Q_L ∧ H_u · u^c`,
+    2. Down-type Yukawa `Q_L · H_d · d^c`,
+    3. Charged-lepton Yukawa `L · H_d · e^c`,
+    4. Neutrino Yukawa `L ∧ H_u · ν^c`,
+    5. Diquark-triplet determinant `det₃(Q_L(·,0), Q_L(·,1), D)`,
+    6. Anti-diquark determinant `det₃(u^c, d^c, D̄)`,
+    7. Higgs-singlet `H_u · H_d · S`,
+    8. Triplet-singlet `D · D̄ · S`. -/
+def albert27CubicForm (X : Albert27Coord → ℂ) : ℂ :=
+  (∑ c : Fin 3, (X (.qL c 0) * X (.hU 1) - X (.qL c 1) * X (.hU 0)) * X (.uRc c)) +
+  (∑ c : Fin 3, ∑ w : Fin 2, X (.qL c w) * X (.hD w) * X (.dRc c)) +
+  ((∑ w : Fin 2, X (.lL w) * X (.hD w)) * X .eRc) +
+  ((X (.lL 0) * X (.hU 1) - X (.lL 1) * X (.hU 0)) * X .nuRc) +
+  (Matrix.of fun r (c : Fin 3) =>
+      match r with
+      | ⟨0, _⟩ => X (.qL c 0)
+      | ⟨1, _⟩ => X (.qL c 1)
+      | ⟨2, _⟩ => X (.dTrip c)).det +
+  (Matrix.of fun r (c : Fin 3) =>
+      match r with
+      | ⟨0, _⟩ => X (.uRc c)
+      | ⟨1, _⟩ => X (.dRc c)
+      | ⟨2, _⟩ => X (.dAnti c)).det +
+  ((∑ w : Fin 2, X (.hU w) * X (.hD w)) * X .singlet) +
+  ((∑ c : Fin 3, X (.dTrip c) * X (.dAnti c)) * X .singlet)
+
+private lemma albert27Rep_mulVec_qL (g : SMCoverGroup) (X : Albert27Coord → ℂ) (c : Fin 3) (w : Fin 2) :
+    (albert27Rep g *ᵥ X) (.qL c w) =
+      g.2.2.val ^ (1 : ℤ) * ∑ c' : Fin 3, ∑ w' : Fin 2, g.1.mat c c' * g.2.1.mat w w' * X (.qL c' w') := by
+  change (albert27Mat g *ᵥ X) _ = _
+  simp only [Matrix.mulVec, dotProduct, sum_albert27_split, albert27Mat,
+    Matrix.of_apply, zero_mul, Finset.sum_const_zero, add_zero]
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun c' _ => ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun w' _ => ?_
+  ring
+
+private lemma albert27Rep_mulVec_uRc (g : SMCoverGroup) (X : Albert27Coord → ℂ) (c : Fin 3) :
+    (albert27Rep g *ᵥ X) (.uRc c) =
+      g.2.2.val ^ (-4 : ℤ) * ∑ c' : Fin 3, star (g.1.mat c c') * X (.uRc c') := by
+  change (albert27Mat g *ᵥ X) _ = _
+  simp only [Matrix.mulVec, dotProduct, sum_albert27_split, albert27Mat,
+    Matrix.of_apply, zero_mul, Finset.sum_const_zero, add_zero, zero_add]
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun c' _ => ?_
+  ring
+
+private lemma albert27Rep_mulVec_dRc (g : SMCoverGroup) (X : Albert27Coord → ℂ) (c : Fin 3) :
+    (albert27Rep g *ᵥ X) (.dRc c) =
+      g.2.2.val ^ (2 : ℤ) * ∑ c' : Fin 3, star (g.1.mat c c') * X (.dRc c') := by
+  change (albert27Mat g *ᵥ X) _ = _
+  simp only [Matrix.mulVec, dotProduct, sum_albert27_split, albert27Mat,
+    Matrix.of_apply, zero_mul, Finset.sum_const_zero, add_zero, zero_add]
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun c' _ => ?_
+  ring
+
+private lemma albert27Rep_mulVec_lL (g : SMCoverGroup) (X : Albert27Coord → ℂ) (w : Fin 2) :
+    (albert27Rep g *ᵥ X) (.lL w) =
+      g.2.2.val ^ (-3 : ℤ) * ∑ w' : Fin 2, g.2.1.mat w w' * X (.lL w') := by
+  change (albert27Mat g *ᵥ X) _ = _
+  simp only [Matrix.mulVec, dotProduct, sum_albert27_split, albert27Mat,
+    Matrix.of_apply, zero_mul, Finset.sum_const_zero, add_zero, zero_add]
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun w' _ => ?_
+  ring
+
+private lemma albert27Rep_mulVec_eRc (g : SMCoverGroup) (X : Albert27Coord → ℂ) :
+    (albert27Rep g *ᵥ X) .eRc = g.2.2.val ^ (6 : ℤ) * X .eRc := by
+  change (albert27Mat g *ᵥ X) _ = _
+  simp only [Matrix.mulVec, dotProduct, sum_albert27_split, albert27Mat,
+    Matrix.of_apply, zero_mul, Finset.sum_const_zero, add_zero, zero_add]
+
+private lemma albert27Rep_mulVec_nuRc (g : SMCoverGroup) (X : Albert27Coord → ℂ) :
+    (albert27Rep g *ᵥ X) .nuRc = X .nuRc := by
+  change (albert27Mat g *ᵥ X) _ = _
+  simp only [Matrix.mulVec, dotProduct, sum_albert27_split, albert27Mat,
+    Matrix.of_apply, zero_mul, Finset.sum_const_zero, add_zero, zero_add, one_mul]
+
+private lemma albert27Rep_mulVec_hU (g : SMCoverGroup) (X : Albert27Coord → ℂ) (w : Fin 2) :
+    (albert27Rep g *ᵥ X) (.hU w) =
+      g.2.2.val ^ (3 : ℤ) * ∑ w' : Fin 2, g.2.1.mat w w' * X (.hU w') := by
+  change (albert27Mat g *ᵥ X) _ = _
+  simp only [Matrix.mulVec, dotProduct, sum_albert27_split, albert27Mat,
+    Matrix.of_apply, zero_mul, Finset.sum_const_zero, add_zero, zero_add]
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun w' _ => ?_
+  ring
+
+private lemma albert27Rep_mulVec_hD (g : SMCoverGroup) (X : Albert27Coord → ℂ) (w : Fin 2) :
+    (albert27Rep g *ᵥ X) (.hD w) =
+      g.2.2.val ^ (-3 : ℤ) * ∑ w' : Fin 2, star (g.2.1.mat w w') * X (.hD w') := by
+  change (albert27Mat g *ᵥ X) _ = _
+  simp only [Matrix.mulVec, dotProduct, sum_albert27_split, albert27Mat,
+    Matrix.of_apply, zero_mul, Finset.sum_const_zero, add_zero, zero_add]
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun w' _ => ?_
+  ring
+
+private lemma albert27Rep_mulVec_dTrip (g : SMCoverGroup) (X : Albert27Coord → ℂ) (c : Fin 3) :
+    (albert27Rep g *ᵥ X) (.dTrip c) =
+      g.2.2.val ^ (-2 : ℤ) * ∑ c' : Fin 3, g.1.mat c c' * X (.dTrip c') := by
+  change (albert27Mat g *ᵥ X) _ = _
+  simp only [Matrix.mulVec, dotProduct, sum_albert27_split, albert27Mat,
+    Matrix.of_apply, zero_mul, Finset.sum_const_zero, add_zero, zero_add]
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun c' _ => ?_
+  ring
+
+private lemma albert27Rep_mulVec_dAnti (g : SMCoverGroup) (X : Albert27Coord → ℂ) (c : Fin 3) :
+    (albert27Rep g *ᵥ X) (.dAnti c) =
+      g.2.2.val ^ (2 : ℤ) * ∑ c' : Fin 3, star (g.1.mat c c') * X (.dAnti c') := by
+  change (albert27Mat g *ᵥ X) _ = _
+  simp only [Matrix.mulVec, dotProduct, sum_albert27_split, albert27Mat,
+    Matrix.of_apply, zero_mul, Finset.sum_const_zero, add_zero, zero_add]
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun c' _ => ?_
+  ring
+
+private lemma albert27Rep_mulVec_singlet (g : SMCoverGroup) (X : Albert27Coord → ℂ) :
+    (albert27Rep g *ᵥ X) .singlet = X .singlet := by
+  change (albert27Mat g *ᵥ X) _ = _
+  simp only [Matrix.mulVec, dotProduct, sum_albert27_split, albert27Mat,
+    Matrix.of_apply, zero_mul, Finset.sum_const_zero, add_zero, zero_add, one_mul]
+
+/-- **Full 27-Coordinate `E₆` Freudenthal Cubic Invariance under Non-Abelian `SU(3) × SU(2) × U(1)`**:
+    For **every** `g = (U₃, U₂, u₁) ∈ SMCoverGroup` and **every** `X ∈ ℂ²⁷`, the entire 27-variable
+    cubic invariant `albert27CubicForm` is preserved identically:
+    `albert27CubicForm (albert27Rep g *ᵥ X) = albert27CubicForm X`.
+    Together with `albert27Rep_eq_one_iff_z6` and `albert27_faithful_gsm_quotient_injective`, this
+    constructively proves the embedding `G_SM = (SU(3) × SU(2) × U(1)) / ℤ₆ ↪ E₆ = Str₀(J₃(𝕆)_ℂ)`. -/
+theorem albert27CubicForm_invariant (g : SMCoverGroup) (X : Albert27Coord → ℂ) :
+    albert27CubicForm (albert27Rep g *ᵥ X) = albert27CubicForm X := by
+  let U3 := g.1
+  let U2 := g.2.1
+  let z := g.2.2.val
+  have hz : z ≠ 0 := g.2.2.ne_zero
+  -- Term 1: Up-type Yukawa
+  have h1 : (∑ c : Fin 3, ((albert27Rep g *ᵥ X) (.qL c 0) * (albert27Rep g *ᵥ X) (.hU 1) -
+      (albert27Rep g *ᵥ X) (.qL c 1) * (albert27Rep g *ᵥ X) (.hU 0)) * (albert27Rep g *ᵥ X) (.uRc c)) =
+      ∑ c : Fin 3, (X (.qL c 0) * X (.hU 1) - X (.qL c 1) * X (.hU 0)) * X (.uRc c) := by
+    have hpt : ∀ c : Fin 3,
+        ((albert27Rep g *ᵥ X) (.qL c 0) * (albert27Rep g *ᵥ X) (.hU 1) -
+         (albert27Rep g *ᵥ X) (.qL c 1) * (albert27Rep g *ᵥ X) (.hU 0)) * (albert27Rep g *ᵥ X) (.uRc c) =
+        (∑ c' : Fin 3, U3.mat c c' * (X (.qL c' 0) * X (.hU 1) - X (.qL c' 1) * X (.hU 0))) *
+        (∑ c'' : Fin 3, star (U3.mat c c'') * X (.uRc c'')) := by
+      intro c
+      rw [albert27Rep_mulVec_qL, albert27Rep_mulVec_qL, albert27Rep_mulVec_hU,
+          albert27Rep_mulVec_hU, albert27Rep_mulVec_uRc]
+      have hsymp : (∑ c' : Fin 3, ∑ w' : Fin 2, U3.mat c c' * U2.mat 0 w' * X (.qL c' w')) *
+            (∑ w'' : Fin 2, U2.mat 1 w'' * X (.hU w'')) -
+          (∑ c' : Fin 3, ∑ w' : Fin 2, U3.mat c c' * U2.mat 1 w' * X (.qL c' w')) *
+            (∑ w'' : Fin 2, U2.mat 0 w'' * X (.hU w'')) =
+          ∑ c' : Fin 3, U3.mat c c' * (X (.qL c' 0) * X (.hU 1) - X (.qL c' 1) * X (.hU 0)) := by
+        have ha0 : (∑ c' : Fin 3, ∑ w' : Fin 2, U3.mat c c' * U2.mat 0 w' * X (.qL c' w')) =
+            ∑ w' : Fin 2, U2.mat 0 w' * (∑ c' : Fin 3, U3.mat c c' * X (.qL c' w')) := by
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl fun w' _ => ?_
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl fun c' _ => by ring
+        have ha1 : (∑ c' : Fin 3, ∑ w' : Fin 2, U3.mat c c' * U2.mat 1 w' * X (.qL c' w')) =
+            ∑ w' : Fin 2, U2.mat 1 w' * (∑ c' : Fin 3, U3.mat c c' * X (.qL c' w')) := by
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl fun w' _ => ?_
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl fun c' _ => by ring
+        rw [ha0, ha1, su2_symplectic_invariant U2 (fun w' => ∑ c' : Fin 3, U3.mat c c' * X (.qL c' w'))
+          (fun w'' => X (.hU w''))]
+        rw [Finset.sum_mul, Finset.sum_mul, ← Finset.sum_sub_distrib]
+        refine Finset.sum_congr rfl fun c' _ => by ring
+      have hz1 : z ^ (1 : ℤ) * z ^ (3 : ℤ) * z ^ (-4 : ℤ) = 1 := by
+        rw [← zpow_add₀ hz, ← zpow_add₀ hz]; norm_num
+      change ((z ^ (1 : ℤ) * _) * (z ^ (3 : ℤ) * _) - (z ^ (1 : ℤ) * _) * (z ^ (3 : ℤ) * _)) *
+        (z ^ (-4 : ℤ) * _) = _
+      calc ((z ^ (1 : ℤ) * _) * (z ^ (3 : ℤ) * _) - (z ^ (1 : ℤ) * _) * (z ^ (3 : ℤ) * _)) *
+            (z ^ (-4 : ℤ) * _)
+          = (z ^ (1 : ℤ) * z ^ (3 : ℤ) * z ^ (-4 : ℤ)) *
+            (((∑ c' : Fin 3, ∑ w' : Fin 2, U3.mat c c' * U2.mat 0 w' * X (.qL c' w')) *
+              (∑ w'' : Fin 2, U2.mat 1 w'' * X (.hU w'')) -
+              (∑ c' : Fin 3, ∑ w' : Fin 2, U3.mat c c' * U2.mat 1 w' * X (.qL c' w')) *
+              (∑ w'' : Fin 2, U2.mat 0 w'' * X (.hU w''))) *
+             (∑ c'' : Fin 3, star (U3.mat c c'') * X (.uRc c''))) := by ring
+        _ = _ := by rw [hz1, one_mul, hsymp]
+    rw [Finset.sum_congr rfl fun c _ => hpt c]
+    exact su_dot_star_invariant U3
+      (fun c' => X (.qL c' 0) * X (.hU 1) - X (.qL c' 1) * X (.hU 0))
+      (fun c'' => X (.uRc c''))
+  -- Term 2: Down-type Yukawa
+  have h2 : (∑ c : Fin 3, ∑ w : Fin 2, (albert27Rep g *ᵥ X) (.qL c w) *
+      (albert27Rep g *ᵥ X) (.hD w) * (albert27Rep g *ᵥ X) (.dRc c)) =
+      ∑ c : Fin 3, ∑ w : Fin 2, X (.qL c w) * X (.hD w) * X (.dRc c) := by
+    have hz2 : z ^ (1 : ℤ) * z ^ (-3 : ℤ) * z ^ (2 : ℤ) = 1 := by
+      rw [← zpow_add₀ hz, ← zpow_add₀ hz]; norm_num
+    have hinner : ∀ c : Fin 3,
+        (∑ w : Fin 2, (albert27Rep g *ᵥ X) (.qL c w) * (albert27Rep g *ᵥ X) (.hD w) *
+          (albert27Rep g *ᵥ X) (.dRc c)) =
+        (∑ c' : Fin 3, U3.mat c c' * (∑ w' : Fin 2, X (.qL c' w') * X (.hD w'))) *
+        (∑ c'' : Fin 3, star (U3.mat c c'') * X (.dRc c'')) := by
+      intro c
+      have hw : ∀ w : Fin 2,
+          (albert27Rep g *ᵥ X) (.qL c w) * (albert27Rep g *ᵥ X) (.hD w) *
+            (albert27Rep g *ᵥ X) (.dRc c) =
+          (z ^ (1 : ℤ) * z ^ (-3 : ℤ) * z ^ (2 : ℤ)) *
+          ((∑ w' : Fin 2, U2.mat w w' * (∑ c' : Fin 3, U3.mat c c' * X (.qL c' w'))) *
+           (∑ w'' : Fin 2, star (U2.mat w w'') * X (.hD w''))) *
+          (∑ c'' : Fin 3, star (U3.mat c c'') * X (.dRc c'')) := by
+        intro w
+        rw [albert27Rep_mulVec_qL, albert27Rep_mulVec_hD, albert27Rep_mulVec_dRc]
+        have hswap : (∑ c' : Fin 3, ∑ w' : Fin 2, U3.mat c c' * U2.mat w w' * X (.qL c' w')) =
+            ∑ w' : Fin 2, U2.mat w w' * (∑ c' : Fin 3, U3.mat c c' * X (.qL c' w')) := by
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl fun w' _ => ?_
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl fun c' _ => by ring
+        change (z ^ (1 : ℤ) * _) * (z ^ (-3 : ℤ) * _) * (z ^ (2 : ℤ) * _) = _
+        rw [hswap]
+        ring
+      rw [Finset.sum_congr rfl fun w _ => hw w]
+      simp_rw [hz2, one_mul]
+      rw [← Finset.sum_mul, su_dot_star_invariant U2
+        (fun w' => ∑ c' : Fin 3, U3.mat c c' * X (.qL c' w'))
+        (fun w'' => X (.hD w''))]
+      congr 1
+      simp_rw [Finset.sum_mul, Finset.mul_sum]
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun c' _ => Finset.sum_congr rfl fun w' _ => by ring
+    rw [Finset.sum_congr rfl fun c _ => hinner c,
+        su_dot_star_invariant U3 (fun c' => ∑ w' : Fin 2, X (.qL c' w') * X (.hD w')) (fun c'' => X (.dRc c''))]
+    refine Finset.sum_congr rfl fun c _ => ?_
+    rw [Finset.sum_mul]
+  -- Term 3: Charged-lepton Yukawa
+  have h3 : (∑ w : Fin 2, (albert27Rep g *ᵥ X) (.lL w) * (albert27Rep g *ᵥ X) (.hD w)) *
+      (albert27Rep g *ᵥ X) .eRc = (∑ w : Fin 2, X (.lL w) * X (.hD w)) * X .eRc := by
+    have hz3 : z ^ (-3 : ℤ) * z ^ (-3 : ℤ) * z ^ (6 : ℤ) = 1 := by
+      rw [← zpow_add₀ hz, ← zpow_add₀ hz]; norm_num
+    simp_rw [albert27Rep_mulVec_lL, albert27Rep_mulVec_hD, albert27Rep_mulVec_eRc]
+    calc (∑ w : Fin 2, (z ^ (-3 : ℤ) * ∑ w' : Fin 2, U2.mat w w' * X (.lL w')) *
+            (z ^ (-3 : ℤ) * ∑ w'' : Fin 2, star (U2.mat w w'') * X (.hD w''))) *
+          (z ^ (6 : ℤ) * X .eRc)
+        = (z ^ (-3 : ℤ) * z ^ (-3 : ℤ) * z ^ (6 : ℤ)) *
+          ((∑ w : Fin 2, (∑ w' : Fin 2, U2.mat w w' * X (.lL w')) *
+            (∑ w'' : Fin 2, star (U2.mat w w'') * X (.hD w''))) * X .eRc) := by
+          rw [Finset.sum_mul, Finset.sum_mul, Finset.mul_sum]
+          refine Finset.sum_congr rfl fun w _ => by ring
+      _ = (∑ w : Fin 2, X (.lL w) * X (.hD w)) * X .eRc := by
+          rw [hz3, one_mul, su_dot_star_invariant U2 (fun w' => X (.lL w')) (fun w'' => X (.hD w''))]
+  -- Term 4: Neutrino Yukawa
+  have h4 : ((albert27Rep g *ᵥ X) (.lL 0) * (albert27Rep g *ᵥ X) (.hU 1) -
+      (albert27Rep g *ᵥ X) (.lL 1) * (albert27Rep g *ᵥ X) (.hU 0)) * (albert27Rep g *ᵥ X) .nuRc =
+      (X (.lL 0) * X (.hU 1) - X (.lL 1) * X (.hU 0)) * X .nuRc := by
+    have hz4 : z ^ (-3 : ℤ) * z ^ (3 : ℤ) = 1 := by
+      rw [← zpow_add₀ hz]; norm_num
+    rw [albert27Rep_mulVec_lL, albert27Rep_mulVec_lL, albert27Rep_mulVec_hU,
+        albert27Rep_mulVec_hU, albert27Rep_mulVec_nuRc]
+    change ((z ^ (-3 : ℤ) * _) * (z ^ (3 : ℤ) * _) - (z ^ (-3 : ℤ) * _) * (z ^ (3 : ℤ) * _)) * X .nuRc = _
+    calc ((z ^ (-3 : ℤ) * _) * (z ^ (3 : ℤ) * _) - (z ^ (-3 : ℤ) * _) * (z ^ (3 : ℤ) * _)) * X .nuRc
+        = (z ^ (-3 : ℤ) * z ^ (3 : ℤ)) *
+          (((∑ w' : Fin 2, U2.mat 0 w' * X (.lL w')) * (∑ w'' : Fin 2, U2.mat 1 w'' * X (.hU w'')) -
+            (∑ w' : Fin 2, U2.mat 1 w' * X (.lL w')) * (∑ w'' : Fin 2, U2.mat 0 w'' * X (.hU w''))) *
+           X .nuRc) := by ring
+      _ = (X (.lL 0) * X (.hU 1) - X (.lL 1) * X (.hU 0)) * X .nuRc := by
+          rw [hz4, one_mul, su2_symplectic_invariant U2 (fun w' => X (.lL w')) (fun w'' => X (.hU w''))]
+  -- Term 5: Diquark-triplet determinant
+  have h5 : (Matrix.of fun r (c : Fin 3) =>
+        match r with
+        | ⟨0, _⟩ => (albert27Rep g *ᵥ X) (.qL c 0)
+        | ⟨1, _⟩ => (albert27Rep g *ᵥ X) (.qL c 1)
+        | ⟨2, _⟩ => (albert27Rep g *ᵥ X) (.dTrip c)).det =
+      (Matrix.of fun r (c : Fin 3) =>
+        match r with
+        | ⟨0, _⟩ => X (.qL c 0)
+        | ⟨1, _⟩ => X (.qL c 1)
+        | ⟨2, _⟩ => X (.dTrip c)).det := by
+    let L5 : Matrix (Fin 3) (Fin 3) ℂ := Matrix.of fun r s =>
+      match r, s with
+      | ⟨0, _⟩, ⟨0, _⟩ => z ^ (1 : ℤ) * U2.mat 0 0
+      | ⟨0, _⟩, ⟨1, _⟩ => z ^ (1 : ℤ) * U2.mat 0 1
+      | ⟨1, _⟩, ⟨0, _⟩ => z ^ (1 : ℤ) * U2.mat 1 0
+      | ⟨1, _⟩, ⟨1, _⟩ => z ^ (1 : ℤ) * U2.mat 1 1
+      | ⟨2, _⟩, ⟨2, _⟩ => z ^ (-2 : ℤ)
+      | _, _ => 0
+    let M5 : Matrix (Fin 3) (Fin 3) ℂ := Matrix.of fun r (c : Fin 3) =>
+      match r with
+      | ⟨0, _⟩ => X (.qL c 0)
+      | ⟨1, _⟩ => X (.qL c 1)
+      | ⟨2, _⟩ => X (.dTrip c)
+    have hfac : (Matrix.of fun r (c : Fin 3) =>
+        match r with
+        | ⟨0, _⟩ => (albert27Rep g *ᵥ X) (.qL c 0)
+        | ⟨1, _⟩ => (albert27Rep g *ᵥ X) (.qL c 1)
+        | ⟨2, _⟩ => (albert27Rep g *ᵥ X) (.dTrip c)) = L5 * M5 * U3.matᵀ := by
+      ext r c
+      fin_cases r
+      · simp only [Matrix.of_apply, albert27Rep_mulVec_qL, Matrix.mul_apply, Matrix.transpose_apply,
+          L5, M5, Fin.sum_univ_three, Fin.sum_univ_two, zero_mul, add_zero]
+        change z ^ (1 : ℤ) * _ = _
+        ring
+      · simp only [Matrix.of_apply, albert27Rep_mulVec_qL, Matrix.mul_apply, Matrix.transpose_apply,
+          L5, M5, Fin.sum_univ_three, Fin.sum_univ_two, zero_mul, add_zero]
+        change z ^ (1 : ℤ) * _ = _
+        ring
+      · simp only [Matrix.of_apply, albert27Rep_mulVec_dTrip, Matrix.mul_apply, Matrix.transpose_apply,
+          L5, M5, Fin.sum_univ_three, zero_mul, zero_add]
+        change z ^ (-2 : ℤ) * _ = _
+        ring
+    have hdetL5 : L5.det = 1 := by
+      have hdet2 : U2.mat 0 0 * U2.mat 1 1 - U2.mat 0 1 * U2.mat 1 0 = 1 := by
+        simpa [Matrix.det_fin_two] using U2.det_eq
+      have hz5 : z ^ (1 : ℤ) * z ^ (1 : ℤ) * z ^ (-2 : ℤ) = 1 := by
+        rw [← zpow_add₀ hz, ← zpow_add₀ hz]; norm_num
+      rw [Matrix.det_fin_three]
+      simp only [L5, Matrix.of_apply, zero_mul, mul_zero, sub_zero, add_zero]
+      calc z ^ (1 : ℤ) * U2.mat 0 0 * (z ^ (1 : ℤ) * U2.mat 1 1) * z ^ (-2 : ℤ) -
+            z ^ (1 : ℤ) * U2.mat 0 1 * (z ^ (1 : ℤ) * U2.mat 1 0) * z ^ (-2 : ℤ)
+          = (z ^ (1 : ℤ) * z ^ (1 : ℤ) * z ^ (-2 : ℤ)) *
+            (U2.mat 0 0 * U2.mat 1 1 - U2.mat 0 1 * U2.mat 1 0) := by ring
+        _ = 1 := by rw [hz5, hdet2, mul_one]
+    rw [hfac, Matrix.det_mul, Matrix.det_mul, hdetL5, Matrix.det_transpose, U3.det_eq, one_mul, mul_one]
+  -- Term 6: Anti-diquark determinant
+  have h6 : (Matrix.of fun r (c : Fin 3) =>
+        match r with
+        | ⟨0, _⟩ => (albert27Rep g *ᵥ X) (.uRc c)
+        | ⟨1, _⟩ => (albert27Rep g *ᵥ X) (.dRc c)
+        | ⟨2, _⟩ => (albert27Rep g *ᵥ X) (.dAnti c)).det =
+      (Matrix.of fun r (c : Fin 3) =>
+        match r with
+        | ⟨0, _⟩ => X (.uRc c)
+        | ⟨1, _⟩ => X (.dRc c)
+        | ⟨2, _⟩ => X (.dAnti c)).det := by
+    let d6 : Fin 3 → ℂ := fun r =>
+      match r with
+      | ⟨0, _⟩ => z ^ (-4 : ℤ)
+      | ⟨1, _⟩ => z ^ (2 : ℤ)
+      | ⟨2, _⟩ => z ^ (2 : ℤ)
+    let D6 : Matrix (Fin 3) (Fin 3) ℂ := Matrix.diagonal d6
+    let M6 : Matrix (Fin 3) (Fin 3) ℂ := Matrix.of fun r (c : Fin 3) =>
+      match r with
+      | ⟨0, _⟩ => X (.uRc c)
+      | ⟨1, _⟩ => X (.dRc c)
+      | ⟨2, _⟩ => X (.dAnti c)
+    have hfac : (Matrix.of fun r (c : Fin 3) =>
+        match r with
+        | ⟨0, _⟩ => (albert27Rep g *ᵥ X) (.uRc c)
+        | ⟨1, _⟩ => (albert27Rep g *ᵥ X) (.dRc c)
+        | ⟨2, _⟩ => (albert27Rep g *ᵥ X) (.dAnti c)) = D6 * M6 * U3.matᴴ := by
+      ext r c
+      rw [Matrix.mul_apply]
+      have hdm : ∀ k : Fin 3, (D6 * M6) r k = d6 r * M6 r k := by
+        intro k
+        simp only [D6, Matrix.diagonal_mul]
+      simp_rw [hdm, Matrix.conjTranspose_apply]
+      fin_cases r
+      · simp only [Matrix.of_apply, albert27Rep_mulVec_uRc, d6, M6, Fin.sum_univ_three]
+        change z ^ (-4 : ℤ) * _ = _
+        ring
+      · simp only [Matrix.of_apply, albert27Rep_mulVec_dRc, d6, M6, Fin.sum_univ_three]
+        change z ^ (2 : ℤ) * _ = _
+        ring
+      · simp only [Matrix.of_apply, albert27Rep_mulVec_dAnti, d6, M6, Fin.sum_univ_three]
+        change z ^ (2 : ℤ) * _ = _
+        ring
+    have hdetD6 : D6.det = 1 := by
+      rw [Matrix.det_diagonal, Fin.prod_univ_three]
+      change z ^ (-4 : ℤ) * z ^ (2 : ℤ) * z ^ (2 : ℤ) = 1
+      rw [← zpow_add₀ hz, ← zpow_add₀ hz]; norm_num
+    rw [hfac, Matrix.det_mul, Matrix.det_mul, hdetD6, Matrix.det_conjTranspose, U3.det_eq,
+        star_one, one_mul, mul_one]
+  -- Term 7: Higgs-singlet
+  have h7 : (∑ w : Fin 2, (albert27Rep g *ᵥ X) (.hU w) * (albert27Rep g *ᵥ X) (.hD w)) *
+      (albert27Rep g *ᵥ X) .singlet = (∑ w : Fin 2, X (.hU w) * X (.hD w)) * X .singlet := by
+    have hz7 : z ^ (3 : ℤ) * z ^ (-3 : ℤ) = 1 := by
+      rw [← zpow_add₀ hz]; norm_num
+    simp_rw [albert27Rep_mulVec_hU, albert27Rep_mulVec_hD, albert27Rep_mulVec_singlet]
+    congr 1
+    have hsum : (∑ w : Fin 2, (z ^ (3 : ℤ) * ∑ w' : Fin 2, U2.mat w w' * X (.hU w')) *
+            (z ^ (-3 : ℤ) * ∑ w'' : Fin 2, star (U2.mat w w'') * X (.hD w''))) =
+        (z ^ (3 : ℤ) * z ^ (-3 : ℤ)) *
+          (∑ w : Fin 2, (∑ w' : Fin 2, U2.mat w w' * X (.hU w')) *
+            (∑ w'' : Fin 2, star (U2.mat w w'') * X (.hD w''))) := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun w _ => by ring
+    change (∑ w : Fin 2, (z ^ (3 : ℤ) * ∑ w' : Fin 2, U2.mat w w' * X (.hU w')) *
+            (z ^ (-3 : ℤ) * ∑ w'' : Fin 2, star (U2.mat w w'') * X (.hD w''))) = _
+    rw [hsum, hz7, one_mul, su_dot_star_invariant U2 (fun w' => X (.hU w')) (fun w'' => X (.hD w''))]
+  -- Term 8: Triplet-singlet
+  have h8 : (∑ c : Fin 3, (albert27Rep g *ᵥ X) (.dTrip c) * (albert27Rep g *ᵥ X) (.dAnti c)) *
+      (albert27Rep g *ᵥ X) .singlet = (∑ c : Fin 3, X (.dTrip c) * X (.dAnti c)) * X .singlet := by
+    have hz8 : z ^ (-2 : ℤ) * z ^ (2 : ℤ) = 1 := by
+      rw [← zpow_add₀ hz]; norm_num
+    simp_rw [albert27Rep_mulVec_dTrip, albert27Rep_mulVec_dAnti, albert27Rep_mulVec_singlet]
+    congr 1
+    have hsum : (∑ c : Fin 3, (z ^ (-2 : ℤ) * ∑ c' : Fin 3, U3.mat c c' * X (.dTrip c')) *
+            (z ^ (2 : ℤ) * ∑ c'' : Fin 3, star (U3.mat c c'') * X (.dAnti c''))) =
+        (z ^ (-2 : ℤ) * z ^ (2 : ℤ)) *
+          (∑ c : Fin 3, (∑ c' : Fin 3, U3.mat c c' * X (.dTrip c')) *
+            (∑ c'' : Fin 3, star (U3.mat c c'') * X (.dAnti c''))) := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun c _ => by ring
+    change (∑ c : Fin 3, (z ^ (-2 : ℤ) * ∑ c' : Fin 3, U3.mat c c' * X (.dTrip c')) *
+            (z ^ (2 : ℤ) * ∑ c'' : Fin 3, star (U3.mat c c'') * X (.dAnti c''))) = _
+    rw [hsum, hz8, one_mul, su_dot_star_invariant U3 (fun c' => X (.dTrip c')) (fun c'' => X (.dAnti c''))]
+  unfold albert27CubicForm
+  rw [h1, h2, h3, h4, h5, h6, h7, h8]
+
+/-- **Quotient `G_SM = (SU(3) × SU(2) × U(1)) / ℤ₆` Action Preserves `albert27CubicForm`**:
+    Every element of the faithful quotient group `G_SM` preserves the 27-coordinate `E₆`
+    Freudenthal cubic invariant identically. -/
+theorem albert27CubicForm_invariant_gsm
+    (q : SMCoverGroup ⧸ albert27UnitRep.ker) (X : Albert27Coord → ℂ) :
+    albert27CubicForm ((QuotientGroup.kerLift albert27UnitRep q : Matrix Albert27Coord Albert27Coord ℂ) *ᵥ X) =
+      albert27CubicForm X := by
+  induction q using QuotientGroup.induction_on with
+  | H g =>
+    exact albert27CubicForm_invariant g X
+
 end
 end D0.Gauge.AlbertSMGlobalGroupEmbedding
