@@ -289,6 +289,7 @@ import D0.Foundation.FrobeniusDivision3D
 import D0.Foundation.FutureExecution
 import D0.Foundation.FutureExecutionCompleteness
 import D0.Foundation.GeneralComparisonGrammar
+import D0.Foundation.GoldenClockHarmonics
 import D0.Foundation.GraphSpaceNoIsometry
 import D0.Foundation.IndependentDetectionRepairGrammar
 import D0.Foundation.IndependentDetectionSideSymmetryBoundary
@@ -296,6 +297,7 @@ import D0.Foundation.InformationConnectivity
 import D0.Foundation.InvariantAlgebraDegree
 import D0.Foundation.InvariantMinimal
 import D0.Foundation.IsotropizationResidual
+import D0.Foundation.KLEarlyReceiptRigidity
 import D0.Foundation.LucasDefectSign
 import D0.Foundation.M1CascadeSceneNoGo
 import D0.Foundation.M1ClassAdmissibility
@@ -313,6 +315,7 @@ import D0.Foundation.PopperianBootstrap
 import D0.Foundation.ProspectiveExecution
 import D0.Foundation.ProspectiveReversalSymmetry
 import D0.Foundation.Q8Anisotropy
+import D0.Foundation.QuaternionPriceDeterminant
 import D0.Foundation.RelationalRepairClosure
 import D0.Foundation.SceneCountReduction
 import D0.Foundation.SceneStepParity
@@ -340,6 +343,7 @@ import D0.GRClosure.GlobalSynthesis
 import D0.GRClosure.HeatTraceWeylAsymptotics
 import D0.GRClosure.HiggsQuarticStabilityRG
 import D0.GRClosure.InhomogeneousLorentzianBianchi
+import D0.GRClosure.Lattice74ToEinsteinCoreFamily
 import D0.GRClosure.M1InvolutiveReturn
 import D0.GRClosure.M1RealizationBoundary
 import D0.GRClosure.NonlinearCurved4DGR
