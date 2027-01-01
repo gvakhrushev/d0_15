@@ -1,5 +1,6 @@
 import D0.Foundation.DirectedObjections
 import D0.Foundation.M1QuadraticReadout
+import D0.GRClosure.CliffordSpinLorentz
 import D0.Condensed.QuadraticMetricNullCone
 import D0.Condensed.LeviCivitaGeodesicBianchi
 import D0.Condensed.PalatiniLovelock4D
@@ -222,5 +223,131 @@ theorem objection_lorentzian_frame_geometric_rigidity :
   · intro t₀ ht₀ M
     rcases hadamard_elliptic_cauchy_blowup t₀ ht₀ M with ⟨k, hk, x₀, _, _, hblow⟩
     exact ⟨k, x₀, hk, hblow⟩
+
+/-! ## Bridge 4: Direct `Q₈ → Cl(1,3)` Dirac-Slash Representation & Single-Record Coupled Error Bound -/
+
+/-- Exact identification of the `Q₈` objection-polarity metric `Point.form` with the `Cl(1,3)`
+    Dirac anticommutator `{γ^μ, γ^ν} = 2 Point.form(μ, ν) · I₄`. -/
+theorem objection_form_eq_dirac_anticommutator (μ ν : Fin 4) :
+    D0.GRClosure.diracGamma μ * D0.GRClosure.diracGamma ν +
+      D0.GRClosure.diracGamma ν * D0.GRClosure.diracGamma μ =
+    ((2 * (Point.form μ ν : ℝ)) : ℂ) • (1 : Matrix (Fin 4) (Fin 4) ℂ) := by
+  rw [D0.GRClosure.dirac_clifford_anticomm μ ν]
+  congr 1
+  fin_cases μ <;> fin_cases ν <;>
+    simp [D0.GRClosure.etaDiag, Point.form]
+
+/-- Dirac-slash operator `v̸ = ∑_μ v_μ γ^μ ∈ M₄(ℂ)` on the `Q₈`-derived Lorentzian frame. -/
+noncomputable def diracSlash (v : Fin 4 → ℝ) : Matrix (Fin 4) (Fin 4) ℂ :=
+  ∑ μ : Fin 4, (v μ : ℂ) • D0.GRClosure.diracGamma μ
+
+/-- **Exact Clifford Square Identity**: `v̸² = objectionFormQuad(v) · I₄` for every `v : Fin 4 → ℝ`. -/
+theorem diracSlash_sq_eq_objectionFormQuad (v : Fin 4 → ℝ) :
+    diracSlash v * diracSlash v =
+      (objectionFormQuad v : ℂ) • (1 : Matrix (Fin 4) (Fin 4) ℂ) := by
+  unfold diracSlash
+  rw [Finset.sum_mul]
+  simp_rw [Finset.mul_sum, Matrix.smul_mul, Matrix.mul_smul, smul_smul]
+  have h2 : (2 : ℂ) • (∑ μ : Fin 4, ∑ ν : Fin 4,
+      ((v μ : ℂ) * (v ν : ℂ)) • (D0.GRClosure.diracGamma μ * D0.GRClosure.diracGamma ν)) =
+      ((2 : ℂ) * (objectionFormQuad v : ℂ)) • (1 : Matrix (Fin 4) (Fin 4) ℂ) := by
+    have hswap : (∑ μ : Fin 4, ∑ ν : Fin 4,
+        ((v μ : ℂ) * (v ν : ℂ)) • (D0.GRClosure.diracGamma μ * D0.GRClosure.diracGamma ν)) =
+        ∑ μ : Fin 4, ∑ ν : Fin 4,
+          ((v μ : ℂ) * (v ν : ℂ)) • (D0.GRClosure.diracGamma ν * D0.GRClosure.diracGamma μ) := by
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun μ _ => Finset.sum_congr rfl fun ν _ => ?_
+      rw [mul_comm (v ν : ℂ) (v μ : ℂ)]
+    rw [two_smul]
+    conv_lhs => rhs; rw [hswap]
+    rw [← Finset.sum_add_distrib]
+    have hpair : ∀ μ : Fin 4,
+        (∑ ν : Fin 4, ((v μ : ℂ) * (v ν : ℂ)) • (D0.GRClosure.diracGamma μ * D0.GRClosure.diracGamma ν) +
+         ∑ ν : Fin 4, ((v μ : ℂ) * (v ν : ℂ)) • (D0.GRClosure.diracGamma ν * D0.GRClosure.diracGamma μ)) =
+        (∑ ν : Fin 4, ((2 : ℂ) * ((Point.form μ ν : ℝ) : ℂ) * (v μ : ℂ) * (v ν : ℂ))) •
+          (1 : Matrix (Fin 4) (Fin 4) ℂ) := by
+      intro μ
+      rw [← Finset.sum_add_distrib, Finset.sum_smul]
+      refine Finset.sum_congr rfl fun ν _ => ?_
+      rw [← smul_add, objection_form_eq_dirac_anticommutator μ ν, smul_smul]
+      congr 1
+      push_cast
+      ring
+    simp_rw [hpair, ← Finset.sum_smul]
+    congr 1
+    unfold objectionFormQuad
+    push_cast
+    simp_rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun μ _ => Finset.sum_congr rfl fun ν _ => by ring
+  ext i j
+  have e := congrFun (congrFun h2 i) j
+  simp only [Matrix.smul_apply, smul_eq_mul] at e ⊢
+  linear_combination e / 2
+
+/-- **Null-Cone ↔ Dirac-Slash Nilpotency Equivalence**:
+    A 4-vector `v` lies on the `Q₈` objection-polarity null cone iff `v̸² = 0`. -/
+theorem objection_null_cone_iff_diracSlash_nilpotent (v : Fin 4 → ℝ) :
+    objectionFormQuad v = 0 ↔ diracSlash v * diracSlash v = 0 := by
+  rw [diracSlash_sq_eq_objectionFormQuad v]
+  constructor
+  · intro h; simp [h]
+  · intro h
+    have h00 := congrFun (congrFun h 0) 0
+    simp only [Matrix.smul_apply, Matrix.one_apply_eq, Matrix.zero_apply, smul_eq_mul,
+      mul_one, Complex.ofReal_eq_zero] at h00
+    exact h00
+
+/-- **Single-Record Coupled Descent + Propinquity Convergence (No Independent `max N₁ N₂`)**:
+    When the stage mesh `N` simultaneously sets the retained-record delivery gain (`gain N = N`)
+    and the noncommutative Dirac-fiber propinquity resolution, both error channels are controlled
+    by a **single additive combined error bound** `|δ_T x| + Λ^NC(A_N, A_∞) ≤ (excluded N + W) / N`
+    with one unified threshold `N₀` whenever `excluded N / N → 0` and `W / N → 0`. -/
+theorem single_record_coupled_descent_and_nc_limit
+    {S T : LightProfinite.{0}} (π : S ⟶ T) [CategoryTheory.EffectiveEpi π]
+    (G : CurvedFiberGeometry)
+    (excluded : ℕ → ℝ) (_hexcl_nn : ∀ N, 0 ≤ excluded N)
+    (δ : (N : ℕ) → 0 < N → C(S, ℝ))
+    (hinv : ∀ (N : ℕ) (hN : 0 < N) (s₁ s₂ : S), π s₁ = π s₂ → δ N hN s₁ = δ N hN s₂)
+    (hbudget : ∀ (N : ℕ) (hN : 0 < N) (s : S), |δ N hN s| ≤ excluded N / (N : ℝ))
+    (hbound_excl : ∃ C : ℝ, 0 ≤ C ∧ ∀ N : ℕ, 0 < N → excluded N ≤ C) :
+    (∀ (N : ℕ) (hN : 0 < N),
+      ∃! δ_T : C(T, ℝ),
+        (∀ s : S, δ_T (π s) = δ N hN s) ∧
+        ∀ x : T, |δ_T x| + stageToContPropinquity G hN ≤
+          (excluded N + G.totalWeight) / (N : ℝ)) ∧
+    (∀ ε > 0, ∃ N₀ : ℕ, 0 < N₀ ∧ ∀ (N : ℕ) (hN : 0 < N), N₀ ≤ N →
+      ∀ x : T, ∀ δ_T : C(T, ℝ), (∀ s : S, δ_T (π s) = δ N hN s) →
+        |δ_T x| + stageToContPropinquity G hN < ε) := by
+  have hsurj : Function.Surjective π :=
+    (LightProfinite.effectiveEpi_iff_surjective π).mp inferInstance
+  have hcomb : ∀ (N : ℕ) (hN : 0 < N) (x : T) (δ_T : C(T, ℝ)),
+      (∀ s : S, δ_T (π s) = δ N hN s) →
+      |δ_T x| + stageToContPropinquity G hN ≤ (excluded N + G.totalWeight) / (N : ℝ) := by
+    intro N hN x δ_T hpull
+    rcases hsurj x with ⟨s, rfl⟩
+    rw [hpull s, add_div]
+    exact add_le_add (hbudget N hN s) (stage_to_continuum_propinquity_le G hN)
+  constructor
+  · intro N hN
+    rcases (two_verifier_reproducibility_iff_descent π (δ N hN)).mp (hinv N hN) with ⟨δ_T, hpull, huniq⟩
+    refine ⟨δ_T, ⟨hpull, fun x => hcomb N hN x δ_T hpull⟩, ?_⟩
+    intro δ_T' ⟨hpull', _⟩
+    exact huniq δ_T' hpull'
+  · intro ε hε
+    rcases hbound_excl with ⟨C, _hCnn, hC⟩
+    obtain ⟨N₀, hN₀⟩ := exists_nat_gt ((C + G.totalWeight) / ε)
+    refine ⟨max N₀ 1, by omega, ?_⟩
+    intro N hN hge x δ_T hpull
+    have hNpos : (0 : ℝ) < (N : ℝ) := Nat.cast_pos.mpr hN
+    have hNgt : (C + G.totalWeight) / ε < (N : ℝ) :=
+      lt_of_lt_of_le hN₀ (Nat.cast_le.mpr (le_trans (le_max_left N₀ 1) hge))
+    have hle := hcomb N hN x δ_T hpull
+    have hleC : (excluded N + G.totalWeight) / (N : ℝ) ≤ (C + G.totalWeight) / (N : ℝ) :=
+      div_le_div_of_nonneg_right (add_le_add (hC N hN) le_rfl) (le_of_lt hNpos)
+    have hlt : (C + G.totalWeight) / (N : ℝ) < ε := by
+      rw [div_lt_iff₀ hNpos]
+      have h1 := (div_lt_iff₀ hε).mp hNgt
+      linarith
+    exact lt_of_le_of_lt (le_trans hle hleC) hlt
 
 end D0.Condensed.M1CondensedGRBridge

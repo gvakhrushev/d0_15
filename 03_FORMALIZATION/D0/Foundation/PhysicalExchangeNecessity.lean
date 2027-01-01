@@ -1,6 +1,7 @@
 import Mathlib.Tactic
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import D0.Foundation.ForcedExchangeAndUnifiedPrice
+import D0.Foundation.KLEarlyReceiptRigidity
 
 /-!
 # Operational Elimination of Escapes A & B: Why Physical Exchanges Force Single-Port Routing and Shared Evidence
@@ -310,5 +311,170 @@ theorem single_port_kl_budget_forbids_paid_sidechannel
   have hpos : 0 < Real.log 2 := Real.log_pos (by norm_num)
   rw [hlaw, hlog4]
   constructor <;> linarith
+
+/-! ## Part 6: Constructive `4xy + x²` Finite-Stage Witness & Kraft Prefix-Code Capacity Bound -/
+
+/-- **Constructive Finite-Stage `4xy + x²` Delivery Tower**:
+    Explicit finite index set `I = Fin (2 * (N + 1))` with `gain = N + 1` whose actual
+    Finset-card two-pass residual equals `2 = traceAt (1, 4, 0) x y 1` by computation,
+    rather than by postulating `clock_readout_eq`. -/
+noncomputable def stage4xyPlusX2 (N : ℕ) : TwoPassDeliveryStage where
+  I := Fin (2 * (N + 1))
+  excluded := Finset.univ
+  written := fun _ => true
+  mark := fun _ => true
+  gain := (N : ℝ) + 1
+  hgain_pos := by positivity
+
+/-- Explicit two-pass turn assignment on `stage4xyPlusX2 N`: matches `written` on pass `false`
+    and flips on pass `true`. -/
+def turn4xyPlusX2 (N : ℕ) : (stage4xyPlusX2 N).I → Bool → Bool :=
+  fun _ s => !s
+
+/-- Direct Finset-card computation: `(stage4xyPlusX2 N).normResidual (turn4xyPlusX2 N) = 2`. -/
+theorem stage4xyPlusX2_normResidual_eq_two (N : ℕ) :
+    (stage4xyPlusX2 N).normResidual (turn4xyPlusX2 N) = 2 := by
+  unfold TwoPassDeliveryStage.normResidual TwoPassDeliveryStage.keptSet
+  have hfalse : (Finset.univ.filter fun i : (stage4xyPlusX2 N).I =>
+      turn4xyPlusX2 N i false = (stage4xyPlusX2 N).written i) = Finset.univ := by
+    ext i
+    simp [turn4xyPlusX2, stage4xyPlusX2]
+  have htrue : (Finset.univ.filter fun i : (stage4xyPlusX2 N).I =>
+      turn4xyPlusX2 N i true = (stage4xyPlusX2 N).written i) = ∅ := by
+    ext i
+    simp [turn4xyPlusX2, stage4xyPlusX2]
+  rw [hfalse, htrue]
+  have hcard : (Finset.univ : Finset (stage4xyPlusX2 N).I).card = 2 * (N + 1) := by
+    change (Finset.univ : Finset (Fin (2 * (N + 1)))).card = 2 * (N + 1)
+    simp
+  rw [hcard, Finset.card_empty]
+  have hgain : (stage4xyPlusX2 N).gain = (N : ℝ) + 1 := rfl
+  rw [hgain]
+  have hpos : (N : ℝ) + 1 ≠ 0 := by positivity
+  push_cast
+  field_simp [hpos]
+  ring
+
+/-- **Constructive `DiscreteClockTransducer` for `4xy + x²` (Zero Postulated `clock_readout_eq`)**:
+    Instantiates `DiscreteClockTransducer` on `stage4xyPlusX2` with `scale ≡ 1` by computing
+    `|normResidual| = |2| = 1 * |traceAt (1, 4, 0) x y 1|` directly from `Finset.card`. -/
+noncomputable def constructive4xyTransducer (x y : ℚ) :
+    DiscreteClockTransducer stage4xyPlusX2 (1, 4, 0) x y 1 :=
+  profile4xyPlusX2Transducer stage4xyPlusX2 x y
+    (fun N _ => turn4xyPlusX2 N) (fun _ => 1) (fun _ _ => le_rfl)
+    (fun N _ => by rw [stage4xyPlusX2_normResidual_eq_two N]; norm_num)
+
+/-- **Unconditional Refutation of Two-Verifier Reproducibility on `stage4xyPlusX2`**:
+    On the constructive `4xy + x²` finite-stage tower, `AsymptoticTwoVerifierReproducibility`
+    is strictly false (forced by `excluded.card / gain = 2` at every stage `N`). -/
+theorem constructive4xy_refutes_reproducibility :
+    ¬ AsymptoticTwoVerifierReproducibility stage4xyPlusX2 := by
+  intro hrepro
+  have hdecay := delivery_budget_decay_from_two_verifier_reproducibility stage4xyPlusX2 hrepro
+  rcases hdecay 1 zero_lt_one with ⟨N₁, hN₁⟩
+  have hlt := hN₁ (max N₁ 1) (le_max_left N₁ 1) (Nat.lt_of_lt_of_le Nat.zero_lt_one (le_max_right N₁ 1))
+  have hval : ((stage4xyPlusX2 (max N₁ 1)).excluded.card : ℝ) /
+      (stage4xyPlusX2 (max N₁ 1)).gain = 2 := by
+    have hcard : (stage4xyPlusX2 (max N₁ 1)).excluded.card = 2 * (max N₁ 1 + 1) := by
+      change (Finset.univ : Finset (Fin (2 * (max N₁ 1 + 1)))).card = 2 * (max N₁ 1 + 1)
+      simp
+    have hgain : (stage4xyPlusX2 (max N₁ 1)).gain = ((max N₁ 1 : ℕ) : ℝ) + 1 := rfl
+    rw [hcard, hgain]
+    have hpos : ((max N₁ 1 : ℕ) : ℝ) + 1 ≠ 0 := by positivity
+    push_cast
+    field_simp [hpos]
+  linarith
+
+/-- **Kraft / Gibbs Average Prefix-Code Cost Lower Bound (`KLEarlyReceiptRigidity.code_gap`)**:
+    For any finite nonempty alphabet `α` and any positive prefix-code weights `r : α → ℝ`
+    satisfying Kraft's inequality `∑ x, r x ≤ 1`, the uniform-averaged code cost satisfies
+    `log |α| ≤ (1 / |α|) ∑ x, (-log (r x))`. -/
+theorem uniform_prefix_code_avg_kl_ge_log_card
+    {α : Type*} [Fintype α] [Nonempty α]
+    (r : α → ℝ) (hpos : ∀ x, 0 < r x) (hkraft : ∑ x : α, r x ≤ 1) :
+    Real.log (Fintype.card α : ℝ) ≤
+      (1 / (Fintype.card α : ℝ)) * ∑ x : α, (-Real.log (r x)) := by
+  have hcard_pos : (0 : ℝ) < (Fintype.card α : ℝ) := by
+    exact_mod_cast Fintype.card_pos (α := α)
+  have hcard_ne : (Fintype.card α : ℝ) ≠ 0 := ne_of_gt hcard_pos
+  let m : ℝ := 1 / (Fintype.card α : ℝ)
+  have hm_pos : 0 < m := by positivity
+  have hpt : ∀ x : α, 0 ≤ r x - m - m * Real.log (r x / m) :=
+    fun x => (D0.Foundation.KLEarlyReceiptRigidity.code_gap m (r x) m hm_pos (hpos x) le_rfl).1
+  have hsum : 0 ≤ ∑ x : α, (r x - m - m * Real.log (r x / m)) :=
+    Finset.sum_nonneg fun x _ => hpt x
+  have hlog_div : ∀ x : α, Real.log (r x / m) = Real.log (r x) + Real.log (Fintype.card α : ℝ) := by
+    intro x
+    have heq : r x / m = r x * (Fintype.card α : ℝ) := by
+      dsimp only [m]
+      field_simp [hcard_ne]
+    rw [heq, Real.log_mul (ne_of_gt (hpos x)) hcard_ne]
+  have hsum_m : ∑ _x : α, m = 1 := by
+    simp [m, hcard_ne]
+  have hsum_expand : ∑ x : α, (r x - m - m * Real.log (r x / m)) =
+      (∑ x : α, r x) - 1 - m * (∑ x : α, Real.log (r x)) - Real.log (Fintype.card α : ℝ) := by
+    simp_rw [hlog_div, mul_add]
+    rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib, hsum_m,
+        Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+    have hcm : (Fintype.card α : ℝ) * (m * Real.log (Fintype.card α : ℝ)) =
+        Real.log (Fintype.card α : ℝ) := by
+      dsimp only [m]
+      field_simp [hcard_ne]
+    rw [hcm]
+    ring
+  rw [hsum_expand] at hsum
+  have hneg_sum : ∑ x : α, (-Real.log (r x)) = -(∑ x : α, Real.log (r x)) := by
+    rw [Finset.sum_neg_distrib]
+  rw [hneg_sum]
+  dsimp only [m] at hsum
+  linarith
+
+/-- **Worst-Case Symbol Cost Lower Bound from Kraft's Inequality**:
+    For any positive prefix code `r : α → ℝ` (`∑ x, r x ≤ 1`), there exists at least one
+    symbol `x : α` whose prefix-code cost `-log (r x)` is at least `log |α|`. -/
+theorem uniform_prefix_code_exists_cost_ge_log_card
+    {α : Type*} [Fintype α] [Nonempty α]
+    (r : α → ℝ) (hpos : ∀ x, 0 < r x) (hkraft : ∑ x : α, r x ≤ 1) :
+    ∃ x : α, Real.log (Fintype.card α : ℝ) ≤ -Real.log (r x) := by
+  by_contra hnot
+  push Not at hnot
+  have hcard_pos : (0 : ℝ) < (Fintype.card α : ℝ) := by
+    exact_mod_cast Fintype.card_pos (α := α)
+  have hsum_lt : ∑ x : α, (-Real.log (r x)) <
+      ∑ _x : α, Real.log (Fintype.card α : ℝ) :=
+    Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty (fun x _ => hnot x)
+  have hsum_const : ∑ _x : α, Real.log (Fintype.card α : ℝ) =
+      (Fintype.card α : ℝ) * Real.log (Fintype.card α : ℝ) := by
+    simp
+  rw [hsum_const] at hsum_lt
+  have havg_lt : (1 / (Fintype.card α : ℝ)) * ∑ x : α, (-Real.log (r x)) <
+      Real.log (Fintype.card α : ℝ) := by
+    have hmul := mul_lt_mul_of_pos_left hsum_lt (show (0 : ℝ) < 1 / (Fintype.card α : ℝ) by positivity)
+    have hcancel : (1 / (Fintype.card α : ℝ)) * ((Fintype.card α : ℝ) * Real.log (Fintype.card α : ℝ)) =
+        Real.log (Fintype.card α : ℝ) := by
+      field_simp [ne_of_gt hcard_pos]
+    linarith
+  have havg_ge := uniform_prefix_code_avg_kl_ge_log_card r hpos hkraft
+  linarith
+
+/-- **Kraft Prefix-Code Exclusion of Two-Socket Side-Channels (`Bool × Bool` vs `Bool`)**:
+    Derived directly from `Fintype.card (Bool × Bool) = 4` and `KLEarlyReceiptRigidity.code_gap`:
+    **every** positive prefix code `r : Bool × Bool → ℝ` (`∑ p, r p ≤ 1`) over the 4 two-socket
+    states has average KL cost `≥ log 4 = 2 log 2` and admits a state `p : Bool × Bool` whose
+    cost `-log (r p) ≥ log 4` strictly exceeds any 1-bit single-port budget `≤ log 2` by at
+    least `log 2 > 0`. -/
+theorem two_socket_kraft_exceeds_single_port_budget
+    (r : Bool × Bool → ℝ) (hpos : ∀ p, 0 < r p) (hkraft : ∑ p : Bool × Bool, r p ≤ 1)
+    (budget : ℝ) (hsingle : budget ≤ Real.log 2) :
+    Real.log (4 : ℝ) ≤ (1 / 4 : ℝ) * ∑ p : Bool × Bool, (-Real.log (r p)) ∧
+    ∃ p : Bool × Bool, Real.log 2 ≤ (-Real.log (r p)) - budget ∧ budget < -Real.log (r p) := by
+  have hcard : (Fintype.card (Bool × Bool) : ℝ) = 4 := by norm_num
+  have havg := uniform_prefix_code_avg_kl_ge_log_card r hpos hkraft
+  rw [hcard] at havg
+  rcases uniform_prefix_code_exists_cost_ge_log_card r hpos hkraft with ⟨p, hp⟩
+  rw [hcard] at hp
+  have hlog4 := extra_sidechannel_kl_cost.1
+  have hlog2_pos : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  refine ⟨havg, p, ?_, ?_⟩ <;> linarith
 
 end D0.Foundation.PhysicalExchangeNecessity

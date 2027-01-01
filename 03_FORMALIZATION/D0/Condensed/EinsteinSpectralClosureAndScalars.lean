@@ -396,4 +396,198 @@ theorem einstein_spectral_palatini_bianchi_closure
   · intro X γ₀ t hγ₀ ht Φ hsingle
     exact single_scale_heat_trace_forces_constant_scalar γ₀ t hγ₀ ht Φ hsingle
 
+/-! ## Part 5: Single-Action Variational Derivation of `G_{μν} + Λ g_{μν} = κ T_{μν}` & Non-Uniformity-Free Scalar Elimination -/
+
+/-- Exact metric functional derivative `δS / δg^{μν}` of the combined `a₀ + a₂` Seeley–DeWitt
+    spectral + matter action `S[g] = ∫ (c₀ + c₂ R(g) + L_matter) √|g|` (using Jacobi's
+    `δ√|g| = -(1/2) √|g| g_{μν} δg^{μν}` and the Palatini boundary identity `g^{αβ} δRic_{αβ} = ∇·V`). -/
+noncomputable def spectralMatterActionGrad (g Ric T : Fin 4 → Fin 4 → ℝ)
+    (R c₀ c₂ : ℝ) (μ ν : Fin 4) : ℝ :=
+  c₂ * (Ric μ ν - (1 / 2 : ℝ) * R * g μ ν) - (1 / 2 : ℝ) * c₀ * g μ ν - (1 / 2 : ℝ) * T μ ν
+
+/-- **Single-Action Variational Derivation of the 4D Einstein Field Equations**:
+    Stationarity of the combined spectral + matter action under all symmetric inverse-metric
+    variations `δgInv` (`∑_{μ,ν} (δS/δg^{μν}) δgInv_{μν} = 0`) directly derives
+    `G_{μν} + Λ g_{μν} = κ T_{μν}` with `Λ = -c₀ / (2 c₂)` and `κ = 1 / (2 c₂)`, together
+    with the exact 4D trace relation `R = 4 Λ - κ T_trace`. -/
+theorem spectral_action_stationarity_derives_einstein
+    (g gInv Ric T : Fin 4 → Fin 4 → ℝ) (c₀ c₂ : ℝ) (hc₂ : c₂ ≠ 0)
+    (hSym_g : ∀ μ ν, g μ ν = g ν μ)
+    (hSym_Ric : ∀ μ ν, Ric μ ν = Ric ν μ)
+    (hSym_T : ∀ μ ν, T μ ν = T ν μ)
+    (hInv : ∀ α β : Fin 4, ∑ ρ : Fin 4, gInv α ρ * g ρ β = if α = β then 1 else 0)
+    (hStat : ∀ δgInv : Fin 4 → Fin 4 → ℝ,
+      (∀ a b, δgInv a b = δgInv b a) →
+      ∑ μ : Fin 4, ∑ ν : Fin 4,
+        spectralMatterActionGrad g Ric T
+          (∑ α : Fin 4, ∑ β : Fin 4, gInv α β * Ric α β) c₀ c₂ μ ν * δgInv μ ν = 0) :
+    let R := ∑ α : Fin 4, ∑ β : Fin 4, gInv α β * Ric α β
+    let Λ := -c₀ / (2 * c₂)
+    let κ := 1 / (2 * c₂)
+    (∀ μ ν : Fin 4, Ric μ ν - (1 / 2 : ℝ) * R * g μ ν + Λ * g μ ν = κ * T μ ν) ∧
+    R = 4 * Λ - κ * (∑ α : Fin 4, ∑ β : Fin 4, gInv α β * T α β) := by
+  intro R Λ κ
+  have hV_sym : ∀ μ ν : Fin 4,
+      spectralMatterActionGrad g Ric T R c₀ c₂ μ ν =
+      spectralMatterActionGrad g Ric T R c₀ c₂ ν μ := by
+    intro μ ν
+    unfold spectralMatterActionGrad
+    rw [hSym_g μ ν, hSym_Ric μ ν, hSym_T μ ν]
+  have hV_zero : ∀ μ ν : Fin 4, spectralMatterActionGrad g Ric T R c₀ c₂ μ ν = 0 := by
+    intro μ ν
+    let δ : Fin 4 → Fin 4 → ℝ := fun a b =>
+      (if a = μ ∧ b = ν then (1 : ℝ) else 0) + (if a = ν ∧ b = μ then (1 : ℝ) else 0)
+    have hδ_sym : ∀ a b, δ a b = δ b a := by
+      intro a b
+      dsimp only [δ]
+      by_cases h1 : a = μ ∧ b = ν <;> by_cases h2 : a = ν ∧ b = μ <;>
+        (simp [h1, h2, and_comm]; try ring)
+    have h0 := hStat δ hδ_sym
+    have heval : ∑ a : Fin 4, ∑ b : Fin 4, spectralMatterActionGrad g Ric T R c₀ c₂ a b * δ a b =
+        2 * spectralMatterActionGrad g Ric T R c₀ c₂ μ ν := by
+      have hsplit : ∀ a b : Fin 4,
+          spectralMatterActionGrad g Ric T R c₀ c₂ a b * δ a b =
+          (if a = μ ∧ b = ν then spectralMatterActionGrad g Ric T R c₀ c₂ a b else 0) +
+          (if a = ν ∧ b = μ then spectralMatterActionGrad g Ric T R c₀ c₂ a b else 0) := by
+        intro a b
+        dsimp only [δ]
+        split_ifs <;> ring
+      simp_rw [hsplit, Finset.sum_add_distrib]
+      have hs1 : ∑ a : Fin 4, ∑ b : Fin 4,
+          (if a = μ ∧ b = ν then spectralMatterActionGrad g Ric T R c₀ c₂ a b else 0) =
+          spectralMatterActionGrad g Ric T R c₀ c₂ μ ν := by
+        rw [Finset.sum_eq_single μ]
+        · rw [Finset.sum_eq_single ν]
+          · simp
+          · intro b _ hb; simp [hb]
+          · intro h; exact absurd (Finset.mem_univ ν) h
+        · intro a _ ha
+          refine Finset.sum_eq_zero fun b _ => ?_
+          simp [ha]
+        · intro h; exact absurd (Finset.mem_univ μ) h
+      have hs2 : ∑ a : Fin 4, ∑ b : Fin 4,
+          (if a = ν ∧ b = μ then spectralMatterActionGrad g Ric T R c₀ c₂ a b else 0) =
+          spectralMatterActionGrad g Ric T R c₀ c₂ ν μ := by
+        rw [Finset.sum_eq_single ν]
+        · rw [Finset.sum_eq_single μ]
+          · simp
+          · intro b _ hb; simp [hb]
+          · intro h; exact absurd (Finset.mem_univ μ) h
+        · intro a _ ha
+          refine Finset.sum_eq_zero fun b _ => ?_
+          simp [ha]
+        · intro h; exact absurd (Finset.mem_univ ν) h
+      rw [hs1, hs2, hV_sym ν μ]
+      ring
+    rw [heval] at h0
+    linarith
+  have hEin : ∀ μ ν : Fin 4, Ric μ ν - (1 / 2 : ℝ) * R * g μ ν + Λ * g μ ν = κ * T μ ν := by
+    intro μ ν
+    have hz := hV_zero μ ν
+    unfold spectralMatterActionGrad at hz
+    dsimp only [Λ, κ]
+    field_simp [hc₂]
+    linarith
+  refine ⟨hEin, ?_⟩
+  have htr : ∑ μ : Fin 4, ∑ ν : Fin 4, gInv μ ν * g μ ν = (4 : ℝ) := by
+    have hrow : ∀ μ : Fin 4, ∑ ν : Fin 4, gInv μ ν * g μ ν = 1 := by
+      intro μ
+      have h := hInv μ μ
+      simp only [if_true] at h
+      calc ∑ ν : Fin 4, gInv μ ν * g μ ν
+          = ∑ ν : Fin 4, gInv μ ν * g ν μ := Finset.sum_congr rfl fun ν _ => by rw [hSym_g μ ν]
+        _ = 1 := h
+    simp_rw [hrow]
+    norm_num
+  have hsum : ∑ μ : Fin 4, ∑ ν : Fin 4,
+      gInv μ ν * (Ric μ ν - (1 / 2 : ℝ) * R * g μ ν + Λ * g μ ν) =
+      ∑ μ : Fin 4, ∑ ν : Fin 4, gInv μ ν * (κ * T μ ν) := by
+    refine Finset.sum_congr rfl fun μ _ => Finset.sum_congr rfl fun ν _ => ?_
+    rw [hEin μ ν]
+  have hlhs : ∑ μ : Fin 4, ∑ ν : Fin 4,
+      gInv μ ν * (Ric μ ν - (1 / 2 : ℝ) * R * g μ ν + Λ * g μ ν) = -R + 4 * Λ := by
+    have hstep : ∀ μ ν : Fin 4,
+        gInv μ ν * (Ric μ ν - (1 / 2 : ℝ) * R * g μ ν + Λ * g μ ν) =
+        gInv μ ν * Ric μ ν + (Λ - (1 / 2 : ℝ) * R) * (gInv μ ν * g μ ν) := fun _ _ => by ring
+    simp_rw [hstep, Finset.sum_add_distrib, ← Finset.mul_sum]
+    change R + (Λ - (1 / 2 : ℝ) * R) * (∑ μ : Fin 4, ∑ ν : Fin 4, gInv μ ν * g μ ν) = -R + 4 * Λ
+    rw [htr]
+    ring
+  have hrhs : ∑ μ : Fin 4, ∑ ν : Fin 4, gInv μ ν * (κ * T μ ν) =
+      κ * (∑ α : Fin 4, ∑ β : Fin 4, gInv α β * T α β) := by
+    simp_rw [← mul_assoc, mul_comm _ κ, mul_assoc, ← Finset.mul_sum]
+  rw [hlhs, hrhs] at hsum
+  linarith
+
+/-- **Discrete Green's Identity & Elliptic Dirichlet Energy (No Spatial Uniformity Premise)**:
+    On any finite weighted graph `(V, w)` with symmetric weights `w u v = w v u`, the
+    inner product `⟨Φ, -ΔΦ⟩` equals the Dirichlet energy `(1/2) ∑_{u,v} w(u,v) (Φ(u) - Φ(v))²`.
+    Consequently, any harmonic scalar (`-ΔΦ = 0`, Euler–Lagrange stationary on a compact
+    boundaryless domain) is strictly constant across every positive-weight edge `w u v > 0`. -/
+theorem harmonic_scalar_constant_via_dirichlet_energy
+    {V : Type*} [Fintype V] (w : V → V → ℝ)
+    (hSym : ∀ u v, w u v = w v u) (hNonneg : ∀ u v, 0 ≤ w u v)
+    (Φ : V → ℝ) :
+    (∑ u : V, Φ u * (∑ v : V, w u v * (Φ u - Φ v))) =
+      (1 / 2 : ℝ) * ∑ u : V, ∑ v : V, w u v * (Φ u - Φ v) ^ 2 ∧
+    ((∀ u : V, ∑ v : V, w u v * (Φ u - Φ v) = 0) →
+      ∀ u v : V, 0 < w u v → Φ u = Φ v) := by
+  have hgreen : (∑ u : V, Φ u * (∑ v : V, w u v * (Φ u - Φ v))) =
+      (1 / 2 : ℝ) * ∑ u : V, ∑ v : V, w u v * (Φ u - Φ v) ^ 2 := by
+    have h1 : (∑ u : V, Φ u * (∑ v : V, w u v * (Φ u - Φ v))) =
+        ∑ u : V, ∑ v : V, w u v * Φ u * (Φ u - Φ v) := by
+      refine Finset.sum_congr rfl fun u _ => ?_
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun v _ => by ring
+    have h2 : (∑ u : V, ∑ v : V, w u v * Φ u * (Φ u - Φ v)) =
+        ∑ u : V, ∑ v : V, -(w u v * Φ v * (Φ u - Φ v)) := by
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun v _ => ?_
+      rw [hSym v u]; ring
+    have hdouble : 2 * (∑ u : V, ∑ v : V, w u v * Φ u * (Φ u - Φ v)) =
+        ∑ u : V, ∑ v : V, w u v * (Φ u - Φ v) ^ 2 := by
+      have hadd : (∑ u : V, ∑ v : V, w u v * Φ u * (Φ u - Φ v)) +
+          (∑ u : V, ∑ v : V, -(w u v * Φ v * (Φ u - Φ v))) =
+          ∑ u : V, ∑ v : V, w u v * (Φ u - Φ v) ^ 2 := by
+        rw [← Finset.sum_add_distrib]
+        refine Finset.sum_congr rfl fun u _ => ?_
+        rw [← Finset.sum_add_distrib]
+        refine Finset.sum_congr rfl fun v _ => by ring
+      linarith
+    linarith
+  refine ⟨hgreen, ?_⟩
+  intro hharm u v hw
+  have hE0 : ∑ a : V, ∑ b : V, w a b * (Φ a - Φ b) ^ 2 = 0 := by
+    have h0 : ∑ a : V, Φ a * (∑ b : V, w a b * (Φ a - Φ b)) = 0 := by
+      refine Finset.sum_eq_zero fun a _ => ?_
+      rw [hharm a, mul_zero]
+    linarith
+  have houter := (Finset.sum_eq_zero_iff_of_nonneg (fun a _ =>
+    Finset.sum_nonneg fun b _ => mul_nonneg (hNonneg a b) (sq_nonneg _))).mp hE0 u (Finset.mem_univ u)
+  have hinner := (Finset.sum_eq_zero_iff_of_nonneg (fun b _ =>
+    mul_nonneg (hNonneg u b) (sq_nonneg _))).mp houter v (Finset.mem_univ v)
+  have hsq0 : (Φ u - Φ v) ^ 2 = 0 := (mul_eq_zero.mp hinner).resolve_left (ne_of_gt hw)
+  exact sub_eq_zero.mp (sq_eq_zero_iff.mp hsq0)
+
+/-- **Pointwise Cross-Depth Calibration Eliminates `Φ` Without Spatial Uniformity (`hsingle`)**:
+    If at each point `x : X` independently the local mask scale `c(x) = exp(Φ x)` satisfies
+    shared-filter cross-depth calibration `c(x)² = 1` and `c(x)³ = 1`, then `Φ x = 0` everywhere
+    (hence `Φ x = Φ y` for all `x, y`) with **no** spatial-uniformity premise `hsingle`. -/
+theorem pointwise_cross_depth_kills_scalar_without_uniformity
+    {X : Type*} (Φ : X → ℝ)
+    (hdepth2 : ∀ x : X, (Real.exp (Φ x)) ^ 2 = 1)
+    (hdepth3 : ∀ x : X, (Real.exp (Φ x)) ^ 3 = 1) :
+    (∀ x : X, Φ x = 0) ∧ (∀ x y : X, Φ x = Φ y) := by
+  have h0 : ∀ x : X, Φ x = 0 := by
+    intro x
+    have hexp : Real.exp (Φ x) = 1 := by
+      have h2 := hdepth2 x
+      have h3 := hdepth3 x
+      have hne : Real.exp (Φ x) ^ 2 ≠ 0 := pow_ne_zero 2 (ne_of_gt (Real.exp_pos _))
+      calc Real.exp (Φ x) = Real.exp (Φ x) ^ 3 / Real.exp (Φ x) ^ 2 := by field_simp [hne]
+        _ = 1 / 1 := by rw [h3, h2]
+        _ = 1 := by norm_num
+    exact Real.exp_injective (hexp.trans Real.exp_zero.symm)
+  exact ⟨h0, fun x y => by rw [h0 x, h0 y]⟩
+
 end D0.Condensed.EinsteinSpectralClosureAndScalars

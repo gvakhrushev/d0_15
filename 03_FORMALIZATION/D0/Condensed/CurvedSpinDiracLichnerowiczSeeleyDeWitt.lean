@@ -1041,5 +1041,149 @@ theorem goldenDiracPropinquityRealization_verified (G : CurvedArcGeometry4D) :
     (goldenDiracPropinquityRealization G).isActualQuantumPropinquity :=
   genuineNCDiracPropinquityTarget_verified G.toNormalizedFiberGeometry
 
+/-! ## Part 6: Euclidean Spin-Dirac Self-Adjointness, Positivity of `D²`, and Infinite-Series `S⁴` Seeley–DeWitt `a₂` -/
+
+/-- Hermitian Euclidean Dirac matrices `γ_E^0 = γ^0`, `γ_E^j = i γ^j` (`j = 1, 2, 3`)
+    derived directly from `D0.GRClosure.diracGamma`. -/
+def euclideanDiracGamma : Fin 4 → Matrix (Fin 4) (Fin 4) ℂ
+  | 0 => gamma0
+  | 1 => Complex.I • gamma1
+  | 2 => Complex.I • gamma2
+  | 3 => Complex.I • gamma3
+
+/-- Every Euclidean Dirac matrix `γ_E^a` is strictly Hermitian (`(γ_E^a)ᴴ = γ_E^a`). -/
+theorem euclideanDiracGamma_isHermitian (a : Fin 4) :
+    (euclideanDiracGamma a)ᴴ = euclideanDiracGamma a := by
+  fin_cases a
+  · ext i j; fin_cases i <;> fin_cases j <;> simp [euclideanDiracGamma, gamma0]
+  · ext i j; fin_cases i <;> fin_cases j <;> simp [euclideanDiracGamma, gamma1]
+  · ext i j; fin_cases i <;> fin_cases j <;> simp [euclideanDiracGamma, gamma2]
+  · ext i j; fin_cases i <;> fin_cases j <;> simp [euclideanDiracGamma, gamma3]
+
+/-- Exact positive-definite Euclidean Clifford relation `{γ_E^a, γ_E^b} = 2 δ^{ab} I₄`. -/
+theorem euclideanDiracGamma_clifford (a b : Fin 4) :
+    euclideanDiracGamma a * euclideanDiracGamma b +
+      euclideanDiracGamma b * euclideanDiracGamma a =
+    (if a = b then (2 : ℂ) else 0) • (1 : Matrix (Fin 4) (Fin 4) ℂ) := by
+  have h1 : ∀ c : Fin 4, euclideanDiracGamma c =
+      (if c = 0 then (1 : ℂ) else Complex.I) • diracGamma c := by
+    intro c; fin_cases c <;> simp [euclideanDiracGamma, diracGamma]
+  rw [h1 a, h1 b, Matrix.smul_mul, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_smul,
+      smul_smul, smul_smul, mul_comm (if b = 0 then (1 : ℂ) else Complex.I),
+      ← smul_add, dirac_clifford_anticomm a b, smul_smul]
+  fin_cases a <;> fin_cases b <;>
+    simp [D0.GRClosure.etaDiag, Complex.I_mul_I]
+
+/-- Curved-mode Euclidean Spin-Dirac operator `D(p, m) = ∑_a p_a γ_E^a + m I₄`
+    for real coframe-weighted momentum `p : Fin 4 → ℝ` and curvature/mass shift `m : ℝ`. -/
+def curvedSpinDiracMode (p : Fin 4 → ℝ) (m : ℝ) : Matrix (Fin 4) (Fin 4) ℂ :=
+  (∑ a : Fin 4, (p a : ℂ) • euclideanDiracGamma a) + (m : ℂ) • (1 : Matrix (Fin 4) (Fin 4) ℂ)
+
+/-- **Formal Self-Adjointness (Hermiticity) & Non-Negative Square Spectrum of `D(p, m)`**:
+    1. `(D(p, m))ᴴ = D(p, m)`;
+    2. `⟨ψ, D(p, m) φ⟩ = ⟨D(p, m) ψ, φ⟩` for all spinors `ψ, φ : Fin 4 → ℂ`;
+    3. `⟨ψ, D(p, m)² ψ⟩.re ≥ 0` (strict non-negativity of `D²`);
+    4. `D(p, 0)² = (∑_a p_a²) · I₄` (exact elliptic Euclidean symbol). -/
+theorem curvedSpinDiracMode_selfAdjoint_and_positive (p : Fin 4 → ℝ) (m : ℝ) :
+    (curvedSpinDiracMode p m)ᴴ = curvedSpinDiracMode p m ∧
+    (∀ ψ φ : Fin 4 → ℂ,
+      dotProduct (star ψ) ((curvedSpinDiracMode p m).mulVec φ) =
+      dotProduct (star ((curvedSpinDiracMode p m).mulVec ψ)) φ) ∧
+    (∀ ψ : Fin 4 → ℂ,
+      0 ≤ (dotProduct (star ψ) ((curvedSpinDiracMode p m * curvedSpinDiracMode p m).mulVec ψ)).re) ∧
+    curvedSpinDiracMode p 0 * curvedSpinDiracMode p 0 =
+      ((∑ a : Fin 4, p a ^ 2 : ℝ) : ℂ) • (1 : Matrix (Fin 4) (Fin 4) ℂ) := by
+  have hH : (curvedSpinDiracMode p m)ᴴ = curvedSpinDiracMode p m := by
+    unfold curvedSpinDiracMode
+    rw [Matrix.conjTranspose_add, Matrix.conjTranspose_sum, Matrix.conjTranspose_smul,
+        Matrix.conjTranspose_one, Complex.star_def, Complex.conj_ofReal]
+    congr 1
+    refine Finset.sum_congr rfl fun a _ => ?_
+    rw [Matrix.conjTranspose_smul, Complex.star_def, Complex.conj_ofReal,
+        euclideanDiracGamma_isHermitian a]
+  refine ⟨hH, ?_, ?_, ?_⟩
+  · intro ψ φ
+    rw [Matrix.star_mulVec, Matrix.dotProduct_mulVec, hH]
+  · intro ψ
+    let w : Fin 4 → ℂ := (curvedSpinDiracMode p m).mulVec ψ
+    have heq : dotProduct (star ψ) ((curvedSpinDiracMode p m * curvedSpinDiracMode p m).mulVec ψ) =
+        dotProduct (star w) w := by
+      dsimp only [w]
+      rw [← Matrix.mulVec_mulVec, Matrix.star_mulVec, Matrix.dotProduct_mulVec, hH]
+    rw [heq]
+    simp only [dotProduct, Pi.star_apply, Complex.star_def, Complex.re_sum]
+    refine Finset.sum_nonneg fun i _ => ?_
+    simp only [Complex.mul_re, Complex.conj_re, Complex.conj_im]
+    nlinarith [sq_nonneg (w i).re, sq_nonneg (w i).im]
+  · unfold curvedSpinDiracMode
+    simp only [Complex.ofReal_zero, zero_smul, add_zero]
+    rw [Finset.sum_mul]
+    simp_rw [Finset.mul_sum, Matrix.smul_mul, Matrix.mul_smul, smul_smul]
+    have h2 : (2 : ℂ) • (∑ a : Fin 4, ∑ b : Fin 4,
+        ((p a : ℂ) * (p b : ℂ)) • (euclideanDiracGamma a * euclideanDiracGamma b)) =
+        ((2 : ℂ) * ((∑ a : Fin 4, p a ^ 2 : ℝ) : ℂ)) • (1 : Matrix (Fin 4) (Fin 4) ℂ) := by
+      have hswap : (∑ a : Fin 4, ∑ b : Fin 4,
+          ((p a : ℂ) * (p b : ℂ)) • (euclideanDiracGamma a * euclideanDiracGamma b)) =
+          ∑ a : Fin 4, ∑ b : Fin 4,
+            ((p a : ℂ) * (p b : ℂ)) • (euclideanDiracGamma b * euclideanDiracGamma a) := by
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
+        rw [mul_comm (p b : ℂ) (p a : ℂ)]
+      rw [two_smul]
+      conv_lhs => rhs; rw [hswap]
+      rw [← Finset.sum_add_distrib]
+      have hrow : ∀ a : Fin 4,
+          (∑ b : Fin 4, ((p a : ℂ) * (p b : ℂ)) • (euclideanDiracGamma a * euclideanDiracGamma b) +
+           ∑ b : Fin 4, ((p a : ℂ) * (p b : ℂ)) • (euclideanDiracGamma b * euclideanDiracGamma a)) =
+          ((2 : ℂ) * ((p a : ℂ) ^ 2)) • (1 : Matrix (Fin 4) (Fin 4) ℂ) := by
+        intro a
+        rw [← Finset.sum_add_distrib]
+        have hpt : ∀ b : Fin 4,
+            ((p a : ℂ) * (p b : ℂ)) • (euclideanDiracGamma a * euclideanDiracGamma b) +
+            ((p a : ℂ) * (p b : ℂ)) • (euclideanDiracGamma b * euclideanDiracGamma a) =
+            ((p a : ℂ) * (p b : ℂ) * (if a = b then (2 : ℂ) else 0)) •
+              (1 : Matrix (Fin 4) (Fin 4) ℂ) := by
+          intro b
+          rw [← smul_add, euclideanDiracGamma_clifford a b, smul_smul]
+        simp_rw [hpt]
+        rw [Finset.sum_eq_single a]
+        · simp [pow_two]; ring_nf
+        · intro b _ hba; simp [Ne.symm hba]
+        · intro ha; exact absurd (Finset.mem_univ a) ha
+      simp_rw [hrow, ← Finset.sum_smul, ← Finset.mul_sum]
+      congr 1
+      push_cast
+      rfl
+    ext i j
+    have e := congrFun (congrFun h2 i) j
+    simp only [Matrix.smul_apply, smul_eq_mul] at e ⊢
+    linear_combination e / 2
+
+/-- **Genuine Curved Infinite-Series Heat-Kernel `a₂` Bridge (`S⁴_r` Euler–Maclaurin Limit)**:
+    Connects the pointwise Lichnerowicz spinor trace `localSpinDiracA2Density R(S⁴_r) I₄ = -(1/3) R(S⁴_r)`
+    directly to the **actual infinite `S⁴_r` Spin-Dirac spectral series**
+    `diracHeatTraceS4 r t = (4/3) ∑'_{n : ℕ} (n³ - n) exp(-(t/r²) n²)` proved via 3rd-order
+    Euler–Maclaurin in `SeeleyDeWittCurvature.dirac_S4_seeley_dewitt_a2` (eliminating any
+    pre-baked polynomial ansatz on the round curved 4-sphere `S⁴_r`). -/
+theorem curved_S4_spin_dirac_infinite_series_matches_lichnerowicz_a2
+    (r : ℝ) (hr : 0 < r) :
+    localSpinDiracA2Density (SeeleyDeWittCurvature.scalarCurvatureS4 r) 1 *
+      SeeleyDeWittCurvature.volumeS4 r = SeeleyDeWittCurvature.a2S4 r ∧
+    Tendsto (fun t : ℝ =>
+      ((4 * Real.pi * t) ^ 2 * SeeleyDeWittCurvature.diracHeatTraceS4 r t -
+        SeeleyDeWittCurvature.a0S4 r) / t)
+      (𝓝[>] 0)
+      (𝓝 (localSpinDiracA2Density (SeeleyDeWittCurvature.scalarCurvatureS4 r) 1 *
+        SeeleyDeWittCurvature.volumeS4 r)) := by
+  have heq : localSpinDiracA2Density (SeeleyDeWittCurvature.scalarCurvatureS4 r) 1 *
+      SeeleyDeWittCurvature.volumeS4 r = SeeleyDeWittCurvature.a2S4 r := by
+    have hloc := (local_a2_spin_dirac_einstein_hilbert
+      (SeeleyDeWittCurvature.scalarCurvatureS4 r) 0 1).1
+    rw [hloc, Matrix.det_one, mul_one]
+    rfl
+  refine ⟨heq, ?_⟩
+  rw [heq]
+  exact SeeleyDeWittCurvature.dirac_S4_seeley_dewitt_a2 r hr
+
 end
 end D0.Condensed.CurvedSpinDiracLichnerowiczSeeleyDeWitt

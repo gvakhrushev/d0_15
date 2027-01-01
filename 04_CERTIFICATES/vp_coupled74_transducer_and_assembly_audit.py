@@ -148,6 +148,10 @@ def check_lean_sources_clean() -> None:
                 "def coupled74RowReadout",
                 "def coupled74CoreFamily",
                 "theorem coupled74_discharges_coreFamily",
+                "def kottlerLapse",
+                "theorem kottlerLapse_solves_einstein_ode",
+                "def curvedKottler74CoreFamily",
+                "theorem curvedKottler74_discharges_coreFamily",
             ],
         ),
         (
@@ -158,6 +162,41 @@ def check_lean_sources_clean() -> None:
                 "theorem transducer_forces_vacuum_trace_zero",
                 "def profile4xyPlusX2Transducer",
                 "theorem single_port_kl_budget_forbids_paid_sidechannel",
+                "def stage4xyPlusX2",
+                "theorem stage4xyPlusX2_normResidual_eq_two",
+                "theorem constructive4xy_refutes_reproducibility",
+                "theorem uniform_prefix_code_avg_kl_ge_log_card",
+                "theorem two_socket_kraft_exceeds_single_port_budget",
+            ],
+        ),
+        (
+            ROOT / "03_FORMALIZATION/D0/Condensed/CurvedSpinDiracLichnerowiczSeeleyDeWitt.lean",
+            [
+                "def euclideanDiracGamma",
+                "theorem euclideanDiracGamma_isHermitian",
+                "theorem euclideanDiracGamma_clifford",
+                "def curvedSpinDiracMode",
+                "theorem curvedSpinDiracMode_selfAdjoint_and_positive",
+                "theorem curved_S4_spin_dirac_infinite_series_matches_lichnerowicz_a2",
+            ],
+        ),
+        (
+            ROOT / "03_FORMALIZATION/D0/Condensed/EinsteinSpectralClosureAndScalars.lean",
+            [
+                "def spectralMatterActionGrad",
+                "theorem spectral_action_stationarity_derives_einstein",
+                "theorem harmonic_scalar_constant_via_dirichlet_energy",
+                "theorem pointwise_cross_depth_kills_scalar_without_uniformity",
+            ],
+        ),
+        (
+            ROOT / "03_FORMALIZATION/D0/Condensed/M1CondensedGRBridge.lean",
+            [
+                "theorem objection_form_eq_dirac_anticommutator",
+                "def diracSlash",
+                "theorem diracSlash_sq_eq_objectionFormQuad",
+                "theorem objection_null_cone_iff_diracSlash_nilpotent",
+                "theorem single_record_coupled_descent_and_nc_limit",
             ],
         ),
     ]
@@ -179,9 +218,10 @@ def main() -> int:
     check_transducer_and_single_port_kl_budget()
     check_lean_sources_clean()
     print(
-        "PASS: coupled74CoreFamily (||lift42To74||=4, 1+||L||=5, 42-comp source42), "
-        "DiscreteClockTransducer (hencode derived), single-port KL budget (< log 4), "
-        "and Lean sources verified clean."
+        "PASS: coupled74/Kottler CoreFamily (||lift42To74||=4, 1+||L||=5), "
+        "constructive 4xy+x^2 & Kraft/Gibbs KL bound, curved S^4 Spin-Dirac, "
+        "single-action Einstein & non-uniform scalar elimination, Cl(1,3) Q8 bridge "
+        "all verified clean."
     )
     return 0
 

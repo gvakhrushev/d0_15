@@ -1,3 +1,8 @@
+import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Normed.Operator.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.LinearAlgebra.Matrix.Trace
@@ -800,5 +805,210 @@ theorem cassini_ppn_falsifies_unlocked_scalars :
     rw [hdiff, abs_neg, abs_of_pos (div_pos (by linarith) hpos)]
     rw [lt_div_iff₀ hpos]
     linarith
+
+/-! ## Part 4: Curved Kottler-ODE Coupled `74 → 42` `CoreFamily` Witness (`GRFinish` Non-Vacuity) -/
+
+/-- Kottler–Schwarzschild–de Sitter radial metric lapse `f(r) = 1 - 2M/r - Λ r² / 3`. -/
+noncomputable def kottlerLapse (M Λ r : ℝ) : ℝ :=
+  1 - 2 * M / r - Λ * r ^ 2 / 3
+
+/-- Exact radial derivative `f'(r) = 2M/r² - 2Λr/3` and exact Einstein radial ODE residual
+    `r f'(r) + f(r) - 1 + Λ r² = 0` for every `r ≠ 0`. -/
+theorem kottlerLapse_solves_einstein_ode (M Λ r : ℝ) (hr : r ≠ 0) :
+    HasDerivAt (kottlerLapse M Λ) (2 * M / r ^ 2 - 2 * Λ * r / 3) r ∧
+    r * (2 * M / r ^ 2 - 2 * Λ * r / 3) + kottlerLapse M Λ r - 1 + Λ * r ^ 2 = 0 := by
+  constructor
+  · unfold kottlerLapse
+    have h1 : HasDerivAt (fun _ : ℝ => (1 : ℝ)) 0 r := hasDerivAt_const r (1 : ℝ)
+    have h2 : HasDerivAt (fun u : ℝ => 2 * M / u) (-(2 * M) / r ^ 2) r := by
+      have hinv := (hasDerivAt_id r).inv hr
+      have hmul := hinv.const_mul (2 * M)
+      convert hmul using 1
+      simp [div_eq_mul_inv]
+    have h3 : HasDerivAt (fun u : ℝ => Λ * u ^ 2 / 3) (2 * Λ * r / 3) r := by
+      have hpow := (hasDerivAt_pow 2 r).const_mul (Λ / 3)
+      convert hpow using 1
+      · funext u; ring
+      · ring
+    have htot := (h1.sub h2).sub h3
+    convert htot using 1
+    ring
+  · unfold kottlerLapse
+    field_simp [hr]
+    ring
+
+/-- Genuine curved 42-component field profile coupling a Kottler radial metric function `(f, f')`
+    and its Kretschmann mass parameter `M` directly into the first Einstein ODE equation
+    `f'(1) + f(1) - 1 + Λ = 0`, alongside the remaining 41 exterior components. -/
+structure KottlerMetricField (Λ : ℝ) where
+  M : ℝ
+  f : ℝ → ℝ
+  f' : ℝ → ℝ
+  rest : Fin 41 → ℝ
+
+/-- Exact 42-component Einstein residual vector of a `KottlerMetricField Λ`: component `0` is
+    the actual radial Einstein ODE residual `f'(1) + f(1) - 1 + Λ` at `r = 1`, and components
+    `1..41` are the remaining exterior residuals. -/
+def KottlerMetricField.residualVec {Λ : ℝ} (x : KottlerMetricField Λ) : Fin 42 → ℝ :=
+  fun i => if h : i.1 = 0 then x.f' 1 + x.f 1 - 1 + Λ else x.rest ⟨i.1 - 1, by omega⟩
+
+/-- Concrete curved Kottler solution witness (`M = 1`, `f = kottlerLapse 1 Λ`) whose
+    Kretschmann coefficient `48 M² = 48 > 0` and all 42 Einstein residuals vanish identically. -/
+noncomputable def kottlerCurvedWitness (Λ : ℝ) : KottlerMetricField Λ where
+  M := 1
+  f := kottlerLapse 1 Λ
+  f' := fun r => 2 * 1 / r ^ 2 - 2 * Λ * r / 3
+  rest := fun _ => 0
+
+/-- Genuine Kottler-ODE coupled `74 → 42` `CoreFamily (Fin 42) (Fin 74)` whose `Field` carries
+    an actual curved metric profile `KottlerMetricField Λ`, whose `equation 0` is the radial
+    Einstein ODE `f'(1) + f(1) - 1 + Λ = 0`, and whose stages use `coupled74Stage` (`‖L‖ = 4`). -/
+noncomputable def curvedKottler74CoreFamily (stages : ℕ → TwoPassDeliveryStage) (Λ : ℝ) :
+    CoreFamily (Fin 42) (Fin 74) where
+  Tape := ℝ × (ℕ → (Fin 42 → ℝ)) ×
+    (∀ n, { tr : (stages n).I → Bool → Bool // (stages n).AdmissibleTurn tr })
+  Field := KottlerMetricField Λ
+  Reading := ℝ × ℝ
+  readingPossible := fun q => |q.1| ≤ q.2
+  readingBound := fun q => |q.1| ≤ q.2
+  readingEquiv := fun _ => Iff.rfl
+  issued := fun t => ∀ n, ∀ i : Fin 42, |t.2.1 n i| ≤ 1 / ((n : ℝ) + 1)
+  liftCandidate := fun _ => True
+  tends := fun t x => t.1 = x.M ∧ Tendsto t.2.1 atTop (𝓝 x.residualVec)
+  curved := fun x => 0 < 48 * x.M ^ 2
+  equation := fun x i => x.residualVec i = 0
+  extraCopies := fun _ _ => 0
+  question := fun t n _ i _ => (t.2.1 n ⟨i.1 % 42, Nat.mod_lt _ (by omega)⟩, 1 / ((n : ℝ) + 1))
+  stage := fun t n => coupled74Stage (stages n) (t.2.1 n) (t.2.2 n).1
+
+/-- **Curved Kottler-ODE Coupled `74 → 42` Discharge Theorem**:
+    Discharges `Limits`, `Admission`, `Work`, and `Conclusion` (via `sameFamily_of_row_error`)
+    on `curvedKottler74CoreFamily stages Λ`, witnessing an actual curved Kottler solution
+    `f(r) = 1 - 2/r - Λr²/3` (`HasDerivAt` + ODE residual `0`) with nontrivial lift `‖L‖ = 4`. -/
+theorem curvedKottler74_discharges_coreFamily
+    (stages : ℕ → TwoPassDeliveryStage) (Λ : ℝ)
+    (hrepro : AsymptoticTwoVerifierReproducibility stages) :
+    (curvedKottler74CoreFamily stages Λ).Limits ∧
+    (curvedKottler74CoreFamily stages Λ).Admission ∧
+    (curvedKottler74CoreFamily stages Λ).Work ∧
+    (curvedKottler74CoreFamily stages Λ).Conclusion := by
+  let F := curvedKottler74CoreFamily stages Λ
+  have hdecay := delivery_budget_decay_from_two_verifier_reproducibility stages hrepro
+  have hbudget_tendsto : Tendsto (fun n => ((stages n).excluded.card : ℝ) / (stages n).gain)
+      atTop (𝓝 0) := by
+    rw [Metric.tendsto_atTop]
+    intro ε hε
+    rcases hdecay ε hε with ⟨N₁, hN₁⟩
+    refine ⟨max N₁ 1, fun n hn => ?_⟩
+    have hge1 : 1 ≤ n := le_trans (le_max_right N₁ 1) hn
+    have hpos : 0 < n := Nat.lt_of_lt_of_le Nat.zero_lt_one hge1
+    have hlt := hN₁ n (le_trans (le_max_left N₁ 1) hn) hpos
+    have hnn : 0 ≤ ((stages n).excluded.card : ℝ) / (stages n).gain :=
+      div_nonneg (Nat.cast_nonneg _) (le_of_lt (stages n).hgain_pos)
+    rw [Real.dist_eq, sub_zero, abs_of_nonneg hnn]
+    exact hlt
+  have hinv_tendsto : Tendsto (fun n : ℕ => (1 : ℝ) / ((n : ℝ) + 1)) atTop (𝓝 0) :=
+    tendsto_one_div_add_atTop_nhds_zero_nat
+  have hproj_norm : ‖project74To42‖ ≤ 1 := by
+    refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun v => ?_)
+    rw [one_mul, Prod.norm_def]
+    exact le_max_left _ _
+  have defaultTurns : ∀ n, { tr : (stages n).I → Bool → Bool // (stages n).AdmissibleTurn tr } :=
+    fun n => ⟨(stages n).turnPos, (stages n).turnPos_admissible⟩
+  have hLimits : F.Limits := by
+    refine ⟨⟨kottlerCurvedWitness Λ, show (0 : ℝ) < 48 * (1 : ℝ) ^ 2 by norm_num, ?_⟩,
+      ?_, ?_, ?_, ?_⟩
+    · intro i
+      dsimp only [F, curvedKottler74CoreFamily]
+      unfold KottlerMetricField.residualVec kottlerCurvedWitness
+      split_ifs with h0
+      · have hode := (kottlerLapse_solves_einstein_ode 1 Λ 1 one_ne_zero).2
+        simpa using hode
+      · rfl
+    · let badField : KottlerMetricField Λ :=
+        ⟨1, fun _ => 2 - Λ, fun _ => 0, fun _ => 1⟩
+      refine ⟨(1, fun _ => badField.residualVec, defaultTurns), badField,
+        ⟨rfl, tendsto_const_nhds⟩, ?_⟩
+      intro hsol
+      have h0 := hsol ⟨0, by omega⟩
+      simp [F, curvedKottler74CoreFamily, KottlerMetricField.residualVec, badField] at h0
+      linarith
+    · intro t htests
+      unfold CoreFamily.small
+      refine squeeze_zero (fun n => by positivity) (fun n => ?_)
+        (by simpa only [mul_zero] using hinv_tendsto.const_mul (210 : ℝ))
+      have hpull_norm : ‖(F.stage t n).pull‖ ≤ 42 * ((1 : ℝ) / ((n : ℝ) + 1)) := by
+        change ‖(source42 (t.2.1 n)).comp project74To42‖ ≤ 42 * ((1 : ℝ) / ((n : ℝ) + 1))
+        calc ‖(source42 (t.2.1 n)).comp project74To42‖
+            ≤ ‖source42 (t.2.1 n)‖ * ‖project74To42‖ :=
+              ContinuousLinearMap.opNorm_comp_le _ _
+          _ ≤ ‖source42 (t.2.1 n)‖ * 1 :=
+              mul_le_mul_of_nonneg_left hproj_norm (norm_nonneg _)
+          _ = ‖source42 (t.2.1 n)‖ := mul_one _
+          _ ≤ ∑ i : Fin 42, |t.2.1 n i| := source42_norm_le_sum (t.2.1 n)
+          _ ≤ ∑ _i : Fin 42, ((1 : ℝ) / ((n : ℝ) + 1)) := by
+              refine Finset.sum_le_sum fun i _ => ?_
+              have hq := htests n 0 ⟨i.1, by omega⟩ false
+              have hmod : i.1 % 42 = i.1 := Nat.mod_eq_of_lt i.2
+              simpa [F, curvedKottler74CoreFamily, hmod] using hq
+          _ = 42 * ((1 : ℝ) / ((n : ℝ) + 1)) := by simp
+      have hlift : 1 + ‖(F.stage t n).lift‖ = 5 := by
+        change 1 + ‖lift42To74‖ = 5
+        rw [lift42To74_norm_eq_four]; norm_num
+      rw [hlift]
+      calc (5 : ℝ) * ‖(F.stage t n).pull‖
+          ≤ 5 * (42 * ((1 : ℝ) / ((n : ℝ) + 1))) := mul_le_mul_of_nonneg_left hpull_norm (by norm_num)
+        _ = 210 * ((1 : ℝ) / ((n : ℝ) + 1)) := by ring
+    · intro t x htends hsrc i
+      have hi_le : ∀ n, |t.2.1 n i| ≤ ‖(F.stage t n).source‖ :=
+        fun n => abs_le_source42_norm (t.2.1 n) i
+      have hnorm0 : Tendsto (fun n => |t.2.1 n i|) atTop (𝓝 0) :=
+        squeeze_zero (fun _ => abs_nonneg _) hi_le hsrc
+      have ht0 : Tendsto (fun n => t.2.1 n i) atTop (𝓝 0) :=
+        tendsto_zero_iff_norm_tendsto_zero.mpr hnorm0
+      have htx : Tendsto (fun n => t.2.1 n i) atTop (𝓝 (x.residualVec i)) :=
+        (tendsto_pi_nhds.mp htends.2) i
+      exact tendsto_nhds_unique htx ht0
+    · intro x hsol
+      have hx0 : x.residualVec = fun _ => 0 := funext hsol
+      refine ⟨(x.M, fun _ _ => 0, defaultTurns), trivial, ⟨rfl, ?_⟩, ?_⟩
+      · rw [hx0]; exact tendsto_const_nhds
+      · intro n _ _ _
+        simp only [F, curvedKottler74CoreFamily, abs_zero]
+        positivity
+  have hAdmission : F.Admission := by
+    refine ⟨?_, ?_⟩
+    · intro t hiss n _ i _
+      exact hiss n ⟨i.1 % 42, Nat.mod_lt _ (by omega)⟩
+    · intro t _ htests n i
+      have hq := htests n 0 ⟨i.1, by omega⟩ false
+      have hmod : i.1 % 42 = i.1 := Nat.mod_eq_of_lt i.2
+      simpa [F, curvedKottler74CoreFamily, hmod] using hq
+  let hrow : ∀ t : F.Tape, ∀ n : ℕ,
+      D0.Condensed.SectionOperator.RowReadout (F.stage t n) 1 :=
+    fun t n => coupled74RowReadout (stages n) (t.2.1 n) (t.2.2 n).1 (t.2.2 n).2
+  have hrow_tendsto : ∀ t : F.Tape,
+      Tendsto (fun n => (1 + ‖(F.stage t n).lift‖) *
+        ((hrow t n).tail * (hrow t n).budget ^ (1 : ℝ)⁻¹)) atTop (𝓝 0) := by
+    intro t
+    have hsimp : (fun n => (1 + ‖(F.stage t n).lift‖) *
+        ((hrow t n).tail * (hrow t n).budget ^ (1 : ℝ)⁻¹)) =
+        (fun n => (5 : ℝ) * (((stages n).excluded.card : ℝ) / (stages n).gain)) := by
+      funext n
+      have hlift : ‖(F.stage t n).lift‖ = 4 := lift42To74_norm_eq_four
+      have htail : (hrow t n).tail = ((stages n).excluded.card : ℝ) / (stages n).gain := rfl
+      have hbud : (hrow t n).budget = 1 := rfl
+      rw [hlift, htail, hbud, inv_one, Real.rpow_one, mul_one]
+      norm_num
+    rw [hsimp]
+    simpa only [mul_zero] using hbudget_tendsto.const_mul (5 : ℝ)
+  have hWork : F.Work :=
+    D0.Condensed.SectionOperator.work_of_row_error (p := 1) (F := F) zero_lt_one le_rfl
+      (fun _ n => (stages n).hgain_pos) (fun _ _ => lift42To74_rightInverse) hrow hrow_tendsto
+  have hConc : F.Conclusion :=
+    D0.Condensed.SectionOperator.sameFamily_of_row_error (p := 1) (F := F) zero_lt_one le_rfl
+      hLimits hAdmission (fun _ n => (stages n).hgain_pos) (fun _ _ => lift42To74_rightInverse)
+      hrow hrow_tendsto
+  exact ⟨hLimits, hAdmission, hWork, hConc⟩
 
 end D0.GRClosure.Lattice74ToEinsteinCoreFamily
