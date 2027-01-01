@@ -854,3 +854,12 @@ leaves the absolute price, the choice of exhaustive cut and the two-use
 rule open. Extending the weight to arbitrary real costs needs a further
 condition such as monotonicity. Compare the [finite checks at depths 1 through 8](../04_CERTIFICATES/vp_track3_endogenous_action_unification.py#L130-L159)
 and [the price of a history](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0330a-work-and-information-along-a-history).
+
+
+### Waves 1–3 Formalization Chain (Status Sync)
+
+The operational entry contract connects directly to three verified Lean 4.30 formalization waves (zero `sorry`, zero custom axioms, zero `native_decide`; external review status remains `GR_closed=false`):
+
+- **Wave 1 (Execution Core & 74-Row Bridge)**: [QuaternionPriceDeterminant](../03_FORMALIZATION/D0/Foundation/QuaternionPriceDeterminant.lean), [GoldenClockHarmonics](../03_FORMALIZATION/D0/Foundation/GoldenClockHarmonics.lean), [KLEarlyReceiptRigidity](../03_FORMALIZATION/D0/Foundation/KLEarlyReceiptRigidity.lean), and [Lattice74ToEinsteinCoreFamily](../03_FORMALIZATION/D0/GRClosure/Lattice74ToEinsteinCoreFamily.lean) (`vp_wave1_foundation_execution_and_74_bridge.py`).
+- **Wave 2 (Curved 4D Spin-Dirac & Local Seeley–DeWitt)**: [CurvedSpinDiracLichnerowiczSeeleyDeWitt](../03_FORMALIZATION/D0/Condensed/CurvedSpinDiracLichnerowiczSeeleyDeWitt.lean) (`vp_wave2_curved_spin_dirac_lichnerowicz.py`).
+- **Wave 3 (Prospective `Cost - Info` & Commuting 12D SM Gauge-Ward)**: [ProspectiveCostInfoAndTwoTickArrow](../03_FORMALIZATION/D0/Foundation/ProspectiveCostInfoAndTwoTickArrow.lean) and [CommutingSMGaugeAndSpinDiracWard](../03_FORMALIZATION/D0/Gauge/CommutingSMGaugeAndSpinDiracWard.lean) (`vp_wave3_prospective_dynamics_and_sm_ward.py`).

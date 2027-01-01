@@ -1948,6 +1948,10 @@ The historical check `J_scene` (`D0-SCENE-002`) supplies no derivation of the lo
 
 ## Apparatus — sources & open obligations
 
+### Prospective `Cost - Info` Dynamics and Two-Tick Irreversibility (Wave 3)
+
+In [ProspectiveCostInfoAndTwoTickArrow](../03_FORMALIZATION/D0/Foundation/ProspectiveCostInfoAndTwoTickArrow.lean) (verified by [vp_wave3_prospective_dynamics_and_sm_ward.py](../04_CERTIFICATES/vp_wave3_prospective_dynamics_and_sm_ward.py)), the prospective `Cost - Info` functional is derived from KL prefix-code rigidity (`KLEarlyReceiptRigidity.lean`) and combined with a non-commutative two-tick continuation on $O(4, \mathbb{Q})$ that separates forward and reversed histories without adding extra axioms (`GR_closed=false`).
+
 Historical manuscript provenance has been moved to [02_REGISTRY/LEGACY_CROSSWALK.md](../02_REGISTRY/LEGACY_CROSSWALK.md). The hypotheses and limits stated in the text govern their use.
 
 [^b03-1]: Open question about a dimension pole on a limiting carrier.

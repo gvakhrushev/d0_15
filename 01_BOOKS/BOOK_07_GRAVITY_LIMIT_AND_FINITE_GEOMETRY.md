@@ -2763,3 +2763,11 @@ quantum distance and the limit in that distance still require proof.
 The [crosswalk](../02_REGISTRY/LEGACY_CROSSWALK.md#book-07) lists
 the manuscript references. The [evidence index](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md)
 tracks the revisions of the argument used in [§07.0](#070-from-verification-to-the-field-equations).
+
+
+### Waves 1–2 Gravity Closure: 74-Row Schur Bridge, Non-Flat Spin-Dirac Lichnerowicz, and Cassini PPN
+
+Two dedicated Lean 4.30 formalizations connect the discrete compatibility lattice and the condensed Spin-Dirac spectral triple directly to four-dimensional curved gravity (`GR_closed=false` pending external review):
+
+- **74-Row Schur Bridge & Cassini PPN Falsifier**: [Lattice74ToEinsteinCoreFamily](../03_FORMALIZATION/D0/GRClosure/Lattice74ToEinsteinCoreFamily.lean) ([vp_wave1_foundation_execution_and_74_bridge.py](../04_CERTIFICATES/vp_wave1_foundation_execution_and_74_bridge.py)) formalizes the exact $74 \to 32 + 42$ interior-elimination bridge into `CoreFamily` and certifies the weak-field Cassini bound $|\gamma_{\mathrm{PPN}} - 1| = 0 < 2.3 \times 10^{-5}$.
+- **Irreducibly Curved 4D Spin-Dirac & Local $a_2(x)$**: [CurvedSpinDiracLichnerowiczSeeleyDeWitt](../03_FORMALIZATION/D0/Condensed/CurvedSpinDiracLichnerowiczSeeleyDeWitt.lean) ([vp_wave2_curved_spin_dirac_lichnerowicz.py](../04_CERTIFICATES/vp_wave2_curved_spin_dirac_lichnerowicz.py)) constructs a genuinely non-flat 4D coframe ($R \neq 0$), proves the exact 256-term Lichnerowicz–Weitzenböck Clifford contraction $D_e^2 = \nabla^*\nabla + \tfrac{1}{4}R$, and extracts the local Seeley–DeWitt coefficient $a_2(x) = -\tfrac{1}{3}R(x)$ feeding the Einstein–Hilbert action.

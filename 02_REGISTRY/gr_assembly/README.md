@@ -14,7 +14,7 @@ questions and calculations. The [22 October notes](#research-notes-from-22-octob
 ## One family and the stop rule
 
 [Scope A–D](../research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md) fixes
-the question. The [Russian guide](../research/D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен)
+the question. The [Russian guide](../research/D0_GR_CLOSURE_ARCHITECTURE.md#completion-criteria-for-gr-derivation)
 states the finish criteria. Use the same application and its existing hypothesis
 map throughout. No separate progress table is kept.
 
@@ -57,7 +57,7 @@ after division by the actual positive gain
 is weighted by `1 + ‖lift‖`. The concrete fields, norm, projection, reading
 obligation and analytic estimates require physical and mathematical review.
 
-For the [paid interval in §7.7с.2](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77с2-как-проверить-оплату-по-номеру-выдачи),
+For the [paid interval in §7.7s.2](../research/D0_GR_CLOSURE_ARCHITECTURE.md#payment-verification-by-issue-number),
 `Family.fromPaidCalls` applies that same theorem. The three overlaps give a
 common normalization. `paid_interval` then fixes the charges from disclosure
 to delivery. `hidden_child` uses the full contraction on both columns.
@@ -474,7 +474,7 @@ series B notice. Historical outputs and earlier caveats stay available.
 
 ## Check the physical application
 
-Follow [one execution](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале)
+Follow [one execution](../research/D0_GR_CLOSURE_ARCHITECTURE.md#two-exchanges-and-prior-start-verdict)
 from the first receipt to the full price. Check the old input and gain
 on the same records and physical lift through the forward and reverse limits.
 [Book 07](../../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#the-two-directions-of-the-limit)
@@ -597,7 +597,7 @@ files and audits the three standalone Lean companions.
 python3 -B tools/gr_team.py 02_REGISTRY/gr_assembly/examples/history_replay.json --jobs 4 --replay --state /tmp/d0-history-report.json
 ~~~
 
-The [archive proof](../research/D0_GR_VERIFIABLE_ARCHIVE_RU.md#9-воспроизведение-и-пределы-проверки)
+The [archive proof](../research/D0_GR_VERIFIABLE_ARCHIVE_RU.md)
 also imports the project's VerificationCore. Use its separate command on the
 same revision. The standalone runner intentionally excludes project imports.
 
@@ -606,14 +606,14 @@ Each row covers the listed arguments and their Python and Lean companions.
 
 | Question | Plan | Scope |
 | --- | --- | --- |
-| Which physical comparison feeds the field equations? | [joint_argument](examples/joint_argument_replay.json) | [Full argument](../research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений), [Q₈ exchange](../research/D0_GR_Q8_EXCHANGE_RU.md), [CAR walks](../research/D0_GR_CAR_WALKS_RU.md), [two names](../research/D0_GR_TWO_NAMES_RU.md) and [complete return](../research/D0_GR_GOLDEN_COMPLETION_RU.md) |
+| Which physical comparison feeds the field equations? | [joint_argument](examples/joint_argument_replay.json) | [Full argument](../research/D0_GR_CLOSURE_ARCHITECTURE.md#single-execution-from-first-distinction-to-field-equations), [Q₈ exchange](../research/D0_GR_Q8_EXCHANGE_RU.md), [CAR walks](../research/D0_GR_CAR_WALKS_RU.md), [two names](../research/D0_GR_TWO_NAMES_RU.md) and [complete return](../research/D0_GR_GOLDEN_COMPLETION_RU.md) |
 | Do repeated records select the paid clock and the cut? | [clock_cut](examples/clock_cut_replay.json) | [Signed record](../research/D0_GR_SIGNED_REGISTER_RU.md), [two deadlines](../research/D0_GR_TWO_DEADLINES_RU.md), [one repeated answer](../research/D0_GR_REPEATED_ANSWER_RU.md) and [coherent return](../research/D0_GR_SCHUR_RECEIPT_RU.md) |
 | Can the same name check supply both dual columns? | [four_reports](examples/four_reports_replay.json) · NumPy, SymPy and Lean with Mathlib | [No false names, exact gate, two contacts and 74 variations](../research/D0_GR_FOUR_REPORTS_RU.md) |
 | How do the two rulers and independent angles enter? | [affine_columns](examples/affine_columns_replay.json) | [Vacuum](../research/D0_GR_AFFINE_VACUUM_RU.md), [exchange](../research/D0_GR_ROLE_EXCHANGE_RU.md) and [pulse amplitudes](../research/D0_GR_GOLDEN_BOOST_RU.md) |
 | Which old claim is active now? | [active_records](examples/active_records_replay.json) | [Echo](../research/D0_GR_RECORD_ECHO_RU.md), [two probe scales](../research/D0_GR_TAG_STEPS_RU.md), [transfer](../research/D0_GR_RECORD_LINK_RU.md) and [current claims](../research/D0_GR_RECORD_WINDOW_RU.md) |
 | Can the archive hide an extra direction? | [archive_cuts](examples/archive_cuts_replay.json) | [Duration](../research/D0_GR_ARCHIVE_INTERVAL_RU.md), [tick](../research/D0_GR_ARCHIVE_TICK_RU.md) and [two turns](../research/D0_GR_TWO_PULSES_RU.md) |
-| Does the actual price respond when the field changes? | [cross_return](examples/cross_return_replay.json) · NumPy and Lean with Mathlib | [order anywhere on the clock](../research/D0_GR_CROSS_RETURN_RU.md), [M1 with separate Lean build](../research/D0_GR_M1_RETURN_RU.md#9-воспроизведение), [two recorded outcomes](../research/D0_GR_RECORD_PARITY_RU.md), [count](../research/D0_GR_TAG_COUNT_RU.md), [return](../research/D0_GR_TAG_RETURN_RU.md) |
-| Which old questions survive a change in the timing of readout? | [delayed_reading](examples/delayed_reading_replay.json) · NumPy and Lean with Mathlib | [common attenuation](../research/D0_GR_WEAK_READ_RU.md), [two bits and the separate Lean check](../research/D0_GR_TWO_WITNESSES_RU.md#10-воспроизведение-и-область-проверки), [shared cut](../research/D0_GR_TAG_PAIRED_RU.md), [exchange](../research/D0_GR_TAG_EXCHANGE_RU.md) |
+| Does the actual price respond when the field changes? | [cross_return](examples/cross_return_replay.json) · NumPy and Lean with Mathlib | [order anywhere on the clock](../research/D0_GR_CROSS_RETURN_RU.md), [M1 with separate Lean build](../research/D0_GR_M1_RETURN_RU.md), [two recorded outcomes](../research/D0_GR_RECORD_PARITY_RU.md), [count](../research/D0_GR_TAG_COUNT_RU.md), [return](../research/D0_GR_TAG_RETURN_RU.md) |
+| Which old questions survive a change in the timing of readout? | [delayed_reading](examples/delayed_reading_replay.json) · NumPy and Lean with Mathlib | [common attenuation](../research/D0_GR_WEAK_READ_RU.md), [two bits and the separate Lean check](../research/D0_GR_TWO_WITNESSES_RU.md), [shared cut](../research/D0_GR_TAG_PAIRED_RU.md), [exchange](../research/D0_GR_TAG_EXCHANGE_RU.md) |
 | Does retention fix the price when the cut itself varies? | [free_memory](examples/free_memory_replay.json) · NumPy and Lean with Mathlib | [arbitrary ranks](../research/D0_GR_FREE_PATH_RU.md), [lossless transfer](../research/D0_GR_OPEN_PORT_RU.md), [paid calibration](../research/D0_GR_TAG_REACTIONS_RU.md) |
 | Which rule for choosing a ruler preserves both scalar fields? | [ruler_channel](examples/ruler_channel_replay.json) · NumPy, SymPy and Lean with Mathlib | [gain and free choice](../research/D0_GR_LOCAL_UNITS_RU.md), [old mark](../research/D0_GR_OLD_MARK_RU.md), [clock and cut](../research/D0_GR_TAG_COMPARE_RU.md) |
 | Can retention give the full equations of two independent passes? | [two_pass](examples/two_pass_replay.json) | [LB266–276](../research/D0_GR_TWO_PASS_RU.md) |
@@ -973,9 +973,9 @@ result on its own interface when it does not yet transport to
 
 ## Current scientific gate
 
-The [M1 analysis](../research/D0_RESEARCH_MAP_RU.md#следует-ли-вакуумное-уравнение-из-одного-m1) derives the sign change that preserves an earlier verdict through any sequence of comparisons.
+The [M1 analysis](../research/D0_GR_CLOSURE_ARCHITECTURE.md#necessity-from-m1) derives the sign change that preserves an earlier verdict through any sequence of comparisons.
 The [full lap](../../03_FORMALIZATION/D0/Foundation/ComparisonExchange.lean) bounds the distinctions another internal route must carry on the occupied clock.
-For [one execution](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) the two timed questions
+For [one execution](../research/D0_GR_CLOSURE_ARCHITECTURE.md#two-exchanges-and-prior-start-verdict) the two timed questions
 and the price law supply extra conditions. The exact curved vacuum gives
 a nonempty family. Recovery for each computable regular solution with two
 scalar fields uses the κ limit. The Lean consumer remains conditional on
@@ -988,8 +988,8 @@ Use both signed changes on the same record.
 
 | What must be established | Decisive comparison |
 |---|---|
-| [Admission](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77с5-одна-прежняя-буква-вместо-нового-измерения) | Withhold one new letter. Can the receiver still verify the old one? Follow the original input through VJg. A fresh preparation at Jg can conceal an incorrect reply. |
-| [Work](../research/D0_GR_CLOSURE_CONTRACT_RU.md#77с4-оба-поля-при-неизвестной-оплате-ожидания) | Move a payment between the ends of a contact. What could the payer read before it was due? Include information received earlier, failures and both ends of every trial. |
+| [Admission](../research/D0_GR_CLOSURE_ARCHITECTURE.md#prior-letter-instead-of-new-measurement) | Withhold one new letter. Can the receiver still verify the old one? Follow the original input through VJg. A fresh preparation at Jg can conceal an incorrect reply. |
+| [Work](../research/D0_GR_CLOSURE_ARCHITECTURE.md#both-fields-under-unknown-waiting-payment) | Move a payment between the ends of a contact. What could the payer read before it was due? Include information received earlier, failures and both ends of every trial. |
 
 With both inputs, check the actual gain and the error in the full dual norm.
 Keep 74 rows until the 32 internal equations have been solved. Check recovery
@@ -1015,7 +1015,7 @@ The relative current vanishes. At $n=1024$ and $T=n^{12}\sqrt n$, both signed
 responses exceed the bound $9/256$ in absolute value on precisely the clock
 coordinates 0, 5, 10, 15, 64 and 65. These are the four diagonal coframe
 components and both scalar readings. [Reproduction in #474](https://github.com/gvakhrushev/d0_15/pull/474)
-uses the reduced price identity (Ск86я.5).
+uses the reduced price identity (Sk86.5).
 
 For earlier approaches see the [CAR16 event identity](https://github.com/gvakhrushev/d0_15/blob/d0db8544f1573a2a7502a1c704e0515a899cc0de/02_REGISTRY/research/A4D_OBSERVER_COMPLETE_CAR16_JULIA_CHOI_STAR_DENSITY_WELD_2026_10_20.md),
 [P25 mixed-source test](https://github.com/gvakhrushev/d0_15/blob/37263957b5c3ea2477acbac8b86f4b69c87e8e02/02_REGISTRY/research/A4D_P25_NATIVE_COST_FLOOR_PSD_MIXED_PALATINI_VACUUM_NO_GO_2026_10_20.md) and [fixedRIGHT preparation](https://github.com/gvakhrushev/d0_15/blob/4873b3c245a91bd8c9cb25bceeb82662e9f62944/02_REGISTRY/research/A4D_EXACT_CURVED_NATIVE_DIRAC_FIXED_RIGHT_PREPARATION_AND_SOURCE_2026_10_20.md).

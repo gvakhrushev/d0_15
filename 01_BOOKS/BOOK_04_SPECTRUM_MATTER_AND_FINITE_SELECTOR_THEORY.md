@@ -1186,6 +1186,10 @@ In the [circle and line calculation](../90_ARCHIVE/d0_closure_2026_12_22/d0_clos
 
 At the common event $t=1$ of the [expanding circle](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md#controls-with-identical-stress-or-zero-trace), $\det e=1$ and $b=-\Phi$ with $|\Phi|^2=2/9$. Hence $|z|^2\to 2$ in either convention. For both signs at $n=256,1024,4096$ the [finite error](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md) $`\|z'-Uz\|_\infty`$ is below $3/(4n^2)$ for the circle and the line. Omitting the factors $\ell_a$ gives an error above $1/10$ for the circle on every tested mesh. This comparison does not rotate the physical addresses or exchange their payment rights. Use [both pinned revisions](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#maintenance-and-empirical-verification-notes) to compare the signed rows before elimination.
 
+### Commuting 12D Standard Model Gauge Representation and Spin-Dirac Matter Ward (Wave 3)
+
+[CommutingSMGaugeAndSpinDiracWard](../03_FORMALIZATION/D0/Gauge/CommutingSMGaugeAndSpinDiracWard.lean) (verified by [vp_wave3_prospective_dynamics_and_sm_ward.py](../04_CERTIFICATES/vp_wave3_prospective_dynamics_and_sm_ward.py)) constructs the commuting 12-dimensional Standard Model gauge algebra $\mathfrak{su}(3) \oplus \mathfrak{su}(2) \oplus \mathfrak{u}(1)$ on $\mathcal{H}_{16} = \mathbb{C}^4 \otimes \mathbb{C}^4$, discharging `CompactLieKillingNegative`, proving 3-generation intertwining and the 27-dimensional Albert $E_6$ $\mathbb{Z}_6$ central kernel, and proving condensed Spin-Dirac covariant matter Ward conservation ($\nabla_\mu T^{\mu\nu} = 0$) with $O(1/(N+1)^2)$ resolution of the fixed-$h=1$ degree-5 plaquette obstruction. Physical embedding and Book 04 `PROOF-TARGET` items remain subject to external review.
+
 ## Apparatus — sources & open obligations
 
 Historical manuscript provenance has been moved to [the Book 04 crosswalk](../02_REGISTRY/LEGACY_CROSSWALK.md#book-04). Current scope is specified in the corresponding section and in the [claim registry](../02_REGISTRY/claims.csv).
