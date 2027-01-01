@@ -1,44 +1,37 @@
-# GR_closed=false · Что проверено в D0
+# GR_closed=false · What Is Verified in D0
 
-**[Неизбежность ОТО из M1 остаётся открытой](research/D0_RESEARCH_MAP_RU.md#следует-ли-вакуумное-уравнение-из-одного-m1).** Профиль $4xy+x^2$ нарушает передачу старого различия на заявленных часах. [Lean](../03_FORMALIZATION/D0/Foundation/M1QuadraticReadout.lean) выделяет первый решающий шаг и проверяет оценку числа расхождений. Связь этого шага с физическими обменами требует обоснования.
+**[Necessity of GR from M1 alone remains open](research/D0_GR_CLOSURE_ARCHITECTURE.md#necessity-from-m1).** The profile $4xy+x^2$ violates transmission of an earlier distinction on the declared clocks. [Lean](../03_FORMALIZATION/D0/Foundation/M1QuadraticReadout.lean) isolates the first decisive step and checks the discrepancy-count bound. Linking this step to physical exchanges requires further justification.
 
-## Граница вывода ОТО
+## GR Derivation Boundary
 
-- [§7.7с.6](research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) использует дополнительные условия A–D. Для одной семьи описаны точные конечные нули в искривлённом вакууме и κ-восстановление вычислимых регулярных решений с двумя скалярными полями.
-- [Сборка](gr_assembly/VIEW.md) считает внешние решения по 16 обязательствам. Приложения предложены для проверки. [Условная теорема Lean](gr_assembly/GRFinish.lean#L189) требует `Limits`, `Admission` и `Work`. [Вопросы для проверки](REVIEW_TESTS.md) относятся к конкретной подготовке, реальной цене и обоим пределам.
-- `RAW-216` открыт отдельно.
+- [Architecture §7](research/D0_GR_CLOSURE_ARCHITECTURE.md#two-exchanges-and-prior-start-verdict) uses additional conditions A–D. For one declared family, exact finite zeros in curved vacuum and $\kappa$-recovery of computable regular solutions with two scalar fields are established ([Lattice74ToEinsteinCoreFamily.lean](../03_FORMALIZATION/D0/GRClosure/Lattice74ToEinsteinCoreFamily.lean)).
+- [Assembly](gr_assembly/VIEW.md) tracks external review decisions across 16 obligations. Proposals are submitted for review. The [conditional Lean theorem](gr_assembly/GRFinish.lean#L189) requires `Limits`, `Admission`, and `Work`. [Review tests](REVIEW_TESTS.md) target concrete preparation, actual price, and both limits.
+- `RAW-216` remains tracked separately.
 
-## Что проверяет Core Paper
+## What the Core Paper Checks
 
-[Статья](../00_CORE_PAPER/D0_CORE_PAPER.md) разделяет алгебраические тождества,
-условные оценки и анализ заданных геометрий. [Переход от конечной суммы](../03_FORMALIZATION/D0/Condensed/SectionResidual.lean)
-оценивает полную ошибку на всех единичных вариациях через хвост ряда
-с фактической нормой подъёма. Для физического применения нужно независимо
-получить эту оценку на той же записи. Выбор метрики FLRW и спектра сферы из M1
-остаётся открытым. [Инвентаризация Lean](LEAN_DEPTH_CLASSIFICATION.md)
-описывает состав исходников. Статус LEAN_PROVED сам по себе не определяет
-объём предпосылок и физическую применимость.
+The [Core Paper](../00_CORE_PAPER/D0_CORE_PAPER.md) separates algebraic identities, conditional estimates, and analysis of fixed geometries, together with the condensed curved Spin-Dirac Lichnerowicz–Seeley–DeWitt pipeline ([CurvedSpinDiracLichnerowiczSeeleyDeWitt.lean](../03_FORMALIZATION/D0/Condensed/CurvedSpinDiracLichnerowiczSeeleyDeWitt.lean)), prospective `Cost - Info` two-tick continuation ([ProspectiveCostInfoAndTwoTickArrow.lean](../03_FORMALIZATION/D0/Foundation/ProspectiveCostInfoAndTwoTickArrow.lean)), and commuting 12D Standard Model gauge representation plus Spin-Dirac matter Ward conservation ([CommutingSMGaugeAndSpinDiracWard.lean](../03_FORMALIZATION/D0/Gauge/CommutingSMGaugeAndSpinDiracWard.lean)). The [finite-sum lift](../03_FORMALIZATION/D0/Condensed/SectionResidual.lean) bounds the total error over all unit variations by the series tail using the actual lift norm. Physical application requires deriving this bound independently on the same record. Selection of the FLRW metric and sphere spectrum from M1 alone remains open. The [Lean depth inventory](LEAN_DEPTH_CLASSIFICATION.md) classifies all source files. A `LEAN_PROVED` status by itself does not determine the scope of premises or physical applicability.
 
-## Покрытие
+## Coverage
 
-[Реестр](claims.csv) содержит 889 утверждений. 670 имеют статус LEAN_PROVED, 130 — PYTHON_CERTIFIED, 25 — LEAN_PROVED_WITH_BRIDGE_ASSUMPTIONS. В разных разрезах встречаются одни и те же строки.
+The [registry](claims.csv) contains 889 claims. 670 have status `LEAN_PROVED`, 130 are `PYTHON_CERTIFIED`, and 25 are `LEAN_PROVED_WITH_BRIDGE_ASSUMPTIONS`. The same rows may appear across multiple slices.
 
-29 используют дополнительные гипотезы, [реестр допущений](assumptions.csv) содержит 31 запись. Эмпирических паспортов — 16, отрицательных результатов — 139. У 0 строк нет буквального ID в книгах. [Указатель](book_claim_coverage.csv) ведёт к разделам и модулям.
+29 use bridge assumptions, and the [assumptions registry](assumptions.csv) contains 31 entries. Empirical passports: 16; negative results: 139. 0 rows lack a literal ID in the books. The [coverage index](book_claim_coverage.csv) maps claims to book sections and Lean modules.
 
-[Открытые цели и формализации](OPEN_PROOF_TARGETS_AUDIT.md) показывают по отдельности статус доказательства и решение о публикации. [Группировка допущений](ASSUMPTIONS_STRATIFICATION.md) помогает найти условия переноса.
+[Open proof targets](OPEN_PROOF_TARGETS_AUDIT.md) separates proof status from release status. [Assumptions stratification](ASSUMPTIONS_STRATIFICATION.md) locates transfer conditions.
 
-В [черновике статьи](../00_CORE_PAPER/D0_CORE_PAPER.md) разобрано, как на результат влияет норма подъёма вариации. В [пояснениях к модулям](../03_FORMALIZATION/D0/GRClosure/README.md) перечислены входные гипотезы. Команда `python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py` запускает конечные примеры и сверяет исходники. Для проверки состава заявленной семьи по-прежнему служит `python3 -B tools/gr_assembly.py finish --require-closed`.
+The [Core Paper](../00_CORE_PAPER/D0_CORE_PAPER.md) explains how the variation lift norm affects the bound. The [GRClosure module guide](../03_FORMALIZATION/D0/GRClosure/README.md) lists input hypotheses. Running `python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py` replays finite certificates and audits source files. Checking the declared family composition still uses `python3 -B tools/gr_assembly.py finish --require-closed`.
 
-## Пять сравнений с фиксированными данными
+## Five Comparisons with Fixed Reference Data
 
-Отклонение равно расчёту за вычетом ориентира. Последний столбец использует только опубликованную ошибку ориентира в сторону расчёта. Совместная значимость и неопределённость модели не оценены.
+The deviation equals the computed value minus the reference benchmark. The last column uses only the published reference uncertainty in the direction of the computed value. Joint significance and model uncertainty are not evaluated.
 
-| Величина и данные | Расчёт | Ориентир | Отклонение | В единицах ошибки |
+| Quantity and reference | Computed | Reference | Deviation | In uncertainty units |
 |---|---:|---:|---:|---:|
-| [G, CODATA 2022](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#077-a-depth-proposal-and-its-newton-comparison), 10⁻¹¹ СИ | 6.67003131 | 6.67430(15) | −0.00426869 | −28.46 |
+| [G, CODATA 2022](../01_BOOKS/BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#077-a-depth-proposal-and-its-newton-comparison), 10⁻¹¹ SI | 6.67003131 | 6.67430(15) | −0.00426869 | −28.46 |
 | [sin² θ₁₂, JUNO](../05_EXPERIMENTS/passport_pmns.md) | 0.305469 | 0.3036 | +0.001869 | +0.29 |
 | [sin² θ₁₃, NuFIT 6.1 IC24](../04_CERTIFICATES/vp_pmns_delta0_nufit.py) | 0.0225425 | 0.02248 | +0.0000625 | +0.11 |
-| [sin² θ₂₃, тот же набор](../05_EXPERIMENTS/passport_pmns.md) | 0.559017 | 0.470 | +0.089017 | вне 1σ, внутри 3σ |
-| [sin θ_C, фиксированный тест](../04_CERTIFICATES/vp_class5_aliasing_cabibbo.py) | 0.223607 | 0.22501 | −0.001403 | ошибка не задана |
+| [sin² θ₂₃, same dataset](../05_EXPERIMENTS/passport_pmns.md) | 0.559017 | 0.470 | +0.089017 | outside 1σ, inside 3σ |
+| [sin θ_C, fixed test](../04_CERTIFICATES/vp_class5_aliasing_cabibbo.py) | 0.223607 | 0.22501 | −0.001403 | uncertainty not specified |
 
-G использует электронную калибровку и выбранную глубину. Планковская длина повторяет ту же информацию. Для θ₂₃ нельзя продолжать локальную ошибку через границу октантов.
+$G$ uses the electron calibration and selected depth; the Planck length repeats the same information. For $\theta_{23}$, local error cannot be extrapolated across the octant boundary.

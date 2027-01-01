@@ -5,7 +5,7 @@ retained record and future tests. [TheoryTransfer](D0/Foundation/TheoryTransfer.
 specifies what an interpretation must preserve. For a proposed application
 read the assumptions at the use site. For example,
 [ProspectiveExecution](D0/Foundation/ProspectiveExecution.lean#L147-L157)
-takes optimality as an input. The [GR contract](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md)
+takes optimality as an input. The [GR contract](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md)
 lists what the application to gravity still requires.
 
 ## Check a change
@@ -56,6 +56,6 @@ uses. Two additional proofs use the compiled decision procedure for
 [finite matrix or degree identities](D0/Geometry/ArchiveCARRelations.lean).
 Their allowed `native_decide` dependencies come from their recorded output.
 
-[Historical Python replays](../02_REGISTRY/CERTIFICATE_INVENTORY.md#сверка-с-исходной-версией)
+[Historical Python replays](../02_REGISTRY/CERTIFICATE_INVENTORY.md)
 verify the data fixed by an earlier report. These Lean builds use the current
 sources and never replace them with archived inputs.

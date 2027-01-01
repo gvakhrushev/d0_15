@@ -55,7 +55,7 @@ Do not restrict D0 proofs to **bare M1 alone**. As `M1QuadraticReadout.trace_not
 
 ## D0 → GR
 
-**Finish one family.** Read the [decision rule](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен)
+**Finish one family.** Read the [decision rule](02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#completion-criteria-for-gr-derivation)
 and [A–D](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md).
 Run `python3 -B tools/gr_assembly.py finish` and preflight a proposed physical
 substitution with `finish --target NAME` before calculating. Use the existing
@@ -66,7 +66,7 @@ Trace the proof into [sameFamily](02_REGISTRY/gr_assembly/GRFinish.lean).
 Only `finish --require-closed` tests discharge of the declared GR assembly.
 Public status still requires scientific review.
 
-**Trace the actual verification.** The [operational argument](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#следует-ли-вакуумное-уравнение-из-одного-m1)
+**Trace the actual verification.** The [operational argument](02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#necessity-from-m1)
 starts with the assertion and its negation. Assume the proposed relation
 fails. Which contradiction can no longer be reached? Show why that step
 is required by the process itself. A device can test the implication.
@@ -75,8 +75,8 @@ Trace all internal routes, including alternative memories and late returns,
 and show which yield the same response. Any proposed alternative must
 produce its history, its observers and the required comparison.
 Apply the same test to the proposed proof. For the conditional family read
-[§7.7с.6](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале)
-and the [two limits](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода).
+[§7.7s.6](02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#two-exchanges-and-prior-start-verdict)
+and the [two limits](02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#complete-price-and-both-derivation-directions).
 Preserve both signs, all 74 coordinates, the actual gain and the two limits.
 Lean checks a conditional implication. Do not use agent opinions as evidence
 or record internal decisions as scientific acceptance. Refer directly to
@@ -98,10 +98,10 @@ The scientific status stays draft. All proof changes retain the strict growth
 requirement. Never change the accepted application, §7 or its evidence in a
 draft delivery.
 
-For the shared D0 → GR results, start with the [current evidence index](02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md) from [PR #334](https://github.com/gvakhrushev/d0_15/pull/334). The [replay and version index](90_ARCHIVE/d0_consolidation_2026_12_23/README.md) preserves the different source revisions. Check the current branch head and the indexed work before repeating a calculation. Publish new results and corrections in that same research line with a reproducible check and an explicit scientific status.
+For the shared D0 → GR results, start with the [current evidence index](02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md) from [PR #334](https://github.com/gvakhrushev/d0_15/pull/334). The [replay and version index](90_ARCHIVE/d0_consolidation_2026_12_23/README.md) preserves the different source revisions. Check the current branch head and the indexed work before repeating a calculation. Publish new results and corrections in that same research line with a reproducible check and an explicit scientific status.
 
 **D0 → GR on #334.** Start with `python3 -B tools/gr_assembly.py firewall`
-and [the full argument](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений).
+and [the full argument](02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#single-execution-from-first-distinction-to-field-equations).
 Use the [two physical questions and stop rule](02_REGISTRY/RESEARCH_LEDGER.md#current-gravity-closure-map).
 Take the first listed premise. If `remaining` is empty, read `assembly.discharged`,
 the applications' retained assumptions and `next_check`. Check the current
@@ -132,18 +132,18 @@ Separate pilots and release tasks retain their own contracts.
 
 **Parallel D0 → GR pilot.** Before claiming a Directed or Open investigation, read the
 [shared assignments and results](02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/README.md)
-and [agent instructions](02_REGISTRY/research/sources/d0_two_agent_pilot_2026-11-13/AGENT_START_RU.md).
+and [agent instructions](02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md).
 The pilot's shared reservations, partial results, negative results, and replayable
 checks are maintained in `main`. From the pilot directory, `python3 -B pilot_status.py --find "search terms"`
 reads the published `main` snapshot and links related results at one Git revision.
 
 ## Find the relevant result before starting
 
-Start with the [research map](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md).
+Start with the [research map](02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md).
 It connects M1, the verification kernel, theory transfer, Book 03, the
-[physical application](02_REGISTRY/research/D0_GR_PHYSICAL_DYNAMICS_RU.md)
+[physical application](02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md)
 and the [assembly](02_REGISTRY/gr_assembly/VIEW.md). Check
-[condition C](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md#c-что-именно-склеиваем)
+[condition C](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md)
 on the specific family in the assembly. Its scope leaves
 the public status `GR_closed=false` unchanged.
 

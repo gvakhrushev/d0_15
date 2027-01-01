@@ -79,7 +79,7 @@ Use the statement that matches the question. [Independent verification](#0019-in
 3. To apply a transferred theorem to the physical process, establish
   its hypotheses on the same preparation, retained record and clock.
 
-The [GR construction](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#одна-история-для-всех-применений) illustrates step 3 for one family under A–D. A new task needs its own application.
+The [GR construction](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#single-history-for-all-applications) illustrates step 3 for one family under A–D. A new task needs its own application.
 For instance, a code reproducing today's bit may discard the order of yesterday's operations.
 If a future test asks about that order, the code already fails step 1.
 
@@ -416,7 +416,7 @@ Even a unique shortest description within a coding convention leaves the dynamic
 
 ## 00.7 Relation to established physics
 
-These arrows indicate proposed interpretations. They require maps and hypotheses. The [one-family GR argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) has its own direct construction.
+These arrows indicate proposed interpretations. They require maps and hypotheses. The [one-family GR argument](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#two-exchanges-and-prior-start-verdict) has its own direct construction.
 
 ```math
 \mathrm{D0}\overset{\mathcal D_Q}{\longrightarrow}\mathrm{QM/QFT}\overset{\mathcal D_C}{\longrightarrow}\text{classical physics, GR or cosmology}.
@@ -668,7 +668,7 @@ For the [BAO example](BOOK_08_COSMOLOGY_ARCHIVE_AND_SDE_TRANSFER.md), separate t
 A physical comparison requires a map with a specified domain. The [joint interpretation](../03_FORMALIZATION/D0/Bridge/InterpretationSpine.lean#L174-L245) packages renormalization, spectral, cosmological and gauge readouts. It uses one **supplied calibration record** for $H_0,G_N,\Lambda$, leaving the dimensionless core unchanged. [Smooth interpolation and the limit restriction](../03_FORMALIZATION/D0/Bridge/InterpretationSpine.lean#L281-L293) enter as hypotheses. Comparison with measurements is external (`D0-INTERPRETATION-SPINE-001`).
 
 - Standard Model and QFT: dressing and operator-comparison languages after finite support and response are fixed.
-- The [gravity application](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) carries one paid history through the joint equations and both directions of the refinement limit.
+- The [gravity application](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#complete-price-and-both-derivation-directions) carries one paid history through the joint equations and both directions of the refinement limit.
 - [F-theory and carrier geometry](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0418-external-carrier-and-stringf-theory-comparison) require an explicit match of orientation, chirality and observations.
 - Cosmology: survey readout of archive pressure and finite-window transfer.
 - Collider physics: transition probability, area section, luminosity/PDF/cuts/detector pipeline.
@@ -749,7 +749,7 @@ For comparison with another theory, specify the carrier, observable and units on
 
 ## 00.14a Theory-improvement rule: no decorative layer
 
-An improvement resolves a concrete ambiguity. For a finite selector, identify its candidate set and explain how a tie is excluded. In [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0410-ckm-basis-selection-and-mixing), uniqueness at a fixed origin leaves the origin to be selected. A spin-2 quotient alone leaves the nonlinear dynamics open. See the [conditional derivation for one GR family](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление).
+An improvement resolves a concrete ambiguity. For a finite selector, identify its candidate set and explain how a tie is excluded. In [Book 04](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0410-ckm-basis-selection-and-mixing), uniqueness at a fixed origin leaves the origin to be selected. A spin-2 quotient alone leaves the nonlinear dynamics open. See the [conditional derivation for one GR family](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#all-equations-necessity-and-recovery).
 
 **Which part of a payment can be checked?** Compare two represented states in the same experiment with the same tests. Three questions require different evidence.
 

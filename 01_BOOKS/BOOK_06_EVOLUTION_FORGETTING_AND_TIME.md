@@ -190,7 +190,7 @@ $\mathrm{Hol}_2\mathrm{Hol}_1$. Thus the two maps on the full retained state can
 
 A bit flipped on each run already detects a single return if it is readable and its initial value is known. Two runs restore it. Selecting a torus, its shells or a puncture needs further structure.
 
-For gravity check the [actual deadline](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03274-which-old-address-would-fail-first) and the [old input at the first return](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#действительная-проверка-прежней-буквы).
+For gravity check the [actual deadline](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03274-which-old-address-would-fail-first) and the [old input at the first return](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#genuine-verification-of-prior-letter).
 These checks concern one family. Another process would have to supply its own comparison or an equivalent full source with a proved transfer ([Book 05 §05.13](BOOK_05_VERIFICATION_STATUS_AND_CERTIFICATE_DISCIPLINE.md#0513-current-inherited-priority-gates)).
 
 ## 06.3 Evolution cannot precede registration
@@ -220,7 +220,7 @@ An orthogonal projector $P$ with active range and complementary projector $I-P$ 
 \mathcal H_{total}=\mathcal H_{active}\oplus\mathcal H_{archive}.
 ```
 
-The active part carries the next readout. The complement can include unresolved addresses or phases. In the [two-list calculation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77д-полная-цена-одного-обращения), a joint contact accepts matching addresses. A change must reach the second holder at the turnaround, before the inverse pass erases it. Both lists are independently accessible there. With $l\ge2$ steps each way, each pass has $l-1$ joint cuts and hence $l-2$ transitions between them. Together they give $2l-4$. At $l=2$ the final record still returns, yet this part of the response vanishes. Changing the order of four encounters requires $l\ge4$.
+The active part carries the next readout. The complement can include unresolved addresses or phases. In the [two-list calculation](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#complete-price-of-one-round-trip), a joint contact accepts matching addresses. A change must reach the second holder at the turnaround, before the inverse pass erases it. Both lists are independently accessible there. With $l\ge2$ steps each way, each pass has $l-1$ joint cuts and hence $l-2$ transitions between them. Together they give $2l-4$. At $l=2$ the final record still returns, yet this part of the response vanishes. Changing the order of four encounters requires $l\ge4$.
 
 With $K(u)=e^{-uL}$ a projected vector takes the form
 
@@ -1780,17 +1780,17 @@ spacing $\log\varphi$ would require measured values, a fixed extraction procedur
 
 ### Which information is required by gravity?
 
-The [one-family argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале)
+The [one-family argument](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#two-exchanges-and-prior-start-verdict)
 takes the holders' rights and available connections as given. It distinguishes three moments of comparison.
 
 1. The old holder first sees the address again after one pass $V$. It can check its letter then, without access to the final new letter. After $V^2=I$ even a wrong first answer can leave no trace on the returned input.
 2. In the [stopped experiment](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#how-the-early-receipt-fixes-the-price), one branch ends at handover. All outcomes, including refusals, enter a single normalization. Charging work performed after the handover to that earlier reading would erase the calibration.
-3. In the coherent repetition the holder checks the original input at the final recombination. Recording a branch in transit would change this experiment. [Both repetitions](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#как-прежний-приёмник-проверяет-оплату) use the same connections and prices.
+3. In the coherent repetition the holder checks the original input at the final recombination. Recording a branch in transit would change this experiment. [Both repetitions](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#receiver-payment-verification) use the same connections and prices.
 
-A [transfer of a quarter unit](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#один-общий-счёт-работы) from the price of $BB$ to that of $BA$ can decrease a column norm while overloading a row. The row power becomes $p+p^2/\sqrt p>p+p^2=1$.
+A [transfer of a quarter unit](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#shared-work-accounting) from the price of $BB$ to that of $BA$ can decrease a column norm while overloading a row. The row power becomes $p+p^2/\sqrt p>p+p^2=1$.
 [Changing when receipts are collected](../90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#switches) can also change the result. Both examples explain why the time of a test belongs to its specification.
 
-Refinement must preserve earlier handovers. [The joint argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) retains the internal equations and the boundary terms.
+Refinement must preserve earlier handovers. [The joint argument](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#all-equations-necessity-and-recovery) retains the internal equations and the boundary terms.
 Equality on one cyclic projection could hide a different full response.
 
 For physical time [the displacement before the return](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) matters.
@@ -1833,7 +1833,7 @@ Suppose $w(x)>0$ everywhere and let $s$ multiply every degree by $\sqrt{w(x)}$ a
  \varepsilon_{ab}\in\{-1,1\}.
 ```
 
-The sign is positive when $a$ precedes $b$ in the chosen role order and negative otherwise. In the [two-site-per-role control](../02_REGISTRY/research/sources/d0_weighted_leakage_2026_11_27/RESULT_STRUCTURAL_RU.md#L28-L61), $a=A$, $b=B$, $s(0)=1$ and $s(e_A)=2$. The differences there omit $L$, so the value $-1$ corresponds to $-4$ here. The [all-level proof](../03_FORMALIZATION/D0/Geometry/ArchiveWeightedExterior.lean#L131-L162) uses the full operator with the canonical anticommutation relations (CAR) (`D0-ARCHIVE-NAIVE-WEIGHTED-CAR-DEGREE-LEAKAGE-NOGO-001`). The test concerns this placement of a variable factor. Changing the inner product while holding $d$ fixed preserves nilpotency.
+The sign is positive when $a$ precedes $b$ in the chosen role order and negative otherwise. In the [two-site-per-role control](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#single-execution-from-first-distinction-to-field-equations), $a=A$, $b=B$, $s(0)=1$ and $s(e_A)=2$. The differences there omit $L$, so the value $-1$ corresponds to $-4$ here. The [all-level proof](../03_FORMALIZATION/D0/Geometry/ArchiveWeightedExterior.lean#L131-L162) uses the full operator with the canonical anticommutation relations (CAR) (`D0-ARCHIVE-NAIVE-WEIGHTED-CAR-DEGREE-LEAKAGE-NOGO-001`). The test concerns this placement of a variable factor. Changing the inner product while holding $d$ fixed preserves nilpotency.
 
 ### Which operator has sixteen copies?
 
@@ -1966,7 +1966,7 @@ At $u=1/L^2$ the second case gives about $0.009058735$, compared with $0.0063325
 
 ## 06.41 Which clock events can count as points?
 
-A clock step, a record entry and an event capable of affecting another event have different tests. The [event study, §§4–7](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#6-как-выбрать-события-d0) gives a way to reject a proposed identification before inferring a metric.
+A clock step, a record entry and an event capable of affecting another event have different tests. The [event study, §§4–7](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#single-execution-from-first-distinction-to-field-equations) gives a way to reject a proposed identification before inferring a metric.
 
 1. Unroll the clock in time. Give the forward and return uses of a gate separate labels. Track each whole packet to its next use.
 2. Within each operation, change one allowed input while holding the other inputs fixed. Record which outputs can change. A path through this graph can disappear under composition. For instance, two controlled flips with the same control bit cancel.
@@ -1991,7 +1991,7 @@ For length $m$ per chain the counts are $10\binom m2$ and $10\binom m3$. A match
 
 Restriction to the old vertices restores exactly the original order. In the [two-wire test](https://github.com/gvakhrushev/d0_15/blob/66386793c6d1aa5543ab3f562102f8082a2c9124/02_REGISTRY/research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py#L5978-L6035) the original width is two for any positive number of turns. The wires cover the interior by two chains. Just before the last gate both vertices belong to the interior, since gate 2 has already transmitted to the target and gate 3 will transmit from the control. They are incomparable at the same layer. Compare the [test for one, two and four turns](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/check_order.py#L19-L53). Even counting only chains on each wire gives limiting lower bounds $1/4,1/24$ by balancing their lengths. This rules out using those coordinates directly as a volume sample. [The next test](#0642-a-test-using-only-the-event-order) also handles interacting chains.
 
-**The measure must come from an [independent registration rule](../90_ARCHIVE/d0_closure_2026_12_22/D0_research_RU.md#11-когда-счёт-имитирует-гравитацию).** For a positive conformal factor $\Omega$ in four spacetime dimensions, on one coordinate region $\Omega^2\eta$ at constant intensity $\rho$ per physical volume and $\eta$ at intensity $\rho\Omega^4$ produce the same Poisson law in coordinates. Conformal rescaling preserves causal order. No count of chains can distinguish the resulting data. Separate the number of names, their Golden mass and the calibrated volume. Changing an encoding must not create new physical volume without a measured reason.
+**The measure must come from an [independent registration rule](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#single-execution-from-first-distinction-to-field-equations).** For a positive conformal factor $\Omega$ in four spacetime dimensions, on one coordinate region $\Omega^2\eta$ at constant intensity $\rho$ per physical volume and $\eta$ at intensity $\rho\Omega^4$ produce the same Poisson law in coordinates. Conformal rescaling preserves causal order. No count of chains can distinguish the resulting data. Separate the number of names, their Golden mass and the calibrated volume. Changing an encoding must not create new physical volume without a measured reason.
 
 **Sampling error.** Fix the tips at proper time separation $\tau>0$. For independent volume-uniform points in a flat four-dimensional diamond, $f_2$ is the average over unordered pairs of half the indicator of comparability. This kernel has mean $1/20$ and variance $9/400$. Its conditional mean given one point is $(F_-+F_+)/2$ for the two subinterval volume fractions in [§07.54](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#three-averages-of-the-same-two-fields).
 
@@ -2095,7 +2095,7 @@ $$
 
 Indeed one can split a smaller cover to size $w$. For each ordered composition of $N$ the expected number of labelled partitions is $N!\prod_i\chi_{n_i}$. The ratios $\chi_{k+1}/\chi_k=3/[(k+1)^2(2k+1)(2k+3)]$ decrease, so balancing maximizes the product. Divide by $w!$ and bound the probability of at least one partition by its expected count.
 
-For $N=225$ and $w=25$ this is below $3.15\cdot10^{-140}$. The program rounds up to the looser bound $2^{-463}$. The bound is for a fixed sampling model and a fixed test. Selection after searching intervals, correlations or a different measure require their own analysis. The [order command](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md#проверить-только-порядок) needs no clock to test this specific sampling model at a prespecified significance level. A compatible order alone supplies neither volume nor a dynamical law.
+For $N=225$ and $w=25$ this is below $3.15\cdot10^{-140}$. The program rounds up to the looser bound $2^{-463}$. The bound is for a fixed sampling model and a fixed test. Selection after searching intervals, correlations or a different measure require their own analysis. The [order command](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/README.md) needs no clock to test this specific sampling model at a prespecified significance level. A compatible order alone supplies neither volume nor a dynamical law.
 
 From a checkout containing the [pinned program](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/interval.py) in Git history, use the [project Python 3.11](../README.md#reproduce-a-result) and run the following example. The program uses `int.bit_count()`.
 

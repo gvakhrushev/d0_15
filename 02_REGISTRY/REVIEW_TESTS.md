@@ -1,48 +1,48 @@
-# Проверка границ вывода
+# Verification of Derivation Boundaries
 
-## Внешняя рецензия
+## External Review
 
-Для [вывода из M1](research/D0_RESEARCH_MAP_RU.md#следует-ли-вакуумное-уравнение-из-одного-m1) проследите два осуществимых прошлых до первого шага, на котором получатель их различает. Где возникло различие и по каким каналам оно дошло? Проверьте, можно ли выполнить эту же передачу у предложенной альтернативы. Пересчёта готовых показаний недостаточно.
+For the [derivation from M1](research/D0_GR_CLOSURE_ARCHITECTURE.md#necessity-from-m1), trace two operationally feasible pasts up to the first step at which the receiver distinguishes them. Where did the distinction originate, and through which channels did it arrive? Check whether a proposed alternative can execute the same transfer; recomputing static terminal readouts is not enough.
 
-Для условной конструкции начните с [§7](research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) и [Family.sameFamily](gr_assembly/GRFinish.lean). Проследите, откуда взяты подготовка и разрешённые операции. Зафиксируйте версию, проверяемую гипотезу, воспроизводимый опыт, расхождение и затронутый вывод. Сохраните оба знака всех 74 координат, подготовку, доступ, сроки, усиление, норму и оба предела.
+For the conditional construction, start with [Architecture §7](research/D0_GR_CLOSURE_ARCHITECTURE.md#two-exchanges-and-prior-start-verdict) and [Family.sameFamily](gr_assembly/GRFinish.lean). Trace where the preparation and permitted operations originate. Record the version, tested hypothesis, reproducible experiment, discrepancy, and affected conclusion. Preserve both signs of all 74 coordinates, preparation, access, timing, amplification, norm, and both limits.
 
-| Применение | Как искать ошибку | Что мешает простому контрпримеру |
+| Application | How to search for a flaw | What blocks a naive counterexample |
 |---|---|---|
-| constitutive | Прибавить общую плату, невидимую в конечном ответе | Раннее чтение ограничивает Z снизу, оплаченный код сверху. Нужно сохранить обе частоты. |
-| native_sector | Спрятать расхождения перестановкой | Перестановка сохраняет число единиц. Разность этих чисел ограничивает число несовпадений снизу. |
-| contrast_refinement_transfer | Отождествить две меры до переноса | Старый адрес содержит номер меры. Требуется совпадение полного нормированного отклика. |
-| matter_source_ward | Компенсировать изменение второй волны первой | Две скалярные маски допускают независимые пробы. Проверить обе после исключения внутренних строк. |
-| on_shell_stationarity | Сложить допустимые малые ошибки в ненулевой остаток | При ограниченном N_D h⁴ сумма по 74 строкам порядка √h исчезает. Старые копии требуют отдельной оценки. |
-| gauge_range | Скрыть остаток вырождающимся подъёмом | Проверить произведение нормы подъёма на ошибку после деления на усиление, включая K = hω. |
-| joint_nonlinear_solve | Проверить только центры сетки | Нужны также смещённые рёбра и воротник. Точные вакуумные нули не заменяют восстановление с материей. |
-| soundness | Чередовать два разных гладких центра | Нарушается гипотеза сходимости. Ищите ненулевой остаток на сходящейся последовательности до сокращения 32 строк. |
-| recovery | Потребовать точного решения на каждом уровне | Для материи проверяется κ-предел. Ошибка O(h) меньше порога порядка √h при общем запасе. |
-| physical_constraints | Отбросить начальные ограничения после эволюции | Тождество распространения не задаёт начальные данные. Сверить шесть суммарных строк на первом срезе. |
-| positive_gr | Соединить прямой и обратный пределы на разных ширинах | Требуется один набор ширин, мерок и граничных условий для обеих проверок. |
-| gr_operational_realization | Поменять держателей, сохранив последний ответ | V²J = J допускает ошибку в VJ. Первый возврат проверяется отдельно. |
-| gr_architectural_closure | Подставить другую историю с тем же конечным профилем | Сопоставить U, P, R, обе подачи, старые адреса и обе вариации до предела. |
+| constitutive | Add a shared fee invisible in the final answer | Early readout bounds $Z$ from below and the paid code bounds it from above; both frequencies must be preserved. |
+| native_sector | Hide discrepancies by permutation | A permutation preserves the count of ones; the difference of counts bounds mismatches from below. |
+| contrast_refinement_transfer | Identify two measures before transfer | The old address carries the measure index; the full normalized response must match. |
+| matter_source_ward | Compensate a change in the second wave using the first | Two scalar masks admit independent probes; verify both after eliminating interior rows. |
+| on_shell_stationarity | Accumulate admissible small errors into a nonzero residual | For bounded $N_D h^4$, the sum over 74 rows of order $\sqrt{h}$ vanishes; older copies require separate estimation. |
+| gauge_range | Hide a residual via a degenerate lift | Check the product of lift norm and error after dividing by gain, including $K = h\omega$. |
+| joint_nonlinear_solve | Check only grid cell centers | Shifted edges and collar are also required; exact vacuum zeros do not replace recovery with matter. |
+| soundness | Alternate between two different smooth centers | Violates the convergence hypothesis; look for a nonzero residual on a convergent sequence before eliminating 32 rows. |
+| recovery | Demand an exact solution at every finite level | For matter, the $\kappa$-limit is tested; an $O(h)$ error is below the $O(\sqrt{h})$ threshold under a shared margin. |
+| physical_constraints | Drop initial constraints after evolution | The propagation identity does not fix initial data; verify the six summed rows on the initial slice. |
+| positive_gr | Combine forward and inverse limits on different widths | One shared set of widths, rulers, and boundary conditions is required for both checks. |
+| gr_operational_realization | Swap holders while preserving the terminal answer | $V^2 J = J$ allows an error in $VJ$; the first return is checked separately. |
+| gr_architectural_closure | Substitute another history with the same terminal profile | Match $U, P, R$, both feeds, old addresses, and both variations prior to the limit. |
 
-[Конечный опыт](research/sources/d0_gr_2026-11-18/followups/2026-12-18/check_gr_execution.py) проверяет отдельные случаи. Состав предложений показывает `python3 -B tools/gr_assembly.py finish`.
+The [Wave 1–3 certificates](../04_CERTIFICATES/vp_run_all_core_tracks.py) verify the finite execution core, 74-row Schur bridge, curved Spin-Dirac Lichnerowicz identity, prospective `Cost - Info` arrow, and commuting 12D Standard Model gauge representation. The proposal inventory is shown by `python3 -B tools/gr_assembly.py finish`.
 
-## Книга 04
+## Book 04
 
-Каждая строка указывает первый тест для соответствующей цели [реестра](claims.csv). Остановитесь при первой неустранённой альтернативе. Дальнейшие строки сохраняют собственные условия применимости. Статус всех целей — PROOF-TARGET.
+Each row specifies the first test for the corresponding [registry](claims.csv) target. Stop at the first unresolved alternative. Downstream rows retain their own applicability conditions. All listed targets have status `PROOF-TARGET`.
 
-| Цель | Проверка до сравнения с данными |
+| Target | Pre-data verification check |
 |---|---|
-| D0-EDGE-002 | [Дилатация](../04_CERTIFICATES/vp_edge_alpha_trace_constructive.py) реализует заданный спектр. Проверить, порождает ли физическая динамика семь координат накрытия и выбирает ли шов до задания спектра. |
-| D0-PMNS-DELTACP-PI0-001 | Зафиксировать порядок масс, фазовую конвенцию и допуск до сравнения. Три угла не определяют фазу. |
-| D0-LEPTON-INDIRECT-COEFFICIENT-OWNER-001 | Переставить ветви при фиксированной резольвенте. Требуется независимый выбор проекторов. |
-| D0-LEPTON-PUISEUX-DECIMAL-SECTION-001 | Варьировать коэффициент при тех же степенях и глубине. Изменение отношения исключает вывод из одних степеней. |
-| D0-HYPERCHARGE-GRAPH-FLOW-OWNER-001 | Проверить все пять зарядов на нечётном чтении циклических токов. Снятие симметрии требует обоснования. |
-| D0-HIGGS-PHASON-CONDENSATION-OWNER-001 | Проверить устойчивость макроскопического параметра при том же проекторе. |
-| D0-LEPTON-YUKAWA-HIERARCHY-OWNER-001 | Сохранить спектр перекрытий и изменить привязку ветвей к массам. |
-| D0-UNIFIED-EDGE-SPINE-001 | Отделить выбранные голономию и обратную связь от данных графа. |
-| D0-PRIM-HIGGS-SSB-SIGN-001 | Проверить оба знака кривизны потенциала в стационарной точке при том же z. |
-| D0-PRIM-WINDING-METRIC-001 | Сравнить два различных a > 1. Одинаковый порядок допускает разные зазоры. |
-| D0-INVARIANT-GENERATION-BRIDGE-001 | Сравнить усреднение по перестановкам с разбиением на три части до интерпретации следа как числа поколений. |
-| D0-GRADING-MINIMAL-COMPLETION-SELECTION-001 | Оба минимума (2,1) и (1,2) дают 8. Проверить физическое основание отождествления. |
-| D0-COMPLETION-RESIDUAL-COLLAPSE-001 | Сохранить счёт и обменять знаки. Сравнить следы по упорядоченным секторам. |
-| D0-SEDENION-D0-REPRESENTATION-FUNCTOR-001 | Потребовать переноса действия и сопряжения, кроме совпадения таблиц следов. |
-| D0-CLIFFORD-THREE-INDEPENDENT-FAMILIES-001 | Проверить замкнутость орбиты вакуума при отражениях до подсчёта независимых семейств. |
-| D0-CLIFFORD-SINGLE-GAUGE-SECTOR-001 | Проверить коммутатор слабого и внедиагонального цветового генераторов. Предложенная пара не коммутирует. |
+| D0-EDGE-002 | [Dilation](../04_CERTIFICATES/vp_edge_alpha_trace_constructive.py) realizes a prescribed spectrum. Check whether physical dynamics generates the seven covering coordinates and selects the seam prior to fixing the spectrum. |
+| D0-PMNS-DELTACP-PI0-001 | Fix the mass ordering, phase convention, and tolerance before comparing with data; three angles do not fix the CP phase. |
+| D0-LEPTON-INDIRECT-COEFFICIENT-OWNER-001 | Permute branches at fixed resolvent; independent projector selection is required. |
+| D0-LEPTON-PUISEUX-DECIMAL-SECTION-001 | Vary the coefficient at the same exponents and depth; a changing ratio rules out derivation from exponents alone. |
+| D0-HYPERCHARGE-GRAPH-FLOW-OWNER-001 | Check all five charges on odd readout of cyclic currents; symmetry breaking requires justification. |
+| D0-HIGGS-PHASON-CONDENSATION-OWNER-001 | Check stability of the macroscopic parameter under the same projector. |
+| D0-LEPTON-YUKAWA-HIERARCHY-OWNER-001 | Preserve the overlap spectrum while changing the assignment of branches to masses. |
+| D0-UNIFIED-EDGE-SPINE-001 | Separate chosen holonomy and feedback from intrinsic graph data. |
+| D0-PRIM-HIGGS-SSB-SIGN-001 | Check both signs of potential curvature at the stationary point for the same $z$. |
+| D0-PRIM-WINDING-METRIC-001 | Compare two distinct $a > 1$; the same order allows different gaps. |
+| D0-INVARIANT-GENERATION-BRIDGE-001 | Compare permutation averaging against three-way partitioning before interpreting the trace as generation count. |
+| D0-GRADING-MINIMAL-COMPLETION-SELECTION-001 | Both minima $(2,1)$ and $(1,2)$ give 8; check the physical basis for identification. |
+| D0-COMPLETION-RESIDUAL-COLLAPSE-001 | Preserve counts while swapping signs; compare traces across ordered sectors. |
+| D0-SEDENION-D0-REPRESENTATION-FUNCTOR-001 | Require preservation of action and conjugation beyond matching trace tables. |
+| D0-CLIFFORD-THREE-INDEPENDENT-FAMILIES-001 | Check closure of the vacuum orbit under reflections before counting independent families. |
+| D0-CLIFFORD-SINGLE-GAUGE-SECTOR-001 | Check the commutator of weak and off-diagonal color generators (resolved on $\mathcal{H}_{16} = \mathbb{C}^4 \otimes \mathbb{C}^4$ in `CommutingSMGaugeAndSpinDiracWard.lean`; verify physical embedding). |

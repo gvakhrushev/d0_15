@@ -21,15 +21,16 @@ def main():
     missing = sum(not r['book_mentions'] for r in rows('book_claim_coverage.csv'))
     bridges = sum(r['uses_bridge_assumptions'] == 'True' for r in claims)
     phrases = [
-        '# GR_closed=false', f'содержит {len(claims)} утверждений',
-        f"{lean['LEAN_PROVED']} имеют статус LEAN_PROVED",
-        f"{lean['PYTHON_CERTIFIED']} — PYTHON_CERTIFIED",
-        f"{lean['LEAN_PROVED_WITH_BRIDGE_ASSUMPTIONS']} — LEAN_PROVED_WITH_BRIDGE_ASSUMPTIONS",
-        f"\n{bridges} используют дополнительные гипотезы",
-        f"содержит {len(rows('assumptions.csv'))} запись",
-        f"паспортов — {release['EMPIRICAL-PASSPORT']},",
-        f"результатов — {release['NO-GO'] + release['NO_GO_PROVED']}.",
-        f'У {missing} строк нет буквального ID',
+        '# GR_closed=false',
+        f'contains {len(claims)} claims',
+        f"{lean['LEAN_PROVED']} have status `LEAN_PROVED`",
+        f"{lean['PYTHON_CERTIFIED']} are `PYTHON_CERTIFIED`",
+        f"{lean['LEAN_PROVED_WITH_BRIDGE_ASSUMPTIONS']} are `LEAN_PROVED_WITH_BRIDGE_ASSUMPTIONS`",
+        f"\n{bridges} use bridge assumptions",
+        f"contains {len(rows('assumptions.csv'))} entries",
+        f"Empirical passports: {release['EMPIRICAL-PASSPORT']};",
+        f"negative results: {release['NO-GO'] + release['NO_GO_PROVED']}.",
+        f'{missing} rows lack a literal ID',
     ]
     for phrase in phrases:
         if phrase not in board:
@@ -41,7 +42,7 @@ def main():
                     if r['book'] == 'BOOK_04' and r['release_status'] == 'PROOF-TARGET')
     actual = [line.split('|')[1].strip() for line in tests.splitlines()
               if line.startswith('| ')][1:]
-    actual.remove('Цель')
+    actual.remove('Target')
     if Counter(actual) != Counter(expected):
         raise SystemExit(f'Review coverage mismatch: {Counter(expected)-Counter(actual)}, '
                          f'{Counter(actual)-Counter(expected)}')

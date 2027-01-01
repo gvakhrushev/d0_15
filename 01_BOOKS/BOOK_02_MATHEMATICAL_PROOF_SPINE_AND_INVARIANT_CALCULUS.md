@@ -15,7 +15,7 @@ implements the cut. See [the vocabulary](../02_REGISTRY/VOCABULARY.md).
 - For the finite calculation start at [§02.0](#020-active-mathematical-spine) and use [§02.CVFT.v5](#02cvftv5-refined-feedback-bounds-and-compressed-pole-discipline) to bound the truncation error.
 - For the graph spectrum start at [§02.18.4](#02184-the-zone-matrix-m-and-its-active-spectrum). Check the basis and normalization before transferring a mode.
 - For action and gravity follow the measured operation into [Book 03 §03.27](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#0327-applying-the-action-to-gravity) and [Book 07 §07.0](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#070-from-verification-to-the-field-equations).
-  The [price calculation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#как-прежний-приёмник-проверяет-оплату) and [both limits](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77ж-все-уравнения-необходимость-и-восстановление) use the same [physical preparation](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале). Another carrier needs its own physical transport. The public status remains `GR_closed=false`.
+  The [price calculation](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#receiver-payment-verification) and [both limits](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#all-equations-necessity-and-recovery) use the same [physical preparation](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#two-exchanges-and-prior-start-verdict). Another carrier needs its own physical transport. The public status remains `GR_closed=false`.
 
 
 ## 02.0 Active mathematical spine
@@ -33,7 +33,7 @@ R_N     = D_N^dagger D_N
 F_N extended by zero on K^perp = P_N U_N^dagger Q_N U_N P_N
 ```
 
-For a general tick $T$, subtract $P_N(I-T^\dagger T)P_N$ from $P_N-(P_NTP_N)^\dagger(P_NTP_N)$ to get the extended Gram operator. At $T=0$ all input norm is lost and none reaches the complement. For $L=Q_NTP_N$, singular value decomposition gives the same nonzero eigenvalues for $L^\dagger L$ and $LL^\dagger$. The [price estimate (Ск86п–р)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с3-что-достаточно-сохранить-на-активных-входах) uses $LL^\dagger$ on outputs and proves $TP_N=U_NP_NV$ on active inputs. Spectral agreement alone supplies no such factorization.
+For a general tick $T$, subtract $P_N(I-T^\dagger T)P_N$ from $P_N-(P_NTP_N)^\dagger(P_NTP_N)$ to get the extended Gram operator. At $T=0$ all input norm is lost and none reaches the complement. For $L=Q_NTP_N$, singular value decomposition gives the same nonzero eigenvalues for $L^\dagger L$ and $LL^\dagger$. The [price estimate (Sk86p–r)](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#active-input-retention) uses $LL^\dagger$ on outputs and proves $TP_N=U_NP_NV$ on active inputs. Spectral agreement alone supplies no such factorization.
 
 For a [finite effect frame](../03_FORMALIZATION/D0/Core/BornFiniteEffects.lean#L17-L73) with nonnegative rational effects and detector weights, let $r_i$ be their paired sums. If $r=\sum_i r_i>0$, the readout condition $r q_i=r_i$ forces $q_i=r_i/r$.
 
@@ -1072,7 +1072,7 @@ Here $\alpha_{D0}$ denotes a proposed coupling. [Book 01 §01.4a](BOOK_01_CONDEN
 | [CODATA 2018](https://physics.nist.gov/cuu/Constants/ArchiveASCII/allascii_2018.txt) | 137.035999084(21) | +6.698 × 10⁻⁸ | +3.19 |
 | [CODATA 2022](https://physics.nist.gov/cuu/pdf/JPCRD2022CODATA.pdf#page=44) | 137.035999177(21) | −2.602 × 10⁻⁸ | −1.24 |
 
-Both editions give a standard uncertainty of $2.1\times10^{-8}$. The last column uses that uncertainty alone. Any value strictly between the two recommendations differs from each by less than $9.3\times10^{-8}$. The [proposed future test](../04_CERTIFICATES/vp_alpha_measurement_limit.py#L6-L32) (`D0-ALPHA-MEASUREMENT-LIMIT-001`) fixes $|x-137.035999151|<9.3\times10^{-8}$. With this rounded centre, the [open interval](../05_EXPERIMENTS/calibration_references/README.md#различающий-тест-для-следующей-редакции) runs from 137.035999058 to 137.035999244. Both historical values lie inside. The two interval endpoints fail. The inter-edition shift supplies no uncertainty model for D0.
+Both editions give a standard uncertainty of $2.1\times10^{-8}$. The last column uses that uncertainty alone. Any value strictly between the two recommendations differs from each by less than $9.3\times10^{-8}$. The [proposed future test](../04_CERTIFICATES/vp_alpha_measurement_limit.py#L6-L32) (`D0-ALPHA-MEASUREMENT-LIMIT-001`) fixes $|x-137.035999151|<9.3\times10^{-8}$. With this rounded centre, the [open interval](../05_EXPERIMENTS/calibration_references/README.md) runs from 137.035999058 to 137.035999244. Both historical values lie inside. The two interval endpoints fail. The inter-edition shift supplies no uncertainty model for D0.
 
 #### Consistency seam: the gluing anomaly `Δα`
 
@@ -2579,9 +2579,9 @@ A [`D0.Matter.StrictSelectorCertificate`](../03_FORMALIZATION/D0/Matter/FiniteSe
 - **Gravity.** [Book 07](BOOK_07_GRAVITY_LIMIT_AND_FINITE_GEOMETRY.md#070-from-verification-to-the-field-equations) distinguishes the pressure
   model, spin-2 projector, curvature truncation,
   spectral-action coefficient and Einstein equation. Follow
-  [the two exchanges](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) on the same record into
-  [the two signs and actual gain](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) before using the limits of
-  [§7](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений). A different carrier requires an application of [§02.3](#023-proof-ownership-rule).
+  [the two exchanges](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#two-exchanges-and-prior-start-verdict) on the same record into
+  [the two signs and actual gain](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#complete-price-and-both-derivation-directions) before using the limits of
+  [§7](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#single-execution-from-first-distinction-to-field-equations). A different carrier requires an application of [§02.3](#023-proof-ownership-rule).
 
 
 ## 02.40 Master bootstrap and discrete volume derivative
@@ -2684,13 +2684,13 @@ For vector data sum the squared norms over components. The forward difference $D
  \|D^+q\|_{-1,h}=\|q-\bar q\|_2 .
 ```
 
-For the centred difference the symbol is $i\sin(2\pi k_\mu/n)/h$. When $n$ is even, all choices with each component either $0$ or $n/2$ vanish. Removing the mean leaves [fifteen invisible modes](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#17-как-не-потерять-чередующуюся-ошибку). In particular $(-1)^{j_0+j_1+j_2+j_3}$ has zero mean and unit magnitude at every site. Run the [periodic check](../90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py#L373-L391) for this example at $n=4,8,16$ with `python3 -B -c "import runpy; runpy.run_path('90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py')['discrete_pressure']()"`.
+For the centred difference the symbol is $i\sin(2\pi k_\mu/n)/h$. When $n$ is even, all choices with each component either $0$ or $n/2$ vanish. Removing the mean leaves [fifteen invisible modes](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#single-execution-from-first-distinction-to-field-equations). In particular $(-1)^{j_0+j_1+j_2+j_3}$ has zero mean and unit magnitude at every site. Run the [periodic check](../90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py#L373-L391) for this example at $n=4,8,16$ with `python3 -B -c "import runpy; runpy.run_path('90_ARCHIVE/d0_closure_2026_12_22/d0_closure_checks.py')['discrete_pressure']()"`.
 
 An interior patch with a collar needs a boundary estimate or controlled smooth interpolants. To transfer the argument to actual records, compute the error in the discrete contracted Bianchi identity from the independent rows before using this norm. A geometrically small distance between records alone gives no bound on that error.
 
 The [two-leg calculation](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) uses centred differences for a different purpose. It estimates derivatives of smooth interpolants with a controlled error. No inverse inequality over arbitrary grid data is used. In particular the pure second difference has symbol $-4\sin^2(\pi k_\mu/n)/h^2$. Squaring the centred first difference instead would lose the alternating mode even on a single axis.
 
-The [calculation for one family](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#L3384-L3396) starts with the original signed comparisons. Its volume-weighted estimate contains $74 N_D h^4 O(\sqrt h)$, which vanishes for $N_D=O(h^{-4})$. The earlier contribution requires a separate bound. This argument on smooth probes does not invert the centred gradient.
+The [calculation for one family](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#single-execution-from-first-distinction-to-field-equations) starts with the original signed comparisons. Its volume-weighted estimate contains $74 N_D h^4 O(\sqrt h)$, which vanishes for $N_D=O(h^{-4})$. The earlier contribution requires a separate bound. This argument on smooth probes does not invert the centred gradient.
 
 ## 02.43 A word refinement with a fixed graph fiber
 

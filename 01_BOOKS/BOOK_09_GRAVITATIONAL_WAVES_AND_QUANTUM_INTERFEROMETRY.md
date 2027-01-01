@@ -65,7 +65,7 @@ For two coherent complex amplitudes, quadratic readout gives
 
 **If the path is recorded.** Replace each amplitude by $A_j e^{i\omega_j t} r_j$ with $`\|r_j\|=1`$ and take the squared norm of the sum. With $\langle u,v\rangle=u^\dagger v$ this inserts $\langle r_2,r_1\rangle$ inside the real part. Orthogonal records erase the beat when we ignore the record. Identical records recover the displayed formula. For $r_2=i r_1$ the factor is $-i$, so even unit overlap magnitude can shift the phase. Compare [Book 06 §06.24](BOOK_06_EVOLUTION_FORGETTING_AND_TIME.md#0624-forgetting-as-entropy-selected-coupling) on losing a distinction in the marginal.
 
-**If the signal is sampled on a grid.** At $t_j=jh$ with $h>0$ and integer $j$, adding $2\pi/h$ to $\omega_1-\omega_2$ multiplies each sampled phase by $e^{2\pi i j}=1$. The [same ambiguity for action phases](../90_ARCHIVE/d0_closure_2026_12_22/D0_closure_strategy_RU.md#18-что-дают-другие-выводы-гравитации) lets $S(x)=2\pi\hbar x/h$ give unit phase at every $x=jh$ despite $S(x+h)-S(x)=2\pi\hbar$. Inferring a strain waveform from intensity still requires a detector model.
+**If the signal is sampled on a grid.** At $t_j=jh$ with $h>0$ and integer $j$, adding $2\pi/h$ to $\omega_1-\omega_2$ multiplies each sampled phase by $e^{2\pi i j}=1$. The [same ambiguity for action phases](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#single-execution-from-first-distinction-to-field-equations) lets $S(x)=2\pi\hbar x/h$ give unit phase at every $x=jh$ despite $S(x+h)-S(x)=2\pi\hbar$. Inferring a strain waveform from intensity still requires a detector model.
 
 ## 09.05 Which quantity would be tested?
 
@@ -92,7 +92,7 @@ The largest lower endpoint comes from s1 and the smallest upper endpoint from s2
 * One step against two. Since $b^2<a$, monotonicity requires $2(1-e)\le1+e$, hence $e\ge1/3$. Equality is attained on these four fields by giving the two smaller steps size $2/3$ and the larger one $4/3$.
 * Two against five. Now $b^5<a^2$ gives $e\ge3/7$, attained with increments $10/7$ and $4/7$ since $b^2<a<b^3$.
 
-**If both progressions continue indefinitely**, take $q=\lfloor n\ln a/\ln b\rfloor$. Since $b^q\le a^n$, the same comparison gives $q(1-e)\le n(1+e)$. Divide by $n$ and pass to the limit. The [sharp bound](https://github.com/gvakhrushev/d0_15/blob/7d529b70bf5b4827c243f81144e829e5815d850c/02_REGISTRY/audit_2026_12_29/sectors.md#насколько-свободна-подгонка-золотого-шага) is
+**If both progressions continue indefinitely**, take $q=\lfloor n\ln a/\ln b\rfloor$. Since $b^q\le a^n$, the same comparison gives $q(1-e)\le n(1+e)$. Divide by $n$ and pass to the limit. The [sharp bound](https://github.com/gvakhrushev/d0_15/blob/7d529b70bf5b4827c243f81144e829e5815d850c/02_REGISTRY/audit_2026_12_29/sectors.md) is
 
 $$
 e\ge\frac{\ln a-\ln b}{\ln a+\ln b}\simeq0.4431.
@@ -166,11 +166,11 @@ An observable train needs nonzero reflectivity, a scattering response and separa
 
 The [echo target](../05_EXPERIMENTS/GWOSC_LIGO/protocols/ECHO_PRE_REGISTRATION.json) and [control matrix](../05_EXPERIMENTS/GWOSC_LIGO/protocols/ECHO_NEGATIVE_CONTROL_MATRIX.csv) record what was proposed (`D0-HORIZONLESS-ECHO-PASSPORT-001`, `D0-ECHO-NEGATIVE-CONTROL-PROTOCOL-001`). Read the stated connection between the compactness ceiling and the surface as an extra assumption. The status string is historical. The [negative tests](../04_CERTIFICATES/vp_echo_passport_negative_controls.py#L17-L31) change declared flags, change the target value or remove a control. They test rejection of an altered proposal. A search still needs a numerical window around the centre, a recovery threshold and a statistical decision rule.
 
-**Back to gravity.** The [local family under A–D](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#L3430-L3445) offers a different comparison. At fixed physical inputs one can test a local tidal measurement and a source response on the same history. The following examples distinguish this question from a detector strain measurement.
+**Back to gravity.** The [local family under A–D](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#single-execution-from-first-distinction-to-field-equations) offers a different comparison. At fixed physical inputs one can test a local tidal measurement and a source response on the same history. The following examples distinguish this question from a detector strain measurement.
 
 ## 09.10 A scalar wave and a change in the metric source
 
-Use signature $(+---)$ and the chart $`g=2\,du\,dv+2f\,du^2-dx^2-dy^2`$. Write $\Phi_a=\log\ell_a$ for $a=0,15$. The [two-field null solution](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77и-две-волны-материи-и-общая-кривизна) has $\Phi_a=\alpha_a u$. Since $g^{uu}=0$, both gradient squares vanish. With $`T_a=3(d\Phi_a\otimes d\Phi_a-\tfrac12|d\Phi_a|_g^2 g)`$ only the $`uu`$ entry of $`T_0+T_{15}`$ survives, equal to $3(\alpha_0^2+\alpha_{15}^2)$.
+Use signature $(+---)$ and the chart $`g=2\,du\,dv+2f\,du^2-dx^2-dy^2`$. Write $\Phi_a=\log\ell_a$ for $a=0,15$. The [two-field null solution](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#two-matter-waves-and-shared-curvature) has $\Phi_a=\alpha_a u$. Since $g^{uu}=0$, both gradient squares vanish. With $`T_a=3(d\Phi_a\otimes d\Phi_a-\tfrac12|d\Phi_a|_g^2 g)`$ only the $`uu`$ entry of $`T_0+T_{15}`$ survives, equal to $3(\alpha_0^2+\alpha_{15}^2)$.
 
 **Test a change of weights.** At fixed field slopes, replacing the two unit weights by $1+r$ and $1-r$ changes the required $\operatorname{Ric}_{uu}$ by
 
@@ -179,7 +179,7 @@ $$
  \quad\text{for}\quad(\alpha_0,\alpha_{15})=(1/5,-1/7).
 $$
 
-The source trace stays zero. A pure metric term $Lg$ has zero trace-free part. [Book 04 §04.25](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0425-distinguishing-a-matter-weight-from-a-volume-term) separates these two errors with a timelike measurement and explains why the [two-pass clock](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#как-прежний-приёмник-проверяет-оплату) does not leave the weights free. Equal absolute slopes would hide a weight error. A harmonic transverse addition to $f$ leaves $\Delta_{x,y}f$ fixed while its Hessian can change. Thus even a known local source leaves wave data to specify.
+The source trace stays zero. A pure metric term $Lg$ has zero trace-free part. [Book 04 §04.25](BOOK_04_SPECTRUM_MATTER_AND_FINITE_SELECTOR_THEORY.md#0425-distinguishing-a-matter-weight-from-a-volume-term) separates these two errors with a timelike measurement and explains why the [two-pass clock](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#receiver-payment-verification) does not leave the weights free. Equal absolute slopes would hide a weight error. A harmonic transverse addition to $f$ leaves $\Delta_{x,y}f$ fixed while its Hessian can change. Thus even a known local source leaves wave data to specify.
 
 ### Identical fields along a clock
 
@@ -207,13 +207,13 @@ How can a measurement see a wave when all the field equations hold? Keep the cha
  f=\tfrac12 z^\top H z,\quad H=H^\top .
 ```
 
-The factor two multiplying $f$ matters. The nonzero connection terms can only be $\Gamma^i_{uu}=\partial_i f$ and $\Gamma^v_{ui}=\Gamma^v_{iu}=\partial_i f$ for transverse $i$. Thus $R_{uiuj}=-H_{ij}$, $`\operatorname{Ric}_{uu}=\operatorname{tr}H`$ and $`R=0`$. Use the [coframe of (Ск44)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77з-точный-конечный-нуль-на-искривлённой-записи). Its first two forms are $`e^0=dv+(f+1/2)du`$ and $`e^1=dv+(f-1/2)du`$. Since $`du=e^0-e^1`$, the frame component $`R_{0203}=-H_{xy}`$.
+The factor two multiplying $f$ matters. The nonzero connection terms can only be $\Gamma^i_{uu}=\partial_i f$ and $\Gamma^v_{ui}=\Gamma^v_{iu}=\partial_i f$ for transverse $i$. Thus $R_{uiuj}=-H_{ij}$, $`\operatorname{Ric}_{uu}=\operatorname{tr}H`$ and $`R=0`$. Use the [coframe of (Sk44)](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#exact-finite-zero-on-curved-records). Its first two forms are $`e^0=dv+(f+1/2)du`$ and $`e^1=dv+(f-1/2)du`$. Since $`du=e^0-e^1`$, the frame component $`R_{0203}=-H_{xy}`$.
 
-For the [shifted vacuum grid](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода) the profile is $f=4xy$. The trace vanishes and $R_{0203}=-4$. At $h=1/n$ with $n=4^j\ge1024$, storage denominator $M=n^6$ and price denominator $T=M^2\sqrt n$, the [rounding argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#L3430-L3445) gives 148 zero comparisons at each interior site of each copy. These are separate signed tests of all 74 coordinates on the specified grid and collar. Nonzero tidal curvature is compatible with every one of them.
+For the [shifted vacuum grid](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#complete-price-and-both-derivation-directions) the profile is $f=4xy$. The trace vanishes and $R_{0203}=-4$. At $h=1/n$ with $n=4^j\ge1024$, storage denominator $M=n^6$ and price denominator $T=M^2\sqrt n$, the [rounding argument](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#single-execution-from-first-distinction-to-field-equations) gives 148 zero comparisons at each interior site of each copy. These are separate signed tests of all 74 coordinates on the specified grid and collar. Nonzero tidal curvature is compatible with every one of them.
 
 ### Remove the finite error with eighteen signed readings
 
-Keep this coframe, constant scales, transverse unit columns and identity transports in the transverse and $v$ directions. The linear part of the $u$ transport is the null rotation $I+N+N^2/2$ from [(Ск21)](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77б-что-именно-записано-у-четырёх-предъявителей). With $b=e_v=(1,1,0,0)^\top$ now denoting a frame column, its generator satisfies $N e_u=w$, $N b=0$, $N e_i=w_i b$ for transverse $i$. Here $w$ is transverse and $|w|^2$ is its positive Euclidean square. Since $N^3=0$, expanding $(I-N/2)^{-1}(I+N/2)$ gives the stated rotation exactly.
+Keep this coframe, constant scales, transverse unit columns and identity transports in the transverse and $v$ directions. The linear part of the $u$ transport is the null rotation $I+N+N^2/2$ from [(Sk21)](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#four-holder-record-structure). With $b=e_v=(1,1,0,0)^\top$ now denoting a frame column, its generator satisfies $N e_u=w$, $N b=0$, $N e_i=w_i b$ for transverse $i$. Here $w$ is transverse and $|w|^2$ is its positive Euclidean square. Since $N^3=0$, expanding $(I-N/2)^{-1}(I+N/2)$ gives the stated rotation exactly.
 
 Use just three [forward two-leg readings](BOOK_03_FINITE_ACTION_OPERATORS_AND_SCENE_DYNAMICS.md#03275-read-the-field-equations-before-the-return) at a start. Denote their signed squares divided by $h^2$ by $q_{uv},q_{ux},q_{uy}$. The first shift divided by $h$ averages $e_u$ with its transport. It equals $e_u+w/2+|w|^2 b/4$. The second adds either $b$ or $e_i+w_i b$. With $e_u\cdot b=1$, $e_u^2=2f$, $b^2=0$ and $w\cdot e_i=-w_i$, taking the signed squares gives
 
@@ -236,7 +236,7 @@ $$
 4n^2 f=4XY+\delta X^2,\qquad n^2 w=(2Y+\delta X,2X).
 $$
 
-Both right-hand sides are integral. At $X=Y=\delta=1$ we have $n^2f=5/4$. Each of the three signed squares has denominator dividing $4n^4$, which divides $M=n^6$ for even $n$. Rounding to the nearest $1/M$ is exact. This [arithmetic correction](https://github.com/gvakhrushev/d0_15/blob/7d529b70bf5b4827c243f81144e829e5815d850c/02_REGISTRY/audit_2026_12_29/gravity.md#исправление-в-книге-09) covers the vacuum and the control with $\delta=1$. Only $\delta=0$ has zero transverse trace.
+Both right-hand sides are integral. At $X=Y=\delta=1$ we have $n^2f=5/4$. Each of the three signed squares has denominator dividing $4n^4$, which divides $M=n^6$ for even $n$. Rounding to the nearest $1/M$ is exact. This [arithmetic correction](https://github.com/gvakhrushev/d0_15/blob/7d529b70bf5b4827c243f81144e829e5815d850c/02_REGISTRY/audit_2026_12_29/gravity.md) covers the vacuum and the control with $\delta=1$. Only $\delta=0$ has zero transverse trace.
 
 **Bias of averaging.** In [the averaged reconstruction](https://github.com/gvakhrushev/d0_15/blob/8b224f24bcc900be1c225366dca1ef5257d5f3db/05_EXPERIMENTS/CausalIntervals/delivery.py#L27-L38) the opposite direction cancels the term linear in $w_i$. The $uu$ entry retains $2f+|w|^2/4$. Thus the inferred height is $f+|w|^2/8$, whose Hessian for $w=hHz$ is $H+h^2H^2/4$. Since $H_{xx}=2\delta$, $H_{xy}=4$ and $H_{yy}=0$, this gives
 

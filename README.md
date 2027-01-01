@@ -139,7 +139,7 @@ and observations and distinguishes the outcomes. An application must supply
 that interpretation.
 
 The [nonlinear example with matter](02_REGISTRY/research/D0_GR_PRIMARY_POSITIVE_CASE.md)
-solves specified equations. The [one-family derivation](02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале)
+solves specified equations. The [one-family derivation](02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#two-exchanges-and-prior-start-verdict)
 starts earlier. An old answer must remain verifiable when the address first
 returns. The receiver can also repeat the old test of its preparation.
 The holders, deadlines, permitted gates, history weights and
@@ -177,10 +177,10 @@ optimality remains an input. The general flag stays `GR_closed=false`.
 
 [When the second output is needed](90_ARCHIVE/d0_m1_necessity_2026_12_23/issuance/README.md)
  · [Archived experiments and source versions](90_ARCHIVE/d0_consolidation_2026_12_23/README.md)
- · [Current evidence on #334](02_REGISTRY/research/sources/d0_gr_2026-11-18/FOLLOWUPS_RU.md)
+ · [Current evidence on #334](02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md)
  · [Accepted steps and open obligations](02_REGISTRY/gr_assembly/VIEW.md#obligations)
  · [Physical binding and field tests](02_REGISTRY/research/A4D_SCOPED_NATIVE_KAPPA_CONTRACT_2026_11_03.md)
- · [Order and field response](90_ARCHIVE/d0_strategy_2026_12_21/registration/exact/RESULT_RU.md)
+ · [Order and field response](02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md)
  · [Six independent residuals](90_ARCHIVE/d0_paid_existence_2026_12_21/CLOSURE_RU.md#lapse)
  · [Conditional motion from repeated requests](90_ARCHIVE/d0_paid_existence_2026_12_21/SELECTION_RU.md#stop)
 
@@ -295,7 +295,7 @@ python3 -B tools/lean_task_build.py final
 python3 -B tools/run_registered_certs.py --workers 6 --timeout 90
 ```
 
-For [research replays](02_REGISTRY/CERTIFICATE_INVENTORY.md#сверка-с-исходной-версией),
+For [research replays](02_REGISTRY/CERTIFICATE_INVENTORY.md),
 keep Git history available. Read the [Lean check](03_FORMALIZATION/README.md)
 for the current definitions and the [certificate outcomes](02_REGISTRY/CERTIFICATE_INVENTORY.md)
 for skipped data or open targets.

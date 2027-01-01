@@ -14,7 +14,7 @@ an unweighted error can be misleading. The torus coding, the FLRW metric
 and the sphere spectrum enter separate models. Their selection from the
 same finite records remains open.
 
-The [gravity argument](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#77с6-два-обмена-и-прежний-ответ-о-начале) uses one family of paid histories.
+The [gravity argument](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#two-exchanges-and-prior-start-verdict) uses one family of paid histories.
 The conditional theorem in [GRFinish.lean](../02_REGISTRY/gr_assembly/GRFinish.lean#L134-L206)
 combines the limit, admission and work hypotheses. Deriving these
 from the verification process remains open. The proposed application awaits
@@ -111,7 +111,7 @@ A physical application still has to identify the actual gain, norm, full
 source, clock and work on the same history. Compare all 74 coordinates
 in both signs, the 32 internal equations, the remaining 42 equations
 and both limits with the
-[two-pass construction](../02_REGISTRY/research/D0_GR_CLOSURE_CONTRACT_RU.md#полная-цена-и-оба-направления-вывода).
+[two-pass construction](../02_REGISTRY/research/D0_GR_CLOSURE_ARCHITECTURE.md#complete-price-and-both-derivation-directions).
 The [42-component example](../03_FORMALIZATION/D0/GRClosure/Curved4DRealization.lean)
 repeats a convergence predicate across probe indices. Matching the index
 counts alone cannot supply the physical comparisons.

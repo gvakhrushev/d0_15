@@ -174,7 +174,7 @@ class SynthesisTests(unittest.TestCase):
         output = synthesis.render(synthesis.read(self.root))
         self.assertIn("/blob/" + "a" * 40 + "/unfetched.md", output)
         self.assertIn("task_dispatch.py TASK-ID", output)
-        self.assertIn("окончательная проверка", output)
+        self.assertIn("final verification", output)
 
     def test_evidence_link_encodes_markdown_and_url_delimiters(self):
         self.result["evidence"] = [{"ref": "a" * 40, "path": "proof (current)#1.md"}]

@@ -104,7 +104,7 @@ separate proof of attainment when the conclusion concerns the actual process.
 
 ## Foundation, interpretation and theorem transfer
 
-[Verification and transfer](research/D0_RESEARCH_MAP_RU.md#от-m1-к-действию)
+[Verification and transfer](research/D0_GR_CLOSURE_ARCHITECTURE.md#from-m1-to-action)
 are separate accepted steps. For an interpretation, exhibit the state map,
 programs implementing operations, future tests and the map of outcomes.
 Then prove the interpreted hypotheses on the actual objects. Encoding the
@@ -123,7 +123,7 @@ optimality is assumed. To derive a law, establish why nontrivial continuation
 is required or favoured and why the actual process pays the full proposed
 price. Separate a weighted law, its limit, stationarity and strict minimization.
 
-For [GR](research/D0_GR_CLOSURE_CONTRACT_RU.md#7-одно-исполнение-от-первого-различия-до-уравнений),
+For [GR](research/D0_GR_CLOSURE_ARCHITECTURE.md#single-execution-from-first-distinction-to-field-equations),
 compose `verification_core`, `theory_transfer`, `gr_operational_realization`
 and `positive_gr` on one physical family. Preserve preparation, record,
 clock, complete sources, independent variations, boundaries, gain, norm
