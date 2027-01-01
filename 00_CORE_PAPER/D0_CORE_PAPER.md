@@ -1040,7 +1040,7 @@ Three end-to-end formalization waves connect the promoted operational execution 
 
 ## 7. How to review this draft
 
-For a 15-minute, 14-module linear audit of the M1 → Curved Spin-Dirac → 4D GR + SM Ward + PPN spine, start with the [Referee Entry Package](REFEREE_PACKAGE.md).
+For a 15-minute, 17-file linear audit of the M1 → Curved Spin-Dirac → 4D GR + SM Ward + PPN spine, start with the [Referee Entry Package](REFEREE_PACKAGE.md).
 
 From the repository root, run the finite examples and the Lean checks
 separately. Keep assertions enabled.
