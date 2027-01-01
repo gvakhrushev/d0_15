@@ -2165,24 +2165,24 @@
           "sha256": "57b56fdcf04498c9fa4940e3e5a846576b47bad4309badc0537ea780a79db469"
         },
         {
-          "ref": "78abed622a3fee9b56e9fc5185804a94270b573d",
+          "ref": "c3bccf2df7c32bc178fef579bde8b979c699822c",
           "path": "03_FORMALIZATION/D0/Foundation/ForcedExchangeAndUnifiedPrice.lean",
           "sha256": "235470a60e773460c387393d03904c0a798620983be1e3ccd2fa60cb03101725"
         },
         {
-          "ref": "78abed622a3fee9b56e9fc5185804a94270b573d",
+          "ref": "c3bccf2df7c32bc178fef579bde8b979c699822c",
           "path": "03_FORMALIZATION/D0/Foundation/PhysicalExchangeNecessity.lean",
-          "sha256": "d93c745f76ddbc100142a95058270199351db5909a315b3989d6b8106e887123"
+          "sha256": "073ddb396fda17c46119d36e1ab65ccfdabeef275da80d60fd909993b9ca6654"
         },
         {
-          "ref": "78abed622a3fee9b56e9fc5185804a94270b573d",
+          "ref": "c3bccf2df7c32bc178fef579bde8b979c699822c",
           "path": "03_FORMALIZATION/D0/Condensed/OperationalWorkFromTwoTickPrice.lean",
           "sha256": "66b73f73731525fe2c27d855a823559f476f8fdaa978b72c1fca99c8524aaf50"
         },
         {
-          "ref": "78abed622a3fee9b56e9fc5185804a94270b573d",
+          "ref": "c3bccf2df7c32bc178fef579bde8b979c699822c",
           "path": "00_CORE_PAPER/REFEREE_PACKAGE.md",
-          "sha256": "8bee47014e14f0af6cb7c04719fc59b1292de3b1eeea4dda4d87b9814dfbf867"
+          "sha256": "d3e3de75db94c56da813afa1c4ff7925d5921a4ebd624ded73a6f36059268815"
         }
       ],
       "reported_state": "При подаче предложена подстановка двух физических условий для одной семьи A–D. Калибровка и ранний доступ относятся к указанным старым проверкам. Решения по применениям учитываются отдельно. Все приборы D0 и RAW-216 не охвачены. GR_closed=false."
@@ -2349,31 +2349,31 @@
           "sha256": "57b56fdcf04498c9fa4940e3e5a846576b47bad4309badc0537ea780a79db469"
         },
         {
-          "ref": "78abed622a3fee9b56e9fc5185804a94270b573d",
+          "ref": "c3bccf2df7c32bc178fef579bde8b979c699822c",
           "path": "03_FORMALIZATION/D0/GRClosure/Lattice74ToEinsteinCoreFamily.lean",
-          "sha256": "e16361a2beff14bbf38d1368061206397b18aa29d112f27faf0e50de195ae787"
+          "sha256": "ceeefc85212008c94ca3b856841a1e881ba9042be1a97a2931024bd9c6e56ddb"
         },
         {
-          "ref": "78abed622a3fee9b56e9fc5185804a94270b573d",
+          "ref": "c3bccf2df7c32bc178fef579bde8b979c699822c",
           "path": "03_FORMALIZATION/D0/Foundation/PhysicalExchangeNecessity.lean",
-          "sha256": "d93c745f76ddbc100142a95058270199351db5909a315b3989d6b8106e887123"
+          "sha256": "073ddb396fda17c46119d36e1ab65ccfdabeef275da80d60fd909993b9ca6654"
         },
         {
-          "ref": "78abed622a3fee9b56e9fc5185804a94270b573d",
+          "ref": "c3bccf2df7c32bc178fef579bde8b979c699822c",
           "path": "03_FORMALIZATION/D0/Condensed/OperationalWorkFromTwoTickPrice.lean",
           "sha256": "66b73f73731525fe2c27d855a823559f476f8fdaa978b72c1fca99c8524aaf50"
         },
         {
-          "ref": "78abed622a3fee9b56e9fc5185804a94270b573d",
+          "ref": "c3bccf2df7c32bc178fef579bde8b979c699822c",
           "path": "00_CORE_PAPER/REFEREE_PACKAGE.md",
-          "sha256": "8bee47014e14f0af6cb7c04719fc59b1292de3b1eeea4dda4d87b9814dfbf867"
+          "sha256": "d3e3de75db94c56da813afa1c4ff7925d5921a4ebd624ded73a6f36059268815"
         }
       ],
       "reported_state": "Одна семья с двумя прежними проверками. Утверждение относится к общим опытам и конечным продолжениям. Не утверждается разрешимость равенства бесконечных историй. Решение по каждому применению учитывается отдельно."
     },
     {
       "id": "raw216-r4-polynomial-and-work-bridge",
-      "owner": "D0 RAW-216 Lean bridge (RAW216ConcreteClosureBridge.lean, Lattice74ToEinsteinCoreFamily.lean), 78abed622a3fee9b56e9fc5185804a94270b573d",
+      "owner": "D0 RAW-216 Lean bridge (RAW216ConcreteClosureBridge.lean, Lattice74ToEinsteinCoreFamily.lean), c3bccf2df7c32bc178fef579bde8b979c699822c",
       "statement": "Formalizes the RAW-216 r=3 failure vs r=4 sixth-order superconvergent lift dichotomy (O(h^6)/h^6 = O(1) vs O(h^8)/h^6 = O(h^2)) together with the same-record 74->42 CoreFamily discharge (||lift42To74|| = 4, 1+||L|| = 5) from AsymptoticTwoVerifierReproducibility. Scoped strictly to the polynomial/Taylor defect algebra and finite-stage RowReadout witness; full 4D nonlinear curved PDE error control on general curved backgrounds remains an explicit open assumption.",
       "interface": "raw-216-v1",
       "outcome": "classification",
@@ -2385,17 +2385,17 @@
       },
       "evidence": [
         {
-          "ref": "78abed622a3fee9b56e9fc5185804a94270b573d",
+          "ref": "c3bccf2df7c32bc178fef579bde8b979c699822c",
           "path": "03_FORMALIZATION/D0/GRClosure/RAW216ConcreteClosureBridge.lean",
           "sha256": "9682e1038425f6e82a2fa36115872a04c211e5d0d6d6d53780c20e9fceefaffc"
         },
         {
-          "ref": "78abed622a3fee9b56e9fc5185804a94270b573d",
+          "ref": "c3bccf2df7c32bc178fef579bde8b979c699822c",
           "path": "03_FORMALIZATION/D0/GRClosure/Lattice74ToEinsteinCoreFamily.lean",
-          "sha256": "e16361a2beff14bbf38d1368061206397b18aa29d112f27faf0e50de195ae787"
+          "sha256": "ceeefc85212008c94ca3b856841a1e881ba9042be1a97a2931024bd9c6e56ddb"
         }
       ],
-      "reported_state": "Pinned Lean certificate (0 sorry, 0 custom axiom) at 78abed622a3fee9b56e9fc5185804a94270b573d: proves r=3 failure vs r=4 O(h^8)/h^6 = O(h^2) superconvergent lift on polynomial/Taylor algebra and discharges coupled74CoreFamily (||lift42To74|| = 4, 1+||L|| = 5) from two-verifier reproducibility. Full 4D nonlinear curved PDE residual remains an explicit open assumption awaiting external review; GR_closed=false."
+      "reported_state": "Pinned Lean certificate (0 sorry, 0 custom axiom) at c3bccf2df7c32bc178fef579bde8b979c699822c: proves r=3 failure vs r=4 O(h^8)/h^6 = O(h^2) superconvergent lift on polynomial/Taylor algebra and discharges coupled74CoreFamily (||lift42To74|| = 4, 1+||L|| = 5) from two-verifier reproducibility. Full 4D nonlinear curved PDE residual remains an explicit open assumption awaiting external review; GR_closed=false."
     }
   ],
   "applications": [
@@ -3061,7 +3061,7 @@
       "hypothesis_map": {
         "two_verifier_repro": {
           "evidence": {
-            "ref": "78abed622a3fee9b56e9fc5185804a94270b573d",
+            "ref": "c3bccf2df7c32bc178fef579bde8b979c699822c",
             "path": "03_FORMALIZATION/D0/GRClosure/RAW216ConcreteClosureBridge.lean",
             "sha256": "9682e1038425f6e82a2fa36115872a04c211e5d0d6d6d53780c20e9fceefaffc",
             "excerpt": "theorem raw216_r4_discharges_coreFamily_work"
