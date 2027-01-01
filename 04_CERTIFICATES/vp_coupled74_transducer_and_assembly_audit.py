@@ -77,7 +77,17 @@ def check_coupled74_lift_and_source() -> None:
             max_ratio = n_lifted
     assert max_ratio == Fraction(4)
 
-    # 2. Same-record RowReadout amplification factor 1 + ||L|| = 5
+    # 2. Interior defect v.2[0] - 4 * v.1[0]: vanishes on lift42To74(w), nonzero off-section
+    assert lifted_ones[1][0] - Fraction(4) * lifted_ones[0][0] == Fraction(0)
+    off_section = (tuple(Fraction(0) for _ in range(42)), tuple(Fraction(1) for _ in range(32)))
+    assert off_section[1][0] - Fraction(4) * off_section[0][0] == Fraction(1)
+    # Unit-sphere RowReadout coupling xv = (1/5)*v.1[0] + (1/5)*v.2[0] satisfies |xv| <= 2/5 <= 1
+    for a in (Fraction(-1), Fraction(0), Fraction(1)):
+        for b in (Fraction(-1), Fraction(0), Fraction(1)):
+            xv = Fraction(1, 5) * a + Fraction(1, 5) * b
+            assert abs(xv) <= Fraction(2, 5) <= Fraction(1)
+
+    # 3. Same-record RowReadout amplification factor 1 + ||L|| = 5
     lift_factor = Fraction(1) + max_ratio
     assert lift_factor == Fraction(5)
 
@@ -131,7 +141,10 @@ def check_lean_sources_clean() -> None:
                 "theorem lift42To74_rightInverse",
                 "theorem lift42To74_norm_eq_four",
                 "def source42",
+                "def internalDefect0",
+                "theorem internalDefect0_vanishes_on_lift42To74",
                 "def coupled74Stage",
+                "theorem coupled74Stage_paid_depends_on_internal32",
                 "def coupled74RowReadout",
                 "def coupled74CoreFamily",
                 "theorem coupled74_discharges_coreFamily",

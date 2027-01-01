@@ -457,19 +457,61 @@ lemma source42_norm_le_sum (src : Quotient42) :
         exact mul_le_mul_of_nonneg_left (by simpa [Real.norm_eq_abs] using norm_le_pi_norm w i) (abs_nonneg _)
     _ = (∑ i : Fin 42, |src i|) * ‖w‖ := (Finset.sum_mul _ _ _).symm
 
+/-- Interior-elimination defect functional on `V₇₄ = ℝ⁴² × ℝ³²`: `v ↦ v.2 0 - 4 * v.1 0`,
+    which vanishes identically on the interior-eliminated section `v = lift42To74 w` (`y_A = 4 η w_A`)
+    and is nonzero off the section (`v = (0, 1)` gives `1`). -/
+noncomputable def internalDefect0 : Carrier74 →L[ℝ] ℝ :=
+  (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 32 => ℝ) ⟨0, by omega⟩).comp
+    (ContinuousLinearMap.snd ℝ Quotient42 (Fin 32 → ℝ)) -
+  (4 : ℝ) • (eval0W42.comp project74To42)
+
+lemma internalDefect0_apply (v : Carrier74) :
+    internalDefect0 v = v.2 ⟨0, by omega⟩ - 4 * v.1 ⟨0, by omega⟩ := by
+  simp [internalDefect0, eval0W42, project74To42]
+
+/-- The interior defect vanishes identically on the `42 → 74` lift section `lift42To74 w`. -/
+theorem internalDefect0_vanishes_on_lift42To74 (w : Quotient42) :
+    internalDefect0 (lift42To74 w) = 0 := by
+  rw [internalDefect0_apply]
+  change 4 * w ⟨0, by omega⟩ - 4 * w ⟨0, by omega⟩ = 0
+  ring
+
 /-- Concrete multi-component `74 → 42` `Stage` on `V = ℝ⁴² × ℝ³²`, `W = ℝ⁴²` with
     nontrivial lift `lift42To74` (`‖lift‖ = 4`), full 42-component `source42 src`, and
-    delivery discrepancy `S.normResidual turn` driven by a `TwoPassDeliveryStage` `S`. -/
+    nontrivial coupling to the 32 internal coordinates `v.2` via `internalDefect0` (which
+    vanishes strictly on the interior-eliminated section `v = lift42To74 w`). -/
 noncomputable def coupled74Stage (S : TwoPassDeliveryStage) (src : Fin 42 → ℝ)
     (turn : S.I → Bool → Bool) : Stage where
   V := Carrier74
   W := Quotient42
   paid := (S.gain • (source42 src).comp project74To42) +
-    ((S.gain * S.normResidual turn) • (eval0W42.comp project74To42))
+    ((S.gain * S.normResidual turn) •
+      (eval0W42.comp project74To42 + (1 / 5 : ℝ) • internalDefect0))
   source := source42 src
   gain := S.gain
   project := project74To42
   lift := lift42To74
+
+/-- `coupled74Stage.paid` genuinely depends on the 32 internal coordinates `v.2` whenever
+    `S.normResidual turn ≠ 0` (it does not factor trivially through `project74To42`). -/
+theorem coupled74Stage_paid_depends_on_internal32 (S : TwoPassDeliveryStage) (src : Fin 42 → ℝ)
+    (turn : S.I → Bool → Bool) (hres : S.normResidual turn ≠ 0) :
+    (coupled74Stage S src turn).paid (0, fun _ => 1) ≠
+    (coupled74Stage S src turn).paid (0, 0) := by
+  intro heq
+  have hval : (coupled74Stage S src turn).paid (0, fun _ => 1) -
+      (coupled74Stage S src turn).paid (0, 0) = S.gain * S.normResidual turn / 5 := by
+    unfold coupled74Stage
+    generalize source42 src = f
+    simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+      ContinuousLinearMap.comp_apply, project74To42, ContinuousLinearMap.coe_fst',
+      eval0W42, ContinuousLinearMap.proj_apply, internalDefect0_apply, Pi.zero_apply,
+      smul_eq_mul]
+    ring
+  have hzero : S.gain * S.normResidual turn / 5 = 0 := by linarith [sub_eq_zero.mpr heq]
+  have hg : S.gain ≠ 0 := ne_of_gt S.hgain_pos
+  have hmul : S.gain * S.normResidual turn = 0 := by linarith
+  exact (mul_ne_zero hg hres) hmul
 
 /-- **Same-Record `SectionResidual.RowReadout` Witness for `coupled74Stage`**:
     Constructs an explicit `SectionOperator.RowReadout (coupled74Stage S src turn) 1` on the
@@ -497,7 +539,8 @@ noncomputable def coupled74RowReadout (S : TwoPassDeliveryStage) (src : Fin 42 �
       exact div_nonneg (Nat.cast_nonneg _) (le_of_lt S.hgain_pos)
   read := by
     intro v hv
-    refine ⟨fun j => if j = 0 then v.1 ⟨0, by omega⟩ else 0, ?_, ?_⟩
+    let xv : ℝ := (1 / 5 : ℝ) * v.1 ⟨0, by omega⟩ + (1 / 5 : ℝ) * v.2 ⟨0, by omega⟩
+    refine ⟨fun j => if j = 0 then xv else 0, ?_, ?_⟩
     · intro n
       by_cases hn : n = 0
       · subst hn; simp
@@ -507,25 +550,36 @@ noncomputable def coupled74RowReadout (S : TwoPassDeliveryStage) (src : Fin 42 �
           have h1 : |v.1 ⟨0, by omega⟩| ≤ ‖v.1‖ := by
             simpa [Real.norm_eq_abs] using norm_le_pi_norm v.1 ⟨0, by omega⟩
           have h2 : ‖v.1‖ ≤ ‖v‖ := norm_fst_le v
+          have h3 : |v.2 ⟨0, by omega⟩| ≤ ‖v.2‖ := by
+            simpa [Real.norm_eq_abs] using norm_le_pi_norm v.2 ⟨0, by omega⟩
+          have h4 : ‖v.2‖ ≤ ‖v‖ := norm_snd_le v
+          have hxv : |xv| ≤ (1 / 5 : ℝ) * |v.1 ⟨0, by omega⟩| + (1 / 5 : ℝ) * |v.2 ⟨0, by omega⟩| := by
+            dsimp only [xv]
+            calc |(1 / 5 : ℝ) * v.1 ⟨0, by omega⟩ + (1 / 5 : ℝ) * v.2 ⟨0, by omega⟩|
+                ≤ |(1 / 5 : ℝ) * v.1 ⟨0, by omega⟩| + |(1 / 5 : ℝ) * v.2 ⟨0, by omega⟩| :=
+                  abs_add_le _ _
+              _ = (1 / 5 : ℝ) * |v.1 ⟨0, by omega⟩| + (1 / 5 : ℝ) * |v.2 ⟨0, by omega⟩| := by
+                  rw [abs_mul, abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 5)]
           linarith
         · intro j _ hj; simp [hj]
         · intro hnot; exact absurd h0mem hnot
     · have htsum : (∑' j : ℕ, (if j = 0 then S.normResidual turn else 0) *
-          (if j = 0 then v.1 ⟨0, by omega⟩ else 0)) =
-          S.normResidual turn * v.1 ⟨0, by omega⟩ := by
+          (if j = 0 then xv else 0)) =
+          S.normResidual turn * xv := by
         rw [tsum_eq_single 0]
         · simp
         · intro j hj; simp [hj]
       rw [htsum, Finset.range_zero, Finset.sum_empty, sub_zero]
       have hg : S.gain ≠ 0 := ne_of_gt S.hgain_pos
       have hdiff : ((coupled74Stage S src turn).normalized - (coupled74Stage S src turn).pull) v =
-          S.normResidual turn * v.1 ⟨0, by omega⟩ := by
+          S.normResidual turn * xv := by
+        dsimp only [xv]
         unfold Stage.normalized Stage.pull coupled74Stage
         generalize source42 src = f
         simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.add_apply,
           ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply,
           project74To42, ContinuousLinearMap.coe_fst', eval0W42,
-          ContinuousLinearMap.proj_apply, smul_eq_mul]
+          ContinuousLinearMap.proj_apply, internalDefect0_apply, smul_eq_mul]
         field_simp [hg]
         ring
       rw [hdiff]

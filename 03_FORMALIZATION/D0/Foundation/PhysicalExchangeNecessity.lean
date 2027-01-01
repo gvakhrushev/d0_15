@@ -224,14 +224,14 @@ theorem m1_two_verifier_two_measure_necessity_quad (m : Bool) :
    D0.Foundation.ProspectiveCostInfoAndTwoTickArrow.readout_one_tick_vanishes,
    two_socket_blind_impossible m ()⟩
 
-/-! ## Part 5: Discharging `hencode` via `DiscreteClockTransducer` & Single-Port KL Budget -/
+/-! ## Part 5: `DiscreteClockTransducer` Interface & Conditional Single-Port KL Budget -/
 
-/-- A **discrete clock transducer** at quadratic profile `w : Word` couples a tower of finite
-    two-pass delivery stages `stages` to the discrete Laplacian trace `traceAt w x y h`:
-    at every stage `N > 0`, the stagewise clock residual `|(stages N).normResidual (turn N hN)|`
-    realizes the trace magnitude `|(traceAt w x y h : ℝ)|` up to a positive calibration factor
-    `scale N ≥ 1`. This derives `hencode` directly from the clock-transducer mechanism rather
-    than postulating `hencode` as an external inequality. -/
+/-- A **discrete clock transducer** at quadratic profile `w : Word` specifies a calibrated
+    coupling between a tower of finite two-pass delivery stages `stages` and the discrete
+    Laplacian trace `traceAt w x y h`: at every stage `N > 0`, the stagewise clock residual
+    `|(stages N).normResidual (turn N hN)|` equals `scale N * |(traceAt w x y h : ℝ)|` with
+    `scale N ≥ 1`. This packages the encoding interface explicitly rather than deriving
+    `clock_readout_eq` from static `M1` alone. -/
 structure DiscreteClockTransducer (stages : ℕ → TwoPassDeliveryStage)
     (w : Word) (x y h : ℚ) where
   turn : ∀ N, 0 < N → (stages N).I → Bool → Bool
