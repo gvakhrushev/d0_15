@@ -21,6 +21,8 @@ and a quotient. The same distinctions apply to the term *archive* throughout thi
 
 ## 06.0 Active time/evolution sector law
 
+**Why two experiments / two passes are operationally necessary.** A single measurement cannot distinguish physical law from noise or uncalibrated drift, just as a single verifier cannot distinguish fact from private fabrication. Across Book 06 and Book 07, paired/two-pass comparisons (`E₁, E₂`)—separating calibration from signal, first return from second return ($V^2=I$), and coarse resolution $N$ from refined resolution $M$—act alongside two-verifier `[EffectiveEpi]` descent as the operational mechanism that converts forgetting and refinement into quantitative stability bounds.
+
 In finite dimension take a density matrix $\rho$ and an outcome represented by a completely positive trace-nonincreasing linear map $\Phi_N$.
 Its probability in state $\rho$ is $q=\operatorname{Tr}\Phi_N(\rho)$. For $q>0$ the conditioned state is
 

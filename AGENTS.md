@@ -35,6 +35,24 @@ Use [the finite check](README.md#checking-for-extra-conditions) when cases
 are available. For `repeated_inputs` inspect whether the same proof and maps
 can be reused. Keep all independent equations and physical obligations.
 
+## Unified D0 → GR strategy: fourfold operational core, genuine reductio, and condensed descent
+
+Do not restrict D0 proofs to **bare M1 alone**. As `M1QuadraticReadout.trace_not_forced` proves, catalogue-independence in isolation admits every rational residual `r ∈ ℚ` and leads to horizontal `↔`-rewritings of `Reading.bound`. The complete operational minimum of D0 has **four coupled pillars**:
+
+1. **No external catalogue (M1):** no unverified exogenous constant, fixed background, or dictionary may determine a verdict (`M1ClassAdmissibility`).
+2. **Two independent verifiers (`V₁, V₂`):** a single observer cannot distinguish fact from private fabrication (`PopperianBootstrap.no_killingTest_single_line`, `TwoVerifierReproducibilityDescent.single_verifier_indistinguishable_from_fiction`). In condensed mathematics (`LightProfinite`), two-verifier reproducibility across private histories `π : S ⟶ T` is **exact `[EffectiveEpi π]` descent** (`two_verifier_reproducibility_iff_descent`).
+3. **Two independent measurements / passes (`E₁, E₂`):** a single readout cannot separate law from noise or calibration drift (two-pass clock, operational independence defect, `CondensedTwoVerifierGRMasterBridge.paired_frame_forces_zero`).
+4. **Minimal four-role operational tuple (`{A, B, C, D}`):** preparation, transfer, cut/objection, and registration (`DirectedObjections.lean`, deriving `Q₈` and Lorentzian signature `diag(+1, -1, -1, -1)` without postulating a group or metric).
+
+**Genuine proof by contradiction (reductio ad absurdum) vs. vacuous wrappers:**
+- **Forbidden:** encoding the desired conclusion (e.g., `D = 4`, `Bool`-flag fields, hardcoded trace coefficients) inside an `Admissible` record and calling projection/unpacking a "reductio".
+- **Required:** start strictly from the fourfold operational core above, assume `¬X`, and constructively exhibit a breakdown of `[EffectiveEpi]` two-verifier descent, two-experiment signal/noise reproducibility, or M1 catalogue-independence.
+
+**Three-node GR closure roadmap on `main`** (anchored in `03_FORMALIZATION/D0/Condensed/M1CondensedGRBridge.lean`):
+1. **Curved coframe propinquity & crumpled-phase reductio** (`CurvedCoframePropinquity.lean`): lift Latrémolière tunnels to position-dependent coframes `e_μ^a(x)` over `Q₈ / Cl(1,3)` and rule out crumpled/degenerate limits by contradiction with two-experiment Cauchy reproducibility and two-verifier descent.
+2. **Delivery-budget decay from two verifiers + two experiments** (`TwoVerifierDeliveryBudgetReductio.lean`): derive `excluded_N / gain_N → 0` by contradiction from asymptotic two-verifier reproducibility rather than stipulating `Admission` or growing `GRCompatibility.lean`.
+3. **Spectral / Palatini–Bianchi Einstein closure & fate of `Φ₀, Φ₁₅`** (`EinsteinSpectralClosureAndScalars.lean`): couple `O(1/N²)` spin-Dirac heat-trace superconvergence with `PalatiniLovelock4D`, `LeviCivitaGeodesicBianchi`, and `paired_frame_forces_zero`, and establish the exact algebraic-vs-dynamical dichotomy for the two exterior-mask scalars `Φ₀, Φ₁₅`.
+
 ## D0 → GR
 
 **Finish one family.** Read the [decision rule](02_REGISTRY/research/D0_RESEARCH_MAP_RU.md#когда-вывод-ото-закончен)

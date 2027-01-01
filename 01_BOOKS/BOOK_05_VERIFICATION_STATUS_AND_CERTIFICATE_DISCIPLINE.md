@@ -77,6 +77,11 @@ The comparison rule `D0-BRIDGE-COMPRESSION-001` ([`vp_bridge_compression.py`](..
 
 Books 00–04 and 06–09 develop the mathematical and physical proposals. Here we ask what a proof or experiment licenses the next argument to use. A change of name, chapter or score in a reporting tool changes no mathematical conclusion.
 
+**Discipline against vacuous reductios and horizontal proliferation.** Two failure modes are explicitly prohibited in formalizations:
+1. **Wrapper `Bool`-flag reductios:** encoding the target conclusion (dimension, derivative order, coupling, or sign) inside an `Admissible` structure and proving uniqueness by record unpacking. A genuine D0 proof by contradiction must derive a breakdown of `[EffectiveEpi]` two-verifier descent, two-experiment reproducibility, or M1 catalogue-independence from the fourfold operational core of Book 00.
+2. **Horizontal `↔`-proliferation on bare M1:** repeatedly reformulating `Reading.bound` without discharging the delivery-budget decay or curved-limit hypotheses. Every new Lean module must either close an explicit mathematical bridge or establish a sharp counterexample/obstruction.
+3. **No internal AI reviews:** scientific acceptance requires external review; internal agent notes carry zero promotion status.
+
 ### What “admissible” means before a claim enters this chain
 
 Fix a task and the distinctions it requires. Specify a finite record, or a family of records with maps between levels, and how an independent comparison gives its verdict. Make any precision, basis, auxiliary catalogue or calibration explicit. [Agreement alone](../00_CORE_PAPER/D0_CORE_PAPER.md#what-can-two-reports-establish) allows a shared error. To check descent, specify which pairs of records an observer can actually compare.

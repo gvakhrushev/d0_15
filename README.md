@@ -66,6 +66,17 @@ A GR research PR needs a strict increase with no losses at Ready. Use
 `python3 -B tools/gr_assembly.py progress --base origin/main --require-increase`
 to [check the same rule](02_REGISTRY/gr_assembly/README.md#gr-progress).
 
+## Fourfold operational core, condensed descent, and genuine reductio
+
+D0 is not bare M1 in isolation (`M1QuadraticReadout.trace_not_forced` proves that catalogue-independence alone admits arbitrary rational residuals). Its operational minimum couples **four requirements**:
+
+1. **No external catalogue (M1):** no unverified outside dictionary or fixed background may decide a verdict.
+2. **Two independent verifiers ($V_1, V_2$):** a single reader cannot separate verification from private invention (`PopperianBootstrap.no_killingTest_single_line`, `TwoVerifierReproducibilityDescent.single_verifier_indistinguishable_from_fiction`). On light profinite execution spaces $\pi : S \twoheadrightarrow T$, two-verifier agreement is exact condensed **`[EffectiveEpi]` descent**.
+3. **Two independent measurements ($E_1, E_2$):** a single run cannot separate signal from noise or calibration drift (two-pass clock and `CondensedTwoVerifierGRMasterBridge.paired_frame_forces_zero`).
+4. **Minimal four-role tuple ($\{A, B, C, D\}$):** preparation, transfer, objection/cut, and registration (`DirectedObjections.lean`, deriving $Q_8$ and Lorentzian signature $\operatorname{diag}(+1,-1,-1,-1)$).
+
+From these four pillars, proof by contradiction (`¬X` breaks two-verifier descent, two-experiment reproducibility, or M1) drives the unified three-node GR closure anchored in [M1CondensedGRBridge.lean](03_FORMALIZATION/D0/Condensed/M1CondensedGRBridge.lean): (1) position-dependent curved coframe propinquity and crumpled-phase exclusion, (2) derivation of delivery-budget decay from two-verifier/two-experiment reproducibility, and (3) spectral/Palatini–Bianchi Einstein closure together with the exact dichotomy for the two scalars $\Phi_0, \Phi_{15}$.
+
 ## M1 and independent verification
 
 **Assume the proposed rule fails. Which required check can a second observer

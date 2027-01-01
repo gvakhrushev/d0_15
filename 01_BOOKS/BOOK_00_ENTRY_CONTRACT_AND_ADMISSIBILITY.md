@@ -20,6 +20,15 @@ excludes a compulsory outside list of answers. [Vocabulary](../02_REGISTRY/VOCAB
 
 ## 00.16 Active entry contract
 
+**Fourfold operational minimum (why D0 is strictly stronger than bare M1).** As `M1QuadraticReadout.trace_not_forced` proves, catalogue-independence (M1) alone cannot force field equations and admits every rational residual $r \in \mathbb{Q}$. The complete D0 entry contract couples **four operational primitives**:
+
+1. **No external catalogue (M1):** no exogenous dictionary, uncalibrated background, or hand-picked constant decides a verdict ([`M1ClassAdmissibility`](../03_FORMALIZATION/D0/Foundation/M1ClassAdmissibility.lean)).
+2. **Two independent verifiers ($V_1, V_2$):** one verifier cannot separate fact from fabrication ([`PopperianBootstrap.no_killingTest_single_line`](../03_FORMALIZATION/D0/Foundation/PopperianBootstrap.lean#L90), [`TwoVerifierReproducibilityDescent.single_verifier_indistinguishable_from_fiction`](../03_FORMALIZATION/D0/Condensed/TwoVerifierReproducibilityDescent.lean#L68)). In the condensed framework (`LightProfinite`), two-verifier reproducibility along $\pi : S \twoheadrightarrow T$ is exact `[EffectiveEpi]` descent.
+3. **Two independent measurements / passes ($E_1, E_2$):** one readout cannot distinguish signal from noise or clock/scale drift (operational independence defect, two-pass clocks, and [`paired_frame_forces_zero`](../03_FORMALIZATION/D0/Condensed/CondensedTwoVerifierGRMasterBridge.lean#L306)).
+4. **Minimal four-role tuple ($\{A, B, C, D\}$):** preparation, transfer, objection/cut, and registration ([`DirectedObjections.lean`](../03_FORMALIZATION/D0/Foundation/DirectedObjections.lean)), whose three binary objection questions derive $Q_8$ and Lorentzian signature $\operatorname{diag}(+1,-1,-1,-1)$ without postulating a group or metric.
+
+Proof by contradiction is the primary deductive engine over these four primitives: assuming $\neg X$ must constructively break `[EffectiveEpi]` two-verifier descent, two-experiment signal/noise reproducibility, or M1 catalogue-independence—never merely contradict a conclusion encoded as a `Bool` flag in a wrapper record.
+
 D0 starts with verification. Its finite model represents successive records by finite projections of a profinite support. Given an orthogonal split into a retained subspace and its complement, and a unitary step, the model defines the positive operator
 
 ```text

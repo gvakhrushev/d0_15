@@ -50,6 +50,8 @@ D0.finite_effect_born_no_hidden_response
 
 ## 01.1 Standard-language reading of the foundation
 
+In the condensed formulation (`LightProfinite`), finite verification histories are not approximated by an externally postulated manifold: a continuum observable is represented by its coherent continuous families on light profinite test spaces $T$, and forgetting private implementation details along a surjection $\pi : S \twoheadrightarrow T$ (`[EffectiveEpi π]`) turns **two-verifier agreement** ($\pi(s_1)=\pi(s_2)\Rightarrow \delta(s_1)=\delta(s_2)$) into **unique continuous descent** onto $T$ ([`TwoVerifierReproducibilityDescent.lean`](../03_FORMALIZATION/D0/Condensed/TwoVerifierReproducibilityDescent.lean)). Combined with the four-role objection algebra ([`DirectedObjections.lean`](../03_FORMALIZATION/D0/Foundation/DirectedObjections.lean)), which derives $Q_8$ and the 4D Lorentzian polarity form $\operatorname{diag}(+1,-1,-1,-1)$ directly from three binary questions, this provides the pre-geometric bridge to 4D noncommutative and condensed geometry ([`M1CondensedGRBridge.lean`](../03_FORMALIZATION/D0/Condensed/M1CondensedGRBridge.lean)).
+
 In the binary model we use a profinite support, represented on profinite test spaces $T$ by its continuous families. A change of parameters $T'\to T$ acts by precomposition.
 
 ```math
