@@ -50,6 +50,7 @@ import D0.Geometry.NoncommutativeDiracPropinquity
 import D0.Geometry.NoncommutativeMatrixPropinquity
 import D0.Geometry.NoncommutativeContinuumConvergence
 import D0.Geometry.NoncommutativeContinuumTarget
+import D0.Geometry.CurvedDiracContinuumPropinquity
 import D0.Geometry.SpectralTruncationPropinquity
 import D0.Gauge.CommutingSMGaugeAndSpinDiracWard
 import D0.Gauge.AlbertSMGlobalGroupEmbedding
