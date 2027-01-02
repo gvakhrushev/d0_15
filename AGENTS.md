@@ -76,4 +76,4 @@ python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py
 python3 -B tools/validate_repo.py && python3 -B tools/check_status_board.py && python3 -B tools/gr_assembly.py check
 ```
 
-Follow the [validation budget](00_WORK/README.md#validation-budget): prose/process edits do not require full mathematical replays; run narrow checks while iterating and full affected gates once on final inputs. For task IDs (`EXP-*`, `WRK-*`, `CTRL-*`), PR lifecycle, `#334` firewall, and `gr_assembly` bindings, see [00_WORK/GOVERNANCE.md](00_WORK/GOVERNANCE.md).
+Follow the [validation budget](00_WORK/README.md#validation-budget): prose/process edits do not require full mathematical replays; run narrow checks while iterating and full affected gates once on final inputs. For task IDs (`EXP-*`, `WRK-*`, `CTRL-*`), PR lifecycle, `#334` firewall, and `gr_assembly` bindings, see [00_WORK/GOVERNANCE.md](00_WORK/GOVERNANCE.md): dispatch via `python3 tools/task_dispatch.py TASK-ID`, and tag assembly briefs with `Assembly-Slot: OBLIGATION-ID` and `Assembly-Carrier: INTERFACE-ID`.
