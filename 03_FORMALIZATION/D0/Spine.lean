@@ -41,6 +41,7 @@ import D0.Condensed.LeviCivitaVariationAndNewtonianLimit
 import D0.Condensed.FundamentalRiemannianBianchiAndGW
 import D0.Condensed.RiemannNormalCoordsAndAtlasCovariance
 import D0.Condensed.Smooth4DManifoldAtlasGR
+import D0.Condensed.ExactSchwarzschildDeSitter4D
 import D0.Geometry.NoncommutativeDiracPropinquity
 import D0.Geometry.NoncommutativeMatrixPropinquity
 import D0.Geometry.SpectralTruncationPropinquity
