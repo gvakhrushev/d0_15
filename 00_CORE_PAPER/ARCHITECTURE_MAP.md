@@ -26,10 +26,10 @@ flowchart TD
     M1B --> N2 --> OW
   end
 
-  subgraph P2["3. Active 2026 Continuum Bridges (3 Parallel Tracks)"]
-    TB["Track B (Primary GR): LorentzianGromovSyntheticEinstein & CausalDiamondNetBridge"]
+  subgraph P2["3. Active 2026 Continuum Bridges (30-Module D0.Spine)"]
+    TB["Track B (Primary GR): LorentzianGromovSyntheticEinstein, LorentzianSyntheticEinsteinTensor & CausalDiamondNetBridge"]
     TC["Track C (Spectral NC): D0.Geometry.NoncommutativeDiracPropinquity & SpectralTruncationPropinquity"]
-    TD["Track C/D (Lorentzian a2 & Solid): FiniteClockTypeIIAndCausalAction, Curved4DHeatKernelAsymptotics, LightSolidMModules, LiquidMeasureContraction"]
+    TD["Track C/D (Lorentzian a2 & Solid): FiniteClockTypeIIAndCausalAction, Curved4DHeatKernelAsymptotics, InhomogeneousHeatKernelParametrix, LightSolidMModules, LiquidMeasureContraction"]
     TA["Track A (High-Risk / Restricted): ReggeHomotopyBridge & RAW216ConcreteClosureBridge"]
     N1 --> TC
     VC --> TB

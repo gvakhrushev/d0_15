@@ -34,7 +34,7 @@ Current mathematical work targets four open bridges between the finite operation
 | Directory | Contents |
 |---|---|
 | `00_CORE_PAPER/` | [Core Paper](00_CORE_PAPER/D0_CORE_PAPER.md), [Architecture Map](00_CORE_PAPER/ARCHITECTURE_MAP.md), and the 17-file [Referee Entry Package](00_CORE_PAPER/REFEREE_PACKAGE.md). |
-| `01_BOOKS/` | 10-book derivation chain from admissibility (Book 00) to gravity (Book 07) and empirical tests (Books 08–09). |
+| `01_BOOKS/` | 10-book derivation chain from admissibility (Book 00) to gravity (Book 07) and empirical tests (Books 08–09) ([directory index](01_BOOKS/README.md)). |
 | `02_REGISTRY/` | Machine-checked registries (`claims.csv`, `assumptions.csv`, `formal_support.csv`), [directory index](02_REGISTRY/README.md), [STATUS_BOARD.md](02_REGISTRY/STATUS_BOARD.md), [GR Assembly](02_REGISTRY/gr_assembly/VIEW.md), and research roadmaps. |
 | `03_FORMALIZATION/` | Lean 4.30 formalization (`D0.*`), pinned [toolchain](03_FORMALIZATION/lean-toolchain), and [build guide](03_FORMALIZATION/README.md). |
 | `04_CERTIFICATES/` | Exact Python stdlib finite certificates (`vp_run_all_core_tracks.py` runs all core tracks). |
