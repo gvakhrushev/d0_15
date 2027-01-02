@@ -25,6 +25,9 @@ import D0.Condensed.FiniteClockTypeIIAndCausalAction
 import D0.Condensed.Curved4DHeatKernelAsymptotics
 import D0.Condensed.InhomogeneousHeatKernelParametrix
 import D0.Condensed.DuhamelVolterraHeatKernel
+import D0.Condensed.SpatialGaussianParametrix
+import D0.Condensed.InjectivityCutoffHeatKernel
+import D0.Condensed.CurvatureDefectBound
 import D0.Geometry.NoncommutativeDiracPropinquity
 import D0.Geometry.SpectralTruncationPropinquity
 import D0.Gauge.CommutingSMGaugeAndSpinDiracWard
