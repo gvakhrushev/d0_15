@@ -24,6 +24,7 @@ import D0.Condensed.LorentzianSyntheticEinsteinTensor
 import D0.Condensed.FiniteClockTypeIIAndCausalAction
 import D0.Condensed.Curved4DHeatKernelAsymptotics
 import D0.Condensed.InhomogeneousHeatKernelParametrix
+import D0.Condensed.DuhamelVolterraHeatKernel
 import D0.Geometry.NoncommutativeDiracPropinquity
 import D0.Geometry.SpectralTruncationPropinquity
 import D0.Gauge.CommutingSMGaugeAndSpinDiracWard

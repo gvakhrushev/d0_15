@@ -7,10 +7,10 @@ The groups below use file paths and a line threshold in the listed order. The de
 | Group | Files | Code lines | Theorem or lemma headers |
 |---|---:|---:|---:|
 | Files explicitly listed for checking hypotheses | 8 | 499 | 25 |
-| GRClosure, Condensed and the extra named sources | 172 | 41324 | 2549 |
+| GRClosure, Condensed and the extra named sources | 174 | 41807 | 2568 |
 | Remaining Matter and Cosmology paths | 118 | 6979 | 710 |
-| Other sources under 45 nonblank code lines | 341 | 8336 | 1303 |
-| All remaining files | 586 | 117753 | 9174 |
+| Other sources under 45 nonblank code lines | 341 | 8337 | 1303 |
+| All remaining files | 587 | 117909 | 9181 |
 
 ## Sources to read alongside the draft
 
@@ -39,6 +39,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [CurvedCoframePropinquity.lean](../03_FORMALIZATION/D0/Condensed/CurvedCoframePropinquity.lean) | 495 | 31 |
 | [CurvedSpinDiracLichnerowiczSeeleyDeWitt.lean](../03_FORMALIZATION/D0/Condensed/CurvedSpinDiracLichnerowiczSeeleyDeWitt.lean) | 975 | 37 |
 | [CurvedSpinDiracSelfAdjointAndS3Spectrum.lean](../03_FORMALIZATION/D0/Condensed/CurvedSpinDiracSelfAdjointAndS3Spectrum.lean) | 303 | 11 |
+| [DuhamelVolterraHeatKernel.lean](../03_FORMALIZATION/D0/Condensed/DuhamelVolterraHeatKernel.lean) | 212 | 6 |
 | [EinsteinSpectralClosureAndScalars.lean](../03_FORMALIZATION/D0/Condensed/EinsteinSpectralClosureAndScalars.lean) | 439 | 14 |
 | [FiberSpectralPropinquity.lean](../03_FORMALIZATION/D0/Condensed/FiberSpectralPropinquity.lean) | 222 | 17 |
 | [FiniteClockTypeIIAndCausalAction.lean](../03_FORMALIZATION/D0/Condensed/FiniteClockTypeIIAndCausalAction.lean) | 186 | 8 |
@@ -143,6 +144,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [TwoVerifierContradictionSeams.lean](../03_FORMALIZATION/D0/Condensed/TwoVerifierContradictionSeams.lean) | 257 | 18 |
 | [TwoVerifierDeliveryBudgetReductio.lean](../03_FORMALIZATION/D0/Condensed/TwoVerifierDeliveryBudgetReductio.lean) | 309 | 17 |
 | [TwoVerifierReproducibilityDescent.lean](../03_FORMALIZATION/D0/Condensed/TwoVerifierReproducibilityDescent.lean) | 153 | 17 |
+| [AuditHardening.lean](../03_FORMALIZATION/D0/GRClosure/AuditHardening.lean) | 271 | 13 |
 | [Cech0GlobalContinuation.lean](../03_FORMALIZATION/D0/GRClosure/Cech0GlobalContinuation.lean) | 55 | 3 |
 | [CliffordSpinLorentz.lean](../03_FORMALIZATION/D0/GRClosure/CliffordSpinLorentz.lean) | 178 | 19 |
 | [CompactCoframeInfSup.lean](../03_FORMALIZATION/D0/GRClosure/CompactCoframeInfSup.lean) | 221 | 12 |

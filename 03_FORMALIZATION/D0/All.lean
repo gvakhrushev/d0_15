@@ -116,6 +116,7 @@ import D0.Condensed.Curved4DHeatKernelAsymptotics
 import D0.Condensed.CurvedCoframePropinquity
 import D0.Condensed.CurvedSpinDiracLichnerowiczSeeleyDeWitt
 import D0.Condensed.CurvedSpinDiracSelfAdjointAndS3Spectrum
+import D0.Condensed.DuhamelVolterraHeatKernel
 import D0.Condensed.EinsteinSpectralClosureAndScalars
 import D0.Condensed.FiberSpectralPropinquity
 import D0.Condensed.FiniteClockTypeIIAndCausalAction
@@ -290,6 +291,7 @@ import D0.Foundation.ComparisonExchange
 import D0.Foundation.ConcreteIndependentDetectionRepairSemantics
 import D0.Foundation.ConcreteRepairForcingCanonicity
 import D0.Foundation.ContinuumAsInverseLimit
+import D0.Foundation.CostUniqueness
 import D0.Foundation.CurrentDataComparisonCanonicity
 import D0.Foundation.CurrentDataFactorization
 import D0.Foundation.DetectionCapabilityBoundary
@@ -339,6 +341,7 @@ import D0.Foundation.VerificationBinaryCore
 import D0.Foundation.VerificationCore
 import D0.Foundation.ZoneConnectivity
 import D0.Frozen.ConservedStressProjection
+import D0.GRClosure.AuditHardening
 import D0.GRClosure.Cech0GlobalContinuation
 import D0.GRClosure.CliffordSpinLorentz
 import D0.GRClosure.CompactCoframeInfSup
