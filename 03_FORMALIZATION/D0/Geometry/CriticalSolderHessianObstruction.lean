@@ -774,6 +774,144 @@ theorem four_channel_full_signature_obstruction_at_simple_root
   exact simple_root_critical_line_obstruction M M' V V' d d' Δ Δ' k s₀
     hSymm hM hV hd hΔ hΔ0 hAdj hd0 hd' hVk hKer1D v hvKer hvNe hBaseZero
 
+/-- **Theorem 10 (Two-Direction Discriminant Collinearity Obstruction, §9.47)**:
+Closes the discriminant hypersurface `det Q_c^{(12)}(s₀) = 0` wherever `ker Q_c` is
+1-dimensional (spanned by `b₀`, e.g., at every simple root of `det(Q_A + λ Q_B)`):
+for ANY two differentiable link-variation curves `t ↦ (H_α(t), Q_α(t))` and
+`t ↦ (H_β(t), Q_β(t))` passing through `(H(s₀), Q_c)` at `t = 0`, if the 2-direction
+link-Euler collinearity determinant
+`W_{α,β} = ⟨V₀, H'_α V₀⟩ ⟨b₀, Q'_β b₀⟩ - ⟨V₀, H'_β V₀⟩ ⟨b₀, Q'_α b₀⟩ ≠ 0`,
+then for EVERY nonzero critical coframe `v = c_⋆ • V₀` (`c_⋆ ≠ 0`) and EVERY translation
+vector `b` satisfying full translation stationarity at `Q_c`, the combined action
+`S_tot = (1/2) ⟨v, H v⟩ + ⟨b, Q_c b⟩` cannot be simultaneously stationary along both
+link-variation directions `α` and `β`. -/
+theorem two_direction_discriminant_collinearity_obstruction
+    {n N : ℕ}
+    (H_α H_β : ℝ → Matrix (Fin n) (Fin n) ℝ)
+    (H'_α H'_β : Matrix (Fin n) (Fin n) ℝ)
+    (Q_α Q_β : ℝ → Matrix (Fin N) (Fin N) ℝ)
+    (Q'_α Q'_β : Matrix (Fin N) (Fin N) ℝ)
+    (Q_c : Matrix (Fin N) (Fin N) ℝ)
+    (hQSymm : Q_c.transpose = Q_c)
+    (hHα : ∀ i j, HasDerivAt (fun t => H_α t i j) (H'_α i j) 0)
+    (hHβ : ∀ i j, HasDerivAt (fun t => H_β t i j) (H'_β i j) 0)
+    (hQα : ∀ i j, HasDerivAt (fun t => Q_α t i j) (Q'_α i j) 0)
+    (hQβ : ∀ i j, HasDerivAt (fun t => Q_β t i j) (Q'_β i j) 0)
+    (V₀ : Fin n → ℝ) (b₀ : Fin N → ℝ)
+    (hKerQ1D : ∀ w : Fin N → ℝ, Q_c.mulVec w = 0 → ∃ τ : ℝ, w = τ • b₀)
+    (hW : quadForm H'_α V₀ * quadForm Q'_β b₀ - quadForm H'_β V₀ * quadForm Q'_α b₀ ≠ 0)
+    (cStar : ℝ) (hc : cStar ≠ 0) (b : Fin N → ℝ)
+    (hTransStat : ∀ u : Fin N → ℝ, HasDerivAt (fun t : ℝ => quadForm Q_c (b + t • u)) 0 0) :
+    ¬ (HasDerivAt (fun t => (1 / 2 : ℝ) * quadForm (H_α t) (cStar • V₀) + quadForm (Q_α t) b) 0 0 ∧
+       HasDerivAt (fun t => (1 / 2 : ℝ) * quadForm (H_β t) (cStar • V₀) + quadForm (Q_β t) b) 0 0) := by
+  rintro ⟨hStatα, hStatβ⟩
+  have hQbZero : Q_c.mulVec b = 0 :=
+    symmetric_quadForm_stationary_imp_mulVec_zero Q_c hQSymm b hTransStat
+  rcases hKerQ1D b hQbZero with ⟨τ, rfl⟩
+  have hDα : HasDerivAt
+      (fun t => (1 / 2 : ℝ) * quadForm (H_α t) (cStar • V₀) + quadForm (Q_α t) (τ • b₀))
+      ((1 / 2 : ℝ) * quadForm H'_α (cStar • V₀) + quadForm Q'_α (τ • b₀)) 0 :=
+    ((hasDerivAt_quadForm_fixed_vec H_α H'_α (cStar • V₀) 0 hHα).const_mul (1 / 2 : ℝ)).add
+      (hasDerivAt_quadForm_fixed_vec Q_α Q'_α (τ • b₀) 0 hQα)
+  have hDβ : HasDerivAt
+      (fun t => (1 / 2 : ℝ) * quadForm (H_β t) (cStar • V₀) + quadForm (Q_β t) (τ • b₀))
+      ((1 / 2 : ℝ) * quadForm H'_β (cStar • V₀) + quadForm Q'_β (τ • b₀)) 0 :=
+    ((hasDerivAt_quadForm_fixed_vec H_β H'_β (cStar • V₀) 0 hHβ).const_mul (1 / 2 : ℝ)).add
+      (hasDerivAt_quadForm_fixed_vec Q_β Q'_β (τ • b₀) 0 hQβ)
+  have hEqα : (1 / 2 : ℝ) * cStar ^ 2 * quadForm H'_α V₀ + τ ^ 2 * quadForm Q'_α b₀ = 0 := by
+    have h := hDα.unique hStatα
+    rw [quadForm_smul_vec, quadForm_smul_vec] at h
+    linarith
+  have hEqβ : (1 / 2 : ℝ) * cStar ^ 2 * quadForm H'_β V₀ + τ ^ 2 * quadForm Q'_β b₀ = 0 := by
+    have h := hDβ.unique hStatβ
+    rw [quadForm_smul_vec, quadForm_smul_vec] at h
+    linarith
+  have hElim :
+      (1 / 2 : ℝ) * cStar ^ 2 *
+        (quadForm H'_α V₀ * quadForm Q'_β b₀ - quadForm H'_β V₀ * quadForm Q'_α b₀) = 0 := by
+    calc
+      (1 / 2 : ℝ) * cStar ^ 2 *
+          (quadForm H'_α V₀ * quadForm Q'_β b₀ - quadForm H'_β V₀ * quadForm Q'_α b₀)
+        = ((1 / 2 : ℝ) * cStar ^ 2 * quadForm H'_α V₀ + τ ^ 2 * quadForm Q'_α b₀) *
+            quadForm Q'_β b₀ -
+          ((1 / 2 : ℝ) * cStar ^ 2 * quadForm H'_β V₀ + τ ^ 2 * quadForm Q'_β b₀) *
+            quadForm Q'_α b₀ := by ring
+      _ = 0 * quadForm Q'_β b₀ - 0 * quadForm Q'_α b₀ := by rw [hEqα, hEqβ]
+      _ = 0 := by ring
+  have hNonzero :
+      (1 / 2 : ℝ) * cStar ^ 2 *
+        (quadForm H'_α V₀ * quadForm Q'_β b₀ - quadForm H'_β V₀ * quadForm Q'_α b₀) ≠ 0 :=
+    mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero 2 hc)) hW
+  exact hNonzero hElim
+
+/-- **Theorem 11 (Semidefinite Sum-of-Squares Obstruction, Arbitrary Corank, §9.47)**:
+Closes even high-corank semidefinite rays such as `Q_{η,opp} + Q_{n,opp} = 2 ∑ R_0²` (corank 7)
+and `Q_{η,opp} - Q_{n,opp} = -2 ∑ (R_1² + R_2² + R_3²)` (corank 1): for any signed sum of
+squares `I(s, b) = σ * ∑ e, (R_e(s, b))²` (`σ ≠ 0`) that is homogeneous of degree 2 in `b`,
+radial stationarity in `b` at `s₀` forces `I(s₀, b) = 0`, hence every `R_e(s₀, b) = 0`, hence
+`∂_s I(s₀, b) = 0` by the product rule — so no nonzero critical coframe `v ∈ ker M(s₀)` can
+be stationary in `s` at `s₀`, with NO rank or nondegeneracy assumption on the Hessian. -/
+theorem semidefinite_sum_of_squares_obstruction_at_simple_root
+    {n m : ℕ} {B : Type*} [SMul ℝ B]
+    (M : ℝ → Matrix (Fin n) (Fin n) ℝ) (M' : Matrix (Fin n) (Fin n) ℝ)
+    (V : ℝ → Fin n → ℝ) (V' : Fin n → ℝ)
+    (d : ℝ → ℝ) (d' : ℝ) (Δ : ℝ → ℝ) (Δ' : ℝ) (k : Fin n) (s₀ : ℝ)
+    (hSymm : (M s₀).transpose = M s₀)
+    (hM : ∀ i j, HasDerivAt (fun s => M s i j) (M' i j) s₀)
+    (hV : ∀ j, HasDerivAt (fun s => V s j) (V' j) s₀)
+    (hd : HasDerivAt d d' s₀)
+    (hΔ : HasDerivAt Δ Δ' s₀)
+    (hΔ0 : Δ s₀ ≠ 0)
+    (hAdj : ∀ s i, (M s).mulVec (V s) i = if i = k then d s else 0)
+    (hd0 : d s₀ = 0)
+    (hd' : d' ≠ 0)
+    (hVk : V s₀ k ≠ 0)
+    (hKer1D : ∀ v : Fin n → ℝ, (M s₀).mulVec v = 0 → ∃ c : ℝ, v = c • V s₀)
+    (σ : ℝ) (hσ : σ ≠ 0)
+    (R : ℝ → B → Fin m → ℝ) (b : B)
+    (hHom : ∀ t : ℝ,
+      σ * (∑ e : Fin m, (R s₀ (t • b) e) ^ 2) =
+      t ^ 2 * (σ * (∑ e : Fin m, (R s₀ ((1 : ℝ) • b) e) ^ 2)))
+    (hOne : (1 : ℝ) • b = b)
+    (hRadStat : HasDerivAt (fun t : ℝ => σ * (∑ e : Fin m, (R s₀ (t • b) e) ^ 2)) 0 1)
+    (R' : Fin m → ℝ)
+    (hR : ∀ e, HasDerivAt (fun s => R s b e) (R' e) s₀) :
+    ∀ v : Fin n → ℝ, (M s₀).mulVec v = 0 → v ≠ 0 →
+      ¬ HasDerivAt
+          (fun s => (1 / 2 : ℝ) * quadForm ((Δ s)⁻¹ • M s) v +
+            σ * (∑ e : Fin m, (R s b e) ^ 2))
+          0 s₀ := by
+  intro v hvKer hvNe hTotZero
+  have hZero1 : σ * (∑ e : Fin m, (R s₀ ((1 : ℝ) • b) e) ^ 2) = 0 :=
+    quadratic_radial_stationary_eq_zero
+      (fun t => σ * (∑ e : Fin m, (R s₀ (t • b) e) ^ 2)) hHom hRadStat
+  rw [hOne] at hZero1
+  have hSumZero : (∑ e : Fin m, (R s₀ b e) ^ 2) = 0 :=
+    (mul_eq_zero.mp hZero1).resolve_left hσ
+  have hReZero : ∀ e : Fin m, R s₀ b e = 0 := fun e => by
+    have hsq : (R s₀ b e) ^ 2 = 0 :=
+      (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => sq_nonneg (R s₀ b j))).mp
+        hSumZero e (Finset.mem_univ e)
+    exact sq_eq_zero_iff.mp hsq
+  have hIDeriv0 : HasDerivAt (fun s => σ * (∑ e : Fin m, (R s b e) ^ 2)) 0 s₀ := by
+    have hSumD : HasDerivAt (fun s => ∑ e : Fin m, (R s b e) ^ 2) 0 s₀ := by
+      have h := HasDerivAt.fun_sum (u := (Finset.univ : Finset (Fin m)))
+        (A := fun e s => (R s b e) ^ 2) (A' := fun _ => (0 : ℝ)) (x := s₀)
+        fun e _ => hasDerivAt_sq_zero_of_zero (hR e) (hReZero e)
+      simpa using h
+    simpa using hSumD.const_mul σ
+  have hBaseZero : HasDerivAt (fun s => (1 / 2 : ℝ) * quadForm ((Δ s)⁻¹ • M s) v) 0 s₀ := by
+    have hSub := hTotZero.sub hIDeriv0
+    have hFun : (fun s => (1 / 2 : ℝ) * quadForm ((Δ s)⁻¹ • M s) v) =
+        (fun s => (1 / 2 : ℝ) * quadForm ((Δ s)⁻¹ • M s) v +
+          σ * (∑ e : Fin m, (R s b e) ^ 2)) -
+        (fun s => σ * (∑ e : Fin m, (R s b e) ^ 2)) := by
+      funext s; simp [Pi.sub_apply]
+    rw [hFun]
+    simpa using hSub
+  exact simple_root_critical_line_obstruction M M' V V' d d' Δ Δ' k s₀
+    hSymm hM hV hd hΔ hΔ0 hAdj hd0 hd' hVk hKer1D v hvKer hvNe hBaseZero
+
 end FourChannelConeObstruction
 
 end D0.Geometry.CriticalSolderHessianObstruction

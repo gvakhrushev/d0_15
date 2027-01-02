@@ -1,0 +1,139 @@
+{
+  "certificate": "a4d_rational_segment_all18_2planes_discriminant",
+  "theorem": "Across all 70 Galois-conjugate roots of q(s) in C, the discriminant hypersurface det(Q_A^{(12)} + lam Q_B^{(12)}) = 0 has ZERO curved stationary points on ALL SIX entire coordinate 2-planes in R^4 with ZERO exceptional rays: all 5 non-collapsing 2-planes (deg-12 squarefree) and the reduced deg-4 factor on (I_eta_opp, I_n_opp) are closed by Theorem 10 (2-direction link-Euler collinearity Wronskian), while the two semidefinite rays lam=+1 (mult 7, +2 sum R_0^2) and lam=-1 (mult 1, -2 sum (R_1^2+R_2^2+R_3^2)) on (I_eta_opp, I_n_opp) are closed by Theorem 11.",
+  "primes": [
+    {
+      "prime": 1000033,
+      "q_degree": 70,
+      "planes": {
+        "I_eta_adj__I_eta_opp": {
+          "deg_P": 12,
+          "deg_W": 23,
+          "squarefree": true,
+          "v0_coprime_to_P": true,
+          "W_coprime_to_P": true,
+          "discriminant_seam_closed": true,
+          "elapsed_sec": 28.93
+        },
+        "I_eta_adj__I_n_adj": {
+          "deg_P": 12,
+          "deg_W": 23,
+          "squarefree": true,
+          "v0_coprime_to_P": true,
+          "W_coprime_to_P": true,
+          "discriminant_seam_closed": true,
+          "elapsed_sec": 34.18
+        },
+        "I_eta_adj__I_n_opp": {
+          "deg_P": 12,
+          "deg_W": 23,
+          "squarefree": true,
+          "v0_coprime_to_P": true,
+          "W_coprime_to_P": true,
+          "discriminant_seam_closed": true,
+          "elapsed_sec": 48.74
+        },
+        "I_eta_opp__I_n_adj": {
+          "deg_P": 12,
+          "deg_W": 23,
+          "squarefree": true,
+          "v0_coprime_to_P": true,
+          "W_coprime_to_P": true,
+          "discriminant_seam_closed": true,
+          "elapsed_sec": 39.07
+        },
+        "I_eta_opp__I_n_opp": {
+          "deg_P": 12,
+          "deg_W": 23,
+          "lam_eq_1_multiplicity": 7,
+          "lam_eq_1_closure": "Theorem 11 (semidefinite +2 sum_{opp} R_0^2 => R_0=0 => d_s I=0)",
+          "lam_eq_minus1_multiplicity": 1,
+          "lam_eq_minus1_closure": "Theorem 11 (semidefinite -2 sum_{opp} (R_1^2+R_2^2+R_3^2) => R_{1..3}=0 => d_s I=0)",
+          "reduced_deg_P": 4,
+          "reduced_squarefree": true,
+          "reduced_v0_coprime": true,
+          "reduced_W_coprime": true,
+          "discriminant_seam_closed": true,
+          "elapsed_sec": 25.56
+        },
+        "I_n_adj__I_n_opp": {
+          "deg_P": 12,
+          "deg_W": 23,
+          "squarefree": true,
+          "v0_coprime_to_P": true,
+          "W_coprime_to_P": true,
+          "discriminant_seam_closed": true,
+          "elapsed_sec": 25.46
+        }
+      },
+      "elapsed_sec": 242.25
+    },
+    {
+      "prime": 1000037,
+      "q_degree": 70,
+      "planes": {
+        "I_eta_adj__I_eta_opp": {
+          "deg_P": 12,
+          "deg_W": 23,
+          "squarefree": true,
+          "v0_coprime_to_P": true,
+          "W_coprime_to_P": true,
+          "discriminant_seam_closed": true,
+          "elapsed_sec": 43.0
+        },
+        "I_eta_adj__I_n_adj": {
+          "deg_P": 12,
+          "deg_W": 23,
+          "squarefree": true,
+          "v0_coprime_to_P": true,
+          "W_coprime_to_P": true,
+          "discriminant_seam_closed": true,
+          "elapsed_sec": 44.63
+        },
+        "I_eta_adj__I_n_opp": {
+          "deg_P": 12,
+          "deg_W": 23,
+          "squarefree": true,
+          "v0_coprime_to_P": true,
+          "W_coprime_to_P": true,
+          "discriminant_seam_closed": true,
+          "elapsed_sec": 31.78
+        },
+        "I_eta_opp__I_n_adj": {
+          "deg_P": 12,
+          "deg_W": 23,
+          "squarefree": true,
+          "v0_coprime_to_P": true,
+          "W_coprime_to_P": true,
+          "discriminant_seam_closed": true,
+          "elapsed_sec": 30.11
+        },
+        "I_eta_opp__I_n_opp": {
+          "deg_P": 12,
+          "deg_W": 23,
+          "lam_eq_1_multiplicity": 7,
+          "lam_eq_1_closure": "Theorem 11 (semidefinite +2 sum_{opp} R_0^2 => R_0=0 => d_s I=0)",
+          "lam_eq_minus1_multiplicity": 1,
+          "lam_eq_minus1_closure": "Theorem 11 (semidefinite -2 sum_{opp} (R_1^2+R_2^2+R_3^2) => R_{1..3}=0 => d_s I=0)",
+          "reduced_deg_P": 4,
+          "reduced_squarefree": true,
+          "reduced_v0_coprime": true,
+          "reduced_W_coprime": true,
+          "discriminant_seam_closed": true,
+          "elapsed_sec": 34.06
+        },
+        "I_n_adj__I_n_opp": {
+          "deg_P": 12,
+          "deg_W": 23,
+          "squarefree": true,
+          "v0_coprime_to_P": true,
+          "W_coprime_to_P": true,
+          "discriminant_seam_closed": true,
+          "elapsed_sec": 25.77
+        }
+      },
+      "elapsed_sec": 268.78
+    }
+  ],
+  "verdict": "PASS_CHECK_ALL18_2PLANES_DISCRIMINANT"
+}

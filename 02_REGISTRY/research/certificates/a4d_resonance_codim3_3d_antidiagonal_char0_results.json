@@ -1,0 +1,187 @@
+{
+  "certificate": "a4d_resonance_codim3_3d_antidiagonal_char0",
+  "theorem": "Over C (char 0), on all six 3D coordinate-anti-diagonal hypersurfaces H^-_{a,b} = {z_a z_b = -1} in (C*)^4 (by S_4 symmetry from H^-_{0,1}), every 1D irreducible component of V(I_11(M_+)) cap H^-_{a,b} belongs to the 6-curve Mobius family C_{{c,d},+-} (specifically the 4 curves C_{{a,b},+-} and C_{{e,f},+-} lying in H^-_{a,b}).",
+  "primes": [
+    {
+      "prime": 1000033,
+      "i_mod_p": 649529,
+      "newton_profiles_verified_8_z3": true,
+      "tropical_bounds": {
+        "9_10": 105,
+        "9_11": 105,
+        "10_11": 114
+      },
+      "z3_eq_3_resultant_degrees": {
+        "9_10": 105,
+        "9_11": 103,
+        "10_11": 110
+      },
+      "exact_tropical_bound_attained_9_10": true,
+      "lc_t_nonzero_roots_empty": true,
+      "z3_eq_3_gcd_deg": 7,
+      "z3_eq_3_gcd_mults": {
+        "0": 3,
+        "i": 1,
+        "-i": 1,
+        "-1/3": 2
+      },
+      "z3_eq_3_gcd_rem_deg": 0,
+      "z3_eq_3_t_fibres": {
+        "-1/3": {
+          "gcd_deg": 2,
+          "mults": {
+            "i": 1,
+            "-i": 1
+          },
+          "rem_deg": 0,
+          "ranks_at_nonzero_t_roots": {
+            "i": 10,
+            "-i": 10
+          }
+        },
+        "i": {
+          "gcd_deg": 1,
+          "mults": {
+            "i": 1
+          },
+          "rem_deg": 0,
+          "ranks_at_nonzero_t_roots": {
+            "i": 12
+          }
+        },
+        "-i": {
+          "gcd_deg": 1,
+          "mults": {
+            "-i": 1
+          },
+          "rem_deg": 0,
+          "ranks_at_nonzero_t_roots": {
+            "-i": 12
+          }
+        }
+      },
+      "constant_z2_z3_resultant_degrees": {
+        "0_6": 40,
+        "0_5": 40,
+        "1_6": 50
+      },
+      "constant_z2_z3_gcd_deg": 26,
+      "constant_z2_z3_gcd_mults": {
+        "0": 18,
+        "i": 4,
+        "-i": 4
+      },
+      "constant_z2_z3_gcd_rem_deg": 0,
+      "exceptional_z3_fibres": {
+        "i": {
+          "gcd_deg": 2,
+          "mults": {
+            "i": 2
+          },
+          "rem_deg": 0,
+          "generic_rank_at_t5": 10
+        },
+        "-i": {
+          "gcd_deg": 2,
+          "mults": {
+            "-i": 2
+          },
+          "rem_deg": 0,
+          "generic_rank_at_t5": 10
+        }
+      },
+      "elapsed_sec": 1.4
+    },
+    {
+      "prime": 1000037,
+      "i_mod_p": 320900,
+      "newton_profiles_verified_8_z3": true,
+      "tropical_bounds": {
+        "9_10": 105,
+        "9_11": 105,
+        "10_11": 114
+      },
+      "z3_eq_3_resultant_degrees": {
+        "9_10": 105,
+        "9_11": 103,
+        "10_11": 110
+      },
+      "exact_tropical_bound_attained_9_10": true,
+      "lc_t_nonzero_roots_empty": true,
+      "z3_eq_3_gcd_deg": 7,
+      "z3_eq_3_gcd_mults": {
+        "0": 3,
+        "i": 1,
+        "-i": 1,
+        "-1/3": 2
+      },
+      "z3_eq_3_gcd_rem_deg": 0,
+      "z3_eq_3_t_fibres": {
+        "-1/3": {
+          "gcd_deg": 2,
+          "mults": {
+            "i": 1,
+            "-i": 1
+          },
+          "rem_deg": 0,
+          "ranks_at_nonzero_t_roots": {
+            "i": 10,
+            "-i": 10
+          }
+        },
+        "i": {
+          "gcd_deg": 1,
+          "mults": {
+            "i": 1
+          },
+          "rem_deg": 0,
+          "ranks_at_nonzero_t_roots": {
+            "i": 12
+          }
+        },
+        "-i": {
+          "gcd_deg": 1,
+          "mults": {
+            "-i": 1
+          },
+          "rem_deg": 0,
+          "ranks_at_nonzero_t_roots": {
+            "-i": 12
+          }
+        }
+      },
+      "constant_z2_z3_resultant_degrees": {
+        "0_6": 40,
+        "0_5": 40,
+        "1_6": 50
+      },
+      "constant_z2_z3_gcd_deg": 26,
+      "constant_z2_z3_gcd_mults": {
+        "0": 18,
+        "i": 4,
+        "-i": 4
+      },
+      "constant_z2_z3_gcd_rem_deg": 0,
+      "exceptional_z3_fibres": {
+        "i": {
+          "gcd_deg": 2,
+          "mults": {
+            "i": 2
+          },
+          "rem_deg": 0,
+          "generic_rank_at_t5": 10
+        },
+        "-i": {
+          "gcd_deg": 2,
+          "mults": {
+            "-i": 2
+          },
+          "rem_deg": 0,
+          "generic_rank_at_t5": 10
+        }
+      },
+      "elapsed_sec": 1.35
+    }
+  ],
+  "verdict": "PASS_CHECK_RESONANCE_CODIM3_3D_ANTIDIAGONAL_CHAR0"
+}

@@ -254,6 +254,31 @@ This upgrades characteristic-zero completeness over $\mathbb{C}$ from 2-dimensio
 
 **Honest scope:** This proves exact characteristic-zero 1D completeness across all six 3D coordinate-diagonal hypersurfaces $\{z_a = z_b\} \subset (\mathbb{C}^\times)^4$. Any hypothetical extra 1D component of $V(I_{11}(M_+))$ over $\mathbb{C}$ would have to have all four coordinates pairwise distinct generically ($z_a \neq z_b$ for all $a \neq b$); full 4D characteristic-zero completeness away from all six diagonals remains open. `GR_closed=false`.
 
+## Characteristic-Zero 1D Completeness on All Six 3-Dimensional Coordinate-Anti-Diagonal Hypersurfaces $\{z_a z_b = -1\} \subset (\mathbb{C}^\times)^4$ (Wave 11B)
+
+Certificate: [`certificates/a4d_resonance_codim3_3d_antidiagonal_char0_check.py`](certificates/a4d_resonance_codim3_3d_antidiagonal_char0_check.py) (pinned output [`certificates/a4d_resonance_codim3_3d_antidiagonal_char0_results.json`](certificates/a4d_resonance_codim3_3d_antidiagonal_char0_results.json), exact tropical Sylvester resultant bound + constant-$(z_2, z_3)$ $\det M_+$ elimination over both good primes $p_1 = 1000033$, $p_2 = 1000037$, $p \equiv 1 \pmod 4$).
+
+Together with Wave 10B, this extends exact characteristic-zero 1D completeness over $\mathbb{C}$ to **all 12 canonical 3-dimensional hypersurfaces** — all six diagonals $\{z_a = z_b\}$ AND all six anti-diagonals $H^-_{\{a,b\}} = \{z \in (\mathbb{C}^\times)^4 : z_a z_b = -1\}$. By $S_4$ role-permutation symmetry, it suffices to certify $H^-_{\{0,1\}} = \{(t, -t^{-1}, z_2, z_3) \in (\mathbb{C}^\times)^4\}$:
+
+1. **Non-constant $z_3$ curves (exact tropical Sylvester bound match = `105`).** Writing $P_k(t, z_2, z_3) = t^{-\mathrm{min\_td}_k} t^6 (z_2 z_3)^3 m_{k,k}(t, -t^{-1}, z_2, z_3)$ for $k \in \{9, 10, 11\}$ (with $\mathrm{min\_td} = (2, 1, 1)$ and $t$-degrees $(8, 10, 10)$), exact coefficient interpolation across 8 distinct $z_3$-values verifies invariant $(t, z_2)$ Newton degree profiles:
+   - $P_9$: `[5, 6, 6, 6, 6, 6, 6, 6, 5]`;
+   - $P_{10}$: `[4, 5, 5, 6, 6, 6, 6, 6, 6, 5, 5]`;
+   - $P_{11}$: `[5, 5, 6, 6, 6, 6, 6, 6, 5, 5, 4]`.
+   The exact tropical Sylvester upper bounds are $\deg_{z_2} \operatorname{Res}_t(P_9, P_{10}) \le 105$, $\deg_{z_2} \operatorname{Res}_t(P_9, P_{11}) \le 105$, and $\deg_{z_2} \operatorname{Res}_t(P_{10}, P_{11}) \le 114$. At the specialization $z_3 = 3$:
+   - the leading $t$-coefficients of $P_9, P_{10}, P_{11}$ have GCD equal to pure $z_2$ (**zero** nonzero roots on $\mathbb{C}^\times$);
+   - the exact resultant degrees are `(105, 103, 110)` — **hitting the exact tropical upper bound `105` identically** on `(9, 10)`, proving $\operatorname{lc}_{z_2}(R_{9,10})(3) \neq 0$ (zero degree drop);
+   - the exact GCD of the three resultants has degree `7` and factors completely with **residual degree `0`** as $z_2^3\,(z_2 - i)(z_2 + i)(z_2 + 1/3)^2$;
+   - checking each nonzero $z_2$-fibre in $t$ yields `rem_deg = 0` everywhere: $z_2 = -1/3$ gives $t(t - i)(t + i)$ (rank `10`, exclusively $C_{\{2,3\},+}$ and $C_{\{2,3\},-}$), while $z_2 = \pm i$ gives $t(t \mp i)$ where $(i, i, i, 3)$ and $(-i, -i, -i, 3)$ have chiral rank `12` (not in $V(I_{11}(M_+))$).
+2. **Constant-$z_3$ curves (exact $\det M_+$ elimination).** By $z_2 \leftrightarrow z_3$ symmetry on $H^-_{\{0,1\}}$, any 1D component with constant $z_3$ and non-constant $z_2$ is already covered by Part 1. For constant $(z_2, z_3)$ (varying $t$), expanding $t^6 (z_2 z_3)^3 \det M_+(t, -t^{-1}, z_2, z_3) = \sum_{j=0}^{12} c_j(z_2, z_3) t^j$ yields exact $z_2$-resultants $\operatorname{Res}_{z_2}(c_0, c_6)$, $\operatorname{Res}_{z_2}(c_0, c_5)$, $\operatorname{Res}_{z_2}(c_1, c_6)$ of degrees `(40, 40, 50)` in $z_3$ whose exact GCD has degree `26` and factors completely with **residual degree `0`** as
+   \[
+   z_3^{18}\,(z_3 - i)^4\,(z_3 + i)^4.
+   \]
+   On the only two nonzero exceptional fibres $z_3 = \pm i$, the exact $z_2$-GCD of all 13 coefficients $c_0, \dots, c_{12}$ factors with **residual degree `0`** as $(z_2 - i)^2$ (at $z_3 = i$, generic rank `10` at $t = 5$, i.e. $C_{\{0,1\},+}$) and $(z_2 + i)^2$ (at $z_3 = -i$, generic rank `10` at $t = 5$, i.e. $C_{\{0,1\},-}$).
+
+**Exact theorem (Wave 11B):** Over $\mathbb{C}$, **every 1-dimensional irreducible component** of $V(I_{11}(M_+))$ contained in any of the six 3-dimensional coordinate-anti-diagonal hypersurfaces $\{z_a z_b = -1\} \subset (\mathbb{C}^\times)^4$ is one of the 18 known curves (specifically, the four curves $C_{\{a,b\},+}$, $C_{\{a,b\},-}$, $C_{\{c,d\},+}$, $C_{\{c,d\},-}$ inside $\{z_a z_b = -1\}$), with **0 extra 1D curves**.
+
+**Honest scope:** Combining Waves 10B and 11B proves exact characteristic-zero 1D completeness across **all 12 canonical 3D hypersurfaces** ($\{z_a = z_b\}$ and $\{z_a z_b = -1\}$ in $(\mathbb{C}^\times)^4$). Any hypothetical extra 1D component of $V(I_{11}(M_+))$ over $\mathbb{C}$ would have to satisfy both $z_a \neq z_b$ and $z_a z_b \neq -1$ generically for all $a \neq b$; full 4D characteristic-zero completeness away from all 12 hypersurfaces remains open. `GR_closed=false`.
+
 ## Reproduction
 
 The broader theoretical continuation is specified in [`A4D_THEORY_CLOSURE_HANDOFF.md`](A4D_THEORY_CLOSURE_HANDOFF.md). It connects the open resonance geometry to exact stationary existence, response uniformity, and the designated nonlinear Einstein limit; it does not change this task's algebraic terminal or certify those downstream steps.
@@ -268,4 +293,5 @@ python3 02_REGISTRY/research/certificates/a4d_resonance_codim3_mobius_6curves_ch
 python3 02_REGISTRY/research/certificates/a4d_resonance_codim3_completeness_scans_check.py --check
 python3 02_REGISTRY/research/certificates/a4d_resonance_codim3_char0_completeness_check.py --check
 python3 02_REGISTRY/research/certificates/a4d_resonance_codim3_3d_diagonal_char0_check.py --check
+python3 02_REGISTRY/research/certificates/a4d_resonance_codim3_3d_antidiagonal_char0_check.py --check
 ```
