@@ -48,6 +48,8 @@ open D0.Geometry.LorentzianKreinKahlerDirac
 
 section KreinResolvent
 
+set_option linter.unusedSectionVars false
+
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- Sesquilinear Krein adjoint `A♯_η = diag(η⁻¹) * Aᴴ * diag(η)` for real nondegenerate `η`. -/
@@ -63,7 +65,6 @@ theorem kreinAdjC_mul (η : ι → ℝ) (hη : ∀ i, η i ≠ 0) (A B : Matrix 
   refine Finset.sum_congr rfl fun k _ => ?_
   have hk : (η k : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (hη k)
   field_simp [hk]
-  ring
 
 /-- `1♯ = 1` in any nondegenerate Krein metric. -/
 theorem kreinAdjC_one (η : ι → ℝ) (hη : ∀ i, η i ≠ 0) :
@@ -85,7 +86,7 @@ theorem kreinAdjC_sub (η : ι → ℝ) (A B : Matrix ι ι ℂ) :
 theorem kreinAdjC_smul (η : ι → ℝ) (c : ℂ) (A : Matrix ι ι ℂ) :
     kreinAdjC η (c • A) = star c • kreinAdjC η A := by
   ext i j
-  simp [kreinAdjC, mul_comm, mul_left_comm, mul_assoc]
+  simp [kreinAdjC, mul_comm, mul_left_comm]
 
 /-- **Exact Krein Resolvent Adjointness**:
     If `P` is Krein self-adjoint (`kreinAdjC η P = P`) and `G` is a two-sided inverse
@@ -175,7 +176,7 @@ theorem feynmanProp_normSq_le (L : ℕ) {ε : ℝ} (hε : 0 < ε) (k : Fin 4 →
   have hden : (lorentzBoxEigen L k : ℝ) ^ 2 + ε ^ 2 ≥ ε ^ 2 := by nlinarith
   have hpos : 0 < ε ^ 2 := by positivity
   simp only [Complex.sub_re, Complex.ofReal_re, Complex.mul_re, Complex.I_re, Complex.ofReal_im,
-    Complex.I_im, sub_zero, zero_mul, Complex.sub_im, Complex.mul_im, one_mul, zero_sub]
+    Complex.I_im, sub_zero, zero_mul, Complex.sub_im, Complex.mul_im, one_mul, zero_add, zero_sub]
   have hsq : lorentzBoxEigen L k * lorentzBoxEigen L k + (-ε) * (-ε) =
       lorentzBoxEigen L k ^ 2 + ε ^ 2 := by ring
   rw [hsq]
@@ -204,21 +205,20 @@ noncomputable def kyaee4DLorentzRes (ε u₀ u₁ : ℝ) : ℂ :=
 theorem kyaee_4d_lorentz_residue_im_exact (ε u₀ u₁ : ℝ) :
     (kyaee4DLorentzRes ε u₀ u₁).im = u₁ / (16 * Real.pi ^ 2) ∧
       (kyaee4DLorentzRes ε u₀ u₁).re = -(ε * u₀) / (16 * Real.pi ^ 2) := by
-  have hreal : (16 * (Real.pi : ℂ) ^ 2) = ((16 * Real.pi ^ 2 : ℝ) : ℂ) := by push_cast; ring
   have hsimp : kyaee4DLorentzRes ε u₀ u₁ =
       ((-(ε * u₀) / (16 * Real.pi ^ 2) : ℝ) : ℂ) +
         Complex.I * ((u₁ / (16 * Real.pi ^ 2) : ℝ) : ℂ) := by
     unfold kyaee4DLorentzRes
-    rw [hreal]
-    have hI2 : Complex.I * Complex.I = -1 := Complex.I_mul_I
     push_cast
     ring_nf
-    simp [hI2]
+    simp
     ring
   rw [hsimp]
   constructor
-  · simp
-  · simp
+  · rw [Complex.add_im, Complex.ofReal_im, zero_add, Complex.mul_im, Complex.I_re, Complex.I_im,
+      Complex.ofReal_re, Complex.ofReal_im]; ring
+  · rw [Complex.add_re, Complex.ofReal_re, Complex.mul_re, Complex.I_re, Complex.I_im,
+      Complex.ofReal_re, Complex.ofReal_im]; ring
 
 /-- **Exact 4D Lorentzian Dirac–Einstein–Hilbert Coefficient (Kyaee Thm. 4.8)**:
     With `u₁ = rk * R_g / 12` (trace over Clifford bundle `E`, `tr(F^E) = 0`),

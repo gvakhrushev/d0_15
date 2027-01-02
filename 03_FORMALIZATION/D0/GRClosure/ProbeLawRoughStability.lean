@@ -88,9 +88,9 @@ theorem peano_kernel_integral :
       HasDerivAt (fun s : ℝ => s ^ 2 / 2 - s ^ 3 / 3) (t * (1 - t)) t := by
     intro t _
     have h1 : HasDerivAt (fun s : ℝ => s ^ 2 / 2) t t := by
-      convert ((hasDerivAt_pow 2 t).div_const (2 : ℝ)) using 1
+      convert ((hasDerivAt_pow 2 t).div_const (2 : ℝ)) using 1; norm_num
     have h2 : HasDerivAt (fun s : ℝ => s ^ 3 / 3) (t ^ 2) t := by
-      convert ((hasDerivAt_pow 3 t).div_const (3 : ℝ)) using 1
+      convert ((hasDerivAt_pow 3 t).div_const (3 : ℝ)) using 1; norm_num
     convert h1.sub h2 using 1; ring
   have hc : Continuous (fun t : ℝ => t * (1 - t)) := by continuity
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv (hc.intervalIntegrable _ _)]

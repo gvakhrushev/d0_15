@@ -41,7 +41,7 @@ open Matrix
 
 section CurvedComplex
 
-variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+variable {ι : Type*} [Fintype ι]
 
 /-- Indefinite Krein-space inner product `[α, β]_η = ∑_i η_i α_i β_i`. -/
 def kInner (η : ι → ℝ) (α β : ι → ℝ) : ℝ :=
@@ -84,7 +84,6 @@ theorem kreinAdjoint_sq_zero (η : ι → ℝ) (hη : ∀ i, η i ≠ 0) (d : Ma
     refine Finset.sum_congr rfl fun k _ => ?_
     have hk : η k ≠ 0 := hη k
     field_simp [hk]
-    ring
   rw [hcalc]
   have hji : ∑ k : ι, d j k * d k i = 0 := by
     have h := congr_fun (congr_fun hd j) i
@@ -117,7 +116,7 @@ theorem lorentzKahlerDirac_sq_eq_dAlembertian (η : ι → ℝ) (hη : ∀ i, η
       d * kreinAdjoint η d + kreinAdjoint η d * d := by
   unfold lorentzKahlerDirac
   have hds := kreinAdjoint_sq_zero η hη d hd
-  rw [Matrix.mul_add, Matrix.add_mul, Matrix.add_mul, hd, hds, zero_add, add_zero]
+  rw [Matrix.mul_add, Matrix.add_mul, Matrix.add_mul, hd, hds, zero_add, add_zero, add_comm]
 
 end CurvedComplex
 
@@ -152,7 +151,6 @@ theorem lorentzCAR_sq_of_car_relations {ι : Type*} [Fintype ι] [DecidableEq ι
     have hdouble :
         (2 : ℂ) • (∑ μ : Fin 4, ∑ ν : Fin 4, (c μ * c ν) • (X μ * X ν)) = 0 := by
       rw [two_smul]
-      conv_rhs => rw [← Finset.sum_const_zero (s := (Finset.univ : Finset (Fin 4)))]
       calc (∑ μ : Fin 4, ∑ ν : Fin 4, (c μ * c ν) • (X μ * X ν)) +
              (∑ μ : Fin 4, ∑ ν : Fin 4, (c μ * c ν) • (X μ * X ν))
           = (∑ μ : Fin 4, ∑ ν : Fin 4, (c μ * c ν) • (X μ * X ν)) +
@@ -164,7 +162,7 @@ theorem lorentzCAR_sq_of_car_relations {ι : Type*} [Fintype ι] [DecidableEq ι
   have hcross :
       ∑ μ : Fin 4, ∑ ν : Fin 4, (-(dp μ * (η ν * dm ν))) • (aDag μ * a ν + a ν * aDag μ) =
       (-(∑ μ : Fin 4, η μ * dp μ * dm μ)) • (1 : Matrix ι ι ℂ) := by
-    simp_rw [h_da, smul_ite, smul_zero, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte]
+    simp_rw [h_da, smul_ite, smul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
     rw [← Finset.sum_smul, ← Finset.sum_neg_distrib]
     congr 1
     refine Finset.sum_congr rfl fun μ _ => by ring
