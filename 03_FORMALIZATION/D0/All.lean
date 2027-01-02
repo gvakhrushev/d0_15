@@ -125,6 +125,7 @@ import D0.Condensed.GoldenRGFlow
 import D0.Condensed.GoldenTorusCoding
 import D0.Condensed.GoldenTorusSurjectivity
 import D0.Condensed.IncrementMetric
+import D0.Condensed.InhomogeneousHeatKernelParametrix
 import D0.Condensed.LatremoliereBridgePropinquity
 import D0.Condensed.LeviCivitaGeodesicBianchi
 import D0.Condensed.LightLiquidFunctor
@@ -133,6 +134,7 @@ import D0.Condensed.LightSolidMModules
 import D0.Condensed.LightVerificationSheaf
 import D0.Condensed.LiquidMeasureContraction
 import D0.Condensed.LorentzianGromovSyntheticEinstein
+import D0.Condensed.LorentzianSyntheticEinsteinTensor
 import D0.Condensed.M1CondensedGRBridge
 import D0.Condensed.MeasureKernel
 import D0.Condensed.MissingEnergyBianchiClosure
@@ -586,6 +588,7 @@ import D0.Geometry.SpatialCrossRoleFluxCanonicity
 import D0.Geometry.SpectralActionAdmissibility
 import D0.Geometry.SpectralActionLadder
 import D0.Geometry.SpectralTruncationPropinquity
+import D0.Geometry.SymplecticCapacityUncertainty
 import D0.Geometry.ToralCanonicalMarkovNoGo
 import D0.Geometry.ToralIntegralConjugacy
 import D0.Geometry.ToralLucasPeriodicSeed
@@ -783,6 +786,7 @@ import D0.Spectral.DeltaAlphaMoment
 import D0.Spectral.DeltaAlphaNormalizationNoGo
 import D0.Spectral.DeltaAlphaResidueBlocked
 import D0.Spectral.DixmierFeshbachFiniteHeatTrace
+import D0.Spectral.InductiveSpectralTripleLift
 import D0.Spectral.JointCommutant
 import D0.Spectral.PerronPhi3Carrier
 import D0.Spectral.RawSelfReadingAnalyticResidueBoundary
@@ -794,6 +798,7 @@ import D0.Spectral.SubcriticalTraceClass
 import D0.Spectral.TransportClosedForm
 import D0.Spectral.TransportNotGolden
 import D0.Spectral.TransportSelfAdjoint
+import D0.Spectral.WeakSchattenDixmierTrace
 import D0.Spectral.ZetaResidueAlpha
 import D0.Spectral.ZoneMatrixSpectrum
 import D0.Spectrum.BranchDefectProjectiveControls

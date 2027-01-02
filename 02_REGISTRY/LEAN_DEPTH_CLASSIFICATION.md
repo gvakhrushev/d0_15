@@ -7,10 +7,10 @@ The groups below use file paths and a line threshold in the listed order. The de
 | Group | Files | Code lines | Theorem or lemma headers |
 |---|---:|---:|---:|
 | Files explicitly listed for checking hypotheses | 8 | 499 | 25 |
-| GRClosure, Condensed and the extra named sources | 170 | 40644 | 2526 |
+| GRClosure, Condensed and the extra named sources | 172 | 41324 | 2549 |
 | Remaining Matter and Cosmology paths | 118 | 6979 | 710 |
-| Other sources under 45 nonblank code lines | 341 | 8334 | 1303 |
-| All remaining files | 582 | 117064 | 9131 |
+| Other sources under 45 nonblank code lines | 341 | 8336 | 1303 |
+| All remaining files | 586 | 117753 | 9174 |
 
 ## Sources to read alongside the draft
 
@@ -71,6 +71,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [IncrementMetricSharp.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricSharp.lean) | 80 | 10 |
 | [IncrementMetricSplit.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricSplit.lean) | 125 | 13 |
 | [IncrementMetricTower.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricTower.lean) | 110 | 16 |
+| [InhomogeneousHeatKernelParametrix.lean](../03_FORMALIZATION/D0/Condensed/InhomogeneousHeatKernelParametrix.lean) | 266 | 14 |
 | [LatremoliereBridgePropinquity.lean](../03_FORMALIZATION/D0/Condensed/LatremoliereBridgePropinquity.lean) | 291 | 16 |
 | [LeviCivitaGeodesicBianchi.lean](../03_FORMALIZATION/D0/Condensed/LeviCivitaGeodesicBianchi.lean) | 707 | 28 |
 | [LightLiquidFunctor.lean](../03_FORMALIZATION/D0/Condensed/LightLiquidFunctor.lean) | 189 | 11 |
@@ -79,6 +80,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [LightVerificationSheaf.lean](../03_FORMALIZATION/D0/Condensed/LightVerificationSheaf.lean) | 96 | 11 |
 | [LiquidMeasureContraction.lean](../03_FORMALIZATION/D0/Condensed/LiquidMeasureContraction.lean) | 155 | 7 |
 | [LorentzianGromovSyntheticEinstein.lean](../03_FORMALIZATION/D0/Condensed/LorentzianGromovSyntheticEinstein.lean) | 71 | 6 |
+| [LorentzianSyntheticEinsteinTensor.lean](../03_FORMALIZATION/D0/Condensed/LorentzianSyntheticEinsteinTensor.lean) | 414 | 9 |
 | [M1CondensedGRBridge.lean](../03_FORMALIZATION/D0/Condensed/M1CondensedGRBridge.lean) | 243 | 11 |
 | [MeasureKernel.lean](../03_FORMALIZATION/D0/Condensed/MeasureKernel.lean) | 116 | 7 |
 | [MeasureKernelControls.lean](../03_FORMALIZATION/D0/Condensed/MeasureKernelControls.lean) | 63 | 4 |

@@ -77,6 +77,7 @@ CORE_TRACK_CERTIFICATES: list[tuple[str, str]] = [
     ("Wave 6", "vp_wave6_multirow74_spindirac_s3_albert27.py"),
     ("LitBridge", "vp_external_literature_bridges.py"),
     ("CutEdge26", "vp_cutting_edge_2026_bridges.py"),
+    ("HardTgt", "vp_hard_targets_dixmier_symplectic_inductive.py"),
 ]
 
 
