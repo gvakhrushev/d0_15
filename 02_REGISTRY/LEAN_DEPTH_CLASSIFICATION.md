@@ -7,10 +7,10 @@ The groups below use file paths and a line threshold in the listed order. The de
 | Group | Files | Code lines | Theorem or lemma headers |
 |---|---:|---:|---:|
 | Files explicitly listed for checking hypotheses | 8 | 499 | 25 |
-| GRClosure, Condensed and the extra named sources | 201 | 48892 | 2848 |
+| GRClosure, Condensed and the extra named sources | 203 | 50861 | 2895 |
 | Remaining Matter and Cosmology paths | 119 | 7190 | 727 |
 | Other sources under 45 nonblank code lines | 340 | 8306 | 1303 |
-| All remaining files | 597 | 120648 | 9322 |
+| All remaining files | 601 | 122289 | 9408 |
 
 ## Sources to read alongside the draft
 
@@ -20,6 +20,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [CausalIntervalAndGeodesicCurvatureClosure.lean](../03_FORMALIZATION/D0/Condensed/CausalIntervalAndGeodesicCurvatureClosure.lean) | 314 | 24 |
 | [CoframeCovarianceTower.lean](../03_FORMALIZATION/D0/Condensed/CoframeCovarianceTower.lean) | 242 | 21 |
 | [ColumnFiniteSolidTower.lean](../03_FORMALIZATION/D0/Condensed/ColumnFiniteSolidTower.lean) | 429 | 24 |
+| [ConcreteDiracLichnerowiczAndTorusObstructions.lean](../03_FORMALIZATION/D0/Condensed/ConcreteDiracLichnerowiczAndTorusObstructions.lean) | 415 | 13 |
 | [CondensedADMHamiltonianGR.lean](../03_FORMALIZATION/D0/Condensed/CondensedADMHamiltonianGR.lean) | 540 | 26 |
 | [CondensedEinsteinBianchi.lean](../03_FORMALIZATION/D0/Condensed/CondensedEinsteinBianchi.lean) | 270 | 23 |
 | [CondensedGRFinish42Realization.lean](../03_FORMALIZATION/D0/Condensed/CondensedGRFinish42Realization.lean) | 860 | 52 |
@@ -38,7 +39,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [CurvatureDefectBound.lean](../03_FORMALIZATION/D0/Condensed/CurvatureDefectBound.lean) | 132 | 9 |
 | [Curved4DHeatKernelAsymptotics.lean](../03_FORMALIZATION/D0/Condensed/Curved4DHeatKernelAsymptotics.lean) | 798 | 16 |
 | [CurvedCoframePropinquity.lean](../03_FORMALIZATION/D0/Condensed/CurvedCoframePropinquity.lean) | 495 | 31 |
-| [CurvedSpinDiracLichnerowiczSeeleyDeWitt.lean](../03_FORMALIZATION/D0/Condensed/CurvedSpinDiracLichnerowiczSeeleyDeWitt.lean) | 975 | 37 |
+| [CurvedSpinDiracLichnerowiczSeeleyDeWitt.lean](../03_FORMALIZATION/D0/Condensed/CurvedSpinDiracLichnerowiczSeeleyDeWitt.lean) | 1089 | 43 |
 | [CurvedSpinDiracSelfAdjointAndS3Spectrum.lean](../03_FORMALIZATION/D0/Condensed/CurvedSpinDiracSelfAdjointAndS3Spectrum.lean) | 303 | 11 |
 | [DuhamelVolterraHeatKernel.lean](../03_FORMALIZATION/D0/Condensed/DuhamelVolterraHeatKernel.lean) | 212 | 6 |
 | [EinsteinSpectralClosureAndScalars.lean](../03_FORMALIZATION/D0/Condensed/EinsteinSpectralClosureAndScalars.lean) | 652 | 20 |
@@ -91,7 +92,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [LorentzianGromovSyntheticEinstein.lean](../03_FORMALIZATION/D0/Condensed/LorentzianGromovSyntheticEinstein.lean) | 71 | 6 |
 | [LorentzianSyntheticEinsteinTensor.lean](../03_FORMALIZATION/D0/Condensed/LorentzianSyntheticEinsteinTensor.lean) | 414 | 9 |
 | [LorentzianTCDStability.lean](../03_FORMALIZATION/D0/Condensed/LorentzianTCDStability.lean) | 92 | 6 |
-| [M1CondensedGRBridge.lean](../03_FORMALIZATION/D0/Condensed/M1CondensedGRBridge.lean) | 243 | 11 |
+| [M1CondensedGRBridge.lean](../03_FORMALIZATION/D0/Condensed/M1CondensedGRBridge.lean) | 421 | 19 |
 | [MeasureKernel.lean](../03_FORMALIZATION/D0/Condensed/MeasureKernel.lean) | 116 | 7 |
 | [MeasureKernelControls.lean](../03_FORMALIZATION/D0/Condensed/MeasureKernelControls.lean) | 63 | 4 |
 | [MeasureKernelEquiv.lean](../03_FORMALIZATION/D0/Condensed/MeasureKernelEquiv.lean) | 134 | 18 |
@@ -157,7 +158,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [TorusMeasureUniqueness.lean](../03_FORMALIZATION/D0/Condensed/TorusMeasureUniqueness.lean) | 137 | 12 |
 | [TorusSpectralPropinquity.lean](../03_FORMALIZATION/D0/Condensed/TorusSpectralPropinquity.lean) | 220 | 16 |
 | [TwoVerifierContradictionSeams.lean](../03_FORMALIZATION/D0/Condensed/TwoVerifierContradictionSeams.lean) | 257 | 18 |
-| [TwoVerifierDeliveryBudgetReductio.lean](../03_FORMALIZATION/D0/Condensed/TwoVerifierDeliveryBudgetReductio.lean) | 309 | 17 |
+| [TwoVerifierDeliveryBudgetReductio.lean](../03_FORMALIZATION/D0/Condensed/TwoVerifierDeliveryBudgetReductio.lean) | 388 | 19 |
 | [TwoVerifierReproducibilityDescent.lean](../03_FORMALIZATION/D0/Condensed/TwoVerifierReproducibilityDescent.lean) | 153 | 17 |
 | [ADMConstraintPropagation.lean](../03_FORMALIZATION/D0/GRClosure/ADMConstraintPropagation.lean) | 276 | 7 |
 | [AuditHardening.lean](../03_FORMALIZATION/D0/GRClosure/AuditHardening.lean) | 250 | 13 |
@@ -185,10 +186,11 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [InhomogeneousLorentzianBianchi.lean](../03_FORMALIZATION/D0/GRClosure/InhomogeneousLorentzianBianchi.lean) | 321 | 15 |
 | [Lattice74ToEinsteinCoreFamily.lean](../03_FORMALIZATION/D0/GRClosure/Lattice74ToEinsteinCoreFamily.lean) | 814 | 20 |
 | [M1InvolutiveReturn.lean](../03_FORMALIZATION/D0/GRClosure/M1InvolutiveReturn.lean) | 47 | 4 |
-| [M1RealizationBoundary.lean](../03_FORMALIZATION/D0/GRClosure/M1RealizationBoundary.lean) | 98 | 8 |
+| [M1RealizationBoundary.lean](../03_FORMALIZATION/D0/GRClosure/M1RealizationBoundary.lean) | 199 | 11 |
 | [NonlinearADMWardBridge.lean](../03_FORMALIZATION/D0/GRClosure/NonlinearADMWardBridge.lean) | 187 | 6 |
 | [NonlinearCurved4DGR.lean](../03_FORMALIZATION/D0/GRClosure/NonlinearCurved4DGR.lean) | 115 | 5 |
 | [NonlinearMeshLift.lean](../03_FORMALIZATION/D0/GRClosure/NonlinearMeshLift.lean) | 40 | 3 |
+| [ProbeLawConcreteActionLimit.lean](../03_FORMALIZATION/D0/GRClosure/ProbeLawConcreteActionLimit.lean) | 1082 | 15 |
 | [ProbeLawExpPlaquetteBound.lean](../03_FORMALIZATION/D0/GRClosure/ProbeLawExpPlaquetteBound.lean) | 376 | 6 |
 | [ProbeLawLatticeEq15.lean](../03_FORMALIZATION/D0/GRClosure/ProbeLawLatticeEq15.lean) | 228 | 7 |
 | [ProbeLawNoncommutingExp.lean](../03_FORMALIZATION/D0/GRClosure/ProbeLawNoncommutingExp.lean) | 426 | 27 |
