@@ -112,6 +112,7 @@ import D0.Condensed.CondensedQuantumPropinquity
 import D0.Condensed.CondensedSpectralActionGravity
 import D0.Condensed.CondensedTwoVerifierGRMasterBridge
 import D0.Condensed.ContinuumSpinDiracSpectralLimit
+import D0.Condensed.CurvatureDefectBound
 import D0.Condensed.Curved4DHeatKernelAsymptotics
 import D0.Condensed.CurvedCoframePropinquity
 import D0.Condensed.CurvedSpinDiracLichnerowiczSeeleyDeWitt
@@ -559,6 +560,7 @@ import D0.Geometry.ArchiveVariationDual
 import D0.Geometry.ArchiveWeightedExterior
 import D0.Geometry.ArchiveWeightedHodgeDirac
 import D0.Geometry.ArchiveWeylDimensionVacuityNoGo
+import D0.Geometry.CAR16TorusNoDoubling
 import D0.Geometry.ConformalLaplacianTrace
 import D0.Geometry.CriticalSolderHessianObstruction
 import D0.Geometry.EdgeStiffnessOrigin
