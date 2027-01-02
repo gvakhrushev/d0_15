@@ -46,6 +46,8 @@ open D0.GRClosure.ProbeLawExpPlaquetteBound
 
 section PowerDerivatives
 
+set_option linter.unusedSectionVars false
+
 variable {𝒜 : Type*} [NormedRing 𝒜] [NormOneClass 𝒜] [NormedAlgebra ℝ 𝒜]
 
 /-- Derivative of the affine path `t ↦ A + t • D` in any normed `ℝ`-algebra. -/
@@ -76,14 +78,16 @@ def pow3 (A D : 𝒜) : ℕ → ℝ → 𝒜
 @[simp] theorem pow2_zero (A D : 𝒜) (t : ℝ) : pow2 A D 0 t = 0 := rfl
 @[simp] theorem pow2_one (A D : 𝒜) (t : ℝ) : pow2 A D 1 t = 0 := by simp [pow2, pow1]
 @[simp] theorem pow3_zero (A D : 𝒜) (t : ℝ) : pow3 A D 0 t = 0 := rfl
-@[simp] theorem pow3_one (A D : 𝒜) (t : ℝ) : pow3 A D 1 t = 0 := by simp [pow3, pow2, pow1]
+@[simp] theorem pow3_one (A D : 𝒜) (t : ℝ) : pow3 A D 1 t = 0 := by simp [pow3, pow2]
 @[simp] theorem pow3_two (A D : 𝒜) (t : ℝ) : pow3 A D 2 t = 0 := by simp [pow3, pow2, pow1]
 
 theorem hasDerivAt_pow0 (A D : 𝒜) (n : ℕ) (t : ℝ) :
     HasDerivAt (pow0 A D n) (pow1 A D n t) t := by
   induction n with
   | zero =>
-    simpa [pow0, pow1] using hasDerivAt_const t (1 : 𝒜)
+    have h0 : pow0 A D 0 = fun _ => (1 : 𝒜) := funext fun _ => by simp [pow0]
+    rw [h0, pow1_zero]
+    exact hasDerivAt_const t (1 : 𝒜)
   | succ n ih =>
     have hrew : pow0 A D (n + 1) = fun x => (A + x • D) * pow0 A D n x :=
       funext fun x => pow_succ' (A + x • D) n
@@ -142,7 +146,7 @@ theorem norm_pow1_le (A D : 𝒜) (n : ℕ) (t : ℝ) :
   | zero =>
     simp [pow1, pow0]
   | succ n ih =>
-    simp only [pow1]
+    change ‖D * pow0 A D (n + 1) t + (A + t • D) * pow1 A D (n + 1) t‖ ≤ _
     have h1 : ‖D * pow0 A D (n + 1) t‖ ≤ ‖D‖ * ‖A + t • D‖ ^ (n + 1) :=
       le_trans (norm_mul_le _ _)
         (mul_le_mul_of_nonneg_left (norm_pow0_le A D (n + 1) t) (norm_nonneg _))
@@ -159,13 +163,14 @@ theorem norm_pow2_le (A D : 𝒜) (n : ℕ) (t : ℝ) :
       ((n + 2 : ℕ) : ℝ) * ((n + 1 : ℕ) : ℝ) * ‖A + t • D‖ ^ n * ‖D‖ ^ 2 := by
   induction n with
   | zero =>
-    simp only [pow2, pow1, pow0, pow_zero, mul_one, add_zero, mul_zero]
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+    have hrew : pow2 A D 2 t = (2 : ℝ) • (D * D) := by
+      simp [pow2, pow1, pow0]
+    rw [hrew, norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
     have hmul : ‖D * D‖ ≤ ‖D‖ * ‖D‖ := norm_mul_le D D
     push_cast
     nlinarith
   | succ n ih =>
-    simp only [pow2]
+    change ‖(2 : ℝ) • (D * pow1 A D (n + 2) t) + (A + t • D) * pow2 A D (n + 2) t‖ ≤ _
     have h1 : ‖(2 : ℝ) • (D * pow1 A D (n + 2) t)‖ ≤
         2 * (‖D‖ * (((n + 2 : ℕ) : ℝ) * ‖A + t • D‖ ^ (n + 1) * ‖D‖)) := by
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
@@ -188,8 +193,10 @@ theorem norm_pow3_le (A D : 𝒜) (n : ℕ) (t : ℝ) :
         ‖A + t • D‖ ^ n * ‖D‖ ^ 3 := by
   induction n with
   | zero =>
-    simp only [pow3, pow3_two, mul_zero, add_zero]
-    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 3)]
+    have hrew : pow3 A D 3 t = (3 : ℝ) • (D * pow2 A D 2 t) := by
+      change (3 : ℝ) • (D * pow2 A D 2 t) + (A + t • D) * pow3 A D 2 t = _
+      rw [pow3_two, mul_zero, add_zero]
+    rw [hrew, norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 3)]
     have h2 := norm_pow2_le A D 0 t
     have hmul : ‖D * pow2 A D 2 t‖ ≤ ‖D‖ * ‖pow2 A D 2 t‖ := norm_mul_le _ _
     have h1 : ‖D‖ * ‖pow2 A D 2 t‖ ≤
@@ -198,7 +205,7 @@ theorem norm_pow3_le (A D : 𝒜) (n : ℕ) (t : ℝ) :
     push_cast at h1 ⊢
     nlinarith
   | succ n ih =>
-    simp only [pow3]
+    change ‖(3 : ℝ) • (D * pow2 A D (n + 3) t) + (A + t • D) * pow3 A D (n + 3) t‖ ≤ _
     have h1 : ‖(3 : ℝ) • (D * pow2 A D (n + 3) t)‖ ≤
         3 * (‖D‖ * (((n + 3 : ℕ) : ℝ) * ((n + 2 : ℕ) : ℝ) * ‖A + t • D‖ ^ (n + 1) * ‖D‖ ^ 2)) := by
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 3)]
@@ -222,7 +229,7 @@ section Majorant
 
 /-- Shifted exponential majorant for the `k`-th derivative series:
     `0` for `n < k`, and `M^(n - k) / (n - k)! * d^k` for `n ≥ k`. -/
-def majorant (k : ℕ) (M d : ℝ) (n : ℕ) : ℝ :=
+noncomputable def majorant (k : ℕ) (M d : ℝ) (n : ℕ) : ℝ :=
   if n < k then 0 else M ^ (n - k) / ((n - k).factorial : ℝ) * d ^ k
 
 theorem summable_majorant (k : ℕ) (M d : ℝ) : Summable (majorant k M d) := by
@@ -265,20 +272,24 @@ end Majorant
 
 section ExpSeriesDerivatives
 
+set_option linter.unusedSectionVars false
+
 variable {𝒜 : Type*} [NormedRing 𝒜] [NormOneClass 𝒜] [NormedAlgebra ℝ 𝒜] [CompleteSpace 𝒜]
 
 /-- `n`-th term of the `k`-th derivative series of `NormedSpace.exp (A + t • D)`. -/
-def term0 (A D : 𝒜) (n : ℕ) (t : ℝ) : 𝒜 := ((n.factorial : ℝ)⁻¹) • pow0 A D n t
-def term1 (A D : 𝒜) (n : ℕ) (t : ℝ) : 𝒜 := ((n.factorial : ℝ)⁻¹) • pow1 A D n t
-def term2 (A D : 𝒜) (n : ℕ) (t : ℝ) : 𝒜 := ((n.factorial : ℝ)⁻¹) • pow2 A D n t
-def term3 (A D : 𝒜) (n : ℕ) (t : ℝ) : 𝒜 := ((n.factorial : ℝ)⁻¹) • pow3 A D n t
+noncomputable def term0 (A D : 𝒜) (n : ℕ) (t : ℝ) : 𝒜 := ((n.factorial : ℝ)⁻¹) • pow0 A D n t
+noncomputable def term1 (A D : 𝒜) (n : ℕ) (t : ℝ) : 𝒜 := ((n.factorial : ℝ)⁻¹) • pow1 A D n t
+noncomputable def term2 (A D : 𝒜) (n : ℕ) (t : ℝ) : 𝒜 := ((n.factorial : ℝ)⁻¹) • pow2 A D n t
+noncomputable def term3 (A D : 𝒜) (n : ℕ) (t : ℝ) : 𝒜 := ((n.factorial : ℝ)⁻¹) • pow3 A D n t
 
+omit [CompleteSpace 𝒜] in
 theorem norm_term0_le (A D : 𝒜) (n : ℕ) (t : ℝ) :
     ‖term0 A D n t‖ ≤ majorant 0 ‖A + t • D‖ ‖D‖ n := by
   simp only [term0, majorant, Nat.not_lt_zero, ↓reduceIte, Nat.sub_zero, pow_zero, mul_one]
   rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by positivity), inv_mul_eq_div]
   exact div_le_div_of_nonneg_right (norm_pow0_le A D n t) (by positivity)
 
+omit [CompleteSpace 𝒜] in
 theorem norm_term1_le (A D : 𝒜) (n : ℕ) (t : ℝ) :
     ‖term1 A D n t‖ ≤ majorant 1 ‖A + t • D‖ ‖D‖ n := by
   cases n with
@@ -297,12 +308,13 @@ theorem norm_term1_le (A D : 𝒜) (n : ℕ) (t : ℝ) :
       _ = ‖A + t • D‖ ^ m / (m.factorial : ℝ) * ‖D‖ := by
           rw [hfac]; field_simp [hm1, hmf]
 
+omit [CompleteSpace 𝒜] in
 theorem norm_term2_le (A D : 𝒜) (n : ℕ) (t : ℝ) :
     ‖term2 A D n t‖ ≤ majorant 2 ‖A + t • D‖ ‖D‖ n := by
   rcases n with _ | _ | m
   · simp [term2, majorant]
   · simp [term2, majorant]
-  · simp only [term2, majorant, show ¬(m + 2 < 2) by omega, ↓reduceIte, Nat.add_sub_cancel]
+  · simp only [term2, majorant, show ¬(m + 2 < 2) by omega, ↓reduceIte]
     rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by positivity)]
     have hfac : ((m + 2).factorial : ℝ) =
         ((m + 2 : ℕ) : ℝ) * ((m + 1 : ℕ) : ℝ) * (m.factorial : ℝ) := by
@@ -317,13 +329,14 @@ theorem norm_term2_le (A D : 𝒜) (n : ℕ) (t : ℝ) :
       _ = ‖A + t • D‖ ^ m / (m.factorial : ℝ) * ‖D‖ ^ 2 := by
           rw [hfac]; field_simp [hm2, hm1, hmf]
 
+omit [CompleteSpace 𝒜] in
 theorem norm_term3_le (A D : 𝒜) (n : ℕ) (t : ℝ) :
     ‖term3 A D n t‖ ≤ majorant 3 ‖A + t • D‖ ‖D‖ n := by
   rcases n with _ | _ | _ | m
   · simp [term3, majorant]
   · simp [term3, majorant]
   · simp [term3, majorant]
-  · simp only [term3, majorant, show ¬(m + 3 < 3) by omega, ↓reduceIte, Nat.add_sub_cancel]
+  · simp only [term3, majorant, show ¬(m + 3 < 3) by omega, ↓reduceIte]
     rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by positivity)]
     have hfac : ((m + 3).factorial : ℝ) =
         ((m + 3 : ℕ) : ℝ) * ((m + 2 : ℕ) : ℝ) * ((m + 1 : ℕ) : ℝ) * (m.factorial : ℝ) := by
@@ -346,11 +359,13 @@ noncomputable def expDeriv1 (A D : 𝒜) (t : ℝ) : 𝒜 := ∑' n : ℕ, term1
 noncomputable def expDeriv2 (A D : 𝒜) (t : ℝ) : 𝒜 := ∑' n : ℕ, term2 A D n t
 noncomputable def expDeriv3 (A D : 𝒜) (t : ℝ) : 𝒜 := ∑' n : ℕ, term3 A D n t
 
+omit [NormOneClass 𝒜] [CompleteSpace 𝒜] in
 theorem expDeriv0_eq_exp (A D : 𝒜) (t : ℝ) :
     expDeriv0 A D t = NormedSpace.exp (A + t • D) := by
   rw [NormedSpace.exp_eq_tsum ℝ]
   rfl
 
+omit [NormOneClass 𝒜] [CompleteSpace 𝒜] in
 private theorem norm_affine_le_on_Ioo (A D : 𝒜) {t y : ℝ} (hy : y ∈ Ioo (t - 1) (t + 1)) :
     ‖A + y • D‖ ≤ ‖A‖ + (|t| + 1) * ‖D‖ := by
   have hyabs : |y| ≤ |t| + 1 := by

@@ -55,7 +55,9 @@ theorem active_plane_roots_exact :
     160 * lambdaMinus ^ 2 - 480 * lambdaMinus + 359 = 0 ∧
     160 * lambdaPlus ^ 2 - 480 * lambdaPlus + 359 = 0 := by
   have hsq : Real.sqrt 10 ^ 2 = 10 := Real.sq_sqrt (by norm_num)
-  constructor <;> unfold lambdaMinus lambdaPlus <;> nlinarith
+  constructor
+  · unfold lambdaMinus; nlinarith
+  · unfold lambdaPlus; nlinarith
 
 /-- Exact Bézout coprimality identity between `P(t) = 160 t² - 480 t + 359`
 and `Q(t) = t³ - 359 t - 2574`. -/
@@ -75,12 +77,12 @@ private lemma rat_sq_ne_nat (k : ℕ) (hk : ∀ n : ℕ, n * n ≠ k) (q : ℚ) 
     rw [hq, div_pow, div_eq_iff (pow_ne_zero 2 hden0)] at h
     have hint : (q.num : ℤ) ^ 2 = (k : ℤ) * (q.den : ℤ) ^ 2 := by exact_mod_cast h
     have habs : (q.num.natAbs : ℤ) ^ 2 = (q.num : ℤ) ^ 2 := by
-      simp [Int.natAbs_sq]
+      rw [Int.natCast_natAbs, sq_abs]
     linarith
   have hnat : q.num.natAbs * q.num.natAbs = k * (q.den * q.den) := by
-    have : ((q.num.natAbs * q.num.natAbs : ℕ) : ℤ) = ((k * (q.den * q.den) : ℕ) : ℤ) := by
-      push_cast; linarith
-    exact_mod_cast this
+    zify
+    rw [Int.natCast_natAbs] at hnum
+    nlinarith [hnum]
   have hcop : Nat.Coprime q.num.natAbs q.den := q.reduced
   have hdvd : q.den ∣ q.num.natAbs * q.num.natAbs := by
     rw [hnat]; exact ⟨k * q.den, by ring⟩
@@ -136,15 +138,15 @@ theorem sqrt10_not_in_Q_sqrt5 :
         have : ((a ^ 2 : ℚ) : ℝ) = ((10 : ℚ) : ℝ) := by push_cast; linarith
         exact_mod_cast this
       exact rat_sq_ne_10 a ha2q
-  · have h2ab : (2 * (a * b : ℚ) : ℝ) ≠ 0 := by
-      exact_mod_cast mul_ne_zero (by norm_num : (2 : ℚ) ≠ 0) hab
+  · have h2abq : (2 : ℚ) * (a * b) ≠ 0 := mul_ne_zero (by norm_num) hab
+    have h2ab : (2 * (a * b : ℚ) : ℝ) ≠ 0 := by exact_mod_cast h2abq
     let q : ℚ := (10 - a ^ 2 - 5 * b ^ 2) / (2 * (a * b))
     have hq : Real.sqrt 5 = (q : ℝ) := by
-      have : (q : ℝ) * (2 * (a * b : ℚ) : ℝ) = ((10 - a ^ 2 - 5 * b ^ 2 : ℚ) : ℝ) := by
-        have hqdef : q * (2 * (a * b)) = 10 - a ^ 2 - 5 * b ^ 2 := by
-          dsimp [q]; field_simp [mul_ne_zero (by norm_num : (2 : ℚ) ≠ 0) hab]
+      have hqdef : q * (2 * (a * b)) = 10 - a ^ 2 - 5 * b ^ 2 := div_mul_cancel₀ _ h2abq
+      have hqR : (q : ℝ) * (2 * (a * b : ℚ) : ℝ) = ((10 - a ^ 2 - 5 * b ^ 2 : ℚ) : ℝ) := by
         exact_mod_cast hqdef
-      nlinarith
+      apply mul_right_cancel₀ h2ab
+      linarith
     have hq2 : q ^ 2 = 5 := by
       have : ((q ^ 2 : ℚ) : ℝ) = ((5 : ℚ) : ℝ) := by
         push_cast; rw [← hq, hsq5]
@@ -242,11 +244,10 @@ theorem effectiveScale_strictAnti {u₁ u₂ : ℝ} (hu : u₁ < u₂) :
 theorem effectiveScale_tendsto_lambdaMinus :
     Tendsto effectiveScale atTop (nhds lambdaMinus) := by
   have hgap : 0 < lambdaPlus - lambdaMinus := sub_pos.mpr lambdaMinus_lt_lambdaPlus
-  have hrew : ∀ u : ℝ,
-      effectiveScale u =
-        (lambdaMinus + lambdaPlus * Real.exp (-u * (lambdaPlus - lambdaMinus))) /
-          (1 + Real.exp (-u * (lambdaPlus - lambdaMinus))) := by
-    intro u
+  have hrew : effectiveScale = fun u : ℝ =>
+      (lambdaMinus + lambdaPlus * Real.exp (-u * (lambdaPlus - lambdaMinus))) /
+        (1 + Real.exp (-u * (lambdaPlus - lambdaMinus))) := by
+    funext u
     unfold effectiveScale twoLevelZ
     have hfac : Real.exp (-u * lambdaPlus) =
         Real.exp (-u * lambdaMinus) * Real.exp (-u * (lambdaPlus - lambdaMinus)) := by
@@ -254,12 +255,14 @@ theorem effectiveScale_tendsto_lambdaMinus :
     rw [hfac]
     have hne : Real.exp (-u * lambdaMinus) ≠ 0 := ne_of_gt (Real.exp_pos _)
     field_simp [hne]
-    ring
-  simp_rw [hrew]
+  rw [hrew]
   have hexp0 : Tendsto (fun u : ℝ => Real.exp (-u * (lambdaPlus - lambdaMinus))) atTop (nhds 0) := by
     have hneg : Tendsto (fun u : ℝ => -u * (lambdaPlus - lambdaMinus)) atTop atBot := by
-      have := Tendsto.atTop_mul_const hgap tendsto_id
-      simpa [neg_mul] using tendsto_neg_atTop_atBot.comp this
+      have h1 : Tendsto (fun u : ℝ => u * (lambdaPlus - lambdaMinus)) atTop atTop :=
+        Tendsto.atTop_mul_const hgap tendsto_id
+      have h2 := tendsto_neg_atTop_atBot.comp h1
+      refine h2.congr (fun u => ?_)
+      dsimp; ring
     exact Real.tendsto_exp_atBot.comp hneg
   have hnum : Tendsto (fun u : ℝ => lambdaMinus + lambdaPlus * Real.exp (-u * (lambdaPlus - lambdaMinus)))
       atTop (nhds (lambdaMinus + lambdaPlus * 0)) :=

@@ -97,7 +97,7 @@ theorem torus4_plaquette_sum_eq_six_mul_links (L : ℕ) [NeZero L]
 /-- Total number of links on `T4 L` is `4 * L⁴`. -/
 theorem card_torus4_links (L : ℕ) :
     (∑ _x : T4 L, ∑ _μ : Fin 4, (1 : ℝ)) = 4 * (L : ℝ) ^ 4 := by
-  simp [T4, Fintype.card_fun, Fintype.card_fin]
+  simp [T4, Fintype.card_fin]
   ring
 
 /-- **Sharp 4-Link Plaquette Cubic Variation Bound**:
@@ -138,7 +138,7 @@ theorem plaquette_cubic_bound (c : Fin 4 → Fin 4 → Fin 4 → ℝ) (d : Fin 4
     (`h = 1 / L`), `|∑ x, ∑ μ, g x μ * D x μ| ≤ 8 * C₁ * R * e / h³`. -/
 theorem probe_law_eq15a_derived (L : ℕ) [NeZero L]
     (g D : T4 L → Fin 4 → ℝ)
-    {C₁ R e : ℝ} (hC₁ : 0 ≤ C₁) (hR : 0 ≤ R) (he : 0 ≤ e)
+    {C₁ R e : ℝ} (hC₁ : 0 ≤ C₁) (_hR : 0 ≤ R) (he : 0 ≤ e)
     (hg : ∀ x μ, |g x μ| ≤ C₁ * e)
     (hD : ∀ x μ, |D x μ| ≤ 2 * R * (1 / (L : ℝ))) :
     |∑ x : T4 L, ∑ μ : Fin 4, g x μ * D x μ| ≤
@@ -154,7 +154,8 @@ theorem probe_law_eq15a_derived (L : ℕ) [NeZero L]
         rw [abs_mul]
         exact mul_le_mul (hg x μ) (hD x μ) (abs_nonneg _) (mul_nonneg hC₁ he)
     _ = (4 * (L : ℝ) ^ 4) * ((C₁ * e) * (2 * R * (1 / (L : ℝ)))) := by
-        simp_rw [← Finset.sum_mul, card_torus4_links]
+        simp [T4, Fintype.card_fin]
+        ring
     _ = 8 * C₁ * R * e / (1 / (L : ℝ)) ^ 3 := by
         field_simp [ne_of_gt hLpos]
         ring
@@ -209,7 +210,8 @@ theorem probe_law_eq15b_derived (L : ℕ) [NeZero L]
         ≤ ∑ _x : T4 L, ∑ _μ : Fin 4, δ :=
           Finset.sum_le_sum fun x _ => Finset.sum_le_sum fun μ _ => hD x μ
       _ = 4 * (L : ℝ) ^ 4 * δ := by
-          simp_rw [← Finset.sum_mul, card_torus4_links]
+          simp [T4, Fintype.card_fin]
+          ring
   have hfinal : 16 * C_φ * δ ^ 2 * (6 * (4 * (L : ℝ) ^ 4 * δ)) = 3072 * C_φ * R ^ 3 / h := by
     simp only [δ, h]
     field_simp [ne_of_gt hLpos]

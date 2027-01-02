@@ -48,7 +48,7 @@ section NoncommutingExpRemainder
 variable {𝒜 : Type*} [NormedRing 𝒜] [NormOneClass 𝒜] [NormedAlgebra ℝ 𝒜] [CompleteSpace 𝒜]
 
 /-- Quadratic Taylor polynomial `1 + X + (1/2) X²` of `NormedSpace.exp X`. -/
-def expQuad (X : 𝒜) : 𝒜 :=
+noncomputable def expQuad (X : 𝒜) : 𝒜 :=
   1 + X + (1 / 2 : ℝ) • (X ^ 2)
 
 /-- Exact cubic-and-higher remainder `exp(X) - (1 + X + (1/2) X²)`. -/
@@ -60,6 +60,7 @@ private theorem real_exp_eq_tsum_pow_div_factorial (M : ℝ) :
   rw [Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum_div]
 
 
+omit [NormedAlgebra ℝ 𝒜] [CompleteSpace 𝒜] in
 private theorem norm_pow_le_all (X : 𝒜) (n : ℕ) : ‖X ^ n‖ ≤ ‖X‖ ^ n := by
   induction n with
   | zero => simp
@@ -111,7 +112,8 @@ theorem norm_expRem2_le (X : 𝒜) :
     have hmf : (0 : ℝ) ≤ (m.factorial : ℝ) := by positivity
     have hprod : (6 : ℝ) ≤ ((m + 3 : ℕ) : ℝ) * ((m + 2 : ℕ) : ℝ) * ((m + 1 : ℕ) : ℝ) := by
       have hm : (0 : ℝ) ≤ (m : ℝ) := Nat.cast_nonneg m
-      push_cast
+      have h12 : (2 : ℝ) ≤ ((m + 2 : ℕ) : ℝ) * ((m + 1 : ℕ) : ℝ) := by push_cast; nlinarith
+      have h3 : (3 : ℝ) ≤ ((m + 3 : ℕ) : ℝ) := by push_cast; linarith
       nlinarith
     nlinarith
   have hinv : (((m + 3).factorial : ℝ)⁻¹) ≤ ((6 : ℝ) * (m.factorial : ℝ))⁻¹ :=
@@ -154,7 +156,8 @@ theorem noncommuting_plaquette_quad_identity (A_r A_s B_r B_s : 𝒜) (h : ℝ) 
       rw [← add_smul]
       norm_num [sq]
     have huu : u * u = A_r * A_r + A_r * A_s + A_s * A_r + A_s * A_s := by
-      simp only [u, mul_add, add_mul, add_assoc]
+      simp only [u, mul_add, add_mul]
+      abel
     have hsum : v₁ + v₂ =
         (B_s - B_r) + (A_r * A_r) + (A_r * A_s + A_r * A_s) + (A_s * A_s) := by
       dsimp only [v₁, v₂]
@@ -166,7 +169,7 @@ theorem noncommuting_plaquette_quad_identity (A_r A_s B_r B_s : 𝒜) (h : ℝ) 
   have hprod :
       (1 + h • u + (h ^ 2) • v₁) * (1 - h • u + (h ^ 2) • v₂) =
         1 + (h ^ 2) • (v₁ + v₂ - u * u) + (h ^ 3) • (u * v₂ - v₁ * u) + (h ^ 4) • (v₁ * v₂) := by
-    simp only [mul_add, add_mul, mul_sub, sub_mul, one_mul, mul_one,
+    simp only [mul_add, add_mul, mul_sub, one_mul, mul_one,
       smul_mul_assoc, mul_smul_comm, smul_smul, smul_add, smul_sub]
     have h2 : h * h = h ^ 2 := by ring
     have h3a : h * h ^ 2 = h ^ 3 := by ring
@@ -191,7 +194,7 @@ theorem cauchySeq_of_rough_stability
     (hC : 0 ≤ C) (hh₀ : 0 ≤ h₀) (hr0 : 0 ≤ r) (hr1 : r < 1)
     (hstab : ∀ n m : ℕ, |I n - I m| ≤ C * ((h₀ * r ^ n) ^ (2 / 3 : ℝ) + (h₀ * r ^ m) ^ (2 / 3 : ℝ))) :
     CauchySeq I := by
-  rw [Metric.cauchySeq_iff_le_tendsto_0]
+  rw [cauchySeq_iff_le_tendsto_0]
   set q : ℝ := r ^ (2 / 3 : ℝ)
   have hq0 : 0 ≤ q := Real.rpow_nonneg hr0 _
   have hq1 : q < 1 := Real.rpow_lt_one hr0 hr1 (by norm_num)

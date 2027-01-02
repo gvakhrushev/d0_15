@@ -67,13 +67,13 @@ theorem yukawaMat_reflect_equivariant (t κ c p q : ℝ) :
 theorem L20_eigenvec_c (c p q : ℝ) :
     yukawaMat 2 0 c p q *ᵥ ![0, -q, p] = c • ![0, -q, p] := by
   ext i
-  fin_cases i <;> simp [yukawaMat, Matrix.mulVec, dotProduct, Fin.sum_univ_three] <;> ring
+  fin_cases i <;> (simp [yukawaMat, Matrix.mulVec, dotProduct, Fin.sum_univ_three]; try ring)
 
 /-- Exact characteristic polynomial of `M ∈ L_{2,0}`:
-`(λ - c) * (λ² - 3 c λ + 2 c² - (p² + q²))`. -/
-theorem L20_charpoly_factor (c p q λ : ℝ) :
-    ((2 * c - λ) * ((c - λ) * (c - λ)) - p * (p * (c - λ)) + q * (-q * (c - λ))) =
-      -(λ - c) * (λ ^ 2 - 3 * c * λ + (2 * c ^ 2 - (p ^ 2 + q ^ 2))) := by
+`(lam - c) * (lam² - 3 c lam + 2 c² - (p² + q²))`. -/
+theorem L20_charpoly_factor (c p q lam : ℝ) :
+    ((2 * c - lam) * ((c - lam) * (c - lam)) - p * (p * (c - lam)) + q * (-q * (c - lam))) =
+      -(lam - c) * (lam ^ 2 - 3 * c * lam + (2 * c ^ 2 - (p ^ 2 + q ^ 2))) := by
   ring
 
 /-- The three singular values of `M ∈ L_{2,0}` for `c ≥ 0` and `r² = p² + q²`,
@@ -88,84 +88,36 @@ lemma sort3_ordered (a b c : ℝ) :
     let (m1, m2, m3) := sort3 a b c
     m1 ≤ m2 ∧ m2 ≤ m3 := by
   dsimp [sort3]
-  constructor
-  · rcases le_total a b with hab | hba <;>
-    rcases le_total b c with hbc | hcb <;>
-    rcases le_total a c with hac | hca <;>
-    simp [min_eq_left, min_eq_right, max_eq_left, max_eq_right, hab, hba, hbc, hcb, hac, hca] <;>
-    linarith
-  · rcases le_total a b with hab | hba <;>
-    rcases le_total b c with hbc | hcb <;>
-    rcases le_total a c with hac | hca <;>
-    simp [min_eq_left, min_eq_right, max_eq_left, max_eq_right, hab, hba, hbc, hcb, hac, hca] <;>
-    linarith
+  simp only [min_def, max_def]
+  split_ifs <;> constructor <;> linarith
 
 /-- Sharp two-sided singular-value obstruction theorem on `L_{2,0}`
 (Ye Zhou `arXiv:2608.29259`): for ANY `c ≥ 0` and `s ≥ c`
 (where `s = √(c² + 4(p² + q²))`), the sorted singular values `(m₁, m₂, m₃)` of
 `M_{2,0}(c, p, q)` satisfy `m₁ + m₂ ≤ m₃ ≤ m₁ + 3 * m₂`. -/
 theorem L20_singular_value_obstruction {c s : ℝ} (hc : 0 ≤ c) (hs : c ≤ s) :
-    let σ0 := c
-    let σp := (3 * c + s) / 2
-    let σm := |3 * c - s| / 2
-    let (m1, m2, m3) := sort3 σ0 σp σm
+    let (m1, m2, m3) := sort3 c ((3 * c + s) / 2) (|3 * c - s| / 2)
     0 ≤ m1 ∧ m1 ≤ m2 ∧ m2 ≤ m3 ∧ m1 + m2 ≤ m3 ∧ m3 ≤ m1 + 3 * m2 := by
   have hord := sort3_ordered c ((3 * c + s) / 2) (|3 * c - s| / 2)
+  dsimp only [sort3] at hord ⊢
   refine ⟨?_, hord.1, hord.2, ?_, ?_⟩
-  · dsimp [sort3]
-    have h1 : 0 ≤ (3 * c + s) / 2 := by linarith
+  · have h1 : 0 ≤ (3 * c + s) / 2 := by linarith
     have h2 : 0 ≤ |3 * c - s| / 2 := by positivity
     exact le_min hc (le_min h1 h2)
-  · dsimp [sort3]
-    by_cases h3 : s ≤ 3 * c
-    · have habs : |3 * c - s| = 3 * c - s := abs_of_nonneg (by linarith)
-      rw [habs]
-      have hmin : min c (min ((3 * c + s) / 2) ((3 * c - s) / 2)) = (3 * c - s) / 2 := by
-        rw [min_eq_right (by linarith), min_eq_right (by linarith)]
-      have hmax : max c (max ((3 * c + s) / 2) ((3 * c - s) / 2)) = (3 * c + s) / 2 := by
-        rw [max_eq_left (by linarith), max_eq_right (by linarith)]
-      rw [hmin, hmax]; linarith
-    · push_neg at h3
-      have habs : |3 * c - s| = s - 3 * c := by
-        rw [abs_of_neg (by linarith)]; ring
-      rw [habs]
-      by_cases h5 : s ≤ 5 * c
-      · have hmin : min c (min ((3 * c + s) / 2) ((s - 3 * c) / 2)) = (s - 3 * c) / 2 := by
-          rw [min_eq_right (by linarith), min_eq_right (by linarith)]
-        have hmax : max c (max ((3 * c + s) / 2) ((s - 3 * c) / 2)) = (3 * c + s) / 2 := by
-          rw [max_eq_left (by linarith), max_eq_right (by linarith)]
-        rw [hmin, hmax]; linarith
-      · push_neg at h5
-        have hmin : min c (min ((3 * c + s) / 2) ((s - 3 * c) / 2)) = c := by
-          rw [min_eq_right (by linarith), min_eq_left (by linarith)]
-        have hmax : max c (max ((3 * c + s) / 2) ((s - 3 * c) / 2)) = (3 * c + s) / 2 := by
-          rw [max_eq_left (by linarith), max_eq_right (by linarith)]
-        rw [hmin, hmax]; linarith
-  · dsimp [sort3]
-    by_cases h3 : s ≤ 3 * c
-    · have habs : |3 * c - s| = 3 * c - s := abs_of_nonneg (by linarith)
-      rw [habs]
-      have hmin : min c (min ((3 * c + s) / 2) ((3 * c - s) / 2)) = (3 * c - s) / 2 := by
-        rw [min_eq_right (by linarith), min_eq_right (by linarith)]
-      have hmax : max c (max ((3 * c + s) / 2) ((3 * c - s) / 2)) = (3 * c + s) / 2 := by
-        rw [max_eq_left (by linarith), max_eq_right (by linarith)]
-      rw [hmin, hmax]; linarith
-    · push_neg at h3
-      have habs : |3 * c - s| = s - 3 * c := by
-        rw [abs_of_neg (by linarith)]; ring
-      rw [habs]
-      by_cases h5 : s ≤ 5 * c
-      · have hmin : min c (min ((3 * c + s) / 2) ((s - 3 * c) / 2)) = (s - 3 * c) / 2 := by
-          rw [min_eq_right (by linarith), min_eq_right (by linarith)]
-        have hmax : max c (max ((3 * c + s) / 2) ((s - 3 * c) / 2)) = (3 * c + s) / 2 := by
-          rw [max_eq_left (by linarith), max_eq_right (by linarith)]
-        rw [hmin, hmax]; linarith
-      · push_neg at h5
-        have hmin : min c (min ((3 * c + s) / 2) ((s - 3 * c) / 2)) = c := by
-          rw [min_eq_right (by linarith), min_eq_left (by linarith)]
-        have hmax : max c (max ((3 * c + s) / 2) ((s - 3 * c) / 2)) = (3 * c + s) / 2 := by
-          rw [max_eq_left (by linarith), max_eq_right (by linarith)]
-        rw [hmin, hmax]; linarith
+  · by_cases h3 : s ≤ 3 * c
+    · rw [abs_of_nonneg (by linarith)]
+      simp only [min_def, max_def]
+      split_ifs <;> linarith
+    · rw [abs_of_neg (by linarith)]
+      simp only [min_def, max_def]
+      split_ifs <;> linarith
+  · by_cases h3 : s ≤ 3 * c
+    · rw [abs_of_nonneg (by linarith)]
+      simp only [min_def, max_def]
+      split_ifs <;> linarith
+    · rw [abs_of_neg (by linarith)]
+      simp only [min_def, max_def]
+      split_ifs <;> linarith
 
 /-- **Strict Exclusion of Observed Charged Leptons on `L_{2,0}`**:
 Given PDG mass bounds `m_e ≤ 0.512`, `m_μ ≤ 105.66`, `m_τ ≥ 1776.8` (MeV),

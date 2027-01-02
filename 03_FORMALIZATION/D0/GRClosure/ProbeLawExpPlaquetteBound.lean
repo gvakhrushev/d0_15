@@ -68,7 +68,7 @@ structure ExpBoundFactor (𝒜 : Type*) [NormedRing 𝒜] [NormedAlgebra ℝ �
 /-- Concrete witness: the scalar exponential `t ↦ exp(s * (a + t * d))`
     with `s ∈ {-1, 1}` unconditionally satisfies `ExpBoundFactor ℝ` when
     `|a + t * d| ≤ α` on `[0, 1]` and `|d| ≤ δ`. -/
-def scalarExpFactor (s a d α δ : ℝ) (hs : |s| = 1) (hδ : 0 ≤ δ)
+noncomputable def scalarExpFactor (s a d α δ : ℝ) (hs : |s| = 1) (hδ : 0 ≤ δ)
     (ha : ∀ t ∈ Set.Icc (0 : ℝ) 1, |a + t * d| ≤ α)
     (hd : |d| ≤ δ) : ExpBoundFactor ℝ where
   f0 t := Real.exp (s * (a + t * d))
@@ -296,7 +296,7 @@ theorem sum_cube_le_sixteen_mul_sq_sum (d : Fin 4 → ℝ) {δ : ℝ}
   have hsum : ∑ a : Fin 4, d a ≤ 4 * δ := by
     calc ∑ a : Fin 4, d a
         ≤ ∑ _a : Fin 4, δ := Finset.sum_le_sum fun a _ => hd a
-      _ = 4 * δ := by simp [Fin.sum_univ_four]; ring
+      _ = 4 * δ := by simp
   have hsq : (∑ a : Fin 4, d a) ^ 2 ≤ 16 * δ ^ 2 := by
     have := mul_le_mul hsum hsum hs0 (by linarith)
     nlinarith
@@ -367,7 +367,7 @@ theorem probe_law_eq16_no_h15_no_hc (L : ℕ) [NeZero L]
           C_φ * (16 * δ ^ 2 * (|D x p.1| + |D (shiftPos L p.1 x) p.2| +
                                |D (shiftPos L p.2 x) p.1| + |D x p.2|)) =
         16 * C_φ * δ ^ 2 * (6 * ∑ x : T4 L, ∑ μ : Fin 4, |D x μ|) := by
-      have hrew : ∀ x p,
+      have hrew : ∀ (x : T4 L) (p : Fin 4 × Fin 4),
           C_φ * (16 * δ ^ 2 * (|D x p.1| + |D (shiftPos L p.1 x) p.2| +
                                |D (shiftPos L p.2 x) p.1| + |D x p.2|)) =
           (16 * C_φ * δ ^ 2) * (|D x p.1| + |D (shiftPos L p.1 x) p.2| +
@@ -379,7 +379,8 @@ theorem probe_law_eq16_no_h15_no_hc (L : ℕ) [NeZero L]
           ≤ ∑ _x : T4 L, ∑ _μ : Fin 4, δ :=
             Finset.sum_le_sum fun x _ => Finset.sum_le_sum fun μ _ => hD x μ
         _ = 4 * (L : ℝ) ^ 4 * δ := by
-            simp_rw [← Finset.sum_mul, card_torus4_links]
+            simp [T4, Fintype.card_fin]
+            ring
     have hfinal : 16 * C_φ * δ ^ 2 * (6 * (4 * (L : ℝ) ^ 4 * δ)) = 3072 * C_φ * R ^ 3 / h := by
       simp only [δ, h]
       field_simp [ne_of_gt hLpos]

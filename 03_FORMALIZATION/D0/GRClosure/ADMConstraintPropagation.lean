@@ -79,7 +79,8 @@ lemma symm3_quadform_cholesky (γ : Matrix (Fin 3) (Fin 3) ℝ) (hγ : γ.IsSymm
   unfold minor1 minor2 minor3
   rw [Matrix.det_fin_three]
   simp only [Fin.sum_univ_three, h10, h20, h21]
-  unfold minor1 minor2 at h1 h2
+  unfold minor1 at h1
+  unfold minor2 at h2
   field_simp [h1, h2]
   ring
 
@@ -94,20 +95,23 @@ theorem sylvester_iff_posDef3 (γ : Matrix (Fin 3) (Fin 3) ℝ) (hγ : γ.IsSymm
   constructor
   · intro hpd
     have hΔ1 : 0 < minor1 γ := by
-      have hv := hpd ![1, 0, 0] (by decide)
+      have hne0 : (![1, 0, 0] : Fin 3 → ℝ) ≠ 0 := by
+        intro h0; have := congrFun h0 0; norm_num at this
+      have hv := hpd ![1, 0, 0] hne0
       unfold minor1
       simpa [Fin.sum_univ_three] using hv
     have hΔ2 : 0 < minor2 γ := by
       have hne : ![-γ 0 1, γ 0 0, 0] ≠ (0 : Fin 3 → ℝ) := by
         intro h0
         have := congrFun h0 1
-        simp only [Matrix.cons_val_one, Matrix.head_cons, Pi.zero_apply] at this
+        simp only [Matrix.cons_val_one, Matrix.cons_val_zero, Pi.zero_apply] at this
         unfold minor1 at hΔ1
         linarith
       have hv := hpd ![-γ 0 1, γ 0 0, 0] hne
       simp only [Fin.sum_univ_three, h10, h20, h21, Matrix.cons_val_zero,
         Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons] at hv
-      unfold minor1 minor2 at hΔ1 ⊢
+      unfold minor1 at hΔ1
+      unfold minor2
       nlinarith
     have hΔ3 : 0 < minor3 γ := by
       let c0 := γ 0 1 * γ 1 2 - γ 1 1 * γ 0 2
@@ -127,8 +131,9 @@ theorem sylvester_iff_posDef3 (γ : Matrix (Fin 3) (Fin 3) ℝ) (hγ : γ.IsSymm
         ring
       have hs1 : c0 + (γ 0 1 * c1 + γ 0 2 * c2) / minor1 γ = 0 := by
         dsimp only [c0, c1, c2]
+        have hΔ1' : γ 0 0 ≠ 0 := ne_of_gt hΔ1
         unfold minor1 minor2
-        field_simp [ne_of_gt hΔ1]
+        field_simp [hΔ1']
         ring
       simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
         Matrix.head_cons, Matrix.tail_cons, hs1, hs2] at hv
@@ -147,14 +152,14 @@ theorem sylvester_iff_posDef3 (γ : Matrix (Fin 3) (Fin 3) ℝ) (hγ : γ.IsSymm
     · have : 0 < (minor3 γ / minor2 γ) * v 2 ^ 2 :=
         mul_pos (div_pos hΔ3 hΔ2) (sq_pos_of_ne_zero hv2)
       linarith
-    · push_neg at hv2
+    · push Not at hv2
       by_cases hv1 : v 1 ≠ 0
       · have : 0 < (minor2 γ / minor1 γ) *
             (v 1 + ((γ 0 0 * γ 1 2 - γ 0 1 * γ 0 2) * v 2) / minor2 γ) ^ 2 := by
           simp only [hv2, mul_zero, zero_div, add_zero]
           exact mul_pos (div_pos hΔ2 hΔ1) (sq_pos_of_ne_zero hv1)
         linarith
-      · push_neg at hv1
+      · push Not at hv1
         have hv0 : v 0 ≠ 0 := by
           intro h0
           apply hv
@@ -190,7 +195,7 @@ def admMomentumConstraint (divK gradK j : Fin 3 → ℝ) (κ : ℝ) : Fin 3 → 
   fun i => divK i - gradK i - κ * j i
 
 /-- Quadratic constraint energy `E(t) = (1/2) (H(t)² + ∑_{i=0}^2 M_i(t)²)`. -/
-def admConstraintEnergy (H : ℝ → ℝ) (M : ℝ → Fin 3 → ℝ) (t : ℝ) : ℝ :=
+noncomputable def admConstraintEnergy (H : ℝ → ℝ) (M : ℝ → Fin 3 → ℝ) (t : ℝ) : ℝ :=
   (H t ^ 2 + ∑ i : Fin 3, (M t i) ^ 2) / 2
 
 theorem admConstraintEnergy_nonneg (H : ℝ → ℝ) (M : ℝ → Fin 3 → ℝ) (t : ℝ) :
@@ -252,11 +257,13 @@ theorem gronwall_exp_bound {E E' : ℝ → ℝ} {T C : ℝ}
       obtain ⟨c, hc, hslope⟩ := exists_deriv_eq_slope F hpos hcont hdiff
       have hcIcc : c ∈ Set.Icc 0 t := ⟨hc.1.le, hc.2.le⟩
       have hdc : deriv F c = (E' c - C * E c) * Real.exp (-C * c) := (hF_deriv c hcIcc).deriv
-      have hdiv_le : (F t - F 0) / (t - 0) ≤ 0 := by
-        rw [← hslope, hdc]
-        exact hF_nonpos c hcIcc
+      have hdiv_le : (F t - F 0) / t ≤ 0 := by
+        have h1 : (F t - F 0) / (t - 0) ≤ 0 := by
+          rw [← hslope, hdc]
+          exact hF_nonpos c hcIcc
+        rwa [sub_zero] at h1
       have hmul := mul_nonpos_of_nonpos_of_nonneg hdiv_le hpos.le
-      rw [div_mul_cancel₀ _ (ne_of_gt (by linarith))] at hmul
+      rw [div_mul_cancel₀ _ (ne_of_gt hpos)] at hmul
       linarith
   have hF0 : F 0 = E 0 := by simp [F]
   rw [hF0] at hFle
@@ -294,21 +301,25 @@ theorem adm_constraints_preserved
     intro t ht
     have hH2 : HasDerivAt (fun s => H s ^ 2) (2 * H t * H' t) t := by
       have hm := (hH_deriv t ht).mul (hH_deriv t ht)
+      have heq : (H * H) = (fun s => H s ^ 2) := funext fun s => (sq (H s)).symm
+      rw [heq] at hm
       convert hm using 1
-      · funext s; ring
-      · ring
+      ring
     have hM2 : HasDerivAt (fun s => ∑ i : Fin 3, (M s i) ^ 2)
         (∑ i : Fin 3, 2 * M t i * M' t i) t := by
       have hterm : ∀ i ∈ (Finset.univ : Finset (Fin 3)),
           HasDerivAt (fun s => (M s i) ^ 2) (2 * M t i * M' t i) t := by
         intro i _
         have hm := (hM_deriv t ht i).mul (hM_deriv t ht i)
+        have heq : ((fun s => M s i) * (fun s => M s i)) = (fun s => (M s i) ^ 2) :=
+          funext fun s => (sq (M s i)).symm
+        rw [heq] at hm
         convert hm using 1
-        · funext s; ring
-        · ring
-      convert HasDerivAt.sum hterm using 1
-      funext s; simp
-    convert (hH2.add hM2).div_const 2 using 1
+        ring
+      have hsum := HasDerivAt.sum hterm
+      simpa using hsum
+    have htot := (hH2.add hM2).div_const 2
+    convert htot using 1
     dsimp only [E']
     simp only [Fin.sum_univ_three]
     ring
@@ -345,7 +356,7 @@ theorem adm_constraints_preserved
   refine ⟨hgron, fun hinit t ht => ?_⟩
   have hE0 : admConstraintEnergy H M 0 = 0 := (admConstraintEnergy_eq_zero_iff H M 0).mpr hinit
   have hle0 : admConstraintEnergy H M t ≤ 0 := by
-    have hg := hgron t ht
+    have hg : admConstraintEnergy H M t ≤ admConstraintEnergy H M 0 * Real.exp (8 * K * t) := hgron t ht
     rw [hE0, zero_mul] at hg
     exact hg
   have hge0 := admConstraintEnergy_nonneg H M t
