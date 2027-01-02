@@ -127,6 +127,7 @@ import D0.Condensed.GoldenTorusCoding
 import D0.Condensed.GoldenTorusSurjectivity
 import D0.Condensed.IncrementMetric
 import D0.Condensed.InhomogeneousHeatKernelParametrix
+import D0.Condensed.InjectivityCutoffHeatKernel
 import D0.Condensed.LatremoliereBridgePropinquity
 import D0.Condensed.LeviCivitaGeodesicBianchi
 import D0.Condensed.LightLiquidFunctor
@@ -136,6 +137,7 @@ import D0.Condensed.LightVerificationSheaf
 import D0.Condensed.LiquidMeasureContraction
 import D0.Condensed.LorentzianGromovSyntheticEinstein
 import D0.Condensed.LorentzianSyntheticEinsteinTensor
+import D0.Condensed.LorentzianTCDStability
 import D0.Condensed.M1CondensedGRBridge
 import D0.Condensed.MeasureKernel
 import D0.Condensed.MissingEnergyBianchiClosure
@@ -342,6 +344,7 @@ import D0.Foundation.VerificationBinaryCore
 import D0.Foundation.VerificationCore
 import D0.Foundation.ZoneConnectivity
 import D0.Frozen.ConservedStressProjection
+import D0.GRClosure.ADMConstraintPropagation
 import D0.GRClosure.AuditHardening
 import D0.GRClosure.Cech0GlobalContinuation
 import D0.GRClosure.CliffordSpinLorentz
@@ -583,6 +586,7 @@ import D0.Geometry.Pi0DiscreteAngle
 import D0.Geometry.PseudoinverseTwistAlgebra
 import D0.Geometry.QuaternionMixedCurvature
 import D0.Geometry.ResonanceDivisorChiralSplit
+import D0.Geometry.ResonanceMobiusCurveKernel
 import D0.Geometry.RoleFockPermutation
 import D0.Geometry.SceneActiveEigenvalues
 import D0.Geometry.SceneCochainComplex

@@ -173,6 +173,15 @@ Exact modular certificate: [`certificates/a4d_resonance_codim3_mobius_6curves_ch
 
 **Honest scope:** The finite-field scans over $\mathbb{F}_{29}$ and $\mathbb{F}_{41}$ are strong evidence that the 18-curve union (12 $C$-curves + 6 $D$-curves) exhausts the 1D components of $V(I_{11}(M_\pm))$, but a characteristic-zero Gröbner/resultant completeness proof remains open. `GR_closed=false`.
 
+## 2027-01-01 checkpoint (Wave 6): characteristic-zero Lean 4 formalization of the analytic kernels on both curve families
+
+New Lean 4 module [`03_FORMALIZATION/D0/Geometry/ResonanceMobiusCurveKernel.lean`](../../03_FORMALIZATION/D0/Geometry/ResonanceMobiusCurveKernel.lean) (0 `sorry`, 0 custom `axiom`, 0 `native_decide`) lifts the modular certificates for both codimension-3 curve families to exact identities over $\mathbb{C}$:
+
+1. **Möbius curve $D_{(\{0,1\},\{2,3\})}: z(t) = (t, t, w(t), w(t))$, $w(t) = (t-1)/(t+1)$:** proves the exact parameter identities $u(t, w(t)) = 0$, $s_t s_w = -1$, and $u(w(t), w(t))^2 - s_w^2 = 1$; proves both explicit 6-coordinate vectors `mobiusKer1 t` and `mobiusKer2 t` lie identically in $\ker M_+(z(t))$ for all $t \in \mathbb{C} \setminus \{0, 1, -1\}$; proves their linear independence for all $t \in \mathbb{C} \setminus \{0, 1, -1, i, -i\}$ (establishing $\dim \ker M_+(z(t)) \ge 2$ and $\operatorname{rank} M_+(z(t)) \le 10$ identically over $\mathbb{C}$; at $t = \pm i$, $u = 0$ and `mobiusKer2 t = -I • mobiusKer1 t`); and proves the physical unit 4-torus intersection theorem (`‖t‖ = 1 ∧ ‖w(t)‖ = 1 → t = i ∨ t = -i`).
+2. **Circle curve $C_{\{2,3\},+}: z(t) = (i, i, t, -t^{-1})$:** proves the explicit sparse vector `circleKer1 t` (with coordinates `0, 3` equal to `((1 - i)t - (1 + i))/2`, coordinates `1, 2, 4, 5` zero, and coordinate `11` equal to `1`) is nowhere zero and lies identically in $\ker M_+(i, i, t, -t^{-1})$ for all $t \in \mathbb{C}^\times$.
+
+Related recent literature pointers noted for future characteristic-zero completeness and synthetic-limit attacks: *Computing $A$-resultants via direct images* (`arXiv:2602.14657v2`, Dec 2026) and *Stability of Synthetic Timelike Ricci Bounds under $C^0$-Limits* (`arXiv:2605.03172`, Aug 2026).
+
 ## Reproduction
 
 The broader theoretical continuation is specified in [`A4D_THEORY_CLOSURE_HANDOFF.md`](A4D_THEORY_CLOSURE_HANDOFF.md). It connects the open resonance geometry to exact stationary existence, response uniformity, and the designated nonlinear Einstein limit; it does not change this task's algebraic terminal or certify those downstream steps.
