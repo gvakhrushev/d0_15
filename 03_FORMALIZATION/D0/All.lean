@@ -122,6 +122,7 @@ import D0.Condensed.EinsteinSpectralClosureAndScalars
 import D0.Condensed.FiberSpectralPropinquity
 import D0.Condensed.FiniteClockTypeIIAndCausalAction
 import D0.Condensed.GenuineLatremolierePropinquity
+import D0.Condensed.GlobalChartGluingSpectralAction
 import D0.Condensed.GoldenMarkovPartition
 import D0.Condensed.GoldenRGFlow
 import D0.Condensed.GoldenTorusCoding

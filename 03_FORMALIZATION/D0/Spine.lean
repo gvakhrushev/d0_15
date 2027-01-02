@@ -29,6 +29,7 @@ import D0.Condensed.SpatialGaussianParametrix
 import D0.Condensed.InjectivityCutoffHeatKernel
 import D0.Condensed.CurvatureDefectBound
 import D0.Condensed.RiemannChartGRDerivation
+import D0.Condensed.GlobalChartGluingSpectralAction
 import D0.Geometry.NoncommutativeDiracPropinquity
 import D0.Geometry.SpectralTruncationPropinquity
 import D0.Gauge.CommutingSMGaugeAndSpinDiracWard
