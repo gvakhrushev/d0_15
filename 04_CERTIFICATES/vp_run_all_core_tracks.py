@@ -86,6 +86,10 @@ CORE_TRACK_CERTIFICATES: list[tuple[str, str]] = [
     ("Rev26", "vp_unimodular_cartan_measured_order_bridges.py"),
     ("WitJac", "vp_witten_positive_mass_and_jacobi_congruence.py"),
     ("CplTrk", "vp_coupled_einstein_and_trek_metric.py"),
+    ("NCMat", "vp_noncommutative_matrix_propinquity.py"),
+    ("Deg6Wrd", "vp_double_null_degree6_ward_closure.py"),
+    ("Cl10Yuk", "vp_clifford10_s3_yukawa_bridge.py"),
+    ("ADMWard", "vp_nonlinear_adm_ward_bridge.py"),
 ]
 
 
