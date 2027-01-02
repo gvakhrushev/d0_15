@@ -102,6 +102,8 @@ theorem stepStateRight_error {N M : ℕ} {hN : 0 < N} {hM : 0 < M}
     (f : StageAlg N) (g : StageAlg M) (hfg : τ.lipD f g ≤ 1) :
     |statePair μ f - statePair (stepStateRight τ μ) g| ≤ τ.extent := by
   have h := Classical.choose_spec (τ.reach_right (pullbackLeft μ)) f g hfg
+  change |tunnelPair (pullbackLeft μ) f g - tunnelPair (pullbackRight (stepStateRight τ μ)) f g| ≤
+    τ.extent at h
   have h1 : tunnelPair (pullbackLeft μ) f g = statePair μ f := by
     unfold tunnelPair pullbackLeft statePair
     simp

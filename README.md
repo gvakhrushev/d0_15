@@ -1,8 +1,8 @@
 # D0 — Finite Verification Theory
 
-> **External Referee Entry**: Start with [00_CORE_PAPER/REFEREE_PACKAGE.md](00_CORE_PAPER/REFEREE_PACKAGE.md) for the self-contained 17-file Lean 4.30 verification spine and 57/57 exact finite certificates (`0 sorry`, `0 custom axiom`, `0 native_decide`).
+> **External Referee Entry**: Start with [00_CORE_PAPER/REFEREE_PACKAGE.md](00_CORE_PAPER/REFEREE_PACKAGE.md) for the self-contained Tier-1 Lean 4.30 verification spine (`D0.Spine`) and 66/66 exact finite certificates (`0 sorry`, `0 custom axiom`, `0 native_decide`).
 
-**[Scientific status · `GR_closed=false` (0/16 externally accepted obligations)](02_REGISTRY/STATUS_BOARD.md)** · [Core Paper](00_CORE_PAPER/D0_CORE_PAPER.md) · [Architecture Map](00_CORE_PAPER/ARCHITECTURE_MAP.md) · [Monograph](02_REGISTRY/frontier/D0_RESEARCH_MONOGRAPH.md) · [Literature Bridge Roadmap](02_REGISTRY/research/EXTERNAL_LITERATURE_BRIDGE_ROADMAP_2027_01_01.md) · [Agent Contract](AGENTS.md)
+**[Scientific status · `GR_closed=false` (0/16 externally accepted obligations)](02_REGISTRY/STATUS_BOARD.md)** · [Core Paper](00_CORE_PAPER/D0_CORE_PAPER.md) · [Architecture Map](00_CORE_PAPER/ARCHITECTURE_MAP.md) · [Monograph](02_REGISTRY/frontier/D0_RESEARCH_MONOGRAPH.md) · [Literature Bridge Roadmap](02_REGISTRY/research/EXTERNAL_LITERATURE_BRIDGE_ROADMAP_2027_01_01.md) · [Common Proof Method](02_REGISTRY/research/MEMO_A4D_RESOLVED_AFFINE_PROGRAM.md#necessity-from-m1-and-independent-verification) · [Agent Contract](AGENTS.md)
 
 Two observers inside one physical system want to verify the same fact without relying on an unverified external catalogue. Which distinctions must the system retain so that either observer can independently repeat the check, and how far do those operational constraints determine spacetime geometry and field equations?
 

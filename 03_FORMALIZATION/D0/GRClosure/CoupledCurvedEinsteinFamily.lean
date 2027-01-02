@@ -140,8 +140,6 @@ theorem einsteinResidual42_eq_zero_iff (x : KottlerEinsteinField) :
       unfold einsteinResidual42 at hj
       simp only [show ¬ (j.val + 4 < 4) by omega, ↓reduceDIte] at hj
       convert hj using 2
-      ext
-      simp
   · rintro ⟨hdiag, haux⟩ i
     unfold einsteinResidual42 diagonalEinsteinMismatch
     split_ifs with hi
@@ -330,11 +328,11 @@ theorem probes_separate_directions :
   refine ⟨t, ?_, ?_⟩
   · change (probeSensitiveReading (t.res 1) 1 ⟨4, by omega⟩ false).bound
     rw [probeSensitiveReading_bound_iff]
-    simp [signedProbeValue, CoupledEinsteinTape.res, probeToEq, einsteinResidual42,
+    simp [t, signedProbeValue, CoupledEinsteinTape.res, probeToEq, einsteinResidual42,
       offShellKottlerWitness]
   · change ¬ (probeSensitiveReading (t.res 1) 1 ⟨0, by omega⟩ false).bound
     rw [probeSensitiveReading_bound_iff]
-    simp [signedProbeValue, CoupledEinsteinTape.res, probeToEq, einsteinResidual42,
+    simp [t, signedProbeValue, CoupledEinsteinTape.res, probeToEq, einsteinResidual42,
       diagonalEinsteinMismatch, offShellKottlerWitness]
     norm_num
 

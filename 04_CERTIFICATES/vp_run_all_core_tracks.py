@@ -85,6 +85,7 @@ CORE_TRACK_CERTIFICATES: list[tuple[str, str]] = [
     ("YukPhas", "vp_s3_yukawa_nogo_and_phason_logdet.py"),
     ("Rev26", "vp_unimodular_cartan_measured_order_bridges.py"),
     ("WitJac", "vp_witten_positive_mass_and_jacobi_congruence.py"),
+    ("CplTrk", "vp_coupled_einstein_and_trek_metric.py"),
 ]
 
 

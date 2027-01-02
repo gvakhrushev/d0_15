@@ -814,12 +814,10 @@ theorem kination_a6_conservation_hasDerivAt
       (6 * (a t)⁻¹ ^ 5 * (-(a') / (a t) ^ 2)) t := by
     have h := (hasDerivAt_pow 6 ((a t)⁻¹)).comp t hinv
     convert h using 1
-    norm_num
   have hmul := hpow.const_mul ρ₀
   convert hmul using 1
   dsimp only [ρ, H]
   field_simp [ha_ne]
-  ring
 
 /-- **Dynamical Dilution Hierarchy of Stiff Mask 0 (`a⁻⁶`) vs. Radiation (`a⁻⁴`) and Matter (`a⁻³`)**:
     During cosmological expansion `a > 1`, the stiff-fluid density `ρ₀ a⁻⁶` of `Φ₀` is
@@ -834,8 +832,8 @@ theorem kination_dilutes_faster_than_radiation_and_matter {a ρ₀ : ℝ}
   have ha_ne : a ≠ 0 := ne_of_gt ha_pos
   have hρ_ne : ρ₀ ≠ 0 := ne_of_gt hρ₀
   refine ⟨?_, ?_, ?_, ?_⟩
-  · field_simp [ha_ne, hρ_ne]; ring
-  · field_simp [ha_ne, hρ_ne]; ring
+  · field_simp [ha_ne, hρ_ne]
+  · field_simp [ha_ne, hρ_ne]
   · have hpow : a ^ 4 < a ^ 6 := by
       have h1 : 1 < a ^ 2 := by nlinarith
       have h4 : 0 < a ^ 4 := pow_pos ha_pos 4

@@ -187,10 +187,10 @@ theorem q8CoframeMetric_has_unit_timelike {e : Matrix (Fin 4) (Fin 4) ℝ} (he :
     rw [Matrix.mulVec_mulVec, hmul, Matrix.one_mulVec]
   have hquad : quadForm (q8CoframeMetric e) e₀ = 1 := by
     unfold quadForm q8CoframeMetric
-    rw [Matrix.mul_assoc, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, he_e0,
+    rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, he_e0,
         dotProduct_mulVec, ← Matrix.mulVec_transpose, Matrix.transpose_transpose, he_e0]
     simp only [dotProduct, Matrix.mulVec, Pi.single_apply, q8EtaMatrix, Point.form]
-    simp [Fin.sum_univ_four]
+    simp
   exact ⟨hquad, by linarith⟩
 
 /-! ## Part 4: Causal-Diamond Clausius Equilibrium → Derived Transducer & 10-Component Einstein Tensor -/

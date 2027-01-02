@@ -56,11 +56,11 @@ theorem frobNormSq_nonneg {d : ℕ} (M : Matrix (Fin d) (Fin d) ℝ) : 0 ≤ fro
   Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
 
 /-- Symmetric part `B_sym = (1/2) (B + Bᵀ)` of a `d × d` expansion tensor `B`. -/
-def symPart {d : ℕ} (B : Matrix (Fin d) (Fin d) ℝ) : Matrix (Fin d) (Fin d) ℝ :=
+noncomputable def symPart {d : ℕ} (B : Matrix (Fin d) (Fin d) ℝ) : Matrix (Fin d) (Fin d) ℝ :=
   (1 / 2 : ℝ) • (B + B.transpose)
 
 /-- Antisymmetric vorticity tensor `ω = (1/2) (B - Bᵀ)` of a `d × d` expansion tensor `B`. -/
-def vorticityTensor {d : ℕ} (B : Matrix (Fin d) (Fin d) ℝ) : Matrix (Fin d) (Fin d) ℝ :=
+noncomputable def vorticityTensor {d : ℕ} (B : Matrix (Fin d) (Fin d) ℝ) : Matrix (Fin d) (Fin d) ℝ :=
   (1 / 2 : ℝ) • (B - B.transpose)
 
 /-- Traceless symmetric shear tensor `σ = B_sym - (tr(B) / d) I_d`. -/
@@ -82,8 +82,8 @@ theorem trace_sq_eq_expansion_shear_vorticity {d : ℕ} (hd : 0 < d)
     have hrow : ∀ i : Fin d, ∑ j : Fin d, ((1 : Matrix (Fin d) (Fin d) ℝ) i j) ^ 2 = 1 := by
       intro i
       rw [Finset.sum_eq_single i]
-      · simp [Matrix.one_apply]
-      · intro j _ hj; simp [Matrix.one_apply, Ne.symm hj]
+      · simp
+      · intro j _ hj; simp [Ne.symm hj]
       · intro h; exact absurd (Finset.mem_univ i) h
     simp_rw [hrow]
     simp
@@ -93,8 +93,8 @@ theorem trace_sq_eq_expansion_shear_vorticity {d : ℕ} (hd : 0 < d)
         symPart B i j * (1 : Matrix (Fin d) (Fin d) ℝ) i j = B i i := by
       intro i
       rw [Finset.sum_eq_single i]
-      · simp [symPart, Matrix.one_apply]; ring
-      · intro j _ hj; simp [Matrix.one_apply, Ne.symm hj]
+      · simp [symPart]; ring
+      · intro j _ hj; simp [Ne.symm hj]
       · intro h; exact absurd (Finset.mem_univ i) h
     simp_rw [hrow]
     rfl
@@ -102,14 +102,15 @@ theorem trace_sq_eq_expansion_shear_vorticity {d : ℕ} (hd : 0 < d)
       frobNormSq (symPart B) - θ ^ 2 / (d : ℝ) := by
     unfold frobNormSq shearTensor
     have hexp : ∀ i j : Fin d,
-        ((symPart B - (θ / (d : ℝ)) • (1 : Matrix (Fin d) (Fin d) ℝ)) i j) ^ 2 =
+        ((symPart B - (Matrix.trace B / (d : ℝ)) • (1 : Matrix (Fin d) (Fin d) ℝ)) i j) ^ 2 =
         (symPart B i j) ^ 2 -
         2 * (θ / (d : ℝ)) * (symPart B i j * (1 : Matrix (Fin d) (Fin d) ℝ) i j) +
         (θ / (d : ℝ)) ^ 2 * ((1 : Matrix (Fin d) (Fin d) ℝ) i j) ^ 2 := by
       intro i j
-      simp only [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul]
+      simp only [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul, θ]
       ring
-    simp_rw [hexp, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
+    simp_rw [hexp]
+    simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
     rw [htr_sym, htr_id]
     field_simp [hd_ne]
     ring
@@ -193,10 +194,8 @@ theorem hasDerivAt_expansion_matrix_riccati {d : ℕ}
     rw [h1, h2]
     abel
   have hentry := congrArg (fun M : Matrix (Fin d) (Fin d) ℝ => M i j) halg
-  simp only [Matrix.add_apply, Matrix.mul_apply, Matrix.neg_apply] at hentry
+  simp only [Matrix.add_apply, Matrix.mul_apply, Matrix.neg_apply] at hentry ⊢
   rw [← hentry, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  simp only [Matrix.neg_apply]
 
 /-- **Matrix Jacobi Field Equation → Exact Scalar Raychaudhuri Equation**:
     Taking the trace of the derived matrix Riccati equation `B' = -B² - R` and applying
@@ -227,11 +226,11 @@ theorem jacobi_congruence_derives_raychaudhuri {d : ℕ} (hd : 0 < d)
   convert htr using 1
   have hsum : (∑ i : Fin d, -(B τ * B τ + R τ) i i) =
       -Matrix.trace (B τ * B τ) - Matrix.trace (R τ) := by
-    simp only [Matrix.neg_apply, Matrix.add_apply, Matrix.trace, Matrix.diag]
+    simp only [Matrix.add_apply, Matrix.trace, Matrix.diag]
     rw [Finset.sum_neg_distrib, Finset.sum_add_distrib]
     ring
   rw [hsum, trace_sq_eq_expansion_shear_vorticity hd (B τ)]
-  dsimp only [θ]
+  simp only [Matrix.trace, Matrix.diag]
   ring
 
 /-- **Jacobi Congruence Focal-Time Bound (Conjugate Point Forced Before `d / (-θ(0))`)**:

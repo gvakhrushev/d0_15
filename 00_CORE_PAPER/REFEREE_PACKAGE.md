@@ -17,7 +17,7 @@ lake --dir=03_FORMALIZATION build D0.Spine
 # (#17, 02_REGISTRY/gr_assembly/GRFinish.lean, is a standalone consumer file checked via:
 #  lake --dir=03_FORMALIZATION env lean ../02_REGISTRY/gr_assembly/GRFinish.lean)
 
-# 2. Run all 58 exact finite certificates (pure Python stdlib, ~10s)
+# 2. Run all 66 exact finite certificates (pure Python stdlib, ~20s)
 python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py
 
 # 3. Run full repository integrity, claim-strength, and link checks
