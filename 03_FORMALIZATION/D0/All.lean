@@ -153,6 +153,7 @@ import D0.Condensed.ResourceClosedChannelBound
 import D0.Condensed.SectionOperator
 import D0.Condensed.SectionResidual
 import D0.Condensed.SolidPhi
+import D0.Condensed.SpatialGaussianParametrix
 import D0.Condensed.TorusDecoder
 import D0.Condensed.TorusMeasureUniqueness
 import D0.Condensed.TorusSpectralPropinquity
