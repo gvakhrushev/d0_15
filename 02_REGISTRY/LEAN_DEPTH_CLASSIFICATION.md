@@ -7,10 +7,10 @@ The groups below use file paths and a line threshold in the listed order. The de
 | Group | Files | Code lines | Theorem or lemma headers |
 |---|---:|---:|---:|
 | Files explicitly listed for checking hypotheses | 8 | 499 | 25 |
-| GRClosure, Condensed and the extra named sources | 174 | 41807 | 2568 |
+| GRClosure, Condensed and the extra named sources | 181 | 43205 | 2638 |
 | Remaining Matter and Cosmology paths | 118 | 6979 | 710 |
-| Other sources under 45 nonblank code lines | 341 | 8337 | 1303 |
-| All remaining files | 587 | 117909 | 9181 |
+| Other sources under 45 nonblank code lines | 341 | 8343 | 1303 |
+| All remaining files | 591 | 118538 | 9218 |
 
 ## Sources to read alongside the draft
 
@@ -35,6 +35,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [CondensedSpectralActionGravity.lean](../03_FORMALIZATION/D0/Condensed/CondensedSpectralActionGravity.lean) | 553 | 21 |
 | [CondensedTwoVerifierGRMasterBridge.lean](../03_FORMALIZATION/D0/Condensed/CondensedTwoVerifierGRMasterBridge.lean) | 510 | 32 |
 | [ContinuumSpinDiracSpectralLimit.lean](../03_FORMALIZATION/D0/Condensed/ContinuumSpinDiracSpectralLimit.lean) | 1005 | 37 |
+| [CurvatureDefectBound.lean](../03_FORMALIZATION/D0/Condensed/CurvatureDefectBound.lean) | 132 | 9 |
 | [Curved4DHeatKernelAsymptotics.lean](../03_FORMALIZATION/D0/Condensed/Curved4DHeatKernelAsymptotics.lean) | 798 | 16 |
 | [CurvedCoframePropinquity.lean](../03_FORMALIZATION/D0/Condensed/CurvedCoframePropinquity.lean) | 495 | 31 |
 | [CurvedSpinDiracLichnerowiczSeeleyDeWitt.lean](../03_FORMALIZATION/D0/Condensed/CurvedSpinDiracLichnerowiczSeeleyDeWitt.lean) | 975 | 37 |
@@ -44,6 +45,8 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [FiberSpectralPropinquity.lean](../03_FORMALIZATION/D0/Condensed/FiberSpectralPropinquity.lean) | 222 | 17 |
 | [FiniteClockTypeIIAndCausalAction.lean](../03_FORMALIZATION/D0/Condensed/FiniteClockTypeIIAndCausalAction.lean) | 186 | 8 |
 | [GenuineLatremolierePropinquity.lean](../03_FORMALIZATION/D0/Condensed/GenuineLatremolierePropinquity.lean) | 1152 | 58 |
+| [GlobalChartGluingSpectralAction.lean](../03_FORMALIZATION/D0/Condensed/GlobalChartGluingSpectralAction.lean) | 154 | 7 |
+| [GlobalEinsteinVariation.lean](../03_FORMALIZATION/D0/Condensed/GlobalEinsteinVariation.lean) | 200 | 11 |
 | [GoldenMarkovPartition.lean](../03_FORMALIZATION/D0/Condensed/GoldenMarkovPartition.lean) | 102 | 10 |
 | [GoldenRGFlow.lean](../03_FORMALIZATION/D0/Condensed/GoldenRGFlow.lean) | 133 | 9 |
 | [GoldenTorusCoding.lean](../03_FORMALIZATION/D0/Condensed/GoldenTorusCoding.lean) | 190 | 21 |
@@ -73,6 +76,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [IncrementMetricSplit.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricSplit.lean) | 125 | 13 |
 | [IncrementMetricTower.lean](../03_FORMALIZATION/D0/Condensed/IncrementMetricTower.lean) | 110 | 16 |
 | [InhomogeneousHeatKernelParametrix.lean](../03_FORMALIZATION/D0/Condensed/InhomogeneousHeatKernelParametrix.lean) | 266 | 14 |
+| [InjectivityCutoffHeatKernel.lean](../03_FORMALIZATION/D0/Condensed/InjectivityCutoffHeatKernel.lean) | 238 | 16 |
 | [LatremoliereBridgePropinquity.lean](../03_FORMALIZATION/D0/Condensed/LatremoliereBridgePropinquity.lean) | 291 | 16 |
 | [LeviCivitaGeodesicBianchi.lean](../03_FORMALIZATION/D0/Condensed/LeviCivitaGeodesicBianchi.lean) | 707 | 28 |
 | [LightLiquidFunctor.lean](../03_FORMALIZATION/D0/Condensed/LightLiquidFunctor.lean) | 189 | 11 |
@@ -114,6 +118,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [RecordTower.lean](../03_FORMALIZATION/D0/Condensed/RecordTower.lean) | 192 | 26 |
 | [RecordTransfer.lean](../03_FORMALIZATION/D0/Condensed/RecordTransfer.lean) | 166 | 14 |
 | [ResourceClosedChannelBound.lean](../03_FORMALIZATION/D0/Condensed/ResourceClosedChannelBound.lean) | 219 | 20 |
+| [RiemannChartGRDerivation.lean](../03_FORMALIZATION/D0/Condensed/RiemannChartGRDerivation.lean) | 234 | 9 |
 | [SectionChannels.lean](../03_FORMALIZATION/D0/Condensed/SectionChannels.lean) | 74 | 4 |
 | [SectionCriterion.lean](../03_FORMALIZATION/D0/Condensed/SectionCriterion.lean) | 218 | 18 |
 | [SectionGolden.lean](../03_FORMALIZATION/D0/Condensed/SectionGolden.lean) | 196 | 21 |
@@ -121,6 +126,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [SectionProbe.lean](../03_FORMALIZATION/D0/Condensed/SectionProbe.lean) | 162 | 11 |
 | [SectionResidual.lean](../03_FORMALIZATION/D0/Condensed/SectionResidual.lean) | 48 | 3 |
 | [SolidPhi.lean](../03_FORMALIZATION/D0/Condensed/SolidPhi.lean) | 58 | 8 |
+| [SpatialGaussianParametrix.lean](../03_FORMALIZATION/D0/Condensed/SpatialGaussianParametrix.lean) | 318 | 16 |
 | [TorusDecoder.lean](../03_FORMALIZATION/D0/Condensed/TorusDecoder.lean) | 216 | 23 |
 | [TorusDecoderBlock.lean](../03_FORMALIZATION/D0/Condensed/TorusDecoderBlock.lean) | 86 | 13 |
 | [TorusDecoderDescent.lean](../03_FORMALIZATION/D0/Condensed/TorusDecoderDescent.lean) | 125 | 15 |
@@ -144,7 +150,6 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [TwoVerifierContradictionSeams.lean](../03_FORMALIZATION/D0/Condensed/TwoVerifierContradictionSeams.lean) | 257 | 18 |
 | [TwoVerifierDeliveryBudgetReductio.lean](../03_FORMALIZATION/D0/Condensed/TwoVerifierDeliveryBudgetReductio.lean) | 309 | 17 |
 | [TwoVerifierReproducibilityDescent.lean](../03_FORMALIZATION/D0/Condensed/TwoVerifierReproducibilityDescent.lean) | 153 | 17 |
-| [AuditHardening.lean](../03_FORMALIZATION/D0/GRClosure/AuditHardening.lean) | 271 | 13 |
 | [Cech0GlobalContinuation.lean](../03_FORMALIZATION/D0/GRClosure/Cech0GlobalContinuation.lean) | 55 | 3 |
 | [CliffordSpinLorentz.lean](../03_FORMALIZATION/D0/GRClosure/CliffordSpinLorentz.lean) | 178 | 19 |
 | [CompactCoframeInfSup.lean](../03_FORMALIZATION/D0/GRClosure/CompactCoframeInfSup.lean) | 221 | 12 |
@@ -169,6 +174,8 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [M1RealizationBoundary.lean](../03_FORMALIZATION/D0/GRClosure/M1RealizationBoundary.lean) | 98 | 8 |
 | [NonlinearCurved4DGR.lean](../03_FORMALIZATION/D0/GRClosure/NonlinearCurved4DGR.lean) | 115 | 5 |
 | [NonlinearMeshLift.lean](../03_FORMALIZATION/D0/GRClosure/NonlinearMeshLift.lean) | 40 | 3 |
+| [ProbeLawLatticeEq15.lean](../03_FORMALIZATION/D0/GRClosure/ProbeLawLatticeEq15.lean) | 226 | 7 |
+| [ProbeLawRoughStability.lean](../03_FORMALIZATION/D0/GRClosure/ProbeLawRoughStability.lean) | 167 | 8 |
 | [Q8EYMBianchi.lean](../03_FORMALIZATION/D0/GRClosure/Q8EYMBianchi.lean) | 53 | 9 |
 | [R5CliffordFockDichotomy.lean](../03_FORMALIZATION/D0/GRClosure/R5CliffordFockDichotomy.lean) | 247 | 19 |
 | [RAW216ConcreteClosureBridge.lean](../03_FORMALIZATION/D0/GRClosure/RAW216ConcreteClosureBridge.lean) | 766 | 19 |

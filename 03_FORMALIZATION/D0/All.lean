@@ -123,6 +123,7 @@ import D0.Condensed.FiberSpectralPropinquity
 import D0.Condensed.FiniteClockTypeIIAndCausalAction
 import D0.Condensed.GenuineLatremolierePropinquity
 import D0.Condensed.GlobalChartGluingSpectralAction
+import D0.Condensed.GlobalEinsteinVariation
 import D0.Condensed.GoldenMarkovPartition
 import D0.Condensed.GoldenRGFlow
 import D0.Condensed.GoldenTorusCoding
@@ -139,7 +140,6 @@ import D0.Condensed.LightVerificationSheaf
 import D0.Condensed.LiquidMeasureContraction
 import D0.Condensed.LorentzianGromovSyntheticEinstein
 import D0.Condensed.LorentzianSyntheticEinsteinTensor
-import D0.Condensed.LorentzianTCDStability
 import D0.Condensed.M1CondensedGRBridge
 import D0.Condensed.MeasureKernel
 import D0.Condensed.MissingEnergyBianchiClosure
@@ -297,7 +297,6 @@ import D0.Foundation.ComparisonExchange
 import D0.Foundation.ConcreteIndependentDetectionRepairSemantics
 import D0.Foundation.ConcreteRepairForcingCanonicity
 import D0.Foundation.ContinuumAsInverseLimit
-import D0.Foundation.CostUniqueness
 import D0.Foundation.CurrentDataComparisonCanonicity
 import D0.Foundation.CurrentDataFactorization
 import D0.Foundation.DetectionCapabilityBoundary
@@ -347,8 +346,6 @@ import D0.Foundation.VerificationBinaryCore
 import D0.Foundation.VerificationCore
 import D0.Foundation.ZoneConnectivity
 import D0.Frozen.ConservedStressProjection
-import D0.GRClosure.ADMConstraintPropagation
-import D0.GRClosure.AuditHardening
 import D0.GRClosure.Cech0GlobalContinuation
 import D0.GRClosure.CliffordSpinLorentz
 import D0.GRClosure.CompactCoframeInfSup
@@ -373,6 +370,7 @@ import D0.GRClosure.M1InvolutiveReturn
 import D0.GRClosure.M1RealizationBoundary
 import D0.GRClosure.NonlinearCurved4DGR
 import D0.GRClosure.NonlinearMeshLift
+import D0.GRClosure.ProbeLawLatticeEq15
 import D0.GRClosure.ProbeLawRoughStability
 import D0.GRClosure.Q8EYMBianchi
 import D0.GRClosure.R5CliffordFockDichotomy
