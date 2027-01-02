@@ -46,6 +46,7 @@ Because `4 + 4 = 8 > 6`, the entire map $\delta_4 \mapsto (\delta_5(\delta_4), \
   - Linear `(2,1)` alone: saturates at `rank = 2` on `(3, 3)` (`SOLVABLE = False`).
   - 3×3 **bilinear `(2,1) × (1,2)` polarization test**: `pure_Q = W(u+v) - W(u) - W(v) + W(0) ≡ 0` (`rk(Q) = 0`), combined linear `(2,1) + (1,2)` rank is `4` (`SOLVABLE = False`).
 - **`ker(L_2) ∩ ker(Ward_5)` at `(2,1)`**: preserves degree-4 automatically; sampling 14 genuine deg-2 modes (out of 38) gives `rank(W5) = 5`, `dim(ker W5) = 9`, saturating at `rank = 6` on `(3, 3)` (`SOLVABLE = False`).
+  - **Nonlinear Kuranishi 3×3 polarization test** on `ker(L_2) ∩ ker(Ward_5)` `(2,1) × (1,2)` (4 modes each, 3×3 pairs, all automatically preserving degrees 4 and 5): `pure_Q(u, v) = W(u+v) - W(u) - W(v) + W(0)` is **strictly nonzero** on every pair (`pure_Q nnz = 63`), yet saturates at **`rank(Q) = 2`** (`w0_in_Q = False`) and **`rank(lin + Q) = 8`** (`w0_in_lin+Q = False`).
 - **`ker(L_3)` at `(2,1)`**: generic genuine deg-3 modes hit degree-4 Ward (`deg-4 solvable = False`).
 
 ### 3.4 Degree-2 mixed-null modes at `(1,1)` with exact degree-3, 4, 5 back-substitution

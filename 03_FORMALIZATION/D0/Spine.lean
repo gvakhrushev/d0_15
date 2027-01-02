@@ -46,13 +46,16 @@ import D0.Condensed.ExactSchwarzschildDeSitter4D
 import D0.Condensed.ConcreteDiracLichnerowiczAndTorusObstructions
 import D0.Condensed.CausalIsoperimetryAndEinsteinMaxwell4D
 import D0.Condensed.ExactFLRWCosmologyAndKretschmann4D
+import D0.Condensed.BirkhoffUniquenessWeylAndGoldenSFTBridge
 import D0.Geometry.NoncommutativeDiracPropinquity
 import D0.Geometry.NoncommutativeMatrixPropinquity
 import D0.Geometry.NoncommutativeContinuumConvergence
 import D0.Geometry.NoncommutativeContinuumTarget
+import D0.Geometry.CurvedDiracContinuumPropinquity
 import D0.Geometry.SpectralTruncationPropinquity
 import D0.Gauge.CommutingSMGaugeAndSpinDiracWard
 import D0.Gauge.AlbertSMGlobalGroupEmbedding
+import D0.Spectral.IntegerFibonacciDixmierBridge
 
 /-!
 # D0 Tier-1 Referee Spine & 2026 Cutting-Edge Bridge Entry Target
