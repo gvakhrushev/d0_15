@@ -78,6 +78,13 @@ CORE_TRACK_CERTIFICATES: list[tuple[str, str]] = [
     ("LitBridge", "vp_external_literature_bridges.py"),
     ("CutEdge26", "vp_cutting_edge_2026_bridges.py"),
     ("HardTgt", "vp_hard_targets_dixmier_symplectic_inductive.py"),
+    ("ADM_TCD", "vp_adm_propagation_and_tcd_stability.py"),
+    ("Cl10S3", "vp_clifford10_electroweak_s3.py"),
+    ("Deg6Prb", "vp_double_null_degree6_probe.py"),
+    ("NewtG1L", "vp_newton_g_radiative_bounds.py"),
+    ("YukPhas", "vp_s3_yukawa_nogo_and_phason_logdet.py"),
+    ("Rev26", "vp_unimodular_cartan_measured_order_bridges.py"),
+    ("WitJac", "vp_witten_positive_mass_and_jacobi_congruence.py"),
 ]
 
 
