@@ -5,6 +5,7 @@ import D0.Foundation.KLEarlyReceiptRigidity
 import D0.Foundation.ProspectiveCostInfoAndTwoTickArrow
 import D0.Foundation.ForcedExchangeAndUnifiedPrice
 import D0.Foundation.PhysicalExchangeNecessity
+import D0.Foundation.DiscreteGaussFluxRefutation
 import D0.Condensed.M1CondensedGRBridge
 import D0.Condensed.CurvedCoframePropinquity
 import D0.Condensed.TwoVerifierDeliveryBudgetReductio
@@ -42,6 +43,7 @@ import D0.Condensed.FundamentalRiemannianBianchiAndGW
 import D0.Condensed.RiemannNormalCoordsAndAtlasCovariance
 import D0.Condensed.Smooth4DManifoldAtlasGR
 import D0.Condensed.ExactSchwarzschildDeSitter4D
+import D0.Condensed.ConcreteDiracLichnerowiczAndTorusObstructions
 import D0.Geometry.NoncommutativeDiracPropinquity
 import D0.Geometry.NoncommutativeMatrixPropinquity
 import D0.Geometry.NoncommutativeContinuumConvergence

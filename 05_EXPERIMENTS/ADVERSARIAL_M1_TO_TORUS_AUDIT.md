@@ -2,113 +2,56 @@
 
 **Target of Attack:** The top-level foundational transition:
 $$\text{Verification Contract (M1)} \quad \longrightarrow \quad \text{2-Torus } \mathbb{T}^2 \text{ and Return Sterility } (\#\mathrm{Fix}_1 = \#\mathrm{Fix}_2 = 1).$$
-**Objective:** Subject this transition to the most hostile, unsparing red-team audit. Identify where it is structurally forced, where residual axioms lurk, and whether alternative models survive.
+**Epistemic Status (`GR_closed=false`):** **Conditional / Partially Formalized.** Machine-checked Lean 4.30 obstructions (`03_FORMALIZATION/D0/Condensed/ConcreteDiracLichnerowiczAndTorusObstructions.lean`) rigorously rule out finite automata, finite graphs, and 1D circles $S^1 = \mathbb{T}^1$ from supporting aperiodic hyperbolic reversible dynamics, establishing $d = 2$ as minimal among compact smooth tori $\mathbb{T}^d$. However, ruling out **non-smooth compact phase spaces** (Cantor sets, solenoids, subshifts of finite type) is **not** forced by M1 alone and remains an explicit topological/smooth-manifold modeling assumption.
 
----
-
-## 1. Attack Line 1: Why Continuous 2-Torus $\mathbb{T}^2$ and not Finite Automata, Spheres, or Trees?
+## 1. Attack Line 1: Why Continuous 2-Torus $\mathbb{T}^2$ and not Finite Automata, Graphs, Spheres, or Non-Smooth Compacta?
 
 ### The Skeptic's Attack
-"In `VerificationContract.lean`, `State`, `Record`, and `Line` are arbitrary types (e.g. `Bool`). There is no manifold, no topology, no torus $\mathbb{T}^2 = \mathbb{R}^2/\mathbb{Z}^2$. Introducing a continuous 2-torus looks like an ad-hoc importation of smooth differential dynamics into a discrete foundational theory."
+"In `VerificationContract.lean`, `State`, `Record`, and `Line` are arbitrary types (e.g. `Bool`). There is no manifold, no topology, no torus $\mathbb{T}^2 = \mathbb{R}^2/\mathbb{Z}^2$. Informal appeals to the Hairy Ball Theorem on $S^2$ or non-compactness of $\mathbb{R}^2$ do not rule out finite automata, finite graphs, or non-smooth compact phase spaces."
 
-### Hostile Analysis & Resolution
-1. **Dual-Channel Independence (Torus is NOT an exclusive bottleneck):**
-   The strongest defense is that **Channel II (Typed Preparation Register) does not use the torus at all.**
-   Channel II operates purely on the finite lattice of verification masks $M \subseteq \{1, 2\}$ over a discrete $q$-alphabet with transactional atomic readout $a(q,k) = 1 + q^k$.
-   Arithmetic centering alone forces $(q, r) = (2, 2)$, producing the exact zone ladder $(9, 11, 13)$, total volume $N = 33$, inventory $\mathrm{Inv} = 44$, and center $m = 11$ without ever mentioning $\mathbb{T}^2$ or $\mathrm{GL}_2(\mathbb{Z})$.
-   *Conclusion 1:* The scene is not a hostage of the torus. The torus is Channel I; the finite register is Channel II.
+### Rigorous Separation: Proved in Lean 4.30 vs. Explicit Modeling Assumptions
 
-2. **Why $\mathbb{T}^2$ Arises as the Phase Representation of Two Recurrent Lines:**
-   When a verification line executes repeated discrete registrations, its internal state accumulates an operational phase (a tick counter modulo cycle completion).
-   - A single cyclic process has topology $S^1 = \mathbb{R}/\mathbb{Z}$ (the circle).
-   - Independent operation of $r$ verification lines requires the product configuration space:
-     $$\mathcal{M}^r = \underbrace{S^1 \times \dots \times S^1}_{r \text{ times}} = \mathbb{T}^r.$$
-   - For $r = 2$ lines (forced by non-solipsism and non-monopoly), this is uniquely the 2-torus $\mathbb{T}^2 = S^1 \times S^1$.
-   - **Why not $S^2$ (the sphere)?**
-     $S^2$ does not decompose as a product of two independent, identical 1D cyclic phases: $S^2 \neq S^1 \times S^1$. Moreover, by the Hairy Ball Theorem, $S^2$ does not admit two linearly independent commuting non-vanishing vector fields; independent parallel verification lines on $S^2$ are topologically obstructed.
-   - **Why not $\mathbb{R}^2$?**
-     $\mathbb{R}^2$ is non-compact, requiring an unbounded infinite address ledger for every tick, violating M1-minimality and finite detector capacity.
-   *Conclusion 2:* The 2-torus $\mathbb{T}^2$ is the unique compact 2-manifold that factorizes into two independent, uncoupled 1D cyclic measurement phases.
+1. **Dual-Channel Independence (Channel II does not use $\mathbb{T}^2$):**
+   Channel II (Typed Preparation Register) operates on the finite lattice of verification masks $M \subseteq \{1, 2\}$ over a discrete $q$-alphabet with atomic readout $a(q,k) = 1 + q^k$, producing $(q, r) = (2, 2)$ and the zone ladder $(9, 11, 13)$ without invoking $\mathbb{T}^2$ or $\mathrm{GL}_2(\mathbb{Z})$.
 
----
+2. **Machine-Proved Obstructions in Lean 4.30 (`ConcreteDiracLichnerowiczAndTorusObstructions.lean`, 0 `sorry`, 0 custom `axiom`):**
+   - **Finite automata & finite graphs are rigorously excluded from aperiodic dynamics (`finite_state_bijection_is_periodic`, `finite_state_no_aperiodic_orbit`)**: By the Pigeonhole Principle (`Finite.exists_ne_map_eq_of_infinite`), every bijection $T : S \simeq S$ on any finite state space (`[Fintype S]`) has purely periodic orbits ($\forall s \in S,\ \exists k > 0,\ T^k(s) = s$) and admits **no** injective (aperiodic) forward orbit. Hence no deterministic reversible finite automaton or finite-graph bijection can realize unbounded aperiodic hyperbolic mixing.
+   - **1D compact torus $S^1 = \mathbb{T}^1$ is rigorously excluded (`gl1_int_periodic_order_two`)**: Every invertible integer endomorphism $A \in \mathrm{GL}_1(\mathbb{Z})$ ($|A| = 1$) satisfies $A^2 = 1$, forcing period $\le 2$ and zero hyperbolicity on $S^1$.
+   - **$d = 2$ is strictly minimal among compact tori $\mathbb{T}^d$ with hyperbolic volume-preserving linear automorphisms (`gl2_golden_matrix_minimal_hyperbolic`)**: The golden matrix $A_{\mathrm{gold}} = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix} \in \mathrm{GL}_2(\mathbb{Z})$ has $\det = -1$ ($|\det| = 1$), $\operatorname{tr} = 1$, hyperbolic eigenvalue $\varphi = (1+\sqrt{5})/2 > 1$ with $0 < \varphi^{-1} < 1$, exact eigenvector $(\varphi, 1)^\top$, and unbounded growth $\varphi^n \ge 1 + n(\varphi - 1)$.
+
+3. **Explicitly Open / Assumed Topological Hypotheses (NOT Proved from M1 Alone):**
+   - **Non-smooth compact phase spaces survive M1 alone**: Subshifts of finite type on Cantor sets, $p$-adic / profinite solenoids, and symbolic Markov shifts admit reversible aperiodic hyperbolic homeomorphisms without being smooth manifolds. Restricting Channel I from a general compact metric space to a connected compact abelian Lie group ($\mathbb{T}^d$) is an **explicit smoothness/Lie-group postulate**, not a theorem derived from finite M1 records.
+   - **Heuristic exclusion of $S^2$ and $\mathbb{R}^2$**: The Hairy Ball obstruction (no pair of commuting non-vanishing vector fields on $S^2$) and non-compactness of $\mathbb{R}^2$ are standard differential-topological heuristics that apply *after* assuming a smooth compact manifold carrier; they are not formalized inside the M1 Lean kernel.
 
 ## 2. Attack Line 2: Why Linear Endomorphisms $\mathrm{GL}_2(\mathbb{Z})$ and Area Conservation?
 
 ### The Skeptic's Attack
-"Even on $\mathbb{T}^2$, general dynamical maps are nonlinear diffeomorphisms. Why must the update map $T$ be a linear integer matrix, and why must $|\det T| = 1$ (area-preserving) rather than dissipative ($|\det T| < 1$)?"
+"Even on $\mathbb{T}^2$, general dynamical maps are nonlinear diffeomorphisms. Why must the update map $T$ be a linear integer matrix with $|\det T| = 1$?"
 
-### Hostile Analysis & Resolution
-1. **Integer Lattice Invariance ($\mathbb{Z}^2$ Preserved):**
-   The integer points $(n_1, n_2) \in \mathbb{Z}^2$ represent completed whole-quantum registration events (the zero-phase marks). A map $T$ that did not map $\mathbb{Z}^2 \to \mathbb{Z}^2$ would shift a completed integer registration into an indeterminate fractional phase, destroying the transactional discreteness of the detector record. Hence $T \in M_2(\mathbb{Z})$.
-2. **Reversibility / Information Conservation ($|\det T| = 1$):**
-   - If $|\det T| > 1$, $T$ is non-injective on $\mathbb{T}^2$. Distinct pre-images merge, meaning the background dynamics generates information loss or unmonitored branching without a recorded physical witness—violating M1 class-admissibility.
-   - If $\det T = 0$, the matrix drops in rank, collapsing two independent verification lines to one. This violates the non-triviality of lines (`removing_second_line_breaks_verification`).
-   - Hence, invertibility on the registration lattice demands $T \in \mathrm{GL}_2(\mathbb{Z})$, meaning $|\det T| = 1$.
+### Honest Assessment
+- **Conditional on the $\mathbb{T}^2 = \mathbb{R}^2/\mathbb{Z}^2$ abelian Lie-group postulate**: Group automorphisms of $\mathbb{T}^2$ preserving the zero-phase lattice $\mathbb{Z}^2$ and invertibility (no unrecorded merging of pre-images) are precisely $\mathrm{GL}_2(\mathbb{Z})$ ($|\det T| = 1$).
+- **What remains an assumption**: Excluding nonlinear Anosov diffeomorphisms of $\mathbb{T}^2$ relies on the Franks–Manning topological conjugacy theorem (every Anosov diffeomorphism of $\mathbb{T}^2$ is topologically conjugate to its linear action on $H_1(\mathbb{T}^2, \mathbb{Z}) \cong \mathbb{Z}^2$), which is an external smooth-dynamics result not formalized in Lean.
 
----
+## 3. Attack Line 3: The Sterility Condition ($\#\mathrm{Fix}_1 = 1, \#\mathrm{Fix}_2 = 1$)
 
-## 3. Attack Line 3: The Sterility Axiom ($\#\mathrm{Fix}_1 = 1, \#\mathrm{Fix}_2 = 1$) — Is It Artificial?
+- **Operational motivation**: $\#\mathrm{Fix}_1 = 1$ excludes non-origin static fixed points (frozen sectors); $\#\mathrm{Fix}_2 = 1$ excludes 2-cycles (single-bit oscillators collapsing below the 4-role space).
+- **Exact algebraic rigidity within $\mathrm{GL}_2(\mathbb{Z})$**: Once $A \in \mathrm{GL}_2(\mathbb{Z})$ satisfies $\#\mathrm{Fix}_1(A) = \#\mathrm{Fix}_2(A) = 1$, $A$ is forced into the golden conjugacy class ($\det A = -1, |\operatorname{tr} A| = 1$), where $\#\mathrm{Fix}_3(A) = L_3 = 4$ identically. No matrix in $\mathrm{GL}_2(\mathbb{Z})$ is sterile at steps 1, 2, and 3.
+- **Boundary**: This algebraic rigidity holds *inside* $\mathrm{GL}_2(\mathbb{Z})$; it does not by itself eliminate non-toral dynamical models.
 
-### The Skeptic's Attack
-"Demanding $\#\mathrm{Fix}_1 = 1$ and $\#\mathrm{Fix}_2 = 1$ is an ad-hoc condition tailored specifically to kill everything except the golden class. Why not allow 2 fixed points at step 1, or why not require sterility up to step 3?"
+## 4. Attack Line 4: Zone Capacity Threshold ($|V| \ge 9 \implies n^* = 5, m = 11$)
 
-### Hostile Analysis & The Breakthrough Discovery
-This is the core of the hostile audit. Let us inspect the exact physical/operational meaning:
+- Given $|\Omega_8| = 8$ active roles plus 1 halt/archive witness, the minimal zone capacity is $|V| \ge 9$.
+- Along the golden return sequence $(1, 1, 4, 5, 11, \dots)$, $n^* = 5$ is the first index achieving $\#\mathrm{Fix}_n \ge 9$, giving $m = 11$.
 
-1. **Why $\#\mathrm{Fix}_1 = 1$ (No Static Solipsistic Trap):**
-   $\mathrm{Fix}(T) = \{x \in \mathbb{T}^2 : Tx = x\}$. The origin $x = 0$ is always fixed (the empty record / halt witness $\omega_0$).
-   If $\#\mathrm{Fix}_1 > 1$, there exists an internal state $x \neq 0$ that remains totally static under time evolution: $Tx = x$.
-   In verification semantics, such a state never undergoes state-transition during detector operation. It is an uncoupled, frozen sector. Any comparator restricted to it returns a constant outcome, destroying verification (`constant comparator destroys verification` in Lean).
+## 5. Honest Audit Summary Table
 
-2. **Why $\#\mathrm{Fix}_2 = 1$ (No 1-Line Boolean Oscillator):**
-   If $\#\mathrm{Fix}_2 > 1$ while $\#\mathrm{Fix}_1 = 1$, the map possesses a 2-cycle $x \leftrightarrow Tx$.
-   A 2-cycle represents a single binary flip-flop (1 bit of information).
-   If time evolution traps into a 2-cycle on step 2, the dynamics has collapsed into a single boolean degree of freedom *before* the two independent lines can span their joint 4-role product state $\mathrm{Role} = \{0,1\}^2$ ($|\mathrm{Role}| = 4$).
-   Therefore, to allow the two lines to deploy four distinct roles, the dynamical return *cannot* close at period 2.
-
-3. **The Staggering Mathematical Fact: Step 3 CANNOT Be Sterile:**
-   Could an adversary demand sterility at step 3 as well?
-   **NO.**
-   Theorem 1 proved that sterility at steps 1 and 2 forces $A$ into the golden class ($\det A = -1, |\mathrm{tr} A| = 1$).
-   And for the golden class:
-   $$\#\mathrm{Fix}_3(A) = L_3 = 4 \quad \text{IDENTICALLY across the entire class!}$$
-   There exists **zero matrices in $\mathrm{GL}_2(\mathbb{Z})$** that are sterile at steps 1, 2, and 3!
-   The moment static traps (period 1) and single-bit oscillators (period 2) are forbidden, **step 3 is mathematically forced to produce exactly 4 periodic points**, forming the Klein four-group $(\mathbb{Z}/2)^2 = \mathrm{Role}$!
-   *It is not a choice to stop at step 2: mathematics leaves no choice.*
-
----
-
-## 4. Attack Line 4: Is the Threshold Rule ($|V| \ge 9 \implies n^* = 5$) a Circular Patch?
-
-### The Skeptic's Attack
-"You choose $n^* = 5$ because you know $m = 11$. Why not choose $n^* = 3$ (which gives 4) or $n^* = 4$ (which gives 5)?"
-
-### Hostile Analysis & Resolution
-1. A scene zone $V$ cannot merely be a replica of the active role cycle $\Omega_8$.
-2. To allow finite registration and halting, each zone must accommodate:
-   $$V = \Omega_8 \sqcup \text{Archive/Witness}.$$
-3. Since $|\Omega_8| = 8$ and the witness $\omega_0$ has size 1, the minimal operational zone capacity is:
-   $$|V| \ge |\Omega_8| + 1 = 9.$$
-4. In the golden toral return sequence:
-   - $n = 1: \#\mathrm{Fix}_1 = 1 < 9$ (insufficient);
-   - $n = 2: \#\mathrm{Fix}_2 = 1 < 9$ (insufficient);
-   - $n = 3: \#\mathrm{Fix}_3 = 4 < 9$ (contains roles, but no room for orientation or witness);
-   - $n = 4: \#\mathrm{Fix}_4 = 5 < 9$ (smaller than active cycle 8);
-   - $n = 5: \#\mathrm{Fix}_5 = 11 \ge 9$ (FIRST ADMISSIBLE RETURN).
-5. By M1-minimality (Occam's razor: no unevidenced extra capacity), the earliest admissible return MUST be chosen:
-   $$n^* = 5 \implies m = 11.$$
-   No tuning, no retrofitting: 11 is the first integer in the return hierarchy capable of housing an oriented role cycle with a halt witness.
-
----
-
-## 5. Synthesis: The Hardened Foundational Assessment
-
-| Component | Status Before Audit | Status After Adversarial Audit |
+| Component | Machine-Proved in Lean 4.30 | Explicit External / Modeling Assumption |
 |---|---|---|
-| **Carrier $\mathbb{T}^2$** | Appeared as an ad-hoc continuous geometry | **Vindicated:** Dual protection. Channel II needs no torus at all. For Channel I, $\mathbb{T}^2$ is the unique compact manifold factorizing two cyclic measurement phases. |
-| **Linearity $\mathrm{GL}_2(\mathbb{Z})$** | Appeared as arbitrary algebraic restriction | **Vindicated:** Lattice invariance preserves discrete quantum ticks; invertibility $|\det|=1$ enforces information conservation without unobserved leaks. |
-| **Sterility at 1 & 2** | Appeared as an artificial filter | **Vindicated:** Forbids static dead-ends (period 1) and 1-bit collapse (period 2). Step 3 *cannot* be made sterile by any matrix in $\mathrm{GL}_2(\mathbb{Z})$—it automatically births $|\mathrm{Role}|=4$. |
-| **Zone Threshold 9** | Appeared as targeted selection of 11 | **Vindicated:** $|\Omega_8| + 1 = 9$ is the minimal capacity to house roles + witness; 11 is the unique first return above 9. |
+| **Finite automata / finite graphs excluded from aperiodic dynamics** | **Yes** (`finite_state_bijection_is_periodic`, `finite_state_no_aperiodic_orbit`) | Requires demanding aperiodic/unbounded reversible dynamics |
+| **1D torus $S^1$ excluded; $d=2$ minimal for hyperbolic $\mathrm{GL}_d(\mathbb{Z})$** | **Yes** (`gl1_int_periodic_order_two`, `gl2_golden_matrix_minimal_hyperbolic`) | Applies within compact smooth tori $\mathbb{T}^d$ |
+| **Exclusion of non-smooth compacta (Cantor sets, solenoids, subshifts)** | **No** | **Explicit smooth-manifold / abelian-Lie-group postulate** |
+| **Linearity $\mathrm{GL}_2(\mathbb{Z})$ over nonlinear diffeomorphisms** | **No** (Franks–Manning not formalized) | External smooth-dynamics / group-automorphism postulate |
+| **Sterility $\implies$ golden class & $\#\mathrm{Fix}_3 = 4$** | **Yes** (within $\mathrm{GL}_2(\mathbb{Z})$) | Conditional on $\mathrm{GL}_2(\mathbb{Z})$ carrier |
 
 ### Conclusion
-The transition from M1 to the 2-torus and return sterility is **structurally solid**. It withstands extreme adversarial scrutiny because it is supported symmetrically by both an algebraic channel (discrete register) and a dynamical channel (toral phase flow).
+The M1 $\to \mathbb{T}^2 / \mathrm{GL}_2(\mathbb{Z})$ transition is **not** a pure derivation from finite verification records alone. Finite automata, finite graphs, and 1D circles are rigorously ruled out in Lean 4.30 from supporting aperiodic hyperbolic automorphisms, and Channel II provides an independent finite-register path. However, selecting the smooth 2-torus $\mathbb{T}^2$ over non-smooth compact symbolic/profinite spaces (Cantor sets, solenoids) remains an explicit topological/smoothness modeling assumption that must be stated transparently to external referees.
