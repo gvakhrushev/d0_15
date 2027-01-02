@@ -3422,3 +3422,28 @@ This section removes the coordinate-ray restriction of §9.44 completely on the 
 
 **Honest scope:** This eliminates the coordinate-ray restriction of §9.44 for arbitrary $b \in \mathbb{R}^{16}$ across the entire open-interior observer-dominated double-cone $\mathcal{C}_{\mathrm{obs}} \subset \mathbb{R}^4$ (which includes all pure observer couplings $c_n > 0$ with $|c_\eta| < c_n$, and their negations) on all 18 real roots of $q(s)$ along the straight Cayley segment. Indefinite coupling vectors outside $\mathcal{C}_{\mathrm{obs}}$ (where the Lorentzian $\eta$-channels dominate or cancel the observer channels with opposite signs), site-dependent configurations, and other segments/supports remain open; `full_affine_stationarity` remains open and `GR_closed=false`.
 
+
+## 9.46. Full-signature coupling space $\mathbb{R}^4$: arbitrary $b \in \mathbb{R}^{16}$ obstruction on the Zariski-open dense set $\{\det Q_c^{(12)}(s_*) \neq 0\}$ (Lean 4 + 15 canonical rays)
+
+This section removes **both** the coordinate-ray restriction (§9.44) **and** the observer-dominated double-cone restriction (§9.45), upgrading the arbitrary-$b \in \mathbb{R}^{16}$ four-channel obstruction to the **entire Zariski-open dense subset**
+\[
+\mathcal{U}(s_*) = \bigl\{ c = (c_{\eta,\mathrm{adj}}, c_{\eta,\mathrm{opp}}, c_{n,\mathrm{adj}}, c_{n,\mathrm{opp}}) \in \mathbb{R}^4 : \det Q_c^{(12)}(s_*) \neq 0 \bigr\} \subset \mathbb{R}^4
+\]
+for arbitrary (including pure Lorentzian $\eta$ and indefinite) signatures across all 70 complex / 18 real roots $s_*$ of $q(s)$.
+
+**Lean 4 formalization & exact modular certificate:**
+- Lean 4: [`03_FORMALIZATION/D0/Geometry/CriticalSolderHessianObstruction.lean`](../../03_FORMALIZATION/D0/Geometry/CriticalSolderHessianObstruction.lean) (`hasDerivAt_quadForm_directional`, `symmetric_quadForm_stationary_imp_mulVec_zero`, and Theorem 9 `four_channel_full_signature_obstruction_at_simple_root`; 0 `sorry`, 0 custom `axiom`, 0 `native_decide`).
+- Certificate: [`certificates/a4d_rational_segment_all18_indefinite_pencil_check.py`](certificates/a4d_rational_segment_all18_indefinite_pencil_check.py) (pinned output [`certificates/a4d_rational_segment_all18_indefinite_pencil_results.json`](certificates/a4d_rational_segment_all18_indefinite_pencil_results.json), verified over both good primes $p_1 = 1000033$ and $p_2 = 1000037$).
+
+1. **Full directional translation stationarity replaces positivity (Theorem 9).** For any symmetric $N \times N$ matrix $Q_c$ representing $b \mapsto I_c(s_*, b)$, full directional stationarity $\left.\frac{d}{dt}\right|_{t=0} I_c(s_*, b + t u) = 0$ for all $u \in \mathbb{R}^N$ forces $Q_c b = 0$ (`symmetric_quadForm_stationary_imp_mulVec_zero`) with **no sign or definiteness assumption** on $Q_c$. Whenever $\ker Q_c(s_*) \subseteq \{w : R_{\mathrm{adj}}(s_*, w) = 0 \land R_{\mathrm{opp}}(s_*, w) = 0\}$ — which holds whenever the gauge-fixed $12 \times 12$ block $Q_c^{(12)}(s_*)$ (indices `4..15`) is invertible, because $\operatorname{im} G(s_*) \subseteq \ker Q_c(s_*)$ has dimension 4 (§9.44) — we immediately obtain $R_{\mathrm{adj}}(s_*, b) = 0$ and $R_{\mathrm{opp}}(s_*, b) = 0$, hence $\partial_s I_c(s_*, b) = 0$ by the product rule, and the strict base link-Euler obstruction of Theorem 4 (`simple_root_critical_line_obstruction`) excludes every nonzero critical coframe $\Theta \in \ker H(s_*)$.
+2. **Zariski-openness & 15 canonical rays certified across all 70 roots of $q(s)$.** Since $\det Q_c^{(12)}(s_*)$ is a homogeneous degree-12 polynomial in $c \in \mathbb{R}^4$, certifying $\det Q_c^{(12)}(s_*) \neq 0$ at even a single ray proves that $\mathcal{U}(s_*)$ is Zariski-open and dense in $\mathbb{R}^4$ (its complement is a proper degree-12 algebraic hypersurface $D_{12}(s_*) \subset \mathbb{R}^4$). Beyond Zariski density, the modular certificate verifies $\gcd(\det Q_c^{(12)}(s), q(s)) = 1$ over both $p_1 = 1000033$ and $p_2 = 1000037$ for **all 15 canonical coupling rays** (4 pure channels + 11 cone-boundary and indefinite rays), including:
+   - Pure channels: `(1,0,0,0)`, `(0,1,0,0)`, `(0,0,1,0)`, `(0,0,0,1)`;
+   - Pure Lorentzian $\eta$-plane (indefinite): `(1,1,0,0)`, `(1,-1,0,0)`;
+   - Indefinite observer difference & sum: `(0,0,1,-1)`, `(0,0,1,1)`;
+   - Cone boundary: `(1,1,1,1)`, `(-1,-1,1,1)`, `(1,-1,1,1)`;
+   - Mixed indefinite / $\eta$-dominated: `(1,1,1,-1)`, `(1,-1,1,-1)`, `(2,0,1,0)`, `(0,2,0,1)`.
+   On every one of these 15 rays, $\operatorname{rank} Q_c(s_*) = 12$ and $\ker Q_c(s_*) = \operatorname{im} G(s_*)$ at **all 70 complex / 18 real roots** of $q(s)$, so Theorem 9 rules out every nonzero homogeneous coframe $\Theta$ and every homogeneous translation $b \in \mathbb{R}^{16}$ simultaneously.
+
+**Honest scope:** This closes the full four-channel homogeneous stationarity problem on the entire real open straight Cayley segment $s \in \mathbb{R} \setminus \{0\}$ for arbitrary nonzero homogeneous coframe $\Theta$, arbitrary homogeneous translation $b \in \mathbb{R}^{16}$, and every coupling vector $c \in \mathcal{U}(s_*)$ (Zariski-open dense in $\mathbb{R}^4$, including all 15 certified rays spanning every signature class). Only the measure-zero degree-12 discriminant hypersurface $\{\det Q_c^{(12)}(s_*) = 0\} \subset \mathbb{R}^4$ (where $Q_c(s_*)$ develops a physical translation kernel beyond $\operatorname{im} G(s_*)$), site-dependent configurations, and other segments/supports remain open; `full_affine_stationarity` remains open and `GR_closed=false`.
+
+

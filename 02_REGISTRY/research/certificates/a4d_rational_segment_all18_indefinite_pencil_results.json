@@ -1,0 +1,421 @@
+{
+  "certificate": "a4d_rational_segment_all18_indefinite_pencil",
+  "segment": "G(s) = A_seed + s*(A_chart - A_seed), rho=1, t=0, u=8/3, support-5 chart point",
+  "cofactor_degree": 70,
+  "good_primes": [
+    1000033,
+    1000037
+  ],
+  "modular_proofs": [
+    {
+      "prime": 1000033,
+      "q_lc_mod_p": 215794,
+      "gauge_block0_invertible_mod_q": true,
+      "all_15_coupling_rays_invertible_mod_q": true,
+      "coupling_rays": [
+        {
+          "name": "pure_eta_adj",
+          "c": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "regime": "indefinite_pure_channel",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "pure_eta_opp",
+          "c": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "regime": "indefinite_pure_channel",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "pure_n_adj",
+          "c": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "regime": "observer_cone",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "pure_n_opp",
+          "c": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "regime": "observer_cone",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "eta_adj_plus_opp",
+          "c": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "regime": "indefinite_pure_eta_plane",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "eta_adj_minus_opp",
+          "c": [
+            1,
+            -1,
+            0,
+            0
+          ],
+          "regime": "indefinite_pure_eta_plane",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "obs_adj_minus_opp",
+          "c": [
+            0,
+            0,
+            1,
+            -1
+          ],
+          "regime": "indefinite_observer_diff",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "obs_adj_plus_opp",
+          "c": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "regime": "observer_cone",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "cone_boundary_all_pos",
+          "c": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "regime": "cone_boundary",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "cone_boundary_eta_neg",
+          "c": [
+            -1,
+            -1,
+            1,
+            1
+          ],
+          "regime": "cone_boundary",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "cone_boundary_eta_mixed",
+          "c": [
+            1,
+            -1,
+            1,
+            1
+          ],
+          "regime": "cone_boundary",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "indef_eta_sum_obs_diff",
+          "c": [
+            1,
+            1,
+            1,
+            -1
+          ],
+          "regime": "indefinite_mixed",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "indef_eta_diff_obs_diff",
+          "c": [
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "regime": "indefinite_mixed",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "indef_eta_dom_adj",
+          "c": [
+            2,
+            0,
+            1,
+            0
+          ],
+          "regime": "indefinite_eta_dominated",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "indef_eta_dom_opp",
+          "c": [
+            0,
+            2,
+            0,
+            1
+          ],
+          "regime": "indefinite_eta_dominated",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        }
+      ]
+    },
+    {
+      "prime": 1000037,
+      "q_lc_mod_p": 496745,
+      "gauge_block0_invertible_mod_q": true,
+      "all_15_coupling_rays_invertible_mod_q": true,
+      "coupling_rays": [
+        {
+          "name": "pure_eta_adj",
+          "c": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "regime": "indefinite_pure_channel",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "pure_eta_opp",
+          "c": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "regime": "indefinite_pure_channel",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "pure_n_adj",
+          "c": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "regime": "observer_cone",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "pure_n_opp",
+          "c": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "regime": "observer_cone",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "eta_adj_plus_opp",
+          "c": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "regime": "indefinite_pure_eta_plane",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "eta_adj_minus_opp",
+          "c": [
+            1,
+            -1,
+            0,
+            0
+          ],
+          "regime": "indefinite_pure_eta_plane",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "obs_adj_minus_opp",
+          "c": [
+            0,
+            0,
+            1,
+            -1
+          ],
+          "regime": "indefinite_observer_diff",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "obs_adj_plus_opp",
+          "c": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "regime": "observer_cone",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "cone_boundary_all_pos",
+          "c": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "regime": "cone_boundary",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "cone_boundary_eta_neg",
+          "c": [
+            -1,
+            -1,
+            1,
+            1
+          ],
+          "regime": "cone_boundary",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "cone_boundary_eta_mixed",
+          "c": [
+            1,
+            -1,
+            1,
+            1
+          ],
+          "regime": "cone_boundary",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "indef_eta_sum_obs_diff",
+          "c": [
+            1,
+            1,
+            1,
+            -1
+          ],
+          "regime": "indefinite_mixed",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "indef_eta_diff_obs_diff",
+          "c": [
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "regime": "indefinite_mixed",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "indef_eta_dom_adj",
+          "c": [
+            2,
+            0,
+            1,
+            0
+          ],
+          "regime": "indefinite_eta_dominated",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        },
+        {
+          "name": "indef_eta_dom_opp",
+          "c": [
+            0,
+            2,
+            0,
+            1
+          ],
+          "regime": "indefinite_eta_dominated",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_eq_im_G": true
+        }
+      ]
+    }
+  ],
+  "theorems_proved_over_Q": {
+    "all_15_canonical_rays_rank12_exact_gauge_kernel_at_all_70_roots": true,
+    "zariski_open_dense_full_signature_obstruction_for_arbitrary_b_all_18_real_roots": true
+  }
+}
