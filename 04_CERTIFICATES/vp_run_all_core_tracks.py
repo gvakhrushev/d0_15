@@ -89,11 +89,14 @@ CORE_TRACK_CERTIFICATES: list[tuple[str, str]] = [
     ("NCMat", "vp_noncommutative_matrix_propinquity.py"),
     ("NCCont", "vp_noncommutative_continuum_convergence.py"),
     ("GaussFlux", "vp_discrete_gauss_flux_refutation.py"),
+    ("NCTgt", "vp_noncommutative_continuum_target.py"),
     ("Deg6Wrd", "vp_double_null_degree6_ward_closure.py"),
     ("Cl10Yuk", "vp_clifford10_s3_yukawa_bridge.py"),
     ("ADMWard", "vp_nonlinear_adm_ward_bridge.py"),
     ("S3Jarl", "vp_s3_jarlskog_cp_and_rank_one.py"),
     ("LorKrn", "vp_lorentzian_twisted_krein_triple.py"),
+    ("ACKrnHg", "vp_almost_commutative_krein_higgs.py"),
+    ("LiqHaar", "vp_liquid_haar_continuum_limit.py"),
 ]
 
 
