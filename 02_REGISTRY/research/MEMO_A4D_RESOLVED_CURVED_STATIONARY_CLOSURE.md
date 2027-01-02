@@ -3372,3 +3372,27 @@ This section upgrades §9.42 from a naked-star link-Euler obstruction to a **ful
 
 **Honest scope:** This closes the full four-channel homogeneous stationarity problem on the entire real open straight Cayley segment $s \in \mathbb{R} \setminus \{0\}$ for arbitrary nonzero homogeneous coframe $\Theta$, arbitrary $c \in \mathbb{R}^4$, and any matched-ray translation $b_0 = t e_0$ ($t \in \mathbb{R}$). It does **not** exclude arbitrary non-matched translations $b \in \mathbb{R}^{16}$, site-dependent configurations, or other supports/segments; `full_affine_stationarity` remains open and `GR_closed=false`.
 
+
+## 9.44. All 16 coordinate translation rays, exact 4D affine gauge covariance, and rank-12 channel Hessians across all 70 roots of $q(s)$
+
+This section generalizes §9.43 from the single matched translation ray $b_0 = t e_0$ to **all 16 coordinate homogeneous translation rays** $b_r = t e_a$ ($r, a \in \{0,1,2,3\}$) and establishes the **exact 4D affine gauge kernel and rank-12 nondegeneracy** of all four $16 \times 16$ channel Hessians $Q_j(s)$ across **all 70 complex (and all 18 real) roots** of the degree-70 cofactor $q(s)$.
+
+**Exact modular certificate:** [`certificates/a4d_rational_segment_all18_16rays_and_gauge_kernel_check.py`](certificates/a4d_rational_segment_all18_16rays_and_gauge_kernel_check.py) (pinned output [`certificates/a4d_rational_segment_all18_16rays_and_gauge_kernel_results.json`](certificates/a4d_rational_segment_all18_16rays_and_gauge_kernel_results.json), pure standard-library exact arithmetic in $\mathbb{F}_p[s]/(q(s))$ over both good primes $p_1 = 1000033$, $p_2 = 1000037$).
+
+1. **All 16 coordinate translation rays force $c = 0$ at all 70 roots of $q(s)$.** For every role $r \in \{0,1,2,3\}$ and Lorentz coordinate $a \in \{0,1,2,3\}$, the $4 \times 4$ same-role translation-Euler submatrix $R_{4\times 4}^{(r)}(s, e_a)$ on rows `[4r, 4r+1, 4r+2, 4r+3]` satisfies
+   \[
+   \gcd\!\bigl(\det R_{4\times 4}^{(r)}(s, e_a),\, q(s)\bigr) = 1 \quad \text{in } \mathbb{F}_p[s]
+   \]
+   for both $p_1 = 1000033$ (`q_lc_mod_p = 215794`) and $p_2 = 1000037$ (`q_lc_mod_p = 496745`). By the Modular Coprimality Criterion, $\operatorname{rank} R_{16\times 4}^{(r,a)}(s_*) = 4$ at every complex root $s_*$ of $q(s)$. Hence along any of the 16 coordinate rays $b_r = t e_a$ ($t \neq 0$), the four necessary same-role translation Euler equations force $c = (0,0,0,0)$, and the naked-star link-Euler obstruction of §9.42 excludes any nonzero homogeneous coframe $\Theta$ on $\mathbb{R} \setminus \{0\}$.
+2. **Exact 4D affine gauge covariance.** The homogeneous affine gauge map $G(s) : \mathbb{R}^4 \to \mathbb{R}^{16}$, $G(s)_{(r,a),k} = (I - U_r(s))_{a,k}$, has invertible role-0 block $I - U_0(s)$ modulo $q(s)$ over both primes, so $\operatorname{rank} G(s_*) = 4$ at all 70 roots. Across all 6 faces $(r,s)$, the exact affine gauge covariance identity
+   \[
+   t_{rs}(G(s)\xi) = (I - P_{rs}(s))\xi
+   \]
+   holds identically in $\mathbb{F}_p[s]/(q(s))$, forcing the joint residual $R_{p_1,p_2}(s, G(s)\xi) = 0$ identically for all 30 ordered distinct face pairs.
+3. **Rank-12 nondegeneracy on the physical translation quotient $\mathbb{R}^{16} / \operatorname{im} G(s)$.** Deleting the 4 gauge-fixing rows/columns of role 0 leaves $12 \times 12$ symmetric matrices $Q_j^{(12)}(s)$ (indices `4..15`) that are invertible modulo $q(s)$ for all four channels $j \in \{I_{\eta,\text{adj}}, I_{\eta,\text{opp}}, I_{n,\text{adj}}, I_{n,\text{opp}}\}$ and both good primes. Therefore, at **all 70 complex / 18 real roots** of $q(s)$:
+   \[
+   \operatorname{rank} Q_j(s_*) = 12, \qquad \ker Q_j(s_*) = \operatorname{im} G(s_*).
+   \]
+   Every nonzero physical translation class $[b] \in \mathbb{R}^{16}/\operatorname{im} G(s_*)$ is strictly nondegenerate in every individual channel Hessian $Q_j(s_*)$.
+
+**Honest scope:** This closes the full four-channel homogeneous stationarity problem on $\mathbb{R} \setminus \{0\}$ along all 16 coordinate translation rays (and $b \in \operatorname{im} G(s_*)$) for arbitrary nonzero homogeneous $\Theta$ and $c \in \mathbb{R}^4$, and rules out any degenerate physical-translation kernel in any individual channel $Q_j(s_*)$ at all 70 roots of $q(s)$. Arbitrary general linear combinations $b \in \mathbb{R}^{16} \setminus \operatorname{im} G(s_*)$ (where the four channel forms are simultaneously active with canceling coefficients $c \in \mathbb{R}^4$), site-dependent configurations, and other segments/supports remain open; `full_affine_stationarity` remains open and `GR_closed=false`.
