@@ -54,6 +54,7 @@ import D0.Geometry.CurvedDiracContinuumPropinquity
 import D0.Geometry.SpectralTruncationPropinquity
 import D0.Gauge.CommutingSMGaugeAndSpinDiracWard
 import D0.Gauge.AlbertSMGlobalGroupEmbedding
+import D0.Spectral.IntegerFibonacciDixmierBridge
 
 /-!
 # D0 Tier-1 Referee Spine & 2026 Cutting-Edge Bridge Entry Target
