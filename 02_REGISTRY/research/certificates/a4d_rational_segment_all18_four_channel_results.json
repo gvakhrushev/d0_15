@@ -1,0 +1,69 @@
+{
+  "certificate": "a4d_rational_segment_all18_four_channel",
+  "segment": "G(s) = A_seed + s*(A_chart - A_seed), rho=1, t=0, u=8/3, support-5 chart point",
+  "cofactor_degree": 70,
+  "good_primes": [
+    1000033,
+    1000037
+  ],
+  "modular_proofs": [
+    {
+      "prime": 1000033,
+      "q_lc_mod_p": 215794,
+      "cayley_denominators_coprime_to_q": true,
+      "nonzero_row_count": 16,
+      "matched_ray_channel_values_coprime_to_q": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "winning_4_rows": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "winning_4_row_labels": [
+        "b_0_e0",
+        "b_0_e1",
+        "b_0_e2",
+        "b_0_e3"
+      ],
+      "rank_4_at_all_70_roots_of_q": true,
+      "gcd_all_minors_deg_if_failed": 0
+    },
+    {
+      "prime": 1000037,
+      "q_lc_mod_p": 496745,
+      "cayley_denominators_coprime_to_q": true,
+      "nonzero_row_count": 16,
+      "matched_ray_channel_values_coprime_to_q": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "winning_4_rows": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "winning_4_row_labels": [
+        "b_0_e0",
+        "b_0_e1",
+        "b_0_e2",
+        "b_0_e3"
+      ],
+      "rank_4_at_all_70_roots_of_q": true,
+      "gcd_all_minors_deg_if_failed": 0
+    }
+  ],
+  "theorems_proved_over_Q": {
+    "cayley_denominators_coprime_to_q": true,
+    "affine_euler_response_rank_4_at_all_70_roots_of_q": true,
+    "matched_ray_forces_c_eq_0_for_all_t_ne_0_at_all_18_real_roots": true,
+    "full_four_channel_no_go_on_matched_ray_all_nonzero_real_open_chart_s": true
+  }
+}

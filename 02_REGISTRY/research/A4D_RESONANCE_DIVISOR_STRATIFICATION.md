@@ -182,6 +182,21 @@ New Lean 4 module [`03_FORMALIZATION/D0/Geometry/ResonanceMobiusCurveKernel.lean
 
 Related recent literature pointers noted for future characteristic-zero completeness and synthetic-limit attacks: *Computing $A$-resultants via direct images* (`arXiv:2602.14657v2`, Dec 2026) and *Stability of Synthetic Timelike Ricci Bounds under $C^0$-Limits* (`arXiv:2605.03172`, Aug 2026).
 
+## 2027-01-01 checkpoint (Wave 7): pinned 5-scan exhaustive slice completeness (`60/60`, `0` extra hits)
+
+New reproducible certificate [`certificates/a4d_resonance_codim3_completeness_scans_check.py`](certificates/a4d_resonance_codim3_completeness_scans_check.py) (pinned output [`certificates/a4d_resonance_codim3_completeness_scans_results.json`](certificates/a4d_resonance_codim3_completeness_scans_results.json)) extends the Wave 5 exhaustive slice scans to **five independent slices** across three primes $p \equiv 1 \pmod 4$ and two slice coordinates:
+
+| Prime $\mathbb{F}_p$ | Slice $z_3$ | Points scanned $(p-1)^3$ | Known intersections | Hits ($\operatorname{rank} M_+ \le 10$) | Extra hits |
+|---|---:|---:|---:|---:|---:|
+| $\mathbb{F}_{29}$ (`i=12`) | `3` | `21952` | `12` | `12` | `0` |
+| $\mathbb{F}_{41}$ (`i=9`) | `3` | `64000` | `12` | `12` | `0` |
+| $\mathbb{F}_{29}$ (`i=12`) | `5` | `21952` | `12` | `12` | `0` |
+| $\mathbb{F}_{41}$ (`i=9`) | `5` | `64000` | `12` | `12` | `0` |
+| $\mathbb{F}_{53}$ (`i=30`) | `3` | `140608` | `12` | `12` | `0` |
+| **Total** | — | **`312512`** | **`60`** | **`60`** | **`0`** |
+
+**Honest scope:** Across 312,512 scanned points in $(\mathbb{F}_p^\times)^3$, all 60 points of $\operatorname{rank} M_+ \le 10$ are accounted for by the 12 $C$-curves and 6 Möbius $D$-curves (`0` extra hits). This strongly supports completeness of the 18-curve union in $V(I_{11}(M_+))$, while a characteristic-zero Gröbner/resultant completeness proof over $\mathbb{C}$ remains open. `GR_closed=false`.
+
 ## Reproduction
 
 The broader theoretical continuation is specified in [`A4D_THEORY_CLOSURE_HANDOFF.md`](A4D_THEORY_CLOSURE_HANDOFF.md). It connects the open resonance geometry to exact stationary existence, response uniformity, and the designated nonlinear Einstein limit; it does not change this task's algebraic terminal or certify those downstream steps.
@@ -193,4 +208,5 @@ python3 02_REGISTRY/research/certificates/a4d_sd_asd_reduction_check.py
 python3 02_REGISTRY/research/certificates/a4d_resonance_fitting_and_residual_rank22_check.py --check
 python3 02_REGISTRY/research/certificates/a4d_resonance_codim3_curve_family_check.py --check
 python3 02_REGISTRY/research/certificates/a4d_resonance_codim3_mobius_6curves_check.py --check
+python3 02_REGISTRY/research/certificates/a4d_resonance_codim3_completeness_scans_check.py --check
 ```

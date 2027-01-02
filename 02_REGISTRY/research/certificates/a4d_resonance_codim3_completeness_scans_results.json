@@ -1,0 +1,59 @@
+{
+  "certificate": "a4d_resonance_codim3_completeness_scans",
+  "scans": [
+    {
+      "extra_count": 0,
+      "hit_count": 12,
+      "i_mod_p": 12,
+      "known_count": 12,
+      "points_scanned": 21952,
+      "prime": 29,
+      "z3": 3
+    },
+    {
+      "extra_count": 0,
+      "hit_count": 12,
+      "i_mod_p": 9,
+      "known_count": 12,
+      "points_scanned": 64000,
+      "prime": 41,
+      "z3": 3
+    },
+    {
+      "extra_count": 0,
+      "hit_count": 12,
+      "i_mod_p": 12,
+      "known_count": 12,
+      "points_scanned": 21952,
+      "prime": 29,
+      "z3": 5
+    },
+    {
+      "extra_count": 0,
+      "hit_count": 12,
+      "i_mod_p": 9,
+      "known_count": 12,
+      "points_scanned": 64000,
+      "prime": 41,
+      "z3": 5
+    },
+    {
+      "extra_count": 0,
+      "hit_count": 12,
+      "i_mod_p": 30,
+      "known_count": 12,
+      "points_scanned": 140608,
+      "prime": 53,
+      "z3": 3
+    }
+  ],
+  "scope_note": "Exhaustive finite-field slice scans at fixed z_3 over F_29, F_41, and F_53. Strongly supports completeness of the 18-curve union (12 C-curves + 6 D-curves) in V(I_11(M_+)); does not yet constitute a characteristic-zero / resultant proof of global irreducible-component completeness over C.",
+  "status": "CERTIFIED_EXHAUSTIVE_SLICE_COMPLETENESS_5_SCANS",
+  "totals": {
+    "scan_count": 5,
+    "total_extra_hits": 0,
+    "total_hits_found": 60,
+    "total_known_expected": 60,
+    "total_points_scanned": 312512
+  }
+}

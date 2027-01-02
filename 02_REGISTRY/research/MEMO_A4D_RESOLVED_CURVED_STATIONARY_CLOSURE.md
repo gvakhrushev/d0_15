@@ -3344,3 +3344,31 @@ This section answers the pre-registered strongest attack of §§9.39–9.40 over
    - `stationary_homotopy_action_invariance` (the §9.33 fixed-metric stationary homotopy invariance theorem) and `fold_counterexample_connected_not_constant` (explicit $S_{\text{fold}}(q,y) = y^3 - 3qy$ showing sharpness of the fixed-$Q$ fibre hypothesis).
 
 **Honest scope:** This closes the naked-star stationarity question on the entire real open segment $s \neq 0$ and answers the §9.40 kernel-invertibility hook affirmatively. For the full four-channel action $S = S_{\widehat\star} + \sum c_j I_j$, the nonzero link-Euler derivative pins the coframe scale $c^2$ to the four-channel segment derivative at any of the 18 roots (a 1-parameter scale match, not yet a full 24-link + 16-translation stationarity proof). `full_affine_stationarity` remains open and `GR_closed=false`.
+
+## 9.43. Upgrade to full four-channel affine Euler obstruction on all 18 real roots (matched translation ray)
+
+This section upgrades §9.42 from a naked-star link-Euler obstruction to a **full four-channel action obstruction** for any nonzero homogeneous coframe $\Theta$, any channel coefficients $c = (c_0, c_1, c_2, c_3) \in \mathbb{R}^4$, and any matched-ray homogeneous translation $b_0 = t e_0,\; b_1 = b_2 = b_3 = 0$ ($t \in \mathbb{R}$) across all real open-chart points $s \in \mathbb{R} \setminus \{0\}$ of the straight Cayley segment $G(s) = A_{\text{seed}} + s(A_{\text{chart}} - A_{\text{seed}})$.
+
+**Exact modular certificate:** [`certificates/a4d_rational_segment_all18_four_channel_check.py`](certificates/a4d_rational_segment_all18_four_channel_check.py) (pinned output [`certificates/a4d_rational_segment_all18_four_channel_results.json`](certificates/a4d_rational_segment_all18_four_channel_results.json), pure standard-library exact arithmetic in $\mathbb{F}_p[s] / (q(s))$ over both good primes $p_1 = 1000033$, $p_2 = 1000037$).
+
+1. **Quadratic homogeneous structure & quotient-ring inversion.** On a homogeneous background with site-independent links $U_r(s)$ and translations $b_r \in \mathbb{R}^4$, each of the four channels $I_j(s, b)$ ($j \in \{I_{\eta,\text{adj}}, I_{\eta,\text{opp}}, I_{n,\text{adj}}, I_{n,\text{opp}}\}$) is a homogeneous quadratic form in $b$:
+   \[
+   I_j(s, b) = 16 \sum_{\substack{p_1 \neq p_2 \\ \mathrm{cls}(p_1,p_2)=\mathrm{cls}(j)}} R_{p_1,p_2}(s, b)^T G_j R_{p_1,p_2}(s, b),
+   \]
+   with $R_{p_1,p_2}$ linear in $b$. All four Cayley denominators $\det(I \pm A_r(s)/2)$ are invertible modulo $q(s)$ in $\mathbb{F}_p[s]$ (confirmed by extended Euclidean inversion for both good primes), and all four matched-ray channel scalars $I_j(s, e_0)$ are individually coprime to $q(s)$.
+2. **Full column rank 4 on role-0 affine Euler rows alone.** Evaluating the exact $16 \times 4$ homogeneous translation Euler response matrix
+   \[
+   R_{16\times 4}(s)_{(r,a), j} = \frac{1}{2t}\,\frac{\partial I_j}{\partial b_{r,a}}(s, t e_0)
+   \]
+   in $\mathbb{F}_p[s]/(q(s))$ yields 16/16 nonzero rows at both primes. Moreover, the **first four rows alone** (`b_0_e0`, `b_0_e1`, `b_0_e2`, `b_0_e3`, indices `[0, 1, 2, 3]`) satisfy
+   \[
+   \gcd\!\bigl(\det R_{4\times 4}(s),\, q(s)\bigr) = 1 \quad \text{in } \mathbb{F}_p[s]
+   \]
+   for both $p_1 = 1000033$ (`q_lc_mod_p = 215794`) and $p_2 = 1000037$ (`q_lc_mod_p = 496745`). By the Modular Coprimality Criterion, $\det R_{4\times 4}(s)$ and $q(s)$ are coprime in $\mathbb{Q}[s]$, so $\operatorname{rank} R_{16\times 4}(s_*) = 4$ at **all 70 complex roots** — hence **all 18 real roots** — of $q(s)$.
+3. **Full four-channel no-go on $\mathbb{R} \setminus \{0\}$ (matched ray).**
+   - If $t \neq 0$, the four necessary role-0 translation Euler equations $R_{4\times 4}(s_*)\, c = 0$ uniquely force $c = (0,0,0,0)$, reducing the link Euler equation to the naked star $S_{\widehat\star}$, which is strictly nonzero on every nonzero critical coframe $\Theta \in \ker H(s_*)$ by §9.42.
+   - If $t = 0$ ($b = 0$), $\nabla_U I_j(s_*, 0) = 0$ identically (quadratic in $b$), so the link Euler equation again reduces directly to $S_{\widehat\star}$, strictly nonzero by §9.42.
+   - For all other real open-chart points $s \in \mathbb{R} \setminus \{0\}$ not a root of $q(s)$, $\det H(s) \neq 0$ forces $\Theta = 0$ (§§9.39–9.40).
+
+**Honest scope:** This closes the full four-channel homogeneous stationarity problem on the entire real open straight Cayley segment $s \in \mathbb{R} \setminus \{0\}$ for arbitrary nonzero homogeneous coframe $\Theta$, arbitrary $c \in \mathbb{R}^4$, and any matched-ray translation $b_0 = t e_0$ ($t \in \mathbb{R}$). It does **not** exclude arbitrary non-matched translations $b \in \mathbb{R}^{16}$, site-dependent configurations, or other supports/segments; `full_affine_stationarity` remains open and `GR_closed=false`.
+
