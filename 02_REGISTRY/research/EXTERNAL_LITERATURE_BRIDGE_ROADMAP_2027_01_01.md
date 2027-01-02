@@ -110,12 +110,29 @@ All three target Lean 4.30 bridge modules are implemented, registered in `02_REG
 
 ## 4. Verification & Reproducibility
 
-Run the companion exact finite certificate and repository validation suite from the repository root:
+Run the companion exact finite certificates and repository validation suite from the repository root:
 
 ```sh
 python3 -B -W error 04_CERTIFICATES/vp_external_literature_bridges.py
+python3 -B -W error 04_CERTIFICATES/vp_cutting_edge_2026_bridges.py
 python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py
 python3 -B tools/validate_repo.py
 python3 -B tools/check_status_board.py
 python3 -B tools/gr_assembly.py check
 ```
+
+---
+
+## 5. Cutting-Edge 2025–2026 Breakthrough Modules (Round 2 Integration)
+
+Companion exact certificate: `04_CERTIFICATES/vp_cutting_edge_2026_bridges.py` (`CutEdge26` in `04_CERTIFICATES/vp_run_all_core_tracks.py`). Epistemic boundary remains unchanged (`GR_closed=false`, `0/16` externally accepted obligations).
+
+1. **`D0.Condensed.LightSolidMModules`** ([LightSolidMModules.lean](../../03_FORMALIZATION/D0/Condensed/LightSolidMModules.lean)) — *Condensed Mathematics & Functional Analysis* (`arXiv:2607.10721v1`, `arXiv:2609.28433v1`, `arXiv:2605.03658v1`):
+   - Constructs the exact ring `ColumnFiniteIntMat` ($M$, column-finite $\mathbb{N} \times \mathbb{N}$ integer matrices) with verified associativity, identity, and distributivity (`mul_assoc`, `one_mul`, `mul_one`, `left_distrib`, `right_distrib`), the right $M$-module action on $\prod_{\mathbb{N}} \mathbb{Z}$ (`solidRightAct_one`, `solidRightAct_mul`), the left $M$-module action on $\bigoplus_{\mathbb{N}} \mathbb{Z}$ (`finSuppLeftAct`), exact duality adjointness (`solid_pairing_adjoint`), and column-$\ell^1$-contractive unit-ball preservation (`solidRightAct_preserves_linf_ball`, `isColL1Contractive_mul`) matching $\mathsf{Ban}_{\mathbb{C}}^{\le 1}$ / dualisable condensed $C^*$-modules.
+2. **`D0.Geometry.NoncommutativeDiracPropinquity`** ([NoncommutativeDiracPropinquity.lean](../../03_FORMALIZATION/D0/Geometry/NoncommutativeDiracPropinquity.lean), Parts 4–6) — *Spectral Propinquity Beyond Equicontinuity* (`arXiv:2607.01681v3`, `arXiv:2610.05952v1`):
+   - Proves the volume-independent $\ell^2$ operator-norm bound `dirac4D_comm_mulScalar_l2_opNorm_bound` ($\|[D_4, M_a]\psi\|_{\ell^2}^2 \le 256 G^2 \|\psi\|_{\ell^2}^2$), the matrix twisted commutator Leibniz identity and unitary-twist multiplicative law (`matTwistedComm_leibniz_identity`, `unitaryTwist_mul`), and the hyperbolic Anosov Fibonacci $\mathrm{SL}(2,\mathbb{Z})$ matrix theorem (`anosovFibMat_det_and_trace`, `anosov_fibonacci_adapted_weight_compensates`) showing how adapted weights compensate exponential growth beyond equicontinuity.
+3. **`D0.Condensed.LorentzianGromovSyntheticEinstein`** ([LorentzianGromovSyntheticEinstein.lean](../../03_FORMALIZATION/D0/Condensed/LorentzianGromovSyntheticEinstein.lean)) — *Lorentzian Gromov Reconstruction & Synthetic Ricci Pinning* (`arXiv:2506.10852v1`, `arXiv:2507.06836`, Christiansen 2024 warning on Lorentzian Regge mesh instability):
+   - Formalizes the operational causet quotient `CausetQuot τ` proving exact Point Distinction (`tauQuot_point_distinction`, `arXiv:2506.10852v1` Lemma 2.9) and preservation of Lorentzian time-separation axioms (`tauQuot_preserves_lorentzian_axioms`), two-sided midpoint entropic convexity pinning Ricci (`synthetic_entropic_bounds_pin_ricci`), 4D Einstein–$\Lambda$ forcing (`synthetic_ricci_pinning_forces_4d_einstein_lambda`), and Bakry–Émery reduction (`bakryEmeryRic_eq_pure_iff`).
+4. **`D0.Condensed.FiniteClockTypeIIAndCausalAction`** ([FiniteClockTypeIIAndCausalAction.lean](../../03_FORMALIZATION/D0/Condensed/FiniteClockTypeIIAndCausalAction.lean)) — *Finite Clocks → Type $\mathrm{II}_1$ Algebras & Causal Action Variational Principle* (`arXiv:2612.31257v1`, `arXiv:2601.07910v1`, `arXiv:2607.13871v1`, `arXiv:2610.05528`):
+   - Proves Type $\mathrm{II}_1$ normalized tracial state laws (`tracialState_one`, `tracialState_mul_comm`, `tracialState_pos_and_faithful`), stage-invariant AFD block-diagonal doubling (`tracialState_afdDouble_invariant`), Simmons $4^M$-level clock scaling (`simmons_clock_gap_and_max_energy`), analytic `HasDerivAt` first variation of symmetric pairwise causal action (`hasDerivAt_causalAction`), exact fixed-volume Euler–Lagrange stationarity iff constant potential (`causalAction_stationary_iff_const_potential`), and causal convexity no-return locality (`causallyConvex_no_return`).
+

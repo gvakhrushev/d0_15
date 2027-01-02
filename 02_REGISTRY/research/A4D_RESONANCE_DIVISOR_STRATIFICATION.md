@@ -131,6 +131,17 @@ The task remains open for absolute geometric factorization and exact higher-codi
 
 This is the holomorphic square symbol `A(z)`. The Hodge positivity/even-rank consequence is explicitly restricted to the physical unit torus and does not automatically transfer to the physical conjugated slot `[A(z)|C(bar z)]`. The memo makes no response, residue, stationary-sheet, continuum, or physical-carrier claim. The rejected phase-count law is recorded only as refuted by #314; no replacement count rule is proposed.
 
+## 2027-01-01 checkpoint: codimension-2 generic rank-22 & Fitting-locus bound (`dim V(I_11) <= 1`)
+
+Two new exact, zero-sorry/zero-assumption verifications close the codimension-2 generic rank question on the conjugate complete intersection `V(P_+, P_-) = V(R, Q)` and formalize the chiral Hodge split in Lean 4:
+
+1. **Exact modular good-reduction certificate** [`certificates/a4d_resonance_fitting_and_residual_rank22_check.py`](certificates/a4d_resonance_fitting_and_residual_rank22_check.py) (pinned output [`certificates/a4d_resonance_fitting_and_residual_rank22_results.json`](certificates/a4d_resonance_fitting_and_residual_rank22_results.json)), independently verified over two primes $p_1 = 1000033$ ($i \equiv 649529$) and $p_2 = 1000037$ ($i \equiv 320900$):
+   - **Residual scheme $V(R, Q)$ on fiber $(z_2, z_3) = (2, 3)$**: $E_{RQ}(z_1) = \mathrm{Res}_{z_0}(R, Q)$ has exact raw degree `54` ($z_1^6 \cdot \tilde{E}_{RQ}(z_1)$, `stripped_deg = 48`). All six diagonal $11\times 11$ minors (`M_plus_m33/m66/m99`, `M_minus_m33/m66/m99`) have strictly unsaturated raw resultant degrees `74–80 < 109` and `gcd_with_E_RQ_deg = 0`, proving every point of $V(R, Q) \cap \{z_2=2, z_3=3\} \cap (\mathbb{C}^\times)^4$ has chiral ranks `(11, 11)` and full rank `22` (nullity `2`).
+   - **Chiral Fitting ideal $I_{11}(M_\pm)$ across all 6 coordinate-pair slices `{(z_a, z_b) = (5, 7)}`**: every slice (`fix_0_1`, `fix_0_2`, `fix_0_3`, `fix_1_2`, `fix_1_3`, `fix_2_3`) uses 3 strictly unsaturated $11\times 11$ minors (raw resultant degrees `74–86 < 109`) with `gcd_degree = 0`. This certifies $\dim V(I_{11}(M_\pm)) \le 1$ in $(\mathbb{C}^\times)^4$: **no 2-dimensional complex stratum of rank $\le 21$ or $\le 20$ exists anywhere in $(\mathbb{C}^\times)^4$**, and **every irreducible 2-dimensional component of $V(P_+, P_-)$ has generic rank 22 (nullity 2)**.
+2. **Lean 4 formalization** [`03_FORMALIZATION/D0/Geometry/ResonanceDivisorChiralSplit.lean`](../../03_FORMALIZATION/D0/Geometry/ResonanceDivisorChiralSplit.lean) (0 `sorry`, 0 custom `axiom`, 0 `native_decide`): proves exact chiral projector off-diagonalization (`A Ω + Ω A = 0 ⇒ P₊ A P₊ = 0 ∧ P₋ A P₋ = 0`), block-chiral determinant factorization (`det A = det M * det N`), chiral rank additivity (`rank A = rank M + rank N`), unit-torus Hermitian doubling (`N = Mᴴ ⇒ rank A = 2 * rank M` and `det A = ‖det M‖² ≥ 0`), off-torus odd-rank refutation (`rank A = 23`), and the chiral rank-22 refutation of nullity 4.
+
+The task remains `IN_PROGRESS / OPEN` solely for the **codimension $\ge 3$ curve-component completeness** ($\dim \le 1$ locus $V(I_{11}(M_+)) \cup V(I_{11}(M_-))$) and its exact curve-by-curve rank drops; `GR_closed=false` is unchanged.
+
 ## Reproduction
 
 The broader theoretical continuation is specified in [`A4D_THEORY_CLOSURE_HANDOFF.md`](A4D_THEORY_CLOSURE_HANDOFF.md). It connects the open resonance geometry to exact stationary existence, response uniformity, and the designated nonlinear Einstein limit; it does not change this task's algebraic terminal or certify those downstream steps.
@@ -139,4 +150,5 @@ The broader theoretical continuation is specified in [`A4D_THEORY_CLOSURE_HANDOF
 python3 02_REGISTRY/research/certificates/a4d_resonance_divisor_slice_check.py
 python3 02_REGISTRY/research/certificates/a4d_hodge_structural_review_check.py
 python3 02_REGISTRY/research/certificates/a4d_sd_asd_reduction_check.py
+python3 02_REGISTRY/research/certificates/a4d_resonance_fitting_and_residual_rank22_check.py --check
 ```

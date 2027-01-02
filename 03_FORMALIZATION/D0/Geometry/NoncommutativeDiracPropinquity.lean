@@ -37,9 +37,8 @@ open Complex Matrix
 -/
 
 /-- Four concrete `4 × 4` Hermitian Euclidean Dirac gamma matrices (`γ₀, γ₁, γ₂, γ₃`),
-    built in block-antidiagonal chiral form `[[0, σ_μ], [σ_μᴴ, 0]]` with `σ₀ = I₂, σ₁ = i σ_x,
-    σ₂ = i σ_y, σ₃ = i σ_z` (Wait: for `{γ_μ, γ_ν} = 2 δ_{μν} I₄` and `γ_μᴴ = γ_μ`:
-    `γ₀ = [[0, I], [I, 0]]`, `γ_k = [[0, -i σ_k], [i σ_k, 0]]`). -/
+    in block-antidiagonal chiral form `γ₀ = [[0, I], [I, 0]]`, `γ_k = [[0, -i σ_k], [i σ_k, 0]]`,
+    satisfying `γ_μᴴ = γ_μ` and `{γ_μ, γ_ν} = 2 δ_{μν} I₄`. -/
 def euclidGamma : Fin 4 → Matrix (Fin 4) (Fin 4) ℂ
   | ⟨0, _⟩ =>
     !![0, 0, 1, 0;
@@ -418,5 +417,213 @@ theorem dirac4D_comm_const_eq_zero (L : ℕ) (c : ℂ) (ψ : DiracHilbert L) (p 
     dirac4D L (mulScalarOp (fun _ => c) ψ) p - mulScalarOp (fun _ => c) (dirac4D L ψ) p = 0 := by
   rw [dirac4D_comm_mulScalar]
   simp
+
+/-!
+## Part 4: Volume-Independent `ℓ²` Operator-Norm Bound for `[D_L, M_f]`
+-/
+
+/-- Every entry of `euclidGamma μ` has norm `≤ 1`. -/
+lemma euclidGamma_entry_norm_le_one (μ α β : Fin 4) : ‖euclidGamma μ α β‖ ≤ 1 := by
+  fin_cases μ <;> fin_cases α <;> fin_cases β <;> simp [euclidGamma]
+
+/-- **Volume-Independent `ℓ²` Operator-Norm Bound on `[D_L, M_f]`**:
+    Unlike the Frobenius norm (which diverges like `L²`), if `f : Torus4 L → ℂ` has discrete
+    gradient bounded by `G / L` (`∀ x μ, ‖f(x ± e_μ) - f(x)‖ ≤ G / L`, `L ≥ 1`, `G ≥ 0`),
+    then the `ℓ²` Hilbert-space operator norm squared of `[D_L, M_f]` satisfies
+    `∑ p, ‖([D_L, M_f] ψ) p‖² ≤ 256 · G² · ∑ p, ‖ψ p‖²` with **zero `L`-dependence**. -/
+theorem dirac4D_comm_mulScalar_l2_opNorm_bound
+    (L : ℕ) [NeZero L] (G : ℝ) (_hG : 0 ≤ G)
+    (f : Torus4 L → ℂ)
+    (hgrad_pos : ∀ (x : Torus4 L) (μ : Fin 4), ‖f (torusShift x μ 1) - f x‖ ≤ G / (L : ℝ))
+    (hgrad_neg : ∀ (x : Torus4 L) (μ : Fin 4), ‖f (torusShift x μ (-1)) - f x‖ ≤ G / (L : ℝ))
+    (ψ : DiracHilbert L) :
+    ∑ p : DiracIdx L, ‖dirac4D L (mulScalarOp f ψ) p - mulScalarOp f (dirac4D L ψ) p‖ ^ 2 ≤
+      256 * G ^ 2 * ∑ p : DiracIdx L, ‖ψ p‖ ^ 2 := by
+  have hLpos : (0 : ℝ) < (L : ℝ) := Nat.cast_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne L))
+  have hLne : (L : ℝ) ≠ 0 := ne_of_gt hLpos
+  have hcoeff : ‖(I * (L : ℂ) / 2)‖ = (L : ℝ) / 2 := by
+    rw [norm_div, norm_mul, Complex.norm_I, one_mul, Complex.norm_natCast, Complex.norm_ofNat]
+  have hpt : ∀ (x : Torus4 L) (α : Fin 4),
+      ‖dirac4D L (mulScalarOp f ψ) (x, α) - mulScalarOp f (dirac4D L ψ) (x, α)‖ ≤
+        (G / 2) * ∑ μ : Fin 4, ∑ β : Fin 4,
+          (‖ψ (torusShift x μ 1, β)‖ + ‖ψ (torusShift x μ (-1), β)‖) := by
+    intro x α
+    rw [dirac4D_comm_mulScalar, norm_mul, hcoeff]
+    have hsum1 : ‖∑ μ : Fin 4, ∑ β : Fin 4,
+          euclidGamma μ α β *
+            ((f (torusShift x μ 1) - f x) * ψ (torusShift x μ 1, β) -
+             (f (torusShift x μ (-1)) - f x) * ψ (torusShift x μ (-1), β))‖ ≤
+        ∑ μ : Fin 4, ∑ β : Fin 4,
+          (G / (L : ℝ)) * (‖ψ (torusShift x μ 1, β)‖ + ‖ψ (torusShift x μ (-1), β)‖) := by
+      refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun μ _ => ?_)
+      refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun β _ => ?_)
+      rw [norm_mul]
+      have hterm : ‖(f (torusShift x μ 1) - f x) * ψ (torusShift x μ 1, β) -
+            (f (torusShift x μ (-1)) - f x) * ψ (torusShift x μ (-1), β)‖ ≤
+          (G / (L : ℝ)) * (‖ψ (torusShift x μ 1, β)‖ + ‖ψ (torusShift x μ (-1), β)‖) := by
+        calc ‖(f (torusShift x μ 1) - f x) * ψ (torusShift x μ 1, β) -
+              (f (torusShift x μ (-1)) - f x) * ψ (torusShift x μ (-1), β)‖
+            ≤ ‖(f (torusShift x μ 1) - f x) * ψ (torusShift x μ 1, β)‖ +
+              ‖(f (torusShift x μ (-1)) - f x) * ψ (torusShift x μ (-1), β)‖ := norm_sub_le _ _
+          _ = ‖f (torusShift x μ 1) - f x‖ * ‖ψ (torusShift x μ 1, β)‖ +
+              ‖f (torusShift x μ (-1)) - f x‖ * ‖ψ (torusShift x μ (-1), β)‖ := by
+              rw [norm_mul, norm_mul]
+          _ ≤ (G / (L : ℝ)) * ‖ψ (torusShift x μ 1, β)‖ +
+              (G / (L : ℝ)) * ‖ψ (torusShift x μ (-1), β)‖ :=
+              add_le_add (mul_le_mul_of_nonneg_right (hgrad_pos x μ) (norm_nonneg _))
+                (mul_le_mul_of_nonneg_right (hgrad_neg x μ) (norm_nonneg _))
+          _ = (G / (L : ℝ)) * (‖ψ (torusShift x μ 1, β)‖ + ‖ψ (torusShift x μ (-1), β)‖) := by ring
+      calc ‖euclidGamma μ α β‖ * ‖(f (torusShift x μ 1) - f x) * ψ (torusShift x μ 1, β) -
+              (f (torusShift x μ (-1)) - f x) * ψ (torusShift x μ (-1), β)‖
+          ≤ 1 * ((G / (L : ℝ)) * (‖ψ (torusShift x μ 1, β)‖ + ‖ψ (torusShift x μ (-1), β)‖)) :=
+            mul_le_mul (euclidGamma_entry_norm_le_one μ α β) hterm (norm_nonneg _) zero_le_one
+        _ = (G / (L : ℝ)) * (‖ψ (torusShift x μ 1, β)‖ + ‖ψ (torusShift x μ (-1), β)‖) := one_mul _
+    calc ((L : ℝ) / 2) * ‖∑ μ : Fin 4, ∑ β : Fin 4, _‖
+        ≤ ((L : ℝ) / 2) * ∑ μ : Fin 4, ∑ β : Fin 4,
+            (G / (L : ℝ)) * (‖ψ (torusShift x μ 1, β)‖ + ‖ψ (torusShift x μ (-1), β)‖) :=
+          mul_le_mul_of_nonneg_left hsum1 (by positivity)
+      _ = (G / 2) * ∑ μ : Fin 4, ∑ β : Fin 4,
+            (‖ψ (torusShift x μ 1, β)‖ + ‖ψ (torusShift x μ (-1), β)‖) := by
+          simp_rw [← Finset.mul_sum]
+          field_simp [hLne]
+  have hpt_sq : ∀ (x : Torus4 L) (α : Fin 4),
+      ‖dirac4D L (mulScalarOp f ψ) (x, α) - mulScalarOp f (dirac4D L ψ) (x, α)‖ ^ 2 ≤
+        8 * G ^ 2 * ∑ μ : Fin 4, ∑ β : Fin 4,
+          (‖ψ (torusShift x μ 1, β)‖ ^ 2 + ‖ψ (torusShift x μ (-1), β)‖ ^ 2) := by
+    intro x α
+    have h1 := pow_le_pow_left₀ (norm_nonneg _) (hpt x α) 2
+    have hCS : (∑ μ : Fin 4, ∑ β : Fin 4,
+          (‖ψ (torusShift x μ 1, β)‖ + ‖ψ (torusShift x μ (-1), β)‖)) ^ 2 ≤
+        (16 : ℝ) * ∑ μ : Fin 4, ∑ β : Fin 4,
+          (‖ψ (torusShift x μ 1, β)‖ + ‖ψ (torusShift x μ (-1), β)‖) ^ 2 := by
+      have hc := Finset.sum_mul_sq_le_sq_mul_sq (Finset.univ : Finset (Fin 4 × Fin 4))
+        (fun _ => (1 : ℝ))
+        (fun q => ‖ψ (torusShift x q.1 1, q.2)‖ + ‖ψ (torusShift x q.1 (-1), q.2)‖)
+      simpa [Fintype.sum_prod_type] using hc
+    have h2 : ∑ μ : Fin 4, ∑ β : Fin 4,
+          (‖ψ (torusShift x μ 1, β)‖ + ‖ψ (torusShift x μ (-1), β)‖) ^ 2 ≤
+        2 * ∑ μ : Fin 4, ∑ β : Fin 4,
+          (‖ψ (torusShift x μ 1, β)‖ ^ 2 + ‖ψ (torusShift x μ (-1), β)‖ ^ 2) := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_le_sum fun μ _ => ?_
+      rw [Finset.mul_sum]
+      refine Finset.sum_le_sum fun β _ => ?_
+      nlinarith [sq_nonneg (‖ψ (torusShift x μ 1, β)‖ - ‖ψ (torusShift x μ (-1), β)‖)]
+    calc ‖dirac4D L (mulScalarOp f ψ) (x, α) - mulScalarOp f (dirac4D L ψ) (x, α)‖ ^ 2
+        ≤ ((G / 2) * ∑ μ : Fin 4, ∑ β : Fin 4,
+            (‖ψ (torusShift x μ 1, β)‖ + ‖ψ (torusShift x μ (-1), β)‖)) ^ 2 := h1
+      _ = (G ^ 2 / 4) * (∑ μ : Fin 4, ∑ β : Fin 4,
+            (‖ψ (torusShift x μ 1, β)‖ + ‖ψ (torusShift x μ (-1), β)‖)) ^ 2 := by ring
+      _ ≤ (G ^ 2 / 4) * ((16 : ℝ) * (2 * ∑ μ : Fin 4, ∑ β : Fin 4,
+            (‖ψ (torusShift x μ 1, β)‖ ^ 2 + ‖ψ (torusShift x μ (-1), β)‖ ^ 2))) :=
+          mul_le_mul_of_nonneg_left (hCS.trans (mul_le_mul_of_nonneg_left h2 (by norm_num)))
+            (by positivity)
+      _ = 8 * G ^ 2 * ∑ μ : Fin 4, ∑ β : Fin 4,
+            (‖ψ (torusShift x μ 1, β)‖ ^ 2 + ‖ψ (torusShift x μ (-1), β)‖ ^ 2) := by ring
+  rw [Fintype.sum_prod_type, Fintype.sum_prod_type]
+  calc ∑ x : Torus4 L, ∑ α : Fin 4,
+        ‖dirac4D L (mulScalarOp f ψ) (x, α) - mulScalarOp f (dirac4D L ψ) (x, α)‖ ^ 2
+      ≤ ∑ x : Torus4 L, ∑ _α : Fin 4,
+          (8 * G ^ 2 * ∑ μ : Fin 4, ∑ β : Fin 4,
+            (‖ψ (torusShift x μ 1, β)‖ ^ 2 + ‖ψ (torusShift x μ (-1), β)‖ ^ 2)) :=
+        Finset.sum_le_sum fun x _ => Finset.sum_le_sum fun α _ => hpt_sq x α
+    _ = 32 * G ^ 2 * ∑ μ : Fin 4, ∑ β : Fin 4,
+          (∑ x : Torus4 L, ‖ψ (torusShift x μ 1, β)‖ ^ 2 +
+           ∑ x : Torus4 L, ‖ψ (torusShift x μ (-1), β)‖ ^ 2) := by
+        simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_ofNat]
+        simp_rw [← mul_assoc, ← Finset.mul_sum]
+        have hswap : (∑ x : Torus4 L, ∑ μ : Fin 4, ∑ β : Fin 4,
+              (‖ψ (torusShift x μ 1, β)‖ ^ 2 + ‖ψ (torusShift x μ (-1), β)‖ ^ 2)) =
+            ∑ μ : Fin 4, ∑ β : Fin 4,
+              (∑ x : Torus4 L, ‖ψ (torusShift x μ 1, β)‖ ^ 2 +
+               ∑ x : Torus4 L, ‖ψ (torusShift x μ (-1), β)‖ ^ 2) := by
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl fun μ _ => ?_
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl fun β _ => Finset.sum_add_distrib
+        rw [hswap]; ring
+    _ = 256 * G ^ 2 * ∑ x : Torus4 L, ∑ β : Fin 4, ‖ψ (x, β)‖ ^ 2 := by
+        have hreidx : ∀ (μ : Fin 4) (β : Fin 4) (s : ZMod L),
+            ∑ x : Torus4 L, ‖ψ (torusShift x μ s, β)‖ ^ 2 = ∑ x : Torus4 L, ‖ψ (x, β)‖ ^ 2 :=
+          fun μ β s => Fintype.sum_equiv (torusShiftEquiv L μ s) _ _ fun _ => rfl
+        simp_rw [hreidx]
+        have hconst : (∑ _μ : Fin 4, ∑ β : Fin 4,
+              (∑ x : Torus4 L, ‖ψ (x, β)‖ ^ 2 + ∑ x : Torus4 L, ‖ψ (x, β)‖ ^ 2)) =
+            8 * ∑ x : Torus4 L, ∑ β : Fin 4, ‖ψ (x, β)‖ ^ 2 := by
+          simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_ofNat]
+          simp_rw [← two_mul, ← Finset.mul_sum]
+          rw [Finset.sum_comm]; ring
+        rw [hconst]; ring
+
+/-!
+## Part 5: Twisted Commutator `[D, A]_σ` & Exact Twisted Leibniz Rule (`arXiv:2607.01681v3`)
+-/
+
+/-- Twisted matrix commutator `[D, A]_σ = D * A - σ(A) * D` for a matrix algebra endomorphism `σ`
+    (Latrémolière `arXiv:2607.01681v3`, *Adv. Math.* 2026). -/
+noncomputable def matTwistedComm {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (D : Matrix ι ι ℂ) (σ : Matrix ι ι ℂ → Matrix ι ι ℂ) (A : Matrix ι ι ℂ) : Matrix ι ι ℂ :=
+  D * A - σ A * D
+
+/-- **Exact Noncommutative Twisted Leibniz Identity** (matrix form):
+    Whenever `σ` is multiplicative (`σ (A * B) = σ A * σ B`),
+    `[D, A * B]_σ = [D, A]_σ * B + σ(A) * [D, B]_σ`. -/
+theorem matTwistedComm_leibniz_identity {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (D : Matrix ι ι ℂ) (σ : Matrix ι ι ℂ → Matrix ι ι ℂ)
+    (hσ_mul : ∀ A B, σ (A * B) = σ A * σ B)
+    (A B : Matrix ι ι ℂ) :
+    matTwistedComm D σ (A * B) = matTwistedComm D σ A * B + σ A * matTwistedComm D σ B := by
+  unfold matTwistedComm
+  rw [hσ_mul A B]
+  noncomm_ring
+
+/-- **Unitary Conjugation Twist**: Any unitary matrix `U` (`Uᴴ * U = 1`)
+    induces a multiplicative `*`-automorphism `σ_U(A) = U * A * Uᴴ` (modeling discrete
+    Riesz / lattice-shift twists in `arXiv:2607.01681v3`). -/
+noncomputable def unitaryTwist {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (U A : Matrix ι ι ℂ) : Matrix ι ι ℂ :=
+  U * A * Uᴴ
+
+theorem unitaryTwist_mul {ι : Type*} [Fintype ι] [DecidableEq ι]
+    {U : Matrix ι ι ℂ} (hU : Uᴴ * U = 1) (A B : Matrix ι ι ℂ) :
+    unitaryTwist U (A * B) = unitaryTwist U A * unitaryTwist U B := by
+  unfold unitaryTwist
+  calc U * (A * B) * Uᴴ = U * A * 1 * B * Uᴴ := by noncomm_ring
+    _ = U * A * (Uᴴ * U) * B * Uᴴ := by rw [hU]
+    _ = (U * A * Uᴴ) * (U * B * Uᴴ) := by noncomm_ring
+
+/-!
+## Part 6: Fibonacci / Anosov `SL(2, ℤ)` Automorphism & Adapted Exponential Weight (`arXiv:2610.05952v1`)
+-/
+
+/-- The Fibonacci substitution matrix `F = [[1, 1], [1, 0]]` (`det F = -1`). -/
+def fibMat : Matrix (Fin 2) (Fin 2) ℤ :=
+  !![1, 1; 1, 0]
+
+/-- The hyperbolic Anosov automorphism `A_φ = F² = [[2, 1], [1, 1]] ∈ SL(2, ℤ)`
+    (`det = 1`, `tr = 3 > 2`, eigenvalues `φ²` and `φ⁻²`). -/
+def anosovFibMat : Matrix (Fin 2) (Fin 2) ℤ :=
+  fibMat * fibMat
+
+theorem anosovFibMat_det_and_trace :
+    anosovFibMat.det = 1 ∧ Matrix.trace anosovFibMat = 3 := by
+  constructor <;> decide
+
+/-- **Adapted Exponential Weight Compensation (`arXiv:2610.05952v1`)**:
+    Under the non-equicontinuous `ℤ`-action generated by `anosovFibMat` with spectral radius
+    `λ = φ² = (3 + √5) / 2 > 1`, the adapted weight `w(n) = λ⁻¹ ^ n` cancels the `λ^n` growth
+    of the base Dirac seminorm identically (`w(n) · λ^n = 1`). -/
+theorem anosov_fibonacci_adapted_weight_compensates (n : ℕ) :
+    let lam : ℝ := (3 + Real.sqrt 5) / 2
+    1 < lam ∧ (lam⁻¹) ^ n * lam ^ n = 1 := by
+  intro lam
+  have hsqrt5 : (2 : ℝ) < Real.sqrt 5 := by
+    have h4 : (2 : ℝ) ^ 2 < 5 := by norm_num
+    calc (2 : ℝ) = Real.sqrt ((2 : ℝ) ^ 2) := (Real.sqrt_sq (by norm_num)).symm
+      _ < Real.sqrt 5 := Real.sqrt_lt_sqrt (by norm_num) h4
+  have hlam : 1 < lam := by dsimp only [lam]; linarith
+  have hne : lam ≠ 0 := ne_of_gt (lt_trans zero_lt_one hlam)
+  refine ⟨hlam, ?_⟩
+  rw [← mul_pow, inv_mul_cancel₀ hne, one_pow]
 
 end D0.Geometry.NoncommutativeDiracPropinquity

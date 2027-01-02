@@ -8,6 +8,7 @@ import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic
 
 /-!
@@ -794,7 +795,7 @@ theorem einsteinHilbertDensity_homotopy_bound
 
 
 /-!
-## Part 3: General Non-Diagonal `n × n` & 4D Matrix Jacobi Formula and Analytic Einstein–Hilbert Variation
+## Part 4b: General Non-Diagonal `n × n` & 4D Matrix Jacobi Formula and Analytic Einstein–Hilbert Variation
 -/
 
 /-- Product-rule derivative at `t = 0` for any finite product of affine functions `a i + t * b i`. -/
@@ -1180,5 +1181,157 @@ theorem einstein_hilbert_stationarity_iff_tensor_einstein_fin4
     exact sub_eq_zero.mp hE_zero
   · intro heq δg _
     rw [heq, sub_self, Matrix.zero_mul, Matrix.trace_zero, mul_zero]
+
+/-!
+## Part 6: Closed 4-Torus Discrete Stokes Theorem, Palatini Boundary-Term Vanishing & Integrated 4D Action Stationarity
+-/
+
+/-- Discrete 4-torus `(ℤ / L ℤ)⁴` carrying periodic 4D metric and curvature fields. -/
+abbrev Torus4 (L : ℕ) := Fin 4 → ZMod L
+
+/-- Periodic lattice shift in coordinate direction `μ : Fin 4`. -/
+def torusShift {L : ℕ} (x : Torus4 L) (μ : Fin 4) : Torus4 L :=
+  x + Pi.single μ (1 : ZMod L)
+
+/-- Forward finite-difference derivative in coordinate direction `μ : Fin 4`. -/
+def fwdDiff {L : ℕ} (f : Torus4 L → ℝ) (μ : Fin 4) (x : Torus4 L) : ℝ :=
+  f (torusShift x μ) - f x
+
+/-- Discrete divergence of a 4-vector field `W` on the periodic 4-torus `Torus4 L`. -/
+def discreteDiv {L : ℕ} (W : Torus4 L → Fin 4 → ℝ) (x : Torus4 L) : ℝ :=
+  ∑ μ : Fin 4, fwdDiff (fun y => W y μ) μ x
+
+/-- **Exact Discrete Telescoping on `Torus4 L`**:
+    For every scalar field `f : Torus4 L → ℝ` and direction `μ : Fin 4`, the sum of forward
+    differences over the closed periodic 4-torus vanishes identically. -/
+theorem sum_fwdDiff_eq_zero {L : ℕ} [NeZero L] (f : Torus4 L → ℝ) (μ : Fin 4) :
+    ∑ x : Torus4 L, fwdDiff f μ x = 0 := by
+  unfold fwdDiff torusShift
+  rw [Finset.sum_sub_distrib]
+  have hshift : (∑ x : Torus4 L, f (x + Pi.single μ (1 : ZMod L))) = ∑ x : Torus4 L, f x :=
+    Fintype.sum_equiv (Equiv.addRight (Pi.single μ (1 : ZMod L))) _ _ fun _ => rfl
+  rw [hshift, sub_self]
+
+/-- **Discrete Stokes / Divergence Theorem on the Closed 4-Torus**:
+    The integral (sum) of any discrete divergence `∑ μ, Δ_μ W^μ(x)` over `Torus4 L` is
+    identically zero without imposing boundary assumptions. -/
+theorem sum_discreteDiv_eq_zero {L : ℕ} [NeZero L] (W : Torus4 L → Fin 4 → ℝ) :
+    ∑ x : Torus4 L, discreteDiv W x = 0 := by
+  unfold discreteDiv
+  rw [Finset.sum_comm]
+  refine Finset.sum_eq_zero fun μ _ => ?_
+  exact sum_fwdDiff_eq_zero (fun y => W y μ) μ
+
+/-- **Integrated 4D Closed-Torus Einstein–Hilbert + `Λ` Action Variation (Palatini Boundary Term Derived Zero)**:
+    For any periodic field of non-diagonal Lorentzian metrics `g : Torus4 L → Matrix (Fin 4) (Fin 4) ℝ`
+    (`(g x).det < 0`), any metric variation field `δg`, and any differentiable Ricci family
+    `Ric_curve` whose metric-weighted Palatini variation `√(-det g(x)) tr(g(x)⁻¹ δRic(x))` is a
+    discrete divergence `discreteDiv W x`, the global integrated action
+    `S_EH(t) = ∑ x, √(-det(g x + t • δg x)) * (tr((g x + t • δg x)⁻¹ * Ric_curve x t) - 2 Λ)`
+    has exact calculus derivative at `t = 0` equal to
+    `∑ x, √(-det(g x)) * tr((Ric_curve x 0 - (1/2) R₀(x) g(x) + Λ g(x)) * (-g(x)⁻¹ δg(x) g(x)⁻¹))`,
+    with the Palatini boundary term provably annihilated by `sum_discreteDiv_eq_zero`. -/
+theorem hasDerivAt_integrated_torus_einstein_hilbert_action {L : ℕ} [NeZero L]
+    (g δg : Torus4 L → Matrix (Fin 4) (Fin 4) ℝ)
+    (hneg : ∀ x : Torus4 L, (g x).det < 0)
+    (Ric_curve : Torus4 L → ℝ → Matrix (Fin 4) (Fin 4) ℝ)
+    (δRic : Torus4 L → Matrix (Fin 4) (Fin 4) ℝ)
+    (hRic : ∀ x i j, HasDerivAt (fun t : ℝ => Ric_curve x t i j) (δRic x i j) 0)
+    (W : Torus4 L → Fin 4 → ℝ)
+    (hPalatini : ∀ x : Torus4 L,
+      Real.sqrt (-(g x).det) * Matrix.trace ((g x)⁻¹ * δRic x) = discreteDiv W x)
+    (Λ : ℝ) :
+    HasDerivAt
+      (fun t : ℝ => ∑ x : Torus4 L,
+        Real.sqrt (-(g x + t • δg x).det) *
+          (Matrix.trace ((g x + t • δg x)⁻¹ * Ric_curve x t) - 2 * Λ))
+      (∑ x : Torus4 L,
+        Real.sqrt (-(g x).det) *
+          Matrix.trace
+            ((Ric_curve x 0 - ((1 / 2 : ℝ) * Matrix.trace ((g x)⁻¹ * Ric_curve x 0)) • g x + Λ • g x) *
+              (-(g x)⁻¹ * δg x * (g x)⁻¹)))
+      0 := by
+  have hsite : ∀ x : Torus4 L,
+      HasDerivAt
+        (fun t : ℝ => Real.sqrt (-(g x + t • δg x).det) *
+          (Matrix.trace ((g x + t • δg x)⁻¹ * Ric_curve x t) - 2 * Λ))
+        (Real.sqrt (-(g x).det) *
+          Matrix.trace
+            ((Ric_curve x 0 - ((1 / 2 : ℝ) * Matrix.trace ((g x)⁻¹ * Ric_curve x 0)) • g x + Λ • g x) *
+              (-(g x)⁻¹ * δg x * (g x)⁻¹)) +
+          discreteDiv W x) 0 := by
+    intro x
+    have hdet_ne : (g x).det ≠ 0 := ne_of_lt (hneg x)
+    have hvol := hasDerivAt_lorentz_sqrt_neg_det_fin4 (g x) (δg x) (hneg x)
+    have hR := (hasDerivAt_trace_inv_mul_ricci (g x) (δg x) hdet_ne
+      (Ric_curve x) (δRic x) (hRic x)).sub_const (2 * Λ)
+    have hprod := hvol.mul hR
+    have h0_vol : Real.sqrt (-(g x + (0 : ℝ) • δg x).det) = Real.sqrt (-(g x).det) := by simp
+    have h0_inv : (g x + (0 : ℝ) • δg x)⁻¹ = (g x)⁻¹ := by simp
+    have hginv : g x * (g x)⁻¹ = 1 := Matrix.mul_nonsing_inv (g x) (isUnit_iff_ne_zero.mpr hdet_ne)
+    have htr_g : Matrix.trace (g x * (-(g x)⁻¹ * δg x * (g x)⁻¹)) = -Matrix.trace ((g x)⁻¹ * δg x) := by
+      have hmul : g x * (-(g x)⁻¹ * δg x * (g x)⁻¹) = -(δg x * (g x)⁻¹) := by
+        calc g x * (-(g x)⁻¹ * δg x * (g x)⁻¹)
+            = -((g x * (g x)⁻¹) * (δg x * (g x)⁻¹)) := by noncomm_ring
+          _ = -(δg x * (g x)⁻¹) := by rw [hginv, Matrix.one_mul]
+      rw [hmul, Matrix.trace_neg, Matrix.trace_mul_comm (δg x) (g x)⁻¹]
+    have htr_ric : Matrix.trace (Ric_curve x 0 * (-(g x)⁻¹ * δg x * (g x)⁻¹)) =
+        Matrix.trace ((-(g x)⁻¹ * δg x * (g x)⁻¹) * Ric_curve x 0) :=
+      Matrix.trace_mul_comm _ _
+    convert hprod using 1
+    rw [h0_vol, h0_inv, ← hPalatini x]
+    have hlin : Matrix.trace
+        ((Ric_curve x 0 - ((1 / 2 : ℝ) * Matrix.trace ((g x)⁻¹ * Ric_curve x 0)) • g x + Λ • g x) *
+          (-(g x)⁻¹ * δg x * (g x)⁻¹)) =
+        Matrix.trace ((-(g x)⁻¹ * δg x * (g x)⁻¹) * Ric_curve x 0) +
+          (1 / 2 : ℝ) * (Matrix.trace ((g x)⁻¹ * Ric_curve x 0) - 2 * Λ) *
+            Matrix.trace ((g x)⁻¹ * δg x) := by
+      rw [Matrix.add_mul, Matrix.sub_mul, Matrix.trace_add, Matrix.trace_sub,
+          Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_smul, Matrix.trace_smul,
+          smul_eq_mul, smul_eq_mul, htr_g, htr_ric]
+      ring
+    rw [hlin]
+    ring
+  have hsum := HasDerivAt.fun_sum (u := Finset.univ) fun x _ => hsite x
+  convert hsum using 1
+  rw [Finset.sum_add_distrib, sum_discreteDiv_eq_zero W, add_zero]
+
+/-- **Global-to-Local Integrated 4D Torus Stationarity ⇔ Pointwise Full 10-Component Tensor Einstein Equations**:
+    On the closed 4-torus `Torus4 L`, vanishing of the integrated Einstein–Hilbert + `Λ` + matter
+    first variation for all symmetric metric field perturbations `δg : Torus4 L → Matrix (Fin 4) (Fin 4) ℝ`
+    holds **if and only if** the full 10-component tensor Einstein field equations
+    `Ric x - (1/2) R₀(x) g(x) + Λ g(x) = κ T(x)` hold at every site `x : Torus4 L`. -/
+theorem integrated_torus_einstein_hilbert_stationarity_iff_pointwise_einstein {L : ℕ} [NeZero L]
+    (g Ric T : Torus4 L → Matrix (Fin 4) (Fin 4) ℝ)
+    (hg_symm : ∀ x, (g x).IsSymm) (hneg : ∀ x, (g x).det < 0)
+    (hRic_symm : ∀ x, (Ric x).IsSymm) (hT_symm : ∀ x, (T x).IsSymm)
+    (R0 : Torus4 L → ℝ) (Λ κ : ℝ) :
+    (∀ δg : Torus4 L → Matrix (Fin 4) (Fin 4) ℝ, (∀ x, (δg x).IsSymm) →
+      ∑ x : Torus4 L,
+        Real.sqrt (-(g x).det) *
+          Matrix.trace ((Ric x - ((1 / 2 : ℝ) * R0 x) • g x + Λ • g x - κ • T x) *
+            (-(g x)⁻¹ * δg x * (g x)⁻¹)) = 0) ↔
+    ∀ x : Torus4 L, Ric x - ((1 / 2 : ℝ) * R0 x) • g x + Λ • g x = κ • T x := by
+  constructor
+  · intro hstat x
+    rw [← einstein_hilbert_stationarity_iff_tensor_einstein_fin4 (g x) (Ric x) (T x)
+      (hg_symm x) (hneg x) (hRic_symm x) (hT_symm x) (R0 x) Λ κ]
+    intro δg_x hδg_x
+    let δg : Torus4 L → Matrix (Fin 4) (Fin 4) ℝ := fun y => if y = x then δg_x else 0
+    have hδg_symm : ∀ y, (δg y).IsSymm := by
+      intro y
+      by_cases hy : y = x
+      · simpa [δg, hy] using hδg_x
+      · simp [δg, hy, Matrix.IsSymm]
+    have hzero := hstat δg hδg_symm
+    rw [Finset.sum_eq_single x] at hzero
+    · simpa [δg] using hzero
+    · intro y _ hy
+      simp [δg, hy]
+    · intro hx
+      exact absurd (Finset.mem_univ x) hx
+  · intro heq δg _
+    refine Finset.sum_eq_zero fun x _ => ?_
+    rw [heq x, sub_self, Matrix.zero_mul, Matrix.trace_zero, mul_zero]
 
 end D0.GRClosure.ReggeHomotopyBridge

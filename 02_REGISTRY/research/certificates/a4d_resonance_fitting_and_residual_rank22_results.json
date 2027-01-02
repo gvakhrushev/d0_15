@@ -1,0 +1,335 @@
+{
+  "conclusions": {
+    "chiral_fitting_locus_I11_max_dimension": 1,
+    "codimension_2_rank_le_20_components_exist": false,
+    "codimension_2_rank_le_21_components_exist": false,
+    "residual_V_R_Q_generic_chiral_ranks": [
+      11,
+      11
+    ],
+    "residual_V_R_Q_generic_full_rank": 22
+  },
+  "inputs": {
+    "chiral_numerator_json": "a4d_resonance_divisor_chiral_numerator.json",
+    "chiral_numerator_sha256": "f4e97cfb2458d47bc3d3605687eb2297742d25ff88bb8f9e360552f6202e5f35",
+    "symbol_entries_json": "A_and_mixed_symbol_entries.json",
+    "symbol_entries_sha256": "2ea7e71d2ab0aafb447daf075e5d304eed8fe24eb89be8a40c6cb3457d87c516"
+  },
+  "primes": [
+    {
+      "all_6_coordinate_pair_fitting_slices": {
+        "fix_0_1_elim_2_keep_3": {
+          "fixed_values": [
+            5,
+            7
+          ],
+          "gcd_degree": 0,
+          "interpolation_limit": 109,
+          "minors_used": [
+            0,
+            3,
+            6
+          ],
+          "raw_resultant_degrees": {
+            "0": 74,
+            "3": 74,
+            "6": 86
+          }
+        },
+        "fix_0_2_elim_1_keep_3": {
+          "fixed_values": [
+            5,
+            7
+          ],
+          "gcd_degree": 0,
+          "interpolation_limit": 109,
+          "minors_used": [
+            0,
+            3,
+            6
+          ],
+          "raw_resultant_degrees": {
+            "0": 74,
+            "3": 86,
+            "6": 74
+          }
+        },
+        "fix_0_3_elim_1_keep_2": {
+          "fixed_values": [
+            5,
+            7
+          ],
+          "gcd_degree": 0,
+          "interpolation_limit": 109,
+          "minors_used": [
+            0,
+            3,
+            9
+          ],
+          "raw_resultant_degrees": {
+            "0": 74,
+            "3": 86,
+            "9": 74
+          }
+        },
+        "fix_1_2_elim_0_keep_3": {
+          "fixed_values": [
+            5,
+            7
+          ],
+          "gcd_degree": 0,
+          "interpolation_limit": 109,
+          "minors_used": [
+            0,
+            3,
+            6
+          ],
+          "raw_resultant_degrees": {
+            "0": 82,
+            "3": 74,
+            "6": 74
+          }
+        },
+        "fix_1_3_elim_0_keep_2": {
+          "fixed_values": [
+            5,
+            7
+          ],
+          "gcd_degree": 0,
+          "interpolation_limit": 109,
+          "minors_used": [
+            0,
+            3,
+            9
+          ],
+          "raw_resultant_degrees": {
+            "0": 82,
+            "3": 74,
+            "9": 74
+          }
+        },
+        "fix_2_3_elim_0_keep_1": {
+          "fixed_values": [
+            5,
+            7
+          ],
+          "gcd_degree": 0,
+          "interpolation_limit": 109,
+          "minors_used": [
+            0,
+            6,
+            9
+          ],
+          "raw_resultant_degrees": {
+            "0": 86,
+            "6": 74,
+            "9": 74
+          }
+        }
+      },
+      "i_mod_p": 649529,
+      "prime": 1000033,
+      "rank_at_counterexample_m1_m1_i_i": [
+        11,
+        11
+      ],
+      "rank_at_i_i_i_i": [
+        8,
+        8
+      ],
+      "residual_E_RQ_raw_deg": 54,
+      "residual_E_RQ_stripped_deg": 48,
+      "residual_E_RQ_z1_power": 6,
+      "residual_fiber_minor_checks": {
+        "M_minus_m33": {
+          "gcd_with_E_RQ_deg": 0,
+          "raw_deg": 80,
+          "stripped_deg": 76
+        },
+        "M_minus_m66": {
+          "gcd_with_E_RQ_deg": 0,
+          "raw_deg": 74,
+          "stripped_deg": 64
+        },
+        "M_minus_m99": {
+          "gcd_with_E_RQ_deg": 0,
+          "raw_deg": 74,
+          "stripped_deg": 64
+        },
+        "M_plus_m33": {
+          "gcd_with_E_RQ_deg": 0,
+          "raw_deg": 80,
+          "stripped_deg": 76
+        },
+        "M_plus_m66": {
+          "gcd_with_E_RQ_deg": 0,
+          "raw_deg": 74,
+          "stripped_deg": 64
+        },
+        "M_plus_m99": {
+          "gcd_with_E_RQ_deg": 0,
+          "raw_deg": 74,
+          "stripped_deg": 64
+        }
+      }
+    },
+    {
+      "all_6_coordinate_pair_fitting_slices": {
+        "fix_0_1_elim_2_keep_3": {
+          "fixed_values": [
+            5,
+            7
+          ],
+          "gcd_degree": 0,
+          "interpolation_limit": 109,
+          "minors_used": [
+            0,
+            3,
+            6
+          ],
+          "raw_resultant_degrees": {
+            "0": 74,
+            "3": 74,
+            "6": 86
+          }
+        },
+        "fix_0_2_elim_1_keep_3": {
+          "fixed_values": [
+            5,
+            7
+          ],
+          "gcd_degree": 0,
+          "interpolation_limit": 109,
+          "minors_used": [
+            0,
+            3,
+            6
+          ],
+          "raw_resultant_degrees": {
+            "0": 74,
+            "3": 86,
+            "6": 74
+          }
+        },
+        "fix_0_3_elim_1_keep_2": {
+          "fixed_values": [
+            5,
+            7
+          ],
+          "gcd_degree": 0,
+          "interpolation_limit": 109,
+          "minors_used": [
+            0,
+            3,
+            9
+          ],
+          "raw_resultant_degrees": {
+            "0": 74,
+            "3": 86,
+            "9": 74
+          }
+        },
+        "fix_1_2_elim_0_keep_3": {
+          "fixed_values": [
+            5,
+            7
+          ],
+          "gcd_degree": 0,
+          "interpolation_limit": 109,
+          "minors_used": [
+            0,
+            3,
+            6
+          ],
+          "raw_resultant_degrees": {
+            "0": 82,
+            "3": 74,
+            "6": 74
+          }
+        },
+        "fix_1_3_elim_0_keep_2": {
+          "fixed_values": [
+            5,
+            7
+          ],
+          "gcd_degree": 0,
+          "interpolation_limit": 109,
+          "minors_used": [
+            0,
+            3,
+            9
+          ],
+          "raw_resultant_degrees": {
+            "0": 82,
+            "3": 74,
+            "9": 74
+          }
+        },
+        "fix_2_3_elim_0_keep_1": {
+          "fixed_values": [
+            5,
+            7
+          ],
+          "gcd_degree": 0,
+          "interpolation_limit": 109,
+          "minors_used": [
+            0,
+            6,
+            9
+          ],
+          "raw_resultant_degrees": {
+            "0": 86,
+            "6": 74,
+            "9": 74
+          }
+        }
+      },
+      "i_mod_p": 320900,
+      "prime": 1000037,
+      "rank_at_counterexample_m1_m1_i_i": [
+        11,
+        11
+      ],
+      "rank_at_i_i_i_i": [
+        8,
+        8
+      ],
+      "residual_E_RQ_raw_deg": 54,
+      "residual_E_RQ_stripped_deg": 48,
+      "residual_E_RQ_z1_power": 6,
+      "residual_fiber_minor_checks": {
+        "M_minus_m33": {
+          "gcd_with_E_RQ_deg": 0,
+          "raw_deg": 80,
+          "stripped_deg": 76
+        },
+        "M_minus_m66": {
+          "gcd_with_E_RQ_deg": 0,
+          "raw_deg": 74,
+          "stripped_deg": 64
+        },
+        "M_minus_m99": {
+          "gcd_with_E_RQ_deg": 0,
+          "raw_deg": 74,
+          "stripped_deg": 64
+        },
+        "M_plus_m33": {
+          "gcd_with_E_RQ_deg": 0,
+          "raw_deg": 80,
+          "stripped_deg": 76
+        },
+        "M_plus_m66": {
+          "gcd_with_E_RQ_deg": 0,
+          "raw_deg": 74,
+          "stripped_deg": 64
+        },
+        "M_plus_m99": {
+          "gcd_with_E_RQ_deg": 0,
+          "raw_deg": 74,
+          "stripped_deg": 64
+        }
+      }
+    }
+  ],
+  "status": "CERTIFIED_EXACT_MODULAR_GOOD_REDUCTION"
+}
