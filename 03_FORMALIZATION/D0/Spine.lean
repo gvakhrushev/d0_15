@@ -44,9 +44,11 @@ import D0.Condensed.RiemannNormalCoordsAndAtlasCovariance
 import D0.Condensed.Smooth4DManifoldAtlasGR
 import D0.Condensed.ExactSchwarzschildDeSitter4D
 import D0.Condensed.ConcreteDiracLichnerowiczAndTorusObstructions
+import D0.Condensed.CausalIsoperimetryAndEinsteinMaxwell4D
 import D0.Geometry.NoncommutativeDiracPropinquity
 import D0.Geometry.NoncommutativeMatrixPropinquity
 import D0.Geometry.NoncommutativeContinuumConvergence
+import D0.Geometry.NoncommutativeContinuumTarget
 import D0.Geometry.SpectralTruncationPropinquity
 import D0.Gauge.CommutingSMGaugeAndSpinDiracWard
 import D0.Gauge.AlbertSMGlobalGroupEmbedding
