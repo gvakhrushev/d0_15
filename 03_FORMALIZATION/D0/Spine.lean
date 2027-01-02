@@ -18,8 +18,10 @@ import D0.GRClosure.RAW216ConcreteClosureBridge
 import D0.GRClosure.ReggeHomotopyBridge
 import D0.GRClosure.DiscretePalatiniCartanVariation
 import D0.GRClosure.WittenPositiveMassAndJacobiCongruence
+import D0.GRClosure.CoupledCurvedEinsteinFamily
 import D0.Condensed.CausalDiamondNetBridge
 import D0.Condensed.MeasuredOrderManifoldBridge
+import D0.Condensed.LatremoliereTrekMetricPropinquity
 import D0.Condensed.LiquidMeasureContraction
 import D0.Condensed.LightSolidMModules
 import D0.Condensed.LorentzianGromovSyntheticEinstein
