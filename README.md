@@ -1,8 +1,8 @@
 # D0 — Finite Verification Theory
 
-> **External Referee Entry**: Start with [00_CORE_PAPER/REFEREE_PACKAGE.md](00_CORE_PAPER/REFEREE_PACKAGE.md) for the self-contained 17-file Lean 4.30 verification spine and 56/56 exact finite certificates (`0 sorry`, `0 custom axiom`, `0 native_decide`).
+> **External Referee Entry**: Start with [00_CORE_PAPER/REFEREE_PACKAGE.md](00_CORE_PAPER/REFEREE_PACKAGE.md) for the self-contained 17-file Lean 4.30 verification spine and 57/57 exact finite certificates (`0 sorry`, `0 custom axiom`, `0 native_decide`).
 
-**[Scientific status · `GR_closed=false` (0/16 externally accepted obligations)](02_REGISTRY/STATUS_BOARD.md)** · [Core Paper](00_CORE_PAPER/D0_CORE_PAPER.md) · [Monograph](02_REGISTRY/frontier/D0_RESEARCH_MONOGRAPH.md) · [Literature Bridge Roadmap](02_REGISTRY/research/EXTERNAL_LITERATURE_BRIDGE_ROADMAP_2027_01_01.md) · [Agent Contract](AGENTS.md)
+**[Scientific status · `GR_closed=false` (0/16 externally accepted obligations)](02_REGISTRY/STATUS_BOARD.md)** · [Core Paper](00_CORE_PAPER/D0_CORE_PAPER.md) · [Architecture Map](00_CORE_PAPER/ARCHITECTURE_MAP.md) · [Monograph](02_REGISTRY/frontier/D0_RESEARCH_MONOGRAPH.md) · [Literature Bridge Roadmap](02_REGISTRY/research/EXTERNAL_LITERATURE_BRIDGE_ROADMAP_2027_01_01.md) · [Agent Contract](AGENTS.md)
 
 Two observers inside one physical system want to verify the same fact without relying on an unverified external catalogue. Which distinctions must the system retain so that either observer can independently repeat the check, and how far do those operational constraints determine spacetime geometry and field equations?
 
@@ -33,15 +33,15 @@ Current mathematical work targets four open bridges between the finite operation
 
 | Directory | Contents |
 |---|---|
-| `00_CORE_PAPER/` | [Core Paper](00_CORE_PAPER/D0_CORE_PAPER.md) and the 17-file [Referee Entry Package](00_CORE_PAPER/REFEREE_PACKAGE.md). |
+| `00_CORE_PAPER/` | [Core Paper](00_CORE_PAPER/D0_CORE_PAPER.md), [Architecture Map](00_CORE_PAPER/ARCHITECTURE_MAP.md), and the 17-file [Referee Entry Package](00_CORE_PAPER/REFEREE_PACKAGE.md). |
 | `01_BOOKS/` | 10-book derivation chain from admissibility (Book 00) to gravity (Book 07) and empirical tests (Books 08–09). |
-| `02_REGISTRY/` | Machine-checked registries (`claims.csv`, `assumptions.csv`, `formal_support.csv`), [STATUS_BOARD.md](02_REGISTRY/STATUS_BOARD.md), [GR Assembly](02_REGISTRY/gr_assembly/VIEW.md), and research roadmaps. |
+| `02_REGISTRY/` | Machine-checked registries (`claims.csv`, `assumptions.csv`, `formal_support.csv`), [directory index](02_REGISTRY/README.md), [STATUS_BOARD.md](02_REGISTRY/STATUS_BOARD.md), [GR Assembly](02_REGISTRY/gr_assembly/VIEW.md), and research roadmaps. |
 | `03_FORMALIZATION/` | Lean 4.30 formalization (`D0.*`), pinned [toolchain](03_FORMALIZATION/lean-toolchain), and [build guide](03_FORMALIZATION/README.md). |
 | `04_CERTIFICATES/` | Exact Python stdlib finite certificates (`vp_run_all_core_tracks.py` runs all core tracks). |
-| `05_EXPERIMENTS/` | Causal-interval checks, Newton $G$ anomaly audit, and Tier 2 empirical comparisons ([README](05_EXPERIMENTS/README.md)). |
-| `00_WORK/` | Task queue manifest, [validation budget](00_WORK/README.md#validation-budget), and [repository governance](00_WORK/GOVERNANCE.md). |
+| `05_EXPERIMENTS/` | Causal-interval checks, Newton $G$ anomaly audit, and Tier 2 empirical comparisons ([README](05_EXPERIMENTS/README.md), [External Data Manifest](05_EXPERIMENTS/EXTERNAL_DATA_MANIFEST.md)). |
+| `00_WORK/` | Task queue manifest, [validation budget](00_WORK/README.md#validation-budget), and [repository governance](GOVERNANCE.md). |
 | `90_ARCHIVE/` | Frozen historical snapshots, superseded drafts, and withdrawn comparisons. |
-| `tools/` | Validation, claim-strength linting, Lean build helpers, and `gr_assembly.py` CLI. |
+| `tools/` | Validation, claim-strength linting, architecture audit (`repo_health_audit.py`), Lean build helpers, and `gr_assembly.py` CLI ([directory index](tools/README.md)). |
 
 <a name="9-local-verification--reproducibility"></a>
 ## Reproduce a result
@@ -117,7 +117,7 @@ CSV
 
 ## Work and provenance
 
-Use [open pull requests](https://github.com/gvakhrushev/d0_15/pulls) for live assignments and [00_WORK/GOVERNANCE.md](00_WORK/GOVERNANCE.md) for execution rules.
+Use [open pull requests](https://github.com/gvakhrushev/d0_15/pulls) for live assignments and [GOVERNANCE.md](GOVERNANCE.md) for execution rules.
 
 <!-- D0-WORK-STATUS:BEGIN -->
 ### Work Queue & Control Plane

@@ -136,3 +136,23 @@ Companion exact certificate: `04_CERTIFICATES/vp_cutting_edge_2026_bridges.py` (
 4. **`D0.Condensed.FiniteClockTypeIIAndCausalAction`** ([FiniteClockTypeIIAndCausalAction.lean](../../03_FORMALIZATION/D0/Condensed/FiniteClockTypeIIAndCausalAction.lean)) — *Finite Clocks → Type $\mathrm{II}_1$ Algebras & Causal Action Variational Principle* (`arXiv:2612.31257v1`, `arXiv:2601.07910v1`, `arXiv:2607.13871v1`, `arXiv:2610.05528`):
    - Proves Type $\mathrm{II}_1$ normalized tracial state laws (`tracialState_one`, `tracialState_mul_comm`, `tracialState_pos_and_faithful`), stage-invariant AFD block-diagonal doubling (`tracialState_afdDouble_invariant`), Simmons $4^M$-level clock scaling (`simmons_clock_gap_and_max_energy`), analytic `HasDerivAt` first variation of symmetric pairwise causal action (`hasDerivAt_causalAction`), exact fixed-volume Euler–Lagrange stationarity iff constant potential (`causalAction_stationary_iff_const_potential`), and causal convexity no-return locality (`causallyConvex_no_return`).
 
+---
+
+## 6. Strategic Priority Order & Modularization Blueprint (2026–2027)
+
+### Risk Re-Ranking Across the 4 Theoretical Bottlenecks
+1. **Priority 1 — Synthetic Lorentzian Bypass of Regge Instability (Track B → Primary GR Route)**:
+   - **Critical Risk on Track A**: Snorre Christiansen (*IMA J. Numer. Anal.*, 2024) warns that Minkowski-signature Regge calculus on general 4D simplicial spacetime meshes is likely fundamentally unstable because hyperbolic PDEs resist arbitrary simplicial discretizations. Keep `ReggeHomotopyBridge.lean`'s `h_lorentz_extension` explicitly flagged as high-risk / restricted rather than blocking GR closure on it.
+   - **Primary Bypass**: Couple `VerificationCore` directly to the point-distinction causal-set quotient (`arXiv:2506.10852v1`, already seeded in `LorentzianGromovSyntheticEinstein.lean`), tie `KLEarlyReceiptRigidity` / `Cost - Info` to entropic $\mathrm{TCD}_p(K,4)$ convexity (`arXiv:2507.06836`, `arXiv:2612.06249`), and benchmark against `arXiv:2607.26672` (*Relational Quantum Causal Processes*, July 2026) on the shared barrier of jointly fixing $D=4$, the Einstein phase, and the nonlinear continuum from one autonomous dynamics.
+2. **Priority 2 — Twisted CAR Spectral Propinquity & $\mathrm{SL}(2,\mathbb{Z})$ Finite-Mode Criterion (Track C)**:
+   - Replace the volume-divergent Frobenius norm in `D0.Geometry.NoncommutativeDiracPropinquity` with an operator-norm twisted commutator $[D_L, A]_\sigma = D_L A - \sigma(A) D_L$ on a doubled CAR lattice (`arXiv:2607.01681v3`) and bind convergence of `D0.Phi` / `GoldenClockHarmonics` to Latrémolière's finite-mode criterion for hyperbolic $\mathrm{SL}(2,\mathbb{Z})$ crossed products (`arXiv:2610.05952v1`).
+3. **Priority 3 — Operational Causal Convexity & Hadamard Parametrix Locality (Track C)**:
+   - Formally connect D0's operational ban on hidden signal return (`FiniteClockTypeIIAndCausalAction.causallyConvex_no_return`) to the causal-convexity no-return condition that makes Hadamard parametrix localization work in Lorentzian signature (`arXiv:2610.05528`), rather than importing $a_2(x)$ purely as an external formula.
+
+### Lean Modularization Targets (Run Under `lake --dir=03_FORMALIZATION build D0.Spine`)
+- **Single-command spine build**: `lake --dir=03_FORMALIZATION build D0.Spine` (`03_FORMALIZATION/D0/Spine.lean`).
+- **Decompose oversized modules (>1,000 lines)** once verified with `lake`:
+  1. `ReggeHomotopyBridge.lean` → split universal 4×4 `HasDerivAt` Einstein–Hilbert variation (`EinsteinHilbertVariationFin4.lean`) out of the simplicial Regge homotopy file.
+  2. `D0/Geometry/NoncommutativeDiracPropinquity.lean` vs `D0/Condensed/NoncommutativeDiracPropinquity.lean` → separate twisted CAR operator-norm & finite-mode $\mathrm{SL}(2,\mathbb{Z})$ lemmas from the legacy Track-39 $M_2(\mathbb{R})$ tunnel file.
+  3. `CurvedSpinDiracLichnerowiczSeeleyDeWitt.lean` → isolate algebraic Lichnerowicz identities from analytic $a_2(x)$ and causal-convexity Hadamard parametrix locality.
+

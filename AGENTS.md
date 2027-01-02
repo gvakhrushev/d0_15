@@ -2,7 +2,7 @@
 
 Repository: `gvakhrushev/d0_15` · Base: `main` · Epistemic status: `GR_closed=false` (`0/16` externally accepted obligations).
 
-This file is the compact cold-start contract for any AI agent or researcher entering the repository. For full task-queue, `gr_assembly`, PR `#334` firewall, and `CONTROL`/`WORKER`/`EXPENSIVE` governance, read [00_WORK/GOVERNANCE.md](00_WORK/GOVERNANCE.md).
+This file is the compact cold-start contract for any AI agent or researcher entering the repository. For full task-queue, `gr_assembly`, PR `#334` firewall, and `CONTROL`/`WORKER`/`EXPENSIVE` governance, read [GOVERNANCE.md](GOVERNANCE.md).
 
 ## Start a D0 proof from M1 and independent verification
 
@@ -76,4 +76,4 @@ python3 -B -W error 04_CERTIFICATES/vp_run_all_core_tracks.py
 python3 -B tools/validate_repo.py && python3 -B tools/check_status_board.py && python3 -B tools/gr_assembly.py check
 ```
 
-Follow the [validation budget](00_WORK/README.md#validation-budget): prose/process edits do not require full mathematical replays; run narrow checks while iterating and full affected gates once on final inputs. For task IDs (`EXP-*`, `WRK-*`, `CTRL-*`), PR lifecycle, `#334` firewall, and `gr_assembly` bindings, see [00_WORK/GOVERNANCE.md](00_WORK/GOVERNANCE.md): dispatch via `python3 tools/task_dispatch.py TASK-ID`, and tag assembly briefs with `Assembly-Slot: OBLIGATION-ID` and `Assembly-Carrier: INTERFACE-ID`.
+Follow the [validation budget](00_WORK/README.md#validation-budget): prose/process edits do not require full mathematical replays; run narrow checks while iterating and full affected gates once on final inputs. For task IDs (`EXP-*`, `WRK-*`, `CTRL-*`), PR lifecycle, `#334` firewall, and `gr_assembly` bindings, see [GOVERNANCE.md](GOVERNANCE.md): dispatch via `python3 tools/task_dispatch.py TASK-ID`, and tag assembly briefs with `Assembly-Slot: OBLIGATION-ID` and `Assembly-Carrier: INTERFACE-ID`.

@@ -18,3 +18,17 @@ of uncertainty with the [status board](../02_REGISTRY/STATUS_BOARD.md).
 The [review tests](../02_REGISTRY/REVIEW_TESTS.md) describe what would
 challenge the interpretation. A match on a selected data set alone cannot
 establish the physical assumptions of the model.
+
+## Scope & Local Data Cache (Tier 2 Quarantine)
+
+All empirical and astrophysical comparisons in this directory belong to
+**Tier 2 exploratory phenomenology** and are strictly quarantined from the
+Tier 1 mathematical spine (`D0.Spine`, `00_CORE_PAPER/REFEREE_PACKAGE.md`).
+Refuting any Tier 2 comparison (including the fixed-depth Newton $G$ ansatz
+audited in [newton_g_anomaly_audit.md](newton_g_anomaly_audit.md)) does not
+invalidate any Tier 1 Lean theorem.
+
+Large external catalogs live locally under `_EXTERNAL_DATA_CACHE/` (excluded
+via `.gitignore`, 0 tracked files); see
+[EXTERNAL_DATA_MANIFEST.md](EXTERNAL_DATA_MANIFEST.md) for exact filenames,
+sizes, and SHA-256 checksums.
