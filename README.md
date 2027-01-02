@@ -40,7 +40,7 @@ Current mathematical work targets four open bridges between the finite operation
 | `04_CERTIFICATES/` | Exact Python stdlib finite certificates (`vp_run_all_core_tracks.py` runs all core tracks). |
 | `05_EXPERIMENTS/` | Causal-interval checks, Newton $G$ anomaly audit, and Tier 2 empirical comparisons ([README](05_EXPERIMENTS/README.md), [External Data Manifest](05_EXPERIMENTS/EXTERNAL_DATA_MANIFEST.md)). |
 | `00_WORK/` | Task queue manifest, [validation budget](00_WORK/README.md#validation-budget), and [repository governance](GOVERNANCE.md). |
-| `90_ARCHIVE/` | Frozen historical snapshots, superseded drafts, and withdrawn comparisons. |
+| `90_ARCHIVE/` | Frozen historical snapshots, superseded drafts, and withdrawn comparisons ([directory index](90_ARCHIVE/README.md)). |
 | `tools/` | Validation, claim-strength linting, architecture audit (`repo_health_audit.py`), Lean build helpers, and `gr_assembly.py` CLI ([directory index](tools/README.md)). |
 
 <a name="9-local-verification--reproducibility"></a>

@@ -39,13 +39,37 @@ with `02_REGISTRY/claims.csv` and `formal_support.csv`:
 | `Book04Selectors.lean` | `D0.Matter.Book04Selectors` — matter selector definitions | `D0.Claims.Book04Selectors` — claim-ledger bridge |
 | `ScalarPoissonReduction.lean` | `D0.Interface.ScalarPoissonReduction` — interface reduction | `D0.Active.ScalarPoissonReduction` — active route wrapper |
 
+### Modularization Hygiene Targets
+
+Run `python3 -B tools/repo_health_audit.py` from the repository root to track
+structural debt before refactoring Lean modules (any Lean file split or
+namespace move must be compiled locally with `lake` and checked against
+`02_REGISTRY/claims.csv`):
+
+- **Single-file subdirectories (8 consolidation candidates)**:
+  `D0/CVFT/BoundaryRankLocalization.lean`, `D0/Complexity/HeatTraceLyapunov.lean`,
+  `D0/CondensedAnchor/DetectorSupportGoldenWeight.lean`,
+  `D0/Detector/WeakCouplingClassicalization.lean`, `D0/NoGo/StressTestSuite.lean`,
+  `D0/Passport/IceCubePhasonDecoherence.lean`,
+  `D0/TasksCenterAttack/LeptonWitnessBranchConstruction.lean`,
+  `D0/Traceability/StatusTaxonomy.lean`.
+- **Oversized modules ($\ge 1{,}000$ nonblank lines, priority split targets)**:
+  `D0/Geometry/A4DMetricNullHessianComplex.lean` (6,512 lines),
+  `D0/Geometry/A4DDiscreteEnergyKernel.lean` (2,063),
+  `D0/Condensed/NoncommutativeDiracPropinquity.lean` (1,858),
+  `D0/Gravity/A4DQ0PhysicalCokernel.lean` (1,719),
+  `D0/Foundation/ComparisonExchange.lean` (1,401),
+  `D0/GRClosure/ReggeHomotopyBridge.lean` (1,282).
+
 ## Check a change
 
 Run from the repository root with the pinned [toolchain](lean-toolchain)
-and [Lake manifest](lake-manifest.json). For an individual claim, find the
-declaration and compile its module while editing:
+and [Lake manifest](lake-manifest.json). To compile the entire Tier-1 referee
+spine + 2026 bridge modules in one command, build `D0.Spine`; for an individual
+claim, find the declaration and compile its module while editing:
 
 ```sh
+lake --dir=03_FORMALIZATION build D0.Spine
 python3 -B tools/research_find.py --claim D0-FIBONACCI-AF-TOWER-OWNER-001
 python3 -B tools/lean_task_build.py narrow D0.Algebra.FibonacciAFTower
 ```
