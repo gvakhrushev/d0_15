@@ -153,6 +153,7 @@ import D0.Condensed.ProjectiveSystem
 import D0.Condensed.QuadraticMetricNullCone
 import D0.Condensed.RecordTransfer
 import D0.Condensed.ResourceClosedChannelBound
+import D0.Condensed.RiemannChartGRDerivation
 import D0.Condensed.SectionOperator
 import D0.Condensed.SectionResidual
 import D0.Condensed.SolidPhi
