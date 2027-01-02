@@ -1,4 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Data.Finset.Card
 import Mathlib.Tactic
 import D0.Condensed.PalatiniLovelock4D
@@ -589,5 +590,274 @@ theorem pointwise_cross_depth_kills_scalar_without_uniformity
         _ = 1 := by norm_num
     exact Real.exp_injective (hexp.trans Real.exp_zero.symm)
   exact ⟨h0, fun x y => by rw [h0 x, h0 y]⟩
+
+/-! ## Part 6: Unimodular Trace-Free Variation, Structural Elimination of `Φ₁₅`, and Dynamical `a⁻⁶` Suppression of `Φ₀`
+
+Resolves the two invariant exterior-mask scalars `Φ₀, Φ₁₅` **without** postulating spatial
+uniformity (`hsingle`) or pointwise `e^{2Φ} = e^{3Φ} = 1` calibration:
+1. **Unimodular (Volume-Preserving) Variation (`unimodular_variation_forces_tracefree_einstein`)**:
+   Restricting metric variations to volume-preserving perturbations `g_{μν} δg^{μν} = 0`
+   (as in unimodular / Weyl-transverse gravity, Alonso-Serrano–Liška–Piotrak *JHEP* 2026)
+   forces the trace-free Einstein equations `G_{μν} + Λ g_{μν} = κ T_{μν}` with
+   `Λ = -(1/4) g^{αβ}(G_{αβ} - κ T_{αβ})`.
+2. **Bianchi Integration Constant (`unimodular_bianchi_forces_constant_lambda`)**:
+   Along any `C¹` curve where contracted Bianchi + stress conservation forces `Λ'(s) = 0`,
+   the cosmological constant `Λ` is fixed to a single integration constant `Λ₀`.
+3. **Structural Elimination of Mask 15 (`Φ₁₅`)**:
+   Mask 15 (`Finset.univ`) is the 4-form volume density `e^{Φ₁₅(x)} = √|det g(x)| / ω₀(x)`.
+   Under unimodular volume normalization `√|det g(x)| = ω₀(x)`, `Φ₁₅(x) = 0` identically as a
+   structural constraint rather than a postulated calibration.
+4. **Dynamical `a⁻⁶` Kination Dilution & Sub-Horizon Non-Clustering of Mask 0 (`Φ₀`)**:
+   The remaining stiff scalar `Φ₀` (`w = +1`, `c_s² = 1`) obeys exact `HasDerivAt` FLRW
+   conservation `ρ̇ + 6 H ρ = 0` for `ρ(t) = ρ₀ a(t)⁻⁶`, dilutes faster than radiation (`a⁻²`)
+   and matter (`a⁻³`), and cannot cluster gravitationally on sub-horizon scales (`k ≥ 2 H`).
+-/
+
+/-- **Unimodular (Volume-Preserving) Stationarity Forces Trace-Free Einstein Equations**:
+    Let `g, gInv, Ric, T` be symmetric 4×4 tensors with `gInv * g = I₄`. If
+    `E_{μν} = (Ric_{μν} - (1/2) R g_{μν}) - κ T_{μν}` is stationary against all symmetric
+    **volume-preserving** (traceless) variations `δgInv` satisfying `∑_{μ,ν} g_{μν} δgInv_{μν} = 0`,
+    then `Ric_{μν} - (1/2) R g_{μν} + Λ g_{μν} = κ T_{μν}` holds with
+    `Λ = -(1/4) ∑_{α,β} gInv_{αβ} E_{αβ} = (1/4)(R + κ tr_g T)`. -/
+theorem unimodular_variation_forces_tracefree_einstein
+    (g gInv Ric T : Fin 4 → Fin 4 → ℝ) (κ : ℝ)
+    (hSym_g : ∀ μ ν, g μ ν = g ν μ)
+    (hSym_gInv : ∀ μ ν, gInv μ ν = gInv ν μ)
+    (hSym_Ric : ∀ μ ν, Ric μ ν = Ric ν μ)
+    (hSym_T : ∀ μ ν, T μ ν = T ν μ)
+    (hInv : ∀ α β : Fin 4, ∑ ρ : Fin 4, gInv α ρ * g ρ β = if α = β then 1 else 0)
+    (hStat : ∀ δgInv : Fin 4 → Fin 4 → ℝ,
+      (∀ a b, δgInv a b = δgInv b a) →
+      (∑ μ : Fin 4, ∑ ν : Fin 4, g μ ν * δgInv μ ν = 0) →
+      ∑ μ : Fin 4, ∑ ν : Fin 4,
+        (Ric μ ν - (1 / 2 : ℝ) * (∑ α : Fin 4, ∑ β : Fin 4, gInv α β * Ric α β) * g μ ν -
+          κ * T μ ν) * δgInv μ ν = 0) :
+    let R := ∑ α : Fin 4, ∑ β : Fin 4, gInv α β * Ric α β
+    let E : Fin 4 → Fin 4 → ℝ := fun μ ν => Ric μ ν - (1 / 2 : ℝ) * R * g μ ν - κ * T μ ν
+    let Λ := -(1 / 4 : ℝ) * ∑ α : Fin 4, ∑ β : Fin 4, gInv α β * E α β
+    (∀ μ ν : Fin 4, Ric μ ν - (1 / 2 : ℝ) * R * g μ ν + Λ * g μ ν = κ * T μ ν) ∧
+    Λ = (1 / 4 : ℝ) * (R + κ * ∑ α : Fin 4, ∑ β : Fin 4, gInv α β * T α β) := by
+  intro R E Λ
+  have htr_g : ∑ μ : Fin 4, ∑ ν : Fin 4, g μ ν * gInv μ ν = (4 : ℝ) := by
+    have hrow : ∀ μ : Fin 4, ∑ ν : Fin 4, g μ ν * gInv μ ν = 1 := by
+      intro μ
+      have h := hInv μ μ
+      simp only [if_true] at h
+      calc ∑ ν : Fin 4, g μ ν * gInv μ ν
+          = ∑ ν : Fin 4, gInv μ ν * g ν μ := Finset.sum_congr rfl fun ν _ => by
+              rw [hSym_g μ ν]; ring
+        _ = 1 := h
+    simp_rw [hrow]
+    norm_num
+  have hE_sym : ∀ μ ν, E μ ν = E ν μ := by
+    intro μ ν
+    dsimp only [E]
+    rw [hSym_g μ ν, hSym_Ric μ ν, hSym_T μ ν]
+  have hFull_stat : ∀ η : Fin 4 → Fin 4 → ℝ, (∀ a b, η a b = η b a) →
+      ∑ μ : Fin 4, ∑ ν : Fin 4, (E μ ν + Λ * g μ ν) * η μ ν = 0 := by
+    intro η hη_sym
+    let trη := ∑ α : Fin 4, ∑ β : Fin 4, g α β * η α β
+    let δ : Fin 4 → Fin 4 → ℝ := fun μ ν => η μ ν - (1 / 4 : ℝ) * trη * gInv μ ν
+    have hδ_sym : ∀ a b, δ a b = δ b a := by
+      intro a b
+      dsimp only [δ]
+      rw [hη_sym a b, hSym_gInv a b]
+    have hδ_traceless : ∑ μ : Fin 4, ∑ ν : Fin 4, g μ ν * δ μ ν = 0 := by
+      have hstep : ∀ μ ν : Fin 4,
+          g μ ν * δ μ ν = g μ ν * η μ ν - ((1 / 4 : ℝ) * trη) * (g μ ν * gInv μ ν) := by
+        intro μ ν; dsimp only [δ]; ring
+      simp_rw [hstep, Finset.sum_sub_distrib, ← Finset.mul_sum]
+      change trη - ((1 / 4 : ℝ) * trη) * (∑ μ : Fin 4, ∑ ν : Fin 4, g μ ν * gInv μ ν) = 0
+      rw [htr_g]
+      ring
+    have h0 := hStat δ hδ_sym hδ_traceless
+    have hexpand : ∑ μ : Fin 4, ∑ ν : Fin 4, E μ ν * δ μ ν =
+        (∑ μ : Fin 4, ∑ ν : Fin 4, E μ ν * η μ ν) +
+        Λ * (∑ α : Fin 4, ∑ β : Fin 4, g α β * η α β) := by
+      have hstep : ∀ μ ν : Fin 4,
+          E μ ν * δ μ ν = E μ ν * η μ ν - ((1 / 4 : ℝ) * trη) * (gInv μ ν * E μ ν) := by
+        intro μ ν; dsimp only [δ]; ring
+      simp_rw [hstep, Finset.sum_sub_distrib, ← Finset.mul_sum]
+      dsimp only [Λ, trη]
+      ring
+    have hcomb : ∑ μ : Fin 4, ∑ ν : Fin 4, (E μ ν + Λ * g μ ν) * η μ ν =
+        (∑ μ : Fin 4, ∑ ν : Fin 4, E μ ν * η μ ν) +
+        Λ * (∑ α : Fin 4, ∑ β : Fin 4, g α β * η α β) := by
+      have hstep : ∀ μ ν : Fin 4,
+          (E μ ν + Λ * g μ ν) * η μ ν = E μ ν * η μ ν + Λ * (g μ ν * η μ ν) := fun _ _ => by ring
+      simp_rw [hstep, Finset.sum_add_distrib, ← Finset.mul_sum]
+    rw [hcomb, ← hexpand]
+    exact h0
+  have hEin : ∀ μ ν : Fin 4, E μ ν + Λ * g μ ν = 0 := by
+    intro μ ν
+    let η : Fin 4 → Fin 4 → ℝ := fun a b =>
+      (if a = μ ∧ b = ν then (1 : ℝ) else 0) + (if a = ν ∧ b = μ then (1 : ℝ) else 0)
+    have hη_sym : ∀ a b, η a b = η b a := by
+      intro a b
+      dsimp only [η]
+      by_cases h1 : a = μ ∧ b = ν <;> by_cases h2 : a = ν ∧ b = μ <;>
+        (simp [h1, h2, and_comm]; try ring)
+    have h0 := hFull_stat η hη_sym
+    let V : Fin 4 → Fin 4 → ℝ := fun a b => E a b + Λ * g a b
+    have hV_sym : ∀ a b, V a b = V b a := fun a b => by
+      dsimp only [V]; rw [hE_sym a b, hSym_g a b]
+    have heval : ∑ a : Fin 4, ∑ b : Fin 4, V a b * η a b = 2 * V μ ν := by
+      have hsplit : ∀ a b : Fin 4,
+          V a b * η a b =
+          (if a = μ ∧ b = ν then V a b else 0) + (if a = ν ∧ b = μ then V a b else 0) := by
+        intro a b; dsimp only [η]; split_ifs <;> ring
+      simp_rw [hsplit, Finset.sum_add_distrib]
+      have hs1 : ∑ a : Fin 4, ∑ b : Fin 4, (if a = μ ∧ b = ν then V a b else 0) = V μ ν := by
+        rw [Finset.sum_eq_single μ]
+        · rw [Finset.sum_eq_single ν]
+          · simp
+          · intro b _ hb; simp [hb]
+          · intro h; exact absurd (Finset.mem_univ ν) h
+        · intro a _ ha
+          refine Finset.sum_eq_zero fun b _ => ?_; simp [ha]
+        · intro h; exact absurd (Finset.mem_univ μ) h
+      have hs2 : ∑ a : Fin 4, ∑ b : Fin 4, (if a = ν ∧ b = μ then V a b else 0) = V ν μ := by
+        rw [Finset.sum_eq_single ν]
+        · rw [Finset.sum_eq_single μ]
+          · simp
+          · intro b _ hb; simp [hb]
+          · intro h; exact absurd (Finset.mem_univ μ) h
+        · intro a _ ha
+          refine Finset.sum_eq_zero fun b _ => ?_; simp [ha]
+        · intro h; exact absurd (Finset.mem_univ ν) h
+      rw [hs1, hs2, hV_sym ν μ]
+      ring
+    change ∑ a : Fin 4, ∑ b : Fin 4, V a b * η a b = 0 at h0
+    rw [heval] at h0
+    dsimp only [V] at h0
+    linarith
+  have htr_E : ∑ α : Fin 4, ∑ β : Fin 4, gInv α β * E α β =
+      -R - κ * ∑ α : Fin 4, ∑ β : Fin 4, gInv α β * T α β := by
+    have hstep : ∀ α β : Fin 4,
+        gInv α β * E α β =
+          gInv α β * Ric α β - ((1 / 2 : ℝ) * R) * (g α β * gInv α β) -
+          κ * (gInv α β * T α β) := by
+      intro α β; dsimp only [E]; ring
+    simp_rw [hstep, Finset.sum_sub_distrib, ← Finset.mul_sum]
+    change R - ((1 / 2 : ℝ) * R) * (∑ α : Fin 4, ∑ β : Fin 4, g α β * gInv α β) -
+        κ * (∑ α : Fin 4, ∑ β : Fin 4, gInv α β * T α β) =
+      -R - κ * ∑ α : Fin 4, ∑ β : Fin 4, gInv α β * T α β
+    rw [htr_g]
+    ring
+  refine ⟨fun μ ν => ?_, ?_⟩
+  · have h := hEin μ ν
+    dsimp only [E] at h
+    linarith
+  · dsimp only [Λ]
+    rw [htr_E]
+    ring
+
+/-- **Bianchi + Stress-Energy Conservation Fixes the Unimodular Integration Constant `Λ₀`**:
+    Along any curve `s ∈ [a, b]` on which the contracted Bianchi identity (`∇·G = 0`) and
+    covariant matter conservation (`∇·T = 0`) imply `HasDerivAt Λ 0 s`, the cosmological
+    parameter `Λ` is constant (`Λ b = Λ a`) via the Mean Value Theorem. -/
+theorem unimodular_bianchi_forces_constant_lambda
+    {Λ : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
+    (hderiv : ∀ s ∈ Set.Icc a b, HasDerivAt Λ 0 s) :
+    Λ b = Λ a := by
+  by_cases heq : a = b
+  · rw [heq]
+  · have hlt : a < b := lt_of_le_of_ne hab heq
+    have hcont : ContinuousOn Λ (Set.Icc a b) := fun s hs =>
+      (hderiv s hs).continuousAt.continuousWithinAt
+    obtain ⟨c, _, hc⟩ := exists_hasDerivAt_eq_slope Λ (fun _ => (0 : ℝ)) hlt hcont
+      (fun s hs => hderiv s (Set.Ioo_subset_Icc_self hs))
+    have hba : b - a ≠ 0 := sub_ne_zero.mpr (ne_of_gt hlt)
+    have h0 : (Λ b - Λ a) / (b - a) = 0 := hc.symm
+    exact sub_eq_zero.mp ((div_eq_zero_iff.mp h0).resolve_right hba)
+
+/-- **Structural Elimination of Mask 15 (`Φ₁₅`) via Unimodular Volume Normalization**:
+    In the 4-role exterior algebra `Λ• ℝ⁴`, Mask 15 (`Finset.univ`) is the 4-form volume
+    density with scale `exp(Φ₁₅(x)) = √|det g(x)| / ω₀(x)`. Fixing the unimodular volume
+    density `√|det g(x)| = ω₀(x)` (`ω₀(x) > 0`) eliminates `Φ₁₅(x) = 0` identically as a
+    structural constraint (without `hsingle` or `c² = c³ = 1`), leaving only the single
+    Mask 0 scalar `Φ₀`. -/
+theorem unimodular_volume_normalization_eliminates_mask15
+    {X : Type*} (Φ₁₅ vol ω₀ : X → ℝ)
+    (hω_pos : ∀ x : X, 0 < ω₀ x)
+    (hvol_scale : ∀ x : X, Real.exp (Φ₁₅ x) = vol x / ω₀ x)
+    (hunimodular : ∀ x : X, vol x = ω₀ x) :
+    (∀ x : X, Φ₁₅ x = 0) ∧
+    (∀ (g gInv : Fin 4 → Fin 4 → ℝ) (dΦ₀ : Fin 4 → ℝ) (μ ν : Fin 4),
+      twoScalarStress g gInv dΦ₀ (fun _ => 0) μ ν =
+        (3 / 2 : ℝ) * (2 * dΦ₀ μ * dΦ₀ ν - g μ ν * gradSq gInv dΦ₀)) := by
+  constructor
+  · intro x
+    have h1 : Real.exp (Φ₁₅ x) = 1 := by
+      rw [hvol_scale x, hunimodular x, div_self (ne_of_gt (hω_pos x))]
+    exact Real.exp_injective (h1.trans Real.exp_zero.symm)
+  · intro g gInv dΦ₀ μ ν
+    unfold twoScalarStress gradSq
+    simp
+
+/-- **Exact `HasDerivAt` FLRW Kination Conservation (`ρ(t) = ρ₀ a(t)⁻⁶`, `w = +1`)**:
+    For any differentiable scale factor `a(t) > 0` with derivative `a'` at `t`, the stiff-fluid
+    density `ρ(t) = ρ₀ / a(t)⁶` of the surviving Mask 0 scalar `Φ₀` satisfies the exact
+    continuity equation `ρ̇ + 3 H (ρ + p) = ρ̇ + 6 H ρ = 0` (`H = a' / a(t)`). -/
+theorem kination_a6_conservation_hasDerivAt
+    {a : ℝ → ℝ} {t a' ρ₀ : ℝ} (ha_pos : 0 < a t) (ha : HasDerivAt a a' t) :
+    let ρ : ℝ → ℝ := fun s => ρ₀ * (a s)⁻¹ ^ 6
+    let H : ℝ := a' / a t
+    HasDerivAt ρ (-6 * H * ρ t) t := by
+  intro ρ H
+  have ha_ne : a t ≠ 0 := ne_of_gt ha_pos
+  have hinv : HasDerivAt (fun s => (a s)⁻¹) (-(a') / (a t) ^ 2) t := by
+    have h := (hasDerivAt_inv ha_ne).comp t ha
+    convert h using 1
+    ring
+  have hpow : HasDerivAt (fun s => (a s)⁻¹ ^ 6)
+      (6 * (a t)⁻¹ ^ 5 * (-(a') / (a t) ^ 2)) t := by
+    have h := (hasDerivAt_pow 6 ((a t)⁻¹)).comp t hinv
+    convert h using 1
+    norm_num
+  have hmul := hpow.const_mul ρ₀
+  convert hmul using 1
+  dsimp only [ρ, H]
+  field_simp [ha_ne]
+  ring
+
+/-- **Dynamical Dilution Hierarchy of Stiff Mask 0 (`a⁻⁶`) vs. Radiation (`a⁻⁴`) and Matter (`a⁻³`)**:
+    During cosmological expansion `a > 1`, the stiff-fluid density `ρ₀ a⁻⁶` of `Φ₀` is
+    dynamically suppressed relative to radiation by `a⁻² < 1` and relative to matter by `a⁻³ < 1`. -/
+theorem kination_dilutes_faster_than_radiation_and_matter {a ρ₀ : ℝ}
+    (ha : 1 < a) (hρ₀ : 0 < ρ₀) :
+    (ρ₀ / a ^ 6) / (ρ₀ / a ^ 4) = 1 / a ^ 2 ∧
+    (ρ₀ / a ^ 6) / (ρ₀ / a ^ 3) = 1 / a ^ 3 ∧
+    ρ₀ / a ^ 6 < ρ₀ / a ^ 4 ∧
+    ρ₀ / a ^ 4 < ρ₀ / a ^ 3 := by
+  have ha_pos : 0 < a := by linarith
+  have ha_ne : a ≠ 0 := ne_of_gt ha_pos
+  have hρ_ne : ρ₀ ≠ 0 := ne_of_gt hρ₀
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · field_simp [ha_ne, hρ_ne]; ring
+  · field_simp [ha_ne, hρ_ne]; ring
+  · have hpow : a ^ 4 < a ^ 6 := by
+      have h1 : 1 < a ^ 2 := by nlinarith
+      have h4 : 0 < a ^ 4 := pow_pos ha_pos 4
+      nlinarith
+    exact div_lt_div_of_pos_left hρ₀ (pow_pos ha_pos 4) hpow
+  · have hpow : a ^ 3 < a ^ 4 := by
+      have h3 : 0 < a ^ 3 := pow_pos ha_pos 3
+      nlinarith
+    exact div_lt_div_of_pos_left hρ₀ (pow_pos ha_pos 3) hpow
+
+/-- **Sub-Horizon Non-Clustering of a `c_s² = 1` Stiff Scalar**:
+    With sound speed `c_s² = 1`, the Jeans frequency squared `ω²(k) = c_s² k² - (3/2) H²` is
+    strictly positive for every sub-horizon mode `k ≥ 2 H` (`H > 0`), with gravitational
+    clustering suppressed by `(3/2) (H/k)² ≤ 3/8 < 1`. -/
+theorem stiff_fluid_subhorizon_nonclustering {k H : ℝ} (hH : 0 < H) (hsub : 2 * H ≤ k) :
+    0 < k ^ 2 - (3 / 2 : ℝ) * H ^ 2 ∧
+    ((3 / 2 : ℝ) * H ^ 2) / k ^ 2 ≤ 3 / 8 := by
+  have hk_pos : 0 < k := by linarith
+  have hk2_ge : 4 * H ^ 2 ≤ k ^ 2 := by nlinarith
+  constructor
+  · nlinarith
+  · rw [div_le_iff₀ (pow_pos hk_pos 2)]
+    nlinarith
 
 end D0.Condensed.EinsteinSpectralClosureAndScalars
