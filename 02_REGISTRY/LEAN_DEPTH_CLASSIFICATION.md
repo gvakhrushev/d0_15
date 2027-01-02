@@ -7,16 +7,17 @@ The groups below use file paths and a line threshold in the listed order. The de
 | Group | Files | Code lines | Theorem or lemma headers |
 |---|---:|---:|---:|
 | Files explicitly listed for checking hypotheses | 8 | 499 | 25 |
-| GRClosure, Condensed and the extra named sources | 212 | 54427 | 3015 |
+| GRClosure, Condensed and the extra named sources | 214 | 55160 | 3049 |
 | Remaining Matter and Cosmology paths | 120 | 7820 | 761 |
 | Other sources under 45 nonblank code lines | 340 | 8306 | 1303 |
-| All remaining files | 614 | 129293 | 9789 |
+| All remaining files | 618 | 131002 | 9939 |
 
 ## Sources to read alongside the draft
 
 | Module | Code lines | Theorem or lemma headers |
 |---|---:|---:|
 | [BirkhoffUniquenessWeylAndGoldenSFTBridge.lean](../03_FORMALIZATION/D0/Condensed/BirkhoffUniquenessWeylAndGoldenSFTBridge.lean) | 410 | 17 |
+| [BlackHoleThermodynamicsRaychaudhuriAndWeylConformal4D.lean](../03_FORMALIZATION/D0/Condensed/BlackHoleThermodynamicsRaychaudhuriAndWeylConformal4D.lean) | 404 | 17 |
 | [CausalDiamondNetBridge.lean](../03_FORMALIZATION/D0/Condensed/CausalDiamondNetBridge.lean) | 145 | 9 |
 | [CausalIntervalAndGeodesicCurvatureClosure.lean](../03_FORMALIZATION/D0/Condensed/CausalIntervalAndGeodesicCurvatureClosure.lean) | 314 | 24 |
 | [CausalIsoperimetryAndEinsteinMaxwell4D.lean](../03_FORMALIZATION/D0/Condensed/CausalIsoperimetryAndEinsteinMaxwell4D.lean) | 280 | 15 |
@@ -24,6 +25,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [ColumnFiniteSolidTower.lean](../03_FORMALIZATION/D0/Condensed/ColumnFiniteSolidTower.lean) | 429 | 24 |
 | [ConcreteDiracLichnerowiczAndTorusObstructions.lean](../03_FORMALIZATION/D0/Condensed/ConcreteDiracLichnerowiczAndTorusObstructions.lean) | 415 | 13 |
 | [CondensedADMHamiltonianGR.lean](../03_FORMALIZATION/D0/Condensed/CondensedADMHamiltonianGR.lean) | 540 | 26 |
+| [CondensedCurvedEYMHActionLimit4D.lean](../03_FORMALIZATION/D0/Condensed/CondensedCurvedEYMHActionLimit4D.lean) | 332 | 17 |
 | [CondensedEinsteinBianchi.lean](../03_FORMALIZATION/D0/Condensed/CondensedEinsteinBianchi.lean) | 270 | 23 |
 | [CondensedGRFinish42Realization.lean](../03_FORMALIZATION/D0/Condensed/CondensedGRFinish42Realization.lean) | 860 | 52 |
 | [CondensedGRFinishRealization.lean](../03_FORMALIZATION/D0/Condensed/CondensedGRFinishRealization.lean) | 371 | 27 |
@@ -52,7 +54,7 @@ The groups below use file paths and a line threshold in the listed order. The de
 | [FiniteClockTypeIIAndCausalAction.lean](../03_FORMALIZATION/D0/Condensed/FiniteClockTypeIIAndCausalAction.lean) | 186 | 8 |
 | [FundamentalRiemannianBianchiAndGW.lean](../03_FORMALIZATION/D0/Condensed/FundamentalRiemannianBianchiAndGW.lean) | 286 | 5 |
 | [GenuineLatremolierePropinquity.lean](../03_FORMALIZATION/D0/Condensed/GenuineLatremolierePropinquity.lean) | 1152 | 58 |
-| [GeodesicDeviationPhotonSphereAndNCPropinquityBridge.lean](../03_FORMALIZATION/D0/Condensed/GeodesicDeviationPhotonSphereAndNCPropinquityBridge.lean) | 334 | 12 |
+| [GeodesicDeviationPhotonSphereAndNCPropinquityBridge.lean](../03_FORMALIZATION/D0/Condensed/GeodesicDeviationPhotonSphereAndNCPropinquityBridge.lean) | 331 | 12 |
 | [GlobalChartGluingSpectralAction.lean](../03_FORMALIZATION/D0/Condensed/GlobalChartGluingSpectralAction.lean) | 154 | 7 |
 | [GlobalEinsteinVariation.lean](../03_FORMALIZATION/D0/Condensed/GlobalEinsteinVariation.lean) | 200 | 11 |
 | [GoldenMarkovPartition.lean](../03_FORMALIZATION/D0/Condensed/GoldenMarkovPartition.lean) | 102 | 10 |

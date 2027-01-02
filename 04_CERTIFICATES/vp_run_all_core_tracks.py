@@ -104,6 +104,9 @@ CORE_TRACK_CERTIFICATES: list[tuple[str, str]] = [
     ("KrnEYMH", "vp_krein_eymh_unified_action.py"),
     ("CrvLiq4D", "vp_curved_liquid_riemann_haar_4d.py"),
     ("HdgHyp", "vp_hodge_hypercharge_graph_bridge.py"),
+    ("ZnFork", "vp_zone_tower_reading_fork_bridge.py"),
+    ("KrnEYMHVar", "vp_krein_eymh_euler_lagrange.py"),
+    ("CndEYMH4D", "vp_condensed_curved_eymh_limit_4d.py"),
 ]
 
 
