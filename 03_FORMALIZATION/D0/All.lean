@@ -372,6 +372,7 @@ import D0.GRClosure.M1InvolutiveReturn
 import D0.GRClosure.M1RealizationBoundary
 import D0.GRClosure.NonlinearCurved4DGR
 import D0.GRClosure.NonlinearMeshLift
+import D0.GRClosure.ProbeLawRoughStability
 import D0.GRClosure.Q8EYMBianchi
 import D0.GRClosure.R5CliffordFockDichotomy
 import D0.GRClosure.RAW216ConcreteClosureBridge
@@ -564,6 +565,7 @@ import D0.Geometry.ArchiveWeylDimensionVacuityNoGo
 import D0.Geometry.CAR16TorusNoDoubling
 import D0.Geometry.ConformalLaplacianTrace
 import D0.Geometry.CriticalSolderHessianObstruction
+import D0.Geometry.CurvedKahlerDiracMetricStability
 import D0.Geometry.EdgeStiffnessOrigin
 import D0.Geometry.ExtraRayFrameNoGo
 import D0.Geometry.FibonacciAnyonUniqueness
@@ -579,6 +581,8 @@ import D0.Geometry.HeatTraceA2Decomposition
 import D0.Geometry.HeatTraceEHProxy
 import D0.Geometry.HigherCurvatureSuppression
 import D0.Geometry.HurwitzRigidPhaseGenerator
+import D0.Geometry.LorentzianFeynmanResolvent
+import D0.Geometry.LorentzianKreinKahlerDirac
 import D0.Geometry.LucasVoronoiMarkovPartition
 import D0.Geometry.NoncommutativeDiracPropinquity
 import D0.Geometry.OppositeCutPairing
