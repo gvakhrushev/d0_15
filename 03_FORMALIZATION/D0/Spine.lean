@@ -47,6 +47,7 @@ import D0.Condensed.ConcreteDiracLichnerowiczAndTorusObstructions
 import D0.Condensed.CausalIsoperimetryAndEinsteinMaxwell4D
 import D0.Condensed.ExactFLRWCosmologyAndKretschmann4D
 import D0.Condensed.BirkhoffUniquenessWeylAndGoldenSFTBridge
+import D0.Condensed.GeodesicDeviationPhotonSphereAndNCPropinquityBridge
 import D0.Geometry.NoncommutativeDiracPropinquity
 import D0.Geometry.NoncommutativeMatrixPropinquity
 import D0.Geometry.NoncommutativeContinuumConvergence
