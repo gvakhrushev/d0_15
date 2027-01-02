@@ -2,6 +2,12 @@ import D0.GRClosure.RAW216ConcreteClosureBridge
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.LinearAlgebra.Matrix.Adjugate
+import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.Analysis.Calculus.Deriv.Prod
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Tactic
 
 /-!
@@ -569,5 +575,610 @@ theorem regge_homotopy_discharges_coreFamily_stage
         _ = (1 + L_max t) * C t * (h n) ^ (r + 1) := by ring
   exact ⟨work_of_row_error zero_lt_one le_rfl hgain hright rr hrate,
     sameFamily_of_row_error zero_lt_one le_rfl hLimits hAdmission hgain hright rr hrate⟩
+
+/-! ## Part 4: Analytic Einstein–Hilbert Variation & Nonlinear `O(h^{r+1})` Homotopy Bound -/
+
+/-- **Analytic Inverse-Metric Variation (`δ(g^{μμ}) = -δg_{μμ} / g_{μμ}^2`)**:
+    Proved directly via `HasDerivAt.inv` along the 4D diagonal Lorentzian homotopy
+    `g̃_μ(t) = g_μ + t · δg_μ`. -/
+theorem hasDerivAt_inv_diagLorentzMetric
+    {g δg : Fin 4 → ℝ} (hg : isStrictLorentzDiag g) (μ : Fin 4) :
+    HasDerivAt (fun t => (g μ + t * δg μ)⁻¹) (-(δg μ) / (g μ) ^ 2) 0 := by
+  have hne : g μ ≠ 0 := by
+    rcases hg with ⟨h0, h1, h2, h3⟩
+    fin_cases μ
+    · exact ne_of_lt h0
+    · exact ne_of_gt h1
+    · exact ne_of_gt h2
+    · exact ne_of_gt h3
+  have hd : HasDerivAt (fun t => g μ + t * δg μ) (δg μ) 0 := by
+    simpa only [one_mul] using ((hasDerivAt_id (0 : ℝ)).mul_const (δg μ)).const_add (g μ)
+  have hval : g μ + (0 : ℝ) * δg μ ≠ 0 := by simpa using hne
+  have hinv := (hasDerivAt_inv hval).comp (0 : ℝ) hd
+  convert hinv using 1
+  simp only [zero_mul, add_zero]
+  ring
+
+/-- Concrete nonlinear 4D Einstein–Hilbert action density `L_EH(g, R, Λ) = √(-det g) · (R - 2 Λ)`. -/
+noncomputable def einsteinHilbertDensity (g : Fin 4 → ℝ) (R Λ : ℝ) : ℝ :=
+  lorentzVolumeDensity g * (R - 2 * Λ)
+
+/-- **Analytic First Variation of the 4D Einstein–Hilbert Density**:
+    Combines the analytic Jacobi volume-element variation (`hasDerivAt_sqrt_neg_diagLorentzDet_homotopy`)
+    with the Palatini curvature variation (`δR = -∑_μ R_μ (δg_μ / g_μ^2) + divW`) via the product
+    rule `HasDerivAt.mul`, deriving the exact Einstein + cosmological-constant variation
+    `-√(-det g) ∑_μ (R_μ - (1/2) R g_μ + Λ g_μ) (δg_μ / g_μ^2) + √(-det g) · divW`. -/
+theorem hasDerivAt_einsteinHilbertDensity_homotopy
+    {g δg Ric : Fin 4 → ℝ} (hg : isStrictLorentzDiag g)
+    {R_curve : ℝ → ℝ} {divW Λ : ℝ}
+    (hR_deriv : HasDerivAt R_curve
+      (-(Ric 0 * δg 0 / (g 0) ^ 2 + Ric 1 * δg 1 / (g 1) ^ 2 +
+         Ric 2 * δg 2 / (g 2) ^ 2 + Ric 3 * δg 3 / (g 3) ^ 2) + divW) 0) :
+    let R0 := R_curve 0
+    HasDerivAt
+      (fun t => einsteinHilbertDensity (fun μ => g μ + t * δg μ) (R_curve t) Λ)
+      (-lorentzVolumeDensity g *
+          ((Ric 0 - (1 / 2 : ℝ) * R0 * g 0 + Λ * g 0) * (δg 0 / (g 0) ^ 2) +
+           (Ric 1 - (1 / 2 : ℝ) * R0 * g 1 + Λ * g 1) * (δg 1 / (g 1) ^ 2) +
+           (Ric 2 - (1 / 2 : ℝ) * R0 * g 2 + Λ * g 2) * (δg 2 / (g 2) ^ 2) +
+           (Ric 3 - (1 / 2 : ℝ) * R0 * g 3 + Λ * g 3) * (δg 3 / (g 3) ^ 2)) +
+        lorentzVolumeDensity g * divW) 0 := by
+  intro R0
+  rcases hg with ⟨h0, h1, h2, h3⟩
+  have hne0 : g 0 ≠ 0 := ne_of_lt h0
+  have hne1 : g 1 ≠ 0 := ne_of_gt h1
+  have hne2 : g 2 ≠ 0 := ne_of_gt h2
+  have hne3 : g 3 ≠ 0 := ne_of_gt h3
+  have hvol := hasDerivAt_sqrt_neg_diagLorentzDet_homotopy (δg := δg) ⟨h0, h1, h2, h3⟩
+  have hRsub : HasDerivAt (fun t => R_curve t - 2 * Λ)
+      (-(Ric 0 * δg 0 / (g 0) ^ 2 + Ric 1 * δg 1 / (g 1) ^ 2 +
+         Ric 2 * δg 2 / (g 2) ^ 2 + Ric 3 * δg 3 / (g 3) ^ 2) + divW) 0 :=
+    hR_deriv.sub_const (2 * Λ)
+  have hprod := hvol.mul hRsub
+  convert hprod using 1
+  unfold lorentzVolumeDensity
+  have hdet0 : diagLorentzDet (fun μ => g μ + (0 : ℝ) * δg μ) = diagLorentzDet g := by
+    simp [diagLorentzDet]
+  rw [hdet0]
+  dsimp only [R0]
+  field_simp [hne0, hne1, hne2, hne3]
+  ring
+
+/-- **Einstein Field Equations Equivalent to Analytic Stationarity of `L_EH + L_matter`**:
+    For compactly supported variations (`divW = 0`) around any strict Lorentzian diagonal
+    metric `g`, vanishing of the analytic first variation of `L_EH + L_matter` for all `δg`
+    holds if and only if the diagonal Einstein equations
+    `(R_μ - (1/2) R g_μ) + Λ g_μ = κ T_μ` hold for every `μ : Fin 4`. -/
+theorem einsteinHilbert_stationarity_iff_diag_einstein
+    {g Ric T : Fin 4 → ℝ} (hg : isStrictLorentzDiag g) (R0 Λ κ : ℝ) :
+    (∀ δg : Fin 4 → ℝ,
+      -lorentzVolumeDensity g *
+          ((Ric 0 - (1 / 2 : ℝ) * R0 * g 0 + Λ * g 0) * (δg 0 / (g 0) ^ 2) +
+           (Ric 1 - (1 / 2 : ℝ) * R0 * g 1 + Λ * g 1) * (δg 1 / (g 1) ^ 2) +
+           (Ric 2 - (1 / 2 : ℝ) * R0 * g 2 + Λ * g 2) * (δg 2 / (g 2) ^ 2) +
+           (Ric 3 - (1 / 2 : ℝ) * R0 * g 3 + Λ * g 3) * (δg 3 / (g 3) ^ 2)) +
+        lorentzVolumeDensity g *
+          (κ * T 0 * (δg 0 / (g 0) ^ 2) + κ * T 1 * (δg 1 / (g 1) ^ 2) +
+           κ * T 2 * (δg 2 / (g 2) ^ 2) + κ * T 3 * (δg 3 / (g 3) ^ 2)) = 0) ↔
+    ∀ μ : Fin 4, (Ric μ - (1 / 2 : ℝ) * R0 * g μ) + Λ * g μ = κ * T μ := by
+  have hvol_pos : 0 < lorentzVolumeDensity g := by
+    unfold lorentzVolumeDensity
+    exact Real.sqrt_pos.mpr (by linarith [isStrictLorentzDiag_det_neg hg])
+  have hvol_ne : lorentzVolumeDensity g ≠ 0 := ne_of_gt hvol_pos
+  rcases hg with ⟨h0, h1, h2, h3⟩
+  have hne0 : (g 0) ^ 2 ≠ 0 := pow_ne_zero 2 (ne_of_lt h0)
+  have hne1 : (g 1) ^ 2 ≠ 0 := pow_ne_zero 2 (ne_of_gt h1)
+  have hne2 : (g 2) ^ 2 ≠ 0 := pow_ne_zero 2 (ne_of_gt h2)
+  have hne3 : (g 3) ^ 2 ≠ 0 := pow_ne_zero 2 (ne_of_gt h3)
+  constructor
+  · intro hstat μ
+    fin_cases μ
+    · have htest := hstat (fun ν => if ν = 0 then (g 0) ^ 2 else 0)
+      simp only [Fin.isValue, ↓reduceIte, Fin.reduceEq, zero_div, add_zero,
+        mul_zero, div_self hne0, mul_one] at htest
+      change (Ric 0 - 1 / 2 * R0 * g 0) + Λ * g 0 = κ * T 0
+      nlinarith
+    · have htest := hstat (fun ν => if ν = 1 then (g 1) ^ 2 else 0)
+      simp only [Fin.isValue, ↓reduceIte, Fin.reduceEq, zero_div, add_zero, zero_add,
+        mul_zero, div_self hne1, mul_one] at htest
+      change (Ric 1 - 1 / 2 * R0 * g 1) + Λ * g 1 = κ * T 1
+      nlinarith
+    · have htest := hstat (fun ν => if ν = 2 then (g 2) ^ 2 else 0)
+      simp only [Fin.isValue, ↓reduceIte, Fin.reduceEq, zero_div, add_zero, zero_add,
+        mul_zero, div_self hne2, mul_one] at htest
+      change (Ric 2 - 1 / 2 * R0 * g 2) + Λ * g 2 = κ * T 2
+      nlinarith
+    · have htest := hstat (fun ν => if ν = 3 then (g 3) ^ 2 else 0)
+      simp only [Fin.isValue, ↓reduceIte, Fin.reduceEq, zero_div, add_zero, zero_add,
+        mul_zero, div_self hne3, mul_one] at htest
+      change (Ric 3 - 1 / 2 * R0 * g 3) + Λ * g 3 = κ * T 3
+      nlinarith
+  · intro heq δg
+    have e0 := heq 0
+    have e1 := heq 1
+    have e2 := heq 2
+    have e3 := heq 3
+    rw [e0, e1, e2, e3]
+    ring
+
+/-- **Nonlinear `O(h^{r+1})` MVT Homotopy Bound for the 4D Einstein–Hilbert Density**:
+    Combines `lorentzVolumeDensity_homotopy_bound` with the `O(h^{r+1})` scalar curvature
+    discrepancy `|R_h - R| ≤ C_R |h|^{r+1}` to prove an explicit nonlinear `O(h^{r+1})`
+    error bound for `√(-det g_h)(R_h - 2 Λ) - √(-det g)(R - 2 Λ)`. -/
+theorem einsteinHilbertDensity_homotopy_bound
+    {g δg : Fin 4 → ℝ} {h R R_h Λ C_R : ℝ} {r : ℕ}
+    (hg : isStrictLorentzDiag g)
+    (hsmall : ∀ μ : Fin 4, |h ^ (r + 1) * δg μ| ≤ |g μ| / 2)
+    (hR_bound : |R_h - R| ≤ C_R * |h| ^ (r + 1)) :
+    let g_h := fun ν => g ν + h ^ (r + 1) * δg ν
+    let M_vol := 27 * (|g 0| * |g 1| * |g 2| * |g 3|) *
+      (|δg 0| / |g 0| + |δg 1| / |g 1| + |δg 2| / |g 2| + |δg 3| / |g 3|) /
+      (4 * Real.sqrt (-diagLorentzDet g))
+    |einsteinHilbertDensity g_h R_h Λ - einsteinHilbertDensity g R Λ| ≤
+      ((9 / 4 : ℝ) * lorentzVolumeDensity g * C_R + M_vol * |R - 2 * Λ|) * |h| ^ (r + 1) := by
+  intro g_h M_vol
+  have hvol_bound := lorentzVolumeDensity_homotopy_bound hg hsmall
+  have hgu_pos : ∀ μ : Fin 4, 0 < |g μ| := by
+    intro μ
+    rcases hg with ⟨h0, h1, h2, h3⟩
+    fin_cases μ
+    · exact abs_pos.mpr (ne_of_lt h0)
+    · exact abs_pos.mpr (ne_of_gt h1)
+    · exact abs_pos.mpr (ne_of_gt h2)
+    · exact abs_pos.mpr (ne_of_gt h3)
+  have hdet_pos : 0 < -diagLorentzDet g := by linarith [isStrictLorentzDiag_det_neg hg]
+  have hdet_abs : -diagLorentzDet g = |g 0| * |g 1| * |g 2| * |g 3| := by
+    rcases hg with ⟨h0, h1, h2, h3⟩
+    unfold diagLorentzDet
+    rw [abs_of_neg h0, abs_of_pos h1, abs_of_pos h2, abs_of_pos h3]
+    ring
+  have hgh_ub : ∀ μ : Fin 4, |g_h μ| ≤ 3 * |g μ| / 2 := by
+    intro μ
+    dsimp only [g_h]
+    linarith [abs_add_le (g μ) (h ^ (r + 1) * δg μ), hsmall μ]
+  have hstrict : ∀ μ : Fin 4, |h ^ (r + 1) * δg μ| < |g μ| := fun μ => by
+    linarith [hsmall μ, hgu_pos μ]
+  have hdet_gh_neg : diagLorentzDet g_h < 0 := by
+    have h1 := (reggeHomotopy_preserves_lorentz_det hg (by norm_num : (0 : ℝ) ≤ 1) le_rfl hstrict).2
+    have heq : reggeHomotopy g g_h 1 = g_h := (reggeHomotopy_endpoints g g_h).2
+    rwa [heq] at h1
+  have hdet_gh_ub : -diagLorentzDet g_h ≤ (81 / 16 : ℝ) * (-diagLorentzDet g) := by
+    have hpos_gh : 0 < -diagLorentzDet g_h := by linarith
+    have habs_gh : -diagLorentzDet g_h = |g_h 0| * |g_h 1| * |g_h 2| * |g_h 3| := by
+      have h1 : |-diagLorentzDet g_h| = -diagLorentzDet g_h := abs_of_pos hpos_gh
+      rw [← h1]
+      unfold diagLorentzDet
+      rw [abs_neg, abs_mul, abs_mul, abs_mul]
+    rw [habs_gh, hdet_abs]
+    have b0 := hgh_ub 0
+    have b1 := hgh_ub 1
+    have b2 := hgh_ub 2
+    have b3 := hgh_ub 3
+    have m01 : |g_h 0| * |g_h 1| ≤ (3 * |g 0| / 2) * (3 * |g 1| / 2) :=
+      mul_le_mul b0 b1 (abs_nonneg _) (by positivity)
+    have m23 : |g_h 2| * |g_h 3| ≤ (3 * |g 2| / 2) * (3 * |g 3| / 2) :=
+      mul_le_mul b2 b3 (abs_nonneg _) (by positivity)
+    have m0123 := mul_le_mul m01 m23 (mul_nonneg (abs_nonneg _) (abs_nonneg _)) (by positivity)
+    linarith
+  have hvol_gh_ub : lorentzVolumeDensity g_h ≤ (9 / 4 : ℝ) * lorentzVolumeDensity g := by
+    unfold lorentzVolumeDensity
+    have hsq := Real.sqrt_le_sqrt hdet_gh_ub
+    rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 81 / 16)] at hsq
+    have h81 : Real.sqrt (81 / 16 : ℝ) = 9 / 4 := by
+      rw [show (81 / 16 : ℝ) = (9 / 4) ^ 2 by norm_num, Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 9 / 4)]
+    rwa [h81] at hsq
+  have hvol_gh_nonneg : 0 ≤ lorentzVolumeDensity g_h := Real.sqrt_nonneg _
+  have hsplit : einsteinHilbertDensity g_h R_h Λ - einsteinHilbertDensity g R Λ =
+      lorentzVolumeDensity g_h * (R_h - R) +
+      (lorentzVolumeDensity g_h - lorentzVolumeDensity g) * (R - 2 * Λ) := by
+    unfold einsteinHilbertDensity
+    ring
+  rw [hsplit]
+  have htri := abs_add_le (lorentzVolumeDensity g_h * (R_h - R))
+    ((lorentzVolumeDensity g_h - lorentzVolumeDensity g) * (R - 2 * Λ))
+  have ht1 : |lorentzVolumeDensity g_h * (R_h - R)| ≤
+      (9 / 4 : ℝ) * lorentzVolumeDensity g * C_R * |h| ^ (r + 1) := by
+    rw [abs_mul, abs_of_nonneg hvol_gh_nonneg]
+    calc lorentzVolumeDensity g_h * |R_h - R|
+        ≤ ((9 / 4 : ℝ) * lorentzVolumeDensity g) * (C_R * |h| ^ (r + 1)) :=
+          mul_le_mul hvol_gh_ub hR_bound (abs_nonneg _) (by positivity [Real.sqrt_nonneg (-diagLorentzDet g)])
+      _ = (9 / 4 : ℝ) * lorentzVolumeDensity g * C_R * |h| ^ (r + 1) := by ring
+  have ht2 : |(lorentzVolumeDensity g_h - lorentzVolumeDensity g) * (R - 2 * Λ)| ≤
+      M_vol * |R - 2 * Λ| * |h| ^ (r + 1) := by
+    rw [abs_mul]
+    calc |lorentzVolumeDensity g_h - lorentzVolumeDensity g| * |R - 2 * Λ|
+        ≤ (M_vol * |h| ^ (r + 1)) * |R - 2 * Λ| :=
+          mul_le_mul_of_nonneg_right hvol_bound (abs_nonneg _)
+      _ = M_vol * |R - 2 * Λ| * |h| ^ (r + 1) := by ring
+  linarith
+
+
+/-!
+## Part 3: General Non-Diagonal `n × n` & 4D Matrix Jacobi Formula and Analytic Einstein–Hilbert Variation
+-/
+
+/-- Product-rule derivative at `t = 0` for any finite product of affine functions `a i + t * b i`. -/
+private lemma hasDerivAt_finset_prod_linear {ι : Type*} [DecidableEq ι]
+    (s : Finset ι) (a b : ι → ℝ) :
+    HasDerivAt (fun t : ℝ => ∏ i ∈ s, (a i + t * b i))
+      (∑ i ∈ s, b i * ∏ j ∈ s.erase i, a j) 0 := by
+  induction s using Finset.induction_on with
+  | empty =>
+    simpa using hasDerivAt_const (0 : ℝ) (1 : ℝ)
+  | @insert k s hk ih =>
+    have hk_deriv : HasDerivAt (fun t : ℝ => a k + t * b k) (b k) 0 := by
+      have h1 : HasDerivAt (fun t : ℝ => a k + t * b k) (0 + (1 * b k)) 0 :=
+        (hasDerivAt_const (0 : ℝ) (a k)).add ((hasDerivAt_id (0 : ℝ)).mul_const (b k))
+      simpa using h1
+    have hmul := hk_deriv.mul ih
+    have hfun : (fun t : ℝ => ∏ i ∈ insert k s, (a i + t * b i)) =
+        (fun t : ℝ => (a k + t * b k) * ∏ i ∈ s, (a i + t * b i)) := by
+      funext t
+      exact Finset.prod_insert hk
+    rw [hfun]
+    convert hmul using 1
+    simp only [zero_mul, add_zero]
+    rw [Finset.sum_insert hk, Finset.erase_insert hk, Finset.mul_sum]
+    congr 1
+    refine Finset.sum_congr rfl fun i hi => ?_
+    have hne : i ≠ k := fun h => hk (h ▸ hi)
+    have herase : (insert k s).erase i = insert k (s.erase i) := Finset.erase_insert_of_ne hne.symm
+    rw [herase, Finset.prod_insert (fun hmem => hk (Finset.mem_of_mem_erase hmem))]
+    ring
+
+/-- Expansion of `(A.updateRow r v).det` as `∑ k, v k * A.adjugate k r` via multilinearity
+    and `Matrix.adjugate_apply`. -/
+private lemma det_updateRow_eq_sum_adjugate {n : Type*} [DecidableEq n] [Fintype n]
+    (A : Matrix n n ℝ) (r : n) (v : n → ℝ) :
+    (A.updateRow r v).det = ∑ k : n, v k * A.adjugate k r := by
+  have hv : v = ∑ k : n, v k • Pi.single k (1 : ℝ) := by
+    funext j
+    simp [Finset.sum_apply, Pi.single_apply]
+  have hlin : ∀ (s : Finset n),
+      (A.updateRow r (∑ k ∈ s, v k • Pi.single k (1 : ℝ))).det =
+        ∑ k ∈ s, v k * (A.updateRow r (Pi.single k (1 : ℝ))).det := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty =>
+      simp only [Finset.sum_empty]
+      exact Matrix.det_eq_zero_of_row_eq_zero r (by simp)
+    | @insert k s hk ih =>
+      rw [Finset.sum_insert hk, Matrix.det_updateRow_add, Matrix.det_updateRow_smul, ih,
+          Finset.sum_insert hk]
+  conv_lhs => rw [hv]
+  rw [hlin Finset.univ]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [Matrix.adjugate_apply]
+
+/-- **General Non-Diagonal `n × n` Analytic Jacobi Formula**:
+    For **every** `n × n` real matrix `g` and perturbation `δg` (with no diagonal assumption),
+    the exact calculus derivative of `t ↦ det(g + t • δg)` at `t = 0` equals
+    `Matrix.trace (g.adjugate * δg)`. -/
+theorem hasDerivAt_det_linear {n : Type*} [DecidableEq n] [Fintype n]
+    (g δg : Matrix n n ℝ) :
+    HasDerivAt (fun t : ℝ => (g + t • δg).det) (Matrix.trace (g.adjugate * δg)) 0 := by
+  have hdet_eq : (fun t : ℝ => (g + t • δg).det) =
+      fun t : ℝ => ∑ σ : Equiv.Perm n,
+        (Equiv.Perm.sign σ : ℝ) * ∏ i : n, (g (σ i) i + t * δg (σ i) i) := by
+    funext t
+    rw [Matrix.det_apply]
+    refine Finset.sum_congr rfl fun σ _ => ?_
+    simp only [Units.smul_def, zsmul_eq_mul, Matrix.add_apply, Matrix.smul_apply,
+      smul_eq_mul]
+  rw [hdet_eq]
+  have hterm : ∀ σ : Equiv.Perm n,
+      HasDerivAt
+        (fun t : ℝ => (Equiv.Perm.sign σ : ℝ) * ∏ i : n, (g (σ i) i + t * δg (σ i) i))
+        ((Equiv.Perm.sign σ : ℝ) *
+          ∑ i : n, δg (σ i) i * ∏ j ∈ Finset.univ.erase i, g (σ j) j) 0 := by
+    intro σ
+    exact (hasDerivAt_finset_prod_linear Finset.univ (fun i => g (σ i) i) (fun i => δg (σ i) i)).const_mul _
+  have hsum : HasDerivAt (fun t : ℝ => ∑ σ : Equiv.Perm n, (Equiv.Perm.sign σ : ℝ) * ∏ i : n, (g (σ i) i + t * δg (σ i) i))
+      (∑ σ : Equiv.Perm n, (Equiv.Perm.sign σ : ℝ) * ∑ i : n, δg (σ i) i * ∏ j ∈ Finset.univ.erase i, g (σ j) j) 0 := by
+    have hfun : (∑ σ : Equiv.Perm n, fun t : ℝ => (Equiv.Perm.sign σ : ℝ) * ∏ i : n, (g (σ i) i + t * δg (σ i) i)) =
+        (fun t : ℝ => ∑ σ : Equiv.Perm n, (Equiv.Perm.sign σ : ℝ) * ∏ i : n, (g (σ i) i + t * δg (σ i) i)) := by
+      funext t; simp [Finset.sum_apply]
+    rw [← hfun]
+    exact HasDerivAt.sum fun σ _ => hterm σ
+  convert hsum using 1
+  -- Rewrite the sum into `∑ r, (g.updateRow r (δg r)).det` and apply `det_updateRow_eq_sum_adjugate`
+  have hcol : (∑ σ : Equiv.Perm n, (Equiv.Perm.sign σ : ℝ) *
+      ∑ i : n, δg (σ i) i * ∏ j ∈ Finset.univ.erase i, g (σ j) j) =
+      ∑ r : n, (g.updateRow r (δg r)).det := by
+    have hreidx : ∀ σ : Equiv.Perm n,
+        (∑ i : n, δg (σ i) i * ∏ j ∈ Finset.univ.erase i, g (σ j) j) =
+        ∑ r : n, δg r (σ.symm r) * ∏ j ∈ Finset.univ.erase (σ.symm r), g (σ j) j := by
+      intro σ
+      refine Fintype.sum_equiv σ _ _ fun i => ?_
+      simp
+    simp_rw [hreidx, Finset.mul_sum]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun r _ => ?_
+    rw [Matrix.det_apply]
+    refine Finset.sum_congr rfl fun σ _ => ?_
+    simp only [Units.smul_def, zsmul_eq_mul]
+    congr 1
+    rw [← Finset.mul_prod_erase Finset.univ (fun j => (g.updateRow r (δg r)) (σ j) j)
+      (Finset.mem_univ (σ.symm r))]
+    have hhead : (g.updateRow r (δg r)) (σ (σ.symm r)) (σ.symm r) = δg r (σ.symm r) := by
+      simp [Matrix.updateRow_self]
+    rw [hhead]
+    congr 1
+    refine Finset.prod_congr rfl fun j hj => ?_
+    have hne : σ j ≠ r := by
+      intro heq
+      have : j = σ.symm r := by rw [← heq]; simp
+      exact (Finset.mem_erase.mp hj).1 this
+    simp [Matrix.updateRow_ne hne]
+  rw [hcol]
+  simp_rw [det_updateRow_eq_sum_adjugate]
+  rw [Finset.sum_comm]
+  unfold Matrix.trace Matrix.diag
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [Matrix.mul_apply]
+  refine Finset.sum_congr rfl fun r _ => by ring
+
+/-- For any invertible non-diagonal `n × n` matrix `g` (`g.det ≠ 0`),
+    `Matrix.trace (g.adjugate * δg) = g.det * Matrix.trace (g⁻¹ * δg)`. -/
+theorem trace_adjugate_mul_eq_det_mul_trace_inv {n : Type*} [DecidableEq n] [Fintype n]
+    (g δg : Matrix n n ℝ) (hdet : g.det ≠ 0) :
+    Matrix.trace (g.adjugate * δg) = g.det * Matrix.trace (g⁻¹ * δg) := by
+  have hadj : g.adjugate = g.det • g⁻¹ := by
+    have hinv : g⁻¹ = g.det⁻¹ • g.adjugate := by rw [Matrix.inv_def, Ring.inverse_eq_inv']
+    rw [hinv, smul_smul, mul_inv_cancel₀ hdet, one_smul]
+  rw [hadj, Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul]
+
+/-- **Non-Diagonal 4D Analytic Volume-Element Variation (`δ√(-det g) = (1/2) √(-det g) tr(g⁻¹ δg)`)**:
+    For **every** non-diagonal `4 × 4` Lorentzian metric `g` with `g.det < 0` and **every**
+    perturbation `δg : Matrix (Fin 4) (Fin 4) ℝ`, the exact calculus derivative of
+    `t ↦ √(-det(g + t • δg))` at `t = 0` equals `(1 / 2) * √(-g.det) * tr(g⁻¹ * δg)`. -/
+theorem hasDerivAt_lorentz_sqrt_neg_det_fin4
+    (g δg : Matrix (Fin 4) (Fin 4) ℝ) (hneg : g.det < 0) :
+    HasDerivAt (fun t : ℝ => Real.sqrt (-(g + t • δg).det))
+      ((1 / 2 : ℝ) * Real.sqrt (-g.det) * Matrix.trace (g⁻¹ * δg)) 0 := by
+  have hdet_ne : g.det ≠ 0 := ne_of_lt hneg
+  have hneg_pos : 0 < -g.det := by linarith
+  have hneg_ne : -g.det ≠ 0 := ne_of_gt hneg_pos
+  have hdet_d : HasDerivAt (fun t : ℝ => -(g + t • δg).det) (-Matrix.trace (g.adjugate * δg)) 0 :=
+    (hasDerivAt_det_linear g δg).neg
+  have h0 : -(g + (0 : ℝ) • δg).det = -g.det := by simp
+  have hsqrt := (Real.hasDerivAt_sqrt (by rwa [h0])).comp 0 hdet_d
+  convert hsqrt using 1
+  rw [h0, trace_adjugate_mul_eq_det_mul_trace_inv g δg hdet_ne]
+  have hsq : Real.sqrt (-g.det) ^ 2 = -g.det := Real.sq_sqrt (le_of_lt hneg_pos)
+  have hsqrt_ne : Real.sqrt (-g.det) ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hneg_pos)
+  field_simp [hsqrt_ne]
+  rw [hsq]
+  ring
+
+/-- **Analytic 4D Einstein–Hilbert + `Λ` Action Variation from `HasDerivAt`**:
+    For any non-diagonal `4 × 4` Lorentzian metric `g` (`g.det < 0`), any perturbation `δg`,
+    and any differentiable scalar curvature family `R : ℝ → ℝ` whose variation at `t = 0`
+    equals `Matrix.trace (Ric * (-g⁻¹ * δg * g⁻¹))` (Palatini identity modulo boundary term),
+    the exact calculus derivative of the Einstein–Hilbert + `Λ` Lagrangian density
+    `t ↦ √(-det(g + t • δg)) * (R t - 2 * Λ)` at `t = 0` equals
+    `√(-g.det) * tr((Ric - (1/2) * R 0 • g + Λ • g) * (-g⁻¹ * δg * g⁻¹))`. -/
+theorem hasDerivAt_einstein_hilbert_action_fin4
+    (g δg Ric : Matrix (Fin 4) (Fin 4) ℝ) (hneg : g.det < 0)
+    (R : ℝ → ℝ) (Λ : ℝ)
+    (hR : HasDerivAt R (Matrix.trace (Ric * (-g⁻¹ * δg * g⁻¹))) 0) :
+    HasDerivAt (fun t : ℝ => Real.sqrt (-(g + t • δg).det) * (R t - 2 * Λ))
+      (Real.sqrt (-g.det) *
+        Matrix.trace ((Ric - ((1 / 2 : ℝ) * R 0) • g + Λ • g) * (-g⁻¹ * δg * g⁻¹))) 0 := by
+  have hvol := hasDerivAt_lorentz_sqrt_neg_det_fin4 g δg hneg
+  have hRsub : HasDerivAt (fun t : ℝ => R t - 2 * Λ) (Matrix.trace (Ric * (-g⁻¹ * δg * g⁻¹))) 0 := by
+    simpa using hR.sub_const (2 * Λ)
+  have hprod := hvol.mul hRsub
+  have h0 : Real.sqrt (-(g + (0 : ℝ) • δg).det) = Real.sqrt (-g.det) := by simp
+  have hginv : g * g⁻¹ = 1 := Matrix.mul_nonsing_inv g (isUnit_iff_ne_zero.mpr (ne_of_lt hneg))
+  have htr_g : Matrix.trace (g * (-g⁻¹ * δg * g⁻¹)) = -Matrix.trace (g⁻¹ * δg) := by
+    have hmul : g * (-g⁻¹ * δg * g⁻¹) = -(δg * g⁻¹) := by
+      calc g * (-g⁻¹ * δg * g⁻¹)
+          = -((g * g⁻¹) * (δg * g⁻¹)) := by noncomm_ring
+        _ = -(δg * g⁻¹) := by rw [hginv, Matrix.one_mul]
+    rw [hmul, Matrix.trace_neg, Matrix.trace_mul_comm δg g⁻¹]
+  convert hprod using 1
+  rw [h0]
+  have hlin : Matrix.trace ((Ric - ((1 / 2 : ℝ) * R 0) • g + Λ • g) * (-g⁻¹ * δg * g⁻¹)) =
+      Matrix.trace (Ric * (-g⁻¹ * δg * g⁻¹)) + (1 / 2 : ℝ) * (R 0 - 2 * Λ) * Matrix.trace (g⁻¹ * δg) := by
+    rw [Matrix.add_mul, Matrix.sub_mul, Matrix.trace_add, Matrix.trace_sub,
+        Matrix.smul_mul, Matrix.smul_mul, Matrix.trace_smul, Matrix.trace_smul,
+        smul_eq_mul, smul_eq_mul, htr_g]
+    ring
+  rw [hlin]
+  ring
+
+/-!
+## Part 5: General Non-Diagonal `n × n` Inverse-Metric Derivative, Palatini Trace Decomposition & Full 10-Component Tensor Einstein Equations
+-/
+
+/-- **General Non-Diagonal `n × n` Analytic Inverse-Metric Derivative**:
+    For **any** invertible `n × n` real matrix `g` (`g.det ≠ 0`) and any perturbation `δg`,
+    the exact calculus derivative of `t ↦ (g + t • δg)⁻¹ i j` at `t = 0` equals
+    `(-g⁻¹ * δg * g⁻¹) i j`, derived directly from `HasDerivAt` and `(g + t • δg) * (g + t • δg)⁻¹ = 1`. -/
+theorem hasDerivAt_inv_matrix_linear {n : Type*} [DecidableEq n] [Fintype n]
+    (g δg : Matrix n n ℝ) (hdet : g.det ≠ 0) (i j : n) :
+    HasDerivAt (fun t : ℝ => (g + t • δg)⁻¹ i j) ((-g⁻¹ * δg * g⁻¹) i j) 0 := by
+  have hdet0 : (g + (0 : ℝ) • δg).det ≠ 0 := by simpa using hdet
+  have hdet_deriv : HasDerivAt (fun t : ℝ => (g + t • δg).det) (Matrix.trace (g.adjugate * δg)) 0 :=
+    hasDerivAt_det_linear g δg
+  have hdet_inv_diff : DifferentiableAt ℝ (fun t : ℝ => ((g + t • δg).det)⁻¹) 0 :=
+    ((hasDerivAt_inv hdet0).comp (0 : ℝ) hdet_deriv).differentiableAt
+  have hadj_diff : ∀ p q : n, DifferentiableAt ℝ (fun t : ℝ => (g + t • δg).adjugate p q) 0 := by
+    intro p q
+    have hfun : (fun t : ℝ => (g + t • δg).adjugate p q) =
+        fun t : ℝ => (g.updateRow q (Pi.single p 1) + t • δg.updateRow q 0).det := by
+      funext t
+      rw [Matrix.adjugate_apply]
+      congr 1
+      ext a b
+      by_cases ha : a = q
+      · subst ha
+        simp [Matrix.updateRow_self]
+      · simp [Matrix.updateRow_ne ha]
+    rw [hfun]
+    exact (hasDerivAt_det_linear (g.updateRow q (Pi.single p 1)) (δg.updateRow q 0)).differentiableAt
+  have hinv_diff : ∀ p q : n, DifferentiableAt ℝ (fun t : ℝ => (g + t • δg)⁻¹ p q) 0 := by
+    intro p q
+    have hfun : (fun t : ℝ => (g + t • δg)⁻¹ p q) =
+        fun t : ℝ => ((g + t • δg).det)⁻¹ * (g + t • δg).adjugate p q := by
+      funext t
+      rw [Matrix.inv_def, Ring.inverse_eq_inv', Matrix.smul_apply, smul_eq_mul]
+    rw [hfun]
+    exact hdet_inv_diff.mul (hadj_diff p q)
+  let D : Matrix n n ℝ := fun p q => deriv (fun t : ℝ => (g + t • δg)⁻¹ p q) 0
+  have hD : ∀ p q : n, HasDerivAt (fun t : ℝ => (g + t • δg)⁻¹ p q) (D p q) 0 :=
+    fun p q => (hinv_diff p q).hasDerivAt
+  have hev_det : ∀ᶠ t in 𝓝 (0 : ℝ), (g + t • δg).det ≠ 0 :=
+    hdet_deriv.continuousAt.eventually_ne hdet0
+  have hprod_zero : δg * g⁻¹ + g * D = 0 := by
+    ext a b
+    have hev_eq : (fun t : ℝ => ∑ k : n, (g + t • δg) a k * (g + t • δg)⁻¹ k b) =ᶠ[𝓝 (0 : ℝ)]
+        fun _ : ℝ => (1 : Matrix n n ℝ) a b := by
+      refine hev_det.mono fun t ht => ?_
+      have hmul : (g + t • δg) * (g + t • δg)⁻¹ = 1 :=
+        Matrix.mul_nonsing_inv (g + t • δg) (isUnit_iff_ne_zero.mpr ht)
+      have hentry := congrArg (fun M : Matrix n n ℝ => M a b) hmul
+      simpa [Matrix.mul_apply] using hentry
+    have hterm : ∀ k : n,
+        HasDerivAt (fun t : ℝ => (g + t • δg) a k * (g + t • δg)⁻¹ k b)
+          (δg a k * g⁻¹ k b + g a k * D k b) 0 := by
+      intro k
+      have hlin : HasDerivAt (fun t : ℝ => (g + t • δg) a k) (δg a k) 0 := by
+        have h1 : HasDerivAt (fun t : ℝ => g a k + t * δg a k) (0 + (1 * δg a k)) 0 :=
+          (hasDerivAt_const (0 : ℝ) (g a k)).add ((hasDerivAt_id (0 : ℝ)).mul_const (δg a k))
+        simpa [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul] using h1
+      have hmul := hlin.mul (hD k b)
+      simpa [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, zero_mul, add_zero] using hmul
+    have hlhs : HasDerivAt (fun t : ℝ => ∑ k : n, (g + t • δg) a k * (g + t • δg)⁻¹ k b)
+        (∑ k : n, (δg a k * g⁻¹ k b + g a k * D k b)) 0 :=
+      HasDerivAt.fun_sum (u := Finset.univ) fun k _ => hterm k
+    have hrhs : HasDerivAt (fun t : ℝ => ∑ k : n, (g + t • δg) a k * (g + t • δg)⁻¹ k b) 0 0 :=
+      (hasDerivAt_const (0 : ℝ) ((1 : Matrix n n ℝ) a b)).congr_of_eventuallyEq hev_eq
+    have heq := hlhs.unique hrhs
+    simp only [Matrix.add_apply, Matrix.mul_apply, Matrix.zero_apply]
+    rw [← Finset.sum_add_distrib]
+    exact heq
+  have hDeq : D = -g⁻¹ * δg * g⁻¹ := by
+    have hinv_l : g⁻¹ * g = 1 := Matrix.nonsing_inv_mul g (isUnit_iff_ne_zero.mpr hdet)
+    have h1 : g⁻¹ * (δg * g⁻¹ + g * D) = 0 := by rw [hprod_zero, Matrix.mul_zero]
+    rw [Matrix.mul_add, ← Matrix.mul_assoc g⁻¹ g D, hinv_l, Matrix.one_mul] at h1
+    have h2 : D = -(g⁻¹ * (δg * g⁻¹)) := eq_neg_of_add_eq_zero_right h1
+    rw [h2, ← Matrix.mul_assoc, Matrix.neg_mul, Matrix.neg_mul]
+  simpa [hDeq] using hD i j
+
+/-- **Analytic Non-Diagonal Palatini Curvature Trace Decomposition**:
+    For any invertible `n × n` metric `g` (`g.det ≠ 0`), any perturbation `δg`, and any
+    differentiable Ricci tensor family `Ric_curve : ℝ → Matrix n n ℝ` with entrywise
+    derivative `δRic` at `t = 0`, the exact calculus derivative of `t ↦ tr((g + t • δg)⁻¹ * Ric(t))`
+    at `t = 0` equals `tr((-g⁻¹ * δg * g⁻¹) * Ric(0)) + tr(g⁻¹ * δRic)`. -/
+theorem hasDerivAt_trace_inv_mul_ricci {n : Type*} [DecidableEq n] [Fintype n]
+    (g δg : Matrix n n ℝ) (hdet : g.det ≠ 0)
+    (Ric_curve : ℝ → Matrix n n ℝ) (δRic : Matrix n n ℝ)
+    (hRic : ∀ i j : n, HasDerivAt (fun t : ℝ => Ric_curve t i j) (δRic i j) 0) :
+    HasDerivAt (fun t : ℝ => Matrix.trace ((g + t • δg)⁻¹ * Ric_curve t))
+      (Matrix.trace ((-g⁻¹ * δg * g⁻¹) * Ric_curve 0) + Matrix.trace (g⁻¹ * δRic)) 0 := by
+  have hfun : (fun t : ℝ => Matrix.trace ((g + t • δg)⁻¹ * Ric_curve t)) =
+      fun t : ℝ => ∑ i : n, ∑ j : n, (g + t • δg)⁻¹ i j * Ric_curve t j i := by
+    funext t
+    simp [Matrix.trace, Matrix.diag, Matrix.mul_apply]
+  rw [hfun]
+  have hinner : ∀ i : n,
+      HasDerivAt (fun t : ℝ => ∑ j : n, (g + t • δg)⁻¹ i j * Ric_curve t j i)
+        (∑ j : n, ((-g⁻¹ * δg * g⁻¹) i j * Ric_curve 0 j i + g⁻¹ i j * δRic j i)) 0 := by
+    intro i
+    refine HasDerivAt.fun_sum (u := Finset.univ) fun j _ => ?_
+    have hmul := (hasDerivAt_inv_matrix_linear g δg hdet i j).mul (hRic j i)
+    simpa [zero_smul, add_zero] using hmul
+  have houter := HasDerivAt.fun_sum (u := Finset.univ) fun i _ => hinner i
+  convert houter using 1
+  simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply]
+  simp_rw [Finset.sum_add_distrib]
+
+/-- **Full Non-Diagonal 10-Component Tensor Einstein Field Equations from Analytic Stationarity**:
+    For **every** symmetric non-diagonal `4 × 4` Lorentzian metric `g` (`g.IsSymm`, `g.det < 0`)
+    and symmetric `Ric`, `T`, vanishing of the analytic Einstein–Hilbert + matter first variation
+    for all symmetric metric perturbations `δg` holds **if and only if** the full 10-component
+    tensor Einstein field equations `Ric - (1/2) R₀ g + Λ g = κ T` hold. -/
+theorem einstein_hilbert_stationarity_iff_tensor_einstein_fin4
+    (g Ric T : Matrix (Fin 4) (Fin 4) ℝ)
+    (hg_symm : g.IsSymm) (hneg : g.det < 0)
+    (hRic_symm : Ric.IsSymm) (hT_symm : T.IsSymm)
+    (R0 Λ κ : ℝ) :
+    (∀ δg : Matrix (Fin 4) (Fin 4) ℝ, δg.IsSymm →
+      Real.sqrt (-g.det) *
+        Matrix.trace ((Ric - ((1 / 2 : ℝ) * R0) • g + Λ • g - κ • T) * (-g⁻¹ * δg * g⁻¹)) = 0) ↔
+    Ric - ((1 / 2 : ℝ) * R0) • g + Λ • g = κ • T := by
+  have hdet_ne : g.det ≠ 0 := ne_of_lt hneg
+  have hsqrt_pos : 0 < Real.sqrt (-g.det) := Real.sqrt_pos.mpr (by linarith)
+  have hsqrt_ne : Real.sqrt (-g.det) ≠ 0 := ne_of_gt hsqrt_pos
+  have hginv_l : g⁻¹ * g = 1 := Matrix.nonsing_inv_mul g (isUnit_iff_ne_zero.mpr hdet_ne)
+  have hginv_r : g * g⁻¹ = 1 := Matrix.mul_nonsing_inv g (isUnit_iff_ne_zero.mpr hdet_ne)
+  constructor
+  · intro hstat
+    let E : Matrix (Fin 4) (Fin 4) ℝ := Ric - ((1 / 2 : ℝ) * R0) • g + Λ • g - κ • T
+    have hE_symm : E.IsSymm := by
+      ext a b
+      simp [E, Matrix.transpose_apply, hg_symm.apply, hRic_symm.apply, hT_symm.apply]
+    have hE_zero : E = 0 := by
+      ext a b
+      let H : Matrix (Fin 4) (Fin 4) ℝ :=
+        fun i j => (if i = a ∧ j = b then 1 else 0) + (if i = b ∧ j = a then 1 else 0)
+      have hH_symm : H.IsSymm := by
+        ext i j
+        simp only [H, Matrix.transpose_apply]
+        have e1 : (j = a ∧ i = b) ↔ (i = b ∧ j = a) := and_comm
+        have e2 : (j = b ∧ i = a) ↔ (i = a ∧ j = b) := and_comm
+        simp only [e1, e2]
+        ring
+      let δg : Matrix (Fin 4) (Fin 4) ℝ := -(g * H * g)
+      have hδg_symm : δg.IsSymm := by
+        unfold Matrix.IsSymm
+        dsimp [δg]
+        rw [Matrix.transpose_mul, Matrix.transpose_mul,
+            hg_symm.eq, hH_symm.eq, Matrix.mul_assoc]
+      have hpull : -g⁻¹ * δg * g⁻¹ = H := by
+        dsimp [δg]
+        calc -g⁻¹ * -(g * H * g) * g⁻¹
+            = (g⁻¹ * g) * H * (g * g⁻¹) := by noncomm_ring
+          _ = 1 * H * 1 := by rw [hginv_l, hginv_r]
+          _ = H := by rw [Matrix.one_mul, Matrix.mul_one]
+      have hzero := hstat δg hδg_symm
+      rw [hpull] at hzero
+      have htr_zero : Matrix.trace (E * H) = 0 :=
+        (mul_eq_zero.mp hzero).resolve_left hsqrt_ne
+      have htr_val : Matrix.trace (E * H) = E b a + E a b := by
+        simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, H, mul_add]
+        simp_rw [Finset.sum_add_distrib]
+        have s1 : (∑ i : Fin 4, ∑ j : Fin 4, E i j * if j = a ∧ i = b then (1 : ℝ) else 0) = E b a := by
+          rw [Finset.sum_eq_single b]
+          · rw [Finset.sum_eq_single a]
+            · simp
+            · intro j _ hj; simp [hj]
+            · intro ha; exact absurd (Finset.mem_univ a) ha
+          · intro i _ hi
+            refine Finset.sum_eq_zero fun j _ => ?_
+            simp [hi]
+          · intro hb; exact absurd (Finset.mem_univ b) hb
+        have s2 : (∑ i : Fin 4, ∑ j : Fin 4, E i j * if j = b ∧ i = a then (1 : ℝ) else 0) = E a b := by
+          rw [Finset.sum_eq_single a]
+          · rw [Finset.sum_eq_single b]
+            · simp
+            · intro j _ hj; simp [hj]
+            · intro hb; exact absurd (Finset.mem_univ b) hb
+          · intro i _ hi
+            refine Finset.sum_eq_zero fun j _ => ?_
+            simp [hi]
+          · intro ha; exact absurd (Finset.mem_univ a) ha
+        rw [s1, s2]
+      have hsym_ab : E b a = E a b := by
+        have := congrArg (fun M : Matrix (Fin 4) (Fin 4) ℝ => M a b) hE_symm.eq
+        simpa [Matrix.transpose_apply] using this
+      rw [htr_val, hsym_ab] at htr_zero
+      simp only [Matrix.zero_apply]
+      linarith
+    exact sub_eq_zero.mp hE_zero
+  · intro heq δg _
+    rw [heq, sub_self, Matrix.zero_mul, Matrix.trace_zero, mul_zero]
 
 end D0.GRClosure.ReggeHomotopyBridge

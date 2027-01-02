@@ -333,4 +333,113 @@ theorem two_verifier_and_delivery_irredundant (r : ℚ) :
   ⟨fun _α _β f => D0.Condensed.one_verifier_agreement_trivial (fun _ => f),
    every_residual Unit r⟩
 
+/-! ## Part 5: Finite Boundary/Volume Counting Derives Reproducibility & Condensed Limit -/
+
+/-- **Finite Boundary-vs-Volume Counting Derives Two-Verifier Reproducibility**:
+    Whenever the excluded (unverified boundary) count grows at most as `B · N^α` and the
+    verified bulk gain grows at least as `c · N^β` with `α < β` and `c > 0` (for example,
+    `α = 3`, `β = 4` for a 3D boundary vs 4D spacetime bulk), both the explicit decay bound
+    `excluded_N / gain_N ≤ (B / c) / N^(β - α)` and `AsymptoticTwoVerifierReproducibility stages`
+    follow **constructively without postulating `hdecay` or `hrepro`**. -/
+theorem finite_boundary_counting_derives_two_verifier_reproducibility
+    (stages : ℕ → TwoPassDeliveryStage)
+    {α β : ℕ} (hαβ : α < β)
+    {B c : ℝ} (hB : 0 ≤ B) (hc : 0 < c)
+    (hbound_excl : ∀ N : ℕ, 0 < N → ((stages N).excluded.card : ℝ) ≤ B * (N : ℝ) ^ α)
+    (hbound_gain : ∀ N : ℕ, 0 < N → c * (N : ℝ) ^ β ≤ (stages N).gain) :
+    (∀ N : ℕ, 0 < N →
+      ((stages N).excluded.card : ℝ) / (stages N).gain ≤ (B / c) / (N : ℝ) ^ (β - α)) ∧
+    AsymptoticTwoVerifierReproducibility stages := by
+  have hrate : ∀ N : ℕ, 0 < N →
+      ((stages N).excluded.card : ℝ) / (stages N).gain ≤ (B / c) / (N : ℝ) ^ (β - α) := by
+    intro N hN
+    have hNpos : (0 : ℝ) < (N : ℝ) := Nat.cast_pos.mpr hN
+    have hNα_pos : (0 : ℝ) < (N : ℝ) ^ α := pow_pos hNpos α
+    have hNβ_pos : (0 : ℝ) < (N : ℝ) ^ β := pow_pos hNpos β
+    have hcβ_pos : (0 : ℝ) < c * (N : ℝ) ^ β := mul_pos hc hNβ_pos
+    have hstep1 : ((stages N).excluded.card : ℝ) / (stages N).gain ≤
+        (B * (N : ℝ) ^ α) / (stages N).gain :=
+      div_le_div_of_nonneg_right (hbound_excl N hN) (le_of_lt (stages N).hgain_pos)
+    have hstep2 : (B * (N : ℝ) ^ α) / (stages N).gain ≤
+        (B * (N : ℝ) ^ α) / (c * (N : ℝ) ^ β) :=
+      div_le_div_of_nonneg_left (mul_nonneg hB (le_of_lt hNα_pos)) hcβ_pos (hbound_gain N hN)
+    have hpow_split : (N : ℝ) ^ β = (N : ℝ) ^ α * (N : ℝ) ^ (β - α) := by
+      rw [← pow_add, Nat.add_sub_of_le (le_of_lt hαβ)]
+    have hNα_ne : (N : ℝ) ^ α ≠ 0 := ne_of_gt hNα_pos
+    have hc_ne : c ≠ 0 := ne_of_gt hc
+    have hNdiff_ne : (N : ℝ) ^ (β - α) ≠ 0 := ne_of_gt (pow_pos hNpos (β - α))
+    have halg : (B * (N : ℝ) ^ α) / (c * (N : ℝ) ^ β) = (B / c) / (N : ℝ) ^ (β - α) := by
+      rw [hpow_split]
+      field_simp [hNα_ne, hc_ne, hNdiff_ne]
+    exact (hstep1.trans hstep2).trans (le_of_eq halg)
+  refine ⟨hrate, (two_verifier_reproducibility_iff_budget_decay stages).mpr ?_⟩
+  intro ε hε
+  obtain ⟨K, hK⟩ := exists_nat_gt ((B / c) / ε)
+  refine ⟨max K 1, ?_⟩
+  intro N hge hN
+  have hNK : (K : ℝ) ≤ (N : ℝ) := Nat.cast_le.mpr (le_trans (le_max_left K 1) hge)
+  have hN1 : (1 : ℝ) ≤ (N : ℝ) := by exact_mod_cast (le_trans (le_max_right K 1) hge)
+  have hNpos : (0 : ℝ) < (N : ℝ) := Nat.cast_pos.mpr hN
+  have hdiff_ge1 : 1 ≤ β - α := Nat.sub_pos_of_lt hαβ
+  have hpow_ge : (N : ℝ) ≤ (N : ℝ) ^ (β - α) := by
+    calc (N : ℝ) = (N : ℝ) ^ 1 := (pow_one _).symm
+      _ ≤ (N : ℝ) ^ (β - α) := pow_le_pow_right₀ hN1 hdiff_ge1
+  have h1 := hrate N hN
+  have h2 : (B / c) / (N : ℝ) ^ (β - α) ≤ (B / c) / (N : ℝ) :=
+    div_le_div_of_nonneg_left (div_nonneg hB (le_of_lt hc)) hNpos hpow_ge
+  have h3 : (B / c) / (N : ℝ) < ε := by
+    rw [div_lt_iff₀ hNpos]
+    have hK' : (B / c) / ε < (N : ℝ) := lt_of_lt_of_le hK hNK
+    have hmul := (div_lt_iff₀ hε).mp hK'
+    linarith
+  exact lt_of_le_of_lt (h1.trans h2) h3
+
+/-- **Zero-Postulate Condensed Curved Limit from Finite Boundary/Volume Counting**:
+    Discharges both `[EffectiveEpi]` base descent and curved noncommutative Dirac-fiber
+    propinquity `< ε` directly from finite boundary/volume counting (`excluded_N ≤ B N^α`,
+    `gain_N ≥ c N^β`, `α < β`), without postulating `hdecay` or `hrepro`. -/
+theorem finite_boundary_counting_discharges_condensed_curved_limit
+    {S T : LightProfinite.{0}} (π : S ⟶ T) [CategoryTheory.EffectiveEpi π]
+    (G : CurvedArcGeometry4D)
+    (stages : ℕ → TwoPassDeliveryStage)
+    {α β : ℕ} (hαβ : α < β)
+    {B c : ℝ} (hB : 0 ≤ B) (hc : 0 < c)
+    (hbound_excl : ∀ N : ℕ, 0 < N → ((stages N).excluded.card : ℝ) ≤ B * (N : ℝ) ^ α)
+    (hbound_gain : ∀ N : ℕ, 0 < N → c * (N : ℝ) ^ β ≤ (stages N).gain)
+    (δ : (N : ℕ) → 0 < N → C(S, ℝ))
+    (hinv : ∀ (N : ℕ) (hN : 0 < N) (s₁ s₂ : S), π s₁ = π s₂ → δ N hN s₁ = δ N hN s₂)
+    (hbudget : ∀ (N : ℕ) (hN : 0 < N) (s : S),
+      |δ N hN s| ≤ ((stages N).excluded.card : ℝ) / (stages N).gain) :
+    (∀ (N : ℕ) (hN : 0 < N),
+      ∃! δ_T : C(T, ℝ),
+        (∀ s : S, δ_T (π s) = δ N hN s) ∧
+        (∀ x : T, |δ_T x| ≤ ((stages N).excluded.card : ℝ) / (stages N).gain) ∧
+        stageToContPropinquity G.toNormalizedFiberGeometry hN ≤ G.maxWeightSum / (N : ℝ)) ∧
+    (∀ ε > 0, ∃ N₀ : ℕ, 0 < N₀ ∧ ∀ (N : ℕ) (hN : 0 < N), N₀ ≤ N →
+      (∀ x : T, ∀ δ_T : C(T, ℝ), (∀ s : S, δ_T (π s) = δ N hN s) → |δ_T x| < ε) ∧
+      stageToContPropinquity G.toNormalizedFiberGeometry hN < ε) :=
+  condensed_curved_limit_from_two_verifiers π G stages
+    (finite_boundary_counting_derives_two_verifier_reproducibility stages hαβ hB hc
+      hbound_excl hbound_gain).2
+    δ hinv hbudget
+
+/-- **Sharp Volume-Scale Counterexample**:
+    If unverified exclusions scale with bulk volume (`excluded_N ≥ c₀ · gain_N` for some
+    `c₀ > 0`, i.e., `α = β`), then `AsymptoticTwoVerifierReproducibility stages` **fails**—proving
+    strict sub-volume scaling (`α < β`) is sharp and cannot be dropped. -/
+theorem volume_scale_exclusion_refutes_reproducibility
+    (stages : ℕ → TwoPassDeliveryStage)
+    {c₀ : ℝ} (hc₀ : 0 < c₀)
+    (hvol : ∀ N : ℕ, 0 < N → c₀ * (stages N).gain ≤ ((stages N).excluded.card : ℝ)) :
+    ¬ AsymptoticTwoVerifierReproducibility stages := by
+  intro hrepro
+  obtain ⟨N₁, hN₁⟩ :=
+    delivery_budget_decay_from_two_verifier_reproducibility stages hrepro c₀ hc₀
+  let N := max N₁ 1
+  have hNpos : 0 < N := lt_of_lt_of_le Nat.zero_lt_one (le_max_right N₁ 1)
+  have hlt := hN₁ N (le_max_left N₁ 1) hNpos
+  have hge : c₀ ≤ ((stages N).excluded.card : ℝ) / (stages N).gain :=
+    (le_div_iff₀ (stages N).hgain_pos).mpr (hvol N hNpos)
+  linarith
+
 end D0.Condensed.TwoVerifierDeliveryBudgetReductio
