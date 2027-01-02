@@ -243,4 +243,49 @@ theorem circleKer1_ne_zero (t : ℂ) : circleKer1 t ≠ 0 := by
   have h11 := congrFun h 11
   simp [circleKer1] at h11
 
+/-- Second explicit exact polynomial kernel vector on `C_{({2,3}, +)} : z(t) = (i, i, t, -t⁻¹)`,
+    with zero denominators and degree at most 6 in every coordinate. -/
+noncomputable def circleKer2 (t : ℂ) : Fin 12 → ℂ :=
+  ![ (2 + 2 * I) * t + (1 - I) * t ^ 2 + (3 + 3 * I) * t ^ 3 + (1 - I) * t ^ 4 + (1 + I) * t ^ 5,
+     (-1 + I) + (1 + I) * t + (-1 + I) * t ^ 2 + (1 + I) * t ^ 3,
+     (-1 + I) + (1 + I) * t + (-1 + I) * t ^ 2 + (1 + I) * t ^ 3,
+     (-2 - 2 * I) * t + (-3 + 3 * I) * t ^ 2 + (3 + 3 * I) * t ^ 3 + (1 - I) * t ^ 4 + (1 + I) * t ^ 5,
+     (1 + I) + (1 - I) * t + (-3 - 3 * I) * t ^ 2 + (-3 + 3 * I) * t ^ 3,
+     (-1 - I) + (-1 + I) * t + (3 + 3 * I) * t ^ 2 + (3 - 3 * I) * t ^ 3,
+     -I * t * (t ^ 2 + 1) ^ 2,
+     0,
+     -4 * I * t * (t ^ 2 + 1),
+     t ^ 2 * (t ^ 2 + 1) ^ 2,
+     4 * t ^ 2 * (t ^ 2 + 1),
+     0 ]
+
+set_option maxHeartbeats 1200000 in
+/-- **Theorem 6.** `circleKer2 t` lies identically in `ker M_+(i, i, t, -t⁻¹)` for every
+    `t ∈ ℂ \ {0}`. -/
+theorem circleKer2_in_kernel (t : ℂ) (ht0 : t ≠ 0) :
+    (chiralBlockMp I I t (-t⁻¹)).mulVec (circleKer2 t) = 0 := by
+  ext r
+  fin_cases r <;>
+    simp [chiralBlockMp, circleKer2, Matrix.mulVec, dotProduct, sum_univ_twelve, Complex.inv_I] <;>
+    field_simp [ht0] <;>
+    try ring_nf <;>
+    try simp [Complex.I_sq] <;>
+    try ring
+
+/-- **Theorem 7.** `circleKer1 t` and `circleKer2 t` are linearly independent for every
+    `t ∈ ℂ \ {0, i, -i}`, proving in characteristic zero that `dim ker M_+(i, i, t, -t⁻¹) ≥ 2`
+    and `rank M_+(i, i, t, -t⁻¹) ≤ 10` identically on the open curve `C_{({2,3}, +)}`. -/
+theorem circleKer_linear_independent (t : ℂ) (ht0 : t ≠ 0) (htsq : t ^ 2 + 1 ≠ 0) :
+    LinearIndependent ℂ ![circleKer1 t, circleKer2 t] := by
+  rw [Fintype.linearIndependent_iff]
+  intro g hg
+  have hsum : g 0 • circleKer1 t + g 1 • circleKer2 t = 0 := by
+    simpa [Fin.sum_univ_two] using hg
+  have h11 := congrFun hsum 11
+  simp [circleKer1, circleKer2] at h11
+  have h10 := congrFun hsum 10
+  simp [circleKer1, circleKer2, h11] at h10
+  have hg1 : g 1 = 0 := by tauto
+  intro i; fin_cases i <;> assumption
+
 end D0.Geometry.ResonanceMobiusCurveKernel
