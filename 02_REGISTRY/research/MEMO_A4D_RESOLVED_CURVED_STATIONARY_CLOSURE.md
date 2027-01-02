@@ -3396,3 +3396,29 @@ This section generalizes §9.43 from the single matched translation ray $b_0 = t
    Every nonzero physical translation class $[b] \in \mathbb{R}^{16}/\operatorname{im} G(s_*)$ is strictly nondegenerate in every individual channel Hessian $Q_j(s_*)$.
 
 **Honest scope:** This closes the full four-channel homogeneous stationarity problem on $\mathbb{R} \setminus \{0\}$ along all 16 coordinate translation rays (and $b \in \operatorname{im} G(s_*)$) for arbitrary nonzero homogeneous $\Theta$ and $c \in \mathbb{R}^4$, and rules out any degenerate physical-translation kernel in any individual channel $Q_j(s_*)$ at all 70 roots of $q(s)$. Arbitrary general linear combinations $b \in \mathbb{R}^{16} \setminus \operatorname{im} G(s_*)$ (where the four channel forms are simultaneously active with canceling coefficients $c \in \mathbb{R}^4$), site-dependent configurations, and other segments/supports remain open; `full_affine_stationarity` remains open and `GR_closed=false`.
+
+
+## 9.45. Removal of the coordinate-ray assumption on the observer-dominated double-cone (arbitrary $b \in \mathbb{R}^{16}$, Lean 4)
+
+This section removes the coordinate-ray restriction of §9.44 completely on the entire **observer-dominated double-cone** in four-channel coupling space $\mathbb{R}^4$, proving that for **arbitrary** homogeneous translation vectors $b \in \mathbb{R}^{16}$ (no ray assumption), radial translation stationarity forces every residual to vanish and triggers the strict base link-Euler obstruction of §9.42.
+
+**Lean 4 formalization:** [`03_FORMALIZATION/D0/Geometry/CriticalSolderHessianObstruction.lean`](../../03_FORMALIZATION/D0/Geometry/CriticalSolderHessianObstruction.lean) (`section FourChannelConeObstruction`, 0 `sorry`, 0 custom `axiom`, 0 `native_decide`).
+
+1. **Observer-dominated double-cone $\mathcal{C}_{\mathrm{obs}} \subset \mathbb{R}^4$.** Define the positive observer-dominated cone
+   \[
+   \mathcal{C}_{\mathrm{obs}}^+ = \bigl\{ c = (c_{\eta,\mathrm{adj}}, c_{\eta,\mathrm{opp}}, c_{n,\mathrm{adj}}, c_{n,\mathrm{opp}}) \in \mathbb{R}^4 : |c_{\eta,\mathrm{adj}}| \le c_{n,\mathrm{adj}},\; |c_{\eta,\mathrm{opp}}| \le c_{n,\mathrm{opp}},\; (|c_{\eta,\mathrm{adj}}| < c_{n,\mathrm{adj}} \lor |c_{\eta,\mathrm{opp}}| < c_{n,\mathrm{opp}}) \bigr\},
+   \]
+   and the full double-cone $\mathcal{C}_{\mathrm{obs}} = \mathcal{C}_{\mathrm{obs}}^+ \cup (-\mathcal{C}_{\mathrm{obs}}^+)$. Because $|\,v^T \eta v\,| \le v^T I_4 v$ for every $v \in \mathbb{R}^4$ (`abs_minkowskiQuad_le_euclidQuad`), each adjacent or opposite residual term satisfies $c_\eta (v^T \eta v) + c_n (v^T I_4 v) \ge 0$ when $|c_\eta| \le c_n$, with equality forcing $v = 0$ whenever $|c_\eta| < c_n$.
+2. **Exact kernel collapse for arbitrary $b \in \mathbb{R}^{16}$ (`fourChannelAction_eq_zero_implies_residuals_zero`, Theorem 7).** By §9.44, at every one of the 18 real (and 70 complex) roots $s_*$ of $q(s)$, the adjacent and opposite observer-channel kernels coincide with the exact 4D affine gauge orbit:
+   \[
+   \ker Q_{n,\mathrm{adj}}(s_*) = \ker Q_{n,\mathrm{opp}}(s_*) = \operatorname{im} G(s_*).
+   \]
+   Consequently, for every $c \in \mathcal{C}_{\mathrm{obs}}$ and every $b \in \mathbb{R}^{16}$, $I_c(s_*, b) = 0$ forces $R_{\mathrm{adj}}(s_*, b) = 0$ and $R_{\mathrm{opp}}(s_*, b) = 0$ identically (i.e. $b \in \operatorname{im} G(s_*)$).
+3. **Full arbitrary-$b$ four-channel obstruction (`four_channel_cone_full_obstruction_at_simple_root`, Theorem 8).** For any coupling vector $c \in \mathcal{C}_{\mathrm{obs}}$, any simple root $s_*$ of $q(s)$, any nonzero critical coframe $\Theta \in \ker H(s_*)$, and **any** homogeneous translation $b \in \mathbb{R}^{16}$:
+   - Radial stationarity in $b$, $\left.\frac{d}{dt}\right|_{t=1} I_c(s_*, t b) = 0$, together with degree-2 homogeneity $I_c(s_*, t b) = t^2 I_c(s_*, b)$ (`quadratic_radial_stationary_eq_zero`), forces $I_c(s_*, b) = 0$.
+   - Theorem 7 forces all adjacent and opposite residual vectors $R_e(s_*, b) = 0$.
+   - By the product rule (`hasDerivAt_fourChannelAction_zero_of_vanishing`), $\partial_s I_c(s_*, b) = 0$.
+   - Hence $\partial_s \bigl(S_{\widehat\star}(s, \Theta) + I_c(s, b)\bigr)\big|_{s=s_*} = \partial_s S_{\widehat\star}(s, \Theta)\big|_{s=s_*} \neq 0$, contradicting Theorem 4 (`simple_root_critical_line_obstruction`).
+
+**Honest scope:** This eliminates the coordinate-ray restriction of §9.44 for arbitrary $b \in \mathbb{R}^{16}$ across the entire open-interior observer-dominated double-cone $\mathcal{C}_{\mathrm{obs}} \subset \mathbb{R}^4$ (which includes all pure observer couplings $c_n > 0$ with $|c_\eta| < c_n$, and their negations) on all 18 real roots of $q(s)$ along the straight Cayley segment. Indefinite coupling vectors outside $\mathcal{C}_{\mathrm{obs}}$ (where the Lorentzian $\eta$-channels dominate or cancel the observer channels with opposite signs), site-dependent configurations, and other segments/supports remain open; `full_affine_stationarity` remains open and `GR_closed=false`.
+
