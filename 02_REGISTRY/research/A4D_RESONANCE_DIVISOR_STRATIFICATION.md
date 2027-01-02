@@ -195,7 +195,27 @@ New reproducible certificate [`certificates/a4d_resonance_codim3_completeness_sc
 | $\mathbb{F}_{53}$ (`i=30`) | `3` | `140608` | `12` | `12` | `0` |
 | **Total** | — | **`312512`** | **`60`** | **`60`** | **`0`** |
 
-**Honest scope:** Across 312,512 scanned points in $(\mathbb{F}_p^\times)^3$, all 60 points of $\operatorname{rank} M_+ \le 10$ are accounted for by the 12 $C$-curves and 6 Möbius $D$-curves (`0` extra hits). This strongly supports completeness of the 18-curve union in $V(I_{11}(M_+))$, while a characteristic-zero Gröbner/resultant completeness proof over $\mathbb{C}$ remains open. `GR_closed=false`.
+**Honest scope:** Across 312,512 scanned points in $(\mathbb{F}_p^\times)^3$, all 60 points of $\operatorname{rank} M_+ \le 10$ are accounted for by the 12 $C$-curves and 6 Möbius $D$-curves (`0` extra hits). This strongly supports completeness of the 18-curve union in $V(I_{11}(M_+))$, while full 4D characteristic-zero completeness over $\mathbb{C}$ remains open. `GR_closed=false`.
+
+## Characteristic-Zero Completeness on Pair-Diagonal 2-Tori and Diagonal Slices (Wave 8B)
+
+Certificate: [`certificates/a4d_resonance_codim3_char0_completeness_check.py`](certificates/a4d_resonance_codim3_char0_completeness_check.py) (pinned output [`certificates/a4d_resonance_codim3_char0_completeness_results.json`](certificates/a4d_resonance_codim3_char0_completeness_results.json), exact univariate resultant + GCD elimination over both good primes $p_1 = 1000033$, $p_2 = 1000037$, $p \equiv 1 \pmod 4$).
+
+1. **Full 2-torus $\{z_0 = z_1 = t,\, z_2 = z_3 = w\} \subset (\mathbb{C}^\times)^4$ (all 3 pair-partitions by $S_4$ symmetry).** After clearing by $(tw)^6$ and dividing out the exact locus $t\,(w(t+1)-(t-1))\,(w(1-t)-(1+t))$ (the two Möbius curves $D_{(\{0,1\},\{2,3\})}$ and $D_{(\{2,3\},\{0,1\})}$), the five reduced $11 \times 11$ minors `m_{0,0}, m_{3,3}` (`deg_t = 8`) and `m_{6,6}, m_{9,9}, m_{6,7}` (`deg_t = 7`) yield exact $t$-resultants of degrees `(114, 114, 114, 114, 120)` in $w$ whose GCD is pure
+   \[
+   w^{34}\,(w-1)^3\,(w+1)^3\,(w-i)^{16}\,(w+i)^{16}
+   \]
+   (**residual degree `0`** at both primes; adding the non-principal minor `m_{6,7}` eliminates the spurious palindromic degree-16 factor $w^8 P(w^2 + w^{-2})$, $P(y)=y^4-4y^3+20y^2-32y+64$). Explicit univariate GCD checks on each exceptional fibre in $t$ prove:
+   - $w = \pm 1$: pure $t^3$ (**no** solutions in $\mathbb{C}^\times$);
+   - $w = \pm i$: pure $t\,(t-i)^a (t+i)^b$ with $\{a,b\}=\{3,5\}$ (**only** $t \in \{i, -i\}$, all on the $C$-curves).
+   Thus **zero extra complex points** of $\operatorname{rank} M_+ \le 10$ exist anywhere on any of the three $S_4$-conjugate pair-diagonal 2-tori $\{z_a=z_b,\, z_c=z_d\} \subset (\mathbb{C}^\times)^4$.
+2. **Diagonal slices $\{z_0 = z_1 = t,\, z_3 = c\} \subset (\mathbb{C}^\times)^3$ ($c \in \{3, 5\}$).** After clearing by $(z_0 z_1 z_2)^3$ and dividing `m_{9,9}, m_{10,10}, m_{11,11}` by $t^2$, the exact $t$-resultants have degrees `(92, 92, 80)` in $z_2$ and exact GCD
+   \[
+   z_2^4\,(z_2-i)(z_2+i)\,(z_2-c)^2\,(z_2+1/c)^2\,(z_2-w_1)(z_2-w_2)
+   \]
+   (**residual degree `0`** at both primes, where $w_1 = (c-1)/(c+1)$, $w_2 = (1+c)/(1-c)$). Every nonzero $z_2$-fibre factors completely in $t$ into known roots and $t^2$ with **residual degree `0`**.
+
+**Honest scope:** This upgrades completeness from finite-field point scans to exact characteristic-zero completeness over $\mathbb{C}$ on all three $S_4$-symmetric pair-diagonal 2-tori $\{z_a=z_b, z_c=z_d\} \subset (\mathbb{C}^\times)^4$ and on the diagonal slices $\{z_0=z_1, z_3 \in \{3,5\}\}$. Full global characteristic-zero completeness on the general 4D torus $(\mathbb{C}^\times)^4$ remains open. `GR_closed=false`.
 
 ## Reproduction
 
@@ -209,4 +229,5 @@ python3 02_REGISTRY/research/certificates/a4d_resonance_fitting_and_residual_ran
 python3 02_REGISTRY/research/certificates/a4d_resonance_codim3_curve_family_check.py --check
 python3 02_REGISTRY/research/certificates/a4d_resonance_codim3_mobius_6curves_check.py --check
 python3 02_REGISTRY/research/certificates/a4d_resonance_codim3_completeness_scans_check.py --check
+python3 02_REGISTRY/research/certificates/a4d_resonance_codim3_char0_completeness_check.py --check
 ```
