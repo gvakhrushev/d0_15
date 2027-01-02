@@ -47,6 +47,8 @@ import D0.Condensed.ConcreteDiracLichnerowiczAndTorusObstructions
 import D0.Condensed.CausalIsoperimetryAndEinsteinMaxwell4D
 import D0.Condensed.ExactFLRWCosmologyAndKretschmann4D
 import D0.Condensed.BirkhoffUniquenessWeylAndGoldenSFTBridge
+import D0.Condensed.GeodesicDeviationPhotonSphereAndNCPropinquityBridge
+import D0.Condensed.BlackHoleThermodynamicsRaychaudhuriAndWeylConformal4D
 import D0.Geometry.NoncommutativeDiracPropinquity
 import D0.Geometry.NoncommutativeMatrixPropinquity
 import D0.Geometry.NoncommutativeContinuumConvergence
@@ -56,6 +58,8 @@ import D0.Geometry.SpectralTruncationPropinquity
 import D0.Gauge.CommutingSMGaugeAndSpinDiracWard
 import D0.Gauge.AlbertSMGlobalGroupEmbedding
 import D0.Spectral.IntegerFibonacciDixmierBridge
+import D0.Matter.HodgeHyperchargeGraphBridge
+import D0.Foundation.ZoneTowerReadingForkBridge
 
 /-!
 # D0 Tier-1 Referee Spine & 2026 Cutting-Edge Bridge Entry Target
