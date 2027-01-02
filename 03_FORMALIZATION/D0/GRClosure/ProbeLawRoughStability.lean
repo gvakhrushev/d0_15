@@ -1,4 +1,6 @@
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Tactic
 
 /-!
@@ -86,9 +88,9 @@ theorem peano_kernel_integral :
       HasDerivAt (fun s : ℝ => s ^ 2 / 2 - s ^ 3 / 3) (t * (1 - t)) t := by
     intro t _
     have h1 : HasDerivAt (fun s : ℝ => s ^ 2 / 2) t t := by
-      convert ((hasDerivAt_pow 2 t).div_const (2 : ℝ)) using 1; ring
+      convert ((hasDerivAt_pow 2 t).div_const (2 : ℝ)) using 1; norm_num
     have h2 : HasDerivAt (fun s : ℝ => s ^ 3 / 3) (t ^ 2) t := by
-      convert ((hasDerivAt_pow 3 t).div_const (3 : ℝ)) using 1; ring
+      convert ((hasDerivAt_pow 3 t).div_const (3 : ℝ)) using 1; norm_num
     convert h1.sub h2 using 1; ring
   have hc : Continuous (fun t : ℝ => t * (1 - t)) := by continuity
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv (hc.intervalIntegrable _ _)]
@@ -211,14 +213,14 @@ theorem probe_law_eq23_optimal_rate {r C_A C_sec M e_p e_m Ip Im Ip_lim Im_lim D
     have hsum : e_p + e_m ≤ 2 * M * r ^ 6 := by nlinarith
     have hdiv := div_le_div_of_nonneg_right hsum (by positivity : 0 ≤ 2 * r ^ 3 * r)
     have hsimp : 2 * M * r ^ 6 / (2 * r ^ 3 * r) = M * r ^ 2 := by
-      field_simp [ne_of_gt hr]; ring
+      field_simp [ne_of_gt hr]
     linarith
-  have hhe : r ^ 3 / r = r ^ 2 := by field_simp [ne_of_gt hr]; ring
+  have hhe : r ^ 3 / r = r ^ 2 := by field_simp [ne_of_gt hr]
   calc |(Ip - Im) / (2 * r) - DI_g|
       ≤ C_A * (r ^ 3 / r + (e_p + e_m) / (2 * r ^ 3 * r)) + C_sec * r ^ 2 := hbase
     _ ≤ C_A * (r ^ 2 + M * r ^ 2) + C_sec * r ^ 2 := by
         rw [hhe]
-        exact add_le_add_right (mul_le_mul_of_nonneg_left (add_le_add_left hbound _) hCA) _
+        linarith [mul_le_mul_of_nonneg_left hbound hCA]
     _ = (C_A * (1 + M) + C_sec) * r ^ 2 := by ring
 
 end D0.GRClosure.ProbeLawRoughStability

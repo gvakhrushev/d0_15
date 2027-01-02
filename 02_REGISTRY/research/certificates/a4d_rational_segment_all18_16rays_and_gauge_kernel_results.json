@@ -1,0 +1,406 @@
+{
+  "certificate": "a4d_rational_segment_all18_16rays_and_gauge_kernel",
+  "segment": "G(s) = A_seed + s*(A_chart - A_seed), rho=1, t=0, u=8/3, support-5 chart point",
+  "cofactor_degree": 70,
+  "good_primes": [
+    1000033,
+    1000037
+  ],
+  "modular_proofs": [
+    {
+      "prime": 1000033,
+      "q_lc_mod_p": 215794,
+      "gauge_block0_invertible_mod_q": true,
+      "gauge_invariance_all_6_faces_verified": true,
+      "all_16_rays_pass_rank4_at_all_70_roots": true,
+      "rays": [
+        {
+          "ray": "b_0_e0",
+          "rows": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_0_e1",
+          "rows": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_0_e2",
+          "rows": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_0_e3",
+          "rows": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_1_e0",
+          "rows": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_1_e1",
+          "rows": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_1_e2",
+          "rows": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_1_e3",
+          "rows": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_2_e0",
+          "rows": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_2_e1",
+          "rows": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_2_e2",
+          "rows": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_2_e3",
+          "rows": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_3_e0",
+          "rows": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_3_e1",
+          "rows": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_3_e2",
+          "rows": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_3_e3",
+          "rows": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "det4_coprime_to_q": true
+        }
+      ],
+      "channel_hessians_rank12_mod_q": {
+        "I_eta_adj": {
+          "gauge_fixed_indices": "4..15",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_dim_at_all_70_roots": 4
+        },
+        "I_eta_opp": {
+          "gauge_fixed_indices": "4..15",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_dim_at_all_70_roots": 4
+        },
+        "I_n_adj": {
+          "gauge_fixed_indices": "4..15",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_dim_at_all_70_roots": 4
+        },
+        "I_n_opp": {
+          "gauge_fixed_indices": "4..15",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_dim_at_all_70_roots": 4
+        }
+      }
+    },
+    {
+      "prime": 1000037,
+      "q_lc_mod_p": 496745,
+      "gauge_block0_invertible_mod_q": true,
+      "gauge_invariance_all_6_faces_verified": true,
+      "all_16_rays_pass_rank4_at_all_70_roots": true,
+      "rays": [
+        {
+          "ray": "b_0_e0",
+          "rows": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_0_e1",
+          "rows": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_0_e2",
+          "rows": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_0_e3",
+          "rows": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_1_e0",
+          "rows": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_1_e1",
+          "rows": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_1_e2",
+          "rows": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_1_e3",
+          "rows": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_2_e0",
+          "rows": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_2_e1",
+          "rows": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_2_e2",
+          "rows": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_2_e3",
+          "rows": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_3_e0",
+          "rows": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_3_e1",
+          "rows": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_3_e2",
+          "rows": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "det4_coprime_to_q": true
+        },
+        {
+          "ray": "b_3_e3",
+          "rows": [
+            12,
+            13,
+            14,
+            15
+          ],
+          "det4_coprime_to_q": true
+        }
+      ],
+      "channel_hessians_rank12_mod_q": {
+        "I_eta_adj": {
+          "gauge_fixed_indices": "4..15",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_dim_at_all_70_roots": 4
+        },
+        "I_eta_opp": {
+          "gauge_fixed_indices": "4..15",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_dim_at_all_70_roots": 4
+        },
+        "I_n_adj": {
+          "gauge_fixed_indices": "4..15",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_dim_at_all_70_roots": 4
+        },
+        "I_n_opp": {
+          "gauge_fixed_indices": "4..15",
+          "det12_coprime_to_q": true,
+          "rank_at_all_70_roots": 12,
+          "exact_kernel_dim_at_all_70_roots": 4
+        }
+      }
+    }
+  ],
+  "theorems_proved_over_Q": {
+    "all_16_coordinate_rays_force_c_eq_0_at_all_70_roots_of_q": true,
+    "full_4ch_no_go_on_all_16_coord_rays_and_gauge_kernel_all_nonzero_real_s": true,
+    "all_4_channel_hessians_rank_12_exact_4d_gauge_kernel_at_all_70_roots": true
+  }
+}

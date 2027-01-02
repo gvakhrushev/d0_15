@@ -355,4 +355,425 @@ theorem fold_counterexample_connected_not_constant :
 
 end StationaryHomotopy
 
+section FourChannelConeObstruction
+
+/-- Euclidean 4-vector quadratic form `v₀² + v₁² + v₂² + v₃²`. -/
+def euclidQuad (v : Fin 4 → ℝ) : ℝ :=
+  v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2 + v 3 ^ 2
+
+/-- Lorentzian `(+, -, -, -)` quadratic form `v₀² - v₁² - v₂² - v₃²`. -/
+def minkowskiQuad (v : Fin 4 → ℝ) : ℝ :=
+  v 0 ^ 2 - v 1 ^ 2 - v 2 ^ 2 - v 3 ^ 2
+
+lemma euclidQuad_nonneg (v : Fin 4 → ℝ) : 0 ≤ euclidQuad v := by
+  unfold euclidQuad
+  positivity
+
+lemma euclidQuad_eq_zero_iff (v : Fin 4 → ℝ) : euclidQuad v = 0 ↔ v = 0 := by
+  constructor
+  · intro h
+    unfold euclidQuad at h
+    have h0 : v 0 = 0 := by nlinarith [sq_nonneg (v 0), sq_nonneg (v 1), sq_nonneg (v 2), sq_nonneg (v 3)]
+    have h1 : v 1 = 0 := by nlinarith [sq_nonneg (v 0), sq_nonneg (v 1), sq_nonneg (v 2), sq_nonneg (v 3)]
+    have h2 : v 2 = 0 := by nlinarith [sq_nonneg (v 0), sq_nonneg (v 1), sq_nonneg (v 2), sq_nonneg (v 3)]
+    have h3 : v 3 = 0 := by nlinarith [sq_nonneg (v 0), sq_nonneg (v 1), sq_nonneg (v 2), sq_nonneg (v 3)]
+    funext k
+    fin_cases k
+    · exact h0
+    · exact h1
+    · exact h2
+    · exact h3
+  · rintro rfl
+    unfold euclidQuad
+    norm_num
+
+lemma abs_minkowskiQuad_le_euclidQuad (v : Fin 4 → ℝ) :
+    |minkowskiQuad v| ≤ euclidQuad v := by
+  unfold minkowskiQuad euclidQuad
+  rw [abs_le]
+  constructor <;> nlinarith [sq_nonneg (v 0), sq_nonneg (v 1), sq_nonneg (v 2), sq_nonneg (v 3)]
+
+lemma dom_channel_nonneg {c_η c_n : ℝ} (h : |c_η| ≤ c_n) (v : Fin 4 → ℝ) :
+    0 ≤ c_η * minkowskiQuad v + c_n * euclidQuad v := by
+  have h1 : |c_η * minkowskiQuad v| ≤ c_n * euclidQuad v := by
+    rw [abs_mul]
+    exact mul_le_mul h (abs_minkowskiQuad_le_euclidQuad v) (abs_nonneg _)
+      (le_trans (abs_nonneg _) h)
+  linarith [(abs_le.mp h1).1]
+
+lemma dom_channel_eq_zero_imp_vec_zero {c_η c_n : ℝ} (h : |c_η| < c_n) {v : Fin 4 → ℝ}
+    (h0 : c_η * minkowskiQuad v + c_n * euclidQuad v = 0) : v = 0 := by
+  by_contra hv
+  have hePos : 0 < euclidQuad v := by
+    rcases lt_or_eq_of_le (euclidQuad_nonneg v) with hlt | heq
+    · exact hlt
+    · exact absurd ((euclidQuad_eq_zero_iff v).mp heq.symm) hv
+  have h1 : |c_η * minkowskiQuad v| ≤ |c_η| * euclidQuad v := by
+    rw [abs_mul]
+    exact mul_le_mul_of_nonneg_left (abs_minkowskiQuad_le_euclidQuad v) (abs_nonneg _)
+  have h2 : |c_η| * euclidQuad v < c_n * euclidQuad v :=
+    mul_lt_mul_of_pos_right h hePos
+  linarith [(abs_le.mp h1).1]
+
+/-- The combined 4-channel quadratic translation-sector action `I_c` evaluated on
+adjacent and opposite 4-vector residuals. -/
+def fourChannelAction {m₁ m₂ : ℕ}
+    (c_η_adj c_η_opp c_n_adj c_n_opp : ℝ)
+    (R_adj : Fin m₁ → Fin 4 → ℝ) (R_opp : Fin m₂ → Fin 4 → ℝ) : ℝ :=
+  (∑ e : Fin m₁, (c_η_adj * minkowskiQuad (R_adj e) + c_n_adj * euclidQuad (R_adj e))) +
+  (∑ e : Fin m₂, (c_η_opp * minkowskiQuad (R_opp e) + c_n_opp * euclidQuad (R_opp e)))
+
+/-- Positive observer-dominated cone in coupling space `ℝ⁴`. -/
+def InPosObserverCone (c_η_adj c_η_opp c_n_adj c_n_opp : ℝ) : Prop :=
+  |c_η_adj| ≤ c_n_adj ∧ |c_η_opp| ≤ c_n_opp ∧
+    (|c_η_adj| < c_n_adj ∨ |c_η_opp| < c_n_opp)
+
+/-- Full observer-dominated double-cone in coupling space `ℝ⁴` (positive cone or its negation). -/
+def InObserverDoubleCone (c_η_adj c_η_opp c_n_adj c_n_opp : ℝ) : Prop :=
+  InPosObserverCone c_η_adj c_η_opp c_n_adj c_n_opp ∨
+  InPosObserverCone (-c_η_adj) (-c_η_opp) (-c_n_adj) (-c_n_opp)
+
+lemma fourChannelAction_neg {m₁ m₂ : ℕ}
+    (c_η_adj c_η_opp c_n_adj c_n_opp : ℝ)
+    (R_adj : Fin m₁ → Fin 4 → ℝ) (R_opp : Fin m₂ → Fin 4 → ℝ) :
+    fourChannelAction (-c_η_adj) (-c_η_opp) (-c_n_adj) (-c_n_opp) R_adj R_opp =
+      -fourChannelAction c_η_adj c_η_opp c_n_adj c_n_opp R_adj R_opp := by
+  unfold fourChannelAction
+  simp only [neg_mul, ← neg_add, Finset.sum_neg_distrib]
+
+/-- **Theorem 7 (Observer-Dominated Double-Cone Kernel Collapse, §9.45)**:
+For any coupling vector `(c_η_adj, c_η_opp, c_n_adj, c_n_opp)` in the observer-dominated
+double-cone, if the adjacent and opposite residual vanishing loci coincide (as proved in
+§9.44 on all 70 roots of `q(s)` where `ker Q_{n,adj} = ker Q_{n,opp} = im G`), then
+`I_c(R_adj, R_opp) = 0` forces EVERY residual vector to vanish identically. -/
+theorem fourChannelAction_eq_zero_implies_residuals_zero {m₁ m₂ : ℕ}
+    (c_η_adj c_η_opp c_n_adj c_n_opp : ℝ)
+    (R_adj : Fin m₁ → Fin 4 → ℝ) (R_opp : Fin m₂ → Fin 4 → ℝ)
+    (hCone : InObserverDoubleCone c_η_adj c_η_opp c_n_adj c_n_opp)
+    (hKerEq : (∀ e, R_adj e = 0) ↔ (∀ e, R_opp e = 0))
+    (hZero : fourChannelAction c_η_adj c_η_opp c_n_adj c_n_opp R_adj R_opp = 0) :
+    (∀ e, R_adj e = 0) ∧ (∀ e, R_opp e = 0) := by
+  have hPos : ∀ a₁ a₂ b₁ b₂ : ℝ,
+      InPosObserverCone a₁ a₂ b₁ b₂ →
+      fourChannelAction a₁ a₂ b₁ b₂ R_adj R_opp = 0 →
+      (∀ e, R_adj e = 0) ∧ (∀ e, R_opp e = 0) := by
+    intro a₁ a₂ b₁ b₂ ⟨hle₁, hle₂, hStrict⟩ hZ
+    unfold fourChannelAction at hZ
+    have hNonneg₁ : ∀ e ∈ (Finset.univ : Finset (Fin m₁)),
+        0 ≤ a₁ * minkowskiQuad (R_adj e) + b₁ * euclidQuad (R_adj e) :=
+      fun e _ => dom_channel_nonneg hle₁ (R_adj e)
+    have hNonneg₂ : ∀ e ∈ (Finset.univ : Finset (Fin m₂)),
+        0 ≤ a₂ * minkowskiQuad (R_opp e) + b₂ * euclidQuad (R_opp e) :=
+      fun e _ => dom_channel_nonneg hle₂ (R_opp e)
+    have hSum1Nonneg : 0 ≤ ∑ e : Fin m₁, (a₁ * minkowskiQuad (R_adj e) + b₁ * euclidQuad (R_adj e)) :=
+      Finset.sum_nonneg hNonneg₁
+    have hSum2Nonneg : 0 ≤ ∑ e : Fin m₂, (a₂ * minkowskiQuad (R_opp e) + b₂ * euclidQuad (R_opp e)) :=
+      Finset.sum_nonneg hNonneg₂
+    have hSum1Zero : (∑ e : Fin m₁, (a₁ * minkowskiQuad (R_adj e) + b₁ * euclidQuad (R_adj e))) = 0 :=
+      by linarith
+    have hSum2Zero : (∑ e : Fin m₂, (a₂ * minkowskiQuad (R_opp e) + b₂ * euclidQuad (R_opp e))) = 0 :=
+      by linarith
+    rcases hStrict with hlt₁ | hlt₂
+    · have hAdj : ∀ e, R_adj e = 0 := fun e => by
+        have he := (Finset.sum_eq_zero_iff_of_nonneg hNonneg₁).mp hSum1Zero e (Finset.mem_univ e)
+        exact dom_channel_eq_zero_imp_vec_zero hlt₁ he
+      exact ⟨hAdj, hKerEq.mp hAdj⟩
+    · have hOpp : ∀ e, R_opp e = 0 := fun e => by
+        have he := (Finset.sum_eq_zero_iff_of_nonneg hNonneg₂).mp hSum2Zero e (Finset.mem_univ e)
+        exact dom_channel_eq_zero_imp_vec_zero hlt₂ he
+      exact ⟨hKerEq.mpr hOpp, hOpp⟩
+  rcases hCone with hP | hN
+  · exact hPos c_η_adj c_η_opp c_n_adj c_n_opp hP hZero
+  · apply hPos (-c_η_adj) (-c_η_opp) (-c_n_adj) (-c_n_opp) hN
+    rw [fourChannelAction_neg, hZero, neg_zero]
+
+/-- Radial stationarity of a degree-2 homogeneous function `f(t) = t² f(1)` at `t = 1`
+forces `f(1) = 0`. -/
+lemma quadratic_radial_stationary_eq_zero (f : ℝ → ℝ)
+    (hHom : ∀ t : ℝ, f t = t ^ 2 * f 1)
+    (hStat : HasDerivAt f 0 1) : f 1 = 0 := by
+  have hEq : f = fun t : ℝ => t ^ 2 * f 1 := funext hHom
+  rw [hEq] at hStat
+  have hDeriv : HasDerivAt (fun t : ℝ => t ^ 2 * f 1) ((2 * (1 : ℝ) ^ (2 - 1)) * f 1) 1 :=
+    (hasDerivAt_pow 2 (1 : ℝ)).mul_const (f 1)
+  have h0 := hDeriv.unique hStat
+  norm_num at h0
+  exact h0
+
+lemma hasDerivAt_sq_zero_of_zero {g : ℝ → ℝ} {g' s₀ : ℝ}
+    (hg : HasDerivAt g g' s₀) (hg0 : g s₀ = 0) :
+    HasDerivAt (fun s => g s ^ 2) 0 s₀ := by
+  have h := hg.pow 2
+  simpa [hg0] using h
+
+lemma hasDerivAt_euclidQuad_zero_of_zero
+    (v : ℝ → Fin 4 → ℝ) (v' : Fin 4 → ℝ) (s₀ : ℝ)
+    (hv : ∀ k, HasDerivAt (fun s => v s k) (v' k) s₀)
+    (hv0 : v s₀ = 0) :
+    HasDerivAt (fun s => euclidQuad (v s)) 0 s₀ := by
+  have h0 : ∀ k : Fin 4, v s₀ k = 0 := fun k => by simp [hv0]
+  unfold euclidQuad
+  have d0 := hasDerivAt_sq_zero_of_zero (hv 0) (h0 0)
+  have d1 := hasDerivAt_sq_zero_of_zero (hv 1) (h0 1)
+  have d2 := hasDerivAt_sq_zero_of_zero (hv 2) (h0 2)
+  have d3 := hasDerivAt_sq_zero_of_zero (hv 3) (h0 3)
+  simpa using ((d0.add d1).add d2).add d3
+
+lemma hasDerivAt_minkowskiQuad_zero_of_zero
+    (v : ℝ → Fin 4 → ℝ) (v' : Fin 4 → ℝ) (s₀ : ℝ)
+    (hv : ∀ k, HasDerivAt (fun s => v s k) (v' k) s₀)
+    (hv0 : v s₀ = 0) :
+    HasDerivAt (fun s => minkowskiQuad (v s)) 0 s₀ := by
+  have h0 : ∀ k : Fin 4, v s₀ k = 0 := fun k => by simp [hv0]
+  unfold minkowskiQuad
+  have d0 := hasDerivAt_sq_zero_of_zero (hv 0) (h0 0)
+  have d1 := hasDerivAt_sq_zero_of_zero (hv 1) (h0 1)
+  have d2 := hasDerivAt_sq_zero_of_zero (hv 2) (h0 2)
+  have d3 := hasDerivAt_sq_zero_of_zero (hv 3) (h0 3)
+  simpa using ((d0.sub d1).sub d2).sub d3
+
+/-- If all residual vectors vanish at `s₀`, then `∂_s I_c(s₀, b) = 0` by the product rule. -/
+lemma hasDerivAt_fourChannelAction_zero_of_vanishing {m₁ m₂ : ℕ}
+    (c_η_adj c_η_opp c_n_adj c_n_opp : ℝ)
+    (R_adj : ℝ → Fin m₁ → Fin 4 → ℝ) (R_adj' : Fin m₁ → Fin 4 → ℝ)
+    (R_opp : ℝ → Fin m₂ → Fin 4 → ℝ) (R_opp' : Fin m₂ → Fin 4 → ℝ) (s₀ : ℝ)
+    (hR_adj : ∀ e k, HasDerivAt (fun s => R_adj s e k) (R_adj' e k) s₀)
+    (hR_opp : ∀ e k, HasDerivAt (fun s => R_opp s e k) (R_opp' e k) s₀)
+    (hAdj0 : ∀ e, R_adj s₀ e = 0)
+    (hOpp0 : ∀ e, R_opp s₀ e = 0) :
+    HasDerivAt
+      (fun s => fourChannelAction c_η_adj c_η_opp c_n_adj c_n_opp (R_adj s) (R_opp s))
+      0 s₀ := by
+  unfold fourChannelAction
+  have hSum1 : HasDerivAt
+      (fun s => ∑ e : Fin m₁, (c_η_adj * minkowskiQuad (R_adj s e) + c_n_adj * euclidQuad (R_adj s e)))
+      0 s₀ := by
+    have h := HasDerivAt.fun_sum (u := (Finset.univ : Finset (Fin m₁)))
+      (A := fun e s => c_η_adj * minkowskiQuad (R_adj s e) + c_n_adj * euclidQuad (R_adj s e))
+      (A' := fun _ => (0 : ℝ)) (x := s₀) fun e _ => by
+        have hm := (hasDerivAt_minkowskiQuad_zero_of_zero (fun s => R_adj s e) (R_adj' e) s₀
+          (hR_adj e) (hAdj0 e)).const_mul c_η_adj
+        have he := (hasDerivAt_euclidQuad_zero_of_zero (fun s => R_adj s e) (R_adj' e) s₀
+          (hR_adj e) (hAdj0 e)).const_mul c_n_adj
+        simpa using hm.add he
+    simpa using h
+  have hSum2 : HasDerivAt
+      (fun s => ∑ e : Fin m₂, (c_η_opp * minkowskiQuad (R_opp s e) + c_n_opp * euclidQuad (R_opp s e)))
+      0 s₀ := by
+    have h := HasDerivAt.fun_sum (u := (Finset.univ : Finset (Fin m₂)))
+      (A := fun e s => c_η_opp * minkowskiQuad (R_opp s e) + c_n_opp * euclidQuad (R_opp s e))
+      (A' := fun _ => (0 : ℝ)) (x := s₀) fun e _ => by
+        have hm := (hasDerivAt_minkowskiQuad_zero_of_zero (fun s => R_opp s e) (R_opp' e) s₀
+          (hR_opp e) (hOpp0 e)).const_mul c_η_opp
+        have he := (hasDerivAt_euclidQuad_zero_of_zero (fun s => R_opp s e) (R_opp' e) s₀
+          (hR_opp e) (hOpp0 e)).const_mul c_n_opp
+        simpa using hm.add he
+    simpa using h
+  simpa using hSum1.add hSum2
+
+/-- **Theorem 8 (Full Arbitrary-`b` Four-Channel Obstruction on the Observer-Dominated Double-Cone, §9.45)**:
+Removes the coordinate-ray restriction of §9.44 completely on the entire observer-dominated
+double-cone in coupling space `ℝ⁴`: for EVERY coupling vector in `InObserverDoubleCone`,
+EVERY nonzero critical coframe `v ∈ ker M(s₀)` at a simple root `s₀` of the base solder Hessian,
+and EVERY translation vector `b` (no ray assumption) satisfying radial stationarity in `b`,
+the combined action `s ↦ (1/2) ⟨v, Δ(s)⁻¹ M(s) v⟩ + I_c(s, b)` cannot be stationary in `s` at `s₀`. -/
+theorem four_channel_cone_full_obstruction_at_simple_root
+    {n m₁ m₂ : ℕ} {B : Type*} [SMul ℝ B]
+    (M : ℝ → Matrix (Fin n) (Fin n) ℝ) (M' : Matrix (Fin n) (Fin n) ℝ)
+    (V : ℝ → Fin n → ℝ) (V' : Fin n → ℝ)
+    (d : ℝ → ℝ) (d' : ℝ) (Δ : ℝ → ℝ) (Δ' : ℝ) (k : Fin n) (s₀ : ℝ)
+    (hSymm : (M s₀).transpose = M s₀)
+    (hM : ∀ i j, HasDerivAt (fun s => M s i j) (M' i j) s₀)
+    (hV : ∀ j, HasDerivAt (fun s => V s j) (V' j) s₀)
+    (hd : HasDerivAt d d' s₀)
+    (hΔ : HasDerivAt Δ Δ' s₀)
+    (hΔ0 : Δ s₀ ≠ 0)
+    (hAdj : ∀ s i, (M s).mulVec (V s) i = if i = k then d s else 0)
+    (hd0 : d s₀ = 0)
+    (hd' : d' ≠ 0)
+    (hVk : V s₀ k ≠ 0)
+    (hKer1D : ∀ v : Fin n → ℝ, (M s₀).mulVec v = 0 → ∃ c : ℝ, v = c • V s₀)
+    (c_η_adj c_η_opp c_n_adj c_n_opp : ℝ)
+    (hCone : InObserverDoubleCone c_η_adj c_η_opp c_n_adj c_n_opp)
+    (R_adj : ℝ → B → Fin m₁ → Fin 4 → ℝ) (R_opp : ℝ → B → Fin m₂ → Fin 4 → ℝ)
+    (b : B)
+    (hHom : ∀ t : ℝ,
+      fourChannelAction c_η_adj c_η_opp c_n_adj c_n_opp (R_adj s₀ (t • b)) (R_opp s₀ (t • b)) =
+      t ^ 2 * fourChannelAction c_η_adj c_η_opp c_n_adj c_n_opp (R_adj s₀ ((1 : ℝ) • b)) (R_opp s₀ ((1 : ℝ) • b)))
+    (hOne : (1 : ℝ) • b = b)
+    (hRadStat : HasDerivAt
+      (fun t : ℝ => fourChannelAction c_η_adj c_η_opp c_n_adj c_n_opp (R_adj s₀ (t • b)) (R_opp s₀ (t • b)))
+      0 1)
+    (hKerEq : (∀ e, R_adj s₀ b e = 0) ↔ (∀ e, R_opp s₀ b e = 0))
+    (R_adj' : Fin m₁ → Fin 4 → ℝ) (R_opp' : Fin m₂ → Fin 4 → ℝ)
+    (hR_adj : ∀ e k, HasDerivAt (fun s => R_adj s b e k) (R_adj' e k) s₀)
+    (hR_opp : ∀ e k, HasDerivAt (fun s => R_opp s b e k) (R_opp' e k) s₀) :
+    ∀ v : Fin n → ℝ, (M s₀).mulVec v = 0 → v ≠ 0 →
+      ¬ HasDerivAt
+          (fun s => (1 / 2 : ℝ) * quadForm ((Δ s)⁻¹ • M s) v +
+            fourChannelAction c_η_adj c_η_opp c_n_adj c_n_opp (R_adj s b) (R_opp s b))
+          0 s₀ := by
+  intro v hvKer hvNe hTotZero
+  have hIcZero1 :
+      fourChannelAction c_η_adj c_η_opp c_n_adj c_n_opp (R_adj s₀ ((1 : ℝ) • b)) (R_opp s₀ ((1 : ℝ) • b)) = 0 :=
+    quadratic_radial_stationary_eq_zero
+      (fun t => fourChannelAction c_η_adj c_η_opp c_n_adj c_n_opp (R_adj s₀ (t • b)) (R_opp s₀ (t • b)))
+      hHom hRadStat
+  rw [hOne] at hIcZero1
+  have ⟨hAdj0, hOpp0⟩ := fourChannelAction_eq_zero_implies_residuals_zero
+    c_η_adj c_η_opp c_n_adj c_n_opp (R_adj s₀ b) (R_opp s₀ b) hCone hKerEq hIcZero1
+  have hIcDeriv0 : HasDerivAt
+      (fun s => fourChannelAction c_η_adj c_η_opp c_n_adj c_n_opp (R_adj s b) (R_opp s b))
+      0 s₀ :=
+    hasDerivAt_fourChannelAction_zero_of_vanishing
+      c_η_adj c_η_opp c_n_adj c_n_opp
+      (fun s => R_adj s b) R_adj' (fun s => R_opp s b) R_opp' s₀
+      hR_adj hR_opp hAdj0 hOpp0
+  have hBaseZero : HasDerivAt (fun s => (1 / 2 : ℝ) * quadForm ((Δ s)⁻¹ • M s) v) 0 s₀ := by
+    have hSub := hTotZero.sub hIcDeriv0
+    have hFun : (fun s => (1 / 2 : ℝ) * quadForm ((Δ s)⁻¹ • M s) v) =
+        (fun s => (1 / 2 : ℝ) * quadForm ((Δ s)⁻¹ • M s) v +
+          fourChannelAction c_η_adj c_η_opp c_n_adj c_n_opp (R_adj s b) (R_opp s b)) -
+        (fun s => fourChannelAction c_η_adj c_η_opp c_n_adj c_n_opp (R_adj s b) (R_opp s b)) := by
+      funext s; simp [Pi.sub_apply]
+    rw [hFun]
+    simpa using hSub
+  exact simple_root_critical_line_obstruction M M' V V' d d' Δ Δ' k s₀
+    hSymm hM hV hd hΔ hΔ0 hAdj hd0 hd' hVk hKer1D v hvKer hvNe hBaseZero
+
+/-- Directional derivative of a symmetric quadratic form `b ↦ quadForm Q b` along `u` at `b`
+equals `2 * ∑ i, u i * (Q *ᵥ b) i`. -/
+lemma hasDerivAt_quadForm_directional {N : ℕ}
+    (Q : Matrix (Fin N) (Fin N) ℝ) (hQSymm : Q.transpose = Q) (b u : Fin N → ℝ) :
+    HasDerivAt (fun t : ℝ => quadForm Q (b + t • u))
+      (2 * ∑ i : Fin N, u i * Q.mulVec b i) 0 := by
+  have hExpand : (fun t : ℝ => quadForm Q (b + t • u)) =
+      fun t => quadForm Q b + t * (2 * ∑ i : Fin N, u i * Q.mulVec b i) + t ^ 2 * quadForm Q u := by
+    funext t
+    have h1 : quadForm Q (b + t • u) =
+        ∑ i : Fin N, (b i + t * u i) * (Q.mulVec b i + t * Q.mulVec u i) := by
+      rw [quadForm_eq_dot_mulVec]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      have hmv : Q.mulVec (b + t • u) i = Q.mulVec b i + t * Q.mulVec u i := by
+        simp [Matrix.mulVec, dotProduct, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
+          mul_add, Finset.sum_add_distrib, Finset.mul_sum, mul_left_comm]
+      simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hmv]
+    have hSymmBU : (∑ i : Fin N, b i * Q.mulVec u i) = ∑ i : Fin N, u i * Q.mulVec b i := by
+      rw [dot_mulVec_symm hQSymm b u]
+      refine Finset.sum_congr rfl fun i _ => by ring
+    rw [h1]
+    have hSplit :
+        (∑ i : Fin N, (b i + t * u i) * (Q.mulVec b i + t * Q.mulVec u i)) =
+        (∑ i : Fin N, b i * Q.mulVec b i) +
+        t * ((∑ i : Fin N, b i * Q.mulVec u i) + (∑ i : Fin N, u i * Q.mulVec b i)) +
+        t ^ 2 * (∑ i : Fin N, u i * Q.mulVec u i) := by
+      simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun i _ => by ring
+    rw [hSplit, hSymmBU, ← quadForm_eq_dot_mulVec Q b, ← quadForm_eq_dot_mulVec Q u]
+    ring
+  rw [hExpand]
+  have d0 : HasDerivAt (fun _ : ℝ => quadForm Q b) 0 0 := hasDerivAt_const 0 _
+  have d1 : HasDerivAt (fun t : ℝ => t * (2 * ∑ i : Fin N, u i * Q.mulVec b i))
+      (1 * (2 * ∑ i : Fin N, u i * Q.mulVec b i)) 0 :=
+    (hasDerivAt_id (0 : ℝ)).mul_const _
+  have d2 : HasDerivAt (fun t : ℝ => t ^ 2 * quadForm Q u)
+      ((2 * (0 : ℝ) ^ (2 - 1)) * quadForm Q u) 0 :=
+    (hasDerivAt_pow 2 (0 : ℝ)).mul_const _
+  simpa using (d0.add d1).add d2
+
+/-- Full directional translation stationarity of a symmetric quadratic form `Q` at `b`
+forces `Q *ᵥ b = 0`. -/
+lemma symmetric_quadForm_stationary_imp_mulVec_zero {N : ℕ}
+    (Q : Matrix (Fin N) (Fin N) ℝ) (hQSymm : Q.transpose = Q) (b : Fin N → ℝ)
+    (hStat : ∀ u : Fin N → ℝ, HasDerivAt (fun t : ℝ => quadForm Q (b + t • u)) 0 0) :
+    Q.mulVec b = 0 := by
+  funext k
+  let e : Fin N → ℝ := fun i => if i = k then 1 else 0
+  have hd := hasDerivAt_quadForm_directional Q hQSymm b e
+  have h0 := hd.unique (hStat e)
+  have hsum : (∑ i : Fin N, e i * Q.mulVec b i) = Q.mulVec b k := by
+    simp [e]
+  rw [hsum] at h0
+  simp only [Pi.zero_apply]
+  linarith
+
+/-- **Theorem 9 (Full-Signature Nondegenerate-Hessian Obstruction for Arbitrary `b` and `c`, §9.46)**:
+Removes BOTH the coordinate-ray restriction (§9.44) AND the observer-dominated double-cone
+restriction (§9.45) on the entire Zariski-open dense subset of coupling space `ℝ⁴` where the
+combined translation Hessian `Q_c(s₀)` has kernel contained in the residual vanishing locus
+(equivalently, `ker Q_c(s₀) = im G(s₀)` when the gauge-fixed `12 × 12` block `Q_c^{(12)}(s₀)`
+is invertible). Works for arbitrary signature (including pure Lorentzian `η` and indefinite
+observer-difference couplings). -/
+theorem four_channel_full_signature_obstruction_at_simple_root
+    {n m₁ m₂ N : ℕ}
+    (M : ℝ → Matrix (Fin n) (Fin n) ℝ) (M' : Matrix (Fin n) (Fin n) ℝ)
+    (V : ℝ → Fin n → ℝ) (V' : Fin n → ℝ)
+    (d : ℝ → ℝ) (d' : ℝ) (Δ : ℝ → ℝ) (Δ' : ℝ) (k : Fin n) (s₀ : ℝ)
+    (hSymm : (M s₀).transpose = M s₀)
+    (hM : ∀ i j, HasDerivAt (fun s => M s i j) (M' i j) s₀)
+    (hV : ∀ j, HasDerivAt (fun s => V s j) (V' j) s₀)
+    (hd : HasDerivAt d d' s₀)
+    (hΔ : HasDerivAt Δ Δ' s₀)
+    (hΔ0 : Δ s₀ ≠ 0)
+    (hAdj : ∀ s i, (M s).mulVec (V s) i = if i = k then d s else 0)
+    (hd0 : d s₀ = 0)
+    (hd' : d' ≠ 0)
+    (hVk : V s₀ k ≠ 0)
+    (hKer1D : ∀ v : Fin n → ℝ, (M s₀).mulVec v = 0 → ∃ c : ℝ, v = c • V s₀)
+    (c_η_adj c_η_opp c_n_adj c_n_opp : ℝ)
+    (R_adj : ℝ → (Fin N → ℝ) → Fin m₁ → Fin 4 → ℝ)
+    (R_opp : ℝ → (Fin N → ℝ) → Fin m₂ → Fin 4 → ℝ)
+    (Q_c : Matrix (Fin N) (Fin N) ℝ)
+    (hQSymm : Q_c.transpose = Q_c)
+    (hQRep : ∀ w : Fin N → ℝ,
+      fourChannelAction c_η_adj c_η_opp c_n_adj c_n_opp (R_adj s₀ w) (R_opp s₀ w) =
+      quadForm Q_c w)
+    (hKerSub : ∀ w : Fin N → ℝ, Q_c.mulVec w = 0 →
+      (∀ e, R_adj s₀ w e = 0) ∧ (∀ e, R_opp s₀ w e = 0))
+    (b : Fin N → ℝ)
+    (hTransStat : ∀ u : Fin N → ℝ,
+      HasDerivAt (fun t : ℝ =>
+        fourChannelAction c_η_adj c_η_opp c_n_adj c_n_opp
+          (R_adj s₀ (b + t • u)) (R_opp s₀ (b + t • u))) 0 0)
+    (R_adj' : Fin m₁ → Fin 4 → ℝ) (R_opp' : Fin m₂ → Fin 4 → ℝ)
+    (hR_adj : ∀ e k, HasDerivAt (fun s => R_adj s b e k) (R_adj' e k) s₀)
+    (hR_opp : ∀ e k, HasDerivAt (fun s => R_opp s b e k) (R_opp' e k) s₀) :
+    ∀ v : Fin n → ℝ, (M s₀).mulVec v = 0 → v ≠ 0 →
+      ¬ HasDerivAt
+          (fun s => (1 / 2 : ℝ) * quadForm ((Δ s)⁻¹ • M s) v +
+            fourChannelAction c_η_adj c_η_opp c_n_adj c_n_opp (R_adj s b) (R_opp s b))
+          0 s₀ := by
+  intro v hvKer hvNe hTotZero
+  have hQStat : ∀ u : Fin N → ℝ, HasDerivAt (fun t : ℝ => quadForm Q_c (b + t • u)) 0 0 := by
+    intro u
+    have hEq : (fun t : ℝ => quadForm Q_c (b + t • u)) =
+        fun t => fourChannelAction c_η_adj c_η_opp c_n_adj c_n_opp
+          (R_adj s₀ (b + t • u)) (R_opp s₀ (b + t • u)) := by
+      funext t; exact (hQRep (b + t • u)).symm
+    rw [hEq]
+    exact hTransStat u
+  have hQbZero : Q_c.mulVec b = 0 :=
+    symmetric_quadForm_stationary_imp_mulVec_zero Q_c hQSymm b hQStat
+  have ⟨hAdj0, hOpp0⟩ := hKerSub b hQbZero
+  have hIcDeriv0 : HasDerivAt
+      (fun s => fourChannelAction c_η_adj c_η_opp c_n_adj c_n_opp (R_adj s b) (R_opp s b))
+      0 s₀ :=
+    hasDerivAt_fourChannelAction_zero_of_vanishing
+      c_η_adj c_η_opp c_n_adj c_n_opp
+      (fun s => R_adj s b) R_adj' (fun s => R_opp s b) R_opp' s₀
+      hR_adj hR_opp hAdj0 hOpp0
+  have hBaseZero : HasDerivAt (fun s => (1 / 2 : ℝ) * quadForm ((Δ s)⁻¹ • M s) v) 0 s₀ := by
+    have hSub := hTotZero.sub hIcDeriv0
+    have hFun : (fun s => (1 / 2 : ℝ) * quadForm ((Δ s)⁻¹ • M s) v) =
+        (fun s => (1 / 2 : ℝ) * quadForm ((Δ s)⁻¹ • M s) v +
+          fourChannelAction c_η_adj c_η_opp c_n_adj c_n_opp (R_adj s b) (R_opp s b)) -
+        (fun s => fourChannelAction c_η_adj c_η_opp c_n_adj c_n_opp (R_adj s b) (R_opp s b)) := by
+      funext s; simp [Pi.sub_apply]
+    rw [hFun]
+    simpa using hSub
+  exact simple_root_critical_line_obstruction M M' V V' d d' Δ Δ' k s₀
+    hSymm hM hV hd hΔ hΔ0 hAdj hd0 hd' hVk hKer1D v hvKer hvNe hBaseZero
+
+end FourChannelConeObstruction
+
 end D0.Geometry.CriticalSolderHessianObstruction

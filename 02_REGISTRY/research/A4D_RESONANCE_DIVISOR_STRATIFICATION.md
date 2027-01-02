@@ -195,7 +195,64 @@ New reproducible certificate [`certificates/a4d_resonance_codim3_completeness_sc
 | $\mathbb{F}_{53}$ (`i=30`) | `3` | `140608` | `12` | `12` | `0` |
 | **Total** | — | **`312512`** | **`60`** | **`60`** | **`0`** |
 
-**Honest scope:** Across 312,512 scanned points in $(\mathbb{F}_p^\times)^3$, all 60 points of $\operatorname{rank} M_+ \le 10$ are accounted for by the 12 $C$-curves and 6 Möbius $D$-curves (`0` extra hits). This strongly supports completeness of the 18-curve union in $V(I_{11}(M_+))$, while a characteristic-zero Gröbner/resultant completeness proof over $\mathbb{C}$ remains open. `GR_closed=false`.
+**Honest scope:** Across 312,512 scanned points in $(\mathbb{F}_p^\times)^3$, all 60 points of $\operatorname{rank} M_+ \le 10$ are accounted for by the 12 $C$-curves and 6 Möbius $D$-curves (`0` extra hits). This strongly supports completeness of the 18-curve union in $V(I_{11}(M_+))$, while full 4D characteristic-zero completeness over $\mathbb{C}$ remains open. `GR_closed=false`.
+
+## Characteristic-Zero Completeness on All 15 Canonical 2-Tori and Diagonal Slices (Waves 8B & 9B)
+
+Certificate: [`certificates/a4d_resonance_codim3_char0_completeness_check.py`](certificates/a4d_resonance_codim3_char0_completeness_check.py) (pinned output [`certificates/a4d_resonance_codim3_char0_completeness_results.json`](certificates/a4d_resonance_codim3_char0_completeness_results.json), exact univariate resultant + GCD elimination over both good primes $p_1 = 1000033$, $p_2 = 1000037$, $p \equiv 1 \pmod 4$).
+
+1. **All 3 pair-diagonal 2-tori $\{z_0 = z_1 = t,\, z_2 = z_3 = w\} \subset (\mathbb{C}^\times)^4$ ($S_4$-conjugate pair partitions).** After clearing by $(tw)^6$ and dividing out the exact locus $t\,(w(t+1)-(t-1))\,(w(1-t)-(1+t))$ (the two Möbius curves $D_{(\{0,1\},\{2,3\})}$ and $D_{(\{2,3\},\{0,1\})}$), the five reduced $11 \times 11$ minors `m_{0,0}, m_{3,3}` (`deg_t = 8`) and `m_{6,6}, m_{9,9}, m_{6,7}` (`deg_t = 7`) yield exact $t$-resultants of degrees `(114, 114, 114, 114, 120)` in $w$ whose GCD is pure
+   \[
+   w^{34}\,(w-1)^3\,(w+1)^3\,(w-i)^{16}\,(w+i)^{16}
+   \]
+   (**residual degree `0`** at both primes; adding the non-principal minor `m_{6,7}` eliminates the spurious palindromic degree-16 factor $w^8 P(w^2 + w^{-2})$, $P(y)=y^4-4y^3+20y^2-32y+64$). Explicit univariate GCD checks on each exceptional fibre in $t$ prove:
+   - $w = \pm 1$: pure $t^3$ (**no** solutions in $\mathbb{C}^\times$);
+   - $w = \pm i$: pure $t\,(t-i)^a (t+i)^b$ with $\{a,b\}=\{3,5\}$ (**only** $t \in \{i, -i\}$, all on the $C$-curves).
+   Thus **zero extra complex points** of $\operatorname{rank} M_+ \le 10$ exist anywhere on any of the three $S_4$-conjugate pair-diagonal 2-tori $\{z_a=z_b,\, z_c=z_d\} \subset (\mathbb{C}^\times)^4$.
+2. **All 12 $C$-curve 2-tori $\{z_2 = z_3 = i\} \subset (\mathbb{C}^\times)^4$ ($S_4$ symmetry + complex conjugation; Wave 9B).** Removing the diagonal assumption $z_0 = z_1$ completely on the $C$-curve ambient 2-torus $\{z_2 = z_3 = i\}$: clearing `m_{9,9}, m_{10,10}, m_{11,11}` by $(z_0 z_1)^3$ and dividing by $(z_0 z_1 + 1)(z_0 - i)$ yields reduced $z_0$-degrees `(4, 3, 4)` and exact $z_0$-resultants in $z_1$ of degrees `(29, 32, 25)` whose GCD is pure
+   \[
+   z_1^6\,(z_1 - i)^{11}\,(z_1 + i)^4
+   \]
+   (**residual degree `0`** at both primes). On all three exceptional lines, cleared $\det M_+$ factors as a pure 6th power:
+   - $\det M_+(i, z_1, i, i)\cdot z_1^3 = c\,(z_1 - i)^6 \implies z_1 = i$ (on $C_{\{0,1\},+}$);
+   - $\det M_+(z_0, i, i, i)\cdot z_0^3 = c\,(z_0 - i)^6 \implies z_0 = i$ (on $C_{\{0,1\},+}$);
+   - $\det M_+(z_0, -i, i, i)\cdot z_0^3 = c\,(z_0 + i)^6 \implies z_0 = -i$ (on $C_{\{0,1\},+}$, since $(-i)(-i) = -1$).
+   Hence $V(I_{11}(M_+)) \cap \{z_2 = z_3 = i\} = C_{\{0,1\},+}$ **exactly over $\mathbb{C}$** (**zero extra complex points**). By $S_4$ symmetry and complex conjugation, this certifies char-0 completeness on **all 12 $C$-curve 2-tori $\{z_c = z_d = \pm i\}$**, completing **all 15 canonical 2-tori** containing the entire 18-curve union.
+3. **Diagonal slices $\{z_0 = z_1 = t,\, z_3 = c\} \subset (\mathbb{C}^\times)^3$ ($c \in \{3, 5\}$).** After clearing by $(z_0 z_1 z_2)^3$ and dividing `m_{9,9}, m_{10,10}, m_{11,11}` by $t^2$, the exact $t$-resultants have degrees `(92, 92, 80)` in $z_2$ and exact GCD
+   \[
+   z_2^4\,(z_2-i)(z_2+i)\,(z_2-c)^2\,(z_2+1/c)^2\,(z_2-w_1)(z_2-w_2)
+   \]
+   (**residual degree `0`** at both primes, where $w_1 = (c-1)/(c+1)$, $w_2 = (1+c)/(1-c)$). Every nonzero $z_2$-fibre factors completely in $t$ into known roots and $t^2$ with **residual degree `0`**.
+
+**Honest scope:** This upgrades completeness to exact characteristic-zero completeness over $\mathbb{C}$ on **all 15 canonical 2-tori** (3 pair-diagonal 2-tori + 12 $C$-curve 2-tori) containing all 18 curves, plus both diagonal slices $\{z_0=z_1, z_3 \in \{3,5\}\}$. Full global characteristic-zero completeness on the general 4D torus $(\mathbb{C}^\times)^4$ remains open. `GR_closed=false`.
+
+## Characteristic-Zero 1D Completeness on All Six 3-Dimensional Coordinate-Diagonal Hypersurfaces $\{z_a = z_b\} \subset (\mathbb{C}^\times)^4$ (Wave 10B)
+
+Certificate: [`certificates/a4d_resonance_codim3_3d_diagonal_char0_check.py`](certificates/a4d_resonance_codim3_3d_diagonal_char0_check.py) (pinned output [`certificates/a4d_resonance_codim3_3d_diagonal_char0_results.json`](certificates/a4d_resonance_codim3_3d_diagonal_char0_results.json), exact tropical Sylvester resultant bound + constant-$(z_2, z_3)$ $\det M_+$ elimination over both good primes $p_1 = 1000033$, $p_2 = 1000037$, $p \equiv 1 \pmod 4$).
+
+This upgrades characteristic-zero completeness over $\mathbb{C}$ from 2-dimensional tori to **all six 3-dimensional coordinate-diagonal hypersurfaces** $H_{\{a,b\}} = \{z \in (\mathbb{C}^\times)^4 : z_a = z_b\}$ (by $S_4$ symmetry, it suffices to certify $H_{\{0,1\}} = \{(t, t, z_2, z_3) \in (\mathbb{C}^\times)^4\}$):
+
+1. **Non-constant $z_3$ curves (exact tropical Sylvester bound match = `92`).** Writing $P_k(t, z_2, z_3) = t^{-2}(t^2 z_2 z_3)^3 m_{k,k}(t, t, z_2, z_3)$ for $k \in \{9, 10, 11\}$ (each of degree `8` in $t$), exact coefficient interpolation across 8 distinct $z_3$-values determines the exact $z_2$-degree profiles in $t^0, \dots, t^8$:
+   - $P_9$: `[6, 6, 6, 6, 6, 6, 6, 5, 4]`;
+   - $P_{10}, P_{11}$: `[4, 3, 6, 6, 6, 6, 6, 3, 4]`.
+   Computing the exact tropical Sylvester upper bound (maximum-weight perfect matching on the $16 \times 16$ Sylvester degree matrix) yields $\deg_{z_2} \operatorname{Res}_t(P_9, P_{10}) \le 92$, $\deg_{z_2} \operatorname{Res}_t(P_9, P_{11}) \le 92$, and $\deg_{z_2} \operatorname{Res}_t(P_{10}, P_{11}) \le 88$. At the specialization $z_3 = 3$, the exact resultant degrees are `92`, `92`, and `80` — **hitting the tropical upper bound `92` identically** on both `(9, 10)` and `(9, 11)`. Therefore $\operatorname{lc}_{z_2}(R_{9,10})(3) \neq 0$ and $\operatorname{lc}_{z_2}(R_{9,11})(3) \neq 0$, which rules out any degree drop at $z_3 = 3$ and forces
+   \[
+   \deg_{z_2} \gcd\!\bigl(R_{9,10}(z_2, z_3),\, R_{9,11}(z_2, z_3)\bigr) \le \deg_{z_2} \gcd\!\bigl(R_{9,10}(z_2, 3),\, R_{9,11}(z_2, 3)\bigr) = 12
+   \]
+   in $\mathbb{C}(z_3)[z_2]$. Since the known degree-12 polynomial
+   \[
+   K(z_2, z_3) = z_2^4\,(z_2 - i)(z_2 + i)\,(z_2 - z_3)^2\,(z_2 z_3 + 1)^2\,(z_2(z_3 + 1) - (z_3 - 1))\,(z_2(1 - z_3) - (1 + z_3))
+   \]
+   already divides both resultants, the generic GCD in $\mathbb{C}(z_3)[z_2]$ equals $K(z_2, z_3)$ identically. Every branch of $K = 0$ is either one of the four known curves in $H_{\{0,1\}}$ ($D_{(\{0,1\},\{2,3\})}$, $D_{(\{2,3\},\{0,1\})}$, $C_{\{2,3\},+}$, $C_{\{2,3\},-}$) or a spurious branch whose generic chiral rank is certified strictly $\ge 11$: $\operatorname{rank} M_+(t, t, w_1(t), t) = 11$, $\operatorname{rank} M_+(t, t, w_2(t), t) = 11$, $\operatorname{rank} M_+(\pm i, \pm i, \pm i, t) = 12$.
+2. **Constant-$z_3$ curves (exact $\det M_+$ elimination).** Any 1D component with constant $z_3 = c$ and non-constant $z_2$ is already covered by the 2-torus / slice eliminations; any 1D component with both $z_2$ and $z_3$ constant (varying $t$) must annihilate all five nonzero $t$-coefficients $c_4, c_5, c_6, c_7, c_8$ of $(t^2 z_2 z_3)^3 \det M_+(t, t, z_2, z_3)$. The exact $z_2$-resultants $\operatorname{Res}_{z_2}(c_4, c_8)$ and $\operatorname{Res}_{z_2}(c_4, c_5)$ each have degree `60` in $z_3$ with exact GCD of degree `30` factoring purely as
+   \[
+   z_3^{10}\,(z_3 - 1)^2\,(z_3 + 1)^2\,(z_3 - i)^8\,(z_3 + i)^8
+   \]
+   (**residual degree `0`** at both primes). Checking each exceptional fibre proves: $z_3 = \pm 1$ has `gcd_deg = 0` (no solutions), and $z_3 = \pm i$ forces $z_2 = \pm i$ (`mults = {±i: 2}`, `residual_deg = 0`), where $\operatorname{rank} M_+(t, t, \pm i, \pm i) = 11$ generically.
+
+**Exact theorem (Wave 10B):** Over $\mathbb{C}$, **every 1-dimensional irreducible component** of $V(I_{11}(M_+))$ contained in any of the six 3-dimensional coordinate-diagonal hypersurfaces $\{z_a = z_b\} \subset (\mathbb{C}^\times)^4$ is one of the 18 known curves (specifically, $D_{(\{a,b\},\{c,d\})}$, $D_{(\{c,d\},\{a,b\})}$, $C_{\{c,d\},+}$, $C_{\{c,d\},-}$ inside $\{z_a = z_b\}$), with **0 extra 1D curves**.
+
+**Honest scope:** This proves exact characteristic-zero 1D completeness across all six 3D coordinate-diagonal hypersurfaces $\{z_a = z_b\} \subset (\mathbb{C}^\times)^4$. Any hypothetical extra 1D component of $V(I_{11}(M_+))$ over $\mathbb{C}$ would have to have all four coordinates pairwise distinct generically ($z_a \neq z_b$ for all $a \neq b$); full 4D characteristic-zero completeness away from all six diagonals remains open. `GR_closed=false`.
 
 ## Reproduction
 
@@ -209,4 +266,6 @@ python3 02_REGISTRY/research/certificates/a4d_resonance_fitting_and_residual_ran
 python3 02_REGISTRY/research/certificates/a4d_resonance_codim3_curve_family_check.py --check
 python3 02_REGISTRY/research/certificates/a4d_resonance_codim3_mobius_6curves_check.py --check
 python3 02_REGISTRY/research/certificates/a4d_resonance_codim3_completeness_scans_check.py --check
+python3 02_REGISTRY/research/certificates/a4d_resonance_codim3_char0_completeness_check.py --check
+python3 02_REGISTRY/research/certificates/a4d_resonance_codim3_3d_diagonal_char0_check.py --check
 ```

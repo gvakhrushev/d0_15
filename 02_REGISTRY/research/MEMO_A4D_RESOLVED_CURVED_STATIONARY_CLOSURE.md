@@ -3372,3 +3372,78 @@ This section upgrades §9.42 from a naked-star link-Euler obstruction to a **ful
 
 **Honest scope:** This closes the full four-channel homogeneous stationarity problem on the entire real open straight Cayley segment $s \in \mathbb{R} \setminus \{0\}$ for arbitrary nonzero homogeneous coframe $\Theta$, arbitrary $c \in \mathbb{R}^4$, and any matched-ray translation $b_0 = t e_0$ ($t \in \mathbb{R}$). It does **not** exclude arbitrary non-matched translations $b \in \mathbb{R}^{16}$, site-dependent configurations, or other supports/segments; `full_affine_stationarity` remains open and `GR_closed=false`.
 
+
+## 9.44. All 16 coordinate translation rays, exact 4D affine gauge covariance, and rank-12 channel Hessians across all 70 roots of $q(s)$
+
+This section generalizes §9.43 from the single matched translation ray $b_0 = t e_0$ to **all 16 coordinate homogeneous translation rays** $b_r = t e_a$ ($r, a \in \{0,1,2,3\}$) and establishes the **exact 4D affine gauge kernel and rank-12 nondegeneracy** of all four $16 \times 16$ channel Hessians $Q_j(s)$ across **all 70 complex (and all 18 real) roots** of the degree-70 cofactor $q(s)$.
+
+**Exact modular certificate:** [`certificates/a4d_rational_segment_all18_16rays_and_gauge_kernel_check.py`](certificates/a4d_rational_segment_all18_16rays_and_gauge_kernel_check.py) (pinned output [`certificates/a4d_rational_segment_all18_16rays_and_gauge_kernel_results.json`](certificates/a4d_rational_segment_all18_16rays_and_gauge_kernel_results.json), pure standard-library exact arithmetic in $\mathbb{F}_p[s]/(q(s))$ over both good primes $p_1 = 1000033$, $p_2 = 1000037$).
+
+1. **All 16 coordinate translation rays force $c = 0$ at all 70 roots of $q(s)$.** For every role $r \in \{0,1,2,3\}$ and Lorentz coordinate $a \in \{0,1,2,3\}$, the $4 \times 4$ same-role translation-Euler submatrix $R_{4\times 4}^{(r)}(s, e_a)$ on rows `[4r, 4r+1, 4r+2, 4r+3]` satisfies
+   \[
+   \gcd\!\bigl(\det R_{4\times 4}^{(r)}(s, e_a),\, q(s)\bigr) = 1 \quad \text{in } \mathbb{F}_p[s]
+   \]
+   for both $p_1 = 1000033$ (`q_lc_mod_p = 215794`) and $p_2 = 1000037$ (`q_lc_mod_p = 496745`). By the Modular Coprimality Criterion, $\operatorname{rank} R_{16\times 4}^{(r,a)}(s_*) = 4$ at every complex root $s_*$ of $q(s)$. Hence along any of the 16 coordinate rays $b_r = t e_a$ ($t \neq 0$), the four necessary same-role translation Euler equations force $c = (0,0,0,0)$, and the naked-star link-Euler obstruction of §9.42 excludes any nonzero homogeneous coframe $\Theta$ on $\mathbb{R} \setminus \{0\}$.
+2. **Exact 4D affine gauge covariance.** The homogeneous affine gauge map $G(s) : \mathbb{R}^4 \to \mathbb{R}^{16}$, $G(s)_{(r,a),k} = (I - U_r(s))_{a,k}$, has invertible role-0 block $I - U_0(s)$ modulo $q(s)$ over both primes, so $\operatorname{rank} G(s_*) = 4$ at all 70 roots. Across all 6 faces $(r,s)$, the exact affine gauge covariance identity
+   \[
+   t_{rs}(G(s)\xi) = (I - P_{rs}(s))\xi
+   \]
+   holds identically in $\mathbb{F}_p[s]/(q(s))$, forcing the joint residual $R_{p_1,p_2}(s, G(s)\xi) = 0$ identically for all 30 ordered distinct face pairs.
+3. **Rank-12 nondegeneracy on the physical translation quotient $\mathbb{R}^{16} / \operatorname{im} G(s)$.** Deleting the 4 gauge-fixing rows/columns of role 0 leaves $12 \times 12$ symmetric matrices $Q_j^{(12)}(s)$ (indices `4..15`) that are invertible modulo $q(s)$ for all four channels $j \in \{I_{\eta,\text{adj}}, I_{\eta,\text{opp}}, I_{n,\text{adj}}, I_{n,\text{opp}}\}$ and both good primes. Therefore, at **all 70 complex / 18 real roots** of $q(s)$:
+   \[
+   \operatorname{rank} Q_j(s_*) = 12, \qquad \ker Q_j(s_*) = \operatorname{im} G(s_*).
+   \]
+   Every nonzero physical translation class $[b] \in \mathbb{R}^{16}/\operatorname{im} G(s_*)$ is strictly nondegenerate in every individual channel Hessian $Q_j(s_*)$.
+
+**Honest scope:** This closes the full four-channel homogeneous stationarity problem on $\mathbb{R} \setminus \{0\}$ along all 16 coordinate translation rays (and $b \in \operatorname{im} G(s_*)$) for arbitrary nonzero homogeneous $\Theta$ and $c \in \mathbb{R}^4$, and rules out any degenerate physical-translation kernel in any individual channel $Q_j(s_*)$ at all 70 roots of $q(s)$. Arbitrary general linear combinations $b \in \mathbb{R}^{16} \setminus \operatorname{im} G(s_*)$ (where the four channel forms are simultaneously active with canceling coefficients $c \in \mathbb{R}^4$), site-dependent configurations, and other segments/supports remain open; `full_affine_stationarity` remains open and `GR_closed=false`.
+
+
+## 9.45. Removal of the coordinate-ray assumption on the observer-dominated double-cone (arbitrary $b \in \mathbb{R}^{16}$, Lean 4)
+
+This section removes the coordinate-ray restriction of §9.44 completely on the entire **observer-dominated double-cone** in four-channel coupling space $\mathbb{R}^4$, proving that for **arbitrary** homogeneous translation vectors $b \in \mathbb{R}^{16}$ (no ray assumption), radial translation stationarity forces every residual to vanish and triggers the strict base link-Euler obstruction of §9.42.
+
+**Lean 4 formalization:** [`03_FORMALIZATION/D0/Geometry/CriticalSolderHessianObstruction.lean`](../../03_FORMALIZATION/D0/Geometry/CriticalSolderHessianObstruction.lean) (`section FourChannelConeObstruction`, 0 `sorry`, 0 custom `axiom`, 0 `native_decide`).
+
+1. **Observer-dominated double-cone $\mathcal{C}_{\mathrm{obs}} \subset \mathbb{R}^4$.** Define the positive observer-dominated cone
+   \[
+   \mathcal{C}_{\mathrm{obs}}^+ = \bigl\{ c = (c_{\eta,\mathrm{adj}}, c_{\eta,\mathrm{opp}}, c_{n,\mathrm{adj}}, c_{n,\mathrm{opp}}) \in \mathbb{R}^4 : |c_{\eta,\mathrm{adj}}| \le c_{n,\mathrm{adj}},\; |c_{\eta,\mathrm{opp}}| \le c_{n,\mathrm{opp}},\; (|c_{\eta,\mathrm{adj}}| < c_{n,\mathrm{adj}} \lor |c_{\eta,\mathrm{opp}}| < c_{n,\mathrm{opp}}) \bigr\},
+   \]
+   and the full double-cone $\mathcal{C}_{\mathrm{obs}} = \mathcal{C}_{\mathrm{obs}}^+ \cup (-\mathcal{C}_{\mathrm{obs}}^+)$. Because $|\,v^T \eta v\,| \le v^T I_4 v$ for every $v \in \mathbb{R}^4$ (`abs_minkowskiQuad_le_euclidQuad`), each adjacent or opposite residual term satisfies $c_\eta (v^T \eta v) + c_n (v^T I_4 v) \ge 0$ when $|c_\eta| \le c_n$, with equality forcing $v = 0$ whenever $|c_\eta| < c_n$.
+2. **Exact kernel collapse for arbitrary $b \in \mathbb{R}^{16}$ (`fourChannelAction_eq_zero_implies_residuals_zero`, Theorem 7).** By §9.44, at every one of the 18 real (and 70 complex) roots $s_*$ of $q(s)$, the adjacent and opposite observer-channel kernels coincide with the exact 4D affine gauge orbit:
+   \[
+   \ker Q_{n,\mathrm{adj}}(s_*) = \ker Q_{n,\mathrm{opp}}(s_*) = \operatorname{im} G(s_*).
+   \]
+   Consequently, for every $c \in \mathcal{C}_{\mathrm{obs}}$ and every $b \in \mathbb{R}^{16}$, $I_c(s_*, b) = 0$ forces $R_{\mathrm{adj}}(s_*, b) = 0$ and $R_{\mathrm{opp}}(s_*, b) = 0$ identically (i.e. $b \in \operatorname{im} G(s_*)$).
+3. **Full arbitrary-$b$ four-channel obstruction (`four_channel_cone_full_obstruction_at_simple_root`, Theorem 8).** For any coupling vector $c \in \mathcal{C}_{\mathrm{obs}}$, any simple root $s_*$ of $q(s)$, any nonzero critical coframe $\Theta \in \ker H(s_*)$, and **any** homogeneous translation $b \in \mathbb{R}^{16}$:
+   - Radial stationarity in $b$, $\left.\frac{d}{dt}\right|_{t=1} I_c(s_*, t b) = 0$, together with degree-2 homogeneity $I_c(s_*, t b) = t^2 I_c(s_*, b)$ (`quadratic_radial_stationary_eq_zero`), forces $I_c(s_*, b) = 0$.
+   - Theorem 7 forces all adjacent and opposite residual vectors $R_e(s_*, b) = 0$.
+   - By the product rule (`hasDerivAt_fourChannelAction_zero_of_vanishing`), $\partial_s I_c(s_*, b) = 0$.
+   - Hence $\partial_s \bigl(S_{\widehat\star}(s, \Theta) + I_c(s, b)\bigr)\big|_{s=s_*} = \partial_s S_{\widehat\star}(s, \Theta)\big|_{s=s_*} \neq 0$, contradicting Theorem 4 (`simple_root_critical_line_obstruction`).
+
+**Honest scope:** This eliminates the coordinate-ray restriction of §9.44 for arbitrary $b \in \mathbb{R}^{16}$ across the entire open-interior observer-dominated double-cone $\mathcal{C}_{\mathrm{obs}} \subset \mathbb{R}^4$ (which includes all pure observer couplings $c_n > 0$ with $|c_\eta| < c_n$, and their negations) on all 18 real roots of $q(s)$ along the straight Cayley segment. Indefinite coupling vectors outside $\mathcal{C}_{\mathrm{obs}}$ (where the Lorentzian $\eta$-channels dominate or cancel the observer channels with opposite signs), site-dependent configurations, and other segments/supports remain open; `full_affine_stationarity` remains open and `GR_closed=false`.
+
+
+## 9.46. Full-signature coupling space $\mathbb{R}^4$: arbitrary $b \in \mathbb{R}^{16}$ obstruction on the Zariski-open dense set $\{\det Q_c^{(12)}(s_*) \neq 0\}$ (Lean 4 + 15 canonical rays)
+
+This section removes **both** the coordinate-ray restriction (§9.44) **and** the observer-dominated double-cone restriction (§9.45), upgrading the arbitrary-$b \in \mathbb{R}^{16}$ four-channel obstruction to the **entire Zariski-open dense subset**
+\[
+\mathcal{U}(s_*) = \bigl\{ c = (c_{\eta,\mathrm{adj}}, c_{\eta,\mathrm{opp}}, c_{n,\mathrm{adj}}, c_{n,\mathrm{opp}}) \in \mathbb{R}^4 : \det Q_c^{(12)}(s_*) \neq 0 \bigr\} \subset \mathbb{R}^4
+\]
+for arbitrary (including pure Lorentzian $\eta$ and indefinite) signatures across all 70 complex / 18 real roots $s_*$ of $q(s)$.
+
+**Lean 4 formalization & exact modular certificate:**
+- Lean 4: [`03_FORMALIZATION/D0/Geometry/CriticalSolderHessianObstruction.lean`](../../03_FORMALIZATION/D0/Geometry/CriticalSolderHessianObstruction.lean) (`hasDerivAt_quadForm_directional`, `symmetric_quadForm_stationary_imp_mulVec_zero`, and Theorem 9 `four_channel_full_signature_obstruction_at_simple_root`; 0 `sorry`, 0 custom `axiom`, 0 `native_decide`).
+- Certificate: [`certificates/a4d_rational_segment_all18_indefinite_pencil_check.py`](certificates/a4d_rational_segment_all18_indefinite_pencil_check.py) (pinned output [`certificates/a4d_rational_segment_all18_indefinite_pencil_results.json`](certificates/a4d_rational_segment_all18_indefinite_pencil_results.json), verified over both good primes $p_1 = 1000033$ and $p_2 = 1000037$).
+
+1. **Full directional translation stationarity replaces positivity (Theorem 9).** For any symmetric $N \times N$ matrix $Q_c$ representing $b \mapsto I_c(s_*, b)$, full directional stationarity $\left.\frac{d}{dt}\right|_{t=0} I_c(s_*, b + t u) = 0$ for all $u \in \mathbb{R}^N$ forces $Q_c b = 0$ (`symmetric_quadForm_stationary_imp_mulVec_zero`) with **no sign or definiteness assumption** on $Q_c$. Whenever $\ker Q_c(s_*) \subseteq \{w : R_{\mathrm{adj}}(s_*, w) = 0 \land R_{\mathrm{opp}}(s_*, w) = 0\}$ — which holds whenever the gauge-fixed $12 \times 12$ block $Q_c^{(12)}(s_*)$ (indices `4..15`) is invertible, because $\operatorname{im} G(s_*) \subseteq \ker Q_c(s_*)$ has dimension 4 (§9.44) — we immediately obtain $R_{\mathrm{adj}}(s_*, b) = 0$ and $R_{\mathrm{opp}}(s_*, b) = 0$, hence $\partial_s I_c(s_*, b) = 0$ by the product rule, and the strict base link-Euler obstruction of Theorem 4 (`simple_root_critical_line_obstruction`) excludes every nonzero critical coframe $\Theta \in \ker H(s_*)$.
+2. **Zariski-openness & 15 canonical rays certified across all 70 roots of $q(s)$.** Since $\det Q_c^{(12)}(s_*)$ is a homogeneous degree-12 polynomial in $c \in \mathbb{R}^4$, certifying $\det Q_c^{(12)}(s_*) \neq 0$ at even a single ray proves that $\mathcal{U}(s_*)$ is Zariski-open and dense in $\mathbb{R}^4$ (its complement is a proper degree-12 algebraic hypersurface $D_{12}(s_*) \subset \mathbb{R}^4$). Beyond Zariski density, the modular certificate verifies $\gcd(\det Q_c^{(12)}(s), q(s)) = 1$ over both $p_1 = 1000033$ and $p_2 = 1000037$ for **all 15 canonical coupling rays** (4 pure channels + 11 cone-boundary and indefinite rays), including:
+   - Pure channels: `(1,0,0,0)`, `(0,1,0,0)`, `(0,0,1,0)`, `(0,0,0,1)`;
+   - Pure Lorentzian $\eta$-plane (indefinite): `(1,1,0,0)`, `(1,-1,0,0)`;
+   - Indefinite observer difference & sum: `(0,0,1,-1)`, `(0,0,1,1)`;
+   - Cone boundary: `(1,1,1,1)`, `(-1,-1,1,1)`, `(1,-1,1,1)`;
+   - Mixed indefinite / $\eta$-dominated: `(1,1,1,-1)`, `(1,-1,1,-1)`, `(2,0,1,0)`, `(0,2,0,1)`.
+   On every one of these 15 rays, $\operatorname{rank} Q_c(s_*) = 12$ and $\ker Q_c(s_*) = \operatorname{im} G(s_*)$ at **all 70 complex / 18 real roots** of $q(s)$, so Theorem 9 rules out every nonzero homogeneous coframe $\Theta$ and every homogeneous translation $b \in \mathbb{R}^{16}$ simultaneously.
+
+**Honest scope:** This closes the full four-channel homogeneous stationarity problem on the entire real open straight Cayley segment $s \in \mathbb{R} \setminus \{0\}$ for arbitrary nonzero homogeneous coframe $\Theta$, arbitrary homogeneous translation $b \in \mathbb{R}^{16}$, and every coupling vector $c \in \mathcal{U}(s_*)$ (Zariski-open dense in $\mathbb{R}^4$, including all 15 certified rays spanning every signature class). Only the measure-zero degree-12 discriminant hypersurface $\{\det Q_c^{(12)}(s_*) = 0\} \subset \mathbb{R}^4$ (where $Q_c(s_*)$ develops a physical translation kernel beyond $\operatorname{im} G(s_*)$), site-dependent configurations, and other segments/supports remain open; `full_affine_stationarity` remains open and `GR_closed=false`.
+
+

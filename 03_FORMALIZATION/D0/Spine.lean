@@ -16,7 +16,12 @@ import D0.GRClosure.Lattice74ToEinsteinCoreFamily
 import D0.GRClosure.Full74RowSignAndKantorovichClosure
 import D0.GRClosure.RAW216ConcreteClosureBridge
 import D0.GRClosure.ReggeHomotopyBridge
+import D0.GRClosure.DiscretePalatiniCartanVariation
+import D0.GRClosure.WittenPositiveMassAndJacobiCongruence
+import D0.GRClosure.CoupledCurvedEinsteinFamily
 import D0.Condensed.CausalDiamondNetBridge
+import D0.Condensed.MeasuredOrderManifoldBridge
+import D0.Condensed.LatremoliereTrekMetricPropinquity
 import D0.Condensed.LiquidMeasureContraction
 import D0.Condensed.LightSolidMModules
 import D0.Condensed.LorentzianGromovSyntheticEinstein
@@ -31,6 +36,9 @@ import D0.Condensed.CurvatureDefectBound
 import D0.Condensed.RiemannChartGRDerivation
 import D0.Condensed.GlobalChartGluingSpectralAction
 import D0.Condensed.GlobalEinsteinVariation
+import D0.Condensed.PalatiniBianchiConservation
+import D0.Condensed.LeviCivitaVariationAndNewtonianLimit
+import D0.Condensed.FundamentalRiemannianBianchiAndGW
 import D0.Geometry.NoncommutativeDiracPropinquity
 import D0.Geometry.SpectralTruncationPropinquity
 import D0.Gauge.CommutingSMGaugeAndSpinDiracWard

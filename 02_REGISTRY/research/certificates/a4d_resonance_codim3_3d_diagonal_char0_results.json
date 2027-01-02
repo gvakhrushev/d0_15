@@ -1,0 +1,215 @@
+{
+  "certificate": "a4d_resonance_codim3_3d_diagonal_char0",
+  "conclusions": {
+    "3d_diagonal_hypersurfaces_covered_by_S4_symmetry": 6,
+    "complete_1d_components_in_z0_eq_z1": [
+      "D_{({0,1},{2,3})}",
+      "D_{({2,3},{0,1})}",
+      "C_{{2,3},+}",
+      "C_{{2,3},-}"
+    ],
+    "extra_1d_curves_over_C_in_any_diagonal_3torus": 0,
+    "full_general_4d_torus_away_from_all_6_diagonals": "still_open"
+  },
+  "good_primes": [
+    1000033,
+    1000037
+  ],
+  "primes": [
+    {
+      "constant_z2_z3_det_vanishing_check": {
+        "exceptional_z3_fibres": {
+          "-1": {
+            "gcd_deg": 0,
+            "mults": {},
+            "residual_deg": 0
+          },
+          "-i": {
+            "gcd_deg": 2,
+            "mults": {
+              "-i": 2
+            },
+            "residual_deg": 0
+          },
+          "1": {
+            "gcd_deg": 0,
+            "mults": {},
+            "residual_deg": 0
+          },
+          "i": {
+            "gcd_deg": 2,
+            "mults": {
+              "i": 2
+            },
+            "residual_deg": 0
+          }
+        },
+        "gcd_deg_z3": 30,
+        "gcd_mults": {
+          "-1": 2,
+          "-i": 8,
+          "0": 10,
+          "1": 2,
+          "i": 8
+        },
+        "res_4_5_deg_z3": 60,
+        "res_4_8_deg_z3": 60,
+        "residual_deg": 0
+      },
+      "i_mod_p": 649529,
+      "newton_z2_degree_profiles_over_8_z3_values": {
+        "P_10": [
+          4,
+          3,
+          6,
+          6,
+          6,
+          6,
+          6,
+          3,
+          4
+        ],
+        "P_11": [
+          4,
+          3,
+          6,
+          6,
+          6,
+          6,
+          6,
+          3,
+          4
+        ],
+        "P_9": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          5,
+          4
+        ]
+      },
+      "prime": 1000033,
+      "specialized_z3_3_gcd_degree": 12,
+      "specialized_z3_3_resultant_degrees": {
+        "10_vs_11": 80,
+        "9_vs_10": 92,
+        "9_vs_11": 92
+      },
+      "spurious_branch_ranks": {
+        "i_i_i_t": 12,
+        "neg_i_neg_i_neg_i_t": 12,
+        "t_t_i_i": 11,
+        "t_t_neg_i_neg_i": 11,
+        "t_t_w1_t": 11,
+        "t_t_w2_t": 11
+      },
+      "tropical_sylvester_upper_bounds": {
+        "10_vs_11": 88,
+        "9_vs_10": 92,
+        "9_vs_11": 92
+      }
+    },
+    {
+      "constant_z2_z3_det_vanishing_check": {
+        "exceptional_z3_fibres": {
+          "-1": {
+            "gcd_deg": 0,
+            "mults": {},
+            "residual_deg": 0
+          },
+          "-i": {
+            "gcd_deg": 2,
+            "mults": {
+              "-i": 2
+            },
+            "residual_deg": 0
+          },
+          "1": {
+            "gcd_deg": 0,
+            "mults": {},
+            "residual_deg": 0
+          },
+          "i": {
+            "gcd_deg": 2,
+            "mults": {
+              "i": 2
+            },
+            "residual_deg": 0
+          }
+        },
+        "gcd_deg_z3": 30,
+        "gcd_mults": {
+          "-1": 2,
+          "-i": 8,
+          "0": 10,
+          "1": 2,
+          "i": 8
+        },
+        "res_4_5_deg_z3": 60,
+        "res_4_8_deg_z3": 60,
+        "residual_deg": 0
+      },
+      "i_mod_p": 320900,
+      "newton_z2_degree_profiles_over_8_z3_values": {
+        "P_10": [
+          4,
+          3,
+          6,
+          6,
+          6,
+          6,
+          6,
+          3,
+          4
+        ],
+        "P_11": [
+          4,
+          3,
+          6,
+          6,
+          6,
+          6,
+          6,
+          3,
+          4
+        ],
+        "P_9": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          5,
+          4
+        ]
+      },
+      "prime": 1000037,
+      "specialized_z3_3_gcd_degree": 12,
+      "specialized_z3_3_resultant_degrees": {
+        "10_vs_11": 80,
+        "9_vs_10": 92,
+        "9_vs_11": 92
+      },
+      "spurious_branch_ranks": {
+        "i_i_i_t": 12,
+        "neg_i_neg_i_neg_i_t": 12,
+        "t_t_i_i": 11,
+        "t_t_neg_i_neg_i": 11,
+        "t_t_w1_t": 11,
+        "t_t_w2_t": 11
+      },
+      "tropical_sylvester_upper_bounds": {
+        "10_vs_11": 88,
+        "9_vs_10": 92,
+        "9_vs_11": 92
+      }
+    }
+  ],
+  "status": "CERTIFIED_CHAR0_1D_COMPLETENESS_ALL_6_3D_DIAGONAL_HYPERSURFACES"
+}
