@@ -1,0 +1,207 @@
+{
+  "conclusions": {
+    "mobius_curve_generic_full_rank": 20,
+    "mobius_curve_generic_nullity": 4,
+    "mobius_curve_generic_rank": [
+      10,
+      10
+    ],
+    "mobius_unit_torus_intersection": [
+      "(i,i,i,i)",
+      "(-i,-i,-i,-i)"
+    ],
+    "new_mobius_curve_count": 6,
+    "slice_z3_eq_3_extra_hits_F29_F41": 0,
+    "total_explicit_rank20_curves": 18
+  },
+  "finite_field_slice_scans": [
+    {
+      "extra_count": 0,
+      "hit_count": 12,
+      "known_count": 12,
+      "prime": 29,
+      "z3": 3
+    },
+    {
+      "extra_count": 0,
+      "hit_count": 12,
+      "known_count": 12,
+      "prime": 41,
+      "z3": 3
+    }
+  ],
+  "input_sha256": "2ea7e71d2ab0aafb447daf075e5d304eed8fe24eb89be8a40c6cb3457d87c516",
+  "primes": [
+    {
+      "all_6_mobius_curves_verified": true,
+      "closed_form_matches_json": true,
+      "curves": {
+        "pair_0_1_mobius": {
+          "checked_t_count": 46,
+          "full_rank_A": 20,
+          "nullity_A": 4,
+          "rank_M_minus": 10,
+          "rank_M_plus": 10
+        },
+        "pair_0_2_mobius": {
+          "checked_t_count": 46,
+          "full_rank_A": 20,
+          "nullity_A": 4,
+          "rank_M_minus": 10,
+          "rank_M_plus": 10
+        },
+        "pair_0_3_mobius": {
+          "checked_t_count": 46,
+          "full_rank_A": 20,
+          "nullity_A": 4,
+          "rank_M_minus": 10,
+          "rank_M_plus": 10
+        },
+        "pair_1_2_mobius": {
+          "checked_t_count": 46,
+          "full_rank_A": 20,
+          "nullity_A": 4,
+          "rank_M_minus": 10,
+          "rank_M_plus": 10
+        },
+        "pair_1_3_mobius": {
+          "checked_t_count": 46,
+          "full_rank_A": 20,
+          "nullity_A": 4,
+          "rank_M_minus": 10,
+          "rank_M_plus": 10
+        },
+        "pair_2_3_mobius": {
+          "checked_t_count": 46,
+          "full_rank_A": 20,
+          "nullity_A": 4,
+          "rank_M_minus": 10,
+          "rank_M_plus": 10
+        }
+      },
+      "i_mod_p": 649529,
+      "prime": 1000033,
+      "sub_stratification_D_01_23": {
+        "factor_multiplicities": {
+          "t": 8,
+          "t_minus_1": 6,
+          "t_minus_i": 2,
+          "t_plus_1": 6,
+          "t_plus_i": 2
+        },
+        "gcd_degree": 24,
+        "minor_degrees": [
+          30,
+          30,
+          28,
+          28,
+          28,
+          28,
+          32,
+          32,
+          28,
+          32,
+          32,
+          30,
+          30
+        ],
+        "num_10x10_minors_gcded": 13,
+        "rank_at_t_eq_i": [
+          8,
+          8
+        ],
+        "rank_at_t_eq_minus_i": [
+          8,
+          8
+        ],
+        "residual_factor_degree": 0
+      }
+    },
+    {
+      "all_6_mobius_curves_verified": true,
+      "closed_form_matches_json": true,
+      "curves": {
+        "pair_0_1_mobius": {
+          "checked_t_count": 46,
+          "full_rank_A": 20,
+          "nullity_A": 4,
+          "rank_M_minus": 10,
+          "rank_M_plus": 10
+        },
+        "pair_0_2_mobius": {
+          "checked_t_count": 46,
+          "full_rank_A": 20,
+          "nullity_A": 4,
+          "rank_M_minus": 10,
+          "rank_M_plus": 10
+        },
+        "pair_0_3_mobius": {
+          "checked_t_count": 46,
+          "full_rank_A": 20,
+          "nullity_A": 4,
+          "rank_M_minus": 10,
+          "rank_M_plus": 10
+        },
+        "pair_1_2_mobius": {
+          "checked_t_count": 46,
+          "full_rank_A": 20,
+          "nullity_A": 4,
+          "rank_M_minus": 10,
+          "rank_M_plus": 10
+        },
+        "pair_1_3_mobius": {
+          "checked_t_count": 46,
+          "full_rank_A": 20,
+          "nullity_A": 4,
+          "rank_M_minus": 10,
+          "rank_M_plus": 10
+        },
+        "pair_2_3_mobius": {
+          "checked_t_count": 46,
+          "full_rank_A": 20,
+          "nullity_A": 4,
+          "rank_M_minus": 10,
+          "rank_M_plus": 10
+        }
+      },
+      "i_mod_p": 320900,
+      "prime": 1000037,
+      "sub_stratification_D_01_23": {
+        "factor_multiplicities": {
+          "t": 8,
+          "t_minus_1": 6,
+          "t_minus_i": 2,
+          "t_plus_1": 6,
+          "t_plus_i": 2
+        },
+        "gcd_degree": 24,
+        "minor_degrees": [
+          30,
+          30,
+          28,
+          28,
+          28,
+          28,
+          32,
+          32,
+          28,
+          32,
+          32,
+          30,
+          30
+        ],
+        "num_10x10_minors_gcded": 13,
+        "rank_at_t_eq_i": [
+          8,
+          8
+        ],
+        "rank_at_t_eq_minus_i": [
+          8,
+          8
+        ],
+        "residual_factor_degree": 0
+      }
+    }
+  ],
+  "status": "CERTIFIED_EXACT_CODIM3_MOBIUS_6CURVES"
+}

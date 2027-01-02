@@ -154,7 +154,24 @@ A new exact modular certificate [`certificates/a4d_resonance_codim3_curve_family
 2. **Exact dimension equality $\dim V(I_{11}(M_+)) = \dim V(I_{11}(M_-)) = 1$.** Combining the 12 certified 1D curves ($\dim \ge 1$) with the Wave 3 upper bound ($\dim \le 1$) establishes the exact Krull dimension in $(\mathbb{C}^\times)^4$.
 3. **Exact sub-stratification on $C_{\{0,1\}, +}$: unique rank-16 drop point.** Computing the exact univariate gcd of 15 principal $10 \times 10$ minors of $M_+(t, -t^{-1}, i, i)$ over both primes yields **pure $(t - i)^4$** (`gcd_degree = 4`, `power_of_t_minus_i = 4`, `residual_factor_degree = 0`). Thus $t = i$, i.e. the quarter-wave diagonal point $z = (i, i, i, i)$ (chiral ranks `(8, 8)`, full rank `16`, nullity `8`), is the **unique** point in $\mathbb{C}^\times$ on $C_{\{0,1\},+}$ where the rank drops below 20 (at $t = 1, -1, -i$, chiral ranks remain `(10, 10)`). By spatial/sign symmetry, the same unique drop holds on each of the 12 curves.
 
-**Honest scope:** This settles $\dim V(I_{11}(M_\pm)) = 1$ and completely stratifies the 12-curve rank-20 family; whether any additional irreducible 1D components of $V(I_{11}(M_\pm))$ exist outside these 12 curves remains the sole open question for `resonance_divisor`. `GR_closed=false`.
+**Honest scope:** This settles $\dim V(I_{11}(M_\pm)) = 1$ and completely stratifies the 12-curve rank-20 family; whether any additional irreducible 1D components of $V(I_{11}(M_\pm))$ exist outside these 12 curves is addressed in the Wave 5 checkpoint below. `GR_closed=false`.
+
+## 2027-01-01 checkpoint (Wave 5): discovery of 6 Möbius-paired rank-20 curves (18 total) and finite-field completeness scan
+
+Testing completeness of the 12-curve family $C_{\{a,b\},\,\epsilon}$ via exact closed-form reduction of the 48-entry chiral blocks $M_\pm(z)$ uncovered a **second, previously undocumented family of 6 irreducible 1D rank-20 curves** defined over $\mathbb{Q}$ and bridging $(i,i,i,i)$ and $(-i,-i,-i,-i)$.
+
+Exact modular certificate: [`certificates/a4d_resonance_codim3_mobius_6curves_check.py`](certificates/a4d_resonance_codim3_mobius_6curves_check.py) (pinned output [`certificates/a4d_resonance_codim3_mobius_6curves_results.json`](certificates/a4d_resonance_codim3_mobius_6curves_results.json), verified independently over both good primes $p_1 = 1000033$ and $p_2 = 1000037$, with exact entry-by-entry match against `A_and_mixed_symbol_entries.json`).
+
+1. **6 new Möbius-paired curves $D_{(\{a,b\},\{c,d\})} \subset V(I_{11}(M_+)) \cap V(I_{11}(M_-))$.** For each of the 6 unordered pairs $\{a, b\} \subset \{0,1,2,3\}$ (complement $\{c, d\}$), define
+   \[
+   D_{(\{a,b\},\{c,d\})} = \left\{ z \in (\mathbb{C}^\times)^4 : z_a = z_b = t,\; z_c = z_d = \frac{t - 1}{t + 1},\; t \in \mathbb{C}^\times \setminus \{1, -1\} \right\}.
+   \]
+   Swapping $\{a, b\}$ and $\{c, d\}$ gives the inverse Möbius relation $t' = \frac{1+t}{1-t}$, so these 6 curves are pairwise distinct (bringing the certified total to **18 irreducible 1D rank-20 curves**: 12 $C$-curves + 6 $D$-curves). On every $D$-curve, clearing $t(t^2 - 1)$ yields entry numerator degree $\le 4$ (cleared $11\times 11$ minor degree $\le 44$); evaluation at 46 distinct $t \in \mathbb{F}_p^\times \setminus \{1, -1\}$ certifies identical vanishing of all $11\times 11$ minors of both $M_+$ and $M_-$ with generic chiral ranks `(10, 10)` (**full rank 20, nullity 4**).
+2. **Physical torus intersection.** On $T^4$, $|t| = 1$ and $|t - 1| = |t + 1|$ force $\operatorname{Re}(t) = 0$, i.e. $t = \pm i$. Thus each $D$-curve intersects the physical unit 4-torus **only** at $(i,i,i,i)$ and $(-i,-i,-i,-i)$, bridging the six $\epsilon = +1$ and six $\epsilon = -1$ $C$-curves.
+3. **Exact sub-stratification on $D_{(\{0,1\},\{2,3\})}$.** The gcd of 13 nonzero principal $10\times 10$ minors cleared by $(t(t^2-1))^{10}$ (degrees `28–32`, interpolated on 40 points) is **exactly $t^8 (t - 1)^6 (t + 1)^6 (t - i)^2 (t + i)^2$** (`gcd_degree = 24`, `residual_factor_degree = 0` at both primes). Thus $(i,i,i,i)$ and $(-i,-i,-i,-i)$ (both chiral ranks `(8, 8)`, full rank `16`, nullity `8`) are the **unique** points in $(\mathbb{C}^\times)^4$ on $D_{(\{0,1\},\{2,3\})}$ where rank drops below 20.
+4. **Exhaustive finite-field slice scans at $z_3 = 3$.** Scanning all $(z_0, z_1, z_2) \in (\mathbb{F}_p^\times)^3$ at $z_3 = 3$ over both $\mathbb{F}_{29}$ and $\mathbb{F}_{41}$ yields **exactly 12 points** of rank $M_+ \le 10$ in each field: the 6 intersections with $C_{\{a,b\},\,\epsilon}$ ($3 \in \{a,b\}$) and the 6 intersections with $D_{(\{a,b\},\{c,d\})}$, with **0 extra hits**.
+
+**Honest scope:** The finite-field scans over $\mathbb{F}_{29}$ and $\mathbb{F}_{41}$ are strong evidence that the 18-curve union (12 $C$-curves + 6 $D$-curves) exhausts the 1D components of $V(I_{11}(M_\pm))$, but a characteristic-zero Gröbner/resultant completeness proof remains open. `GR_closed=false`.
 
 ## Reproduction
 
@@ -166,4 +183,5 @@ python3 02_REGISTRY/research/certificates/a4d_hodge_structural_review_check.py
 python3 02_REGISTRY/research/certificates/a4d_sd_asd_reduction_check.py
 python3 02_REGISTRY/research/certificates/a4d_resonance_fitting_and_residual_rank22_check.py --check
 python3 02_REGISTRY/research/certificates/a4d_resonance_codim3_curve_family_check.py --check
+python3 02_REGISTRY/research/certificates/a4d_resonance_codim3_mobius_6curves_check.py --check
 ```
