@@ -3321,3 +3321,26 @@ The complete proof, input pin, source comparison and runnable checker are in
 [A4D one-boost nodewise SL2 control](A4D_ONE_BOOST_NODEWISE_SL2_CONTROL_2026_11_28.md).
 This is not yet a simultaneous arbitrary-node `SL(2)` theorem, a no-go on all
 admissible lower frames, or closure of the selected four-channel action.
+
+## 9.42. Exact classification of all 18 real roots of $q(s)$: nondegenerate 1D kernel and strict link-Euler obstruction
+
+This section answers the pre-registered strongest attack of §§9.39–9.40 over the entire real line $\mathbb{R} \setminus \{0\}$ of the straight Cayley segment $G(s) = A_{\text{seed}} + s(A_{\text{chart}} - A_{\text{seed}})$.
+
+**Exact algebraic certificate:** [`certificates/a4d_rational_segment_all18_real_roots_kernel_and_link_euler_check.py`](certificates/a4d_rational_segment_all18_real_roots_kernel_and_link_euler_check.py) (pinned output [`certificates/a4d_rational_segment_all18_real_roots_kernel_and_link_euler_results.json`](certificates/a4d_rational_segment_all18_real_roots_kernel_and_link_euler_results.json), pure standard-library exact arithmetic over $\mathbb{Q}[s]$ and two good primes $p_1 = 1000033$, $p_2 = 1000037$, neither dividing $\operatorname{lc}(q)$).
+
+1. **Exact cleared determinant & 18 simple open-chart real roots.** Reconstructing $\det M(s)$ via exact Chinese Remainder Theorem + Newton interpolation confirms `cleared_matrix_max_degree = 12`, exact valuations `{"s": 12, "s-2": 16, "s+2": 16, "2s-1": 18, "2s+1": 18, "233s^2+16s-36": 16}`, published content `3117343613342156762592422345852808301028220510142464`, primitive degree-70 cofactor $q(s)$ with nonzero constant term, and **18 simple real roots**, all in the open Cayley chart (`wall_real_root_count = 0`).
+2. **1D kernel & invertibility of every critical coframe (§9.40 hook answered positively).** Over both good primes $p_1 = 1000033$ (`q_lc_mod_p = 215794`) and $p_2 = 1000037$ (`q_lc_mod_p = 496745`), the first column $V^{(0)}(s) = \operatorname{adj}(M(s)) e_0$ (`chosen_k = 0`, component degrees `[172]*8 + [171]*8`) satisfies the exact identity $M(s) V^{(0)}(s) = d(s) e_0$ with $\gcd(V^{(0)}_0, q) = 1$. Hence $\operatorname{rank} H(s_*) = 15$ and $\ker H(s_*) = \operatorname{span}\{V^{(0)}(s_*)\}$ at **all 18 real roots** (and all 70 complex roots) of $q(s)$. Moreover, $\gcd(\det(\operatorname{reshape}(V^{(0)}(s))), q(s)) = 1$ (`gcd_det_theta_deg = 0` at both primes), proving that **every nonzero critical coframe $\Theta = c\, \operatorname{reshape}(V^{(0)}(s_*))$ at every real root $s_*$ is strictly invertible ($\det \Theta \neq 0$)**.
+3. **Strict naked-star link-Euler obstruction across the entire real open segment.** Differentiating $M(s) V^{(0)}(s) = d(s) e_0$ gives the exact congruence
+   \[
+   V^{(0)}(s)^T M'(s) V^{(0)}(s) \equiv d'(s)\, V^{(0)}_0(s) \pmod{q(s)},
+   \]
+   verified modulo both primes with $\gcd(d' V^{(0)}_0, q) = 1$. Since $\Delta(s_*) \neq 0$ on the open chart and $\Delta'(s_*)$ drops out on $\ker M(s_*)$,
+   \[
+   \left.\frac{d}{ds}\right|_{s=s_*} S_{\widehat\star}(s, c \Theta(s_*)) = \frac{c^2}{2 \Delta(s_*)} d'(s_*)\, V^{(0)}_0(s_*) \neq 0 \quad (\forall c \neq 0).
+   \]
+   Combined with §9.39 (no other real root of $\det H(s)$ on the open chart for $s \neq 0$), **no real open-chart point $s \neq 0$ on the entire straight Cayley segment is a naked-star stationary point with nonzero coframe**, upgrading §9.39's rational-only exclusion to $\mathbb{R} \setminus \{0\}$.
+4. **Lean 4 formalization (`03_FORMALIZATION/D0/Geometry/CriticalSolderHessianObstruction.lean`, 0 `sorry`, 0 custom `axiom`, 0 `native_decide`).** Proves in full real-analytic generality (`HasDerivAt`, `HasFDerivAt`, `exists_hasDerivAt_eq_slope`):
+   - `cofactor_kernel_at_root`, `cofactor_quadratic_derivative_identity`, `hasDerivAt_cleared_quadratic_action`, and `simple_root_critical_line_obstruction` (generalizing the exact link-Euler obstruction mechanism above);
+   - `stationary_homotopy_action_invariance` (the §9.33 fixed-metric stationary homotopy invariance theorem) and `fold_counterexample_connected_not_constant` (explicit $S_{\text{fold}}(q,y) = y^3 - 3qy$ showing sharpness of the fixed-$Q$ fibre hypothesis).
+
+**Honest scope:** This closes the naked-star stationarity question on the entire real open segment $s \neq 0$ and answers the §9.40 kernel-invertibility hook affirmatively. For the full four-channel action $S = S_{\widehat\star} + \sum c_j I_j$, the nonzero link-Euler derivative pins the coframe scale $c^2$ to the four-channel segment derivative at any of the 18 roots (a 1-parameter scale match, not yet a full 24-link + 16-translation stationarity proof). `full_affine_stationarity` remains open and `GR_closed=false`.

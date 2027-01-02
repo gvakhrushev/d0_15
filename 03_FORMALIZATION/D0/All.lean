@@ -553,6 +553,7 @@ import D0.Geometry.ArchiveWeightedExterior
 import D0.Geometry.ArchiveWeightedHodgeDirac
 import D0.Geometry.ArchiveWeylDimensionVacuityNoGo
 import D0.Geometry.ConformalLaplacianTrace
+import D0.Geometry.CriticalSolderHessianObstruction
 import D0.Geometry.EdgeStiffnessOrigin
 import D0.Geometry.ExtraRayFrameNoGo
 import D0.Geometry.FibonacciAnyonUniqueness
