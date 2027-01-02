@@ -1,10 +1,13 @@
 {
   "certificate": "a4d_resonance_codim3_char0_completeness",
   "conclusions": {
+    "c_curve_2tori_covered_by_S4_and_conjugation": 12,
+    "c_torus_extra_points_over_C": 0,
     "diagonal_slice_z3_3_extra_points_over_C": 0,
     "diagonal_slice_z3_5_extra_points_over_C": 0,
     "full_4d_torus_char0_completeness": "still_open",
     "pair_partitions_covered_by_S4_symmetry": 3,
+    "total_canonical_2tori_certified_over_C": 15,
     "two_torus_extra_points_over_C": 0
   },
   "good_primes": [
@@ -13,6 +16,48 @@
   ],
   "primes": [
     {
+      "c_torus_z2_eq_z3_eq_i": {
+        "exceptional_lines_det_M_plus": {
+          "z0_eq_i": {
+            "det_deg": 6,
+            "mults": {
+              "i": 6
+            },
+            "residual_deg": 0
+          },
+          "z1_eq_i": {
+            "det_deg": 6,
+            "mults": {
+              "i": 6
+            },
+            "residual_deg": 0
+          },
+          "z1_eq_neg_i": {
+            "det_deg": 6,
+            "mults": {
+              "-i": 6
+            },
+            "residual_deg": 0
+          }
+        },
+        "gcd_degree": 21,
+        "gcd_mults": {
+          "-i": 4,
+          "0": 6,
+          "i": 11
+        },
+        "reduced_minor_z0_degrees": {
+          "10_10": 3,
+          "11_11": 4,
+          "9_9": 4
+        },
+        "residual_deg": 0,
+        "resultant_degrees_z1": {
+          "10_vs_11": 25,
+          "9_vs_10": 29,
+          "9_vs_11": 32
+        }
+      },
       "diagonal_slices_z0_eq_z1": {
         "z3_3": {
           "gcd_degree": 12,
@@ -219,6 +264,48 @@
       }
     },
     {
+      "c_torus_z2_eq_z3_eq_i": {
+        "exceptional_lines_det_M_plus": {
+          "z0_eq_i": {
+            "det_deg": 6,
+            "mults": {
+              "i": 6
+            },
+            "residual_deg": 0
+          },
+          "z1_eq_i": {
+            "det_deg": 6,
+            "mults": {
+              "i": 6
+            },
+            "residual_deg": 0
+          },
+          "z1_eq_neg_i": {
+            "det_deg": 6,
+            "mults": {
+              "-i": 6
+            },
+            "residual_deg": 0
+          }
+        },
+        "gcd_degree": 21,
+        "gcd_mults": {
+          "-i": 4,
+          "0": 6,
+          "i": 11
+        },
+        "reduced_minor_z0_degrees": {
+          "10_10": 3,
+          "11_11": 4,
+          "9_9": 4
+        },
+        "residual_deg": 0,
+        "resultant_degrees_z1": {
+          "10_vs_11": 25,
+          "9_vs_10": 29,
+          "9_vs_11": 32
+        }
+      },
       "diagonal_slices_z0_eq_z1": {
         "z3_3": {
           "gcd_degree": 12,
@@ -425,5 +512,5 @@
       }
     }
   ],
-  "status": "CERTIFIED_CHAR0_COMPLETENESS_TWO_TORUS_AND_DIAGONAL_SLICES"
+  "status": "CERTIFIED_CHAR0_COMPLETENESS_ALL_15_CANONICAL_2TORI_AND_DIAG_SLICES"
 }

@@ -19,7 +19,22 @@ p in {1000033, 1000037} (p = 1 mod 4):
    (By S_4 symmetry, this simultaneously classifies all 3 pair-partitions
    {z_a = z_b, z_c = z_d} in (C*)^4.)
 
-2. Diagonal slice {z_0 = z_1 = t, z_3 = 3} in (C*)^3 (and second slice z_3 = 5):
+2. Full C-curve 2-torus strata {z_2 = z_3 = i} in (C*)^4
+   (containing C_{{0,1},+} = {z_0*z_1 = -1, z_2 = z_3 = i}; by S_4 symmetry
+   and complex conjugation this simultaneously covers all 12 C-curve 2-tori
+   {z_c = z_d = +-i}, completing all 15 canonical 2-tori containing all 18 curves):
+   After clearing m_{9,9}, m_{10,10}, m_{11,11} by (z_0*z_1)^3 and dividing out
+   (z_0*z_1 + 1) * (z_0 - i), the reduced z_0-degrees are (4, 3, 4), the three
+   z_0-resultants in z_1 have degrees (29, 32, 25), and their exact GCD is pure
+   z_1^6 * (z_1 - i)^11 * (z_1 + i)^4 with residual degree 0.
+   On all three exceptional lines (z_0 = i, z_1 = i, z_1 = -i), exact cleared
+   det M_+ factors as a pure 6th power:
+     - det M_+(i, z_1, i, i) * z_1^3  = c * (z_1 - i)^6  -> only z_1 = i  (on C_{{0,1},+})
+     - det M_+(z_0, i, i, i) * z_0^3  = c * (z_0 - i)^6  -> only z_0 = i  (on C_{{0,1},+})
+     - det M_+(z_0, -i, i, i) * z_0^3 = c * (z_0 + i)^6  -> only z_0 = -i (on C_{{0,1},+})
+   Hence V(I_11(M_+)) cap {z_2 = z_3 = i} = C_{{0,1},+} exactly over C (0 extra points).
+
+3. Diagonal slice {z_0 = z_1 = t, z_3 = 3} in (C*)^3 (and second slice z_3 = 5):
    Dividing the cleared 11x11 minors m_{9,9}, m_{10,10}, m_{11,11} (multiplied by
    (z_0*z_1*z_2)^3) by t^2, the univariate t-resultants have exact GCD equal to
    pure z_2^4 * (z_2-i)(z_2+i) * (z_2-z_3)^2 * (z_2+1/z_3)^2 * (z_2-w1)(z_2-w2)
@@ -27,9 +42,10 @@ p in {1000033, 1000037} (p = 1 mod 4):
    Every nonzero z_2 fibre is then explicitly factored in t with residual degree 0.
 
 Note: Full global characteristic-zero completeness on the general 4D torus
-(C*)^4 (away from the S_4-symmetric pair-diagonal and slice strata) remains an
+(C*)^4 (away from the 15 canonical 2-tori and diagonal slices) remains an
 open problem; this certificate moves beyond finite-field point scans by proving
-exact characteristic-zero completeness on these exact 2D and diagonal strata.
+exact characteristic-zero completeness on all 15 canonical 2-tori (3 pair-diagonal
++ 12 C-curve 2-tori) and both diagonal slices.
 """
 from __future__ import annotations
 
@@ -230,7 +246,60 @@ def verify_prime(P: int) -> dict:
     ])
     assert deg(lc_00) < len(w_pts) - 1
 
-    # 2. Diagonal slices {z_0 = z_1 = t, z_3 = z3_val} in (C*)^3
+    # 2. Full C-curve 2-torus {z_2 = z_3 = i} in (C*)^4 (covers all 12 C-curve 2-tori by S_4 + conjugation)
+    def eval_c_torus_div(z0: int, z1: int, drop: int) -> int:
+        M = Mp(z0, z1, I, I)
+        keep = [k for k in range(12) if k != drop]
+        sub = [[M[r][c] for c in keep] for r in keep]
+        fac = pow(z0 * z1 % P, 3, P)
+        v = fac * mobius.det_mod(sub, P) % P
+        den = (z0 * z1 + 1) % P * ((z0 - I) % P) % P
+        assert den != 0
+        return v * pow(den, P - 2, P) % P
+
+    c_z0_pts = list(range(2, 10))   # 8 points (reduced degs <= 4)
+    c_z1_pts = list(range(2, 45))   # 43 points (resultant degs <= 32)
+    c_pairs = ((9, 10), (9, 11), (10, 11))
+    c_res_lists = {cp: [] for cp in c_pairs}
+    c_z0_degs = {}
+    for z1 in c_z1_pts:
+        ps = {drop: interp(c_z0_pts, [eval_c_torus_div(z0, z1, drop) for z0 in c_z0_pts]) for drop in (9, 10, 11)}
+        if z1 == 2:
+            c_z0_degs = {f"{drop}_{drop}": deg(ps[drop]) for drop in (9, 10, 11)}
+            for drop in (9, 10, 11):
+                assert deg(ps[drop]) < len(c_z0_pts) - 1, f"saturated z0-deg for drop={drop}"
+        for cp in c_pairs:
+            c_res_lists[cp].append(resultant(ps[cp[0]], ps[cp[1]]))
+
+    c_res_degs = {}
+    g_c = None
+    for cp in c_pairs:
+        R = interp(c_z1_pts, c_res_lists[cp])
+        dR = deg(R)
+        assert 0 <= dR < len(c_z1_pts) - 1, f"saturated or zero C-torus resultant for {cp}: {dR}"
+        c_res_degs[f"{cp[0]}_vs_{cp[1]}"] = dR
+        g_c = R if g_c is None else gcd(g_c, R)
+
+    c_mults, c_rem_deg, c_rem = factor_known(g_c, [("0", 0), ("i", I), ("-i", (P - I) % P)])
+    assert c_rem_deg == 0 and c_rem == [1], f"Unexpected C-torus residual: {c_rem}"
+
+    # Classify all three exceptional lines (z0 = i, z1 = i, z1 = -i) directly via cleared det M_+
+    det_pts = list(range(2, 12))  # 10 points (deg = 6)
+    c_exc_lines = {}
+    for lname, eval_det, exp_root in (
+        ("z0_eq_i", lambda z: pow(z, 3, P) * mobius.det_mod(Mp(I, z, I, I), P) % P, ("i", I)),
+        ("z1_eq_i", lambda z: pow(z, 3, P) * mobius.det_mod(Mp(z, I, I, I), P) % P, ("i", I)),
+        ("z1_eq_neg_i", lambda z: pow(z, 3, P) * mobius.det_mod(Mp(z, (P - I) % P, I, I), P) % P, ("-i", (P - I) % P)),
+    ):
+        pdet = interp(det_pts, [eval_det(z) for z in det_pts])
+        assert 0 < deg(pdet) < len(det_pts) - 1, f"saturated or zero det on {lname}"
+        inv_lc = pow(pdet[-1], P - 2, P)
+        pdet_monic = [c * inv_lc % P for c in pdet]
+        lmults, lrem_deg, lrem = factor_known(pdet_monic, [exp_root])
+        assert lrem_deg == 0 and lrem == [1], f"Unexpected det residual on {lname}: {lrem}"
+        c_exc_lines[lname] = {"det_deg": deg(pdet_monic), "mults": lmults, "residual_deg": lrem_deg}
+
+    # 3. Diagonal slices {z_0 = z_1 = t, z_3 = z3_val} in (C*)^3
     slice_results = {}
     for z3_val in (3, 5):
         def eval_diag_minor(t: int, z2: int, drop: int) -> int:
@@ -316,6 +385,14 @@ def verify_prime(P: int) -> dict:
             "lc_p00_deg_w": deg(lc_00),
             "exceptional_fibres_in_t": fibres,
         },
+        "c_torus_z2_eq_z3_eq_i": {
+            "reduced_minor_z0_degrees": c_z0_degs,
+            "resultant_degrees_z1": c_res_degs,
+            "gcd_degree": deg(g_c),
+            "gcd_mults": c_mults,
+            "residual_deg": c_rem_deg,
+            "exceptional_lines_det_M_plus": c_exc_lines,
+        },
         "diagonal_slices_z0_eq_z1": slice_results,
     }
 
@@ -330,22 +407,28 @@ def main() -> None:
         res = verify_prime(p)
         prime_results.append(res)
         print(f"PASS_PRIME_{p}_TWO_TORUS_CHAR0_COMPLETE_RES_DEG_0", flush=True)
+        print(f"PASS_PRIME_{p}_C_TORUS_Z2_Z3_I_CHAR0_COMPLETE_RES_DEG_0", flush=True)
         print(f"PASS_PRIME_{p}_DIAG_SLICES_Z3_3_5_CHAR0_COMPLETE_RES_DEG_0", flush=True)
 
     # Confirm exact degree/multiplicity invariance across both primes
     r0, r1 = prime_results
     assert r0["two_torus_z0_eq_z1_z2_eq_z3"]["gcd_mults"] == r1["two_torus_z0_eq_z1_z2_eq_z3"]["gcd_mults"]
+    assert r0["c_torus_z2_eq_z3_eq_i"]["gcd_mults"] == r1["c_torus_z2_eq_z3_eq_i"]["gcd_mults"]
+    assert r0["c_torus_z2_eq_z3_eq_i"]["exceptional_lines_det_M_plus"] == r1["c_torus_z2_eq_z3_eq_i"]["exceptional_lines_det_M_plus"]
     assert r0["diagonal_slices_z0_eq_z1"]["z3_3"]["gcd_mults"] == r1["diagonal_slices_z0_eq_z1"]["z3_3"]["gcd_mults"]
     assert r0["diagonal_slices_z0_eq_z1"]["z3_5"]["gcd_mults"] == r1["diagonal_slices_z0_eq_z1"]["z3_5"]["gcd_mults"]
 
     payload = {
         "certificate": "a4d_resonance_codim3_char0_completeness",
-        "status": "CERTIFIED_CHAR0_COMPLETENESS_TWO_TORUS_AND_DIAGONAL_SLICES",
+        "status": "CERTIFIED_CHAR0_COMPLETENESS_ALL_15_CANONICAL_2TORI_AND_DIAG_SLICES",
         "good_primes": list(PRIMES),
         "primes": prime_results,
         "conclusions": {
             "two_torus_extra_points_over_C": 0,
             "pair_partitions_covered_by_S4_symmetry": 3,
+            "c_torus_extra_points_over_C": 0,
+            "c_curve_2tori_covered_by_S4_and_conjugation": 12,
+            "total_canonical_2tori_certified_over_C": 15,
             "diagonal_slice_z3_3_extra_points_over_C": 0,
             "diagonal_slice_z3_5_extra_points_over_C": 0,
             "full_4d_torus_char0_completeness": "still_open",
